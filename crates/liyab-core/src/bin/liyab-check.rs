@@ -1,0 +1,498 @@
+//! Liyab without its window: the same work, from a terminal.
+//!
+//! This is how nothing is taken on trust. Every example and every program of every lesson
+//! is built here, for a named board, before it is shown to a student; and a program that
+//! is wrong on purpose has to fail with an error that Lia can explain.
+//!
+//! ```text
+//! liyab-check doctor [--board ID]        what is installed, and what the board still needs
+//! liyab-check boards                     every board, and how far Liyab has come with it
+//! liyab-check ports                      what is plugged in
+//! liyab-check examples --board ID        builds every example for the board
+//! liyab-check lessons --board ID         builds every program of every lesson for the board
+//! liyab-check libraries --board ID       builds the lines of every Liyab library, and the
+//!                                        imports and snippets of the crates, each together
+//! liyab-check build FILE --board ID      builds one file, and explains what goes wrong
+//! liyab-check curriculum FILE            writes the course as a document
+//! ```
+//!
+//! `--only NAME` keeps to one example or one lesson. `LIYAB_HOME` says where it builds.
+
+use liyab_core::boards::{self, Board};
+use liyab_core::paths::Paths;
+use liyab_core::runner::{self, Event, Level, Outcome};
+use liyab_core::toolchain::{self, Found};
+use liyab_core::{examples, explain, lessons, ports, project};
+use std::process::ExitCode;
+
+struct Built {
+    outcome: Outcome,
+    errors: Vec<runner::Diagnostic>,
+    warnings: usize,
+    /// What the warnings were, for `build FILE`, which shows them.
+    warned: Vec<runner::Diagnostic>,
+    lines: Vec<String>,
+}
+
+fn build(
+    paths: &Paths,
+    board: &Board,
+    found: &Found,
+    name: &str,
+    source: &str,
+    loud: bool,
+) -> Result<Built, String> {
+    let project = project::write(paths, board, name, source, found)?;
+    let job = runner::build(&project, found)?;
+    let mut built = Built {
+        outcome: Outcome {
+            ok: false,
+            seconds: 0.0,
+            program: None,
+            flash_bytes: None,
+        },
+        errors: Vec::new(),
+        warnings: 0,
+        warned: Vec::new(),
+        lines: Vec::new(),
+    };
+    for event in job.wait() {
+        match event {
+            Event::Line(line) => {
+                if loud {
+                    println!("    {line}");
+                }
+                built.lines.push(line);
+            }
+            Event::Diagnostic(diagnostic) => match diagnostic.level {
+                Level::Error => built.errors.push(diagnostic),
+                Level::Warning => {
+                    built.warnings += 1;
+                    built.warned.push(diagnostic);
+                }
+                Level::Note => {}
+            },
+            Event::Finished(outcome) => built.outcome = outcome,
+        }
+    }
+    Ok(built)
+}
+
+fn size(bytes: Option<u64>) -> String {
+    match bytes {
+        Some(bytes) => format!("{:.0} kB", bytes as f64 / 1024.0),
+        None => "no size".to_string(),
+    }
+}
+
+fn say_error(error: &runner::Diagnostic) {
+    let code = error.code.as_deref().unwrap_or("no number");
+    println!("      line {}: [{code}] {}", error.line, error.message);
+    match explain::of(error) {
+        Some(help) => println!("      Lia: {}. {}", help.title, help.means),
+        None => println!("      Lia has nothing to say about this one."),
+    }
+}
+
+fn argument(args: &[String], name: &str) -> Option<String> {
+    args.iter()
+        .position(|word| word == name)
+        .and_then(|at| args.get(at + 1))
+        .cloned()
+}
+
+fn board_named(args: &[String]) -> Result<&'static Board, String> {
+    let id = argument(args, "--board").unwrap_or_else(|| "esp32-c3-supermini".to_string());
+    boards::find(&id)
+        .ok_or_else(|| format!("There is no board called '{id}'. `liyab-check boards` lists them."))
+}
+
+fn doctor(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let found = toolchain::look(paths);
+    println!("Liyab's home: {}", paths.home.display());
+    println!(
+        "rustup: {}",
+        found
+            .rustup
+            .as_ref()
+            .map(|path| path.display().to_string())
+            .unwrap_or_else(|| "not found".to_string())
+    );
+    for toolchain in &found.toolchains {
+        println!(
+            "  {} [{}]{}{}",
+            toolchain.name,
+            toolchain.version,
+            if toolchain.has_src {
+                ", with sources"
+            } else {
+                ""
+            },
+            if toolchain.ours { ", Liyab's own" } else { "" }
+        );
+        let bare: Vec<&str> = toolchain
+            .targets
+            .iter()
+            .map(String::as_str)
+            .filter(|target| target.contains("none"))
+            .collect();
+        if !bare.is_empty() {
+            println!("      for chips: {}", bare.join(", "));
+        }
+    }
+    for tool in &found.tools {
+        println!("  {} ({}): {}", tool.name, tool.from, tool.path.display());
+    }
+    if let Some(bin) = &found.xtensa_bin {
+        println!("  the Xtensa linker: {}", bin.display());
+    }
+    let board = board_named(args)?;
+    println!(
+        "\n{} ({}): {}",
+        board.name,
+        board.chip,
+        board.standing.sentence()
+    );
+    if !board.lacks.is_empty() {
+        println!("  {}", board.lacks);
+    }
+    let needs = toolchain::needs(board, &found);
+    for need in &needs {
+        println!(
+            "  [{}] {}: {}",
+            if need.met { "ok" } else { "MISSING" },
+            need.what,
+            need.detail
+        );
+        if let Some(mend) = &need.mend {
+            println!("        to mend: {mend}");
+        }
+    }
+    Ok(needs.iter().all(|need| need.met))
+}
+
+fn list_boards() {
+    for board in boards::all() {
+        println!(
+            "{:<22} {:<14} {:<30} {}",
+            board.id,
+            board.standing.word(),
+            board.target,
+            board.name
+        );
+    }
+    let builds = boards::all()
+        .iter()
+        .filter(|board| board.can_build())
+        .count();
+    println!(
+        "\n{} boards, {} that Liyab writes a project for.",
+        boards::all().len(),
+        builds
+    );
+}
+
+fn list_ports() {
+    let found = ports::list();
+    if found.is_empty() {
+        println!("No serial ports. Nothing is plugged in, or it has no driver.");
+    }
+    for port in &found {
+        println!("{}", port.label());
+        if !port.boards.is_empty() {
+            println!("    may be: {}", port.boards.join(", "));
+        }
+    }
+}
+
+fn check_examples(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let board = board_named(args)?;
+    let found = toolchain::look(paths);
+    let only = argument(args, "--only");
+    let loud = args.iter().any(|word| word == "--loud");
+    let mut all_well = true;
+    println!("Examples for the {} ({}):", board.name, board.chip);
+    // `--kit` builds only what came with the kit and the boards beside the ESP32: the
+    // examples that are the same program for every board.
+    let kit_only = args.iter().any(|word| word == "--kit");
+    for example in examples::for_family(board.family) {
+        if only.as_deref().is_some_and(|only| only != example.id) {
+            continue;
+        }
+        if kit_only && !(example.id.starts_with("kit-") || example.id.starts_with("rp-")) {
+            continue;
+        }
+        let built = build(
+            paths,
+            board,
+            &found,
+            &format!("example-{}", example.id),
+            &example.for_board(board),
+            loud,
+        )?;
+        if built.outcome.ok {
+            println!(
+                "  ok    {:<12} {:>6.0} s  {:>8}  {} warnings",
+                example.id,
+                built.outcome.seconds,
+                size(built.outcome.flash_bytes),
+                built.warnings
+            );
+        } else {
+            all_well = false;
+            println!(
+                "  FAILS {:<12} {:>6.0} s",
+                example.id, built.outcome.seconds
+            );
+            for error in &built.errors {
+                say_error(error);
+            }
+            if built.errors.is_empty() {
+                for line in built.lines.iter().rev().take(12).rev() {
+                    println!("      {line}");
+                }
+            }
+        }
+    }
+    Ok(all_well)
+}
+
+fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let board = board_named(args)?;
+    let only = argument(args, "--only");
+    let loud = args.iter().any(|s| s == "--loud");
+    let found = toolchain::look(paths);
+    let mut all_well = true;
+    let mut checked = false;
+
+    // The Liyab libraries: the lines the Libraries list shows for each of them, in one
+    // sketch. `--only liyab` keeps to these.
+    let kit_wanted = only.as_deref().map_or(true, |name| name == "liyab");
+    if kit_wanted && project::has_kit(board) {
+        checked = true;
+        let source = project::kit_samples_sketch();
+        let built = build(paths, board, &found, "liyab-shelf-check", &source, loud)?;
+        println!(
+            "{}: {} Liyab library samples, {} warnings, ok={}",
+            board.name,
+            project::KIT_LIBRARIES.len(),
+            built.warnings,
+            built.outcome.ok
+        );
+        say_what_went_wrong(&built);
+        for warning in &built.warned {
+            say_error(warning);
+        }
+        all_well &= built.outcome.ok && built.warnings == 0;
+    }
+
+    // The crates of the shelf: every import and every snippet, in the blink of the board.
+    // Only the ESP32 family has that blink, written with the crates of the chip itself.
+    if let Some(blink) = examples::find(board.family, "blink") {
+        let mut source = blink.for_board(board);
+        let mut samples = String::new();
+        let mut count = 0;
+        for lib in project::LIBRARIES {
+            if only.as_deref().is_some_and(|s| s != lib.name) {
+                continue;
+            }
+            source = lib.toggle(&source);
+            samples.push_str(&format!("    {{ {} }}\n", lib.sample));
+            count += 1;
+        }
+        if count > 0 {
+            checked = true;
+            let anchor = "    let peripherals";
+            if !source.contains(anchor) {
+                return Err("Blink no longer has the expected insertion point.".into());
+            }
+            source = source.replacen(anchor, &format!("{samples}{anchor}"), 1);
+            let built = build(paths, board, &found, "shelf-check", &source, loud)?;
+            println!(
+                "{}: {count} library samples, {} warnings, ok={}",
+                board.name, built.warnings, built.outcome.ok
+            );
+            say_what_went_wrong(&built);
+            all_well &= built.outcome.ok;
+        }
+    }
+    if !checked {
+        return Err("No matching library.".into());
+    }
+    Ok(all_well)
+}
+
+/// The end of what the compiler said, and each error in plain words, when a build failed.
+fn say_what_went_wrong(built: &Built) {
+    if built.outcome.ok {
+        return;
+    }
+    for line in built.lines.iter().rev().take(18).rev() {
+        println!("  {line}");
+    }
+    for error in &built.errors {
+        say_error(error);
+    }
+}
+
+fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let board = board_named(args)?;
+    let found = toolchain::look(paths);
+    let only = argument(args, "--only");
+    let loud = args.iter().any(|word| word == "--loud");
+    let mut all_well = true;
+    println!(
+        "Programs of the lessons, for the {} ({}):",
+        board.name, board.chip
+    );
+    for lesson in lessons::all()
+        .iter()
+        .filter(|lesson| lesson.fits(board.family))
+    {
+        if only.as_deref().is_some_and(|only| only != lesson.id) {
+            continue;
+        }
+        let meant_to_fail = lesson.meant_to_fail();
+        for name in lesson.code.keys() {
+            let Some(source) = lesson.code_for(name, board) else {
+                continue;
+            };
+            let wrong_on_purpose = meant_to_fail.contains(&name.as_str());
+            let built = build(
+                paths,
+                board,
+                &found,
+                &format!("lesson-{}-{name}", lesson.id),
+                &source,
+                loud,
+            )?;
+            let label = format!("{} / {name}", lesson.id);
+            match (built.outcome.ok, wrong_on_purpose) {
+                (true, false) => println!(
+                    "  ok    {label:<34} {:>5.0} s  {:>7}  {} warnings",
+                    built.outcome.seconds,
+                    size(built.outcome.flash_bytes),
+                    built.warnings
+                ),
+                (false, true) => {
+                    let explained = built.errors.first().and_then(explain::of);
+                    match (&built.errors.first(), explained) {
+                        (Some(error), Some(help)) => {
+                            println!(
+                                "  ok    {label:<34} fails as it should: [{}] line {}: {}",
+                                error.code.as_deref().unwrap_or("-"),
+                                error.line,
+                                help.title
+                            );
+                        }
+                        _ => {
+                            all_well = false;
+                            println!(
+                                "  WRONG {label:<34} fails, but Lia cannot explain the error:"
+                            );
+                            for error in &built.errors {
+                                say_error(error);
+                            }
+                        }
+                    }
+                    if built.errors.len() != 1 {
+                        println!(
+                            "        (it gives {} errors; a lesson should give one)",
+                            built.errors.len()
+                        );
+                    }
+                }
+                (true, true) => {
+                    all_well = false;
+                    println!("  WRONG {label:<34} is meant to fail, and builds");
+                }
+                (false, false) => {
+                    all_well = false;
+                    println!("  FAILS {label}");
+                    for error in &built.errors {
+                        say_error(error);
+                    }
+                    if built.errors.is_empty() {
+                        for line in built.lines.iter().rev().take(12).rev() {
+                            println!("      {line}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(all_well)
+}
+
+fn build_file(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let file = args
+        .get(1)
+        .ok_or("Which file? liyab-check build FILE --board ID")?;
+    let source = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let board = board_named(args)?;
+    let found = toolchain::look(paths);
+    let name = std::path::Path::new(file)
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().to_string())
+        .unwrap_or_else(|| "sketch".to_string());
+    let built = build(paths, board, &found, &name, &board.fill(&source), true)?;
+    for error in &built.errors {
+        say_error(error);
+    }
+    for warning in &built.warned {
+        println!("      line {}: warning: {}", warning.line, warning.message);
+    }
+    println!(
+        "{} in {:.0} s, {}, {} warnings.",
+        if built.outcome.ok {
+            "Built"
+        } else {
+            "Did not build"
+        },
+        built.outcome.seconds,
+        size(built.outcome.flash_bytes),
+        built.warnings
+    );
+    Ok(built.outcome.ok)
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let paths = Paths::find();
+    let result = match args.first().map(String::as_str) {
+        Some("doctor") => doctor(&args, &paths),
+        Some("boards") => {
+            list_boards();
+            Ok(true)
+        }
+        Some("ports") => {
+            list_ports();
+            Ok(true)
+        }
+        Some("examples") => check_examples(&args, &paths),
+        Some("libraries") => check_libraries(&args, &paths),
+        Some("lessons") => check_lessons(&args, &paths),
+        Some("build") => build_file(&args, &paths),
+        Some("curriculum") => match args.get(1) {
+            Some(file) => std::fs::write(file, lessons::as_document())
+                .map(|_| true)
+                .map_err(|error| format!("{file}: {error}")),
+            None => {
+                print!("{}", lessons::as_document());
+                Ok(true)
+            }
+        },
+        _ => {
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | curriculum [FILE]   [--board ID] [--only NAME] [--loud]");
+            Ok(true)
+        }
+    };
+    match result {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::from(1),
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::from(2)
+        }
+    }
+}

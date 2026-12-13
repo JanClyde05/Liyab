@@ -1,0 +1,25 @@
+The program that was run, and is handed over
+
+target\release\liyab.exe
+  linked      13 December 2026, 22:29:57
+  size        103,173,632 bytes, of which 86,576,460 are Lia's voice
+  sha256      1ce82af40074d4c6c037c4ef6d44cbab3ef6f0f7c3b2b37c986a993164b9ea67
+
+22:30:46  tools\check.ps1 began. All of its steps passed: the kit with 21 tests, the build
+          with no warnings and nothing to build (the file is the one of 22:29:57), and 182
+          tests in 52 seconds.
+22:32:15  tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540 began. It copies the file
+          to scratch\liyab-run.exe and runs the copy.
+22:45:32  it ended: 60 runs, 0 that did not end well, 98 pictures at each size.
+          The sha256 of target\release\liyab.exe and of scratch\liyab-run.exe was then taken
+          again. Both are the one above.
+
+Nothing was built after 22:29:57.
+
+target\release\liyab-check.exe
+  linked      13 December 2026, 22:07:43
+  size        4,374,528 bytes
+  It built the lines of the 31 Liyab libraries and the two last examples for the ten boards,
+  from 22:15:45 to 22:21:20. The run of every example and every lesson, from 17:13 to
+  21:26, was made with the liyab-check of that hour, before the Liyab libraries were put on
+  the list.

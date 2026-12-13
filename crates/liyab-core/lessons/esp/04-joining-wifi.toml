@@ -1,0 +1,52 @@
+id = "joining-wifi"
+title = "Joining Wi-Fi"
+shelf = "esp"
+minutes = 11
+about = "The board joins your network as a phone does, and gets an address: the first step of every internet project."
+sources = ["esp-hal 1.2.3: examples/wifi/embassy_dhcp", "impl Rust for ESP32: Wi-Fi, Station Mode", "Espressif no_std training: Wi-Fi connectivity", "embassy-net 0.9 documentation"]
+families = ["esp"]
+
+[[step]]
+say = "To be part of the internet of things, a board first has to get onto a network. This sketch joins your Wi-Fi the way a phone does, and prints the address it was given. Everything else, web pages, sensors that report, lights switched from far away, stands on this."
+code = "wifi"
+
+[[step]]
+say = "Put the name of your network and its password between the quotes. The board can only see 2.4 GHz networks. A const is a name for a value that is fixed for the whole program and is written in capitals."
+focus = [23, 24]
+
+[[step]]
+say = "The radio is told what it should be: a station, which is a device that joins somebody else's network. The other choice is an access point, which makes a network of its own. That has its own lesson."
+focus = [41, 45]
+
+[[step]]
+say = "The radio gets bytes across the air. Turning bytes into the internet, with addresses, connections and names, is the work of a network stack. This one is embassy-net. It is asked to get an address the usual way: by asking the router for one."
+focus = [54, 59]
+
+[[step]]
+say = "Two tasks do the work in the background. connection joins the network, and joins it again whenever the link is lost: Wi-Fi drops, and a device that runs for months must expect it. network keeps the data moving."
+focus = [61, 62]
+
+[[step]]
+say = "And main simply waits until the stack says it has an address, and prints it. That address is where the board can be reached on your network."
+focus = [65, 68]
+
+[[step]]
+say = "Look at how joining is written. connect_async can fail, so it answers with either Ok or Err, and match makes the program say what happens in both cases. Rust does not let a failure go by unnoticed. On a device nobody is watching, that is worth a great deal."
+focus = [81, 87]
+
+[[step]]
+say = "Verify it. It builds with the name and password as they are. To really join, put yours in and upload: the serial monitor will show the address within a few seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "From here the shelf goes on to what you asked a board on a network to do: fetch a page, be a web server, hold a WebSocket open, speak MQTT, tell the time, update itself over the air. They are listed, and not written yet."
+
+[step.quiz]
+ask = "The connection task loops for ever. Why?"
+choices = ["Because Wi-Fi can drop at any time, and the board should join again by itself.", "Because joining takes for ever.", "Because Rust needs every task to loop."]
+right = 0
+why = "A device that runs unattended must expect the link to drop, and recover without anybody pressing a button."
+
+[code.wifi]
+esp = "@wifi-join"

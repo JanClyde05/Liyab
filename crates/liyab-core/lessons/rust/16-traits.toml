@@ -1,0 +1,223 @@
+id = "traits"
+title = "Traits: what different things have in common"
+shelf = "rust"
+minutes = 11
+about = "A trait is a list of what a type can do. Code written against the list works with every type that keeps to it."
+sources = ["The Rust Programming Language, 10.2: Traits", "Rust by Example: Traits", "The Embedded Rust Book, 3.1: HAL design patterns"]
+families = ["esp"]
+
+[[step]]
+say = "A thermometer and a light sensor are different parts with different code. But to the rest of a program they are the same kind of thing: each has a name and gives a reading. A trait is how Rust writes down what different types have in common."
+code = "sensors"
+
+[[step]]
+say = "The trait Sensor lists two functions that have no body: name and read. It says what a sensor must be able to do, and nothing about how."
+focus = [13, 17]
+
+[[step]]
+say = "A trait may also carry a function with a body. report is written once, here, using only name and read. Every sensor gets it for nothing."
+focus = [20, 23]
+
+[[step]]
+say = "impl Sensor for Thermometer is the thermometer keeping the promise. It writes name and read in its own way."
+focus = [31, 40]
+
+[[step]]
+say = "The light sensor keeps the same promise with quite different insides."
+focus = [47, 56]
+
+[[step]]
+say = "Now the reward. This function takes impl Sensor: anything at all that keeps the promise. It is written once, and works for both, and for every sensor that is ever added."
+focus = [59, 62]
+
+[[step]]
+say = "Here it is called with a thermometer, and then with a light sensor. Rust builds a version of the function for each, so nothing has to be looked up while the program runs. It costs no speed."
+focus = [73, 74]
+
+[[step]]
+say = "Verify it. Each sensor would report twice, by a function that knows neither of them."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "This is how the libraries you use fit every chip. A driver for a display asks for anything that can do I2C. The code for your chip keeps that promise. Neither knows the other, and they fit."
+
+[[step]]
+say = "A promise has to be kept whole. I have taken name out of the light sensor. Verify."
+code = "half"
+focus = [47, 52]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The compiler names what is missing: name. Put it back, and verify."
+focus = [47, 52]
+check = "builds"
+do = "Inside impl Sensor for LightSensor, add: fn name(&self) -> &'static str { \"light\" } and press Verify."
+
+[[step]]
+say = "Write against what a thing can do, not against what it is. That is the whole idea of a trait."
+
+[step.quiz]
+ask = "What does the function fn show(thing: &impl Sensor) accept?"
+choices = ["A reference to any type that implements Sensor", "Only a type that is named Sensor", "Any type at all"]
+right = 0
+why = "impl Sensor in the place of a type means: whatever type this is, it has kept the promise of the trait."
+
+[code.sensors]
+esp = '''
+//! Traits: what different things have in common.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// What every sensor in this program can do.
+trait Sensor {
+    /// The name to print.
+    fn name(&self) -> &'static str;
+    /// One reading, in tenths of a unit.
+    fn read(&mut self) -> i32;
+
+    /// A reading with its name. Written once, here, for every sensor.
+    fn report(&mut self) {
+        let value = self.read();
+        println!("{}: {}.{}", self.name(), value / 10, value % 10);
+    }
+}
+
+/// A pretend thermometer that warms slowly.
+struct Thermometer {
+    tenths: i32,
+}
+
+impl Sensor for Thermometer {
+    fn name(&self) -> &'static str {
+        "temperature"
+    }
+
+    fn read(&mut self) -> i32 {
+        self.tenths += 3;
+        self.tenths
+    }
+}
+
+/// A pretend light sensor that flickers between two values.
+struct LightSensor {
+    bright: bool,
+}
+
+impl Sensor for LightSensor {
+    fn name(&self) -> &'static str {
+        "light"
+    }
+
+    fn read(&mut self) -> i32 {
+        self.bright = !self.bright;
+        if self.bright { 8200 } else { 150 }
+    }
+}
+
+/// Works with anything that is a Sensor.
+fn report_twice(sensor: &mut impl Sensor) {
+    sensor.report();
+    sensor.report();
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut thermometer = Thermometer { tenths: 215 };
+    let mut light = LightSensor { bright: false };
+
+    loop {
+        report_twice(&mut thermometer);
+        report_twice(&mut light);
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.half]
+esp = '''
+//! Traits: what different things have in common.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// What every sensor in this program can do.
+trait Sensor {
+    /// The name to print.
+    fn name(&self) -> &'static str;
+    /// One reading, in tenths of a unit.
+    fn read(&mut self) -> i32;
+
+    /// A reading with its name. Written once, here, for every sensor.
+    fn report(&mut self) {
+        let value = self.read();
+        println!("{}: {}.{}", self.name(), value / 10, value % 10);
+    }
+}
+
+/// A pretend thermometer that warms slowly.
+struct Thermometer {
+    tenths: i32,
+}
+
+impl Sensor for Thermometer {
+    fn name(&self) -> &'static str {
+        "temperature"
+    }
+
+    fn read(&mut self) -> i32 {
+        self.tenths += 3;
+        self.tenths
+    }
+}
+
+/// A pretend light sensor that flickers between two values.
+struct LightSensor {
+    bright: bool,
+}
+
+impl Sensor for LightSensor {
+    fn read(&mut self) -> i32 {
+        self.bright = !self.bright;
+        if self.bright { 8200 } else { 150 }
+    }
+}
+
+/// Works with anything that is a Sensor.
+fn report_twice(sensor: &mut impl Sensor) {
+    sensor.report();
+    sensor.report();
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut thermometer = Thermometer { tenths: 215 };
+    let mut light = LightSensor { bright: false };
+
+    loop {
+        report_twice(&mut thermometer);
+        report_twice(&mut light);
+        delay.delay_millis(3000);
+    }
+}
+'''

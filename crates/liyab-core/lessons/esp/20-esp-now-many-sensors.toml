@@ -1,0 +1,64 @@
+id = "esp-now-many-sensors"
+title = "ESP-NOW: many sensors, one receiver"
+shelf = "esp"
+minutes = 10
+about = "A small report with a fixed layout in bytes, sent by any number of boards and read by one."
+sources = ["esp-radio 1.0 documentation: esp_now", "Espressif ESP-IDF Programming Guide: ESP-NOW"]
+families = ["esp"]
+
+[[step]]
+say = "A greenhouse with ten sensors and one board that collects what they say. No router, no network to join, a few milliseconds on the air for each report. This is what ESP-NOW is best at. There are two programs: this one is the sensor."
+code = "sensor"
+
+[[step]]
+say = "First, what is sent. A struct with three fields: which sensor it is, a count, and the reading. Both programs have the very same struct, because both must agree on what the bytes mean."
+focus = [23, 30]
+
+[[step]]
+say = "A radio sends bytes, not structs. to_bytes lays the report out in eight bytes: a mark, the number of the sensor, two bytes of count, and four bytes of reading. The mark is there so that the receiver can tell a report from anything else on the air."
+focus = [34, 38]
+
+[[step]]
+say = "Numbers of more than one byte have to be taken apart in an agreed order. to_le_bytes puts the lowest byte first. The receiver will put them together the same way."
+
+[[step]]
+say = "Each board gets a number of its own, here at the top. That one line is all that differs from board to board."
+focus = [20, 20]
+
+[[step]]
+say = "Every five seconds the report is sent as a broadcast. A sensor does not need to know the address of the receiver, so a receiver can be swapped, or a second one added, and no sensor has to change."
+focus = [66, 66]
+
+[[step]]
+say = "Verify the sensor. It would send a report of eight bytes every five seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now the receiver. Its from_bytes is the mirror of to_bytes. It checks the length and the mark first. Anything that is not a report gives None, and is not mistaken for a reading."
+code = "hub"
+focus = [28, 37]
+
+[[step]]
+say = "The loop sleeps until something arrives, reads it as a report, and prints it with the number of the sensor. The count lets you see when a report was lost: the numbers of one sensor should go up by one."
+focus = [58, 70]
+
+[[step]]
+say = "Verify the receiver. With boards, one would run this program and the others the sensor, each with a number of its own."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Agree on the bytes, mark them, number the senders, and count the reports."
+
+[step.quiz]
+ask = "Why does every report begin with the same mark byte?"
+choices = ["So that the receiver can tell a report from other things on the air", "To make the report longer", "To set the channel"]
+right = 0
+why = "Other boards and other programs use the same radio. The mark, with the length, lets the receiver ignore what is not meant for it."
+
+[code.sensor]
+esp = "@esp-now-sensor"
+
+[code.hub]
+esp = "@esp-now-hub"

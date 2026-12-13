@@ -1,0 +1,48 @@
+id = "dust-in-the-air"
+title = "Dust in the air (PMS5003)"
+shelf = "parts"
+minutes = 8
+about = "A sensor that reports in frames of bytes and not in text: finding where a frame starts, and checking it before believing it."
+sources = ["Plantower: PMS5003 data manual", "World Health Organization: global air quality guidelines 2021", "esp-hal 1.2.3: uart"]
+families = ["esp"]
+
+[[step]]
+say = "Smoke and exhaust fill the air with dust too fine to see, and fine enough to reach deep into the lungs. This sensor draws air past a laser with a small fan and counts the sparkle of the particles. It reports about once a second."
+code = "dust"
+
+[[step]]
+say = "Its report is not text. It is a frame: thirty-two bytes that always have the same layout. Two fixed bytes mark the start, then a length, then thirteen numbers of two bytes, then a sum."
+focus = [26, 29]
+
+[[step]]
+say = "The bytes arrive in an endless stream, and the program may begin to listen in the middle of a frame. So it first looks for the two marks, 0x42 and then 0x4D, and only then starts to collect."
+focus = [36, 40]
+
+[[step]]
+say = "If a byte is not the mark that was expected, everything is dropped and the search begins again. is_some_and asks two things at once: is a mark expected here, and is this byte not it?"
+focus = [41, 43]
+
+[[step]]
+say = "When thirty-two bytes are in, the frame is checked. The sensor has added up the first thirty bytes and sent the sum at the end. The sketch adds them up as well. iter, map and sum do it in one line."
+focus = [52, 55]
+
+[[step]]
+say = "Then the numbers are picked out by their place in the frame. PM2.5 counts the particles smaller than two and a half thousandths of a millimetre, in micrograms in a cubic metre of air."
+focus = [57, 59]
+
+[[step]]
+say = "Verify it. On a board, strike a match near the sensor and blow it out, and the numbers leap."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Find the start, collect, check, pick out. Devices that speak in frames, and most of them do, are all read with these four steps."
+
+[step.quiz]
+ask = "Why does the sketch look for 0x42 followed by 0x4D before it collects anything?"
+choices = ["To find where a frame begins in the stream of bytes", "To switch the sensor on", "To set the speed of the port"]
+right = 0
+why = "The program may start listening at any moment. The two marks show where a frame starts, so that the bytes after them are in their right places."
+
+[code.dust]
+esp = "@dust"

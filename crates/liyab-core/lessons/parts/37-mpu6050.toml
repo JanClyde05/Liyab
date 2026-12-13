@@ -1,0 +1,48 @@
+id = "mpu6050"
+title = "An accelerometer and gyroscope (MPU-6050)"
+shelf = "parts"
+minutes = 8
+about = "Which way is down and how fast the board turns: fourteen bytes read in one go, and steps turned into units."
+sources = ["InvenSense: MPU-6000 and MPU-6050 product specification", "impl Rust for ESP32: MPU-6050", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The MPU-6050 feels two things. Its accelerometer feels pushes, and the strongest push it knows is gravity, so it can tell which way is down. Its gyroscope feels turning. Phones, drones and game controllers have such a part inside."
+code = "motion"
+
+[[step]]
+say = "After power on it sleeps. Writing nought to its power register wakes it."
+focus = [36, 36]
+
+[[step]]
+say = "Its readings sit in fourteen registers in a row: three of acceleration, one of temperature, three of turning, two bytes each. One read from the first of them fetches all fourteen, and the sensor makes sure they belong to the same moment."
+focus = [41, 42]
+
+[[step]]
+say = "Each reading is two bytes, high first, with a sign. This closure takes a place in the buffer and gives the number there. A closure can see raw without being handed it, because it was made right here."
+focus = [47, 47]
+
+[[step]]
+say = "Steps become units by dividing. 16384 steps are one g, the pull of the earth. 131 steps are a turn of one degree a second. Both numbers are in the datasheet, and they change if the range of the sensor is changed."
+focus = [49, 50]
+
+[[step]]
+say = "Lying flat and still, the board shows about 1 g on the axis that points up and about 0 on the other two. Tilt it, and gravity moves from one axis to another."
+focus = [51, 51]
+
+[[step]]
+say = "Verify it. On a board, tilt and turn the sensor and watch all six numbers answer."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Acceleration tells you the tilt, but is shaky. Turning is smooth, but drifts. Flight controllers blend the two, and that blend is a whole subject of its own."
+
+[step.quiz]
+ask = "The board lies flat and still on a table. What does the accelerometer read on the axis pointing up?"
+choices = ["About 0 g", "About 1 g", "About 9.8 g"]
+right = 1
+why = "Gravity pulls with 1 g. The sensor feels the table pushing back, and reads 1 g on the axis that points up."
+
+[code.motion]
+esp = "@mpu6050"

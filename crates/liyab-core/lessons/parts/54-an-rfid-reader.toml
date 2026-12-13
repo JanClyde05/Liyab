@@ -1,0 +1,56 @@
+id = "an-rfid-reader"
+title = "An RFID reader (RC522): reading a card"
+shelf = "parts"
+minutes = 10
+about = "A card with no battery says its number: a reader with sixty registers, a conversation in two steps, and a test that needs no card."
+sources = ["NXP: MFRC522 datasheet", "NXP: MIFARE Classic EV1 1K datasheet", "ISO/IEC 14443-3: initialization and anticollision", "esp-hal 1.2.3: spi::master"]
+families = ["esp"]
+
+[[step]]
+say = "A key card has no battery. The reader makes a magnetic field, the coil in the card draws its power from it, and the two talk through that same field. The RC522 is a cheap reader for the most common cards and key fobs."
+code = "rfid"
+
+[[step]]
+say = "The reader is an SPI device with about sixty registers. The first byte of each message is the number of the register, moved up by one bit. Its top bit says whether this is a read or a write."
+focus = [50, 61]
+
+[[step]]
+say = "Before any card, a test: one register always holds the version of the chip. If that reads 0x00 or 0xFF, the wires are wrong. A test that needs nothing but the part itself is worth building in."
+focus = [153, 155]
+
+[[step]]
+say = "exchange is the heart of it. It puts bytes into the buffer of the reader, tells it to send them and then listen, and waits until either an answer has come or a timer inside the reader has run out."
+focus = [80, 89]
+
+[[step]]
+say = "The wait is a loop that gives up. No card in the field is the ordinary case, not a fault, so the function hands back None, quietly."
+focus = [92, 102]
+
+[[step]]
+say = "Finding a card takes two questions. The first, only seven bits long, means: is anybody there? Any card in the field answers with two bytes."
+focus = [117, 121]
+
+[[step]]
+say = "The second question means: say your number. Five bytes come back, the four of the number and a fifth that is the other four stirred together. The sketch stirs them too, and compares."
+focus = [123, 131]
+
+[[step]]
+say = "The loop prints a card when it arrives, and not again for as long as it stays. It remembers the last answer and acts only on a change, as with the motion sensor."
+focus = [160, 165]
+
+[[step]]
+say = "Verify it. On a board, the version is printed at once, and each card held to the reader prints its four bytes."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Knowing the number of a card is enough for a door that opens for your own card. But these numbers can be copied. A lock that has to keep people out needs the encrypted memory of the card, which is a lesson of its own."
+
+[step.quiz]
+ask = "The version register reads 0xFF. What does that most likely mean?"
+choices = ["The reader is not wired correctly", "A card is in the field", "The reader is the newest version"]
+right = 0
+why = "All ones is what a pin reads when nothing answers on the other end. A real reader gives a value such as 0x91 or 0x92."
+
+[code.rfid]
+esp = "@rfid"

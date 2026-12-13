@@ -1,0 +1,48 @@
+id = "a-thermistor"
+title = "A thermistor: from resistance to temperature"
+shelf = "parts"
+minutes = 9
+about = "A resistor that changes with heat, the two sums that turn a voltage into degrees, and a library for the logarithm."
+sources = ["impl Rust for ESP32: thermistor", "Vishay: NTC thermistors, the B parameter equation", "docs.rs: micromath 2.1.0"]
+families = ["esp"]
+
+[[step]]
+say = "A thermistor is a resistor that changes with heat. The common kind, an NTC, has 10 kilohms at 25 degrees and less as it warms. As with the light sensor, a second resistor turns that into a voltage a pin can measure."
+code = "heat"
+
+[[step]]
+say = "Four numbers describe the circuit: the supply, the fixed resistor, the resistance of the thermistor at 25 degrees, and B, which says how steeply it changes. B is in the datasheet of the part. 3950 is common."
+focus = [21, 24]
+
+[[step]]
+say = "First, from the voltage to the resistance. The two resistors share the supply in proportion to their size. So the resistance of the thermistor is the fixed one times its own voltage, divided by what is left for the fixed one."
+focus = [39, 39]
+
+[[step]]
+say = "Then from the resistance to the temperature. The curve of a thermistor is not a straight line, so the sum uses a logarithm, ln. It gives kelvin, the scale that starts at absolute zero. Take 273.15 away, and it is degrees Celsius."
+focus = [41, 42]
+
+[[step]]
+say = "A chip has no ln of its own. It comes from a crate, micromath, a small library of sums made for chips. This line brings it in, and Liyab adds the crate to the project because the sketch names it."
+focus = [17, 17]
+
+[[step]]
+say = "These numbers have a point in them. They are f32, numbers with a fraction. Several of these chips have no hardware for such numbers and work them out in software, which is slower. For one reading a second, that is no trouble at all."
+focus = [21, 24]
+
+[[step]]
+say = "Verify it. On a board, hold the thermistor between two fingers and the temperature climbs towards that of your hand."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Two steps, then: from a voltage to a resistance, and from a resistance to what you wanted to know. Many sensors are read exactly like this."
+
+[step.quiz]
+ask = "The thermistor sits between the pin and ground, and it gets warmer. What happens to the voltage on the pin?"
+choices = ["It rises", "It falls", "It stays the same"]
+right = 1
+why = "Warmer means less resistance. Its share of the supply shrinks, so the voltage on the pin falls."
+
+[code.heat]
+esp = "@thermistor"

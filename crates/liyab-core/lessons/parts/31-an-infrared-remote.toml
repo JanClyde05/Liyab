@@ -1,0 +1,48 @@
+id = "an-infrared-remote"
+title = "An infrared remote: receiving a code"
+shelf = "parts"
+minutes = 8
+about = "The flashes of a TV remote, timed and taken apart into the number of the key."
+sources = ["Vishay: TSOP382 datasheet", "SB-Projects: the NEC infrared protocol", "esp-hal 1.2.3: time::Instant"]
+families = ["esp"]
+
+[[step]]
+say = "A TV remote flashes an infrared LED. So as to be told apart from sunlight and lamps, the light flickers 38000 times a second while it is on. The receiver, a small black part with three legs, answers only to that flicker, and gives a clean signal: low while it sees the remote."
+code = "remote"
+
+[[step]]
+say = "Most small remotes use a code called NEC. One press of a key is one burst: a long start, then 32 bits. Each bit is a short flash, and the dark after it is short for a 0 and three times as long for a 1."
+focus = [31, 35]
+
+[[step]]
+say = "As with the DHT22, reading it means measuring time. This function waits while the pin stays at a level, and says how long that took."
+focus = [20, 27]
+
+[[step]]
+say = "The start is 9 milliseconds of light and 4.5 of dark. If it is much shorter, it is not the start of a new key. A key that is held down sends a short repeat signal, which the sketch ignores."
+focus = [34, 37]
+
+[[step]]
+say = "Then, thirty-two times: wait out the flash, and measure the dark. Longer than 1100 microseconds is a 1. The bits arrive lowest first, so each is put in at its own place."
+focus = [42, 46]
+
+[[step]]
+say = "The 32 bits are four bytes: the address of the remote, a second address byte, the number of the key, and that same number with every bit turned over. If the key and its opposite do not fit together, the code was damaged."
+focus = [49, 53]
+
+[[step]]
+say = "Verify it. On a board, each key of a remote would print its own number."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Once you know the number of each key, an old remote becomes a keyboard for anything you build."
+
+[step.quiz]
+ask = "How does the NEC code tell a 0 from a 1?"
+choices = ["By the length of the dark after each flash", "By the colour of the light", "By the brightness of the flash"]
+right = 0
+why = "Every bit begins with the same short flash. The pause after it is short for a 0 and long for a 1."
+
+[code.remote]
+esp = "@ir-receiver"

@@ -1,0 +1,24 @@
+--- as it was up to build 7, 0 busy threads , exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 1405 ms. Unpacking the clip took 15 ms and bringing it to the device's rate 11 ms.
+The thread that fills it: priority 0 (left as the audio library gets it), in the Pro Audio class: no.
+Played a-button/0 (7.74 s) at no loudness with 0 busy threads beside it (below ordinary priority, as a build runs): it reached its end in 9.17 s. 781 requests, the largest for 2880 frames, the longest wait between two 16.5 ms.
+--- as it was up to build 7, 16 busy threads , exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 573 ms. Unpacking the clip took 37 ms and bringing it to the device's rate 20 ms.
+The thread that fills it: priority 0 (left as the audio library gets it), in the Pro Audio class: no.
+Played a-button/0 (7.74 s) at no loudness with 16 busy threads beside it (below ordinary priority, as a build runs): it reached its end in 8.37 s. 780 requests, the largest for 2880 frames, the longest wait between two 30.1 ms.
+--- as it was up to build 7, 16 busy threads --hard, exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 2068 ms. Unpacking the clip took 27 ms and bringing it to the device's rate 21 ms.
+The thread that fills it: priority 0 (left as the audio library gets it), in the Pro Audio class: no.
+Played a-button/0 (7.74 s) at no loudness with 16 busy threads beside it (at ordinary priority): it reached its end in 9.87 s. 770 requests, the largest for 2880 frames, the longest wait between two 27.8 ms.
+--- as it is now, 0 busy threads , exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 333 ms. Unpacking the clip took 14 ms and bringing it to the device's rate 16 ms.
+The thread that fills it: priority 15 (asked for here), in the Pro Audio class: yes.
+Played a-button/0 (7.74 s) at no loudness with 0 busy threads beside it (below ordinary priority, as a build runs): it reached its end in 8.10 s. 781 requests, the largest for 2880 frames, the longest wait between two 11.5 ms.
+--- as it is now, 16 busy threads , exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 480 ms. Unpacking the clip took 27 ms and bringing it to the device's rate 20 ms.
+The thread that fills it: priority 15 (asked for here), in the Pro Audio class: yes.
+Played a-button/0 (7.74 s) at no loudness with 16 busy threads beside it (below ordinary priority, as a build runs): it reached its end in 8.27 s. 783 requests, the largest for 2880 frames, the longest wait between two 13.0 ms.
+--- as it is now, 16 busy threads --hard, exit 0
+The sound device runs at 48000 Hz with 2 channels, as F32. 60 ms of sound kept ready: taken as asked. Opening it took 8614 ms. Unpacking the clip took 27 ms and bringing it to the device's rate 19 ms.
+The thread that fills it: priority 15 (asked for here), in the Pro Audio class: yes.
+Played a-button/0 (7.74 s) at no loudness with 16 busy threads beside it (at ordinary priority): it reached its end in 16.41 s. 773 requests, the largest for 2880 frames, the longest wait between two 12.5 ms.

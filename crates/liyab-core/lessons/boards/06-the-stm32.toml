@@ -1,0 +1,51 @@
+id = "the-stm32"
+title = "The STM32: the Blue Pill and the Black Pill"
+shelf = "boards"
+minutes = 6
+about = "Two cheap boards with chips of the largest family there is: how their pins are named, where their text goes, and what Liyab can and cannot do for them yet."
+sources = ["STMicroelectronics: STM32F103x8 datasheet", "STMicroelectronics: STM32F411xC/E datasheet", "The embassy-stm32 documentation"]
+families = ["stm32"]
+
+[[step]]
+say = "S T M thirty two is a family of thousands of chips from one maker. Rust on small chips grew up on them, and the libraries for them are among the best there are."
+show = "lia"
+
+[[step]]
+say = "Two boards carry them cheaply. The Blue Pill has an older chip that is still everywhere. The Black Pill has one that is faster, with more memory and a button of its own."
+show = "board"
+
+[[step]]
+say = "This is the blink you know, word for word. The kit hides what differs. On both boards the light is on a pin called C thirteen, and it is lit when that pin is low. Board led knows both."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "Pins have other names here. Each has a letter and a number: A five, B twelve, C thirteen. In a sketch you write P A five, P B twelve, P C thirteen, and the kit knows which pin you mean."
+
+[[step]]
+say = "Build it. The first time, Liyab fetches the library for this chip and builds it, which takes a minute or two. After that a build takes seconds."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "What a sketch prints leaves the chip on pin A nine. These boards have no part that turns that into U S B, so a small adapter goes between pin A nine and the computer."
+
+[[step]]
+say = "The clock is the one inside the chip, so a board with a wrong crystal, or none, still runs. It is a little less exact than a crystal. A blink does not mind."
+
+[[step]]
+say = "Putting the program on the board is the part I cannot do yet. It wants a small programmer called an S T Link, on the four pins at the end of the board. The Board tab names the tools that send the file."
+show = "board"
+
+[[step]]
+say = "So one sketch now builds for three kinds of chip, and only the names of the pins are new. That is what a good library is for."
+
+[step.quiz]
+ask = "What does PB12 mean on these boards?"
+choices = ["Pin twelve of the group of pins called B.", "The twelfth blink of the program.", "A pin that works at twelve volts."]
+right = 0
+why = "Each letter is a group of sixteen pins, and the number says which one of them."
+
+[code.blink]
+kit = "@kit-blink"

@@ -1,0 +1,181 @@
+id = "generics"
+title = "Generics: one function for many types"
+shelf = "rust"
+minutes = 10
+about = "A function or a struct written once, with a letter where the type goes, and what that letter has to promise."
+sources = ["The Rust Programming Language, 10.1: Generic Data Types", "Rust by Example: Generics"]
+families = ["esp"]
+
+[[step]]
+say = "The largest of a list of u16 and the largest of a list of i8 are found in the same way. Writing the function twice would be a waste. A generic function is written once, with a letter where the type goes."
+code = "largest"
+
+[[step]]
+say = "The T in angle brackets is that letter. It stands for a type that is chosen where the function is called. The items are a slice of T, and what comes back is one T."
+focus = [13, 13]
+
+[[step]]
+say = "After the colon comes what T has to be able to do. PartialOrd means that two of them can be compared. Copy means that one can be copied out of the slice. Without those two promises, the body could not do what it does."
+focus = [13, 13]
+
+[[step]]
+say = "Here are both in use: an item is copied out of the slice, and compared with the best so far."
+focus = [14, 17]
+
+[[step]]
+say = "A struct can be generic as well. Pair holds two values of one type, whichever type that is."
+focus = [24, 27]
+
+[[step]]
+say = "Its methods are written in an impl that names the same letter."
+focus = [29, 34]
+
+[[step]]
+say = "The same function, called with u16 and then with i8. You never write which: Rust reads it from what you hand in. For each type it builds a copy of the function, as fast as one written by hand."
+focus = [46, 47]
+
+[[step]]
+say = "Verify it. One function would give 3300 for the voltages and 12 for the temperatures."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "You have used generics since the first lesson. Option, Result, a slice and an array are all written with letters like T, by people who could not know your types."
+
+[[step]]
+say = "What if T promises less? I have taken PartialOrd away. Verify."
+code = "anything"
+focus = [13, 13]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "T could now be anything, and not everything can be compared. A generic function may only do what its letters promise. Put the promise back."
+focus = [13, 13]
+check = "builds"
+do = "Change that line to: fn largest<T: PartialOrd + Copy>(items: &[T]) -> T { and press Verify."
+
+[[step]]
+say = "A letter for the type, and after the colon what the type must be able to do."
+
+[step.quiz]
+ask = "In fn first<T: Copy>(items: &[T]) -> T, what does T: Copy mean?"
+choices = ["T may be any type that can be copied", "T is a type whose name is Copy", "The function copies itself"]
+right = 0
+why = "The letter stands in for a type, and what follows the colon is what that type has to be able to do."
+
+[code.largest]
+esp = '''
+//! Generics: one function for many types.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// The largest item of a slice, whatever the items are, as long as they can be compared.
+fn largest<T: PartialOrd + Copy>(items: &[T]) -> T {
+    let mut best = items[0];
+    for &item in items {
+        if item > best {
+            best = item;
+        }
+    }
+    best
+}
+
+/// The newest value and the one before it, of any one type.
+struct Pair<T> {
+    newest: T,
+    before: T,
+}
+
+impl<T: Copy> Pair<T> {
+    fn push(&mut self, value: T) {
+        self.before = self.newest;
+        self.newest = value;
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let voltages: [u16; 4] = [3300, 3120, 3290, 2980];
+    let temperatures: [i8; 3] = [-4, 12, 7];
+    let mut pair = Pair { newest: 0u16, before: 0u16 };
+
+    loop {
+        println!("largest voltage: {}", largest(&voltages));
+        println!("largest temperature: {}", largest(&temperatures));
+
+        pair.push(largest(&voltages));
+        println!("newest {}, before {}", pair.newest, pair.before);
+
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.anything]
+esp = '''
+//! Generics: one function for many types.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// The largest item of a slice, whatever the items are, as long as they can be compared.
+fn largest<T: Copy>(items: &[T]) -> T {
+    let mut best = items[0];
+    for &item in items {
+        if item > best {
+            best = item;
+        }
+    }
+    best
+}
+
+/// The newest value and the one before it, of any one type.
+struct Pair<T> {
+    newest: T,
+    before: T,
+}
+
+impl<T: Copy> Pair<T> {
+    fn push(&mut self, value: T) {
+        self.before = self.newest;
+        self.newest = value;
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let voltages: [u16; 4] = [3300, 3120, 3290, 2980];
+    let temperatures: [i8; 3] = [-4, 12, 7];
+    let mut pair = Pair { newest: 0u16, before: 0u16 };
+
+    loop {
+        println!("largest voltage: {}", largest(&voltages));
+        println!("largest temperature: {}", largest(&temperatures));
+
+        pair.push(largest(&voltages));
+        println!("newest {}, before {}", pair.newest, pair.before);
+
+        delay.delay_millis(3000);
+    }
+}
+'''

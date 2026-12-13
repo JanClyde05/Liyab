@@ -1,0 +1,32 @@
+The first Verify a person presses, in a home that holds nothing.
+13 December 2026, 11:20 to 11:23, with the program the scripts ran: scratch\liyab-run.exe, the same
+bytes as target\release\liyab.exe.
+
+Script 01-start and then script 02-lesson were run with LIYAB_HOME naming a new and empty folder. In
+02-lesson Verify is pressed for the ESP32-C3 Super Mini. With nothing built before, every crate the chip
+needs is fetched and built once. That needs the internet.
+
+home: scratch\home-first-verify-7, empty before the run
+01-start exit=0 seconds=4
+02-lesson exit=0 seconds=156
+program: scratch\liyab-run.exe, 24,495,104 bytes, sha256 f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d
+the home afterwards: 1,394 files, 782 MB
+--- the top of the home ---
+build
+target
+a fault was written: False
+
+The window said while it built (docs\pictures\first-build.png):
+  Building blink for the ESP32-C3 Super Mini.
+  This is the first build for this chip, so every crate it needs is built once. That takes minutes.
+  After it, a build takes seconds.
+and when it was done (docs\pictures\first-build-done.png):
+  It builds, in 2 min 25 s. It takes 58 kB of the chip's 4 MB of flash.
+
+The script expects "It builds, in" and "of the chip's 4 MB of flash." in the Output, and it ended with
+exit code 0, so both were there. Both pictures were looked at. The second Verify of the same script,
+after one change to the program, has no crates left to build.
+
+The same was done at 06:46 with the build before (132 s, and the window said 2 min 00 s) and at about
+05:55 with the one before that (138 s, 2 min 08 s). The times differ with what else the laptop is doing
+and with the network. That log is 13-december-first-verify-in-a-fresh-home-before-the-small-lia.log.

@@ -1,0 +1,31 @@
+# What cargo builds.
+/target/
+# Test homes, pictures, logs and copies of earlier builds. Not part of Liyab.
+/scratch/
+*.pdb
+# What Python keeps of a tool it has run.
+__pycache__/
+# The working notes of whoever builds Liyab with its owner: what he said, what waits for
+# him. They say more about him than about Liyab, and are kept beside the project.
+/CONTEXT.md
+/docs/BUILD-*.md
+# Lia's recordings: one file of more than 80 MB that tools/make_lia.py makes. It is too
+# large for git and changes whenever a lesson does. Liyab builds without it, and a release
+# carries it. assets/lia.words.json holds her short lines for a build without it.
+/assets/lia.bank
+# The larger Lia, parked: films a picture model made and drawings traced from them, kept
+# as something to draw from. They are not part of the application.
+/docs/Lia-handoff.zip
+/docs/Lia-Omni.zip
+/docs/Omni/
+/docs/pictures/lia-spin.gif
+/docs/pictures/lia-motion.gif
+/docs/pictures/lia-motion.png
+/docs/pictures/lia-side-hair.png
+/docs/pictures/lia-portrait.png
+/docs/pictures/lia-anime.png
+/docs/pictures/lia-trace.png
+/docs/pictures/lia-fringe.png
+# What was fetched from other people's pages while researching. docs/RESEARCH.md says what
+# was learned from it, and names the sources.
+/docs/research/raw/

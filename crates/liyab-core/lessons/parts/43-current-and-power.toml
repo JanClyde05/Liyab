@@ -1,0 +1,44 @@
+id = "current-and-power"
+title = "Current and power (INA219)"
+shelf = "parts"
+minutes = 7
+about = "How much a circuit draws: a tiny resistor in its supply, the voltage across it, and the law that joins them."
+sources = ["Texas Instruments: INA219 datasheet", "Adafruit: INA219 current sensor breakout", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "How much current does your project draw, and how long will a battery last? Current cannot be measured from beside a wire. It has to flow through something. The INA219 puts a very small resistor into the supply and measures the tiny voltage across it."
+code = "power"
+
+[[step]]
+say = "That is Ohm's law at work: the voltage across a resistor is the current times the resistance. The resistor on this board has 0.1 ohm. So every tenth of a volt across it would mean one amp, and the part measures in steps of ten millionths of a volt."
+focus = [48, 50]
+
+[[step]]
+say = "The reading has a sign. Turn the two supply wires round, and the current is negative. So it is read as an i16, and not as a u16."
+focus = [49, 49]
+
+[[step]]
+say = "The other register is the voltage of the supply itself. Its lowest three bits are flags and not part of the number, so they are shifted away. What is left counts in steps of 4 millivolts."
+focus = [44, 45]
+
+[[step]]
+say = "Power is voltage times current. Millivolts times milliamps gives millionths of a watt, so a division by a thousand makes it milliwatts."
+focus = [53, 53]
+
+[[step]]
+say = "Verify it. On a board with an LED and its resistor as the load, about 6 milliamps would show."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Measure before you guess. A sensor that should sleep on a few microamps and draws ten milliamps instead will empty its battery in days, and only a measurement shows it."
+
+[step.quiz]
+ask = "The part measures 500 microvolts across its resistor of 0.1 ohm. How much current flows?"
+choices = ["5 milliamps", "50 milliamps", "500 milliamps"]
+right = 0
+why = "Current is voltage divided by resistance: 0.0005 volts divided by 0.1 ohm is 0.005 amps, or 5 milliamps."
+
+[code.power]
+esp = "@ina219"

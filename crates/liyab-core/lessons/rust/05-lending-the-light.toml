@@ -1,0 +1,131 @@
+id = "lending-the-light"
+title = "Borrowing: lending the light"
+shelf = "rust"
+minutes = 9
+about = "How a function uses something it does not own: references, written & and &mut, and the rule that keeps them safe."
+sources = ["The Rust Programming Language, 4.2: References and Borrowing", "The Embedded Rust Book: The Borrow Checker", "Rust by Example: Borrowing"]
+families = ["esp"]
+
+[[step]]
+say = "If handing a value over always moved it for good, nothing could be used twice. So Rust has lending. A function can borrow a value, use it, and the owner has it back when the function ends."
+code = "lend"
+
+[[step]]
+say = "Look at what blink takes in. &mut Output means: lend me a light, and let me change it. &Delay means: lend me the delay, I will only use it. The & is said as a reference to. The '_ in the angle brackets can be read past for now."
+focus = [15, 16]
+
+[[step]]
+say = "Inside, for runs its block once for every number from 0 up to times. The underscore is a name for something that is not needed: here, which round it is."
+focus = [17, 22]
+
+[[step]]
+say = "And here is the lending. &mut led lends the light to blink for the length of the call. When blink ends, led is main's again, ready for the next time round the loop."
+focus = [32, 32]
+
+[[step]]
+say = "Verify it: three quick blinks, a second of rest, and again."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now blink takes the light itself, not a reference to it, and main hands it over. Think first: what happens the second time round the loop? Then verify."
+code = "moved"
+check = "fails"
+focus = [32, 32]
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The light moved into blink the first time, and blink did not give it back: when a function ends, what it owns is gone. So on the second round there is nothing to hand over. The compiler saw that without running anything."
+focus = [16, 32]
+
+[[step]]
+say = "Put the lending back in three places. In blink's first line write led: &mut Output<'_>. In main write let mut led. And call blink(&mut led, &delay, 3). Then verify."
+check = "builds"
+do = "Make blink borrow the light again, and verify."
+
+[[step]]
+say = "There is one rule over all of this: at any moment a value may be lent to many who only look, with &, or to one who may change it, with &mut. Never both. That one rule is why two parts of a Rust program cannot change the same pin behind each other's back."
+
+[step.quiz]
+ask = "A function should switch a light that main goes on using. What should it take?"
+choices = ["The light itself: led: Output", "A reference that may change it: led: &mut Output", "A reference that may only look: led: &Output"]
+right = 1
+why = "Switching changes the light, so it needs &mut. Taking the light itself would move it away from main."
+
+[code.lend]
+esp = '''
+//! Lending the light.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{
+    delay::Delay,
+    gpio::{Level, Output, OutputConfig},
+    main,
+};
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Blinks a light a number of times. It borrows the light, and gives it back when it ends.
+fn blink(led: &mut Output<'_>, delay: &Delay, times: u32) {
+    for _ in 0..times {
+        led.toggle();
+        delay.delay_millis(150);
+        led.toggle();
+        delay.delay_millis(150);
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    loop {
+        blink(&mut led, &delay, 3);
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.moved]
+esp = '''
+//! Giving the light away instead of lending it.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{
+    delay::Delay,
+    gpio::{Level, Output, OutputConfig},
+    main,
+};
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Blinks a light a number of times. It borrows the light, and gives it back when it ends.
+fn blink(mut led: Output<'_>, delay: &Delay, times: u32) {
+    for _ in 0..times {
+        led.toggle();
+        delay.delay_millis(150);
+        led.toggle();
+        delay.delay_millis(150);
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    loop {
+        blink(led, &delay, 3);
+        delay.delay_millis(1000);
+    }
+}
+'''

@@ -1,0 +1,46 @@
+id = "async-pins"
+title = "Async pins: wait for the edge"
+shelf = "async"
+minutes = 7
+about = "A button read with one awaited line: it reads like asking, and underneath it is an interrupt."
+sources = ["esp-hal 1.2 documentation: gpio::Input (wait_for_falling_edge)", "embedded-hal-async documentation: digital::Wait"]
+families = ["esp"]
+
+[[step]]
+say = "You have read a button by asking it over and over, and by writing an interrupt handler with statics and a lock. Async gives you a third way with the best of both: the code reads as if it were asking, and underneath it is an interrupt."
+code = "main"
+
+[[step]]
+say = "This one line sets the pin to interrupt on a falling edge, and puts the task to sleep. The task uses no processor at all. When the pin falls, the chip wakes it, and it goes on with the next line."
+focus = [32, 32]
+
+[[step]]
+say = "What follows is plain code in a plain order: count, change the light, print. No static, no Mutex, no handler. The values belong to this task."
+focus = [33, 35]
+
+[[step]]
+say = "Debouncing becomes a few readable lines. Wait a little for the contacts to settle. Wait for the button to be let go. Wait a little again. Then listen for the next press."
+focus = [38, 40]
+
+[[step]]
+say = "There is a family of these: wait for low and wait for high, wait for a rising edge and for a falling edge, and wait for any edge. Each one sleeps until the pin does that."
+
+[[step]]
+say = "And because each is a future, it fits everything from the last lessons. Put it in a select with a timer and you have: wait for a press, but at most ten seconds. Put it in a task of its own, and send the presses into a channel."
+
+[[step]]
+say = "Verify it. With a board, each press of BOOT would be counted once, however long you held it."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Sleep until the pin moves. The chip does the watching."
+
+[step.quiz]
+ask = "What does the task do while it awaits wait_for_falling_edge?"
+choices = ["It sleeps, and other tasks run", "It checks the pin as fast as it can", "It stops every other task"]
+right = 0
+why = "The wait is built on an interrupt. Nothing is polled, and the processor is free until the pin changes."
+
+[code.main]
+esp = "@async-button"

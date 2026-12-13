@@ -1,0 +1,108 @@
+id = "who-owns-the-pin"
+title = "Who owns the pin?"
+shelf = "rust"
+minutes = 9
+about = "Ownership, the idea Rust is built on, shown on the thing it suits best: a pin that exists exactly once."
+sources = ["The Rust Programming Language, 4.1: What Is Ownership?", "The Embedded Rust Book: Peripherals, Singletons", "The Rust on ESP Book: Application Startup"]
+families = ["esp"]
+
+[[step]]
+say = "On your board there is exactly one pin with this number. Two parts of a program that both think the pin is theirs will fight over it: one sets it high, the other low, and the light does something nobody wrote. Rust was made to stop that kind of mistake."
+code = "owner"
+
+[[step]]
+say = "esp_hal::init gives back peripherals: a box with every pin and every device of the chip in it, each exactly once. It can be asked for only once in a program. Whoever holds the box holds the chip."
+focus = [17, 17]
+
+[[step]]
+say = "Here the pin is taken out of the box and handed to Output::new, which makes a light switch out of it. The pin has moved. It is not in the box any more, and led is the only way to it now. Rust calls this owning: led owns the pin."
+focus = [20, 21]
+
+[[step]]
+say = "Now I have added a second line that takes the same pin out of the box again, for a second switch. Verify it."
+code = "twice"
+check = "fails"
+focus = [22, 22]
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Use of moved value. The pin was moved out on the line before, so it is not there to be taken again. Notice what just happened: a wiring mistake, two drivers on one pin, was found by the compiler, before any board was plugged in."
+focus = [21, 22]
+
+[[step]]
+say = "Mend it the honest way: there is one pin, so there is one owner. Delete the line that makes other, and the line that toggles it, and verify."
+check = "builds"
+do = "Remove both lines with other in them, and verify."
+
+[[step]]
+say = "This is ownership. Every value has one owner. Handing it to something else moves it, and the old name is empty. For a number that would be fussy, so numbers are simply copied. For a pin, a timer or a radio it is exactly right, because there really is only one."
+
+[step.quiz]
+ask = "After let led = Output::new(peripherals.GPIO8, ...), can peripherals.GPIO8 be used again?"
+choices = ["Yes, as often as you like.", "No. The pin moved into led, which now owns it.", "Only after a delay."]
+right = 1
+why = "The pin was moved out of peripherals. led is its one owner now."
+
+[code.owner]
+esp = '''
+//! Who owns the pin?
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{
+    delay::Delay,
+    gpio::{Level, Output, OutputConfig},
+    main,
+};
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // The pin is handed over to `led`. From here on, `led` is the only way to it.
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    loop {
+        led.toggle();
+        delay.delay_millis(400);
+    }
+}
+'''
+
+[code.twice]
+esp = '''
+//! Who owns the pin? Two things ask for it.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{
+    delay::Delay,
+    gpio::{Level, Output, OutputConfig},
+    main,
+};
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // The pin is handed over to `led`. From here on, `led` is the only way to it.
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+    let mut other = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    loop {
+        led.toggle();
+        other.toggle();
+        delay.delay_millis(400);
+    }
+}
+'''

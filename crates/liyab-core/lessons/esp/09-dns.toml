@@ -1,0 +1,51 @@
+id = "dns"
+title = "DNS: from a name to an address"
+shelf = "esp"
+minutes = 7
+about = "How a name such as example.com becomes the number a connection needs."
+sources = ["embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns", "RFC 1945 and RFC 9110: HTTP", "RFC 1035: Domain names"]
+families = ["esp"]
+
+[[step]]
+say = "Computers on a network find each other by number: an address made of four numbers with dots between. People prefer names. DNS is the service that turns one into the other, and nearly everything a device does on the internet begins with it."
+code = "main"
+
+[[step]]
+say = "This program fetches a web page by hand, in four steps, and the next lessons take them one at a time. This lesson is the first step. The name we are after is in a const."
+focus = [27, 27]
+
+[[step]]
+say = "dns_query sends the name to a DNS server and waits for the answer. Which server? Your router told the board when it joined, in the same message that gave the board its own address."
+focus = [82, 82]
+
+[[step]]
+say = "The query asks for type A, which means an address of the four-number kind. The answer may fail: no such name, or no way out to the internet. So it is a Result, and map_err gives the failure a text of ours."
+focus = [82, 82]
+
+[[step]]
+say = "A name can have several addresses, so the answer is a list. This program takes the first. ok_or turns an empty list into a failure."
+focus = [83, 83]
+
+[[step]]
+say = "And there it is: the name, and the number behind it."
+focus = [84, 84]
+
+[[step]]
+say = "The answer is only lent. Addresses change, and every answer says for how long it may be kept. A device that runs for months should ask again from time to time, and not hold on to the first address for ever."
+
+[[step]]
+say = "Verify it. With a board on your network, the serial monitor would show the name and the address it was given."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A name first, then a number, and only then a connection."
+
+[step.quiz]
+ask = "What does DNS do?"
+choices = ["It turns a name such as example.com into an address", "It encrypts the connection", "It gives the board its own address"]
+right = 0
+why = "DNS looks names up. The board's own address comes from DHCP, and encryption is the work of TLS."
+
+[code.main]
+esp = "@http-get"

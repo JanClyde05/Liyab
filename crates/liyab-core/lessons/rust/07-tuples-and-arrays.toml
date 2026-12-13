@@ -1,0 +1,152 @@
+id = "tuples-and-arrays"
+title = "Several values together: tuples and arrays"
+shelf = "rust"
+minutes = 10
+about = "Two simple ways to keep values together: a few of different kinds, or a fixed row of one kind."
+sources = ["The Rust Programming Language, 3.2: Data Types, compound types", "Rust by Example: Tuples, Arrays and Slices"]
+families = ["esp"]
+
+[[step]]
+say = "A reading seldom comes alone. It has a unit, or it is one in a row of readings. Rust has two simple ways to keep values together: the tuple and the array."
+code = "together"
+
+[[step]]
+say = "A tuple holds a few values, which may be of different kinds, in round brackets. This one is a number and a piece of text. The parts have no names. They are reached by their place: dot nought, dot one."
+focus = [18, 19]
+
+[[step]]
+say = "A tuple can be taken apart into names in one line. This is also how a function hands back two things at once."
+focus = [22, 23]
+
+[[step]]
+say = "An array holds a fixed number of values that are all of one kind. Its type says both: u16, and four of them. The value on the right means: four noughts."
+focus = [26, 26]
+
+[[step]]
+say = "A place in an array is reached with square brackets, counting from nought. The number in the brackets is a usize, the type Rust uses for places and sizes."
+focus = [31, 31]
+
+[[step]]
+say = "next goes round: after place 3 comes place 0. The remainder of a division by the length does that. len gives the length, so the line stays right if the array is made longer one day."
+focus = [32, 32]
+
+[[step]]
+say = "A for loop can go through an array directly, and hands over one value each time round."
+focus = [35, 37]
+
+[[step]]
+say = "Verify it. The serial monitor would show the four places fill up one by one, and the mean follow them."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "The length is part of the type of an array. I have changed the right side to make five noughts, while the left side still says four. Verify."
+code = "five"
+focus = [26, 26]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Four is not five, and Rust will not cut one off or add one for you. Make the two sides agree again: change the 5 back to a 4, and verify."
+focus = [26, 26]
+check = "builds"
+do = "Change [0; 5] to [0; 4] and press Verify."
+
+[[step]]
+say = "A tuple for a few things that differ, an array for many that are alike. Buffers, tables and pictures are all arrays."
+
+[step.quiz]
+ask = "A sketch asks for place 4 of an array of four values, with a number worked out while it runs. What happens?"
+choices = ["It gets nought", "The program stops with a panic", "It gets the first value"]
+right = 1
+why = "The places are 0 to 3. Rust checks every one, and a place outside the array stops the program instead of reading some other memory."
+
+[code.together]
+esp = '''
+//! Several values together: tuples and arrays.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // A tuple: a few values of any kinds, kept together. A reading and its unit.
+    let reading: (u16, &str) = (2048, "steps");
+    println!("{} {}", reading.0, reading.1);
+
+    // It can be taken apart into names again.
+    let (value, unit) = reading;
+    println!("{} {}", value, unit);
+
+    // An array: a fixed number of values of one kind.
+    let mut readings: [u16; 4] = [0; 4];
+    let mut next: usize = 0;
+
+    loop {
+        // A made-up reading goes into the next place. After the last place comes the first.
+        readings[next] = 1000 + 10 * next as u16;
+        next = (next + 1) % readings.len();
+
+        let mut sum: u32 = 0;
+        for reading in readings {
+            sum += reading as u32;
+        }
+        println!("{:?} mean {}", readings, sum / readings.len() as u32);
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.five]
+esp = '''
+//! Several values together: tuples and arrays.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // A tuple: a few values of any kinds, kept together. A reading and its unit.
+    let reading: (u16, &str) = (2048, "steps");
+    println!("{} {}", reading.0, reading.1);
+
+    // It can be taken apart into names again.
+    let (value, unit) = reading;
+    println!("{} {}", value, unit);
+
+    // An array: a fixed number of values of one kind.
+    let mut readings: [u16; 4] = [0; 5];
+    let mut next: usize = 0;
+
+    loop {
+        // A made-up reading goes into the next place. After the last place comes the first.
+        readings[next] = 1000 + 10 * next as u16;
+        next = (next + 1) % readings.len();
+
+        let mut sum: u32 = 0;
+        for reading in readings {
+            sum += reading as u32;
+        }
+        println!("{:?} mean {}", readings, sum / readings.len() as u32);
+        delay.delay_millis(1000);
+    }
+}
+'''

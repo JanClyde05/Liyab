@@ -1,0 +1,148 @@
+id = "shadowing-and-scope"
+title = "Shadowing, blocks, and scope"
+shelf = "rust"
+minutes = 8
+about = "A name can be declared again, and a name lives only as long as the braces round it."
+sources = ["The Rust Programming Language, 3.1: Shadowing", "Rust by Example: Scope and Shadowing"]
+families = ["esp"]
+
+[[step]]
+say = "Two small rules of Rust that look odd at first and turn out to be useful. A name can be declared again. And a name lives only as long as the braces round it."
+code = "scope"
+
+[[step]]
+say = "reading starts as text with spaces round it. The second let makes a new reading from the old one, trimmed. The third makes a number of it. This is called shadowing: each let hides the one before."
+focus = [17, 20]
+
+[[step]]
+say = "It saves inventing names like reading_text and reading_trimmed for values that nobody needs again. And it is not the same as mut. A mut name keeps its type and changes its value. A shadowed name is a new value, and may have a new type, as here: first text, then a number."
+
+[[step]]
+say = "Braces make a block, and a block gives a value: its last line, the one with no semicolon. twice is made inside, and ends at the closing brace. Only the result gets out."
+focus = [23, 27]
+
+[[step]]
+say = "Shadowing inside a block lasts only to the end of the block. In here, reading is 9999."
+focus = [32, 33]
+
+[[step]]
+say = "Out here it is the old one again, untouched."
+focus = [35, 35]
+
+[[step]]
+say = "Verify it. It would print 412, then 825, then 9999 inside and 412 outside."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Scope is more than tidiness. When a name ends, what it owned is given back at that brace: a borrowed pin is free again, a lock is opened. You can end a borrow early, just by putting braces round it."
+
+[[step]]
+say = "Now I am using twice after its block has closed. Verify."
+code = "outside"
+focus = [28, 28]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "twice ended at the brace three lines up. Out here there is no such name. Take it out of the line."
+focus = [28, 28]
+check = "builds"
+do = "Change the line to: println!(\"the block gave {}\", doubled); and press Verify."
+
+[[step]]
+say = "A let makes a new name, even an old one. A closing brace ends every name made since its opening one."
+
+[step.quiz]
+ask = "After the two lines: let x = 5; { let x = x * 2; } what is x?"
+choices = ["5", "10", "The program does not build"]
+right = 0
+why = "The inner x lives only inside the braces. After them the outer x is seen again, and it was never changed."
+
+[code.scope]
+esp = '''
+//! Shadowing, blocks, and scope.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let reading = "  412 ";
+    // The same name, a new value. The old one is hidden from here on.
+    let reading = reading.trim();
+    let reading: u16 = reading.parse().unwrap_or(0);
+    println!("as a number: {}", reading);
+
+    let doubled = {
+        // A block is a small world of its own. Names made here end at its closing brace.
+        let twice = reading * 2;
+        twice + 1
+    };
+    println!("the block gave {}", doubled);
+
+    {
+        // This reading hides the outer one, but only inside these braces.
+        let reading = 9999;
+        println!("inside: {}", reading);
+    }
+    println!("outside again: {}", reading);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.outside]
+esp = '''
+//! Shadowing, blocks, and scope.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let reading = "  412 ";
+    // The same name, a new value. The old one is hidden from here on.
+    let reading = reading.trim();
+    let reading: u16 = reading.parse().unwrap_or(0);
+    println!("as a number: {}", reading);
+
+    let doubled = {
+        // A block is a small world of its own. Names made here end at its closing brace.
+        let twice = reading * 2;
+        twice + 1
+    };
+    println!("the block gave {}, from {}", doubled, twice);
+
+    {
+        // This reading hides the outer one, but only inside these braces.
+        let reading = 9999;
+        println!("inside: {}", reading);
+    }
+    println!("outside again: {}", reading);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

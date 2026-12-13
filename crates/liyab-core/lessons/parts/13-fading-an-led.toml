@@ -1,0 +1,50 @@
+id = "fading-an-led"
+title = "Fading an LED"
+shelf = "parts"
+minutes = 8
+about = "The hardware of the chip that makes PWM by itself: a timer, a channel, a duty, and a light that breathes."
+sources = ["impl Rust for ESP32: LEDC", "esp-hal 1.2.3: ledc", "Espressif: ESP-IDF programming guide, LED control"]
+families = ["esp"]
+
+[[step]]
+say = "The chip has a part made for switching pins fast. On an ESP32 it is called LEDC, the LED controller. The program only says how often and for what share of the time. The hardware does the switching, and the program is free."
+code = "fade"
+
+[[step]]
+say = "First a timer. It sets how often the pin goes round: 5 kilohertz, five thousand times a second. Duty10Bit says how finely the share can be set: in 1024 steps."
+focus = [33, 40]
+
+[[step]]
+say = "Then a channel. It joins the timer to a pin and holds the share of the time, the duty. Several channels can share one timer, each with a pin and a duty of its own."
+focus = [43, 48]
+
+[[step]]
+say = "set_duty takes a percentage. The first loop walks it up from 0 to 100, the second back down, ten milliseconds a step. One second up, one second down."
+focus = [54, 58]
+
+[[step]]
+say = "On a board whose light is on when its pin is low, such as the Super Mini, the fade runs the other way round: the light is brightest at 0 percent. The pin does what the program says. It is the wiring that turns it over."
+focus = [54, 58]
+
+[[step]]
+say = "Verify it. On a board, the light swells for a second and fades for a second, like breathing."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now make it breathe faster. Change both waits from 10 milliseconds to 3, and verify."
+focus = [54, 56]
+check = "built:delay.delay_millis(3);"
+do = "Change both delay_millis(10) to delay_millis(3) and press Verify."
+
+[[step]]
+say = "A timer for how often, a channel for which pin and how much. Motors, servos and buzzers are driven by the same two things."
+
+[step.quiz]
+ask = "Why does the light not flicker while the program is waiting in delay_millis?"
+choices = ["Because the waits are short", "Because the hardware keeps switching the pin by itself", "Because an LED stores light"]
+right = 1
+why = "LEDC runs by itself once it is set up. The program only changes the duty now and then."
+
+[code.fade]
+esp = "@pwm-fade"

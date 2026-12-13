@@ -1,0 +1,59 @@
+id = "mqtt-a-light-that-listens"
+title = "MQTT: a light that listens"
+shelf = "esp"
+minutes = 11
+about = "The board subscribes to a topic, reads the packets that arrive, and switches its light when one says on or off."
+sources = ["MQTT Version 3.1.1, OASIS Standard: CONNECT, CONNACK, PUBLISH, SUBSCRIBE, PINGREQ", "embassy-net 0.9 documentation: tcp::TcpSocket"]
+families = ["esp"]
+
+[[step]]
+say = "The other half of MQTT. This board subscribes to a topic, and switches its light when somebody, anywhere, publishes the word on or off to it. The start is the same as in the last lesson: join, connect to the broker, ask to be let in."
+code = "main"
+
+[[step]]
+say = "Then the packet that asks for a topic. SUBSCRIBE is hexadecimal 82. After the length comes a number of our own for this request, the topic, and a last byte for the level of care, here zero."
+focus = [169, 177]
+
+[[step]]
+say = "It is sent once. From now on, the broker passes on whatever is published to that topic."
+focus = [111, 111]
+
+[[step]]
+say = "A listener may hear nothing for hours. But we promised the broker to be heard from every sixty seconds, or it hangs up. So every thirty seconds a ping is sent: two bytes that only say, still here."
+focus = [114, 114]
+
+[[step]]
+say = "The loop waits for whichever comes first: something to read, or the tick of the ping. Notice what is waited for: only that something has arrived. The reading is done afterwards. So if the ping wins, no half-read packet is thrown away."
+focus = [116, 122]
+
+[[step]]
+say = "Every packet begins the same way: one byte for its kind, and one for how many bytes follow. So the program reads two bytes, and then exactly that many more. This is how messages are found in the stream of bytes that TCP gives."
+focus = [125, 132]
+
+[[step]]
+say = "The top four bits of the first byte are the kind. Three is PUBLISH: a message for us. Inside are two bytes for the length of the topic, the topic, and after it the message."
+focus = [135, 137]
+
+[[step]]
+say = "And the message decides. The letter b in front of the quotes makes bytes of the text, so that the match can compare them with what arrived."
+focus = [138, 142]
+
+[[step]]
+say = "Verify it. With a board, the word on published to the topic from a phone or a PC, anywhere, would light it within a moment."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Other packets arrive as well: the confirmation of the subscription, and the answers to the pings. They have other kinds, and the program lets them pass. A fuller one would check them, and would notice when a ping is not answered."
+
+[[step]]
+say = "Subscribe once, keep the line alive, and act on what arrives."
+
+[step.quiz]
+ask = "Why does the board send a ping every thirty seconds?"
+choices = ["So that the broker knows it is still there and keeps the connection", "To ask for new messages", "To measure the speed of the network"]
+right = 0
+why = "A broker closes a connection it has not heard from within the time the client promised. Messages come by themselves."
+
+[code.main]
+esp = "@mqtt-light"

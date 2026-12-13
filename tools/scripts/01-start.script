@@ -1,0 +1,6 @@
+# The window as it opens for the first time.
+wait 1.2
+expect lia Hi, I'm Lia! Ready to light up your first pin?
+expect bar Press Verify (Ctrl+R)
+shot scratch\shots\01-start.png
+quit

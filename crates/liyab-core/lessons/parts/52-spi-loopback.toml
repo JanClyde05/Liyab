@@ -1,0 +1,40 @@
+id = "spi-loopback"
+title = "SPI loopback: talking to yourself"
+shelf = "parts"
+minutes = 6
+about = "A bus tested with one wire and no device: what goes out comes back, because SPI always does both at once."
+sources = ["esp-hal 1.2.3: examples, spi_loopback", "esp-hal 1.2.3: spi::master"]
+families = ["esp"]
+
+[[step]]
+say = "Here is a way to test a bus with no device at all. One wire joins the pin that sends to the pin that receives. Whatever the board says, it hears. This is called a loopback."
+code = "loop"
+
+[[step]]
+say = "It works because of how SPI is built. For every bit that is clocked out on MOSI, one bit is clocked in on MISO, at the same moment. Sending and receiving are one act."
+focus = [40, 41]
+
+[[step]]
+say = "transfer does exactly that. It sends the bytes in the buffer, and puts what came in at the same time into the same buffer. So a copy of what was sent is kept first, to compare with afterwards."
+focus = [42, 44]
+
+[[step]]
+say = "The braces with a colon, 02x and a question mark print a list of bytes in hex, each two places wide. That is the usual way to show raw bytes."
+focus = [45, 49]
+
+[[step]]
+say = "Verify it. Then think: what would the board read with the wire taken away?"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "With no wire, MISO is joined to nothing, and the board reads whatever happens to be on the pin: mostly noughts, or all ones. When a real device answers with only 0x00 or only 0xFF, a wire is loose. That is worth remembering."
+
+[step.quiz]
+ask = "With the wire in place, the board sends 0x10, 0x11, 0x12, 0x13. What does it receive?"
+choices = ["The same four bytes", "Four noughts", "The bytes in reverse order"]
+right = 0
+why = "The wire joins out to in, and each bit arrives at the moment it is sent, so the same bytes come back in the same order."
+
+[code.loop]
+esp = "@spi-loopback"

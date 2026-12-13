@@ -1,0 +1,114 @@
+id = "names-for-values"
+title = "Names for values: let and mut"
+shelf = "rust"
+minutes = 7
+about = "How a value gets a name, and why Rust makes you say which names may change."
+sources = ["The Rust Programming Language, 3.1: Variables and Mutability", "Rust by Example: Variable Bindings"]
+families = ["esp"]
+
+[[step]]
+say = "A program works with values: a number of milliseconds, the level of a pin, a reading from a sensor. To use a value twice it needs a name. In Rust the word for that is let."
+code = "names"
+
+[[step]]
+say = "let pause = 500 gives the value 500 the name pause. From here on, pause means 500, in this program, for good. A name made with plain let does not change."
+focus = [17, 18]
+
+[[step]]
+say = "blinks is different: it is counted up every time round. So it is made with let mut. mut is short for mutable, which only means able to change."
+focus = [20, 21]
+
+[[step]]
+say = "Here both are used. blinks += 1 adds one to blinks. Then the two values are put into a sentence and printed, and the program waits for as long as pause says."
+focus = [23, 27]
+
+[[step]]
+say = "Now I have added one line: inside the loop, pause is given a new value. Verify it and see what Rust thinks of that."
+code = "twice"
+check = "fails"
+focus = [25, 25]
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Rust refuses. pause was made without mut, so nothing may change it, not even you by accident two hundred lines further down. Most languages let any name change at any time. Rust asks you to choose, name by name."
+focus = [25, 25]
+
+[[step]]
+say = "If you do want it to change, say so where it is made. Write let mut pause = 500 further up, and verify again."
+check = "builds"
+focus = [18, 18]
+do = "Change let pause to let mut pause, and verify."
+
+[[step]]
+say = "It builds. A habit worth having from the first day: begin with plain let, and add mut only when the compiler asks for it. Every name that cannot change is one thing less to keep in your head."
+
+[step.quiz]
+ask = "Which of these may be given a new value later?"
+choices = ["let speed = 3;", "let mut speed = 3;", "Both."]
+right = 1
+why = "Only a name made with let mut may change. Plain let fixes it."
+
+[code.names]
+esp = '''
+//! Names for values.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // A name for a value that stays what it is.
+    let pause = 500;
+
+    // A name for a value that changes: `mut` says so.
+    let mut blinks = 0;
+
+    loop {
+        blinks += 1;
+        println!("blink number {}, then a pause of {} ms", blinks, pause);
+        delay.delay_millis(pause);
+    }
+}
+'''
+
+[code.twice]
+esp = '''
+//! Names for values, with one line too many.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // A name for a value that stays what it is.
+    let pause = 500;
+
+    // A name for a value that changes: `mut` says so.
+    let mut blinks = 0;
+
+    loop {
+        blinks += 1;
+        pause = 100;
+        println!("blink number {}, then a pause of {} ms", blinks, pause);
+        delay.delay_millis(pause);
+    }
+}
+'''

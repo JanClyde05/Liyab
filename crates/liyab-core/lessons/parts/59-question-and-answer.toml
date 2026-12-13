@@ -1,0 +1,45 @@
+id = "question-and-answer"
+title = "A question and an answer over serial (MH-Z19)"
+shelf = "parts"
+minutes = 7
+about = "A sensor that speaks only when asked: nine bytes out, nine bytes back, and a check byte on both."
+sources = ["Winsen: MH-Z19B user manual", "esp-hal 1.2.3: uart"]
+families = ["esp"]
+
+[[step]]
+say = "Some devices send without being asked, like the GPS. Others wait for a question. This carbon dioxide sensor is one of those. It shines infrared light through the air inside it, and when asked, says how much of that light the carbon dioxide swallowed."
+code = "ask"
+
+[[step]]
+say = "The question is nine bytes, always the same. The first is a mark, the third is the order: 0x86, read the gas. The last is a check on the others."
+focus = [19, 19]
+
+[[step]]
+say = "Before asking, anything left over from earlier is read and thrown away. Otherwise an old answer, or half of one, would be taken for the new one."
+focus = [39, 42]
+
+[[step]]
+say = "Then the question goes out, and the sensor gets a tenth of a second to answer."
+focus = [43, 45]
+
+[[step]]
+say = "Nine bytes are wanted back. A read may deliver fewer than asked for, so the sketch keeps reading into the rest of the buffer until it has nine, or until nothing more is waiting."
+focus = [47, 54]
+
+[[step]]
+say = "The check is worked out the same way for a question and for an answer: add up bytes two to eight, turn every bit over, and add one. fold carries a running sum through the bytes."
+focus = [22, 25]
+
+[[step]]
+say = "Verify it. On a board, the reading in a closed room climbs slowly while you sit beside it."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "Why does the sketch throw away waiting bytes before it asks?"
+choices = ["So that an old answer is not mistaken for the new one", "To make the sensor faster", "Because the buffer is too small"]
+right = 0
+why = "Bytes that are still waiting belong to an earlier exchange. Read as the new answer, they would give a wrong or a damaged reading."
+
+[code.ask]
+esp = "@co2-uart"

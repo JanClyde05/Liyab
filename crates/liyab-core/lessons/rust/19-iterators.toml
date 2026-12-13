@@ -1,0 +1,153 @@
+id = "iterators"
+title = "Iterators: going through things without counting"
+shelf = "rust"
+minutes = 10
+about = "map, filter, sum and their relatives: going through a list with no counter to get wrong, and at no cost in speed."
+sources = ["The Rust Programming Language, 13.2: Processing a Series of Items with Iterators", "Rust by Example: Iterators"]
+families = ["esp"]
+
+[[step]]
+say = "A loop with a counter can do anything, and that is its weakness. Start at the wrong number or stop one late, and it reads outside the list. An iterator hands you the items one by one, and does the counting itself."
+code = "readings"
+
+[[step]]
+say = "Read this line from left to right. iter goes through the readings. map changes each one, here from u16 to u32, so that the sum has room. sum adds them up. Three steps, no counter, and no place to go wrong."
+focus = [20, 20]
+
+[[step]]
+say = "filter keeps only the items that pass a test, and count says how many were left. The test is a closure."
+focus = [24, 24]
+
+[[step]]
+say = "max finds the largest. It answers with an Option, because an empty list has no largest. copied turns the borrowed items into plain numbers first."
+focus = [27, 27]
+
+[[step]]
+say = "position gives the place of the first item that passes a test, again as an Option."
+focus = [30, 32]
+
+[[step]]
+say = "A for loop is built on iterators too. windows hands out every pair of neighbours, and enumerate adds the place of each. Here they find where the readings fell."
+focus = [34, 38]
+
+[[step]]
+say = "None of these lines does any work until its last step asks for a result. And the compiler melts each chain into one tight loop, as fast as the one you would write by hand, with the checks done once and not at every step."
+
+[[step]]
+say = "Verify it. The mean, the count, the largest, the first above 1000 and the two falls would be printed."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "One thing to watch. I have taken the map out of the first line. Verify."
+code = "sum"
+focus = [20, 20]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The items are u16 and the total is u32, and Rust will not add across types without being told. Telling it was the job of the map. Put it back."
+focus = [20, 20]
+check = "builds"
+do = "Change the line to: let total: u32 = readings.iter().map(|&reading| u32::from(reading)).sum(); and press Verify."
+
+[[step]]
+say = "Say what you want done with the items, and leave the counting to the iterator."
+
+[step.quiz]
+ask = "What does readings.iter().filter(|&&r| r > 1000).count() give?"
+choices = ["How many readings are above 1000", "The sum of the readings above 1000", "The first reading above 1000"]
+right = 0
+why = "filter keeps the items that pass the test, and count counts what is left."
+
+[code.readings]
+esp = '''
+//! Iterators: going through things without counting.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings: [u16; 6] = [410, 455, 1280, 990, 1410, 720];
+
+    loop {
+        let total: u32 = readings.iter().map(|&reading| u32::from(reading)).sum();
+        let count = readings.len() as u32;
+        println!("the mean of {} readings is {}", count, total / count);
+
+        let high = readings.iter().filter(|&&reading| reading > 1000).count();
+        println!("{} of them are above 1000", high);
+
+        let largest = readings.iter().copied().max().unwrap_or(0);
+        println!("the largest is {}", largest);
+
+        if let Some(place) = readings.iter().position(|&reading| reading > 1000) {
+            println!("the first above 1000 is at {}", place);
+        }
+
+        for (place, pair) in readings.windows(2).enumerate() {
+            if pair[1] < pair[0] {
+                println!("it fell between {} and {}", place, place + 1);
+            }
+        }
+
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.sum]
+esp = '''
+//! Iterators: going through things without counting.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings: [u16; 6] = [410, 455, 1280, 990, 1410, 720];
+
+    loop {
+        let total: u32 = readings.iter().sum();
+        let count = readings.len() as u32;
+        println!("the mean of {} readings is {}", count, total / count);
+
+        let high = readings.iter().filter(|&&reading| reading > 1000).count();
+        println!("{} of them are above 1000", high);
+
+        let largest = readings.iter().copied().max().unwrap_or(0);
+        println!("the largest is {}", largest);
+
+        if let Some(place) = readings.iter().position(|&reading| reading > 1000) {
+            println!("the first above 1000 is at {}", place);
+        }
+
+        for (place, pair) in readings.windows(2).enumerate() {
+            if pair[1] < pair[0] {
+                println!("it fell between {} and {}", place, place + 1);
+            }
+        }
+
+        delay.delay_millis(3000);
+    }
+}
+'''

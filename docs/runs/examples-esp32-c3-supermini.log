@@ -1,0 +1,11 @@
+   Compiling liyab-core v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-core)
+    Finished `release` profile [optimized] target(s) in 9.35s
+     Running `target\release\liyab-check.exe examples --board esp32-c3-supermini`
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    blink            64 s     58 kB  0 warnings
+  ok    hello             3 s     57 kB  0 warnings
+  ok    button            3 s     58 kB  0 warnings
+  ok    two-tasks        89 s     78 kB  0 warnings
+  ok    esp-now          43 s    489 kB  0 warnings
+  ok    wifi-join        22 s    553 kB  0 warnings
+exit=0 seconds=233

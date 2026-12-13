@@ -1,0 +1,21 @@
+# The serial monitor, with lines fed by the script: no board is read.
+example hello
+rail examples
+tab serial
+expect lia Hello. The chip writes a line to the computer every second.
+expect editor println!
+hear Hello from the ESP32-C3. I have said this 0 times.
+hear t=24.1 h=61.0
+hear t=24.3 h=60.4
+hear t=24.9 h=59.8
+hear t=25.6 h=58.1
+hear t=26.2 h=57.5
+hear t=26.0 h=57.9
+hear t=25.1 h=59.0
+hear t=24.4 h=60.2
+wait 0.8
+shot scratch\shots\17-serial-plot.png
+rail sketches
+wait 0.5
+shot scratch\shots\18-sketches.png
+quit

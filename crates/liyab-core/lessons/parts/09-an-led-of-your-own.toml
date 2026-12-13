@@ -1,0 +1,44 @@
+id = "an-led-of-your-own"
+title = "An LED of your own: the resistor, worked out"
+shelf = "parts"
+minutes = 7
+about = "An LED on the breadboard, the sum for its resistor, and why its direction and its wiring decide what the code says."
+sources = ["Practical Electronics for Inventors: LEDs", "impl Rust for ESP32: external LED", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "The light on the board was put there for you. Now one of your own: an LED on the breadboard. An LED alone on a pin would draw as much current as it can get, and burn itself or the pin. A resistor in the same row sets the current."
+code = "led"
+
+[[step]]
+say = "The sum is short. The pin gives 3.3 volts. A red LED keeps about 2 volts for itself, so 1.3 volts are left for the resistor. With 220 ohms that is 1.3 divided by 220: about 6 milliamps. Bright enough to see, and well within what a pin can give."
+focus = [3, 4]
+
+[[step]]
+say = "A blue or a white LED keeps about 3 volts, which leaves very little. With 220 ohms it only glows. That is normal on a board of 3.3 volts. Do not make the resistor much smaller than 100 ohms to get more light."
+focus = [3, 4]
+
+[[step]]
+say = "An LED lets current through one way only. The long leg goes towards the pin, through the resistor, and the short leg to ground. Put in the wrong way round it stays dark, and nothing is harmed."
+focus = [3, 4]
+
+[[step]]
+say = "This LED sits between the pin and ground, so it lights when the pin is high. The light of some boards is wired the other way round, to 3.3 volts, and lights when its pin is low. The code has to match the wiring."
+focus = [23, 23]
+
+[[step]]
+say = "Verify it. On a board, the LED gives three short flashes, pauses, and starts again."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Every part you connect from now on raises the same two questions: how much current will flow, and which way round does it go."
+
+[step.quiz]
+ask = "A red LED on 3.3 volts with a resistor of 330 ohms: roughly how much current flows?"
+choices = ["About 4 milliamps", "About 40 milliamps", "About 400 milliamps"]
+right = 0
+why = "1.3 volts are left for the resistor, and 1.3 divided by 330 is about 0.004 amps, which is 4 milliamps."
+
+[code.led]
+esp = "@led-resistor"

@@ -1,0 +1,55 @@
+id = "channels"
+title = "Channels: tasks that send each other values"
+shelf = "async"
+minutes = 10
+about = "A queue between tasks: small tasks that watch one thing each, and one task that decides."
+sources = ["embassy-sync documentation: channel::Channel", "The Embassy Book: Sharing peripherals between tasks"]
+families = ["esp"]
+
+[[step]]
+say = "Tasks should not reach into each other. One watches a button, one keeps time, one decides what to do. What they need is a way to pass messages. A channel is a queue: tasks put values in at one end, and a task takes them out at the other, in order."
+code = "main"
+
+[[step]]
+say = "First, what can be sent. An enum of the events this program knows: the button was pressed, or a tick, with its number."
+focus = [22, 25]
+
+[[step]]
+say = "The channel is a static, so that every task can reach it. Its type says three things: how it is guarded, what it carries, and how many values may wait in it. Here that is four events."
+focus = [28, 28]
+
+[[step]]
+say = "This task sleeps until the button goes down, and then sends Pressed. It knows nothing of lights."
+focus = [31, 38]
+
+[[step]]
+say = "This one sends a tick every two seconds."
+focus = [41, 48]
+
+[[step]]
+say = "send is awaited, and here is why. If four events are already waiting, the channel is full, and the sender sleeps until there is room. Nothing is lost. A sender that is too fast is simply slowed down."
+focus = [46, 46]
+
+[[step]]
+say = "And main is the only place where anything is decided. receive sleeps until there is an event, whoever sent it, and the match deals with it."
+focus = [65, 71]
+
+[[step]]
+say = "This shape is worth copying: small tasks that each watch one thing and send what they see, and one task that owns the state and acts. No value is shared, so nothing needs a lock."
+
+[[step]]
+say = "Verify it. A tick would be printed every two seconds, and each press of BOOT would change the light."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Do not share values between tasks. Send them."
+
+[step.quiz]
+ask = "A channel has room for 4 and holds 4. A task awaits send. What happens?"
+choices = ["The task sleeps until a value is taken out", "The oldest value is thrown away", "The program panics"]
+right = 0
+why = "A full channel makes the sender wait. When only the newest value matters, a Signal is the right tool."
+
+[code.main]
+esp = "@async-channel"

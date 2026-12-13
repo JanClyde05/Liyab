@@ -1,0 +1,59 @@
+id = "tcp-by-hand"
+title = "TCP: a connection, by hand"
+shelf = "esp"
+minutes = 10
+about = "A socket, a connect, and why writing and reading both have to be done in a loop."
+sources = ["embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns", "RFC 1945 and RFC 9110: HTTP", "RFC 1035: Domain names"]
+families = ["esp"]
+
+[[step]]
+say = "The internet moves small packets, and it promises nothing: a packet may be lost, or come twice, or out of order. TCP builds something better on top: a connection. What goes in at one end comes out at the other, complete and in order. Web pages, MQTT and most other things ride on it."
+code = "main"
+
+[[step]]
+say = "A connection needs memory at our end: one buffer for what arrives, and one for what is to be sent. On a PC the system hands these out. Here you make them, and their size is your decision."
+focus = [87, 88]
+
+[[step]]
+say = "A socket is our end of a connection. It is made from the network and the two buffers."
+focus = [89, 89]
+
+[[step]]
+say = "A timeout, so that a server which falls silent cannot hold the program for ever."
+focus = [90, 90]
+
+[[step]]
+say = "connect opens the connection: to an address, and to a port. The port is a number that says which service is wanted on that machine. 80 is the web. Underneath, three packets go back and forth before this line is done."
+focus = [91, 91]
+
+[[step]]
+say = "Now a point that catches everybody. write may take only a part of what you gave it, when its buffer is full, and it says how much it took. So this small function goes on until nothing is left."
+focus = [120, 126]
+
+[[step]]
+say = "Reading is the same story. read gives as much as has arrived, which may be only a piece. So it is called in a loop. And when it gives zero bytes, the other side has closed the connection."
+focus = [103, 106]
+
+[[step]]
+say = "close says that we have no more to send. Tidy endings matter: a server has only so many connections to give."
+focus = [115, 115]
+
+[[step]]
+say = "Verify it. With a board, the connection would be made to the server, and the bytes of its answer counted."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "TCP is a stream of bytes, not of messages. Send hello and then world, and the other side may read helloworld in one piece, or hel and then loworld. Where a message ends is for the protocol on top to say. HTTP does it with an empty line. That is the next lesson."
+
+[[step]]
+say = "Connect, write until all is sent, read until nothing comes, close."
+
+[step.quiz]
+ask = "read gives 0 bytes. What does that mean?"
+choices = ["The other side has closed the connection", "Nothing has arrived yet", "The buffer is full"]
+right = 0
+why = "When nothing has arrived yet, read waits. Zero means that no more will ever come."
+
+[code.main]
+esp = "@http-get"

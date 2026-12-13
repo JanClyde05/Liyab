@@ -1,0 +1,41 @@
+id = "soil-moisture"
+title = "Soil moisture: a reading you calibrate yourself"
+shelf = "parts"
+minutes = 7
+about = "A sensor that only makes sense once you have measured dry and wet with it yourself, and a number kept inside its range."
+sources = ["DFRobot: capacitive soil moisture sensor, product wiki", "esp-hal 1.2.3: analog::adc", "The Rust Programming Language, 3.2: Data Types"]
+families = ["esp"]
+
+[[step]]
+say = "This sensor is pushed into the soil of a plant. Wet soil holds electric charge better than dry soil, and the sensor turns that into a voltage: high when dry, lower when wet. The capacitive kind has no bare metal in the soil, so it does not rust away."
+code = "soil"
+
+[[step]]
+say = "No two of these sensors read the same. So the sketch needs two numbers from you: what yours reads in dry air, and what it reads in a glass of water. The ones here are only a first guess."
+focus = [20, 21]
+
+[[step]]
+say = "With those two, any reading becomes a place between dry and wet, from 0 to 100. clamp keeps the result inside that range when a reading falls a little outside it."
+focus = [35, 35]
+
+[[step]]
+say = "The readings are taken as i32, a type that can go below nought. With unsigned numbers, taking a larger value from a smaller one does not give a small negative number. It gives nonsense."
+focus = [33, 33]
+
+[[step]]
+say = "Suppose your sensor reads 2900 in dry air. Put that number in for DRY, in place of the sum that is there, and verify."
+focus = [20, 20]
+check = "built:const DRY: i32 = 2900;"
+do = "Change the line to const DRY: i32 = 2900; and press Verify."
+
+[[step]]
+say = "For a real plant, a reading every two seconds is far more than is needed: soil changes over hours. A later lesson lets the chip sleep in between, so that a battery lasts for months."
+
+[step.quiz]
+ask = "The sensor reads exactly what it read in the glass of water. What does the sketch print?"
+choices = ["0 percent", "50 percent", "100 percent"]
+right = 2
+why = "Dry minus the reading is then the whole span from dry to wet, and that is 100 percent."
+
+[code.soil]
+esp = "@soil-moisture"

@@ -1,0 +1,48 @@
+id = "a-shift-register"
+title = "More outputs with a shift register (74HC595)"
+shelf = "parts"
+minutes = 8
+about = "Eight outputs from three pins: bits that march along a row, and a latch that shows them all at once."
+sources = ["Texas Instruments: SN74HC595 datasheet", "impl Rust for ESP32: shift register", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A small board runs out of pins quickly. A shift register makes more. The 74HC595 has eight outputs and is fed through three pins. Several of them in a row give sixteen or twenty-four outputs, still through three pins."
+code = "shift"
+
+[[step]]
+say = "Inside is a row of eight places. On each pulse of the clock, every bit moves along by one place, and whatever is on the data pin comes in at the start."
+focus = [19, 22]
+
+[[step]]
+say = "So a byte is sent one bit after another, the highest first: put the bit on the data pin, and pulse the clock. After eight pulses the byte sits in the row."
+focus = [29, 32]
+
+[[step]]
+say = "While the bits are moving, the outputs do not change. Only a pulse on the third pin, the latch, copies the row onto the outputs, all eight at once. Without it the LEDs would flicker as the bits march past."
+focus = [34, 35]
+
+[[step]]
+say = "One shifted left by n is a byte with only bit n set: one LED on. The loop walks n up from 0 to 7 and back down, and the light runs along the row."
+focus = [52, 54]
+
+[[step]]
+say = "chain joins two ranges into one sequence: up, and then back down without repeating the two ends."
+focus = [52, 52]
+
+[[step]]
+say = "Verify it. On a board with eight LEDs, one light runs from end to end and back."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Data, clock, latch. You will meet these three again in SPI, the fast bus that many displays and memory cards use."
+
+[step.quiz]
+ask = "When do the eight outputs of the 74HC595 change?"
+choices = ["With every pulse of the clock", "When the latch pin is pulsed", "When the data pin changes"]
+right = 1
+why = "The clock only moves bits along inside. The latch copies them to the outputs, all at once."
+
+[code.shift]
+esp = "@shift-register"

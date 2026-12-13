@@ -1,0 +1,44 @@
+id = "a-gas-sensor"
+title = "A gas sensor (MQ-2): warming up, and a threshold"
+shelf = "parts"
+minutes = 8
+about = "A sensor with a heater in it: why it must warm up, why clean air is measured and not assumed, and what such a part cannot tell you."
+sources = ["Hanwei: MQ-2 datasheet", "esp-hal 1.2.3: analog::adc", "Random Nerd Tutorials: MQ-2 gas sensor"]
+families = ["esp"]
+
+[[step]]
+say = "The MQ sensors have a tiny heater inside, and a material whose resistance falls when certain gases reach it. The MQ-2 answers to smoke, LPG and other gases that burn. It does not say which gas, or how much in exact numbers. It says that the air has changed."
+code = "gas"
+
+[[step]]
+say = "Its heater needs 5 volts, and its output can come close to 5 volts as well. A pin must never see that. Two resistors share it out, as in the lesson on the battery, and the pin gets two thirds."
+focus = [3, 4]
+
+[[step]]
+say = "A cold sensor reads wrong. The sketch waits twenty seconds and counts them down. A new sensor should really be left on for a day before its readings settle."
+focus = [34, 36]
+
+[[step]]
+say = "Then it takes one reading and calls it clean air. Everything after that is compared with it."
+focus = [38, 38]
+
+[[step]]
+say = "An alarm is raised when a reading is more than a margin above clean air: here, 15 percent of the full range. With too small a margin it cries wolf. With too large a margin it sleeps through smoke."
+focus = [43, 45]
+
+[[step]]
+say = "Verify it. On a board, the light comes on when you hold a lighter near the sensor without lighting it."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "One more thing, and it matters. This is a part to learn with. It does not replace a smoke alarm that was tested and certified."
+
+[step.quiz]
+ask = "Why does the sketch measure the clean air itself, instead of having a fixed number written in?"
+choices = ["To save memory", "Sensors differ, and so does the air where they stand", "Because numbers cannot be written into a sketch"]
+right = 1
+why = "Each sensor and each room gives another reading for clean air. Measuring it at the start fits the sketch to both."
+
+[code.gas]
+esp = "@gas-sensor"

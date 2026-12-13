@@ -1,0 +1,49 @@
+id = "measuring-a-voltage"
+title = "ADC: measuring a voltage"
+shelf = "parts"
+minutes = 8
+about = "A pin that reads not just high or low but how high: the converter, its range, and what its number means."
+sources = ["impl Rust for ESP32: ADC", "esp-hal 1.2.3: analog::adc", "Espressif: ESP-IDF programming guide, ADC"]
+families = ["esp"]
+
+[[step]]
+say = "Until now a pin was either high or low. But the world is rarely just two things: a knob is somewhere in between, and so is the light in a room. This sketch measures how high the voltage on a pin is, and prints it as a number."
+code = "adc"
+
+[[step]]
+say = "The part of the chip that does this is the analog to digital converter, the ADC. First it is told which pin to watch. Not every pin can measure. On your board, the examples use the one in this line."
+focus = [26, 26]
+
+[[step]]
+say = "Attenuation is how far the voltage is turned down before it is measured. Left alone, the converter only reaches about one volt. With eleven decibels it reaches about two and a half volts on most of these chips, and about three on some."
+focus = [26, 26]
+
+[[step]]
+say = "read_oneshot takes one measurement. The answer is a count of steps: 0 for no voltage, and 4095 for as much as it can measure, on a chip whose converter has twelve bits. The S2 has thirteen bits, and goes to 8191."
+focus = [31, 31]
+
+[[step]]
+say = "A raw count means little by itself. So the next line turns it into a share of the whole: so many percent of full."
+focus = [32, 32]
+
+[[step]]
+say = "To try it on a board, put a potentiometer between 3.3 volts and ground, with its middle leg on the pin. Never put more than 3.3 volts on a pin. The chip does not survive it."
+focus = [3, 4]
+show = "board"
+
+[[step]]
+say = "Verify it. On a board, the serial monitor would show the number rise and fall as you turn the knob."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "That is all an analog input is: a voltage, counted in steps. Light, heat, moisture and position all reach a chip this way, each through a part that turns it into a voltage."
+
+[step.quiz]
+ask = "On a chip with a twelve bit converter, what does a reading of about 2048 mean?"
+choices = ["No voltage at all", "About half of what it can measure", "Exactly 2048 millivolts"]
+right = 1
+why = "The reading is a count of steps from 0 to 4095, so 2048 is about half of full. It is not a number of millivolts."
+
+[code.adc]
+esp = "@adc-read"

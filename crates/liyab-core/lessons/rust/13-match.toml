@@ -1,0 +1,161 @@
+id = "match"
+title = "match: saying what happens in every case"
+shelf = "rust"
+minutes = 9
+about = "The rule that makes match more than a row of ifs: every case must be dealt with, and the compiler checks."
+sources = ["The Rust Programming Language, 6.2: The match Control Flow Construct", "Rust by Example: match"]
+families = ["esp"]
+
+[[step]]
+say = "You have met match already. It deserves a lesson of its own, because of one rule: a match has to say what happens in every case. Leave a case out, and the program does not compile."
+code = "air"
+
+[[step]]
+say = "A match can sort numbers. Two dots and an equals sign make a range that includes its end. The arms are tried from the top, and the first that fits is taken."
+focus = [22, 26]
+
+[[step]]
+say = "The underscore fits anything. Here it takes every number above 1200. Without it, the match would not cover all the numbers a u16 can hold, and Rust would say so."
+focus = [25, 25]
+
+[[step]]
+say = "A match on an enum names its variants. And a match is an expression: it gives a value. Each arm here gives a piece of text, and the whole match is what the function hands back."
+focus = [29, 35]
+
+[[step]]
+say = "There is no underscore in this one, on purpose. Every variant is named. Why that matters comes next."
+focus = [30, 34]
+
+[[step]]
+say = "Verify it. The four readings would be printed with a verdict and a piece of advice each."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Suppose the sensor gets a new verdict one day, and somebody adds a variant. I have done something like it: the arm for Stale is gone from advice. Verify."
+code = "missing"
+focus = [29, 34]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Stale is not covered, says the compiler. This is the compiler doing your testing. In a large program, a new variant makes every match that forgot it fail to build, and you are shown each one. An underscore would have hidden it. Put the arm back, and verify."
+focus = [29, 34]
+check = "builds"
+do = "Add the line Air::Stale => \"open a window now\", after the arm for Used and press Verify."
+
+[[step]]
+say = "Name every case, and let the compiler tell you when the world has grown a new one."
+
+[step.quiz]
+ask = "A match on an enum names every variant and has no underscore. A variant is added to the enum. What happens?"
+choices = ["The program does not build until the match deals with it", "The new variant is quietly ignored", "The program crashes when it runs"]
+right = 0
+why = "The match no longer covers every case, and that is an error at build time, long before the program reaches a chip."
+
+[code.air]
+esp = '''
+//! match: saying what happens in every case.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// A verdict on the air of a room.
+#[derive(Clone, Copy, Debug)]
+enum Air {
+    Fresh,
+    Used,
+    Stale,
+}
+
+/// From parts in a million of carbon dioxide to a verdict.
+fn judge(ppm: u16) -> Air {
+    match ppm {
+        0..=800 => Air::Fresh,
+        801..=1200 => Air::Used,
+        _ => Air::Stale,
+    }
+}
+
+fn advice(air: Air) -> &'static str {
+    match air {
+        Air::Fresh => "all is well",
+        Air::Used => "a window would help",
+        Air::Stale => "open a window now",
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings = [450, 800, 950, 1600];
+    loop {
+        for ppm in readings {
+            let air = judge(ppm);
+            println!("{} ppm: {:?}, {}", ppm, air, advice(air));
+        }
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.missing]
+esp = '''
+//! match: saying what happens in every case.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// A verdict on the air of a room.
+#[derive(Clone, Copy, Debug)]
+enum Air {
+    Fresh,
+    Used,
+    Stale,
+}
+
+/// From parts in a million of carbon dioxide to a verdict.
+fn judge(ppm: u16) -> Air {
+    match ppm {
+        0..=800 => Air::Fresh,
+        801..=1200 => Air::Used,
+        _ => Air::Stale,
+    }
+}
+
+fn advice(air: Air) -> &'static str {
+    match air {
+        Air::Fresh => "all is well",
+        Air::Used => "a window would help",
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings = [450, 800, 950, 1600];
+    loop {
+        for ppm in readings {
+            let air = judge(ppm);
+            println!("{} ppm: {:?}, {}", ppm, air, advice(air));
+        }
+        delay.delay_millis(3000);
+    }
+}
+'''

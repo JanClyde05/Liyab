@@ -1,0 +1,2421 @@
+//! What Liyab is doing at any moment, and what happens when something is pressed.
+//!
+//! The window is drawn from this state sixty times a second (`ui_*.rs`); nothing here
+//! draws. A build runs beside the application and is asked for news once a frame.
+
+use crate::highlight::Highlighter;
+use crate::motion::Want;
+use crate::script::Command;
+use crate::settings::Settings;
+use crate::studio::{Cue, Shelf, Studio};
+use liyab_core::boards::{self, Board, Standing};
+use liyab_core::explain::{self, Help};
+use liyab_core::lessons::{self, Check, Lesson, Step};
+use liyab_core::paths::{file_name, Paths};
+use liyab_core::ports::{self, Monitor, Port};
+use liyab_core::runner::{self, Diagnostic, Event, Job, Kind, Level, Outcome};
+use liyab_core::toolchain::{self, Found};
+use liyab_core::{examples, project, upload};
+use crate::outro::{Leaving, Tuck};
+use liyab_mascot::{Mood, Pose};
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::path::PathBuf;
+use std::time::Instant;
+
+/// What a run is started with.
+#[derive(Default)]
+pub struct Args {
+    /// The commands of a script, if the run is worked by one.
+    pub commands: Vec<Command>,
+    /// A plain window was asked for: `--windowed`, a size, or a window off the screen.
+    pub plain_window: bool,
+}
+
+/// Set when a script found the window saying something other than what it expected, or
+/// did not get a picture it asked for.
+static SCRIPT_FAILED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whether an `expect` of a script did not hold in this run, or a picture it asked for did
+/// not come. The run then ends with a code that is not nought, so whoever started the
+/// script knows.
+pub fn script_failed() -> bool {
+    SCRIPT_FAILED.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// How many seconds a script waits for a picture it asked for before it gives the run up.
+const PICTURE_PATIENCE: f64 = 20.0;
+
+/// What a script does next about the pictures it asked for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Picture {
+    /// None is waited for: the script goes on.
+    Go,
+    /// One has not come yet: nothing else is done in this frame.
+    Wait,
+    /// One was asked for too long ago to be coming still.
+    Lost,
+}
+
+/// A picture is of the frame after the one that asked for it, and the script is worked
+/// before the frame is drawn. So until the picture has come the script does nothing else,
+/// however long a frame takes: going on by the clock alone let the next command into the
+/// picture whenever a frame took longer than the wait.
+fn picture_asked_for(waited_for: usize, asked: f64, now: f64) -> Picture {
+    if waited_for == 0 {
+        Picture::Go
+    } else if now < asked + PICTURE_PATIENCE {
+        Picture::Wait
+    } else {
+        Picture::Lost
+    }
+}
+
+/// The lists on the left.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Rail {
+    Sketches,
+    Examples,
+    Lessons,
+    Boards,
+    Tools,
+    Libraries,
+}
+
+impl Rail {
+    pub const ALL: [Rail; 6] = [
+        Rail::Lessons,
+        Rail::Examples,
+        Rail::Libraries,
+        Rail::Sketches,
+        Rail::Boards,
+        Rail::Tools,
+    ];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Rail::Sketches => "Sketches",
+            Rail::Examples => "Examples",
+            Rail::Lessons => "Lessons",
+            Rail::Boards => "Boards",
+            Rail::Tools => "Tools",
+            Rail::Libraries => "Libraries",
+        }
+    }
+
+    pub fn named(name: &str) -> Option<Rail> {
+        Rail::ALL
+            .into_iter()
+            .find(|rail| rail.title().eq_ignore_ascii_case(name))
+    }
+}
+
+/// The tabs under the editor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tab {
+    Output,
+    Problems,
+    Serial,
+    Debug,
+}
+
+/// What the panel on the right shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Side {
+    Lia,
+    Ask,
+    Board,
+}
+
+/// Where the program in the editor came from.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Origin {
+    /// A sketch of the user's, kept in this file.
+    Sketch(PathBuf),
+    Example(String),
+    Lesson {
+        lesson: String,
+        program: String,
+    },
+}
+
+/// The program in the editor.
+pub struct Buffer {
+    pub name: String,
+    pub origin: Origin,
+    pub text: String,
+    /// The text as it was loaded or last saved.
+    pub saved: String,
+}
+
+impl Buffer {
+    pub fn changed(&self) -> bool {
+        self.text != self.saved
+    }
+
+    /// The name of the hidden project it is built in.
+    pub fn project_name(&self) -> String {
+        match &self.origin {
+            Origin::Sketch(_) => self.name.clone(),
+            Origin::Example(id) => format!("example-{id}"),
+            Origin::Lesson { lesson, program } => format!("lesson-{lesson}-{program}"),
+        }
+    }
+
+    /// Whether there is no program here: the board is one Liyab has nothing to open for.
+    pub fn is_nothing(&self) -> bool {
+        self.text.is_empty() && matches!(&self.origin, Origin::Example(id) if id.is_empty())
+    }
+
+    /// One word for where it came from, shown beside its name.
+    pub fn kind(&self) -> &'static str {
+        match self.origin {
+            Origin::Sketch(_) => "sketch",
+            Origin::Example(_) => "example",
+            Origin::Lesson { .. } => "lesson",
+        }
+    }
+}
+
+/// How a line under the editor is coloured.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tone {
+    Plain,
+    Dim,
+    Good,
+    Bad,
+    Warn,
+    /// Said by Liyab itself, not by the compiler.
+    Ours,
+}
+
+pub struct OutLine {
+    pub tone: Tone,
+    pub text: String,
+}
+
+/// How the last build or upload went.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Last {
+    Nothing,
+    Built { seconds: f32, bytes: Option<u64> },
+    BuildFailed,
+    Uploaded { seconds: f32 },
+    UploadFailed,
+}
+
+/// A lesson that is open.
+pub struct LessonRun {
+    pub lesson: &'static Lesson,
+    pub step: usize,
+    /// How many builds had passed and failed, and uploads been made, when the step was
+    /// shown: what happens after that is the student's doing.
+    pub passed_before: u32,
+    pub failed_before: u32,
+    pub uploads_before: u32,
+    /// Whether what the step asks for was seen to be done. It stays done.
+    pub ticked: bool,
+    /// The choice picked for the step's question.
+    pub picked: Option<usize>,
+    /// The programs of the lesson that were put in the editor since it was opened. A
+    /// program is put there as the lesson has it once. After that it is the student's.
+    pub loaded: Vec<String>,
+}
+
+impl LessonRun {
+    pub fn current(&self) -> &'static Step {
+        &self.lesson.steps[self.step]
+    }
+
+    pub fn is_last(&self) -> bool {
+        self.step + 1 == self.lesson.steps.len()
+    }
+}
+
+/// Why a program cannot be built now.
+pub struct Blocked {
+    /// One sentence for the bar at the bottom.
+    pub short: String,
+    /// All of it, a sentence each, for the Output tab and for Lia.
+    pub whole: Vec<String>,
+    /// Whether it is the board Liyab cannot build for, and not a tool to install.
+    pub is_the_board: bool,
+}
+
+/// What Lia explains about the last failure.
+pub struct Trouble {
+    /// The error itself, when it is one of the compiler's with a place.
+    pub diagnostic: Option<Diagnostic>,
+    pub help: Option<Help>,
+}
+
+/// Transient view state, independent of the selected sketch and the serial connection.
+#[derive(Default)]
+pub struct Workspace {
+    pub focus: bool,
+    pub dock_open: bool,
+    pub lesson_filter: String,
+    pub caret: Option<(usize, usize)>,
+    /// The lines of a step that were last brought into view, and how high the editor
+    /// was then: they are brought into view again when either changes.
+    pub lit_seen: Option<(usize, usize, i32)>,
+    /// The error whose card is open in full while a lesson is open. In a lesson the
+    /// card is short until more of it is asked for, so the step stays in view.
+    pub trouble_whole: Option<String>,
+    /// An answer was just given: what Lia says about it is brought into view once.
+    pub reveal_answer: bool,
+    /// The size of the editor's text is to be made to fit the longest line, the next
+    /// time the editor is drawn and its width is known.
+    pub fit_zoom: bool,
+}
+
+impl Workspace {
+    pub fn toggle_focus(&mut self) {
+        self.focus = !self.focus;
+    }
+
+    pub fn reveal_dock(&mut self) {
+        self.dock_open = true;
+    }
+}
+
+pub struct App {
+    pub paths: Paths,
+    pub found: Found,
+    pub settings: Settings,
+    pub board: &'static Board,
+    pub ports: Vec<Port>,
+    pub port: String,
+    ports_asked: f64,
+
+    pub workspace: Workspace,
+    pub rail: Option<Rail>,
+    pub tab: Tab,
+    pub side: Side,
+    pub open_shelves: HashSet<String>,
+
+    pub buffer: Buffer,
+    pub highlighter: Highlighter,
+    /// A line to put the cursor on and bring into view, counted from one.
+    pub jump_to: Option<usize>,
+
+    pub job: Option<Job>,
+    upload_after: bool,
+    /// The last line the compiler wrote about what it is doing.
+    pub doing: String,
+    pub output: Vec<OutLine>,
+    pub problems: Vec<Diagnostic>,
+    pub last: Last,
+    pub last_at: f64,
+    pub passed: u32,
+    pub failed: u32,
+    pub uploads: u32,
+    program: Option<PathBuf>,
+    /// The text that is being built, and the text of the last build that passed: so it
+    /// can be seen whether the editor was changed since.
+    building_text: String,
+    pub built_text: Option<String>,
+    pub trouble: Option<Trouble>,
+    /// Whether this chip was built for before, so the first long build can be announced.
+    pub first_build: bool,
+
+    pub lesson: Option<LessonRun>,
+    /// What Lia says when no lesson is open.
+    pub said: String,
+    pub said_at: f64,
+    pub studio: Studio,
+
+    pub monitor: Option<Monitor>,
+    pub heard: VecDeque<String>,
+    pub to_send: String,
+    /// The numbers the board sent, a row of them a line, for the plot.
+    pub plotted: VecDeque<Vec<f64>>,
+    /// The name each of those numbers came with in the newest row: "t", "h".
+    pub plot_names: Vec<String>,
+
+    /// A message for the bar at the bottom that passes after a while.
+    pub notice: Option<(String, f64)>,
+    /// Where things are on the screen, so a lesson can point at them.
+    pub places: HashMap<&'static str, egui::Rect>,
+
+    script: VecDeque<Command>,
+    /// What a script is typing into the editor, and when its next key goes down.
+    keys_to_type: VecDeque<char>,
+    next_key: f64,
+    waiting_until: f64,
+    waiting_for_build: bool,
+    shots: VecDeque<PathBuf>,
+    /// When a script last asked for a picture. See `picture_asked_for`.
+    shot_asked: f64,
+    /// How long drawing took, added up, and over how many frames: for measuring.
+    cost: (f64, u32),
+    /// The same as the window toolkit counts it, which has more of the frame in it.
+    cost_whole: (f64, u32),
+    quitting: bool,
+    pub scripted: bool,
+    started: Instant,
+
+    /// Whether the window fills the whole screen, as far as Liyab asked for it.
+    pub full_screen: bool,
+    /// The whole screen is asked for on the first frame, once there is a window.
+    fill_first: bool,
+    /// The closing that is playing, and whether it has played: then the window may close.
+    pub leaving: Option<Leaving>,
+    pub left: bool,
+    /// The window on its way to the taskbar or back from it.
+    pub tuck: Option<Tuck>,
+}
+
+pub(crate) const HELLO: &str = "Hello, I am Lia. Want to make your first LED blink?";
+
+impl App {
+    pub fn new(cc: &eframe::CreationContext<'_>, args: Args) -> App {
+        crate::theme::apply(&cc.egui_ctx);
+        let paths = Paths::find();
+        let found = toolchain::look(&paths);
+        let settings = Settings::load(&paths.settings());
+        let board = boards::find(&settings.board).unwrap_or_else(|| {
+            boards::find("esp32-c3-supermini").expect("the first board is listed")
+        });
+        let ports = ports::list();
+        let port = if ports.iter().any(|port| port.name == settings.port) {
+            settings.port.clone()
+        } else {
+            ports::likely(&ports)
+                .map(|port| port.name.clone())
+                .unwrap_or_default()
+        };
+        let scripted = !args.commands.is_empty();
+        let show_intro = !scripted && !settings.reduced_motion && !settings.skip_intro;
+        // Ctrl and plus is for the text of the editor here, not for the whole window.
+        cc.egui_ctx
+            .options_mut(|options| options.zoom_with_keyboard = false);
+        let fill_first = crate::outro::fills_the_screen(scripted, args.plain_window, &settings);
+        let mut settings = settings;
+        if !scripted {
+            settings.starts = settings.starts.saturating_add(1);
+        }
+        let mut app = App {
+            buffer: Buffer {
+                name: String::new(),
+                origin: Origin::Example(String::new()),
+                text: String::new(),
+                saved: String::new(),
+            },
+            first_build: false,
+            paths,
+            found,
+            settings,
+            board,
+            ports,
+            port,
+            ports_asked: 0.0,
+            workspace: Workspace::default(),
+            rail: Some(Rail::Lessons),
+            tab: Tab::Output,
+            side: Side::Lia,
+            open_shelves: HashSet::new(),
+            highlighter: Highlighter::default(),
+            jump_to: None,
+            job: None,
+            upload_after: false,
+            doing: String::new(),
+            output: Vec::new(),
+            problems: Vec::new(),
+            last: Last::Nothing,
+            last_at: 0.0,
+            passed: 0,
+            failed: 0,
+            uploads: 0,
+            program: None,
+            building_text: String::new(),
+            built_text: None,
+            trouble: None,
+            lesson: None,
+            said: HELLO.to_string(),
+            said_at: 0.0,
+            studio: Studio::new(show_intro),
+            monitor: None,
+            heard: VecDeque::new(),
+            to_send: String::new(),
+            plotted: VecDeque::new(),
+            plot_names: Vec::new(),
+            notice: None,
+            places: HashMap::new(),
+            script: args.commands.into(),
+            keys_to_type: VecDeque::new(),
+            next_key: 0.0,
+            waiting_until: 0.0,
+            waiting_for_build: false,
+            shots: VecDeque::new(),
+            shot_asked: 0.0,
+            cost: (0.0, 0),
+            cost_whole: (0.0, 0),
+            quitting: false,
+            scripted,
+            started: Instant::now(),
+            full_screen: false,
+            fill_first,
+            leaving: None,
+            left: false,
+            tuck: None,
+        };
+        app.open_first_program();
+        // Opening the first program made her speak of it. She greets first, with a wave.
+        app.said = HELLO.to_string();
+        app.studio.gesture(Pose::Wave, 0.0, 2.6);
+        // The shelf with the next lesson to take starts open.
+        if let Some(next) = app.next_lesson() {
+            app.open_shelves.insert(next.shelf.clone());
+        }
+        app
+    }
+
+    /// Seconds since the application started.
+    pub fn now(&self) -> f64 {
+        self.started.elapsed().as_secs_f64()
+    }
+
+    /// Shows the editor alone, or brings the lists and Lia back beside it.
+    pub fn toggle_focus(&mut self) {
+        self.workspace.toggle_focus();
+        // Her hands go apart for more room, and together again.
+        let now = self.now();
+        let pose = if self.workspace.focus {
+            Pose::Wide
+        } else {
+            Pose::Pinch
+        };
+        self.studio.fidget(pose, now, 1.4);
+    }
+
+    pub fn building(&self) -> bool {
+        self.job.is_some()
+    }
+
+    // ----- what is in the editor -----
+
+    /// Puts the sketch that was open last time in the editor, or the first example.
+    fn open_first_program(&mut self) {
+        if let Some(name) = self.settings.sketch.clone() {
+            let path = self.paths.sketchbook().join(&name);
+            if self.open_sketch(&path).is_ok() {
+                return;
+            }
+        }
+        let first = examples::for_family(self.board.family)
+            .first()
+            .map(|example| example.id);
+        match first {
+            Some(id) => self.open_example(id),
+            None => {
+                self.buffer = Buffer {
+                    name: "empty".into(),
+                    origin: Origin::Example(String::new()),
+                    text: String::new(),
+                    saved: String::new(),
+                }
+            }
+        }
+    }
+
+    /// Keeps what the user changed before the editor is given something else. A sketch
+    /// goes to its file. A changed example becomes a sketch. A lesson's program is the
+    /// lesson's, and is let go.
+    fn keep_changes(&mut self) {
+        if !self.buffer.changed() {
+            return;
+        }
+        match self.buffer.origin.clone() {
+            Origin::Sketch(_) => {
+                if let Err(error) = self.save() {
+                    self.note(error);
+                }
+            }
+            Origin::Example(id) if !id.is_empty() => match self.save_as_new(&id) {
+                Ok(name) => self.note(format!(
+                    "Your changes to {id} were kept as the sketch {name}."
+                )),
+                Err(error) => self.note(error),
+            },
+            _ => {}
+        }
+    }
+
+    fn set_buffer(&mut self, name: String, origin: Origin, text: String) {
+        self.keep_changes();
+        // A build that is running is of the program that is leaving.
+        self.stop_a_build();
+        self.buffer = Buffer {
+            name,
+            origin,
+            saved: text.clone(),
+            text,
+        };
+        self.forget_the_build();
+        self.workspace.caret = None;
+        if self.tab != Tab::Serial {
+            self.tab = Tab::Output;
+            self.workspace.dock_open = false;
+        }
+        self.jump_to = None;
+    }
+
+    /// Forgets how the last build went and what the compiler said. The program or the
+    /// board it was for is no longer the one on the screen, and what is there now has not
+    /// been built.
+    pub fn forget_the_build(&mut self) {
+        self.studio.clear();
+        self.last = Last::Nothing;
+        self.program = None;
+        self.built_text = None;
+        self.output.clear();
+        self.problems.clear();
+        self.trouble = None;
+    }
+
+    /// Stops a build that is running. An upload is let finish: a board with half a
+    /// program on it does not start.
+    fn stop_a_build(&mut self) {
+        if self.job.as_ref().is_some_and(|job| job.kind == Kind::Build) {
+            self.stop();
+        }
+    }
+
+    pub fn open_example(&mut self, id: &str) {
+        let Some(example) = examples::find(self.board.family, id) else {
+            self.note(format!("There is no example called {id} for this board."));
+            return;
+        };
+        self.set_buffer(
+            example.id.to_string(),
+            Origin::Example(example.id.to_string()),
+            example.for_board(self.board),
+        );
+        if self.lesson.is_none() {
+            self.say(format!("{}. {}", example.title, example.about));
+            // She holds the sheet it is written on.
+            let now = self.now();
+            self.studio.fidget(Pose::Paper, now, 2.2);
+        }
+    }
+
+    /// Opens the card of a Liyab library on the Libraries list, and says in the bar what
+    /// the library is for.
+    pub fn show_kit_library(&mut self, index: usize) {
+        let Some(library) = project::KIT_LIBRARIES.get(index) else {
+            return;
+        };
+        self.rail = Some(Rail::Libraries);
+        if self.studio.shelf == Shelf::Crates {
+            self.studio.shelf = Shelf::Liyab;
+        }
+        // A search that hides it would leave the card unseen.
+        let hidden = !library.found_by(&self.studio.search.trim().to_ascii_lowercase());
+        if hidden || (self.studio.shelf == Shelf::InUse && !library.used(&self.buffer.text)) {
+            self.studio.search.clear();
+            self.studio.shelf = Shelf::Liyab;
+        }
+        self.studio.chosen_kit = Some(index);
+        self.note(format!("{}. {}", library.name, library.blurb));
+        if self.lesson.is_none() {
+            // She holds up a part: the board itself for what needs no wiring.
+            let now = self.now();
+            let pose = if library.group == project::KIT_BOARD_GROUP {
+                Pose::Point
+            } else {
+                Pose::Chip
+            };
+            self.studio.fidget(pose, now, 1.8);
+        }
+    }
+
+    /// Opens an example because the student asked for it, and Lia shows it.
+    pub fn show_example(&mut self, id: &str) {
+        self.open_example(id);
+        if self.lesson.is_none() {
+            let until = self.now() + 3.4;
+            self.studio.present(until, false);
+        }
+    }
+
+    pub fn open_sketch(&mut self, path: &std::path::Path) -> Result<(), String> {
+        let text = std::fs::read_to_string(path)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
+        let name = path
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().to_string())
+            .unwrap_or_else(|| "sketch".into());
+        self.set_buffer(name, Origin::Sketch(path.to_path_buf()), text);
+        self.settings.sketch = path
+            .file_name()
+            .map(|name| name.to_string_lossy().to_string());
+        Ok(())
+    }
+
+    /// The sketches in the sketchbook, in the order a person reads their names:
+    /// `blink`, then `blink-2`, and `blink-10` after `blink-9`.
+    pub fn sketches(&self) -> Vec<PathBuf> {
+        let mut found: Vec<PathBuf> = std::fs::read_dir(self.paths.sketchbook())
+            .into_iter()
+            .flatten()
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
+            .collect();
+        found.sort_by_cached_key(|path| reading_order(path));
+        found
+    }
+
+    /// A file name in the sketchbook that is not taken: `blink.rs`, `blink-2.rs`.
+    fn free_name(&self, wanted: &str) -> PathBuf {
+        let base = file_name(wanted);
+        let folder = self.paths.sketchbook();
+        let mut number = 1;
+        loop {
+            let name = if number == 1 {
+                format!("{base}.rs")
+            } else {
+                format!("{base}-{number}.rs")
+            };
+            let path = folder.join(name);
+            if !path.exists() {
+                return path;
+            }
+            number += 1;
+        }
+    }
+
+    fn write_sketch(path: &std::path::Path, text: &str) -> Result<(), String> {
+        if let Some(folder) = path.parent() {
+            std::fs::create_dir_all(folder)
+                .map_err(|error| format!("{}: {error}", folder.display()))?;
+        }
+        std::fs::write(path, text).map_err(|error| format!("{}: {error}", path.display()))
+    }
+
+    /// Writes the editor's text as a new sketch, and gives its name. The editor is not
+    /// changed.
+    fn save_as_new(&mut self, wanted: &str) -> Result<String, String> {
+        let path = self.free_name(wanted);
+        Self::write_sketch(&path, &self.buffer.text)?;
+        Ok(path
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().to_string())
+            .unwrap_or_default())
+    }
+
+    /// Saves what is in the editor. A sketch goes to its file; anything else becomes a
+    /// sketch, and the editor is from then on that sketch.
+    pub fn save(&mut self) -> Result<(), String> {
+        match self.buffer.origin.clone() {
+            Origin::Sketch(path) => {
+                Self::write_sketch(&path, &self.buffer.text)?;
+                self.buffer.saved = self.buffer.text.clone();
+                let now = self.now();
+                self.studio.fidget(Pose::Keep, now, 1.8);
+                Ok(())
+            }
+            _ => {
+                let path = self.free_name(&self.buffer.name);
+                Self::write_sketch(&path, &self.buffer.text)?;
+                self.buffer.saved = self.buffer.text.clone();
+                self.buffer.name = path
+                    .file_stem()
+                    .map(|stem| stem.to_string_lossy().to_string())
+                    .unwrap_or_default();
+                self.settings.sketch = path
+                    .file_name()
+                    .map(|name| name.to_string_lossy().to_string());
+                self.buffer.origin = Origin::Sketch(path);
+                self.note(format!("Saved as the sketch {}.", self.buffer.name));
+                let now = self.now();
+                self.studio.fidget(Pose::Keep, now, 1.8);
+                Ok(())
+            }
+        }
+    }
+
+    pub fn new_sketch(&mut self) {
+        let text = examples::first(self.board).unwrap_or_else(|| "// A new sketch.\n".to_string());
+        let path = self.free_name("sketch");
+        match Self::write_sketch(&path, &text).and_then(|_| self.open_sketch(&path)) {
+            Ok(()) => {
+                self.note(format!(
+                    "A new sketch, {}. It starts as the blink program.",
+                    self.buffer.name
+                ));
+                let now = self.now();
+                self.studio.fidget(Pose::Note, now, 2.2);
+            }
+            Err(error) => self.note(error),
+        }
+    }
+
+    pub fn choose_board(&mut self, board: &'static Board) {
+        if std::ptr::eq(self.board, board) {
+            return;
+        }
+        // A build that is running is for the board that is being left, and so is what
+        // the compiler said.
+        self.stop_a_build();
+        let family_before = self.board.family;
+        self.board = board;
+        self.settings.board = board.id.to_string();
+        // She holds up the chip that was chosen.
+        let now = self.now();
+        self.studio.fidget(Pose::Chip, now, 2.2);
+        self.forget_the_build();
+        // A program that came with Liyab is written again for the pins of the new board.
+        if !self.buffer.changed() {
+            match self.buffer.origin.clone() {
+                Origin::Example(id) => {
+                    if examples::find(board.family, &id).is_some() {
+                        self.open_example(&id);
+                    } else if board.family.key() != family_before.key() {
+                        self.open_first_program();
+                    }
+                }
+                Origin::Lesson { lesson, program } => {
+                    if let Some(text) =
+                        lessons::find(&lesson).and_then(|lesson| lesson.code_for(&program, board))
+                    {
+                        self.buffer.text = text.clone();
+                        self.buffer.saved = text;
+                    }
+                }
+                Origin::Sketch(_) => {}
+            }
+        }
+        if board.can_build() {
+            self.say(format!("{}. {}", board.name, board.about));
+        } else {
+            self.say(format!(
+                "{}. {} {}",
+                board.name,
+                board.standing.sentence(),
+                board.lacks
+            ));
+        }
+    }
+
+    // ----- building and uploading -----
+
+    pub fn push(&mut self, tone: Tone, text: impl Into<String>) {
+        self.output.push(OutLine {
+            tone,
+            text: text.into(),
+        });
+        // The start of a very long build is let go, so memory does not grow without end.
+        if self.output.len() > 6000 {
+            self.output.drain(..1000);
+        }
+    }
+
+    /// Says something of Liyab's own under the editor. A long sentence is broken into
+    /// lines, because that tab does not wrap: a line of the compiler's must stay whole.
+    pub fn tell(&mut self, tone: Tone, text: impl Into<String>) {
+        for line in wrapped(&text.into(), 84) {
+            self.push(tone, line);
+        }
+    }
+
+    /// What stands in the way of a build now, if anything does. The tool that uploads
+    /// counts only when an upload is wanted: a program can be checked without it.
+    pub fn blocked(&self, for_upload: bool) -> Option<Blocked> {
+        let board = self.board;
+        if !board.can_build() {
+            let short = match board.standing {
+                Standing::NoRust => format!("Rust cannot program the {}. The Board tab on the right says why, and what to take instead.", board.name),
+                _ => format!("Liyab cannot build for the {} yet. The Board tab on the right says what it still needs.", board.name),
+            };
+            let mut whole = vec![board.standing.sentence().to_string()];
+            whole.extend(sentences(board.lacks));
+            return Some(Blocked {
+                short,
+                whole,
+                is_the_board: true,
+            });
+        }
+        let need = toolchain::first_missing(board, &self.found, for_upload)?;
+        let mut whole = vec![format!("Missing: {}.", need.what), need.detail.clone()];
+        if let Some(mend) = &need.mend {
+            whole.push(format!("To get it: {mend}"));
+        }
+        Some(Blocked {
+            short: format!(
+                "Missing: {}. The Tools list on the left says how to get it.",
+                need.what
+            ),
+            whole,
+            is_the_board: false,
+        })
+    }
+
+    /// Checks the program: builds it for the board. With `then_upload`, puts it on the
+    /// board when it builds.
+    pub fn verify(&mut self, then_upload: bool) {
+        if self.building() {
+            return;
+        }
+        // A board Liyab builds for and cannot write to yet: Upload is Verify there, and what
+        // is said after the build names the file and what sends it.
+        let then_upload = then_upload && (self.board.can_upload() || !self.board.can_build());
+        self.output.clear();
+        self.problems.clear();
+        self.trouble = None;
+        self.tab = Tab::Output;
+        self.workspace.reveal_dock();
+        self.studio.debug.playing = false;
+        if let Some(blocked) = self.blocked(then_upload) {
+            self.workspace.focus = false;
+            // Nothing the student did is wrong, so this is said in amber and not in red.
+            for sentence in &blocked.whole {
+                self.tell(Tone::Warn, sentence.clone());
+            }
+            self.say(blocked.whole.join(" "));
+            if blocked.is_the_board {
+                self.side = Side::Board;
+            } else {
+                self.rail = Some(Rail::Tools);
+            }
+            return;
+        }
+        if matches!(self.buffer.origin, Origin::Sketch(_)) && self.buffer.changed() {
+            if let Err(error) = self.save() {
+                self.note(error);
+            }
+        }
+        let project = match project::write(
+            &self.paths,
+            self.board,
+            &self.buffer.project_name(),
+            &self.buffer.text,
+            &self.found,
+        ) {
+            Ok(project) => project,
+            Err(error) => {
+                self.tell(Tone::Bad, error.clone());
+                self.say(error);
+                return;
+            }
+        };
+        self.first_build = !project.target_dir.join(self.board.target).is_dir();
+        self.tell(
+            Tone::Ours,
+            format!("Building {} for the {}.", self.buffer.name, self.board.name),
+        );
+        if self.first_build {
+            self.tell(Tone::Ours, "This is the first build for this chip, so every crate it needs is built once. That takes minutes. After it, a build takes seconds.");
+        }
+        match runner::build(&project, &self.found) {
+            Ok(job) => {
+                self.job = Some(job);
+                self.upload_after = then_upload;
+                self.doing = "Starting the compiler".to_string();
+                self.building_text = self.buffer.text.clone();
+                self.react(Cue::Check);
+            }
+            Err(error) => {
+                self.tell(Tone::Bad, error.clone());
+                self.say(error);
+            }
+        }
+    }
+
+    pub fn stop(&mut self) {
+        if let Some(job) = self.job.take() {
+            job.stop();
+            self.studio.cancel();
+            self.push(Tone::Warn, "Stopped.");
+            self.doing.clear();
+            self.last = Last::Nothing;
+        }
+    }
+
+    /// Takes the news of whatever is running.
+    fn hear_job(&mut self) {
+        let Some(job) = &self.job else {
+            return;
+        };
+        let kind = job.kind;
+        let mut finished: Option<Outcome> = None;
+        for event in job.poll() {
+            match event {
+                Event::Line(line) => {
+                    let word = line.trim_start();
+                    let tone = if word.starts_with("error") {
+                        Tone::Bad
+                    } else if word.starts_with("warning") {
+                        Tone::Warn
+                    } else if word.starts_with("Finished") {
+                        Tone::Good
+                    } else if word.starts_with("Compiling")
+                        || word.starts_with("Downloading")
+                        || word.starts_with("Downloaded")
+                        || word.starts_with("Updating")
+                    {
+                        Tone::Dim
+                    } else {
+                        Tone::Plain
+                    };
+                    if word.starts_with("Compiling")
+                        || word.starts_with("Downloading")
+                        || word.starts_with('[')
+                    {
+                        self.doing = word.to_string();
+                    }
+                    self.push(tone, line);
+                }
+                Event::Diagnostic(diagnostic) => {
+                    let tone = match diagnostic.level {
+                        Level::Error => Tone::Bad,
+                        Level::Warning => Tone::Warn,
+                        Level::Note => Tone::Dim,
+                    };
+                    // The compiler's own words are shown as it wrote them: learning to
+                    // read them is part of learning Rust.
+                    for (index, line) in diagnostic.rendered.lines().enumerate() {
+                        self.push(
+                            if index == 0 { tone } else { Tone::Plain },
+                            line.to_string(),
+                        );
+                    }
+                    if diagnostic.level != Level::Note {
+                        self.problems.push(diagnostic);
+                    }
+                }
+                Event::Finished(outcome) => finished = Some(outcome),
+            }
+        }
+        if let Some(outcome) = finished {
+            self.job = None;
+            self.doing.clear();
+            match kind {
+                Kind::Build => self.build_is_over(outcome),
+                Kind::Upload => self.upload_is_over(outcome),
+                Kind::Other => {}
+            }
+        }
+    }
+
+    fn build_is_over(&mut self, outcome: Outcome) {
+        self.last_at = self.now();
+        if outcome.ok {
+            self.passed += 1;
+            if !self.upload_after {
+                self.react(Cue::Built);
+            }
+            self.program = outcome.program.clone();
+            self.built_text = Some(std::mem::take(&mut self.building_text));
+            self.last = Last::Built {
+                seconds: outcome.seconds,
+                bytes: outcome.flash_bytes,
+            };
+            let size = outcome
+                .flash_bytes
+                .map(|bytes| {
+                    format!(
+                        " It takes {} of the chip's {} of flash.",
+                        kilobytes(bytes),
+                        megabytes(self.board.flash_bytes as u64)
+                    )
+                })
+                .unwrap_or_default();
+            let warnings = self
+                .problems
+                .iter()
+                .filter(|problem| problem.level == Level::Warning)
+                .count();
+            let warned = match warnings {
+                0 => String::new(),
+                1 => " The compiler has one warning: see Problems.".to_string(),
+                more => format!(" The compiler has {more} warnings: see Problems."),
+            };
+            self.tell(
+                Tone::Good,
+                format!("It builds, in {}.{size}{warned}", seconds(outcome.seconds)),
+            );
+            if self.upload_after {
+                self.upload_after = false;
+                self.upload_now();
+            } else if !self.board.can_upload() {
+                if let Some(program) = self.program.clone() {
+                    self.say_where_the_program_is(&program);
+                }
+                self.say(format!(
+                    "It builds.{size} Liyab cannot put it on this board itself yet. The Board tab says what does."
+                ));
+            } else if self.takes_a_file() {
+                self.say(format!(
+                    "It builds.{size} Press Upload, then hold the BOOT button of the board and plug it in: it shows up as a drive and takes the program."
+                ));
+            } else if self.port.is_empty() {
+                self.say(format!(
+                    "It builds.{size} Plug a board in to put it on the chip."
+                ));
+            } else {
+                self.say(format!(
+                    "It builds.{size} Press Upload to put it on the board on {}.",
+                    self.port
+                ));
+            }
+        } else {
+            self.failed += 1;
+            self.react(Cue::Problem);
+            self.upload_after = false;
+            self.last = Last::BuildFailed;
+            let errors: Vec<&Diagnostic> = self
+                .problems
+                .iter()
+                .filter(|problem| problem.level == Level::Error)
+                .collect();
+            let first = errors
+                .iter()
+                .find(|error| error.in_sketch)
+                .or(errors.first())
+                .map(|error| (*error).clone());
+            let help = match &first {
+                Some(error) => explain::of(error),
+                None => {
+                    let all: String = self
+                        .output
+                        .iter()
+                        .map(|line| line.text.as_str())
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    explain::of_text(&all)
+                }
+            };
+            let count = errors.len();
+            self.push(
+                Tone::Bad,
+                if count == 1 {
+                    "It does not build: one error.".to_string()
+                } else {
+                    format!("It does not build: {count} errors.")
+                },
+            );
+            if let Some(error) = &first {
+                if error.in_sketch && error.line > 0 {
+                    self.jump_to = Some(error.line);
+                }
+            }
+            self.trouble = Some(Trouble {
+                diagnostic: first,
+                help,
+            });
+            self.side = Side::Lia;
+            self.workspace.focus = false;
+            self.workspace.reveal_dock();
+            self.tab = if count > 0 {
+                Tab::Problems
+            } else {
+                Tab::Output
+            };
+        }
+    }
+
+    /// After a build for a board Liyab cannot put a program on: where the program is. For an
+    /// STM32 the two files that its tools open are written beside it, and named.
+    fn say_where_the_program_is(&mut self, program: &std::path::Path) {
+        let wants_a_probe = matches!(self.board.upload, liyab_core::boards::Upload::ProbeRs(_));
+        let written = self.board.flash_at().filter(|_| wants_a_probe).map(|at| {
+            let flash = (at, at.saturating_add(self.board.flash_bytes));
+            liyab_core::flat::write_beside(program, flash)
+        });
+        let whole = format!("The program that was built: {}", program.display());
+        let name = |file: &std::path::Path| {
+            file.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default()
+        };
+        match written {
+            Some(Ok(files)) => {
+                let folder = program.parent().map(|folder| folder.display().to_string()).unwrap_or_default();
+                self.push(Tone::Ours, format!("The program that was built is in {folder}"));
+                self.push(
+                    Tone::Ours,
+                    format!("  {}  for STM32CubeProgrammer or probe-rs", name(&files.elf)),
+                );
+                self.push(
+                    Tone::Ours,
+                    format!(
+                        "  {}  the same as one flat piece of {} bytes, for address {:#010x}",
+                        name(&files.bin),
+                        files.bytes,
+                        files.at
+                    ),
+                );
+            }
+            Some(Err(error)) => {
+                self.push(Tone::Ours, whole);
+                self.push(Tone::Warn, error);
+            }
+            None => self.push(Tone::Ours, whole),
+        }
+    }
+
+    /// Whether the board takes a program as a file copied onto it, and so needs no port.
+    pub fn takes_a_file(&self) -> bool {
+        self.board.upload == liyab_core::boards::Upload::Uf2
+    }
+
+    /// Puts the program that was built on the board.
+    fn upload_now(&mut self) {
+        let Some(program) = self.program.clone() else {
+            return;
+        };
+        match upload::command(self.board, &program, &self.port, &self.found) {
+            Ok((command, written)) => {
+                self.push(Tone::Ours, format!("Putting it on the board: {written}"));
+                match runner::run(command, Kind::Upload) {
+                    Ok(job) => {
+                        // The port cannot be listened to and written to at once.
+                        self.monitor = None;
+                        self.job = Some(job);
+                        self.doing = if self.takes_a_file() {
+                            "Copying the program onto the board".to_string()
+                        } else {
+                            format!("Writing to the board on {}", self.port)
+                        };
+                        self.react(Cue::Send);
+                    }
+                    Err(error) => self.upload_failed(error),
+                }
+            }
+            Err(error) => self.upload_failed(error),
+        }
+    }
+
+    fn upload_failed(&mut self, error: String) {
+        self.tell(Tone::Bad, error.clone());
+        self.react(Cue::Problem);
+        self.last = Last::UploadFailed;
+        self.last_at = self.now();
+        self.trouble = Some(Trouble {
+            diagnostic: None,
+            help: explain::of_text(&error),
+        });
+        self.say(error);
+    }
+
+    fn upload_is_over(&mut self, outcome: Outcome) {
+        self.last_at = self.now();
+        if outcome.ok {
+            self.uploads += 1;
+            self.react(Cue::Land);
+            self.last = Last::Uploaded {
+                seconds: outcome.seconds,
+            };
+            self.tell(
+                Tone::Good,
+                format!(
+                    "Upload finished in {}. Check the board for the result.",
+                    seconds(outcome.seconds)
+                ),
+            );
+            self.say(
+                "Upload complete. Open Serial monitor to check what your board says.".to_string(),
+            );
+        } else {
+            self.react(Cue::Problem);
+            self.last = Last::UploadFailed;
+            let all: String = self
+                .output
+                .iter()
+                .map(|line| line.text.as_str())
+                .collect::<Vec<_>>()
+                .join("\n");
+            self.push(Tone::Bad, "It did not get onto the board.");
+            self.trouble = Some(Trouble {
+                diagnostic: None,
+                help: explain::of_text(&all),
+            });
+            self.side = Side::Lia;
+        }
+    }
+
+    // ----- the serial monitor -----
+
+    pub fn open_monitor(&mut self) {
+        if self.port.is_empty() {
+            self.note("No port is chosen. Plug the board in and pick its port at the top.");
+            return;
+        }
+        match Monitor::open(&self.port, 115_200) {
+            Ok(monitor) => {
+                self.heard.clear();
+                self.plotted.clear();
+                self.plot_names.clear();
+                self.monitor = Some(monitor);
+                // Headphones on: she listens with the student.
+                let now = self.now();
+                self.studio.fidget(Pose::Headset, now, 2.6);
+            }
+            Err(error) => self.note(error),
+        }
+    }
+
+    /// Takes a line a board sent: keeps it to show, and its numbers to plot.
+    pub fn hear(&mut self, line: String) {
+        let readings = ports::readings(&line);
+        if !readings.is_empty() {
+            self.plot_names = readings
+                .iter()
+                .map(|reading| reading.name.clone())
+                .collect();
+            self.plotted
+                .push_back(readings.iter().map(|reading| reading.value).collect());
+            if self.plotted.len() > 240 {
+                self.plotted.pop_front();
+            }
+        }
+        self.heard.push_back(line);
+        if self.heard.len() > 2000 {
+            self.heard.pop_front();
+        }
+    }
+
+    fn hear_monitor(&mut self) {
+        let Some(monitor) = &self.monitor else {
+            return;
+        };
+        let lines = monitor.poll();
+        let ended = monitor.has_ended();
+        for line in lines {
+            self.hear(line);
+        }
+        if ended {
+            self.monitor = None;
+            self.note(
+                "The board stopped answering: it was unplugged, or something else took its port.",
+            );
+        }
+    }
+
+    // ----- lessons -----
+
+    /// The first lesson that is not done yet.
+    pub fn next_lesson(&self) -> Option<&'static Lesson> {
+        lessons::all()
+            .iter()
+            .find(|lesson| !self.settings.is_done(&lesson.id))
+    }
+
+    pub fn open_lesson(&mut self, id: &str) {
+        let Some(lesson) = lessons::find(id) else {
+            self.note(format!("There is no lesson called {id}."));
+            return;
+        };
+        if !lesson.fits(self.board.family) {
+            self.note(format!(
+                "The lesson {} is written for another kind of board than the {}.",
+                lesson.title, self.board.name
+            ));
+            return;
+        }
+        self.lesson = Some(LessonRun {
+            lesson,
+            step: 0,
+            passed_before: 0,
+            failed_before: 0,
+            uploads_before: 0,
+            ticked: false,
+            picked: None,
+            loaded: Vec::new(),
+        });
+        self.open_shelves.insert(lesson.shelf.clone());
+        self.side = Side::Lia;
+        self.show_step(0);
+    }
+
+    pub fn close_lesson(&mut self) {
+        self.studio.cancel();
+        self.lesson = None;
+        self.settings.lesson = None;
+        self.say(HELLO.to_string());
+    }
+
+    /// Goes to a step of the open lesson, counted from nought.
+    pub fn show_step(&mut self, step: usize) {
+        let Some(run) = &mut self.lesson else {
+            return;
+        };
+        let step = step.min(run.lesson.steps.len() - 1);
+        run.step = step;
+        run.passed_before = self.passed;
+        run.failed_before = self.failed;
+        run.uploads_before = self.uploads;
+        run.ticked = false;
+        run.picked = None;
+        let lesson = run.lesson;
+        self.settings.lesson = Some((lesson.id.clone(), step));
+        self.said_at = self.now();
+        // The program of a step is the one it names, or the last one named before it, so
+        // a step that is jumped to shows the right program too. It is put in the editor as
+        // the lesson has it the first time. After that, going back and forth between its
+        // steps leaves what the student wrote.
+        if let Some(program) = lesson.program_at(step).map(str::to_string) {
+            let origin = Origin::Lesson {
+                lesson: lesson.id.clone(),
+                program: program.clone(),
+            };
+            let was_loaded = self
+                .lesson
+                .as_ref()
+                .is_some_and(|run| run.loaded.contains(&program));
+            if !was_loaded || self.buffer.origin != origin {
+                if let Some(text) = lesson.code_for(&program, self.board) {
+                    self.set_buffer(program.clone(), origin, text);
+                    if let Some(run) = &mut self.lesson {
+                        if !run.loaded.contains(&program) {
+                            run.loaded.push(program);
+                        }
+                    }
+                }
+            }
+        }
+        self.narrate();
+        // A wave to start a lesson. After that she holds a hand out to the editor
+        // while she says the step, about as long as it takes to read, and ends on a nod.
+        let now = self.now();
+        if step == 0 {
+            self.studio.gesture(Pose::Wave, now, 1.4);
+        } else {
+            self.studio.fidget(Pose::Point, now, 1.4);
+        }
+        let words = lesson.steps[step].say.len() as f64;
+        self.studio.present(now + (words / 20.0).clamp(4.5, 12.0), true);
+        match lesson.steps[step].show.as_deref() {
+            // The tab a step points at is brought to the front. Lia's own panel is never
+            // changed by a step: what she says has to stay where it can be read.
+            Some("output") => self.open_tab(Tab::Output),
+            Some("serial") => self.open_tab(Tab::Serial),
+            _ => {}
+        }
+    }
+
+    /// Whether what the step asks the student to do has been done.
+    pub fn task_done(&self) -> bool {
+        let Some(run) = &self.lesson else {
+            return false;
+        };
+        if run.ticked {
+            return true;
+        }
+        match run.current().checked_by() {
+            None => true,
+            Some(Check::Builds) => self.passed > run.passed_before,
+            Some(Check::Fails) => self.failed > run.failed_before,
+            Some(Check::Uploaded) => self.uploads > run.uploads_before,
+            Some(Check::Has(text)) => squeezed(&self.buffer.text).contains(&squeezed(&text)),
+            // What was built last has the change in it: made, and seen to build.
+            Some(Check::Built(text)) => self
+                .built_text
+                .as_deref()
+                .is_some_and(|built| squeezed(built).contains(&squeezed(&text))),
+        }
+    }
+
+    /// Whether the step lets the student go on: its task done and its question answered.
+    pub fn may_go_on(&self) -> bool {
+        let Some(run) = &self.lesson else {
+            return false;
+        };
+        let answered = run
+            .current()
+            .quiz
+            .as_ref()
+            .is_none_or(|quiz| run.picked == Some(quiz.right));
+        self.task_done() && answered
+    }
+
+    pub fn next_step(&mut self) {
+        let Some(run) = &self.lesson else {
+            return;
+        };
+        if run.is_last() {
+            let id = run.lesson.id.clone();
+            let title = run.lesson.title.clone();
+            self.settings.mark_done(&id);
+            self.lesson = None;
+            self.settings.lesson = None;
+            let then = match lessons::after(&id) {
+                Some(next) => format!("You finished {title}. The next lesson is {}.", next.title),
+                None => format!(
+                    "You finished {title}. That was the last lesson that is written so far."
+                ),
+            };
+            self.say(then);
+            self.react(Cue::Finish);
+            self.last_at = self.now();
+        } else {
+            let step = run.step + 1;
+            self.show_step(step);
+        }
+    }
+
+    pub fn back_step(&mut self) {
+        if let Some(run) = &self.lesson {
+            let step = run.step.saturating_sub(1);
+            self.show_step(step);
+        }
+    }
+
+    pub fn answer(&mut self, choice: usize) {
+        self.workspace.reveal_answer = true;
+        if let Some(run) = &mut self.lesson {
+            run.picked = Some(choice);
+            let right = run
+                .current()
+                .quiz
+                .as_ref()
+                .is_some_and(|q| q.right == choice);
+            let now = self.started.elapsed().as_secs_f64();
+            if !right {
+                // Not that one. She looks at the code again, as the student should.
+                self.studio.fidget(Pose::Nope, now, 2.2);
+                self.studio.peek(now + 3.0);
+            } else if !self.studio.nod() {
+                // A nod if her hand is out to the editor. Otherwise she turns and claps.
+                self.studio.gesture(Pose::Clap, now, 2.2);
+            }
+            self.said_at = now;
+        }
+    }
+
+    // ----- Lia -----
+
+    /// Inspect the current buffer, without opening a port or changing its contents.
+    pub fn ask_lia(&mut self, question: &str) {
+        use liyab_core::tutor::{self, Context};
+        let text = question.trim();
+        if text.is_empty() {
+            return;
+        }
+        self.studio.question = text.chars().take(240).collect();
+        let current = self
+            .trouble
+            .as_ref()
+            .filter(|_| self.building_text == self.buffer.text);
+        let step_answer = if self.debug_visible()
+            && matches!(
+                text.to_ascii_lowercase().trim_end_matches('?'),
+                "explain this step" | "explain step" | "what happens next"
+            ) {
+            let dbg = &self.studio.debug;
+            tutor::explain_step(&dbg.trace, dbg.index, self.board)
+        } else {
+            None
+        };
+        let reply = step_answer.unwrap_or_else(|| {
+            tutor::ask(
+                &self.studio.question,
+                Context {
+                    board: self.board,
+                    source: &self.buffer.text,
+                    help: current.and_then(|t| t.help.as_ref()),
+                    problem: current.and_then(|t| t.diagnostic.as_ref()),
+                    lesson: self.lesson.as_ref().map(|run| (run.lesson, run.step)),
+                },
+            )
+        });
+        // An answer has its own look: what she found, a crate, the board, or an idea.
+        let pose = if reply.simulate {
+            Pose::Inspect
+        } else if reply.library.is_some() {
+            Pose::Crate
+        } else if reply.show_board {
+            Pose::Chip
+        } else {
+            Pose::Idea
+        };
+        self.side = Side::Ask;
+        self.studio.cancel();
+        self.studio.reset_caption();
+        self.studio.fidget(pose, self.now(), 2.6);
+        self.studio.reply = Some(reply);
+    }
+
+    pub fn say(&mut self, text: String) {
+        self.studio.reset_caption();
+        self.said = text;
+        self.said_at = self.now();
+    }
+
+    pub fn note(&mut self, text: impl Into<String>) {
+        self.notice = Some((text.into(), self.now()));
+    }
+
+    /// How Lia feels now.
+    pub fn mood(&self) -> Mood {
+        if self.building() {
+            return Mood::Thinking;
+        }
+        let fresh = self.now() - self.last_at < 6.0;
+        if let Some(run) = &self.lesson {
+            if let (Some(quiz), Some(picked)) = (&run.current().quiz, run.picked) {
+                return if picked == quiz.right {
+                    Mood::Glad
+                } else {
+                    Mood::Worried
+                };
+            }
+        }
+        match self.last {
+            Last::BuildFailed | Last::UploadFailed if self.trouble.is_some() => Mood::Worried,
+            Last::Built { .. } | Last::Uploaded { .. } if fresh => Mood::Glad,
+            _ => Mood::Calm,
+        }
+    }
+
+    /// Where what the student is doing asks Lia to attend, at the workbench.
+    pub fn attention(&self) -> Want {
+        let now = self.now();
+        if self.building() {
+            // A build or an upload is running. She watches it.
+            return Want::Look;
+        }
+        let voice = &self.studio.voice;
+        let narrating =
+            self.lesson.is_some() && voice.active() && !voice.paused() && voice.key.contains('/');
+        if narrating || self.studio.presenting(now) {
+            return Want::Present;
+        }
+        let dbg = &self.studio.debug;
+        let stepping = dbg.playing || now - dbg.stepped < 4.0;
+        if self.debug_visible() && !dbg.trace.frames.is_empty() && stepping {
+            return Want::Look;
+        }
+        if self.studio.typing(now) {
+            return Want::Look;
+        }
+        Want::Front
+    }
+
+    /// Whether her mouth is moving: for a moment after she starts to say something.
+    pub fn talking(&self) -> bool {
+        let length = match &self.lesson {
+            Some(run) => run.current().say.len(),
+            None => self.said.len(),
+        };
+        let for_seconds = (length as f64 / 60.0).clamp(0.8, 3.5);
+        self.now() - self.said_at < for_seconds
+    }
+
+    /// The one thing to do next, for the bar at the bottom, and how it is coloured.
+    pub fn hint(&self) -> (String, Tone) {
+        if let Some((text, at)) = &self.notice {
+            if self.now() - at < 7.0 {
+                return (text.clone(), Tone::Ours);
+            }
+        }
+        if let Some(job) = &self.job {
+            let what = if job.kind == Kind::Upload {
+                "Writing to the board"
+            } else {
+                "Building"
+            };
+            let first = if self.first_build && job.kind == Kind::Build {
+                " The first build for a chip takes minutes; after it, seconds."
+            } else {
+                ""
+            };
+            return (
+                format!("{what}: {}.{first}", seconds(job.seconds())),
+                Tone::Plain,
+            );
+        }
+        if let Some(blocked) = self.blocked(false) {
+            return (blocked.short, Tone::Warn);
+        }
+        match &self.last {
+            Last::BuildFailed => {
+                let errors = self
+                    .problems
+                    .iter()
+                    .filter(|problem| problem.level == Level::Error)
+                    .count();
+                let place = self
+                    .trouble
+                    .as_ref()
+                    .and_then(|trouble| trouble.diagnostic.as_ref())
+                    .filter(|error| error.in_sketch && error.line > 0);
+                return match (errors, place) {
+                    (1, Some(error)) => (format!("One error, on line {}. Lia explains it on the right.", error.line), Tone::Bad),
+                    (0, _) => ("The build failed before it reached your program. The Output tab says why.".to_string(), Tone::Bad),
+                    (count, _) => (format!("{count} errors. Start with the first: the others often follow from it."), Tone::Bad),
+                };
+            }
+            Last::UploadFailed => {
+                return (
+                    "The program did not get onto the board. Lia says what to check.".to_string(),
+                    Tone::Bad,
+                )
+            }
+            _ => {}
+        }
+        if let Some(run) = &self.lesson {
+            let step = run.current();
+            if let Some(task) = &step.task {
+                if !self.task_done() {
+                    return (task.clone(), Tone::Ours);
+                }
+            }
+            if step.quiz.is_some() && !self.may_go_on() {
+                return ("Answer Lia's question to go on.".to_string(), Tone::Ours);
+            }
+            return (
+                format!(
+                    "Step {} of {}. Read what Lia says, then press Next.",
+                    run.step + 1,
+                    run.lesson.steps.len()
+                ),
+                Tone::Plain,
+            );
+        }
+        match &self.last {
+            Last::Built { .. } if !self.board.can_upload() => ("It builds. Liyab cannot put it on this board itself yet: the Board tab says what does.".to_string(), Tone::Good),
+            Last::Built { .. } if self.takes_a_file() => ("It builds. Press Upload (Ctrl+U), then hold the BOOT button of the board and plug it in.".to_string(), Tone::Good),
+            Last::Built { .. } if self.port.is_empty() => ("It builds. Plug the board in with a USB cable to put the program on it.".to_string(), Tone::Good),
+            Last::Built { .. } => (format!("It builds. Press Upload (Ctrl+U) to put it on the board on {}.", self.port), Tone::Good),
+            Last::Uploaded { .. } => ("It is on the board. Open the Serial tab to read what the chip says.".to_string(), Tone::Good),
+            _ => ("Press Verify (Ctrl+R) to check this program. It builds the program without touching the board.".to_string(), Tone::Plain),
+        }
+    }
+
+    // ----- a run worked by a script -----
+
+    fn run_script(&mut self, ctx: &egui::Context) {
+        // A script types as a person does: a key at a time, and Lia sees each one.
+        if self.now() >= self.next_key {
+            if let Some(key) = self.keys_to_type.pop_front() {
+                self.buffer.text.push(key);
+                self.next_key = self.now() + 0.07;
+                let now = self.now();
+                self.studio.typed(now);
+                ctx.request_repaint();
+            }
+        }
+        if self.script.is_empty() && !self.quitting {
+            return;
+        }
+        while !self.quitting {
+            match picture_asked_for(self.shots.len(), self.shot_asked, self.now()) {
+                Picture::Go => {}
+                Picture::Wait => break,
+                Picture::Lost => {
+                    // Said on the way out, as a wrong `expect` is: a run that is a
+                    // picture short must not look like a whole one.
+                    for path in self.shots.drain(..) {
+                        println!(
+                            "shot {}\n  did not come within {PICTURE_PATIENCE} seconds.",
+                            path.display()
+                        );
+                    }
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                    break;
+                }
+            }
+            if self.now() < self.waiting_until || (self.waiting_for_build && self.building()) {
+                break;
+            }
+            self.waiting_for_build = false;
+            let Some(command) = self.script.pop_front() else {
+                break;
+            };
+            match command {
+                Command::Wait(seconds) => self.waiting_until = self.now() + seconds as f64,
+                Command::Board(id) => match boards::find(&id) {
+                    Some(board) => self.choose_board(board),
+                    None => eprintln!("script: there is no board called {id}"),
+                },
+                Command::Example(id) => self.show_example(&id),
+                Command::Lesson(id) => self.open_lesson(&id),
+                Command::Step(number) => self.show_step(number.saturating_sub(1)),
+                Command::Next => self.next_step(),
+                Command::Back => self.back_step(),
+                Command::Answer(choice) => self.answer(choice.saturating_sub(1)),
+                Command::Rail(name) => self.rail = Rail::named(&name),
+                Command::Tab(name) => {
+                    self.workspace.reveal_dock();
+                    self.tab = match name.as_str() {
+                        "problems" => Tab::Problems,
+                        "serial" => Tab::Serial,
+                        "debug" => Tab::Debug,
+                        _ => Tab::Output,
+                    }
+                }
+                Command::Focus => self.toggle_focus(),
+                Command::Closing(at) => self.begin_leaving(ctx, Some(at)),
+                Command::Tuck(share) => self.tuck = Some(Tuck::Held(share)),
+                Command::Fullscreen => {
+                    let on = !self.full_screen;
+                    self.set_full_screen(ctx, on);
+                }
+                Command::Zoom(how) => match how.as_str() {
+                    "in" => self.zoom_by(0.1),
+                    "out" => self.zoom_by(-0.1),
+                    "reset" => self.zoom_to(1.0),
+                    "fit" => self.workspace.fit_zoom = true,
+                    percent => match percent.trim_end_matches('%').trim().parse::<f32>() {
+                        Ok(percent) => self.zoom_to(percent / 100.0),
+                        Err(_) => eprintln!("script: zoom is in, out, reset, fit or a number of hundredths, not `{how}`"),
+                    },
+                },
+                Command::Drag(which, size) => {
+                    let size = (size > 0.0).then_some(size);
+                    match which.as_str() {
+                        "list" => self.settings.list_width = size,
+                        "lia" => self.settings.lia_width = size,
+                        "output" => self.settings.output_height = size,
+                        _ => eprintln!("script: drag moves the border of list, lia or output, not `{which}`"),
+                    }
+                }
+                Command::Pose(name) => {
+                    match Pose::ALL.into_iter().find(|pose| format!("{pose:?}").eq_ignore_ascii_case(&name)) {
+                        Some(pose) => self.studio.gesture(pose, self.now(), 2.4),
+                        None => eprintln!("script: Lia has no pose called `{name}`"),
+                    }
+                }
+                Command::Dock => self.toggle_dock(),
+                Command::Filter(filter) => self.workspace.lesson_filter = filter,
+                Command::Side(name) => {
+                    self.side = match name.as_str() {
+                        "board" => Side::Board,
+                        "ask" => Side::Ask,
+                        _ => Side::Lia,
+                    }
+                }
+                Command::Ask(question) => self.ask_lia(&question),
+                Command::Library(name) => {
+                    if let Some(index) = project::LIBRARIES.iter().position(|lib| lib.name == name)
+                    {
+                        self.rail = Some(Rail::Libraries);
+                        self.toggle_lib(index);
+                    } else if let Some(index) = project::KIT_LIBRARIES
+                        .iter()
+                        .position(|library| library.word == name || library.name == name)
+                    {
+                        // A Liyab library is not added: its card is opened, as a click does.
+                        self.show_kit_library(index);
+                        self.studio.bring_kit_into_view = true;
+                    } else if let Some(shelf) = Shelf::named(&name) {
+                        self.rail = Some(Rail::Libraries);
+                        self.studio.shelf = shelf;
+                    } else {
+                        eprintln!("script: unknown library {name}");
+                        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                        self.quitting = true;
+                    }
+                }
+                Command::Debug => self.start_debug(),
+                Command::Advance(count) => self.debug_step(count.min(256) as isize),
+                Command::Boot => self.debug_press(),
+                Command::Intro => self.open_intro(true),
+                Command::Opening(at) => self.hold_intro(at),
+                Command::LandingPreview => self.preview_landing(),
+                Command::Camera => self.studio.close_camera = !self.studio.close_camera,
+                Command::Turn(stop) => self.studio.turn.set(stop.min(24) as f32 / 24.0, self.now()),
+                Command::Gesture => {
+                    self.studio.gesture(Pose::Heart, self.now(), 2.0);
+                }
+                Command::Verify => self.verify(false),
+                Command::WaitBuild => self.waiting_for_build = true,
+                Command::Replace(old, new) => {
+                    if self.buffer.text.contains(&old) {
+                        self.buffer.text = self.buffer.text.replacen(&old, &new, 1);
+                    } else {
+                        eprintln!("script: the editor has no `{old}` to replace");
+                    }
+                }
+                Command::Type(text) => self.keys_to_type.extend(text.chars()),
+                Command::Goto(line) => self.jump_to = Some(line),
+                Command::Hear(line) => self.hear(line),
+                Command::Shot(path) => {
+                    self.shots.push_back(path);
+                    self.shot_asked = self.now();
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(
+                        egui::UserData::default(),
+                    ));
+                    // The picture is of the next frame. Nothing else happens until it has
+                    // come, and not sooner than a quarter of a second.
+                    self.waiting_until = self.now() + 0.25;
+                }
+                Command::Grow(times) => {
+                    let once = self.buffer.text.clone();
+                    self.buffer.text = once.repeat(times.max(1));
+                    self.cost = (0.0, 0);
+                    self.cost_whole = (0.0, 0);
+                }
+                Command::Cost(label) => self.write_cost(&label),
+                Command::Leave => self.close_lesson(),
+                Command::Expect(place, text) => {
+                    let found = self.says(&place);
+                    if !found.contains(&text) {
+                        // Said on the way out. The rest of the script is not run: what
+                        // follows a wrong screen says nothing about a right one.
+                        println!("expect {place} {text}\n  is not what it says. It says: {found}");
+                        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                        self.script.clear();
+                        self.quitting = true;
+                    }
+                }
+                Command::Quit => self.quitting = true,
+            }
+        }
+        ctx.request_repaint();
+    }
+
+    /// What a part of the window says, so that a script can hold it to its word: the bar
+    /// at the bottom, Lia, the Output tab, the editor, the last answer in Ask, the step of
+    /// the debugger. It is read from what the window is drawn from, not from the picture.
+    fn says(&self, place: &str) -> String {
+        match place {
+            "bar" => self.hint().0,
+            "zoom" => format!("{} %", self.settings.zoom_percent()),
+            "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
+            "ask" => self
+                .studio
+                .reply
+                .as_ref()
+                .map(|r| format!("{} {}", r.title, r.text))
+                .unwrap_or_default(),
+            "debug" => {
+                let dbg = &self.studio.debug;
+                match dbg.trace.frames.get(dbg.index) {
+                    Some(frame) => format!(
+                        "Step {}, line {}: {}",
+                        dbg.index + 1,
+                        frame.line,
+                        frame.effect
+                    ),
+                    None => dbg.trace.end.clone(),
+                }
+            }
+            "lia" => match &self.lesson {
+                Some(run) => run.current().say.clone(),
+                // Her greeting is shown in the words she speaks it in.
+                None if self.said.starts_with("Hello, I am Lia.") => {
+                    crate::voice::words("hello").unwrap_or(&self.said).to_string()
+                }
+                None => self.said.clone(),
+            },
+            "output" => self
+                .output
+                .iter()
+                .map(|line| line.text.as_str())
+                .collect::<Vec<_>>()
+                .join("\n"),
+            _ => self.buffer.text.clone(),
+        }
+    }
+
+    /// Writes down how long a frame has taken since the last time this was asked, in a
+    /// file in Liyab's home, and starts counting again.
+    fn write_cost(&mut self, label: &str) {
+        let average = |(total, frames): (f64, u32)| {
+            if frames == 0 {
+                0.0
+            } else {
+                1000.0 * total / frames as f64
+            }
+        };
+        let line = format!(
+            "{label}: {} lines, drawing {:.2} ms a frame, the whole frame {:.2} ms, over {} frames\n",
+            self.buffer.text.lines().count(),
+            average(self.cost),
+            average(self.cost_whole),
+            self.cost.1
+        );
+        eprint!("{line}");
+        let path = self.paths.home.join("measured.txt");
+        let before = std::fs::read_to_string(&path).unwrap_or_default();
+        let _ = std::fs::create_dir_all(&self.paths.home);
+        let _ = std::fs::write(&path, before + &line);
+        self.cost = (0.0, 0);
+        self.cost_whole = (0.0, 0);
+    }
+
+    /// Saves the pictures a script asked for: they arrive a frame or two after the asking.
+    fn keep_pictures(&mut self, ctx: &egui::Context) {
+        let pictures: Vec<_> = ctx.input(|input| {
+            input
+                .events
+                .iter()
+                .filter_map(|event| match event {
+                    egui::Event::Screenshot { image, .. } => Some(image.clone()),
+                    _ => None,
+                })
+                .collect()
+        });
+        for picture in pictures {
+            let Some(path) = self.shots.pop_front() else {
+                continue;
+            };
+            if let Some(folder) = path.parent() {
+                let _ = std::fs::create_dir_all(folder);
+            }
+            let saved = image::save_buffer(
+                &path,
+                picture.as_raw(),
+                picture.width() as u32,
+                picture.height() as u32,
+                image::ColorType::Rgba8,
+            );
+            if let Err(error) = saved {
+                eprintln!("could not save {}: {error}", path.display());
+            }
+        }
+        if self.quitting && self.shots.is_empty() {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+    }
+
+    fn keys(&mut self, ctx: &egui::Context) {
+        use egui::{Key, KeyboardShortcut, Modifiers};
+        let pressed = |key: Key| {
+            ctx.input_mut(|input| {
+                input.consume_shortcut(&KeyboardShortcut::new(Modifiers::COMMAND, key))
+            })
+        };
+        // F11 is the whole screen, as everywhere. With Shift it is the editor alone.
+        if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::F11)) {
+            self.toggle_focus();
+        } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F11)) {
+            let on = !self.full_screen;
+            self.set_full_screen(ctx, on);
+        }
+        // The size of the editor's text.
+        if pressed(Key::Equals) || pressed(Key::Plus) {
+            self.zoom_by(0.1);
+        }
+        if pressed(Key::Minus) {
+            self.zoom_by(-0.1);
+        }
+        if pressed(Key::Num0) {
+            self.zoom_to(1.0);
+        }
+        if pressed(Key::Num9) {
+            self.workspace.fit_zoom = true;
+        }
+        if self.workspace.focus
+            && !ctx.memory(|m| m.any_popup_open())
+            && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
+        {
+            self.workspace.focus = false;
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::F10)) {
+            if self.debug_visible() {
+                self.studio.debug.playing = false;
+                self.debug_step(-1);
+            }
+        } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F10)) {
+            if !self.debug_visible() || self.studio.debug.trace.frames.is_empty() {
+                self.start_debug();
+            } else {
+                self.studio.debug.playing = false;
+                self.debug_step(1);
+            }
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F5)) {
+            if !self.debug_visible() || self.studio.debug.trace.frames.is_empty() {
+                self.start_debug();
+            }
+            let dbg = &mut self.studio.debug;
+            if dbg.index + 1 < dbg.trace.frames.len() {
+                dbg.playing = !dbg.playing;
+            }
+        }
+        if pressed(Key::J) {
+            self.toggle_dock();
+        }
+        if pressed(Key::R) {
+            self.verify(false);
+        }
+        if pressed(Key::U) {
+            self.verify(true);
+        }
+        if pressed(Key::S) {
+            if let Err(error) = self.save() {
+                self.note(error);
+            }
+        }
+    }
+}
+
+impl eframe::App for App {
+    fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        self.hear_job();
+        self.hear_monitor();
+        // A line that waited for the end of another gets its turn.
+        self.studio.voice.tick();
+        // What is plugged in is looked at again every two seconds: it costs nothing to
+        // ask, and a board that was just plugged in should simply appear.
+        if self.now() - self.ports_asked > 2.0 && !self.building() {
+            self.ports_asked = self.now();
+            self.ports = ports::list();
+            if !self.ports.iter().any(|port| port.name == self.port) {
+                let had_one = !self.port.is_empty();
+                self.port = ports::likely(&self.ports)
+                    .map(|port| port.name.clone())
+                    .unwrap_or_default();
+                // A board was plugged in, or the one there was pulled out: she sees it.
+                let now = self.now();
+                if !self.port.is_empty() {
+                    self.studio.fidget(Pose::Plug, now, 1.8);
+                } else if had_one {
+                    self.studio.fidget(Pose::Shrug, now, 1.8);
+                }
+            }
+        }
+        // What a step asks for stays done once it was seen to be done.
+        let asks = self
+            .lesson
+            .as_ref()
+            .is_some_and(|run| !run.ticked && run.current().check.is_some());
+        if asks && self.task_done() {
+            if let Some(run) = &mut self.lesson {
+                run.ticked = true;
+            }
+            // The student did what the step asked: a nod, if her hand is out to it.
+            self.studio.nod();
+        }
+        self.studio.want = self.attention();
+        self.run_script(ctx);
+        if self.fill_first {
+            // The window is made at an ordinary size and then fills the screen, so that
+            // stepping down from the whole screen gives a window of a sensible size.
+            self.fill_first = false;
+            self.full_screen = true;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(true));
+        }
+        // Somebody asked Windows to close the window: Alt+F4, the taskbar. It closes
+        // as it does from its own button, with its closing.
+        let asked_to_close = ctx.input(|input| input.viewport().close_requested());
+        if asked_to_close && !self.left && !self.quitting && !self.scripted {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.leave(ctx);
+        }
+        if self.outro_frame(ctx) {
+            self.keep_pictures(ctx);
+            return;
+        }
+        if self.intro_frame(ctx) {
+            self.keep_pictures(ctx);
+            return;
+        }
+        if self.leaving.is_none() {
+            self.keys(ctx);
+        }
+        // Step once, before either view samples the LED, line or locals.
+        if self.debug_visible()
+            && self.studio.debug.playing
+            && self.now() >= self.studio.debug.advance
+        {
+            self.studio.debug.advance = self.now() + 0.48;
+            self.debug_step(1);
+        }
+
+        self.places.clear();
+        let before = Instant::now();
+        self.draw(ctx);
+        self.popup(ctx);
+        self.tuck_frame(ctx);
+        self.cost.0 += before.elapsed().as_secs_f64();
+        self.cost.1 += 1;
+        if let Some(whole) = frame.info().cpu_usage {
+            self.cost_whole.0 += whole as f64;
+            self.cost_whole.1 += 1;
+        }
+
+        self.keep_pictures(ctx);
+        // Lia blinks and the build clock ticks without anybody moving the mouse.
+        let soon = if self.studio.voice.active() || self.studio.debug.playing {
+            55
+        } else if self.building() || self.talking() || self.monitor.is_some() {
+            80
+        } else if !self.settings.reduced_motion && self.side != Side::Board {
+            125
+        } else {
+            400
+        };
+        ctx.request_repaint_after(std::time::Duration::from_millis(soon));
+    }
+
+    fn on_exit(&mut self) {
+        self.keep_changes();
+        self.settings.port = self.port.clone();
+        // A run worked by a script leaves no trace in what the user's own runs remember.
+        if !self.scripted {
+            let _ = self.settings.save(&self.paths.settings());
+        }
+    }
+}
+
+/// A text with every space and line end taken out, for seeing whether a student typed
+/// what was asked without minding how they spaced it.
+pub fn squeezed(text: &str) -> String {
+    text.chars()
+        .filter(|letter| !letter.is_whitespace())
+        .collect()
+}
+
+/// A text broken into lines of at most `width` characters, at its spaces. A word longer
+/// than that keeps a line to itself.
+pub fn wrapped(text: &str, width: usize) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut line = String::new();
+    for word in text.split_whitespace() {
+        if !line.is_empty() && line.chars().count() + 1 + word.chars().count() > width {
+            lines.push(std::mem::take(&mut line));
+        }
+        if !line.is_empty() {
+            line.push(' ');
+        }
+        line.push_str(word);
+    }
+    if !line.is_empty() {
+        lines.push(line);
+    }
+    lines
+}
+
+/// A text a sentence at a time, so that each can have a line of its own.
+pub fn sentences(text: &str) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut rest = text.trim();
+    // A sentence ends at a full stop that a space and a capital letter follow.
+    while let Some(at) = rest
+        .char_indices()
+        .find(|(at, letter)| {
+            *letter == '.'
+                && rest[at + 1..].starts_with(' ')
+                && rest[at + 2..]
+                    .chars()
+                    .next()
+                    .is_some_and(char::is_uppercase)
+        })
+        .map(|(at, _)| at)
+    {
+        found.push(rest[..=at].to_string());
+        rest = rest[at + 1..].trim_start();
+    }
+    if !rest.is_empty() {
+        found.push(rest.to_string());
+    }
+    found
+}
+
+pub fn seconds(seconds: f32) -> String {
+    if seconds < 90.0 {
+        format!("{seconds:.0} s")
+    } else {
+        format!(
+            "{} min {:02} s",
+            (seconds / 60.0) as u32,
+            (seconds % 60.0) as u32
+        )
+    }
+}
+
+pub fn kilobytes(bytes: u64) -> String {
+    format!("{:.0} kB", bytes as f64 / 1024.0)
+}
+
+pub fn megabytes(bytes: u64) -> String {
+    let megabytes = bytes as f64 / (1024.0 * 1024.0);
+    if megabytes >= 1.0 {
+        format!("{megabytes:.0} MB")
+    } else {
+        kilobytes(bytes)
+    }
+}
+
+/// A part of a file's name: its letters, or a number in it taken as a number.
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum NamePart {
+    Text(String),
+    Number(u64),
+}
+
+/// A file's name cut into letters and numbers, to sort names the way they are read:
+/// `blink` before `blink-2`, and `blink-10` after `blink-9`.
+fn reading_order(path: &std::path::Path) -> Vec<NamePart> {
+    let name = path
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().to_lowercase())
+        .unwrap_or_default();
+    let mut parts = Vec::new();
+    let mut letters = String::new();
+    let mut digits = String::new();
+    for letter in name.chars() {
+        if letter.is_ascii_digit() {
+            if !letters.is_empty() {
+                parts.push(NamePart::Text(std::mem::take(&mut letters)));
+            }
+            digits.push(letter);
+        } else {
+            if !digits.is_empty() {
+                // A number too long to count sorts as the largest there is.
+                parts.push(NamePart::Number(digits.parse().unwrap_or(u64::MAX)));
+                digits.clear();
+            }
+            letters.push(letter);
+        }
+    }
+    if !letters.is_empty() {
+        parts.push(NamePart::Text(letters));
+    }
+    if !digits.is_empty() {
+        parts.push(NamePart::Number(digits.parse().unwrap_or(u64::MAX)));
+    }
+    parts
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sketches_are_listed_the_way_their_names_are_read() {
+        let mut names = [
+            "blink-10.rs",
+            "wifi-join.rs",
+            "blink-2.rs",
+            "Blink-9.rs",
+            "blink.rs",
+            "adc2.rs",
+            "adc10.rs",
+        ]
+        .map(PathBuf::from);
+        names.sort_by_cached_key(|path| reading_order(path));
+        let read: Vec<String> = names
+            .iter()
+            .map(|path| path.to_string_lossy().to_string())
+            .collect();
+        assert_eq!(
+            read,
+            [
+                "adc2.rs",
+                "adc10.rs",
+                "blink.rs",
+                "blink-2.rs",
+                "Blink-9.rs",
+                "blink-10.rs",
+                "wifi-join.rs"
+            ]
+        );
+    }
+
+    #[test]
+    fn the_file_of_the_program_carries_the_name_in_full() {
+        // The build script cannot read the name from the core, so it is held to it here.
+        let build_script = include_str!("../build.rs");
+        for field in ["ProductName", "FileDescription"] {
+            let said = format!(".set(\"{field}\", \"{}\")", liyab_core::FULL_NAME);
+            assert!(build_script.contains(&said), "{field} is not {}", liyab_core::FULL_NAME);
+        }
+        assert!(env!("CARGO_PKG_DESCRIPTION").starts_with(&liyab_core::announced()));
+    }
+
+    #[test]
+    fn a_script_names_each_part_of_the_libraries_list() {
+        assert_eq!(Shelf::named("liyab"), Some(Shelf::Liyab));
+        assert_eq!(Shelf::named("crates"), Some(Shelf::Crates));
+        assert_eq!(Shelf::named("in use"), Some(Shelf::InUse));
+        assert_eq!(Shelf::named("Servo"), None);
+        // A name is one thing only: a crate, a Liyab library or a part of the list.
+        for library in project::KIT_LIBRARIES {
+            assert!(Shelf::named(library.word).is_none() && Shelf::named(library.name).is_none());
+            assert!(project::LIBRARIES.iter().all(|lib| lib.name != library.word && lib.name != library.name));
+        }
+        assert_eq!(Shelf::default(), Shelf::Liyab);
+    }
+
+    #[test]
+    fn a_long_sentence_is_broken_at_its_spaces() {
+        assert_eq!(wrapped("one two three", 7), ["one two", "three"]);
+        assert_eq!(
+            wrapped("a_word_that_is_too_long to fit", 8),
+            ["a_word_that_is_too_long", "to fit"]
+        );
+        assert_eq!(wrapped("short", 84), ["short"]);
+        assert!(wrapped("  ", 84).is_empty());
+    }
+
+    #[test]
+    fn a_text_is_cut_into_its_sentences() {
+        assert_eq!(
+            sentences("It needs a nightly Rust. Liyab has no recipe yet."),
+            ["It needs a nightly Rust.", "Liyab has no recipe yet."]
+        );
+        assert_eq!(
+            sentences("Its pins work at 3.3 V. 5 V on a pin harms the chip."),
+            ["Its pins work at 3.3 V. 5 V on a pin harms the chip."],
+            "a figure does not start a sentence"
+        );
+        assert_eq!(sentences("One sentence"), ["One sentence"]);
+        assert!(sentences("").is_empty());
+    }
+
+    #[test]
+    fn what_a_student_typed_is_found_however_it_is_spaced() {
+        assert!(squeezed("delay . delay_millis( 100 );\n").contains(&squeezed("delay_millis(100)")));
+        assert!(!squeezed("delay_millis(500)").contains(&squeezed("delay_millis(100)")));
+    }
+
+    #[test]
+    fn times_and_sizes_are_said_in_words_a_person_uses() {
+        assert_eq!(seconds(3.4), "3 s");
+        assert_eq!(seconds(751.0), "12 min 31 s");
+        assert_eq!(kilobytes(59_392), "58 kB");
+        assert_eq!(megabytes(4 * 1024 * 1024), "4 MB");
+        assert_eq!(megabytes(8 * 1024), "8 kB");
+    }
+
+    #[test]
+    fn a_list_is_found_by_its_name() {
+        assert_eq!(Rail::named("lessons"), Some(Rail::Lessons));
+        assert_eq!(Rail::named("Boards"), Some(Rail::Boards));
+        assert_eq!(Rail::named("none"), None);
+    }
+
+    #[test]
+    fn a_script_waits_for_the_picture_it_asked_for() {
+        // No picture is waited for: the script goes on.
+        assert_eq!(picture_asked_for(0, 10.0, 99.0), Picture::Go);
+        // A frame that took longer than the quarter of a second a script used to wait.
+        // The picture has not come, so the next command must not be worked yet.
+        assert_eq!(picture_asked_for(1, 10.0, 10.3), Picture::Wait);
+        assert_eq!(picture_asked_for(2, 10.0, 14.0), Picture::Wait);
+        // One that never comes ends the run as failed. It does not hold it for ever.
+        assert_eq!(
+            picture_asked_for(1, 10.0, 10.0 + PICTURE_PATIENCE),
+            Picture::Lost
+        );
+    }
+
+    #[test]
+    fn a_program_is_built_in_a_project_named_after_where_it_came_from() {
+        let lesson = Buffer {
+            name: "blink".into(),
+            origin: Origin::Lesson {
+                lesson: "your-first-light".into(),
+                program: "blink".into(),
+            },
+            text: "a".into(),
+            saved: "a".into(),
+        };
+        assert_eq!(lesson.project_name(), "lesson-your-first-light-blink");
+        assert!(!lesson.changed());
+        let example = Buffer {
+            name: "blink".into(),
+            origin: Origin::Example("blink".into()),
+            text: "b".into(),
+            saved: "a".into(),
+        };
+        assert_eq!(example.project_name(), "example-blink");
+        assert!(example.changed());
+    }
+}

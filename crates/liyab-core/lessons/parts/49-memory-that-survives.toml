@@ -1,0 +1,44 @@
+id = "memory-that-survives"
+title = "Memory that survives: an EEPROM"
+shelf = "parts"
+minutes = 7
+about = "A number that is still there after the power was off: reading, writing, waiting, and wearing out."
+sources = ["Microchip: AT24C32 datasheet", "The Embedded Rust Book: memory", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "Everything a sketch keeps in its variables is gone when the power goes. An EEPROM is a small memory chip that keeps what is written to it, for decades, with no power at all. This sketch uses one to count how often the board has started."
+code = "memory"
+
+[[step]]
+say = "The chip is thousands of numbered bytes. To read, the place is sent first, as two bytes of address, and then as many bytes as wanted are read from there on."
+focus = [37, 38]
+
+[[step]]
+say = "Four bytes make a u32. from_le_bytes puts them together, and to_le_bytes takes a u32 apart again. A number in memory is always only bytes, and somebody has to agree on their order."
+focus = [40, 40]
+
+[[step]]
+say = "A chip that was never written holds all ones in every byte. Read as a number, that is the largest u32 there is. The sketch takes that to mean: nothing here yet, begin at nought."
+focus = [42, 44]
+
+[[step]]
+say = "To write, the place is sent and then the bytes, in one message. After that the chip is busy for some milliseconds, burning them in, and answers nobody. So the sketch waits."
+focus = [51, 52]
+
+[[step]]
+say = "Verify it. On a board, press reset a few times, and the count in the serial monitor goes up by one each time."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "One caution. Each byte of an EEPROM can be written about a million times, and then it wears out. Once at every start is nothing. Once in every round of a fast loop would use it up in an afternoon."
+
+[step.quiz]
+ask = "Why does the sketch wait after writing to the EEPROM?"
+choices = ["The chip needs time to store the bytes and does not answer meanwhile", "To save power", "So that the number can be read by a person"]
+right = 0
+why = "Storing takes a few milliseconds. A read or a write sent during that time gets no answer."
+
+[code.memory]
+esp = "@eeprom"

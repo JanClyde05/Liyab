@@ -1,0 +1,50 @@
+# Isolated exercises only. No port is opened and no firmware is written.
+intro
+wait 2.75
+shot scratch\shots\08-intro.png
+wait 2.9
+board esp32-c3-supermini
+example blink
+side lia
+gesture
+wait 0.25
+shot scratch\shots\08-heart.png
+ask Why is the LED inverted?
+expect ask GPIO8
+expect ask low
+wait 0.25
+shot scratch\shots\08-ask.png
+ask How can I blink faster?
+expect ask Blink timing
+ask Explain my sketch
+expect ask simulation
+ask E0382
+expect ask given away
+ask ESP-NOW
+expect ask router
+side lia
+library heapless
+expect editor use heapless as _; // added by Liyab
+wait 0.25
+shot scratch\shots\08-shelf.png
+library heapless
+rail lessons
+debug
+advance 4
+expect debug Step 5
+wait 0.25
+shot scratch\shots\08-debug.png
+example button
+debug
+advance 2
+boot
+advance 5
+expect debug Step 8
+wait 0.25
+shot scratch\shots\08-button.png
+example blink
+tab output
+landing-preview
+wait 0.45
+shot scratch\shots\08-preview.png
+quit

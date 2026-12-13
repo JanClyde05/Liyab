@@ -1,0 +1,786 @@
+//! What an error means, said to somebody who is new to it.
+//!
+//! Rust's compiler explains itself better than most, in the words of a programmer:
+//! "borrow", "moved", "trait bound", "lifetime". Research on beginners and error messages
+//! says the same thing every time (`docs/RESEARCH.md`, section 9): a full sentence, no
+//! jargon, short, and what to do next. So each error a student is likely to meet has, here,
+//! what it means in plain words and what to try, in the order to try it. The compiler's own
+//! message is always shown beside it: this adds to it and never replaces it.
+//!
+//! The same is done for what the linker, cargo and the upload tool say, which are harder
+//! still: they are the walls a beginner hits before the first light blinks.
+
+use crate::runner::Diagnostic;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Help {
+    /// The error in a few words.
+    pub title: &'static str,
+    /// What it means.
+    pub means: &'static str,
+    /// What to try, first things first.
+    pub try_this: &'static [&'static str],
+    /// The lesson about it, by id, when one is written.
+    pub lesson: Option<&'static str>,
+}
+
+const fn help(
+    title: &'static str,
+    means: &'static str,
+    try_this: &'static [&'static str],
+    lesson: Option<&'static str>,
+) -> Help {
+    Help {
+        title,
+        means,
+        try_this,
+        lesson,
+    }
+}
+
+/// By the compiler's own number for the error.
+pub fn of_code(code: &str, message: &str) -> Option<Help> {
+    Some(match code {
+        "E0382" => help(
+            "This value was already given away",
+            "In Rust a value has one owner. When you pass it to a function or assign it to another name, it moves there, and the old name is empty. Here the old name is used after the move.",
+            &[
+                "If the function only needs to use the value, lend it instead: write & (to look) or &mut (to change) in front of it, and in the function's parameter.",
+                "If you need it in two places and it is small, like a number, it is copied by itself. A pin or a peripheral is never copied: there is only one of it on the chip.",
+                "Look at the line the compiler marks as 'value moved here'. That is where it went.",
+            ],
+            Some("who-owns-the-pin"),
+        ),
+        "E0499" => help(
+            "Two things want to change this at the same time",
+            "Only one part of a program may hold the right to change a value at a time. Here a second &mut is taken while the first is still in use.",
+            &[
+                "Finish using the first one before taking the second: keep each in its own short block.",
+                "If two parts really must share it, the lessons on sharing show the tools made for that.",
+            ],
+            Some("lending-the-light"),
+        ),
+        "E0502" => help(
+            "Something is reading this while something else wants to change it",
+            "While a value is lent out to be read (&), it cannot also be lent out to be changed (&mut). That keeps a reader from seeing it half changed.",
+            &["Use the reading borrow for the last time before the line that changes the value."],
+            Some("lending-the-light"),
+        ),
+        "E0505" | "E0507" => help(
+            "This value is still lent out, so it cannot be given away",
+            "Something still holds a reference to the value, and here it is moved away from under that reference.",
+            &["Let the reference end first, or lend the value here too instead of moving it."],
+            Some("who-owns-the-pin"),
+        ),
+        "E0596" => help(
+            "This was not declared as something that changes",
+            "Rust asks you to say so when a value will change: `let mut` instead of `let`. A light that is switched is changed.",
+            &["Add `mut` after `let` where the name is first declared.", "If it is a parameter of a function, it wants `&mut` where it is `&`."],
+            Some("when-it-goes-red"),
+        ),
+        "E0384" => help(
+            "A second value is given to a name that was not made to change",
+            "`let` makes a name for one value. To give it another later, declare it with `let mut`.",
+            &["Add `mut` after `let` where the name is declared."],
+            Some("names-for-values"),
+        ),
+        "E0308" => help(
+            "A value of one kind is used where another kind is wanted",
+            "Every value in Rust has a type, and they are not mixed by themselves: a u8 is not a u32, a number is not a level of a pin, and a function that never ends (`-> !`) must really never end.",
+            &[
+                "Read the two types the compiler names: 'expected' is what this place wants, 'found' is what you gave it.",
+                "A number of another size is converted on purpose: `x as u32`, or `u32::from(x)`.",
+                "If it says it expected `!`, the function must end in a `loop` that never stops.",
+            ],
+            Some("numbers-have-sizes"),
+        ),
+        "E0277" if message.contains("`?` operator") => help(
+            "The question mark has nobody to hand the failure to",
+            "`?` means: if this failed, stop here and hand the failure to whoever called this function. So the function it is in must itself return a `Result` or an `Option`.",
+            &["Move the lines into a function that returns `Result`, and deal with the failure where that function is called, with `match` or `if let`."],
+            Some("result"),
+        ),
+        "E0277" if message.contains(": From<") => help(
+            "This conversion could lose part of the number, so it is not done quietly",
+            "`into()` and `from()` exist only where every value fits: a u8 always fits in a u32. The other way round a large number would have to be cut, and Rust wants you to say what should happen then.",
+            &[
+                "`u8::try_from(x)` gives a Result: the number if it fits, an error if it does not.",
+                "`x as u8` keeps the lowest bits and drops the rest without a word. Use it only when that is what you mean.",
+            ],
+            Some("converting"),
+        ),
+        "E0277" if message.contains("cannot be formatted") || message.contains("doesn't implement") => help(
+            "This kind of value cannot be printed this way",
+            "`{}` prints what is meant for people to read; `{:?}` prints what is meant for the programmer. Not every type has both.",
+            &["Try `{:?}` in place of `{}`."],
+            None,
+        ),
+        "E0277" => help(
+            "This type cannot do what is asked of it here",
+            "A function or an operator asks for a type that has some ability (a trait), and the type you gave does not have it. The compiler names the ability after 'the trait'.",
+            &[
+                "Read which trait is missing and for which type: often it is the wrong type, and a conversion mends it.",
+                "With a pin or a bus, it often means the pin was set up in another mode than the driver wants.",
+            ],
+            None,
+        ),
+        "E0425" | "E0412"
+            if message.contains("`String`")
+                || message.contains("`Vec`")
+                || message.contains("`Box`") =>
+        {
+            help(
+                "This type needs memory that grows, and a chip has none to give",
+                "`String`, `Vec` and `Box` ask an operating system for more memory as they grow. A small chip has no one to ask. Text that is fixed is a `&str`, and what grows up to a known size comes from the heapless library.",
+                &[
+                    "For fixed text, write `&str`.",
+                    "For text or a list that grows, use `heapless::String<N>` or `heapless::Vec<T, N>`, where N is the most it may hold.",
+                ],
+                Some("text-on-a-chip"),
+            )
+        }
+        "E0425" if message.contains("cannot find type") => help(
+            "There is no type with this name here",
+            "A type is named that the program has not brought in.",
+            &["Add it to the `use` line of its crate. The compiler often says which line under 'help'."],
+            None,
+        ),
+        "E0004" => help(
+            "This match leaves a case out",
+            "A `match` must say what happens for every value the thing can have. The compiler names the cases that have no arm.",
+            &[
+                "Add an arm for each case it names.",
+                "Or end with `_ => ...` for everything else. Do that only when everything else really is alike: it also swallows cases that are added later.",
+            ],
+            Some("match"),
+        ),
+        "E0046" => help(
+            "This impl leaves out part of what the trait asks for",
+            "A trait is a list of what a type must be able to do. An `impl` of it has to write every function on that list which has no body of its own.",
+            &["Add the functions the compiler names, with the same names and arguments as in the trait."],
+            Some("traits"),
+        ),
+        "E0594" => help(
+            "A value that was not made to change is being changed",
+            "A `static`, and a name without `mut`, hold one value for good.",
+            &[
+                "For a name made with `let`, add `mut` after `let`.",
+                "A `static` that changes needs a guard, because an interrupt could change it at the same moment: a `Mutex<Cell<u32>>`, or an atomic such as `AtomicU32`.",
+            ],
+            Some("const-and-static"),
+        ),
+        "E0070" => help(
+            "A value is given to something that cannot hold one",
+            "On the left of `=` there has to be a place that can change. A `const`, a number, and what a function hands back are not such places.",
+            &["A `const` never changes. If the value has to change, make it a `let mut` inside the function."],
+            Some("const-and-static"),
+        ),
+        "E0369" if message.contains("Option<") => help(
+            "This value may not be there, so it cannot be used as if it were",
+            "An `Option` is either `Some(value)` or `None`. Sums and comparisons work on the value inside, and Rust makes you say what happens when there is none.",
+            &[
+                "Take the value out with `if let Some(x) = ...` or with `match`.",
+                "Or name a value to use when there is none: `.unwrap_or(0)`.",
+            ],
+            Some("option"),
+        ),
+        "E0369" if names_a_type_parameter(message) => help(
+            "A type that could be anything cannot be assumed to do this",
+            "A single capital letter such as `T` stands for any type at all, and not every type can be compared or added. Say which abilities it must have, and the function may use them.",
+            &["Add the ability after the name of the type: `fn largest<T: PartialOrd>(...)`. The compiler says which one under 'help'."],
+            Some("generics"),
+        ),
+        "E0425" => help(
+            "There is no value with this name here",
+            "The name is not declared in this place. It may be misspelled, declared further down, or declared inside another block.",
+            &[
+                "Check the spelling: Rust tells big letters from small ones.",
+                "A name made inside { } ends at the closing brace. Declare it outside if it is needed outside.",
+            ],
+            Some("names-for-values"),
+        ),
+        "E0432" | "E0433" if message.contains("std") => help(
+            "There is no `std` on a microcontroller",
+            "`std` is the part of Rust that needs an operating system: files, threads, the clock of a PC. A chip has none of that. The part that needs nothing is called `core`, and most of what you want is there under the same name.",
+            &["Write `core::` where it says `std::`.", "What grows, like `Vec` and `String`, needs a heap. Until then, use arrays, or the `heapless` crate."],
+            None,
+        ),
+        "E0432" | "E0433" => help(
+            "This path does not lead anywhere",
+            "A `use` line or a `name::name` path names something that is not there: the crate is not part of the project, or the thing has another name in this version of the crate.",
+            &[
+                "Check the spelling against the example you took it from.",
+                "Crates change their names for things between versions. The examples in Liyab are written for the versions it builds with.",
+            ],
+            None,
+        ),
+        "E0463" => help(
+            "A crate the program names is not there",
+            "If it is `std`: a microcontroller has no operating system, and the program must say so with `#![no_std]` as its first line. If it is another crate, it is not part of this project.",
+            &["Make sure the sketch begins with `#![no_std]` and `#![no_main]`."],
+            None,
+        ),
+        "E0599" => help(
+            "This type has no method of that name",
+            "The thing in front of the dot cannot do what comes after the dot. Either the name is not quite right, or the thing is not what you think it is.",
+            &[
+                "Read which type the compiler says it is. A pin that is an input has no `set_high`, an output has no `is_low`.",
+                "Some methods come from a trait that must be brought in with a `use` line. The compiler says which, under 'help'.",
+            ],
+            None,
+        ),
+        "E0412" => help(
+            "There is no type with this name here",
+            "A type is named that the program has not brought in.",
+            &["Add it to the `use` line of its crate. The compiler often says which line under 'help'."],
+            None,
+        ),
+        "E0423" | "E0424" => help(
+            "A name is used as something it is not",
+            "For example a type where a value is wanted, or `self` outside a method.",
+            &["A struct is made with braces: `Name { field: value }`. A function is called with round brackets."],
+            None,
+        ),
+        "E0061" => help(
+            "This function is given the wrong number of things",
+            "A function takes exactly the arguments it was written with.",
+            &["Count them against the function's own line. Crates add arguments between versions: a pin set-up that took two now takes a configuration as a third."],
+            Some("functions"),
+        ),
+        "E0369" | "E0368" => help(
+            "These two cannot be put together with this sign",
+            "`+`, `==` and the like work between values of the same number type, not between any two things.",
+            &["Convert one side so that both are the same type."],
+            Some("numbers-have-sizes"),
+        ),
+        "E0282" | "E0283" => help(
+            "Rust cannot tell which type this is",
+            "Usually Rust works a type out from how the value is used. Here it has too little to go on.",
+            &["Say the type after the name: `let count: u32 = 0;`."],
+            Some("numbers-have-sizes"),
+        ),
+        "E0106" => help(
+            "A reference needs to be told how long it lives",
+            "A reference kept in a struct, or handed back from a function, must say what it borrows from. That is written as a lifetime, such as `'a` or `'static`.",
+            &["For a driver that lives as long as the program, `'static` is usually what is meant."],
+            None,
+        ),
+        "E0597" | "E0515" | "E0716" => help(
+            "This is borrowed for longer than it exists",
+            "A reference points at a value that goes away at the end of its block, while the reference is still needed after that.",
+            &["Make the value outside the block, so that it lives as long as what points to it.", "Or hand back the value itself, not a reference to it."],
+            Some("lending-the-light"),
+        ),
+        "E0373" => help(
+            "A task or closure borrows something that may be gone by then",
+            "What runs later, or beside the rest, cannot borrow from a function that may have ended.",
+            &["Write `move` in front of the closure, so that it owns what it uses."],
+            None,
+        ),
+        "E0133" => help(
+            "This is only allowed where you promise it is safe",
+            "Some things the compiler cannot check: writing to a raw address, changing a `static mut`. Rust asks for an `unsafe` block around them, which says: I checked this myself.",
+            &["Ask first whether a safe way exists: the HAL gives one for nearly everything.", "If not, put it in `unsafe { }` and write beside it why it is all right."],
+            None,
+        ),
+        "E0015" => help(
+            "This cannot be worked out before the program runs",
+            "A `const` or a `static` is given its value by the compiler, so only what the compiler can compute is allowed there.",
+            &["Make the value inside `main` instead, or use a function that is marked `const`."],
+            None,
+        ),
+        "E0658" | "E0554" => help(
+            "This part of Rust is not finished yet",
+            "It only works with a nightly compiler. The chip family you chose is built with the stable one.",
+            &["Look for the stable way to do the same thing: the examples in Liyab use only that."],
+            None,
+        ),
+        "E0601" => help(
+            "The program has no beginning",
+            "On a chip nothing calls `main` by itself. The program says `#![no_main]` and marks its starting function for the chip.",
+            &["Begin the sketch with `#![no_std]` and `#![no_main]`, and put `#[main]` above `fn main() -> !`."],
+            Some("your-first-light"),
+        ),
+        "E0152" => help(
+            "Two things want to be the panic handler",
+            "A program has exactly one function that runs when something goes badly wrong. Here two crates each bring one.",
+            &["Keep one: either `use esp_backtrace as _;` or a `#[panic_handler]` of your own, not both."],
+            None,
+        ),
+        "E0728" => help(
+            "`.await` is used outside an async function",
+            "Waiting with `.await` is only possible inside a function declared `async fn`.",
+            &["Mark the function `async fn`, and call it with `.await` from another async function or spawn it as a task."],
+            None,
+        ),
+        "E0603" | "E0616" => help(
+            "This is private to the crate it is in",
+            "The crate has it but does not let programs use it directly.",
+            &["Look in the crate's documentation for the public way to do the same."],
+            None,
+        ),
+        "E0605" | "E0606" | "E0604" => help(
+            "This cannot be converted with `as`",
+            "`as` converts between number types. Other conversions have their own functions.",
+            &["For numbers of another size: `u32::from(x)` or `x as u32`. For anything else, look for a `from` or `into`."],
+            Some("numbers-have-sizes"),
+        ),
+        "E0608" => help(
+            "This cannot be indexed with [ ]",
+            "Square brackets work on arrays and slices.",
+            &["Check that the value is an array, and that the index is a `usize`: `list[i as usize]`."],
+            None,
+        ),
+        _ => return None,
+    })
+}
+
+/// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
+pub fn of_text(text: &str) -> Option<Help> {
+    let has = |part: &str| text.contains(part);
+    Some(if has("No board is waiting for a program") {
+        help(
+            "The board is not showing up as a drive",
+            "A board of this kind takes a program as a file. For that it must be in its loader, where the computer sees it as a small drive called RPI-RP2.",
+            &[
+                "Hold the button marked BOOT or BOOTSEL, plug the USB cable in, then let go: the drive appears.",
+                "On a board with a RESET button: hold BOOT, press and let go of RESET, then let go of BOOT.",
+                "If no drive appears, the cable may be one that only charges. Try another.",
+            ],
+            Some("a-board-that-is-a-drive"),
+        )
+    } else if has("duplicate lang item") && has("panic_impl") {
+        help(
+            "Two parts of the program both say what to do when it goes badly wrong",
+            "A program has one panic handler. The Liyab kit brings one, which writes what happened to the serial monitor, and this sketch names another.",
+            &["Remove the line `use panic_halt as _;` (or `use esp_backtrace as _;`) from a sketch that begins with `use liyab::prelude::*;`."],
+            Some("what-the-kit-does-for-you"),
+        )
+    } else if has("esp_app_desc") && (has("duplicate symbol") || has("multiple definition") || has("defined multiple times")) {
+        help(
+            "The program says twice what it is",
+            "The loader of the chip reads one small description of the program. The Liyab kit writes it, and this sketch writes it again.",
+            &["Remove the line `esp_bootloader_esp_idf::esp_app_desc!();` from a sketch that begins with `use liyab::prelude::*;`."],
+            Some("what-the-kit-does-for-you"),
+        )
+    } else if has("panic_handler") && has("required") {
+        help(
+            "The program does not say what to do when something goes badly wrong",
+            "On a PC a program that fails prints a message and ends. A chip has nowhere to print and nothing to return to, so the program must bring its own answer: a panic handler.",
+            &["Add `use esp_backtrace as _;` near the top: it prints what happened over the serial port and stops."],
+            None,
+        )
+    } else if has("can't find crate for `std`") || has("can't find crate for `core`") {
+        help(
+            "The program is being built as if for a PC",
+            "A chip has no operating system, so the big standard library `std` does not exist for it.",
+            &["Begin the sketch with `#![no_std]` and `#![no_main]`.", "If `core` is missing, the part of Rust for this chip is not installed: see Tools."],
+            None,
+        )
+    } else if has("literal out of range") {
+        help(
+            "This number does not fit in the type",
+            "Every number type has a largest value: 255 for a u8, 65535 for a u16. A number written in the program that is larger can never be stored there.",
+            &["Use a type with more room, such as u16 or u32, or a smaller number."],
+            Some("numbers-have-sizes"),
+        )
+    } else if has("this arithmetic operation will overflow") {
+        help(
+            "This sum can never fit in its type",
+            "The compiler worked the sum out while building, and the answer is too large, or too small, for the type it would be stored in.",
+            &["Do the sum in a type with more room, or say what should happen at the edge: `wrapping_add`, `saturating_add` or `checked_add`."],
+            Some("integer-overflow"),
+        )
+    } else if has("this operation will panic at runtime") {
+        help(
+            "This line would stop the program every time it ran",
+            "The compiler can see that it cannot work: a place in an array that is not there, or a division by zero. On a chip that would be a panic, so it refuses to build it.",
+            &["Read what it says after 'panic at runtime', and mend the number: a place in an array of 3 is 0, 1 or 2."],
+            Some("panic"),
+        )
+    } else if has("futures do nothing unless") {
+        help(
+            "This job is described and never done",
+            "Not an error, and yet the program is wrong. Calling an async function only makes a future. Without `.await` after it, nothing happens at all.",
+            &["Add `.await` after the call."],
+            Some("what-a-future-is"),
+        )
+    } else if has("unused variable") {
+        help(
+            "This name is never used",
+            "Not an error. Rust tells you because it is often a slip.",
+            &["Use it, remove it, or begin its name with _ to say it is on purpose."],
+            None,
+        )
+    } else if has("unused import") {
+        help(
+            "This `use` line brings in something that is never used",
+            "Not an error.",
+            &["Remove it, or the part of it that is named."],
+            None,
+        )
+    } else if has("does not need to be mutable") {
+        help(
+            "`mut` is not needed here",
+            "Not an error. The value is never changed.",
+            &["Remove `mut`."],
+            None,
+        )
+    } else if has("unreachable") {
+        help(
+            "Nothing can ever get to this line",
+            "Not an error. What comes after a `loop` that never ends is never run.",
+            &["Move it before the loop, or remove it."],
+            None,
+        )
+    } else if has("never read") || has("is never used") {
+        help(
+            "This is made and then never used",
+            "Not an error. Rust tells you because it is often a slip.",
+            &["Use it or remove it."],
+            None,
+        )
+    } else if has("will not fit in region") || has("overflowed by") {
+        help(
+            "The program is too large for the chip",
+            "The linker could not fit the program into the chip's memory.",
+            &[
+                "Remove what is not needed: a crate that is named but not used still takes room.",
+                "On a small chip, printing numbers with fractions is costly. Print whole numbers.",
+            ],
+            None,
+        )
+    } else if has("undefined symbol: _stack_start") || has("linkall.x") {
+        help(
+            "The linker was not told how the chip's memory is laid out",
+            "A file that describes the chip's memory is missing from the build. Liyab writes it into every project it makes.",
+            &["Verify once more. If it stays, tell whoever looks after Liyab: this should not happen."],
+            None,
+        )
+    } else if has("undefined symbol: esp_app_desc") || has("esp_app_desc") && has("undefined") {
+        help(
+            "The program does not introduce itself to the chip's start-up code",
+            "Before your program, a small program called the bootloader runs. It wants to read a description of what it is about to start.",
+            &["Add the line `esp_bootloader_esp_idf::esp_app_desc!();` above `main`."],
+            Some("your-first-light"),
+        )
+    } else if has("undefined symbol") || has("undefined reference") {
+        help(
+            "A piece the program needs was never built in",
+            "The program calls something by name, and nothing with that name is part of it. Often a crate is used with a feature switched off.",
+            &["Read the name after 'undefined symbol': it usually says which crate it belongs to."],
+            None,
+        )
+    } else if has("linking with") && has("failed") {
+        help(
+            "The last step, joining the pieces into one program, failed",
+            "The compiler made every piece, and the linker could not put them together. The lines above this one say why.",
+            &["Look at the first line above that begins with 'error' or 'undefined'."],
+            None,
+        )
+    } else if has("is not installed") && has("toolchain") {
+        help(
+            "The Rust for this chip is not installed",
+            "Each kind of processor needs its own part of Rust.",
+            &["Open Tools at the left: it lists what this board needs, and the command that gets each thing that is missing."],
+            None,
+        )
+    } else if has("may not be installed") || has("can't find crate for") {
+        help(
+            "The part of Rust for this processor is not installed",
+            "Rust is installed, but not the piece that makes code for this chip.",
+            &["Open Tools at the left: what is missing has a red cross, and the command that gets it is under it."],
+            None,
+        )
+    } else if has("failed to download")
+        || has("failed to get")
+        || has("Could not resolve host")
+        || has("network") && has("error")
+    {
+        help(
+            "The crates could not be fetched from the internet",
+            "The first build for a board downloads the crates it needs. After that, building works without a network.",
+            &["Check the connection and press Verify again. What was fetched already is kept."],
+            None,
+        )
+    } else if has("Blocking waiting for file lock") {
+        help(
+            "Another build is using the same folder",
+            "Cargo lets one build at a time work in a folder, and waits.",
+            &["Wait. If nothing else is building, close other windows of Liyab."],
+            None,
+        )
+    } else if has("Access is denied")
+        || has("Permission denied")
+        || has("in use")
+        || has("being used by another")
+    {
+        help(
+            "Another program is holding the port",
+            "A serial port can be open in one program at a time.",
+            &[
+                "Close anything else that talks to the board: another serial monitor, the Arduino IDE, a slicer or CAD program that grabs ports.",
+                "Unplug the board, plug it in again, and try once more.",
+            ],
+            None,
+        )
+    } else if has("Error while connecting to device")
+        || has("Timed out waiting for packet")
+        || has("Failed to connect")
+        || has("serial port") && has("timed out")
+    {
+        help(
+            "The chip did not answer",
+            "To take a new program the chip must be in download mode. Most boards switch to it by themselves; some need a hand.",
+            &[
+                "Hold the BOOT button, press Upload, and let go when the upload starts.",
+                "Check that the cable carries data. Many USB cables only charge.",
+                "Check that the port chosen at the top is this board's.",
+            ],
+            None,
+        )
+    } else if has("does not match detected chip")
+        || has("Chip argument")
+        || has("chip type mismatch")
+    {
+        help(
+            "The board is not the one chosen at the top",
+            "The program was built for one chip, and the board on this port has another.",
+            &["Choose the board you really have, then press Upload again. The program is built again for it."],
+            None,
+        )
+    } else if has("No serial ports could be detected")
+        || has("cannot find the file specified")
+        || has("No such file or directory") && has("COM")
+    {
+        help(
+            "The port is gone",
+            "No board is on that port now.",
+            &[
+                "Plug the board in. If it is plugged in: try another cable and another USB socket.",
+                "A board with a CH340 or CP210x chip needs that chip's driver once.",
+            ],
+            None,
+        )
+    } else if has("brownout") || has("Brownout") {
+        help(
+            "The chip's supply voltage dropped and it restarted itself",
+            "Radios and motors draw short, strong bursts of current. A long thin cable or a weak USB port cannot deliver them.",
+            &["Use a short, good cable and a USB port of the computer itself, not a hub.", "Feed motors and servos from their own supply, with the grounds joined."],
+            None,
+        )
+    } else if has("Guru Meditation") || has("panicked at") {
+        help(
+            "The program stopped itself while running",
+            "This comes from the chip, not from the compiler: the program met something it could not go on from. The line after 'panicked at' says where in the sketch.",
+            &["Look at that line. The usual causes: `unwrap()` on something that failed, an index past the end of an array, a number that overflowed."],
+            None,
+        )
+    } else {
+        return None;
+    })
+}
+
+/// The help for one thing the compiler said, if there is any.
+pub fn of(diagnostic: &Diagnostic) -> Option<Help> {
+    diagnostic
+        .code
+        .as_deref()
+        .and_then(|code| of_code(code, &diagnostic.message))
+        .or_else(|| of_text(&diagnostic.message))
+        .or_else(|| of_text(&diagnostic.rendered))
+}
+
+/// Whether a message speaks of a type that is one capital letter, as the types of a generic
+/// function are by custom.
+fn names_a_type_parameter(message: &str) -> bool {
+    message.split('`').any(|part| {
+        let mut letters = part.chars();
+        matches!(
+            (letters.next(), letters.next()),
+            (Some(letter), None) if letter.is_ascii_uppercase()
+        )
+    })
+}
+
+/// The error numbers that have help, for the tests and for the list in the documents.
+pub const CODES: &[&str] = &[
+    "E0382", "E0499", "E0502", "E0505", "E0507", "E0596", "E0384", "E0308", "E0277", "E0425",
+    "E0432", "E0433", "E0463", "E0599", "E0412", "E0423", "E0424", "E0061", "E0369", "E0368",
+    "E0282", "E0283", "E0106", "E0597", "E0515", "E0716", "E0373", "E0133", "E0015", "E0658",
+    "E0554", "E0601", "E0152", "E0728", "E0603", "E0616", "E0605", "E0606", "E0604", "E0608",
+    "E0004", "E0046", "E0594", "E0070",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_listed_number_has_help_written_as_sentences() {
+        for code in CODES {
+            let help =
+                of_code(code, "").unwrap_or_else(|| panic!("{code} is listed and has no help"));
+            assert!(
+                !help.title.ends_with('.'),
+                "{code}: a title is not a sentence with a full stop"
+            );
+            assert!(
+                help.means.ends_with('.'),
+                "{code}: what it means should be a sentence"
+            );
+            assert!(!help.try_this.is_empty(), "{code}: nothing to try");
+            for step in help.try_this {
+                assert!(step.ends_with('.'), "{code}: '{step}' is not a sentence");
+            }
+        }
+    }
+
+    #[test]
+    fn help_is_written_without_the_words_it_is_there_to_explain() {
+        for code in CODES {
+            let help = of_code(code, "").unwrap();
+            for word in [
+                "trait bound",
+                "lifetime elision",
+                "borrow checker",
+                "monomorph",
+            ] {
+                assert!(!help.means.contains(word), "{code} explains with '{word}'");
+            }
+        }
+    }
+
+    #[test]
+    fn std_on_a_chip_gets_its_own_answer() {
+        let help = of_code(
+            "E0433",
+            "failed to resolve: use of unresolved module or unlinked crate `std`",
+        )
+        .unwrap();
+        assert!(help.title.contains("std"));
+        let other = of_code("E0433", "failed to resolve: use of undeclared type `Foo`").unwrap();
+        assert!(!other.title.contains("std"));
+    }
+
+    #[test]
+    fn what_the_upload_tool_says_is_known_by_its_words() {
+        assert_eq!(
+            of_text("Error while connecting to device").unwrap().title,
+            "The chip did not answer"
+        );
+        assert_eq!(
+            of_text("Failed to open serial port COM6: Access is denied.")
+                .unwrap()
+                .title,
+            "Another program is holding the port"
+        );
+        assert!(
+            of_text("Chip argument (esp32c3) does not match detected chip (esp32s3)").is_some()
+        );
+        assert_eq!(of_text("all is well"), None);
+    }
+
+    #[test]
+    fn a_warning_is_said_not_to_be_an_error() {
+        for text in [
+            "unused variable: `x`",
+            "unused import: `Level`",
+            "variable does not need to be mutable",
+            "unused `Timer` that must be used\nnote: futures do nothing unless you `.await` or poll them",
+        ] {
+            assert!(
+                of_text(text).unwrap().means.starts_with("Not an error"),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
+    fn what_the_message_says_chooses_between_answers_to_one_number() {
+        let cases = [
+            ("E0425", "cannot find type `String` in this scope", "text-on-a-chip"),
+            ("E0412", "cannot find type `Vec` in this scope", "text-on-a-chip"),
+            (
+                "E0369",
+                "cannot add `{integer}` to `Option<u16>`",
+                "option",
+            ),
+            (
+                "E0369",
+                "binary operation `>` cannot be applied to type `T`",
+                "generics",
+            ),
+            (
+                "E0277",
+                "the `?` operator can only be used in a function that returns `Result` or `Option`",
+                "result",
+            ),
+            (
+                "E0277",
+                "the trait bound `u8: From<u32>` is not satisfied",
+                "converting",
+            ),
+        ];
+        let written: Vec<&str> = crate::lessons::all()
+            .iter()
+            .map(|lesson| lesson.id.as_str())
+            .collect();
+        for (code, message, lesson) in cases {
+            let help = of_code(code, message).unwrap();
+            assert_eq!(help.lesson, Some(lesson), "{code}: {message}");
+            assert!(written.contains(&lesson), "the lesson '{lesson}' is not written");
+        }
+        // The plain answers are still given when the message says nothing special.
+        assert_eq!(
+            of_code("E0369", "cannot add `u8` to `u32`").unwrap().lesson,
+            Some("numbers-have-sizes")
+        );
+        assert_eq!(
+            of_code("E0425", "cannot find value `x` in this scope")
+                .unwrap()
+                .lesson,
+            Some("names-for-values")
+        );
+        assert_eq!(
+            of_code("E0425", "cannot find type `Foo` in this scope")
+                .unwrap()
+                .lesson,
+            None
+        );
+    }
+
+    #[test]
+    fn what_the_compiler_refuses_without_a_number_is_explained_too() {
+        let written: Vec<&str> = crate::lessons::all()
+            .iter()
+            .map(|lesson| lesson.id.as_str())
+            .collect();
+        for text in [
+            "literal out of range for `u8`",
+            "this arithmetic operation will overflow",
+            "this operation will panic at runtime",
+        ] {
+            let help = of_text(text).unwrap_or_else(|| panic!("no help for '{text}'"));
+            assert!(!help.means.starts_with("Not an error"), "{text}");
+            let lesson = help.lesson.unwrap();
+            assert!(written.contains(&lesson), "the lesson '{lesson}' is not written");
+        }
+    }
+
+    #[test]
+    fn a_lesson_that_help_points_to_exists() {
+        let written: Vec<&str> = crate::lessons::all()
+            .iter()
+            .map(|lesson| lesson.id.as_str())
+            .collect();
+        for code in CODES {
+            if let Some(lesson) = of_code(code, "").unwrap().lesson {
+                assert!(
+                    written.contains(&lesson),
+                    "{code} points to the lesson '{lesson}', which is not written"
+                );
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+id = "a-button"
+title = "A button, and why pressed reads as low"
+shelf = "esp"
+minutes = 7
+about = "Reading a pin: inputs, the pull-up resistor inside the chip, and a light that follows a button."
+sources = ["impl Rust for Pico: Button, Pull Up and Down", "Discovery: Inputs and Outputs, Polling", "esp-hal 1.2.3: examples/interrupt/gpio"]
+families = ["esp"]
+
+[[step]]
+say = "So far the chip has only spoken. Now it listens. This sketch reads the button marked BOOT on your board and switches the light on while you hold it."
+code = "button"
+
+[[step]]
+say = "A pin can be an output, which the program drives, or an input, which the program reads. Input::new makes this pin an input. It takes the pin out of the box as the light did: a pin is one thing or the other, and one owner has it."
+focus = [23, 23]
+
+[[step]]
+say = "The button joins the pin to ground when it is pressed. And when it is not pressed? Then the pin is joined to nothing, and it would read whatever the air puts on it. Pull::Up switches in a resistor inside the chip that holds the pin high until the button pulls it low."
+focus = [23, 23]
+
+[[step]]
+say = "So this button reads low when it is pressed and high when it is not. That feels the wrong way round, and it is how nearly every button on every board is wired. is_low asks: is it pressed?"
+focus = [27, 29]
+
+[[step]]
+say = "The loop asks the button a hundred times a second and sets the light to match. Asking again and again is called polling. It is the simple way, and for a button it is good enough."
+focus = [26, 29]
+
+[[step]]
+say = "Verify it. On a board: hold BOOT and the light is on, let go and it is off. Only press BOOT after the program is running. Held down while the board starts, it means something else: wait for a new program."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "You now have both halves of everything a microcontroller does: it reads the world through inputs, and acts on it through outputs. The rest is what happens between the two."
+
+[step.quiz]
+ask = "With Pull::Up, what does the pin read while the button is not pressed?"
+choices = ["Low", "High", "It flickers at random"]
+right = 1
+why = "The pull-up holds the pin high. Pressing the button joins it to ground, and it reads low."
+
+[code.button]
+esp = "@button"

@@ -1,0 +1,45 @@
+id = "more-pins"
+title = "More pins over I2C (PCF8574)"
+shelf = "parts"
+minutes = 7
+about = "Eight more pins for two wires: one byte for all of them, and bits that are outputs and inputs at once."
+sources = ["NXP: PCF8574 datasheet", "impl Rust for ESP32: I/O expander", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "When a board runs out of pins, an expander gives more. The PCF8574 hangs on the I2C bus and has eight pins of its own. Eight of these chips can share one bus: sixty-four pins for two wires."
+code = "pins"
+
+[[step]]
+say = "It has no registers at all. Writing one byte sets all eight pins. Reading one byte gives the state of all eight."
+focus = [38, 39]
+
+[[step]]
+say = "Its pins are unusual. A pin written as 0 is pulled low firmly. A pin written as 1 is held high only weakly, so that a button can pull it down. A pin written as 1 is therefore also an input."
+focus = [36, 37]
+
+[[step]]
+say = "The four buttons are on the upper four pins. Shifting right by four moves them down to the lower four places, and drops the rest."
+focus = [44, 44]
+
+[[step]]
+say = "An LED here goes from 3.3 volts through its resistor to a pin, and lights when the pin is low. That is the way round this chip likes: it can take in far more current than it can give out."
+focus = [3, 4]
+
+[[step]]
+say = "So a pressed button, which reads 0, can go straight to its LED as a 0. The upper four bits are set to 1 with the bar, so that those pins stay inputs."
+focus = [47, 47]
+
+[[step]]
+say = "Verify it. On a board, each of the four buttons lights the LED beside it."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "Which byte, written to the chip, lights only the LED on P0 and keeps P4 to P7 as inputs?"
+choices = ["0xFE", "0x01", "0x0E"]
+right = 0
+why = "0xFE is 11111110. P0 is low, which lights its LED, and every other pin is 1: LEDs off, and the buttons can be read."
+
+[code.pins]
+esp = "@pcf8574"

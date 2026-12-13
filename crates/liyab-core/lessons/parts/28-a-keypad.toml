@@ -1,0 +1,52 @@
+id = "a-keypad"
+title = "A keypad: rows and columns"
+shelf = "parts"
+minutes = 9
+about = "Many keys on few pins: a grid, asked one row at a time."
+sources = ["impl Rust for ESP32: keypad", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "Sixteen keys with a pin each would be sixteen pins. A keypad wires its keys as a grid instead: each key joins one row to one column. Four rows and four columns are eight pins for sixteen keys. The sketch here uses a small grid of two by two."
+code = "keys"
+
+[[step]]
+say = "The rows are outputs. One at a time is pulled low, and the others are let go."
+focus = [30, 33]
+
+[[step]]
+say = "The columns are inputs with pull-ups. A column reads low only if a key joins it to the row that is low just now."
+focus = [35, 38]
+
+[[step]]
+say = "So the program asks row by row. Row low, a short wait for the wires to settle, a look at each column, and the row is let go again. Which row was low and which column answered are, together, the key."
+focus = [44, 52]
+
+[[step]]
+say = "The grid of names has the same shape as the grid of wires. So the row and the column are simply the two indexes."
+focus = [20, 20]
+
+[[step]]
+say = "The rows are open drain: they pull low or let go, and never push high. Were two keys pressed at once, a row that pushed high would be joined to the one pulled low, and that is a short circuit."
+focus = [29, 29]
+
+[[step]]
+say = "held remembers the key that is down, so that a key is reported once and not on every pass."
+focus = [54, 58]
+
+[[step]]
+say = "Verify it. On a board with four buttons in a square, each press prints the name of its key once."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Rows and columns turn up wherever there are many of one thing: the keys of a piano keyboard, the dots of an LED matrix, the cells of a memory chip."
+
+[step.quiz]
+ask = "How many pins does a keypad of four rows and three columns need?"
+choices = ["12", "7", "4"]
+right = 1
+why = "Four rows and three columns are seven wires, for twelve keys."
+
+[code.keys]
+esp = "@keypad"

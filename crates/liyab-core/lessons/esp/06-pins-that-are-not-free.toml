@@ -1,0 +1,40 @@
+id = "pins-that-are-not-free"
+title = "Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi"
+shelf = "esp"
+minutes = 9
+about = "Which pins the chip needs for itself, which decide how it starts, and which can do less than the others."
+sources = ["Espressif datasheets: ESP32 and ESP32-C3, pin definitions and strapping pins", "Espressif ESP-IDF Programming Guide: GPIO and ADC restrictions"]
+families = ["any"]
+
+[[step]]
+say = "A pin map shows thirty pins, and it is tempting to think that all thirty are yours. They are not. Some are needed by the chip itself, some decide how it starts, and some can do less than the rest. Knowing which saves an evening of confusion."
+
+[[step]]
+say = "First, the pins of the flash memory. The program lives in a separate memory chip, and the processor talks to it over pins of its own. On the first ESP32 those are GPIO 6 to 11. Use one of them, and the chip can no longer read its own program. Many boards do not even bring them out."
+
+[[step]]
+say = "Second, the strapping pins. At the moment of reset, the chip looks at a few pins to decide how to start. The best known is the one on the BOOT button: held low at reset, the chip waits for a new program and does not run the old one. That is GPIO 0 on the first ESP32, and GPIO 9 on a C3."
+
+[[step]]
+say = "So a strapping pin is a poor place for anything that might pull it the wrong way when power comes on: a relay, a sensor with a strong pull, a button that is held down. The board then refuses to start, and only some of the time. On the first ESP32 the strapping pins are 0, 2, 5, 12 and 15. On a C3 they are 2, 8 and 9."
+
+[[step]]
+say = "Third, pins that are only inputs. On the first ESP32, GPIO 34 to 39 can read and cannot drive. They also have no pull resistors inside, so a button there needs a resistor of its own."
+
+[[step]]
+say = "Fourth, the pins of the serial monitor. One pair of pins carries what println sends to your PC, and brings uploads in. Use them for something else, and you lose both. On a board whose USB is inside the chip, the two USB pins are taken in the same way."
+
+[[step]]
+say = "Fifth, a trap of the first ESP32. Its second analog converter is shared with Wi-Fi. While Wi-Fi is on, analog readings on those pins fail. With the radio on, keep to the pins of the first converter, GPIO 32 to 39."
+
+[[step]]
+say = "You need not learn lists by heart. The wiring that Liyab proposes for each example keeps away from these pins, and the pin map of your board is the place to look before you choose a pin of your own."
+
+[[step]]
+say = "Before a wire goes to a pin, ask what else that pin is for."
+
+[step.quiz]
+ask = "A board will not start while a relay module is wired to one pin, and starts when it is unplugged. What is the likeliest cause?"
+choices = ["The relay is on a strapping pin and pulls it the wrong way at reset", "The program is too large", "The relay needs a faster processor"]
+right = 0
+why = "A strapping pin is read at reset. Whatever is wired to it can change the way the chip starts."

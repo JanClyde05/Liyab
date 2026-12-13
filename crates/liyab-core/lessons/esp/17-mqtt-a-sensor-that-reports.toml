@@ -1,0 +1,63 @@
+id = "mqtt-a-sensor-that-reports"
+title = "MQTT: a sensor that reports"
+shelf = "esp"
+minutes = 11
+about = "The board connects to a broker and publishes a reading every ten seconds, with each packet built by hand."
+sources = ["MQTT Version 3.1.1, OASIS Standard: CONNECT, CONNACK, PUBLISH, SUBSCRIBE, PINGREQ", "embassy-net 0.9 documentation: tcp::TcpSocket"]
+families = ["esp"]
+
+[[step]]
+say = "Here is a sensor that reports to a broker. There is no MQTT library in it. Every packet is put together byte by byte, because the packets are small, and when you have built them once, the protocol holds no secrets."
+code = "main"
+
+[[step]]
+say = "Three names at the top. The broker: this one is public, for trying things out, and anybody can read what is sent to it. A name for this device. And the topic the readings go to."
+focus = [29, 33]
+
+[[step]]
+say = "First a TCP connection to the broker, on port 1883, the port of MQTT without encryption."
+focus = [93, 93]
+
+[[step]]
+say = "Text goes into every packet the same way: two bytes that say how long it is, and then the text. This small function does that."
+focus = [118, 121]
+
+[[step]]
+say = "The first packet asks to be let in. Its first byte says what kind of packet it is: hexadecimal 10 is CONNECT. The second says how many bytes follow. Then the name of the protocol and its level, a flag for a fresh start, how often we promise to be heard from, and our own name."
+focus = [124, 135]
+
+[[step]]
+say = "The broker answers with four bytes. The first says CONNACK, and the last is zero if we are let in. Anything else is a refusal."
+focus = [96, 101]
+
+[[step]]
+say = "Now the packet that matters. PUBLISH is hexadecimal 30, then the length, the topic, and the message itself. That is all. A reading with its address costs about thirty bytes."
+focus = [138, 145]
+
+[[step]]
+say = "Every ten seconds a reading is turned into text and published. The connection stays open in between. We promised to be heard from every sixty seconds, and ten is well inside that."
+focus = [111, 113]
+
+[[step]]
+say = "If anything fails, the function ends with the reason. main prints it, waits five seconds, and starts a new session. A device in a field has to mend its own connection."
+focus = [78, 81]
+
+[[step]]
+say = "Verify it. With a board, any MQTT program subscribed to the topic, on any network in the world, would see a reading arrive every ten seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Two cautions. On a public broker, choose a topic of your own, or you will mix with strangers. And this is MQTT in the clear. For anything real, run a broker of your own, such as Mosquitto on a PC, or use one with a password and encryption."
+
+[[step]]
+say = "Connect once, and then each report is one small packet."
+
+[step.quiz]
+ask = "What does a PUBLISH packet carry, besides its kind and its length?"
+choices = ["The topic and the message", "The address of the subscriber", "The password of the network"]
+right = 0
+why = "The publisher names only the topic. Who receives the message is the business of the broker."
+
+[code.main]
+esp = "@mqtt-publish"

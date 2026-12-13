@@ -1,0 +1,125 @@
+   Compiling liyab-app v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-app)
+    Finished `release` profile [optimized] target(s) in 8.86s
+   Compiling liyab-app v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-app)
+    Finished `release` profile [optimized] target(s) in 1.74s
+     Running unittests src\main.rs (target\release\deps\liyab-1a89416c0ff1c8b8.exe)
+
+running 28 tests
+test app::tests::a_long_sentence_is_broken_at_its_spaces ... ok
+test app::tests::a_list_is_found_by_its_name ... ok
+test app::tests::a_program_is_built_in_a_project_named_after_where_it_came_from ... ok
+test app::tests::a_text_is_cut_into_its_sentences ... ok
+test app::tests::what_a_student_typed_is_found_however_it_is_spaced ... ok
+test highlight::tests::a_comment_runs_to_the_end_of_its_line_and_no_further ... ok
+test highlight::tests::a_lifetime_is_not_a_character ... ok
+test app::tests::times_and_sizes_are_said_in_words_a_person_uses ... ok
+test highlight::tests::a_macro_takes_its_mark_and_not_equal_does_not_make_one ... ok
+test highlight::tests::a_string_ends_at_its_own_quote ... ok
+test highlight::tests::an_attribute_is_one_run ... ok
+test highlight::tests::every_byte_of_a_program_is_in_exactly_one_run ... ok
+test highlight::tests::lines_out_of_the_light_are_dimmed_and_the_text_is_unchanged ... ok
+test highlight::tests::the_parts_of_a_line_are_told_apart ... ok
+test icons::tests::the_mark_is_the_letter_l_in_morse_code ... ok
+test highlight::tests::the_same_program_is_not_read_twice ... ok
+test script::tests::a_command_that_is_wrong_says_what_is_wrong ... ok
+test script::tests::a_script_can_say_what_it_expects_to_read ... ok
+test script::tests::a_script_is_read_a_line_at_a_time ... ok
+test script::tests::text_to_change_keeps_its_semicolons ... ok
+test icons::tests::the_window_icon_has_a_clear_corner_a_dark_tile_and_an_ember_dash ... ok
+test theme::tests::a_colour_let_through_half_is_half_as_strong ... ok
+test theme::tests::mixing_goes_from_the_first_colour_to_the_second ... ok
+test theme::tests::text_can_be_read_on_every_surface_it_is_put_on ... ok
+test ui_editor::tests::a_line_is_found_by_its_number ... ok
+test ui_editor::tests::a_new_line_starts_under_the_one_before_it ... ok
+test settings::tests::what_is_saved_is_what_is_loaded ... ok
+test settings::tests::a_file_that_is_missing_or_broken_gives_a_first_run ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\release\deps\liyab_core-3f9986d61ebd8b4e.exe)
+
+running 50 tests
+test boards::tests::a_board_that_builds_says_how ... ok
+test boards::tests::a_careful_pin_says_what_to_be_careful_of ... ok
+test boards::tests::every_board_has_its_own_name ... ok
+test boards::tests::a_board_that_does_not_build_says_why ... ok
+test boards::tests::the_light_of_a_sketch_is_the_light_of_the_board ... ok
+test boards::tests::the_two_headers_of_a_pin_map_are_the_same_length ... ok
+test examples::tests::a_new_sketch_is_the_blink_of_its_board ... ok
+test boards::tests::the_esp32_on_usb_is_found_by_its_numbers ... ok
+test examples::tests::the_radio_examples_say_so_and_name_the_radio ... ok
+test explain::tests::a_warning_is_said_not_to_be_an_error ... ok
+test explain::tests::every_listed_number_has_help_written_as_sentences ... ok
+test explain::tests::help_is_written_without_the_words_it_is_there_to_explain ... ok
+test examples::tests::an_example_leaves_nothing_open_once_it_is_for_a_board ... ok
+test explain::tests::std_on_a_chip_gets_its_own_answer ... ok
+test explain::tests::what_the_upload_tool_says_is_known_by_its_words ... ok
+test lessons::tests::no_two_lessons_share_a_name ... ok
+test lessons::tests::a_step_shows_the_program_named_at_or_before_it ... ok
+test explain::tests::a_lesson_that_help_points_to_exists ... ok
+test lessons::tests::every_lesson_reads_and_stands_on_a_shelf_that_exists ... ok
+test lessons::tests::a_title_is_planned_or_written_and_not_both ... ok
+test lessons::tests::a_lesson_says_what_it_draws_on_and_how_long_it_is ... ok
+test lessons::tests::a_step_says_one_thing_in_sentences_a_beginner_can_read ... ok
+test lessons::tests::a_program_a_step_names_is_there_and_its_lit_lines_exist ... ok
+test lessons::tests::what_a_student_is_asked_to_do_can_be_seen_to_be_done ... ok
+test lessons::tests::the_course_is_larger_than_what_is_written_and_says_so ... ok
+test paths::tests::a_name_becomes_a_folder ... ok
+test paths::tests::a_named_home_holds_the_sketches_too ... ok
+test ports::tests::a_line_of_readings_is_plotted_and_a_sentence_is_not ... ok
+test ports::tests::a_port_is_named_by_what_is_on_it ... ok
+test project::tests::a_blink_gets_only_what_a_blink_needs ... ok
+test project::tests::a_board_that_cannot_be_built_for_says_why_instead ... ok
+test project::tests::a_crate_is_named_only_as_a_whole_word_outside_a_comment ... ok
+test project::tests::a_sketch_that_names_the_radio_gets_the_radio_and_what_it_stands_on ... ok
+test project::tests::the_crates_under_a_sketch_for_xtensa_are_one_unit_each ... ok
+test project::tests::the_two_kinds_of_processor_get_their_own_flags ... ok
+test runner::tests::an_error_of_the_compiler_becomes_a_place_and_a_sentence ... ok
+test toolchain::tests::a_board_that_is_only_planned_needs_nothing_yet ... ok
+test runner::tests::what_is_not_about_the_program_is_left_out ... ok
+test toolchain::tests::a_program_can_be_checked_without_the_tool_that_uploads ... ok
+test toolchain::tests::a_channel_is_the_name_without_the_computer ... ok
+test toolchain::tests::an_empty_computer_is_told_what_to_get_first ... ok
+test runner::tests::a_file_that_is_not_a_program_has_no_size ... ok
+test toolchain::tests::a_toolchain_says_which_rust_it_is_and_what_it_builds_for ... ok
+test toolchain::tests::a_version_is_read_from_what_rustc_says ... ok
+test upload::tests::an_upload_names_the_chip_and_the_port_and_asks_nobody_anything ... ok
+test upload::tests::without_the_tool_or_a_port_it_says_what_is_missing ... ok
+test project::tests::a_project_is_written_where_the_home_is ... ok
+test runner::tests::a_program_is_as_large_as_what_it_loads ... ok
+test ports::tests::listing_ports_does_not_fail_on_any_computer ... ok
+test runner::tests::a_command_that_runs_says_its_lines_and_how_it_ended ... ok
+
+test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\bin\liyab-check.rs (target\release\deps\liyab_check-1f3ce1919a07a756.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\liyab_mascot-04ebc18434ae50ce.exe)
+
+running 6 tests
+test tests::a_face_stays_on_her_skin ... ok
+test tests::her_mouth_moves_while_she_talks ... ok
+test tests::every_letter_she_is_drawn_with_has_a_colour ... ok
+test tests::the_ember_has_two_shapes_and_both_are_lit ... ok
+test tests::she_blinks_now_and_then_and_not_while_she_is_glad ... ok
+test tests::she_is_as_wide_and_as_tall_as_she_says ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests liyab_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests liyab_mascot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0 seconds=11

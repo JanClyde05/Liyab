@@ -1,0 +1,45 @@
+id = "a-colour-sensor"
+title = "A colour sensor (TCS34725)"
+shelf = "parts"
+minutes = 7
+about = "Four light sensors behind coloured filters: a bit that marks a command, and colour as shares of the whole."
+sources = ["ams: TCS3472 datasheet", "Adafruit: TCS34725 RGB color sensor", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "This sensor has four small light sensors side by side. One sees all light. The others look through a red, a green and a blue filter. From the four readings, a program can say what colour the thing in front of it has."
+code = "colour"
+
+[[step]]
+say = "This part wants a mark on every register number: the top bit set, to say that this byte is a command. So the constant COMMAND is joined to each number with the bar."
+focus = [22, 27]
+
+[[step]]
+say = "It is switched on in two steps, with a short wait between: first its power, then its measuring. Then it is told for how long to gather light, and how sensitive to be."
+focus = [41, 45]
+
+[[step]]
+say = "The four readings are eight bytes in a row. A second mark in the command tells the sensor to move on by itself from one register to the next, so one read fetches them all."
+focus = [50, 50]
+
+[[step]]
+say = "This part sends the low byte first, the other way round from most of the sensors before. from_le_bytes puts them together: le is for little end first. The datasheet says which way a part does it."
+focus = [55, 55]
+
+[[step]]
+say = "A raw number depends on how bright the lamp is. A share does not. So each colour is given as a percentage of all the light. A red apple gives a large share of red, whether the room is bright or dim."
+focus = [57, 62]
+
+[[step]]
+say = "Verify it. On a board, hold coloured paper in front of the sensor and watch the three shares change."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "Why does the sketch print shares of all the light, and not the raw numbers?"
+choices = ["Shares stay the same when the light gets brighter or dimmer", "Raw numbers are too large to print", "The sensor only gives shares"]
+right = 0
+why = "Twice the light doubles all four readings, and the shares stay where they were."
+
+[code.colour]
+esp = "@tcs34725"

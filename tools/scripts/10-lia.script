@@ -1,0 +1,41 @@
+# What Lia does at the workbench while the student works. No port is opened.
+board esp32-c3-supermini
+example blink
+side lia
+# She shows an example that was just opened.
+wait 2.4
+shot scratch\shots\10-shows-example.png
+# Then she is back with the student, breathing.
+wait 4.0
+shot scratch\shots\10-at-rest.png
+# Typing: she watches the editor.
+type // a note typed by the student
+wait 2.4
+shot scratch\shots\10-watches-typing.png
+# And looks up when the typing stops.
+wait 4.2
+shot scratch\shots\10-looks-up.png
+# A lesson step: a hand out to the code she is talking about.
+lesson your-first-light
+step 2
+wait 3.2
+shot scratch\shots\10-shows-step.png
+leave
+example blink
+# She shows the example, and is back with the student before the build.
+wait 4.4
+# A build: she watches it, and turns to the student with the news.
+verify
+wait 0.6
+shot scratch\shots\10-watches-build.png
+wait-build
+wait 1.2
+shot scratch\shots\10-built.png
+wait 3.2
+# A mistake: she shows where.
+replace let mut led = => let led =
+verify
+wait-build
+wait 2.6
+shot scratch\shots\10-shows-error.png
+quit

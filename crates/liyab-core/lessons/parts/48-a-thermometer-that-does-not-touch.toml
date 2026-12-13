@@ -1,0 +1,45 @@
+id = "a-thermometer-that-does-not-touch"
+title = "A thermometer that does not touch (MLX90614)"
+shelf = "parts"
+minutes = 7
+about = "Temperature from the heat glow of a thing: a function that may have no answer, and two answers looked at together."
+sources = ["Melexis: MLX90614 datasheet", "The Rust Programming Language, 9.2: Recoverable Errors with Result", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "Everything gives off heat as infrared light, and more of it the warmer it is. This sensor measures that glow and works out the temperature of whatever it is pointed at, without touching it. Ear thermometers use the same part."
+code = "glow"
+
+[[step]]
+say = "It gives two temperatures: of the thing it sees, and of itself. Both are read the same way, so the reading is written once, as a function that takes the number of the register."
+focus = [25, 29]
+
+[[step]]
+say = "The function hands back an Option of f32: Some with degrees, or None when the read failed. ok turns the result of the read into an Option, and the question mark stops the function right there if it is None."
+focus = [27, 27]
+
+[[step]]
+say = "The sensor counts in fiftieths of a kelvin. Times 0.02 gives kelvin, and taking 273.15 away gives degrees Celsius."
+focus = [28, 29]
+
+[[step]]
+say = "The function is given the bus as ampersand mut: it borrows it, uses it, and hands it back. So main can call it twice with the same bus."
+focus = [25, 25]
+
+[[step]]
+say = "Both answers are put in a pair, and the match looks at the pair. Only if both are Some are the numbers printed. Anything else, and the underscore catches it, means the sensor did not answer."
+focus = [45, 47]
+
+[[step]]
+say = "Verify it. On a board, point the sensor at your hand, then at a cup of tea."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "What does the question mark after ok() do when the read failed?"
+choices = ["It makes the function hand back None at once", "It tries the read again", "It prints an error"]
+right = 0
+why = "On None the question mark ends the function early with None. On Some it takes the value out and carries on."
+
+[code.glow]
+esp = "@ir-thermometer"

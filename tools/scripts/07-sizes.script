@@ -1,0 +1,30 @@
+# Four screens at another size of window, and one thing that went wrong once: a build
+# that failed must not be spoken of after another program is opened. Run with a size:
+#   tools\run-scripts.ps1 -Names 07-sizes -Size 1100x620
+# The pictures land in scratch\shots\sizes-1100x620.
+wait 1.2
+shot scratch\shots\sizes\1-start.png
+lesson when-it-goes-red
+step 2
+verify
+wait-build
+wait 1.0
+expect bar One error, on line 25.
+shot scratch\shots\sizes\2-error-explained.png
+rail boards
+side board
+wait 0.8
+shot scratch\shots\sizes\3-board-pin-map.png
+leave
+example hello
+expect bar Press Verify (Ctrl+R)
+rail examples
+side lia
+tab serial
+hear t=24.1 h=61.0
+hear t=24.3 h=60.4
+hear t=24.9 h=59.8
+hear t=25.6 h=58.1
+wait 0.8
+shot scratch\shots\sizes\4-serial-plot.png
+quit

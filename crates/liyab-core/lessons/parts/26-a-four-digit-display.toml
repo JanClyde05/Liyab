@@ -1,0 +1,48 @@
+id = "a-four-digit-display"
+title = "A four-digit display (TM1637)"
+shelf = "parts"
+minutes = 8
+about = "Seven strokes a figure, a table of patterns, and a two-wire protocol sent by hand."
+sources = ["Titan Micro: TM1637 datasheet", "esp-hal 1.2.3: gpio::Flex"]
+families = ["esp"]
+
+[[step]]
+say = "Four red digits, as on a clock radio. Each digit is seven strokes and a dot: seven-segment figures. To light them directly would take twelve pins. The TM1637 chip on the back does it, and takes two."
+code = "digits"
+
+[[step]]
+say = "A figure is a pattern of strokes, one bit for each. 0x3F lights six of them, all but the middle one: a nought. The table holds the patterns for the ten figures."
+focus = [18, 18]
+
+[[step]]
+say = "The two wires are a clock and a data line. A message begins with the data line falling while the clock is high, and ends with it rising while the clock is high. In between, the data only changes while the clock is low."
+focus = [33, 42]
+
+[[step]]
+say = "A byte goes out lowest bit first. After the eighth bit the display pulls the data line low for one beat of the clock, to say that it has heard."
+focus = [53, 60]
+
+[[step]]
+say = "Showing something takes three short messages: that data follows, then the address of the first digit with the four patterns, and last a byte that switches the display on and sets its brightness."
+focus = [69, 80]
+
+[[step]]
+say = "The sketch counts seconds and shows minutes and seconds. Division and remainder take a number apart into its figures. The colon is the top bit of the second digit, and it blinks."
+focus = [107, 114]
+
+[[step]]
+say = "Verify it. On a board, the display counts up from 00:00, and the colon blinks every second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A table that turns a number into a pattern is one of the oldest tricks there is. Fonts, keyboards and the notes of a tune all use it."
+
+[step.quiz]
+ask = "Which pattern shows the figure 1, two strokes on the right?"
+choices = ["0x06", "0x3F", "0x7F"]
+right = 0
+why = "0x06 has two bits set, for the two strokes on the right. 0x3F is a nought and 0x7F an eight."
+
+[code.digits]
+esp = "@tm1637"

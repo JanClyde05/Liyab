@@ -1,0 +1,69 @@
+A start as a person makes it: no script, the window off the edge of the screen.
+13 December 2026, 06:45, with the program the scripts ran: scratch\liyab-run.exe, the same bytes as
+target\release\liyab.exe.
+
+Before the start the home held one thing: a settings file that says the speaker is off. A start a person
+makes ends with Lia saying hello aloud, and this was run on a laptop somebody may be sitting at. So it is
+not quite a first start. A first start finds no settings file at all. The program was let run for
+9 seconds, which is the opening and a few seconds of the window, and then asked to close as the cross of
+the window asks.
+
+program: scratch\liyab-run.exe, 24,497,664 bytes, sha256 0265f6a6899630cc51338abbaed00922f5ac204972299ddc38d1ea07123565ec
+home before: settings.json
+after 9 s: still running = True, window title = 'Liyab', memory = 125 MB
+asked to close = True, ended by itself = True, exit code = 0, seconds = 9.2
+--- what it left in its home ---
+     152  settings.json
+--- settings.json ---
+{
+  "board": "",
+  "port": "COM6",
+  "done": [],
+  "lesson": null,
+  "sketch": null,
+  "muted": true,
+  "reduced_motion": false,
+  "skip_intro": false
+}
+--- a fault was written: False
+--- the owner's own folders are still not made: LOCALAPPDATA\Liyab False, Documents\Liyab False
+
+What this shows: without a script it starts, plays the opening, keeps running, and closes when asked
+with exit code 0. It keeps the speaker off as it was told. It writes nothing but its settings. It does not
+touch LOCALAPPDATA\Liyab or Documents\Liyab when LIYAB_HOME names another home. COM6 is the port Windows
+lists. Listing opens no port.
+
+Not in this run: the window was not maximized and was not in front, because it would have come up over
+the work on the screen. Nobody saw it: without a script no picture is taken. Whether she kept silent
+was not listened to. The code starts a recording in five places. Three of them are behind the speaker
+switch, and the other two are a click on the speaker button and a click on Listen.
+
+The earlier start, at about 05:54 the same morning, with the build before the last small changes, in a
+home that held nothing at all:
+
+A start as a person makes it: no script, a new and empty home, the window off the edge of the screen.
+13 December 2026, target\release\liyab.exe of 24,498,176 bytes, started with --aside and LIYAB_HOME set
+to a new folder under scratch. It was let run for 9 seconds, which is the opening and a few seconds of the
+window, and then asked to close as the cross of the window asks.
+
+after 9 s: still running = True, window title = 'Liyab', memory = 133 MB
+asked to close = True, ended = True, exit code = 0, seconds = 9.7
+--- what it left in its home ---
+     153  settings.json
+--- settings.json ---
+{
+  "board": "",
+  "port": "COM6",
+  "done": [],
+  "lesson": null,
+  "sketch": null,
+  "muted": false,
+  "reduced_motion": false,
+  "skip_intro": false
+}
+--- a fault was written: False
+--- the owner's own folders are still not made: LOCALAPPDATA\Liyab False, Documents\Liyab False
+
+Not in this run: the window was not maximized and was not in front, because it would have come up over
+the work on the screen. What this run did do, and was not expected to: when the opening ended, Lia said
+her greeting aloud. She does so in every run a person starts, unless the speaker button is off. COM6 is the port Windows lists. Listing opens no port.

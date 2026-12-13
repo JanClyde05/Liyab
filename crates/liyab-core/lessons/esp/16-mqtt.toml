@@ -1,0 +1,37 @@
+id = "mqtt"
+title = "MQTT: brokers, topics, publish and subscribe"
+shelf = "esp"
+minutes = 7
+about = "The post office of the internet of things: how a sensor and a phone reach each other without ever connecting to each other."
+sources = ["MQTT Version 3.1.1, OASIS Standard", "HiveMQ: MQTT Essentials"]
+families = ["any"]
+
+[[step]]
+say = "A web server on a board works at home. But how does a sensor in a field reach a phone in a city, when neither of them can be called from outside? The answer that most of the internet of things has settled on is MQTT."
+
+[[step]]
+say = "The idea is a post office, called the broker. It is a server that everybody can reach. Devices do not talk to each other. Each one connects outward to the broker, as a browser connects to a site, so no router stands in the way."
+
+[[step]]
+say = "A device that has something to say publishes it to a topic. A topic is a name with slashes in it, like a path: home, kitchen, temperature. Nobody has to make a topic first. It is there the moment it is used."
+
+[[step]]
+say = "A device that wants to know subscribes to a topic. From then on, the broker passes it every message that is published there. The sensor does not know who is listening, or whether anybody is. The phone does not know where the sensor is."
+
+[[step]]
+say = "A subscription may use wild cards. A plus sign stands for exactly one level, so home, plus, temperature is the temperature of every room. A hash sign at the end stands for everything below, so home, hash is all of it."
+
+[[step]]
+say = "A message can be published with a flag called retain. The broker then keeps the last such message of that topic, and hands it at once to anybody who subscribes later. So a new listener learns the present state straight away."
+
+[[step]]
+say = "And there are three levels of care. Zero: send once and hope. One: send until the broker confirms, so that it may arrive twice. Two: exactly once, at the price of more packets. Most sensors use zero or one."
+
+[[step]]
+say = "Underneath, MQTT is a handful of small packets on a TCP connection. The next two lessons build them byte by byte: a sensor that reports, and a light that listens."
+
+[step.quiz]
+ask = "A sensor publishes to farm/field2/moisture. Which subscription receives it?"
+choices = ["farm/+/moisture", "farm/moisture", "field2/#"]
+right = 0
+why = "The plus stands for exactly one level, here field2. The other two do not match the topic from its start."

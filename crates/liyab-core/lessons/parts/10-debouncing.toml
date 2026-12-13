@@ -1,0 +1,50 @@
+id = "debouncing"
+title = "Debouncing: one press is many"
+shelf = "parts"
+minutes = 8
+about = "Why one press of a button looks like five to a chip, and a few lines that count it as one."
+sources = ["Jack Ganssle: A Guide to Debouncing", "impl Rust for ESP32: button", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "Press a button once, and its metal contacts bounce. For a few thousandths of a second they touch and part several times. A chip is fast enough to see every one of them. A program that counts presses would count five for one."
+code = "steady"
+
+[[step]]
+say = "This sketch looks at the button every millisecond, and does not believe a change until it has lasted. believed is what the program takes the button to be. same_for counts for how long the pin has said something else."
+focus = [28, 29]
+
+[[step]]
+say = "While the pin agrees with what is believed, the count stays at nought. A bounce makes the pin disagree for a millisecond or two and then agree again, and the count starts over."
+focus = [34, 37]
+
+[[step]]
+say = "Only when the pin has disagreed twenty times in a row, for twenty milliseconds, does the program change its mind. Nobody presses a button that briefly, and no bounce lasts that long."
+focus = [38, 40]
+
+[[step]]
+say = "And then it acts once, on the change from not pressed to pressed. Holding the button down does nothing more. The light switches over, and the press is counted."
+focus = [41, 44]
+
+[[step]]
+say = "Verify it. On a board, each press of BOOT switches the light over exactly once, however clumsily you press."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Some switches bounce for longer. Make the program wait fifty milliseconds before it believes a change, and verify."
+focus = [19, 19]
+check = "built:const STEADY: u32 = 50;"
+do = "Change the 20 of STEADY to 50 and press Verify."
+
+[[step]]
+say = "Buttons, reed switches, tilt switches and relays all bounce. Whenever a count comes out too high, this is the first thing to suspect."
+
+[step.quiz]
+ask = "Why does the sketch act only at the moment believed changes to pressed?"
+choices = ["So that one press is one action, however long it is held", "Because a button can only be pressed once", "To save power"]
+right = 0
+why = "The action belongs to the moment of pressing. Acting for as long as it is held would repeat it a thousand times a second."
+
+[code.steady]
+esp = "@debounce"

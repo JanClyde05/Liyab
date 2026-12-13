@@ -1,0 +1,98 @@
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    blink            16 s     58 kB  0 warnings
+  ok    hello             4 s     57 kB  0 warnings
+  ok    button            3 s     58 kB  0 warnings
+  ok    two-tasks        11 s     78 kB  0 warnings
+  ok    esp-now          11 s    489 kB  0 warnings
+  ok    wifi-join         7 s    553 kB  0 warnings
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    your-first-light / blink               2 s    58 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 25: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    57 kB  0 warnings
+  ok    names-for-values / names               3 s    57 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             5 s    57 kB  0 warnings
+  ok    functions / functions                  5 s    57 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               5 s    58 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               4 s    58 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    a-button / button                      3 s    58 kB  0 warnings
+  ok    two-things-at-once / tasks             5 s    78 kB  0 warnings
+  ok    boards-that-talk / now                 5 s   489 kB  0 warnings
+  ok    joining-wifi / wifi                    4 s   553 kB  0 warnings
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    your-first-light / blink              18 s    62 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 25: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            3 s    61 kB  0 warnings
+  ok    names-for-values / names               4 s    61 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             4 s    61 kB  0 warnings
+  ok    functions / functions                  3 s    61 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               5 s    62 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               3 s    62 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    a-button / button                      3 s    62 kB  0 warnings
+  ok    two-things-at-once / tasks            13 s    81 kB  0 warnings
+  ok    boards-that-talk / now                14 s   569 kB  0 warnings
+  ok    joining-wifi / wifi                   10 s   632 kB  0 warnings
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    your-first-light / blink               5 s    77 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 25: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    76 kB  0 warnings
+  ok    names-for-values / names               3 s    76 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             4 s    76 kB  0 warnings
+  ok    functions / functions                  4 s    76 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               4 s    77 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               4 s    77 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    a-button / button                      4 s    77 kB  0 warnings
+  ok    two-things-at-once / tasks             5 s    96 kB  0 warnings
+  ok    boards-that-talk / now                 5 s   555 kB  0 warnings
+  ok    joining-wifi / wifi                    6 s   618 kB  0 warnings
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    your-first-light / blink              10 s   160 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 25: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            3 s   159 kB  0 warnings
+  ok    names-for-values / names               3 s   159 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             3 s   159 kB  0 warnings
+  ok    functions / functions                  3 s   159 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               4 s   160 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               4 s   160 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    a-button / button                      4 s   160 kB  0 warnings
+  ok    two-things-at-once / tasks             9 s   181 kB  0 warnings
+  ok    boards-that-talk / now                11 s   663 kB  0 warnings
+  ok    joining-wifi / wifi                   13 s   726 kB  0 warnings
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    your-first-light / blink               4 s    79 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 25: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    78 kB  0 warnings
+  ok    names-for-values / names               3 s    78 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             4 s    78 kB  0 warnings
+  ok    functions / functions                  3 s    78 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               5 s    79 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               3 s    79 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    a-button / button                      4 s    80 kB  0 warnings
+  ok    two-things-at-once / tasks             4 s    96 kB  0 warnings
+  ok    boards-that-talk / now                 6 s   572 kB  0 warnings
+  ok    joining-wifi / wifi                    9 s   634 kB  0 warnings
+exit=0 seconds=416

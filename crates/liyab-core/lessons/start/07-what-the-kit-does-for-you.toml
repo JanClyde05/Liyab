@@ -1,0 +1,50 @@
+id = "what-the-kit-does-for-you"
+title = "What the kit does for you, and what it costs"
+shelf = "start"
+minutes = 6
+about = "The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed."
+sources = ["crates/liyab-core/kit/src/lib.rs", "crates/liyab-core/src/project.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A library that hides things is only good if you can look behind it. So let us look behind the kit."
+show = "lia"
+
+[[step]]
+say = "This is the blink again. When you press Verify, I write a whole project round your sketch. With the kit, there is a folder called liyab beside it, and Tools can show it to you."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "In that folder, one small file is written for your board alone. It holds the pin of the light, whether it lights when the pin is low, and the pins of the examples. Choose another board, and only that file changes."
+show = "board"
+
+[[step]]
+say = "A second file holds the words you use: the board, a pin, a light, a button, the waits. Each is a few lines. A third holds the sensors, the screens and the motors."
+
+[[step]]
+say = "One file is different for each kind of chip. On an E S P thirty two it calls the library that the other lessons teach. On a Raspberry Pi Pico it calls the library of that chip. That is all the kit is: short words over the same libraries."
+
+[[step]]
+say = "It has a price. A wait in the kit stops everything else, and its bus in software is slower than the one in hardware. For a first project that does not matter. For a product it will."
+
+[[step]]
+say = "A sketch with the kit must not bring its own answer to a crash, or describe itself to the loader of the chip. The kit does both. If a sketch does them a second time, the build fails, and I say which line to remove."
+
+[[step]]
+say = "Build it once more, knowing what is under it."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "Start with the kit, read it when you are curious, and leave it when you need what it does not give."
+
+[step.quiz]
+ask = "When is it time to leave the kit for the libraries under it?"
+choices = ["When the program must do several things at once, or do them fast.", "Never.", "As soon as a second pin is used."]
+right = 0
+why = "The kit waits by doing nothing else. Interrupts, async and the buses in hardware are how a chip does more, and they are under the kit."
+
+[code.blink]
+kit = "@kit-blink"

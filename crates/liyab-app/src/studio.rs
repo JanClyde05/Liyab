@@ -1,0 +1,1226 @@
+//! Lia's little workbench, reactions, stinger and spoken controls. No screen
+//! event here opens a port. In particular, a celebration only follows the job's
+//! completion; animation time never decides the result of an upload.
+use crate::app::{App, Tab};
+use crate::icons::{self, Icon};
+use crate::motion::{Camera, Gaze, Screen, Shot, Turntable, Want};
+use crate::theme;
+use crate::voice::{self, Player};
+use egui::{
+    pos2, vec2, Align2, Color32, CursorIcon, Painter, Pos2, Rect, Sense, Stroke, TextureHandle, Ui,
+};
+use liyab_core::{debug::Trace, runner::Kind};
+use liyab_mascot::{Mood, Pose};
+use std::collections::{HashMap, HashSet};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+#[cfg(test)]
+const ASK_PORTRAIT: &[u8] = include_bytes!("../../../assets/lia-ask.png");
+
+/// How high Lia's notification is, and for how many seconds it shows.
+pub const POPUP_HEIGHT: f32 = 78.0;
+const POPUP_SECONDS: f32 = 3.25;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Cue {
+    Check,
+    Built,
+    Send,
+    Land,
+    Problem,
+    Finish,
+}
+impl Cue {
+    fn choices(self) -> (&'static str, &'static [Pose]) {
+        use Pose::*;
+        match self {
+            Cue::Check => (
+                "check",
+                &[Inspect, Type, Read, Tinker, Ponder, Wrench, Magnify, Note],
+            ),
+            Cue::Built => ("ok", &[Star, Heart, Jump, Wink, Cheer, Thumb, Clap, Yes]),
+            Cue::Send => ("up", &[Rocket, Send, Fly, Point, Right, Zap, Plug, Signal]),
+            Cue::Land => ("sent", &[Jump, Cheer, Star, Heart, Wave, Trophy, Dance, Thumb]),
+            Cue::Problem => (
+                "oops",
+                &[Concern, Ponder, Inspect, Point, Startle, Sorry, Bug],
+            ),
+            Cue::Finish => ("finish", &[Heart, Jump, Cheer, Star, Trophy, Clap, Bow]),
+        }
+    }
+    /// How long a spoken reaction waits for a line that is sounding, in seconds. Past
+    /// that it is shown and not said: late praise is worse than none.
+    fn patience(self) -> f32 {
+        match self {
+            // What a build came to is worth a short wait.
+            Cue::Built | Cue::Land | Cue::Problem => 3.0,
+            Cue::Check | Cue::Send => 1.2,
+            Cue::Finish => 0.0,
+        }
+    }
+    fn label(self) -> &'static str {
+        match self {
+            Cue::Check => "Verifying",
+            Cue::Built => "Verified",
+            Cue::Send => "Uploading",
+            Cue::Land => "Upload complete",
+            Cue::Problem => "Let's fix this",
+            Cue::Finish => "Lesson complete",
+        }
+    }
+}
+#[derive(Clone)]
+struct Reaction {
+    cue: Cue,
+    pose: Pose,
+    key: String,
+    since: f64,
+    preview: bool,
+}
+
+/// A gesture she is making, or is about to.
+#[derive(Clone, Copy)]
+struct Act {
+    pose: Pose,
+    /// When it was asked for. The face camera plays it from here.
+    asked: f64,
+    seconds: f64,
+    /// When she started it at the workbench. There she first has to be facing
+    /// the student, so it may start a little later than it was asked for.
+    began: Option<f64>,
+    /// She does not turn from the editor for this one: it is a small thing,
+    /// made only if she is facing the student anyway.
+    aside: bool,
+}
+impl Act {
+    fn over(&self, now: f64) -> bool {
+        match self.began {
+            Some(began) => now >= began + self.seconds,
+            // One she never got to make at the workbench is let go.
+            None => now >= self.asked + if self.aside { self.seconds } else { self.seconds.max(1.6) },
+        }
+    }
+}
+
+/// Sample without replacement. On a refill, never put the item just played first.
+#[derive(Default)]
+struct Bag {
+    left: Vec<usize>,
+    last: Option<usize>,
+}
+impl Bag {
+    fn draw(&mut self, n: usize, random: &mut u64) -> usize {
+        if self.left.is_empty() {
+            self.left.extend(0..n);
+            for j in (1..n).rev() {
+                *random = random.wrapping_mul(6364136223846793005).wrapping_add(1);
+                self.left.swap(j, (*random >> 32) as usize % (j + 1));
+            }
+            if n > 1 && self.left.last() == self.last.as_ref() {
+                self.left.swap(0, n - 1);
+            }
+        }
+        let choice = self.left.pop().unwrap();
+        self.last = Some(choice);
+        choice
+    }
+}
+
+#[derive(Default)]
+pub struct Debugger {
+    pub trace: Trace,
+    pub index: usize,
+    pub stops: HashSet<usize>,
+    pub playing: bool,
+    pub advance: f64,
+    pub events: Vec<(usize, bool)>,
+    /// When it was last started or stepped: Lia watches the editor for a while after.
+    pub stepped: f64,
+}
+impl Debugger {
+    pub fn line(&self) -> Option<usize> {
+        self.trace.frames.get(self.index).map(|f| f.line)
+    }
+    pub fn pressed(&self) -> bool {
+        self.events
+            .iter()
+            .rev()
+            .find(|(n, _)| *n <= self.index + 1)
+            .is_some_and(|(_, held)| *held)
+    }
+}
+
+/// Which part of the Libraries list is on show.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Shelf {
+    /// The Liyab libraries: short words for the board and the parts on it.
+    #[default]
+    Liyab,
+    /// The crates from crates.io whose versions Liyab knows.
+    Crates,
+    /// Both, kept to what the sketch uses.
+    InUse,
+}
+
+impl Shelf {
+    /// The part of the list a script names.
+    pub fn named(name: &str) -> Option<Shelf> {
+        match name {
+            "liyab" => Some(Shelf::Liyab),
+            "crates" => Some(Shelf::Crates),
+            "in use" => Some(Shelf::InUse),
+            _ => None,
+        }
+    }
+}
+
+pub struct Studio {
+    pub voice: Player,
+    /// When the opening started, while it is on.
+    pub intro: Option<f64>,
+    /// Whether it comes in over a window that is already open.
+    pub intro_arrives: bool,
+    /// The moment of the opening it is held at for a picture, when it is.
+    pub intro_held: Option<f32>,
+    /// Frames it still waits before it starts: a window that has only just been
+    /// made is slow with its first pictures, and they should not be of the opening.
+    pub intro_waits: u8,
+    /// Lia in the opening. The workbench is drawn under its last moments, and
+    /// one screen cannot show two pictures.
+    pub(crate) intro_stage: Screen,
+    pub page: usize,
+    pub expanded: bool,
+    pub search: String,
+    pub chosen: Option<usize>,
+    /// The Liyab library whose card is open.
+    pub chosen_kit: Option<usize>,
+    /// Whether the list still has to come to that card: it was opened from elsewhere.
+    pub bring_kit_into_view: bool,
+    pub shelf: Shelf,
+    pub sandbox_light: bool,
+    pub show_plan: bool,
+    pub debug: Debugger,
+    pub question: String,
+    pub reply: Option<liyab_core::tutor::Answer>,
+
+    pub(crate) stage: Screen,
+    pub turn: Turntable,
+    notification: Screen,
+    pub close_camera: bool,
+    portrait_expanded: bool,
+    room: Option<TextureHandle>,
+    pet: Option<TextureHandle>,
+    action: Option<Reaction>,
+    poses: HashMap<Cue, Bag>,
+    lines: HashMap<Cue, Bag>,
+    idles: Bag,
+    /// The gesture she is making, if any.
+    act: Option<Act>,
+    /// The pose of the last small idle gesture, so the next one differs.
+    idle: Pose,
+    next_idle: f64,
+    /// Where she is between facing the student and showing the editor.
+    gaze: Gaze,
+    /// Where the student's doing asks her to attend. The window says, every frame.
+    pub want: Want,
+    /// Until when she holds a hand out to the editor: she is talking about it.
+    presenting_until: f64,
+    /// Until when she looks over at the editor of her own accord.
+    peek_until: f64,
+    /// When she next nods, while her hand is out.
+    next_nod: f64,
+    /// When the editor was last typed in, and when that spell of typing began.
+    typed: f64,
+    typing_from: f64,
+    tricks: Bag,
+    random: u64,
+    pet_dash: f64,
+}
+impl Studio {
+    pub fn new(intro: bool) -> Self {
+        Self {
+            intro: intro.then_some(0.0),
+            intro_arrives: false,
+            intro_waits: 3,
+            intro_held: None,
+            intro_stage: Screen::default(),
+            page: 0,
+            expanded: false,
+            voice: Player::default(),
+            search: String::new(),
+            chosen: None,
+            chosen_kit: None,
+            bring_kit_into_view: false,
+            shelf: Shelf::default(),
+            stage: Screen::default(),
+            turn: Turntable::default(),
+            notification: Screen::default(),
+            close_camera: false,
+            portrait_expanded: false,
+            room: None,
+            pet: None,
+            action: None,
+            poses: HashMap::new(),
+            lines: HashMap::new(),
+            idles: Bag::default(),
+            act: None,
+            idle: Pose::Wave,
+            next_idle: 5.5,
+            gaze: Gaze::default(),
+            want: Want::Front,
+            presenting_until: 0.0,
+            peek_until: 0.0,
+            next_nod: 0.0,
+            typed: -100.0,
+            typing_from: -100.0,
+            tricks: Bag::default(),
+            random: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos() as u64,
+            sandbox_light: false,
+            pet_dash: -10.0,
+            show_plan: false,
+            debug: Debugger::default(),
+            question: String::new(),
+            reply: None,
+        }
+    }
+    fn trigger(&mut self, cue: Cue, now: f64, preview: bool) {
+        let (prefix, poses) = cue.choices();
+        let pick = self
+            .poses
+            .entry(cue)
+            .or_default()
+            .draw(poses.len(), &mut self.random);
+        let ways = voice::variants(prefix).max(1);
+        let variant = self.lines.entry(cue).or_default().draw(ways, &mut self.random) + 1;
+        let key = format!("{prefix}{variant}");
+        self.turn = Turntable::default();
+        self.action = Some(Reaction {
+            cue,
+            pose: poses[pick],
+            key,
+            since: now,
+            preview,
+        });
+        // Good news she turns to the student with. While a build runs she watches
+        // the editor, and when it fails she shows where: the pose is then for the
+        // face camera alone.
+        let aside = matches!(cue, Cue::Check | Cue::Problem);
+        self.perform(poses[pick], now, 2.85, aside);
+        if cue == Cue::Problem {
+            self.present(now + 5.0, false);
+        } else {
+            self.presenting_until = 0.0;
+        }
+    }
+    pub fn clear(&mut self) {
+        self.cancel();
+        self.debug = Debugger::default();
+        self.reply = None;
+        self.page = 0;
+        self.expanded = false;
+    }
+    pub fn cancel(&mut self) {
+        self.action = None;
+        self.act = None;
+        self.presenting_until = 0.0;
+        self.voice.stop();
+    }
+    pub fn reset_caption(&mut self) {
+        self.expanded = false;
+        self.page = 0;
+    }
+    fn perform(&mut self, pose: Pose, now: f64, seconds: f64, aside: bool) {
+        self.act = Some(Act {
+            pose,
+            asked: now,
+            seconds,
+            began: None,
+            aside,
+        });
+        self.idle = pose;
+        self.next_idle = now + seconds + 3.2;
+        self.peek_until = 0.0;
+    }
+    /// A gesture to the student: at the workbench she turns from the editor for it.
+    pub fn gesture(&mut self, pose: Pose, now: f64, duration: f64) {
+        self.perform(pose, now, duration, false);
+    }
+    /// A small gesture in passing. She does not turn from the editor for it.
+    pub fn fidget(&mut self, pose: Pose, now: f64, duration: f64) {
+        self.perform(pose, now, duration, true);
+    }
+    /// Holds a hand out to the editor until then: what she says is about the code.
+    /// With `pleased`, she ends on a nod at it.
+    pub fn present(&mut self, until: f64, pleased: bool) {
+        self.presenting_until = until;
+        self.next_nod = if pleased { until - 1.6 } else { f64::INFINITY };
+    }
+    /// Looks over at the editor until then, without being asked to by a build.
+    pub fn peek(&mut self, until: f64) {
+        self.peek_until = until;
+    }
+    /// A pleased nod at the editor. Whether she gave one: her hand has to be out.
+    pub fn nod(&mut self) -> bool {
+        self.gaze.nod()
+    }
+    /// Whether she is holding a hand out to the editor, or is about to.
+    pub fn presenting(&self, now: f64) -> bool {
+        now < self.presenting_until
+    }
+    /// The editor was typed in.
+    pub fn typed(&mut self, now: f64) {
+        if now - self.typed > 3.0 {
+            self.typing_from = now;
+        }
+        self.typed = now;
+    }
+    /// Whether the student is in the middle of typing: more than a key or two,
+    /// and not long ago. She watches, and looks up when they stop.
+    pub fn typing(&self, now: f64) -> bool {
+        now - self.typed < 2.6 && self.typed - self.typing_from > 0.7
+    }
+    /// What she is doing now, for a camera. The workbench camera has the films
+    /// of her attending to the editor. The face camera has only the approved
+    /// take of her face, so there she keeps to her gestures.
+    fn shot(&mut self, now: f64, mood: Mood, speaking: bool, quiet: bool, camera: Camera) -> Shot {
+        if let Some(shot) = self.turn.sample(now, quiet) {
+            self.gaze.reset(now);
+            return shot;
+        }
+        if quiet {
+            self.gaze.reset(now);
+            return Shot::still().crisp();
+        }
+        if now >= self.next_idle {
+            // Gentle, infrequent idle movement. No victory dance while a build
+            // failed, or while the student is reading an explanation.
+            let (pose, seconds) = match (mood, speaking) {
+                (Mood::Thinking, _) => (
+                    if self.idle == Pose::Inspect {
+                        Pose::Read
+                    } else {
+                        Pose::Inspect
+                    },
+                    2.7,
+                ),
+                (Mood::Worried, _) => (Pose::Ponder, 2.3),
+                (_, true) => (
+                    if self.idle == Pose::Point {
+                        Pose::Listen
+                    } else {
+                        Pose::Point
+                    },
+                    2.7,
+                ),
+                _ => {
+                    let choices = [
+                        Pose::Read,
+                        Pose::Sip,
+                        Pose::Listen,
+                        Pose::Left,
+                        Pose::Type,
+                        Pose::Look,
+                        Pose::Tap,
+                        Pose::Stretch,
+                    ];
+                    (
+                        choices[self.idles.draw(choices.len(), &mut self.random)],
+                        2.1,
+                    )
+                }
+            };
+            self.random = self
+                .random
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            let roll = (self.random >> 40) % 3;
+            let until = now + 2.2 + ((self.random >> 44) % 16) as f64 * 0.1;
+            // On film most of these poses only shift her weight at the workbench,
+            // so there she looks over at the editor instead, two times in three.
+            // Drawn, every pose shows: a look takes the place of one in three.
+            let looks = if crate::motion::DRAWN {
+                roll == 0
+            } else {
+                !Shot::stirs_the_bench(pose) && roll != 0
+            };
+            if looks && crate::motion::DRAWN {
+                // Both cameras show her eyes on the editor, not the pose it replaced.
+                self.fidget(Pose::Watch, now, until - now);
+            } else {
+                self.fidget(pose, now, seconds);
+            }
+            self.next_idle += ((self.random >> 33) % 49) as f64 * 0.08;
+            if looks {
+                self.peek(until);
+            }
+        }
+        self.act = self.act.filter(|act| !act.over(now));
+        let posed = |act: Option<Act>, from: f64| match act {
+            Some(act) => Shot::play(act.pose, now - from, act.seconds),
+            None => Shot::still(),
+        };
+        if camera == Camera::Face {
+            return posed(self.act, self.act.map_or(now, |act| act.asked));
+        }
+        // To the student for a gesture, otherwise where the window says, and of
+        // her own accord a look at the editor now and then.
+        let turns_for = self.act.filter(|act| !act.aside);
+        let want = match (turns_for, self.want) {
+            (Some(_), _) => Want::Front,
+            (None, Want::Front) if now < self.peek_until => Want::Look,
+            (None, want) => want,
+        };
+        let waited_for = turns_for.is_some_and(|act| act.began.is_none());
+        self.gaze.advance(now, want, waited_for);
+        if self.gaze.presenting() && now >= self.next_nod {
+            // Her hand is out for a while: she nods at what she is showing.
+            self.gaze.nod();
+            self.next_nod = now + 6.5 + ((self.random >> 20) % 40) as f64 * 0.1;
+        }
+        if want == Want::Front && self.gaze.at_front() {
+            if let Some(act) = &mut self.act {
+                if !act.aside || Shot::stirs_the_bench(act.pose) {
+                    let from = *act.began.get_or_insert(now);
+                    self.gaze.rest();
+                    return Shot::play(act.pose, now - from, act.seconds);
+                }
+            }
+        }
+        Shot::still().beside(self.gaze.cell(now), self.gaze.pace(now, want))
+    }
+}
+fn unit() -> Rect {
+    Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0))
+}
+fn texture(painter: &Painter, name: &str, size: [usize; 2], data: Vec<[u8; 4]>) -> TextureHandle {
+    let bytes: Vec<u8> = data.into_iter().flatten().collect();
+    let image = egui::ColorImage::from_rgba_unmultiplied(size, &bytes);
+    painter
+        .ctx()
+        .load_texture(name, image, egui::TextureOptions::NEAREST)
+}
+impl App {
+    pub fn react(&mut self, cue: Cue) {
+        self.studio.trigger(cue, self.now(), false);
+        if !self.settings.muted && !self.scripted {
+            let key = self.studio.action.as_ref().unwrap().key.clone();
+            if cue == Cue::Finish {
+                // The student pressed Finish: the lesson's last sentence gives way.
+                self.studio.voice.play(&key);
+            } else {
+                // A sentence of a lesson is never cut in half by a reaction. She says
+                // the reaction when the sentence ends soon, and only shows it otherwise.
+                self.studio.voice.play_after(&key, cue.patience());
+            }
+        }
+    }
+    pub fn preview_landing(&mut self) {
+        if self.scripted {
+            self.studio.trigger(Cue::Land, self.now(), true);
+        }
+    }
+    pub fn narrate(&mut self) {
+        self.studio.reset_caption();
+        let step = self
+            .lesson
+            .as_ref()
+            .map(|run| format!("{}/{}", run.lesson.id, run.step));
+        match step {
+            // One line fades out under the next: no gap of silence, and no click.
+            Some(key) if !self.settings.muted && !self.scripted => self.studio.voice.play(&key),
+            _ => self.studio.voice.stop(),
+        }
+    }
+    /// A close camera on the same performance, without swallowing the question.
+    pub fn ask_portrait(&mut self, ui: &mut Ui) {
+        let width = ui.available_width();
+        let expanded = self.studio.portrait_expanded;
+        let height = if expanded {
+            (width * 0.88).min(240.0)
+        } else if ui.available_height() < 490.0 {
+            112.0
+        } else {
+            154.0
+        };
+        let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click_and_drag());
+        self.studio.turn.drag(&response, self.now());
+        if !ui.is_rect_visible(rect) {
+            return;
+        }
+        let quiet = self.settings.reduced_motion;
+        let now = self.now();
+        let clock = if quiet { 0.0 } else { now as f32 };
+        let draw = ui.painter().with_clip_rect(ui.clip_rect().intersect(rect));
+        let radius = theme::radius(12);
+        draw.rect_filled(rect, radius, Color32::from_rgb(38, 35, 53));
+        // Small stars carry the violet of the city into the portrait. Keep
+        // negative space around the face, and never recolour the character.
+        for (x, y, phase) in [
+            (0.09, 0.59, 0.0),
+            (0.21, 0.27, 1.3),
+            (0.79, 0.78, 2.6),
+            (0.9, 0.42, 3.1),
+            (0.7, 0.16, 1.7),
+        ] {
+            let p = rect.min + vec2(width * x, height * y);
+            let t = (clock * 1.9 + phase).sin() * 0.5 + 0.5;
+            let l = 4.0 + (t * 4.0).round();
+            for dim in [vec2(1.6, l), vec2(l, 1.6)] {
+                draw.rect_filled(
+                    Rect::from_center_size(p, dim),
+                    1,
+                    theme::with_alpha(theme::AMBER, 0.36 + 0.54 * t),
+                );
+            }
+        }
+        let speaking = self.studio.voice.active();
+        let shot = self
+            .studio
+            .shot(now, self.mood(), speaking, quiet, Camera::Face)
+            .talking(speaking);
+        self.studio.stage.paint(&draw, rect, Camera::Face, shot);
+        icons::paint(
+            &draw,
+            Rect::from_center_size(rect.right_top() + vec2(-18.0, 18.0), vec2(13.0, 13.0)),
+            if expanded {
+                Icon::Restore
+            } else {
+                Icon::Expand
+            },
+            theme::TEXT_DIM,
+        );
+        if response.clicked() {
+            self.studio.portrait_expanded = !expanded;
+            self.studio.gesture(Pose::Wave, now, 2.4);
+        }
+        response
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text(if expanded {
+                "Return to questions"
+            } else {
+                "Click to enlarge. Drag sideways and she looks that way."
+            });
+    }
+
+    pub fn workbench(&mut self, ui: &mut Ui) {
+        let width = ui.available_width();
+        let height = (width * 80.0 / 156.0).round();
+        let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click_and_drag());
+        self.studio.turn.drag(&response, self.now());
+        if !ui.is_rect_visible(rect) {
+            return;
+        }
+        let draw = ui.painter().with_clip_rect(ui.clip_rect().intersect(rect));
+        let now = self.now();
+        let quiet = self.settings.reduced_motion;
+        let clock = if quiet { 0.0 } else { now as f32 };
+        let scale = width / 156.0;
+        let point = |x: f32, y: f32| {
+            pos2(
+                (rect.left() + x * scale).round(),
+                (rect.top() + y * scale).round(),
+            )
+        };
+        let bg = self.studio.room.get_or_insert_with(|| {
+            texture(&draw, "bench", liyab_mascot::ROOM, liyab_mascot::room())
+        });
+        let zoomed = self.studio.close_camera;
+        draw.image(bg.id(), rect, unit(), Color32::WHITE);
+        draw.rect_filled(
+            rect,
+            0,
+            Color32::from_black_alpha(if zoomed { 103 } else { 32 }),
+        );
+        // Light from the code monitor, a sweep dot, and two LEDs on a breadboard.
+        for (x, y) in [
+            (14.0, 5.0),
+            (33.0, 9.0),
+            (56.0, 6.0),
+            (85.0, 8.0),
+            (127.0, 10.0),
+            (151.0, 8.0),
+        ] {
+            let glow = 0.045 + 0.035 * (clock * 1.8 + x).sin();
+            draw.circle_filled(
+                point(x, y),
+                scale * 6.0,
+                theme::with_alpha(theme::AMBER, glow),
+            );
+        }
+        let sweep = (clock * 8.0) % 25.0;
+        let y = if (4.0..8.0).contains(&sweep) || (13.0..17.0).contains(&sweep) || sweep >= 21.0 {
+            32.5
+        } else {
+            36.5
+        };
+        draw.circle_filled(
+            point(12.0 + sweep, y),
+            1.12 * scale,
+            Color32::from_rgb(151, 255, 218),
+        );
+        let led = self
+            .studio
+            .debug
+            .trace
+            .frames
+            .get(self.studio.debug.index)
+            .and_then(|f| f.led)
+            .filter(|_| self.tab == Tab::Debug && self.workspace.dock_open);
+        let light = led.unwrap_or(self.studio.sandbox_light);
+        if light {
+            draw.circle_filled(
+                point(132.5, 37.0),
+                scale * 9.0,
+                theme::with_alpha(theme::EMBER, 0.23),
+            );
+            draw.circle_filled(point(132.5, 37.0), scale * 3.0, theme::AMBER);
+            draw.circle_filled(point(132.5, 37.0), scale * 1.7, Color32::WHITE);
+        }
+        if self.building() && (quiet || clock % 0.55 < 0.3) {
+            draw.circle_filled(point(138.5, 37.0), scale * 3.0, theme::GREEN);
+        }
+        // A crab shuffles along the floor; only a direct tap makes it dash.
+        let elapsed = now - self.studio.pet_dash;
+        let pet_x = if quiet {
+            112.0
+        } else if elapsed < 1.5 {
+            40.0 + 76.0 * (elapsed as f32 / 1.5)
+        } else {
+            115.0 + 13.0 * (clock * 0.7).sin()
+        };
+        let pet_y = 72.0
+            - if quiet {
+                0.0
+            } else {
+                (clock * 6.0).sin().max(0.0).round()
+            };
+        let pet = Rect::from_center_size(point(pet_x, pet_y), vec2(14.0, 8.0) * scale);
+        let crab = self
+            .studio
+            .pet
+            .get_or_insert_with(|| texture(&draw, "crab", [14, 8], liyab_mascot::crab()));
+        if !zoomed {
+            draw.image(crab.id(), pet, unit(), Color32::WHITE);
+        }
+        let camera = Rect::from_min_size(rect.left_bottom() + vec2(6.0, -30.0), vec2(24.0, 24.0));
+        let pointer = response.hover_pos();
+        let zone = pointer
+            .map(|at| {
+                if camera.contains(at) {
+                    4
+                } else if !zoomed && pet.expand(6.0).contains(at) {
+                    3
+                } else if at.x < point(if zoomed { 34.0 } else { 50.0 }, 0.0).x {
+                    1
+                } else if at.x > point(if zoomed { 123.0 } else { 108.0 }, 0.0).x {
+                    2
+                } else {
+                    0
+                }
+            })
+            .unwrap_or(0);
+        if response.clicked() {
+            // Whether she turns to the student for it. Stepping the simulator she
+            // watches the editor, which is where the step is shown.
+            let (pose, to_the_student) = match zone {
+                4 => {
+                    self.studio.close_camera = !zoomed;
+                    (Pose::Wave, true)
+                }
+                1 => {
+                    self.start_debug();
+                    (Pose::Inspect, false)
+                }
+                2 => {
+                    if led.is_none() {
+                        self.studio.sandbox_light = !light;
+                        (Pose::Right, true)
+                    } else {
+                        self.debug_step(1);
+                        (Pose::Right, false)
+                    }
+                }
+                3 => {
+                    self.studio.pet_dash = now;
+                    (Pose::Jump, true)
+                }
+                _ => {
+                    let i = self
+                        .studio
+                        .tricks
+                        .draw(Pose::TRICKS.len(), &mut self.studio.random);
+                    (Pose::TRICKS[i], true)
+                }
+            };
+            if to_the_student {
+                self.studio.gesture(pose, now, 2.3);
+            } else {
+                self.studio.fidget(pose, now, 2.3);
+            }
+        }
+        let tip = match zone {
+            1 => "Step through your sketch in the simulator",
+            2 if led.is_some() => "Follow the simulated LED one step forward",
+            2 => "Switch the workbench LED. No board is connected to this light.",
+            3 => "Catch the little crab!",
+            4 if zoomed => "Show the whole workbench",
+            4 => "Switch to the close camera",
+            _ => "Click for a gesture. Drag sideways and she looks that way.",
+        };
+        response
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text(tip);
+        let talking = if self.studio.voice.active() {
+            self.studio.voice.level() > 10
+        } else {
+            self.talking()
+        };
+        let mood = self.mood();
+        let (area, lens) = if zoomed {
+            (rect, Camera::Face)
+        } else {
+            draw.add(egui::Shape::ellipse_filled(
+                point(78.0, 74.0),
+                vec2(18.0, 2.5) * scale,
+                Color32::from_black_alpha(140),
+            ));
+            (
+                if crate::motion::DRAWN {
+                    // The sprite is forty pixels of the room wide and sixty-four high.
+                    Rect::from_min_max(point(58.0, 12.0), point(98.0, 76.0))
+                } else {
+                    Rect::from_min_max(point(51.0, 0.0), point(105.0, 76.0))
+                },
+                Camera::Bench,
+            )
+        };
+        let shot = self.studio.shot(now, mood, talking, quiet, lens).talking(talking);
+        self.studio.stage.paint(&draw, area, lens, shot);
+        draw.rect_filled(camera, 7, Color32::from_black_alpha(165));
+        icons::paint(
+            &draw,
+            camera.shrink(5.0),
+            if zoomed { Icon::Restore } else { Icon::Expand },
+            if zone == 4 { theme::EMBER } else { theme::TEXT },
+        );
+        if pointer.is_some() && (zone == 1 || zone == 2) {
+            let area = if zone == 1 {
+                Rect::from_min_max(point(8.0, 25.0), point(41.0, 43.0))
+            } else {
+                Rect::from_min_max(point(124.0, 31.0), point(148.0, 46.0))
+            };
+            draw.rect_stroke(
+                area,
+                5,
+                Stroke::new(1.0, theme::AMBER),
+                egui::StrokeKind::Outside,
+            );
+        }
+        // Darken only the corners for a flush inset without blurring the pixel art.
+        draw.rect_stroke(
+            rect.expand(2.0),
+            theme::radius(12),
+            Stroke::new(2.5, theme::PANEL),
+            egui::StrokeKind::Inside,
+        );
+        draw.rect_stroke(
+            rect,
+            theme::radius(10),
+            Stroke::new(1.0, theme::with_alpha(theme::TEXT, 0.07)),
+            egui::StrokeKind::Inside,
+        );
+    }
+
+    /// How much of itself Lia's notification shows now, from nought to one. Nought is
+    /// none: what is under it has all its room.
+    pub fn popup_shown(&self) -> f32 {
+        let Some(action) = &self.studio.action else {
+            return 0.0;
+        };
+        let age = (self.now() - action.since) as f32;
+        if !(0.0..=POPUP_SECONDS).contains(&age) {
+            0.0
+        } else if self.settings.reduced_motion {
+            1.0
+        } else {
+            (age * 7.0).min(1.0).min((POPUP_SECONDS - age) * 4.0)
+        }
+    }
+
+    pub fn popup(&mut self, ctx: &egui::Context) {
+        let Some(action) = self.studio.action.clone() else {
+            return;
+        };
+        let age = (self.now() - action.since) as f32;
+        if age > POPUP_SECONDS {
+            self.studio.action = None;
+            return;
+        }
+        let quiet = self.settings.reduced_motion;
+        let opacity = self.popup_shown();
+        // With the panel on the right open it stands at the foot of that panel, which
+        // has made room for it. Without the panel it floats in the corner of the window.
+        let screen = ctx.screen_rect();
+        let place = self.places.get("notification").copied().unwrap_or_else(|| {
+            Rect::from_min_size(
+                pos2(screen.right() - 323.0, screen.bottom() - 119.0),
+                vec2(308.0, POPUP_HEIGHT),
+            )
+        });
+        let width = place.width();
+        let x = place.left();
+        let y = place.top() + 18.0 * (1.0 - opacity);
+        let ink = match action.cue {
+            Cue::Built | Cue::Land | Cue::Finish => theme::GREEN,
+            Cue::Problem => theme::AMBER,
+            _ => theme::EMBER,
+        };
+        let label = if action.preview {
+            "Animation preview"
+        } else {
+            action.cue.label()
+        };
+        let text = voice::words(&action.key).unwrap_or(label);
+        egui::Area::new(egui::Id::new("Lia notification"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(pos2(x, y))
+            .show(ctx, |ui| {
+                ui.set_opacity(opacity);
+                let (rect, response) =
+                    ui.allocate_exact_size(vec2(width, POPUP_HEIGHT), Sense::click());
+                let draw = ui.painter();
+                draw.rect_filled(
+                    rect,
+                    theme::radius(14),
+                    theme::mix(theme::PANEL_RAISED, ink, 0.045),
+                );
+                draw.rect_stroke(
+                    rect,
+                    theme::radius(14),
+                    Stroke::new(1.0, theme::with_alpha(ink, 0.34)),
+                    egui::StrokeKind::Inside,
+                );
+                let shot = if quiet {
+                    Shot::still()
+                } else {
+                    Shot::play(action.pose, age as f64, 2.85)
+                };
+                let portrait =
+                    Rect::from_center_size(rect.left_center() + vec2(43.0, 2.0), vec2(80.0, 73.0));
+                self.studio
+                    .notification
+                    .paint(draw, portrait, Camera::Face, shot);
+                draw.text(
+                    rect.left_top() + vec2(88.0, 11.0),
+                    Align2::LEFT_TOP,
+                    label,
+                    theme::heading(12.0),
+                    ink,
+                );
+                let galley = ui.fonts(|fonts| {
+                    fonts.layout(
+                        text.to_owned(),
+                        theme::medium(12.5),
+                        theme::TEXT,
+                        width - 107.0,
+                    )
+                });
+                draw.galley(rect.left_top() + vec2(88.0, 31.0), galley, theme::TEXT);
+                icons::paint(
+                    draw,
+                    Rect::from_center_size(rect.right_top() + vec2(-16.0, 16.0), vec2(11.0, 11.0)),
+                    Icon::Cross,
+                    theme::TEXT_DIM,
+                );
+                if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    self.studio.action = None;
+                }
+            });
+        ctx.request_repaint_after(if quiet {
+            Duration::from_secs_f32((POPUP_SECONDS - age).max(0.0))
+        } else {
+            Duration::from_millis(32)
+        });
+    }
+
+    /// Progress is intentionally an indeterminate orbit, never a made-up percent.
+    pub fn job_button(&self, ui: &mut Ui, upload: bool, primary: bool) -> egui::Response {
+        let sending = self.job.as_ref().is_some_and(|j| j.kind == Kind::Upload);
+        let running = self.building() && upload == sending;
+        let can_click = !self.building() || (running && !sending);
+        let size = vec2(if upload { 99.0 } else { 94.0 }, 32.0);
+        let (area, response) = ui.allocate_exact_size(
+            size,
+            if can_click {
+                Sense::click()
+            } else {
+                Sense::hover()
+            },
+        );
+        let quiet = self.settings.reduced_motion;
+        let hover = if quiet {
+            0.0
+        } else {
+            ui.ctx()
+                .animate_bool_with_time(response.id, response.hovered() && can_click, 0.13)
+        };
+        let rect = area.translate(vec2(0.0, -1.0 * hover));
+        let draw = ui.painter();
+        let accent = running || primary;
+        let fill = if accent {
+            theme::mix(theme::EMBER, Color32::WHITE, hover * 0.13)
+        } else {
+            theme::mix(theme::PANEL_RAISED, theme::PANEL_HOVER, hover)
+        };
+        let ink = if accent {
+            theme::CANVAS
+        } else if self.building() {
+            theme::TEXT_FAINT
+        } else {
+            theme::TEXT
+        };
+        draw.rect_filled(rect, theme::radius(10), fill);
+        let center = rect.left_center() + vec2(18.0, 0.0);
+        let now = self.now() as f32;
+        let recent = self
+            .studio
+            .action
+            .as_ref()
+            .filter(|a| !a.preview && self.now() - a.since < 1.35);
+        let success = recent.is_some_and(|a| a.cue == if upload { Cue::Land } else { Cue::Built });
+        if running {
+            let phase = if quiet { 0.0 } else { now * 5.5 };
+            let points = (0..23)
+                .map(|i| center + egui::Vec2::angled(phase + 0.225 * i as f32) * 8.0)
+                .collect();
+            draw.add(egui::Shape::line(points, Stroke::new(1.6, ink)));
+            if !sending {
+                icons::paint(
+                    draw,
+                    Rect::from_center_size(center, vec2(10.0, 10.0)),
+                    Icon::Stop,
+                    ink,
+                );
+            }
+            if !quiet {
+                ui.ctx().request_repaint_after(Duration::from_millis(26));
+            }
+        } else {
+            let bounce = if success && !quiet {
+                (now * 11.0).sin() * 1.8
+            } else {
+                0.0
+            };
+            let icon = if success || !upload {
+                Icon::Verify
+            } else {
+                Icon::Upload
+            };
+            let x = if upload { hover * 2.0 } else { 0.0 };
+            icons::paint(
+                draw,
+                Rect::from_center_size(center + vec2(x, bounce), vec2(16.0, 16.0)),
+                icon,
+                ink,
+            );
+            if success {
+                draw.rect_stroke(
+                    rect,
+                    theme::radius(10),
+                    Stroke::new(1.6, theme::GREEN),
+                    egui::StrokeKind::Inside,
+                );
+            }
+        }
+        let label = match (running, upload, success) {
+            (true, true, _) => "Sending",
+            (true, false, _) => "Stop",
+            (false, true, true) => "Sent",
+            (false, true, _) => "Upload",
+            _ => "Verify",
+        };
+        draw.text(
+            rect.left_center() + vec2(34.0, 0.0),
+            Align2::LEFT_CENTER,
+            label,
+            theme::heading(12.5),
+            ink,
+        );
+        if can_click {
+            response.on_hover_cursor(CursorIcon::PointingHand)
+        } else {
+            response
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn ask_portrait_is_square_at_double_display_resolution() {
+        let portrait =
+            image::load_from_memory_with_format(ASK_PORTRAIT, image::ImageFormat::Png).unwrap();
+        assert_eq!((portrait.width(), portrait.height()), (336, 336));
+    }
+
+    /// What the workbench camera shows at thirty pictures a second, from `from` on.
+    fn bench(stage: &mut Studio, from: f64, seconds: f64) -> Vec<crate::motion::Cell> {
+        (1..=(seconds * 30.0) as usize)
+            .map(|picture| {
+                let now = from + picture as f64 / 30.0;
+                stage
+                    .shot(now, Mood::Calm, false, false, Camera::Bench)
+                    .cell(Camera::Bench)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn she_watches_a_build_and_turns_to_the_student_with_the_news() {
+        use crate::motion::Film;
+        let mut stage = Studio::new(false);
+        stage.next_idle = 1000.0;
+        // Nothing asked of her: she breathes.
+        assert!(bench(&mut stage, 0.0, 1.0)
+            .iter()
+            .all(|cell| cell.film == Film::Idle));
+        // A build starts. The checking pose is for her face: at the workbench she
+        // looks over at the editor, and stays looking.
+        stage.trigger(Cue::Check, 1.0, false);
+        stage.want = Want::Look;
+        let watching = bench(&mut stage, 1.0, 5.0);
+        assert!(watching.iter().all(|cell| cell.film == Film::Glance));
+        assert_eq!(watching.last().unwrap().frame, 90);
+        // It built. She comes round to the student, and only then is glad.
+        stage.trigger(Cue::Built, 6.0, false);
+        stage.want = Want::Front;
+        let news = bench(&mut stage, 6.0, 3.6);
+        let glad = news.iter().position(|cell| cell.film == Film::Body).unwrap();
+        assert!(news[..glad].iter().all(|cell| cell.film == Film::Glance));
+        assert!(glad as f64 / 30.0 < 0.5, "round in {glad} pictures");
+        assert!(
+            news[glad..glad + 80].iter().all(|cell| cell.film == Film::Body),
+            "the whole gesture, from its start"
+        );
+        assert_eq!(news.last().unwrap().film, Film::Idle, "and breathing after");
+        // On the face camera the same gesture started when the news came.
+        stage.trigger(Cue::Built, 20.0, false);
+        let face = stage.shot(20.1, Mood::Glad, false, false, Camera::Face);
+        assert_eq!(face.cell(Camera::Face).film, Film::Close);
+    }
+
+    #[test]
+    fn a_failed_build_has_her_show_the_editor_not_turn_away() {
+        use crate::motion::Film;
+        let mut stage = Studio::new(false);
+        stage.next_idle = 1000.0;
+        stage.want = Want::Look;
+        bench(&mut stage, 0.0, 4.0);
+        stage.trigger(Cue::Problem, 4.0, false);
+        assert!(stage.presenting(4.1));
+        stage.want = Want::Present;
+        let showing = bench(&mut stage, 4.0, 4.0);
+        assert!(showing.iter().all(|cell| cell.film != Film::Body));
+        assert_eq!(showing.last().unwrap().film, Film::Present);
+        assert!(
+            showing.iter().all(|cell| cell.frame < 124 || cell.film != Film::Present),
+            "no pleased nod at an error"
+        );
+        // Stopping lets all of it go.
+        stage.cancel();
+        assert!(!stage.presenting(4.1));
+    }
+
+    #[test]
+    fn a_lesson_step_is_shown_with_a_hand_and_ends_on_a_nod() {
+        use crate::motion::Film;
+        let mut stage = Studio::new(false);
+        stage.next_idle = 1000.0;
+        stage.present(8.0, true);
+        stage.want = Want::Present;
+        let shown = bench(&mut stage, 0.0, 8.0);
+        assert!(shown.iter().any(|cell| cell.film == Film::Present && cell.frame == 64));
+        let nod = shown
+            .iter()
+            .position(|cell| cell.film == Film::Present && cell.frame >= 124)
+            .expect("a nod");
+        assert!((6.3..7.0).contains(&(nod as f64 / 30.0)), "{nod}");
+        // Asked for by name, a nod comes at once, and is refused with her arm down.
+        assert!(stage.nod());
+        stage.want = Want::Front;
+        bench(&mut stage, 8.0, 3.0);
+        assert!(!stage.nod());
+    }
+
+    #[test]
+    fn she_looks_while_the_student_types_and_up_when_they_stop() {
+        let mut stage = Studio::new(false);
+        assert!(!stage.typing(10.0));
+        stage.typed(10.0);
+        assert!(!stage.typing(10.1), "one key is not typing");
+        for tenth in 1..=12 {
+            stage.typed(10.0 + tenth as f64 / 10.0);
+        }
+        assert!(stage.typing(11.3));
+        assert!(stage.typing(13.0), "a pause to think");
+        assert!(!stage.typing(14.0), "they stopped");
+        stage.typed(20.0);
+        assert!(!stage.typing(20.1), "a new spell starts from its first key");
+    }
+
+    #[test]
+    fn of_her_own_accord_she_looks_at_the_editor_now_and_then() {
+        use crate::motion::Film;
+        let mut stage = Studio::new(false);
+        stage.random = 7;
+        let minute = bench(&mut stage, 0.0, 60.0);
+        let looking = minute.iter().filter(|cell| cell.film == Film::Glance).count();
+        assert!(looking > 60, "{looking} pictures of sixty seconds");
+        assert!(looking < 1100, "{looking}: mostly she faces the student");
+        assert!(minute.iter().all(|cell| cell.film != Film::Present));
+        if crate::motion::DRAWN {
+            // Drawn, that look is the pose with her eyes on the editor, and the
+            // small poses between are all hers to play.
+            let mut stage = Studio::new(false);
+            stage.random = 7;
+            let poses: Vec<Pose> = (1..=1800)
+                .map(|picture| {
+                    let now = picture as f64 / 30.0;
+                    stage
+                        .shot(now, Mood::Calm, false, false, Camera::Bench)
+                        .sprite(now)
+                        .pose
+                })
+                .collect();
+            let count = |wanted: fn(Pose) -> bool| poses.iter().filter(|pose| wanted(**pose)).count();
+            let watching = count(|pose| pose == Pose::Watch);
+            let standing = count(|pose| pose == Pose::Rest);
+            let playing = count(|pose| !matches!(pose, Pose::Rest | Pose::Watch));
+            assert!(watching > 60, "{watching} pictures watching the editor");
+            assert!(playing > 60, "{playing} pictures of a small pose");
+            assert!(standing > watching, "{standing} standing, {watching} watching");
+        }
+    }
+
+    #[test]
+    fn repeated_events_change_pose_and_line_even_across_a_refill() {
+        let mut stage = Studio::new(false);
+        for cue in [Cue::Built, Cue::Send, Cue::Check, Cue::Problem, Cue::Land] {
+            let mut previous: Option<Reaction> = None;
+            for i in 0..36 {
+                stage.trigger(cue, i as f64, false);
+                let action = stage.action.take().unwrap();
+                assert!(voice::words(&action.key).is_some());
+                if let Some(prior) = previous {
+                    assert_ne!(prior.pose, action.pose);
+                    assert_ne!(prior.key, action.key);
+                }
+                previous = Some(action);
+            }
+        }
+    }
+}

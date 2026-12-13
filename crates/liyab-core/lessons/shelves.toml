@@ -1,0 +1,311 @@
+# The whole course: every shelf, and on each the lessons that are still to be written.
+#
+# A lesson that is written is a file in the folder of its shelf and is taken off the list
+# here. What remains under `planned` is the promise: what will be taught, in order. The
+# application shows these as "not written yet", and `docs/CURRICULUM.md` is made from this
+# file. Where the order comes from: docs/RESEARCH.md, section 10.
+
+[[shelf]]
+id = "start"
+title = "Start here"
+about = "The window, a first program, a first error, and the chip talking back. No board is needed for any of it."
+planned = [
+  "Plugging a board in: cables, ports and drivers",
+  "Your first upload, and what to do when it will not go",
+  "Choosing a board: what the chips are and what they cost",
+  "How to read a pin map",
+  "Electricity for programmers: voltage, current, and why an LED needs a resistor",
+]
+
+[[shelf]]
+id = "rust"
+title = "Rust from nothing, on a chip"
+about = "The language, in the order of The Rust Programming Language, but every idea is seen on a light or in the serial monitor instead of on a PC."
+planned = [
+  "Lifetimes, as much as a driver needs",
+  "Modules: a sketch in more than one file",
+  "Crates: using other people's work",
+  "Printing without std: core::fmt, write!, and what it costs",
+  "Macros: using them, and reading what they expand to",
+  "unsafe: what it allows, and what you promise when you write it",
+  "Tests on the PC for code that runs on the chip",
+  "Reading documentation on docs.rs",
+]
+
+[[shelf]]
+id = "chip"
+title = "How a microcontroller works"
+about = "What is under the HAL: memory, registers, start-up, interrupts. The Embedded Rust Book and the Embedonomicon, taken apart into lessons."
+planned = [
+  "What is inside the chip: processor, flash, RAM, peripherals",
+  "The memory map: everything has an address",
+  "A register is a row of switches",
+  "Setting, clearing and toggling one bit",
+  "Blink with no HAL: writing to the address yourself",
+  "Why volatile: the compiler must not be clever here",
+  "The peripheral access crate: registers with names",
+  "From registers to a HAL: the same blink at three levels",
+  "Singletons: why the chip's peripherals can be taken once",
+  "The clock: what makes the chip tick, and how fast",
+  "What happens before main: reset, the stack, .data and .bss",
+  "The vector table",
+  "The linker script and memory.x",
+  "no_std and no_main, in full",
+  "The panic handler: halt, print, or restart",
+  "The stack, and what a stack overflow looks like on a chip",
+  "A heap on a chip: when, and at what price",
+  "Interrupts: the chip is tapped on the shoulder",
+  "Writing an interrupt handler",
+  "Critical sections: do not disturb",
+  "Sharing a value with an interrupt: Mutex and RefCell",
+  "Atomics: sharing a number without a lock",
+  "Timers: counting ticks",
+  "The watchdog: a timer that restarts a stuck chip",
+  "Sleep: doing nothing, cheaply",
+  "The bootloader, and what flashing really does",
+  "Flash memory: pages, erasing, and wearing out",
+  "Endianness: which byte comes first",
+  "Typestate: wrong set-ups that will not compile",
+  "What zero cost means: reading the machine code of a blink",
+]
+
+[[shelf]]
+id = "parts"
+title = "Pins, buses and parts, one by one"
+about = "Each peripheral and each common module: how it works, the wiring, the sums, and a program that is built before it is shown. The order of impl Rust for ESP32 and of Discovery."
+planned = [
+  "An SD card: reading and writing files",
+  "A colour display (ST7789) with mipidsi",
+  "RFID: MIFARE memory and access",
+  "Addressable LEDs (WS2812)",
+  "An infrared remote: receiving and sending",
+  "I2S: sound in and out",
+  "CAN: the bus of cars and machines",
+  "USB: the board as a serial device",
+  "USB: the board as a keyboard",
+  "DMA: moving data without the processor",
+  "An e-paper display",
+  "LoRa with an SX1278 (Ra-02): two boards, kilometres apart",
+]
+
+[[shelf]]
+id = "esp"
+title = "The ESP32 and the internet of things"
+about = "From the first pin to a device on the internet: Wi-Fi, web servers, WebSockets, MQTT, ESP-NOW, Bluetooth, sleep, updates over the air. The examples of esp-hal, each as a lesson."
+planned = [
+  "Download mode, BOOT and EN: how a program gets in",
+  "LEDC: the ESP32's own PWM",
+  "MCPWM: PWM for motors",
+  "Touch pins",
+  "The chip's own temperature sensor",
+  "RMT: precise pulses, for LEDs and remotes",
+  "The second core",
+  "A fixed address instead of DHCP",
+  "The board as an access point",
+  "Access point and station at once",
+  "A captive portal: setting the password from a phone",
+  "An HTTP client: fetching a page",
+  "JSON on a chip",
+  "HTTPS: TLS, certificates, and the memory it costs",
+  "Calling a web API: the weather, on a display",
+  "A web server: forms and a small REST API",
+  "A web page kept in flash",
+  "Server-sent events: the page updates itself",
+  "WebSocket: a line that stays open",
+  "WebSocket: a live graph of a sensor in a browser",
+  "A WebSocket client",
+  "MQTT with TLS, and a last will",
+  "Home Assistant finds your device",
+  "mDNS: reaching the board by name",
+  "OTA: updating a device over Wi-Fi",
+  "Partitions: how the flash is divided",
+  "Keeping settings: storage that survives a restart",
+  "ESP-NOW: both ways, and knowing it arrived",
+  "ESP-NOW: a remote control",
+  "ESP-NOW: encrypted",
+  "ESP-NOW: long range mode",
+  "ESP-NOW beside Wi-Fi: a gateway to the internet",
+  "Bluetooth LE: what it is, GAP and GATT",
+  "BLE: advertising",
+  "BLE: a GATT server with a battery service",
+  "BLE: notifying a phone",
+  "BLE: an app on your phone as the client",
+  "BLE: scanning for other devices",
+  "BLE: pairing and bonding",
+  "Wi-Fi and Bluetooth at the same time",
+  "Light sleep",
+  "A sensor that runs a year on a battery",
+  "The low-power core",
+  "Measuring current, and where it goes",
+  "I2S: a microphone",
+  "I2S: playing sound",
+  "A camera (OV2640)",
+  "A display with a touch screen",
+  "An SD card as a data logger",
+  "TWAI: CAN on the ESP32",
+  "USB on the S2 and S3",
+  "Thread and Zigbee: the 802.15.4 radio of the C6 and H2",
+  "Matter",
+  "LoRa and LoRaWAN",
+  "GPS: where am I",
+  "The std way: esp-idf-svc, and when to choose it",
+  "std: an HTTP server and MQTT with the C framework underneath",
+  "Secure boot and flash encryption",
+  "Brownouts, watchdogs and a device that recovers",
+  "Project: a weather station",
+  "Project: a door sensor that sleeps",
+  "Project: a web dashboard for a room",
+  "Project: boards that chat",
+  "Project: a remote-controlled car",
+]
+
+[[shelf]]
+id = "async"
+title = "Async and Embassy"
+about = "How one small processor does many things: futures, executors, tasks, and the ways tasks share. The Embassy Book and RTIC by example."
+planned = [
+  "The executor: who runs the tasks",
+  "Publish and subscribe inside the chip",
+  "Async UART, I2C and SPI",
+  "Sharing a bus between drivers",
+  "Sharing a peripheral between tasks",
+  "How large is a task: the arena",
+  "Priorities: more than one executor",
+  "Interrupts under async",
+  "From registers to async: the same blink at five levels",
+  "embassy-net, in depth",
+  "embassy-usb",
+  "Async on two cores",
+  "RTIC: the other way, with priorities checked by the compiler",
+  "RTIC: resources and locks",
+  "RTIC and Embassy side by side",
+  "Writing an async driver",
+]
+
+[[shelf]]
+id = "boards"
+title = "Board by board"
+about = "The same first steps on each family, and what is special about it: the Uno and ATtiny85, the Pico, the STM32 pills, the micro:bit, and the PIC32. Each shelf opens when Liyab can build for the board."
+planned = [
+  "Arduino Uno in Rust: what is different from a sketch in C",
+  "Uno: blink and serial",
+  "Uno: analog in, PWM out",
+  "Uno: timers, and writing millis yourself",
+  "Uno: interrupts",
+  "Uno: EEPROM",
+  "Uno: I2C and SPI",
+  "Uno: 2 kB of RAM, and living in it",
+  "ATtiny85: eight legs",
+  "ATtiny85: getting a program in with a USBasp or an Arduino as programmer",
+  "ATtiny85: blink and PWM",
+  "ATtiny85: sleep, and microamps",
+  "Digispark: an ATtiny85 on USB",
+  "Pico: blink, button, ADC",
+  "Pico: PIO, pins that are small machines",
+  "Pico: WS2812 with PIO",
+  "Pico: two cores",
+  "Pico: USB serial",
+  "Pico W: Wi-Fi",
+  "Pico 2: what is new, and its RISC-V cores",
+  "A debug probe: stepping through a program",
+  "Blue Pill: the ST-Link and the two jumpers",
+  "STM32: the clock tree",
+  "STM32: timers in depth",
+  "STM32: ADC with DMA",
+  "STM32: CAN",
+  "STM32: USB",
+  "Black Pill: programming over USB with DFU",
+  "micro:bit: the LED matrix",
+  "micro:bit: buttons and the speaker",
+  "micro:bit: a compass",
+  "micro:bit: a snake game",
+  "nRF52840: Bluetooth LE with TrouBLE",
+  "PIC32MX in Rust: what it takes",
+  "PIC32MX: blink and UART",
+  "The Arduino Uno R4, the Teensy, the CH32: where they stand",
+  "Choosing a chip for a product",
+]
+
+[[shelf]]
+id = "tools"
+title = "Tools, and finding what is wrong"
+about = "The compiler's messages, the project Liyab writes for you, and the instruments: probe-rs, RTT, defmt, the debugger, tests, simulators."
+planned = [
+  "Reading a compiler error from top to bottom",
+  "The ten errors you will meet most",
+  "Warnings: what they are for",
+  "What Liyab writes for you: Cargo.toml",
+  "What Liyab writes for you: the target, the linker script, build.rs",
+  "Leaving Liyab: the same project with cargo in a terminal",
+  "Crates and versions: why an example from last year does not build",
+  "Features of a crate",
+  "probe-rs: a debug probe on the chip",
+  "RTT: printing with no serial port",
+  "defmt: logging that costs almost nothing",
+  "Breakpoints and stepping",
+  "Reading a backtrace",
+  "A logic analyser: seeing the wires",
+  "How large is my program, and why",
+  "Making a program smaller",
+  "Testing on the PC what runs on the chip",
+  "Tests on the chip itself",
+  "A pretend board for tests: embedded-hal-mock",
+  "Simulators: running with no board",
+  "Finding a fault that comes once a day",
+  "Formatting and Clippy",
+]
+
+[[shelf]]
+id = "drivers"
+title = "Writing drivers and libraries"
+about = "From a datasheet to a crate that works on every chip. The method of the Rust Embedded Drivers book."
+planned = [
+  "embedded-hal: the traits every HAL speaks",
+  "Reading a datasheet",
+  "A driver for a DHT22, from its timing diagram",
+  "Errors of a driver",
+  "A driver for a MAX7219: registers over SPI",
+  "A driver for a DS3231: time over I2C",
+  "A driver that anybody can draw on: DrawTarget",
+  "Testing a driver with no hardware",
+  "An async driver",
+  "Sharing a bus: embedded-hal-bus",
+  "A crate of your own: structure and documentation",
+  "Publishing a crate",
+  "Using a C library from Rust",
+  "A small protocol of your own, with postcard",
+  "A command line over serial",
+]
+
+[[shelf]]
+id = "mastery"
+title = "Mastery"
+about = "What the people who write the HALs know: the Embedonomicon, start-up code, bootloaders, real-time guarantees, safety."
+planned = [
+  "The smallest no_std program, from an empty file",
+  "Memory layout: writing a linker script",
+  "Start-up code: your own reset handler",
+  "Exceptions and fault handlers",
+  "A custom target",
+  "svd2rust: making a peripheral access crate",
+  "Writing a HAL for a peripheral",
+  "Typestate in depth",
+  "Global singletons, done soundly",
+  "DMA, safely",
+  "A bootloader",
+  "Firmware updates that cannot brick a device",
+  "A file system on flash",
+  "Wear levelling",
+  "Power: from milliamps to microamps",
+  "Real time: latency, jitter, and proving a deadline",
+  "Priority inversion",
+  "Lock-free queues",
+  "unsafe: the rules for writing it soundly",
+  "Miri and other ways to check unsafe code",
+  "Assembly in Rust",
+  "Reading the machine code the compiler makes",
+  "Security: keys, secure boot, and updates you can trust",
+  "Rust in safety-critical work: Ferrocene and the standards",
+  "Operating systems in Rust: Tock, Hubris, Ariel OS",
+  "From a prototype to a product: versions, provisioning, the test at the factory",
+]

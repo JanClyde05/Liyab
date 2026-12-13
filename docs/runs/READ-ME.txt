@@ -1,0 +1,71 @@
+The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
+
+13 December 2026, evening: build 8, the program that is handed over
+(target\release\liyab.exe, 103,173,632 bytes, linked at 22:29:57)
+
+  13-december-evening-the-program-that-was-run.txt   its size, its time and its sha256, and that it is the file the scripts ran
+  13-december-evening-check.log                      tools\check.ps1: the kit, the build, the tests
+  13-december-evening-tests.log                      what the tests said, one by one
+  13-december-evening-scripts-four-sizes.log         15 scripts at 4 sizes of window: 60 runs
+                                                     its count of 106 pictures at each size holds 8 older ones: docs\TESTS.md says why
+  13-december-evening-every-board.log                every example and every lesson for ten boards, 17:13 to 21:26
+  13-december-evening-liyab-libraries-and-two-examples-ten-boards.log
+                                                     the lines of the 31 Liyab libraries, and the two last examples, for ten boards
+  13-december-evening-voice-made-1.log, -2.log       the 1,189 recordings being made
+  13-december-evening-voice-heard.log                each recording, and how alike what was heard is to what was meant
+  13-december-evening-voice-check.log                the check of the whole bank, which takes a second
+
+13 December 2026, afternoon: as build 8 was being made
+
+  13-december-afternoon-examples-five-boards.log         the examples of the ESP32 for the five boards they were not written on
+  13-december-afternoon-kit-examples-eight-boards.log    the 43 examples of the kit that there were then, for eight boards
+  13-december-afternoon-stm32-examples.log               the examples for the two STM32 pills
+  13-december-afternoon-voice-player.log                 the player measured on the sound device, at no loudness
+
+13 December 2026, morning: build 7
+(target\release\liyab.exe, 24,495,104 bytes, linked at 11:06:15)
+
+  13-december-build-and-tests.log                  the last build and its 131 tests
+  13-december-scripts-at-four-sizes.log            the ten scripts, at four sizes of window
+  13-december-after-the-scripts.log                Lia pulled sideways and seen close, the picture race, the check of the check, a start with no script
+  13-december-frame-cost.txt                       what script 06 measured at 1280 by 720
+  13-december-an-expect-on-something-false.log     a check of the check: it has to end with exit code 3
+  13-december-first-start-off-screen.txt           a start with no script
+  13-december-first-verify-in-a-fresh-home.log     the first Verify in a home that holds nothing
+  13-december-the-program-that-was-run.txt         that the scripts ran the file that is handed over, and the four builds of the day
+  13-december-picture-race.script                  the script that shows a picture is of the moment it was asked for
+  13-december-workbench.script                     Lia pulled sideways, the close view, and both together
+
+13 December 2026, with target\release\liyab-check.exe (3,594,240 bytes, written 05:14:30)
+
+  13-december-every-board.log                      every example, lesson program and library, for six boards
+
+13 December 2026, earlier, with the build of 06:23 (24,497,664 bytes), before Lia was drawn at the
+pixel size of Kisla and Rami. Each is the same run as the file of the same name without the ending.
+
+  13-december-build-and-tests-before-the-small-lia.log
+  13-december-scripts-at-four-sizes-before-the-small-lia.log
+  13-december-frame-cost-before-the-small-lia.txt
+  13-december-an-expect-on-something-false-before-the-small-lia.log
+  13-december-first-start-off-screen-before-the-small-lia.txt      the start of 05:54 that spoke aloud is in it too
+  13-december-first-verify-in-a-fresh-home-before-the-small-lia.log
+
+13 December 2026, earlier still, with the builds of 05:36 and 06:02
+
+  13-december-build-and-tests-before-the-comment.log              the build of 05:36
+  13-december-build-and-tests-before-the-last-texts.log           the build of 06:02
+  13-december-scripts-at-four-sizes-earlier-build.log             the ten scripts with the build of 05:36
+  13-december-scripts-opening-again-1366x705-earlier-build.log    the opening once more at one size, after a stall
+  13-december-frame-cost-earlier-build.txt                        script 06 with the build of 05:36
+  13-december-an-expect-that-does-not-hold.log                    the check that caught the greeting: see docs\LEARNED.md
+
+12 December 2026, the first day. Liyab had 84 tests then, and the window was another one.
+
+  liyab-build-and-tests.log                        Liyab built and its tests run
+  examples-esp32-c3-supermini.log                  the six examples for the first board
+  lessons-esp32-c3-supermini.log                   the programs of the lessons for the first board
+  examples-c3-devkitm-and-lessons-five-boards.log  the second board, and the lessons for the other five
+  examples-first-run-xtensa-fails.log              the first run for the ESP32, the S2 and the S3, which failed
+  examples-xtensa-after-the-fix.log                the same after the mend: 18 of 18
+  everything-again-after-the-last-build.log        every example and lesson program again, in one run
+  frame-cost.txt                                   script 06 as it measured that day

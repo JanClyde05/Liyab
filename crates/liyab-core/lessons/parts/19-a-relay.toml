@@ -1,0 +1,44 @@
+id = "a-relay"
+title = "A relay, and the diode across its coil"
+shelf = "parts"
+minutes = 7
+about = "A switch worked by a magnet: what stands between a pin and a coil, and a level that means on."
+sources = ["Practical Electronics for Inventors: relays", "impl Rust for ESP32: relay", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A relay is a switch worked by a magnet. A small current through its coil pulls a contact over, and that contact can switch something large: a lamp, a pump, a door lock. The two sides are not joined electrically at all."
+code = "relay"
+
+[[step]]
+say = "A pin cannot work a coil directly: the coil needs more current than a pin gives. So a transistor stands between them, and across the coil sits a diode. A coil that is switched off kicks back with a high voltage, and the diode lets that die away. A relay module has both on board."
+focus = [3, 5]
+
+[[step]]
+say = "Many modules switch on when their input is low, not high. Rather than think about that all through the program, it is said once, here: what ON means and what OFF means."
+focus = [20, 21]
+
+[[step]]
+say = "Each press of the button turns closed over, sets the relay to match, and says so."
+focus = [32, 35]
+
+[[step]]
+say = "Then the program waits until the button is let go. Without this, one press would switch the relay again and again for as long as the finger is down."
+focus = [37, 38]
+
+[[step]]
+say = "Verify it. On a board, each press of BOOT makes the relay click over."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "One warning. A relay can switch mains voltage, and mains voltage kills. Do not do that on a breadboard, and not at all until somebody who knows has shown you how. Everything in these lessons works at 5 volts or less."
+
+[step.quiz]
+ask = "What is the diode across the coil for?"
+choices = ["It makes the relay faster", "It lets the voltage kick of the coil die away when it is switched off", "It lights up when the relay is on"]
+right = 1
+why = "A coil resists a sudden stop of its current and answers with a high voltage. The diode gives that current a way round."
+
+[code.relay]
+esp = "@relay"

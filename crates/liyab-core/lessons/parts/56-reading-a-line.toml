@@ -1,0 +1,48 @@
+id = "reading-a-line"
+title = "A serial echo, and reading a line"
+shelf = "parts"
+minutes = 8
+about = "Bytes arrive one at a time and never as whole messages: gathering them into a line, with a buffer of fixed size."
+sources = ["impl Rust for ESP32: UART", "docs.rs: heapless 0.9.4", "esp-hal 1.2.3: uart"]
+families = ["esp"]
+
+[[step]]
+say = "A serial port delivers bytes, not messages. A line of text arrives in pieces: three letters now, five more a moment later. A program that wants whole lines has to gather the pieces itself, until the end of the line comes."
+code = "line"
+
+[[step]]
+say = "The gathered bytes need somewhere to live. On a chip there is no memory that grows as needed. This Vec from the heapless crate has a fixed size, eighty bytes, set where it is made."
+focus = [29, 29]
+
+[[step]]
+say = "The inner loop runs for as long as bytes are waiting, and takes them one at a time."
+focus = [43, 46]
+
+[[step]]
+say = "Each byte is looked at. The newline is the end of the line: now it is whole, and can be used. The carriage return, which many devices send just before, is thrown away."
+focus = [48, 55]
+
+[[step]]
+say = "Any other byte is added to the line. push can fail, when the buffer is full, and the failure is ignored on purpose: a line that is too long loses its end, and the program carries on."
+focus = [57, 58]
+
+[[step]]
+say = "Bytes are not yet text. from_utf8 checks that they are, and gives a string, or an error if they are not. After the line is used, clear empties the buffer for the next one."
+focus = [51, 53]
+
+[[step]]
+say = "Verify it. With a wire from TX to RX, the board reads the lines it sends itself, one a second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Gather until a mark, then act. Every protocol over a serial port starts with this loop, whether the mark is a newline or something else."
+
+[step.quiz]
+ask = "Why can the program not simply read one whole line with a single read?"
+choices = ["A read gives whatever bytes have arrived so far, which may be part of a line", "Lines are too long for the chip", "read only works with numbers"]
+right = 0
+why = "The port knows nothing of lines. It hands over the bytes that are there, and the program has to put the line together."
+
+[code.line]
+esp = "@uart-line"

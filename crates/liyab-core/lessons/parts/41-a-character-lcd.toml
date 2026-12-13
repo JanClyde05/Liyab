@@ -1,0 +1,57 @@
+id = "a-character-lcd"
+title = "A character LCD through an I2C backpack"
+shelf = "parts"
+minutes = 10
+about = "Two lines of sixteen letters: half bytes, a pulse to say now, and a struct that hides it all behind print."
+sources = ["Hitachi: HD44780U datasheet", "NXP: PCF8574 datasheet", "impl Rust for ESP32: LCD"]
+families = ["esp"]
+
+[[step]]
+say = "The green or blue display with two lines of sixteen letters is older than most of its users. Alone, it wants at least six pins. The small board soldered to its back is an I2C chip with eight pins of its own, which works the display for you."
+code = "lcd"
+
+[[step]]
+say = "So one byte sent over I2C sets eight pins on the back of the display. Four of them carry data. One says whether the data is a letter or an order, one is the pulse that says now, and one switches the backlight."
+focus = [23, 26]
+
+[[step]]
+say = "With only four data pins, a byte goes over in two halves, the upper one first. Each half is put on the pins with the pulse high, and then again with the pulse low. The display reads the pins at the moment the pulse falls."
+focus = [35, 42]
+
+[[step]]
+say = "An order is a byte sent without the letter bit. Orders move the cursor, clear the screen and set the display up. They take longer than letters, so a short wait follows each."
+focus = [47, 50]
+
+[[step]]
+say = "After power on, the display has to be told that only four of its data pins are wired. The datasheet gives a fixed opening for that: the same half byte three times, then another. Then come four orders."
+focus = [53, 63]
+
+[[step]]
+say = "Each place on the screen has an address. The first line starts at 0, the second at 0x40. Setting the top bit as well makes it an order: go there."
+focus = [66, 68]
+
+[[step]]
+say = "And printing is one letter after another, each a byte with the letter bit set. The display has its own font inside, and knows the letters of ASCII."
+focus = [70, 74]
+
+[[step]]
+say = "All of that is hidden in a struct with methods. The main program only says start, print, and go to. That is what a driver is: the fiddly part written once, behind a few plain words."
+focus = [87, 89]
+
+[[step]]
+say = "One warning about the wiring. The display needs 5 volts, and its board pulls the bus wires up to 5 volts as well. A pin must not see that. A level shifter between the two keeps your chip safe."
+focus = [3, 5]
+
+[[step]]
+say = "Verify it. On a board, the top line greets you and the bottom line counts seconds."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "Why is every byte sent to the display in two halves?"
+choices = ["Only four data pins are wired", "The display is slow", "I2C can only send four bits"]
+right = 0
+why = "The backpack has eight pins and needs four for control and light. Four are left for data, so a byte takes two goes."
+
+[code.lcd]
+esp = "@lcd1602"

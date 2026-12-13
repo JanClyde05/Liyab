@@ -1,0 +1,52 @@
+id = "a-load-cell"
+title = "A load cell and the HX711: weighing"
+shelf = "parts"
+minutes = 9
+about = "A change too small for a pin, fetched bit by bit from a chip that measures it: clocking data in, a sign in 24 bits, tare and scale."
+sources = ["Avia Semiconductor: HX711 datasheet", "SparkFun: load cell amplifier HX711 hookup guide", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A load cell is a bar of metal with thin resistors glued to it. Bend the bar by a hair, and their resistance changes by a hair. That is far too small for a pin to measure. The HX711 measures it, with 24 bits, and hands the number over."
+code = "scale"
+
+[[step]]
+say = "The HX711 has two wires. It holds DT high while it is busy, and lets it fall when a reading is ready."
+focus = [25, 25]
+
+[[step]]
+say = "Then the chip fetches the reading bit by bit. Each pulse on SCK brings the next bit onto DT, the highest first. value is moved up by one place each time, and the new bit is put in at the bottom."
+focus = [27, 33]
+
+[[step]]
+say = "One more pulse after the twenty-four tells the HX711 how to measure the next time. A single extra pulse means the same input, at the highest gain."
+focus = [34, 37]
+
+[[step]]
+say = "The number has a sign, in 24 bits. Rust has no type of 24 bits, so it is moved to the top of 32 bits and back down again. On a number with a sign, the move down fills in the sign."
+focus = [39, 39]
+
+[[step]]
+say = "A scale reads something even when it is empty: the weight of its own pan. That is measured once at the start, and taken away from every reading. Scales call this tare."
+focus = [58, 59]
+
+[[step]]
+say = "What is left is in steps, not in grams. How many steps a gram is depends on your load cell. Put a known weight on, divide the steps by its grams, and write the result here."
+focus = [20, 20]
+
+[[step]]
+say = "Verify it. On a board with a load cell, the serial monitor would show the weight twice a second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Zero it, then scale it. Every instrument that measures is set up with those two steps."
+
+[step.quiz]
+ask = "Why is the first reading taken away from all the later ones?"
+choices = ["To take away what the scale reads when it is empty", "To make the numbers smaller", "Because the first reading is always wrong"]
+right = 0
+why = "The empty scale already reads something. Taking that away leaves only what was put on."
+
+[code.scale]
+esp = "@hx711"

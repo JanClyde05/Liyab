@@ -1,0 +1,111 @@
+id = "what-a-future-is"
+title = "What a future is"
+shelf = "async"
+minutes = 9
+about = "An async function hands back a job that has not begun. Awaiting it is what does the work."
+sources = ["The Embassy Book: Embassy executor", "Asynchronous Programming in Rust: Futures", "The Rust Programming Language, 17.1: Futures and the Async Syntax"]
+families = ["esp"]
+
+[[step]]
+say = "You met async and await in the lesson on two things at once. Now for what is behind them. An async function does not do its job when it is called. It hands back a future: the job, described, and not yet begun."
+code = "main"
+
+[[step]]
+say = "This is an async function. Inside, it looks like any other: change the light, wait, change it back, hand back a number."
+focus = [20, 25]
+
+[[step]]
+say = "Here it is called. And nothing happens. The light does not move. job now holds a future: a small value that knows what is to be done and how far it has got, which is nowhere."
+focus = [38, 38]
+
+[[step]]
+say = "To prove it, the program prints a line and waits a second. The light stays as it was."
+focus = [39, 40]
+
+[[step]]
+say = "await is what does the job. The future is run until it comes to a wait of its own. There this task is put aside, and the processor is free for other tasks. When the time is up the task is woken, and goes on from that very place."
+focus = [43, 43]
+
+[[step]]
+say = "That is the whole trick of async on a chip. A wait costs nothing. There is no second stack and no operating system: the compiler turns each async function into a small machine that knows where it stopped. The part that wakes tasks and runs them is called the executor."
+
+[[step]]
+say = "Verify it. With a board, the line would be printed, and only a second later would the light change."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now the commonest slip in all of async. I have left the await off the last wait of the loop. Verify. It builds, and that is the trap."
+code = "forgot"
+focus = [45, 45]
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Read the warning: futures do nothing unless you await them. That line makes a timer and throws it away. The program would run with no pause there at all. Put the await back."
+focus = [45, 45]
+check = "built:from_secs(2)).await"
+do = "Add .await before the semicolon on that line, and press Verify."
+
+[[step]]
+say = "Calling describes the job. Awaiting does it. A future that is not awaited does nothing."
+
+[step.quiz]
+ask = "What happens at the line: let job = light_for(&mut led, 800); ?"
+choices = ["A future is made, and the light does not change yet", "The light changes at once", "The program waits for 800 milliseconds"]
+right = 0
+why = "Calling an async function only describes the job. It runs when it is awaited."
+
+[code.main]
+esp = "@async-future"
+
+[code.forgot]
+esp = '''
+//! What a future is: a job that has been described, and not yet done.
+//!
+//! No wiring. The light is the one on the board.
+
+#![no_std]
+#![no_main]
+
+use embassy_executor::Spawner;
+use embassy_time::{Duration, Timer};
+use esp_backtrace as _;
+use esp_hal::{
+    gpio::{Level, Output, OutputConfig},
+    timer::timg::TimerGroup,
+};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// An async function. Calling it does none of this. It only hands back a future.
+async fn light_for(led: &mut Output<'static>, millis: u64) -> u64 {
+    led.toggle();
+    Timer::after(Duration::from_millis(millis)).await;
+    led.toggle();
+    millis
+}
+
+#[esp_rtos::main]
+async fn main(_spawner: Spawner) -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+
+    let timg0 = TimerGroup::new(peripherals.TIMG0);
+    esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
+
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    loop {
+        // Nothing happens on this line. The job is only described.
+        let job = light_for(&mut led, 800);
+        println!("the job is made, and the light has not moved");
+        Timer::after(Duration::from_secs(1)).await;
+
+        // Here it is done. At the wait inside it this task is put aside, and woken later.
+        let lit = job.await;
+        println!("done: the light was changed for {} ms", lit);
+        Timer::after(Duration::from_secs(2));
+    }
+}
+'''

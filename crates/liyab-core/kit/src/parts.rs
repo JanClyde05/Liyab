@@ -1,0 +1,1703 @@
+//! Parts: the sensors, displays and motors of a beginner's box, each as a few short words.
+//!
+//! Every part here is written over nothing but [`Pin`], the I2C bus and the clock of the
+//! kit, so the same part works on every board Liyab builds for. None is hidden: each is
+//! short enough to read, and the lessons take several of them apart.
+//!
+//! A reading that could not be taken is `None`. It is never a made-up number.
+
+use core::fmt;
+
+use embedded_hal::i2c::I2c as Bus;
+
+use crate::{micros, wait_ms, wait_us, Pin, Tenths};
+
+/// Divides and rounds to the nearest whole number.
+fn round_div(number: i64, by: i64) -> i64 {
+    if (number < 0) != (by < 0) {
+        (number - by / 2) / by
+    } else {
+        (number + by / 2) / by
+    }
+}
+
+/// Temperature and humidity together, as most such sensors give them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Climate {
+    /// Degrees Celsius.
+    pub temperature: Tenths,
+    /// Percent of relative humidity.
+    pub humidity: Tenths,
+}
+
+impl fmt::Display for Climate {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{} C, {} %", self.temperature, self.humidity)
+    }
+}
+
+// ---------------------------------------------------------------------------------------
+// Parts on plain pins
+// ---------------------------------------------------------------------------------------
+
+/// An HC-SR04: distance by the echo of a ping.
+///
+/// The echo pin of the sensor gives 5 V. A pin of these boards takes 3.3 V: put two
+/// resistors between them (1 kilohm from echo to the pin, 2 kilohm from the pin to GND).
+pub struct Ultrasonic {
+    trigger: Pin,
+    echo: Pin,
+}
+
+impl Ultrasonic {
+    pub fn new(mut trigger: Pin, mut echo: Pin) -> Ultrasonic {
+        trigger.low();
+        trigger.as_output();
+        echo.as_input();
+        Ultrasonic { trigger, echo }
+    }
+
+    /// How long the ping took to come back, in microseconds. Nothing if none came back.
+    pub fn echo_us(&mut self) -> Option<u32> {
+        // An echo of the last ping may still be coming in. Let it end first.
+        self.echo.wait_for(false, 40_000)?;
+        self.trigger.high();
+        wait_us(10);
+        self.trigger.low();
+        self.echo.pulse_us(true, 30_000)
+    }
+
+    /// The distance in millimetres. Sound goes 0.343 mm in a microsecond, there and back.
+    pub fn distance_mm(&mut self) -> Option<u32> {
+        Some(self.echo_us()? * 343 / 2000)
+    }
+
+    pub fn distance_cm(&mut self) -> Option<u32> {
+        Some(self.distance_mm()? / 10)
+    }
+}
+
+/// A DHT22 or a DHT11: temperature and humidity over one wire, by the length of pulses.
+///
+/// The wire wants a 10 kilohm resistor to 3V3. A sensor on a small board has it already.
+/// Ask no more often than every two seconds.
+pub struct Dht {
+    pin: Pin,
+    eleven: bool,
+}
+
+impl Dht {
+    pub fn dht22(mut pin: Pin) -> Dht {
+        pin.as_open_drain();
+        Dht { pin, eleven: false }
+    }
+
+    pub fn dht11(mut pin: Pin) -> Dht {
+        pin.as_open_drain();
+        Dht { pin, eleven: true }
+    }
+
+    pub fn read(&mut self) -> Option<Climate> {
+        // Ask: hold the wire low for a moment, then let it go.
+        self.pin.low();
+        wait_ms(if self.eleven { 20 } else { 2 });
+        // The pulses that follow are tens of microseconds long. Nothing may interrupt.
+        let bytes = critical_section::with(|_| {
+            self.pin.high();
+            self.pin.wait_for(true, 100)?;
+            // The sensor answers low, then high, then sends forty bits.
+            self.pin.wait_for(false, 200)?;
+            self.pin.wait_for(true, 200)?;
+            self.pin.wait_for(false, 200)?;
+            let mut bytes = [0u8; 5];
+            for bit in 0..40 {
+                self.pin.wait_for(true, 200)?;
+                // The length of the high part is the bit: about 27 for a 0, 70 for a 1.
+                let high_for = self.pin.wait_for(false, 200)?;
+                bytes[bit / 8] <<= 1;
+                if high_for > 48 {
+                    bytes[bit / 8] |= 1;
+                }
+            }
+            Some(bytes)
+        })?;
+        dht_decode(bytes, self.eleven)
+    }
+}
+
+/// The five bytes of a DHT as numbers. The fifth is the sum of the other four.
+fn dht_decode(bytes: [u8; 5], eleven: bool) -> Option<Climate> {
+    let sum = bytes[0].wrapping_add(bytes[1]).wrapping_add(bytes[2]).wrapping_add(bytes[3]);
+    if sum != bytes[4] {
+        return None;
+    }
+    let (humidity, mut temperature) = if eleven {
+        (
+            i32::from(bytes[0]) * 10 + i32::from(bytes[1]),
+            i32::from(bytes[2]) * 10 + i32::from(bytes[3] & 0x7F),
+        )
+    } else {
+        (
+            i32::from(u16::from_be_bytes([bytes[0], bytes[1]])),
+            i32::from(u16::from_be_bytes([bytes[2] & 0x7F, bytes[3]])),
+        )
+    };
+    let below_zero = if eleven { bytes[3] & 0x80 != 0 } else { bytes[2] & 0x80 != 0 };
+    if below_zero {
+        temperature = -temperature;
+    }
+    Some(Climate { temperature: Tenths(temperature), humidity: Tenths(humidity) })
+}
+
+/// The check of the 1-Wire bus over a run of bytes.
+fn crc8_dallas(bytes: &[u8]) -> u8 {
+    let mut crc = 0u8;
+    for &byte in bytes {
+        let mut byte = byte;
+        for _ in 0..8 {
+            let mix = (crc ^ byte) & 1;
+            crc >>= 1;
+            if mix != 0 {
+                crc ^= 0x8C;
+            }
+            byte >>= 1;
+        }
+    }
+    crc
+}
+
+/// What a DS18B20 gives, sixteenths of a degree, as tenths.
+fn ds18b20_tenths(raw: i16) -> Tenths {
+    Tenths(round_div(i64::from(raw) * 10, 16) as i32)
+}
+
+/// A DS18B20: temperature over one wire, as a number and not as a voltage.
+///
+/// Its data leg wants a 4.7 kilohm resistor to 3V3. One sensor on the wire.
+pub struct Ds18b20 {
+    pin: Pin,
+}
+
+impl Ds18b20 {
+    pub fn new(mut pin: Pin) -> Ds18b20 {
+        pin.as_open_drain();
+        Ds18b20 { pin }
+    }
+
+    /// A long low pulse wakes every part on the wire. A part answers by pulling low.
+    fn reset(&mut self) -> bool {
+        self.pin.low();
+        wait_us(480);
+        let answered = critical_section::with(|_| {
+            self.pin.high();
+            wait_us(70);
+            self.pin.is_low()
+        });
+        wait_us(410);
+        // A wire that is still low now is not an answer. It is a wire stuck low.
+        answered && self.pin.is_high()
+    }
+
+    fn write_bit(&mut self, bit: bool) {
+        critical_section::with(|_| {
+            self.pin.low();
+            wait_us(if bit { 6 } else { 60 });
+            self.pin.high();
+            wait_us(if bit { 64 } else { 10 });
+        });
+    }
+
+    fn read_bit(&mut self) -> bool {
+        critical_section::with(|_| {
+            self.pin.low();
+            wait_us(2);
+            self.pin.high();
+            wait_us(9);
+            let bit = self.pin.is_high();
+            wait_us(55);
+            bit
+        })
+    }
+
+    fn write_byte(&mut self, byte: u8) {
+        for bit in 0..8 {
+            self.write_bit(byte & (1 << bit) != 0);
+        }
+    }
+
+    fn read_byte(&mut self) -> u8 {
+        let mut byte = 0;
+        for bit in 0..8 {
+            if self.read_bit() {
+                byte |= 1 << bit;
+            }
+        }
+        byte
+    }
+
+    /// Measures, and gives the temperature. It takes three quarters of a second.
+    pub fn read(&mut self) -> Option<Tenths> {
+        if !self.reset() {
+            return None;
+        }
+        self.write_byte(0xCC); // to whichever sensor is there
+        self.write_byte(0x44); // measure
+        wait_ms(750);
+        if !self.reset() {
+            return None;
+        }
+        self.write_byte(0xCC);
+        self.write_byte(0xBE); // send what you measured
+        let mut scratch = [0u8; 9];
+        for byte in scratch.iter_mut() {
+            *byte = self.read_byte();
+        }
+        if crc8_dallas(&scratch[..8]) != scratch[8] {
+            return None;
+        }
+        Some(ds18b20_tenths(i16::from_le_bytes([scratch[0], scratch[1]])))
+    }
+}
+
+/// The pitch of notes, in hertz, for a [`Buzzer`].
+pub mod notes {
+    pub const C4: u32 = 262;
+    pub const D4: u32 = 294;
+    pub const E4: u32 = 330;
+    pub const F4: u32 = 349;
+    pub const G4: u32 = 392;
+    pub const A4: u32 = 440;
+    pub const B4: u32 = 494;
+    pub const C5: u32 = 523;
+    pub const D5: u32 = 587;
+    pub const E5: u32 = 659;
+    pub const F5: u32 = 698;
+    pub const G5: u32 = 784;
+    pub const A5: u32 = 880;
+    pub const B5: u32 = 988;
+    pub const C6: u32 = 1047;
+}
+
+/// A passive buzzer: a tone is the pin switched on and off at the pitch of the note.
+pub struct Buzzer {
+    pin: Pin,
+}
+
+impl Buzzer {
+    pub fn new(mut pin: Pin) -> Buzzer {
+        pin.low();
+        pin.as_output();
+        Buzzer { pin }
+    }
+
+    /// Sounds a pitch for so many milliseconds. Nothing else happens meanwhile.
+    pub fn tone(&mut self, hertz: u32, milliseconds: u32) {
+        let half = 500_000 / hertz.clamp(20, 20_000);
+        let until = micros() + u64::from(milliseconds) * 1000;
+        while micros() < until {
+            self.pin.high();
+            wait_us(half);
+            self.pin.low();
+            wait_us(half);
+        }
+    }
+
+    pub fn beep(&mut self) {
+        self.tone(2000, 80);
+    }
+}
+
+/// A hobby servo, such as the SG90. It turns to an angle and holds it.
+///
+/// A servo takes more current than a pin of the board or its 3V3 gives: power it from 5 V,
+/// with its ground joined to the board's ground.
+pub struct Servo {
+    pin: Pin,
+    shortest_us: u32,
+    longest_us: u32,
+}
+
+impl Servo {
+    pub fn new(mut pin: Pin) -> Servo {
+        pin.low();
+        pin.as_output();
+        Servo { pin, shortest_us: 500, longest_us: 2400 }
+    }
+
+    /// The length of the pulse at 0 and at 180 degrees, if this servo wants others than
+    /// 500 and 2400 microseconds.
+    pub fn pulses(&mut self, shortest_us: u32, longest_us: u32) {
+        self.shortest_us = shortest_us;
+        self.longest_us = longest_us.max(shortest_us);
+    }
+
+    /// Turns to an angle from 0 to 180 and holds it for so many milliseconds. A servo is
+    /// told its angle fifty times a second, by the length of a pulse.
+    pub fn turn_to(&mut self, degrees: u32, hold_ms: u32) {
+        let span = self.longest_us - self.shortest_us;
+        let pulse = self.shortest_us + span * degrees.min(180) / 180;
+        for _ in 0..(hold_ms / 20).max(1) {
+            self.pin.high();
+            wait_us(pulse);
+            self.pin.low();
+            wait_us(20_000 - pulse.min(19_000));
+        }
+    }
+}
+
+const DIGITS: [u8; 10] = [0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F];
+
+/// Which segments show a number on four digits, right-aligned, with a minus if it has one.
+fn number_segments(number: i32) -> [u8; 4] {
+    let mut segments = [0u8; 4];
+    let number = number.clamp(-999, 9999);
+    let mut left = number.unsigned_abs();
+    let mut at = 3;
+    loop {
+        segments[at] = DIGITS[(left % 10) as usize];
+        left /= 10;
+        if left == 0 || at == 0 {
+            break;
+        }
+        at -= 1;
+    }
+    if number < 0 && at > 0 {
+        segments[at - 1] = 0x40;
+    }
+    segments
+}
+
+/// A TM1637 display: four digits of seven segments, with a colon in the middle.
+pub struct Tm1637 {
+    clock: Pin,
+    data: Pin,
+    level: u8,
+}
+
+impl Tm1637 {
+    pub fn new(mut clock: Pin, mut data: Pin) -> Tm1637 {
+        clock.as_open_drain();
+        data.as_open_drain();
+        Tm1637 { clock, data, level: 4 }
+    }
+
+    fn start(&mut self) {
+        self.data.high();
+        self.clock.high();
+        wait_us(50);
+        self.data.low();
+        wait_us(50);
+        self.clock.low();
+        wait_us(50);
+    }
+
+    fn stop(&mut self) {
+        self.data.low();
+        wait_us(50);
+        self.clock.high();
+        wait_us(50);
+        self.data.high();
+        wait_us(50);
+    }
+
+    fn send(&mut self, byte: u8) {
+        // The lowest bit goes first, which is the other way round from I2C.
+        for bit in 0..8 {
+            self.data.set(byte & (1 << bit) != 0);
+            wait_us(50);
+            self.clock.high();
+            wait_us(50);
+            self.clock.low();
+        }
+        // A ninth tick, on which the display says "heard" by pulling the data low.
+        self.data.high();
+        wait_us(50);
+        self.clock.high();
+        wait_us(50);
+        self.clock.low();
+        wait_us(50);
+    }
+
+    /// Lights segments directly: one byte for each digit, one bit for each segment.
+    pub fn show_segments(&mut self, segments: [u8; 4]) {
+        self.start();
+        self.send(0x40);
+        self.stop();
+        self.start();
+        self.send(0xC0);
+        for byte in segments {
+            self.send(byte);
+        }
+        self.stop();
+        self.start();
+        self.send(0x88 | self.level);
+        self.stop();
+    }
+
+    /// Shows a number from -999 to 9999.
+    pub fn show_number(&mut self, number: i32) {
+        self.show_segments(number_segments(number));
+    }
+
+    /// Shows two numbers of two digits, as a clock does, with or without the colon.
+    pub fn show_time(&mut self, left: u8, right: u8, colon: bool) {
+        let (left, right) = (usize::from(left % 100), usize::from(right % 100));
+        let dots = if colon { 0x80 } else { 0 };
+        self.show_segments([
+            DIGITS[left / 10],
+            DIGITS[left % 10] | dots,
+            DIGITS[right / 10],
+            DIGITS[right % 10],
+        ]);
+    }
+
+    /// How bright, from 0 to 7. It counts from the next thing shown.
+    pub fn brightness(&mut self, level: u8) {
+        self.level = level.min(7);
+    }
+
+    pub fn clear(&mut self) {
+        self.show_segments([0; 4]);
+    }
+}
+
+/// Makes a number of 24 bits, as the HX711 sends it, a number of 32 with the same sign.
+fn sign_extend_24(value: u32) -> i32 {
+    ((value << 8) as i32) >> 8
+}
+
+/// An HX711 with a load cell: weight, as a number that grows with it.
+pub struct Hx711 {
+    data: Pin,
+    clock: Pin,
+    zero: i32,
+}
+
+impl Hx711 {
+    pub fn new(mut data: Pin, mut clock: Pin) -> Hx711 {
+        clock.low();
+        clock.as_output();
+        data.as_input();
+        Hx711 { data, clock, zero: 0 }
+    }
+
+    /// One raw reading. The chip measures ten times a second, so this may wait a tenth.
+    pub fn read(&mut self) -> Option<i32> {
+        // The chip holds its data pin low when a reading is ready.
+        self.data.wait_for(false, 300_000)?;
+        // A clock pulse that stays high longer than 60 microseconds puts the chip to
+        // sleep, so nothing may interrupt between the pulses.
+        let value = critical_section::with(|_| {
+            let mut value = 0u32;
+            for _ in 0..24 {
+                self.clock.high();
+                wait_us(1);
+                value = (value << 1) | u32::from(self.data.is_high());
+                self.clock.low();
+                wait_us(1);
+            }
+            // One pulse more: the next reading is of channel A again, at a gain of 128.
+            self.clock.high();
+            wait_us(1);
+            self.clock.low();
+            value
+        });
+        Some(sign_extend_24(value))
+    }
+
+    /// Takes what the scale reads now as nothing: call it with the scale empty.
+    pub fn tare(&mut self) -> bool {
+        let mut sum = 0i64;
+        for _ in 0..8 {
+            match self.read() {
+                Some(value) => sum += i64::from(value),
+                None => return false,
+            }
+        }
+        self.zero = (sum / 8) as i32;
+        true
+    }
+
+    /// The reading above the empty scale.
+    pub fn value(&mut self) -> Option<i32> {
+        Some(self.read()? - self.zero)
+    }
+
+    /// The weight in grams, when you know how many counts one gram is. Find it once, with
+    /// a weight you know: the value it reads, divided by its grams.
+    pub fn grams(&mut self, counts_per_gram: i32) -> Option<i32> {
+        Some(self.value()? / counts_per_gram.max(1))
+    }
+}
+
+/// A 74HC595: eight outputs from three pins. Several in a row give sixteen, or more.
+pub struct ShiftRegister {
+    data: Pin,
+    clock: Pin,
+    latch: Pin,
+}
+
+impl ShiftRegister {
+    pub fn new(mut data: Pin, mut clock: Pin, mut latch: Pin) -> ShiftRegister {
+        for pin in [&mut data, &mut clock, &mut latch] {
+            pin.low();
+            pin.as_output();
+        }
+        ShiftRegister { data, clock, latch }
+    }
+
+    fn shift(&mut self, byte: u8) {
+        for bit in (0..8).rev() {
+            self.data.set(byte & (1 << bit) != 0);
+            self.clock.high();
+            wait_us(1);
+            self.clock.low();
+            wait_us(1);
+        }
+    }
+
+    /// Sets the eight outputs: bit 0 is output QA, bit 7 is QH.
+    pub fn write(&mut self, byte: u8) {
+        self.write_many(&[byte]);
+    }
+
+    /// Sets the outputs of several chips in a row. The first byte ends in the last chip.
+    pub fn write_many(&mut self, bytes: &[u8]) {
+        for &byte in bytes {
+            self.shift(byte);
+        }
+        // The outputs change all at once, when the latch goes high.
+        self.latch.high();
+        wait_us(1);
+        self.latch.low();
+    }
+}
+
+const HALF_STEPS: [u8; 8] = [0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001];
+
+/// A 28BYJ-48 stepper motor on its ULN2003 driver board: IN1 to IN4.
+///
+/// The motor is powered from 5 V, not from a pin, with the grounds joined.
+pub struct Stepper {
+    coils: [Pin; 4],
+    at: usize,
+}
+
+impl Stepper {
+    /// How many steps turn the shaft once round.
+    pub const STEPS_PER_TURN: i32 = 4096;
+
+    pub fn new(mut coils: [Pin; 4]) -> Stepper {
+        for coil in coils.iter_mut() {
+            coil.low();
+            coil.as_output();
+        }
+        Stepper { coils, at: 0 }
+    }
+
+    /// Takes steps: forward if the number is above nothing, back if below. A step takes
+    /// so many microseconds, and no less than 900: faster, and this motor only hums.
+    pub fn step(&mut self, steps: i32, us_per_step: u32) {
+        for _ in 0..steps.unsigned_abs() {
+            self.at = if steps > 0 { (self.at + 1) % 8 } else { (self.at + 7) % 8 };
+            let pattern = HALF_STEPS[self.at];
+            for (index, coil) in self.coils.iter_mut().enumerate() {
+                coil.set(pattern & (1 << index) != 0);
+            }
+            wait_us(us_per_step.max(900));
+        }
+    }
+
+    /// Turns by an angle in degrees.
+    pub fn turn(&mut self, degrees: i32) {
+        self.step(degrees * Self::STEPS_PER_TURN / 360, 1200);
+    }
+
+    /// Switches the coils off. The shaft then turns freely and the motor stays cool.
+    pub fn release(&mut self) {
+        for coil in self.coils.iter_mut() {
+            coil.low();
+        }
+    }
+}
+
+/// A rotary encoder, such as the KY-040: a knob that turns for ever and counts clicks.
+pub struct RotaryEncoder {
+    clock: Pin,
+    data: Pin,
+    was_high: bool,
+    position: i32,
+}
+
+impl RotaryEncoder {
+    pub fn new(mut clock: Pin, mut data: Pin) -> RotaryEncoder {
+        clock.as_input_pullup();
+        data.as_input_pullup();
+        let was_high = clock.is_high();
+        RotaryEncoder { clock, data, was_high, position: 0 }
+    }
+
+    /// Looks at the knob. Call it often, a thousand times a second or so. Gives +1 for a
+    /// click one way, -1 for a click the other way, 0 for none.
+    pub fn poll(&mut self) -> i32 {
+        let is_high = self.clock.is_high();
+        let mut click = 0;
+        // On the falling edge of one wire, the other says which way the knob went.
+        if self.was_high && !is_high {
+            click = if self.data.is_high() { 1 } else { -1 };
+        }
+        self.was_high = is_high;
+        self.position += click;
+        click
+    }
+
+    /// The clicks counted since the start, one way less the other.
+    pub fn position(&self) -> i32 {
+        self.position
+    }
+}
+
+const KEYS: [[char; 4]; 4] =
+    [['1', '2', '3', 'A'], ['4', '5', '6', 'B'], ['7', '8', '9', 'C'], ['*', '0', '#', 'D']];
+
+/// A keypad of four rows and four columns, read by pulling one row low at a time.
+pub struct Keypad {
+    rows: [Pin; 4],
+    columns: [Pin; 4],
+}
+
+impl Keypad {
+    pub fn new(mut rows: [Pin; 4], mut columns: [Pin; 4]) -> Keypad {
+        for row in rows.iter_mut() {
+            row.as_open_drain();
+        }
+        for column in columns.iter_mut() {
+            column.as_input_pullup();
+        }
+        Keypad { rows, columns }
+    }
+
+    /// The key that is held down at this moment, if one is.
+    pub fn key(&mut self) -> Option<char> {
+        let mut found = None;
+        for (r, row) in self.rows.iter_mut().enumerate() {
+            row.low();
+            wait_us(50);
+            for (c, column) in self.columns.iter().enumerate() {
+                if column.is_low() && found.is_none() {
+                    found = Some(KEYS[r][c]);
+                }
+            }
+            row.high();
+        }
+        found
+    }
+
+    /// Waits for a key to be pressed and let go, and gives it.
+    pub fn wait_for_key(&mut self) -> char {
+        loop {
+            if let Some(key) = self.key() {
+                wait_ms(20);
+                while self.key().is_some() {
+                    wait_ms(5);
+                }
+                wait_ms(20);
+                return key;
+            }
+            wait_ms(5);
+        }
+    }
+}
+
+/// A MAX7219 with a square of 8 by 8 lights, or eight digits of seven segments.
+pub struct Max7219 {
+    data: Pin,
+    clock: Pin,
+    load: Pin,
+}
+
+impl Max7219 {
+    pub fn new(mut data: Pin, mut clock: Pin, mut load: Pin) -> Max7219 {
+        data.low();
+        clock.low();
+        load.high();
+        for pin in [&mut data, &mut clock, &mut load] {
+            pin.as_output();
+        }
+        let mut chip = Max7219 { data, clock, load };
+        chip.send(0x0F, 0x00); // not the test that lights everything
+        chip.send(0x0B, 0x07); // all eight rows
+        chip.send(0x09, 0x00); // bits are lights, not digits
+        chip.send(0x0A, 0x04); // a mild brightness
+        chip.clear();
+        chip.send(0x0C, 0x01); // awake
+        chip
+    }
+
+    fn send(&mut self, register: u8, value: u8) {
+        let word = u16::from(register) << 8 | u16::from(value);
+        self.load.low();
+        for bit in (0..16).rev() {
+            self.data.set(word & (1 << bit) != 0);
+            self.clock.high();
+            wait_us(1);
+            self.clock.low();
+        }
+        self.load.high();
+    }
+
+    /// Sets one row, from 0 to 7: one bit for each light in it.
+    pub fn row(&mut self, row: u8, bits: u8) {
+        self.send(1 + (row & 7), bits);
+    }
+
+    /// Shows a picture of eight rows.
+    pub fn show(&mut self, rows: [u8; 8]) {
+        for (row, bits) in rows.into_iter().enumerate() {
+            self.row(row as u8, bits);
+        }
+    }
+
+    /// How bright, from 0 to 15.
+    pub fn brightness(&mut self, level: u8) {
+        self.send(0x0A, level.min(15));
+    }
+
+    pub fn clear(&mut self) {
+        self.show([0; 8]);
+    }
+}
+
+/// What a remote control sent: which device it is for, and which button.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct IrCode {
+    pub address: u8,
+    pub command: u8,
+}
+
+/// The 32 bits of the NEC code as an address and a command. The fourth byte is the third
+/// with every bit turned over, which is how a misread code is found.
+fn nec_decode(bits: u32) -> Option<IrCode> {
+    let [address, _, command, check] = bits.to_le_bytes();
+    if command ^ check != 0xFF {
+        return None;
+    }
+    Some(IrCode { address, command })
+}
+
+/// An infrared receiver, such as the VS1838B, for the remotes that speak the NEC code.
+pub struct IrRemote {
+    pin: Pin,
+}
+
+impl IrRemote {
+    pub fn new(mut pin: Pin) -> IrRemote {
+        pin.as_input_pullup();
+        IrRemote { pin }
+    }
+
+    /// Waits up to so many milliseconds for a button. Nothing if none came, or if what
+    /// came was not a whole code.
+    pub fn code(&mut self, at_most_ms: u32) -> Option<IrCode> {
+        // The receiver is high at rest. A code begins with 9 ms low and 4.5 ms high.
+        self.pin.wait_for(false, at_most_ms.saturating_mul(1000))?;
+        let mark = self.pin.wait_for(true, 12_000)?;
+        if !(8000..=10_000).contains(&mark) {
+            return None;
+        }
+        // A gap half as long means "the same button is still down", with no bits after it.
+        if self.pin.wait_for(false, 6000)? < 3500 {
+            return None;
+        }
+        let mut bits = 0u32;
+        for bit in 0..32 {
+            self.pin.wait_for(true, 1200)?;
+            // After each short low, the length of the high is the bit: 0.56 ms or 1.69 ms.
+            if self.pin.wait_for(false, 2500)? > 1100 {
+                bits |= 1 << bit;
+            }
+        }
+        nec_decode(bits)
+    }
+}
+
+// ---------------------------------------------------------------------------------------
+// Parts on the I2C bus
+// ---------------------------------------------------------------------------------------
+
+/// A BH1750: how bright it is, in lux.
+pub struct Bh1750<B> {
+    bus: B,
+    address: u8,
+    started: bool,
+}
+
+impl<B: Bus> Bh1750<B> {
+    /// At the usual address, 0x23.
+    pub fn new(bus: B) -> Bh1750<B> {
+        Bh1750::at(bus, 0x23)
+    }
+
+    /// At another address: 0x5C when the ADDR pin of the sensor is high.
+    pub fn at(bus: B, address: u8) -> Bh1750<B> {
+        Bh1750 { bus, address, started: false }
+    }
+
+    pub fn lux(&mut self) -> Option<u32> {
+        if !self.started {
+            // Measure all the time, at one lux a step.
+            self.bus.write(self.address, &[0x10]).ok()?;
+            wait_ms(180);
+            self.started = true;
+        }
+        let mut raw = [0u8; 2];
+        self.bus.read(self.address, &mut raw).ok()?;
+        Some(u32::from(u16::from_be_bytes(raw)) * 10 / 12)
+    }
+}
+
+/// The check of the Sensirion sensors over two bytes.
+fn crc8_sensirion(bytes: &[u8]) -> u8 {
+    let mut crc = 0xFFu8;
+    for &byte in bytes {
+        crc ^= byte;
+        for _ in 0..8 {
+            crc = if crc & 0x80 != 0 { (crc << 1) ^ 0x31 } else { crc << 1 };
+        }
+    }
+    crc
+}
+
+/// What an SHT31 measured, from its two numbers of sixteen bits.
+fn sht31_climate(raw_temperature: u16, raw_humidity: u16) -> Climate {
+    Climate {
+        temperature: Tenths(round_div(i64::from(raw_temperature) * 1750, 65535) as i32 - 450),
+        humidity: Tenths(round_div(i64::from(raw_humidity) * 1000, 65535) as i32),
+    }
+}
+
+/// An SHT31 (or SHT30, SHT35): temperature and humidity, each checked as it arrives.
+pub struct Sht31<B> {
+    bus: B,
+    address: u8,
+}
+
+impl<B: Bus> Sht31<B> {
+    /// At the usual address, 0x44.
+    pub fn new(bus: B) -> Sht31<B> {
+        Sht31::at(bus, 0x44)
+    }
+
+    pub fn at(bus: B, address: u8) -> Sht31<B> {
+        Sht31 { bus, address }
+    }
+
+    pub fn read(&mut self) -> Option<Climate> {
+        // One measurement, at the best the sensor can do.
+        self.bus.write(self.address, &[0x24, 0x00]).ok()?;
+        wait_ms(16);
+        let mut raw = [0u8; 6];
+        self.bus.read(self.address, &mut raw).ok()?;
+        if crc8_sensirion(&raw[0..2]) != raw[2] || crc8_sensirion(&raw[3..5]) != raw[5] {
+            return None;
+        }
+        Some(sht31_climate(
+            u16::from_be_bytes([raw[0], raw[1]]),
+            u16::from_be_bytes([raw[3], raw[4]]),
+        ))
+    }
+}
+
+/// What an AHT20 measured, from the six bytes of its answer.
+fn aht20_climate(raw: [u8; 6]) -> Climate {
+    let humidity = (u64::from(raw[1]) << 12) | (u64::from(raw[2]) << 4) | u64::from(raw[3] >> 4);
+    let temperature =
+        (u64::from(raw[3] & 0x0F) << 16) | (u64::from(raw[4]) << 8) | u64::from(raw[5]);
+    Climate {
+        temperature: Tenths(((temperature * 2000) >> 20) as i32 - 500),
+        humidity: Tenths(((humidity * 1000) >> 20) as i32),
+    }
+}
+
+/// An AHT20 (or AHT10): temperature and humidity.
+pub struct Aht20<B> {
+    bus: B,
+    started: bool,
+}
+
+impl<B: Bus> Aht20<B> {
+    /// The sensor has one address only, 0x38.
+    pub fn new(bus: B) -> Aht20<B> {
+        Aht20 { bus, started: false }
+    }
+
+    pub fn read(&mut self) -> Option<Climate> {
+        if !self.started {
+            wait_ms(40);
+            self.bus.write(0x38, &[0xBE, 0x08, 0x00]).ok()?;
+            wait_ms(10);
+            self.started = true;
+        }
+        self.bus.write(0x38, &[0xAC, 0x33, 0x00]).ok()?;
+        wait_ms(80);
+        let mut raw = [0u8; 6];
+        self.bus.read(0x38, &mut raw).ok()?;
+        // The highest bit of the first byte says "still measuring".
+        if raw[0] & 0x80 != 0 {
+            return None;
+        }
+        Some(aht20_climate(raw))
+    }
+}
+
+fn from_bcd(byte: u8) -> u8 {
+    (byte >> 4) * 10 + (byte & 0x0F)
+}
+
+fn to_bcd(number: u8) -> u8 {
+    ((number / 10) << 4) | (number % 10)
+}
+
+/// A time of day.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Time {
+    pub hour: u8,
+    pub minute: u8,
+    pub second: u8,
+}
+
+impl fmt::Display for Time {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+    }
+}
+
+/// A day.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Date {
+    pub year: u16,
+    pub month: u8,
+    pub day: u8,
+}
+
+impl fmt::Display for Date {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+
+/// The hour register of the clock chips, which may count to 12 twice or to 24 once.
+fn hour_from_register(byte: u8) -> u8 {
+    if byte & 0x40 != 0 {
+        let hour = from_bcd(byte & 0x1F) % 12;
+        if byte & 0x20 != 0 { hour + 12 } else { hour }
+    } else {
+        from_bcd(byte & 0x3F)
+    }
+}
+
+/// A DS3231 (or DS1307): a clock with its own battery, which goes on when the board is off.
+pub struct Ds3231<B> {
+    bus: B,
+}
+
+impl<B: Bus> Ds3231<B> {
+    /// The clock has one address only, 0x68.
+    pub fn new(bus: B) -> Ds3231<B> {
+        Ds3231 { bus }
+    }
+
+    pub fn time(&mut self) -> Option<Time> {
+        let mut raw = [0u8; 3];
+        self.bus.write_read(0x68, &[0x00], &mut raw).ok()?;
+        Some(Time {
+            hour: hour_from_register(raw[2]),
+            minute: from_bcd(raw[1] & 0x7F),
+            second: from_bcd(raw[0] & 0x7F),
+        })
+    }
+
+    pub fn date(&mut self) -> Option<Date> {
+        let mut raw = [0u8; 3];
+        self.bus.write_read(0x68, &[0x04], &mut raw).ok()?;
+        Some(Date {
+            year: 2000 + u16::from(from_bcd(raw[2])),
+            month: from_bcd(raw[1] & 0x1F),
+            day: from_bcd(raw[0] & 0x3F),
+        })
+    }
+
+    /// Sets the time. Gives whether the clock took it.
+    pub fn set_time(&mut self, hour: u8, minute: u8, second: u8) -> bool {
+        let bytes = [0x00, to_bcd(second % 60), to_bcd(minute % 60), to_bcd(hour % 24)];
+        self.bus.write(0x68, &bytes).is_ok()
+    }
+
+    /// Sets the day. Gives whether the clock took it.
+    pub fn set_date(&mut self, year: u16, month: u8, day: u8) -> bool {
+        let bytes = [0x04, to_bcd(day), to_bcd(month), to_bcd((year % 100) as u8)];
+        self.bus.write(0x68, &bytes).is_ok()
+    }
+
+    /// The temperature of the clock chip itself, to a quarter of a degree. A DS1307 has
+    /// no such thing.
+    pub fn temperature(&mut self) -> Option<Tenths> {
+        let mut raw = [0u8; 2];
+        self.bus.write_read(0x68, &[0x11], &mut raw).ok()?;
+        let quarters = i64::from(i16::from_be_bytes(raw) >> 6);
+        Some(Tenths(round_div(quarters * 10, 4) as i32))
+    }
+}
+
+/// What an MPU6050 feels at one moment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Motion {
+    /// The pull along x, y and z, in thousandths of the pull of the Earth. Lying flat and
+    /// still, z reads about 1000.
+    pub pull: [i32; 3],
+    /// How fast it turns round x, y and z, in degrees a second.
+    pub turn: [i32; 3],
+    pub temperature: Tenths,
+}
+
+/// The fourteen bytes of an MPU6050 as a [`Motion`], at the ranges the chip starts with.
+fn mpu6050_motion(raw: [u8; 14]) -> Motion {
+    let word = |at: usize| i32::from(i16::from_be_bytes([raw[at], raw[at + 1]]));
+    Motion {
+        pull: [word(0) * 1000 / 16384, word(2) * 1000 / 16384, word(4) * 1000 / 16384],
+        turn: [word(8) / 131, word(10) / 131, word(12) / 131],
+        temperature: Tenths(word(6) * 10 / 340 + 365),
+    }
+}
+
+/// An MPU6050: which way is down, and how fast the board turns.
+pub struct Mpu6050<B> {
+    bus: B,
+    address: u8,
+    awake: bool,
+}
+
+impl<B: Bus> Mpu6050<B> {
+    /// At the usual address, 0x68.
+    pub fn new(bus: B) -> Mpu6050<B> {
+        Mpu6050::at(bus, 0x68)
+    }
+
+    /// At another address: 0x69 when the AD0 pin of the sensor is high.
+    pub fn at(bus: B, address: u8) -> Mpu6050<B> {
+        Mpu6050 { bus, address, awake: false }
+    }
+
+    pub fn read(&mut self) -> Option<Motion> {
+        if !self.awake {
+            // The chip starts asleep. This register wakes it.
+            self.bus.write(self.address, &[0x6B, 0x00]).ok()?;
+            wait_ms(50);
+            self.awake = true;
+        }
+        let mut raw = [0u8; 14];
+        self.bus.write_read(self.address, &[0x3B], &mut raw).ok()?;
+        Some(mpu6050_motion(raw))
+    }
+}
+
+/// An LCD of 16 by 2 (or 20 by 4) letters, behind the small I2C adapter most are sold with.
+///
+/// Text goes onto it with `print`, or with `write!` as onto any writer.
+pub struct Lcd<B> {
+    bus: B,
+    address: u8,
+    light: u8,
+}
+
+impl<B: Bus> Lcd<B> {
+    /// At the usual address, 0x27. Nothing if no part answers there: try `Lcd::at(bus, 0x3F)`.
+    pub fn new(bus: B) -> Option<Lcd<B>> {
+        Lcd::at(bus, 0x27)
+    }
+
+    pub fn at(bus: B, address: u8) -> Option<Lcd<B>> {
+        let mut lcd = Lcd { bus, address, light: 0x08 };
+        lcd.bus.write(address, &[lcd.light]).ok()?;
+        wait_ms(50);
+        // Three times "eight wires", then "four wires": the way out of any state the
+        // screen may have been left in.
+        lcd.half(0x30, false)?;
+        wait_ms(5);
+        lcd.half(0x30, false)?;
+        wait_ms(5);
+        lcd.half(0x30, false)?;
+        wait_ms(1);
+        lcd.half(0x20, false)?;
+        lcd.byte(0x28, false)?; // two lines of letters, each 5 by 8 dots
+        lcd.byte(0x0C, false)?; // on, with no cursor
+        lcd.byte(0x06, false)?; // write from left to right
+        lcd.clear();
+        Some(lcd)
+    }
+
+    /// Hands the screen four wires at once. It takes them in when "enable" falls.
+    fn half(&mut self, high_bits: u8, text: bool) -> Option<()> {
+        let wires = (high_bits & 0xF0) | self.light | u8::from(text);
+        self.bus.write(self.address, &[wires | 0x04]).ok()?;
+        self.bus.write(self.address, &[wires]).ok()?;
+        wait_us(50);
+        Some(())
+    }
+
+    fn byte(&mut self, value: u8, text: bool) -> Option<()> {
+        self.half(value, text)?;
+        self.half(value << 4, text)
+    }
+
+    pub fn clear(&mut self) {
+        let _ = self.byte(0x01, false);
+        wait_ms(2);
+    }
+
+    /// Moves to a column and a row, both counted from 0.
+    pub fn go_to(&mut self, column: u8, row: u8) {
+        const STARTS: [u8; 4] = [0x00, 0x40, 0x14, 0x54];
+        let _ = self.byte(0x80 | (STARTS[usize::from(row & 3)] + column), false);
+    }
+
+    /// Writes text from where the screen is. Letters of plain English only.
+    pub fn print(&mut self, text: &str) {
+        for byte in text.bytes() {
+            let _ = self.byte(byte, true);
+        }
+    }
+
+    pub fn backlight(&mut self, on: bool) {
+        self.light = if on { 0x08 } else { 0x00 };
+        let _ = self.bus.write(self.address, &[self.light]);
+    }
+}
+
+impl<B: Bus> fmt::Write for Lcd<B> {
+    fn write_str(&mut self, text: &str) -> fmt::Result {
+        self.print(text);
+        Ok(())
+    }
+}
+
+/// Letters of 5 by 7 dots, from the space to the tilde. Each is five columns, and in each
+/// column the lowest bit is the top dot.
+const FONT: [[u8; 5]; 95] = [
+    [0x00, 0x00, 0x00, 0x00, 0x00], [0x00, 0x00, 0x5F, 0x00, 0x00], [0x00, 0x07, 0x00, 0x07, 0x00], [0x14, 0x7F, 0x14, 0x7F, 0x14],
+    [0x24, 0x2A, 0x7F, 0x2A, 0x12], [0x23, 0x13, 0x08, 0x64, 0x62], [0x36, 0x49, 0x55, 0x22, 0x50], [0x00, 0x05, 0x03, 0x00, 0x00],
+    [0x00, 0x1C, 0x22, 0x41, 0x00], [0x00, 0x41, 0x22, 0x1C, 0x00], [0x14, 0x08, 0x3E, 0x08, 0x14], [0x08, 0x08, 0x3E, 0x08, 0x08],
+    [0x00, 0x50, 0x30, 0x00, 0x00], [0x08, 0x08, 0x08, 0x08, 0x08], [0x00, 0x60, 0x60, 0x00, 0x00], [0x20, 0x10, 0x08, 0x04, 0x02],
+    [0x3E, 0x51, 0x49, 0x45, 0x3E], [0x00, 0x42, 0x7F, 0x40, 0x00], [0x42, 0x61, 0x51, 0x49, 0x46], [0x21, 0x41, 0x45, 0x4B, 0x31],
+    [0x18, 0x14, 0x12, 0x7F, 0x10], [0x27, 0x45, 0x45, 0x45, 0x39], [0x3C, 0x4A, 0x49, 0x49, 0x30], [0x01, 0x71, 0x09, 0x05, 0x03],
+    [0x36, 0x49, 0x49, 0x49, 0x36], [0x06, 0x49, 0x49, 0x29, 0x1E], [0x00, 0x36, 0x36, 0x00, 0x00], [0x00, 0x56, 0x36, 0x00, 0x00],
+    [0x08, 0x14, 0x22, 0x41, 0x00], [0x14, 0x14, 0x14, 0x14, 0x14], [0x00, 0x41, 0x22, 0x14, 0x08], [0x02, 0x01, 0x51, 0x09, 0x06],
+    [0x32, 0x49, 0x79, 0x41, 0x3E], [0x7E, 0x11, 0x11, 0x11, 0x7E], [0x7F, 0x49, 0x49, 0x49, 0x36], [0x3E, 0x41, 0x41, 0x41, 0x22],
+    [0x7F, 0x41, 0x41, 0x22, 0x1C], [0x7F, 0x49, 0x49, 0x49, 0x41], [0x7F, 0x09, 0x09, 0x09, 0x01], [0x3E, 0x41, 0x49, 0x49, 0x7A],
+    [0x7F, 0x08, 0x08, 0x08, 0x7F], [0x00, 0x41, 0x7F, 0x41, 0x00], [0x20, 0x40, 0x41, 0x3F, 0x01], [0x7F, 0x08, 0x14, 0x22, 0x41],
+    [0x7F, 0x40, 0x40, 0x40, 0x40], [0x7F, 0x02, 0x0C, 0x02, 0x7F], [0x7F, 0x04, 0x08, 0x10, 0x7F], [0x3E, 0x41, 0x41, 0x41, 0x3E],
+    [0x7F, 0x09, 0x09, 0x09, 0x06], [0x3E, 0x41, 0x51, 0x21, 0x5E], [0x7F, 0x09, 0x19, 0x29, 0x46], [0x46, 0x49, 0x49, 0x49, 0x31],
+    [0x01, 0x01, 0x7F, 0x01, 0x01], [0x3F, 0x40, 0x40, 0x40, 0x3F], [0x1F, 0x20, 0x40, 0x20, 0x1F], [0x3F, 0x40, 0x38, 0x40, 0x3F],
+    [0x63, 0x14, 0x08, 0x14, 0x63], [0x07, 0x08, 0x70, 0x08, 0x07], [0x61, 0x51, 0x49, 0x45, 0x43], [0x00, 0x7F, 0x41, 0x41, 0x00],
+    [0x02, 0x04, 0x08, 0x10, 0x20], [0x00, 0x41, 0x41, 0x7F, 0x00], [0x04, 0x02, 0x01, 0x02, 0x04], [0x40, 0x40, 0x40, 0x40, 0x40],
+    [0x00, 0x01, 0x02, 0x04, 0x00], [0x20, 0x54, 0x54, 0x54, 0x78], [0x7F, 0x48, 0x44, 0x44, 0x38], [0x38, 0x44, 0x44, 0x44, 0x20],
+    [0x38, 0x44, 0x44, 0x48, 0x7F], [0x38, 0x54, 0x54, 0x54, 0x18], [0x08, 0x7E, 0x09, 0x01, 0x02], [0x0C, 0x52, 0x52, 0x52, 0x3E],
+    [0x7F, 0x08, 0x04, 0x04, 0x78], [0x00, 0x44, 0x7D, 0x40, 0x00], [0x20, 0x40, 0x44, 0x3D, 0x00], [0x7F, 0x10, 0x28, 0x44, 0x00],
+    [0x00, 0x41, 0x7F, 0x40, 0x00], [0x7C, 0x04, 0x18, 0x04, 0x78], [0x7C, 0x08, 0x04, 0x04, 0x78], [0x38, 0x44, 0x44, 0x44, 0x38],
+    [0x7C, 0x14, 0x14, 0x14, 0x08], [0x08, 0x14, 0x14, 0x18, 0x7C], [0x7C, 0x08, 0x04, 0x04, 0x08], [0x48, 0x54, 0x54, 0x54, 0x20],
+    [0x04, 0x3F, 0x44, 0x40, 0x20], [0x3C, 0x40, 0x40, 0x20, 0x7C], [0x1C, 0x20, 0x40, 0x20, 0x1C], [0x3C, 0x40, 0x30, 0x40, 0x3C],
+    [0x44, 0x28, 0x10, 0x28, 0x44], [0x0C, 0x50, 0x50, 0x50, 0x3C], [0x44, 0x64, 0x54, 0x4C, 0x44], [0x00, 0x08, 0x36, 0x41, 0x00],
+    [0x00, 0x00, 0x7F, 0x00, 0x00], [0x00, 0x41, 0x36, 0x08, 0x00], [0x08, 0x04, 0x08, 0x10, 0x08],
+];
+
+/// An OLED screen of 128 by 64 dots with an SSD1306, for text: 21 letters on 8 rows.
+///
+/// Text goes onto it with `print`, or with `write!` as onto any writer. For drawing, the
+/// crates `ssd1306` and `embedded-graphics` are the next step.
+pub struct Oled<B> {
+    bus: B,
+    address: u8,
+    column: u8,
+    row: u8,
+}
+
+impl<B: Bus> Oled<B> {
+    /// At the usual address, 0x3C. Nothing if no screen answers there.
+    pub fn new(bus: B) -> Option<Oled<B>> {
+        Oled::at(bus, 0x3C)
+    }
+
+    pub fn at(bus: B, address: u8) -> Option<Oled<B>> {
+        // What the chip is told once: how the glass is wired to it, and to switch on.
+        const START: [u8; 26] = [
+            0x00, 0xAE, 0xD5, 0x80, 0xA8, 0x3F, 0xD3, 0x00, 0x40, 0x8D, 0x14, 0x20, 0x00, 0xA1,
+            0xC8, 0xDA, 0x12, 0x81, 0xCF, 0xD9, 0xF1, 0xDB, 0x40, 0xA4, 0xA6, 0xAF,
+        ];
+        let mut oled = Oled { bus, address, column: 0, row: 0 };
+        oled.bus.write(address, &START).ok()?;
+        oled.clear();
+        Some(oled)
+    }
+
+    /// Says which dots the bytes that follow are for: from a column, on one row of letters.
+    fn window(&mut self, first: u8, last: u8, first_row: u8, last_row: u8) {
+        let _ = self.bus.write(self.address, &[0x00, 0x21, first, last, 0x22, first_row, last_row]);
+    }
+
+    pub fn clear(&mut self) {
+        self.window(0, 127, 0, 7);
+        let mut dark = [0u8; 33];
+        dark[0] = 0x40;
+        for _ in 0..32 {
+            let _ = self.bus.write(self.address, &dark);
+        }
+        self.column = 0;
+        self.row = 0;
+    }
+
+    /// Moves to a column from 0 to 20 and a row from 0 to 7.
+    pub fn go_to(&mut self, column: u8, row: u8) {
+        self.column = column.min(20);
+        self.row = row.min(7);
+    }
+
+    fn letter(&mut self, letter: char) {
+        if letter == '\n' {
+            self.column = 0;
+            self.row = (self.row + 1) % 8;
+            return;
+        }
+        if self.column > 20 {
+            self.column = 0;
+            self.row = (self.row + 1) % 8;
+        }
+        let code = letter as u32;
+        let shape = if (0x20..0x7F).contains(&code) { FONT[(code - 0x20) as usize] } else { FONT[31] };
+        let dots = [0x40, shape[0], shape[1], shape[2], shape[3], shape[4], 0x00];
+        self.window(self.column * 6, self.column * 6 + 5, self.row, self.row);
+        let _ = self.bus.write(self.address, &dots);
+        self.column += 1;
+    }
+
+    /// Writes text from where the screen is. A new line goes to the start of the next row.
+    pub fn print(&mut self, text: &str) {
+        for letter in text.chars() {
+            self.letter(letter);
+        }
+    }
+}
+
+impl<B: Bus> fmt::Write for Oled<B> {
+    fn write_str(&mut self, text: &str) -> fmt::Result {
+        self.print(text);
+        Ok(())
+    }
+}
+
+/// The temperature of a BME280 from its raw number and the three numbers the factory
+/// stored in it. Gives the "fine" temperature the other formulas want, and hundredths of a
+/// degree. The formulas are Bosch's, from the data sheet.
+fn bme_temperature(adc: i32, t: &[i64; 3]) -> (i64, i32) {
+    let adc = i64::from(adc);
+    let one = (((adc >> 3) - (t[0] << 1)) * t[1]) >> 11;
+    let two = (((((adc >> 4) - t[0]) * ((adc >> 4) - t[0])) >> 12) * t[2]) >> 14;
+    let fine = one + two;
+    (fine, ((fine * 5 + 128) >> 8) as i32)
+}
+
+/// The pressure, in 256ths of a pascal.
+fn bme_pressure(adc: i32, fine: i64, p: &[i64; 9]) -> u32 {
+    let mut one = fine - 128_000;
+    let mut two = one * one * p[5];
+    two += (one * p[4]) << 17;
+    two += p[3] << 35;
+    one = ((one * one * p[2]) >> 8) + ((one * p[1]) << 12);
+    one = (((1i64 << 47) + one) * p[0]) >> 33;
+    if one == 0 {
+        return 0;
+    }
+    let mut pressure = 1_048_576 - i64::from(adc);
+    pressure = (((pressure << 31) - two) * 3125) / one;
+    one = (p[8] * (pressure >> 13) * (pressure >> 13)) >> 25;
+    two = (p[7] * pressure) >> 19;
+    pressure = ((pressure + one + two) >> 8) + (p[6] << 4);
+    pressure as u32
+}
+
+/// The humidity, in 1024ths of a percent.
+fn bme_humidity(adc: i32, fine: i64, h: &[i64; 6]) -> u32 {
+    let mut v = fine - 76_800;
+    v = ((((i64::from(adc) << 14) - (h[3] << 20) - (h[4] * v)) + 16_384) >> 15)
+        * (((((((v * h[5]) >> 10) * (((v * h[2]) >> 11) + 32_768)) >> 10) + 2_097_152) * h[1]
+            + 8192)
+            >> 14);
+    v -= ((((v >> 15) * (v >> 15)) >> 7) * h[0]) >> 4;
+    (v.clamp(0, 419_430_400) >> 12) as u32
+}
+
+/// What a BME280 measured.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Weather {
+    pub temperature: Tenths,
+    /// Percent of relative humidity. A BMP280 has no such sensor and gives 0.
+    pub humidity: Tenths,
+    /// The pressure of the air in pascals. At sea level it is about 101 325.
+    pub pressure: u32,
+}
+
+/// A BME280 or a BMP280: temperature, the pressure of the air, and on the BME humidity.
+pub struct Bme280<B> {
+    bus: B,
+    address: u8,
+    humid: bool,
+    t: [i64; 3],
+    p: [i64; 9],
+    h: [i64; 6],
+}
+
+impl<B: Bus> Bme280<B> {
+    /// At the usual address, 0x76. Nothing if no such sensor answers: try `Bme280::at(bus, 0x77)`.
+    pub fn new(bus: B) -> Option<Bme280<B>> {
+        Bme280::at(bus, 0x76)
+    }
+
+    pub fn at(mut bus: B, address: u8) -> Option<Bme280<B>> {
+        let mut id = [0u8];
+        bus.write_read(address, &[0xD0], &mut id).ok()?;
+        let humid = match id[0] {
+            0x60 => true,
+            0x56..=0x58 => false,
+            _ => return None,
+        };
+        // The numbers the factory measured for this very sensor.
+        let mut c = [0u8; 26];
+        bus.write_read(address, &[0x88], &mut c).ok()?;
+        let unsigned = |at: usize| i64::from(u16::from_le_bytes([c[at], c[at + 1]]));
+        let signed = |at: usize| i64::from(i16::from_le_bytes([c[at], c[at + 1]]));
+        let t = [unsigned(0), signed(2), signed(4)];
+        let mut p = [0i64; 9];
+        p[0] = unsigned(6);
+        for (index, slot) in p.iter_mut().enumerate().skip(1) {
+            *slot = signed(6 + index * 2);
+        }
+        let mut h = [0i64; 6];
+        if humid {
+            let mut e = [0u8; 7];
+            bus.write_read(address, &[0xE1], &mut e).ok()?;
+            h = [
+                i64::from(c[25]),
+                i64::from(i16::from_le_bytes([e[0], e[1]])),
+                i64::from(e[2]),
+                (i64::from(e[3] as i8) << 4) | i64::from(e[4] & 0x0F),
+                (i64::from(e[5] as i8) << 4) | i64::from(e[4] >> 4),
+                i64::from(e[6] as i8),
+            ];
+        }
+        Some(Bme280 { bus, address, humid, t, p, h })
+    }
+
+    pub fn read(&mut self) -> Option<Weather> {
+        if self.humid {
+            self.bus.write(self.address, &[0xF2, 0x01]).ok()?;
+        }
+        // One measurement of each, then sleep again.
+        self.bus.write(self.address, &[0xF4, 0x25]).ok()?;
+        wait_ms(12);
+        let mut raw = [0u8; 8];
+        self.bus.write_read(self.address, &[0xF7], &mut raw).ok()?;
+        let twenty = |at: usize| {
+            (i32::from(raw[at]) << 12) | (i32::from(raw[at + 1]) << 4) | (i32::from(raw[at + 2]) >> 4)
+        };
+        let (fine, hundredths) = bme_temperature(twenty(3), &self.t);
+        let humidity = if self.humid {
+            let raw_humidity = (i32::from(raw[6]) << 8) | i32::from(raw[7]);
+            (u64::from(bme_humidity(raw_humidity, fine, &self.h)) * 10 / 1024) as i32
+        } else {
+            0
+        };
+        Some(Weather {
+            temperature: Tenths(round_div(i64::from(hundredths), 10) as i32),
+            humidity: Tenths(humidity),
+            pressure: bme_pressure(twenty(0), fine, &self.p) / 256,
+        })
+    }
+}
+
+/// An ADS1115: four more pins that measure a voltage, each to sixteen bits.
+pub struct Ads1115<B> {
+    bus: B,
+    address: u8,
+}
+
+impl<B: Bus> Ads1115<B> {
+    /// At the usual address, 0x48.
+    pub fn new(bus: B) -> Ads1115<B> {
+        Ads1115::at(bus, 0x48)
+    }
+
+    pub fn at(bus: B, address: u8) -> Ads1115<B> {
+        Ads1115 { bus, address }
+    }
+
+    /// The voltage at one of the inputs A0 to A3, in millivolts, up to 4096.
+    pub fn millivolts(&mut self, input: u8) -> Option<i32> {
+        // Measure once: this input against ground, on the range of 4.096 V.
+        let high = 0xC3 | ((input & 3) << 4);
+        self.bus.write(self.address, &[0x01, high, 0x83]).ok()?;
+        wait_ms(10);
+        let mut raw = [0u8; 2];
+        self.bus.write_read(self.address, &[0x00], &mut raw).ok()?;
+        Some(i32::from(i16::from_be_bytes(raw)) / 8)
+    }
+}
+
+/// An INA219: the voltage of a supply and the current that flows from it.
+pub struct Ina219<B> {
+    bus: B,
+    address: u8,
+}
+
+impl<B: Bus> Ina219<B> {
+    /// At the usual address, 0x40.
+    pub fn new(bus: B) -> Ina219<B> {
+        Ina219::at(bus, 0x40)
+    }
+
+    pub fn at(bus: B, address: u8) -> Ina219<B> {
+        Ina219 { bus, address }
+    }
+
+    fn word(&mut self, register: u8) -> Option<i16> {
+        let mut raw = [0u8; 2];
+        self.bus.write_read(self.address, &[register], &mut raw).ok()?;
+        Some(i16::from_be_bytes(raw))
+    }
+
+    /// The voltage of the supply, in millivolts.
+    pub fn millivolts(&mut self) -> Option<i32> {
+        Some((i32::from(self.word(0x02)?) >> 3) * 4)
+    }
+
+    /// The current, in milliamperes, with the 0.1 ohm resistor the modules carry.
+    pub fn milliamperes(&mut self) -> Option<i32> {
+        Some(i32::from(self.word(0x01)?) / 10)
+    }
+}
+
+/// An LM75: temperature, to half a degree.
+pub struct Lm75<B> {
+    bus: B,
+    address: u8,
+}
+
+impl<B: Bus> Lm75<B> {
+    /// At the usual address, 0x48.
+    pub fn new(bus: B) -> Lm75<B> {
+        Lm75 { bus, address: 0x48 }
+    }
+
+    pub fn at(bus: B, address: u8) -> Lm75<B> {
+        Lm75 { bus, address }
+    }
+
+    pub fn read(&mut self) -> Option<Tenths> {
+        let mut raw = [0u8; 2];
+        self.bus.write_read(self.address, &[0x00], &mut raw).ok()?;
+        Some(Tenths(i32::from(i16::from_be_bytes(raw) >> 7) * 5))
+    }
+}
+
+/// A PCF8574: eight more pins, over the bus. A pin written high can also be read.
+pub struct Pcf8574<B> {
+    bus: B,
+    address: u8,
+}
+
+impl<B: Bus> Pcf8574<B> {
+    /// At the usual address, 0x20.
+    pub fn new(bus: B) -> Pcf8574<B> {
+        Pcf8574 { bus, address: 0x20 }
+    }
+
+    pub fn at(bus: B, address: u8) -> Pcf8574<B> {
+        Pcf8574 { bus, address }
+    }
+
+    /// Sets the eight pins at once, one bit for each. Gives whether the chip took it.
+    pub fn write(&mut self, bits: u8) -> bool {
+        self.bus.write(self.address, &[bits]).is_ok()
+    }
+
+    /// Reads the eight pins at once.
+    pub fn read(&mut self) -> Option<u8> {
+        let mut bits = [0u8];
+        self.bus.read(self.address, &mut bits).ok()?;
+        Some(bits[0])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+
+    use std::format;
+
+    use super::*;
+
+    #[test]
+    fn a_dht22_is_read_as_its_data_sheet_reads_it() {
+        // 65.8 % and 26.9 degrees, the example of the data sheet.
+        let climate = dht_decode([0x02, 0x92, 0x01, 0x0D, 0xA2], false).unwrap();
+        assert_eq!(climate.humidity, Tenths(658));
+        assert_eq!(climate.temperature, Tenths(269));
+        assert_eq!(format!("{climate}"), "26.9 C, 65.8 %");
+        // Below zero, the highest bit of the temperature is set: -10.1 degrees.
+        let cold = dht_decode([0x01, 0x90, 0x80, 0x65, 0x76], false).unwrap();
+        assert_eq!(cold.temperature, Tenths(-101));
+        // A sum that does not add up is no reading.
+        assert_eq!(dht_decode([0x02, 0x92, 0x01, 0x0D, 0xA3], false), None);
+    }
+
+    #[test]
+    fn a_dht11_keeps_whole_numbers_and_tenths_apart() {
+        let climate = dht_decode([55, 0, 24, 3, 82], true).unwrap();
+        assert_eq!(climate.humidity, Tenths(550));
+        assert_eq!(climate.temperature, Tenths(243));
+    }
+
+    #[test]
+    fn the_check_of_one_wire_is_the_one_of_the_application_note() {
+        // Maxim's application note 27: the serial number 02 1C B8 01 00 00 00 has A2.
+        assert_eq!(crc8_dallas(&[0x02, 0x1C, 0xB8, 0x01, 0x00, 0x00, 0x00]), 0xA2);
+    }
+
+    #[test]
+    fn a_ds18b20_counts_in_sixteenths() {
+        // The table of the data sheet.
+        assert_eq!(ds18b20_tenths(0x07D0), Tenths(1250));
+        assert_eq!(ds18b20_tenths(0x0191), Tenths(251));
+        assert_eq!(ds18b20_tenths(0x0008), Tenths(5));
+        assert_eq!(ds18b20_tenths(0x0000), Tenths(0));
+        assert_eq!(ds18b20_tenths(0xFFF8u16 as i16), Tenths(-5));
+        assert_eq!(ds18b20_tenths(0xFF5Eu16 as i16), Tenths(-101));
+        assert_eq!(ds18b20_tenths(0xFC90u16 as i16), Tenths(-550));
+    }
+
+    #[test]
+    fn four_digits_show_a_number_from_the_right() {
+        assert_eq!(number_segments(0), [0, 0, 0, 0x3F]);
+        assert_eq!(number_segments(42), [0, 0, 0x66, 0x5B]);
+        assert_eq!(number_segments(-7), [0, 0, 0x40, 0x07]);
+        assert_eq!(number_segments(-999), [0x40, 0x6F, 0x6F, 0x6F]);
+        assert_eq!(number_segments(123_456), [0x6F, 0x6F, 0x6F, 0x6F]);
+    }
+
+    #[test]
+    fn a_number_of_24_bits_keeps_its_sign() {
+        assert_eq!(sign_extend_24(0x00_0001), 1);
+        assert_eq!(sign_extend_24(0x7F_FFFF), 8_388_607);
+        assert_eq!(sign_extend_24(0xFF_FFFF), -1);
+        assert_eq!(sign_extend_24(0x80_0000), -8_388_608);
+    }
+
+    #[test]
+    fn a_remote_is_believed_only_when_its_check_fits() {
+        // Address 0x00, command 0x45: the power button of the small remotes in the kits.
+        assert_eq!(nec_decode(0xBA45_FF00), Some(IrCode { address: 0x00, command: 0x45 }));
+        assert_eq!(nec_decode(0xBA44_FF00), None);
+    }
+
+    #[test]
+    fn the_check_of_an_sht31_is_the_one_of_its_data_sheet() {
+        assert_eq!(crc8_sensirion(&[0xBE, 0xEF]), 0x92);
+    }
+
+    #[test]
+    fn an_sht31_spans_its_whole_range() {
+        assert_eq!(sht31_climate(0, 0), Climate { temperature: Tenths(-450), humidity: Tenths(0) });
+        let top = sht31_climate(0xFFFF, 0xFFFF);
+        assert_eq!(top, Climate { temperature: Tenths(1300), humidity: Tenths(1000) });
+        // The middle of the range is 42.5 degrees and half the humidity.
+        let middle = sht31_climate(0x8000, 0x8000);
+        assert_eq!(middle, Climate { temperature: Tenths(425), humidity: Tenths(500) });
+    }
+
+    #[test]
+    fn an_aht20_packs_two_numbers_of_twenty_bits() {
+        // Half of each range: 50 % and 50 degrees.
+        let climate = aht20_climate([0x1C, 0x80, 0x00, 0x08, 0x00, 0x00]);
+        assert_eq!(climate, Climate { temperature: Tenths(500), humidity: Tenths(500) });
+        let lowest = aht20_climate([0x1C, 0, 0, 0, 0, 0]);
+        assert_eq!(lowest, Climate { temperature: Tenths(-500), humidity: Tenths(0) });
+    }
+
+    #[test]
+    fn a_clock_counts_in_tens_and_ones() {
+        assert_eq!(from_bcd(0x59), 59);
+        assert_eq!(to_bcd(59), 0x59);
+        for number in 0..100 {
+            assert_eq!(from_bcd(to_bcd(number)), number);
+        }
+        // An hour of 24, and the same hours counted to 12 twice.
+        assert_eq!(hour_from_register(0x23), 23);
+        assert_eq!(hour_from_register(0x40 | 0x20 | 0x11), 23);
+        assert_eq!(hour_from_register(0x40 | 0x12), 0);
+        assert_eq!(hour_from_register(0x40 | 0x20 | 0x12), 12);
+        let time = Time { hour: 9, minute: 5, second: 3 };
+        assert_eq!(format!("{time}"), "09:05:03");
+        let date = Date { year: 2026, month: 12, day: 13 };
+        assert_eq!(format!("{date}"), "2026-12-13");
+    }
+
+    #[test]
+    fn an_mpu6050_lying_flat_feels_the_earth_on_one_axis() {
+        let mut raw = [0u8; 14];
+        raw[4..6].copy_from_slice(&16384i16.to_be_bytes());
+        raw[8..10].copy_from_slice(&(-131i16).to_be_bytes());
+        // The data sheet: degrees = raw / 340 + 36.53. A raw 0 is 36.5.
+        let motion = mpu6050_motion(raw);
+        assert_eq!(motion.pull, [0, 0, 1000]);
+        assert_eq!(motion.turn, [-1, 0, 0]);
+        assert_eq!(motion.temperature, Tenths(365));
+    }
+
+    #[test]
+    fn a_bme280_computes_as_the_data_sheet_of_bosch_does() {
+        // The worked example of the BMP280 data sheet, section 3.12.
+        let t = [27504, 26435, -1000];
+        let p = [36477, -10685, 3024, 2855, 140, -7, 15500, -14600, 6000];
+        let (fine, hundredths) = bme_temperature(519_888, &t);
+        assert_eq!(fine, 128_422);
+        assert_eq!(hundredths, 2508);
+        // 100 653 pascals.
+        assert_eq!(bme_pressure(415_148, fine, &p) / 256, 100_653);
+    }
+
+    #[test]
+    fn the_humidity_in_whole_numbers_agrees_with_the_formula_in_fractions() {
+        // The same inputs through the formula with fractions of the data sheet give
+        // 56.206 % and 33.400 %.
+        let h = [75, 370, 0, 313, 50, 30];
+        let percent = |adc: i32| f64::from(bme_humidity(adc, 128_422, &h)) / 1024.0;
+        assert!((percent(30_000) - 56.206).abs() < 0.05, "{}", percent(30_000));
+        assert!((percent(26_000) - 33.400).abs() < 0.05, "{}", percent(26_000));
+    }
+
+    #[test]
+    fn the_font_has_every_letter_a_keyboard_has() {
+        assert_eq!(FONT.len(), 95);
+        // A space is empty and nothing else is.
+        assert!(FONT[0].iter().all(|&column| column == 0));
+        assert!(FONT[1..].iter().all(|shape| shape.iter().any(|&column| column != 0)));
+        // No letter uses the eighth dot, which is the gap to the row below.
+        assert!(FONT.iter().flatten().all(|&column| column & 0x80 == 0));
+    }
+
+    #[test]
+    fn rounding_goes_to_the_nearest_on_both_sides_of_nothing() {
+        assert_eq!(round_div(250, 100), 3);
+        assert_eq!(round_div(249, 100), 2);
+        assert_eq!(round_div(-250, 100), -3);
+        assert_eq!(round_div(-249, 100), -2);
+    }
+}

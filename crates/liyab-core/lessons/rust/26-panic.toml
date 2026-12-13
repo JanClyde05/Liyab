@@ -1,0 +1,144 @@
+id = "panic"
+title = "Panic: when a program gives up, and what the chip does then"
+shelf = "rust"
+minutes = 9
+about = "What makes a Rust program stop on purpose, what a chip does when that happens, and how to write code that does not."
+sources = ["The Rust Programming Language, 9.1: Unrecoverable Errors with panic!", "The Embedded Rust Book, 2.3: Panicking", "esp-backtrace 0.20 documentation"]
+families = ["esp"]
+
+[[step]]
+say = "A panic is a program giving up. Something has happened that it cannot go on from: a place in an array that is not there, a division by zero, an unwrap on None. On a PC the program ends with a message. A chip has nowhere to end to."
+code = "brackets"
+
+[[step]]
+say = "First the careful way. get asks for a place, and answers with an Option. When the place does not exist the answer is None, and the program goes on."
+focus = [23, 26]
+
+[[step]]
+say = "Square brackets do not ask. They check the place as well, every time. But when it is out of range there is no value to give, and no way to say so. So the program panics, at this line."
+focus = [29, 29]
+
+[[step]]
+say = "Notice what Rust did not do. It did not read whatever happens to lie behind the array, as C would, and carry on with rubbish. A panic is the safe ending: loud, at once, and at the line that was wrong."
+
+[[step]]
+say = "Here, each press of BOOT moves place one on. After three presses the brackets ask for the fourth of three."
+focus = [33, 35]
+
+[[step]]
+say = "What then? The line use esp_backtrace near the top is the panic handler. It prints the message, the file and the line to the serial monitor, and the addresses of the calls that led there. Then the chip stops, and stays stopped until it is reset. In a product you would choose a handler that restarts instead."
+focus = [6, 6]
+
+[[step]]
+say = "Verify it. With a board, three presses would end the program with: index out of bounds, the len is 3 but the index is 3."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "When the compiler can see for itself that a line must panic, it does not wait for the chip. I have written place 5 into the brackets. Verify."
+code = "known"
+focus = [29, 29]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "It worked the place out while building, and refused. Put the name back."
+focus = [29, 29]
+check = "builds"
+do = "Change table[5] back to table[place] and press Verify."
+
+[[step]]
+say = "What can panic: brackets out of range, division by zero, unwrap and expect on nothing. What cannot: get, checked_div, match, if let, and unwrap_or. In code that has to keep running, prefer the second list."
+
+[[step]]
+say = "A panic is better than a wrong answer, and code that cannot panic is better than both."
+
+[step.quiz]
+ask = "table has 3 items. What does table.get(7) do?"
+choices = ["It gives None", "It panics", "It gives the last item"]
+right = 0
+why = "get answers with an Option. Only the square brackets panic when the place is not there."
+
+[code.brackets]
+esp = '''
+//! Panic: when a program gives up, and what the chip does then.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Input, InputConfig, Pull}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let button = Input::new(peripherals.{{BUTTON}}, InputConfig::default().with_pull(Pull::Up));
+
+    let table = [10, 20, 30];
+    let mut place = 0;
+
+    loop {
+        // `get` asks, and answers with an Option. Nothing can go wrong here.
+        match table.get(place) {
+            Some(value) => println!("place {} holds {}", place, value),
+            None => println!("there is no place {}", place),
+        }
+
+        // Square brackets insist. When the place is not there, the program panics here.
+        let value = table[place];
+        println!("by brackets: {}", value);
+
+        // Each press of BOOT moves one place on. The fourth place does not exist.
+        if button.is_low() {
+            place += 1;
+        }
+        delay.delay_millis(500);
+    }
+}
+'''
+
+[code.known]
+esp = '''
+//! Panic: when a program gives up, and what the chip does then.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Input, InputConfig, Pull}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let button = Input::new(peripherals.{{BUTTON}}, InputConfig::default().with_pull(Pull::Up));
+
+    let table = [10, 20, 30];
+    let mut place = 0;
+
+    loop {
+        // `get` asks, and answers with an Option. Nothing can go wrong here.
+        match table.get(place) {
+            Some(value) => println!("place {} holds {}", place, value),
+            None => println!("there is no place {}", place),
+        }
+
+        // Square brackets insist. When the place is not there, the program panics here.
+        let value = table[5];
+        println!("by brackets: {}", value);
+
+        // Each press of BOOT moves one place on. The fourth place does not exist.
+        if button.is_low() {
+            place += 1;
+        }
+        delay.delay_millis(500);
+    }
+}
+'''

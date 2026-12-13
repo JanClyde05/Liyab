@@ -1,0 +1,170 @@
+id = "converting"
+title = "Converting between types: From, Into, TryFrom, as"
+shelf = "rust"
+minutes = 10
+about = "Three ways to turn one number type into another: one that cannot fail, one that says when it fails, and one that never says anything."
+sources = ["The Rust Programming Language, 3.2: Data Types", "Rust by Example: Conversion (From, Into, TryFrom)", "The Rust Reference: Type cast expressions"]
+families = ["esp"]
+
+[[step]]
+say = "Rust never changes the type of a number behind your back. That is why the compiler speaks up so often about u8 and u32, and it is also why a whole family of faults from C cannot happen. There are three ways to convert, for three situations."
+code = "sizes"
+
+[[step]]
+say = "When every value fits, use from. A u16 always fits in a u32, so this cannot fail and needs no check."
+focus = [21, 21]
+
+[[step]]
+say = "into is the same thing said from the other side. The type written after the name tells it where to go."
+focus = [22, 22]
+
+[[step]]
+say = "When a value might not fit, use try_from. It gives a Result. 3120 does not fit in a u8, so here it is an Err, and the program says so instead of printing nonsense."
+focus = [26, 29]
+
+[[step]]
+say = "With unwrap_or it becomes one line: the value if it fits, and a limit if it does not."
+focus = [30, 30]
+
+[[step]]
+say = "Then there is as. It converts almost anything, never fails and never warns. 3120 as u8 keeps the lowest eight bits, which makes 48. Minus five as u8 makes 251. Use as only when losing the rest is what you mean."
+focus = [34, 35]
+
+[[step]]
+say = "A signed and an unsigned number cannot be added directly. Widen both to a signed type that has room for either, and add there."
+focus = [38, 38]
+
+[[step]]
+say = "from also goes to a fraction. And as, on a fraction, cuts off what is after the point: 3.12 becomes 3."
+focus = [42, 43]
+
+[[step]]
+say = "Verify it. Each conversion would be printed with what it made of the number."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now the wrong way round. I am using into to go from a u16 down to a u8. Verify."
+code = "into"
+focus = [22, 22]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "There is no into from u16 to u8, because not every u16 fits. Rust offers the quiet conversion only where nothing can be lost. Change the type back."
+focus = [22, 22]
+check = "builds"
+do = "Change u8 back to u32 on that line and press Verify."
+
+[[step]]
+say = "from when it always fits, try_from when it may not, and as when you mean to cut."
+
+[step.quiz]
+ask = "Which conversion can fail while the program runs, and tells you when it does?"
+choices = ["u8::try_from(x)", "u32::from(x)", "x as u8"]
+right = 0
+why = "try_from gives a Result. from exists only where nothing can go wrong, and as never says anything."
+
+[code.sizes]
+esp = '''
+//! Converting between types: From, Into, TryFrom, as.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let raw: u16 = 3120;
+    let offset: i8 = -5;
+
+    // Widening always fits, so it cannot fail.
+    let wide = u32::from(raw);
+    let also_wide: u32 = raw.into();
+    println!("{} and {}", wide, also_wide);
+
+    // Narrowing may not fit, so it gives a Result.
+    match u8::try_from(raw) {
+        Ok(small) => println!("{} fits in a u8: {}", raw, small),
+        Err(_) => println!("{} does not fit in a u8", raw),
+    }
+    let percent = u8::try_from(raw / 40).unwrap_or(100);
+    println!("as a percentage: {}", percent);
+
+    // `as` never fails and never warns: it keeps the low bits.
+    println!("{} as u8 is {}", raw, raw as u8);
+    println!("{} as u8 is {}", offset, offset as u8);
+
+    // Signed and unsigned together: widen both to a signed type with room.
+    let corrected = i32::from(raw) + i32::from(offset);
+    println!("corrected: {}", corrected);
+
+    // To a fraction and back. `as` on a fraction cuts off what is after the point.
+    let volts = f32::from(raw) / 1000.0;
+    println!("{} mV is {} V, cut to {}", raw, volts, volts as u8);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.into]
+esp = '''
+//! Converting between types: From, Into, TryFrom, as.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let raw: u16 = 3120;
+    let offset: i8 = -5;
+
+    // Widening always fits, so it cannot fail.
+    let wide = u32::from(raw);
+    let also_wide: u8 = raw.into();
+    println!("{} and {}", wide, also_wide);
+
+    // Narrowing may not fit, so it gives a Result.
+    match u8::try_from(raw) {
+        Ok(small) => println!("{} fits in a u8: {}", raw, small),
+        Err(_) => println!("{} does not fit in a u8", raw),
+    }
+    let percent = u8::try_from(raw / 40).unwrap_or(100);
+    println!("as a percentage: {}", percent);
+
+    // `as` never fails and never warns: it keeps the low bits.
+    println!("{} as u8 is {}", raw, raw as u8);
+    println!("{} as u8 is {}", offset, offset as u8);
+
+    // Signed and unsigned together: widen both to a signed type with room.
+    let corrected = i32::from(raw) + i32::from(offset);
+    println!("corrected: {}", corrected);
+
+    // To a fraction and back. `as` on a fraction cuts off what is after the point.
+    let volts = f32::from(raw) / 1000.0;
+    println!("{} mV is {} V, cut to {}", raw, volts, volts as u8);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

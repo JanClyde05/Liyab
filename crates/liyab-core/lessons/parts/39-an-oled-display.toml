@@ -1,0 +1,52 @@
+id = "an-oled-display"
+title = "An OLED display (SSD1306): text"
+shelf = "parts"
+minutes = 9
+about = "A small screen on two wires: a picture kept in memory, letters drawn on it, and a number made into text."
+sources = ["docs.rs: ssd1306 0.10.0", "docs.rs: embedded-graphics 0.8.1", "impl Rust for ESP32: OLED"]
+families = ["esp"]
+
+[[step]]
+say = "This small screen has 128 dots across and 64 down, each one a tiny light of its own. It hangs on the same two I2C wires as the sensors. With it, a device can say something without a computer beside it."
+code = "oled"
+
+[[step]]
+say = "Two crates work together. ssd1306 knows how to talk to the chip of this screen. embedded-graphics knows how to draw letters and shapes, on any screen at all."
+focus = [11, 24]
+
+[[step]]
+say = "The screen is described: which bus, how many dots, which way up. into_buffered_graphics_mode gives it a buffer, a picture of the whole screen kept in the memory of your chip."
+focus = [42, 47]
+
+[[step]]
+say = "Letters need a font and a colour. This font is six dots wide and ten high. On a screen with one colour, a dot is either On or Off."
+focus = [51, 51]
+
+[[step]]
+say = "Each time round, the picture is wiped. Text is then drawn at a point: so many dots from the left, so many from the top."
+focus = [55, 57]
+
+[[step]]
+say = "A number is not text. write! turns it into text, in a String from the heapless crate: a string of fixed size, at most 24 letters here, which needs no memory beyond its own."
+focus = [60, 61]
+
+[[step]]
+say = "Until now everything was drawn in the memory of the chip. flush sends the whole picture to the screen in one go, so the eye never sees a half-drawn picture."
+focus = [65, 65]
+
+[[step]]
+say = "Verify it. This one takes a little longer the first time: two crates have to be compiled."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Draw into memory, then send. Every display in these lessons works this way, however large."
+
+[step.quiz]
+ask = "Text was drawn, but the screen stays dark. What is the first thing to check?"
+choices = ["Whether flush is called after drawing", "Whether the font is large enough", "Whether the sketch has a delay"]
+right = 0
+why = "Drawing only changes the picture in memory. Nothing reaches the glass until flush sends it."
+
+[code.oled]
+esp = "@oled-text"

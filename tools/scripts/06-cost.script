@@ -1,0 +1,13 @@
+# How long a frame takes with a short program and with a long one.
+example wifi-join
+rail none
+wait 2
+cost a short program
+wait 4
+cost a short program, measured
+grow 30
+wait 2
+cost a long program, first frames
+wait 4
+cost a long program, measured
+quit

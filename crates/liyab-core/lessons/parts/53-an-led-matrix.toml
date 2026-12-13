@@ -1,0 +1,48 @@
+id = "an-led-matrix"
+title = "An LED matrix (MAX7219)"
+shelf = "parts"
+minutes = 8
+about = "Sixty-four LEDs behind one chip: registers over SPI, pictures as rows of bits, and a driver in a dozen lines."
+sources = ["Analog Devices: MAX7219 datasheet", "Rust Embedded Drivers book: a driver for the MAX7219", "esp-hal 1.2.3: spi::master"]
+families = ["esp"]
+
+[[step]]
+say = "Eight by eight LEDs are sixty-four lights. The MAX7219 drives them all, and is told what to show over SPI. It lights the rows one after another, faster than the eye can see, so that all sixty-four seem to be on at once."
+code = "matrix"
+
+[[step]]
+say = "A picture is eight bytes, one for each row, and each bit is one light. Written in binary, one byte to a line, the picture can be seen in the code."
+focus = [32, 41]
+
+[[step]]
+say = "The chip has registers, like an I2C part. A message is always two bytes: which register, and what goes into it. Registers 1 to 8 are the eight rows."
+focus = [60, 63]
+
+[[step]]
+say = "To show a picture, each of its rows is written to its register. enumerate gives a count along with each item, and the count plus one is the number of the register."
+focus = [66, 68]
+
+[[step]]
+say = "Before it shows anything, the chip needs five settings: leave the test mode, take the bits as lights and not as figures, use all eight rows, a brightness, and wake up. It sleeps after power on."
+focus = [89, 93]
+
+[[step]]
+say = "Then the loop shows a face for two seconds and a wink for a third of a second."
+focus = [96, 99]
+
+[[step]]
+say = "Verify it. On a board with the matrix, a face looks at you and winks."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A struct that holds the bus, one method that writes a register, and a few more built on it. That is the whole shape of a driver, and you could now write one for a part of your own."
+
+[step.quiz]
+ask = "Which byte lights only the two outermost LEDs of a row?"
+choices = ["0b10000001", "0b00011000", "0b11111111"]
+right = 0
+why = "Each bit is one light. In 10000001 only the first and the last bit are set."
+
+[code.matrix]
+esp = "@led-matrix"

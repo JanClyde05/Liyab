@@ -1,0 +1,51 @@
+id = "scanning-for-networks"
+title = "Scanning for networks"
+shelf = "esp"
+minutes = 7
+about = "The board listens on every channel and lists the networks it can hear, with the strength of each."
+sources = ["esp-radio 1.0 documentation: WifiController::scan_async", "Espressif ESP-IDF Programming Guide: Wi-Fi scan"]
+families = ["esp"]
+
+[[step]]
+say = "Before a board joins a network, it can listen for which networks are there. Every access point calls out its name about ten times a second. A scan listens on each channel in turn, and collects what it hears. No password is needed to listen."
+code = "main"
+
+[[step]]
+say = "The radio is a large piece of software inside the chip, and it needs memory that it can take and give back while it runs. These two lines set that memory aside. You will see them in every program that uses the radio."
+focus = [24, 25]
+
+[[step]]
+say = "The controller is the handle of the Wi-Fi radio. Making it switches the radio on."
+focus = [30, 30]
+
+[[step]]
+say = "The scan takes a couple of seconds, and the task sleeps while the radio does its round. What comes back is a list of everything it heard."
+focus = [34, 34]
+
+[[step]]
+say = "Each entry has a strength, in dBm. It is a number below zero, and nearer to zero is stronger: minus 50 is excellent, minus 70 is usable, minus 85 is barely there. This line sorts the strongest to the top."
+focus = [37, 37]
+
+[[step]]
+say = "Then, for each network: its strength, its channel, and its name. The proper word for the name is SSID."
+focus = [38, 45]
+
+[[step]]
+say = "Two things to know. The chips Liyab knows listen on the 2.4 gigahertz band, so a network that is only on 5 gigahertz will not be in the list. And a network can hide its name. It is still heard, with an empty name."
+
+[[step]]
+say = "Verify it. With a board, the list would come every ten seconds, and walking about with it would change the numbers."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A scan is the first thing to try when a board will not join: is the network there at all, and how strong?"
+
+[step.quiz]
+ask = "Two networks show minus 48 dBm and minus 81 dBm. Which is the stronger?"
+choices = ["Minus 48", "Minus 81", "They are the same"]
+right = 0
+why = "Signal strength in dBm is below zero, and the number nearer to zero is the stronger signal."
+
+[code.main]
+esp = "@wifi-scan"

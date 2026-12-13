@@ -1,0 +1,40 @@
+[package]
+name = "liyab-app"
+description = "Liyab IDE: Rust-Based IDE. Write Rust for a microcontroller, build it and put it on the board, with Lia teaching beside the editor"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "liyab"
+path = "src/main.rs"
+
+[dependencies]
+# Everything Liyab knows and does without a window.
+liyab-core = { path = "../liyab-core" }
+# Lia's pixels and faces.
+liyab-mascot = { path = "../liyab-mascot" }
+# The same window toolkit, at the same version, as Kislap: it is known to run on the
+# laptops this is made for. A newer egui renamed parts of what is used here; moving to it
+# is a job of its own (`docs/PLAN.md`).
+eframe = { version = "=0.31.1", default-features = false, features = ["wgpu", "default_fonts"] }
+egui = "=0.31.1"
+# eframe leaves Direct3D 12 out; it is the interface every Windows 10 graphics driver has.
+wgpu = { version = "24", default-features = false, features = ["dx12"] }
+# Saves the pictures a script asks for.
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Narration is packaged locally, decoded only for the clip being played.
+lewton = "0.10.2"
+cpal = "0.15.3"
+# Only the displayed animation frames are inflated.
+miniz_oxide = "0.8"
+
+[build-dependencies]
+png = "0.18"
+miniz_oxide = "0.8"
+# Puts the mark and the creator's name on the program file itself, as Windows shows them.
+winresource = "0.1"

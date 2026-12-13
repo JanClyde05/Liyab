@@ -1,0 +1,328 @@
+# How Liyab is designed, and why
+
+Every rule here has a source and a place in the code where it is kept. The sources are the
+studies and the editors named in `docs/RESEARCH.md`, section 9, what the owner said he wants,
+and what pictures of the window showed. Rules 21 to 24 came from looking at pictures. Rules 25
+to 32 came from the owner on 12 and 13 December 2026. A rule that is not kept in full says so.
+
+## What the owner asked for
+
+In his words, from his messages of 12 and 13 December 2026.
+
+About the whole:
+
+- "lets develop a way similar or better than Arduino IDE made it. with the same layout, but
+  better UI."
+- "manual cargo building something for microcontrollers are super difficult"
+- "our own character AI inside just like Rami and Kisla"
+- "we aim for all levels of programming capabilities here. from 0 to mastery."
+- "dont reference Thonny for python, that one was really hard for beginners."
+
+About the look and the teacher, after he saw the first window:
+
+- "we need a cute character that will be loved by many."
+- "we need more icons, graphics, animations, idle animations, AI interactions and more."
+- "can we give the verification and upload buttons some animation?"
+- "these animations are dynamic and a lot of them should exist. so we dont get a loop if the
+  same animation over and over again."
+- "we need those AI voiced lessons there too."
+- "dont forget that cool Intro Animation there. also I noticed that there was no debugger tool,
+  where we can see the operation of our code, where it jumps, what does it do, etc."
+- "as there are a lot of text, we need more AI explanation in voice, Icons, graphics,
+  animations."
+- "if we need those long explanations, we can just cut them into sections so it wont over
+  populate the whole screen and distract the users."
+- "you got the great color scheme here, we just need to improve it."
+
+About the opening, the mark and Lia, when he saw them:
+
+- "I am expecting a programming based intro here. and why did you took RAMS' logo straight to
+  Liyab."
+- "specially JIECEP CSU was credited, Jan Clyde T. Talosig should be the one there."
+- "please do not use straight from Gemini Omni. it has white in the background. just trace and
+  recreate it for more consistent."
+- "I think we should go back for this for now. until we cant get the animation of this high
+  pixel variant of Lia into a consistent character."
+
+## The window
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│ [mark] Liyab  [Verify] [Upload] [Debug]  Board: …  Port: …               [Focus] [sound] │
+├───────────┬────────────┬─────────────────────────────────────┬───────────────────────────┤
+│ Lessons   │ the list   │ blink.rs  example       Save copy   │  Lia   |   Ask   |  Board │
+│ Examples  │ that the   │  1  //! Blink: a light that …       │ ┌───────────────────────┐ │
+│ Libraries │ rail names │  2                                  │ │ Lia at her workbench  │ │
+│ Sketches  │            │  …  the editor                      │ └───────────────────────┘ │
+│ Boards    │            │                                     │ what she says, in pieces  │
+│           │            │                                     │ the step, its question    │
+│           │            ├─────────────────────────────────────┤ her notification          │
+│ Tools     │            │ Output | Problems | Serial | Debug  │ Back, Skip, Next          │
+├───────────┴────────────┴─────────────────────────────────────┴───────────────────────────┤
+│ ● one sentence: what to do next                                       Local  Rust 1.95.0 │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+The middle is the Arduino IDE as people know it: Verify and Upload at the top left, the board
+and the port beside them, the editor, and under it what the compiler says. Ctrl+R verifies and
+Ctrl+U uploads, as there. What Liyab adds is on the edges, and each edge can be put away:
+pressing the name of the open list on the rail closes the list, Ctrl+J closes the drawer under
+the editor, and Focus (F11) leaves only the editor until Esc brings the rest back.
+
+| Where | What is there |
+|---|---|
+| The top | The mark, which plays the opening again when it is pressed. Verify, Upload, Debug. The board and the port. Focus. The speaker, which turns Lia's voice off and on. |
+| The rail at the left | Lessons, Examples, Libraries, Sketches, Boards, and Tools at the foot. One list is open at a time. |
+| The right | Lia, Ask, and the Board with its pins. Lia's workbench stays at the top of the Lia tab while what is under it scrolls, in a panel 470 points high or more. |
+| Under the editor | Output (what the compiler said), Problems (the same as a list), Serial monitor, Debug (the steps of the simulator). |
+| The foot | One sentence that says what to do next. "Working" while something builds and "Local" otherwise. Which Rust is used. |
+
+The least the window can be is 960 by 540 points (`main.rs`). It opens filling the screen.
+
+## The rules
+
+| # | Rule | Where it comes from | How it is kept |
+|---|---|---|---|
+| 1 | One sentence at the bottom always says what to do next. | Mu: "one obvious way to do a thing". Becker 2019: say what to do next. | `App::hint` in `crates/liyab-app/src/app.rs`. It is never empty: every state of the application has a sentence. |
+| 2 | A button has a word on it. The rail has a word under each picture. | Mu: teachers asked for buttons with words. | `widgets::button`, `ui_frame::rail_buttons`. Kept for what a student has to find: Verify, Upload, Debug, Focus, the rail, Back, Skip, Next. Not kept for the small controls, which have a picture only and a hint on hover: the speaker, the arrows of the simulator, the arrow that sends a question, the cross that closes a card, the corner that enlarges Lia. Whether a beginner finds those was not tried. In a window narrower than about 1,030 points, Debug and Focus lose their word too and keep their hint (`compact` in `ui_frame::top_bar`). |
+| 3 | An error is explained in a full, plain sentence before the compiler's own words, and says what to try. | Becker and others 2019; Denny, Prather and Becker 2020. | `liyab-core/src/explain.rs`: 40 error numbers, and the messages of the linker, cargo and the upload tool. `liyab-check lessons` marks a lesson wrong when Lia cannot explain the error it fails with on purpose. |
+| 4 | The compiler's own words are still shown, unchanged. | Mastery: a student has to learn to read them. | The Output tab prints the compiler's rendered message; the card on the right quotes it under Lia's words. |
+| 5 | An error is shown where it is: its line tinted, a wavy line under the very word. | Mayer: words next to what they describe (0.82). micro:bit editor 2022. | `ui_editor.rs`: the bands and `squiggle`. The first error's line is brought into view. |
+| 6 | A lesson is steps of one idea each, at the student's pace. | Mayer: segmenting (0.67). | A lesson file is a list of `[[step]]`. Tests in `lessons.rs` keep a step between 40 and 460 letters and a lesson between 4 and 16 steps. Next is the student's to press. |
+| 7 | The lines a step is about stay bright and the others dim. | Mayer: signaling (0.70). | `highlight::job` with `lit`; a test checks that a line out of the light is dimmed and the text is unchanged. |
+| 8 | Read a working program before writing one; then change one thing. | PRIMM (Sentance); worked examples (Sweller). | The first lessons open a program that builds, walk through it, then ask for one change, which counts once it was built (`check = "built:…"`). |
+| 9 | A group of lines is named for what it is for. | Subgoal labels (Margulieux, Morrison). | A step lights a group of lines and Lia says what the group is for. The longer examples (Wi-Fi, ESP-NOW) say it in comments as well; the short ones do not yet. |
+| 10 | What a step asks for is seen to be done, not claimed. | MakeCode: the tutorial knows what the learner did. | `Check` in `lessons.rs`: a build that passed, a build that failed on purpose, a text now in the sketch, a text that was built, an upload. The tick sets itself. A test refuses a step that asks for a build and looks only at the text. |
+| 11 | Nobody is trapped: a step can be skipped. | Mu: "less is more"; a tool must not punish. | `Skip` beside `Next` in `ui_lia.rs`. |
+| 12 | Lia points at what she speaks of, or she is not on the screen for it. | Schroeder 2013, Castro-Alonso 2021: a character helps when it signals (0.39), not by being there. | A step can name a part of the window (`show = "verify"`), and a ring of light breathes around it (`widgets::ring`). While she speaks of the code she holds a hand out to the editor (`Studio::present`). While a build runs or the student types she watches the editor. When a build fails she shows where and is not glad. Tests in `studio.rs` hold each of these. |
+| 13 | She talks to "you", in short sentences, in simple words. | Mayer: personalisation (1.00). Denny 2021: simple words for those whose first language is not English. | Tests in `lessons.rs`: every step ends as a sentence, has no long dash, and none of the words on a list of jargon. A test in `explain.rs` holds the same for the explanations of errors. |
+| 14 | Nothing is called ready that was not built. | The owner's rule for his projects. | Each board has a `Standing`, and the word on the screen is that word: Builds, Planned, Rust cannot. "Builds" is given only after every example was built for that board (`docs/TESTS.md`). A board whose project is written and was not built yet would say "Not tried yet"; none stands there now. A lesson that is not written is shown in grey, by title. |
+| 15 | A pin map is drawn only where two sources agree on every pin. | A wrong pin on the screen is worse than none. | `boards.rs`: three boards have a map. The other three that build say that none is drawn, and why. For one of them two sources were looked up and did not agree. |
+| 16 | The board is never written to without being asked. | It replaces what the board runs. | Only the Upload button and Ctrl+U upload. The script language has no upload command, and a test keeps it so (`a_command_that_is_wrong_says_what_is_wrong`). |
+| 17 | Liyab does not change the Rust a person has installed. | It is theirs. | Liyab builds with what it finds and writes only in its own home folder and the sketchbook. Installing a compiler for it is planned for a folder of its own (`docs/PLAN.md`). |
+| 18 | The project around a sketch is hidden, not secret. | Arduino hides it for good; mastery needs the step out. | Tools has "Show the project Liyab wrote": a normal Cargo project that builds without Liyab. Each file in it says in a comment what it is for. |
+| 19 | Text can be read: at least 4.5 to 1 against its ground. | WCAG 2.1, 1.4.3. | A test in `theme.rs` computes the contrast of the text colours and the ember on every surface. |
+| 20 | The ember is for what matters now. | Mayer: leave out what does not belong (0.86). | One filled ember button in the top bar and one in Lia's panel at a time; the lit lines; the caret in the mark. |
+| 21 | Text that does not fit says so: it ends in "…". | A word cut in half looks like a fault in the program. Seen in the first pictures of the window, in six places. | `widgets::one_line`, used by the two pickers at the top, the bar at the bottom, the lists and the Problems tab. Liyab's own lines under the editor are broken at their spaces instead (`App::tell`). |
+| 22 | A fact that is not known is left out, not filled in. | The Board tab once said "Light: none" of an Arduino Uno, which has one. | `ui_lia::board_view` shows a row only when the board's record holds it. |
+| 23 | Red is for a mistake to mend. What is not the student's doing is amber. | A beginner reads red as "I broke it". | A board Liyab cannot build for, and a tool that is missing, are said in amber (`App::verify`, `App::blocked`). |
+| 24 | "Yet" is said only of what will come. | A chip Rust cannot program will not come. | The middle of the window says "No program for the Arduino Uno yet" and "Rust cannot program the PIC16F877A" (`ui_editor::nothing_to_edit`). |
+| 25 | Lia is the same in every picture of her. | The owner, 13 December: "go back for this for now. until we cant get the animation of this high pixel variant of Lia into a consistent character", and of generated film: "just trace and recreate it for more consistent". | `motion::DRAWN` is true: she is the sprite of `liyab-mascot`, drawn a pixel at a time in the code, so one frame cannot differ from the next. The films of the larger Lia stay in the code and out of the program file. |
+| 26 | She does not do the same thing twice running. | The owner: "so we dont get a loop if the same animation over and over again". | `studio::Bag` hands out her poses and her lines without putting one back until all were used, and never starts a round with the one just used. A test asks 36 times in a row, for each of five kinds of news. |
+| 27 | She is glad only about what happened. | Rule 14, for her. | `App::upload_is_over` asks for "Upload complete" only when the upload tool itself ended well, and `studio.rs` says in its first lines that the time an animation takes never decides a result. A script can show that reaction without an upload: it is then labelled "Animation preview", and only a script can ask for it. |
+| 28 | Long text comes in pieces. | The owner: "we can just cut them into sections so it wont over populate the whole screen and distract the users". | What Lia says is shown a page of at most 148 letters at a time (`ui_lia::caption_pages`, with a test that no word is lost). In a lesson the card that explains an error opens short, with "More". Rule 6 holds the steps. |
+| 29 | What she says aloud can also be read, and her voice can be turned off. | Mayer: a voice beside a picture (1.00). The owner asked for voiced lessons. | Every recording has its words (`voice::words`), and a test holds that the words of a step are the text of that step. The speaker at the top right mutes her (`settings.muted`). A run by script never makes a sound. |
+| 30 | Motion can be turned down. | Some people are made unwell by motion; a slow laptop is spared. | Tools has "Reduce motion": the opening is left out (`App::new`), Lia stands still and nothing in her room moves (`quiet` in `studio.rs`, `Shot::crisp`). "Skip intro" leaves out the opening alone. |
+| 31 | Who made it is named in full. | The owner: "Jan Clyde T. Talosig should be the one there". | `authors` in `Cargo.toml` is the name the opening shows (`intro::CREATOR`). A test holds it letter for letter. The hint on the mark says it too. |
+| 32 | The mark is Liyab's own. | The owner: "why did you took RAMS' logo straight to Liyab". | `icons.rs` draws it, and four tests hold its shape. See "The mark" below. |
+
+## The kit: short words, the same on every chip
+
+He asked for libraries that make Rust as short as an Arduino sketch. The kit is the answer, and
+these are the choices in it.
+
+| Choice | Why |
+|---|---|
+| A pin is taken by its number: `board.pin(4)` | It is what is printed on the board, and what the Arduino taught. The types of pins that the libraries of the chips use are right, and they are a lesson of their own, later |
+| A pin can be taken once. A second taking stops the program and names the line | Two parts on one pin is the commonest mistake of a first circuit |
+| A reading is an `Option`: there is one, or there is none | A sensor that is not there must not give a number. The kit never makes one up |
+| Tenths, not fractions: 23.4 degrees is the whole number 234 | A small chip counts whole numbers quickly and fractions slowly, and `Tenths` prints as 23.4 |
+| The I2C bus is made by the kit itself, on any two pins | It then works the same on every chip, and several parts share one bus |
+| Parts on the bus are written against `embedded-hal` | They work with the library of any chip, with or without the kit |
+| One file for each family of chip, and one that is written for the board: `board.rs` | A new family is one file. The sketch never changes |
+| The kit lies beside the sketch as a crate that can be read | It is not magic, and a student can open it |
+| A sketch gets the kit only when it names it | A sketch that does not use it builds as before |
+| `print!` never stops a program | Text is dropped when nobody listens |
+
+Where the kit ends: it has no radio, no tasks and no interrupts. For those a sketch uses the
+library of the chip, and the lessons teach it. The kit and that library can be used in one sketch.
+
+## What the research asks for and Liyab does not do yet
+
+- **Predict before running** (PRIMM). The lessons ask a question after a step, not a prediction
+  before a run. It is not a rule yet.
+- **Parsons problems** (lines to put in order). Not built.
+- **Asking again later** (spaced retrieval). Not built. The settings file already keeps which
+  lessons are done, which is what it would start from.
+- **A board on the screen** (MakeCode, the micro:bit editor). Step through is a teaching
+  simulator: it reads the text of a small program and shows the line, the names and the pin of
+  the light. It does not run the compiled program and it does not show a board. That is
+  `docs/PLAN.md`, phase 6.
+- **Help while typing** (completion, the type of a thing on hover). Not built. Phase 8.
+
+Two things on this list on 12 December are done since: Lia has a voice, and a lesson's program
+can be walked through with no board.
+
+## The look
+
+Dark charcoal surfaces and one warm colour, ember `#FF6B2C`, with the two typefaces of RAMS and
+Kislap, Plus Jakarta Sans and JetBrains Mono, so that the three are seen to be one family. Each
+has a colour of its own: RAMS emerald, Kislap amber, Liyab ember. The owner kept the colours
+("you got the great color scheme here") and asked for more to look at.
+
+### The mark
+
+The letter L in Morse code: dot, dash, dot, dot. The dash is stood up and it is the ember, so
+it reads as the caret of an editor standing among three dots. It sits on a dark tile with round
+corners. A unit is an eighth of the tile: every part is a unit wide, a dot is a unit high and
+the caret three, with a unit between parts, so the mark is seven units by three in the middle
+of the tile. On a tile of 64 pixels every edge falls on a pixel.
+
+A chip is programmed in ones and noughts, and Morse is the oldest code of that kind a student
+already knows exists. The caret says that this is where you write.
+
+The owner chose it from four drawings (`docs/pictures/logo-options.png`): "lets go for D". The
+mark before it had been taken from RAMS. `assets/liyab.ico` holds it in six sizes, and a test
+compares that file with what the code draws, so the icon of the program file cannot drift from
+the mark in the window.
+
+### Lia
+
+She is drawn in `crates/liyab-mascot/src/lib.rs`, where one character in a row of text is one
+pixel of hers. She stands 26 rows tall and 12 wide. That is the frame of Rami in RAMS, and one
+row short of Kisla in Kislap. Her head and hair take the first 11 rows, her blouse 7, and her
+skirt, legs, socks and shoes 8. Her eyes are two pixels by two with a light in the upper left
+one, as theirs are. Her hands, her eyes and her mouth are layers that move on their own: she can
+wave while she blinks and talks. She has 23 poses.
+
+Until 13 December she was drawn at half that pixel size, 51 rows tall. The owner found her glad
+face weird, asked to see her beside Kisla and Rami, then at their pixel size, and of the third
+of three drawings he said "this one sits right for me". The three sheets he was shown are
+`docs/pictures/lia-glad-face-options.png`, `docs/pictures/kisla-rami-lia.png` and
+`docs/pictures/lia-at-their-pixel-size.png`. Before and now, as the program drew her, is
+`docs/pictures/lia-before-and-now.png`, and her poses are `docs/pictures/lia-poses.png`. The
+change before that one, to her fringe, her jaw and her neck, is `docs/pictures/lia-head.png`.
+
+What the owner asked of her look, and where it is kept:
+
+| He asked | In the drawing |
+|---|---|
+| "cute", "loved by many" | Large eyes for her size, a small mouth, a blush. This is his to judge. |
+| "a hint of Rust Crab Hairclip" | A red crab on her fringe, five pixels wide, with two claws up and two eyes. A test holds that it is there, has its eyes, and does not touch hers. |
+| "slightly more lighter skin than Kisla, and just slightly darker than Rami" | Her skin is `#FBD0B2`. Kisla's is `#E2AC80` and Rami's `#FFD8BD`. A test holds the colour. |
+| "the same age features as Rami", with a younger voice | She stands on Rami's frame, as tall and as wide. A test holds both numbers. |
+| "short hair style on shoulder level" | Her hair ends at her shoulders, with a darker shade behind her neck. |
+| "japan's sailor uniform", "the black one" | A black sailor top with an ivory collar and an ember bow, a pleated skirt with an ivory stripe. |
+| longer bangs | The fringe comes down to her eyes, with two gaps where her face shows. A test holds it. |
+| a glad face that does not look weird | Glad, each eye is a caret of three pixels and her mouth is dark, with no tongue. That is how Kisla and Rami are glad, and a test holds it. |
+| "a version of the same pixel density" | One pixel of hers is one pixel of theirs. |
+
+Where she stands in her picture is three numbers in that file. `GRAIN` is 2: a pixel of hers is
+two pixels of the picture each way. So the picture the window gets is 40 pixels wide and 64
+high, as it was before, and nothing in the window had to move for her. `LEFT` is 3 and `TOP` is
+3: her drawing begins three of her pixels in and three down. That leaves three rows over her
+head for a jump and keeps her feet on the row they stood on. Breathing in, her head, her
+shoulders and her arms come down one pixel, and her skirt and legs stay where they are.
+
+The close view and her portrait in Ask show her head and shoulders, 14 of her pixels each way.
+That cut is `BUST` in `crates/liyab-app/src/motion.rs`. Its numbers are even, so that it falls
+between pixels of hers and never through one.
+
+Her room is still drawn at the finer size: a pixel of the room is half a pixel of hers, and the
+crab on the floor is finer than the crab in her hair. `docs/pictures/window.png` shows both.
+Whether the room is drawn again at her size is asked of the owner.
+
+Her room is 156 pixels by 80: a window onto a city at dusk, a desk with a monitor at the left,
+a breadboard with a light at the right, and a crab on the floor. It is the "sanbox environment"
+he asked for, and it answers to the mouse:
+
+| A click or a drag | What it does |
+|---|---|
+| on the left of the room, where her monitor is | starts Step through |
+| on the right, where the breadboard is | switches the light of the workbench, which no board is connected to. While Step through is open it goes one step on instead, and the light shows what the simulator says. |
+| on the crab | the crab runs |
+| on the corner | a close view of her, and back |
+| anywhere else | a gesture, one of nine, never the same twice running |
+| a drag sideways | she looks that way and holds an arm out. She does not turn round: the drawn Lia has no back. |
+
+None of these was tried with a mouse. What a script can reach of them was run and looked at:
+the gesture, the simulator, the close view and the drag.
+
+What she does of her own accord, each held by a test in `studio.rs`:
+
+- She breathes and blinks, and now and then does something small.
+- She watches the editor while the student types more than a key or two, and looks up when
+  they stop.
+- She watches a build, and turns to the student with the news.
+- When a build fails she holds a hand out to the editor, where the line is tinted. She is not
+  glad.
+- During a step of a lesson she holds a hand out to the code she speaks of, and ends on a nod.
+
+### What she says when something happens
+
+Six things happen: a check starts, it passes, an upload starts, it ends well, something is
+wrong, a lesson is finished. For each she has four or five poses and, but for the last, three
+things to say. A card comes up at the foot of her panel for a little over three seconds with
+the name of what happened and her line, and she says the line aloud.
+
+| What happened | The card | Her lines |
+|---|---|---|
+| A check starts | Verifying | "Let me check your code!" "A quick trip through the compiler!" "Checking those types!" |
+| It passes | Verified | "It builds! Nice work!" "All clear! Ready for the board?" "High five! Rust says yes!" |
+| An upload starts | Uploading | "Rust up! Sending your sketch." "Off to the chip we go!" "Here comes the firmware!" |
+| It ends well | Upload complete | "Rust landed! Upload complete." "Your board has new code!" "Uploaded! Time to see it in action!" |
+| Something is wrong | Let's fix this | "Let's follow the first error together." "We have a clue. Take a look at Problems." "Let's see where it stopped." |
+| A lesson is finished | Lesson complete | "You did it! One more lesson in the bag!" |
+
+Verify and Upload move as well. While one works a ring turns in it, and it reads Stop or
+Sending. When it ended well it has a green edge and its mark bounces for a little over a
+second, and Upload reads Sent.
+
+### Her voice
+
+Every step of every lesson is recorded, and so are her greeting and the lines above: 119
+recordings, 19 minutes, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
+`af_heart` raised in pitch to sound younger, by `tools/make_lia.py`. Nothing is sent anywhere
+and the internet is not needed.
+
+In a run a person starts, and unless the speaker is off, she says her greeting when the opening
+ends, reads each step of a lesson as it comes, and says her line when something happens. The
+play button in her panel reads the step again or stops her.
+
+Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
+
+### The opening
+
+Lia writes a program in front of the student, which is what Liyab is for. It takes 5.45
+seconds, and a click, Esc or Space ends it sooner.
+
+| From | What is seen |
+|---|---|
+| 0.15 s | Lia comes in and waves. |
+| 0.5 s | Her laptop is out, and the editor comes out of it, with a light from the laptop to its edge. |
+| 0.62 to 1.12 s | She types the first three lines of a blink, in the colours the editor gives the same words. What she types goes across from the laptop to the caret, as squares on a bow. |
+| 1.12 to 1.5 s | She stops, and has the idea for the rest. The caret blinks. |
+| 1.5 to 1.95 s | She types the other five lines, faster. |
+| 2.02 to 2.3 s | Verify is pressed and the compiler answers. Her laptop answers in green. |
+| 2.42 to 2.9 s | Upload is pressed. She sends the program with a bolt from her hand to the caret, and what was typed goes into the caret. |
+| 2.85 to 3.3 s | The editor closes down to a tile, and the caret is left standing in it among three dots: the mark. |
+| 3.3 to 3.88 s | The program runs. The dash of the mark is its light: on, off, on, off, and on to stay, with `led.toggle();` under it each time. Lia cheers. |
+| 3.36 s | The name comes up a letter at a time: Liyab, and IDE after it, lighter. |
+| 3.75 s | "Created by" and the name, and the line EMBEDDED RUST, TAUGHT BY LIA. Lia shows the name and nods. |
+| 5.0 s | The mark goes to its place at the top of the window, which is already there underneath. |
+
+The marketing line, "Rust-Based IDE", is not in the opening: the owner asked for the opening to
+say the name alone. A script can hold the opening still at a moment with `opening SECONDS`.
+
+All of it is drawn from the time since it started and nothing else, so it can be skipped or
+pictured at any moment and leaves nothing behind. Pressing the mark plays it again.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| Ctrl+R | Verify |
+| Ctrl+U | Upload |
+| Ctrl+S | Save |
+| Ctrl+J | The drawer under the editor, open and closed |
+| F11, and Esc | Only the editor, and the rest back |
+| F10 | Start Step through, then one step on |
+| Shift+F10 | One step back |
+| F5 | Play and pause the steps |
+| Esc, Space or a click | End the opening |
+
+## Words
+
+Sentence case. No long dashes. A thing is said by what it does for the person ("Builds the
+program and puts it on the board") and not by what it is called inside. Numbers have units. The
+same thing has the same name everywhere: a sketch, a board, a port, Verify, Upload.

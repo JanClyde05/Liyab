@@ -1,0 +1,48 @@
+id = "spi"
+title = "SPI: four wires, fast"
+shelf = "parts"
+minutes = 8
+about = "The other common bus: a clock, a wire each way, and a chip select for every device. Read with a thermocouple."
+sources = ["impl Rust for ESP32: SPI", "Analog Devices: MAX6675 datasheet", "esp-hal 1.2.3: spi::master"]
+families = ["esp"]
+
+[[step]]
+say = "I2C is thrifty with wires and slow. SPI is the opposite: more wires, and ten or a hundred times the speed. Displays, memory cards and radio chips use it. It has a clock, one data wire in each direction, and one more wire for every device."
+code = "spi"
+
+[[step]]
+say = "The bus is set up with a speed and its pins. SCK is the clock. MOSI carries data out of the main chip and into the device. MISO carries data the other way."
+focus = [28, 37]
+
+[[step]]
+say = "There are no addresses. Each device has a wire of its own instead, its chip select. A device listens only while its chip select is low. It is an ordinary output pin, held high when nothing is going on."
+focus = [39, 39]
+
+[[step]]
+say = "So every conversation has the same shape: chip select low, the bytes, chip select high."
+focus = [45, 47]
+
+[[step]]
+say = "This device, a MAX6675, reads a thermocouple: two wires of different metals welded at one end, good for a thousand degrees. It only ever sends. Sixteen bits come out, high byte first."
+focus = [46, 52]
+
+[[step]]
+say = "Bit 2 is a flag: set when no thermocouple is on the screws. The temperature is the twelve bits from bit 3 upwards, in quarters of a degree."
+focus = [53, 58]
+
+[[step]]
+say = "Verify it. On a board, hold the tip of the thermocouple near a flame and watch the degrees climb into the hundreds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Clock, data out, data in, chip select. Four wires, no addresses, no pull-ups, and as fast as the wires allow."
+
+[step.quiz]
+ask = "Three SPI devices share one bus. How does a device know that it is the one being spoken to?"
+choices = ["By its address", "Its own chip select wire is low", "By the speed of the clock"]
+right = 1
+why = "SPI has no addresses. Each device has a chip select of its own, and only the one whose wire is low takes part."
+
+[code.spi]
+esp = "@thermocouple"

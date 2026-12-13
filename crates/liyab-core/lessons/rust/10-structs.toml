@@ -1,0 +1,152 @@
+id = "structs"
+title = "Structs: your own kind of value"
+shelf = "rust"
+minutes = 10
+about = "Values that belong together, made into one value with a name, whose parts have names and types as well."
+sources = ["The Rust Programming Language, 5.1: Defining and Instantiating Structs", "Rust by Example: Structures"]
+families = ["esp"]
+
+[[step]]
+say = "Three values that belong together, a temperature, a humidity and a time, can be passed around as three loose variables. Sooner or later two of them get swapped. A struct makes them into one value with a name of its own, and its parts have names too."
+code = "reading"
+
+[[step]]
+say = "This defines a new type, Reading. Each part is a field, with a name and a type. From here on, Reading is a type just as u8 is one."
+focus = [14, 18]
+
+[[step]]
+say = "A value of it is made by naming the type and giving every field. Leave one out, and the program does not compile."
+focus = [30, 30]
+
+[[step]]
+say = "Two dots and another value mean: and the rest as in that one. So noon is the morning with two fields changed."
+focus = [32, 32]
+
+[[step]]
+say = "A field is reached with a dot and its name."
+focus = [35, 35]
+
+[[step]]
+say = "The line above the struct asks Rust to write three abilities for it. Debug, so that it can be printed whole. Clone and Copy, so that it is copied like a number when it is passed on, and not moved away."
+focus = [13, 13]
+
+[[step]]
+say = "A function can take the struct and hand one back. Its first line now says what it means: two readings in, one reading out."
+focus = [21, 23]
+
+[[step]]
+say = "Verify it. The serial monitor would show the morning whole, with the names of its fields, and then the two lines about noon."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Fields have types, and they are checked. I have given the humidity of the morning as 80.5. Verify."
+code = "half"
+focus = [30, 30]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The field is a u8, a whole number. 80.5 is not one, and Rust does not round for you. Make it 80 again, and verify."
+focus = [30, 30]
+check = "builds"
+do = "Change 80.5 back to 80 and press Verify."
+
+[[step]]
+say = "Whenever several values travel together through a program, give them a struct. The settings of a sensor, a point on a screen, a message from another board."
+
+[step.quiz]
+ask = "Why is a struct safer than three separate variables?"
+choices = ["Its values cannot be swapped by accident, because each has a name", "It uses less memory", "It is faster"]
+right = 0
+why = "Each field is given by name when the struct is made and read by name afterwards, so a humidity cannot land where a temperature belongs."
+
+[code.reading]
+esp = '''
+//! Structs: your own kind of value.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// One reading of a weather sensor: three values that belong together.
+#[derive(Clone, Copy, Debug)]
+struct Reading {
+    celsius: f32,
+    humidity: u8,
+    seconds: u32,
+}
+
+/// Of two readings, the one that was warmer.
+fn warmer(a: Reading, b: Reading) -> Reading {
+    if a.celsius > b.celsius { a } else { b }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let morning = Reading { celsius: 24.5, humidity: 80, seconds: 21_600 };
+    // The same again, with two fields changed.
+    let noon = Reading { celsius: 31.0, seconds: 43_200, ..morning };
+
+    println!("{:?}", morning);
+    println!("at noon it was {} degrees and {} %", noon.celsius, noon.humidity);
+    println!("the warmer one was taken after {} s", warmer(morning, noon).seconds);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.half]
+esp = '''
+//! Structs: your own kind of value.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// One reading of a weather sensor: three values that belong together.
+#[derive(Clone, Copy, Debug)]
+struct Reading {
+    celsius: f32,
+    humidity: u8,
+    seconds: u32,
+}
+
+/// Of two readings, the one that was warmer.
+fn warmer(a: Reading, b: Reading) -> Reading {
+    if a.celsius > b.celsius { a } else { b }
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let morning = Reading { celsius: 24.5, humidity: 80.5, seconds: 21_600 };
+    // The same again, with two fields changed.
+    let noon = Reading { celsius: 31.0, seconds: 43_200, ..morning };
+
+    println!("{:?}", morning);
+    println!("at noon it was {} degrees and {} %", noon.celsius, noon.humidity);
+    println!("the warmer one was taken after {} s", warmer(morning, noon).seconds);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

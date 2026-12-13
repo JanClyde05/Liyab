@@ -1,0 +1,37 @@
+id = "the-chip-talks-back"
+title = "The chip talks back"
+shelf = "start"
+minutes = 6
+about = "Printing from the chip to the computer: the first tool for finding out what a program is really doing."
+sources = ["The Rust on ESP Book: Logging", "Discovery: Serial Port, UART", "impl Rust for ESP32: Quick Start"]
+families = ["esp"]
+
+[[step]]
+say = "A chip has no screen. So how do you find out what your program is doing in there? The oldest answer is still the best one: let it write to you. This sketch sends a line of text to the computer every second."
+code = "hello"
+
+[[step]]
+say = "println is the same word you would use on a PC, and it comes from the crate esp_println. The text travels down the USB cable. The braces mark where a value goes into the sentence: here, the count."
+focus = [21, 21]
+
+[[step]]
+say = "count is a number that starts at nought and grows by one each time round. The u32 after it is its type: a whole number that is never negative, in 32 bits. The next shelf is about what that means."
+focus = [19, 22]
+
+[[step]]
+say = "Verify it. Then, with a board plugged in, Upload it and open the serial monitor at the bottom. You will see the lines arrive, one a second."
+show = "serial"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Printing a value at the place where you are unsure of it is how most problems on a chip are found. When a program does not do what you meant, do not stare at it: make it tell you what it sees."
+
+[step.quiz]
+ask = "What are the braces { } in the text of println for?"
+choices = ["They mark where a value is put into the text.", "They make the text bold.", "They end the line."]
+right = 0
+why = "Each pair of braces is filled with the next value after the text, in order."
+
+[code.hello]
+esp = "@hello"

@@ -1,0 +1,69 @@
+== 1280x720
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=15
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=6
+08-studio exit=0 seconds=10
+09-intro exit=0 seconds=16
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=10
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=14
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=14
+   106 pictures in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=11
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=10
+09-intro exit=0 seconds=16
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=10
+12-poses exit=0 seconds=22
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+   106 pictures in scratch\shots\at-1366x705
+== 1100x620
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=12
+03-error exit=0 seconds=13
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=11
+09-intro exit=0 seconds=16
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+   106 pictures in scratch\shots\at-1100x620
+== 960x540
+01-start exit=0 seconds=7
+02-lesson exit=0 seconds=11
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=6
+08-studio exit=0 seconds=11
+09-intro exit=0 seconds=16
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=15
+   106 pictures in scratch\shots\at-960x540
+wrong=0

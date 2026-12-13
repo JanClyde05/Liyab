@@ -1,0 +1,44 @@
+id = "bme280"
+title = "Temperature, humidity and pressure (BME280)"
+shelf = "parts"
+minutes = 7
+about = "A sensor whose sums fill pages of datasheet, read in three lines with a crate somebody else wrote."
+sources = ["Bosch Sensortec: BME280 datasheet", "docs.rs: bme280 0.5.1", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The BME280 measures temperature, humidity and air pressure in one tiny metal box. Its raw readings have to be corrected with eighteen numbers stored in the chip, by sums that fill three pages of its datasheet. You could write them yourself. Somebody already has."
+code = "air"
+
+[[step]]
+say = "A crate is a library: code that others wrote and published. This line brings in the driver for the BME280. Liyab sees that the sketch names the crate, and adds it to the project."
+focus = [9, 9]
+
+[[step]]
+say = "The driver takes the bus and keeps it. From here on, the sketch speaks to the driver, and the driver speaks to the chip. new_primary is the address 0x76, which most small boards have."
+focus = [34, 34]
+
+[[step]]
+say = "init reads those eighteen numbers out of the chip and sets it up. It can fail, if no sensor answers, so its result is looked at."
+focus = [35, 37]
+
+[[step]]
+say = "measure does everything: it asks, waits, reads, and corrects. What comes back is a struct with three fields: degrees, percent, and pascals. A hundred pascals are one hectopascal, the unit of weather maps."
+focus = [40, 47]
+
+[[step]]
+say = "Verify it. The first time takes a little longer, because the crate itself has to be compiled."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "The driver knows nothing of your chip. It asks only for something that can do I2C and something that can wait, and any chip gives it those. That shared agreement is why a driver written once works everywhere."
+
+[step.quiz]
+ask = "Air pressure falls as you climb. What could a BME280 be used for besides weather?"
+choices = ["Measuring height", "Measuring light", "Measuring sound"]
+right = 0
+why = "Pressure drops by about 12 pascals for each metre near the ground, so a change in pressure is a change in height."
+
+[code.air]
+esp = "@bme280"

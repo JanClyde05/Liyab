@@ -1,0 +1,69 @@
+# The opening: a picture at each part of it, held still at that moment, and then once as
+# it plays, to the window it leaves behind. Nothing here opens a port or writes to a board.
+wait 0.6
+# Lia comes in and waves.
+opening 0.35
+wait 0.25
+shot scratch\shots\09-intro-0.35.png
+# Her laptop is out, the editor has come out of it, and what she types goes across.
+opening 0.95
+wait 0.25
+shot scratch\shots\09-intro-0.95.png
+# She stops, and has the idea for the rest.
+opening 1.3
+wait 0.25
+shot scratch\shots\09-intro-1.3.png
+# She types the rest, faster.
+opening 1.75
+wait 0.25
+shot scratch\shots\09-intro-1.75.png
+# Verify: a key of hers, and the compiler is at work.
+opening 2.15
+wait 0.25
+shot scratch\shots\09-intro-2.15.png
+# It builds.
+opening 2.36
+wait 0.25
+shot scratch\shots\09-intro-2.36.png
+# Upload: she sends it with a bolt, and what was typed goes into the caret.
+opening 2.6
+wait 0.25
+shot scratch\shots\09-intro-2.6.png
+# The editor closes down to the tile, and the caret takes the bolt with it.
+opening 3.0
+wait 0.25
+shot scratch\shots\09-intro-3.0.png
+# It runs: the light of the mark is on.
+opening 3.36
+wait 0.25
+shot scratch\shots\09-intro-3.36.png
+# And off, as the program says.
+opening 3.52
+wait 0.25
+shot scratch\shots\09-intro-3.52.png
+# And on again.
+opening 3.66
+wait 0.25
+shot scratch\shots\09-intro-3.66.png
+# The name.
+opening 3.97
+wait 0.25
+shot scratch\shots\09-intro-3.97.png
+# The line, who made it, and her nod.
+opening 4.57
+wait 0.25
+shot scratch\shots\09-intro-4.57.png
+# The mark on its way to the top of the window.
+opening 5.25
+wait 0.25
+shot scratch\shots\09-intro-5.25.png
+# Past its end it is put away.
+opening 9
+wait 0.4
+# And once as it plays by itself, from its start to the window underneath.
+intro
+wait 2.75
+shot scratch\shots\09-intro-as-it-plays.png
+wait 3.4
+shot scratch\shots\09-after.png
+quit

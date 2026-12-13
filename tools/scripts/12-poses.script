@@ -1,0 +1,30 @@
+# Some of what Lia does for one thing and for no other, as the window shows her.
+# Nothing here opens a port or writes to a board.
+board esp32-c3-supermini
+example blink
+side lia
+wait 3.0
+pose Thumb
+wait 1.3
+shot scratch\shots\12-thumb.png
+wait 1.6
+pose Trophy
+wait 1.2
+shot scratch\shots\12-trophy.png
+wait 1.6
+pose Ask
+wait 1.3
+shot scratch\shots\12-ask.png
+wait 1.6
+pose Headset
+wait 1.3
+shot scratch\shots\12-headset.png
+wait 1.6
+pose Zap
+wait 1.25
+shot scratch\shots\12-zap.png
+wait 1.6
+pose Bye
+wait 1.3
+shot scratch\shots\12-bye.png
+quit

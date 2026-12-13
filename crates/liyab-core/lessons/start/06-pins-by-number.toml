@@ -1,0 +1,59 @@
+id = "pins-by-number"
+title = "Pins by their numbers"
+shelf = "start"
+minutes = 7
+about = "A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once."
+sources = ["The Arduino core: pinMode, digitalWrite and digitalRead", "crates/liyab-core/kit/src/lib.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The light on the board is one pin. A board has many more, and each can drive a part or listen to one. With the kit, you ask the board for a pin by its number."
+show = "lia"
+
+[[step]]
+say = "This sketch has a lamp and a button of your own on two pins. The wiring is written at the top, with the pins of your own board already filled in."
+code = "own"
+focus = [1, 5]
+show = "editor"
+
+[[step]]
+say = "Board pin takes one pin. The name in the brackets stands for a number: the first of four spare pins that every example uses in the same way on your board. You can write the number itself instead."
+focus = [15, 15]
+
+[[step]]
+say = "Light at makes that pin a lamp: an output, off to begin with. From then on it has the same words as the light of the board. On, off, and toggle."
+focus = [15, 15]
+
+[[step]]
+say = "Button at makes the other pin a button. The chip holds the pin high from inside, so a button to ground reads low while it is down, and needs no resistor of its own."
+focus = [16, 16]
+
+[[step]]
+say = "This asks whether the button was pressed. It is true once for each press, however long the button is held. It also waits out the moment in which the contacts of a button bounce."
+focus = [18, 18]
+
+[[step]]
+say = "A pin can be taken once. If two parts of a program ask for the same pin, the program stops at that line and says which pin it was. A mistake in the wiring is cheaper to hear about at once."
+
+[[step]]
+say = "Move the lamp to the third spare pin. In the line of the lamp, change the name in the brackets from pin A to pin C."
+check = "has:Light::at(board.pin(PIN_C))"
+do = "Change PIN_A to PIN_C in the line that makes the lamp."
+
+[[step]]
+say = "Now build it. The wiring note at the top still names the old pin: a note is only as true as the person who keeps it."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "You now have every word a first circuit needs: a pin that drives, a pin that listens, a wait, and a line to the serial monitor."
+
+[step.quiz]
+ask = "What happens when two parts ask the board for the same pin?"
+choices = ["The second one wins.", "The program stops and names the pin.", "Both work, slowly."]
+right = 1
+why = "The board hands each pin out once, and says so when it is asked twice."
+
+[code.own]
+kit = "@kit-own-led"

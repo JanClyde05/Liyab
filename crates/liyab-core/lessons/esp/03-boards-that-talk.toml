@@ -1,0 +1,48 @@
+id = "boards-that-talk"
+title = "Boards that talk with no router: ESP-NOW"
+shelf = "esp"
+minutes = 10
+about = "Two boards send each other messages directly by radio, with no network, no password and no internet."
+sources = ["esp-hal 1.2.3: examples/esp-now/embassy_esp_now", "Espressif: ESP-NOW protocol documentation", "esp-radio 1.0.0-beta.1: esp_now module"]
+families = ["esp"]
+
+[[step]]
+say = "Wi-Fi needs a router, a name and a password. Often you want less: one board that says something, and another near by that hears it. Espressif's chips can do that directly, with a radio protocol called ESP-NOW. Messages are small, up to 250 bytes, and arrive in a few milliseconds."
+code = "now"
+
+[[step]]
+say = "A radio is busy even when your program is not, and it needs memory it can ask for as it goes. That memory is called a heap, and this line sets 72 kilobytes aside for it."
+focus = [25, 26]
+
+[[step]]
+say = "Here the radio is switched on. WIFI is taken out of the box of peripherals, as a pin was: there is one radio, and it has one owner. From the controller we ask for ESP-NOW. Both boards must be on the same channel, one of thirteen slices of the 2.4 GHz band."
+focus = [31, 34]
+
+[[step]]
+say = "Now the program waits for two things at once: three seconds to pass, or a message to arrive. select waits for both and comes back with whichever happens first. This is async waiting again: neither one blocks the other."
+focus = [39, 39]
+
+[[step]]
+say = "If the three seconds passed first, the board counts up and calls the number out. The broadcast address means: to anybody who is listening. Nobody has to be paired first."
+focus = [41, 45]
+
+[[step]]
+say = "If a message arrived first, it prints the bytes and the address they came from. Every chip has an address of its own, set at the factory, so you can tell your boards apart."
+focus = [46, 48]
+
+[[step]]
+say = "Verify it. The radio crates are large: the first build with them takes several minutes. To see it work you need two boards with this same sketch, each on its own USB port, and the serial monitor of either."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A remote control, a sensor in the garden, a doorbell, a swarm of robots: anything where boards talk to boards starts from these few lines. Later lessons send to one board only, encrypt, and sleep between messages to run for months on a battery."
+
+[step.quiz]
+ask = "What must two boards share to hear each other over ESP-NOW?"
+choices = ["The same Wi-Fi password.", "The same channel.", "The same USB cable."]
+right = 1
+why = "ESP-NOW needs no network or password. The two radios only have to be on the same channel."
+
+[code.now]
+esp = "@esp-now"

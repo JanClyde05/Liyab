@@ -1,0 +1,171 @@
+//! The kit on a chip of the ESP32 family. Each word here is a few lines over esp-hal.
+
+use core::fmt::Write;
+
+use esp_backtrace as _;
+use esp_hal::Blocking;
+use esp_hal::analog::adc::{Adc, AdcCalLine, AdcConfig, AdcPin, Attenuation};
+use esp_hal::clock::CpuClock;
+use esp_hal::delay::Delay;
+use esp_hal::gpio::{AnyPin, DriveMode, Flex, InputConfig, Level, OutputConfig, Pull};
+use esp_hal::peripherals::ADC1;
+use esp_hal::time::Instant;
+
+pub use esp_hal::main as entry;
+
+// What the loader of the chip reads before it starts a program: its name and its version.
+esp_bootloader_esp_idf::esp_app_desc!(
+    "0.1.0",
+    crate::board::SKETCH,
+    esp_bootloader_esp_idf::BUILD_TIME,
+    esp_bootloader_esp_idf::BUILD_DATE,
+    esp_bootloader_esp_idf::ESP_IDF_COMPATIBLE_VERSION,
+    esp_bootloader_esp_idf::MMU_PAGE_SIZE,
+    0,
+    u16::MAX,
+    esp_bootloader_esp_idf::SECURE_VERSION
+);
+
+/// Starts the chip at its full speed, so that pulses are timed as finely as it can.
+pub fn start() -> Option<Pixel> {
+    let _ = esp_hal::init(esp_hal::Config::default().with_cpu_clock(CpuClock::max()));
+    None
+}
+
+pub fn micros() -> u64 {
+    Instant::now().duration_since_epoch().as_micros()
+}
+
+pub fn wait_us(microseconds: u32) {
+    Delay::new().delay_micros(microseconds);
+}
+
+pub fn print(what: core::fmt::Arguments) {
+    let _ = esp_println::Printer.write_fmt(what);
+}
+
+/// No board of this family has its button anywhere but on a pin.
+pub fn board_button() -> bool {
+    false
+}
+
+/// A coloured light on the board. None of the ESP32 boards has one that the kit drives yet.
+pub struct Pixel(());
+
+impl Pixel {
+    pub fn show(&mut self, _red: u8, _green: u8, _blue: u8) {}
+}
+
+pub struct RawPin {
+    flex: Flex<'static>,
+}
+
+impl RawPin {
+    pub fn take(number: u8) -> RawPin {
+        // The board hands each pin out once (`Board::pin`), so nothing else holds this one.
+        let pin = unsafe { AnyPin::steal(number) };
+        RawPin { flex: Flex::new(pin) }
+    }
+
+    pub fn output(&mut self, high: bool) {
+        self.flex.set_level(if high { Level::High } else { Level::Low });
+        self.flex.apply_output_config(&OutputConfig::default());
+        self.flex.set_output_enable(true);
+        // The pin also listens, so that reading it gives what the wire really is.
+        self.flex.set_input_enable(true);
+    }
+
+    pub fn input(&mut self, pull: i8) {
+        let pull = match pull {
+            1 => Pull::Up,
+            -1 => Pull::Down,
+            _ => Pull::None,
+        };
+        self.flex.set_output_enable(false);
+        self.flex.apply_input_config(&InputConfig::default().with_pull(pull));
+        self.flex.set_input_enable(true);
+    }
+
+    pub fn open_drain(&mut self) {
+        self.flex.apply_output_config(
+            &OutputConfig::default().with_drive_mode(DriveMode::OpenDrain).with_pull(Pull::Up),
+        );
+        self.flex.set_high();
+        self.flex.set_output_enable(true);
+        self.flex.set_input_enable(true);
+    }
+
+    pub fn set(&mut self, high: bool) {
+        self.flex.set_level(if high { Level::High } else { Level::Low });
+    }
+
+    pub fn get(&self) -> bool {
+        self.flex.is_high()
+    }
+}
+
+// The pins that can measure a voltage are different on every chip, and each is a type of
+// its own in esp-hal. This writes out, for a list of them, a converter for each pin.
+macro_rules! analog_pins {
+    ($($number:literal => $pin:ident),* $(,)?) => {
+        #[allow(clippy::large_enum_variant)]
+        pub enum RawAnalog {
+            $($pin(
+                Adc<'static, ADC1<'static>, Blocking>,
+                AdcPin<esp_hal::peripherals::$pin<'static>, ADC1<'static>, AdcCalLine<ADC1<'static>>>,
+            ),)*
+        }
+
+        impl RawAnalog {
+            pub fn take(number: u8) -> Option<RawAnalog> {
+                match number {
+                    $($number => {
+                        let mut config = AdcConfig::new();
+                        // The strongest attenuation: the pin then measures the widest range.
+                        let pin = config.enable_pin_with_cal::<_, AdcCalLine<ADC1<'static>>>(
+                            unsafe { esp_hal::peripherals::$pin::steal() },
+                            Attenuation::_11dB,
+                        );
+                        let adc = Adc::new(unsafe { ADC1::steal() }, config);
+                        Some(RawAnalog::$pin(adc, pin))
+                    })*
+                    _ => None,
+                }
+            }
+
+            /// One reading, corrected by what the factory measured for this very chip.
+            pub fn millivolts(&mut self) -> u32 {
+                match self {
+                    $(RawAnalog::$pin(adc, pin) => {
+                        for _ in 0..100_000 {
+                            if let Ok(value) = adc.read_oneshot(pin) {
+                                return u32::from(value);
+                            }
+                        }
+                        0
+                    })*
+                }
+            }
+        }
+    };
+}
+
+#[cfg(feature = "esp32c3")]
+analog_pins!(0 => GPIO0, 1 => GPIO1, 2 => GPIO2, 3 => GPIO3, 4 => GPIO4);
+#[cfg(feature = "esp32c6")]
+analog_pins!(0 => GPIO0, 1 => GPIO1, 2 => GPIO2, 3 => GPIO3, 4 => GPIO4, 5 => GPIO5, 6 => GPIO6);
+#[cfg(feature = "esp32")]
+analog_pins!(32 => GPIO32, 33 => GPIO33, 34 => GPIO34, 35 => GPIO35, 36 => GPIO36, 39 => GPIO39);
+#[cfg(any(feature = "esp32s2", feature = "esp32s3"))]
+analog_pins!(
+    1 => GPIO1, 2 => GPIO2, 3 => GPIO3, 4 => GPIO4, 5 => GPIO5,
+    6 => GPIO6, 7 => GPIO7, 8 => GPIO8, 9 => GPIO9, 10 => GPIO10,
+);
+
+/// The most a pin measures at the strongest attenuation, as Espressif states it per chip.
+#[cfg(any(feature = "esp32c3", feature = "esp32s2"))]
+pub const ANALOG_FULL_MV: u32 = 2500;
+#[cfg(any(feature = "esp32", feature = "esp32s3"))]
+pub const ANALOG_FULL_MV: u32 = 3100;
+#[cfg(feature = "esp32c6")]
+pub const ANALOG_FULL_MV: u32 = 3300;

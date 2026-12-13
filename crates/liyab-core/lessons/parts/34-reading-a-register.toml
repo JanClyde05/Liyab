@@ -1,0 +1,48 @@
+id = "reading-a-register"
+title = "Reading a register of a sensor"
+shelf = "parts"
+minutes = 8
+about = "How nearly every I2C part is used: numbered registers, write to say which, read to get it, and the datasheet as the map."
+sources = ["Rust Embedded Drivers book: reading a datasheet", "InvenSense: MPU-6000 and MPU-6050 register map", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "Most I2C parts are a row of numbered boxes, called registers. Some hold readings, some hold settings. Using the part means reading and writing those boxes. Which box is which is in the datasheet, in a table called the register map."
+code = "register"
+
+[[step]]
+say = "Three numbers from that table: the address of the part, the register that holds its name, and the one that controls its power."
+focus = [21, 23]
+
+[[step]]
+say = "To read a register, first say which one, then read. write_read does both in one go, and does not let go of the bus in between, so that no other talk can slip in."
+focus = [41, 43]
+
+[[step]]
+say = "The register called WHO_AM_I always holds the same value: 0x68 for this part. Reading it proves three things at once: the wiring is right, the address is right, and it is the part you think it is."
+focus = [42, 42]
+
+[[step]]
+say = "To write a register, send its number, and then what should go into it. This part sleeps after power on. A nought in its power register wakes it."
+focus = [48, 48]
+
+[[step]]
+say = "Then the sketch reads the register back, to see that the write arrived. While you are getting to know a part, that is a good habit."
+focus = [49, 50]
+
+[[step]]
+say = "Verify it. On a board, the part would say it is 0x68, and its power register would read 0x00."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Address, register, value. With those three and a datasheet you can use a part nobody has written a library for."
+
+[step.quiz]
+ask = "What does write_read do?"
+choices = ["Writes, then reads, without letting go of the bus in between", "Reads first and then writes", "Writes the same bytes twice"]
+right = 0
+why = "It sends the number of the register and then reads the answer, as one conversation."
+
+[code.register]
+esp = "@i2c-register"

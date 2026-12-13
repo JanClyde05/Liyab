@@ -1,0 +1,112 @@
+id = "heapless"
+title = "Fixed-size collections: heapless Vec and String"
+shelf = "rust"
+minutes = 9
+about = "A list and a piece of text that can grow, up to a size that is fixed when the program is built."
+sources = ["heapless 0.9 documentation: Vec, String", "The Embedded Rust Book, 3.9: Collections"]
+families = ["esp"]
+
+[[step]]
+say = "An array has a fixed length. A str is fixed text. But a program often needs a list that fills up as readings arrive, or a line of text that is put together as it runs. On a PC those are Vec and String, and they ask the operating system for memory. A chip has nobody to ask."
+code = "room"
+
+[[step]]
+say = "The heapless library has the answer: a Vec and a String with a largest size that you choose. The room is set aside once, inside the value itself. Liyab adds the library to the project when it sees this line."
+focus = [8, 8]
+
+[[step]]
+say = "This is a Vec of u16 with room for four. The four is part of the type. It starts empty."
+focus = [27, 27]
+
+[[step]]
+say = "push adds to the end. But it can fail, because the Vec may be full. So push gives a Result, and the compiler warns you if you do not look at it. Here five values arrive, and the fifth is told that there is no room."
+focus = [29, 34]
+
+[[step]]
+say = "len is how many are in it now. capacity is how many it can hold."
+focus = [35, 35]
+
+[[step]]
+say = "pop takes the last one off. It gives an Option, because the Vec may be empty."
+focus = [37, 39]
+
+[[step]]
+say = "A heapless Vec can be lent as a slice, so everything you know about slices and iterators works on it. This function knows nothing of heapless."
+focus = [16, 19]
+
+[[step]]
+say = "A String of at most 32 bytes. The write macro puts text and numbers into it, just as println puts them on the serial port. It fails if the line would be longer than the room."
+focus = [42, 45]
+
+[[step]]
+say = "The line near the top that brings in Write is what lets the write macro work on a String."
+focus = [6, 6]
+
+[[step]]
+say = "Verify it. Four readings would go in, the fifth would be refused, and the line would read: mean 715 of 3."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Choose the size for the worst case, and decide what happens when it is reached. That decision is the price of having no memory that grows, and it is also why such a program cannot run out of memory by surprise."
+
+[step.quiz]
+ask = "A heapless Vec<u8, 8> holds 8 items. What does push(1) do?"
+choices = ["It gives back an Err, and the Vec is unchanged", "It makes the Vec larger", "It overwrites the first item"]
+right = 0
+why = "The room was fixed when the program was built. A push that does not fit fails, and tells you so in its Result."
+
+[code.room]
+esp = '''
+//! Fixed-size collections: heapless Vec and String.
+
+#![no_std]
+#![no_main]
+
+use core::fmt::Write;
+
+use heapless::{String, Vec};
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+fn mean(readings: &[u16]) -> u32 {
+    let total: u32 = readings.iter().map(|&reading| u32::from(reading)).sum();
+    total / readings.len().max(1) as u32
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // Room for four readings, and not one more. The room is part of the type.
+    let mut readings: Vec<u16, 4> = Vec::new();
+
+    for value in [410, 455, 1280, 990, 720] {
+        // push gives a Result: it fails when the Vec is full.
+        if readings.push(value).is_err() {
+            println!("no room for {}", value);
+        }
+    }
+    println!("{} readings, room for {}", readings.len(), readings.capacity());
+
+    if let Some(last) = readings.pop() {
+        println!("took {} off the end, {} left", last, readings.len());
+    }
+
+    // Text that is put together while the program runs, in at most 32 bytes.
+    let mut line: String<32> = String::new();
+    if write!(line, "mean {} of {}", mean(&readings), readings.len()).is_err() {
+        println!("the line did not fit");
+    }
+    println!("{}", line);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

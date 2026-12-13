@@ -1,0 +1,44 @@
+id = "which-chips-rust-can-program"
+title = "Which chips Rust can program"
+shelf = "boards"
+minutes = 7
+about = "Where each family of microcontrollers stands with Rust, which ones it cannot reach, and why a library alone would not change that."
+sources = ["docs/CHIPS.md", "The Rust platform support list", "awesome-embedded-rust"]
+families = ["any"]
+
+[[step]]
+say = "Rust does not run on every chip. Whether it can depends on one thing above all: whether the compiler knows the kind of processor inside. Here is where each family stands."
+show = "lia"
+
+[[step]]
+say = "The E S P thirty two family is fully at home. Espressif pays people to write its Rust libraries, and that includes Wi-Fi and Bluetooth. The chips with a C in their name need only ordinary Rust."
+
+[[step]]
+say = "The R P twenty forty of the Raspberry Pi Pico is served as well. Its library, embassy, is among the best there is. I build for the Pico and for the R P twenty forty Zero."
+
+[[step]]
+say = "The S T M thirty two family is where Rust on chips began. There are thousands of them, from the Blue Pill at the price of a snack to chips that drive motors. I build for the Blue Pill and the Black Pill. Putting the program on them still takes a tool of your own."
+
+[[step]]
+say = "The chips of Nordic, such as the one in the micro bit, are the choice for Bluetooth on a small battery. Rust serves them well too."
+
+[[step]]
+say = "The chips of the Arduino Uno, and the tiny one with eight legs, can be programmed in Rust. It takes a version of the compiler from one fixed night, and the linker of the Arduino. It works, and it is less smooth."
+
+[[step]]
+say = "Then there are chips that Rust cannot reach. The eight bit P I C, the eighty fifty one, and others like them. Rust is built on a compiler back end called L L V M, and that back end has no part for those processors."
+
+[[step]]
+say = "For those, a library would not be enough. Somebody would first have to teach the compiler a new processor, which is the work of years. In Rust, the P I C to take is the P I C thirty two, whose processor the compiler knows."
+
+[[step]]
+say = "So when you choose a chip for Rust, ask first which processor is inside. An Arm Cortex M, a RISC-V, or an Xtensa from Espressif: yes. Something else: look twice."
+
+[[step]]
+say = "The list grows every year. The answer for a chip is in the documents of Liyab, under chips."
+
+[step.quiz]
+ask = "Why can Rust not program a PIC16?"
+choices = ["Nobody has written a library for it.", "The compiler has no part that makes code for its processor.", "It has too little memory."]
+right = 1
+why = "A library is written in Rust, so the compiler must come first. For the 8-bit PIC there is none."

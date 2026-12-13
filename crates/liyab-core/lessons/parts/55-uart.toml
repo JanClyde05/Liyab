@@ -1,0 +1,48 @@
+id = "uart"
+title = "UART: two wires, one byte at a time"
+shelf = "parts"
+minutes = 8
+about = "The oldest way two devices talk: one wire each way, no clock, and a speed both sides must agree on."
+sources = ["impl Rust for ESP32: UART", "Discovery: serial communication", "esp-hal 1.2.3: uart"]
+families = ["esp"]
+
+[[step]]
+say = "You have used a serial port since the first hello: it is how the chip writes to your computer. Now a second one, on two pins of your choice, for talking to another device. This kind of port is called a UART."
+code = "uart"
+
+[[step]]
+say = "It has one wire for each direction: TX sends, RX receives. There is no clock wire. Both sides have to know beforehand how long one bit lasts. That is the baud rate: 115200 bits a second here."
+focus = [24, 27]
+
+[[step]]
+say = "A byte travels as ten bits: a start bit, the eight of the byte, and a stop bit. The receiver waits for the start bit and then counts time. If the two speeds differ, it counts wrongly and reads rubbish."
+focus = [24, 24]
+
+[[step]]
+say = "write hands bytes to the port, and flush waits until the last of them has really left the pin."
+focus = [32, 33]
+
+[[step]]
+say = "What arrives is kept in a small buffer inside the chip until the program asks for it. read_ready says whether anything is there, and read takes it and says how many bytes it got."
+focus = [38, 41]
+
+[[step]]
+say = "Here a wire joins TX to RX, so that the board hears itself. Between two devices the wires cross: the TX of one goes to the RX of the other, and their grounds are joined. TX to TX is the classic mistake."
+focus = [3, 4]
+
+[[step]]
+say = "Verify it. On a board with the wire in place, each letter sent is heard back."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "GPS modules, dust sensors, fingerprint readers and other boards all speak this way. Find their speed in the datasheet, cross the wires, and you can talk to them."
+
+[step.quiz]
+ask = "One device sends at 9600 baud and the other listens at 115200. What happens?"
+choices = ["It works, only slower", "The listener reads rubbish", "Nothing is sent at all"]
+right = 1
+why = "With no clock wire, the listener measures the bits by time. At the wrong speed it cuts them up in the wrong places."
+
+[code.uart]
+esp = "@uart-echo"

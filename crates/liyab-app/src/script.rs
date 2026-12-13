@@ -1,0 +1,346 @@
+//! Working Liyab without a person: a list of commands, one a line, that does what a user
+//! would do and keeps pictures of the result.
+//!
+//! This is how a change to the window is checked before it is called done: a script opens
+//! a lesson, presses Verify, waits for the build and saves a picture, and somebody looks at
+//! the picture. `liyab --script FILE`, or `liyab --do "lesson your-first-light; shot a.png"`.
+//!
+//! ```text
+//! wait SECONDS            let time pass
+//! board ID                choose a board
+//! example ID              open an example
+//! lesson ID               open a lesson
+//! step N                  go to a step of the lesson, counted from one
+//! next | back             one step on, one step back
+//! answer N                pick a choice of the question, counted from one
+//! rail NAME               lessons | examples | libraries | sketches | boards | tools | none
+//! tab NAME                output | problems | serial | debug
+//! side NAME               lia | ask | board
+//! focus | dock            toggle the side panels or output drawer
+//! fullscreen              what F11 does. In a run worked by a script only what the window
+//!                         says about itself changes: the window keeps the size it was given
+//! opening SECONDS         the opening, held at that moment of it for a picture. A
+//!                         moment past its end puts it away
+//! closing SECONDS         the closing, held at that moment of it for a picture
+//! tuck SHARE              the window being put away, held that far along: 0 to 1
+//! zoom HOW                the size of the editor's text: in | out | reset | fit, or a
+//!                         number of hundredths such as 150
+//! drag WHICH POINTS       the border of list | lia | output dragged to that size. Nought
+//!                         puts it back where Liyab lays it out
+//! pose NAME               Lia does one of her poses, by its name: Bye, Trophy, Hush
+//! filter TEXT             search the lesson list; use an empty filter to clear
+//! ask QUESTION            ask the offline tutor
+//! library NAME            a crate of the shelf: add it to the open sketch, or take it
+//!                         out. A Liyab library, by its word (Servo, Dht): open its card.
+//!                         liyab | crates | in use: show that part of the list
+//! debug | advance N       start or step through the teaching simulator
+//! boot                    change the simulated button state
+//! intro | gesture         preview the opening or the heart gesture
+//! camera                  the close view of Lia's workbench, and back
+//! turn N                  pull Lia sideways as a drag does. N is 0 to 24: up to 9 she
+//!                         looks left, from 15 she looks right, between them she faces front
+//! landing-preview         show a labeled animation, never start an upload
+//! verify                  press Verify
+//! wait-build              wait until the build is over
+//! replace OLD => NEW      change text in the editor
+//! type TEXT               type it at the end of the program, a key at a time
+//! goto LINE               put the cursor on a line
+//! hear TEXT               a line as if a board had sent it, for the serial monitor
+//! leave                   leave the lesson that is open
+//! expect WHERE TEXT       WHERE has to say TEXT, or the run ends there with exit code 3.
+//!                         WHERE is bar | lia | output | editor | ask | debug | zoom |
+//!                         window
+//! shot FILE.png           save a picture of the window. Nothing else is done until the
+//!                         picture is taken; one that does not come ends the run, code 3
+//! grow N                  make the program N times as long, to measure the editor
+//! cost LABEL              write down how long a frame took since the last time
+//! quit                    close
+//! ```
+//!
+//! There is no command that uploads: a script never writes to a board.
+
+use std::path::PathBuf;
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Command {
+    Wait(f32),
+    Board(String),
+    Example(String),
+    Lesson(String),
+    Step(usize),
+    Next,
+    Back,
+    Answer(usize),
+    Rail(String),
+    Tab(String),
+    Side(String),
+    Focus,
+    Fullscreen,
+    Closing(f32),
+    Tuck(f32),
+    Zoom(String),
+    Drag(String, f32),
+    Pose(String),
+    Dock,
+    Filter(String),
+    Ask(String),
+    Library(String),
+    Debug,
+    Advance(usize),
+    Boot,
+    Intro,
+    Opening(f32),
+    LandingPreview,
+    Gesture,
+    Camera,
+    Turn(usize),
+    Verify,
+    WaitBuild,
+    Replace(String, String),
+    Type(String),
+    Goto(usize),
+    Hear(String),
+    Leave,
+    Expect(String, String),
+    Shot(PathBuf),
+    Grow(usize),
+    Cost(String),
+    Quit,
+}
+
+/// Reads one command. An empty line or one that starts with `#` is no command.
+pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
+    let line = line.trim();
+    if line.is_empty() || line.starts_with('#') {
+        return Ok(None);
+    }
+    let (word, rest) = line
+        .split_once(char::is_whitespace)
+        .map(|(word, rest)| (word, rest.trim()))
+        .unwrap_or((line, ""));
+    let needs = |what: &str| -> Result<String, String> {
+        if rest.is_empty() {
+            Err(format!("`{word}` needs {what}"))
+        } else {
+            Ok(rest.to_string())
+        }
+    };
+    let number = |what: &str| -> Result<usize, String> {
+        needs(what)?
+            .parse::<usize>()
+            .map_err(|_| format!("`{word} {rest}`: {what} is a whole number"))
+    };
+    Ok(Some(match word {
+        "wait" => Command::Wait(
+            needs("a number of seconds")?
+                .parse::<f32>()
+                .map_err(|_| format!("`wait {rest}`: not a number of seconds"))?,
+        ),
+        "board" => Command::Board(needs("the id of a board")?),
+        "example" => Command::Example(needs("the id of an example")?),
+        "lesson" => Command::Lesson(needs("the id of a lesson")?),
+        "step" => Command::Step(number("the step")?),
+        "next" => Command::Next,
+        "back" => Command::Back,
+        "answer" => Command::Answer(number("the choice")?),
+        "rail" => Command::Rail(needs("the name of a list")?),
+        "tab" => Command::Tab(needs("the name of a tab")?),
+        "side" => Command::Side(needs("lia, ask or board")?),
+        "focus" => Command::Focus,
+        "fullscreen" => Command::Fullscreen,
+        "closing" => Command::Closing(
+            needs("a moment in seconds")?
+                .parse::<f32>()
+                .map_err(|_| format!("`closing {rest}`: not a number of seconds"))?,
+        ),
+        "tuck" => Command::Tuck(
+            needs("how far along, 0 to 1")?
+                .parse::<f32>()
+                .map_err(|_| format!("`tuck {rest}`: not a number from 0 to 1"))?,
+        ),
+        "zoom" => Command::Zoom(needs("in, out, reset, fit or a number of hundredths")?),
+        "drag" => {
+            let (which, size) = rest
+                .split_once(char::is_whitespace)
+                .ok_or("`drag` is written as: drag list|lia|output POINTS")?;
+            let size = size
+                .trim()
+                .parse::<f32>()
+                .map_err(|_| format!("`drag {rest}`: the size is a number of points"))?;
+            Command::Drag(which.to_string(), size)
+        }
+        "pose" => Command::Pose(needs("the name of a pose")?),
+        "dock" => Command::Dock,
+        "filter" => Command::Filter(rest.to_owned()),
+        "ask" => Command::Ask(needs("a question")?),
+        "library" => Command::Library(needs("a library name")?),
+        "debug" => Command::Debug,
+        "advance" => Command::Advance(number("number of steps")?),
+        "boot" => Command::Boot,
+        "intro" => Command::Intro,
+        "opening" => Command::Opening(
+            needs("a moment in seconds")?
+                .parse::<f32>()
+                .map_err(|_| format!("`opening {rest}`: not a number of seconds"))?,
+        ),
+        "gesture" => Command::Gesture,
+        "camera" => Command::Camera,
+        "turn" => Command::Turn(number("turn stop, 0 to 24")?),
+        "landing-preview" => Command::LandingPreview,
+        "verify" => Command::Verify,
+        "wait-build" => Command::WaitBuild,
+        "replace" => {
+            let (old, new) = rest
+                .split_once("=>")
+                .ok_or("`replace` is written as: replace OLD => NEW")?;
+            Command::Replace(old.trim().to_string(), new.trim().to_string())
+        }
+        "type" => Command::Type(needs("the text to type")?),
+        "goto" => Command::Goto(number("the line")?),
+        "hear" => Command::Hear(needs("the text of a line")?),
+        "leave" => Command::Leave,
+        "expect" => {
+            let (place, text) = rest
+                .split_once(char::is_whitespace)
+                .ok_or("`expect` is written as: expect WHERE TEXT")?;
+            if !["bar", "lia", "output", "editor", "ask", "debug", "zoom", "window"]
+                .contains(&place)
+            {
+                return Err(format!(
+                    "`expect {place}`: the place is bar, lia, output, editor, ask, debug, zoom or window"
+                ));
+            }
+            Command::Expect(place.to_string(), text.trim().to_string())
+        }
+        "shot" => Command::Shot(PathBuf::from(needs("the name of a picture file")?)),
+        "grow" => Command::Grow(number("how many times as long")?),
+        "cost" => Command::Cost(needs("a name for the measurement")?),
+        "quit" => Command::Quit,
+        other => return Err(format!("`{other}` is not a command of a script")),
+    }))
+}
+
+/// Reads a script: one command a line, or several on a line with `;` between them.
+pub fn parse(text: &str) -> Result<Vec<Command>, String> {
+    let mut commands = Vec::new();
+    // Notepad and the older PowerShell put a mark at the very start of a file they save.
+    // It is no part of the first command.
+    for line in text.trim_start_matches('\u{feff}').lines() {
+        // A line that carries text may have a `;` in the text, so it is not cut.
+        let carries_text = ["replace", "hear", "expect", "ask", "type"]
+            .iter()
+            .any(|word| line.trim_start().starts_with(word));
+        let parts: Vec<&str> = if carries_text {
+            vec![line]
+        } else {
+            line.split(';').collect()
+        };
+        for part in parts {
+            if let Some(command) = parse_line(part)? {
+                commands.push(command);
+            }
+        }
+    }
+    Ok(commands)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_script_is_read_a_line_at_a_time() {
+        let script = "# opens the first lesson\nlesson your-first-light\nstep 3; wait 0.5\n\nshot a b.png\nquit\n";
+        assert_eq!(
+            parse(script).unwrap(),
+            vec![
+                Command::Lesson("your-first-light".into()),
+                Command::Step(3),
+                Command::Wait(0.5),
+                Command::Shot(PathBuf::from("a b.png")),
+                Command::Quit
+            ]
+        );
+    }
+
+    #[test]
+    fn text_to_change_keeps_its_semicolons() {
+        let commands =
+            parse("replace delay.delay_millis(500); => delay.delay_millis(100);").unwrap();
+        assert_eq!(
+            commands,
+            vec![Command::Replace(
+                "delay.delay_millis(500);".into(),
+                "delay.delay_millis(100);".into()
+            )]
+        );
+    }
+
+    #[test]
+    fn a_script_can_say_what_it_expects_to_read() {
+        let commands = parse("leave\nexpect bar One error; on line 25.").unwrap();
+        assert_eq!(
+            commands,
+            vec![
+                Command::Leave,
+                Command::Expect("bar".into(), "One error; on line 25.".into())
+            ]
+        );
+        assert!(parse("expect").unwrap_err().contains("WHERE"));
+        assert!(parse("expect roof It builds")
+            .unwrap_err()
+            .contains("bar, lia, output, editor, ask, debug, zoom or window"));
+        assert_eq!(
+            parse("expect zoom 120 %\nexpect window full screen").unwrap(),
+            vec![
+                Command::Expect("zoom".into(), "120 %".into()),
+                Command::Expect("window".into(), "full screen".into())
+            ]
+        );
+    }
+
+    #[test]
+    fn the_window_and_the_size_of_the_text_can_be_worked() {
+        let script = "fullscreen\nzoom in; zoom 150\ndrag lia 400\ntuck 0.5\nclosing 1.4\npose Bye";
+        assert_eq!(
+            parse(script).unwrap(),
+            vec![
+                Command::Fullscreen,
+                Command::Zoom("in".into()),
+                Command::Zoom("150".into()),
+                Command::Drag("lia".into(), 400.0),
+                Command::Tuck(0.5),
+                Command::Closing(1.4),
+                Command::Pose("Bye".into()),
+            ]
+        );
+        assert!(parse("zoom").unwrap_err().contains("in, out, reset, fit"));
+        assert!(parse("drag lia").unwrap_err().contains("POINTS"));
+        assert!(parse("drag lia wide").unwrap_err().contains("number of points"));
+        assert!(parse("closing soon").unwrap_err().contains("seconds"));
+        assert_eq!(parse("opening 2.6").unwrap(), vec![Command::Opening(2.6)]);
+        assert!(parse("opening").unwrap_err().contains("seconds"));
+        assert!(parse("opening soon").unwrap_err().contains("seconds"));
+    }
+
+    #[test]
+    fn a_command_that_is_wrong_says_what_is_wrong() {
+        assert!(parse("lesson").unwrap_err().contains("needs"));
+        assert!(parse("step two").unwrap_err().contains("whole number"));
+        assert!(
+            parse("upload").unwrap_err().contains("not a command"),
+            "a script must not be able to write to a board"
+        );
+        assert!(parse("replace a b").unwrap_err().contains("=>"));
+    }
+
+    #[test]
+    fn a_script_saved_with_a_mark_at_its_start_is_read() {
+        let commands = parse("\u{feff}# written in Notepad\nexample blink\nquit\n").unwrap();
+        assert_eq!(
+            commands,
+            vec![Command::Example("blink".into()), Command::Quit]
+        );
+        assert_eq!(parse("\u{feff}quit").unwrap(), vec![Command::Quit]);
+    }
+}

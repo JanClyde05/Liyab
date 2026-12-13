@@ -1,0 +1,48 @@
+id = "a-finer-converter"
+title = "A sixteen-bit converter (ADS1115)"
+shelf = "parts"
+minutes = 8
+about = "Four voltages measured sixteen times more finely than the chip can: settings packed into bits, and a range of its own."
+sources = ["Texas Instruments: ADS1115 datasheet", "Adafruit: ADS1115 16-bit ADC breakout", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The converter inside an ESP32 is quick but rough: twelve bits, and a curve that bends at both ends. When a reading has to be exact, a converter of its own does better. The ADS1115 has sixteen bits and four inputs, on the I2C bus."
+code = "adc"
+
+[[step]]
+say = "It has two registers that matter: one holds the settings, one the result."
+focus = [21, 22]
+
+[[step]]
+say = "The settings are sixteen bits, each group with a meaning. Written in binary, the groups can be seen. From the left: start one measurement, which input, which range, measure once and then stop."
+focus = [40, 40]
+
+[[step]]
+say = "The input is chosen by two of those bits. The number of the input, moved up four places, lands exactly on them. The bar puts it in without touching the rest."
+focus = [40, 40]
+
+[[step]]
+say = "Then a short wait while it measures, and the result is read: two bytes, high first, with a sign."
+focus = [46, 49]
+
+[[step]]
+say = "The range chosen here is 4.096 volts over 32768 steps. That number was picked by the makers for a reason: each step is exactly an eighth of a millivolt, so one division gives millivolts."
+focus = [51, 51]
+
+[[step]]
+say = "Verify it. On a board with a potentiometer on A0, the reading would move by a single millivolt for the smallest touch."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Settings packed into the bits of a register: you will meet this in every datasheet. Binary and the bar are the tools for it."
+
+[step.quiz]
+ask = "Why does the sketch write 0b1100_0011 in binary instead of the decimal number 195?"
+choices = ["So that the groups of bits and their meaning can be seen", "Because decimal numbers are not allowed", "Because binary is faster"]
+right = 0
+why = "The value is the same. In binary each bit stands where the datasheet shows it, and a mistake is easy to spot."
+
+[code.adc]
+esp = "@ads1115"

@@ -1,0 +1,238 @@
+# The plan: what is done, and what comes next, in order
+
+What Liyab is asked to be is large: every kind of microcontroller, and a course from nothing to
+mastery. This is the order it is being built in. A phase is done when what it names was built and
+run, and `docs/TESTS.md` says how. Nothing under "What comes next" is in the application.
+
+## What is done
+
+### The ground (12 December 2026)
+
+- The research, logged: `docs/RESEARCH.md`. What Rust can program and what it cannot, the crates
+  and their versions, how the Arduino IDE makes it easy, which interface library, what makes a
+  tool easy for a beginner, the books to draw the lessons from.
+- `liyab-core`: the boards, finding the compilers that are installed, writing the hidden project
+  around a sketch, building, reading the compiler's errors, explaining them, the ports, the upload
+  command, the serial monitor, the lessons.
+- `liyab-check`: the same work from a terminal. It builds every example and every program of
+  every lesson before any of them counts as written.
+- `liyab-app`: the window.
+- The ESP32 family, building: the C3 (two boards), the C6, the ESP32, the S2 and the S3. Every
+  example and every program of every lesson, for each of the six boards.
+- 13 lessons, and the titles of the whole course, 337 in all: `docs/CURRICULUM.md`.
+- A script can work the window, save pictures of it, and say what it expects to read in it.
+
+### Lia, her voice, and a window that shows more than it tells (12 and 13 December 2026)
+
+This is what the owner asked for after he saw the first window. His words are in `CONTEXT.md`.
+
+| He asked for | What was built |
+|---|---|
+| A cute Lia with the crab of Rust in her hair | Lia, drawn in the code, to his word through many drawings: a black sailor uniform, hair to the shoulder, a fringe that reaches her eyes, the crab of Rust on it. On 13 December he chose her at the pixel size of Kisla and Rami, 26 rows tall and 12 wide, and she was drawn into the application that way, with her 23 poses and what she holds. |
+| A corner like Rami's | Her room, 156 by 80 pixels, which answers to clicks: the monitor starts Step through, the breadboard switches its light, the crab runs, the corner brings her close. |
+| Idle animations, and animations that do not loop | She breathes, blinks and looks at the editor now and then. For each of six things that happen she has four or five poses and up to three lines, taken from a bag, never the same twice running. |
+| A voice, younger and livelier | 119 recordings, 19 minutes: every step of every lesson, her greeting, and what she says when a check or an upload starts, ends or fails. |
+| Verify and Upload that move | A ring turns on the button while it works. A green edge and a small bounce say that it went well. |
+| A card from Lia with a catchy line | A card with her face and a line, such as "Rust up! Sending your sketch." It shows for a little over three seconds. |
+| A cool opening, about programming | Five and a half seconds: Lia types a blink on her laptop, has the idea for the rest, Verify builds it, she sends it with a bolt, what was typed becomes the mark, and the mark blinks as the program says. |
+| A better logo | The mark he chose from the candidates: the letter L in Morse code, with a caret. |
+| Libraries as in the Arduino IDE | The Libraries list: the 31 Liyab libraries, which one line at the top of a sketch brings in, each with its lines and its example, and 9 crates. Choosing a crate writes a line into the program, and Liyab gives Cargo the crate. |
+| A debugger, to see where the code goes | Step through: a simulator that walks the program a line at a time, with the names and their values and the pin of the light. It needs no board. |
+| A local assistant, offline | Ask: 18 written notes, and answers read off what is in the window. |
+| Less text, more voice and pictures | A step is shown in pieces with a caption under Lia, and she reads it aloud. Icons were drawn for the rail, the tabs and the buttons. |
+
+Added by the session, without being asked: Reduce motion and Skip intro in Tools, and that the
+window opens as large as the screen.
+
+The scripts grew with it: ten of them now, run at four sizes of window. A script waits for the
+picture it asked for, and a start with no script was tried.
+
+### Build 8: his third and fourth messages (13 December 2026)
+
+He asked for her voice to be mended and her names said right, a whole screen with buttons of its
+own, an editor whose text can be made larger and smaller, many more animations, at least 100
+lessons, and every sensor listed. Then: his RP2040-Zero, other Raspberry Pi boards, the STM32,
+and libraries that make Rust as short as an Arduino sketch.
+
+- Her voice: the player was written again and is measured on the real device. Lia and Liyab are
+  given to the voice as sounds.
+- The window: the whole screen, three buttons of its own, a closing. The editor: zoom, fit, and
+  borders that can be dragged. Lia: 57 poses.
+- 131 lessons with 1,154 steps, all spoken. 134 examples.
+- `docs/SENSORS.md`: 53 kinds of part, each with its wiring, its cautions and its samples.
+- **The Liyab kit**: short words that are the same on every chip, with 25 parts in it. 43
+  examples are written with it and build unchanged for all ten boards.
+- **Four more boards build**: the RP2040-Zero and the Pico (uploaded as a UF2 file that Liyab
+  makes), the Blue Pill and the Black Pill (no upload yet: Verify leaves a `.elf` and a `.bin`
+  for the tool that drives an ST-Link).
+- `docs/CHIPS.md`: which chips Rust can program, which it cannot, and what "make one" costs.
+
+### What of his second message is done only in part
+
+Said here so that it is not taken for done.
+
+1. **"a local coding asistant ... knows everything a typical Senior Dev knows about Embedded
+   Rust".** Ask knows its written notes and what is in the window. It is not a language model and was not
+   trained. Whether to pack a small model with Liyab, or to write many more notes, is a question
+   for him (`CONTEXT.md`, section 8).
+2. **"debugger tool".** Step through follows a small program that does one thing after another.
+   It does not run on the chip, and it does not follow the radio or tasks.
+3. **"more icons, graphics, animations".** There are more. Whether there are enough, he has to
+   say when he sees the window.
+4. **Lia moving freely, from every side.** The larger Lia that could was set aside by him until
+   she can be kept the same from one movement to the next. The drawn Lia looks to the side and
+   holds an arm out. She does not turn round.
+
+## What comes next
+
+### Phase 1: the ESP32 on a real board
+
+Needs the owner's word, because it writes to his board.
+
+1. Upload to the ESP32 on COM6, and read it back over the serial monitor. The upload command is
+   written and its text is tested. It has never been run.
+2. What happens when it goes wrong, each made to happen once: the wrong port, a port another
+   program holds, a chip that is not in download mode.
+3. The monitor opens again by itself after an upload.
+4. A drawing of where BOOT and RESET are on each board, shown when an upload times out.
+5. A USB device that is seen but has no port (no driver) is said to be that.
+6. The pins a sketch uses are lit on the pin map.
+7. The serial plot against real numbers from a sensor.
+8. What Lia does when an upload ends was only seen as a preview. See it after a real one.
+
+### Phase 2: the ESP32 lessons
+
+"ESP32 should have tons of lessons, since we can do IoT there." The titles are planned. Each is
+written as a file and compiled for a board before it counts, and each step is recorded in Lia's
+voice. In this order, because each needs the one before:
+
+1. The rest of *Start here* and *Rust, on a chip* (the language, taught on a board).
+2. Pins: PWM, the ADC, timers, interrupts and debouncing.
+3. Buses: UART, I2C, SPI, each with one real part (an OLED, a temperature sensor, an SD card).
+4. Async with Embassy: tasks, channels, signals, timeouts.
+5. Wi-Fi: joining, an access point, an HTTP client, **a web server**, **WebSocket**, MQTT,
+   time from the network, OTA.
+6. **ESP-NOW**: one to one, one to many, a remote control, a mesh of sensors.
+7. Bluetooth LE with TrouBLE: advertising, a service, notifications.
+8. Low power: sleep, wake sources, measuring the current.
+9. **Bare metal**: registers without a HAL, the memory map, the start-up code, the linker script,
+   writing a small HAL.
+10. Writing a driver from a datasheet.
+
+### Phase 3: AVR, with the Uno, the Nano and the ATtiny85
+
+What is known is in `docs/RESEARCH.md`, section 3. What it takes:
+
+- A nightly Rust of a pinned date with `rust-src`, installed by Liyab into its own folder
+  (`RUSTUP_HOME` inside Liyab's home), so that the Rust a person has is not changed.
+- `avr-gcc` to link. The Arduino IDE's own is found already when the IDE is installed
+  (`toolchain.rs`). Otherwise it is downloaded.
+- The project recipe: `avr-none`, `-C target-cpu=...`, `build-std = ["core"]`, `arduino-hal` at a
+  pinned commit, `panic-halt`.
+- Upload with `avrdude` (found) or `ravedude` (to install). For a bare ATtiny85, a USBasp or an
+  Arduino as ISP. For a Digispark, micronucleus.
+- Examples and the first lessons again for AVR: the same lessons, the board's own programs.
+
+### Phase 4: Pico, STM32, nRF
+
+Partly done on 13 December. The RP2040-Zero and the Pico build and have an upload. The Blue Pill
+and the Black Pill build.
+
+1. **An upload to the RP2040-Zero on a bench.** Liyab makes the UF2 file and copies it to the
+   drive, and asks a running board to become a drive. None of that has touched a real board.
+2. **A pin map for the RP2040-Zero**, once a second source agrees on the order of its edges.
+3. **An upload for the STM32**: `probe-rs` with an ST-Link, and DFU over USB for the Black Pill.
+   Verify already leaves the `.elf` and the `.bin` that such a tool takes.
+4. **Text over USB for the Black Pill**, as the RP2040 has, so that no adapter is needed.
+5. **The Pico W**: its radio chip wants a driver and two files of its own.
+6. **The Pico 2** (RP2350): a second set of versions and its own kind of UF2 file.
+7. **The micro:bit v2 and the nRF52840**: a file of the kit, and the probe on the board.
+8. Lessons for each: the kit lessons are offered now. The lessons of the chip itself (timers,
+   the clock tree, PIO, DMA) are titles.
+
+### Phase 5: PIC
+
+- **PIC32MX** can be programmed in Rust (nightly, `mipsel-unknown-none`, the crates of kiffie's
+  `pic32-rs`). A recipe, an example, a HEX file. Upload needs a PICkit or `pic32prog`.
+- **PIC16 and PIC18 cannot**: no Rust compiler makes code for them, and none is being built.
+  Liyab lists them and says so. If the owner wants them in the same window, Liyab could build C
+  for them with XC8 or SDCC, as an honest exception: that would be a C lesson, not a Rust one.
+  Kislap already simulates the PIC16F877A and the PIC16F84A.
+
+### Phase 6: a board on the screen, and a debugger on the chip
+
+Step through reads the program as it is written. The next step is to run what the compiler made.
+
+1. Kislap's own chips (`kislap-avr`, `kislap-pic`, `kislap-esp`) run a compiled program and show
+   its pins. They are the owner's, in Rust, and already tested.
+2. Espressif's `esp-emulator` runs firmware made with `esp-hal`. Whether it runs on Windows was
+   not checked.
+3. A debugger on the real chip: `probe-rs` with a probe, or the USB of the C3, C6 and S3. Not
+   looked into yet.
+
+### Phase 7: more ways to teach
+
+- Ask that knows more: more notes, or a small model on the PC. His choice first.
+- Lessons to watch.
+- A prediction before a run. Lines to put in order. A question again some days later.
+- A glossary: every word Lia uses that a beginner may not know, one sentence each.
+
+### Phase 8: the editor
+
+- Completion and the type of a thing on hover, from `rust-analyzer`.
+- An editor of our own that draws only the lines in view, when lessons reach long files.
+- Find and replace. Several sketches open at once. Rename and delete a sketch.
+
+### Phase 9: handing it out
+
+- The first build without the internet: the crates of a set packed with Liyab.
+- Liyab installs what a PC lacks, into its own folder, with one button: Rust, the targets,
+  `espflash`, the `esp` toolchain.
+- An installer, a licence, a page to download it from. The licences of the 375 packages and of
+  the Kokoro voice read through.
+- Version control: `git init` was not run.
+- egui 0.38.
+- Linux and macOS: nothing in the code is tied to Windows except how a process is started
+  quietly and where the Arduino IDE keeps its tools, but neither was tried.
+
+### The larger Lia, as a project of its own
+
+"lets do that on a separate project soon." What was made of her is parked (`CONTEXT.md`,
+section 6). She comes back into Liyab when every movement of hers is the same girl.
+
+## Small things that are known and left
+
+1. **A script can hold the opening still.** `opening SECONDS` shows it as it is at that
+   moment, so a stall of the laptop no longer moves its pictures. Script 8 still plays it by
+   the clock on the wall for one picture, and so does the end of script 9, to see that it
+   plays to its end by itself.
+2. **The pictures of a run are too many to open one by one.** `tools/sheets.py` puts them on
+   sheets of small ones, a size at a time, which shows that none is empty or broken. It does
+   not show what a picture says, so the ones that matter are still opened at their full size.
+3. **A script cannot show what appears when the pointer rests on something.** Those sentences
+   are checked by reading them in the code.
+4. At a window 720 points high, the step of a lesson that shows a right answer needs a little
+   scrolling.
+5. In a window narrower than about 1,030 points, Debug and Focus lose their word.
+6. The test that every pose has its colours lists the poses by hand. It should take the list
+   from the code.
+7. The seven tests of the film Lia stay in Liyab until the project of the larger Lia takes them.
+8. **Lia's room is finer than she is.** She is drawn at the pixel size of Kisla and Rami now, and
+   each pixel of hers is four of the room's. If the owner wants one size, the room is drawn again
+   on 78 by 40 pixels of her size, and the crab on the floor with it.
+9. **No test holds that a part of her that moves stays joined to her.** When she was drawn again
+   her waving hand left her arm on two beats. It was seen on a sheet and mended, not tested.
+10. **Not every pose of hers is seen in the window.** The scripts reach about fifteen of the 57. A
+    script that plays each pose in turn and saves a picture would show them all in the program.
+11. **A window run aside was once the window in front.** `--aside` asks Windows not to make it
+    so. On 13 December the laptop named a scripted window as the one with the keyboard, once.
+    Find out when that happens: a key pressed in that moment goes to the script's window.
+12. **Her voice is 86.6 MB, and it is inside the program**, which is 103 MB with it. It could
+    be recorded at a lower rate, or kept as a file beside the program. Making all of it again
+    takes four hours of this laptop, and checking it two.
+13. **The path of a built program is longer than the output is wide.** Its end is reached by
+    scrolling sideways. A button that opens the folder would be kinder.
+14. **At 960 by 540 Lia's card about a build covers the lower lines of a step** for the seconds
+    it stays, when a lesson is opened straight after a build.
+15. **The pin map has two rows.** The RP2040-Zero has pins on three edges, so it has no map yet
+    even where the sources agree.

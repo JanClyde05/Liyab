@@ -1,0 +1,53 @@
+id = "the-adc-of-an-esp32"
+title = "The ADC of an ESP32: attenuation, and why readings bend"
+shelf = "esp"
+minutes = 9
+about = "How far to trust an analog reading: the range that really works on each chip, calibration, and averaging."
+sources = ["Espressif ESP-IDF Programming Guide: Analog to Digital Converter, calibration", "Espressif datasheets: ADC characteristics", "esp-hal 1.2 documentation: analog::adc"]
+families = ["esp"]
+
+[[step]]
+say = "You have measured voltages already. This lesson is about how far to trust the numbers, because the analog converter of an ESP32 has habits that surprise people who come from an Arduino."
+code = "main"
+
+[[step]]
+say = "By itself the converter can measure only up to about one volt. To reach higher, the signal is first made smaller inside the chip. That is called attenuation, and the setting here, 11 decibels, is the strongest."
+focus = [33, 33]
+
+[[step]]
+say = "Even then, the top of the range is not 3.3 volts on most of the family. On the first ESP32 the range that can be trusted ends near 2.45 volts, on the C3 and the S2 near 2.5, and on the S3 near 3 volts. Only the C6 reaches the full 3.3. Above the limit, the reading goes flat."
+
+[[step]]
+say = "The first ESP32 has a second weakness: its readings bend. Near the bottom and near the top the steps are not even, and below about 0.15 volts it reads nothing at all. In the middle it is good."
+
+[[step]]
+say = "The cure is in the chip. At the factory each one is measured, and the results are stored inside it. This line asks for a pin with calibration: the stored values straighten the readings, and the answer comes in millivolts and not in steps."
+focus = [31, 34]
+
+[[step]]
+say = "The readings also jitter by a few millivolts, more so when the radio is busy. Averaging evens that out: sixteen readings, added up and shared out."
+focus = [38, 42]
+
+[[step]]
+say = "And to measure more than the converter can reach, make the voltage smaller first with two resistors, and multiply back in the program, as on this line."
+focus = [43, 43]
+
+[[step]]
+say = "Verify it. With a board and the two resistors, it would print the millivolts at the pin and at the battery once a second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Three rules, then. Keep what you measure inside the range that can be trusted. Ask for calibrated millivolts and not for raw steps. And average. For work that needs real precision, use a converter outside the chip, such as the ADS1115 from the lesson on a finer converter."
+
+[[step]]
+say = "An analog reading is an estimate. Know its range, straighten it, and steady it."
+
+[step.quiz]
+ask = "On a first ESP32 with the strongest attenuation, a sensor gives 3.0 volts. What will the reading be like?"
+choices = ["Too low and flattened, because it is above the range that can be trusted", "Exact", "Twice too high"]
+right = 0
+why = "Above about 2.45 volts that converter no longer follows the voltage. A divider of two resistors brings the signal back into range."
+
+[code.main]
+esp = "@millivolts"

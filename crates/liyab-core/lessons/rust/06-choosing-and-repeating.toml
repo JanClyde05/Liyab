@@ -1,0 +1,156 @@
+id = "choosing-and-repeating"
+title = "Choosing and repeating: if, loop, while, for"
+shelf = "rust"
+minutes = 9
+about = "The four ways a program leaves the straight line from top to bottom, and why a number is not a yes or a no."
+sources = ["The Rust Programming Language, 3.5: Control Flow", "Rust by Example: Flow of Control"]
+families = ["esp"]
+
+[[step]]
+say = "A program that only runs from top to bottom cannot do much. It has to choose, and it has to repeat. Rust has one way to choose, if, and three ways to repeat: loop, for and while. This sketch uses all four."
+code = "flow"
+
+[[step]]
+say = "loop you know already: it repeats for ever. A program on a chip has no end to come to, so its main function closes with a loop."
+focus = [19, 19]
+
+[[step]]
+say = "if chooses. The percent sign gives the remainder of a division, so the remainder of round divided by 2 is nought for even rounds. The two equals signs ask whether two things are the same, and the answer is true or false."
+focus = [23, 27]
+
+[[step]]
+say = "for repeats once for each item of something. Nought, two dots, three is a range: 0, 1 and 2. It stops before the 3. That surprises everybody once."
+focus = [30, 36]
+
+[[step]]
+say = "while repeats for as long as its question stays true. Here it counts left down to nought. If the question is false at the start, the body does not run at all."
+focus = [39, 43]
+
+[[step]]
+say = "Verify it. On a board, the light flashes three times in every round, and the serial monitor says what each loop is doing."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "In some languages a number can stand in for yes and no: nought is no, anything else is yes. I have taken the comparison out of the if. Verify, and see what Rust thinks of that."
+code = "number"
+focus = [23, 23]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Rust wants a real true or false after if. It will not guess what you mean by a bare number, because that guess is behind many old bugs. Put the comparison back, the two equals signs and a nought after the 2. Then verify."
+focus = [23, 23]
+check = "builds"
+do = "Change the line to if round % 2 == 0 { and press Verify."
+
+[[step]]
+say = "Choose, and repeat. Every program ever written is built from those two and a great deal of patience."
+
+[step.quiz]
+ask = "How many times does the body of for n in 0..5 run?"
+choices = ["4 times", "5 times", "6 times"]
+right = 1
+why = "The range 0..5 holds 0, 1, 2, 3 and 4. That is five numbers, and the end is not one of them."
+
+[code.flow]
+esp = '''
+//! Choosing and repeating: if, loop, for and while.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let mut round: u32 = 0;
+    loop {
+        round += 1;
+
+        // if chooses. What follows it has to be true or false.
+        if round % 2 == 0 {
+            println!("round {} is even", round);
+        } else {
+            println!("round {} is odd", round);
+        }
+
+        // for repeats once for each item of a range: 0, 1 and 2.
+        for flash in 0..3 {
+            led.set_level({{LED_ON}});
+            delay.delay_millis(80);
+            led.set_level({{LED_OFF}});
+            delay.delay_millis(80);
+            println!("  flash {}", flash);
+        }
+
+        // while repeats for as long as something stays true.
+        let mut left = round % 4;
+        while left > 0 {
+            println!("  {} to go", left);
+            left -= 1;
+        }
+
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.number]
+esp = '''
+//! Choosing and repeating: if, loop, for and while.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let mut round: u32 = 0;
+    loop {
+        round += 1;
+
+        // if chooses. What follows it has to be true or false.
+        if round % 2 {
+            println!("round {} is even", round);
+        } else {
+            println!("round {} is odd", round);
+        }
+
+        // for repeats once for each item of a range: 0, 1 and 2.
+        for flash in 0..3 {
+            led.set_level({{LED_ON}});
+            delay.delay_millis(80);
+            led.set_level({{LED_OFF}});
+            delay.delay_millis(80);
+            println!("  flash {}", flash);
+        }
+
+        // while repeats for as long as something stays true.
+        let mut left = round % 4;
+        while left > 0 {
+            println!("  {} to go", left);
+            left -= 1;
+        }
+
+        delay.delay_millis(1000);
+    }
+}
+'''

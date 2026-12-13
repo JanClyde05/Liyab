@@ -1,0 +1,33 @@
+# The Liyab kit, as it is tested on this computer: `cargo test` in this folder.
+#
+# In a sketch the kit is a crate of its own beside the sketch, with a manifest and a
+# `board.rs` that Liyab writes for the board that was chosen (see `project.rs`).
+
+[package]
+name = "liyab"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["host"]
+host = ["critical-section/std"]
+esp = []
+rp = []
+stm = []
+stm-f1 = []
+stm-f4 = []
+esp32 = []
+esp32c3 = []
+esp32c6 = []
+esp32s2 = []
+esp32s3 = []
+
+[dependencies]
+embedded-hal = "1.0.0"
+critical-section = "1.2.0"
+
+# This folder is not part of the workspace of Liyab itself.
+[workspace]

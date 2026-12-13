@@ -1,0 +1,55 @@
+id = "a-web-server"
+title = "A web server: the board serves a page"
+shelf = "esp"
+minutes = 9
+about = "The board waits for a browser on your network, and answers it with a page made at that moment."
+sources = ["embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns", "RFC 1945 and RFC 9110: HTTP", "RFC 1035: Domain names", "esp-hal examples: wifi embassy access point and server"]
+families = ["esp"]
+
+[[step]]
+say = "Turn it round. Instead of asking a server, the board is the server. Any phone or laptop on your network types the board's address into a browser, and the board answers with a page. No app, no cable, no cloud."
+code = "main"
+
+[[step]]
+say = "A server waits. accept sleeps until somebody connects to port 80, the port a browser uses when you name no other."
+focus = [78, 80]
+
+[[step]]
+say = "The browser speaks first, as you know from the last lesson. The board reads its request. This server only prints the first line of it."
+focus = [83, 86]
+
+[[step]]
+say = "Then the answer, put together as text: a status line with 200 OK, a header that says what follows is HTML, an empty line, and the page."
+focus = [90, 98]
+
+[[step]]
+say = "The page is made at that moment, so it can show live values: how long the board has been running, and how many visits there have been. Put the reading of a sensor in the same place, and you have a thermometer with a web page."
+focus = [96, 97]
+
+[[step]]
+say = "Then the board hangs up. flush sends what is still waiting, close says that we are done, and after a short pause abort frees the socket for the next visitor."
+focus = [102, 105]
+
+[[step]]
+say = "And round again, with a fresh socket. One visitor at a time: a second browser waits its turn for a fraction of a second. For a device on a desk, that is plenty."
+focus = [74, 74]
+
+[[step]]
+say = "Verify it. With a board, the serial monitor would print its address. Typed into a browser, that address would show the page, and the count would go up with every reload."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "This works inside your own network. From outside, your router keeps strangers out, and that is a good thing: this little server has no password and no encryption. To reach a device from far away, let the device call out instead, with MQTT. That comes soon."
+
+[[step]]
+say = "Wait for a visitor, read the request, write the answer, hang up."
+
+[step.quiz]
+ask = "Which port does a browser use for http when the address names none?"
+choices = ["80", "8080", "443"]
+right = 0
+why = "80 is the port of plain HTTP. 443 is the port of HTTPS."
+
+[code.main]
+esp = "@web-server"

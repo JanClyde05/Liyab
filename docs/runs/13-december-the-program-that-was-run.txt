@@ -1,0 +1,71 @@
+The program that the scripts ran, and the program that is in target\release now.
+13 December 2026.
+
+The program that is handed over is target\release\liyab.exe, linked at 11:06:15:
+  24,495,104 bytes, sha256 f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d
+
+It is the fourth build of that day, and the first with Lia drawn at the pixel size of Kisla and Rami,
+which the owner chose that morning. Two files of code changed for it: crates\liyab-mascot\src\lib.rs,
+where she is drawn, and one line of numbers with its comment in crates\liyab-app\src\motion.rs, the
+part of her picture that the close view shows. Nothing in crates\liyab-core changed.
+
+Every script was run with that very file, at four sizes of window, from 11:09 to 11:17
+(13-december-scripts-at-four-sizes.log). The scripts run a copy, scratch\liyab-run.exe, so that the
+program can be built again while a script works. The copy and the file in target\release have the same
+sha256: true. Nothing was built after the run.
+
+The runs that came after used the same file: the workbench script, the picture race, the expect on
+something false and the start without a script (13-december-after-the-scripts.log), the first Verify in
+an empty home (13-december-first-verify-in-a-fresh-home.log), and the cost of a frame once more at 1280
+by 720 (13-december-frame-cost.txt).
+
+One script, 10-lia, was also run alone at 11:07, before the others, to see her in her room before
+seven minutes were spent on all ten. Its pictures were looked at, and the run of all ten wrote over them.
+
+Not run again that day: tools\check-all.cmd, which builds every example, every program of every lesson
+and every library for six boards. It uses target\release\liyab-check.exe, and that file did not change
+when the application was built again:
+  3,594,240 bytes, written 05:14:30, sha256 4e0aaa4e954452f3e7742fbedffe40db6596f614e6202af08b4251dd34875ec9
+
+How it came to four builds that day:
+
+  05:36:18  24,498,176 bytes  sha256 58e20dc7aaedf3e26027f79f91c94dddeb109a17e89e70b903804145a13bb28e
+            Every script was run with it at four sizes.
+
+  06:02:27  24,498,176 bytes  sha256 825067960e0d9d03530b71bf50842ccbc40b3269b16efc2c3aa36a01e7a04ddd
+            One comment was corrected, the first lines of crates\liyab-app\src\voice.rs, which said
+            when Lia speaks and had it wrong. 24 bytes differ from the build before, and every one of
+            them is the time or the number the linker gives a link. The code and the data are the same,
+            so nothing had to be run again. The tests were run again all the same.
+
+  06:23:30  24,497,664 bytes  sha256 0265f6a6899630cc51338abbaed00922f5ac204972299ddc38d1ea07123565ec
+            Two sentences were corrected that show when the pointer rests on Lia. They said that
+            dragging turns her, and the drawn Lia does not turn. With them a comment in
+            crates\liyab-app\src\script.rs and one test of the mascot, which listed 22 of her 23 poses.
+            A sentence of another length moves what comes after it in the file:
+
+  section     06:02 build  06:23 build
+  .text        9,606,144    9,606,144   61,212 bytes differ
+  .rdata      14,385,664   14,385,664   4,305,279 bytes differ
+  .data            6,656        6,656   128 bytes differ
+  .pdata         417,280      417,280   51,982 bytes differ
+  .fptable           512          512   identical
+  .rsrc           43,520       43,520   identical
+  .reloc          37,376       36,864   another length, by -512 bytes
+
+            So this is another program as far as its bytes go, and nothing that was seen of the build
+            before could be said of it. Everything of the window was run again with it, and the
+            pictures were compared with those of the run before and looked at again.
+
+            It was the program that was handed over until 11:06. Its logs are kept beside the new ones,
+            under names that end in "before-the-small-lia".
+
+  11:06:15  24,495,104 bytes  sha256 f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d
+            Lia drawn again as the owner chose her: 26 rows tall and 12 wide, and each pixel of hers
+            handed to the window as four. The file is 2,560 bytes shorter. The file of 06:23 was not
+            kept, so the two could not be laid side by side section by section, as the two before were.
+            It is another program, and nothing that was seen of the build before could be said of it.
+            Everything of the window was run again with it.
+
+Checked again at 11:38:23, after the documents were written: target\release\liyab.exe is still the file
+of 11:06:15 with that sha256, and so is the copy the scripts ran.

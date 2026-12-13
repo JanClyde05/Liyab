@@ -1,0 +1,145 @@
+id = "integer-overflow"
+title = "Integer overflow: checked, wrapping, saturating"
+shelf = "rust"
+minutes = 9
+about = "What happens when a number does not fit any more, and how to say which behaviour you mean."
+sources = ["The Rust Programming Language, 3.2: Integer Overflow", "Rust std documentation: u8, wrapping_add, saturating_add, checked_add"]
+families = ["esp"]
+
+[[step]]
+say = "A u8 holds 0 to 255. Add one to 255, and there is no room for the answer. That is overflow, and it has brought down rockets. Rust lets you choose what happens at the edge, and gives each choice a name."
+code = "edges"
+
+[[step]]
+say = "wrapping_add goes round: after 255 comes 0. That is right for a counter of ticks, where only differences matter."
+focus = [22, 22]
+
+[[step]]
+say = "saturating_add stops at the edge and stays there. That is right for a brightness or a volume. Nobody wants a lamp that goes dark because it was turned up once too often."
+focus = [25, 25]
+
+[[step]]
+say = "checked_mul answers with an Option: Some with the result if it fits, and None if it does not. That is right when a wrong number would do harm and you want to decide for yourself."
+focus = [28, 31]
+
+[[step]]
+say = "And a trick worth knowing. To measure time with a counter that goes round, subtract with wrapping_sub. The difference comes out right even when the counter has passed zero in between."
+focus = [35, 36]
+
+[[step]]
+say = "And a plain plus? Rust can check every sum and stop the program when one overflows, and in a test build it does. The fast build that goes onto a chip does not check, and the number quietly goes round. So where an edge can be reached, do not leave it to chance. Say which behaviour you mean."
+
+[[step]]
+say = "Verify it. The counter would go round past zero, while the level climbs to 255 and stays."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Some overflows the compiler sees for itself. I have started level at 300. Verify."
+code = "big"
+focus = [18, 18]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "300 can never be in a u8, so the program is refused before it reaches a chip. Change it back."
+focus = [18, 18]
+check = "builds"
+do = "Change 300 back to 250 and press Verify."
+
+[[step]]
+say = "Round, stop, or tell me: at an edge, choose one on purpose."
+
+[step.quiz]
+ask = "A brightness is a u8 at 250, and it is turned up by 10. Which call gives 255?"
+choices = ["saturating_add(10)", "wrapping_add(10)", "checked_add(10)"]
+right = 0
+why = "Saturating stops at the largest value. Wrapping would give 4, and checked would give None."
+
+[code.edges]
+esp = '''
+//! Integer overflow: checked, wrapping, saturating.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut counter: u8 = 250;
+    let mut level: u8 = 250;
+
+    loop {
+        // Goes round: after 255 comes 0. Right for a counter of ticks.
+        counter = counter.wrapping_add(4);
+
+        // Stops at the edge. Right for a brightness or a volume.
+        level = level.saturating_add(4);
+
+        // Says whether it fitted. Right when a wrong number would do harm.
+        match counter.checked_mul(3) {
+            Some(tripled) => println!("counter {}, three times is {}", counter, tripled),
+            None => println!("counter {}, three times does not fit", counter),
+        }
+        println!("level {}", level);
+
+        // A difference in time that survives the counter going round.
+        let earlier: u8 = 250;
+        println!("{} ticks since 250", counter.wrapping_sub(earlier));
+
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.big]
+esp = '''
+//! Integer overflow: checked, wrapping, saturating.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut counter: u8 = 250;
+    let mut level: u8 = 300;
+
+    loop {
+        // Goes round: after 255 comes 0. Right for a counter of ticks.
+        counter = counter.wrapping_add(4);
+
+        // Stops at the edge. Right for a brightness or a volume.
+        level = level.saturating_add(4);
+
+        // Says whether it fitted. Right when a wrong number would do harm.
+        match counter.checked_mul(3) {
+            Some(tripled) => println!("counter {}, three times is {}", counter, tripled),
+            None => println!("counter {}, three times does not fit", counter),
+        }
+        println!("level {}", level);
+
+        // A difference in time that survives the counter going round.
+        let earlier: u8 = 250;
+        println!("{} ticks since 250", counter.wrapping_sub(earlier));
+
+        delay.delay_millis(1000);
+    }
+}
+'''

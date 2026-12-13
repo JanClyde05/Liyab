@@ -1,0 +1,6 @@
+{
+ "pwm/2": {
+  "mark": "d40a46659447c16b7ec6",
+  "why": "Every word was heard. The recogniser wrote the numbers as figures (5%, 10,000, 500, 9,500) where the caption spells them out, and the comparison counts figures as other words. Judged by reading what the recogniser wrote, not by listening."
+ }
+}

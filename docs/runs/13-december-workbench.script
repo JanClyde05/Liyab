@@ -1,0 +1,30 @@
+# Lia's workbench by script: the drag, the close view, and the drag in the close view.
+# No port is opened.
+board esp32-c3-supermini
+example blink
+side lia
+wait 7.0
+turn 3
+wait 0.15
+shot scratch\shots\workbench\1-pulled-left.png
+wait 2.0
+turn 21
+wait 0.15
+shot scratch\shots\workbench\2-pulled-right.png
+wait 2.0
+camera
+wait 0.6
+shot scratch\shots\workbench\3-close-view.png
+turn 3
+wait 0.15
+shot scratch\shots\workbench\4-close-view-pulled-left.png
+wait 2.0
+camera
+wait 0.6
+shot scratch\shots\workbench\5-whole-again.png
+side ask
+wait 1.0
+turn 21
+wait 0.15
+shot scratch\shots\workbench\6-ask-pulled-right.png
+quit

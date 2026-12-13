@@ -1,0 +1,48 @@
+id = "a-real-time-clock"
+title = "A real-time clock (DS3231)"
+shelf = "parts"
+minutes = 8
+about = "A chip that keeps the date and time on a coin cell, numbers kept as decimal figures, and setting it once."
+sources = ["Analog Devices: DS3231 datasheet", "impl Rust for ESP32: RTC", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "A chip counts time well, but only while it has power, and it has no idea what day it is. A real-time clock is a small chip with a coin cell that keeps the date and the time for years, whether your board is on or off."
+code = "clock"
+
+[[step]]
+say = "The time sits in seven registers, from 0 upwards: second, minute, hour, weekday, day, month, year. One read fetches all seven."
+focus = [55, 56]
+
+[[step]]
+say = "The clock keeps each number as two decimal figures of four bits each. 0x59 means 59, not 89. This is called BCD. To get the number, the upper figure times ten plus the lower one."
+focus = [27, 29]
+
+[[step]]
+say = "map does the same thing to every item of an array and gives a new array. So one line turns seven BCD bytes into seven plain numbers, and gives each its name."
+focus = [58, 58]
+
+[[step]]
+say = "The colon, a nought and a 2 in the braces mean: two places, with a nought in front where needed. So five past nine is printed as 09:05, and not as 9:5."
+focus = [59, 59]
+
+[[step]]
+say = "The clock is set by writing the same seven registers. That is done once. With SET left true, every restart of the board would put the clock back to the same moment."
+focus = [23, 24]
+
+[[step]]
+say = "Verify it. On a board with the clock set, the date and the time are printed every second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "With a real-time clock, a data logger can say when each reading was taken, and an alarm can ring at seven in the morning."
+
+[step.quiz]
+ask = "A register of the clock holds 0x47. Which number is meant?"
+choices = ["71", "47", "4.7"]
+right = 1
+why = "In BCD each half of the byte is one decimal figure: 4 and 7, so 47."
+
+[code.clock]
+esp = "@ds3231"

@@ -1,0 +1,50 @@
+id = "timers-and-tickers"
+title = "Timers and tickers"
+shelf = "async"
+minutes = 8
+about = "Two ways to wait: for a while from now, or until the next beat. Only one of them keeps time."
+sources = ["embassy-time documentation: Timer, Ticker, Instant", "The Embassy Book: Time-keeping"]
+families = ["esp"]
+
+[[step]]
+say = "Waiting is most of what a small program does. Embassy has two ways to wait, and they differ in a way that matters as soon as something has to happen at a steady rate."
+code = "main"
+
+[[step]]
+say = "Timer after waits for a length of time, counted from now. This loop works for 40 milliseconds and then waits 500. So one round takes 540, and five rounds take 2700, not 2500."
+focus = [36, 40]
+
+[[step]]
+say = "For a blinking light, nobody minds. For a clock, for a sensor read a hundred times a second, or for a motor, the error adds up round after round. That is called drift."
+
+[[step]]
+say = "A Ticker keeps a beat. It is made once, with the length of the beat."
+focus = [45, 45]
+
+[[step]]
+say = "next waits until the next beat is due, however long the work before it took. The work takes 40 milliseconds, so next waits only 460. Every round is 500, for ever."
+focus = [50, 50]
+
+[[step]]
+say = "Every ten beats the program prints how long they took. It would be 5000 milliseconds, then 10000, and so on, with no drift."
+focus = [52, 55]
+
+[[step]]
+say = "Instant now marks a moment, and elapsed says how long ago it was. That is how this program measures itself. There is also Timer at, which waits until a moment you name."
+
+[[step]]
+say = "Verify it. The first line in the serial monitor would say 2700 milliseconds for five rounds, and after that every ten beats would take 5000."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A Timer for a pause. A Ticker for a rhythm."
+
+[step.quiz]
+ask = "A loop reads a sensor, which takes 20 ms, and then awaits Timer::after of 100 ms. How long is one round?"
+choices = ["120 ms", "100 ms", "80 ms"]
+right = 0
+why = "Timer after counts from the moment it is called, so the work comes on top. A Ticker would keep the round at 100."
+
+[code.main]
+esp = "@async-ticker"

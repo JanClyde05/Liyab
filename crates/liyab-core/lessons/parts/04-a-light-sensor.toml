@@ -1,0 +1,40 @@
+id = "a-light-sensor"
+title = "A light sensor (LDR)"
+shelf = "parts"
+minutes = 7
+about = "A resistor that changes with light, in a divider, and two limits that stop a light from flickering at dusk."
+sources = ["impl Rust for ESP32: LDR", "esp-hal 1.2.3: analog::adc"]
+families = ["esp"]
+
+[[step]]
+say = "A light-dependent resistor, an LDR, lets more current through the more light falls on it. By itself it gives no voltage to measure. In a row with an ordinary resistor it does: the two share the supply, and the share changes with the light."
+code = "ldr"
+
+[[step]]
+say = "The LDR goes from 3.3 volts to the pin, and a resistor of 10 kilohms from the pin to ground. In bright light the LDR is small beside the resistor, and the pin is pulled up towards 3.3 volts. In the dark it is large, and the pin sinks towards ground."
+focus = [3, 4]
+
+[[step]]
+say = "Two limits are set, as shares of the full reading. Below 30 percent the room counts as dark. Above 40 it counts as light."
+focus = [21, 22]
+
+[[step]]
+say = "Why two limits and not one? At dusk the reading hovers. With a single limit the light would flicker as the reading crossed it back and forth. With two, it switches on at one and off at the other, and stays as it is in between. This is called hysteresis."
+focus = [38, 41]
+
+[[step]]
+say = "Verify it. On a board, cover the sensor with your hand and the light of the board comes on."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Rooms differ. With a board you would watch the numbers in the serial monitor, once with the room lit and once with your hand over the sensor, and put the two limits between them."
+
+[step.quiz]
+ask = "The reading is 35 percent and the light is on. What happens next?"
+choices = ["It goes off", "It stays on", "It blinks"]
+right = 1
+why = "35 lies between the two limits, where nothing changes. The light stays as it was."
+
+[code.ldr]
+esp = "@ldr"

@@ -1,0 +1,167 @@
+id = "option"
+title = "Option: a value that may not be there"
+shelf = "rust"
+minutes = 9
+about = "Some and None: how Rust says that there may be no answer, and how the value is taken out safely."
+sources = ["The Rust Programming Language, 6.1: Defining an Enum (Option)", "Rust by Example: Option"]
+families = ["esp"]
+
+[[step]]
+say = "Sometimes there is no answer. Which reading is the first above a limit? Perhaps none is. In C you would hand back minus one and hope that the caller checks. Rust has a type for it: Option. It is either Some, with a value inside, or None."
+code = "found"
+
+[[step]]
+say = "The arrow says that this function gives an Option of a usize: a place in the list, or nothing. Nobody who calls it can forget the second case, because what comes back is not a plain number."
+focus = [13, 13]
+
+[[step]]
+say = "When a reading is above the limit, the function hands back Some with the place inside. If the loop ends without finding one, the last line gives None."
+focus = [16, 19]
+
+[[step]]
+say = "The most complete way to open an Option is match. One arm for Some, which gives the value inside a name, and one arm for None. Leave either out and the program does not build."
+focus = [30, 33]
+
+[[step]]
+say = "When only one case matters, if let is shorter. Read it as: if this is Some, call what is inside place, and run the block. If it is None, the block is skipped."
+focus = [35, 37]
+
+[[step]]
+say = "And when there is a sensible value to use instead, unwrap_or names it. What comes out is a plain number, with no Option round it."
+focus = [39, 39]
+
+[[step]]
+say = "There is also plain unwrap. It takes the value out, and if there is none, it stops the whole program. Fine for a first try on your desk. Not for a device that has to keep running."
+
+[[step]]
+say = "Rust itself answers with an Option in many places. The last item of a slice may not exist, because a slice can be empty. So last gives an Option, and printing it with a question mark in the braces shows Some or None."
+focus = [42, 43]
+
+[[step]]
+say = "Verify it. In the serial monitor the four answers would come every three seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now a slip that C would let through. I am adding one to the answer of the function, as if it were a number. Verify."
+code = "plus"
+focus = [39, 39]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "It will not add one to an Option, and it is right: what is None plus one? The value has to be taken out first. Put unwrap_or back, and verify."
+focus = [39, 39]
+check = "builds"
+do = "Change the line to: let place = first_above(&readings, 5000).unwrap_or(0); and press Verify."
+
+[[step]]
+say = "With Option, the case of no answer is part of the type. The compiler will not let it be forgotten."
+
+[step.quiz]
+ask = "A function returns Option<u16>. What can you not do with what it gives?"
+choices = ["Add to it before saying what happens when it is None", "Match on it", "Print it with {:?}"]
+right = 0
+why = "An Option is not a number. The value has to be taken out, and the case of None dealt with, before it can be used as one."
+
+[code.found]
+esp = '''
+//! Option: a value that may not be there.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// The place of the first reading above a limit, if there is one.
+fn first_above(readings: &[u16], limit: u16) -> Option<usize> {
+    for (place, &reading) in readings.iter().enumerate() {
+        if reading > limit {
+            return Some(place);
+        }
+    }
+    None
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings = [410, 455, 1280, 990];
+
+    loop {
+        match first_above(&readings, 1000) {
+            Some(place) => println!("reading {} is above 1000", place),
+            None => println!("nothing is above 1000"),
+        }
+
+        if let Some(place) = first_above(&readings, 400) {
+            println!("the first above 400 is at {}", place);
+        }
+
+        let place = first_above(&readings, 5000).unwrap_or(0);
+        println!("with a limit of 5000 we fall back to {}", place);
+
+        let last = readings.last().copied();
+        println!("the last reading: {:?}", last);
+
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.plus]
+esp = '''
+//! Option: a value that may not be there.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// The place of the first reading above a limit, if there is one.
+fn first_above(readings: &[u16], limit: u16) -> Option<usize> {
+    for (place, &reading) in readings.iter().enumerate() {
+        if reading > limit {
+            return Some(place);
+        }
+    }
+    None
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings = [410, 455, 1280, 990];
+
+    loop {
+        match first_above(&readings, 1000) {
+            Some(place) => println!("reading {} is above 1000", place),
+            None => println!("nothing is above 1000"),
+        }
+
+        if let Some(place) = first_above(&readings, 400) {
+            println!("the first above 400 is at {}", place);
+        }
+
+        let place = first_above(&readings, 5000) + 1;
+        println!("with a limit of 5000 we fall back to {}", place);
+
+        let last = readings.last().copied();
+        println!("the last reading: {:?}", last);
+
+        delay.delay_millis(3000);
+    }
+}
+'''

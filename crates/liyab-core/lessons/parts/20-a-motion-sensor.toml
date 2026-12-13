@@ -1,0 +1,44 @@
+id = "a-motion-sensor"
+title = "A PIR motion sensor"
+shelf = "parts"
+minutes = 6
+about = "A sensor that notices warm things moving: one wire to read, and acting on the change and not on the level."
+sources = ["impl Rust for ESP32: PIR sensor", "Adafruit: PIR motion sensor guide", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "Everything warm gives off infrared light, which we cannot see. A PIR sensor looks at it through a ribbed plastic dome and notices when the picture changes: when something warm moves. It does not measure distance or heat. It says movement, or none."
+code = "pir"
+
+[[step]]
+say = "The module does all the work and gives one wire: high while it sees movement, low otherwise. So it is read like a button. The pull-down keeps the pin low should the wire come loose."
+focus = [24, 24]
+
+[[step]]
+say = "The program remembers what it last saw, and acts only when that changes. Without this it would print movement twenty times a second for as long as you wave."
+focus = [31, 32]
+
+[[step]]
+say = "The two orange screws on the module set how far it sees, and for how long its output stays high after the last movement: from a few seconds to several minutes. For all of that time the sketch sees one long movement."
+focus = [33, 39]
+
+[[step]]
+say = "The module is fed with 5 volts, but its output is a signal of 3.3 volts, so it may go straight to a pin. After power on it needs up to a minute to settle, and may give false alarms until then."
+focus = [3, 4]
+
+[[step]]
+say = "Verify it. On a board, the light comes on when you walk past and goes off some seconds later."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A light that switches on in a corridor, an alarm, a display that wakes when somebody comes near: all of them start with this one wire."
+
+[step.quiz]
+ask = "What does a PIR sensor notice?"
+choices = ["Any object in front of it", "Warm things that move", "Loud sounds"]
+right = 1
+why = "It compares the infrared light of two halves of its view. Only something warm that moves across changes that."
+
+[code.pir]
+esp = "@pir"

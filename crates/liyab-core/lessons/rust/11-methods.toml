@@ -1,0 +1,176 @@
+id = "methods"
+title = "Methods: what a value can do"
+shelf = "rust"
+minutes = 10
+about = "Functions that belong to a type: one that makes a value, one that looks at it, one that changes it."
+sources = ["The Rust Programming Language, 5.3: Method Syntax", "Rust by Example: Methods"]
+families = ["esp"]
+
+[[step]]
+say = "A struct says what a thing is made of. Methods say what it can do. They are functions that belong to a type, and they are called with a dot after a value."
+code = "blinker"
+
+[[step]]
+say = "impl opens the block in which the methods of Blinker are written."
+focus = [19, 19]
+
+[[step]]
+say = "A function in that block that has no self is called on the type itself, with two colons. By custom, the one that makes a new value is called new. Self with a capital is short for the type."
+focus = [21, 23]
+
+[[step]]
+say = "period has ampersand self as its first parameter. That is the value the method was called on, borrowed to be looked at. It reads two fields and changes nothing."
+focus = [26, 28]
+
+[[step]]
+say = "flash has ampersand mut self. It borrows the value to change it, because it counts its flashes. It is also lent the light and the delay, which it needs for its work."
+focus = [31, 37]
+
+[[step]]
+say = "The calls read almost like sentences: blinker, flash. The value in front of the dot becomes self."
+focus = [50, 53]
+
+[[step]]
+say = "Verify it. On a board, the light flashes twice a second, and every tenth flash is counted out loud."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A method that changes its value needs a value that may change. I have taken the mut away from blinker. Verify."
+code = "fixed"
+focus = [46, 46]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "flash wants to borrow blinker to change it, and blinker was not declared as something that changes. You have met this error before, on a pin. Put mut back after let, and verify."
+focus = [46, 46]
+check = "builds"
+do = "Change let blinker to let mut blinker and press Verify."
+
+[[step]]
+say = "Data and what can be done with it, kept in one place. Every driver in these lessons is built like this."
+
+[step.quiz]
+ask = "Which first parameter has a method that only reads its value?"
+choices = ["&self", "&mut self", "No parameter at all"]
+right = 0
+why = "&self borrows the value to look at it. &mut self borrows it to change it, and needs the value to be declared with mut."
+
+[code.blinker]
+esp = '''
+//! Methods: what a value can do.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// A light that flashes, and counts its flashes.
+struct Blinker {
+    on_for: u32,
+    off_for: u32,
+    flashes: u32,
+}
+
+impl Blinker {
+    /// Makes one. Called on the type itself.
+    fn new(on_for: u32, off_for: u32) -> Self {
+        Blinker { on_for, off_for, flashes: 0 }
+    }
+
+    /// Only looks: it borrows the value.
+    fn period(&self) -> u32 {
+        self.on_for + self.off_for
+    }
+
+    /// Changes the value: it borrows it to change.
+    fn flash(&mut self, led: &mut Output<'_>, delay: &Delay) {
+        led.set_level({{LED_ON}});
+        delay.delay_millis(self.on_for);
+        led.set_level({{LED_OFF}});
+        delay.delay_millis(self.off_for);
+        self.flashes += 1;
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let mut blinker = Blinker::new(100, 400);
+    println!("one flash takes {} ms", blinker.period());
+
+    loop {
+        blinker.flash(&mut led, &delay);
+        if blinker.flashes % 10 == 0 {
+            println!("{} flashes", blinker.flashes);
+        }
+    }
+}
+'''
+
+[code.fixed]
+esp = '''
+//! Methods: what a value can do.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// A light that flashes, and counts its flashes.
+struct Blinker {
+    on_for: u32,
+    off_for: u32,
+    flashes: u32,
+}
+
+impl Blinker {
+    /// Makes one. Called on the type itself.
+    fn new(on_for: u32, off_for: u32) -> Self {
+        Blinker { on_for, off_for, flashes: 0 }
+    }
+
+    /// Only looks: it borrows the value.
+    fn period(&self) -> u32 {
+        self.on_for + self.off_for
+    }
+
+    /// Changes the value: it borrows it to change.
+    fn flash(&mut self, led: &mut Output<'_>, delay: &Delay) {
+        led.set_level({{LED_ON}});
+        delay.delay_millis(self.on_for);
+        led.set_level({{LED_OFF}});
+        delay.delay_millis(self.off_for);
+        self.flashes += 1;
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let blinker = Blinker::new(100, 400);
+    println!("one flash takes {} ms", blinker.period());
+
+    loop {
+        blinker.flash(&mut led, &delay);
+        if blinker.flashes % 10 == 0 {
+            println!("{} flashes", blinker.flashes);
+        }
+    }
+}
+'''

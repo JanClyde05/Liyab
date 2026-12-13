@@ -1,0 +1,52 @@
+id = "a-gps-module"
+title = "Talking to a GPS module (NMEA)"
+shelf = "parts"
+minutes = 9
+about = "A module that sends its position as lines of text: taking a line apart at its commas, and turning text into numbers."
+sources = ["u-blox: NEO-6 receiver description, NMEA protocol", "NMEA 0183: the GGA sentence", "The Rust Programming Language, 13.2: Iterators"]
+families = ["esp"]
+
+[[step]]
+say = "A GPS module listens to satellites and works out where it is. Once a second it reports, as plain lines of text over a serial port at 9600 baud. The format of those lines is called NMEA, and it is decades old."
+code = "gps"
+
+[[step]]
+say = "The lines are gathered as in the last lesson, a byte at a time until the newline. The module sends several kinds. The one whose name ends in GGA holds the fix: time, place, and how many satellites."
+focus = [57, 62]
+
+[[step]]
+say = "The parts of a line are parted by commas. split cuts the text at each comma and hands the pieces over one at a time. next takes the following piece. It gives an Option, because the pieces may run out."
+focus = [29, 34]
+
+[[step]]
+say = "Every next is followed by a question mark. A line cut short by a bad connection has too few pieces, and then the function stops and hands back None instead of working with half a line."
+focus = [35, 38]
+
+[[step]]
+say = "The place is written in an odd way: degrees and minutes run together. 1435.9712 means 14 degrees and 35.9712 minutes. So the text is cut after the degrees, both halves are made into numbers, and the minutes are divided by 60."
+focus = [20, 23]
+
+[[step]]
+say = "parse turns text into a number, and can fail, if the text is not a number. get takes a part of the text and gives None if it is too short. Each can go wrong, and each is followed by a question mark."
+focus = [21, 22]
+
+[[step]]
+say = "South and west are given as negative numbers, as maps on a computer expect them."
+focus = [24, 24]
+
+[[step]]
+say = "Verify it. A module indoors may never get a fix. Near a window it takes a few minutes the first time."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Text in, cut at a mark, each piece made into a number, every step allowed to fail. You have written a parser, and a careful one."
+
+[step.quiz]
+ask = "The module writes the latitude as 0730.6000. What is that in degrees?"
+choices = ["7.51 degrees", "730.6 degrees", "7.306 degrees"]
+right = 0
+why = "The first two figures are degrees: 7. The rest are minutes: 30.6, which divided by 60 is 0.51."
+
+[code.gps]
+esp = "@gps"

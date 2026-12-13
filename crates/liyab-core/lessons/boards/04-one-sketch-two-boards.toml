@@ -1,0 +1,48 @@
+id = "one-sketch-two-boards"
+title = "One sketch, two boards"
+shelf = "boards"
+minutes = 5
+about = "The same sketch built for an ESP32 and for a Pico, and the rule that makes it possible."
+sources = ["crates/liyab-core/kit/src/lib.rs", "The embedded-hal documentation"]
+families = ["esp", "rp"]
+
+[[step]]
+say = "A sketch written for one chip does not build for another. The pins have other names, the libraries are others, and so is the way a program starts. The kit is one answer to that."
+show = "lia"
+
+[[step]]
+say = "This sketch reads a knob. It names no chip and no pin number. It builds for an E S P thirty two and for a Raspberry Pi Pico exactly as it stands."
+code = "knob"
+show = "editor"
+
+[[step]]
+say = "The name in the brackets is the pin that measures a voltage on your board. On the small E S P thirty two C three that is pin three. On a Pico it is pin twenty six. The wiring at the top of the sketch always shows yours."
+focus = [13, 13]
+
+[[step]]
+say = "This line gives the voltage at the pin. Under it, each chip measures in its own way, with its own number of bits and its own correction. The kit turns them all into millivolts."
+focus = [15, 15]
+
+[[step]]
+say = "Build it for the board that you have chosen at the top."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "What lets one sketch fit many boards is a rule, not a trick. Everything that differs is kept in one place. In the kit that place is one small file for the board, and one for the kind of chip."
+
+[[step]]
+say = "The libraries under the kit have the same idea, larger. It is called embedded hal: a set of names for pins and buses that the library of every chip fills in. A driver written against those names works on all of them."
+
+[[step]]
+say = "Keep what differs apart from what does not, and the rest of a program can travel."
+
+[step.quiz]
+ask = "Where does the kit keep what differs between two boards?"
+choices = ["In every sketch.", "In one file for the board, written by Liyab.", "Nowhere: all boards are the same."]
+right = 1
+why = "The sketch stays the same because the differences are kept apart from it."
+
+[code.knob]
+kit = "@kit-knob"

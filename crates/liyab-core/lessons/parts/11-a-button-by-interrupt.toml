@@ -1,0 +1,58 @@
+id = "a-button-by-interrupt"
+title = "A button by interrupt"
+shelf = "parts"
+minutes = 10
+about = "The chip tells the program that the button went down, instead of the program asking again and again."
+sources = ["esp-hal 1.2 examples: gpio interrupt", "The Embedded Rust Book, 2.4: Concurrency", "impl Rust for ESP32: interrupts"]
+families = ["esp"]
+
+[[step]]
+say = "Until now the program has asked the button, again and again, whether it is pressed. That is called polling. While the program is busy with something slow, a short press goes by unseen. An interrupt turns it round: the chip tells the program."
+code = "main"
+
+[[step]]
+say = "This function is a handler. Nothing in the program calls it. The chip itself runs it the moment the pin goes from high to low, in the middle of whatever main was doing, and then main goes on as if nothing had happened."
+focus = [27, 28]
+
+[[step]]
+say = "The handler and main both need the button and the count, so those cannot belong to main alone. They are statics: values with one fixed place for the whole life of the program."
+focus = [23, 24]
+
+[[step]]
+say = "Two pieces of code that can cut into each other must never change a value at the same moment. So each static is wrapped in a Mutex, a lock. The only way in is a critical section: a short stretch during which interrupts have to wait."
+
+[[step]]
+say = "Here the handler goes in. It clears the event first, which tells the chip that the press was seen. Leave that out, and the handler is called again at once, for ever. Then it adds one to the count."
+focus = [29, 36]
+
+[[step]]
+say = "In main, the chip is told which function to call for events on pins. Then the button is told what to listen for: a falling edge, the moment it goes from high to low. With a button to ground, that is the press."
+focus = [46, 49]
+
+[[step]]
+say = "Then the button is moved into its static, where the handler can reach it. From this line on, main no longer owns the button."
+focus = [50, 50]
+
+[[step]]
+say = "The loop is slow on purpose: it blinks the light and sleeps half a second. It still misses no press, because the counting does not happen here. It only reads the count, inside a critical section of its own."
+focus = [55, 61]
+
+[[step]]
+say = "Verify it. With a board, pressing BOOT quickly several times would show every press counted, although the loop looks only twice a second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Keep a handler short: count, set a flag, clear the event, leave. Printing, waiting and long sums belong in main. And a real button still bounces, so one press may be counted as several. The lesson on debouncing has the cure."
+
+[[step]]
+say = "An interrupt is the chip tapping the program on the shoulder. Use one when something short must not be missed."
+
+[step.quiz]
+ask = "Why is the count kept in a Mutex and not in a plain changing static?"
+choices = ["The handler can cut into main while main is using it", "A static cannot hold a number", "It makes the program faster"]
+right = 0
+why = "Two pieces of code that can interrupt each other must take turns, and the lock is how Rust makes sure that they do."
+
+[code.main]
+esp = "@button-interrupt"

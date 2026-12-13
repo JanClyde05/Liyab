@@ -1,0 +1,45 @@
+id = "timeouts"
+title = "Timeouts"
+shelf = "async"
+minutes = 7
+about = "Every wait for the outside world should have an end. with_timeout gives it one."
+sources = ["embassy-time documentation: with_timeout", "The Embassy Book: Time-keeping"]
+families = ["esp"]
+
+[[step]]
+say = "A sensor that has come unplugged never answers. A program that waits for it for ever is a device that has hung. Every wait for the outside world should have an end, and that end is a timeout."
+code = "main"
+
+[[step]]
+say = "This pretend sensor answers in a tenth of a second, except every third time, when it takes two whole seconds."
+focus = [17, 21]
+
+[[step]]
+say = "with_timeout takes a length of time and a future. It runs the future, but only for so long. What comes back is a Result: Ok with the answer if it came in time, and Err if the time ran out."
+focus = [33, 36]
+
+[[step]]
+say = "On Err, the job has been dropped where it stood, and the program goes on. Here it only prints a line."
+
+[[step]]
+say = "What to do on a timeout is yours to decide, and worth a thought. Try again, a few times. Use the last good value. Switch something off. Report it. The one thing not to do is nothing, quietly."
+
+[[step]]
+say = "Verify it. Two rounds would give a reading, and the third would say that there was no answer, over and over."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Underneath, this is a select between the job and a timer, as in the last lesson. So the same warning holds: a job that can be cut off must be safe to cut off."
+
+[[step]]
+say = "Never wait for the outside world without saying for how long."
+
+[step.quiz]
+ask = "What does with_timeout give back when the time runs out?"
+choices = ["An Err, and the job is dropped", "The value the job would have given", "Nothing: the chip restarts"]
+right = 0
+why = "It gives a Result. On Err the future has been dropped, and the program decides what to do next."
+
+[code.main]
+esp = "@async-timeout"

@@ -1,0 +1,55 @@
+id = "udp"
+title = "UDP: messages with no connection"
+shelf = "esp"
+minutes = 8
+about = "Short messages sent to an address, or to everybody at once, with no connection and no promises."
+sources = ["embassy-net 0.9 documentation: udp::UdpSocket", "RFC 768: User Datagram Protocol"]
+families = ["esp"]
+
+[[step]]
+say = "TCP is a telephone call: connect, talk, hang up. UDP is a postcard. You write an address on a message and send it. There is no connection, no answer, and no promise that it arrives. In return it is simple and quick, and one postcard can go to everybody at once."
+code = "main"
+
+[[step]]
+say = "A UDP socket deals in whole messages. So besides room for the bytes, it wants room for a note about each message: how long it is, and who sent it."
+focus = [77, 81]
+
+[[step]]
+say = "bind picks the port this socket listens on. Any number from 1024 up will do, as long as both sides agree on it."
+focus = [82, 82]
+
+[[step]]
+say = "This special address means everybody on this network. A message to it is called a broadcast. It is how a device can say here I am, without knowing who is there."
+focus = [85, 85]
+
+[[step]]
+say = "The loop waits for two things at once, with select from the lessons on async: the tick every five seconds, or a message coming in."
+focus = [91, 91]
+
+[[step]]
+say = "On the tick, a message is put together and sent. Sending is one call, with the bytes and the address."
+focus = [92, 99]
+
+[[step]]
+say = "When a message comes in, recv_from gives its length and who sent it. Messages arrive whole: one send is one receive, never half of one, and never two run together. That is the great difference from TCP."
+focus = [100, 103]
+
+[[step]]
+say = "Verify it. With the program on two boards on one network, each would print what the other calls out."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "What is UDP for? Things where the newest value matters more than every value: a reading sent ten times a second, sound, a game. And small questions with small answers, such as DNS, and the time. The time is next."
+
+[[step]]
+say = "A postcard: quick, whole, and perhaps lost."
+
+[step.quiz]
+ask = "A UDP message is lost on the way. What happens?"
+choices = ["Nothing: nobody is told, and it is not sent again", "It is sent again by itself", "The connection is closed"]
+right = 0
+why = "UDP makes no promises. If a message matters, the program has to ask for an answer, and try again itself."
+
+[code.main]
+esp = "@udp-messages"

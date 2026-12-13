@@ -1,0 +1,55 @@
+id = "a-mutex-that-waits"
+title = "A mutex that waits"
+shelf = "async"
+minutes = 9
+about = "A lock between tasks that may be held across a wait, while every other task goes on running."
+sources = ["embassy-sync documentation: mutex::Mutex", "The Embassy Book: Sharing peripherals between tasks"]
+families = ["esp"]
+
+[[step]]
+say = "Sometimes two tasks really must share one thing: a display, a bus, a light. Then they need a lock, so that one finishes before the other begins. You have met one kind of Mutex, for sharing with an interrupt. This is its patient cousin."
+code = "main"
+
+[[step]]
+say = "The light lives in a static, inside a Mutex from embassy sync. It starts as None, because the pin does not exist before main has made it."
+focus = [21, 21]
+
+[[step]]
+say = "main makes the pin, and puts it into the lock, before any task is started."
+focus = [55, 55]
+
+[[step]]
+say = "lock is awaited. If the lock is free, the task has it at once. If another task holds it, this one sleeps, right here, until it is given back. What comes back is a guard: as long as it lives, the light is yours."
+focus = [26, 26]
+
+[[step]]
+say = "And now the point of this kind of Mutex. The task waits while it holds the lock. That is allowed. The other tasks go on running. Only one that wants the light has to wait."
+focus = [28, 33]
+
+[[step]]
+say = "The lock is given back when the guard ends, at the closing brace. There is no unlock to forget."
+focus = [35, 35]
+
+[[step]]
+say = "One task flashes five quick ones, and main two slow ones. Without the lock, the patterns would run into each other. With it, each pattern is finished before the next begins."
+focus = [39, 45]
+
+[[step]]
+say = "The Mutex from the lesson on interrupts is different. It holds off all interrupts, so what is done inside has to be over in microseconds, and nothing may be awaited there. Use that one against interrupts, and this one between tasks."
+
+[[step]]
+say = "Verify it. With a board you would see five quick flashes and two slow ones, never mixed."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A lock that sleeps instead of stopping the world."
+
+[step.quiz]
+ask = "Task A holds the lock and awaits a timer of one second. Task B does something that needs no lock. What does B do?"
+choices = ["It runs as usual", "It waits for one second", "It panics"]
+right = 0
+why = "Only a task that asks for the same lock waits for it. Everything else goes on."
+
+[code.main]
+esp = "@async-mutex"

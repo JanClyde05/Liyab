@@ -1,0 +1,83 @@
+# The window's own buttons, the size of the editor's text, the borders that can be dragged,
+# the window being put away, and the closing. Nothing here opens a port or writes to a board.
+board esp32-c3-supermini
+example blink
+wait 1.0
+expect window window
+expect zoom 100 %
+shot scratch\shots\11-buttons.png
+# Larger text: twice a tenth, then a size by its number.
+zoom in
+zoom in
+expect zoom 120 %
+expect bar The text of the editor is at 120 %.
+wait 0.4
+shot scratch\shots\11-zoom-120.png
+zoom 200
+expect zoom 200 %
+wait 0.3
+shot scratch\shots\11-zoom-200.png
+# No smaller than can be read, no larger than shows a line.
+zoom 5
+expect zoom 60 %
+wait 0.3
+shot scratch\shots\11-zoom-60.png
+zoom 900
+expect zoom 300 %
+# The longest line of the program fitted to the width.
+zoom fit
+wait 0.4
+shot scratch\shots\11-zoom-fit.png
+zoom reset
+expect zoom 100 %
+expect bar The text of the editor is back at 100 %.
+# The borders: a wider list, a wider panel for Lia, a higher output.
+dock
+drag list 320
+drag lia 400
+drag output 260
+wait 0.5
+shot scratch\shots\11-dragged.png
+# Past what leaves the editor room, they stop.
+drag list 900
+drag lia 900
+drag output 900
+wait 0.4
+shot scratch\shots\11-dragged-most.png
+drag list 0
+drag lia 0
+drag output 0
+dock
+wait 0.3
+shot scratch\shots\11-put-back.png
+# What F11 does to what the window says of itself.
+fullscreen
+expect window full screen
+expect bar Liyab fills the whole screen. F11 steps down into a window.
+wait 0.3
+shot scratch\shots\11-says-full-screen.png
+fullscreen
+expect window window
+# The window half way to the taskbar.
+tuck 0.5
+wait 0.3
+shot scratch\shots\11-tuck.png
+tuck 0
+wait 0.2
+# The closing, at five moments of it.
+closing 0.2
+wait 0.2
+shot scratch\shots\11-closing-0.2.png
+closing 0.7
+wait 0.2
+shot scratch\shots\11-closing-0.7.png
+closing 1.4
+wait 0.2
+shot scratch\shots\11-closing-1.4.png
+closing 1.85
+wait 0.2
+shot scratch\shots\11-closing-1.85.png
+closing 2.15
+wait 0.2
+shot scratch\shots\11-closing-2.15.png
+quit

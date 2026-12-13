@@ -1,0 +1,26 @@
+# The boards: one with a pin map, one that is planned, one Rust cannot program.
+rail boards
+side board
+wait 0.8
+shot scratch\shots\12-board-c3.png
+board esp32-s3-devkitc-1
+wait 0.6
+shot scratch\shots\13-board-s3.png
+board arduino-uno
+wait 0.6
+expect lia Arduino Uno
+shot scratch\shots\14-board-uno-planned.png
+verify
+wait 0.6
+shot scratch\shots\15-board-uno-verify.png
+board pic16f877a
+wait 0.6
+shot scratch\shots\16-board-pic-cannot.png
+board esp32-devkit-v1
+rail tools
+wait 0.6
+expect lia ESP32 DevKit V1 (WROOM-32).
+expect editor GPIO2
+expect bar Press Verify (Ctrl+R)
+shot scratch\shots\19-tools-esp32.png
+quit

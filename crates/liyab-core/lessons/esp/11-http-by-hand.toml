@@ -1,0 +1,55 @@
+id = "http-by-hand"
+title = "HTTP, read as text: a GET request by hand"
+shelf = "esp"
+minutes = 9
+about = "The language of the web is plain text. A request is a few lines, and so is the start of every answer."
+sources = ["embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns", "RFC 1945 and RFC 9110: HTTP", "RFC 1035: Domain names"]
+families = ["esp"]
+
+[[step]]
+say = "HTTP is the language of the web, and it is plain text. A browser opens a TCP connection, sends a few lines, and reads what comes back. You can write those lines yourself, and then nothing about the web is a mystery."
+code = "main"
+
+[[step]]
+say = "This is a whole request. The first line says GET, then a path, then the version. GET means: give me. The path here is a single slash, the front page."
+focus = [94, 96]
+
+[[step]]
+say = "Then come headers, one to a line: a name, a colon, a value. Host says which site is wanted, because one server may hold many. Connection close asks the server to hang up when it has answered."
+focus = [94, 96]
+
+[[step]]
+say = "Every line ends with two characters, a carriage return and a line feed. In the program they are written backslash r, backslash n. And one empty line ends the request. Leave it out, and the server waits for more, for ever."
+focus = [94, 96]
+
+[[step]]
+say = "The text is sent as bytes, with the function from the last lesson."
+focus = [97, 97]
+
+[[step]]
+say = "The answer has the same shape. A status line first: the version, a number, and a word. 200 means all is well. 404 means there is no such page. 301 means it has moved. This program prints that line."
+focus = [108, 110]
+
+[[step]]
+say = "After the status come the headers of the answer, an empty line, and then the page itself. This program only counts the bytes. A real one would look for the empty line, and take what follows it."
+
+[[step]]
+say = "One limit. This is HTTP with no encryption. Most sites today want HTTPS, which wraps the same text in TLS, and that costs a small chip a good deal of memory. A plain request to such a site is answered with 301: moved, to https."
+focus = [26, 26]
+
+[[step]]
+say = "Verify it. With a board on your network, the serial monitor would show the address, and then a status line with 200 in it."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A method, a path, some headers, an empty line. That is a request."
+
+[step.quiz]
+ask = "What ends an HTTP request that has no body?"
+choices = ["An empty line", "The word END", "Closing the connection"]
+right = 0
+why = "The headers are followed by one empty line. That is how the server knows that the request is complete."
+
+[code.main]
+esp = "@http-get"

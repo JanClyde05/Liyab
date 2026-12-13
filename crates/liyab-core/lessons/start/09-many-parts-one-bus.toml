@@ -1,0 +1,64 @@
+id = "many-parts-one-bus"
+title = "Many parts on one bus"
+shelf = "start"
+minutes = 7
+about = "The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once."
+sources = ["NXP UM10204, the I2C-bus specification", "crates/liyab-core/kit/src/soft_i2c.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Many sensors and screens share two wires, called I squared C. One wire carries data and one a clock. Each part on the wires has an address, and only the part that is called answers."
+show = "lia"
+
+[[step]]
+say = "With the kit, the two wires are a bus that you ask the board for. The two names in the brackets are the pins that every example uses for the bus on your board."
+code = "scan"
+focus = [15, 15]
+show = "editor"
+
+[[step]]
+say = "Scan asks every address whether a part is there. When a sensor says nothing, run this first. A part that does not show up here is not wired, or not powered."
+focus = [18, 21]
+
+[[step]]
+say = "Build it, and the scan is ready for the day a part says nothing."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "Now two parts on the same two wires: a sensor for temperature and pressure, and a screen to show them."
+code = "station"
+show = "editor"
+
+[[step]]
+say = "Each part is handed the bus with an and sign in front. That is a borrow. The part may use the bus, and the bus stays yours to lend again. So the sensor and the screen share it."
+focus = [18, 19]
+
+[[step]]
+say = "A part that is not there gives None, here too. The program goes on without it, and says so on the serial monitor."
+focus = [21, 21]
+
+[[step]]
+say = "The bus of the kit is made in the program itself, by switching two pins. It works on any two pins of any board, and you can read how. It is slower than the bus the chip has in hardware, which the lessons on I squared C use."
+
+[[step]]
+say = "Build this one too. Two parts, one bus, and neither has to be there."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "Two wires, many parts, and each part borrows the bus when it has something to say."
+
+[step.quiz]
+ask = "Why can the sensor and the screen both use the bus?"
+choices = ["Each got a copy of it.", "Each borrowed it, and each has its own address.", "They take turns every second."]
+right = 1
+why = "A borrow lends the bus without giving it away, and the address says which part is spoken to."
+
+[code.scan]
+kit = "@kit-i2c-scan"
+
+[code.station]
+kit = "@kit-weather-station"

@@ -1,0 +1,51 @@
+id = "a-board-that-is-a-drive"
+title = "Uploading to a board that is a drive"
+shelf = "boards"
+minutes = 5
+about = "How a Pico takes a program: the BOOT button, the drive that appears, the UF2 file, and what to do when no drive shows up."
+sources = ["Raspberry Pi: getting started with Pico", "Microsoft: the UF2 file format"]
+families = ["rp"]
+
+[[step]]
+say = "An E S P thirty two takes a program down a serial port. A Pico takes it as a file. Hold one button, and the board shows up on the computer as a small drive."
+show = "lia"
+
+[[step]]
+say = "The button is marked boot on the Zero, and boot sel on the Pico. Hold it down, plug the cable in, and let go. A drive called R P I, R P two appears."
+show = "board"
+
+[[step]]
+say = "On a board that also has a reset button, the cable can stay in. Hold boot, press and let go of reset, then let go of boot."
+
+[[step]]
+say = "The file such a drive takes is called a U F two. It is the program cut into blocks, each with the address it belongs at. This is the program we will send."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "Build the blink first, so that there is a program to send."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "When you press Upload, I make the U F two file from what was built, wait up to twenty seconds for the drive to appear, and copy the file onto it. No tool and no port are needed."
+show = "upload"
+
+[[step]]
+say = "The board restarts by itself the moment the last block has arrived, and the drive disappears. The computer may complain that a drive was removed. That is the board starting your program."
+
+[[step]]
+say = "If no drive appears, the cable may be one that only charges. It is the most common reason, and another cable is the cure."
+
+[[step]]
+say = "That is the whole of it. A button, a drive, and a file."
+
+[step.quiz]
+ask = "What must the board be doing before Liyab can upload to it?"
+choices = ["Running the last program.", "Waiting in its loader, where it shows up as a drive.", "Nothing: any state will do."]
+right = 1
+why = "The drive exists only while the board is in its loader, which is entered with the boot button."
+
+[code.blink]
+rp = "@kit-blink"

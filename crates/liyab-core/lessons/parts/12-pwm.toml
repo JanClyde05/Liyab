@@ -1,0 +1,44 @@
+id = "pwm"
+title = "PWM: a pin that is on part of the time"
+shelf = "parts"
+minutes = 7
+about = "How a pin that is only ever on or off dims a light and slows a motor: rounds, and the share of each that is on."
+sources = ["impl Rust for ESP32: PWM", "Discovery: PWM", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A pin is on or off. There is nothing in between. And yet a light can be dimmed and a motor slowed. The trick: switch the pin on and off so fast that nothing can follow, and change how long it is on in each round."
+code = "pwm"
+
+[[step]]
+say = "One round of on and off lasts ten thousand microseconds here, a hundredth of a second. A hundred rounds a second are too fast for the eye. It sees a steady light that is dimmer."
+focus = [19, 19]
+
+[[step]]
+say = "The share of a round for which the pin is on is called the duty cycle. Five percent of ten thousand is five hundred microseconds on, and nine thousand five hundred off."
+focus = [30, 30]
+
+[[step]]
+say = "Two hundred rounds make two seconds at each brightness. In every round: on, wait, off, wait."
+focus = [31, 35]
+
+[[step]]
+say = "This is pulse width modulation, PWM. An LED shows it as brightness, a motor as speed. The voltage is never lower. It is only there for less of the time."
+focus = [29, 30]
+
+[[step]]
+say = "Verify it. On a board, the light is faint, then half bright, then full, for two seconds each."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Done by hand like this, one pin keeps the whole program busy, and any other work would make the light flicker. So chips have hardware that does the switching for them. The next lesson uses it."
+
+[step.quiz]
+ask = "A pin is high for 2 milliseconds and low for 8, over and over. What is its duty cycle?"
+choices = ["2 percent", "20 percent", "80 percent"]
+right = 1
+why = "A round is 10 milliseconds and the pin is high for 2 of them. That is a fifth, or 20 percent."
+
+[code.pwm]
+esp = "@pwm-by-hand"

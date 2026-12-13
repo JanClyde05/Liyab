@@ -1,0 +1,48 @@
+id = "a-dc-motor"
+title = "A DC motor through an H-bridge"
+shelf = "parts"
+minutes = 8
+about = "Four switches around a motor: both directions from two pins, speed from a third, and a supply of its own."
+sources = ["impl Rust for ESP32: DC motor", "STMicroelectronics: L298 datasheet", "esp-hal 1.2.3: ledc"]
+families = ["esp"]
+
+[[step]]
+say = "A motor needs far more current than a pin can give, and it should turn both ways. An H-bridge does both. It is four switches around the motor, worked by small signals, which can send the current through it in either direction."
+code = "motor"
+
+[[step]]
+say = "Two pins choose the direction. One high and the other low turns it one way. Swap them and it turns the other way."
+focus = [31, 32]
+
+[[step]]
+say = "The third pin switches the bridge on and off fast, with PWM. The share of the time it is on is the speed."
+focus = [45, 50]
+
+[[step]]
+say = "Forwards: the speed climbs from 30 to 100 percent. Below about 30 percent a small motor only hums. It needs a push to start."
+focus = [56, 60]
+
+[[step]]
+say = "Before it turns round, the motor is stopped for a second. Reversing a motor at full speed draws a great deal of current, and is hard on its gears."
+focus = [63, 64]
+
+[[step]]
+say = "The motor has a supply of its own, joined to the bridge. Only the grounds are shared with your board. A motor fed from the 3.3 volt pin would pull the supply of the chip down, and the chip would restart."
+focus = [3, 5]
+
+[[step]]
+say = "Verify it. On a board, the motor speeds up forwards, stops, runs backwards for two seconds, and stops again."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Direction from two pins and speed from one. A robot on two wheels is this lesson, twice."
+
+[step.quiz]
+ask = "The third pin is given a duty of 0. What does the motor do?"
+choices = ["It turns at full speed", "It is not driven, and runs down by itself", "It turns backwards"]
+right = 1
+why = "With a duty of 0 the bridge is never switched on, so no current is sent through the motor."
+
+[code.motor]
+esp = "@dc-motor"

@@ -1,0 +1,26 @@
+program: scratch\liyab-run.exe, 24,495,104 bytes, sha256 f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d
+workbench exit=0 seconds=19.1
+race-4000 exit=0 seconds=4.1
+expect-false exit=3 seconds=2.6
+expect bar This sentence is not in the window.
+  is not what it says. It says: Press Verify (Ctrl+R) to check this program. It builds the program without touching the board.
+--- a start with no script ---
+program: scratch\liyab-run.exe, 24,495,104 bytes, sha256 f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d
+home before: settings.json
+after 9 s: still running = True, window title = 'Liyab', memory = 125 MB
+asked to close = True, ended by itself = True, exit code = 0, seconds = 9.2
+--- what it left in its home ---
+     152  settings.json
+--- settings.json ---
+{
+  "board": "",
+  "port": "COM6",
+  "done": [],
+  "lesson": null,
+  "sketch": null,
+  "muted": true,
+  "reduced_motion": false,
+  "skip_intro": false
+}
+--- a fault was written: False
+--- the owner's own folders are still not made: LOCALAPPDATA\Liyab False, Documents\Liyab False

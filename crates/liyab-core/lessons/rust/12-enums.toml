@@ -1,0 +1,112 @@
+id = "enums"
+title = "Enums: one of several things"
+shelf = "rust"
+minutes = 8
+about = "A value that is exactly one of a fixed list of possibilities, some of which carry data of their own."
+sources = ["The Rust Programming Language, 6.1: Defining an Enum", "Rust by Example: Enums"]
+families = ["esp"]
+
+[[step]]
+say = "A light is off, or on, or blinking. It is never two of those at once, and never something else. A type for exactly that is an enum: a value that is one of a fixed list of possibilities."
+code = "modes"
+
+[[step]]
+say = "Each possibility is called a variant. Off and Steady are bare names. Blinking carries a value with it: how many milliseconds between changes. A variant can hold data that only makes sense for that variant."
+focus = [18, 22]
+
+[[step]]
+say = "Without an enum this would be a number: 0 for off, 1 for steady, 2 for blinking. And then, one day, somebody writes 3. With an enum there is no 3. A mode that does not exist cannot be written down."
+focus = [18, 22]
+
+[[step]]
+say = "match looks at which variant a value is, and each arm says what to do for one of them. This method gives the mode that follows. The two dots mean: whatever the value inside happens to be."
+focus = [26, 32]
+
+[[step]]
+say = "In the main loop the same kind of match drives the light. The arm for Blinking takes the value out of the variant and gives it the name every, for use in that arm."
+focus = [53, 60]
+
+[[step]]
+say = "Each press of the button moves on to the next mode. The variable mode holds where the program is. A program built round such a variable is called a state machine."
+focus = [45, 51]
+
+[[step]]
+say = "Verify it. On a board, BOOT steps the light through off, on and blinking."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Whenever something is one of a few things, reach for an enum: the state of a connection, the kind of a message, the answer of a sensor."
+
+[step.quiz]
+ask = "Which of these is best kept in an enum?"
+choices = ["The state of a door: open, closed or locked", "The temperature of a room", "The name of a network"]
+right = 0
+why = "A door is in exactly one of a few known states. A temperature is a number, and a name is text."
+
+[code.modes]
+esp = '''
+//! Enums: one of several things.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{
+    delay::Delay,
+    gpio::{Input, InputConfig, Level, Output, OutputConfig, Pull},
+    main,
+};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// What the light is doing. It is always exactly one of these.
+#[derive(Clone, Copy, Debug)]
+enum Mode {
+    Off,
+    Steady,
+    Blinking { every: u32 },
+}
+
+impl Mode {
+    /// The mode that comes after this one.
+    fn next(self) -> Mode {
+        match self {
+            Mode::Off => Mode::Steady,
+            Mode::Steady => Mode::Blinking { every: 200 },
+            Mode::Blinking { .. } => Mode::Off,
+        }
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+    let button = Input::new(peripherals.{{BUTTON}}, InputConfig::default().with_pull(Pull::Up));
+
+    let mut mode = Mode::Off;
+    loop {
+        // Each press of the button moves on to the next mode.
+        if button.is_low() {
+            mode = mode.next();
+            println!("now {:?}", mode);
+            while button.is_low() {
+                delay.delay_millis(10);
+            }
+        }
+
+        match mode {
+            Mode::Off => led.set_level({{LED_OFF}}),
+            Mode::Steady => led.set_level({{LED_ON}}),
+            Mode::Blinking { every } => {
+                led.toggle();
+                delay.delay_millis(every);
+            }
+        }
+        delay.delay_millis(10);
+    }
+}
+'''

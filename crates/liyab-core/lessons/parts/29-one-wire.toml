@@ -1,0 +1,56 @@
+id = "one-wire"
+title = "1-Wire: a DS18B20 thermometer"
+shelf = "parts"
+minutes = 11
+about = "A protocol written out bit by bit: reset, write, read, commands, and a check on what came back."
+sources = ["Analog Devices: DS18B20 datasheet", "Analog Devices: application note 126, 1-Wire in software", "esp-hal 1.2.3: gpio::Flex"]
+families = ["esp"]
+
+[[step]]
+say = "The DS18B20 is a thermometer in a waterproof tube, good from minus 55 to 125 degrees. It speaks 1-Wire: a protocol for one data wire on which many devices can sit, each with a number of its own burned into it."
+code = "wire"
+
+[[step]]
+say = "The bus is written here as a struct: the pin and a delay, kept together, with the things one can do on the bus as its methods."
+focus = [20, 22]
+
+[[step]]
+say = "Every conversation starts with a reset. The chip holds the wire low for 480 microseconds. A device that is there answers by pulling the wire low itself for a moment. So the chip knows whether anybody is listening."
+focus = [27, 35]
+
+[[step]]
+say = "A bit is a short pull low. For a 1 the chip lets go after 6 microseconds, for a 0 it holds on for 60. The device looks at the wire in between."
+focus = [37, 42]
+
+[[step]]
+say = "To read, the chip starts the bit with a short pull, lets go, and looks at the wire a moment later. The device has either let it rise, which is a 1, or is holding it low, which is a 0."
+focus = [44, 52]
+
+[[step]]
+say = "With bits come bytes, and with bytes commands. 0xCC means every device on the wire. 0x44 means measure, which takes three quarters of a second. Then reset again, and 0xBE: send what you measured."
+focus = [94, 100]
+
+[[step]]
+say = "Nine bytes come back. The ninth is a check worked out from the other eight, called a CRC. The sketch works it out as well, and believes the reading only if the two agree."
+focus = [105, 106]
+
+[[step]]
+say = "The first two bytes are the temperature in sixteenths of a degree, the low byte first, as a number with a sign."
+focus = [108, 108]
+
+[[step]]
+say = "Verify it. On a board, the temperature would be printed once a second, to a hundredth of a degree."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "You have read a whole protocol from top to bottom: timing, bits, bytes, commands, a check. Every bus in the lessons to come has these same layers."
+
+[step.quiz]
+ask = "On 1-Wire, how does the chip send a 1?"
+choices = ["A short pull low, then it lets go", "A long pull low", "It leaves the wire alone"]
+right = 0
+why = "Both bits begin with a pull low. For a 1 the chip lets go quickly, so that the wire is high again when the device looks."
+
+[code.wire]
+esp = "@ds18b20"

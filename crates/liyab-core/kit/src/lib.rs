@@ -1,0 +1,578 @@
+//! The Liyab kit: short words for what a first program does.
+//!
+//! A sketch that begins with `use liyab::prelude::*;` can blink a light, read a pin, wait,
+//! print and talk to the common parts without naming one register or one type of the chip.
+//! The same sketch then builds for every board Liyab knows, because what differs between
+//! chips is in here and not in the sketch.
+//!
+//! Nothing in here is hidden magic. Each word is a few lines over the chip's own library
+//! (esp-hal on an ESP32, embassy-rp on a Raspberry Pi Pico), and the lessons take them apart.
+//! When a program outgrows the kit, the libraries underneath are still there to use.
+
+#![cfg_attr(not(feature = "host"), no_std)]
+
+mod board;
+pub mod parts;
+mod soft_i2c;
+#[cfg(feature = "esp")]
+#[path = "esp.rs"]
+mod sys;
+#[cfg(feature = "rp")]
+#[path = "rp.rs"]
+mod sys;
+#[cfg(feature = "stm")]
+#[path = "stm.rs"]
+mod sys;
+#[cfg(feature = "host")]
+#[path = "host.rs"]
+mod sys;
+
+use core::cell::Cell;
+
+use critical_section::Mutex;
+
+pub use soft_i2c::{I2c, I2cError};
+/// Marks the function a program starts in. It must never return: `fn main() -> !`.
+#[cfg(not(feature = "host"))]
+pub use sys::entry;
+
+/// Where the parts of the examples go on this board, as numbers of pins.
+pub mod pins {
+    pub use crate::board::{
+        ANALOG, ANALOG_B, BUTTON, CS, LED, MISO, MOSI, PIN_A, PIN_B, PIN_C, PIN_D, RX, SCK, SCL,
+        SDA, TX,
+    };
+    /// On an STM32 a pin has a letter and a number: `PA5`, `PB12`, `PC13`.
+    #[cfg(feature = "stm")]
+    pub use crate::sys::names::*;
+}
+
+/// Everything a sketch usually wants, in one line: `use liyab::prelude::*;`.
+pub mod prelude {
+    pub use crate::parts::*;
+    pub use crate::pins::*;
+    #[cfg(not(feature = "host"))]
+    pub use crate::entry;
+    pub use crate::{
+        micros, millis, print, println, random, scale, wait_ms, wait_us, Analog, Board, Button,
+        I2c, I2cError, Light, Pin, Tenths,
+    };
+}
+
+/// The name of the board this program was built for.
+pub const BOARD: &str = board::NAME;
+/// The name of the sketch, as Liyab knew it when it built the program.
+pub const SKETCH: &str = board::SKETCH;
+
+static STARTED: Mutex<Cell<bool>> = Mutex::new(Cell::new(false));
+static SEED: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
+
+/// A number with one digit after the point, kept as a whole number of tenths: 23.4 is
+/// `Tenths(234)`. A chip counts in whole numbers quickly and in fractions slowly, and a
+/// sensor is rarely better than a tenth anyway. It prints as `23.4`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Tenths(pub i32);
+
+impl Tenths {
+    /// The part before the point.
+    pub fn whole(self) -> i32 {
+        self.0 / 10
+    }
+
+    /// The number as a fraction, for arithmetic that wants one.
+    pub fn as_f32(self) -> f32 {
+        self.0 as f32 / 10.0
+    }
+}
+
+impl core::fmt::Display for Tenths {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let sign = if self.0 < 0 { "-" } else { "" };
+        let size = self.0.unsigned_abs();
+        write!(f, "{}{}.{}", sign, size / 10, size % 10)
+    }
+}
+
+/// A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret.
+pub fn random(below: u32) -> u32 {
+    if below == 0 {
+        return 0;
+    }
+    critical_section::with(|cs| {
+        let seed = SEED.borrow(cs);
+        let mut x = seed.get();
+        if x == 0 {
+            // The first time, the moment it is asked is what nobody could predict.
+            x = (micros() as u32) | 1;
+        }
+        x ^= x << 13;
+        x ^= x >> 17;
+        x ^= x << 5;
+        seed.set(x);
+        x % below
+    })
+}
+
+/// Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a
+/// knob's share of full scale an angle for a servo. A number outside the first range is
+/// taken as its nearest end.
+pub fn scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32 {
+    if from.0 == from.1 {
+        return to.0;
+    }
+    let value = i64::from(value.clamp(from.0.min(from.1), from.0.max(from.1)));
+    let (from_start, from_end) = (i64::from(from.0), i64::from(from.1));
+    let (to_start, to_end) = (i64::from(to.0), i64::from(to.1));
+    (to_start + (value - from_start) * (to_end - to_start) / (from_end - from_start)) as i32
+}
+
+/// Microseconds since the board started.
+pub fn micros() -> u64 {
+    sys::micros()
+}
+
+/// Milliseconds since the board started.
+pub fn millis() -> u64 {
+    sys::micros() / 1000
+}
+
+/// Waits so many microseconds. A millionth of a second each.
+pub fn wait_us(microseconds: u32) {
+    sys::wait_us(microseconds);
+}
+
+/// Waits so many milliseconds. A thousandth of a second each.
+pub fn wait_ms(milliseconds: u32) {
+    let until = micros() + u64::from(milliseconds) * 1000;
+    while micros() < until {
+        let left = until - micros();
+        sys::wait_us(left.min(10_000) as u32);
+    }
+}
+
+#[doc(hidden)]
+pub fn _print(what: core::fmt::Arguments) {
+    sys::print(what);
+}
+
+/// Writes to the serial monitor, with no new line at the end.
+#[macro_export]
+macro_rules! print {
+    ($($what:tt)*) => {
+        $crate::_print(format_args!($($what)*))
+    };
+}
+
+/// Writes a line to the serial monitor.
+#[macro_export]
+macro_rules! println {
+    () => {
+        $crate::_print(format_args!("\n"))
+    };
+    ($($what:tt)*) => {{
+        $crate::_print(format_args!($($what)*));
+        $crate::_print(format_args!("\n"));
+    }};
+}
+
+/// One pin of the board, by its number. What it does is set as the program runs: it can
+/// be an output now and an input a moment later, which some parts need.
+pub struct Pin {
+    raw: sys::RawPin,
+    number: u8,
+    level: bool,
+}
+
+impl Pin {
+    fn take(number: u8) -> Pin {
+        Pin { raw: sys::RawPin::take(number), number, level: false }
+    }
+
+    /// The number of the pin.
+    pub fn number(&self) -> u8 {
+        self.number
+    }
+
+    /// Makes the pin drive its wire high or low.
+    pub fn as_output(&mut self) {
+        // The level goes with it, so that the wire does not twitch as the pin begins to
+        // drive it.
+        self.raw.output(self.level);
+    }
+
+    /// Makes the pin listen, with nothing pulling it either way.
+    pub fn as_input(&mut self) {
+        self.raw.input(0);
+    }
+
+    /// Makes the pin listen, held high by a resistor inside the chip. A button to ground
+    /// then reads low when pressed.
+    pub fn as_input_pullup(&mut self) {
+        self.raw.input(1);
+    }
+
+    /// Makes the pin listen, held low by a resistor inside the chip.
+    pub fn as_input_pulldown(&mut self) {
+        self.raw.input(-1);
+    }
+
+    /// Makes the pin able only to pull its wire low or to let it go, which is how wires
+    /// are shared by several parts. A resistor inside the chip pulls it high.
+    pub fn as_open_drain(&mut self) {
+        self.level = true;
+        self.raw.open_drain();
+    }
+
+    pub fn high(&mut self) {
+        self.set(true);
+    }
+
+    pub fn low(&mut self) {
+        self.set(false);
+    }
+
+    pub fn set(&mut self, high: bool) {
+        self.level = high;
+        self.raw.set(high);
+    }
+
+    pub fn toggle(&mut self) {
+        self.set(!self.level);
+    }
+
+    pub fn is_high(&self) -> bool {
+        self.raw.get()
+    }
+
+    pub fn is_low(&self) -> bool {
+        !self.raw.get()
+    }
+
+    /// Waits until the pin reads high (or low), but no longer than so many microseconds.
+    /// Gives how long it took, or nothing if the time ran out.
+    pub fn wait_for(&self, high: bool, at_most_us: u32) -> Option<u32> {
+        let from = micros();
+        while self.raw.get() != high {
+            if micros() - from > u64::from(at_most_us) {
+                return None;
+            }
+        }
+        Some((micros() - from) as u32)
+    }
+
+    /// Measures one pulse: waits for the pin to go to the level, then times how long it
+    /// stays there. Nothing if either took longer than `at_most_us`.
+    pub fn pulse_us(&self, high: bool, at_most_us: u32) -> Option<u32> {
+        self.wait_for(high, at_most_us)?;
+        self.wait_for(!high, at_most_us)
+    }
+}
+
+/// A light: the one on the board, or an LED of your own on a pin. On a board whose
+/// light is a coloured one, it can show colours.
+pub struct Light {
+    plain: Option<Pin>,
+    low_is_on: bool,
+    pixel: Option<sys::Pixel>,
+    lit: bool,
+    colour: (u8, u8, u8),
+}
+
+impl Light {
+    /// An LED of your own: from the pin, through a resistor of 220 to 1000 ohm, to ground.
+    pub fn at(mut pin: Pin) -> Light {
+        pin.low();
+        pin.as_output();
+        Light { plain: Some(pin), low_is_on: false, pixel: None, lit: false, colour: (40, 12, 0) }
+    }
+
+    fn show(&mut self) {
+        if let Some(pin) = &mut self.plain {
+            pin.set(self.lit != self.low_is_on);
+        }
+        if let Some(pixel) = &mut self.pixel {
+            let (red, green, blue) = if self.lit { self.colour } else { (0, 0, 0) };
+            pixel.show(red, green, blue);
+        }
+    }
+
+    pub fn on(&mut self) {
+        self.set(true);
+    }
+
+    pub fn off(&mut self) {
+        self.set(false);
+    }
+
+    pub fn set(&mut self, lit: bool) {
+        self.lit = lit;
+        self.show();
+    }
+
+    pub fn toggle(&mut self) {
+        self.set(!self.lit);
+    }
+
+    pub fn is_on(&self) -> bool {
+        self.lit
+    }
+
+    /// Whether the light of this board can show colours.
+    pub fn has_colour(&self) -> bool {
+        self.pixel.is_some()
+    }
+
+    /// Shows a colour: how much red, green and blue, each from 0 to 255. On a board with a
+    /// plain light, anything but black switches it on.
+    pub fn colour(&mut self, red: u8, green: u8, blue: u8) {
+        self.colour = (red, green, blue);
+        self.lit = (red, green, blue) != (0, 0, 0);
+        self.show();
+    }
+}
+
+/// A button: the one on the board, or one of your own between a pin and ground.
+pub struct Button {
+    pin: Option<Pin>,
+    was_down: bool,
+}
+
+impl Button {
+    /// A button of your own, from the pin to ground. The pin is held high from inside the
+    /// chip, so it reads low while the button is down, and no resistor is needed.
+    pub fn at(mut pin: Pin) -> Button {
+        pin.as_input_pullup();
+        Button { pin: Some(pin), was_down: false }
+    }
+
+    /// Whether it has been pressed since this was last asked: true once for each press,
+    /// however long the button is held. Ask it every few milliseconds.
+    pub fn was_pressed(&mut self) -> bool {
+        let down = self.is_pressed();
+        let pressed = down && !self.was_down;
+        if down != self.was_down {
+            // The contacts bounce for a moment. Wait until they have settled.
+            wait_ms(20);
+        }
+        self.was_down = down;
+        pressed
+    }
+
+    /// Whether it is held down at this moment.
+    pub fn is_pressed(&mut self) -> bool {
+        match &self.pin {
+            Some(pin) => pin.is_low(),
+            None => sys::board_button(),
+        }
+    }
+
+    /// Waits for one press: down, and up again. The short waits let the contacts settle.
+    pub fn wait_for_press(&mut self) {
+        while !self.is_pressed() {
+            wait_ms(1);
+        }
+        wait_ms(30);
+        while self.is_pressed() {
+            wait_ms(1);
+        }
+        wait_ms(30);
+    }
+}
+
+/// A pin that measures a voltage.
+pub struct Analog {
+    raw: sys::RawAnalog,
+}
+
+impl Analog {
+    /// The voltage at the pin, in millivolts.
+    pub fn millivolts(&mut self) -> u32 {
+        self.raw.millivolts()
+    }
+
+    /// The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure.
+    pub fn per_mille(&mut self) -> u32 {
+        (self.raw.millivolts() * 1000 / sys::ANALOG_FULL_MV).min(1000)
+    }
+}
+
+/// The board: its light, its button, and its pins.
+pub struct Board {
+    pub led: Light,
+    pub button: Button,
+    taken: u64,
+}
+
+impl Board {
+    /// Starts the chip and hands over the board. Call it once, first thing in `main`.
+    #[track_caller]
+    pub fn start() -> Board {
+        let again = critical_section::with(|cs| STARTED.borrow(cs).replace(true));
+        if again {
+            panic!("Board::start() was called twice. A board is started once.");
+        }
+        let pixel = sys::start();
+        let mut board = Board {
+            led: Light {
+                plain: None,
+                low_is_on: board::LED_LIT_WHEN_LOW,
+                pixel: None,
+                lit: false,
+                colour: (40, 12, 0),
+            },
+            button: Button { pin: None, was_down: false },
+            taken: 0,
+        };
+        if board::LED_IS_PIXEL {
+            board.led.pixel = pixel;
+            board.taken |= 1 << board::LED;
+        } else if board::HAS_LED {
+            let mut pin = board.claim(board::LED);
+            pin.set(board::LED_LIT_WHEN_LOW);
+            pin.as_output();
+            board.led.plain = Some(pin);
+        }
+        if board::BUTTON_IS_A_PIN {
+            let mut pin = board.claim(board::BUTTON);
+            pin.as_input_pullup();
+            board.button.pin = Some(pin);
+        }
+        board.led.show();
+        board
+    }
+
+    /// Takes a pin that is known to be there.
+    #[track_caller]
+    fn claim(&mut self, number: u8) -> Pin {
+        if self.taken & (1 << number) != 0 {
+            panic!("Pin {} is already in use by another part of the program.", number);
+        }
+        self.taken |= 1 << number;
+        Pin::take(number)
+    }
+
+    /// Takes a pin by its number. A pin can be taken once: two parts on one pin is a
+    /// mistake in the wiring or in the program, and it is better to hear of it at once.
+    #[track_caller]
+    pub fn pin(&mut self, number: u8) -> Pin {
+        if !board::PINS.contains(&number) {
+            panic!("The {} has no pin {} for a program to use.", board::NAME, number);
+        }
+        self.claim(number)
+    }
+
+    /// A pin that drives its wire, low to begin with.
+    #[track_caller]
+    pub fn output(&mut self, number: u8) -> Pin {
+        let mut pin = self.pin(number);
+        pin.as_output();
+        pin
+    }
+
+    /// A pin that listens.
+    #[track_caller]
+    pub fn input(&mut self, number: u8) -> Pin {
+        let mut pin = self.pin(number);
+        pin.as_input();
+        pin
+    }
+
+    /// A pin that listens and is held high from inside the chip: for a button to ground.
+    #[track_caller]
+    pub fn input_pullup(&mut self, number: u8) -> Pin {
+        let mut pin = self.pin(number);
+        pin.as_input_pullup();
+        pin
+    }
+
+    /// A pin that measures a voltage. Only some pins of a chip can.
+    #[track_caller]
+    pub fn analog(&mut self, number: u8) -> Analog {
+        if self.taken & (1 << number) != 0 {
+            panic!("Pin {} is already in use by another part of the program.", number);
+        }
+        match sys::RawAnalog::take(number) {
+            Some(raw) => {
+                self.taken |= 1 << number;
+                Analog { raw }
+            }
+            None => panic!("Pin {} of this board cannot measure a voltage.", number),
+        }
+    }
+
+    /// An I2C bus on two pins: data and clock. Many parts can share the two wires: hand
+    /// each of them `&bus`.
+    #[track_caller]
+    pub fn i2c(&mut self, sda: u8, scl: u8) -> I2c {
+        I2c::new(self.pin(sda), self.pin(scl))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+
+    use std::format;
+
+    use super::*;
+    use crate::parts::{Bh1750, Ds3231};
+
+    #[test]
+    fn tenths_print_with_one_digit_after_the_point() {
+        assert_eq!(format!("{}", Tenths(234)), "23.4");
+        assert_eq!(format!("{}", Tenths(5)), "0.5");
+        assert_eq!(format!("{}", Tenths(-5)), "-0.5");
+        assert_eq!(format!("{}", Tenths(-101)), "-10.1");
+        assert_eq!(format!("{}", Tenths(0)), "0.0");
+        assert_eq!(Tenths(-101).whole(), -10);
+    }
+
+    #[test]
+    fn a_number_is_taken_from_one_range_to_another() {
+        assert_eq!(scale(500, (0, 1000), (0, 180)), 90);
+        assert_eq!(scale(0, (0, 1000), (0, 180)), 0);
+        assert_eq!(scale(1000, (0, 1000), (0, 180)), 180);
+        // Outside the range is its nearest end, and a range may run backwards.
+        assert_eq!(scale(1500, (0, 1000), (0, 180)), 180);
+        assert_eq!(scale(250, (0, 1000), (100, 0)), 75);
+        assert_eq!(scale(7, (3, 3), (10, 20)), 10);
+    }
+
+    #[test]
+    fn random_numbers_stay_below_what_was_asked() {
+        let mut seen = [false; 6];
+        for _ in 0..600 {
+            seen[random(6) as usize] = true;
+        }
+        assert!(seen.iter().all(|&face| face), "a die of six sides never showed one of them");
+        assert_eq!(random(0), 0);
+        assert_eq!(random(1), 0);
+    }
+
+    #[test]
+    fn a_pin_is_handed_out_once() {
+        // The board of these tests has the pins 0 to 29.
+        let mut board = Board { led: Light::at(Pin::take(63)), button: Button::at(Pin::take(62)), taken: 0 };
+        let _first = board.pin(4);
+        let again = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| board.pin(4)));
+        assert!(again.is_err(), "the same pin was handed out twice");
+        let missing = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| board.pin(40)));
+        assert!(missing.is_err(), "a pin the board does not have was handed out");
+    }
+
+    #[test]
+    fn nobody_answers_on_a_bus_with_nothing_on_it() {
+        let mut board = Board { led: Light::at(Pin::take(63)), button: Button::at(Pin::take(62)), taken: 0 };
+        let bus = board.i2c(4, 5);
+        // On the pins of these tests a wire reads what was last written to it, so the
+        // "heard" bit is never pulled low: no part is there.
+        assert_eq!(bus.write(0x3C, &[0x00]), Err(I2cError::NoAnswer));
+        assert!(!bus.is_there(0x3C));
+        assert_eq!(bus.scan().count(), 0);
+        // Two parts can be given the same bus.
+        let mut light = Bh1750::new(&bus);
+        let mut clock = Ds3231::new(&bus);
+        assert_eq!(light.lux(), None);
+        assert_eq!(clock.time(), None);
+    }
+}

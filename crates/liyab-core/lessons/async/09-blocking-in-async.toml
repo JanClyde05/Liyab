@@ -1,0 +1,52 @@
+id = "blocking-in-async"
+title = "Blocking in an async task: the mistake, and how it shows"
+shelf = "async"
+minutes = 8
+about = "Tasks change over only at an await. One wait that does not give way freezes all the others."
+sources = ["The Embassy Book: Frequently Asked Questions", "Asynchronous Programming in Rust: Executors and blocking", "embassy-time documentation: Timer"]
+families = ["esp"]
+
+[[step]]
+say = "Tasks on a chip take turns, and they take them only at an await. A task that does not come to an await does not give way, and for as long as that lasts, nothing else runs. This is the commonest mistake in async code. Here it is, on purpose."
+code = "main"
+
+[[step]]
+say = "One task is a heartbeat. It flickers the light ten times a second."
+focus = [21, 26]
+
+[[step]]
+say = "main rests for a second and a half with Timer after. That wait gives way, so the heartbeat keeps flickering."
+focus = [41, 41]
+
+[[step]]
+say = "Then main waits two seconds with the plain Delay of the first lessons. That one only counts time, and never gives way. For two seconds the heartbeat gets no turn, and the light stands still."
+focus = [45, 45]
+
+[[step]]
+say = "Verify it. With a board you would see it at once: flicker, freeze, flicker, freeze."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "The same freeze comes from anything long with no await in it: a loop that waits for a pin by asking, a long sum, a blocking read from a bus. And the signs are always the same: other tasks stutter, presses are missed, the network drops out."
+
+[[step]]
+say = "Mend it. Replace the Delay line with a Timer of two seconds, and await it."
+focus = [45, 45]
+check = "built:from_secs(2)"
+do = "Change the line that begins esp_hal::delay::Delay to: Timer::after(Duration::from_secs(2)).await; and press Verify."
+
+[[step]]
+say = "Now the light never stands still. For long work that cannot be split up there are two cures. Await a tiny pause now and then inside it, so that the others get a turn. Or give it an executor of its own, which the rest can interrupt."
+
+[[step]]
+say = "In a task, every wait is awaited. A wait that is not awaited stops everybody."
+
+[step.quiz]
+ask = "A task runs a loop that takes three seconds and has no await in it. What do the other tasks do meanwhile?"
+choices = ["Nothing: they do not get a turn", "They run in between", "They run twice as fast afterwards"]
+right = 0
+why = "Tasks change over only at an await. Without one, the running task keeps the processor."
+
+[code.main]
+esp = "@async-blocking"

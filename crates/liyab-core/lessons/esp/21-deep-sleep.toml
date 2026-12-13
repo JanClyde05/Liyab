@@ -1,0 +1,57 @@
+id = "deep-sleep"
+title = "Deep sleep, and what wakes the chip"
+shelf = "esp"
+minutes = 10
+about = "Nearly everything switched off, a timer to wake up, the little memory that survives, and the sum that tells how long a battery lasts."
+sources = ["esp-hal 1.2 documentation: rtc_cntl::sleep", "Espressif ESP-IDF Programming Guide: Sleep Modes", "Espressif datasheets: current consumption"]
+families = ["esp"]
+
+[[step]]
+say = "A board on USB can stay awake for ever. A sensor on a battery cannot. Awake, with its radio on, a chip like this draws around a hundred milliamps, and a pair of AA cells is empty in a day. The cure is to sleep nearly all of the time."
+code = "main"
+
+[[step]]
+say = "In deep sleep, the processor, most of the memory and the radio are switched off. Only a small part stays on: a clock, a little memory, and the watch for whatever is to wake the chip. A bare chip then draws a few millionths of an amp."
+
+[[step]]
+say = "Going to sleep is three lines. Take the part of the chip that looks after power. Tell it when to wake: ten seconds from now. And sleep. That last call never comes back."
+focus = [46, 48]
+
+[[step]]
+say = "It never comes back, because waking from deep sleep is a new start. The program begins again at the top of main, as after a reset. Every variable is gone."
+focus = [28, 30]
+
+[[step]]
+say = "Nearly every variable. This line puts a value into the small memory that stays on. It is set to zero when power is first applied, and after that it lives through every sleep."
+focus = [24, 25]
+
+[[step]]
+say = "A static that changes cannot be checked by the compiler, so the block is marked unsafe. With that word we give our own promise that nothing else touches the value at the same moment. Here that is plainly true: one program, no interrupt, no second task."
+focus = [34, 37]
+
+[[step]]
+say = "wakeup_cause says why the chip is running. After power is applied it says one thing, and after the timer another. A program can use it to do its first set-up only once."
+focus = [38, 38]
+
+[[step]]
+say = "Verify it. With a board, it would print, go quiet for ten seconds, and print again with the count one higher."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now the sum that matters. Two seconds awake at a hundred milliamps, once every ten minutes, is a third of a milliamp on average. A cell of 2000 milliamp hours then lasts about eight months, in place of twenty hours. Shorten the time awake, and it lasts longer still."
+
+[[step]]
+say = "A caution about those numbers. A development board has a power light, a USB chip and a regulator, and none of them sleeps. Such a board may still draw a milliamp or more. The microamps belong to a bare module, or to a board made for batteries."
+
+[[step]]
+say = "Besides the timer, a pin can wake the chip: a door contact, a button, a motion sensor. Only certain pins can, the ones that the sleeping part of the chip can still see."
+
+[step.quiz]
+ask = "After waking from deep sleep, where does the program go on?"
+choices = ["At the top of main, as after a reset", "On the line after the call to sleep", "Wherever the timer says"]
+right = 0
+why = "Deep sleep switches off the processor and most of the memory. Waking is a fresh start, with only the memory that was marked to be kept."
+
+[code.main]
+esp = "@deep-sleep"

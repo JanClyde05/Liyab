@@ -1,0 +1,776 @@
+//! Source-level *learning* debugger. Interpret the actual syntax of a small synchronous
+//! Rust sketch. No child processes, no hardware, no side effects. Fail closed at an
+//! unsupported expression rather than pretending to run a radio or guessing a branch.
+//! Each frame describes the effect of the marked line, not the instruction yet to run.
+
+use crate::boards::Board;
+use std::collections::BTreeMap;
+use syn::spanned::Spanned;
+use syn::{BinOp, Block, Expr, FnArg, Item, ItemFn, Lit, Pat, Stmt};
+
+#[derive(Clone, Debug)]
+pub struct Frame {
+    pub line: usize,
+    pub effect: String,
+    pub locals: Vec<(String, String)>,
+    pub stack: String,
+    pub led: Option<bool>,
+    pub ms: u64,
+}
+
+#[derive(Default, Debug)]
+pub struct Trace {
+    pub frames: Vec<Frame>,
+    pub end: String,
+}
+
+#[derive(Clone, Debug)]
+enum Value {
+    Int(i64, u8),
+    Bool(bool),
+    Output(String),
+    Input(String),
+    Delay,
+    Devices,
+    /// The board, its light and its button, as the Liyab kit hands them out.
+    KitBoard,
+    KitLight,
+    KitButton,
+    Unit,
+}
+use Value::*;
+type Sim<T> = Result<T, String>;
+impl Value {
+    fn number(&self) -> Sim<i64> {
+        if let Int(n, _) = self {
+            Ok(*n)
+        } else {
+            Err("This operation needs an integer.".into())
+        }
+    }
+    fn flag(&self) -> Sim<bool> {
+        if let Bool(b) = self {
+            Ok(*b)
+        } else {
+            Err("This condition needs true or false.".into())
+        }
+    }
+    fn label(&self) -> String {
+        match self {
+            Int(n, _) => n.to_string(),
+            Bool(b) => b.to_string(),
+            Output(pin) => format!("out {pin}"),
+            Input(pin) => format!("in {pin}"),
+            Devices => "peripherals".into(),
+            KitBoard => "board".into(),
+            KitLight => "light".into(),
+            KitButton => "button".into(),
+            Delay => "timer".into(),
+            Unit => "()".into(),
+        }
+    }
+}
+
+/// BOOT is sampled before executing the next numbered frame. A change at frame n
+/// cannot rewrite an earlier branch on replay.
+pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace> {
+    if source.len() > 32_768 {
+        return Err("Try a sketch under 32 KB in the simulator.".into());
+    }
+    let file =
+        syn::parse_file(source).map_err(|e| format!("Line {}: {e}", e.span().start().line))?;
+    let mut funcs = BTreeMap::new();
+    for item in &file.items {
+        if let Item::Fn(f) = item {
+            funcs.insert(f.sig.ident.to_string(), f);
+        }
+    }
+    let main = funcs
+        .get("main")
+        .copied()
+        .ok_or("I need a synchronous fn main() to start.")?;
+    if main.sig.asyncness.is_some() {
+        return Err("This simulator does not schedule async or radio tasks. Try Blink, Button, Hello or a Rust lesson.".into());
+    }
+    let mut run = Machine {
+        board,
+        input,
+        funcs,
+        scopes: vec![],
+        calls: vec![],
+        trace: Trace::default(),
+        ms: 0,
+        level: None,
+        output: None,
+        was_down: false,
+        line: 1,
+        budget: 10_000,
+    };
+    run.trace.end = match run.call(main, vec![]) {
+        Ok(_) => "main returned.".into(),
+        Err(why) if run.trace.frames.is_empty() => return Err(why),
+        Err(why) if run.trace.frames.len() >= LIMIT => why,
+        Err(why) => format!("Paused at L{}: {why}", run.line),
+    };
+    Ok(run.trace)
+}
+
+const LIMIT: usize = 256;
+struct Machine<'a> {
+    board: &'a Board,
+    input: &'a [(usize, bool)],
+    funcs: BTreeMap<String, &'a ItemFn>,
+    scopes: Vec<BTreeMap<String, Value>>,
+    calls: Vec<(String, usize)>,
+    trace: Trace,
+    ms: u64,
+    level: Option<bool>,
+    output: Option<String>,
+    /// Whether the button was down when the kit was last asked for a press.
+    was_down: bool,
+    line: usize,
+    budget: usize,
+}
+
+fn binding(p: &Pat) -> Sim<(String, u8)> {
+    match p {
+        Pat::Type(ty) => {
+            let (name, _) = binding(&ty.pat)?;
+            let bits = match ty.ty.as_ref() {
+                syn::Type::Path(t) if t.path.is_ident("u8") => 8,
+                syn::Type::Path(t) if t.path.is_ident("u16") => 16,
+                syn::Type::Path(t) if t.path.is_ident("u32") => 32,
+                _ => 0,
+            };
+            Ok((name, bits))
+        }
+        Pat::Ident(i) => Ok((i.ident.to_string(), 0)),
+        Pat::Wild(_) => Ok(("_".into(), 0)),
+        _ => Err("Only simple names are supported for now.".into()),
+    }
+}
+fn path(e: &Expr) -> Sim<String> {
+    if let Expr::Path(p) = e {
+        return Ok(p
+            .path
+            .segments
+            .iter()
+            .map(|s| s.ident.to_string())
+            .collect::<Vec<_>>()
+            .join("::"));
+    }
+    Err("Expected a name.".into())
+}
+fn fit(v: Value, bits: u8) -> Sim<Value> {
+    if bits == 0 {
+        return Ok(v);
+    }
+    let n = v.number()?;
+    if !(0..(1_i64 << bits)).contains(&n) {
+        return Err(format!("{n} does not fit in a u{bits}."));
+    }
+    Ok(Int(n, bits))
+}
+fn arg(args: &[Value]) -> Sim<&Value> {
+    args.first().ok_or_else(|| "An argument is missing.".into())
+}
+
+impl<'a> Machine<'a> {
+    fn pressed(&self) -> bool {
+        let now = self.trace.frames.len();
+        self.input
+            .iter()
+            .rev()
+            .find(|(n, _)| *n <= now)
+            .is_some_and(|(_, held)| *held)
+    }
+    fn height(&self) -> usize {
+        self.calls.last().map_or(0, |c| c.1)
+    }
+    fn mark(&mut self, line: usize, effect: String) -> Sim<()> {
+        if self.trace.frames.len() >= LIMIT {
+            return Err(format!("{LIMIT} steps. Replay or change the sketch."));
+        }
+        let mut locals = BTreeMap::new();
+        for scope in &self.scopes[self.height()..] {
+            for (name, v) in scope {
+                if !name.starts_with('_') && !matches!(v, Devices | Delay | KitBoard | Unit) {
+                    let value = match v {
+                        Output(pin) => format!(
+                            "{pin} {}",
+                            if self.level == Some(true) {
+                                "HIGH"
+                            } else {
+                                "LOW"
+                            }
+                        ),
+                        Input(pin) => {
+                            format!("{pin} {}", if self.pressed() { "LOW" } else { "HIGH" })
+                        }
+                        _ => v.label(),
+                    };
+                    locals.insert(name.clone(), value);
+                }
+            }
+        }
+        let led = self
+            .board
+            .led
+            .filter(|l| Some(l.pin) == self.output.as_deref())
+            .and_then(|l| self.level.map(|v| v != l.lit_when_low));
+        let stack = self
+            .calls
+            .iter()
+            .map(|c| c.0.as_str())
+            .collect::<Vec<_>>()
+            .join(" > ");
+        self.trace.frames.push(Frame {
+            line,
+            effect,
+            locals: locals.into_iter().collect(),
+            stack,
+            ms: self.ms,
+            led,
+        });
+        Ok(())
+    }
+    fn lookup(&self, name: &str) -> Sim<Value> {
+        self.scopes[self.height()..]
+            .iter()
+            .rev()
+            .find_map(|s| s.get(name).cloned())
+            .ok_or_else(|| format!("Cannot simulate {name}."))
+    }
+    fn assign(&mut self, name: String, value: Value, line: usize) -> Sim<Value> {
+        let start = self.height();
+        let slot = self.scopes[start..]
+            .iter_mut()
+            .rev()
+            .find_map(|s| s.get_mut(&name))
+            .ok_or("Unknown binding.")?;
+        let bits = if let Int(_, b) = slot { *b } else { 0 };
+        *slot = fit(value, bits)?;
+        let message = format!("{name} = {}", slot.label());
+        self.mark(line, message)?;
+        Ok(Unit)
+    }
+    fn call(&mut self, f: &'a ItemFn, args: Vec<Value>) -> Sim<Value> {
+        if self.calls.len() >= 10 {
+            return Err("Call depth limit reached.".into());
+        }
+        if f.sig.inputs.len() != args.len() {
+            return Err("The argument count is wrong. Try Verify.".into());
+        }
+        let name = f.sig.ident.to_string();
+        self.calls.push((name.clone(), self.scopes.len()));
+        let mut params = BTreeMap::new();
+        for (param, arg) in f.sig.inputs.iter().zip(args) {
+            let FnArg::Typed(pat) = param else {
+                return Err("Cannot step into methods yet.".into());
+            };
+            let (key, bits) = binding(&pat.pat)?;
+            params.insert(key, fit(arg, bits)?);
+        }
+        self.scopes.push(params);
+        self.mark(f.sig.ident.span().start().line, format!("Enter {name}()"))?;
+        let answer = self.block(&f.block)?;
+        self.mark(
+            f.block.brace_token.span.close().start().line,
+            format!("{name} returns {}", answer.label()),
+        )?;
+        self.scopes.pop();
+        self.calls.pop();
+        Ok(answer)
+    }
+    fn block(&mut self, b: &Block) -> Sim<Value> {
+        self.scopes.push(BTreeMap::new());
+        let mut answer = Unit;
+        for stmt in &b.stmts {
+            let line = stmt.span().start().line;
+            self.line = line;
+            match stmt {
+                Stmt::Local(l) => {
+                    let (name, bits) = binding(&l.pat)?;
+                    let init = l
+                        .init
+                        .as_ref()
+                        .ok_or("Initialize each name when you declare it.")?;
+                    let v = fit(self.eval(&init.expr)?, bits)?;
+                    let text = format!("{name} = {}", v.label());
+                    self.scopes.last_mut().unwrap().insert(name, v);
+                    self.mark(line, text)?;
+                }
+                Stmt::Expr(e, semi) => {
+                    let before = self.trace.frames.len();
+                    answer = self.eval(e)?;
+                    if before == self.trace.frames.len() {
+                        self.mark(line, format!("Value: {}", answer.label()))?;
+                    }
+                    if semi.is_some() {
+                        answer = Unit;
+                    }
+                }
+                Stmt::Macro(m)
+                    if m.mac
+                        .path
+                        .segments
+                        .last()
+                        .is_some_and(|s| s.ident == "println") =>
+                {
+                    use syn::{punctuated::Punctuated, Token};
+                    let args = m
+                        .mac
+                        .parse_body_with(Punctuated::<Expr, Token![,]>::parse_terminated)
+                        .map_err(|e| e.to_string())?;
+                    let Some(Expr::Lit(fmt)) = args.first() else {
+                        return Err("Expected a literal format string.".into());
+                    };
+                    let Lit::Str(text) = &fmt.lit else {
+                        return Err("Expected a string.".into());
+                    };
+                    let mut message = text.value();
+                    for arg in args.iter().skip(1) {
+                        message = message.replacen("{}", &self.eval(arg)?.label(), 1);
+                    }
+                    if message.contains(['{', '}']) {
+                        return Err("Only {} formatting is supported.".into());
+                    }
+                    self.mark(line, format!("Print: {message}"))?;
+                }
+                _ => return Err("This statement is outside the learning simulator.".into()),
+            }
+        }
+        self.scopes.pop();
+        Ok(answer)
+    }
+    fn eval(&mut self, e: &Expr) -> Sim<Value> {
+        self.budget = self
+            .budget
+            .checked_sub(1)
+            .ok_or("Evaluation budget reached.")?;
+        let line = e.span().start().line;
+        self.line = line;
+        match e {
+            Expr::Lit(lit) => match &lit.lit {
+                Lit::Int(n) => {
+                    let bits = match n.suffix() {
+                        "u8" => 8,
+                        "u16" => 16,
+                        "u32" => 32,
+                        _ => 0,
+                    };
+                    fit(
+                        Int(n.base10_parse().map_err(|_| "Integer too large.")?, bits),
+                        bits,
+                    )
+                }
+                Lit::Bool(b) => Ok(Bool(b.value)),
+                _ => Err("Only integers and bools can be watched.".into()),
+            },
+            Expr::Path(_) => match path(e)?.as_str() {
+                "Level::High" => Ok(Bool(true)),
+                "Level::Low" => Ok(Bool(false)),
+                name => self.lookup(name),
+            },
+            Expr::Paren(p) => self.eval(&p.expr),
+            Expr::Reference(r) => self.eval(&r.expr),
+            // The light and the button of the kit's board: `board.led`, `board.button`.
+            Expr::Field(f) => {
+                let syn::Member::Named(member) = &f.member else {
+                    return Err("Only a field with a name is simulated.".into());
+                };
+                match (self.eval(&f.base)?, member.to_string().as_str()) {
+                    (KitBoard, "led") => Ok(KitLight),
+                    (KitBoard, "button") => Ok(KitButton),
+                    _ => Err(format!("No simulation for .{member}.")),
+                }
+            }
+            Expr::Unary(u) if matches!(u.op, syn::UnOp::Not(_)) => {
+                Ok(Bool(!self.eval(&u.expr)?.flag()?))
+            }
+            Expr::Loop(lp) => loop {
+                self.mark(line, "Repeat this block".into())?;
+                self.block(&lp.body)?;
+            },
+            Expr::While(w) => {
+                loop {
+                    let test = self.eval(&w.cond)?.flag()?;
+                    self.mark(line, format!("while: {test}"))?;
+                    if !test {
+                        break;
+                    }
+                    self.block(&w.body)?;
+                }
+                Ok(Unit)
+            }
+            Expr::ForLoop(fl) => {
+                let Expr::Range(range) = fl.expr.as_ref() else {
+                    return Err("Use a bounded integer range such as 0..3.".into());
+                };
+                let (Some(a), Some(b)) = (&range.start, &range.end) else {
+                    return Err("The range needs both endpoints.".into());
+                };
+                let start = self.eval(a)?.number()?;
+                let end = self.eval(b)?.number()?;
+                let (name, _) = binding(&fl.pat)?;
+                let stop = if matches!(range.limits, syn::RangeLimits::Closed(_)) {
+                    end.checked_add(1).ok_or("Range too large.")?
+                } else {
+                    end
+                };
+                for i in start..stop {
+                    self.scopes
+                        .push(BTreeMap::from([(name.clone(), Int(i, 0))]));
+                    self.mark(line, format!("Iteration {}", i - start + 1))?;
+                    self.block(&fl.body)?;
+                    self.scopes.pop();
+                }
+                Ok(Unit)
+            }
+            Expr::If(branch) => {
+                let test = self.eval(&branch.cond)?.flag()?;
+                self.mark(
+                    line,
+                    if test {
+                        "True: take if"
+                    } else if branch.else_branch.is_some() {
+                        "False: take else"
+                    } else {
+                        "False: skip block"
+                    }
+                    .into(),
+                )?;
+                if test {
+                    self.block(&branch.then_branch)
+                } else if let Some((_, otherwise)) = &branch.else_branch {
+                    self.eval(otherwise)
+                } else {
+                    Ok(Unit)
+                }
+            }
+            Expr::Block(b) => self.block(&b.block),
+            Expr::Assign(a) => {
+                let value = self.eval(&a.right)?;
+                self.assign(path(&a.left)?, value, line)
+            }
+            Expr::Binary(b) => {
+                let v = self.eval(&b.left)?;
+                if matches!(b.op, BinOp::And(_)) {
+                    return Ok(Bool(v.flag()? && self.eval(&b.right)?.flag()?));
+                }
+                if matches!(b.op, BinOp::Or(_)) {
+                    return Ok(Bool(v.flag()? || self.eval(&b.right)?.flag()?));
+                }
+                let w = self.eval(&b.right)?;
+                if let (Bool(left), Bool(right)) = (&v, &w) {
+                    return match b.op {
+                        BinOp::Eq(_) => Ok(Bool(left == right)),
+                        BinOp::Ne(_) => Ok(Bool(left != right)),
+                        _ => Err("Expected a boolean comparison.".into()),
+                    };
+                }
+                let (x, y) = (v.number()?, w.number()?);
+                let n = match b.op {
+                    BinOp::Eq(_) => return Ok(Bool(x == y)),
+                    BinOp::Ne(_) => return Ok(Bool(x != y)),
+                    BinOp::Gt(_) => return Ok(Bool(x > y)),
+                    BinOp::Lt(_) => return Ok(Bool(x < y)),
+                    BinOp::Ge(_) => return Ok(Bool(x >= y)),
+                    BinOp::Le(_) => return Ok(Bool(x <= y)),
+                    BinOp::Add(_) | BinOp::AddAssign(_) => x.checked_add(y),
+                    BinOp::Sub(_) | BinOp::SubAssign(_) => x.checked_sub(y),
+                    BinOp::Mul(_) => x.checked_mul(y),
+                    BinOp::Div(_) => x.checked_div(y),
+                    BinOp::Rem(_) => x.checked_rem(y),
+                    _ => return Err("This operator is not simulated.".into()),
+                }
+                .ok_or("Overflow or division by zero.")?;
+                let bits = if let Int(_, bits) = v { bits } else { 0 };
+                let result = fit(Int(n, bits), bits)?;
+                if matches!(b.op, BinOp::AddAssign(_) | BinOp::SubAssign(_)) {
+                    self.assign(path(&b.left)?, result, line)
+                } else {
+                    Ok(result)
+                }
+            }
+            Expr::Call(c) => {
+                let name = path(&c.func)?;
+                match name.as_str() {
+                    "esp_hal::init" => Ok(Devices),
+                    "Delay::new" => Ok(Delay),
+                    // The words of the Liyab kit that a first sketch uses.
+                    "Board::start" => {
+                        let led = self.board.led.ok_or("This board has no light to simulate.")?;
+                        self.output = Some(led.pin.to_string());
+                        self.level = Some(led.lit_when_low);
+                        self.mark(line, "The board starts, with its light off".into())?;
+                        Ok(KitBoard)
+                    }
+                    "wait_ms" | "wait_us" => {
+                        let n = self.eval(c.args.first().ok_or("Missing time.")?)?.number()?;
+                        let n = u64::try_from(n).map_err(|_| "Negative time.")?;
+                        let (unit, ms) = if name == "wait_ms" { ("ms", n) } else { ("us", n / 1000) };
+                        self.ms = self.ms.checked_add(ms).ok_or("Clock overflow.")?;
+                        self.mark(line, format!("Wait {n} {unit}"))?;
+                        Ok(Unit)
+                    }
+                    "millis" => Ok(Int(i64::try_from(self.ms).map_err(|_| "Clock overflow.")?, 0)),
+                    "Output::new" | "Input::new" => {
+                        let Some(Expr::Field(f)) = c.args.first() else {
+                            return Err("Use a GPIO field from peripherals.".into());
+                        };
+                        let syn::Member::Named(pin) = &f.member else {
+                            return Err("Expected a GPIO name.".into());
+                        };
+                        let pin = pin.to_string();
+                        if name == "Input::new" {
+                            if self.board.button != Some(pin.as_str()) {
+                                return Err("Only the BOOT input is simulated.".into());
+                            }
+                            Ok(Input(pin))
+                        } else {
+                            if self.output.is_some() {
+                                return Err("Only one output pin is simulated.".into());
+                            }
+                            self.output = Some(pin.clone());
+                            self.level = Some(
+                                self.eval(c.args.get(1).ok_or("Missing initial level.")?)?
+                                    .flag()?,
+                            );
+                            Ok(Output(pin))
+                        }
+                    }
+                    "u32::from" => fit(self.eval(c.args.first().ok_or("Missing value.")?)?, 32),
+                    _ => {
+                        let f = *self
+                            .funcs
+                            .get(&name)
+                            .ok_or_else(|| format!("No simulation for {name}()."))?;
+                        let args = c
+                            .args
+                            .iter()
+                            .map(|a| self.eval(a))
+                            .collect::<Sim<Vec<_>>>()?;
+                        self.mark(line, format!("Call {name}()"))?;
+                        self.call(f, args)
+                    }
+                }
+            }
+            Expr::MethodCall(m) => {
+                let object = self.eval(&m.receiver)?;
+                let args = m
+                    .args
+                    .iter()
+                    .map(|a| self.eval(a))
+                    .collect::<Sim<Vec<_>>>()?;
+                let method = m.method.to_string();
+                match (&object, method.as_str()) {
+                    (KitLight, "toggle" | "on" | "off" | "set") => {
+                        let led = self.board.led.ok_or("This board has no light to simulate.")?;
+                        let was_lit = self.level.is_some_and(|level| level != led.lit_when_low);
+                        let lit = match method.as_str() {
+                            "toggle" => !was_lit,
+                            "on" => true,
+                            "off" => false,
+                            _ => arg(&args)?.flag()?,
+                        };
+                        self.level = Some(lit != led.lit_when_low);
+                        self.mark(line, format!("The light goes {}", if lit { "on" } else { "off" }))?;
+                        Ok(Unit)
+                    }
+                    (KitLight, "is_on") => {
+                        let led = self.board.led.ok_or("This board has no light to simulate.")?;
+                        Ok(Bool(self.level.is_some_and(|level| level != led.lit_when_low)))
+                    }
+                    (KitButton, "is_pressed") => Ok(Bool(self.pressed())),
+                    (KitButton, "was_pressed") => {
+                        // True once for each press: on the way down, and not while held.
+                        let down = self.pressed();
+                        let pressed = down && !self.was_down;
+                        self.was_down = down;
+                        Ok(Bool(pressed))
+                    }
+                    (Input(_), "is_low") => Ok(Bool(self.pressed())),
+                    (Input(_), "is_high") => Ok(Bool(!self.pressed())),
+                    (Output(pin), "set_level" | "toggle" | "set_high" | "set_low") => {
+                        let level = match method.as_str() {
+                            "toggle" => !self.level.ok_or("Unknown output level.")?,
+                            "set_high" => true,
+                            "set_low" => false,
+                            _ => arg(&args)?.flag()?,
+                        };
+                        self.level = Some(level);
+                        self.mark(
+                            line,
+                            format!("{pin} goes {}", if level { "HIGH" } else { "LOW" }),
+                        )?;
+                        Ok(Unit)
+                    }
+                    (Delay, "delay_millis") => {
+                        let n =
+                            u64::try_from(arg(&args)?.number()?).map_err(|_| "Negative time.")?;
+                        self.ms = self.ms.checked_add(n).ok_or("Clock overflow.")?;
+                        self.mark(line, format!("Wait {n} ms"))?;
+                        Ok(Unit)
+                    }
+                    (Int(n, bits), "wrapping_add") if *bits > 0 => {
+                        let amount = arg(&args)?.number()?;
+                        Ok(Int(n.wrapping_add(amount).rem_euclid(1_i64 << bits), *bits))
+                    }
+                    _ => Err(format!("No simulation for .{method}().")),
+                }
+            }
+            _ => Err(
+                "This expression is not supported. Verify for the real compiler's result.".into(),
+            ),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{boards, examples, lessons};
+    fn c3() -> &'static Board {
+        boards::find("esp32-c3-supermini").unwrap()
+    }
+    fn run(name: &str, input: &[(usize, bool)]) -> Trace {
+        let board = c3();
+        let program = examples::find(board.family, name).unwrap().for_board(board);
+        trace(&program, board, input).unwrap()
+    }
+    #[test]
+    fn actual_blink_loops_back_and_an_active_low_led_lights() {
+        // The boards whose first blink is written against the library of the chip.
+        let with_a_plain_blink = boards::all()
+            .iter()
+            .filter(|b| b.can_build() && examples::find(b.family, "blink").is_some());
+        for board in with_a_plain_blink {
+            let src = examples::find(board.family, "blink")
+                .unwrap()
+                .for_board(board);
+            let t = trace(&src, board, &[]).unwrap();
+            assert_eq!(t.frames.len(), LIMIT, "{} {}", board.name, t.end);
+            let toggles: Vec<_> = t
+                .frames
+                .iter()
+                .filter(|f| f.effect.contains("goes"))
+                .collect();
+            assert_eq!(toggles[0].line, toggles[1].line);
+            assert_eq!(toggles[0].led, Some(true));
+            assert_eq!(toggles[1].led, Some(false));
+            assert_eq!(toggles[1].ms, 500);
+        }
+    }
+    #[test]
+    fn the_blink_of_the_kit_runs_on_every_board_that_has_it() {
+        for id in ["esp32-c3-supermini", "esp32-devkit-v1", "rp2040-zero", "pico"] {
+            let board = boards::find(id).unwrap();
+            let source = examples::find(board.family, "kit-blink").unwrap().for_board(board);
+            let t = trace(&source, board, &[]).unwrap();
+            assert_eq!(t.frames.len(), LIMIT, "{id}: {}", t.end);
+            assert!(
+                t.frames.iter().take(3).any(|f| f.effect.contains("The board starts")),
+                "{id}: {:?}",
+                t.frames.iter().take(3).map(|f| f.effect.as_str()).collect::<Vec<_>>()
+            );
+            let toggles: Vec<_> = t.frames.iter().filter(|f| f.effect.contains("goes")).collect();
+            // On, then off half a second later, whichever way round the pin of the board is.
+            assert_eq!(toggles[0].effect, "The light goes on", "{id}");
+            assert_eq!(toggles[0].led, Some(true), "{id}");
+            assert_eq!(toggles[1].led, Some(false), "{id}");
+            assert_eq!(toggles[1].ms, 500, "{id}");
+        }
+    }
+    #[test]
+    fn the_button_of_the_kit_is_counted_once_for_each_press() {
+        let board = boards::find("rp2040-zero").unwrap();
+        let source = examples::find(board.family, "kit-button").unwrap().for_board(board);
+        // Held from the twentieth step to the sixtieth, and again from the hundredth.
+        let t = trace(&source, board, &[(20, true), (60, false), (100, true)]).unwrap();
+        assert_eq!(t.frames.len(), LIMIT, "{}", t.end);
+        let said: Vec<&str> = t
+            .frames
+            .iter()
+            .filter(|f| f.effect.starts_with("Print:"))
+            .map(|f| f.effect.as_str())
+            .collect();
+        assert_eq!(said, ["Print: pressed 1 times", "Print: pressed 2 times"]);
+        // The light follows the button: on while it is held, off before and between.
+        assert!(t.frames.iter().take(15).all(|f| f.led != Some(true)));
+        assert!(t.frames.iter().skip(30).take(25).any(|f| f.led == Some(true)));
+        assert!(t.frames.iter().skip(75).take(20).all(|f| f.led == Some(false)));
+    }
+    #[test]
+    fn a_switch_can_change_the_route_during_the_run() {
+        let t = run("button", &[(11, true), (20, false)]);
+        assert_eq!(t.frames.len(), LIMIT, "{}", t.end);
+        assert!(t.frames.iter().take(11).any(|f| f.effect.contains("else")));
+        assert!(t
+            .frames
+            .iter()
+            .skip(11)
+            .take(9)
+            .any(|f| f.led == Some(true)));
+        // Releasing BOOT changes the next input read, not the output latch.
+        assert_eq!(t.frames[22].effect, "False: take else");
+        assert_eq!(t.frames[22].led, Some(true));
+        assert!(t.frames.iter().skip(23).all(|f| f.led == Some(false)));
+    }
+    #[test]
+    fn a_counter_reaches_the_printed_sentence() {
+        assert!(run("hello", &[])
+            .frames
+            .iter()
+            .any(|f| f.effect.contains("said this 3 times")));
+    }
+    #[test]
+    fn descending_into_a_function_moves_the_pc_and_binds_an_argument() {
+        let t = trace(
+            "fn double(x:u32)->u32{\n 2*x\n}\nfn main(){\nlet k=double(6);\n}",
+            c3(),
+            &[],
+        )
+        .unwrap();
+        assert!(t
+            .frames
+            .iter()
+            .any(|f| f.stack == "main > double" && f.line == 2));
+        assert!(t.frames.iter().any(|f| f.line == 5 && f.effect == "k = 12"));
+    }
+    #[test]
+    fn supported_rust_lessons_run_the_actual_expressions() {
+        for id in [
+            "names-for-values",
+            "numbers-have-sizes",
+            "functions",
+            "who-owns-the-pin",
+            "lending-the-light",
+        ] {
+            let l = lessons::find(id).unwrap();
+            let source = l.code_for(l.program_at(1).unwrap(), c3()).unwrap();
+            let t = trace(&source, c3(), &[]).unwrap();
+            assert_eq!(t.frames.len(), LIMIT, "{id}: {}", t.end);
+            if id == "numbers-have-sizes" {
+                assert!(t.frames.iter().any(|f| f.effect == "small = 0"));
+            }
+        }
+    }
+    #[test]
+    fn no_infinite_loops_or_invented_values() {
+        assert_eq!(
+            trace("fn main(){loop{}}", c3(), &[]).unwrap().frames.len(),
+            LIMIT
+        );
+        assert!(trace("fn main(){let k=unknown();}", c3(), &[])
+            .unwrap()
+            .end
+            .contains("unknown"));
+        assert!(trace("async fn main(){}", c3(), &[]).is_err());
+        assert!(trace("fn main(){let k=10/0;}", c3(), &[])
+            .unwrap()
+            .end
+            .contains("zero"));
+        assert!(trace("fn main(", c3(), &[]).is_err());
+    }
+}

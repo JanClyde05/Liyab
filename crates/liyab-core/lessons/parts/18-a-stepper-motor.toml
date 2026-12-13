@@ -1,0 +1,52 @@
+id = "a-stepper-motor"
+title = "A stepper motor"
+shelf = "parts"
+minutes = 9
+about = "A motor that moves by exact small steps: the order of its coils, an array of pins, and counting instead of measuring."
+sources = ["impl Rust for ESP32: stepper motor", "Kiatronics: 28BYJ-48 datasheet", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A stepper motor does not spin freely. It has coils around its rotor. Each time the pattern of coils that are switched on moves along by one, the rotor follows by one small step. Count the steps, and you know exactly how far it has turned."
+code = "steps"
+
+[[step]]
+say = "This is the order for the small 28BYJ-48: eight patterns, called half steps. First one coil, then that coil and its neighbour, then the neighbour alone, and so on round."
+focus = [19, 19]
+
+[[step]]
+say = "The four pins are kept in an array, so that the program can go through them in a loop instead of naming each one."
+focus = [36, 41]
+
+[[step]]
+say = "at is where in the pattern the motor stands. Forwards adds one. Backwards adds seven, which after the remainder of eight is the same as taking one away, without ever going below nought."
+focus = [48, 48]
+
+[[step]]
+say = "zip pairs each pin with its place in the pattern, and the pin is set high or low to match."
+focus = [49, 50]
+
+[[step]]
+say = "After each step the rotor needs time to arrive. Two milliseconds are safe for this motor. With too short a wait it cannot keep up: it hums and does not turn."
+focus = [53, 53]
+
+[[step]]
+say = "There are gears inside this motor, so 4096 half steps make one turn of its shaft, and a quarter turn is 1024 of them. The small board between the chip and the motor, a ULN2003, carries the current the coils need."
+focus = [30, 30]
+
+[[step]]
+say = "Verify it. On a board, the shaft makes a quarter turn, waits, and turns back."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "No sensor tells the program where the shaft is. It knows because it counted. That is how printers and plotters know where they are."
+
+[step.quiz]
+ask = "Why does the sketch go backwards with (at + 7) % 8, and not with at - 1?"
+choices = ["at cannot go below nought, and 0 minus 1 would be an error", "Because 7 is a lucky number", "Because it is faster"]
+right = 0
+why = "at is a usize, which has no negative values. Adding 7 and taking the remainder of 8 lands one place back."
+
+[code.steps]
+esp = "@stepper"

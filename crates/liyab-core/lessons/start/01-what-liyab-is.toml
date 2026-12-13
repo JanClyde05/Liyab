@@ -1,0 +1,48 @@
+id = "what-liyab-is"
+title = "Liyab in five minutes"
+shelf = "start"
+minutes = 5
+about = "A walk round the window: where the program is written, checked, sent to the board and heard back from."
+sources = ["The layout of the Arduino IDE 2", "docs/DESIGN.md"]
+families = ["any"]
+
+[[step]]
+say = "Hello. I am Lia. Liyab is where you write programs for the small computers called microcontrollers, in a language called Rust. Let me show you round the window first."
+show = "lia"
+
+[[step]]
+say = "This is the editor. A program for a board is called a sketch, and it is one file of Rust. A new sketch is never empty: it already blinks the light of your board."
+show = "editor"
+
+[[step]]
+say = "Verify builds your sketch without touching the board. It is how you find out whether Rust accepts what you wrote. The first build for a board takes minutes, because everything for that chip is built once. After that it takes seconds."
+show = "verify"
+
+[[step]]
+say = "Upload builds the sketch too, and then sends it down the USB cable onto the chip, where it starts running at once."
+show = "upload"
+
+[[step]]
+say = "Here you say which board you have and which port it is on. I name each port by what is plugged into it, so you do not have to guess between COM numbers."
+show = "board"
+
+[[step]]
+say = "Down here is what the compiler says. When something is wrong, the line is marked in the editor, and I say in plain words what it means and what to try first."
+show = "output"
+
+[[step]]
+say = "The serial monitor is where your board talks back. Whatever it prints arrives here, and the numbers in it can be drawn as a graph."
+show = "serial"
+
+[[step]]
+say = "At the left are your sketches, examples that already work, the boards I know with their pins, these lessons, and Tools, which checks that everything a board needs is installed."
+show = "rail"
+
+[[step]]
+say = "That is the whole window. The next lesson makes a light blink, and looks at what each line of that first program is for."
+
+[step.quiz]
+ask = "What does Verify do?"
+choices = ["It sends the program to the board.", "It builds the program and reports mistakes, without touching the board.", "It saves the sketch."]
+right = 1
+why = "Verify only builds. Upload is the button that reaches the board."

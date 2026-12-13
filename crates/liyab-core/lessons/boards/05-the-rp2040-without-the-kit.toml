@@ -1,0 +1,73 @@
+id = "the-rp2040-without-the-kit"
+title = "The RP2040 without the kit"
+shelf = "boards"
+minutes = 7
+about = "A blink and two tasks with embassy-rp itself: what is under the kit on this chip, and what await gives you."
+sources = ["The embassy book", "The embassy-rp documentation"]
+families = ["rp"]
+
+[[step]]
+say = "The kit is short words over a library. On this chip the library is called embassy. This lesson blinks a light with that library itself, so that you know what is under the kit."
+show = "lia"
+
+[[step]]
+say = "The light of this sketch is one of your own, on a spare pin, with its resistor. The coloured light of the Zero would need a page of its own."
+code = "blink"
+focus = [1, 3]
+show = "editor"
+
+[[step]]
+say = "This line starts the chip and hands over every part of it, once. The name on the left holds them all: each pin, each timer, each bus. A part can be given away once, and then nothing else can use it by mistake."
+focus = [19, 19]
+
+[[step]]
+say = "A pin becomes an output by handing it over, with the level to begin at. From this line on, that pin can be nothing else."
+focus = [20, 20]
+
+[[step]]
+say = "This is the largest difference from the kit. The wait ends in await. While this program waits, the processor is free: it sleeps, or it runs another task."
+focus = [23, 23]
+
+[[step]]
+say = "For await to work, main is an async function, and a small scheduler called an executor runs it. This line above main sets that up."
+focus = [17, 18]
+
+[[step]]
+say = "Without the kit, the sketch must say what happens when something goes badly wrong. This line brings the plainest answer there is: stop."
+focus = [15, 15]
+
+[[step]]
+say = "Build it. It is the same blink, with nothing in between."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "Here are two lights, each in a task of its own. Each waits with await, and so lets the other run. Neither knows of the other."
+code = "two"
+show = "editor"
+
+[[step]]
+say = "Spawn starts a task. The two lines differ only in the pin and in the pace."
+focus = [29, 30]
+
+[[step]]
+say = "Build this one too, and both lights have a task of their own."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "The shelf on async takes this idea much further. It is the same on every chip."
+
+[step.quiz]
+ask = "What happens while a task waits at an await?"
+choices = ["The whole chip stops.", "Other tasks run, or the processor sleeps.", "The task runs faster afterwards."]
+right = 1
+why = "A wait with await gives the processor back. That is how one small chip does several things at once."
+
+[code.blink]
+rp = "@rp-blink"
+
+[code.two]
+rp = "@rp-two-tasks"

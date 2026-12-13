@@ -1,0 +1,22 @@
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    blink           197 s    160 kB  0 warnings
+  ok    hello             3 s    159 kB  0 warnings
+  ok    button            3 s    160 kB  0 warnings
+  ok    two-tasks        77 s    181 kB  0 warnings
+  ok    esp-now          54 s    663 kB  0 warnings
+  ok    wifi-join        22 s    726 kB  0 warnings
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    blink           162 s     77 kB  0 warnings
+  ok    hello             4 s     76 kB  0 warnings
+  ok    button            3 s     77 kB  0 warnings
+  ok    two-tasks        70 s     96 kB  0 warnings
+  ok    esp-now          40 s    555 kB  0 warnings
+  ok    wifi-join        18 s    618 kB  0 warnings
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    blink           171 s     79 kB  0 warnings
+  ok    hello             5 s     78 kB  0 warnings
+  ok    button            5 s     80 kB  0 warnings
+  ok    two-tasks        80 s     96 kB  0 warnings
+  ok    esp-now          41 s    572 kB  0 warnings
+  ok    wifi-join        26 s    634 kB  0 warnings
+exit=0 seconds=987

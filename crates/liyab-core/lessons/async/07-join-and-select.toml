@@ -1,0 +1,50 @@
+id = "join-and-select"
+title = "join and select: waiting for several things"
+shelf = "async"
+minutes = 9
+about = "join waits until two jobs are both done. select goes on with whichever is done first, and drops the other."
+sources = ["embassy-futures documentation: join, select", "The Embassy Book: Embassy executor"]
+families = ["esp"]
+
+[[step]]
+say = "A task does one thing after another. But often it wants to wait for two things: for both to be finished, or for whichever comes first. Those are join and select."
+code = "main"
+
+[[step]]
+say = "Two pretend sensors. One takes 300 milliseconds to answer, and the other 500."
+focus = [24, 33]
+
+[[step]]
+say = "join takes two futures and runs them both, in this one task. It is done when both are done, and gives back both answers. The two waits overlap, so it takes 500 milliseconds, not 800."
+focus = [47, 47]
+
+[[step]]
+say = "select runs both as well, and stops at whichever finishes first. Here the two are a press of the button, and a timer of three seconds."
+focus = [52, 54]
+
+[[step]]
+say = "What it gives back says which one won: First or Second, with the answer of the winner inside."
+focus = [54, 57]
+
+[[step]]
+say = "And the loser? It is dropped, in the middle of its wait. For a timer, or a wait for a pin, that is harmless. For a job that was half way through sending something, it may not be. Before you put a job into a select, ask what happens if it is cut off."
+
+[[step]]
+say = "You have just built a timeout by hand: wait for this, but no longer than that. It is so common that it has a function of its own. That is the next lesson."
+
+[[step]]
+say = "Verify it. Both readings would come after 500 milliseconds, and then the program would wait for you or for three seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "join when you need both answers. select when the first one is enough."
+
+[step.quiz]
+ask = "Two jobs take 200 ms and 700 ms. About how long does a join of the two take?"
+choices = ["700 ms", "900 ms", "200 ms"]
+right = 0
+why = "join runs both at the same time and waits for the slower one."
+
+[code.main]
+esp = "@async-join-select"

@@ -1,0 +1,56 @@
+id = "a-dht22"
+title = "A DHT22, and why its timing is hard"
+shelf = "parts"
+minutes = 11
+about = "Temperature and humidity over one wire with no clock: a pin that only pulls low, pulses measured in microseconds, and a sum that catches a misread bit."
+sources = ["Aosong: DHT22 (AM2302) datasheet", "Rust Embedded Drivers book: a driver for the DHT22", "esp-hal 1.2.3: gpio::Flex"]
+families = ["esp"]
+
+[[step]]
+say = "The DHT22 measures temperature and humidity, and sends both over a single wire. There is no clock wire to say when a bit begins. The length of each pulse is the bit. So the chip has to measure time in millionths of a second."
+code = "dht"
+
+[[step]]
+say = "One wire, and both sides speak on it in turn. For that the pin is made open drain: it can pull the wire low, or let go, but never push it high. A resistor pulls the wire high whenever nobody holds it low, so the two can never fight."
+focus = [77, 85]
+
+[[step]]
+say = "To ask for a reading, the chip holds the wire low for two milliseconds and lets go."
+focus = [35, 37]
+
+[[step]]
+say = "Everything after that is timing. This function waits while the wire stays at one level, and says how long that was. If it takes longer than the limit, it gives up with None."
+focus = [22, 29]
+
+[[step]]
+say = "The sensor answers with forty bits. Each begins with a low part, and then the wire is high: for about 27 microseconds for a 0, and about 70 for a 1. The sketch measures the high part and decides. Longer than 48 is a 1."
+focus = [44, 50]
+
+[[step]]
+say = "The question mark after each wait means: if that was None, stop here and hand None back. Without it, every one of these lines would need an if of its own."
+focus = [40, 40]
+
+[[step]]
+say = "The fifth byte is the sum of the other four. If the sums differ, a pulse was misread, and the reading is thrown away. This is why the timing is hard: anything that takes the chip away for fifty microseconds spoils a bit."
+focus = [55, 60]
+
+[[step]]
+say = "The first two bytes are the humidity in tenths of a percent, the next two the temperature in tenths of a degree. The top bit of the temperature marks a value below nought."
+focus = [62, 67]
+
+[[step]]
+say = "Verify it. On a board, a reading comes every two seconds, and now and then a line saying that one was lost."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A lost reading now and then is normal with this sensor. A program that expects it, and simply tries again, is a good program."
+
+[step.quiz]
+ask = "How does the DHT22 tell a 0 from a 1?"
+choices = ["By the voltage of the pulse", "By how long the wire stays high", "By a second wire"]
+right = 1
+why = "Every bit starts the same way. Only the length of its high part differs: short for 0, long for 1."
+
+[code.dht]
+esp = "@dht22"

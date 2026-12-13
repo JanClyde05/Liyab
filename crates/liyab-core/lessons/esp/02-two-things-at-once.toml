@@ -1,0 +1,44 @@
+id = "two-things-at-once"
+title = "Two things at once"
+shelf = "esp"
+minutes = 9
+about = "Why a delay stops everything, and how async tasks let a chip with one processor do several jobs."
+sources = ["The Embassy Book: A basic Embassy application", "The Rust on ESP Book: Async", "esp-hal 1.2.3: examples/async/embassy_hello_world", "impl Rust for ESP32: ESP RTOS (Embassy)"]
+families = ["esp"]
+
+[[step]]
+say = "Until now, while the program waited, it did nothing else: delay_millis holds the whole chip still. Try to blink a light every 300 milliseconds and print a count every second that way, and you will find the two fight. This sketch does both, calmly."
+code = "tasks"
+
+[[step]]
+say = "The trick is a different kind of waiting. Timer::after followed by .await says: I have nothing to do until then, so let something else run. Waiting this way gives the processor up instead of holding it."
+focus = [25, 25]
+
+[[step]]
+say = "A function that waits like this is marked async, and a job that runs on its own is a task. count is one: it prints, waits a second, and prints again, for ever. It never blocks anybody."
+focus = [19, 23]
+
+[[step]]
+say = "main is async too, and gets a spawner: the thing that starts tasks. Two lines set up the clock that all the waiting is measured with. Every async sketch for these chips has them."
+focus = [29, 34]
+
+[[step]]
+say = "Here the counting task is started, and then main carries on as the second job: flip the light, wait 300 milliseconds without blocking, again. Between the two there is always somebody ready to run, and the rest of the time the chip can rest."
+focus = [36, 42]
+
+[[step]]
+say = "Verify it. This is the first sketch that uses more crates, so the first build takes a little longer."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "This way of writing is called Embassy, and it is how most new Rust for microcontrollers is written. Wi-Fi, Bluetooth and ESP-NOW all need it, because a radio has to be looked after while your own code runs."
+
+[step.quiz]
+ask = "What does .await do while a task waits for its timer?"
+choices = ["It stops the whole chip until the time is up.", "It lets other tasks run until the time is up.", "It makes the task run faster."]
+right = 1
+why = "Awaiting gives the processor to whatever else is ready. That is why two tasks can share one chip."
+
+[code.tasks]
+esp = "@two-tasks"

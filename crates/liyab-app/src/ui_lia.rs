@@ -1,0 +1,1688 @@
+//! The panel on the right: Lia and what she is teaching, or the board and its pins.
+//!
+//! Lia says one thing at a time, next to the program it is about. Under her words is
+//! what the student does about them: a task that ticks itself when it is done, a question
+//! with a reason for its answer, and Next. When a build fails she explains the error in
+//! plain words before the compiler's own are read.
+
+use crate::app::{App, Side};
+use crate::icons::{self, Icon};
+use crate::studio;
+use crate::theme;
+use crate::ui_frame::standing_colour;
+use crate::widgets::{self, Look};
+use egui::{pos2, vec2, Align2, Color32, CursorIcon, Rect, Sense, Stroke, Ui};
+use liyab_core::boards::{Pin, PinKind, Upload};
+use liyab_core::lessons;
+use liyab_core::runner::Level;
+
+/// How high the foot of the panel is while a lesson is open: Back, Skip and Next.
+const NAV_HEIGHT: f32 = 46.0;
+/// From this height of panel up, Lia stands above what scrolls and is never scrolled
+/// out of sight. A lower panel needs the room, and she scrolls with the rest.
+const STAGE_PINNED_FROM: f32 = 470.0;
+
+fn pin_colour(kind: PinKind) -> Color32 {
+    match kind {
+        PinKind::Power => theme::RED,
+        PinKind::Ground => theme::TEXT_DIM,
+        PinKind::Io => theme::GREEN,
+        PinKind::InputOnly => theme::BLUE,
+        PinKind::Careful => theme::AMBER,
+        PinKind::Taken => theme::TEXT_FAINT,
+        PinKind::Control => theme::VIOLET,
+        PinKind::NotConnected => theme::TEXT_FAINT,
+    }
+}
+
+fn pin_words(kind: PinKind) -> &'static str {
+    match kind {
+        PinKind::Power => "Power.",
+        PinKind::Ground => "Ground: the 0 V every circuit shares.",
+        PinKind::Io => "An ordinary pin. Free to use.",
+        PinKind::InputOnly => "Reads only: it cannot drive anything.",
+        PinKind::Careful => "Usable, with something to know first.",
+        PinKind::Taken => "Taken by something on the board.",
+        PinKind::Control => "Controls the chip, not a pin for a program.",
+        PinKind::NotConnected => "Not connected to anything.",
+    }
+}
+
+fn upload_words(upload: Upload) -> &'static str {
+    match upload {
+        Upload::Espflash => "its USB cable, with espflash",
+        Upload::Ravedude(_) => "its USB cable, with ravedude",
+        Upload::Avrdude { .. } => "a programmer, with avrdude",
+        Upload::Uf2 => "holding a button: the board becomes a drive, and a file is copied onto it",
+        Upload::ProbeRs(_) => "a debug probe, with probe-rs",
+        Upload::Hex => "a HEX file and the maker's programmer",
+        Upload::None => "no way Liyab knows",
+    }
+}
+
+impl App {
+    pub fn right_panel(&mut self, ui: &mut Ui) {
+        self.places
+            .insert("lia", ui.max_rect().expand2(vec2(8.0, 6.0)));
+        let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 35.0), Sense::hover());
+        let in_lesson = self.lesson.is_some() && self.side == Side::Lia;
+        let track = Rect::from_min_max(
+            bar.min,
+            bar.max - vec2(if in_lesson { 34.0 } else { 0.0 }, 0.0),
+        );
+        let draw = ui.painter();
+        draw.rect_filled(track, 10, theme::CANVAS);
+        let track = track.shrink(3.0);
+        let segment = track.width() / 3.0;
+        let current = match self.side {
+            Side::Lia => 0.0,
+            Side::Ask => 1.0,
+            Side::Board => 2.0,
+        };
+        let active = if self.settings.reduced_motion {
+            current
+        } else {
+            ui.ctx()
+                .animate_value_with_time(egui::Id::new("companion-pill"), current, 0.14)
+        };
+        draw.rect_filled(
+            Rect::from_min_size(
+                track.min + vec2(segment * active, 0.0),
+                vec2(segment, track.height()),
+            ),
+            8,
+            theme::PANEL_HOVER,
+        );
+        for (index, (tab, title, icon)) in [
+            (Side::Lia, "Lia", Icon::Spark),
+            (Side::Ask, "Ask", Icon::Chat),
+            (Side::Board, "Board", Icon::Boards),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let rect = Rect::from_min_size(
+                track.min + vec2(index as f32 * segment, 0.0),
+                vec2(segment, track.height()),
+            );
+            let response = ui.interact(rect, egui::Id::new(("side", title)), Sense::click());
+            let selected = tab == self.side;
+            let ink = if selected || response.hovered() {
+                theme::TEXT
+            } else {
+                theme::TEXT_DIM
+            };
+            let font = theme::medium(12.0);
+            let width = widgets::text_width(ui, title, font.clone());
+            icons::paint(
+                draw,
+                Rect::from_center_size(
+                    rect.center() - vec2(width * 0.5 + 3.0, 0.0),
+                    vec2(15.0, 15.0),
+                ),
+                icon,
+                if selected { theme::EMBER } else { ink },
+            );
+            draw.text(
+                rect.center() + vec2(10.0, 0.0),
+                Align2::CENTER_CENTER,
+                title,
+                font,
+                ink,
+            );
+            if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                self.side = tab;
+            }
+        }
+        if in_lesson {
+            let close =
+                Rect::from_center_size(bar.right_center() - vec2(13.0, 0.0), vec2(26.0, 26.0));
+            let hit = ui.interact(close, egui::Id::new("leave-lesson"), Sense::click());
+            if hit.hovered() {
+                draw.rect_filled(close, 7, theme::PANEL_HOVER);
+            }
+            icons::paint(draw, close.shrink(7.0), Icon::Cross, theme::TEXT_DIM);
+            if hit
+                .on_hover_text("Leave the lesson")
+                .on_hover_cursor(CursorIcon::PointingHand)
+                .clicked()
+            {
+                self.close_lesson();
+            }
+        }
+        ui.add_space(4.0);
+        let page = self.lesson.as_ref().map(|r| (r.lesson.id.clone(), r.step));
+        // Two things stand at the foot of the panel and are not moved by what is above
+        // them: the way on through a lesson, which is then always in the same place, and
+        // Lia's notification while it shows. The rest gives them room and scrolls, so
+        // nothing is ever covered.
+        let whole = ui.available_rect_before_wrap();
+        // Lia is who the student looks at when something happens. A long step, or the
+        // answer to her question, must not push her out of the picture.
+        let pinned = self.side != Side::Board && whole.height() >= STAGE_PINNED_FROM;
+        let mut top = whole.top();
+        let mut head_pinned = false;
+        if pinned {
+            let mut stage = ui.new_child(
+                egui::UiBuilder::new()
+                    .id_salt("lia-stage")
+                    .max_rect(whole),
+            );
+            if self.side == Side::Ask {
+                self.ask_portrait(&mut stage);
+            } else {
+                self.workbench(&mut stage);
+                if self.lesson.is_some() {
+                    // Which lesson this is and how far along it is stay with her. A
+                    // long answer scrolls under them and never carries them off.
+                    self.lesson_head(&mut stage);
+                    head_pinned = true;
+                }
+            }
+            top = stage.min_rect().bottom() + if head_pinned { 10.0 } else { 5.0 };
+        }
+        let foot = if in_lesson { NAV_HEIGHT } else { 0.0 };
+        let gap = if in_lesson { 7.0 } else { 1.0 };
+        let notice = Rect::from_min_size(
+            pos2(
+                whole.left(),
+                whole.bottom() - foot - gap - studio::POPUP_HEIGHT,
+            ),
+            vec2(whole.width(), studio::POPUP_HEIGHT),
+        );
+        self.places.insert("notification", notice);
+        let room = (studio::POPUP_HEIGHT + gap + 8.0) * self.popup_shown();
+        let body = Rect::from_min_max(
+            pos2(whole.left(), top),
+            pos2(
+                whole.right(),
+                (whole.bottom() - foot - room).max(top + 40.0),
+            ),
+        );
+        let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(body));
+        let scrolled = egui::ScrollArea::vertical()
+            .id_salt(("right", self.side as usize, page))
+            .auto_shrink([false, false])
+            .show(&mut inner, |ui| {
+                if self.side != Side::Board && !pinned {
+                    if self.side == Side::Ask {
+                        self.ask_portrait(ui);
+                    } else {
+                        self.workbench(ui);
+                    }
+                    ui.add_space(5.0);
+                }
+                match self.side {
+                    Side::Board => self.board_view(ui),
+                    Side::Lia => self.lia(ui, head_pinned),
+                    Side::Ask => self.ask_panel(ui),
+                }
+            });
+        // What has gone up under the part that stays put fades into it. Cut off
+        // sharp, the top of a card looks like a fault in the window.
+        let above = scrolled.state.offset.y;
+        if above > 1.0 {
+            let edge = scrolled.inner_rect;
+            let fade = Rect::from_min_max(
+                edge.min,
+                pos2(edge.right(), edge.top() + above.min(18.0)),
+            );
+            let mut mesh = egui::Mesh::default();
+            mesh.colored_vertex(fade.left_top(), theme::PANEL);
+            mesh.colored_vertex(fade.right_top(), theme::PANEL);
+            mesh.colored_vertex(fade.left_bottom(), theme::with_alpha(theme::PANEL, 0.0));
+            mesh.colored_vertex(fade.right_bottom(), theme::with_alpha(theme::PANEL, 0.0));
+            mesh.add_triangle(0, 1, 2);
+            mesh.add_triangle(1, 2, 3);
+            ui.painter().add(egui::Shape::mesh(mesh));
+        }
+        // Where there is more below than fits, the foot of what shows fades out and an
+        // arrow says so. Text that is merely cut off looks like all there is.
+        let below = scrolled.content_size.y - scrolled.state.offset.y - scrolled.inner_rect.height();
+        if below > 8.0 {
+            let edge = scrolled.inner_rect;
+            let fade = Rect::from_min_max(pos2(edge.left(), edge.bottom() - 30.0), edge.max);
+            let mut mesh = egui::Mesh::default();
+            mesh.colored_vertex(fade.left_top(), theme::with_alpha(theme::PANEL, 0.0));
+            mesh.colored_vertex(fade.right_top(), theme::with_alpha(theme::PANEL, 0.0));
+            mesh.colored_vertex(fade.left_bottom(), theme::PANEL);
+            mesh.colored_vertex(fade.right_bottom(), theme::PANEL);
+            mesh.add_triangle(0, 1, 2);
+            mesh.add_triangle(1, 2, 3);
+            ui.painter().add(egui::Shape::mesh(mesh));
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(fade.center_bottom() - vec2(0.0, 8.0), vec2(12.0, 12.0)),
+                Icon::ChevronDown,
+                theme::TEXT_DIM,
+            );
+        }
+        if in_lesson {
+            let place = Rect::from_min_max(pos2(whole.left(), whole.bottom() - foot), whole.max);
+            self.lesson_nav(ui, place);
+        }
+        ui.advance_cursor_after_rect(whole);
+    }
+
+    /// The name of the lesson, the step it is at, her voice, and how far along it is.
+    fn lesson_head(&mut self, ui: &mut Ui) {
+        let Some(run) = &self.lesson else {
+            return;
+        };
+        let id = format!("{}/{}", run.lesson.id, run.step);
+        let title = run.lesson.title.clone();
+        let step = run.step;
+        let count = run.lesson.steps.len();
+        self.listen_row(ui, &title, &id, true);
+        let (progress, _) = ui.allocate_exact_size(vec2(ui.available_width(), 4.0), Sense::hover());
+        let unit = (progress.width() + 3.0) / count as f32;
+        for i in 0..count {
+            let color = if i < step {
+                theme::GREEN
+            } else if i == step {
+                theme::EMBER
+            } else {
+                theme::PANEL_HOVER
+            };
+            let segment = Rect::from_min_size(
+                progress.left_top() + vec2(unit * i as f32, 0.0),
+                vec2(unit - 3.0, 4.0),
+            );
+            ui.painter().rect_filled(segment, theme::radius(2), color);
+        }
+    }
+
+    /// What Lia has to say. `head_pinned` is whether the head of the lesson is
+    /// already drawn above, out of the part that scrolls.
+    fn lia(&mut self, ui: &mut Ui, head_pinned: bool) {
+        if let Some(run) = &self.lesson {
+            let id = format!("{}/{}", run.lesson.id, run.step);
+            let text = run.current().say.clone();
+            if !head_pinned {
+                self.lesson_head(ui);
+                ui.add_space(4.0);
+            }
+            self.caption(ui, &text, &id);
+            ui.add_space(4.0);
+            // What went wrong is said right under what she was saying, where it is seen
+            // without scrolling, and before what the step asks for.
+            if self.trouble.is_some() {
+                self.trouble_card(ui);
+            }
+            self.lesson_controls(ui);
+        } else if self.trouble.is_none() {
+            if self.debug_visible() && !self.studio.debug.trace.frames.is_empty() {
+                self.trace_card(ui);
+            } else {
+                if self.said.starts_with("Hello, I am Lia.") {
+                    self.listen_row(ui, "Hi, I'm Lia!", "hello", false);
+                    let greeting = crate::voice::words("hello").unwrap_or(&self.said);
+                    widgets::words(
+                        ui,
+                        greeting.trim_start_matches("Hi, I'm Lia! "),
+                        theme::body(13.0),
+                        theme::TEXT,
+                    );
+                } else {
+                    self.caption(ui, &self.said.clone(), "");
+                }
+                ui.add_space(4.0);
+                if !self.buffer.is_nothing() {
+                    match widgets::action_row(
+                        ui,
+                        &[(Icon::Code, "Explain code"), (Icon::Debug, "Step through")],
+                        true,
+                    ) {
+                        Some(0) => self.ask_lia("Explain this sketch"),
+                        Some(1) => self.start_debug(),
+                        _ => {}
+                    }
+                }
+                ui.add_space(12.0);
+                self.next_card(ui);
+            }
+        }
+        if self.lesson.is_none() && self.trouble.is_some() {
+            self.trouble_card(ui);
+        }
+    }
+
+    fn listen_row(&mut self, ui: &mut Ui, title: &str, key: &str, lesson: bool) {
+        let player = &mut self.studio.voice;
+        let playing = player.active() && player.key == key;
+        let paused = playing && player.paused();
+        let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
+        let width = bar.width() - if lesson { 112.0 } else { 57.0 };
+        widgets::paint_line(
+            ui,
+            bar.left_center(),
+            title,
+            theme::heading(14.0),
+            theme::TEXT,
+            width,
+        );
+        if let Some(run) = &self.lesson {
+            ui.painter().text(
+                bar.right_center() - vec2(75.0, 0.0),
+                Align2::RIGHT_CENTER,
+                format!("{}/{}", run.step + 1, run.lesson.steps.len()),
+                theme::mono(11.0),
+                theme::TEXT_DIM,
+            );
+        }
+        let btn = Rect::from_center_size(bar.right_center() - vec2(15.0, 0.0), vec2(28.0, 28.0));
+        let listen = ui.interact(btn, egui::Id::new(("voice", key)), Sense::click());
+        let ink = if self.settings.muted {
+            theme::TEXT_DIM
+        } else {
+            theme::EMBER
+        };
+        ui.painter().circle_filled(
+            btn.center(),
+            14.0,
+            theme::with_alpha(ink, if listen.hovered() { 0.26 } else { 0.12 }),
+        );
+        let icon = if playing && !paused {
+            Icon::Pause
+        } else if self.settings.muted {
+            Icon::Silent
+        } else {
+            Icon::Play
+        };
+        icons::paint(ui.painter(), btn.shrink(6.5), icon, ink);
+        if listen
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text(if playing && !paused {
+                "Pause"
+            } else {
+                "Listen to Lia"
+            })
+            .clicked()
+            && !self.scripted
+        {
+            if playing {
+                player.pause();
+            } else {
+                self.settings.muted = false;
+                player.play(key);
+                self.studio.page = 0;
+            }
+        }
+        let now = self.now() as f32;
+        let player = &self.studio.voice;
+        let animated = playing && !paused && !self.settings.reduced_motion;
+        for i in 0..5 {
+            let x = bar.right() - 56.0 + 4.0 * i as f32;
+            let base = [5.0, 11.0, 17.0, 10.0, 6.0][i];
+            let h = if animated {
+                base * (0.53 + 0.41 * (now * 9.0 + i as f32).cos()) + 3.0
+            } else {
+                base * 0.72
+            };
+            ui.painter().rect_filled(
+                Rect::from_center_size(pos2(x, bar.center().y), vec2(2.5, h)),
+                theme::radius(1),
+                ink,
+            );
+        }
+        if player.failed() {
+            widgets::words(
+                ui,
+                "No sound. Check your audio output or read below.",
+                theme::body(11.0),
+                theme::AMBER,
+            );
+        }
+    }
+
+    fn caption(&mut self, ui: &mut Ui, text: &str, key: &str) {
+        let pages = caption_pages(text);
+        if pages.is_empty() {
+            return;
+        }
+        let voice = &self.studio.voice;
+        if !key.is_empty() && voice.active() && !voice.paused() && voice.key == key {
+            let through = (voice.position() * text.len() as f32) as usize;
+            let mut sum = 0;
+            let i = pages
+                .iter()
+                .position(|s| {
+                    sum += s.len() + 1;
+                    sum > through
+                })
+                .unwrap_or(pages.len() - 1);
+            self.studio.page = i;
+        }
+        let index = self.studio.page.min(pages.len() - 1);
+        egui::Frame::new()
+            .fill(theme::PANEL_RAISED)
+            .corner_radius(theme::radius(12))
+            .inner_margin(egui::Margin::symmetric(13, 11))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                widgets::words(
+                    ui,
+                    if self.studio.expanded {
+                        text
+                    } else {
+                        pages[index]
+                    },
+                    theme::body(13.0),
+                    theme::TEXT,
+                );
+                if pages.len() < 2 {
+                    return;
+                }
+                ui.add_space(2.0);
+                let (foot, _) =
+                    ui.allocate_exact_size(vec2(ui.available_width(), 23.0), Sense::hover());
+                let painter = ui.painter();
+                let pos = foot.left_center();
+                let toggle = Rect::from_min_size(foot.left_top(), vec2(95.0, 23.0));
+                let hot = ui.interact(toggle, egui::Id::new(("read-all", key)), Sense::click());
+                let title = if self.studio.expanded {
+                    "Short view".to_string()
+                } else {
+                    format!("Read all  ·  {}/{}", index + 1, pages.len())
+                };
+                painter.text(
+                    pos,
+                    Align2::LEFT_CENTER,
+                    title,
+                    theme::medium(11.0),
+                    if hot.hovered() {
+                        theme::EMBER
+                    } else {
+                        theme::TEXT_DIM
+                    },
+                );
+                if hot.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    self.studio.expanded = !self.studio.expanded;
+                }
+                if self.studio.expanded {
+                    return;
+                }
+                for (i, icon) in [(0, Icon::Back), (1, Icon::Step)] {
+                    let btn = Rect::from_center_size(
+                        foot.right_center() - vec2(41.0 - 29.0 * i as f32, 0.0),
+                        vec2(23.0, 23.0),
+                    );
+                    let btn_response =
+                        ui.interact(btn, egui::Id::new(("caption", key, i)), Sense::click());
+                    let enabled = if i == 0 {
+                        index > 0
+                    } else {
+                        index + 1 < pages.len()
+                    };
+                    icons::paint(
+                        painter,
+                        btn.shrink(5.0),
+                        icon,
+                        if enabled {
+                            theme::EMBER
+                        } else {
+                            theme::TEXT_FAINT
+                        },
+                    );
+                    if enabled
+                        && btn_response
+                            .on_hover_cursor(CursorIcon::PointingHand)
+                            .on_hover_text(if i == 0 {
+                                "Previous caption"
+                            } else {
+                                "Next caption"
+                            })
+                            .clicked()
+                    {
+                        if self.studio.voice.active() && !self.studio.voice.paused() {
+                            self.studio.voice.pause();
+                        }
+                        self.studio.page = if i == 0 { index - 1 } else { index + 1 };
+                    }
+                }
+            });
+    }
+
+    fn ask_panel(&mut self, ui: &mut Ui) {
+        use crate::app::Rail;
+        use liyab_core::project::LIBRARIES;
+
+        ui.horizontal(|ui| {
+            widgets::words(ui, "Ask Lia", theme::heading(14.0), theme::TEXT);
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                widgets::tag(ui, "Offline", theme::GREEN)
+                    .on_hover_text("Search the lessons and notes on this computer");
+            });
+        });
+        ui.add_space(4.0);
+        let mut submit = None;
+        ui.horizontal(|ui| {
+            let width = (ui.available_width() - 38.0).max(90.0);
+            let entry = ui.add_sized(
+                [width, 30.0],
+                egui::TextEdit::singleline(&mut self.studio.question)
+                    .char_limit(240)
+                    .hint_text("Sketch, concept, crate or error…"),
+            );
+            let enter = entry.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+            let send = widgets::button(
+                ui,
+                Some(Icon::Upload),
+                "",
+                Look::Primary,
+                !self.studio.question.trim().is_empty(),
+            )
+            .on_hover_text("Ask about the current sketch");
+            if send.clicked() || enter {
+                submit = Some(self.studio.question.clone());
+            }
+        });
+        ui.add_space(5.0);
+        let context = if self.trouble.is_some() {
+            (Icon::Warning, "Error", "Explain the error")
+        } else if self.lesson.is_some() {
+            (Icon::Spark, "Hint", "Hint for this step")
+        } else {
+            (Icon::Pin, "LED pin", "Which LED pin?")
+        };
+        let suggestions = [
+            (context.0, context.1),
+            (Icon::Debug, "Trace"),
+            (Icon::Crate, "Crates"),
+        ];
+        if let Some(index) = widgets::action_row(ui, &suggestions, true) {
+            submit = Some([context.2, "Explain this sketch", "Add a library"][index].to_owned());
+        }
+        if let Some(text) = submit {
+            self.ask_lia(&text);
+        }
+        ui.add_space(9.0);
+        let Some(reply) = self.studio.reply.clone() else {
+            widgets::words(
+                ui,
+                "Try “How can I blink faster?” or “What does E0382 mean?”",
+                theme::body(13.0),
+                theme::TEXT_DIM,
+            );
+            ui.add_space(7.0);
+            widgets::words(
+                ui,
+                "Your sketch and questions stay on this computer.",
+                theme::body(12.0),
+                theme::TEXT_FAINT,
+            );
+            return;
+        };
+        widgets::words(ui, &reply.title, theme::heading(13.5), theme::TEXT);
+        ui.add_space(3.0);
+        self.caption(ui, &reply.text, "offline-answer");
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            if let Some(line) = reply.line {
+                let label = format!("Line {line}");
+                if widgets::button(ui, Some(Icon::Link), &label, Look::Quiet, true).clicked() {
+                    self.jump_to = Some(line);
+                }
+            }
+            if reply.simulate
+                && widgets::button(ui, Some(Icon::Debug), "Debug", Look::Quiet, true).clicked()
+            {
+                self.start_debug();
+                if let Some(line) = reply.line {
+                    let dbg = &mut self.studio.debug;
+                    dbg.index = dbg
+                        .trace
+                        .frames
+                        .iter()
+                        .position(|f| f.line == line)
+                        .unwrap_or(0);
+                    self.jump_to = dbg.line();
+                }
+            }
+            if reply.show_board
+                && widgets::button(ui, Some(Icon::Pin), "Board", Look::Quiet, true).clicked()
+            {
+                self.side = Side::Board;
+            }
+            if (reply.library.is_some() || reply.title == "Rust libraries")
+                && widgets::button(ui, Some(Icon::Crate), "Libraries", Look::Quiet, true).clicked()
+            {
+                self.rail = Some(Rail::Libraries);
+                // A crate that was named is shown among the crates. A question about
+                // libraries as such opens the Liyab libraries, which come first.
+                self.studio.shelf = if reply.library.is_some() {
+                    studio::Shelf::Crates
+                } else {
+                    studio::Shelf::Liyab
+                };
+                self.studio.chosen = reply.library;
+                self.studio.search = reply
+                    .library
+                    .map(|index| LIBRARIES[index].name.to_owned())
+                    .unwrap_or_default();
+            }
+            if let Some(lesson) = reply
+                .lesson
+                .and_then(lessons::find)
+                .filter(|l| l.fits(self.board.family))
+            {
+                if widgets::button(
+                    ui,
+                    Some(Icon::Expand),
+                    "Lesson",
+                    Look::Quiet,
+                    !self.building(),
+                )
+                .on_hover_text(&lesson.title)
+                .clicked()
+                {
+                    self.open_lesson(&lesson.id);
+                }
+            }
+        });
+    }
+
+    fn lesson_controls(&mut self, ui: &mut Ui) {
+        let Some(run) = &self.lesson else {
+            return;
+        };
+        let step = run.current();
+        let picked = run.picked;
+        let done = self.task_done();
+
+        if step.task.is_some() && done && self.trouble.is_some() {
+            // There is an error to read, and what was asked is done: a tick says so. The
+            // room goes to the error.
+            ui.horizontal(|ui| {
+                let (rect, _) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::hover());
+                ui.painter().circle_filled(rect.center(), 8.0, theme::GREEN);
+                icons::paint(ui.painter(), rect.shrink(4.0), Icon::Tick, theme::CANVAS);
+                ui.label(
+                    egui::RichText::new("Done")
+                        .font(theme::medium(12.0))
+                        .color(theme::GREEN),
+                );
+            });
+            ui.add_space(6.0);
+        } else if let Some(task) = &step.task {
+            widgets::card(
+                ui,
+                Some(if done { theme::GREEN } else { theme::EMBER }),
+                |ui| {
+                    ui.horizontal_top(|ui| {
+                        let (rect, _) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::hover());
+                        if done {
+                            ui.painter().circle_filled(rect.center(), 8.0, theme::GREEN);
+                            icons::paint(ui.painter(), rect.shrink(4.0), Icon::Tick, theme::CANVAS);
+                        } else {
+                            ui.painter().circle_stroke(
+                                rect.center(),
+                                7.5,
+                                Stroke::new(1.5, theme::EMBER),
+                            );
+                        }
+                        ui.vertical(|ui| {
+                            ui.label(
+                                egui::RichText::new(if done { "Done" } else { "Your turn" })
+                                    .font(theme::medium(11.0))
+                                    .color(if done { theme::GREEN } else { theme::EMBER }),
+                            );
+                            widgets::words(ui, task, theme::body(12.5), theme::TEXT);
+                        });
+                    });
+                },
+            );
+            ui.add_space(8.0);
+        }
+
+        let mut answered: Option<usize> = None;
+        if let Some(quiz) = &step.quiz {
+            widgets::words(ui, &quiz.ask, theme::medium(13.0), theme::TEXT);
+            ui.add_space(2.0);
+            for (index, choice) in quiz.choices.iter().enumerate() {
+                let chosen = picked == Some(index);
+                let right = index == quiz.right;
+                let colour = match (chosen, right) {
+                    (true, true) => Some(theme::GREEN),
+                    (true, false) => Some(theme::RED),
+                    _ => None,
+                };
+                let width = ui.available_width();
+                let galley = ui.fonts(|fonts| {
+                    fonts.layout(choice.clone(), theme::body(12.5), theme::TEXT, width - 44.0)
+                });
+                let (rect, response) =
+                    ui.allocate_exact_size(vec2(width, galley.size().y + 16.0), Sense::click());
+                let fill = match colour {
+                    Some(colour) => theme::mix(theme::PANEL_RAISED, colour, 0.16),
+                    None if response.hovered() => theme::PANEL_HOVER,
+                    None => theme::PANEL_RAISED,
+                };
+                let painter = ui.painter();
+                painter.rect_filled(rect, theme::radius(9), fill);
+                let knob = pos2(rect.left() + 16.0, rect.center().y);
+                match colour {
+                    Some(colour) => {
+                        painter.circle_filled(knob, 7.0, colour);
+                        icons::paint(
+                            painter,
+                            Rect::from_center_size(knob, vec2(8.0, 8.0)),
+                            if right { Icon::Tick } else { Icon::Cross },
+                            theme::CANVAS,
+                        );
+                    }
+                    None => {
+                        painter.circle_stroke(knob, 6.5, Stroke::new(1.3, theme::TEXT_FAINT));
+                    }
+                }
+                painter.galley(
+                    pos2(rect.left() + 32.0, rect.top() + 8.0),
+                    galley,
+                    theme::TEXT,
+                );
+                if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    answered = Some(index);
+                }
+            }
+            let said_from = ui.cursor().top();
+            match picked {
+                Some(choice) if choice == quiz.right => {
+                    ui.add_space(2.0);
+                    widgets::card(ui, Some(theme::GREEN), |ui| {
+                        widgets::words(
+                            ui,
+                            &format!("Right. {}", quiz.why),
+                            theme::body(12.5),
+                            theme::TEXT,
+                        )
+                    });
+                }
+                Some(_) => {
+                    ui.add_space(2.0);
+                    widgets::words(
+                        ui,
+                        "Not that one. Read the step again and pick another.",
+                        theme::body(12.5),
+                        theme::AMBER,
+                    );
+                }
+                None => {}
+            }
+            ui.add_space(4.0);
+            // What she says about an answer is brought into view when the answer is
+            // given: on a short window it is below what shows.
+            if picked.is_some() && self.workspace.reveal_answer {
+                self.workspace.reveal_answer = false;
+                let said = Rect::from_min_max(
+                    pos2(ui.min_rect().left(), said_from),
+                    pos2(ui.min_rect().right(), ui.cursor().top()),
+                );
+                ui.scroll_to_rect(said, Some(egui::Align::BOTTOM));
+            }
+        }
+
+        ui.add_space(4.0);
+        if let Some(choice) = answered {
+            self.answer(choice);
+        }
+    }
+
+    /// Back, Skip and Next, at the foot of the panel. They are in the same place at
+    /// every step, however much the step says, so a lesson can be gone through without
+    /// looking for the button each time.
+    fn lesson_nav(&mut self, ui: &mut Ui, place: Rect) {
+        let Some(run) = &self.lesson else {
+            return;
+        };
+        let first = run.step == 0;
+        let last = run.is_last();
+        let may = self.may_go_on();
+        ui.painter().line_segment(
+            [place.left_top(), place.right_top()],
+            Stroke::new(1.0, theme::BORDER),
+        );
+        let row = Rect::from_min_max(place.min + vec2(0.0, 9.0), place.max);
+        let mut go: Option<i32> = None;
+        let mut foot = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(row)
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        foot.set_height(row.height());
+        if widgets::button(&mut foot, None, "Back", Look::Bare, !first).clicked() {
+            go = Some(-1);
+        }
+        foot.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let label = if last { "Finish the lesson" } else { "Next" };
+            let look = if may { Look::Primary } else { Look::Quiet };
+            if widgets::button(ui, None, label, look, may).clicked() {
+                go = Some(1);
+            }
+            if !may
+                && widgets::button(ui, None, "Skip", Look::Bare, true)
+                    .on_hover_text(
+                        "Goes on without doing what this step asks. Nothing is lost: you can come back.",
+                    )
+                    .clicked()
+            {
+                go = Some(1);
+            }
+        });
+        match go {
+            Some(1) => self.next_step(),
+            Some(_) => self.back_step(),
+            None => {}
+        }
+    }
+
+    /// What went wrong, in plain words first.
+    fn trouble_card(&mut self, ui: &mut Ui) {
+        let Some(trouble) = &self.trouble else {
+            return;
+        };
+        let mut go_to: Option<usize> = None;
+        let mut open: Option<String> = None;
+        let mut close = false;
+        let current_lesson = self.lesson.as_ref().map(|run| run.lesson.id.clone());
+        // In a lesson the card says what it means and no more, until more is asked for:
+        // the step and the way on stay in view. The lesson itself goes on to say what to
+        // do about it.
+        let key = match &trouble.diagnostic {
+            Some(error) => format!("{}:{}", error.line, error.message),
+            None => String::new(),
+        };
+        let in_lesson = current_lesson.is_some();
+        let whole = !in_lesson || self.workspace.trouble_whole.as_deref() == Some(key.as_str());
+        let mut turn: Option<bool> = None;
+        let warning = trouble
+            .diagnostic
+            .as_ref()
+            .is_some_and(|error| error.level == Level::Warning);
+        let tint = if warning { theme::AMBER } else { theme::RED };
+        widgets::card(ui, Some(tint), |ui| {
+            ui.horizontal(|ui| {
+                let place = match &trouble.diagnostic {
+                    Some(error) if error.in_sketch && error.line > 0 => format!("Line {}", error.line),
+                    Some(_) => "Outside the sketch".to_string(),
+                    None => "It did not work".to_string(),
+                };
+                ui.label(egui::RichText::new(place).font(theme::medium(12.0)).color(tint));
+                if let Some(code) = trouble.diagnostic.as_ref().and_then(|error| error.code.as_deref()) {
+                    widgets::tag(ui, code, tint).on_hover_text("The number the Rust compiler gives this kind of error. Searching for it finds the compiler's own explanation.");
+                }
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let (rect, response) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::click());
+                    icons::paint(ui.painter(), rect.shrink(4.5), Icon::Cross, theme::TEXT_DIM);
+                    if response.on_hover_cursor(CursorIcon::PointingHand).on_hover_text("Put this away.").clicked() {
+                        close = true;
+                    }
+                    if in_lesson {
+                        let words = if whole { "Less" } else { "More" };
+                        let font = theme::medium(11.5);
+                        let width = widgets::text_width(ui, words, font.clone());
+                        let (row, more) =
+                            ui.allocate_exact_size(vec2(width + 16.0, 18.0), Sense::click());
+                        let ink = if more.hovered() {
+                            theme::TEXT
+                        } else {
+                            theme::TEXT_DIM
+                        };
+                        ui.painter()
+                            .text(row.left_center(), Align2::LEFT_CENTER, words, font, ink);
+                        icons::paint(
+                            ui.painter(),
+                            Rect::from_center_size(
+                                row.right_center() - vec2(5.0, 0.0),
+                                vec2(10.0, 10.0),
+                            ),
+                            if whole {
+                                Icon::ChevronUp
+                            } else {
+                                Icon::ChevronDown
+                            },
+                            ink,
+                        );
+                        let tip = if whole {
+                            "Show only what it means."
+                        } else {
+                            "What to try, and the compiler's own words."
+                        };
+                        if more
+                            .on_hover_cursor(CursorIcon::PointingHand)
+                            .on_hover_text(tip)
+                            .clicked()
+                        {
+                            turn = Some(!whole);
+                        }
+                    }
+                });
+            });
+            ui.add_space(2.0);
+            match &trouble.help {
+                Some(help) => {
+                    widgets::words(ui, help.title, theme::heading(13.5), theme::TEXT);
+                    ui.add_space(2.0);
+                    widgets::words(ui, help.means, theme::body(12.5), theme::TEXT);
+                    if whole && !help.try_this.is_empty() {
+                        ui.add_space(6.0);
+                        ui.label(
+                            egui::RichText::new("Try this")
+                                .font(theme::medium(11.0))
+                                .color(theme::TEXT_FAINT),
+                        );
+                        for way in help.try_this {
+                            ui.horizontal_top(|ui| {
+                                let (dot, _) =
+                                    ui.allocate_exact_size(vec2(10.0, 17.0), Sense::hover());
+                                ui.painter()
+                                    .circle_filled(dot.center(), 2.0, theme::TEXT_DIM);
+                                widgets::words(ui, way, theme::body(12.5), theme::TEXT);
+                            });
+                        }
+                    }
+                    if let Some(id) = help.lesson.filter(|_| whole) {
+                        if let Some(lesson) = lessons::find(id)
+                            .filter(|lesson| current_lesson.as_deref() != Some(lesson.id.as_str()))
+                        {
+                            ui.add_space(6.0);
+                            if widgets::button(
+                                ui,
+                                Some(Icon::Lessons),
+                                &format!("Lesson: {}", lesson.title),
+                                Look::Quiet,
+                                true,
+                            )
+                            .clicked()
+                            {
+                                open = Some(lesson.id.clone());
+                            }
+                        }
+                    }
+                }
+                None => {
+                    widgets::words(
+                        ui,
+                        "I have no plain words for this one yet. What the compiler says about it is in the Output tab.",
+                        theme::body(12.5),
+                        theme::TEXT,
+                    );
+                }
+            }
+            if let Some(error) = trouble.diagnostic.as_ref().filter(|_| whole) {
+                ui.add_space(8.0);
+                ui.label(
+                    egui::RichText::new("The compiler says")
+                        .font(theme::medium(11.0))
+                        .color(theme::TEXT_FAINT),
+                );
+                ui.add(
+                    egui::Label::new(
+                        egui::RichText::new(&error.message)
+                            .font(theme::mono(11.5))
+                            .color(theme::TEXT_DIM),
+                    )
+                    .wrap(),
+                );
+                if !error.label.is_empty() {
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(format!("here: {}", error.label))
+                                .font(theme::mono(11.5))
+                                .color(tint),
+                        )
+                        .wrap(),
+                    );
+                }
+                for hint in &error.help {
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(hint)
+                                .font(theme::mono(11.0))
+                                .color(theme::TEXT_DIM),
+                        )
+                        .wrap(),
+                    );
+                }
+                if error.in_sketch && error.line > 0 {
+                    ui.add_space(6.0);
+                    if widgets::button(
+                        ui,
+                        None,
+                        &format!("Go to line {}", error.line),
+                        Look::Quiet,
+                        true,
+                    )
+                    .clicked()
+                    {
+                        go_to = Some(error.line);
+                    }
+                }
+            }
+        });
+        ui.add_space(8.0);
+        match turn {
+            Some(true) => self.workspace.trouble_whole = Some(key),
+            Some(false) => self.workspace.trouble_whole = None,
+            None => {}
+        }
+        if let Some(line) = go_to {
+            self.jump_to = Some(line);
+        }
+        if close {
+            self.trouble = None;
+        }
+        if let Some(id) = open {
+            self.open_lesson(&id);
+        }
+    }
+
+    /// The lesson to take next, with one button to start it.
+    fn next_card(&mut self, ui: &mut Ui) {
+        let Some(lesson) = self.next_lesson() else {
+            let (written, _) = lessons::count();
+            widgets::card(ui, Some(theme::GREEN), |ui| {
+                widgets::words(
+                    ui,
+                    &format!("All {written} interactive lessons complete!"),
+                    theme::heading(13.5),
+                    theme::TEXT,
+                );
+            });
+            return;
+        };
+        let fits = lesson.fits(self.board.family);
+        let enabled = fits && !self.building();
+        let (bar, hit) = ui.allocate_exact_size(
+            vec2(ui.available_width(), 82.0),
+            if enabled {
+                Sense::click()
+            } else {
+                Sense::hover()
+            },
+        );
+        let draw = ui.painter();
+        let hot = enabled && hit.hovered();
+        draw.rect_filled(
+            bar,
+            12,
+            theme::mix(
+                theme::PANEL_RAISED,
+                theme::EMBER,
+                if hot { 0.12 } else { 0.035 },
+            ),
+        );
+        let origin = bar.min + vec2(13.0, 18.0);
+        let title = if self.settings.done.is_empty() {
+            "Start learning"
+        } else {
+            "Next lesson"
+        };
+        draw.text(
+            origin,
+            Align2::LEFT_CENTER,
+            title,
+            theme::medium(11.5),
+            theme::TEXT_DIM,
+        );
+        let room = bar.width() - 70.0;
+        widgets::paint_line(
+            ui,
+            origin + vec2(0.0, 21.0),
+            &lesson.title,
+            theme::heading(14.0),
+            theme::TEXT,
+            room,
+        );
+        icons::paint(
+            draw,
+            Rect::from_center_size(origin + vec2(6.0, 44.0), vec2(12.0, 12.0)),
+            Icon::Clock,
+            theme::TEXT_DIM,
+        );
+        let duration = format!("{} min", lesson.minutes);
+        draw.text(
+            origin + vec2(17.0, 44.0),
+            Align2::LEFT_CENTER,
+            &duration,
+            theme::medium(11.5),
+            theme::TEXT_DIM,
+        );
+        let speaker = origin
+            + vec2(
+                widgets::text_width(ui, &duration, theme::medium(11.5)) + 34.0,
+                44.0,
+            );
+        icons::paint(
+            draw,
+            Rect::from_center_size(speaker, vec2(13.0, 13.0)),
+            Icon::Voice,
+            theme::TEXT_DIM,
+        );
+        let play = bar.right_center() - vec2(31.0, 0.0);
+        draw.circle_filled(
+            play,
+            if hot { 18.0 } else { 17.0 },
+            if enabled {
+                theme::EMBER
+            } else {
+                theme::PANEL_HOVER
+            },
+        );
+        icons::paint(
+            draw,
+            Rect::from_center_size(play + vec2(1.0, 0.0), vec2(17.0, 17.0)),
+            Icon::Play,
+            theme::CANVAS,
+        );
+        if enabled
+            && hit
+                .on_hover_text(format!("Start lesson: {}", lesson.title))
+                .on_hover_cursor(CursorIcon::PointingHand)
+                .clicked()
+        {
+            self.open_lesson(&lesson.id);
+        }
+        if !fits {
+            widgets::words(
+                ui,
+                "Choose a compatible board to start this lesson.",
+                theme::body(12.0),
+                theme::AMBER,
+            );
+        }
+    }
+
+    /// A digital trace, indexed by simulated operation (not wall-clock time).
+    /// Blank samples are unknown -- never invent a voltage for an unbound pin.
+    fn trace_card(&mut self, ui: &mut Ui) {
+        let dbg = &self.studio.debug;
+        let frames = &dbg.trace.frames;
+        let Some(current) = frames.get(dbg.index) else {
+            return;
+        };
+        let mut seek = None;
+        ui.horizontal(|ui| {
+            widgets::words(ui, "Execution", theme::heading(14.0), theme::TEXT);
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                widgets::tag(ui, "Simulation", theme::BLUE);
+            });
+        });
+        ui.add_space(3.0);
+        if let Some(led) = self
+            .board
+            .led
+            .as_ref()
+            .filter(|_| frames.iter().any(|f| f.led.is_some()))
+        {
+            let (area, _) =
+                ui.allocate_exact_size(vec2(ui.available_width(), 124.0), Sense::hover());
+            let draw = ui.painter();
+            draw.rect_filled(area, 11, theme::CANVAS);
+            let label = match current.led {
+                Some(true) => "LED on",
+                Some(false) => "LED off",
+                None => "Not set",
+            };
+            let lamp = area.min + vec2(20.0, 21.0);
+            let lit = current.led == Some(true);
+            if lit {
+                draw.circle_filled(lamp, 12.0, theme::with_alpha(theme::AMBER, 0.13));
+            }
+            draw.circle_filled(
+                lamp,
+                6.0,
+                if lit {
+                    theme::AMBER
+                } else {
+                    theme::PANEL_HOVER
+                },
+            );
+            draw.circle_stroke(
+                lamp,
+                6.0,
+                Stroke::new(
+                    1.0,
+                    if lit {
+                        Color32::WHITE
+                    } else {
+                        theme::TEXT_FAINT
+                    },
+                ),
+            );
+            draw.text(
+                lamp + vec2(14.0, 0.0),
+                Align2::LEFT_CENTER,
+                label,
+                theme::heading(12.5),
+                theme::TEXT,
+            );
+            let pin = match current.led {
+                // A coloured light is told its colour in data, so its pin has no level to name.
+                Some(on) if led.pixel => {
+                    format!("{} {}", led.pin, if on { "lit" } else { "dark" })
+                }
+                Some(on) if on == led.lit_when_low => format!("{} LOW", led.pin),
+                Some(_) => format!("{} HIGH", led.pin),
+                None => led.pin.to_owned(),
+            };
+            draw.text(
+                area.right_top() + vec2(-13.0, 21.0),
+                Align2::RIGHT_CENTER,
+                pin,
+                theme::mono(11.5),
+                theme::TEXT_DIM,
+            );
+            let grid = Rect::from_min_max(area.min + vec2(34.0, 42.0), area.max - vec2(14.0, 32.0));
+            let count = frames.len().min(24);
+            let start = dbg.index.saturating_sub(10).min(frames.len() - count);
+            let span = grid.width() / count as f32;
+            for high in [true, false] {
+                let y = if high {
+                    grid.top() + 5.0
+                } else {
+                    grid.bottom() - 5.0
+                };
+                draw.line_segment(
+                    [pos2(grid.left(), y), pos2(grid.right(), y)],
+                    Stroke::new(1.0, theme::BORDER),
+                );
+                draw.text(
+                    pos2(grid.left() - 13.0, y),
+                    Align2::CENTER_CENTER,
+                    if high { "H" } else { "L" },
+                    theme::mono(10.0),
+                    theme::TEXT_FAINT,
+                );
+            }
+            let mut last = None;
+            for (slot, frame) in frames.iter().skip(start).take(count).enumerate() {
+                let i = start + slot;
+                let x = grid.left() + slot as f32 * span;
+                let column = Rect::from_min_size(pos2(x, grid.top()), vec2(span, grid.height()));
+                let hit = ui.interact(column, ui.id().with(("wave", i)), Sense::click());
+                if hit.hovered() || i == dbg.index {
+                    draw.rect_filled(column, 3, theme::with_alpha(theme::BLUE, 0.18));
+                }
+                let y = frame.led.map(|on| {
+                    if on == led.lit_when_low {
+                        grid.bottom() - 5.0
+                    } else {
+                        grid.top() + 5.0
+                    }
+                });
+                if let Some(y) = y {
+                    let stroke = Stroke::new(
+                        2.0,
+                        if i <= dbg.index {
+                            theme::GREEN
+                        } else {
+                            theme::mix(theme::CANVAS, theme::GREEN, 0.48)
+                        },
+                    );
+                    if let Some(prev) = last {
+                        draw.line_segment([pos2(x, prev), pos2(x, y)], stroke);
+                    }
+                    draw.line_segment([pos2(x, y), pos2(x + span, y)], stroke);
+                    if i == dbg.index {
+                        draw.circle_filled(pos2(x + span * 0.5, y), 4.0, theme::TEXT);
+                    }
+                }
+                last = y;
+                let tip = format!(
+                    "Step {} · line {} · {} ms\n{}",
+                    i + 1,
+                    frame.line,
+                    frame.ms,
+                    frame.effect
+                );
+                if hit
+                    .on_hover_text(tip)
+                    .on_hover_cursor(CursorIcon::PointingHand)
+                    .clicked()
+                {
+                    seek = Some(i);
+                }
+            }
+            draw.text(
+                area.left_bottom() + vec2(14.0, -15.0),
+                Align2::LEFT_CENTER,
+                "Steps",
+                theme::medium(11.5),
+                theme::TEXT_DIM,
+            );
+            draw.text(
+                area.right_bottom() - vec2(14.0, 15.0),
+                Align2::RIGHT_CENTER,
+                format!("{} ms", current.ms),
+                theme::mono_medium(11.0),
+                theme::TEXT_DIM,
+            );
+            let note = if led.pixel {
+                "This light takes its colour as data, not as a level."
+            } else if led.lit_when_low {
+                "LOW turns this LED on."
+            } else {
+                "HIGH turns this LED on."
+            };
+            widgets::words(ui, note, theme::medium(12.5), theme::TEXT);
+            widgets::words(
+                ui,
+                "Click the trace to jump to a step.",
+                theme::body(12.0),
+                theme::TEXT_DIM,
+            );
+        } else {
+            widgets::words(ui, &current.effect, theme::heading(13.0), theme::TEXT);
+            widgets::words(
+                ui,
+                "Click a line number in the timeline to revisit a step.",
+                theme::body(12.0),
+                theme::TEXT_DIM,
+            );
+        }
+        if let Some(index) = seek {
+            self.debug_seek(index);
+        }
+        ui.add_space(7.0);
+        match widgets::action_row(
+            ui,
+            &[(Icon::Chat, "Explain step"), (Icon::Boards, "Pin map")],
+            true,
+        ) {
+            Some(0) => {
+                self.studio.debug.playing = false;
+                self.ask_lia("Explain this step");
+            }
+            Some(1) => self.side = Side::Board,
+            _ => {}
+        }
+    }
+
+    fn board_view(&mut self, ui: &mut Ui) {
+        let board = self.board;
+        widgets::words(ui, board.name, theme::heading(15.0), theme::TEXT);
+        ui.horizontal(|ui| {
+            ui.label(
+                egui::RichText::new(board.chip)
+                    .font(theme::body(12.0))
+                    .color(theme::TEXT_DIM),
+            );
+            widgets::tag(ui, board.standing.word(), standing_colour(board.standing));
+        });
+        ui.add_space(4.0);
+        widgets::words(ui, board.about, theme::body(12.5), theme::TEXT);
+        ui.add_space(2.0);
+        widgets::words(
+            ui,
+            board.standing.sentence(),
+            theme::body(12.0),
+            theme::TEXT_DIM,
+        );
+        if !board.lacks.is_empty() {
+            widgets::words(ui, board.lacks, theme::body(12.0), theme::AMBER);
+        }
+        ui.add_space(8.0);
+
+        // What can harm the board comes before the picture of where to put a wire.
+        if !board.cautions.is_empty() {
+            ui.label(
+                egui::RichText::new("Before you wire it")
+                    .font(theme::medium(11.0))
+                    .color(theme::AMBER),
+            );
+            for caution in board.cautions {
+                ui.horizontal_top(|ui| {
+                    let (dot, _) = ui.allocate_exact_size(vec2(10.0, 17.0), Sense::hover());
+                    ui.painter().circle_filled(dot.center(), 2.0, theme::AMBER);
+                    widgets::words(ui, caution, theme::body(12.5), theme::TEXT);
+                });
+            }
+            ui.add_space(8.0);
+        }
+
+        if board.has_pin_map() {
+            ui.label(
+                egui::RichText::new("Its pins, seen from above with the USB socket up")
+                    .font(theme::medium(11.0))
+                    .color(theme::TEXT_FAINT),
+            );
+            ui.add_space(4.0);
+            self.pin_map(ui);
+            ui.add_space(6.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing.x = 4.0;
+                for (kind, word) in [
+                    (PinKind::Io, "free to use"),
+                    (PinKind::Careful, "read its note first"),
+                    (PinKind::Taken, "taken"),
+                    (PinKind::Power, "power"),
+                    (PinKind::Ground, "ground"),
+                ] {
+                    let (dot, _) = ui.allocate_exact_size(vec2(10.0, 14.0), Sense::hover());
+                    ui.painter()
+                        .circle_filled(dot.center(), 3.5, pin_colour(kind));
+                    ui.label(
+                        egui::RichText::new(word)
+                            .font(theme::body(11.0))
+                            .color(theme::TEXT_DIM),
+                    );
+                    ui.add_space(6.0);
+                }
+            });
+            widgets::words(
+                ui,
+                "Point at a pin to read about it.",
+                theme::body(11.0),
+                theme::TEXT_FAINT,
+            );
+            ui.add_space(8.0);
+        } else if board.can_build() {
+            widgets::words(
+                ui,
+                "No pin map is drawn for this board. One is drawn only where two sources agree on every pin: a wrong pin on the screen is worse than none.",
+                theme::body(12.0),
+                theme::TEXT_FAINT,
+            );
+            ui.add_space(8.0);
+        }
+
+        // What is known of the board, and nothing that is not: a row is left out
+        // sooner than filled with a guess.
+        let mut facts: Vec<(&str, String)> = Vec::new();
+        if let Some(led) = board.led {
+            let place = if led.on_board {
+                "on the board"
+            } else {
+                "which you wire yourself"
+            };
+            let lit = if led.pixel {
+                "a coloured light that is told its colour in data"
+            } else if led.lit_when_low {
+                "lit when the pin is low"
+            } else {
+                "lit when the pin is high"
+            };
+            facts.push(("Light", format!("{}, {place}, {lit}", led.pin)));
+        }
+        if let Some(button) = board.button {
+            facts.push(("Button", button.to_string()));
+        }
+        if board.upload != Upload::None {
+            facts.push(("Program goes in by", upload_words(board.upload).to_string()));
+        }
+        if board.flash_bytes > 0 {
+            facts.push(("Flash", crate::app::megabytes(board.flash_bytes as u64)));
+        }
+        if !board.target.is_empty() {
+            facts.push((
+                "Compiled for",
+                format!("{} ({})", board.target, board.channel),
+            ));
+        }
+        if !facts.is_empty() {
+            widgets::card(ui, None, |ui| {
+                for (name, value) in &facts {
+                    ui.label(
+                        egui::RichText::new(*name)
+                            .font(theme::medium(11.0))
+                            .color(theme::TEXT_FAINT),
+                    );
+                    widgets::words(ui, value, theme::body(12.5), theme::TEXT);
+                    ui.add_space(3.0);
+                }
+            });
+        }
+    }
+
+    /// The board from above: its two rows of pins, each named and coloured by what it is.
+    fn pin_map(&self, ui: &mut Ui) {
+        let board = self.board;
+        let rows = board.left.len().max(board.right.len());
+        let pitch = 17.0;
+        let top_room = 34.0;
+        let height = top_room + rows as f32 * pitch + 10.0;
+        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
+        let body = Rect::from_center_size(rect.center(), vec2(92.0, height));
+        let painter = ui.painter().clone();
+        painter.rect_filled(body, theme::radius(8), Color32::from_rgb(20, 44, 34));
+        painter.rect_stroke(
+            body,
+            theme::radius(8),
+            Stroke::new(1.0, Color32::from_rgb(40, 82, 62)),
+            egui::StrokeKind::Inside,
+        );
+        let socket =
+            Rect::from_center_size(pos2(body.center().x, body.top() + 9.0), vec2(30.0, 18.0));
+        painter.rect_filled(socket, theme::radius(3), Color32::from_rgb(150, 152, 160));
+        painter.text(
+            pos2(body.center().x, body.top() + 26.0),
+            Align2::CENTER_CENTER,
+            "USB",
+            theme::medium(9.0),
+            Color32::from_rgb(120, 170, 146),
+        );
+        let chip = Rect::from_center_size(
+            pos2(body.center().x, body.center().y + 12.0),
+            vec2(42.0, 42.0),
+        );
+        painter.rect_filled(chip, theme::radius(4), Color32::from_rgb(24, 24, 28));
+        painter.text(
+            chip.center(),
+            Align2::CENTER_CENTER,
+            board.chip.replace("ESP32-", ""),
+            theme::mono_medium(10.0),
+            theme::TEXT_DIM,
+        );
+
+        let light = board.led.map(|led| led.pin);
+        let draw = |pins: &[Pin], on_left: bool| {
+            for (index, pin) in pins.iter().enumerate() {
+                let y = body.top() + top_room + index as f32 * pitch + pitch / 2.0;
+                let colour = pin_colour(pin.kind);
+                let x = if on_left {
+                    body.left() + 8.0
+                } else {
+                    body.right() - 8.0
+                };
+                if pin.kind == PinKind::NotConnected {
+                    painter.circle_stroke(pos2(x, y), 3.0, Stroke::new(1.0, colour));
+                } else {
+                    painter.circle_filled(pos2(x, y), 3.5, colour);
+                }
+                let role = if light == Some(pin.name) {
+                    "light"
+                } else if board.button == Some(pin.name) {
+                    "button"
+                } else {
+                    ""
+                };
+                let ink = match pin.kind {
+                    PinKind::Io | PinKind::Careful | PinKind::InputOnly => theme::TEXT,
+                    _ => theme::TEXT_DIM,
+                };
+                let name = pin.name.trim_start_matches("GPIO");
+                let name = if name.len() < pin.name.len() {
+                    format!("IO{name}")
+                } else {
+                    name.to_string()
+                };
+                let (anchor, text_x, role_x) = if on_left {
+                    (Align2::RIGHT_CENTER, body.left() - 8.0, body.left() - 46.0)
+                } else {
+                    (Align2::LEFT_CENTER, body.right() + 8.0, body.right() + 46.0)
+                };
+                painter.text(pos2(text_x, y), anchor, &name, theme::mono(11.0), ink);
+                if !role.is_empty() {
+                    painter.text(
+                        pos2(role_x, y),
+                        anchor,
+                        role,
+                        theme::medium(10.0),
+                        theme::EMBER,
+                    );
+                }
+                let hit = if on_left {
+                    Rect::from_min_max(
+                        pos2(rect.left(), y - pitch / 2.0),
+                        pos2(body.left() + 16.0, y + pitch / 2.0),
+                    )
+                } else {
+                    Rect::from_min_max(
+                        pos2(body.right() - 16.0, y - pitch / 2.0),
+                        pos2(rect.right(), y + pitch / 2.0),
+                    )
+                };
+                let about = if pin.note.is_empty() {
+                    pin_words(pin.kind).to_string()
+                } else {
+                    format!("{}\n{}", pin_words(pin.kind), pin.note)
+                };
+                ui.interact(hit, egui::Id::new(("pin", on_left, index)), Sense::hover())
+                    .on_hover_text(format!("{}\n{about}", pin.name));
+            }
+        };
+        draw(board.left, true);
+        draw(board.right, false);
+    }
+}
+
+/// Prefer complete thoughts to a fixed character cut. Each slice borrows from
+/// the original UTF-8 text so there is no second copy to keep in sync.
+fn caption_pages(mut text: &str) -> Vec<&str> {
+    let mut pieces = Vec::new();
+    text = text.trim();
+    while text.chars().count() > 148 {
+        let end = text.char_indices().nth(137).map_or(text.len(), |p| p.0);
+        let head = &text[..end];
+        let stop = head
+            .match_indices(['.', '!', '?', ';', ':'])
+            .filter(|(i, _)| *i > 45 && text[*i + 1..].starts_with(' '))
+            .last()
+            .map(|(i, _)| i + 1);
+        let mut cut = stop.or_else(|| head.rfind(' ')).unwrap_or(end);
+        if cut == 0 {
+            cut = end;
+        }
+        pieces.push(text[..cut].trim());
+        text = text[cut..].trim_start();
+    }
+    if !text.is_empty() {
+        pieces.push(text);
+    }
+    pieces
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn captions_keep_every_word_in_order() {
+        for lesson in lessons::all() {
+            for step in &lesson.steps {
+                let pieces = caption_pages(&step.say);
+                assert_eq!(pieces.join(" "), step.say);
+                assert!(pieces.iter().all(|c| c.chars().count() <= 148));
+            }
+        }
+    }
+}

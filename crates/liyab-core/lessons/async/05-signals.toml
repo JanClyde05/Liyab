@@ -1,0 +1,47 @@
+id = "signals"
+title = "Signals"
+shelf = "async"
+minutes = 7
+about = "A place for one value, where a new one replaces the old: for readings, settings and requests to stop."
+sources = ["embassy-sync documentation: signal::Signal", "The Embassy Book: Sharing peripherals between tasks"]
+families = ["esp"]
+
+[[step]]
+say = "A channel keeps every value, in order. Sometimes that is exactly wrong. A display that shows a temperature does not want the last ten readings. It wants the newest one. That is a Signal."
+code = "main"
+
+[[step]]
+say = "A Signal holds at most one value. This one carries a u32."
+focus = [18, 18]
+
+[[step]]
+say = "This task measures ten times a second, and calls signal with each reading. signal never waits. If the old value was not taken, it is replaced."
+focus = [22, 29]
+
+[[step]]
+say = "wait sleeps until there is a value, and takes it. After that the Signal is empty again."
+focus = [42, 42]
+
+[[step]]
+say = "main is slow on purpose: it looks once a second. Ten readings arrive in that time. It sees the tenth, and never knows of the other nine."
+focus = [46, 46]
+
+[[step]]
+say = "Verify it. The number printed would go up by about ten each time, not by one."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "So: a Channel when every value matters, such as key presses and commands. A Signal when only the newest does, such as a reading, a setting, or a request to stop."
+
+[[step]]
+say = "A Signal is a letter box with room for one letter."
+
+[step.quiz]
+ask = "A task calls signal three times before anybody waits. What does wait give?"
+choices = ["The third value", "The first value", "All three, one after another"]
+right = 0
+why = "A Signal holds one value, and each new one replaces the last."
+
+[code.main]
+esp = "@async-signal"

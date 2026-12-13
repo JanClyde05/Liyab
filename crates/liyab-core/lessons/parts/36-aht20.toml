@@ -1,0 +1,45 @@
+id = "aht20"
+title = "Twenty bits in three bytes (AHT20)"
+shelf = "parts"
+minutes = 7
+about = "A cheap sensor that packs two readings of twenty bits into five bytes, and the shifts and masks that take them apart."
+sources = ["Aosong: AHT20 datasheet", "The Rust Reference: arithmetic and logical binary operators", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The AHT20 is one of the cheapest sensors for temperature and humidity. Its two readings have twenty bits each. Bytes have eight. So the forty bits are packed tightly into five bytes, and the byte in the middle is shared."
+code = "aht"
+
+[[step]]
+say = "After power on the sensor is set up once. Then, for each reading, it gets an order of three bytes and is given eighty milliseconds."
+focus = [43, 47]
+
+[[step]]
+say = "Six bytes come back. The first is a status. Its top bit says the sensor is still busy. The ampersand keeps only that one bit, and the result is compared with nought."
+focus = [48, 48]
+
+[[step]]
+say = "Now the humidity. Byte one moves up twelve places, byte two moves up four, and the upper half of byte three fills the last four. The bar joins them into one number."
+focus = [54, 54]
+
+[[step]]
+say = "The temperature begins with the lower half of byte three. The mask 0x0F keeps those four bits, and they move up sixteen places. Bytes four and five follow."
+focus = [55, 55]
+
+[[step]]
+say = "Two to the power of twenty is the full range. The humidity is a share of it, in percent. The temperature is a share of 200 degrees, starting at minus 50."
+focus = [56, 58]
+
+[[step]]
+say = "Verify it. On a board, breathe on the sensor and the humidity jumps."
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "What does raw[3] & 0x0F give?"
+choices = ["The lower four bits of the byte", "The upper four bits of the byte", "The byte divided by 15"]
+right = 0
+why = "0x0F is 00001111. Anding with it keeps the lower four bits and sets the upper four to nought."
+
+[code.aht]
+esp = "@aht20"

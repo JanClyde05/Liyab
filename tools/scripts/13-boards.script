@@ -1,0 +1,55 @@
+# The boards that came in build 8: the RP2040-Zero and the two STM32 pills, and the kit
+# they share with the ESP32. Nothing here uploads, and no port is opened.
+rail boards
+side board
+board rp2040-zero
+wait 0.8
+expect lia RP2040-Zero
+shot scratch\shots\b8-01-board-rp2040-zero.png
+rail examples
+wait 0.6
+shot scratch\shots\b8-02-examples-rp2040-zero.png
+example kit-blink
+wait 0.6
+expect editor liyab
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+expect bar It builds. Press Upload (Ctrl+U), then hold the BOOT button
+shot scratch\shots\b8-03-rp2040-zero-built.png
+# A Blue Pill builds, and says plainly that Liyab cannot put the program on it yet.
+rail boards
+board bluepill
+wait 0.8
+expect lia Blue Pill
+shot scratch\shots\b8-04-board-bluepill.png
+example kit-blink
+wait 0.4
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+expect output The program that was built is in
+expect output example-kit-blink.elf  for STM32CubeProgrammer or probe-rs
+expect output example-kit-blink.bin  the same as one flat piece of
+expect output for address 0x08000000
+expect bar It builds. Liyab cannot put it on this board itself yet
+shot scratch\shots\b8-05-bluepill-built.png
+# The Black Pill, with the blink that is written for the STM32 alone.
+board blackpill-f411
+wait 0.6
+example stm-blink
+wait 0.4
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+shot scratch\shots\b8-06-blackpill-built.png
+# The lesson about these boards.
+side lia
+lesson the-stm32
+step 2
+wait 0.8
+shot scratch\shots\b8-07-lesson-the-stm32.png
+quit

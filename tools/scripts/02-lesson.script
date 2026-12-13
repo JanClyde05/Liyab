@@ -1,0 +1,35 @@
+# The second lesson: lit lines, then a build that passes, then one change.
+lesson your-first-light
+step 3
+wait 0.8
+shot scratch\shots\02-lesson-lit-lines.png
+step 9
+wait 0.6
+shot scratch\shots\03-lesson-asks-for-verify.png
+verify
+wait 0.4
+shot scratch\shots\04-building.png
+wait-build
+wait 0.8
+expect output It builds, in
+expect output of the chip's 4 MB of flash.
+shot scratch\shots\05-built.png
+next
+replace delay.delay_millis(500); => delay.delay_millis(100);
+wait 0.8
+expect editor delay.delay_millis(100);
+shot scratch\shots\06-changed-one-thing.png
+# The step asks for the change and a build. It is ticked once the change was built.
+verify
+wait-build
+wait 3.6
+expect output It builds, in
+shot scratch\shots\06-change-built.png
+# Going back, even to the first steps, which name the program, leaves what was changed in it.
+back
+expect editor delay.delay_millis(100);
+step 2
+step 1
+step 2
+expect editor delay.delay_millis(100);
+quit

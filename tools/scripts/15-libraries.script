@@ -1,0 +1,53 @@
+# The Liyab libraries: the short words for the board and the parts on it, on the
+# Libraries list. Nothing here uploads, and no port is opened.
+board esp32-c3-supermini
+example blink
+side lia
+rail libraries
+wait 0.8
+# The blink of the lessons is written with the crates of the chip, without the line.
+shot scratch\shots\l9-01-liyab-libraries.png
+library Servo
+wait 0.9
+expect bar Servo. A hobby servo, turned to an angle.
+shot scratch\shots\l9-02-library-servo.png
+# Its example is a whole sketch, with the line at the top.
+example kit-servo
+wait 0.9
+expect editor use liyab::prelude::*;
+expect editor Servo::new(board.pin(
+library in use
+wait 0.6
+shot scratch\shots\l9-03-in-use.png
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+shot scratch\shots\l9-04-servo-built.png
+# One far down the list: the list comes to it.
+library Pcf8574
+wait 0.9
+expect bar Pcf8574. Eight more pins over the bus.
+shot scratch\shots\l9-05-library-pcf8574.png
+example kit-pcf8574
+wait 0.6
+expect editor Pcf8574::new(&bus)
+# The crates are still there, on a part of the list of their own.
+library crates
+wait 0.6
+shot scratch\shots\l9-06-crates.png
+# The same libraries on a board with another chip.
+board rp2040-zero
+wait 0.6
+example kit-lm75
+wait 0.6
+library Lm75
+wait 0.9
+expect bar Lm75. Temperature, to half a degree.
+expect editor Lm75::new(&bus)
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+shot scratch\shots\l9-07-lm75-rp2040-zero.png
+quit

@@ -1,0 +1,44 @@
+id = "an-rgb-led"
+title = "Colours: an RGB LED"
+shelf = "parts"
+minutes = 7
+about = "Three LEDs in one case and three channels of PWM: any colour as three numbers."
+sources = ["impl Rust for ESP32: RGB LED", "esp-hal 1.2.3: ledc"]
+families = ["esp"]
+
+[[step]]
+say = "An RGB LED is three LEDs in one case: red, green and blue. The eye mixes them. Red and green together look yellow, all three look white, and by dimming each of them any colour can be made."
+code = "colours"
+
+[[step]]
+say = "Each colour in this list is three shares: how much red, green and blue, each from 0 to 100."
+focus = [25, 32]
+
+[[step]]
+say = "One timer, three channels. Each colour gets a pin of its own and a duty of its own."
+focus = [56, 58]
+
+[[step]]
+say = "The three channels are set up in the same way. To write that only once, the settings are made by a small function without a name, a closure, which is then called three times."
+focus = [51, 61]
+
+[[step]]
+say = "The kind used here has a common cathode: its longest leg goes to ground, and each colour has its own resistor. With a common anode the long leg goes to 3.3 volts, and everything is turned over: 0 is full and 100 is off."
+focus = [3, 4]
+
+[[step]]
+say = "Verify it. On a board, the LED steps through six colours."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A screen works the same way: every dot is three small lights, and every colour is three numbers."
+
+[step.quiz]
+ask = "Which shares make yellow?"
+choices = ["Red 100, green 100, blue 0", "Red 0, green 100, blue 100", "Red 100, green 0, blue 100"]
+right = 0
+why = "Red and green light together are seen as yellow. Red and blue make magenta, and green and blue make cyan."
+
+[code.colours]
+esp = "@rgb-led"

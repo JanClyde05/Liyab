@@ -1,0 +1,44 @@
+id = "carbon-dioxide"
+title = "Carbon dioxide (SCD40)"
+shelf = "parts"
+minutes = 7
+about = "The number that says open a window: a slow sensor, three checked readings, and a match on ranges."
+sources = ["Sensirion: SCD4x datasheet", "Umweltbundesamt: health evaluation of carbon dioxide in indoor air", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "Every breath out adds carbon dioxide to the air of a room. Fresh air outdoors has a little over 400 parts in a million. In a full classroom with the windows shut it climbs past 2000, and people grow tired. This sensor measures it."
+code = "air"
+
+[[step]]
+say = "It is a slow sensor. Told once to keep measuring, it has a new reading every five seconds, and not sooner. So the loop waits five seconds each time round."
+focus = [49, 55]
+
+[[step]]
+say = "Nine bytes come back: carbon dioxide, temperature and humidity, each as two bytes and a check byte. It is the same check as on the SHT31, from the same maker."
+focus = [56, 61]
+
+[[step]]
+say = "any asks whether something is true for at least one item. Here: is there one among the three readings whose check does not fit? Then all three are thrown away."
+focus = [65, 67]
+
+[[step]]
+say = "A match can sort a number into ranges. Up to 800 the air is fresh, up to 1200 it is used, and the underscore takes everything above: time to open a window."
+focus = [73, 77]
+
+[[step]]
+say = "Verify it. On a board, breathe towards the sensor and the number climbs within a few readings."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A sensor, three ranges and a line of text. Put a display in place of the serial monitor, and you have built the air monitor that hangs in many classrooms."
+
+[step.quiz]
+ask = "The sensor reads 950. Which arm of the match is taken?"
+choices = ["0 to 800, fresh", "801 to 1200, used", "The underscore, stale"]
+right = 1
+why = "950 lies between 801 and 1200. The arms are tried from the top, and the first that fits is taken."
+
+[code.air]
+esp = "@co2"

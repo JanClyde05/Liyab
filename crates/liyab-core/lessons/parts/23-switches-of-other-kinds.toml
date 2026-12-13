@@ -1,0 +1,44 @@
+id = "switches-of-other-kinds"
+title = "Switches of other kinds: reed, tilt, hall and touch"
+shelf = "parts"
+minutes = 7
+about = "Sensors that are only switches which something other than a finger closes, and the pull that each one needs."
+sources = ["SparkFun: reed switch hookup guide", "Tontek: TTP223 datasheet", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "Many sensors are only switches that something other than a finger closes. A reed switch closes near a magnet. A tilt switch holds a little ball that rolls onto two contacts. To the chip, they all look like a button."
+code = "switch"
+
+[[step]]
+say = "A reed switch on a door frame and a magnet on the door make a door sensor: the switch is closed while the door is shut. A tilt switch says whether something stands or lies. Neither needs any power, only a pin with a pull-up."
+focus = [3, 5]
+
+[[step]]
+say = "Some modules do the same with electronics. A hall sensor notices a magnet and pulls its output low, like a switch to ground. A touch pad such as the TTP223 does the opposite: its output goes high when touched. One constant tells the sketch which kind it has."
+focus = [20, 20]
+
+[[step]]
+say = "The pull has to match. A switch to ground needs a pull-up, so that the open switch reads high. A part that drives its output high when it is active gets a pull-down."
+focus = [28, 29]
+
+[[step]]
+say = "The sketch counts each closing once. It compares with its last look, and it looks only every thirty milliseconds, which also hides the bounce."
+focus = [35, 39]
+
+[[step]]
+say = "Verify it. On a board with a reed switch, the light is on while a magnet is near."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Open or closed, high or low. A great many sensors, however clever inside, end in that one question."
+
+[step.quiz]
+ask = "A reed switch sits between a pin and ground, with a pull-up. The magnet is far away. What does the pin read?"
+choices = ["Low", "High", "Nothing"]
+right = 1
+why = "Without the magnet the switch is open, and the pull-up holds the pin high."
+
+[code.switch]
+esp = "@switch-sensors"

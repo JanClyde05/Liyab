@@ -1,0 +1,52 @@
+id = "i2c"
+title = "I2C: two wires, many devices"
+shelf = "parts"
+minutes = 9
+about = "The bus most sensors speak: a data wire, a clock wire, an address for each device, and a first device read over it."
+sources = ["impl Rust for ESP32: I2C", "NXP: UM10204, the I2C-bus specification", "esp-hal 1.2.3: i2c::master", "ROHM: BH1750FVI datasheet"]
+families = ["esp"]
+
+[[step]]
+say = "So far every part had wires of its own. I2C is a bus: two wires that many devices share. One wire, SDA, carries the data. The other, SCL, is a clock that says when each bit counts. Your board is the one that speaks first, and every device has a number."
+code = "bus"
+
+[[step]]
+say = "This sets the bus up: which part of the chip runs it, how fast, and which two pins are its wires. 100 kilohertz is the standard speed, which every device understands."
+focus = [27, 33]
+
+[[step]]
+say = "The number of a device is its address: seven bits, so there are 127 of them. This light sensor is at 0x23. The address is fixed by the maker of the chip, and is found in its datasheet."
+focus = [19, 19]
+
+[[step]]
+say = "write sends bytes to one address. Every device on the bus hears the address, and only the one it belongs to answers. This sensor has no registers. A single byte is an order: switch on, and keep measuring."
+focus = [36, 37]
+
+[[step]]
+say = "read fetches bytes from an address. Two bytes come back, the high one first, and together they are the light in steps. The datasheet says to divide by 1.2 for lux."
+focus = [42, 44]
+
+[[step]]
+say = "A read can fail: a loose wire, a wrong address, a device that is not there. The result is Ok or Err, and the match deals with both. A program that ignored the error would print nonsense with a straight face."
+focus = [42, 45]
+
+[[step]]
+say = "Both wires need a resistor each to 3.3 volts, a pull-up, because devices on this bus only ever pull the wires low. Most sensor boards have them already. Four wires in all: SDA, SCL, power and ground."
+focus = [3, 3]
+
+[[step]]
+say = "Verify it. On a board with the sensor, the light of the room is printed twice a second, in lux."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Two wires, and room for dozens of devices on them. Most of the sensors and small displays you will meet speak I2C."
+
+[step.quiz]
+ask = "Two devices on one I2C bus have the same address. What happens?"
+choices = ["They take turns", "Both answer at once, and neither can be read properly", "The faster one wins"]
+right = 1
+why = "The address is the only way to pick a device. Two with the same address both answer, and their bits collide."
+
+[code.bus]
+esp = "@bh1750"

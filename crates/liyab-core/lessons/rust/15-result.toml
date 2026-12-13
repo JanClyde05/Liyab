@@ -1,0 +1,193 @@
+id = "result"
+title = "Result: a job that may fail, and the question mark"
+shelf = "rust"
+minutes = 11
+about = "Ok and Err: how a function says that it can fail and why, and how the question mark keeps the code short."
+sources = ["The Rust Programming Language, 9.2: Recoverable Errors with Result", "Rust by Example: Result"]
+families = ["esp"]
+
+[[step]]
+say = "A sensor that does not answer. Text that is not a number. A value that cannot be right. Jobs fail, and in Rust a function that can fail says so in its type: Result. It is either Ok, with the answer, or Err, with the reason."
+code = "parse"
+
+[[step]]
+say = "First the reasons. An enum of our own lists every way this job can go wrong. The line above it lets a reason be printed."
+focus = [13, 17]
+
+[[step]]
+say = "The function hands back a Result of two types: an i16 when all is well, and a Fault when it is not."
+focus = [21, 21]
+
+[[step]]
+say = "Empty text is the first way to fail. Err wraps the reason, and return leaves the function at once."
+focus = [22, 24]
+
+[[step]]
+say = "This line does three things. parse tries to read the text as a number, and gives a Result of its own. map_err swaps its reason for one of ours. And the question mark at the end says: if this is an Err, hand it to my caller now. If it is Ok, give me the value and go on."
+focus = [25, 25]
+
+[[step]]
+say = "A number that no thermometer could give is the third way to fail. And if nothing went wrong, the last line wraps the answer in Ok."
+focus = [26, 29]
+
+[[step]]
+say = "The question mark is what keeps a job of many steps readable. Two readings, each may fail, and the function is three short lines. The first failure ends it. There is no nest of ifs."
+focus = [33, 37]
+
+[[step]]
+say = "Somewhere, somebody has to deal with the failure. Here main does, with a match: one arm for Ok and one for Err. A chip must not stop because one line of text was wrong."
+focus = [48, 51]
+
+[[step]]
+say = "Verify it. In the serial monitor, 23 would be read, and the other three would each fail for a reason of their own."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "It is tempting to use the question mark in main as well. I have done it. Verify."
+code = "ignored"
+focus = [54, 54]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The question mark hands the failure to the caller, and main has none: it never returns. So here the failure has to be dealt with. Put the if let back."
+focus = [54, 54]
+check = "builds"
+do = "Change the line to: if let Ok(change) = difference(\"19\", \"23\") { and put a closing brace after the println line. Then press Verify."
+
+[[step]]
+say = "A Result cannot be used as if the job had worked. It has to be opened, and both cases looked at."
+
+[step.quiz]
+ask = "What does the question mark do after a call that gives a Result?"
+choices = ["On Err it returns that error from the function it is in, on Ok it gives the value", "It ignores the error", "It stops the program"]
+right = 0
+why = "It is a short way to pass a failure up to the caller, which is why the function it is in must return a Result too."
+
+[code.parse]
+esp = '''
+//! Result: a job that may fail, and the question mark.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Why a piece of text could not be read as a temperature.
+#[derive(Debug)]
+enum Fault {
+    Empty,
+    NotANumber,
+    OutOfRange,
+}
+
+/// From text such as "23" to a number of degrees.
+fn degrees(text: &str) -> Result<i16, Fault> {
+    if text.is_empty() {
+        return Err(Fault::Empty);
+    }
+    let value: i16 = text.parse().map_err(|_| Fault::NotANumber)?;
+    if !(-40..=125).contains(&value) {
+        return Err(Fault::OutOfRange);
+    }
+    Ok(value)
+}
+
+/// How much warmer the second reading is than the first.
+fn difference(first: &str, second: &str) -> Result<i16, Fault> {
+    let a = degrees(first)?;
+    let b = degrees(second)?;
+    Ok(b - a)
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let lines = ["23", "", "warm", "900"];
+
+    loop {
+        for line in lines {
+            match degrees(line) {
+                Ok(value) => println!("'{}' is {} degrees", line, value),
+                Err(fault) => println!("'{}' failed: {:?}", line, fault),
+            }
+        }
+
+        if let Ok(change) = difference("19", "23") {
+            println!("it got {} degrees warmer", change);
+        }
+
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.ignored]
+esp = '''
+//! Result: a job that may fail, and the question mark.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Why a piece of text could not be read as a temperature.
+#[derive(Debug)]
+enum Fault {
+    Empty,
+    NotANumber,
+    OutOfRange,
+}
+
+/// From text such as "23" to a number of degrees.
+fn degrees(text: &str) -> Result<i16, Fault> {
+    if text.is_empty() {
+        return Err(Fault::Empty);
+    }
+    let value: i16 = text.parse().map_err(|_| Fault::NotANumber)?;
+    if !(-40..=125).contains(&value) {
+        return Err(Fault::OutOfRange);
+    }
+    Ok(value)
+}
+
+/// How much warmer the second reading is than the first.
+fn difference(first: &str, second: &str) -> Result<i16, Fault> {
+    let a = degrees(first)?;
+    let b = degrees(second)?;
+    Ok(b - a)
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let lines = ["23", "", "warm", "900"];
+
+    loop {
+        for line in lines {
+            match degrees(line) {
+                Ok(value) => println!("'{}' is {} degrees", line, value),
+                Err(fault) => println!("'{}' failed: {:?}", line, fault),
+            }
+        }
+
+        let change = difference("19", "23")?;
+        println!("it got {} degrees warmer", change);
+
+        delay.delay_millis(3000);
+    }
+}
+'''

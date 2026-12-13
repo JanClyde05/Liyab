@@ -1,0 +1,48 @@
+id = "drawing-on-a-display"
+title = "An OLED display: drawing with embedded-graphics"
+shelf = "parts"
+minutes = 8
+about = "Shapes with styles, and a ball that bounces: a picture drawn again many times a second."
+sources = ["docs.rs: embedded-graphics 0.8.1, primitives", "docs.rs: ssd1306 0.10.0"]
+families = ["esp"]
+
+[[step]]
+say = "Letters are one thing a screen can show. This sketch draws: a frame, a line, and a ball that bounces between them. Moving pictures are made the way films are. The whole picture is drawn again and again, a little different each time."
+code = "shapes"
+
+[[step]]
+say = "A shape is described first: a rectangle from a corner with a size, a line between two points, a circle from its corner with a width. Described, not yet drawn."
+focus = [58, 64]
+
+[[step]]
+say = "Then it is given a style. One style here is an outline one dot wide. The other fills the shape."
+focus = [49, 50]
+
+[[step]]
+say = "into_styled joins shape and style, and draw puts the result into the picture in memory."
+focus = [64, 66]
+
+[[step]]
+say = "The ball has a place, x and y, and a step, dx and dy. Each time round, the step is added to the place."
+focus = [53, 54]
+
+[[step]]
+say = "At a wall the step is turned over: plus becomes minus. So the ball goes back the way it came on that axis, and carries on along the other."
+focus = [70, 76]
+
+[[step]]
+say = "Verify it. On a board, the ball bounces fifty times a second between the frame and the line."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Wipe, draw, send, move. Every game, every gauge and every menu on a small screen is this loop."
+
+[step.quiz]
+ask = "Why is the picture wiped at the start of every round?"
+choices = ["Otherwise the ball would leave a trail of all its old places", "To save memory", "Because the screen needs a rest"]
+right = 0
+why = "Drawing adds to what is already in the picture. Without the wipe, every earlier ball would still be there."
+
+[code.shapes]
+esp = "@oled-shapes"

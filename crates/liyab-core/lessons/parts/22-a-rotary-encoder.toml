@@ -1,0 +1,48 @@
+id = "a-rotary-encoder"
+title = "A rotary encoder"
+shelf = "parts"
+minutes = 7
+about = "A knob with no end: two switches that close one after the other, and a count that can go below nought."
+sources = ["impl Rust for ESP32: rotary encoder", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "A rotary encoder looks like a potentiometer, but it turns round and round with no end, in small clicks. It does not say where it stands. It says one click this way, or one click that way."
+code = "knob"
+
+[[step]]
+say = "Inside are two switches, called CLK and DT here. As the knob turns they open and close, one a little after the other. Which of them is first depends on the direction."
+focus = [23, 24]
+
+[[step]]
+say = "The sketch waits for CLK to fall: it was high the last time round the loop, and is low now. That is one click."
+focus = [34, 34]
+
+[[step]]
+say = "At that moment it looks at DT. If DT is still high, the knob was turned one way. If DT is already low, it was turned the other way."
+focus = [35, 38]
+
+[[step]]
+say = "place keeps the count. It is an i32, because it goes below nought when the knob is turned back."
+focus = [27, 27]
+
+[[step]]
+say = "Pressing the knob down closes a third switch, read like any button. Here it sets the count back to nought."
+focus = [44, 49]
+
+[[step]]
+say = "Verify it. On a board, the count climbs as you turn the knob one way and falls as you turn it back."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Menus on small screens, the volume of a radio, the dial of a 3D printer: an encoder and a button are a whole way of talking to a device."
+
+[step.quiz]
+ask = "Why can a rotary encoder not tell you where it stands after power on?"
+choices = ["It only reports clicks, not a position", "It forgets when it gets warm", "It needs a battery"]
+right = 0
+why = "It gives two changing signals while it turns, and nothing while it rests. The program has to count from wherever it started."
+
+[code.knob]
+esp = "@rotary-encoder"

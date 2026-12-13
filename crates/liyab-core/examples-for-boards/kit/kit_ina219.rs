@@ -1,0 +1,25 @@
+//! Voltage and current with an INA219 and the Liyab kit.
+//!
+//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. The supply of the circuit
+//! to be measured goes into VIN+ and comes out of VIN- to the circuit.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let bus = board.i2c(SDA, SCL);
+    let mut meter = Ina219::new(&bus);
+    loop {
+        match (meter.millivolts(), meter.milliamperes()) {
+            (Some(millivolts), Some(milliamperes)) => {
+                println!("{} mV, {} mA, {} mW", millivolts, milliamperes, millivolts * milliamperes / 1000);
+            }
+            _ => println!("the INA219 does not answer"),
+        }
+        wait_ms(1000);
+    }
+}

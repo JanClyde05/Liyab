@@ -1,0 +1,97 @@
+== rp2040-zero
+Waveshare RP2040-Zero: 31 Liyab library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-lm75          2 s     44 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-pcf8574       5 s     44 kB  0 warnings
+== kit-pcf8574 exit 0
+== pico
+Raspberry Pi Pico: 31 Liyab library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-lm75          4 s     35 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-pcf8574       4 s     35 kB  0 warnings
+== kit-pcf8574 exit 0
+== bluepill
+STM32 Blue Pill (STM32F103C8): 31 Liyab library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-lm75          4 s     16 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-pcf8574       3 s     16 kB  0 warnings
+== kit-pcf8574 exit 0
+== blackpill-f411
+STM32 Black Pill (STM32F411CE): 31 Liyab library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-lm75          3 s     17 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-pcf8574       2 s     17 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-c3-supermini
+ESP32-C3 Super Mini: 31 Liyab library samples, 0 warnings, ok=true
+ESP32-C3 Super Mini: 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-lm75          5 s     62 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-pcf8574       3 s     62 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 31 Liyab library samples, 0 warnings, ok=true
+ESP32 DevKit V1 (WROOM-32): 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-lm75          7 s     81 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-pcf8574       4 s     81 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 31 Liyab library samples, 0 warnings, ok=true
+ESP32-C3-DevKitM-1: 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-lm75          3 s     62 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-pcf8574       3 s     62 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 31 Liyab library samples, 0 warnings, ok=true
+ESP32-C6-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-lm75          4 s     66 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-pcf8574       5 s     66 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 31 Liyab library samples, 0 warnings, ok=true
+ESP32-S3-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-lm75          7 s    164 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-pcf8574       5 s    164 kB  0 warnings
+== kit-pcf8574 exit 0
+== esp32-s2-mini
+ESP32-S2 Mini (Lolin): 31 Liyab library samples, 0 warnings, ok=true
+ESP32-S2 Mini (Lolin): 9 library samples, 0 warnings, ok=true
+== libraries exit 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-lm75          6 s     83 kB  0 warnings
+== kit-lm75 exit 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-pcf8574       4 s     83 kB  0 warnings
+== kit-pcf8574 exit 0
+BOARDS-9 DONE

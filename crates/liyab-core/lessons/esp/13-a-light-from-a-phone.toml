@@ -1,0 +1,50 @@
+id = "a-light-from-a-phone"
+title = "A web server: switching an LED from a phone"
+shelf = "esp"
+minutes = 8
+about = "Two links on a page, and the path of each request tells the board what to do."
+sources = ["embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns", "RFC 1945 and RFC 9110: HTTP", "RFC 1035: Domain names"]
+families = ["esp"]
+
+[[step]]
+say = "Now the page does something. Two links on it, on and off, and the light on the board obeys. It is the smallest remote control there is, and the pattern behind the web page of every router and printer."
+code = "main"
+
+[[step]]
+say = "The trick is in the first line of the request. It reads GET, a path, and the version. A link on a page is nothing but a path. So the board takes the first line apart at the spaces, and the second word is what was asked for."
+focus = [92, 92]
+
+[[step]]
+say = "Then a match on the path. Slash on switches the light on, slash off switches it off, and anything else, such as the plain front page, changes nothing."
+focus = [93, 97]
+
+[[step]]
+say = "The light is set to match. Whether on means high or low depends on how the light of your board is wired, so Liyab fills that in for the board you chose."
+focus = [98, 98]
+
+[[step]]
+say = "The answer is the same page every time, with the state written into it, and the two links. The line with viewport makes it a readable size on a phone."
+focus = [101, 111]
+
+[[step]]
+say = "So a tap on a link is a new request with a new path. The board acts on the path, and sends the page back. Every button of every device page you have ever used works like this."
+
+[[step]]
+say = "Verify it. With a board, opening its address on a phone would show the two links, and tapping them would switch the light."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A warning about GET. Browsers feel free to fetch a link ahead of time, to seem faster. For a lamp that is a harmless surprise. For a door or a heater, real pages use a form that sends POST, which is never sent ahead of time."
+
+[[step]]
+say = "The path is the command: that one idea is the whole of a web remote control."
+
+[step.quiz]
+ask = "A browser asks for http://192.168.1.50/on. What is the first line of its request?"
+choices = ["GET /on HTTP/1.1", "ON 192.168.1.50", "POST /light=on"]
+right = 0
+why = "A link is fetched with GET, followed by the path and the version of HTTP."
+
+[code.main]
+esp = "@web-led"

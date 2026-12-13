@@ -1,0 +1,155 @@
+id = "closures"
+title = "Closures: a function you can carry about"
+shelf = "rust"
+minutes = 9
+about = "A small function written where it is used, which can see the names round it and be handed to other functions."
+sources = ["The Rust Programming Language, 13.1: Closures", "Rust by Example: Closures"]
+families = ["esp"]
+
+[[step]]
+say = "A closure is a small function written right where it is used. And it has one talent that a plain function lacks: it can see the names around it."
+code = "jobs"
+
+[[step]]
+say = "Between the two bars are its arguments, and after them comes its body. This one takes a reading and says whether it is above limit. Look at limit: it is not an argument. The closure has borrowed it from the lines around."
+focus = [27, 27]
+
+[[step]]
+say = "It is called like any function, with round brackets."
+focus = [27, 28]
+
+[[step]]
+say = "A closure may also change what it sees. This one adds to total. Because calling it changes something, the closure itself is declared with mut."
+focus = [31, 34]
+
+[[step]]
+say = "The real use of a closure is to hand a job to another function. repeat does something a number of times with a pause between, and does not know what. The job arrives as its last argument: anything that can be called with a u32. FnMut means that it may change things."
+focus = [13, 18]
+
+[[step]]
+say = "And here the job is written on the spot: toggle the light, and print the turn. The closure has borrowed led from main, and repeat calls it three times."
+focus = [37, 40]
+
+[[step]]
+say = "Verify it. With a board, the light would change three times quickly, rest, and start again."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "You will meet closures everywhere. map_err took one in the lesson on Result. Iterators take them, and so does a critical section. They are how a library can do the looping, the waiting or the locking, and still run your lines in the middle."
+
+[[step]]
+say = "One slip to know. I have taken mut off the closure that adds. Verify."
+code = "fixed"
+focus = [31, 31]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Calling add changes total, so add itself counts as something that changes, and has to say so. Put mut back."
+focus = [31, 31]
+check = "builds"
+do = "Add mut after let on that line, so that it begins: let mut add. Then press Verify."
+
+[[step]]
+say = "Two bars, a body, and the names around it: that is a closure."
+
+[step.quiz]
+ask = "What can a closure do that a plain function cannot?"
+choices = ["Use names from the place where it was written", "Take arguments", "Give back a value"]
+right = 0
+why = "A closure captures its surroundings. A plain function sees only its arguments and what is global."
+
+[code.jobs]
+esp = '''
+//! Closures: a function you can carry about.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Does a job a number of times, with a pause between. The job is handed in.
+fn repeat(times: u32, delay: &Delay, mut job: impl FnMut(u32)) {
+    for turn in 0..times {
+        job(turn);
+        delay.delay_millis(200);
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let limit = 1000;
+    let is_high = |reading: u16| reading > limit;
+    println!("1280 is high: {}, 455 is high: {}", is_high(1280), is_high(455));
+
+    let mut total = 0;
+    let mut add = |reading: u16| total += u32::from(reading);
+    add(410);
+    add(455);
+    println!("the total is {}", total);
+
+    loop {
+        repeat(3, &delay, |turn| {
+            led.toggle();
+            println!("turn {}", turn);
+        });
+        delay.delay_millis(1500);
+    }
+}
+'''
+
+[code.fixed]
+esp = '''
+//! Closures: a function you can carry about.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, gpio::{Level, Output, OutputConfig}, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Does a job a number of times, with a pause between. The job is handed in.
+fn repeat(times: u32, delay: &Delay, mut job: impl FnMut(u32)) {
+    for turn in 0..times {
+        job(turn);
+        delay.delay_millis(200);
+    }
+}
+
+#[main]
+fn main() -> ! {
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+    let mut led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
+
+    let limit = 1000;
+    let is_high = |reading: u16| reading > limit;
+    println!("1280 is high: {}, 455 is high: {}", is_high(1280), is_high(455));
+
+    let mut total = 0;
+    let add = |reading: u16| total += u32::from(reading);
+    add(410);
+    add(455);
+    println!("the total is {}", total);
+
+    loop {
+        repeat(3, &delay, |turn| {
+            led.toggle();
+            println!("turn {}", turn);
+        });
+        delay.delay_millis(1500);
+    }
+}
+'''

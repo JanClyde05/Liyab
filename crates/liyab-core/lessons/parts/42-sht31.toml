@@ -1,0 +1,48 @@
+id = "sht31"
+title = "Temperature and humidity, with a check (SHT31)"
+shelf = "parts"
+minutes = 8
+about = "A sensor that adds a check byte to every number it sends, and how a program uses it to throw away a damaged reading."
+sources = ["Sensirion: SHT3x-DIS datasheet", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The SHT31 is a small and exact sensor for temperature and humidity. It is also careful: after every two bytes it sends a third, worked out from those two. If a bit was flipped on the way, the third byte no longer fits."
+code = "sht"
+
+[[step]]
+say = "The sensor is asked with two bytes, given twenty milliseconds to measure, and then six bytes are read: two of temperature and a check, two of humidity and a check."
+focus = [50, 55]
+
+[[step]]
+say = "continue means: give up on this round of the loop, and start the next. It keeps the failures at the edge, so that the lines below can count on having good bytes."
+focus = [51, 52]
+
+[[step]]
+say = "This is the check, a CRC. Each byte is mixed in, and then eight times over the value is shifted, and stirred with 0x31 when its top bit was set. The exact recipe is in the datasheet. The same bytes always give the same result."
+focus = [23, 32]
+
+[[step]]
+say = "The sketch works the check out for both pairs, and compares with what the sensor sent. Only if both agree are the numbers used."
+focus = [59, 61]
+
+[[step]]
+say = "Sixteen bits run from 0 to 65535. The datasheet spreads that range over 175 degrees, starting at minus 45, and over 100 percent of humidity."
+focus = [67, 68]
+
+[[step]]
+say = "Verify it. On a board, a reading is printed every two seconds."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A check costs one byte, and it turns a wrong number into no number. For a device that decides something from a reading, that difference is everything."
+
+[step.quiz]
+ask = "The check byte does not fit the two bytes before it. What does the sketch do?"
+choices = ["It uses the reading anyway", "It throws the reading away and tries again later", "It restarts the chip"]
+right = 1
+why = "A reading that fails its check may be wrong in any way. It is safer to skip one than to believe it."
+
+[code.sht]
+esp = "@sht31"

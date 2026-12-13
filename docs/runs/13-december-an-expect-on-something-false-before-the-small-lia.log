@@ -1,0 +1,12 @@
+The script:
+
+# A check of the check: the bar does not say this, so the run has to end with exit code 3.
+wait 1.2
+expect bar This sentence is not in the window.
+quit
+
+What the program said, and how it ended:
+
+expect bar This sentence is not in the window.
+  is not what it says. It says: Press Verify (Ctrl+R) to check this program. It builds the program without touching the board.
+exit=3

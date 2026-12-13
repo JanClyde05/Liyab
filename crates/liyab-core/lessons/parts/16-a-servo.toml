@@ -1,0 +1,48 @@
+id = "a-servo"
+title = "A servo: position from pulse width"
+shelf = "parts"
+minutes = 9
+about = "A motor that goes to an angle and holds it, told by the width of a pulse fifty times a second."
+sources = ["impl Rust for ESP32: servo", "esp-hal 1.2.3: ledc", "Tower Pro: SG90 datasheet"]
+families = ["esp"]
+
+[[step]]
+say = "A servo is a small motor with gears and a brain. You do not switch it on or off. You tell it an angle, and it goes there and holds. It is told by the width of a pulse, sent fifty times a second."
+code = "servo"
+
+[[step]]
+say = "A pulse of about half a millisecond means 0 degrees, and one of about 2.4 milliseconds means 180. Everything in between is in proportion. Servos differ a little, so these numbers are the place to tune."
+focus = [27, 29]
+
+[[step]]
+say = "This function turns an angle into a width in microseconds: the width for 0 degrees, plus a share of the span between 0 and 180."
+focus = [33, 34]
+
+[[step]]
+say = "The same LEDC hardware as for fading makes the pulses. The timer runs at 50 hertz, one round every 20 milliseconds, and counts each round in 16384 steps, so that the width can be set finely."
+focus = [44, 51]
+
+[[step]]
+say = "A width in microseconds becomes a number of steps: times 16384, divided by the 20000 microseconds of a round. set_duty_hw sets the steps directly, where set_duty only takes whole percents."
+focus = [64, 64]
+
+[[step]]
+say = "A servo draws far more current than a pin can give. Its signal wire goes to the pin, but its power comes from the 5 volt pin or from a supply of its own, and the grounds must be joined."
+focus = [3, 5]
+
+[[step]]
+say = "Verify it. On a board, the arm steps through five angles and back to the middle."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A signal that carries a number in the width of a pulse is still PWM. Here it is read by a servo. Elsewhere it sets the speed of a drone motor."
+
+[step.quiz]
+ask = "What tells the servo which angle to go to?"
+choices = ["How many pulses arrive", "How wide each pulse is", "How high the voltage is"]
+right = 1
+why = "The pulses always come fifty times a second. Only their width changes, and the width is the angle."
+
+[code.servo]
+esp = "@servo"

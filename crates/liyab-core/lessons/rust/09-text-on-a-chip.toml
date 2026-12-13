@@ -1,0 +1,140 @@
+id = "text-on-a-chip"
+title = "Text on a chip: str, bytes, and why there is no String yet"
+shelf = "rust"
+minutes = 9
+about = "Text as a view of bytes in the flash: letters as numbers, letters of more than one byte, and the type a bare chip does not have."
+sources = ["The Rust Programming Language, 8.2: Storing UTF-8 Encoded Text with Strings", "The Embedded Rust Book: no_std", "Rust by Example: Strings"]
+families = ["esp"]
+
+[[step]]
+say = "Text on a chip is simpler than on a computer, because so much is missing. There is no keyboard, often no screen, and no memory that grows. What is left is text written into the program, and text that arrives byte by byte."
+code = "text"
+
+[[step]]
+say = "Text in double quotes is a string slice, written ampersand str. Like any slice it is a view. The letters themselves sit in the flash of the chip with the program, and cost no RAM."
+focus = [18, 19]
+
+[[step]]
+say = "Text is bytes. bytes hands them over one at a time, and take stops after three. The capital K is 75. That table of numbers is called ASCII, and it is why a display and a serial port agree on what a letter is."
+focus = [22, 24]
+
+[[step]]
+say = "ASCII only has the plain letters. The n with a wave over it takes two bytes. So this word has four letters in five bytes. The text of Rust is UTF-8, which can write every script there is, and len counts bytes, not letters."
+focus = [27, 28]
+
+[[step]]
+say = "A lot can be done with a view alone. strip_prefix cuts a known beginning off and gives the rest, or None if the text does not begin that way. if let runs its block only when there is a rest."
+focus = [31, 34]
+
+[[step]]
+say = "Verify it. The serial monitor would show the greeting, three of its letters as numbers, and the word with its two counts."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "On a computer, text that grows is kept in a String. I have changed the type of the greeting to String. Verify, and see what the chip thinks."
+code = "string"
+focus = [18, 18]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "It cannot find the type String. A String keeps its letters in memory that it asks for while the program runs, and a bare chip has no such memory until you set it up. The view is enough here. Change String back to ampersand str, and verify."
+focus = [18, 18]
+check = "builds"
+do = "Change String to &str and press Verify."
+
+[[step]]
+say = "For text that is put together while the program runs, there is a string of fixed size. A later lesson uses it."
+
+[step.quiz]
+ask = "What does len give for a str?"
+choices = ["The number of letters", "The number of bytes", "The number of words"]
+right = 1
+why = "len counts bytes. For plain ASCII text that is also the number of letters, but a letter such as the n with a wave takes two."
+
+[code.text]
+esp = '''
+//! Text on a chip: str and bytes.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // Text written in a program is a &str: a view of bytes that sit in the flash.
+    let greeting: &str = "Kumusta, mundo";
+    println!("{} has {} bytes", greeting, greeting.len());
+
+    // Text is bytes. Each plain letter is one of them, with a number.
+    for byte in greeting.bytes().take(3) {
+        println!("  {} is {}", byte as char, byte);
+    }
+
+    // A letter outside the plain ones takes more than one byte.
+    let name = "Niño";
+    println!("{} has {} letters in {} bytes", name, name.chars().count(), name.len());
+
+    // A view can be compared, searched and cut.
+    let line = "temp=27";
+    if let Some(number) = line.strip_prefix("temp=") {
+        println!("the number is written as {}", number);
+    }
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.string]
+esp = '''
+//! Text on a chip: str and bytes.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // Text written in a program is a &str: a view of bytes that sit in the flash.
+    let greeting: String = "Kumusta, mundo";
+    println!("{} has {} bytes", greeting, greeting.len());
+
+    // Text is bytes. Each plain letter is one of them, with a number.
+    for byte in greeting.bytes().take(3) {
+        println!("  {} is {}", byte as char, byte);
+    }
+
+    // A letter outside the plain ones takes more than one byte.
+    let name = "Niño";
+    println!("{} has {} letters in {} bytes", name, name.chars().count(), name.len());
+
+    // A view can be compared, searched and cut.
+    let line = "temp=27";
+    if let Some(number) = line.strip_prefix("temp=") {
+        println!("the number is written as {}", number);
+    }
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

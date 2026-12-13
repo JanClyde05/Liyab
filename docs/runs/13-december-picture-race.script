@@ -1,0 +1,11 @@
+# A picture has to be of the moment it was asked for, however slow that frame is.
+# The program is made 4000 times as long so that the next frame is slow, a picture is
+# asked for, and the list of problems is opened right after. A right picture shows the
+# drawer under the editor still closed.
+example blink
+wait 0.6
+grow 4000
+shot scratch\shots\race.png
+tab problems
+wait 1.0
+quit

@@ -1,0 +1,171 @@
+id = "const-and-static"
+title = "const and static: values that live for the whole program"
+shelf = "rust"
+minutes = 10
+about = "A const is a value with a name. A static is one place in memory. And a static that changes needs a guard."
+sources = ["The Rust Programming Language, 3.1: Constants", "The Rust Programming Language, 20.1: Accessing or Modifying a Mutable Static Variable", "The Embedded Rust Book, 2.4: Concurrency"]
+families = ["esp"]
+
+[[step]]
+say = "Some values belong to the whole program and not to one function: how many samples to take, a limit, a table. Rust has two ways to write them, const and static, and on a chip the difference matters."
+code = "limits"
+
+[[step]]
+say = "A const is a name for a value that is known when the program is built. It has no place in memory of its own. Wherever the name is used, the compiler puts the value itself. The name is in capitals by custom, and the type has to be written."
+focus = [17, 19]
+
+[[step]]
+say = "A const may be worked out by a sum, as long as the compiler can do the sum. This one is done on your PC, not on the chip. It costs nothing when the program runs."
+focus = [18, 18]
+
+[[step]]
+say = "A static is one fixed place in memory that lives as long as the program. A table like this is stored once, in flash, and everything that uses it looks in the same place. Its length is the const from above."
+focus = [22, 22]
+
+[[step]]
+say = "A static that changes is another matter. An interrupt could reach it in the middle of main changing it. So Rust allows a changing static only behind a guard. A Mutex with a Cell inside is the simplest: a lock, and inside it a value that may be swapped."
+focus = [25, 25]
+
+[[step]]
+say = "To touch it, the program enters a critical section, a short stretch during which interrupts wait. Inside, it borrows the cell, reads it, adds one, and writes it back."
+focus = [27, 33]
+
+[[step]]
+say = "In main they are used like any other names."
+focus = [40, 48]
+
+[[step]]
+say = "Verify it. The table would add up to 1612 every time, and the round would go up by one."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Can a const be changed while the program runs? I have tried. Verify."
+code = "changed"
+focus = [43, 43]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "It cannot. A const is not a place. It is a value with a name, as if you had written 8 everywhere yourself. Take the line out."
+focus = [43, 43]
+check = "builds"
+do = "Delete the line SAMPLES = 16; and press Verify."
+
+[[step]]
+say = "So: const for numbers and text that never change. static for one shared place, such as a table. And a guarded static for the rare value that the whole program has to be able to change."
+
+[step.quiz]
+ask = "Where does a const live while the program runs?"
+choices = ["Nowhere of its own: its value is put in wherever it is used", "In one fixed place in RAM", "On the stack of main"]
+right = 0
+why = "A const is replaced by its value when the program is built. The static is the one that has a place."
+
+[code.limits]
+esp = '''
+//! const and static: values that live for the whole program.
+
+#![no_std]
+#![no_main]
+
+use core::cell::Cell;
+
+use critical_section::Mutex;
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Known when the program is built, and put in wherever the name is used.
+const SAMPLES: usize = 8;
+const LIMIT_MV: u32 = 3 * 1100;
+const GREETING: &str = "ready";
+
+/// One place in memory for the whole life of the program.
+static TABLE: [u16; SAMPLES] = [0, 12, 50, 110, 190, 290, 410, 550];
+
+/// A static that changes has to be guarded, because an interrupt could reach it too.
+static ROUNDS: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
+
+fn count_one() -> u32 {
+    critical_section::with(|cs| {
+        let rounds = ROUNDS.borrow(cs);
+        rounds.set(rounds.get() + 1);
+        rounds.get()
+    })
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    println!("{}: {} samples, limit {} mV", GREETING, SAMPLES, LIMIT_MV);
+
+    loop {
+        let mut total = 0;
+        for &value in &TABLE {
+            total += u32::from(value);
+        }
+        println!("the table adds up to {}, round {}", total, count_one());
+        delay.delay_millis(3000);
+    }
+}
+'''
+
+[code.changed]
+esp = '''
+//! const and static: values that live for the whole program.
+
+#![no_std]
+#![no_main]
+
+use core::cell::Cell;
+
+use critical_section::Mutex;
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// Known when the program is built, and put in wherever the name is used.
+const SAMPLES: usize = 8;
+const LIMIT_MV: u32 = 3 * 1100;
+const GREETING: &str = "ready";
+
+/// One place in memory for the whole life of the program.
+static TABLE: [u16; SAMPLES] = [0, 12, 50, 110, 190, 290, 410, 550];
+
+/// A static that changes has to be guarded, because an interrupt could reach it too.
+static ROUNDS: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
+
+fn count_one() -> u32 {
+    critical_section::with(|cs| {
+        let rounds = ROUNDS.borrow(cs);
+        rounds.set(rounds.get() + 1);
+        rounds.get()
+    })
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    println!("{}: {} samples, limit {} mV", GREETING, SAMPLES, LIMIT_MV);
+
+    loop {
+        SAMPLES = 16;
+        let mut total = 0;
+        for &value in &TABLE {
+            total += u32::from(value);
+        }
+        println!("the table adds up to {}, round {}", total, count_one());
+        delay.delay_millis(3000);
+    }
+}
+'''

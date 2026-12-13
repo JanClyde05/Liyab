@@ -1,0 +1,44 @@
+id = "a-compass"
+title = "A compass (QMC5883L)"
+shelf = "parts"
+minutes = 7
+about = "The magnetic field of the earth on two axes, and the angle between them: where north is."
+sources = ["QST: QMC5883L datasheet", "docs.rs: micromath 2.1.0", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "The earth is a weak magnet, and this sensor can feel it. It measures the field along three axes. Lying flat, two of them are enough to say which way the board points: a compass with no needle."
+code = "compass"
+
+[[step]]
+say = "Two registers are written first. One is a setting the datasheet asks for. The other starts the measuring: again and again, 200 times a second."
+focus = [38, 40]
+
+[[step]]
+say = "The readings are six bytes: x, y and z, two bytes each, low byte first, with a sign."
+focus = [49, 50]
+
+[[step]]
+say = "The field points north along the ground. x says how much of it lies along the board, y how much across. The angle that belongs to those two is found with atan2, a sum from the micromath crate."
+focus = [53, 53]
+
+[[step]]
+say = "atan2 gives its answer between minus 180 and plus 180 degrees. A compass counts from 0 to 360, so 360 is added to the negative ones."
+focus = [54, 56]
+
+[[step]]
+say = "Verify it. On a board, turn the sensor flat on the table and the heading goes round from 0 to 360."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A compass sensor feels every magnet, not only the earth: a motor, a speaker, the steel legs of the table. And where north really is on its dial has to be found once, by turning it all the way round. A real compass does both corrections."
+
+[step.quiz]
+ask = "The heading jumps when the sensor is moved near a small motor. Why?"
+choices = ["The motor has magnets, and the sensor feels them too", "The motor makes noise", "The wires are too long"]
+right = 0
+why = "The field of the earth is weak. A magnet nearby is far stronger, and the sensor measures the two added together."
+
+[code.compass]
+esp = "@compass"

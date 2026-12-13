@@ -1,0 +1,94 @@
+id = "slices"
+title = "Slices: a view into part of an array"
+shelf = "rust"
+minutes = 8
+about = "A function that takes any number of values: a borrowed view that knows where it starts and how long it is."
+sources = ["The Rust Programming Language, 4.3: The Slice Type", "Rust by Example: Arrays and Slices"]
+families = ["esp"]
+
+[[step]]
+say = "A function that works out the mean of four readings is of little use if tomorrow there are eight. It should take any number. But an array has its length in its type. The answer is the slice: a view into a row of values, which carries its length with it."
+code = "slices"
+
+[[step]]
+say = "Ampersand, square brackets, u16: a slice of u16. It is a borrowed view. It does not own the values. It only knows where they start, and how many there are."
+focus = [13, 13]
+
+[[step]]
+say = "A slice can be empty, and the mean of nothing would be a division by nought. So that case is dealt with first."
+focus = [14, 16]
+
+[[step]]
+say = "Going through a slice hands over references to its items, not the items themselves. The star in front takes the value out from behind the reference."
+focus = [18, 20]
+
+[[step]]
+say = "Any array can be lent as a slice, whole or in part. Two dots with a number on one side mean up to here, or from here on. Nothing is copied. All three calls look at the same eight numbers."
+focus = [33, 35]
+
+[[step]]
+say = "A range with both ends takes a piece from the middle: places 3 and 4. The end is left out, as always."
+focus = [36, 36]
+
+[[step]]
+say = "Verify it. The first four readings have a mean near 506, the last four near 901."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now change the second call so that it takes the mean of the first two readings only, and verify."
+focus = [34, 34]
+check = "built:mean(&readings[..2])"
+do = "Change [..4] to [..2] and press Verify."
+
+[[step]]
+say = "Buffers of bytes from a serial port, pieces of text, parts of a picture: nearly everything that is handed to a function in Rust goes as a slice."
+
+[step.quiz]
+ask = "readings has eight values. How long is the slice &readings[2..5]?"
+choices = ["2", "3", "5"]
+right = 1
+why = "It holds places 2, 3 and 4. The end of a range is left out."
+
+[code.slices]
+esp = '''
+//! Slices: a view into part of an array.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// The mean of any run of readings, however long.
+fn mean(readings: &[u16]) -> u16 {
+    if readings.is_empty() {
+        return 0;
+    }
+    let mut sum: u32 = 0;
+    for reading in readings {
+        sum += *reading as u32;
+    }
+    (sum / readings.len() as u32) as u16
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let readings: [u16; 8] = [510, 512, 498, 505, 900, 902, 897, 905];
+
+    loop {
+        // All of it, the first half, the second half: each is a view of the same array.
+        println!("all        {}", mean(&readings));
+        println!("first four {}", mean(&readings[..4]));
+        println!("last four  {}", mean(&readings[4..]));
+        println!("middle two {:?}", &readings[3..5]);
+        delay.delay_millis(2000);
+    }
+}
+'''

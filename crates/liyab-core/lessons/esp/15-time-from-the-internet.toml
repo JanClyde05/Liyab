@@ -1,0 +1,59 @@
+id = "time-from-the-internet"
+title = "The time, from the internet (SNTP)"
+shelf = "esp"
+minutes = 10
+about = "One question of 48 bytes to a time server, and the board knows the date and the time of day."
+sources = ["RFC 4330: Simple Network Time Protocol", "embassy-net 0.9 documentation: udp::UdpSocket", "Howard Hinnant: chrono-Compatible Low-Level Date Algorithms"]
+families = ["esp"]
+
+[[step]]
+say = "A chip knows how long it has been running, but not what time it is. It has no battery, and no clock that keeps going when the power is off. But the internet is full of clocks. One small question by UDP, and the board knows the date and the time."
+code = "main"
+
+[[step]]
+say = "The question is 48 bytes, and nearly all of them are zero. Only the first byte matters: it says which version of the protocol this is, and that we are a client who is asking."
+focus = [102, 103]
+
+[[step]]
+say = "It goes to port 123 of a time server. The name pool.ntp.org stands for thousands of servers that are run by volunteers. DNS hands out a few of them at a time."
+focus = [104, 104]
+
+[[step]]
+say = "UDP makes no promises, so the wait for the answer has a timeout. After five seconds the program gives up, and it tries again a minute later."
+focus = [106, 109]
+
+[[step]]
+say = "The answer is 48 bytes as well. Bytes 40 to 43 are the moment at which the server answered: a count of seconds since the first of January 1900, with the highest byte first. from_be_bytes puts the four bytes together in that order."
+focus = [115, 115]
+
+[[step]]
+say = "Computers count from 1970 and not from 1900. The difference is exactly this many seconds, and it is taken off."
+focus = [116, 116]
+
+[[step]]
+say = "From a count of seconds to a date takes a sum that knows about leap years. This one is well known, and exact. You need not follow every line of it. Notice only that it is whole numbers all the way."
+focus = [120, 136]
+
+[[step]]
+say = "The answer is world time, the same everywhere. Your own time is so many hours ahead of it or behind. For the Philippines that is eight hours ahead."
+focus = [33, 33]
+
+[[step]]
+say = "Verify it. With a board on your network, the date and the time would be printed once a minute."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A good device does not ask every second. It asks once, notes its own running time at that moment, and from then on adds the time that has passed. Asking again every hour or so corrects the small drift of its own clock."
+
+[[step]]
+say = "Ask a clock on the internet once, and count from there."
+
+[step.quiz]
+ask = "Why does the program take 2,208,988,800 off the answer of the server?"
+choices = ["Network time counts from 1900, and computer time from 1970", "To allow for the time zone", "To allow for the delay of the network"]
+right = 0
+why = "The number is the seconds between the first of January 1900 and the first of January 1970."
+
+[code.main]
+esp = "@sntp-time"

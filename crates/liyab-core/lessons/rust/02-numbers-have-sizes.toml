@@ -1,0 +1,111 @@
+id = "numbers-have-sizes"
+title = "Numbers have sizes"
+shelf = "rust"
+minutes = 8
+about = "Why a number on a chip is a u8 or a u32 and not just a number, what happens at the end of its range, and how one size becomes another."
+sources = ["The Rust Programming Language, 3.2: Data Types", "The Embedded Rust Book: Performing Math Functionality", "Rust by Example: Primitives, Casting"]
+families = ["esp"]
+
+[[step]]
+say = "On paper a number can be as large as you like. In a chip a number lives in a fixed count of bits, and the count decides how far it can go. Rust makes you say the count, in the name of the type."
+code = "sizes"
+
+[[step]]
+say = "u8 means unsigned, 8 bits: a whole number from 0 to 255, in one byte. There are also u16, u32 and u64, and i8 to i64 for numbers that can be negative. A register of a chip is one of these sizes exactly, which is why they matter here."
+focus = [17, 18]
+
+[[step]]
+say = "small starts at 250 and goes up by one each time. What comes after 255? There is no room for 256 in eight bits. wrapping_add says what you want at the edge: go round to 0, like the dial of a counter."
+focus = [22, 23]
+
+[[step]]
+say = "Verify it. On a board, the serial monitor would count 250 to 255 and then start again from 0."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now I have added a line that puts small into a larger number, a u32. Surely a small number fits in a large one? Verify, and see."
+code = "mixed"
+check = "fails"
+focus = [21, 21]
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Rust refuses even this. It never changes the size of a number by itself, because on a chip a silent change of size is a classic way to lose the top half of a reading. You ask for the change yourself."
+focus = [21, 21]
+
+[[step]]
+say = "Asking is short. Write u32::from(small) in place of small on that line: it makes a u32 out of a u8, which always fits. Then verify."
+check = "builds"
+focus = [21, 21]
+do = "Change the line to let big: u32 = u32::from(small); and verify."
+
+[[step]]
+say = "The other direction, large into small, may not fit, and Rust has you say what should happen then. That is the whole rule: sizes are part of the type, and changing size is something you do on purpose."
+
+[step.quiz]
+ask = "A u8 holds 255. One is added with wrapping_add. What is it now?"
+choices = ["256", "0", "255"]
+right = 1
+why = "Eight bits cannot hold 256. wrapping_add goes round to 0."
+
+[code.sizes]
+esp = '''
+//! Numbers have sizes.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // One byte: it can hold 0 to 255, and nothing else.
+    let mut small: u8 = 250;
+
+    loop {
+        println!("small is {}", small);
+        // After 255 comes 0 again, as on the dial of a counter.
+        small = small.wrapping_add(1);
+        delay.delay_millis(300);
+    }
+}
+'''
+
+[code.mixed]
+esp = '''
+//! Numbers have sizes, and are not mixed.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    // One byte: it can hold 0 to 255, and nothing else.
+    let mut small: u8 = 250;
+
+    loop {
+        let big: u32 = small;
+        println!("small is {}, big is {}", small, big);
+        // After 255 comes 0 again, as on the dial of a counter.
+        small = small.wrapping_add(1);
+        delay.delay_millis(300);
+    }
+}
+'''

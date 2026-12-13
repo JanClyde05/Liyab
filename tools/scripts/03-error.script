@@ -1,0 +1,37 @@
+# The third lesson: a build that fails on purpose, and Lia's explanation.
+lesson when-it-goes-red
+step 2
+verify
+wait-build
+wait 1.0
+expect bar One error, on line 25. Lia explains it on the right.
+shot scratch\shots\07-error-explained.png
+tab output
+wait 0.4
+shot scratch\shots\08-error-output.png
+# When her notification has gone, the panel has all its room again.
+wait 2.6
+shot scratch\shots\08-error-settled.png
+step 3
+wait 0.6
+shot scratch\shots\08-error-step-3.png
+step 5
+replace let led = => let mut led =
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+shot scratch\shots\09-mended.png
+wait 3.0
+step 6
+answer 1
+wait 0.4
+shot scratch\shots\10-question-wrong.png
+answer 2
+wait 0.4
+shot scratch\shots\11-question-right.png
+# Opened again, the lesson starts from its own program, not from the mended one.
+lesson when-it-goes-red
+step 2
+expect editor let led = Output::new
+quit

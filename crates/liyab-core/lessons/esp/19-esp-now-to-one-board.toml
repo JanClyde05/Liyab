@@ -1,0 +1,50 @@
+id = "esp-now-to-one-board"
+title = "ESP-NOW: to one board only"
+shelf = "esp"
+minutes = 8
+about = "A message to one address, and how the sender learns that it arrived."
+sources = ["esp-radio 1.0 documentation: esp_now", "Espressif ESP-IDF Programming Guide: ESP-NOW"]
+families = ["esp"]
+
+[[step]]
+say = "In the lesson on boards that talk, each board called out to whoever was listening. That is a broadcast. Now one board speaks to one other, by its address. And that brings a gift: the sender is told whether the message arrived."
+code = "main"
+
+[[step]]
+say = "Every radio leaves the factory with an address of six bytes that no other radio has. It is called the MAC address. The earlier example prints the address of every board it hears, so run that first, and copy the six bytes here."
+focus = [21, 21]
+
+[[step]]
+say = "Before a board can be written to by its address, the radio has to be told about it. That is add_peer. No password and no encryption here, and the channel is the one already set."
+focus = [41, 48]
+
+[[step]]
+say = "Now the sending. A message to one address is answered by the radio of the receiver with a short confirmation, all by itself, before the program there has even looked at it. send_async waits for that confirmation."
+focus = [57, 60]
+
+[[step]]
+say = "So Ok means: it reached the other radio. Err means: nothing came back, after several tries. The board is off, out of range, or on another channel. A broadcast can never tell you that, because nobody confirms a broadcast."
+
+[[step]]
+say = "Receiving is as before: whatever arrives is printed, with the address it came from."
+focus = [62, 64]
+
+[[step]]
+say = "Verify it. With two boards that have each other's address, each would print arrived for every message, and not confirmed when the other is switched off."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Confirmed means that the radio received it. Whether the program on the other side did something sensible with it is another matter. When that is important, have the other side send an answer of its own."
+
+[[step]]
+say = "To one address, and you are told whether it got there."
+
+[step.quiz]
+ask = "Why can a board not know whether its broadcast was received?"
+choices = ["Nobody confirms a broadcast", "Broadcasts are encrypted", "Broadcasts are slower"]
+right = 0
+why = "Only a message to one address is confirmed by the radio that receives it. A broadcast is sent once, to nobody in particular."
+
+[code.main]
+esp = "@esp-now-peer"

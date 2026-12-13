@@ -1,0 +1,20 @@
+﻿[workspace]
+resolver = "3"
+members = ["crates/liyab-core", "crates/liyab-mascot", "crates/liyab-app"]
+
+[workspace.package]
+version = "0.1.0"
+# The creator of Liyab. The opening shows this name.
+authors = ["Jan Clyde T. Talosig"]
+edition = "2021"
+rust-version = "1.95"
+publish = false
+
+# One optimised profile for the work and for the tests, so the dependencies are built once.
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+incremental = true
+debug = false
+strip = true

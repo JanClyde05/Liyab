@@ -1,0 +1,58 @@
+id = "the-short-way"
+title = "The short way: the Liyab kit"
+shelf = "start"
+minutes = 6
+about = "The same blink in six lines, with a small library that knows your board, and where to read every line of it."
+sources = ["The Arduino core: what digitalWrite and delay stand on", "crates/liyab-core/kit/src/lib.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The first light you blinked took a page of Rust. Most of that page is the same in every program: start the chip, find the pin of the light, make a clock to wait with. This lesson shows a shorter way to say it."
+show = "lia"
+
+[[step]]
+say = "This is the same blink, written with the Liyab kit. The kit is a small library that I write beside your sketch. It knows the light, the button and the pins of your board, so your sketch does not have to."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "One line brings the kit in. The star means everything a sketch usually wants: the board, the waits, printing, and the parts you can wire to it."
+focus = [10, 10]
+
+[[step]]
+say = "This word marks where the program starts. Main still says that it never returns, because a chip has nowhere to return to."
+focus = [12, 13]
+
+[[step]]
+say = "Board start wakes the chip and hands you the board. Call it once, first thing. If a program calls it twice, the program stops and says so."
+focus = [14, 14]
+
+[[step]]
+say = "The board has a light, and the light can toggle. You did not have to know which pin it is on, or whether it lights when the pin is high or when it is low. The kit knows that for your board."
+focus = [16, 16]
+
+[[step]]
+say = "This line waits. The number is in milliseconds, thousandths of a second, so five hundred is half a second."
+focus = [17, 17]
+
+[[step]]
+say = "Build it. The first build with the kit takes a little longer, because the kit itself is built too."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "Nothing in the kit is hidden. Tools can show the project I wrote for your sketch. In it is a folder called liyab, and in that folder is every line of the kit. A later lesson takes it apart."
+show = "rail"
+
+[[step]]
+say = "The short way and the long way make the same light blink. The long way teaches how a chip is driven. The short way lets you build something this afternoon. Use both."
+
+[step.quiz]
+ask = "What does the kit know, so that your sketch does not have to?"
+choices = ["How long a second is.", "Which pin the light of your board is on, and how it is lit.", "What your program should do."]
+right = 1
+why = "The kit holds what differs from board to board. What the program does is still yours to write."
+
+[code.blink]
+kit = "@kit-blink"

@@ -1,0 +1,45 @@
+id = "a-knob"
+title = "A potentiometer as a knob"
+shelf = "parts"
+minutes = 7
+about = "A knob that sets how fast the light blinks: from a reading to a range of your own, with whole numbers."
+sources = ["impl Rust for ESP32: ADC, potentiometer", "esp-hal 1.2.3: analog::adc"]
+families = ["esp"]
+
+[[step]]
+say = "A potentiometer is a strip of resistance with a slider on it. Turn the knob and the slider moves, and the voltage on its middle leg goes from nothing to all of the supply. In this sketch, the knob sets how fast the light blinks."
+code = "knob"
+
+[[step]]
+say = "Each time round the loop, the sketch measures the knob. The number lies between 0 and the top of the converter's range."
+focus = [29, 29]
+
+[[step]]
+say = "Now the reading is stretched onto another range. Times 950 and divided by the top of the range, it runs from 0 to 950. Add 50, and the wait is between 50 and 1000 milliseconds. Multiply first and divide after: whole numbers throw away whatever is behind the point."
+focus = [31, 31]
+
+[[step]]
+say = "raw is a u16, sixteen bits. Times 950 it would no longer fit. So it is made into a u32 first. This is the size of a number being changed on purpose, as the lesson on sizes showed."
+focus = [31, 31]
+
+[[step]]
+say = "Then the light is switched over, and the program waits that long. Turn the knob one way and the light flickers. Turn it the other way and it ticks slowly."
+focus = [32, 33]
+
+[[step]]
+say = "Now change it. The slowest blink should be two seconds and not one. One number in the line of the wait has to grow. Change it, and verify."
+focus = [31, 31]
+check = "built:* 1950 /"
+do = "Change 950 to 1950 and press Verify."
+
+[[step]]
+say = "You have made a reading mean something of your own. The same line of arithmetic turns a knob into a volume, a brightness or an angle."
+
+[step.quiz]
+ask = "The knob is turned fully one way and the reading is 0. How long does the first sketch wait?"
+choices = ["0 milliseconds", "50 milliseconds", "1000 milliseconds"]
+right = 1
+why = "0 times 950 is 0, and 50 is added. The wait is never shorter than 50 milliseconds."
+
+[code.knob]
+esp = "@potentiometer"

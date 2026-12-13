@@ -1,0 +1,54 @@
+id = "a-sensor-in-three-lines"
+title = "A sensor in three lines"
+shelf = "start"
+minutes = 7
+about = "A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading."
+sources = ["Aosong DHT22 data sheet", "crates/liyab-core/kit/src/parts.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The lessons on parts read this sensor by timing forty pulses, one by one. That is worth doing once. After that, you want the temperature and not the pulses."
+show = "lia"
+
+[[step]]
+say = "The kit has that work written down as a part. Here is the whole program that reads the sensor. The wiring is at the top."
+code = "dht"
+show = "editor"
+
+[[step]]
+say = "One line makes the part, on the pin its data wire is on."
+focus = [15, 15]
+
+[[step]]
+say = "One line reads it. The kit sends the request, times the forty pulses, and checks the sum that the sensor sends along."
+focus = [19, 19]
+
+[[step]]
+say = "What comes back is an Option. Some, with the reading inside, when the sum was right. None, when no sensor answered or a pulse was misread. The kit never makes a number up."
+focus = [20, 21]
+
+[[step]]
+say = "The temperature prints as twenty three point four. Inside it is a whole number, two hundred and thirty four: tenths of a degree. A small chip counts in whole numbers quickly, and in fractions slowly."
+focus = [20, 20]
+
+[[step]]
+say = "Build it. With the kit, a sensor costs three lines and one build."
+check = "builds"
+do = "Press Verify."
+show = "verify"
+
+[[step]]
+say = "The kit has more than twenty such parts: distance, weight, light, the time, screens and motors. The examples under the Liyab kit show each one with its wiring. Each part is a page of Rust that you can read."
+show = "rail"
+
+[[step]]
+say = "A part of the kit is not magic. It is the lesson on that part, finished and kept."
+
+[step.quiz]
+ask = "What does the read give when the sensor is unplugged?"
+choices = ["Zero degrees.", "None.", "The last good reading."]
+right = 1
+why = "A reading that could not be taken is None. Zero degrees would look like a cold day."
+
+[code.dht]
+kit = "@kit-dht22"

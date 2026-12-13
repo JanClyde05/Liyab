@@ -1,0 +1,40 @@
+id = "scanning-the-bus"
+title = "Scanning the I2C bus"
+shelf = "parts"
+minutes = 6
+about = "The first thing to do with any new I2C part: ask every address, and see who answers."
+sources = ["impl Rust for ESP32: I2C scanner", "esp-hal 1.2.3: i2c::master"]
+families = ["esp"]
+
+[[step]]
+say = "You have wired a new sensor, and nothing works. Is it the wiring, the address, or the code? This sketch settles the first two. It asks every address on the bus in turn, and lists the ones that answer."
+code = "scan"
+
+[[step]]
+say = "A range with two dots and an equals sign includes its end: from 0x08 up to and including 0x77. Those are the addresses a device may have. The few below and above are kept for special uses."
+focus = [35, 35]
+
+[[step]]
+say = "The sketch tries to read one byte from the address. A device that is there answers, and the read is Ok. At an empty address nobody answers, and the read is an error. is_ok turns the result into yes or no."
+focus = [37, 39]
+
+[[step]]
+say = "The address is printed in hexadecimal, base sixteen, because that is how datasheets write it. The pattern in the braces means: with 0x in front, at least four places wide, in hex."
+focus = [38, 38]
+
+[[step]]
+say = "Verify it. On a board, a BME280 would show up at 0x76, an OLED display at 0x3C, a clock module at 0x68 and 0x57."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "If nothing is found, look at the wires before anything else: SDA and SCL swapped is the commonest mistake there is. If the address differs from the one in your code, the code is what to change."
+
+[step.quiz]
+ask = "The scan finds a device at 0x3C but your sketch talks to 0x3D. What should you do?"
+choices = ["Change the address in the sketch to 0x3C", "Swap SDA and SCL", "Add a second device"]
+right = 0
+why = "The scan shows what is really there. Many parts are sold with one of two addresses, set by a pin or a drop of solder."
+
+[code.scan]
+esp = "@i2c-scan"

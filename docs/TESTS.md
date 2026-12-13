@@ -1,0 +1,771 @@
+# What was run, and what was not
+
+This document has two parts. The first is of build 8, the program that was linked at
+22:29:57 on 13 December 2026. The second, from "Build 7 and before" on, is the record of
+that morning and of 12 December, kept as it was written: its numbers are of those programs,
+not of this one.
+
+All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
+20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 8, in short
+
+- Liyab builds with no warnings, and its 182 tests pass: 69 in
+  `liyab-app`, 101 in `liyab-core`, 12 in `liyab-mascot`. The kit has
+  21 tests of its own, which run on the PC, and they pass.
+- The window was worked by 15 scripts at 4 sizes: 60 runs, and every one ends with exit
+  code 0. The scripts hold 61 things the window must say, at each size, and save 98
+  pictures at each size, 392 in all.
+- For ten boards every example and every program of every lesson builds, and every program that
+  is wrong on purpose fails as its lesson says: 129 examples and 124 programs for each of the
+  six boards of the ESP32 family, with 25 more that fail on purpose; 45 examples and 11 programs
+  for each of the two RP2040 boards; 44 and 7 for each of the two STM32 boards. 0 that should
+  build did not.
+- Two examples were written after that run, `kit-lm75` and `kit-pcf8574`, which makes 134. They
+  were built for all ten boards on their own.
+- The 31 Liyab libraries are on the Libraries list, each with the few lines that use it.
+  Those lines were built as one sketch for each of the ten boards, with no warnings, and each
+  library has an example that builds for all ten.
+- Lia's voice was made again: 1,189 recordings, 183 minutes. A speech recogniser heard all of them: the words are there, 0.996 alike on average, and the one
+  line it wrote differently is a sentence of numbers that it wrote as figures. Nobody has listened
+  to her.
+- The file that was run is the file that is handed over (see below).
+- **No program was put on a board, no serial port was opened, and no part was wired.** The
+  list of what was not run is at the end of this part.
+
+## Build 8: Liyab itself
+
+`tools\check.ps1` runs the tests of the kit, then `cargo build --release -j 3 --workspace`,
+then `cargo test --release -j 3 --workspace`, and ends with a table of what passed. With
+`-Window` it also works the window through every script at four sizes, and with `-Boards` it
+also runs `tools\check-all.cmd`.
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 182: 69 in `liyab-app`, 101 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests of the kit, on the PC | 21 pass |
+| Tests that fail | 0 |
+| The application | `target\release\liyab.exe`, 103,173,632 bytes. 86,576,460 of them are Lia's voice |
+| `liyab-check` | `target\release\liyab-check.exe`, 4,374,528 bytes |
+
+`tools\check.ps1` was run last at 22:30, after the last change to the code. All of its steps
+passed, the tests in 52 seconds (`13-december-evening-check.log`).
+
+Two tests of the application read all of Lia's voice: one holds that every step of every
+lesson has a recording whose caption is the text of that step, and one decodes every
+recording and holds that it is not silence. Those two take most of the 19 seconds the tests
+of the application take.
+
+## Build 8: every example and every program of every lesson
+
+`tools\check-all.cmd` builds, for each of the ten boards, every example that is offered for
+it and every program of every lesson that can be taken on it, and the libraries: the lines of
+the 31 Liyab libraries as one sketch, and for the six boards of the ESP32 family the nine
+crates of the list in one blink. A program that is wrong on purpose has to fail with exactly
+the error its lesson is about.
+
+| Board | Examples that build | Programs of lessons that build | Wrong on purpose, and fail as the lesson says | The nine crates in one blink |
+|---|---|---|---|---|
+| Waveshare RP2040-Zero | 45 | 11 | 0 | the blink they go in is of the ESP32 |
+| Raspberry Pi Pico | 45 | 11 | 0 | the blink they go in is of the ESP32 |
+| STM32 Blue Pill (STM32F103C8) | 44 | 7 | 0 | the blink they go in is of the ESP32 |
+| STM32 Black Pill (STM32F411CE) | 44 | 7 | 0 | the blink they go in is of the ESP32 |
+| ESP32-C3 Super Mini | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+| ESP32 DevKit V1 (WROOM-32) | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+| ESP32-C3-DevKitM-1 | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+| ESP32-C6-DevKitC-1 | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+| ESP32-S3-DevKitC-1 | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+| ESP32-S2 Mini (Lolin) | 129 | 124 | 25 | 9 in one blink, 0 warnings |
+
+0 that should build did not. That run took 4 hours and 13 minutes, from 17:13 to 21:26, with the
+`liyab-check` of that hour (`13-december-evening-every-board.log`).
+
+Two examples and the list of the Liyab libraries were written after it. They were built on their
+own, from 22:15 to 22:21, with the `liyab-check` that was linked at 22:07
+(`13-december-evening-liyab-libraries-and-two-examples-ten-boards.log`): for each of the ten
+boards the lines of the 31 Liyab libraries as one sketch, with 0 warnings, and the examples
+`kit-lm75` and `kit-pcf8574`; and for the six boards of the ESP32 family the nine crates again,
+because the line that marks an added crate had changed. 0 did not build. `tools\check-all.cmd`
+now asks for the libraries of all ten boards. It was not run again as a whole after that.
+
+Earlier the same day, as the examples were written: the examples of the ESP32, 85 of them
+then, for the five boards they were not written on (`13-december-afternoon-examples-five-boards.log`:
+425 builds, none wrong), the 43 examples of the kit for eight boards
+(`13-december-afternoon-kit-examples-eight-boards.log`) and the 44 examples of each STM32 pill
+(`13-december-afternoon-stm32-examples.log`).
+
+What a build shows: the program compiles and links for that chip, and fits its flash. It
+does not show that a light blinks.
+
+## Build 8: the window
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`. It took 13
+minutes, with nothing else at work on the laptop.
+
+| Script | What it does | Things the window must say | Pictures |
+|---|---|---|---|
+| `01-start` | The window as it opens for the first time | 2 | 1 |
+| `02-lesson` | The second lesson: lit lines, then a build that passes, then one change | 6 | 6 |
+| `03-error` | The third lesson: a build that fails on purpose, and Lia's explanation | 3 | 7 |
+| `04-boards` | The boards: one with a pin map, one that is planned, one Rust cannot program | 4 | 6 |
+| `05-serial` | The serial monitor, with lines fed by the script: no board is read | 2 | 2 |
+| `06-cost` | How long a frame takes with a short program and with a long one | 0 | 0 |
+| `07-sizes` | Four screens at another size of window, and one thing that went wrong once: a build that failed must not be spoken of after another program is opened | 2 | 4 |
+| `08-studio` | Isolated exercises only | 9 | 7 |
+| `09-intro` | The opening | 0 | 16 |
+| `10-lia` | What Lia does at the workbench while the student works | 0 | 8 |
+| `11-window` | The window's own buttons, the size of the editor's text, the borders that can be dragged, the window being put away, and the closing | 12 | 15 |
+| `12-poses` | Some of what Lia does for one thing and for no other, as the window shows her | 0 | 6 |
+| `13-boards` | The boards that came in build 8: the RP2040-Zero and the two STM32 pills, and the kit they share with the ESP32 | 12 | 7 |
+| `14-workbench` | Lia's workbench: pulled sideways, seen close, and pulled sideways in the close view | 0 | 6 |
+| `15-libraries` | The Liyab libraries: the short words for the board and the parts on it, on the Libraries list | 9 | 7 |
+
+60 runs, 0 that did not end well. A script calls what a click would call: it never moves a
+mouse, never uploads, and never opens a port. The port list showed COM6, the owner's board:
+reading that list opens nothing.
+
+The log says 106 pictures at each size, and this page says 98. The scripts ask for 98, and 98
+were written at each size during the run. The line in the log counts every picture in the
+folder, and 8 pictures of the opening as it was before were still in each folder from the run
+of 19:57, under names the script no longer uses. They were taken out after the run: each
+folder now holds the 98 of this run and nothing else. `tools\run-all.ps1` still counts that
+way. It was left as it was, since it is the tool this run was made with.
+
+Scripts 13, 14 and 15 are new in build 8. 13 chooses the RP2040-Zero, the Blue Pill and the Black Pill, opens
+a blink written with the kit, builds it for each, and holds that the window says what to do
+next: for the RP2040-Zero to press Upload and hold BOOT, for an STM32 that Liyab cannot put
+the program on the board and which two files it left. 14 is the workbench script that was run
+by hand until now. 15 is the Libraries list: it opens the card of the servo, opens its
+example and holds that the sketch has the line at the top, builds it for the ESP32-C3, opens a
+library far down the list, shows the crates, and builds the LM75 example for the RP2040-Zero.
+
+Script 9, the opening, holds the opening still at fourteen of its moments with a command that
+is new, `opening SECONDS`, so that each picture is of exactly that moment whatever else the
+laptop is doing. Then it plays the opening once by itself, to the window underneath.
+
+Looked at, of this program: all 98 pictures of the run at 1280 by 720, as three sheets of small
+ones, to see that none is empty or broken, and these one by one at their full size: at 960 by
+540 the card of the servo on the Libraries list and the opening as she sends the program, at
+1366 by 705 the servo example built with the list on what is in use, and at 1100 by 620 the
+name with her nod. Before the last build, as the opening and the list were being made: the
+moments of the opening and the seven pictures of the list at 1280 by 720, each at its full
+size, most of them more than once.
+
+What the pictures showed that is not as good as it could be:
+
+- The path of a program that was built is longer than the output is wide, so its end is
+  reached by scrolling sideways. For an STM32 the two file names are on short lines of their
+  own for that reason.
+- At 960 by 540 the text of a step of a lesson is a few lines high, and a longer step wants
+  scrolling. When Lia's card about a build is still up, it covers the lower part of that text
+  for the seconds it stays.
+- In the card of a Liyab library a long line of code is broken in two, because the list is
+  236 points wide and a line such as the one that makes a servo is 46 letters. The list can
+  be dragged wider. Copy and Open example give the lines whole.
+
+## Build 8: Lia's voice
+
+`tools/make_lia.py` made 1,189 recordings: every step of 131 lessons, and 35 short lines for
+what happens in the window. 10,960 seconds, which is 3 hours and 3 minutes, in
+86,576,460 bytes. The last 905 of them took three hours of this laptop.
+
+`tools/check_voice.py` had every recording heard by a speech recogniser on this PC
+(faster-whisper, the model `small`, no network), without being told what to expect, and
+compared what it wrote with the caption word by word. 1,188 recordings are compared this way:
+the likeness is 0.996 on average, from nothing to one. The check asks for 0.86. One recording
+is under it, `pwm/2`, at 0.79. Its sentence is "Five percent of ten thousand is five hundred
+microseconds on, and nine thousand five hundred off", and the recogniser wrote "5% of 10,000 is
+500 microseconds on and 9,500 off". Every word is there, as figures. It is written down in
+`assets/lia-by-ear.json` with that reason, and was judged by reading, not by listening. The next
+lowest are 0.91 and 0.92. The 1,189th recording is her two names: set to Tagalog, the
+recogniser wrote "Leah, Leab", which is how it hears Lia and Liyab. Hearing the 1,056 that were
+new took two hours and five minutes. `python tools/check_voice.py --check` says in a second
+whether every recording in the bank was heard as it is there: it says 0 to look at.
+
+The player was measured earlier in this build, on the real sound device at no loudness
+(`liyab --voice-check`): the longest wait between two requests of the device was 12 to 13
+milliseconds, where build 7 had waits of 16 to 38. That was the breaking up the owner heard.
+
+Nobody has listened to her. That is the owner's to do.
+
+## Build 8: the program that was run
+
+`target\release\liyab.exe`, linked at 22:29:57: 103,173,632 bytes, sha256
+`1ce82af40074d4c6c037c4ef6d44cbab3ef6f0f7c3b2b37c986a993164b9ea67`. The scripts ran a copy of it, `scratch\liyab-run.exe`, with the same sha256.
+`tools\check.ps1` passed on this file before the scripts worked it, and nothing was built after
+them: its sha256 was taken again when they ended, and is the same.
+
+`docs/runs/13-december-evening-the-program-that-was-run.txt` has this with the times.
+
+## Build 8: what was not run
+
+- **Nothing was uploaded, and no serial port was opened.** Not to the ESP32 on COM6, and not
+  to the RP2040-Zero. An upload replaces what a board runs, and it needs the owner's word.
+- The UF2 file for an RP2040 was made and checked as bytes. It was never copied to a real
+  board, and a running board was never asked to become a drive.
+- Everything of the RP2040 and of the STM32 was compiled and linked, and nothing of it has
+  run on a chip: the text over USB and the coloured light of the RP2040-Zero, and the clock,
+  the serial text and the analog input of the two pills. The order of the colours of the
+  light of the RP2040-Zero is from the documents of the board.
+- The `.elf` and the `.bin` for an STM32 were made and their first two words read: the top of
+  the RAM of the chip, and an address in its flash. No tool has taken them.
+- No part was wired. The 25 parts of the kit follow their data sheets, and 21 tests
+  hold the arithmetic of them.
+- Nothing was pressed with a mouse or typed on a keyboard, and no hover text was seen.
+- The start that fills the screen was not seen: the scripts run the window at a size, off to
+  the side. The program was not started without a script in this build.
+- Lia's voice was not listened to.
+- The opening was seen as pictures of fourteen of its moments, and one more as it played. It
+  was never seen as movement: how it goes between those moments is the owner's to see.
+- No student has taken a lesson.
+- Nothing was built for AVR, the Pico W, the Pico 2, nRF or PIC32.
+- The first Verify in a home that holds nothing was not timed again. The home of the checks
+  held the crates of all ten boards.
+- Liyab was never run without `LIYAB_HOME`, so nothing was written to the owner's `Documents`
+  or to `%LOCALAPPDATA%`.
+
+# Build 7 and before
+
+What follows is as it was written on 13 December at 11:38, for the program of 11:06 that
+morning, with 13 lessons, 6 examples and 6 boards. It is kept as the record of that program.
+
+Run on 13 December 2026 on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core
+i5-8250U, 20 GB of memory. Everything was first run that morning, between 05:14 and 06:49. At
+11:06 the application was built again, with Lia drawn as the owner had just chosen her, and
+everything of the window was run again with that program, between 11:07 and 11:29. This document
+is of that last program. The six boards were not built again (section 9). The logs are in
+`docs/runs/`, as they were written, and `docs/runs/READ-ME.txt` says which program made each one.
+
+## In short
+
+- Liyab builds with no warnings, and its 131 tests pass.
+- All 6 examples build for all 6 boards of the ESP32 family: 36 builds, 36 pass.
+- All 17 programs of the lessons do what their lesson says on all 6 boards: 102 checks, 102 as
+  expected. 66 build. 36 fail on purpose, each with exactly the one error its lesson is about.
+- The 9 libraries on the shelf build, all nine in one blink, for each of the 6 boards.
+- The window was worked by 10 scripts at 4 sizes: 40 runs, and every one ends with exit code 0.
+  The scripts hold 28 things the window must say, at each size, and save 200 pictures.
+- The program was started once with no script, and Verify was pressed once in a home that held
+  nothing.
+- The file that was run is the file that is handed over (section 9).
+- **No program was put on a board, and no board was listened to.** Section 10 has the whole
+  list of what was not run.
+
+## 1. Liyab itself
+
+`tools\build-and-test.cmd`: `cargo build --release -j 3 --workspace`, then
+`cargo test --release -j 3 --workspace`.
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 131: 55 in `liyab-app`, 64 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests that fail | 0 |
+| A build after a change, with the tests | 34 s |
+| The application | `target\release\liyab.exe`, 24.5 MB (24,495,104 bytes) |
+| The command line tool | `target\release\liyab-check.exe`, 3.6 MB (3,594,240 bytes) |
+| Lines of Rust | 19,196: 12,374 in the window, 5,835 in the core and 278 in its six examples, 709 in Lia |
+| Packages in `Cargo.lock` | 375 |
+
+The log is `docs/runs/13-december-build-and-tests.log`. It shows the crate of the window being
+compiled and not Lia's: hers had been built a few minutes before, when its 12 tests were run
+alone while she was being drawn. A first build of everything was timed only on 12 December, when
+there were 330 packages: 16 min 14 s on a busy laptop.
+
+Each test is named as a sentence. What they hold to, in words:
+
+**The core, 64 tests**
+
+- **Boards** (7). Every board has its own name. A board that builds says how, and one that does
+  not says why. The two headers of a pin map are the same length. A pin marked "careful" says
+  what to be careful of. The light of a sketch is the light of the board. The ESP32 on USB is
+  found by its numbers.
+- **The hidden project** (9). A blink gets only the crates a blink needs. A sketch that names
+  the radio gets the radio and what it stands on. Adding a library and taking it away again
+  leaves the program as it was. A crate is named once, and only as a whole word outside a
+  comment. The crates under a sketch for an Xtensa chip are built one unit each (section 5).
+  Each kind of processor gets its own flags.
+- **Reading the compiler** (5). An error becomes a line, a column and a sentence. What is not
+  about the student's program is left out. A program is as large as what it loads into the chip.
+- **Explaining errors** (6). Every error number that is listed has help written as sentences,
+  without the words it is there to explain. `std` on a chip gets an answer of its own. A warning
+  is said not to be an error. A lesson that help points to exists.
+- **Lessons** (10). Every lesson file reads and stands on a shelf that exists. No two share a
+  name. A step is 40 to 460 letters, ends as a sentence, and has no long dash. The lines a step
+  lights exist in its program. What a step asks the student to do is something Liyab can see was
+  done. A step that is jumped to shows the program named at it or before it. The course is
+  larger than what is written and says so.
+- **Step through** (6). A blink loops back, and a light that is on when its pin is low lights.
+  A button can change the way during the run. A call goes into the function and gives the
+  argument its name. The simulator stops after 256 steps, and it invents no value.
+- **The tutor behind Ask** (5). It answers from the sketch and the board that are open. It finds
+  a note by other wordings than the ones it was written with. The shelf of libraries is searched
+  without the network. It makes up no answer and takes no action.
+- **Toolchains** (6), **ports** (3), **examples** (3), **paths** (2), **upload** (2). A PC with
+  nothing installed is told what to get first. A program can be checked without the tool that
+  uploads. A line of readings is plotted and a sentence with a number in it is not. The upload
+  command names the chip and the port and asks nobody anything.
+
+**The window, 55 tests**
+
+- **The program in the editor** (9 for the colouring, 2 for the editor). Every byte of a program
+  is in exactly one run. A program that did not change is not read twice. Lines out of the light
+  are dimmed and their text is unchanged. A new line starts under the one before it.
+- **The scripts** (5, and 1 with the application). **`upload` is not a command of the script
+  language**, so a script cannot write to a board. A script waits for the picture it asked for.
+  A script saved with a mark at its start is read all the same.
+- **The opening** (4). It is in order and short. The program it types is a blink that fits the
+  editor. Lia waves, watches, cheers and shows. The creator is named in full.
+- **The mark** (4). The mark is the first letter of the name in Morse code, seven units by three
+  on its tile. The icon file is the mark as the code draws it.
+- **What Lia does when** (6). She watches a build and comes back with the news. A build that
+  failed has her show the editor. She looks at the editor while the student types and up when
+  they stop. An event that comes again gets another pose and another line.
+- **Her voice** (3, and 1 for the captions). Every step of every lesson has a recording with the
+  right caption. Every recording decodes and is not silence. A caption keeps every word in
+  order. These tests cannot say how she sounds.
+- **Colours** (3), **settings** (2), **the application** (7). Text can be read on every surface
+  it is put on: the contrast of each pair is computed. Settings that are saved are the settings
+  that load, and a file that is missing or broken gives a first run.
+- **The film Lia** (7, and 1 for her portrait). These are of the larger Lia that was set aside.
+  Her films are in the test program only, not in the application.
+
+**Lia, 12 tests.** All 23 poses have a colour for every letter and stay inside the picture.
+Each pixel of hers is four of the picture, in every pose. She is 26 rows tall and 12 wide, as
+Rami is. Her feet stay where they are while she breathes. Her eyes are two pixels by two with a
+light in them, and her fringe reaches them. Glad, each eye is a caret of three pixels and her
+mouth is dark, and the pink of a tongue is nowhere in her when she cheers, jumps, has stars in
+her eyes or talks. The crab on her fringe is red, has two eyes, and does not touch hers. Her
+skin is the colour the owner asked for and her cheeks are in their place. Her mouth and her eyes
+move apart from each other. Her hand moves while she waves. The room is whole.
+
+## 2. Every example, for every board of the ESP32 family
+
+`liyab-check examples --board <id>`. For each example it writes the hidden project, runs cargo,
+and reads the size of the program from the ELF file that comes out. The size is what the program
+takes of the chip's flash.
+
+| Board | Chip | Rust | blink | hello | button | two-tasks | esp-now | wifi-join |
+|---|---|---|---|---|---|---|---|---|
+| ESP32-C3 Super Mini | ESP32-C3 | stable 1.95.0 | 58 kB | 57 kB | 58 kB | 78 kB | 489 kB | 553 kB |
+| ESP32-C3-DevKitM-1 | ESP32-C3 | stable 1.95.0 | 58 kB | 57 kB | 58 kB | 78 kB | 489 kB | 553 kB |
+| ESP32-C6-DevKitC-1 | ESP32-C6 | stable 1.95.0 | 62 kB | 61 kB | 62 kB | 81 kB | 569 kB | 632 kB |
+| ESP32 DevKit V1 (WROOM-32) | ESP32 | esp 1.95.0 | 77 kB | 76 kB | 77 kB | 96 kB | 555 kB | 618 kB |
+| ESP32-S3-DevKitC-1 | ESP32-S3 | esp 1.95.0 | 160 kB | 159 kB | 160 kB | 181 kB | 663 kB | 726 kB |
+| ESP32-S2 Mini (Lolin) | ESP32-S2 | esp 1.95.0 | 79 kB | 78 kB | 80 kB | 96 kB | 572 kB | 634 kB |
+
+All 36 built with 0 warnings. The log is `docs/runs/13-december-every-board.log`: one run of
+`tools\check-all.cmd`, which took 203 s because the crates of every chip were built already. On
+12 December, when they were not, the first example took 64 s for the C3, 274 s for the C6, 162 s
+for the ESP32, 197 s for the S3 and 171 s for the S2.
+
+The six examples: a light that blinks, a line printed every second, a light that follows a
+button, two tasks at once with Embassy, two boards talking over ESP-NOW, and joining a Wi-Fi
+network and asking for an address.
+
+"Builds" means it compiles and links into a program of that size. It does not mean the light
+blinks. Nobody has run one of these on a chip (section 10).
+
+## 3. Every program of every lesson
+
+`liyab-check lessons --board <id>`. A lesson's program is built the same way as an example. A
+program that a lesson marks as wrong on purpose must fail, with exactly one error, of the number
+the lesson names, on the line the lesson names.
+
+Each of the six boards: 17 programs, 11 build, 6 fail as they should, 0 do anything else.
+
+| Lesson | Program | Error | What Lia calls it |
+|---|---|---|---|
+| When it goes red | broken | E0596, line 25 | This was not declared as something that changes |
+| Names for values | twice | E0384, line 25 | A second value is given to a name that was not made to change |
+| Numbers have sizes | mixed | E0308, line 21 | A value of one kind is used where another kind is wanted |
+| Functions | two | E0061, line 25 | This function is given the wrong number of things |
+| Who owns the pin | twice | E0382, line 22 | This value was already given away |
+| Lending the light | moved | E0382, line 32 | This value was already given away |
+
+13 lessons are written. 12 of them have programs. The first, "Liyab in five minutes", is a walk
+round the window and uses the blink example.
+
+## 4. The libraries
+
+`liyab-check libraries --board <id>`. It takes the blink of the board, adds every library of the
+shelf to it the way the window does, puts one line that uses each library into `main`, and
+builds that one program. So the nine are built together, not one at a time.
+
+| Library | Version | For |
+|---|---|---|
+| `heapless` | 0.9.4 | Fixed-size strings and queues in RAM |
+| `embedded-hal` | 1.0.0 | Shared pin, SPI, delay and I2C traits |
+| `embedded-io` | 0.7.1 | Read and write byte streams |
+| `micromath` | 2.1.0 | Small floating-point approximations |
+| `embedded-graphics` | 0.8.1 | Graphics, fonts and shapes for displays |
+| `ssd1306` | 0.10.0 | Driver for monochrome OLED screens |
+| `bme280` | 0.5.1 | Temperature, humidity and pressure |
+| `byteorder` | 1.5.0 | Pack integers into radio messages |
+| `nb` | 1.1.0 | Nonblocking calls and WouldBlock |
+
+For each of the six boards: 9 library samples, 0 warnings. That a library builds says that its
+line compiles for the chip. No screen or sensor was connected.
+
+## 5. A failure that was found on 12 December, and what mended it
+
+The first run for the ESP32, the S2 and the S3 failed, every example, in a crate Liyab did not
+write: `xtensa-lx-rt` 0.23.0, "invalid operand for instruction" in its assembly
+(`docs/runs/examples-first-run-xtensa-fails.log`). The cause was found by running the compiler's
+own command by hand and taking its options away one at a time. With the `esp` toolchain 1.95.0.0
+that crate fails when it is compiled with `opt-level = "s"` and `codegen-units = 16` together,
+and passes with one unit. Espressif's own template builds with one unit, which is why nobody who
+starts from the template meets this.
+
+Liyab had asked for 16 units, to make the first build quicker. For the Xtensa chips it now asks
+for one unit for the crates it brings in (`XTENSA_ONE_UNIT` in
+`crates/liyab-core/src/project.rs`), and a test holds that line in place. The run after the
+change is `docs/runs/examples-xtensa-after-the-fix.log`: 18 of 18. The RISC-V chips (C3, C6)
+never had the fault and still build with 16 units.
+
+## 6. The window
+
+The application takes a script: `liyab --aside --script <file>`. A script is a list of commands,
+one a line, and each command calls the same function a click would. There are 36 commands, and
+the first lines of `crates/liyab-app/src/script.rs` list them. Two matter most here:
+
+- `shot FILE.png` saves a picture of the window. Nothing else is done until the picture has
+  come.
+- `expect WHERE TEXT` names a place (the bar at the bottom, Lia, the Output, the editor, the
+  last answer of Ask, the step of the simulator) and what has to be read there. It reads the
+  words the window is drawn from. It does not read the picture. When the words are not there,
+  the run stops and ends with exit code 3. So does a run whose picture does not come within
+  20 seconds.
+
+`--aside` puts the window off the edge of the screen and asks Windows not to make it the window
+in front, so that whoever works at the laptop does not type into it. That held as far as was
+seen, but for one moment on 13 December (see "What drawing Lia again found" below). A scripted
+run does not play the opening by itself and does not speak.
+
+### The ten scripts
+
+They are in `tools/scripts/`. `tools\run-all.ps1` runs every one at each size asked for.
+
+| Script | Pictures | Must say | What it does |
+|---|---|---|---|
+| 01-start | 1 | 2 | The window as it opens for the first time. |
+| 02-lesson | 6 | 6 | The lesson "Your first light": the lit lines, a build that passes, one change, a build again. Going back, even to the steps that name the program, leaves what was changed in it. |
+| 03-error | 7 | 3 | The lesson "When it goes red": a build that fails on purpose, and Lia's explanation. When her notification has gone, the panel has all its room again. Opened again, the lesson starts from its own program. |
+| 04-boards | 6 | 4 | A board with a pin map, one that is planned, one that Rust cannot program, and the Tools list. |
+| 05-serial | 2 | 2 | The serial monitor, with lines fed by the script. No board is read. |
+| 06-cost | 0 | 0 | How long a frame takes with a short program and with a long one (section 8). |
+| 07-sizes | 4 | 2 | Four screens of the window, and one thing that went wrong once: a build that failed must not be spoken of after another program is opened. |
+| 08-studio | 7 | 9 | Ask, Step through, the shelf of libraries, and what Lia does when an upload ends, shown under the words "Animation preview". Nothing is uploaded. |
+| 09-intro | 9 | 0 | The opening, a picture at each part of it, and the window it leaves behind. |
+| 10-lia | 8 | 0 | What Lia does while the student works: she shows an example that was opened, watches the typing, shows the line of an error. |
+
+50 pictures and 28 things that must be said, at each size.
+
+### The run
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`, from 11:09 to 11:17. The log is
+`docs/runs/13-december-scripts-at-four-sizes.log`. All 40 runs end with exit code 0, so all 28
+things were said at each of the four sizes, and all 200 pictures came.
+
+An exit code says that the words were there. It does not say that the window looks right. So
+pictures were looked at, and all 200 were compared by number with the pictures of the run
+before, which was made with the build of 06:23 and the Lia of before.
+
+What changed between the two builds is Lia, so she is what was looked for. Looked at, from this
+run:
+
+- at 1280 by 720, all eight frames of the opening, each at half its size and at the moment it is
+  meant to show: the wave, the typing, Verify, Upload at 63 %, the tile with its caret, the mark
+  and the name with Lia cheering, the line with "CREATED BY Jan Clyde T. Talosig" while she
+  shows the name, and the window coming up;
+- at 1280 by 720, Ask with her portrait, whole;
+- at 1280 by 720, her panel cut out of six more pictures: a build that passed, the animation
+  preview, the heart, Lia watching the typing, an error explained, and the step after it;
+- at each of the four sizes, her room cut out of the window as it opens, and enlarged;
+- at 1100 by 620, the eight frames of the opening once more, at two fifths of their size,
+  because that size differed most from the run before: each is of its own moment.
+
+That is 27 of the 200: nine whole or at half size, eight smaller, and ten as a cut. The other
+173 were not looked at. Before the run of all ten, script 10-lia was run alone with the same program, to see
+her in her room first. Two of its pictures were looked at, her at rest and her showing an error,
+and the run of all ten then wrote over them.
+
+Compared, picture by picture, with the run of the build before:
+
+| Size | The same in every pixel | Differ in under 1 % of pixels | Differ in 1 % or more |
+|---|---|---|---|
+| 1280 by 720 | 6 | 34 | 10 |
+| 1366 by 705 | 6 | 32 | 12 |
+| 1100 by 620 | 6 | 34 | 10 |
+| 960 by 540 | 6 | 25 | 19 |
+
+The six that are the same in every pixel are the same six at each size: the five pictures of
+the boards and the Tools list. Lia is in none of them. Every picture she is in differs, as it
+has to, because she was drawn again, and by more where she is larger: in the opening she is
+largest. Two runs are never the same in every pixel anyway, because Lia breathes, blinks and
+takes her poses from a bag. At 1280 by 720 no picture differs in more than 4.6 % of its pixels.
+At the other three sizes the last frame of the opening differs in 24 to 99 %, but in only 0.28
+to 0.39 % by more than 16 of 255 levels: two runs caught a fade one frame apart.
+
+### What the last day found in the window, and what was done
+
+- **A check passed against words that were not on screen.** The first script expected Lia's
+  greeting in the words kept inside the program. The window shows her greeting in the words she
+  speaks it in, which are other words. The check read the first and passed, while the picture
+  showed the second. `expect lia` now reads what is shown, and the script expects that.
+  `docs/runs/13-december-an-expect-that-does-not-hold.log` is the run in between, where the
+  script had been corrected and the check had not.
+- **A picture was not always of the moment it was asked for.** A picture is of the frame after
+  the one that asks for it. The script went on by the clock, so when a frame took longer than
+  the wait after `shot`, the next command was already in the picture. It was found by comparing
+  two runs that should have agreed. It was then made to happen on purpose:
+  `docs/runs/13-december-picture-race.script` makes the program 4,000 times as long, so that the
+  next frame is slow, asks for a picture and opens the list of problems right after. The program
+  of before shows the drawer open in that picture, and the mended one shows it closed
+  (`docs/pictures/picture-race.png`). A script now does nothing until its picture has come, and
+  a test holds that. 27 of the 50 pictures were open to this. The same script was run again with
+  the program that is handed over, and its picture was looked at: the drawer is closed.
+- **A script saved with a mark at its start lost its first command.** PowerShell writes such a
+  mark. The reader now leaves it out, and a test holds that.
+- **A stall moved the pictures of the opening.** The opening goes by its own clock and the
+  script waits by the clock on the wall. In the run with the build of 05:36, the laptop stalled
+  once at 1366 by 705 and the pictures of the opening were of other moments. That script was run
+  again at that size (`docs/runs/13-december-scripts-opening-again-1366x705-earlier-build.log`).
+  It did not happen in the last run. It can happen again: see `docs/PLAN.md`.
+- **Two sentences said that dragging turns Lia.** They show when the pointer rests on her, and
+  no script can make them show. They were found by reading the texts in the code. The drawn Lia
+  does not turn, so they now say what she does: she looks that way.
+- **The check itself was tried on something false.** A script that expects a sentence the window
+  does not say has to end with exit code 3, and it did, in 2.6 s, saying what the bar says
+  instead (`docs/runs/13-december-an-expect-on-something-false.log`).
+
+After the last run, one more script was run with the same program
+(`docs/runs/13-december-workbench.script`) and all six of its pictures were looked at, two of
+them whole and four as a cut of her panel: Lia pulled to the left and to the right, where her
+eyes and one arm go that way, the close view of her, the close view pulled to the left, the
+whole room again, and her portrait in Ask pulled to the right. Two of them are
+`docs/pictures/lia-pulled-left.png` and `docs/pictures/lia-close-view.png`.
+
+### What drawing Lia again found
+
+On 13 December the owner chose another drawing of her, at the pixel size of Kisla and Rami, and
+she was drawn into the application that way.
+
+- **Her waving hand left her arm.** At her new size an arm is one pixel wide. Her hand was moved
+  a pixel to the side on some beats, as before, and on two of the eight it stood alone in the
+  air. No test caught it: the test held only that the hand moves. It was seen on a sheet of all
+  her poses and mended before the application was built. Her hand now goes from above her wrist,
+  to up and out, to out, and is never off her arm.
+- **A frown read as a row of four dots.** Worried, the corners of her mouth are all that is
+  drawn, as Kisla's are. Between her two cheeks that made four dots in a row. Kisla has no blush
+  when she frowns, and now Lia has none either.
+- **What she holds was drawn again, not made smaller.** The book, the mug, the board, the
+  laptop, the heart, the glass, the plane and the rocket are each a few pixels now. The mug had
+  come out as a white patch on her collar. She holds it by its middle now. The light on the
+  board she tinkers with blinks.
+- **Her poses were looked at as her crate draws them**, before the application was built: all 23
+  on a beat on which she breathes in and on one on which she does not, the wave with her hand in
+  each of its three places, and the cheer off the ground. `docs/pictures/lia-poses.png` is that
+  sheet for one beat. In the window, the poses the scripts reach were seen: the wave, watching,
+  pointing, reaching to either side, the cheer, the heart, typing, and talking. The others were
+  not seen in the window.
+- **A window run aside was once the window in front.** `--aside` asks Windows not to make the
+  window the one in front. At 11:21, while the first Verify ran, the laptop named `liyab-run` as
+  the program that had the keyboard. A minute later it did not. It was seen once, in what the
+  agent's tools report of the desktop, and was not looked into. It is in `docs/PLAN.md`.
+
+### What looking at the pictures found on 12 December
+
+Kept from the first day, because each of these is still held by the scripts or by a test.
+
+- Text that did not fit was cut off in the middle of a word, in six places. It now ends in "…".
+- The name of the port was too long for its box.
+- The bar at the bottom showed the whole of what `rustc -V` says. It now says "Rust 1.95.0".
+- A planned board showed "Light: none" and "Flash: depends on the chip", which for an Arduino
+  Uno is false. A row with nothing known in it is now left out.
+- A planned board showed an empty editor named "empty.rs". It now says there is no program for
+  that board yet, and why.
+- Pressing Verify for a planned board wrote its reason in red, on one line that ran off the
+  screen. It is now amber, because nothing the student did is wrong, and broken into lines.
+- What the compiler said about one board stayed on screen after another was chosen.
+- The pin map was under the fold. It is now right under the warnings.
+- The plot drew a point at 0 for "I have said this 0 times". A sentence is no longer plotted.
+- The plot did not say which line was which.
+- The Tools list named the toolchains on the PC without saying which Rust each one is or which
+  one the chosen board uses. It now says both.
+- After a build that failed, opening another program left the bar speaking of a failed build of
+  a program nobody had built. Script 07 holds that.
+- In a window 1100 points wide, a sentence made its row wider than the panel, and the plot under
+  it was drawn half out of sight.
+- The window could not be made smaller than 1100 by 620. A 1366 by 768 screen set to 125 % has
+  1093 by 558. The least is now 960 by 540.
+- Going back to the step of a lesson that names its program put that program in the editor
+  again, and what the student had changed was gone. Script 02 holds that.
+
+## 7. A start as a person makes it, and the first Verify
+
+Both with the program that is handed over.
+
+**A start with no script.** `docs/runs/13-december-first-start-off-screen.txt`. The window was
+off the edge of the screen. The home held one thing, a settings file that says the speaker is
+off, because a start a person makes ends with Lia saying hello aloud. The program was let run
+for 9 seconds and then asked to close as the cross of the window asks.
+
+| | |
+|---|---|
+| After 9 s | still running, a window named "Liyab", 125 MB of memory |
+| Asked to close | ended by itself with exit code 0 |
+| What it left in its home | its settings file, with the speaker still off. No fault was written. |
+| The owner's own folders | `%LOCALAPPDATA%\Liyab` and `Documents\Liyab` were not made |
+
+Nobody saw this window, and nobody listened. The same start was made earlier that morning with
+the build before the last small changes, in a home that held nothing at all. That one **played
+Lia's greeting aloud through the speakers**, which had not been expected: it was written down as
+a silent run until the code was read again.
+
+**The first Verify in a home that holds nothing.**
+`docs/runs/13-december-first-verify-in-a-fresh-home.log`. Script 02 was run with `LIYAB_HOME`
+naming a new and empty folder, so every crate the ESP32-C3 needs was fetched and built for the
+first time. It needs the internet for that.
+
+| | |
+|---|---|
+| The whole script | 156 s, exit code 0 |
+| What the window said | "It builds, in 2 min 25 s. It takes 58 kB of the chip's 4 MB of flash." |
+| The home afterwards | 782 MB in 1,394 files |
+
+The picture taken while it built and the one taken when it was done were both looked at
+(`docs/pictures/first-build.png`, `docs/pictures/first-build-done.png`). With the two builds
+before, the same run took 132 s and 138 s, and the window said 2 min 00 s and 2 min 08 s. The
+time is the laptop's and the network's.
+
+## 8. How long a frame takes
+
+Script 06 measures it, at 1280 by 720. A frame at 60 a second has 16.7 ms.
+
+| Program in the editor | Drawing | The whole frame |
+|---|---|---|
+| 97 lines | 0.59 ms | 2.43 ms |
+| 2,910 lines (the same program 30 times) | 3.84 ms | 5.61 ms |
+
+"Drawing" is the time Liyab's own code takes to lay out the window. "The whole frame" is what
+the window toolkit reports, which also has the turning of the window into triangles in it. Each
+is the mean of about 240 frames, after about 118 frames were let pass. The log is
+`docs/runs/13-december-frame-cost.txt`.
+
+The cost grows with the length of the program, because the editor lays out all of it and not
+only the lines in view. At 2,910 lines that is about a third of a frame. A sketch for a
+microcontroller is seldom that long. An editor that draws only what is in view is in the plan
+for when one is.
+
+On 12 December the same script measured 0.31 and 1.16 ms, and 2.30 and 3.23 ms. The window has
+more in it now: Lia's room is drawn on every frame. With the build of 06:23 on 13 December it
+measured 0.46 and 1.69 ms, and 3.53 and 5.23 ms. Between that build and this one nothing changed
+in how a frame is drawn but the letters Lia is drawn from, so the two differ by what else the
+laptop was doing.
+
+## 9. The program that was run is the program that is there
+
+`docs/runs/13-december-the-program-that-was-run.txt`.
+
+`target\release\liyab.exe` was linked at 11:06:15: 24,495,104 bytes, sha256
+`f4a58b475f7f122391ee8814a1f63a5b8913cda483a69ddd5a6e9310cc39e51d`. The scripts run a copy of
+it, `scratch\liyab-run.exe`, and the copy has the same sha256. Nothing was built after the runs.
+
+There were four builds that day. The second differed from the first in 24 bytes, all of them the
+time and the number of the link, because only a comment had changed. Nothing had to be run again
+for it. The third changed two sentences, and a sentence of another length moves what comes after
+it: 61,212 bytes of the code differ and 4.3 million of the data. The fourth, at 11:06, has Lia
+drawn again at the pixel size of Kisla and Rami. The third and the fourth are each another
+program as far as their bytes go, so each time everything of the window in this document was run
+again. The logs of the third are kept in `docs/runs/` under names that end in
+`before-the-small-lia`.
+
+`tools\check-all.cmd` (sections 2, 3 and 4) was not run again. It uses
+`target\release\liyab-check.exe`, which was built at 05:14:30. Nothing in the core changed, and
+the file has the same sha256 after the fourth build as it had before it.
+
+## 10. What was not run
+
+Said plainly, because each of these could hide a fault.
+
+1. **Nothing was uploaded.** The command that would do it is written (`espflash flash` with the
+   chip, the port and the file) and its text is tested. It was never run. The board on COM6 was
+   not written to. That needs the owner's word: it replaces what his board runs.
+2. **No serial port was opened.** Liyab lists the ports by asking Windows what is plugged in,
+   which opens nothing. The monitor was never pointed at a real board. The lines and the plot in
+   the pictures were fed by the script.
+3. **No program was seen to run.** That an example builds says nothing about whether the light
+   blinks, the button is read, or the Wi-Fi joins. The pins and levels were taken from the
+   boards' own documents and not from a board on a desk.
+4. **Nothing was pressed with a mouse or typed on a keyboard.** The scripts call the functions
+   behind the buttons. So the lists that drop down from Board and Port were never opened and
+   nothing was scrolled. The sentences that show when the pointer rests on something were never
+   seen on screen. The clicks on Lia's room were not tried with a mouse.
+5. **The start that fills the screen was not run.** A person's start opens the window as large
+   as the screen and in front. The start that was run had its window off the edge of the screen.
+6. **Lia's voice was not listened to.** The tests hold that every recording is there, decodes
+   and is not silence. How she sounds, and whether the words fit the moment, a person has to
+   judge.
+7. **173 of the 200 pictures of the last run were not looked at.** They were compared by
+   number with the run before (section 6). And of her 23 poses, only those the scripts reach
+   were seen in the window: the others were seen as her crate draws them, not in the program.
+8. **Four sizes of window, one scale.** 960 by 540, 1100 by 620, 1280 by 720 and 1366 by 705.
+   Nothing larger was pictured. No screen set to 125 % or 150 % was tried: the sizes such a
+   screen leaves were, the scaling itself was not.
+9. **Three things that the pictures show and that were left.** At a window 720 points high,
+   the step of a lesson that shows a right answer needs a little scrolling. In a window narrower
+   than about 1,030 points, Debug and Focus lose their word and keep their picture. And Lia's
+   room is drawn at half her pixel size, so she is coarser than what she stands in.
+10. **The drawn Lia does not turn round and has no side view.** Pulled sideways she looks and
+    reaches that way. The larger Lia that could turn was set aside by the owner.
+11. **Only this laptop, only Windows 10.** Not a PC without Rust, where the Tools list should
+    say what to install. That case is tested with an empty list of what was found, not on a
+    real PC.
+12. **Nothing for the other families.** AVR, the Pico, STM32, nRF and PIC32 are listed with what
+    they need. No project was written for one and nothing was built.
+13. **The pin maps were not held against a board.** Each of the three was drawn from two sources
+    that agree. The other three boards that build have no map.
+14. **No student has taken a lesson.** The lessons were written to the rules in `docs/DESIGN.md`
+    and their programs build. Whether a beginner follows them is not known.
+15. **13 lessons of 337.** The others are titles.
+
+## 11. Running it all again
+
+From the folder of Liyab. Each of these sets `LIYAB_HOME` to `scratch\home` when it is not set,
+so nothing lands in the home of your own Liyab. No script opens a port or writes to a board.
+
+Build Liyab and run its tests. About half a minute after the first time. The log ends in
+`exit=0 seconds=...`:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run.ps1 -Log scratch\build.log -Command "tools\build-and-test.cmd"
+```
+
+Build every example, every program of every lesson and the libraries, for the six boards. A
+first build for a chip fetches its crates and takes minutes:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run.ps1 -Log scratch\check-all.log -Command "tools\check-all.cmd"
+```
+
+Work the window through every script, at four sizes. It ends with `wrong=0` when every run ended
+well, and the pictures of each size are in `scratch\shots\at-<size>`:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540
+```
+
+One script, at one size. Its pictures land in `scratch\shots`, and
+`scratch\app-run-<name>.log` has what the window said when an `expect` did not hold:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run-scripts.ps1 -Names 02-lesson -Size 1100x620
+```
+
+The scripts run a copy of `target\release\liyab.exe`, so build first.
+
+One board at a time, by hand: `target\release\liyab-check examples --board esp32-c3-supermini`,
+and the same with `lessons` and `libraries`. `liyab-check boards` lists the ids of the boards,
+and `liyab-check doctor` says what it found on the PC.

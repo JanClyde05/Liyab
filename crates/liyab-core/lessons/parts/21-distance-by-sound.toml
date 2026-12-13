@@ -1,0 +1,52 @@
+id = "distance-by-sound"
+title = "An ultrasonic distance sensor (HC-SR04)"
+shelf = "parts"
+minutes = 9
+about = "Distance from the time of an echo: a clock, waits that give up, a result that may be missing, and one sum."
+sources = ["impl Rust for ESP32: ultrasonic sensor", "Elecfreaks: HC-SR04 datasheet", "esp-hal 1.2.3: time::Instant"]
+families = ["esp"]
+
+[[step]]
+say = "This sensor measures distance the way a bat does. It sends a short burst of sound too high to hear, and listens for the echo. The longer the echo takes, the farther away the thing is."
+code = "echo"
+
+[[step]]
+say = "The chip asks for a measurement by holding TRIG high for ten microseconds."
+focus = [23, 25]
+
+[[step]]
+say = "The sensor answers on ECHO with one pulse. Its length is the time the sound was under way. The sketch notes when ECHO rose, and waits for it to fall again. Instant is the clock of the chip, and elapsed says how long ago a moment was."
+focus = [33, 39]
+
+[[step]]
+say = "Both waits give up after thirty milliseconds. Without that, a loose wire or an empty room would leave the program waiting for ever. A program for real hardware always needs a way out of a wait."
+focus = [27, 30]
+
+[[step]]
+say = "The function hands back an Option: Some with the time, or None when no echo came. The match below has to deal with both, so the program cannot forget that a measurement may fail."
+focus = [50, 53]
+
+[[step]]
+say = "Sound travels 343 metres a second in air, which is 0.343 millimetres each microsecond. It went there and back, so the distance is half of that: the time, times 343, divided by 2000."
+focus = [52, 52]
+
+[[step]]
+say = "One warning about the wiring. This sensor works on 5 volts and answers with 5 volts on ECHO. Two resistors bring that down to 3.3 volts before it reaches the pin."
+focus = [3, 4]
+
+[[step]]
+say = "Verify it. On a board, the serial monitor would show the distance to your hand in millimetres, five times a second."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Time into distance: radar, sonar and the parking sensor of a car all do this same sum."
+
+[step.quiz]
+ask = "The echo takes 5800 microseconds. How far away is the wall?"
+choices = ["About 1 metre", "About 2 metres", "About 58 centimetres"]
+right = 0
+why = "5800 times 343 divided by 2000 is about 995 millimetres. The sound travelled two metres, there and back."
+
+[code.echo]
+esp = "@ultrasonic"

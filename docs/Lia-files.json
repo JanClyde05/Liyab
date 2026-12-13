@@ -1,0 +1,155 @@
+{
+  "character": "Lia",
+  "revision": "Tucked A",
+  "state": "Parked for independent character work; not a standalone project yet.",
+  "archive": "Lia-handoff.zip",
+  "continuity": [
+    "Keep the original approved static portrait, side tuck, eye shapes and tapered face. Do not replace the pixel workbench sprite with the portrait.",
+    "The character JSON contains recoverable PNG data, landmarks, colour roles, crop settings, clip ranges and angular pose anchors.",
+    "The user prefers the two supplied animation references over any geometry-based approximation. Both original MP4 files are included.",
+    "The two indexed sheets contain 240 source frames each at 24 fps. Transparency is index zero. The elevated view is oblique, not a vertical overhead camera.",
+    "Use portrait(record) for the locked artwork and make_sheet(record, name, source) for each source video. The tool uses Pillow, NumPy, SciPy and PyAV.",
+    "The Rust viewer, scenario and integration patch are archived prototype material, not active IDE features. Reconcile any prototype patch against later IDE changes before using it. No standalone viewer has been tested.",
+    "The existing app keeps the portrait, workbench, voice and lesson interactions. The handoff also includes snapshots of their sources, not a complete copy of the IDE."
+  ],
+  "files": [
+    {
+      "path": "docs/pictures/lia-portrait.png",
+      "role": "Approved art",
+      "bytes": 276685,
+      "sha256": "b4f68b17d9fffb8d9cf3c0d339462d45985f64a4f15eb5697c46c35225872c0b"
+    },
+    {
+      "path": "assets/lia-ask.png",
+      "role": "Approved art",
+      "bytes": 99359,
+      "sha256": "3e54a98c27e2d28dd436cff916c9105f2b435b6db67ebf5d31cfbe80f3ec54af"
+    },
+    {
+      "path": "docs/pictures/lia-side-hair.png",
+      "role": "Approved art",
+      "bytes": 327473,
+      "sha256": "c2f54b0f8a418bbeebe3c56a75f2a851f6ed71e82e072e3cec3f5bb0ef5bc517"
+    },
+    {
+      "path": "assets/lia/character.json",
+      "role": "Approved art",
+      "bytes": 410439,
+      "sha256": "a949e7b6d8412f66297d5610ccb2083a7f3da7525a6c36ccdc4b5401a0700548"
+    },
+    {
+      "path": "assets/lia/body.png",
+      "role": "Motion",
+      "bytes": 2651762,
+      "sha256": "f19775bcee6e7ba526437d72383ff0e26b00fad45c5ad480a575fd94350f2363"
+    },
+    {
+      "path": "assets/lia/close.png",
+      "role": "Motion",
+      "bytes": 2741652,
+      "sha256": "5a3d036f18f0747e87dc9f7d42fb4672f4a083f5c421076896f596b338b8d78a"
+    },
+    {
+      "path": "docs/pictures/lia-spin.gif",
+      "role": "Motion",
+      "bytes": 7066821,
+      "sha256": "964530da11d824108a197c8454abe060aed025822262d1d3acc93a88d0e7eebd"
+    },
+    {
+      "path": "tools/lia_turn.py",
+      "role": "Motion",
+      "bytes": 8072,
+      "sha256": "a0bb3bb07541aab1106a517443beaf6add2fde700aaf8f6dbd4003b4b3263258"
+    },
+    {
+      "path": "crates/liyab-app/src/lia_motion.rs",
+      "role": "Parked prototype",
+      "bytes": 21166,
+      "sha256": "0628c175e73b8b0dc273626c08cac037f332462aba95030b485a1ee839e2c6ee"
+    },
+    {
+      "path": "tools/scripts/09-motion.script",
+      "role": "Parked prototype",
+      "bytes": 669,
+      "sha256": "4ce8006eaef96fefcfb24b3547a1a4e086519d7364d6b6c6baf13693e6fd2bb6"
+    },
+    {
+      "path": "crates/liyab-mascot/src/lib.rs",
+      "role": "IDE mascot and audio",
+      "bytes": 31888,
+      "sha256": "c22fe30b48f7593e0862ffd8d5d1e4f841b56e7bd126ef9a8862faaf7b963348"
+    },
+    {
+      "path": "crates/liyab-mascot/Cargo.toml",
+      "role": "IDE mascot and audio",
+      "bytes": 304,
+      "sha256": "a1e62fd4455107ff6c979cb9ea315e6e21576419cebc2124edd9d35a4e0f03a4"
+    },
+    {
+      "path": "assets/lia.bank",
+      "role": "IDE mascot and audio",
+      "bytes": 8974831,
+      "sha256": "f8eb5ea8bae487a4e1d2e5ecc4b2af2f94ebccf3041329b679546c0531ffd885"
+    },
+    {
+      "path": "tools/make_lia.py",
+      "role": "IDE mascot and audio",
+      "bytes": 5320,
+      "sha256": "0b4d52bc9541ab5e7ed833a14a032fbe9ea38475868ca92218cfd75891282483"
+    },
+    {
+      "path": "crates/liyab-app/src/voice.rs",
+      "role": "IDE mascot and audio",
+      "bytes": 7995,
+      "sha256": "2688d322b9e751678f45c285e63a6855a40d3a025c65fdecc41428f7ae27f6fa"
+    },
+    {
+      "path": "crates/liyab-app/src/ui_lia.rs",
+      "role": "IDE mascot and audio",
+      "bytes": 46390,
+      "sha256": "e9ab8c59108bde9839edeb1a52df7ab85b0f680941d0d83f66a3740c05efabaa"
+    },
+    {
+      "path": "crates/liyab-app/src/studio.rs",
+      "role": "IDE mascot and audio",
+      "bytes": 31139,
+      "sha256": "a9652783e5af4fe72abf0a7d87802ab090eb030c942efadbd6025419e5f4a5f3"
+    },
+    {
+      "path": "docs/pictures/lia.png",
+      "role": "IDE mascot and audio",
+      "bytes": 4263,
+      "sha256": "121d0b678a942a9af19fbfebf374be988467984feb255e487e9dea336c9d9a7f"
+    },
+    {
+      "path": "prototype/integration.patch",
+      "role": "Parked prototype",
+      "bytes": 5862,
+      "sha256": "d54ebbf63814713d825d420407e5e4c196d8ab008697eb402aa2f264efe25972"
+    },
+    {
+      "path": "references/gemini_generated_video_6577784b.mp4",
+      "role": "Supplied video",
+      "bytes": 5068338,
+      "sha256": "2354c68361fa5a52646c2b02765f8a65af9cfe86c868915f06ec19d049a1cf5b"
+    },
+    {
+      "path": "references/gemini_generated_video_b6e705c4.mp4",
+      "role": "Supplied video",
+      "bytes": 4955965,
+      "sha256": "16829299dc79bdc3d766836ba6ceea33129472187e625af478351a39a5dc1cca"
+    },
+    {
+      "path": "references/approved-tucked.png",
+      "role": "Supplied image",
+      "bytes": 137473,
+      "sha256": "e7ec24e502575bd8113173539873f09bc153e91865e68146b448a5e18ed2931f"
+    },
+    {
+      "path": "references/face-reference.jpg",
+      "role": "Supplied image",
+      "bytes": 36572,
+      "sha256": "6b56ad106ae8a1f815f52983d7b821728252b2dabd36ff0a5f762e2d990c0cc9"
+    }
+  ]
+}

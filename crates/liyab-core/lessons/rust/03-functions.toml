@@ -1,0 +1,126 @@
+id = "functions"
+title = "Functions: giving a job a name"
+shelf = "rust"
+minutes = 7
+about = "How a piece of work becomes a function with things going in and a value coming out, and how if chooses."
+sources = ["The Rust Programming Language, 3.3: Functions and 3.5: Control Flow", "Rust by Example: Functions"]
+families = ["esp"]
+
+[[step]]
+say = "When a piece of work has a clear job, give it a name. That is a function. main is one. This sketch has a second, written above main, and main calls it."
+code = "functions"
+
+[[step]]
+say = "fn begins a function. In the brackets is what goes in, each with its type: here one number, called round. After the arrow is the type of what comes out. Every function says both, always."
+focus = [12, 13]
+
+[[step]]
+say = "The body is one line with no semicolon. In Rust the last line of a function, written without a semicolon, is what the function gives back. So this one gives back a hundred times round."
+focus = [14, 14]
+
+[[step]]
+say = "Here it is called. pause_for(round) runs the function with the present value of round, and the answer gets the name pause. Further down, if looks at a condition and does what is in its braces only when it is true."
+focus = [25, 32]
+
+[[step]]
+say = "Verify it. The pause grows from 100 to 1000 milliseconds over ten rounds, and then begins again."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Now the call hands over two numbers where the function takes one. Verify it."
+code = "two"
+check = "fails"
+focus = [25, 25]
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "A function takes exactly what its first line says, no more and no fewer, and each of the right type. That first line is a promise, and the compiler holds both sides to it. Take the 5 out and verify."
+check = "builds"
+focus = [25, 25]
+do = "Change the call back to pause_for(round) and verify."
+
+[[step]]
+say = "You will meet this error for real when a crate changes: a function that took two things now wants three. The message looks the same, and you now know how to read it."
+
+[step.quiz]
+ask = "What does a function give back?"
+choices = ["Its last line, when that line has no semicolon.", "Always the number 0.", "Whatever was printed last."]
+right = 0
+why = "The last expression without a semicolon is the value of the function."
+
+[code.functions]
+esp = '''
+//! Functions: giving a job a name.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// How long to wait in a round: a little longer each time.
+fn pause_for(round: u32) -> u32 {
+    100 * round
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut round = 1;
+
+    loop {
+        let pause = pause_for(round);
+        println!("round {}: waiting {} ms", round, pause);
+        delay.delay_millis(pause);
+
+        round += 1;
+        if round > 10 {
+            round = 1;
+        }
+    }
+}
+'''
+
+[code.two]
+esp = '''
+//! Functions, called with one thing too many.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+/// How long to wait in a round: a little longer each time.
+fn pause_for(round: u32) -> u32 {
+    100 * round
+}
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let mut round = 1;
+
+    loop {
+        let pause = pause_for(round, 5);
+        println!("round {}: waiting {} ms", round, pause);
+        delay.delay_millis(pause);
+
+        round += 1;
+        if round > 10 {
+            round = 1;
+        }
+    }
+}
+'''

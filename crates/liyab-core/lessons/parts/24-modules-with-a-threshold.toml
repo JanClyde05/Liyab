@@ -1,0 +1,48 @@
+id = "modules-with-a-threshold"
+title = "Modules with a threshold: flame, obstacle, line, sound and rain"
+shelf = "parts"
+minutes = 8
+about = "The family of cheap sensor boards with a blue screw: what the comparator on them does, and timing how long they see something."
+sources = ["Texas Instruments: LM393 datasheet", "Random Nerd Tutorials: guides for the KY sensor modules", "esp-hal 1.2.3: time::Instant"]
+families = ["esp"]
+
+[[step]]
+say = "A whole family of cheap sensor boards looks alike: a sensing part, a chip with eight legs, a blue screw and two small lights. The flame sensor, the obstacle sensor, the line tracker, the sound sensor and the rain sensor are all built this way."
+code = "module"
+
+[[step]]
+say = "The chip is a comparator. It compares the voltage from the sensing part with a voltage set by the screw, and its output says only which of the two is higher. So the screw is the threshold. Turn it until the second light switches just where you want."
+focus = [3, 4]
+
+[[step]]
+say = "For the sketch, such a board is one wire, DO, which is low when the board sees what it looks for. Most of them work that way round."
+focus = [26, 26]
+
+[[step]]
+say = "The sketch notes the moment at which the board starts to see something. When it stops, the sketch says for how long that lasted. A clap gives a few milliseconds. A flame lasts as long as it burns."
+focus = [32, 40]
+
+[[step]]
+say = "seen_since is an Option that holds a moment: Some while something is seen, None otherwise. The match looks at two things at once, what the pin says now and whether a moment is kept, and acts on the two changes."
+focus = [28, 31]
+
+[[step]]
+say = "Many of these boards have a fourth pin, AO. It gives the raw voltage of the sensing part, for a pin that measures. Use it when you want to know how much, and not only whether."
+focus = [3, 5]
+
+[[step]]
+say = "Verify it. On a board with a sound module, each clap of your hands gives one line with its length."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "One screw, one wire, yes or no. It is crude, and for a robot that follows a line or a light that answers to a clap it is all that is needed."
+
+[step.quiz]
+ask = "What does the blue screw on such a board do?"
+choices = ["It sets the threshold at which the output switches", "It sets the brightness of the two lights", "It switches the board on"]
+right = 0
+why = "It sets the voltage the comparator compares with, and so the point at which DO changes."
+
+[code.module]
+esp = "@comparator-modules"

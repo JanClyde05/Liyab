@@ -1,0 +1,154 @@
+id = "fractions"
+title = "Numbers with fractions on a chip that has no hardware for them"
+shelf = "rust"
+minutes = 10
+about = "What f32 costs on a small chip, and the old craft of doing the sum in whole numbers of a smaller unit."
+sources = ["The Embedded Rust Book, 3.4: Tips for embedded C developers", "Espressif datasheets: ESP32-C3, ESP32-S3 (FPU)", "The Rust Programming Language, 3.2: Floating-Point Types"]
+families = ["esp"]
+
+[[step]]
+say = "3.3 volts, 21.5 degrees: the world is full of fractions. A PC has hardware that does sums with them. Many small chips have none. The C3, the C6 and the S2 are among those. The classic ESP32 and the S3 have it, but only for the smaller kind, f32."
+code = "millivolts"
+
+[[step]]
+say = "You can still write f32 on any of them. Without the hardware, each multiplication and division becomes a call to a small program that does it step by step. It works. It is slower, and it makes the program larger, most of all when a fraction is printed."
+focus = [21, 22]
+
+[[step]]
+say = "The old craft is to avoid the fraction by choosing a smaller unit. Not 2.347 volts but 2347 millivolts. Whole numbers all the way."
+focus = [25, 25]
+
+[[step]]
+say = "Two rules make it work. Multiply first and divide last, so that nothing is cut off early. And do the sum in a type with room: 2913 times 3300 is over nine million, far more than a u16 can hold. That is why raw is widened to u32 first."
+focus = [25, 25]
+
+[[step]]
+say = "To show volts with a point, print the whole part, a point, and the remainder. The colon zero three pads the remainder to three digits. Without it, 2 volts and 47 thousandths would be printed as 2.47."
+focus = [29, 29]
+
+[[step]]
+say = "This is the mistake to avoid. Dividing first gives zero, because 2913 divided by 4095 is less than one, and whole numbers drop the rest. Zero times 3300 is still zero."
+focus = [32, 32]
+
+[[step]]
+say = "Division of whole numbers cuts. It does not round. To round to the nearest, add half of the divisor before dividing."
+focus = [36, 36]
+
+[[step]]
+say = "Verify it. It would print 2347 millivolts, 2.347 volts, and a zero for the sum that divided too early."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Rust keeps whole numbers and fractions apart as well. I have tried to put a sum of whole numbers straight into an f32. Verify."
+code = "mixed"
+focus = [21, 21]
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "A u16 divided by a whole number is a u16, and that is not an f32. The number has to be turned into a fraction first, with from. Put the line back."
+focus = [21, 21]
+check = "builds"
+do = "Change the line to: let volts = f32::from(raw) * 3.3 / 4095.0; and press Verify."
+
+[[step]]
+say = "Pick a unit small enough that you need no fraction. Multiply first, divide last, and leave room."
+
+[step.quiz]
+ask = "raw is 2000. Which sum gives the millivolts, for 3300 mV spread over 4095 steps?"
+choices = ["raw * 3300 / 4095, done in a u32", "raw / 4095 * 3300", "raw * 3300 / 4095, done in a u16"]
+right = 0
+why = "Multiplying first keeps the precision, and a u32 has room for the product. Dividing first gives zero, and a u16 would overflow."
+
+[code.millivolts]
+esp = '''
+//! Numbers with fractions on a chip that has no hardware for them.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let raw: u16 = 2913;
+
+    // With f32: easy to write. On a chip with no hardware for fractions every sum is a
+    // small program of its own, and printing the result is a large one.
+    let volts = f32::from(raw) * 3.3 / 4095.0;
+    println!("with f32: {} V", volts);
+
+    // With whole numbers: millivolts. Multiply first, divide last, in a type with room.
+    let millivolts = u32::from(raw) * 3300 / 4095;
+    println!("in millivolts: {}", millivolts);
+
+    // Printed with a decimal point, and still no fraction anywhere.
+    println!("as volts: {}.{:03}", millivolts / 1000, millivolts % 1000);
+
+    // The order matters. Dividing first throws the fraction away too early.
+    let too_early = u32::from(raw) / 4095 * 3300;
+    println!("divided first: {}", too_early);
+
+    // Rounded to the nearest instead of cut: add half the divisor before dividing.
+    let rounded = (u32::from(raw) * 3300 + 4095 / 2) / 4095;
+    println!("rounded: {}", rounded);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''
+
+[code.mixed]
+esp = '''
+//! Numbers with fractions on a chip that has no hardware for them.
+
+#![no_std]
+#![no_main]
+
+use esp_backtrace as _;
+use esp_hal::{delay::Delay, main};
+use esp_println::println;
+
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
+fn main() -> ! {
+    let _peripherals = esp_hal::init(esp_hal::Config::default());
+    let delay = Delay::new();
+
+    let raw: u16 = 2913;
+
+    // With f32: easy to write. On a chip with no hardware for fractions every sum is a
+    // small program of its own, and printing the result is a large one.
+    let volts: f32 = raw / 4095;
+    println!("with f32: {} V", volts);
+
+    // With whole numbers: millivolts. Multiply first, divide last, in a type with room.
+    let millivolts = u32::from(raw) * 3300 / 4095;
+    println!("in millivolts: {}", millivolts);
+
+    // Printed with a decimal point, and still no fraction anywhere.
+    println!("as volts: {}.{:03}", millivolts / 1000, millivolts % 1000);
+
+    // The order matters. Dividing first throws the fraction away too early.
+    let too_early = u32::from(raw) / 4095 * 3300;
+    println!("divided first: {}", too_early);
+
+    // Rounded to the nearest instead of cut: add half the divisor before dividing.
+    let rounded = (u32::from(raw) * 3300 + 4095 / 2) / 4095;
+    println!("rounded: {}", rounded);
+
+    loop {
+        delay.delay_millis(1000);
+    }
+}
+'''

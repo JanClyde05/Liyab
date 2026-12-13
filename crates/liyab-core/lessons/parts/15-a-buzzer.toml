@@ -1,0 +1,48 @@
+id = "a-buzzer"
+title = "A buzzer, notes and a tune"
+shelf = "parts"
+minutes = 8
+about = "Sound as a pin switched at the right speed: frequency, the length of a wave, and a tune kept in an array."
+sources = ["impl Rust for ESP32: buzzer", "Discovery: the speaker", "esp-hal 1.2.3: gpio"]
+families = ["esp"]
+
+[[step]]
+say = "Sound is air moving back and forth. A piezo buzzer moves it each time its pin changes. Switch the pin 440 times a second and you hear the note A. How often is called the frequency, and it is counted in hertz."
+code = "tune"
+
+[[step]]
+say = "Each note has its frequency. They are given names here, so that the tune below reads like music and not like a list of numbers."
+focus = [19, 25]
+
+[[step]]
+say = "To play a note, the pin goes high for half a wave and low for the other half. Half a wave lasts five hundred thousand microseconds divided by the frequency. The loop repeats that for as many waves as fit into the length of the note."
+focus = [39, 43]
+
+[[step]]
+say = "The tune is an array of pairs: a note, and how long it lasts. An array holds values of one kind in a fixed order, and the for loop goes through them one by one."
+focus = [28, 31]
+
+[[step]]
+say = "A rest is a note of frequency nought. The pin is left alone for that long."
+focus = [35, 37]
+
+[[step]]
+say = "There are two kinds of buzzer. A passive one, as here, has to be switched by the pin and can play any note. An active one has a circuit of its own inside and gives one fixed tone as soon as it has power."
+focus = [3, 4]
+
+[[step]]
+say = "Verify it. On a board with a buzzer, you would hear a tune you know."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Frequency, and the length of a wave: the same two numbers describe radio, light and every signal you will measure."
+
+[step.quiz]
+ask = "The note A is 440 hertz. How long is half a wave of it?"
+choices = ["About 1136 microseconds", "440 microseconds", "About 2273 microseconds"]
+right = 0
+why = "500000 divided by 440 is about 1136. A whole wave is twice that."
+
+[code.tune]
+esp = "@buzzer"

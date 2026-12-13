@@ -1,0 +1,40 @@
+id = "the-esp32-family"
+title = "The ESP32 family: which chip has what"
+shelf = "esp"
+minutes = 8
+about = "The first ESP32, the S2, S3, C3, C6 and their relatives: what each can do, and how to choose one."
+sources = ["Espressif product selector and datasheets: ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2", "The Rust on ESP Book: Overview of development approaches"]
+families = ["any"]
+
+[[step]]
+say = "ESP32 is not one chip but a family. They share their tools and nearly all of their code, which is why one program in Liyab builds for every one of them. But they differ in what they can do, and choosing well saves money and trouble."
+
+[[step]]
+say = "The first was simply called ESP32, in 2016. Two processor cores, Wi-Fi, and both kinds of Bluetooth: the classic kind for sound and serial links, and the low energy kind. It has the most features of all, among them two analog outputs, touch pins and a CAN controller. Its processor is of a design called Xtensa."
+
+[[step]]
+say = "The S2 is a simpler one: a single core, Wi-Fi, and no Bluetooth at all. What it brought was USB inside the chip, so that a board can be a keyboard or a serial port with no extra part."
+
+[[step]]
+say = "The S3 is the strong one: two fast cores, Wi-Fi, Bluetooth Low Energy, USB, many pins, and extra instructions for sums on sound and pictures. Boards with a camera or a display mostly carry an S3."
+
+[[step]]
+say = "The C3 is the small and cheap one, and the one most students meet first. One core, Wi-Fi, Bluetooth Low Energy, about twenty pins. Its processor is not an Xtensa but a RISC-V, an open design, and ordinary Rust builds for it with no special compiler."
+
+[[step]]
+say = "The C6 is a C3 grown up: Wi-Fi 6, Bluetooth Low Energy, and a third radio for Thread and Zigbee, the networks of smart homes. It also has a second, tiny core, which can keep watch while the main one sleeps."
+
+[[step]]
+say = "There are more. The H2 has no Wi-Fi, only Bluetooth and Thread, for devices on a coin cell. The C2 is cheaper still. The C5 adds the 5 gigahertz band. And the P4 is a fast processor with no radio at all."
+
+[[step]]
+say = "Two things they all share. Their pins work at 3.3 volts, and 5 volts on a pin can destroy the chip. And their Wi-Fi is on 2.4 gigahertz, except on the C5."
+
+[[step]]
+say = "How to choose? For learning, a C3: cheap, simple, and in need of no special tools. For Bluetooth sound, the first ESP32, the only one with the classic kind. For a camera or a display, an S3. For the radios of a smart home, a C6."
+
+[step.quiz]
+ask = "Which of these chips has no Bluetooth of any kind?"
+choices = ["ESP32-S2", "ESP32-C3", "ESP32-S3"]
+right = 0
+why = "The S2 has Wi-Fi and USB, and no Bluetooth radio. The C3 and the S3 both have Bluetooth Low Energy."
