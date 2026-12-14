@@ -174,6 +174,25 @@ the name and the password of a network, and to go on with the libraries.
 - A script can work the pointer of the mouse, and type a line to a board through the
   serial monitor.
 
+### Build 12: a File button (15 December 2026, after midnight)
+
+"create also a file button for saving a code, opening, etc".
+
+- **File**, the first button of the bar at the top: New sketch, Open, Save, Save as, the
+  five sketches of last time, and the folder of the sketch in File Explorer. Ctrl+N,
+  Ctrl+O, Ctrl+S, Ctrl+Shift+S.
+- **Open takes a sketch from anywhere on the computer and Save as keeps one anywhere**, in
+  the window Windows itself shows for choosing a file. A sketch from elsewhere stays where
+  it is, and Liyab opens it again at the next start.
+- The Sketches list has Open beside New sketch, and says where a sketch from elsewhere
+  lies.
+- What the bar at the top says in words follows the width of the window, so that the
+  longest name of a board still fits beside one button more.
+- The lessons on the bar at the top, on sketches and on the keys each have a step for it,
+  the first of them opens the menu itself, and Ask knows it.
+- The window of Windows was shown and answered by a tool, alone and from the real window:
+  `tools/files-window.ps1`.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
@@ -293,6 +312,24 @@ Left:
 8. **Lines of light in colour.** The light of the RP2040-Zero is a coloured one, and the
    coloured lights of three ESP32 boards are not driven yet. A strip of such lights on a
    pin is the library students ask for most after the servo.
+
+### Phase 1e: what build 12 left open
+
+1. **The File menu by a hand.** A script presses File and reads what the menu holds, and
+   a tool answered the window of Windows. No pointer chose a line of the menu, and no
+   hand typed a name into the window of Windows.
+2. **A sketch of more than one file.** A sketch is one file. A second file beside it, a
+   module of the student's own, is not opened with it and not built with it.
+3. **Rename and delete, from the Sketches list.** Save as makes a second file and leaves
+   the first. File Explorer does the rest, and File opens it at the sketch.
+4. **The folders that fill up.** Every example that was changed and left is kept as a
+   sketch, `blink-2`, `blink-3`. After a month of lessons the Sketches list is long.
+   It wants a way to say which were only tries.
+5. **What a frame with a long program costs, measured so that it can be compared.**
+   3.4 ms in build 10, 4.5 in build 11, 3.9 in build 12 with nothing done to the editor
+   in between: one reading an evening says more of the evening than of the program. It
+   wants several readings, and the program before it measured beside it. Sixty frames a
+   second leave 16.7 ms, so nothing is seen of it yet.
 
 ### Phase 2: the ESP32 lessons
 

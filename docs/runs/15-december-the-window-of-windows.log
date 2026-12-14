@@ -1,0 +1,54 @@
+tools\files-window.ps1 -InTheWindow, at 01:16 on 15 December 2026, with the program that is handed over
+(linked at 00:43:39). The window of Windows that chooses a file, shown by the program alone and answered
+without a hand, four times, and then from the real window, which a script worked aside: File, Open and File,
+Save as. "To be seen on the screen: False" is as it should be for the first four: the program is started with
+its first window hidden.
+
+files-window.ps1, at 01:16:15, with target\release\liyab.exe
+== File, Open: a file that is there is chosen
+the window: "Open a sketch", to be seen on the screen: False
+the kinds of file: Rust sketches (*.rs)
+it begins in: Address: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\files-window
+the name it offers: ""
+a button: &Open
+a button: Cancel
+typed the path of kept.rs and pressed the first button
+Liyab says: chosen: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\files-window\kept.rs, and ends with 0
+== right
+== File, Open: the window is closed with nothing chosen
+pressed its second button
+Liyab says: nothing was chosen, and ends with 1
+== right
+== File, Save as: a new name, typed without .rs
+the window: "Save the sketch as", to be seen on the screen: False
+the kinds of file: Rust sketches (*.rs)
+it begins in: Address: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\files-window
+the name it offers: "first-light"
+a button: &Save
+a button: Cancel
+typed the path of door-bell, with no .rs, and pressed the first button
+Liyab says: chosen: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\files-window\door-bell.rs, and ends with 0
+== right
+== File, Save as: the name of a file that is there. Windows has to ask first
+the window: "Save the sketch as", to be seen on the screen: False
+the kinds of file: Rust sketches (*.rs)
+it begins in: Address: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\files-window
+the name it offers: "kept"
+a button: &Save
+a button: Cancel
+pressed the first button, with the path of kept.rs in the box
+Windows asks, in a window called "Confirm Save As": &Yes | &No
+pressed its last button, &No, and then closed the first window
+Liyab says: nothing was chosen, and ends with 1
+== right
+kept.rs still says: // a sketch that is there
+== In the window: a script presses File, Open and then File, Save as, and each window of Windows is answered
+File, Open: the window "Open a sketch" came, to be seen on the screen: False
+typed the path of kept.rs and pressed the first button
+File, Save as: the window "Save the sketch as" came, offering "kept"
+typed the path of late-light, with no .rs, and pressed the first button
+the script ended with 0
+late-light.rs is there, and holds what kept.rs holds: the sketch that was opened is the sketch that was saved
+== right
+== done at 01:16:32, 0 wrong
+ended with 0  

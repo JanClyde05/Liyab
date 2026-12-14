@@ -1,0 +1,64 @@
+The program that was run is the program that is handed over: build 12, 15 December 2026, after midnight
+
+target\release\liyab.exe
+  164,609,024 bytes, linked at 00:43:39 on 15 December 2026
+  sha256 3c5816425b8e2d7b31a8bb06d2e52382347b75eae84d552dc45893cdffe650bf
+
+target\release\liyab-check.exe
+  5,377,024 bytes, linked at 00:42:32
+  sha256 2b73f132e8ed3b71baa9af6010b371c5518ff7d7e927a294e0655d749ab54190
+
+When what was run, with this program:
+
+  00:41 to 00:47   the kit's own tests, cargo build --release, the guide to the libraries written again, and
+                   cargo test --release --no-fail-fast: 0 warnings, 265 tests pass, and the 23 of the kit. This
+                   run linked the program (15-december-build-and-tests.log)
+  00:47 to 00:48   tools\check.ps1: the kit, the build, the tests. All passed, and nothing was built by it
+                   (15-december-check.log)
+  00:48 to 01:14   tools\run-all.ps1 at four sizes worked a copy of it, scratch\liyab-run.exe: 88 runs, 0 wrong
+                   (15-december-scripts-four-sizes.log). Beside it a watcher, which reads and changes nothing
+                   (15-december-who-was-in-front.log)
+  01:14 to 01:15   script 06 alone at 1280 by 720 (15-december-frame-cost.txt), and the lock on a port, on
+                   COM8, by a script that opens nothing (15-december-rp2040-zero-the-lock.log)
+  01:15 and 01:16  tools\files-window.ps1 -InTheWindow, twice: the window of Windows that chooses a file, shown
+                   by this program alone and from its real window, and answered without a hand. 0 wrong both
+                   times. The second is 15-december-the-window-of-windows.log
+  01:16 to 01:17   the bar at the top at eleven widths, with the board of the longest name, and each once more
+                   with the editor alone: 22 pictures, looked at
+  01:17 to 01:22   the real window on the real boards, by tools\hardware\window.ps1 and its eight scripts,
+                   which ran a copy of it, scratch\liyab-hw.exe, and two lessons on each board by this
+                   liyab-check. Then what the ESP32-C3 held put back, with the same sum, and the blink of the
+                   RP2040-Zero (15-december-the-window-on-real-boards.log)
+  01:25 to 01:43   tools\readme_pictures.py, four times: 47 pictures of the documents taken anew
+                   (15-december-the-pictures-of-the-documents.log)
+  01:27 to 01:30   scripts 01 and 02 in a home that held nothing, for the picture of a first build
+                   (15-december-first-verify-in-a-fresh-home.log)
+  01:47            the sha256 of liyab.exe, of liyab-check.exe and of both copies: the same as above
+
+The program was not built after 00:43:39.
+
+What was run before this program was linked, and is in it or holds for it:
+
+  00:30 to 00:41   the 20 recordings of this build, made and heard, and the bank packed. They are inside this
+                   program (15-december-voice-made-and-heard.log)
+  00:15 to 00:30   with the program of 00:14 that night: scripts 22 and 16 for the first time, the bar at
+                   eleven widths for the first time, and tools\files-window.ps1 seven times while it was
+                   being written. What it found wrong was in itself each time: docs\LEARNED.md
+
+Three programs of that night came before this one:
+
+  linked     what came after it
+  00:12      the first with the File button. It built with no error and no warning, and was replaced two
+             minutes later
+  00:14      liyab --choose writes what was chosen into a file. Scripts 22 and 16 ended with 0 at their
+             first run with this one, and the tool that answers the window of Windows was written
+             against it
+  00:43:39   the folder of the File button in ember where the bar is short, three steps in three lessons,
+             two notes of Ask, and their recordings. This is the program that is handed over
+
+What was done with earlier programs and not again with this one:
+
+  the boards in a home that held nothing: with the tools of 14 December, for build 11. The libraries, the
+  examples and the programs of the lessons did not change
+  the five lessons on the chip on the two real boards: with the program of build 11
+  Ask asked its 159 questions: with the liyab-check of build 11. Two notes were reworded since

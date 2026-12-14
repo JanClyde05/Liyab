@@ -1,0 +1,46 @@
+tools\who-is-in-front.ps1 -Seconds 2700, from 00:47:38 to 01:32:38 on 15 December 2026: beside tools\check.ps1,
+the 88 runs of the window (00:48:47 to 01:14:44), the tool that answers the window of Windows (01:15:37 and
+01:16:16), and the real window on the real boards (01:17:49 to 01:22:52).
+Each line is a moment at which another program had the window in front than the moment before.
+
+00:47:38  Vector
+00:48:50  dwm
+00:48:50  Vector
+01:04:59  explorer
+01:05:02  Vector
+01:15:38  liyab
+01:15:40  Vector
+01:15:40  liyab
+01:15:40  Vector
+01:15:41  liyab
+01:15:42  Vector
+01:15:43  liyab
+01:15:44  Vector
+01:15:49  liyab-run
+01:15:51  Vector
+01:16:15  liyab
+01:16:16  Vector
+01:16:17  liyab
+01:16:17  Vector
+01:16:18  liyab
+01:16:19  Vector
+01:16:20  liyab
+01:16:21  Vector
+01:16:27  liyab-run
+01:16:29  Vector
+01:21:04  explorer
+01:23:50  Vector
+01:25:11  explorer
+01:25:11  Vector
+looked 9034 times, and a window of Liyab's was in front in 40 of them
+ended with 0  
+
+Through the 88 runs no window of Liyab's was in front. The 40 looks that found one are all between 01:15:38
+and 01:16:29: tools\files-window.ps1 at work. The window of Windows it asks for is not put on the screen, and
+has the keyboard all the same for about a second each time (liyab), and for two when it is asked for from
+the real window (liyab-run).
+explorer at 01:04:59 is a folder window that was opened and closed to see how File Explorer reads the words
+Liyab gives it. explorer from 01:21:04 to 01:23:50 is a fault: three folder windows that Windows had opened
+for the drive the RP2040-Zero becomes, and that showed the Desktop once the drive was gone. The tools did
+not know such a window for theirs and left all three in front of everything, until they were closed by
+hand at 01:23:50. docs\HARDWARE.md, fault 19. explorer at 01:25:11 is the trial of the tools as mended.

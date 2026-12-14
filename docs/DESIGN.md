@@ -691,6 +691,50 @@ It is nearest its old pace where something has to hit: the bolt and the thud of 
 take one and a half times as long. In all it takes 10.6 seconds in place of 5.5. The sounds
 begin where their moments now are. A click, Esc or Space ends it, as before.
 
+## The File button (build 12)
+
+"create also a file button for saving a code, opening, etc". Liyab could already save: a
+Save button at the right of the editor, Ctrl+S, and a list of Sketches at the left with a
+button for a new one. But a person who comes from the Arduino IDE, or from any program,
+looks for the word File at the top left, and the owner did. And two things could not be
+done at all: open a sketch that lies outside the sketchbook, and save one where the person
+says.
+
+- **Where it is.** Beside the name, before Verify: the first button of the bar, as the
+  first menu of a program is File. It opens a list under it, as Board and Port do.
+- **What is in it.** New sketch, Open, Save, Save as, the five sketches that were opened or
+  saved last, and the folder of the sketch in File Explorer. Each line has its keys
+  beside it. There is no Close and no Quit: the window has its own buttons, and what is in
+  the editor is kept without being asked.
+- **Open and Save as show the window of Windows.** It knows the drives, the network and the
+  places that person uses, and nobody has to learn another one. Liyab asks for it with one
+  call that Windows has had since its early days (`files.rs`), which on Windows 10 shows
+  the window of today. No crate was added for it. Liyab waits while it is open, as every
+  program does: the window is asked for between two frames, so nothing is half drawn.
+- **A sketch from elsewhere stays where it is.** It is not copied into the sketchbook. Its
+  name at the top of the editor says where it lies when the pointer rests on it, the
+  Sketches list says so too, and Liyab opens it again at the next start.
+- **Only Rust is opened.** A file that does not end in `.rs`, one that is gone, one of more
+  than a million letters, one that is not text: each is refused with a sentence that says
+  which it was. A name typed without `.rs` is saved with it.
+- **Nothing asks "save changes?".** That was so before and stays so: a sketch that was
+  changed is saved when another is opened, and a changed example becomes a sketch.
+- **How much the bar says in words follows the width of the window.** With one button
+  more, the longest name of a board and "No port" no longer fitted at 1100 points. Under
+  1240 File is its picture alone, under 1180 Focus is too, and under 1070 Debug and the
+  name are short. Each width was looked at with the longest name, no port and "Exit
+  focus".
+- **A script names its files itself.** `open-file`, `save-as`, `save`, `new-sketch` and
+  `file`, which presses the button. The window of Windows would stand in front of whoever
+  uses the computer with nothing to answer it, so a script may show it only in a run that
+  was started for that (`choose`, `LIYAB_SCRIPT_MAY_SHOW=files`).
+  `tools/files-window.ps1` starts such a run and answers the window itself: it reads its
+  name, its kinds of file, where it begins and the name it offers, types a name as keys,
+  and presses its button.
+- **The lessons say it.** The lesson on the bar at the top has a step for File, which
+  opens the menu itself while Lia names its lines. The lessons on sketches and on the keys
+  have one each, and Ask answers "where is the file menu".
+
 ## Keys
 
 | Key | What it does |
@@ -698,6 +742,9 @@ begin where their moments now are. A click, Esc or Space ends it, as before.
 | Ctrl+R | Verify |
 | Ctrl+U | Upload |
 | Ctrl+S | Save |
+| Ctrl+N | A new sketch |
+| Ctrl+O | Open a sketch from anywhere on the computer |
+| Ctrl+Shift+S | Save as: under another name, or in another folder |
 | Ctrl+J | The drawer under the editor, open and closed |
 | Ctrl with + and -, Ctrl+0, Ctrl+9 | The text of the editor larger and smaller, as it was, and as wide as the editor |
 | F11 | The whole screen |

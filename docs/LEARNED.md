@@ -797,3 +797,81 @@ the libraries. What that evening leaves behind:
   word and Ctrl with a click were each seen in a picture the same evening. Choosing a line
   of the menu, and a click inside the panel, are still not worked by any script. *Rule:
   "it cannot be tried" is first read as "the tool for trying it is not written yet".*
+
+## From build 12: a File button, and a window of Windows (15 December, after midnight)
+
+The owner used the eleventh build and asked for one thing more: a File button, for saving
+a sketch, opening one, and the rest. What that left behind:
+
+- **A window that belongs to Windows can still be checked without a hand.** Open and Save
+  as show the window of Windows that chooses a file. No script could see it, and a thing
+  nothing has seen is not done. So the program got a way to show that window alone
+  (`liyab --choose`), and a tool that starts it with its first window hidden, finds the
+  window among the windows of that program, reads its name, its kinds of file, where it
+  begins and the name it offers, types a name, and presses its button
+  (`tools/files-window.ps1`). Then the same from the real window, by a script that presses
+  File, Open and File, Save as. *Rule: before "this needs a hand" is written, the thing is
+  asked what it is made of. A window is made of windows, and each can be read and pressed.*
+- **That tool was wrong four times before it was right, and each time it looked like the
+  program.** It pressed Save before Windows had put the box for the name into its window,
+  which takes most of a second: nothing happened. It put a text into the box, and the
+  window for saving went by the name it had offered: it is typed as keys now. It typed
+  while the window was still being built, and Windows emptied the box once more: the box
+  is asked what it holds, and the name is typed again until it stays. And it looked for the
+  button No by its number, which is right for the window and wrong for the question
+  Windows asks before a file is written over. *Rule: what works a window as a person does
+  waits as a person does, for the thing to be there and for what was typed to stay, and
+  reads back what it did before it goes on.*
+- **A question of Windows stood on the owner's screen for fifteen seconds.** In the second
+  run the tool could not press No, waited out its patience, and only then stopped the
+  program. Windows had shown the question, and with it the hidden window it belongs to.
+  The owner was at the laptop. *What was done:* a window that was answered is given four
+  seconds to go, and is stopped then. *Rule: a tool that may put anything on another
+  person's screen has a short patience, from its first run. The long one is for what
+  nobody sees.*
+- **One button more, and the bar at the top was too short.** At 1100 points the longest
+  name of a board and "No port" had five points to spare before the File button. Nobody
+  had known how near that was, because the pictures of the bar were of a board with a
+  short name. *What was done:* what the bar says in words now follows the width in three
+  steps, and each step was looked at with the longest name, no port and "Exit focus", a
+  point on either side of where it changes. *Rule: a row of buttons is looked at with the
+  longest thing each of them can say, before anything is added to it.*
+- **A step put into the middle of a lesson moves every step after it.** A script that
+  walks that lesson by the numbers of its steps pointed at other steps. And her voice
+  knows a step by its lesson and its number, so nine recordings of steps that had not
+  changed a word were made again. Both were expected, and both took minutes. *Rule: a
+  step goes where it belongs in the telling. What counts steps is looked for before, not
+  found after.*
+- **A lesson said "that is every key there is", and it had not been true since the build
+  before.** Looking inside a word and stepping over a function had brought five keys that
+  the lesson on the keys never heard of. Nothing holds a sentence like that against the
+  program. *What was done:* the step names the keys of the whole window and says that two
+  lessons have keys of their own. *Rule: a lesson does not say "every" or "all" of
+  something the program can grow. It says which, or where the rest is.*
+- **A picture had shown the owner's own folder for two days, and every search had passed.**
+  The picture of the Tools list says where the tools of the PC were found: inside the
+  folder of whoever uses the PC, which carries that person's name. It went into the
+  repository with build 8. Before every commit since, what is added was searched for that
+  folder, and nothing was found, because a picture is not searched by searching for
+  letters. It was seen at last because every picture had to be looked at again for the
+  new button, four to a sheet, and this one was read and not only glanced at. *What was
+  done:* the tool that takes the pictures looks for the beginning of that folder in the
+  picture of the Tools list and paints over what follows, and stops when it does not find
+  it there. *Rule: a search of the text says nothing about a picture. Every picture of
+  the documents is read once, at a size at which its smallest words can be read, for what
+  it shows of the person whose computer it was taken on: a name, a folder, a number.*
+- **Windows does not do one thing with the window of a drive that lasts a second.** The
+  evening before, each of five such windows closed by itself. This night three of five
+  stayed, and showed the Desktop where the drive had been. The tools knew the window that
+  is theirs to close by the drive in it, so they left all three in front of whatever was
+  on the owner's screen, for nearly three minutes. *What was done:* a window that was not
+  there before the run is closed when it shows a drive that is gone, the Desktop, or This
+  PC. *Rule: after a tool has touched what another person sees, what that person sees is
+  looked at: which windows are open, and which one is in front. Not only whether the tool
+  said 0.*
+- **A measure that moves by a third from one evening to the next measures the evening.**
+  Build 11 wrote that a frame with a long program cost a third more than in build 10, and
+  that nobody had looked for why. In build 12, with nothing done to the editor, the same
+  measure is a seventh above build 10. *Rule: a number that is to be held against an older
+  one is taken more than once, and what it was held against is taken again beside it, or
+  it is written down as one reading and nothing is concluded from it.*

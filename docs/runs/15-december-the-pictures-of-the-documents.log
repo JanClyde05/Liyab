@@ -1,0 +1,100 @@
+tools\readme_pictures.py, four times, after the 88 runs of the window and the real window on the real boards,
+on 15 December 2026.
+
+The bar at the top has one button more, so every picture of the window shows something other than before:
+the first time the tool took 47, and the second time none. Each of the 47 was looked at, four to a sheet.
+
+One of them was wrong, and had been since 13 December: the picture of the Tools list said where the tools of
+the PC were found, in three lines, and each began with the folder of the PC's owner, which carries his name.
+The tool was given a way to find that folder in the picture and paint it over, as it does the own number of
+a board. The third time it painted the three lines and took that picture anew, and the fourth time nothing
+had changed.
+
+== 01:25, after the run
+
+43 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+47 are not what they were, and were taken anew. Look at each:
+   docs\pictures\window.png
+   docs\pictures\lesson.png
+   docs\pictures\built.png
+   docs\pictures\error-explained.png
+   docs\pictures\ask.png
+   docs\pictures\libraries.png
+   docs\pictures\zoom.png
+   docs\pictures\board-pin-map.png
+   docs\pictures\board-planned.png
+   docs\pictures\lia-close-view.png
+   docs\pictures\rust-cannot.png
+   docs\pictures\lesson-light.png
+   docs\pictures\your-turn.png
+   docs\pictures\debug.png
+   docs\pictures\lesson-on-ask.png
+   docs\pictures\ask-library.png
+   docs\pictures\libraries-liyab.png
+   docs\pictures\serial-plot.png
+   docs\pictures\tools.png
+   docs\pictures\board-rp2040-zero.png
+   docs\pictures\kit.png
+   docs\pictures\board-bluepill-built.png
+   docs\pictures\libraries-in-use.png
+   docs\pictures\lesson-on-the-chip.png
+   docs\pictures\lesson-another-chip.png
+   docs\pictures\ask-the-shelf.png
+   docs\pictures\ask-answer.png
+   docs\pictures\ask-no-note.png
+   docs\pictures\lesson-marked.png
+   docs\pictures\peek.png
+   docs\pictures\peek-told.png
+   docs\pictures\peek-menu.png
+   docs\pictures\step-over.png
+   docs\pictures\typed-lines.png
+   docs\pictures\placeholders.png
+   docs\pictures\file-menu.png
+   docs\pictures\small-window.png
+   docs\pictures\lia.png
+   docs\pictures\port-lock.png
+   docs\pictures\real-zero-uploaded.png
+   docs\pictures\real-zero-monitor.png
+   docs\pictures\real-c3-monitor.png
+   docs\pictures\real-wrong-board.png
+   docs\pictures\real-wrong-chip.png
+   docs\pictures\real-port-held.png
+   docs\pictures\real-zero-listens.png
+   docs\pictures\real-placeholder.png
+
+
+
+== 01:26, once more
+
+43 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+None of them changed, and none was written.
+
+
+
+== 01:41, with the folder of the owner looked for in the picture of the Tools list
+
+43 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+The folder of the owner of this PC is painted over in docs\pictures\tools.png.
+1 is not what it was, and was taken anew. Look at it:
+   docs\pictures\tools.png
+
+
+
+== 01:43, once more
+
+43 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+The folder of the owner of this PC is painted over in docs\pictures\tools.png.
+None of them changed, and none was written.
+
+
+
+docs\pictures\first-build.png is not held by the tool. It was made again at 01:27 by scripts 01 and 02 in a
+home that held nothing (15-december-first-verify-in-a-fresh-home.log).

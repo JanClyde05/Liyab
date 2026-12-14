@@ -1,11 +1,12 @@
 # What was run, and what was not
 
-This document has five parts. The first is of build 11, the program that was linked at
-22:11:44 on 14 December 2026. The second is of build 10, the program of 13:58:58 that
-afternoon. The third is of build 9, the program of 11:42:07 that morning. The fourth is of
-build 8, the program of 22:29:57 on 13 December. The fifth, from "Build 7 and before" on,
-is the record of the morning of the 13th and of 12 December. All but the first are kept as
-they were written: their numbers are of those programs, not of this one.
+This document has six parts. The first is of build 12, the program that was linked at
+00:43:39 on 15 December 2026. The second is of build 11, the program of 22:11:44 on the
+evening before. The third is of build 10, the program of 13:58:58 on 14 December, the
+fourth of build 9, the program of 11:42:07 that morning, and the fifth of build 8, the
+program of 22:29:57 on 13 December. The sixth, from "Build 7 and before" on, is the record
+of the morning of the 13th and of 12 December. All but the first are kept as they were
+written: their numbers are of those programs, not of this one.
 
 Build 9 was handed over twice. The program of 05:30:32 was written up and put on GitHub at
 08:09. Then the owner said that a board may be uploaded to, and plugged in a second one, and
@@ -14,6 +15,229 @@ the second, the program of 11:42:07, and where a check was made with the first i
 
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 12, in short
+
+Build 12 is the night after build 11, 15 December 2026 from midnight on. The owner had
+written one message more: "create also a file button for saving a code, opening, etc".
+`CONTEXT.md` has it with the others.
+
+- Liyab builds with no warnings, and its 265 tests pass: 100 in `liyab-app`, 153 in
+  `liyab-core`, 12 in `liyab-mascot`. The 23 tests of the kit pass.
+- The window was worked by 22 scripts at 4 sizes: 88 runs, and every one ends with exit
+  code 0. The scripts hold 188 things the window must say, at each size, and save 155
+  pictures at each size, 620 in all.
+- **The window of Windows that chooses a file was shown and answered with no hand on it.**
+  Alone, four times: a file opened, the window closed with nothing chosen, a sketch saved
+  under a name typed without `.rs`, and a save over a file that is there, which Windows
+  asks about first. Then from the real window: a script pressed File, Open and File, Save
+  as, a tool answered both windows, and the sketch that was opened is the sketch that was
+  saved.
+- The bar at the top was looked at with the longest name of a board, no port and "Exit
+  focus", a point on either side of each width at which it changes what it says in words.
+- Lia's voice has 1,954 recordings, 311 minutes. 3 steps are new, 15 steps that moved to
+  another number in their lesson were made again, and 2 notes of Ask. A speech recogniser
+  heard the 20: nothing is left to look at. Nobody has listened to her.
+- The real window was worked on the real boards again with this program, by all eight of
+  its scripts, and both boards were given back what they held. **Three folder windows were
+  left standing on the owner's screen after it**, for under three minutes: fault 19 in
+  `docs/HARDWARE.md`.
+- The file that was run is the file that is handed over (see below).
+- What was not run is at the end of this part. Everything build 11 says of the boards, of
+  Ask and of the libraries still holds: none of that changed.
+
+## Build 12: Liyab itself
+
+`scratch\build-9\build-3.cmd`, from 00:41 to 00:47, after the last change to the code
+(`15-december-build-and-tests.log`). `tools\check.ps1` ran at 00:47 with the program
+as it is handed over, and all of its steps passed (`15-december-check.log`).
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 265: 100 in `liyab-app`, 153 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests of the kit, on the PC | 23 pass |
+| Tests that fail | 0 |
+| The application | `target\release\liyab.exe`, 164,609,024 bytes. 146,850,740 of them are Lia's voice |
+| `liyab-check` | `target\release\liyab-check.exe`, 5,377,024 bytes |
+
+Four tests are new, all in `files.rs`: a sketch is a file of Rust whatever its letters, and
+a name is saved as one. The newest file is first in the list of recent ones, none is there
+twice however its name was written, and one that is gone leaves it. A folder is said by its
+last name. And what Windows is handed to show its window is 152 bytes, as Windows expects.
+
+Older tests that hold more: the words of a script, with the six of the File menu among
+them. No script that comes with Liyab shows a window of Windows. Every lesson lights
+parts that exist, File now among them. Ask finds its note for three questions more: "how
+do I open a file from my usb", "how do I save my code under another name", "where is the
+file menu".
+
+## Build 12: the window
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`, from 00:48:47 to
+01:14:44, with the program of 00:43 (`15-december-scripts-four-sizes.log`).
+
+| Script | What it does | Things the window must say | Pictures |
+|---|---|---|---|
+| `01-start` to `21-listen` | As in build 11, below. `16-guide` walks the lesson on the bar at the top one step further: at its second step the lesson opens the File menu itself, and at its third the menu is put away again | 165 | 150 |
+| `22-file` | New. The File menu before anything was saved. Save as: an example becomes a sketch in a folder that is not the sketchbook, under a name typed without `.rs`. A change and Save. A second sketch beside it. Open: the first comes back with the change in it. The Sketches list says where it lies. The menu with both under Recent. It builds. What is not Rust, and what is gone, is not opened and says why. A new sketch | 23 | 5 |
+
+88 runs, 0 that did not end well. Both boards were plugged in during the run. The scripts
+never upload, never open a port, and never show a window of Windows.
+
+`tools\who-is-in-front.ps1` looked on from 00:47:38 for forty-five minutes: it asked Windows
+which program has the window in front 9,034 times. Through the 88 runs it was never a
+window of Liyab's. It was one in 40 looks, all between 01:15:38 and 01:16:29, when the tool
+that answers the window of Windows was at work: that window is not put on the screen, and
+has the keyboard all the same for a second or two. And from 01:21:04 to 01:23:50 it was
+File Explorer, which is the fault told of with the real boards, below
+(`15-december-who-was-in-front.log`).
+
+Script 06 alone, at 1280 by 720, at 01:14 (`15-december-frame-cost.txt`): with a
+program of 97 lines Liyab's own drawing takes 0.45 ms a frame and the whole frame 1.56 ms.
+With one of 2,910 lines it is 2.63 ms and 3.85 ms. Build 11 had measured 3.10 and 4.52 for
+the long one and build 10 2.32 and 3.36, and nothing was done to the editor since build 11:
+most of what build 11 had above build 10 was the laptop that evening and not the program.
+It is a seventh above build 10 here. Sixty frames a second leave 16.7 ms.
+The lock on a port was tried on the real port of the RP2040-Zero by a script that opens
+nothing, and it ended well (`15-december-rp2040-zero-the-lock.log`).
+
+**The bar at the top, at eleven widths.** With one button more the bar was too short at
+1100 points for the longest name of a board. What it says in words now follows the width:
+under 1240 points File is its picture alone, under 1180 Focus is too, under 1070 Debug and
+the name are short, and a long name of a board ends in three dots sooner. The window was
+made 950, 960, 1069, 1070, 1099, 1100, 1179, 1180, 1239, 1240 and 1366 points wide, with
+the STM32 Blue Pill chosen, which has the longest name and no port, and once more at each
+width with the editor alone, which says "Exit focus". The 22 pictures were looked at, of
+the program of 00:14 and again of the program that is handed over: at every width each
+button has its room, 13 points at the least.
+
+**The pictures were looked at as the work went**: the File menu before and after two
+sketches were saved, the Sketches list with a sketch from elsewhere, and the lesson with
+the menu it opened itself.
+
+**The pictures of the documents.** The bar at the top has one button more, so every
+picture of the window shows something other than before. `tools\readme_pictures.py` took
+47 anew, the nine of the window on real boards among them, which are of the pass at 01:17,
+and a second run found nothing more. The picture of a first build was made again by
+scripts 01 and 02 in a home that held nothing: the window said "It builds, in 2 min 30 s"
+(`15-december-first-verify-in-a-fresh-home.log`). Each of the 49 was looked at, four to a
+sheet, and the picture of a first build whole.
+
+**One of them was wrong, and had been wrong in the repository since 13 December.** The
+picture of the Tools list says where the tools of the PC were found, and on the owner's PC
+that is inside his own folder, which carries his name. Three lines of that picture began
+with it. The texts of the documents are searched for that folder before every commit. A
+picture is no text, and nobody had read this one. The tool now looks for the beginning of
+that folder in the picture of the Tools list, in the typeface of the list, and paints over
+what follows it with "(not shown here)", as it does the own number of a board. If it does
+not find it there, it stops and writes nothing. The picture as it is now was looked at
+at three times its size (`15-december-the-pictures-of-the-documents.log`). The picture as
+it was is still in the history of the repository.
+
+## Build 12: the window of Windows
+
+Open and Save as show the window of Windows that chooses a file. No script of
+`tools\scripts` may show it: it would stand in front of whoever uses the computer, with
+nothing to answer it. `tools\files-window.ps1` shows it and answers it
+(`15-december-the-window-of-windows.log`), at 01:16 with the program that is handed
+over.
+
+| What | How | Result |
+|---|---|---|
+| File, Open, alone | `liyab --choose open FOLDER ANSWER`, started with its first window hidden. The tool finds the window, reads it, types the path of a file as keys and presses its first button | The window is called "Open a sketch", offers "Rust sketches (*.rs)", begins in the folder it was given, and has the buttons Open and Cancel. Liyab says the file that was typed was chosen |
+| The same, closed | Its second button is pressed | Liyab says nothing was chosen, and ends with 1 |
+| File, Save as, alone | `liyab --choose save FOLDER NAME ANSWER`. A name is typed with no `.rs` | The window is called "Save the sketch as" and offers the name it was given. Liyab says the name that was typed was chosen, with `.rs` after it |
+| Save as, over a file that is there | The name of a file that is there is typed | Windows asks, in a window called "Confirm Save As". No is pressed, the first window is closed, nothing was chosen, and the file is as it was |
+| From the real window | Liyab itself, aside, with a script that presses File, Open and then File, Save as (`choose open`, `choose save`). The tool answers each window as it comes | The window opened the sketch that was typed, said so in the bar, offered its name for saving, and saved it under the name that was typed. The file that was saved holds what the file that was opened holds |
+
+The tool was written that night, and was wrong four ways before it was right, each of
+which looked like a fault of the program: `docs/LEARNED.md` has them. It ran seven times
+with the program of 00:14 while it was being written, and twice with the program that is
+handed over, at 01:15 and at 01:16, with nothing wrong either time. In its second run of
+the seven it could not press No, and a question of Windows stood on the owner's screen
+for about fifteen seconds until the tool stopped the program.
+
+How File Explorer reads the words Liyab gives it for "Show it in its folder" was tried by
+giving it those words by hand, with a path that has a space in it: it opened the folder
+with the file marked.
+
+The window of Windows is asked for from inside a frame of Liyab's own window, and Liyab
+waits in it until it is closed. That this neither stops nor ends the program was the thing
+to see, and the last row is that.
+
+## Build 12: on the real boards
+
+`docs/HARDWARE.md` has it. From 01:17 to 01:22 the real window was worked on both boards
+with the program that is handed over, by the same pass as on the evening before: the eight
+scripts of `tools\hardware`, then two things at once and the board that listens on each
+board (`15-december-the-window-on-real-boards.log`). Every script ended well. The board
+that listens answered seven typed lines on each board, and on the RP2040-Zero five more
+through the Send box of the real window. The ESP32-C3 got back the copy of what its owner
+had on it, and the chip gave the sum of the copy. The RP2040-Zero got its blink back.
+
+**Three folder windows were left on the owner's screen.** When a script uploads to the
+RP2040-Zero, Windows opens a folder window for the drive the board becomes. It closes by
+itself when the drive goes, most times, and the tools close it when it does not. Three of
+the five did neither: the drive went while the window was still opening, and Windows
+showed the Desktop in it. The tools know their window by the drive it shows, did not know
+these for theirs, and left them. They stood in front of everything from 01:21:04 until
+they were closed by hand at 01:23:50 (`15-december-who-was-in-front.log`). Both tools now
+close such a window too. That was tried at 01:25 with a window that showed the Desktop: it
+was closed, and the folder window the owner had open was left as it was. At 01:55 both
+tools ran once more as they are handed over, one with a script that sends nothing and one
+that put the blink on the RP2040-Zero again: after them the owner's own folder window was
+the only one open, and the program he had in front was in front. It is fault 19 in
+`docs/HARDWARE.md`.
+
+## Build 12: Lia's voice
+
+| | |
+|---|---|
+| Recordings in the bank | 1,954: 40 short lines, 1,394 steps of lessons, 520 lines of Ask |
+| Their length | 18,640 seconds, 311 minutes |
+| The bank | `assets\lia.bank`, 146,850,740 bytes |
+| The 20 that were made for this build, as heard | 0.98 alike at the least. None to look at |
+| The whole bank | 1,953 heard, 0.995 alike on average, 0.79 at the least, 0 to look at |
+
+The 20: the three new steps, on File in the lesson on the bar at the top, on a sketch from
+anywhere in the lesson on sketches, and on the keys of the File menu in the lesson on the
+keys. One step of that last lesson that said "that is every key there is", which had not
+been true since build 11. Fourteen steps of those three lessons that stand after a new one
+and so have another number: her voice knows a step by its lesson and its number, and the
+pace she reads at goes by that. And the two notes of Ask that say where sketches are kept
+and which keys there are (`15-december-voice-made-and-heard.log`).
+
+## Build 12: the program that was run
+
+`docs/runs/15-december-the-program-that-was-run.txt` has it.
+
+| | |
+|---|---|
+| The file | `target\release\liyab.exe` |
+| Its size | 164,609,024 bytes |
+| Linked | 00:43:39 on 15 December 2026 |
+| Its sha256 | `3c5816425b8e2d7b31a8bb06d2e52382347b75eae84d552dc45893cdffe650bf` |
+| The copy the 88 runs worked | `scratch\liyab-run.exe`, the same size and the same sha256. So has `scratch\liyab-hw.exe`, which the scripts on the real boards worked |
+| `liyab-check.exe` | 5,377,024 bytes, linked 00:42:32, sha256 `2b73f132e8ed3b71baa9af6010b371c5518ff7d7e927a294e0655d749ab54190` |
+
+## Build 12: what was not run
+
+- **The File menu, by a hand.** A script presses File and reads what the menu holds, and
+  the pictures show it. No pointer chose a line of it.
+- **The window of Windows, by a hand, and in front.** A tool answered it. From the real
+  window it was shown by a window that a script works aside, off the edge of the screen.
+  From a window that fills the screen, with a person at it, it was not seen.
+- **The keys of the File menu.** Ctrl+N, Ctrl+O and Ctrl+Shift+S were pressed by nothing.
+  What each of them calls is what the script calls.
+- **Show it in its folder.** A script does not open File Explorer, and nothing else
+  pressed that line.
+- **The boards in a home that held nothing.** They were built for build 11, the evening
+  before. The libraries, the examples and the programs of the lessons did not change.
+- **The five lessons on the chip, and Ask with its 159 questions.** They ran with the
+  program of build 11. The lessons and the libraries did not change, and of Ask two notes
+  were reworded.
+- Everything else that build 11 lists as not run, below, is still not run.
 
 ## Build 11, in short
 

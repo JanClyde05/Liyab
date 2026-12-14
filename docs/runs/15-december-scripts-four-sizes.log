@@ -1,0 +1,102 @@
+tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540, from 00:48:47 to 01:14:44 on 15 December 2026,
+with the program linked at 00:43:39. 22 scripts at 4 sizes.
+
+== the window at four sizes
+== 1280x720
+01-start exit=0 seconds=13
+02-lesson exit=0 seconds=39
+03-error exit=0 seconds=19
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=4
+06-cost exit=0 seconds=15
+07-sizes exit=0 seconds=8
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=39
+11-window exit=0 seconds=12
+12-poses exit=0 seconds=22
+13-boards exit=0 seconds=52
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=19
+16-guide exit=0 seconds=64
+17-chip exit=0 seconds=15
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=30
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=22
+22-file exit=0 seconds=11
+   155 pictures of this run in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=7
+02-lesson exit=0 seconds=14
+03-error exit=0 seconds=16
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=14
+07-sizes exit=0 seconds=8
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=30
+10-lia exit=0 seconds=40
+11-window exit=0 seconds=12
+12-poses exit=0 seconds=22
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=14
+16-guide exit=0 seconds=64
+17-chip exit=0 seconds=11
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=30
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=16
+22-file exit=0 seconds=10
+   155 pictures of this run in scratch\shots\at-1366x705
+== 1100x620
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=13
+03-error exit=0 seconds=15
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=8
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=64
+17-chip exit=0 seconds=10
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=29
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=10
+   155 pictures of this run in scratch\shots\at-1100x620
+== 960x540
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=12
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=63
+17-chip exit=0 seconds=11
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=29
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+   155 pictures of this run in scratch\shots\at-960x540
+wrong=0
+== the window said 0, at  1:14:44.72

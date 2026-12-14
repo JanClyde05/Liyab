@@ -10,6 +10,7 @@ the command line and from the real window, with its Upload button and its serial
 On the afternoon of the 14th the owner uploaded to the first from his own window, and the
 second ran the programs of five lessons as the lessons give them. That evening the first
 ran those five lessons too, and both did what was typed to them in the serial monitor.
+After midnight the real window was worked on both once more, with the program of build 12.
 
 ## The rule for anything that touches a board
 
@@ -402,6 +403,27 @@ in front does not do that: see the owner's own upload of that afternoon, above, 
 
 16 is a fault of an example, 17 of a tool, 18 of a test. None of them is in what a board
 runs, but 16 would have met every student with an ESP32.
+
+## 15 December 2026, after midnight: the same pass with the program of build 12, and a nineteenth fault
+
+Build 12 is a File button: nothing in it sends a program or listens to a board. The pass of
+the evening before was made once more all the same, from 01:17 to 01:22, so that the
+program that is handed over is one that was seen to upload, and so that the pictures of
+the window on real boards are of the window as it is
+(`15-december-the-window-on-real-boards.log`). The chip's own sum of the flash of the
+ESP32-C3 was held against the copy first: the same. All eight scripts ended well. Two
+things at once said "up for 5 s" at 5.00 s on the ESP32-C3, the board that listens answered
+the seven lines on both boards, and five more through the Send box of the real window on
+the RP2040-Zero. The copy was written back to the ESP32-C3, the chip gave the sum of the
+copy, and it says nothing, as before. The RP2040-Zero got its blink back.
+
+| | What happened | Why | What was done |
+|---|---|---|---|
+| 19 | After that pass three folder windows stood on the owner's screen, in front of everything, each showing the Desktop. They stood from 01:21:04 to 01:23:50, when they were closed by hand | When a script uploads to the RP2040-Zero, Windows opens a folder window for the drive the board becomes. Most times it closes by itself when the drive goes, as all five did the evening before. When the drive goes while the window is still opening, Windows leaves it standing and shows the Desktop in it. The two tools knew the window that is theirs to close by the drive it shows, and this one shows no drive any more | `window.ps1` and `lesson-pico.ps1` close a window that was not there before the run when it shows the top of a drive that is gone or can be pulled out, the Desktop, or This PC. It was tried with a window that showed the Desktop: it was closed, and the folder window the owner had open was left. Both tools then ran once more as they are, with an upload to the RP2040-Zero among it, and after them no window was left that had not been there |
+
+19 is a fault of two tools, as 17 was, and of the same kind: what Windows does with a
+window for a drive that lasts a second is not one thing, and each tool was written for the
+one it had seen. An upload from Liyab's own window in front makes no such window at all.
 
 ## The tools
 

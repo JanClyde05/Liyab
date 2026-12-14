@@ -1,0 +1,7 @@
+The lock on a port, on the real port of the RP2040-Zero (COM8), by scratch\build-9\lock.script, which opens
+nothing, with the program linked at 00:43:39, on 15 December 2026.
+
+== the lock on a port, on the real port of the RP2040-Zero, by a script that opens nothing
+the lock script ended with 0
+
+It ended at 01:15:07.

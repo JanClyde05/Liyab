@@ -1,0 +1,12 @@
+Script 06 alone at 1280 by 720, once, at 01:14 on 15 December 2026, with the program linked at 00:43:39.
+It was made straight after the 88 runs of the window had ended.
+
+a short program: 97 lines, drawing 0.52 ms a frame, the whole frame 1.93 ms, over 116 frames
+a short program, measured: 97 lines, drawing 0.45 ms a frame, the whole frame 1.56 ms, over 240 frames
+a long program, first frames: 2910 lines, drawing 2.69 ms a frame, the whole frame 3.86 ms, over 121 frames
+a long program, measured: 2910 lines, drawing 2.63 ms a frame, the whole frame 3.85 ms, over 240 frames
+
+With the long program, build 10 measured 2.32 and 3.36 ms and build 11 measured 3.10 and 4.52 ms. So what
+build 11 had a third above build 10 is a seventh above it here, with nothing done to the editor in between:
+on this laptop the measure moves by that much from one evening to the next. Sixty frames a second leave
+16.7 ms.

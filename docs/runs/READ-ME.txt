@@ -1,5 +1,31 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+15 December 2026, after midnight: build 12, the program that is handed over
+(target\release\liyab.exe, 164,609,024 bytes, linked at 00:43:39)
+
+As before, the own number of the owner's ESP32-C3 is left out of the log of the boards, and the folder of
+his own Liyab is written %LOCALAPPDATA%. Nothing else was changed.
+
+  15-december-the-program-that-was-run.txt           its size, its time and its sha256, that it is the file the scripts ran,
+                                                     and what was run with it and what before it
+  15-december-build-and-tests.log                    00:41 to 00:47: the 23 tests of the kit, the build, the guide, and the
+                                                     265 tests
+  15-december-check.log                              00:47: tools\check.ps1 with the program as it is handed over
+  15-december-scripts-four-sizes.log                 00:48 to 01:14: 22 scripts at 4 sizes of window, 88 runs, 155 pictures a size
+  15-december-who-was-in-front.log                   00:47 to 01:32: which program had the window in front, asked 9,034 times,
+                                                     and what it was each time it was not the owner's own
+  15-december-frame-cost.txt                         01:14: what script 06 measured at 1280 by 720, alone
+  15-december-rp2040-zero-the-lock.log               01:15: the lock on a port, on the real port
+  15-december-the-window-of-windows.log              01:16: the window of Windows that chooses a file, shown by the program
+                                                     alone and from its real window, and answered without a hand
+  15-december-the-window-on-real-boards.log          01:17 to 01:22: the real window on both real boards by its eight scripts,
+                                                     two lessons on each board, and both boards given back what they held
+  15-december-the-pictures-of-the-documents.log      01:25 to 01:43: what the tool that takes the pictures of the documents
+                                                     said, before and after it was taught to paint over a folder
+  15-december-first-verify-in-a-fresh-home.log       01:27: scripts 01 and 02 in a home that held nothing, for one picture
+  15-december-voice-made-and-heard.log               00:30 to 00:41: the 20 recordings of this build made, the bank packed
+                                                     with every recording listed, and the 20 as the recogniser heard them
+
 14 December 2026, the evening: build 11, the program that is handed over
 (target\release\liyab.exe, 164,141,568 bytes, linked at 22:11:44)
 

@@ -1,0 +1,164 @@
+The real window on the real boards, with the program that is handed over (linked at 00:43:39, run as the copy
+scratch\liyab-hw.exe, with the liyab-check linked at 00:42:32), 01:17 to 01:22 on 15 December 2026. The eight
+scripts of tools\hardware, each by tools\hardware\window.ps1, and two lessons on each board by
+tools\hardware\lesson.ps1 and lesson-pico.ps1: the same pass as on the evening before.
+The ESP32-C3 holds a program its owner uploaded himself. Its whole flash was summed first and held against
+the copy of 14 December, and at the end that copy was written back and the chip gave the same sum. The
+RP2040-Zero got back the blink its owner had on it. The own number of the board is left out, and says so.
+Nothing else was changed.
+What this log does not show: three folder windows were left standing on the screen after it. See
+15-december-who-was-in-front.log.
+
+the sum of the flash of the ESP32-C3 at 01:17:49: 0x1265806501a102aeb197cca50225c431
+it holds what the copy holds
+== an upload to the ESP32-C3 Super Mini, at  1:17:49.08
+== the window on COM9, with tools\hardware\esp32-c3.script, at 01:17:50
+== the window ended with 0 at 01:18:13
+== a sketch that still holds a placeholder, and Upload pressed, at  1:18:13.22
+== the window on COM9, with tools\hardware\placeholder.script, at 01:18:14
+== the window ended with 0 at 01:18:22
+== the port of the ESP32-C3 Super Mini, held by another program, at  1:18:22.04
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 01:18:26
+== the window ended with 0 at 01:18:32
+== a program for an ESP32-C6, with the ESP32-C3 plugged in, at  1:18:32.98
+== the window on COM9, with tools\hardware\wrong-chip.script, at 01:18:34
+== the window ended with 0 at 01:18:49
+== two things at once and the board that listens, as their lessons give them, on the ESP32-C3, at  1:18:49.90
+== every-so-often on the esp32-c3-supermini, at 01:18:50
+Built in 1 s, 61 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\every-so-often
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    109,376/4,128,768 bytes, 2.65%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+Listening on COM9: the USB of an ESP32 chip for 12 s, as the serial monitor does.
+   5.00 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=0001484c vaddr=00000000 size
+   5.00 s  up for 5 s
+  10.00 s  up for 10 s
+3 lines in 12 s.
+== done at 01:19:07
+== the-board-listens on the esp32-c3-supermini, at 01:19:08
+Built in 1 s, 63 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\the-board-listens
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    111,584/4,128,768 bytes, 2.70%
+    Flashing has completed!
+It is on the board, after 2.1 s.
+Listening on COM9: the USB of an ESP32 chip for 16 s, as the serial monitor does.
+   1.51 s  > on
+   1.55 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=00014a0c vaddr=00000000 size
+   1.55 s  the light is on
+   3.00 s  > off
+   3.03 s  the light is off
+   4.51 s  > blink 200
+   4.52 s  blinking every 200 ms
+   6.01 s  > 3
+   6.91 s  flashed 3 times
+   7.51 s  > hello
+   7.55 s  I do not know 'hello'. Try on or blink 200.
+   9.00 s  > ON
+   9.01 s  the light is on
+  10.50 s  > -2
+  10.51 s  flashed 0 times
+8 lines in 16 s.
+== done at 01:19:28
+== what the ESP32-C3 held before is put back, at  1:19:28.58
+the copy: 4194304 bytes, sha256 378ceea3a636e950ecc82add27195d658e9382fd2d433f007ec005d15ac32a88, md5 1265806501a102aeb197cca50225c431
+== writing it back on COM9, at 01:19:29
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T17:19:59Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 01:19:59
+== the sum of the whole flash, worked out by the chip itself
+0x1265806501a102aeb197cca50225c431
+the same as the copy: 1265806501a102aeb197cca50225c431
+== what it says now, heard for 5 s, at 01:20:04
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+0 lines in 5 s.
+== done at 01:20:09
+== a port that is another board's, at  1:20:09.73
+== the window on COM8, with tools\hardware\wrong-board.script, at 01:20:10
+== the window ended with 0 at 01:20:18
+== the port of the RP2040-Zero, held by another program, at  1:20:18.83
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 01:20:22
+== the window ended with 0 at 01:20:52
+== an upload to the RP2040-Zero, at  1:20:52.61
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 01:20:53
+== the window ended with 0 at 01:21:16
+== the board that listens, on the RP2040-Zero, typed to through the Send box, at  1:21:16.93
+== the window on COM8, with tools\hardware\listen-zero.script, at 01:21:18
+== the window ended with 0 at 01:21:44
+== two things at once and the board that listens, as their lessons give them, on the RP2040-Zero, at  1:21:44.35
+== every-so-often on the rp2040-zero, at 01:21:45
+       Compiling every-so-often v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\every-so-often)
+        Finished `release` profile [optimized + debuginfo] target(s) in 1.82s
+Built in 2 s, 45 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\every-so-often
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\every-so-often.uf2 (179 blocks, 44 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 12 s, as the serial monitor does.
+   2.53 s  up for 5 s
+   7.52 s  up for 10 s
+2 lines in 12 s.
+== done at 01:22:10, 0 wrong
+== the-board-listens on the rp2040-zero, at 01:22:11
+       Compiling the-board-listens v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\the-board-listens)
+        Finished `release` profile [optimized + debuginfo] target(s) in 1.15s
+Built in 1 s, 47 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens.uf2 (189 blocks, 47 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 16 s, as the serial monitor does.
+   0.73 s  Type on, off, blink 200 or a number, and send it.
+   1.51 s  > on
+   1.55 s  the light is on
+   3.00 s  > off
+   3.02 s  the light is off
+   4.51 s  > blink 200
+   4.54 s  blinking every 200 ms
+   6.01 s  > 3
+   6.94 s  flashed 3 times
+   7.51 s  > hello
+   7.54 s  I do not know 'hello'. Try on or blink 200.
+   9.01 s  > ON
+   9.03 s  the light is on
+  10.50 s  > -2
+  10.54 s  flashed 0 times
+8 lines in 16 s.
+== done at 01:22:38, 0 wrong
+== the blink its owner had on the RP2040-Zero is put back, at  1:22:38.88
+== putting back %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink, at 01:22:39
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink.uf2 (165 blocks, 41 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== putting it back said 0
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+0 lines in 4 s.
+== done at 01:22:52, 0 wrong
+== all of it is over, at  1:22:52.96
+ended with 0  
