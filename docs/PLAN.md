@@ -148,6 +148,32 @@ for the libraries, and the third was left to whoever builds.
 - **The owner uploaded to the RP2040-Zero from his own window, and no folder window
   opened.** What was only half known since the morning is seen.
 
+### Build 11: her voice in Ask, looking inside a word, and a board that listens (14 December 2026, the evening)
+
+The owner had used build 10. His words are in `CONTEXT.md`: a slower opening, a box of Ask
+that only he types in, Lia's voice and movement for her answers, a stronger light on what a
+lesson is about, looking inside a word as an editor for programmers does, placeholders for
+the name and the password of a network, and to go on with the libraries.
+
+| He asked for | What was built |
+|---|---|
+| "the intro was too fast. slow it down" | The opening takes 10.6 seconds in place of 5.5: every moment of it is there, played at a pace of its own, slowest where there is something to read. A click, Esc or Space still ends it |
+| "this part should be a placeholder" | The box of Ask is empty, and what it says while empty is a hint. Nothing is typed into it for the student, and it is cleared after a question |
+| "give Lia her voice here ... with custom animations" | She thinks for a moment, then speaks every answer of Ask. The picture draws back to show her hands, her mouth follows her voice, and she holds herself by what the answer is about: counting, pointing at code, warning, a clock, a wire |
+| "Lia should also answer all programming questions" | 221 notes on Rust, on electronics, on networks, on Liyab and on programming at large, each with a lesson to go on to. Every library and every word of one, every board, every error by its number. When she has no note she says so, offers what is nearest, and the question is kept |
+| "the highlight ... still not enough" | The lines a step is about stand on an ember ground with a bar at their left and their numbers in ember, the very words Lia says are marked in them and in her caption, and the rest of the program is dimmed |
+| "the ability to peek a function ... step into, go to" | Looking inside a word: a panel under the line with where the word is written, for a word of the sketch or of the libraries. F12 goes there and Alt with the left arrow comes back. Ctrl and a click, a menu on the right button, and a note when the pointer rests. In the simulator: step over, step out, and Look inside |
+| "just put place holder here" | The eight sketches that join a network say `YOUR_WIFI_NAME` and `YOUR_WIFI_PASSWORD`, with a note on each line. Upload does not send a sketch that still holds one: it says which lines to fill in |
+| "continue improving it, specially the Liyab Library" | Two new libraries. `Every`: two things at once, with no waiting. Typed lines: `heard` gives a sketch what is typed in the serial monitor, a line at a time, and a `Line` is compared with a word or read as a number. An RP2040 now keeps its newest lines for a monitor that is opened late. Both ran on the real boards |
+
+- **The board that listens ran on both real boards**, as its lesson gives it: seven lines
+  were typed to each as the Send box sends them, and each was answered. On the RP2040-Zero
+  the real window did it too, through its own Send box.
+- **The five lessons on the chip ran on the real RP2040-Zero**, as the lessons give them.
+  What the lessons say of an RP2040 is what it printed.
+- A script can work the pointer of the mouse, and type a line to a board through the
+  serial monitor.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
@@ -162,11 +188,11 @@ ends.
 
 Left:
 
-1. **The monitor shows whole lines of now, and no old ones.** Opened late, it first shows
-   what the board kept from before: 1,024 letters on an RP2040, lines from the first seconds
-   and then one that is cut, and 64 letters on an ESP32. The libraries on the chip should
-   keep nothing while nobody listens, or only the newest whole lines. That is a change to
-   the kit, so every board is built again after it.
+1. **The monitor shows whole lines of now, and no old ones.** Done for the RP2040 in
+   build 11: while nobody listens it keeps its newest whole lines, up to 1,024 letters,
+   and a monitor that is opened late is shown those and then what it says now. Still open
+   for the ESP32: opened late, its monitor first shows 64 letters the chip itself kept
+   from its start, and what a sketch said while nobody listened is lost.
 2. Done on 14 December: whether Windows leaves the drive of an RP2040 alone when Liyab's
    window is in front. The owner uploaded from his own window and no folder window opened.
    A run by a script or from a terminal is not the window in front, so Windows still opens
@@ -207,10 +233,9 @@ Left:
 
 ### Phase 1c: what build 10 left open
 
-1. **The five lessons on the chip, on the RP2040-Zero.** They build for it. They were not
-   uploaded: an upload from a terminal makes Windows open a folder window, and the owner
-   was at work on the laptop. The lesson that writes to the rows drives pin A there (GP2),
-   so the row is read back on the monitor and nothing is seen on the board.
+1. Done in build 11: the five lessons on the chip ran on the real RP2040-Zero, as the
+   lessons give them. The lesson that writes to the rows drives pin A there (GP2), so the
+   row is read back on the monitor and nothing is seen on the board.
 2. **The next lessons of the shelf**, in the order of `docs/CURRICULUM.md`: why volatile, the
    crate that gives the registers names, the same blink at three levels. Each is run on the
    ESP32-C3 as the lesson gives it before it counts.
@@ -227,13 +252,47 @@ Left:
 7. **With the drawer under the editor at its lowest, the last line of the output is cut
    off**, and that is the line that says whether it built. The list is told its rows are
    two points lower than they are.
-8. **The upload to the RP2040-Zero by the real window, with the program of build 10.** The
-   other five scripts of `tools/hardware` ran with it. This one waits for the same word as
-   number 1.
+8. Done in build 11: the real window uploaded to the RP2040-Zero again, with the program
+   of that build.
 9. **A drawing or a picture of a student's own may show the number of their board.** After
    an upload to an ESP32 the Output tab shows its MAC address. That is right on their own
    screen. A sentence in the lesson on uploading could say what the number is, and that it
    is theirs to share or not.
+
+### Phase 1d: what build 11 left open
+
+1. **Wi-Fi in the libraries.** The eight sketches that join a network are written the long
+   way, with the crates of the chip, and are a page long. A trial on the real ESP32-C3
+   showed the way to a short one: the network on a thread of its own, beside a sketch with
+   no async in it, which asks it and hears from it. It heard the networks around it and
+   was told that the placeholder is no network. Joining one, and talking over it, could not
+   be run: no name and password of a network are known to whoever builds, and none was
+   looked for. With a network to try it on, this is the next library: join, the address,
+   a page fetched, a page served.
+2. **What an ESP32 says while nobody listens.** It is lost, but for 64 letters of the
+   chip's own notes. The libraries could keep the newest lines there as they now do on an
+   RP2040. It means writing to the chip's USB without the crate that does it now.
+3. **Typed lines on the boards that do not hear yet**: the ESP32-S2 Mini, whose USB is of a
+   kind the libraries do not speak, and an ESP32-C3-DevKitM-1 through its socket. And on
+   the boards where it was built and not run: the ESP32 DevKit V1 through its serial
+   adapter, the ESP32-C6, the ESP32-S3, the Pico, and an STM32 on pin A10.
+4. **The simulator and the two new libraries.** It stops at `Every` and at `heard`: it
+   knows the light, the button, waiting and printing. A clock that moves as the loop goes
+   round, and a box to type a line into, would let both examples be stepped.
+5. **The rest of looking inside a word by the mouse.** A script works the pointer now: the
+   note of a word, its menu, and Ctrl with a click were seen. Choosing a line of the menu,
+   a click on a word inside the panel, and the buttons of the panel were not worked by a
+   script or by a hand.
+6. **Ask, heard by a person.** Every answer has a recording, and a recogniser heard each.
+   Nobody has listened to her. And the 159 questions that were put to her are a start: the
+   file `unanswered.txt` in Liyab's home keeps what she could not answer, for the next
+   notes.
+7. **A voice for what she reads off the sketch.** The numbers of a sketch, a pin, a wait
+   of so many milliseconds, are shown under her answer and not spoken: her voice is
+   recorded, and there is no recording of a number that is only known when it is asked.
+8. **Lines of light in colour.** The light of the RP2040-Zero is a coloured one, and the
+   coloured lights of three ESP32 boards are not driven yet. A strip of such lights on a
+   pin is the library students ask for most after the servo.
 
 ### Phase 2: the ESP32 lessons
 

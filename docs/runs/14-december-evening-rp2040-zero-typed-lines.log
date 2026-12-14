@@ -1,0 +1,219 @@
+The board that listens, on the owner's Waveshare RP2040-Zero, on 14 December 2026.
+
+First, at 20:09, as the sketch was then: seven lines typed to it by `liyab-check listen --say`, which sends each as
+the Send box of the serial monitor sends it. Then a sketch that counts aloud ten times a second
+(scratch\build-11\counting.rs), left alone for 20 seconds with no monitor open and then heard: it begins at
+line 167, not at line 1. Then a lesson that only prints, and the blink of the board's owner put back.
+
+Second, at 21:08, the sketch as its lesson gives it now: it says what it knows every three seconds until it is
+spoken to. The same seven lines, and the blink put back.
+
+A line that begins with > is one that was typed. What the compiler says of each crate is left out.
+
+==== 20:09 ====
+== the-board-listens on the rp2040-zero, at 20:09:08
+        Finished `release` profile [optimized + debuginfo] target(s) in 15.28s
+Built in 16 s, 47 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens.uf2 (189 blocks, 47 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 16 s, as the serial monitor does.
+   0.06 s  Type on, off, blink 200 or a number, and send it.
+   1.50 s  > on
+   1.55 s  the light is on
+   3.01 s  > off
+   3.02 s  the light is off
+   4.52 s  > blink 200
+   4.53 s  blinking every 200 ms
+   6.05 s  > 3
+   6.98 s  flashed 3 times
+   7.52 s  > hello
+   7.53 s  I do not know 'hello'. Try on or blink 200.
+   9.00 s  > ON
+   9.02 s  the light is on
+  10.53 s  > -2
+  10.56 s  flashed 0 times
+8 lines in 16 s.
+== done at 20:09:52, 0 wrong
+== the first part said 0
+== counting.rs on the rp2040-zero, at 20:09:57
+        Finished `release` profile [optimized + debuginfo] target(s) in 14.34s
+Built in 15 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\counting
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\counting.uf2 (174 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== left alone for 20 s, with no monitor open
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+   0.01 s  line 167 at 16674 ms
+   0.01 s  line 168 at 16775 ms
+   0.01 s  line 169 at 16875 ms
+   0.01 s  line 170 at 16975 ms
+   0.01 s  line 171 at 17075 ms
+   0.01 s  line 172 at 17175 ms
+   0.01 s  line 173 at 17275 ms
+   0.01 s  line 174 at 17375 ms
+   0.01 s  line 175 at 17476 ms
+   0.01 s  line 176 at 17576 ms
+   0.01 s  line 177 at 17676 ms
+   0.01 s  line 178 at 17776 ms
+   0.01 s  line 179 at 17876 ms
+   0.01 s  line 180 at 17976 ms
+   0.01 s  line 181 at 18076 ms
+   0.01 s  line 182 at 18177 ms
+   0.01 s  line 183 at 18277 ms
+   0.01 s  line 184 at 18377 ms
+   0.01 s  line 185 at 18477 ms
+   0.01 s  line 186 at 18577 ms
+   0.01 s  line 187 at 18677 ms
+   0.01 s  line 188 at 18777 ms
+   0.01 s  line 189 at 18878 ms
+   0.01 s  line 190 at 18978 ms
+   0.01 s  line 191 at 19078 ms
+   0.01 s  line 192 at 19178 ms
+   0.01 s  line 193 at 19278 ms
+   0.01 s  line 194 at 19378 ms
+   0.01 s  line 195 at 19479 ms
+   0.01 s  line 196 at 19579 ms
+   0.01 s  line 197 at 19679 ms
+   0.01 s  line 198 at 19779 ms
+   0.01 s  line 199 at 19879 ms
+   0.01 s  line 200 at 19979 ms
+   0.01 s  line 201 at 20079 ms
+   0.01 s  line 202 at 20180 ms
+   0.01 s  line 203 at 20280 ms
+   0.01 s  line 204 at 20380 ms
+   0.01 s  line 205 at 20480 ms
+   0.01 s  line 206 at 20580 ms
+   0.01 s  line 207 at 20680 ms
+   0.01 s  line 208 at 20780 ms
+   0.01 s  line 209 at 20881 ms
+   0.01 s  line 210 at 20981 ms
+   0.01 s  line 211 at 21081 ms
+   0.01 s  line 212 at 21181 ms
+   0.01 s  line 213 at 21281 ms
+   0.01 s  line 214 at 21381 ms
+   0.05 s  line 215 at 21482 ms
+   0.15 s  line 216 at 21582 ms
+   0.26 s  line 217 at 21682 ms
+   0.35 s  line 218 at 21782 ms
+   0.46 s  line 219 at 21882 ms
+   0.56 s  line 220 at 21983 ms
+   0.66 s  line 221 at 22083 ms
+   0.76 s  line 222 at 22183 ms
+   0.88 s  line 223 at 22283 ms
+   1.07 s  line 224 at 22384 ms
+   1.07 s  line 225 at 22484 ms
+   1.16 s  line 226 at 22584 ms
+   1.28 s  line 227 at 22684 ms
+   1.38 s  line 228 at 22785 ms
+   1.48 s  line 229 at 22885 ms
+   1.56 s  line 230 at 22985 ms
+   1.66 s  line 231 at 23085 ms
+   1.79 s  line 232 at 23186 ms
+   1.88 s  line 233 at 23286 ms
+   1.98 s  line 234 at 23386 ms
+   2.07 s  line 235 at 23486 ms
+   2.17 s  line 236 at 23586 ms
+   2.28 s  line 237 at 23687 ms
+   2.36 s  line 238 at 23787 ms
+   2.46 s  line 239 at 23887 ms
+   2.56 s  line 240 at 23987 ms
+   2.66 s  line 241 at 24088 ms
+   2.76 s  line 242 at 24188 ms
+   2.87 s  line 243 at 24288 ms
+   2.96 s  line 244 at 24388 ms
+   3.06 s  line 245 at 24489 ms
+   3.16 s  line 246 at 24589 ms
+   3.26 s  line 247 at 24689 ms
+   3.37 s  line 248 at 24789 ms
+   3.46 s  line 249 at 24890 ms
+   3.56 s  line 250 at 24990 ms
+   3.66 s  line 251 at 25090 ms
+   3.76 s  line 252 at 25190 ms
+   3.86 s  line 253 at 25291 ms
+   3.96 s  line 254 at 25391 ms
+88 lines in 4 s.
+== done at 20:10:43, 0 wrong
+== the second part said 0
+== what-is-inside-the-chip on the rp2040-zero, at 20:10:46
+        Finished `release` profile [optimized + debuginfo] target(s) in 9.94s
+Built in 10 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\what-is-inside-the-chip
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\what-is-inside-the-chip.uf2 (173 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 8 s, as the serial monitor does.
+   0.03 s  This is the Waveshare RP2040-Zero.
+   0.03 s  Its processor works with 32 bits at a time.
+   0.03 s  In a tenth of a second it counted to 37903.
+   1.00 s  This is the Waveshare RP2040-Zero.
+   1.00 s  Its processor works with 32 bits at a time.
+   1.13 s  In a tenth of a second it counted to 34000.
+   4.09 s  This is the Waveshare RP2040-Zero.
+   4.09 s  Its processor works with 32 bits at a time.
+   4.21 s  In a tenth of a second it counted to 33396.
+   7.27 s  This is the Waveshare RP2040-Zero.
+   7.28 s  Its processor works with 32 bits at a time.
+   7.35 s  In a tenth of a second it counted to 32910.
+12 lines in 8 s.
+== putting back %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink, at 20:11:14
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink.uf2 (165 blocks, 41 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== putting it back said 0
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+0 lines in 4 s.
+== done at 20:11:24, 0 wrong
+== the third part said 0
+ended with 0  
+
+
+==== 21:08 ====
+== the-board-listens on the rp2040-zero, at 21:09:09
+        Finished `release` profile [optimized + debuginfo] target(s) in 11.35s
+Built in 12 s, 47 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-board-listens.uf2 (189 blocks, 47 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 16 s, as the serial monitor does.
+   0.98 s  Type on, off, blink 200 or a number, and send it.
+   1.50 s  > on
+   1.55 s  the light is on
+   3.01 s  > off
+   3.03 s  the light is off
+   4.50 s  > blink 200
+   4.55 s  blinking every 200 ms
+   6.01 s  > 3
+   6.95 s  flashed 3 times
+   7.51 s  > hello
+   7.56 s  I do not know 'hello'. Try on or blink 200.
+   9.01 s  > ON
+   9.05 s  the light is on
+  10.50 s  > -2
+  10.55 s  flashed 0 times
+8 lines in 16 s.
+== putting back %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink, at 21:09:45
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink.uf2 (165 blocks, 41 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== putting it back said 0
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+0 lines in 4 s.
+== done at 21:09:53, 0 wrong
+== it said 0
+ended with 0  

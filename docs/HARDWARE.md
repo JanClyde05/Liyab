@@ -8,7 +8,8 @@ Two boards have run programs that Liyab built and sent: a Waveshare RP2040-Zero,
 13 December 2026, and an ESP32-C3 Super Mini, since 14 December 2026. Both took them from
 the command line and from the real window, with its Upload button and its serial monitor.
 On the afternoon of the 14th the owner uploaded to the first from his own window, and the
-second ran the programs of five lessons as the lessons give them.
+second ran the programs of five lessons as the lessons give them. That evening the first
+ran those five lessons too, and both did what was typed to them in the serial monitor.
 
 ## The rule for anything that touches a board
 
@@ -280,6 +281,128 @@ sum, five times in all that afternoon.
 It is a fault of the record and not of the program: on a student's own screen the number of
 the student's own board is where it belongs, and the lesson on ESP-NOW has a use for it.
 
+## 14 December 2026, the evening: a board that listens, and a second board for the lessons on the chip
+
+### The five lessons on the chip, on the RP2040-Zero
+
+The owner had said that a script may upload to the RP2040-Zero while he works. From 19:24
+to 19:28 `tools/hardware/lesson-pico.ps1` put the five lessons of the shelf "How a
+microcontroller works" on it, one after another, each as its lesson gives it for that
+board, and heard each for nine seconds (`14-december-evening-rp2040-zero-five-lessons.log`).
+
+| Lesson | What the RP2040-Zero printed | What the lesson says of it |
+|---|---|---|
+| What is inside the chip | Its name, "32 bits at a time", and that in a tenth of a second it counted to 37,924, then 33,993, 33,383 and 32,902 | The step now says: "A real ESP32-C3 got to fifty-nine thousand, and a real RP2040 to thirty-three thousand" |
+| The memory map | The function at 0x100002ed, the text at 0x10008af4, the number at 0x20000000, the name in main at 0x20041fd8 | "An RP2040 keeps its flash from one zero and its RAM from two zero" |
+| A register is a row of switches | The row read as `...0100` and `...0000` in turn: bit 2, pin A of that board | One switch in the row comes and goes |
+| One bit at a time | 0b01000001, bit 3 set, bit 6 cleared, bit 0 flipped, "is bit 3 set? true" | The same five lines as on the ESP32-C3 |
+| Blink with no HAL | The row read back high and low, twice a second | The pin is driven by writes to the three addresses of the RP2040 |
+
+After them the blink its owner had put on the board was put back, from the file his own
+Liyab had built, and the board was heard for four seconds: it says nothing, as before.
+
+Half an hour later the part of the libraries that speaks over the USB of an RP2040 was
+changed, for typed lines. One of the five ran again at 20:10. All five ran again from
+23:26 to 23:31, with the program that is handed over
+(`14-december-evening-rp2040-zero-five-lessons-again.log`). They printed what they had
+printed, but for two numbers that are measured: the chip counted to 37,899, then 33,993,
+33,391 and 32,920, and the text lies at 0x100090d4, because the program around it grew.
+What the lessons say of an RP2040 holds for both runs. The first count is the highest
+each time: it is made before the serial monitor is back, and a monitor that listens costs
+the chip a little of every round.
+
+### Typed lines, on both boards
+
+A sketch could print to the serial monitor from the first build, and the monitor has had a
+box to send a line from. The libraries had nothing to hear it with. `heard()` is that, and
+it was run on both boards the evening it was written, with the sketch of its lesson exactly
+as the lesson gives it, and with lines typed to the board by `liyab-check listen --say`,
+which sends them as the Send box of the window does.
+
+| Typed | The RP2040-Zero answered, 21:08 | The ESP32-C3 Super Mini answered, 21:10 |
+|---|---|---|
+| `on` | "the light is on", 0.05 s later | "the light is on", 0.04 s later |
+| `off` | "the light is off" | "the light is off" |
+| `blink 200` | "blinking every 200 ms" | "blinking every 200 ms" |
+| `3` | "flashed 3 times", 0.94 s later: three flashes take that long | "flashed 3 times", 0.96 s later |
+| `hello` | "I do not know 'hello'. Try on or blink 200." | the same |
+| `ON` | "the light is on" | "the light is on" |
+| `-2` | "flashed 0 times" | "flashed 0 times" |
+
+`14-december-evening-rp2040-zero-typed-lines.log` and
+`14-december-evening-esp32-c3-typed-lines.log` have both runs of each board: the sketch was
+changed once in between, and was sent again to both.
+
+**The real window did it too**, on the RP2040-Zero: `tools/hardware/listen-zero.script`
+uploads the sketch with the Upload button, and types `on`, `blink 200`, `3`, `hello` and
+`off` through the Send box of the serial monitor. Each answer was read off the monitor,
+at 20:21 with the program of that moment and at 22:51 with the one that is handed over.
+
+**A monitor that is opened late.** A sketch that counts aloud ten times a second was put on
+the RP2040-Zero and left alone for 20 seconds with no monitor open. The monitor then showed
+lines 167 to 214 at once, and went on with line 215 as it was said. Before that evening it
+would have shown lines 1 to 48 and then jumped. While nobody listens, the oldest line of
+what a sketch printed now makes room for the newest.
+
+### The ESP32-C3 held a program of its owner's
+
+At 17:05 the board had been given back the program it had held all day, and the sum of its
+flash was the sum of the copy. At 19:37 the sum was another. The parts of the flash were
+summed one by one, by the chip itself, and held against the copy: the loader, the table and
+the first program had changed, and the settings, the second program, the files and the
+dump had not. So its owner had uploaded a program from his own Liyab in between. It prints
+nothing.
+
+The rule above was followed for what the board held now, not for what it had held before.
+At 20:59 its whole flash was copied into a file, which took six minutes, and the sum of the
+file was the sum the chip gave. The sketch that listens was sent, typed to and heard. The
+copy was written back, and the chip gave the same sum as before it: the board holds what
+it held. The copy of the morning was not put back. At 21:10 the same was done once more,
+without reading the copy again, because the chip still gave the sum of the copy.
+
+### The real window again, with the program of that evening
+
+From 22:47 to 22:53 `tools/hardware/window.ps1` worked the real window on both boards with
+the program that is handed over, by all eight scripts of `tools/hardware`
+(`14-december-evening-the-window-on-real-boards.log`). The eight hold 61 things the window
+must say, and every one of them was said.
+
+| Script | Board | What the window did |
+|---|---|---|
+| `esp32-c3.script` | ESP32-C3 Super Mini | Monitor, Upload, the monitor again by itself, the first lines of the program |
+| `placeholder.script` | ESP32-C3 Super Mini | Upload pressed for a sketch that joins a network with its placeholders still in. Nothing was built, the port was not opened, and the card names the two lines |
+| `port-held-c3.script`, `port-held-zero.script` | Both | A second program holds the port. Lia says so, and says what to close |
+| `wrong-chip.script` | ESP32-C3 Super Mini | A program for an ESP32-C6. The tool that sends it refuses, and the card says which chip is on the port |
+| `wrong-board.script` | RP2040-Zero | The port of the RP2040-Zero with the ESP32-C3 chosen at the top. Nothing is sent |
+| `rp2040-zero.script` | RP2040-Zero | Monitor, Upload with no finger on a button, the monitor again |
+| `listen-zero.script` | RP2040-Zero | Upload, then five lines through the Send box, each answered |
+
+Before the first of them the chip's own sum of the flash of the ESP32-C3 was held against
+the copy of 21:05: the same. After them `lesson.ps1` and `lesson-pico.ps1` put two
+lessons of the libraries on each board. Two things at once said "up for 5 s" at 5.00 s
+and "up for 10 s" at 10.00 s on the ESP32-C3. The board that listens answered the seven
+lines of the table above on both. Then the copy was written back to the ESP32-C3, and the
+chip gave the sum of the copy, and the RP2040-Zero got its blink back.
+
+A watcher asked Windows through all of it which program had the window in front
+(`14-december-evening-who-was-in-front.log`). It was never a window of Liyab's. Five
+times it was a folder window, for a second or two: once for each upload to the
+RP2040-Zero, which Windows answers by opening the drive the board becomes, until the tool
+closes it. The owner was at the laptop and will have seen each. An upload from the window
+in front does not do that: see the owner's own upload of that afternoon, above, and fault
+17, below.
+
+### Faults of that evening
+
+| | What happened | Why | What was done |
+|---|---|---|---|
+| 16 | On the ESP32-C3 the first line of the sketch that listens, "Type on, off ...", was never seen. On the RP2040-Zero it was | An ESP32 loses what a sketch prints while nobody listens, but for 64 letters of the chip's own notes. The libraries keep it on an RP2040 | The sketch says what it knows every three seconds until the first line is typed to it. It was sent to both boards again |
+| 17 | After a run of `lesson-pico.ps1`, a folder window for the drive of the RP2040-Zero stood open in front of what the owner was doing | Windows opens that window a moment after the drive appears. The tool had looked for it and found none, and then Windows opened it, when the drive was already gone | The window was closed. The tool looks once more three seconds later, and closes only a window that was not there before the run and shows the top of a drive that is gone or can be pulled out |
+| 18 | One test of the libraries failed once on the busy laptop: something due every 20 ms was due six times in 110 ms | The test read the clock after it made the thing, and the laptop had turned to other work in between | The clock is read first. Five times is then the most there can be |
+
+16 is a fault of an example, 17 of a tool, 18 of a test. None of them is in what a board
+runs, but 16 would have met every student with an ESP32.
+
 ## The tools
 
 | File | What it does |
@@ -289,9 +412,12 @@ the student's own board is where it belongs, and the lesson on ESP-NOW has a use
 | `tools/hardware/rp2040-zero.script`, `tools/hardware/esp32-c3.script` | Monitor, Upload, monitor again |
 | `tools/hardware/wrong-board.script`, `tools/hardware/port-held-zero.script`, `tools/hardware/port-held-c3.script`, `tools/hardware/wrong-chip.script` | What is refused and what is explained. Nothing is written to a board |
 | `liyab-check upload FILE --board ID --port PORT` | Builds one file and sends it with the command the Upload button runs, for a board that is sent to over its port. The port has to be named |
-| `liyab-check listen --port PORT` | Opens a port as the serial monitor does and prints what the board says, each line with its moment |
+| `liyab-check listen --port PORT [--say LINE]...` | Opens a port as the serial monitor does and prints what the board says, each line with its moment. Each `--say` is a line typed to the board and sent as the Send box of the monitor sends it |
 | `liyab-check program LESSON [NAME] --board ID [--to FILE]` | Writes out a program that a lesson shows, as Liyab gives it for that board: the pins and the addresses of the board put in. Touches no board |
-| `tools/hardware/lesson.ps1 -Serial NUMBER -Lessons A,B` | For each lesson: that text, built and sent to the one board of Espressif's with that number, and what the board then says. An upload replaces what the board was running |
+| `tools/hardware/lesson.ps1 -Serial NUMBER -Lessons A,B [-Say LINES]` | For each lesson: that text, built and sent to the one board of Espressif's with that number, and what the board then says. With `-Say`, lines are typed to it meanwhile. An upload replaces what the board was running |
+| `tools/hardware/lesson-pico.ps1 -Lessons A,B [-Files F] [-Say LINES] [-Late N] [-Back PROGRAM]` | The same for the one board of the Pico family that is plugged in, which takes its program as a file. `-Late` leaves the board alone for so many seconds before it is heard, to see what a monitor that is opened late is shown. `-Back` puts a program back at the end. It closes the folder window Windows opens for the drive of the board |
+| `tools/hardware/listen-zero.script` | The real window uploads the sketch that listens to the RP2040-Zero and types to it through the Send box of the serial monitor |
+| `tools/hardware/placeholder.script` | Upload pressed in the real window, with a real board on the port, for a sketch that still holds a placeholder. Nothing is sent |
 | `tools/hardware/look-at-micropython.ps1` | Asks a Pico-family board that runs MicroPython what it is and what files it holds. Writes nothing |
 | `tools/hardware/ask-for-the-loader.ps1` | Gives a running Pico-family board the sign to restart as a drive |
 | `tools/hardware/listen.ps1` | Opens the port of a Pico-family board and prints what it says, for so many seconds |
@@ -312,5 +438,10 @@ than one, or when a board that is never touched is plugged in.
 - Every part of the 25: sensors, displays, motors. They follow their data sheets and are
   tested on the computer with a stand-in for the pins.
 - The five lessons of the shelf "How a microcontroller works" on any board but the
-  ESP32-C3 Super Mini. The addresses of the other five chips were read from their crates
-  and never from a chip.
+  ESP32-C3 Super Mini and the RP2040-Zero. The addresses of the other four chips were read
+  from their crates and never from a chip.
+- Typed lines (`heard`) on any board but those two: an ESP32 DevKit V1 through its serial
+  adapter, an ESP32-C6 and an ESP32-S3 over their own USB, the Pico, an STM32 on pin A10.
+- Joining a network. A trial of Wi-Fi from a sketch with no async in it ran on the
+  ESP32-C3: it heard the networks around it, and was told that the placeholder is no
+  network. No name and password of a real one were known to whoever ran it.

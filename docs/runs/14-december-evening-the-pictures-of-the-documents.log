@@ -1,0 +1,108 @@
+tools\readme_pictures.py, five times, after the 84 runs of the window and the real window on the real boards,
+on 14 December 2026. It holds the pictures of the documents against the pictures of the last run, and takes
+anew the ones that show something else.
+
+The first time it took 38. The first picture of the README, docs\pictures\window.png, was not among them,
+and its list of lessons had changed: "0 / 161" in the run, "0 / 158" in the picture. The tool held each part
+of the window where nothing moves as one mean over the part, and two figures in a list of a quarter of a
+million pixels are far below that. It was mended to hold such a part piece by piece, 48 by 24 pixels each,
+and took 5 more. The picture of the smallest window was still kept: there the list is wider than the part
+that was held, which ended before the figures. The list is held to its whole width now, and that one was
+taken too. The fourth time nothing had changed, and the fifth, with the tool as it is handed over, neither.
+44 in all, and each was looked at.
+
+Two warnings of the Python libraries are left out of what the tool printed: one of a logarithm of nothing in
+the drawing of the sound, one of a word of Pillow's that is to go. Nothing else was changed.
+
+== 22:54, as the tool was
+
+42 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+38 are not what they were, and were taken anew. Look at each:
+   docs\pictures\lesson.png
+   docs\pictures\built.png
+   docs\pictures\error-explained.png
+   docs\pictures\ask.png
+   docs\pictures\board-pin-map.png
+   docs\pictures\lia-close-view.png
+   docs\pictures\lesson-light.png
+   docs\pictures\your-turn.png
+   docs\pictures\debug.png
+   docs\pictures\lesson-on-ask.png
+   docs\pictures\ask-library.png
+   docs\pictures\libraries-liyab.png
+   docs\pictures\serial-plot.png
+   docs\pictures\board-rp2040-zero.png
+   docs\pictures\kit.png
+   docs\pictures\board-bluepill-built.png
+   docs\pictures\libraries-in-use.png
+   docs\pictures\lesson-on-the-chip.png
+   docs\pictures\lesson-another-chip.png
+   docs\pictures\ask-the-shelf.png
+   docs\pictures\ask-answer.png
+   docs\pictures\ask-no-note.png
+   docs\pictures\lesson-marked.png
+   docs\pictures\peek.png
+   docs\pictures\peek-told.png
+   docs\pictures\peek-menu.png
+   docs\pictures\step-over.png
+   docs\pictures\typed-lines.png
+   docs\pictures\placeholders.png
+   docs\pictures\lia.png
+   docs\pictures\real-zero-uploaded.png
+   docs\pictures\real-zero-monitor.png
+   docs\pictures\real-c3-monitor.png
+   docs\pictures\real-wrong-board.png
+   docs\pictures\real-wrong-chip.png
+   docs\pictures\real-zero-listens.png
+   docs\pictures\real-placeholder.png
+   docs\pictures\opening-sound.png (drawn again)
+
+
+
+== 22:56, with each still part of the window held piece by piece
+
+42 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+5 are not what they were, and were taken anew. Look at each:
+   docs\pictures\window.png
+   docs\pictures\libraries.png
+   docs\pictures\zoom.png
+   docs\pictures\port-lock.png
+   docs\pictures\real-port-held.png
+
+
+
+== 22:58, with the list held to its whole width at every size
+
+42 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+1 is not what they were, and were taken anew. Look at each:
+   docs\pictures\small-window.png
+
+
+
+== 22:59, once more
+
+42 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+None of them changed, and none was written.
+
+
+
+== 23:15, with the tool as it is handed over (its last change was at 23:00)
+
+42 pictures of the run in D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots\at-1280x720 were held against the ones in the documents.
+9 pictures of the window on real boards, from D:\Antigravity\Projects\JIECEP Server\liyab\scratch\shots, as well.
+The own number of the board is painted over in docs\pictures\real-c3-uploaded.png.
+None of them changed, and none was written.
+
+
+
+docs\pictures\first-build.png is not held by the tool. It showed "0 / 158" as well, and was made again at
+23:18 by scripts 01 and 02 in a home that held nothing (14-december-evening-first-verify-in-a-fresh-home.log).
+docs\pictures\lia-poses.png, her 62 poses, is drawn by tools\lia_poses.py from her own crate, at 21:31.

@@ -1,11 +1,11 @@
 # What was run, and what was not
 
-This document has four parts. The first is of build 10, the program that was linked at
-13:58:58 on 14 December 2026. The second is of build 9, the program of 11:42:07 that
-morning. The third is of build 8, the program of 22:29:57 on 13 December. The fourth, from
-"Build 7 and before" on, is the record of the morning of the 13th and of 12 December. The
-second, the third and the fourth are kept as they were written: their numbers are of those
-programs, not of this one.
+This document has five parts. The first is of build 11, the program that was linked at
+22:11:44 on 14 December 2026. The second is of build 10, the program of 13:58:58 that
+afternoon. The third is of build 9, the program of 11:42:07 that morning. The fourth is of
+build 8, the program of 22:29:57 on 13 December. The fifth, from "Build 7 and before" on,
+is the record of the morning of the 13th and of 12 December. All but the first are kept as
+they were written: their numbers are of those programs, not of this one.
 
 Build 9 was handed over twice. The program of 05:30:32 was written up and put on GitHub at
 08:09. Then the owner said that a board may be uploaded to, and plugged in a second one, and
@@ -14,6 +14,330 @@ the second, the program of 11:42:07, and where a check was made with the first i
 
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 11, in short
+
+Build 11 is the evening of 14 December 2026. The owner had used build 10 and wrote five
+messages: a slower opening, a box of Ask that only he types in, Lia's voice and movement
+for her answers, a stronger light on what a lesson is about, looking inside a word, and to
+go on with the libraries. `CONTEXT.md` has his words.
+
+- Liyab builds with no warnings, and its 261 tests pass: 96 in `liyab-app`, 153 in
+  `liyab-core`, 12 in `liyab-mascot`. The 23 tests of the kit pass.
+- The window was worked by 21 scripts at 4 sizes: 84 runs, and every one ends with exit
+  code 0. The scripts hold 164 things the window must say, at each size, and save 149
+  pictures at each size, 596 in all.
+- **The board that listens ran on both real boards**, as its lesson gives it, with lines
+  typed to it as the Send box of the serial monitor sends them, and every line was
+  answered. On the RP2040-Zero the real window typed them, through its own Send box.
+- **The five lessons on the chip ran on the real RP2040-Zero**, as the lessons give them,
+  twice: the second time with the program that is handed over. What the lessons say of
+  an RP2040 is what it printed.
+- **A monitor that is opened late on an RP2040 is shown the newest lines.** A sketch that
+  counts ten lines a second was left alone for 20 seconds: the monitor began at line 167.
+- **The ESP32-C3 held a program its owner had uploaded himself.** It was copied whole
+  before it was written to, and put back after, and the chip gave the same sum of its
+  flash before and after, each time.
+- In a home that held nothing, with the network off: one sketch built turn about for two
+  boards of a chip gave each board its own program, 8 times of 8. The three new lessons,
+  the two new examples and the lines of the 34 Liyab libraries build for all ten boards.
+  Every program of every lesson was built again for the two boards that are here, and
+  every example: 145 that build and 26 that fail on purpose, and 134 examples, for the
+  ESP32-C3 Super Mini, and 33, 2 and 50 for the RP2040-Zero. 0 that should build did not.
+- Lia's voice has 1,951 recordings, 310 minutes. 546 are new: every answer she gives in
+  Ask, and the steps of three lessons. A speech recogniser heard them: nothing is left to
+  look at. Nobody has listened to her.
+- **A script can work the pointer of the mouse now.** The note of a word, the menu of a
+  word and Ctrl with a click were each seen in a picture.
+- Ask was asked 159 questions in a beginner's words. 22 had no note or the wrong one, 20
+  of those are right now, and 25 questions of that evening are held by a test.
+- The real window was worked on the real boards again with this program, by all eight of
+  its scripts, an upload to each board among them.
+- **The tool that keeps the pictures of the documents from going stale had let them go
+  stale again.** The first picture of the README said "0 / 158" where the window says
+  "0 / 161", and the tool had called it the same. It is mended again, 44 pictures were
+  taken anew, the picture of a first build was made again, and each was looked at.
+- A frame with a long program costs a third more than in build 10: 4.52 ms where it was
+  3.36. Why was not looked for.
+- The file that was run is the file that is handed over (see below).
+- What was not run is at the end of this part.
+
+## Build 11: Liyab itself
+
+`scratch\build-9\build-3.cmd`: the tests of the kit, `cargo build --release`, the guide to
+the libraries written again from their source, then `cargo test --release --no-fail-fast`.
+It ran last from 22:07 to 22:18, after the last change to the code
+(`14-december-evening-build-and-tests.log`). `tools\check.ps1` ran at 22:18 with the
+program as it is handed over, and all of its steps passed
+(`14-december-evening-check.log`).
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 261: 96 in `liyab-app`, 153 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests of the kit, on the PC | 23 pass |
+| Tests that fail | 0 |
+| The application | `target\release\liyab.exe`, 164,141,568 bytes. 146,460,781 of them are Lia's voice |
+| `liyab-check` | `target\release\liyab-check.exe`, 5,376,000 bytes |
+
+32 tests are new since build 10, and several of the old ones hold more than they did.
+
+| Where | New | What they hold |
+|---|---|---|
+| `answers.rs` | 4 | There are many notes and no two share a name. A note is sentences that can be said. What a note points to is there: its lesson, and the notes beside it. Every manner is used |
+| `tutor.rs` | 7 | A question in a student's own words finds its note: 143 questions, 25 of them from the evening the notes were tried. Every note is found by the first way it is asked for. A slip of the keys is put right. Words are brought to the form their relatives share. The timing of a sketch is read from its own waits. What stands beside an answer can be asked. Every answer is spoken in words that were written beforehand |
+| `peek.rs` | 8 | Whose word a word is: a function of a part is found by whose it is, and one whose part cannot be worked out gives every part that has it. Words that stand alone are found in the sketch first and then in the libraries. A word inside the libraries is looked into in turn. A sketch that is being typed still finds what its lines begin. What Liyab has no source for is said to have none |
+| `placeholders.rs` | 4 | The placeholders of a sketch are found with their lines. A sketch with real words in it has none. The refusal says what happened, which lines, and what to do |
+| `debug.rs` | 2 | A function is stepped over as one step and stepped out of to its caller. A number named at the top of a sketch is known all through it |
+| `lessons.rs` | 1 | The words a step is about are marked in its lit lines |
+| `guide.rs`, `highlight.rs`, `intro.rs`, `studio.rs`, `ui_peek.rs` | 6 | A step about lines of the program lights those lines. The words a step is about stand on a ground of their own. The clock on the wall is slower than the opening's own, and the two agree. She thinks, answers in a manner, and ends as the answer does. Lia is asked about a word in the words she knows it by |
+| `kit/src/lib.rs` | 2 of its own 23 | What is due every so often says so once each time. A line that was typed is heard once it is whole: half a line, two lines together, a line end of two letters, a line that is too long, a letter cut in two |
+
+Older tests that hold more: no script that comes with Liyab touches a board, a line typed
+to one included. The libraries on the list are the board and every part of the kit: 34. A
+word that stands alone and is a library's own is on the card of that library. The words of
+a script, with the pointer and the line to a board among them.
+
+One test of the kit failed once that evening, on the busy laptop, and was made steadier:
+see `docs/HARDWARE.md`, fault 18.
+
+## Build 11: the window
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`, from 22:19:49 to 22:46:28,
+with the program of 22:11 (`14-december-evening-scripts-four-sizes.log`). Nothing else was
+at work on the laptop but the watcher that is told of below, and its owner.
+
+| Script | What it does | Things the window must say | Pictures |
+|---|---|---|---|
+| `01-start` to `17-chip` | As in build 10, below. `08-studio` and `09-intro` wait for the slower opening, and `09-intro` holds it at one moment more, near its end | 104 | 123 |
+| `18-ask` | New. The box of Ask, empty. Lia thinking, then her answer with the question over it. A question in other words, a slip of the keys, the waits of the open sketch, a part of the libraries, an error by its number. Nothing near: she says so. Something near: she says so and offers it | 16 | 7 |
+| `19-peek` | New. A lesson that lights its editor, then a line with the word marked. The panel under a line, for a word of the libraries and of the sketch, and for a word with no source. Going to where a word is written and back. **The pointer**: the note of a word it rests on, the menu of a word, Ctrl and a click. Step over and step out in the simulator | 26 | 11 |
+| `20-placeholder` | New. A sketch that joins a network, with its placeholders, and what Lia says of them | 4 | 2 |
+| `21-listen` | New. The card of the typed lines, the sketch built, the lesson with the word marked in the lit line, `heard` looked into, what the serial monitor shows of it, and what Ask says. The same sketch built for the RP2040-Zero | 14 | 6 |
+
+84 runs, 0 that did not end well. Both boards were plugged in during the run. The scripts
+never upload and never open a port.
+
+`tools\who-is-in-front.ps1` looked on from 22:18:41 for fifty minutes, through this run and
+the real window on the real boards after it: it asked Windows which program has the window
+in front, a quarter of a second between two looks, 10,253 times, and it was a window of
+Liyab's in none of them (`14-december-evening-who-was-in-front.log`). What it did see in
+front, five times and for a second or two each, was a folder window: the one Windows opens
+when a script uploads to the RP2040-Zero. That is told of with the real boards, below.
+
+Script 06 alone, at 1280 by 720, at 22:46 (`14-december-evening-frame-cost.txt`): with a
+program of 97 lines Liyab's own drawing takes 0.45 ms a frame and the whole frame 1.58 ms.
+With one of 2,910 lines it is 3.10 ms and 4.52 ms. Build 10 measured 2.32 and 3.36 ms for
+the long one: a frame with a long program costs a third more than it did, and what of this
+build makes it so was not looked for. Sixty frames a second leave 16.7 ms.
+The lock on a port was tried on the real port of the RP2040-Zero by a script that opens
+nothing, and it ended well (`14-december-evening-rp2040-zero-the-lock.log`).
+
+**The pictures were looked at as the work went**, at 1280 by 720: the opening at its
+moments, Ask before, while and after an answer, the lit lines with their marked words,
+the panel that looks inside a word, the note of a word under the pointer, its menu, the
+card of the typed lines. Three things were found that way and mended before the last run:
+a word marked that Lia did not mean (the name `blink` when she said "blink 200"), a line
+of an answer in Ask that was too long for its panel, and the key of a step standing on the
+lines it was about.
+
+**The pictures of the documents.** `tools\readme_pictures.py` holds the pictures of the
+README against the run and takes anew the ones that show something else. It took 38, and
+that was too few again: the first picture of the README was not among them, and its list
+of lessons said "0 / 158" where the run says "0 / 161". Build 10 had mended the tool to
+hold the parts of the window where nothing moves on their own, each as one mean over the
+part, and two figures in a list of a quarter of a million pixels are far below such a
+mean. A still part is held piece by piece now, 48 by 24 pixels each, about three letters,
+and one piece that differs is enough. With that the tool took 5 more. The picture of the
+smallest window was still kept: the list is wider there than the part that was held,
+which ended before the figures. The list is held to its whole width at every size now,
+and that one was taken too. A fourth run and a fifth, with the tool as it is handed over,
+found nothing more (`14-december-evening-the-pictures-of-the-documents.log`).
+
+44 pictures in all, and each was looked at, four to a sheet at half their size, and the
+ones that hold small things at their full size: the port is the one of the board, the list
+says "0 / 161", the libraries say 34, the own number of the ESP32-C3 is painted over, and
+the nine pictures of the window on real boards are of the pass at 22:47. The picture of a
+first build is not held by that tool. It said "0 / 158" as well, and was made again by
+scripts 01 and 02 in a home that held nothing, from 23:18 to 23:21, with nothing else at
+work on the laptop: the window said "It builds, in 2 min 31 s"
+(`14-december-evening-first-verify-in-a-fresh-home.log`). The sheet of her 62 poses is
+drawn by `tools\lia_poses.py`, from her own crate.
+
+What the pictures show that is not as good as it could be is what builds 9 and 10 list,
+below.
+
+
+## Build 11: on the real boards
+
+`docs/HARDWARE.md` has the whole of it. What was run, and when:
+
+| When | Board | What | Result |
+|---|---|---|---|
+| 19:24 to 19:28 | RP2040-Zero | The five lessons on the chip, as the lessons give them (`tools\hardware\lesson-pico.ps1`) | Each built, was copied to the board with no finger on a button, and printed what its lesson says of an RP2040. `14-december-evening-rp2040-zero-five-lessons.log` |
+| 20:09 | RP2040-Zero | The sketch that listens, with seven lines typed to it. Then a sketch that counts ten lines a second, heard 20 seconds late | Every line answered. The late monitor began at line 167 and not at line 1. `14-december-evening-rp2040-zero-typed-lines.log` |
+| 20:21 | RP2040-Zero | The real window: Upload, then five lines typed through the Send box of the monitor (`tools\hardware\listen-zero.script`) | Each answer read off the monitor. With the program of 20:20 |
+| 21:05 | ESP32-C3 Super Mini | The sketch that listens, with seven lines typed to it. Before it, the whole flash copied. After it, the copy put back | Every line answered. The chip's sum of its flash the same before and after. The first line of the sketch was not seen: fault 16. `14-december-evening-esp32-c3-typed-lines.log` |
+| 21:08, 21:10 | Both | The sketch that listens as it is now, which says what it knows until it is spoken to | Every line answered on both. The ESP32-C3 got its copy back, with the same sum |
+| 22:47 to 22:53 | Both | The real window with the program that is handed over: the eight scripts of `tools\hardware`, then two things at once and the board that listens on each board, as their lessons give them | Every script ended well: an upload with the monitor open on each board, the sketch with its placeholders not sent with the real ESP32-C3 on the port, a port that is another board's, a port another program holds on each board, a chip that is another, and five lines typed through the Send box on the RP2040-Zero. The eight hold 61 things the window must say. Two things at once said "up for 5 s" at 5.00 s on the ESP32-C3, and the board that listens answered seven typed lines on each board. `14-december-evening-the-window-on-real-boards.log` |
+| 23:26 to 23:31 | RP2040-Zero | The five lessons on the chip once more, with the program that is handed over. Four of them had last run before the part of the libraries that speaks over the USB of an RP2040 was changed for typed lines | Each printed what it printed at 19:24, but for two numbers that are measured: how far the chip counts, and where in its flash one text lies. What the lessons say of an RP2040 holds for both. `14-december-evening-rp2040-zero-five-lessons-again.log` |
+
+After every use the RP2040-Zero got back the blink its owner had put on it, from the file
+his own Liyab had built, and was heard to say nothing, as before. After every use the
+ESP32-C3 got back what it held when the evening's work on it began, a program its owner
+had uploaded himself, and the chip gave the sum of that copy.
+
+An upload by a script is not an upload from the window in front, and Windows opens a
+folder window for the drive an RP2040 becomes. The watcher of the window saw that five
+times in front of everything during the pass at 22:47, once for each upload to the
+RP2040-Zero, for a second or two each, until the tool closed it. The five lessons at
+23:26, and the blink after them, will have made six more: nothing looked on then. The
+owner was at the laptop through all of it.
+
+Lines were typed by `liyab-check listen --say`, which opens the port as the serial monitor
+does and sends each line as the Send box sends it, a line end after it.
+
+## Build 11: the boards
+
+The libraries changed twice that evening: `Every`, and then the board that listens, which
+is new code in the file of each family. So the boards were checked in three queues, in a
+home that held nothing when the first began (`scratch\home-b11`), with
+`CARGO_NET_OFFLINE=true`, so that every program was compiled for its board and nothing was
+fetched (`14-december-evening-boards.log`). The home was deleted after.
+
+The first queue ran from 19:18 to 20:54, with the `liyab-check` of 19:18, before the board
+that listens was written. It was stopped by hand before its last part, because the
+libraries had changed. What it built that the second did not build again:
+
+| What | For | Result |
+|---|---|---|
+| The eight sketches that join a network, with their placeholders, and the program of the lesson on joining | The six ESP32 boards | 54 programs. All build, 0 warnings. The first of them took 105 s for a board, the rest 5 to 15 s each |
+
+The second queue ran from 20:54 to 21:44, with the `liyab-check` of 20:48, which has the
+libraries as they are handed over but for one test of theirs and the text of one example.
+A third, from 21:44 to 21:45, built that example again as it is now.
+
+| What | For | Result |
+|---|---|---|
+| One sketch built turn about for two boards of one chip (`tools\two-boards.ps1`) | RP2040-Zero and Pico, ESP32-C3 Super Mini and ESP32-C3-DevKitM-1 | The program of each board is its own, 8 times of 8 |
+| The programs of the three new lessons: looking inside a word, two things at once, the board that listens | All ten boards | 30 programs. All build, 0 warnings |
+| The two new examples: two things at once, the board that listens | All ten boards | 20 programs. All build, 0 warnings |
+| The lines of the 34 Liyab libraries | All ten boards | All build, 0 warnings. For the six ESP32 boards the 9 crates as well |
+| Every program of every lesson | ESP32-C3 Super Mini | 145 build, 26 fail on purpose as their lessons say, 0 wrong. One warning, in the lesson that is about that warning |
+| Every example | ESP32-C3 Super Mini | 134 build: the 86 of the ESP32 and the 48 of the libraries |
+| Every program of every lesson | RP2040-Zero | 33 build, 2 fail on purpose, 0 wrong |
+| Every example | RP2040-Zero | 50 build: the 48 of the libraries and the 2 of the RP2040 |
+| The sketch that listens, as it is now, as an example and as the program of its lesson | All ten boards | 20 programs. All build, 0 warnings |
+
+The sketch that listens takes 63 kB on an ESP32-C3, 67 kB on an ESP32-C6, 95 kB on an
+ESP32, where it brings the serial port of the chip's own library with it, 84 kB on an
+ESP32-S2, 165 kB on an ESP32-S3, 47 kB on the RP2040-Zero, 39 kB on the Pico, and 19 or
+20 kB on an STM32.
+
+After the queues one test of the libraries was made steadier (fault 18 in
+`docs/HARDWARE.md`). The file of the libraries that is written beside a sketch has that
+test in it, so it is not letter for letter the file the queues built with. Nothing that
+is compiled into a program changed, and the two real boards were sent the sketch that
+listens once more with the program that is handed over.
+
+Not built again: the examples for the eight boards that are not here, and the lessons of
+before for those boards. What changed in how a program is built went through the
+libraries' own lines for all ten.
+
+## Build 11: Lia's voice
+
+Every answer she gives in Ask is spoken now, so every line she can say there was written
+out by the program (`liyab-check ask-lines`, 520 lines) and recorded, and so were the 26
+steps of the three new lessons: 546 recordings more than build 10 had. Four steps of older
+lessons were reworded and recorded again.
+
+| | |
+|---|---|
+| Recordings in the bank | 1,951: 40 short lines, 1,391 steps of lessons, 520 lines of Ask |
+| Their length | 18,588 seconds, 310 minutes |
+| The bank | `assets\lia.bank`, 146,460,781 bytes |
+| The 550 that were made for this build, as heard | 0.88 alike at the least, 0.994 on average. None to look at |
+| The whole bank, by `tools\check_voice.py --check` | 1,950 heard, 0.995 alike on average, 0.79 at the least, 0 to look at (`14-december-evening-voice-check.log`) |
+
+Two things went wrong in the making, and both are mended in `tools\make_lia.py`:
+
+- **The recorder ended twenty lines in, without a word.** Exit code 0xC00000FD: the stack
+  had run out, in the part of libsndfile that writes Vorbis, on a line of twenty seconds.
+  The sound is handed over a second at a time now. The recorder can also record only what
+  is missing and be run again, and two ran from the two ends of the list.
+- **One recording came back from the encoder louder than full scale.** "The buzzer on a
+  pin.", 1.2 seconds long, went in at 0.85 and came back at 1.05. The tool that packs the
+  bank refuses that, and stopped. A recording is read back when it is made now, and made
+  again a little quieter when it comes back near full scale. The other 536 recordings that
+  had been made by then were looked at for the same: none.
+
+The recogniser was the model for English alone, `small.en`, as in builds 9 and 10: the one
+for all languages is not on this PC. Her two names were not heard again.
+
+Nobody has listened to any of it.
+
+## Build 11: Ask
+
+159 questions were put to `liyab-check ask`, which answers as the window does, in two
+batches, in the words of somebody who has used other tools
+(`14-december-evening-ask-159-questions.txt`). 13 had no note, and 9 went to the wrong one.
+Twelve notes were written, eight were given more ways to be asked, and all 159 were asked
+again: every one gets a note, and 20 of the 22 get the right one. Two go to a neighbour
+and were left: "what is analogWrite in rust" gets the note on analog output, which says
+that it is done with PWM, and "what should I build first" gets the note on why the first
+build is slow. 25 of the questions are held by a test now.
+
+Three older tests failed when the twelve notes went in, and each was right to: a question
+the tests used as one she cannot answer, "how do I solder a resistor", now has a note; a
+note's first way of being asked, "temperature", is a word of the libraries; and "should I
+use floats on a microcontroller" went to the note on microcontrollers. The first got
+another question, the other two another way of being asked.
+
+## Build 11: the program that was run
+
+`docs/runs/14-december-evening-the-program-that-was-run.txt` has it.
+
+| | |
+|---|---|
+| The file | `target\release\liyab.exe` |
+| Its size | 164,141,568 bytes |
+| Linked | 22:11:44 on 14 December 2026 |
+| Its sha256 | `5f805c61588c0bc5264409d2f4d3b821574bca1b2b4f777125f3e768495406f0` |
+| The copy the 84 runs worked | `scratch\liyab-run.exe`, the same size and the same sha256 |
+| The copy the scripts on the real boards worked | `scratch\liyab-hw.exe`, the same size and the same sha256 |
+| `liyab-check.exe` | 5,376,000 bytes, linked 22:08:07, sha256 `0b267e394a8878d8e3175695a083d25f6997dae483ea9dd4396bc889a9a6ca1a`. The checks of the boards ran copies of earlier ones: see "the boards" |
+
+`tools\check.ps1` built at 22:18 and changed nothing: the file kept its time. The sha256
+of the file, of both copies and of `liyab-check.exe` was taken again at 23:23, after
+everything but the five lessons at 23:26: the same.
+
+## Build 11: what was not run
+
+- **Joining a network.** The eight sketches that join one build with their placeholders.
+  None was run on a chip with a real name and password in it: none is known to whoever
+  built this, and none was looked for. A trial of Wi-Fi from a sketch with no async in it
+  ran on the ESP32-C3 that afternoon, heard the networks around it, and was told that the
+  placeholder is no network.
+- **The five lessons on the chip, on the ESP32-C3, with the libraries as they are now.**
+  They ran on that chip in the afternoon. Their programs are letter for letter what they
+  were then: the files that were sent were held against what this `liyab-check` writes,
+  at 23:25. What they are compiled with changed since, in the part of the libraries
+  that hears typed lines, and that part ran on the chip at 22:49 in two other sketches.
+- **Typed lines on any board but the two that are here.** For the ESP32 DevKit V1 it is
+  another way in than on the ESP32-C3, through the serial port of the chip, and that way
+  never ran. For an STM32 it is pin A10, which never ran either.
+- **Her voice in Ask, by an ear.** And whether she moves well while she speaks: her poses
+  were seen in pictures of moments, never as movement.
+- **The opening at its new pace, as movement.** It was held at its moments for pictures,
+  and the length of it was worked out and held by a test.
+- **Looking inside a word, by a hand.** A script worked the pointer for the note of a
+  word, its menu, and Ctrl with a click. Choosing a line of the menu, a click on a word
+  inside the panel, and the buttons of the panel were worked by nothing.
+- **The upload of a sketch whose placeholders were filled in.** The script stops there:
+  pressing Upload then would send a sketch with a made-up name of a network.
+- Nobody looked at the boards while the sketch that listens switched their lights.
+- Everything else that builds 9 and 10 list as not run, below, is still not run: an STM32,
+  a part wired to a board, the start that fills the screen.
 
 ## Build 10, in short
 

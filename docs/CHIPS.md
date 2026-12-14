@@ -144,15 +144,16 @@ Under the kit each family has one file that gives the same few things:
 | `start()` | Start the chip and its clock, and the way text gets out |
 | `micros()`, `wait_us()` | Time |
 | `print()` | A line to the serial monitor |
+| `typed()` | A letter that was typed at the computer and sent, if one has come: `heard()` makes lines of them |
 | `RawPin`: `take`, `output`, `input`, `open_drain`, `set`, `get` | A pin by its number |
 | `RawAnalog`: `take`, `millivolts` | A voltage on a pin |
 | `board_button()`, `Pixel` | A button that is not on a pin, and a coloured light, where a board has them |
 
-| Family | File | Lines | Text gets out by |
-|---|---|---|---|
-| ESP32 | `crates/liyab-core/kit/src/esp.rs` | 171 | the serial port of the board |
-| RP2040 | `crates/liyab-core/kit/src/rp.rs` | 310 | its own USB, as a serial port |
-| STM32 | `crates/liyab-core/kit/src/stm.rs` | 303 | pin A9, to a USB-to-serial adapter |
+| Family | File | Lines | Text gets out by | What is typed comes in by |
+|---|---|---|---|---|
+| ESP32 | `crates/liyab-core/kit/src/esp.rs` | 246 | the serial port of the board | the USB of the chip on an ESP32-C3, C6 and S3, and the first serial port on an ESP32. Not yet on an ESP32-S2 |
+| RP2040 | `crates/liyab-core/kit/src/rp.rs` | 363 | its own USB, as a serial port | the same USB |
+| STM32 | `crates/liyab-core/kit/src/stm.rs` | 325 | pin A9, to a USB-to-serial adapter | pin A10, from the adapter |
 
 The file for the STM32 was written and built in one sitting, and then all 43 examples of the kit
 built for both pills without a change to one of them. That is the measure of what "make one"
@@ -160,12 +161,15 @@ costs where the compiler exists.
 
 ## 6. What was not done, and what is not known
 
-- Nothing was run on a real board: no upload, no serial port, no part wired.
+- Two boards have run programs of Liyab's since this page was first written: a Waveshare
+  RP2040-Zero and an ESP32-C3 Super Mini. `docs/HARDWARE.md` is the record. No other board
+  has, and no part was wired.
 - The STM32 file was compiled and never run. Its clock, its converter and its serial port are
   written from the reference manuals of the two chips.
 - A Blue Pill often carries a copy of the STM32F103. Most copies behave the same. This was not
   tried.
-- The order of the coloured light of the RP2040-Zero (green before red) is from documents, not
-  from a board.
+- The order of the coloured light of the RP2040-Zero (green before red) was taken from
+  documents. On 14 December 2026 its owner looked at the board: it shows the colours a
+  program names.
 - The tables of sections 3 and 4 are from the search of 12 December 2026 recorded in
   `docs/RESEARCH.md`. This field moves: check before buying a class set of anything.

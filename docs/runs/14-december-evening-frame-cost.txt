@@ -1,0 +1,11 @@
+Script 06 alone at 1280 by 720, once, at 22:46 on 14 December 2026, with the program linked at 22:11:44.
+It was made straight after the 84 runs of the window had ended.
+
+a short program: 97 lines, drawing 0.48 ms a frame, the whole frame 1.79 ms, over 118 frames
+a short program, measured: 97 lines, drawing 0.45 ms a frame, the whole frame 1.58 ms, over 239 frames
+a long program, first frames: 2910 lines, drawing 3.27 ms a frame, the whole frame 4.53 ms, over 120 frames
+a long program, measured: 2910 lines, drawing 3.10 ms a frame, the whole frame 4.52 ms, over 240 frames
+
+The program of that afternoon measured 0.43 and 1.50 ms with the short program, and 2.32 and 3.36 ms with
+the long one. So a frame with a program of 2,910 lines costs about a third more than it did. What of this
+build makes it so was not looked for. Sixty frames a second leave 16.7 ms.

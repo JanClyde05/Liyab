@@ -1,5 +1,55 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+14 December 2026, the evening: build 11, the program that is handed over
+(target\release\liyab.exe, 164,141,568 bytes, linked at 22:11:44)
+
+One thing is left out of the logs of the boards as they are kept here: the own number of the owner's
+ESP32-C3. Where it stood, the log says so. The program he had on that board says nothing, so there were no
+lines of his to leave out. The folder of his own Liyab is written %LOCALAPPDATA%. Two logs of the RP2040-Zero
+leave out what the compiler says of each crate, and the log of the pictures two warnings of the Python
+libraries: each says so at its top. Nothing else was changed.
+
+  14-december-evening-the-program-that-was-run.txt   its size, its time and its sha256, that it is the file the scripts ran,
+                                                     and what was run with it and what before it
+  14-december-evening-build-and-tests.log            22:07 to 22:18: the 23 tests of the kit, the build, the guide, and the
+                                                     261 tests
+  14-december-evening-check.log                      22:18: tools\check.ps1 with the program as it is handed over
+  14-december-evening-scripts-four-sizes.log         22:19 to 22:46: 21 scripts at 4 sizes of window, 84 runs, 149 pictures a size
+  14-december-evening-who-was-in-front.log           22:18 to 23:08: which program had the window in front, asked 10,253 times
+  14-december-evening-frame-cost.txt                 22:46: what script 06 measured at 1280 by 720, alone
+  14-december-evening-rp2040-zero-the-lock.log       22:46: the lock on a port, on the real port
+  14-december-evening-boards.log                     19:18 to 21:45, in a home that held nothing, with the network off: one
+                                                     sketch for two boards of a chip turn about, the new lessons and examples
+                                                     and the 34 libraries for all ten boards, every lesson and every example
+                                                     for the two boards that are here
+  14-december-evening-the-pictures-of-the-documents.log
+                                                     22:54 to 23:16: what the tool that takes the pictures of the documents
+                                                     said, before and after it was mended twice
+  14-december-evening-first-verify-in-a-fresh-home.log
+                                                     23:18: scripts 01 and 02 in a home that held nothing, for one picture
+  14-december-evening-voice-recorded.log             18:20 to 21:00: the 546 new recordings and the 4 made again, as they
+                                                     were recorded, with the rounds that ended without a word
+  14-december-evening-voice-made.log                 21:50: the bank packed, and every recording in it listed
+  14-december-evening-voice-heard.log                20:36 to 21:52: the 550 as the recogniser heard them
+  14-december-evening-voice-check.log                22:35: the check of the whole bank: 1,950 heard, 0 to look at
+  14-december-evening-ask-159-questions.txt          the 159 questions that were put to Ask, and what each is answered with
+
+On the real boards, 14 December from 19:24:
+
+  14-december-evening-rp2040-zero-five-lessons.log   19:24 to 19:28: the programs of the five lessons on the chip on the
+                                                     RP2040-Zero, sent and heard, and the owner's blink put back
+  14-december-evening-esp32-c3-what-it-held.log      19:37: the ESP32-C3 held another program than that morning. Its flash
+                                                     summed part by part by the chip, and held against the copy
+  14-december-evening-rp2040-zero-typed-lines.log    20:09 and 21:08: the board that listens on the RP2040-Zero, seven lines
+                                                     typed to it, and a monitor opened 20 seconds late
+  14-december-evening-esp32-c3-typed-lines.log       21:05 and 21:10: the whole flash of the ESP32-C3 copied, the board that
+                                                     listens on it, the copy put back, and the sum again
+  14-december-evening-the-window-on-real-boards.log  22:47 to 22:53: the real window by its eight scripts, two lessons on each
+                                                     board, and both boards given back what they held
+  14-december-evening-rp2040-zero-five-lessons-again.log
+                                                     23:26 to 23:31: the five lessons on the chip on the RP2040-Zero once
+                                                     more, with the program that is handed over
+
 14 December 2026, the afternoon: build 10, the program that is handed over
 (target\release\liyab.exe, 119,014,400 bytes, linked at 13:58:58)
 

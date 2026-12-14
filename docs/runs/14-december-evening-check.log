@@ -1,0 +1,18 @@
+tools\check.ps1 with the program as it is handed over (linked at 22:11:44), on 14 December 2026. It built
+nothing anew: the file kept its time.
+
+== tools\check.ps1, at 22:18:42.36
+The kit, tested on this computer ...
+Liyab builds ...
+The tests of Liyab ...
+
+Step                             Result Seconds Said          
+----                             ------ ------- ----          
+The kit, tested on this computer passed       2 23 tests pass 
+Liyab builds                     passed       5               
+The tests of Liyab               passed      57 261 tests pass
+
+
+
+All of it passed.
+== check.ps1 said 0, at 22:19:48.82

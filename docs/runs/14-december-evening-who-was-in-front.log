@@ -1,0 +1,25 @@
+tools\who-is-in-front.ps1 -Seconds 3000, from 22:18:41 to 23:08:41 on 14 December 2026: beside tools\check.ps1,
+the 84 runs of the window (22:19:49 to 22:46:28) and the real window on the real boards (22:47 to 22:53).
+Each line is a moment at which another program had the window in front than the moment before.
+
+22:18:41  Vector
+22:51:24  explorer
+22:51:26  Vector
+22:51:46  explorer
+22:51:47  Vector
+22:52:15  explorer
+22:52:17  Vector
+22:52:42  explorer
+22:52:44  Vector
+22:53:08  explorer
+22:53:09  Vector
+22:55:00  explorer
+22:55:21  Vector
+looked 10253 times, and a window of Liyab's was in front in 0 of them
+ended with 0  
+
+The five short ones from 22:51:24 to 22:53:09 are the five uploads to the RP2040-Zero that a script made:
+Windows opens a folder window for the drive the board becomes for a moment, and the tool closes it. Each
+stood for one or two seconds. The one at 22:55 came after the last tool had ended, at 22:53:17, and is not
+one of them. At 23:10 one folder window stood open on the laptop, on the folder target\release, which no
+tool of Liyab's opens: its owner was at work there.

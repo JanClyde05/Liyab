@@ -563,6 +563,134 @@ around it, and it builds for every board the libraries build for.
 Ask has a note for each of the three ideas of the shelf, a register, writing to an address,
 and one bit at a time, and each names its lesson.
 
+## Ask speaks, and says when it does not know (build 11)
+
+The owner sent a picture of the Ask panel: "give Lia her voice here, so her responses feels
+alive. with custom animations. and Lia should also answer all programming questions." And of
+its box, which came with "Explain this sketch" typed into it: "we should be the one who types
+inside here, dont give a pretyped one. it is a pain to remove."
+
+- **The box is the student's.** It is empty. What it says while empty is a hint, "Type your
+  question here", which is not text and needs no removing. It is cleared when a question is
+  asked, and the question stands over the answer: "You asked: ...".
+- **An answer is said, not only shown.** She thinks for two thirds of a second, with three
+  dots. Then she speaks, the picture of her draws back from her face to show her hands, and
+  her mouth follows how loud her voice is at that moment. What she says is the answer
+  itself. What only a screen can carry, lines of a program, is shown under it.
+- **She holds herself by what the answer is about.** Each note has a manner: code, a wire,
+  a chip, a count, a clock, a warning, a tool, a fix, a crate, the radio, an idea. A manner
+  is a run of poses, five of them drawn for this: thinking, explaining, counting on her
+  fingers, a clock, a warning.
+- **221 notes, in files a person can read.** `crates/liyab-core/answers/*.toml`: the ways
+  a question is put, what she says, what is shown, the lesson that goes further, and the
+  notes beside it, which are offered as what to ask next. Beside the notes she answers for
+  every Liyab library and every word of one, every crate on the list, every board and its
+  light, every error of the compiler by its number, and the sketch that is open.
+- **A note answers only when it covers the question.** A question is cut to the words that
+  matter, with their endings off and slips of the keys mended. The best note has to cover
+  45 parts in 100 of their weight. Under that she says "I have no note on that yet", and
+  offers what is nearest when something is. A wrong answer said with confidence is worse
+  than none, and a beginner cannot tell them apart.
+- **What she could not answer is kept.** `unanswered.txt` in Liyab's home, the last two
+  hundred questions. It is on the student's own computer and goes nowhere.
+- **Her voice is recorded.** Every line she speaks in Ask is written out by the program
+  (`liyab-check ask-lines`), recorded by the tool that records the lessons, and heard by a
+  recogniser. So she can only say what was written before. A number that is read off the
+  open sketch, a pin, a wait of so many milliseconds, is shown under what she says and
+  not spoken.
+
+It is not a chat and does not pretend to be one. It runs with no network, as he asked from
+the start.
+
+## What a lesson is about, marked (build 11)
+
+"The highlight of the topic of the lessons are still not enough, as users might get confused
+on what they should look at."
+
+A step that is about lines of the program lights those lines. Before, that was a faint band.
+Now the lines stand on an ember ground, with a bar at their left and their numbers in ember,
+and the rest of the program is dimmed to six tenths. Within the lines, the very words the
+step is about are marked with a ground and a line under them, and the same words are in
+ember in what Lia says beside the editor: the eye goes from her sentence to the word.
+
+- **The words are found, or named.** With nothing said, the words of the lit lines that
+  she says are marked, and words that are English as much as Rust are left out. A step can
+  name its words itself (`mark = ["number_after", "pause"]`), and does where a word she
+  says is also a name in the program for another thing.
+- **Something is lit at every step.** A step that names a part of the window lights that.
+  One about lines lights the lines. One that brings a program lights the editor.
+- **The key for a step stands clear of what is lit**: past the end of the lit lines, and
+  above the row of buttons of the simulator.
+
+## Looking inside a word (build 11)
+
+"We should have here the ability to peek a function, just like Visual Studio does it. like
+the step into, go to, like those."
+
+- **A panel under the line.** Alt+F12 on a word opens where it is written, under the line
+  that names it: its sentence, its lines, and where they are. For a word of the sketch, and
+  for a word of the Liyab libraries, which are read from the copy beside the sketch. A word
+  inside the panel can be looked into in turn, and Back returns. Esc puts it away.
+- **F12 goes there**, when there is in the sketch, and Alt with the left arrow comes back.
+  For a word of the libraries F12 opens the panel: the libraries are not opened as a file
+  to be changed.
+- **The mouse does the same**: Ctrl and a click goes there, the right button has a menu of
+  the three things, and a pointer that rests on a word for half a second is told what the
+  word is.
+- **Whose word it is, is worked out.** `board.led.toggle()` is the `toggle` of a `Light`,
+  because `board` was made by `Board::start()` and its `led` is a `Light`. The sketch and
+  the libraries are read as Rust, not searched as text (`peek.rs`).
+- **A word with no source is said to have none.** `loop` is a word of the language.
+- **In the simulator**: Over (F8) takes a function that is called as one step, Out
+  (Shift+F8) runs to the end of the one the program is in, F10 goes in as before, and
+  Look inside opens the panel for the line the program is on.
+- **Ask Lia** in the panel asks her about the word, in the way she knows it by.
+
+## A sketch that still holds a placeholder is not sent (build 11)
+
+A sketch that joins a network needs its name and its password. The owner: "just put place
+holder here, and tell the user that it needs to put their real SSID and PASSWORD there."
+The eight sketches say `"YOUR_WIFI_NAME"` and `"YOUR_WIFI_PASSWORD"`, each with a note on
+its line. Verify builds them as they are. Upload does not send one that still holds a
+placeholder, because it could never join: a card says which lines to fill in, with a button
+that goes to the first, and nothing is built and no port is opened. The card goes when the
+lines are filled in. `liyab-check upload` says the same as a note and goes on, for whoever
+is testing a board.
+
+## A board that listens, and what it keeps (build 11)
+
+The serial monitor has had a Send box since the first build, and the libraries had nothing
+to hear it with.
+
+- **`heard()` stands alone, as `println!` does.** It gives a whole line once it was sent,
+  once, and nothing the rest of the time, so a loop asks it every time round and is never
+  held. A `Line` is compared with a word without regard to capitals (`line.is("on")`), read
+  as a number, or as a word with a number after it. No text is taken apart in a sketch.
+- **Each chip hears where it prints.** An RP2040 over its own USB, in the small task that
+  already answers the USB. An ESP32-C3, C6 or S3 over its own USB, where the chip keeps
+  what was typed until it is read. An ESP32 over its first serial port, which is made to
+  listen only when a sketch first asks, so that a sketch that never asks is left as it
+  was. An STM32 on pin A10. What reached the chip before the sketch started is thrown
+  away: the tool that uploads talks over the same cable.
+- **An RP2040 keeps its newest lines.** While nobody listens, the oldest line of what a
+  sketch printed makes room for the newest, up to 1,024 letters. To know that somebody
+  listens it knocks with an empty packet, which a computer takes only while a program has
+  the port open. It does not wait for the line a terminal raises when it opens a port:
+  Liyab's own monitor lets that line go, because on an ESP32 it would hold the chip in
+  reset.
+- **A sketch that listens says so until it is spoken to.** An ESP32 loses what it prints
+  while nobody listens. The example repeats its first line every three seconds until a
+  line has come.
+
+## The opening, slower (build 11)
+
+"The intro was too fast. slow it down." Nothing was taken out and nothing was added. Each
+moment of the opening has a pace (`PACE` in `intro.rs`). It is slowest where there is
+something to read: her typing and the name take a little over twice as long as they did.
+It is nearest its old pace where something has to hit: the bolt and the thud of the mark
+take one and a half times as long. In all it takes 10.6 seconds in place of 5.5. The sounds
+begin where their moments now are. A click, Esc or Space ends it, as before.
+
 ## Keys
 
 | Key | What it does |
@@ -571,8 +699,16 @@ and one bit at a time, and each names its lesson.
 | Ctrl+U | Upload |
 | Ctrl+S | Save |
 | Ctrl+J | The drawer under the editor, open and closed |
-| F11, and Esc | Only the editor, and the rest back |
-| F10 | Start Step through, then one step on |
+| Ctrl with + and -, Ctrl+0, Ctrl+9 | The text of the editor larger and smaller, as it was, and as wide as the editor |
+| F11 | The whole screen |
+| Shift+F11, and Esc | Only the editor, and the rest back |
+| F12 | To where the word under the cursor is written |
+| Alt+F12 | Look inside the word under the cursor. Esc puts the panel away |
+| Alt and the left arrow | Back to where the cursor was |
+| Ctrl and a click | To where the word is written |
+| F10 | Start Step through, then one step on, into what is called |
+| F8 | One step over what is called |
+| Shift+F8 | To the end of the function the program is in |
 | Shift+F10 | One step back |
 | F5 | Play and pause the steps |
 | Esc, Space or a click | End the opening |

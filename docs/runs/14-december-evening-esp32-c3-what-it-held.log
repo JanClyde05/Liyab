@@ -1,0 +1,31 @@
+What the owner's ESP32-C3 Super Mini held at 19:37 on 14 December 2026. At 17:05 it had been given back the
+program it had held all day, and the sum of its flash was 1dd1040701c655bc1609236e030ca692, the sum of the copy
+of that morning. At 19:37 the chip gave another sum for its whole flash:
+
+    0x1265806501a102aeb197cca50225c431
+
+So the parts of its flash were summed one by one, by the chip itself (espflash checksum-md5), which reads and
+writes nothing, and held against the same parts of the copy:
+
+    the loader      0x0      0x8000     another than the copy
+    the table       0x8000   0x1000     another than the copy
+    nvs             0x9000   0x5000     the same as the copy
+    otadata         0xe000   0x2000     the same as the copy
+    the 1st program 0x10000  0x140000   another than the copy
+    the 2nd program 0x150000 0x140000   the same as the copy
+    the files       0x290000 0x160000   the same as the copy
+    the dump        0x3f0000 0x10000    the same as the copy
+
+Its owner had uploaded a program from his own Liyab in between. Heard for 7 seconds, it says nothing.
+What the tool printed:
+
+bootloader 0x0 0x8000: 0xbf5405f85c46dd1f651a84b8e14aa0da
+table 0x8000 0x1000: 0x71e9c48d501370c48cc75431329ed687
+nvs 0x9000 0x5000: 0x7758dc4e3a61efb79b984b343fb119d8
+otadata 0xe000 0x2000: 0xe6327541e2dc394ca2c3b3280ac0f39f
+app0 0x10000 0x140000: 0x2eff6ce8b9914ff5a68534c4b8aab3a0
+app1 0x150000 0x140000: 0x804fa5d7b70c848c89111ed65a660cb3
+spiffs 0x290000 0x160000: 0xf4af7beee0201efb91e4282d4f3da532
+coredump 0x3f0000 0x10000: 0xecb99e6ffea7be1e5419350f725da86b
+read at 19:39:09
+ended with 0  

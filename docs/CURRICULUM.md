@@ -3,7 +3,7 @@
 Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change
 `shelves.toml` or a lesson file and run the tool again.
 
-**158 lessons are written. 392 are planned in all.** A lesson counts as written when its file is
+**161 lessons are written. 395 are planned in all.** A lesson counts as written when its file is
 there, every program in it builds, and the tests of the lessons pass. The others are titles: they say what
 will be taught, in the order it will be taught, so that nothing is forgotten.
 
@@ -12,8 +12,8 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 | Shelf | Written | Still to come |
 |---|---|---|
 | Start here | 5 | 5 |
-| The window, part by part | 13 | 1 |
-| The Liyab libraries | 13 | 3 |
+| The window, part by part | 14 | 1 |
+| The Liyab libraries | 15 | 3 |
 | Rust from nothing, on a chip | 27 | 8 |
 | How a microcontroller works | 5 | 25 |
 | Pins, buses and parts, one by one | 59 | 12 |
@@ -56,6 +56,7 @@ A lesson for every part of Liyab: what it is for, where it is, and the key that 
 - **Your sketches, and the project behind them** (4 min, written). Where your work is kept, how an example becomes yours, and the whole Cargo project Liyab writes round a sketch. *Draws on: Arduino IDE 2: the sketchbook (docs.arduino.cc); The Cargo Book: the layout of a package; docs/DESIGN.md: the project around a sketch is hidden, not secret.*
 - **Tools, settings and the keys** (5 min, written). What Liyab found on this computer, the two settings, and every key that saves a reach for the mouse. *Draws on: rustup: toolchains and targets; Web Content Accessibility Guidelines: animation from interactions; Arduino IDE 2: keyboard shortcuts.*
 - **Getting a program onto a board** (6 min, written). What Upload does for each kind of board: a port for an ESP32, a drive for a Raspberry Pi Pico, two files for an STM32, and what to do when it will not go. *Draws on: Espressif: boot mode selection, and espflash; Raspberry Pi: the UF2 bootloader of the RP2040; Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md; docs/research/05-beginner-walls-arduino-esp32-rp2040.md.*
+- **Looking inside a word** (7 min, written). Where a word of your program is written: look at it under your own line, go to it and come back, and step over or out of a function in the simulator. *Draws on: Visual Studio: Peek Definition and Go To Definition; Visual Studio Code: code navigation, Go to Definition and Peek; rust-analyzer manual: Go to Definition, Hover; Research on teaching debugging: predict, run, compare (docs/research/04-teaching-the-debugger.md).*
 - Liyab on a second screen, and at other sizes of text
 
 ## The Liyab libraries
@@ -75,6 +76,8 @@ The short words that come with Liyab, one library at a time: the board, the ligh
 - **Displays, sound and motion** (6 min, written). The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Tower Pro: SG90 data sheet; Solomon Systech: SSD1306 data sheet; docs/SENSORS.md.*
 - **What the kit does for you, and what it costs** (6 min, written). The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. *Draws on: crates/liyab-core/kit/src/lib.rs; crates/liyab-core/src/project.rs.*
 - **A part of your own** (6 min, written). A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: structs and method syntax; The Embedded Rust Book: design patterns for drivers.*
+- **Two things at once: Every** (6 min, written). A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. *Draws on: Arduino: Blink Without Delay; The Embedded Rust Book: Concurrency; The Liyab libraries: lib.rs, Every.*
+- **The board listens: heard** (6 min, written). What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. *Draws on: Arduino: Serial.available, Serial.readStringUntil and Serial.parseInt; The Liyab libraries: lib.rs, heard and Line; Run on a real RP2040-Zero and on a real ESP32-C3 Super Mini on 14 December 2026.*
 - The sound of a buzzer: notes, tunes and silence
 - Numbers on a display: four digits and a square of lights
 - Weight, current and the finer converter
@@ -123,11 +126,11 @@ The language, in the order of The Rust Programming Language, but every idea is s
 
 What is under the HAL: memory, registers, start-up, interrupts. The Embedded Rust Book and the Embedonomicon, taken apart into lessons.
 
-- **What is inside the chip: processor, flash, RAM, peripherals** (6 min, written). The four parts of every microcontroller, and a sketch that asks the chip itself how wide its processor is and how fast it counts. *Draws on: The Embedded Rust Book: Hardware; Discovery: Meet your hardware; ESP32-C3 Series Datasheet: functional block diagram; RP2040 Datasheet: chapter 2, System description; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
-- **The memory map: everything has an address** (7 min, written). Every byte the processor can reach has a number. A sketch prints the addresses of four of its own things, and the first figures say whether each lives in flash or in RAM. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: Memory layout; ESP32-C3 Technical Reference Manual: System and Memory; RP2040 Datasheet: section 2.2, Address map; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
-- **A register is a row of switches** (7 min, written). A register is thirty-two switches at one address. A sketch reads the row that drives the pins, and one switch in it follows a pin as the libraries drive it high and low. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers; ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
-- **Setting, clearing and toggling one bit** (7 min, written). The four moves on a register: set a bit, clear it, flip it, and ask whether it is set. And why most chips have a row that sets and a row that clears. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers, and RTRM: reading the reference manual; The Rust Reference: Arithmetic and logical binary operators; ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
-- **Blink with no HAL: writing to the address yourself** (8 min, written). The sketch drives a pin with its own hands: it writes a one into the row that sets and the row that clears, and reads the pins back to see that it worked. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: the smallest no_std program; ESP32-C3 Technical Reference Manual: GPIO_OUT_REG, GPIO_OUT_W1TS_REG, GPIO_OUT_W1TC_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers GPIO_OUT, GPIO_OUT_SET, GPIO_OUT_CLR; The crates esp32c3 0.34.0 and rp-pac 7.0.0, for the addresses; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **What is inside the chip: processor, flash, RAM, peripherals** (6 min, written). The four parts of every microcontroller, and a sketch that asks the chip itself how wide its processor is and how fast it counts. *Draws on: The Embedded Rust Book: Hardware; Discovery: Meet your hardware; ESP32-C3 Series Datasheet: functional block diagram; RP2040 Datasheet: chapter 2, System description; Run on a real ESP32-C3 Super Mini on 14 December 2026; Run on a real RP2040-Zero on 14 December 2026.*
+- **The memory map: everything has an address** (7 min, written). Every byte the processor can reach has a number. A sketch prints the addresses of four of its own things, and the first figures say whether each lives in flash or in RAM. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: Memory layout; ESP32-C3 Technical Reference Manual: System and Memory; RP2040 Datasheet: section 2.2, Address map; Run on a real ESP32-C3 Super Mini on 14 December 2026; Run on a real RP2040-Zero on 14 December 2026.*
+- **A register is a row of switches** (7 min, written). A register is thirty-two switches at one address. A sketch reads the row that drives the pins, and one switch in it follows a pin as the libraries drive it high and low. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers; ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT; Run on a real ESP32-C3 Super Mini on 14 December 2026; Run on a real RP2040-Zero on 14 December 2026.*
+- **Setting, clearing and toggling one bit** (7 min, written). The four moves on a register: set a bit, clear it, flip it, and ask whether it is set. And why most chips have a row that sets and a row that clears. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers, and RTRM: reading the reference manual; The Rust Reference: Arithmetic and logical binary operators; ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG; Run on a real ESP32-C3 Super Mini on 14 December 2026; Run on a real RP2040-Zero on 14 December 2026.*
+- **Blink with no HAL: writing to the address yourself** (8 min, written). The sketch drives a pin with its own hands: it writes a one into the row that sets and the row that clears, and reads the pins back to see that it worked. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: the smallest no_std program; ESP32-C3 Technical Reference Manual: GPIO_OUT_REG, GPIO_OUT_W1TS_REG, GPIO_OUT_W1TC_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers GPIO_OUT, GPIO_OUT_SET, GPIO_OUT_CLR; The crates esp32c3 0.34.0 and rp-pac 7.0.0, for the addresses; Run on a real ESP32-C3 Super Mini on 14 December 2026; Run on a real RP2040-Zero on 14 December 2026.*
 - Why volatile: the compiler must not be clever here
 - The peripheral access crate: registers with names
 - From registers to a HAL: the same blink at three levels

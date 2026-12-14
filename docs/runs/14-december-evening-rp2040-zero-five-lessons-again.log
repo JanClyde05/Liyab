@@ -1,0 +1,162 @@
+tools\hardware\lesson-pico.ps1 on the owner's Waveshare RP2040-Zero, 23:26 to 23:31 on 14 December 2026, with
+the program that is handed over (liyab.exe linked at 22:11:44, liyab-check at 22:08:07): the program of each of
+the five lessons on the chip as the lesson gives it for that board, built, copied to the board with no finger
+on a button, and heard for nine seconds. Four of the five had last run at 19:26, before the part of the
+libraries that speaks over the USB of an RP2040 was changed for typed lines (19:53), so they ran again.
+What they print is what they printed then, but for two numbers that are measured: how far the chip counts,
+and where in its flash one text lies. Then the blink its owner had on the board is put back, from the file
+his own Liyab had built, and the board says nothing, as before.
+
+== began at 23:26:04.30
+== what-is-inside-the-chip on the rp2040-zero, at 23:26:16
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\what-is-inside-the-chip\liyab)
+       Compiling what-is-inside-the-chip v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\what-is-inside-the-chip)
+        Finished `release` profile [optimized + debuginfo] target(s) in 2m 45s
+Built in 167 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\what-is-inside-the-chip
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\what-is-inside-the-chip.uf2 (173 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 9 s, as the serial monitor does.
+   0.21 s  This is the Waveshare RP2040-Zero.
+   0.39 s  Its processor works with 32 bits at a time.
+   0.39 s  In a tenth of a second it counted to 37899.
+   0.63 s  This is the Waveshare RP2040-Zero.
+   0.63 s  Its processor works with 32 bits at a time.
+   0.72 s  In a tenth of a second it counted to 33993.
+   3.72 s  This is the Waveshare RP2040-Zero.
+   3.72 s  Its processor works with 32 bits at a time.
+   3.83 s  In a tenth of a second it counted to 33391.
+   6.83 s  This is the Waveshare RP2040-Zero.
+   6.83 s  Its processor works with 32 bits at a time.
+   6.93 s  In a tenth of a second it counted to 32920.
+12 lines in 9 s.
+== the-memory-map on the rp2040-zero, at 23:29:38
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\the-memory-map\liyab)
+       Compiling the-memory-map v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\the-memory-map)
+        Finished `release` profile [optimized + debuginfo] target(s) in 8.68s
+Built in 9 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-memory-map
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\the-memory-map.uf2 (174 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 9 s, as the serial monitor does.
+   0.01 s  round 1, and twice that is 2
+   0.01 s    the function double is at 0x100002ed
+   0.01 s    the text GREETING is at   0x100090d4
+   0.01 s    the number ROUNDS is at   0x20000000
+   0.01 s    the name local is at      0x20041fd8
+   2.00 s  round 2, and twice that is 4
+   2.00 s    the function double is at 0x100002ed
+   2.00 s    the text GREETING is at   0x100090d4
+   2.00 s    the number ROUNDS is at   0x20000000
+   2.00 s    the name local is at      0x20041fd8
+   4.99 s  round 3, and twice that is 6
+   4.99 s    the function double is at 0x100002ed
+   4.99 s    the text GREETING is at   0x100090d4
+   4.99 s    the number ROUNDS is at   0x20000000
+   4.99 s    the name local is at      0x20041fd8
+   7.99 s  round 4, and twice that is 8
+   7.99 s    the function double is at 0x100002ed
+   7.99 s    the text GREETING is at   0x100090d4
+   7.99 s    the number ROUNDS is at   0x20000000
+   7.99 s    the name local is at      0x20041fd8
+20 lines in 9 s.
+== a-register-is-a-row-of-switches on the rp2040-zero, at 23:30:03
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\a-register-is-a-row-of-switches\liyab)
+       Compiling a-register-is-a-row-of-switches v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\a-register-is-a-row-of-switches)
+        Finished `release` profile [optimized + debuginfo] target(s) in 5.13s
+Built in 5 s, 44 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\a-register-is-a-row-of-switches
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\a-register-is-a-row-of-switches.uf2 (178 blocks, 44 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 9 s, as the serial monitor does.
+   0.01 s  pin 2 high: 0b00000000000000000000000000000100
+   0.78 s  pin 2 low:  0b00000000000000000000000000000000
+   2.28 s  pin 2 high: 0b00000000000000000000000000000100
+   3.78 s  pin 2 low:  0b00000000000000000000000000000000
+   5.28 s  pin 2 high: 0b00000000000000000000000000000100
+   6.78 s  pin 2 low:  0b00000000000000000000000000000000
+   8.29 s  pin 2 high: 0b00000000000000000000000000000100
+7 lines in 9 s.
+== one-bit-at-a-time on the rp2040-zero, at 23:30:22
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\one-bit-at-a-time\liyab)
+       Compiling one-bit-at-a-time v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\one-bit-at-a-time)
+        Finished `release` profile [optimized + debuginfo] target(s) in 7.65s
+Built in 8 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\one-bit-at-a-time
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\one-bit-at-a-time.uf2 (174 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 9 s, as the serial monitor does.
+   0.01 s  to begin with   0b01000001
+   0.01 s  bit 3 set       0b01001001
+   0.01 s  bit 6 cleared   0b00001001
+   0.01 s  bit 0 flipped   0b00001000
+   0.01 s  is bit 3 set?   true
+   2.88 s  to begin with   0b01000001
+   2.88 s  bit 3 set       0b01001001
+   2.88 s  bit 6 cleared   0b00001001
+   2.88 s  bit 0 flipped   0b00001000
+   2.88 s  is bit 3 set?   true
+   6.87 s  to begin with   0b01000001
+   6.87 s  bit 3 set       0b01001001
+   6.87 s  bit 6 cleared   0b00001001
+   6.87 s  bit 0 flipped   0b00001000
+   6.87 s  is bit 3 set?   true
+15 lines in 9 s.
+== blink-with-no-hal on the rp2040-zero, at 23:30:46
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\blink-with-no-hal\liyab)
+       Compiling blink-with-no-hal v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\blink-with-no-hal)
+        Finished `release` profile [optimized + debuginfo] target(s) in 6.51s
+Built in 7 s, 44 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\blink-with-no-hal
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\blink-with-no-hal.uf2 (178 blocks, 44 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+Listening on COM8: a Raspberry Pi Pico running a program for 9 s, as the serial monitor does.
+   0.01 s  high: 0b00000000000000000000000000000100
+   0.01 s  low:  0b00000000000000000000000000000000
+   0.18 s  high: 0b00000000000000000000000000000100
+   0.68 s  low:  0b00000000000000000000000000000000
+   1.18 s  high: 0b00000000000000000000000000000100
+   1.68 s  low:  0b00000000000000000000000000000000
+   2.19 s  high: 0b00000000000000000000000000000100
+   2.68 s  low:  0b00000000000000000000000000000000
+   3.18 s  high: 0b00000000000000000000000000000100
+   3.68 s  low:  0b00000000000000000000000000000000
+   4.18 s  high: 0b00000000000000000000000000000100
+   4.68 s  low:  0b00000000000000000000000000000000
+   5.18 s  high: 0b00000000000000000000000000000100
+   5.69 s  low:  0b00000000000000000000000000000000
+   6.18 s  high: 0b00000000000000000000000000000100
+   6.68 s  low:  0b00000000000000000000000000000000
+   7.18 s  high: 0b00000000000000000000000000000100
+   7.68 s  low:  0b00000000000000000000000000000000
+   8.19 s  high: 0b00000000000000000000000000000100
+   8.68 s  low:  0b00000000000000000000000000000000
+20 lines in 9 s.
+== putting back %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink, at 23:31:09
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink.uf2 (165 blocks, 41 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== putting it back said 0
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+0 lines in 4 s.
+== done at 23:31:19, 0 wrong
+== lesson-pico.ps1 said 0
+== all of it is over, at 23:31:19.56
+ended with 0  

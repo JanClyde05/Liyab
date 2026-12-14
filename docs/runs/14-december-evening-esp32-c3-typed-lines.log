@@ -1,0 +1,123 @@
+The board that listens, on the owner's ESP32-C3 Super Mini, on 14 December 2026. The board held a program its
+owner had uploaded himself that evening. So: the chip's own sum of its whole flash, a copy of that flash into a
+file (six minutes), the sketch of the lesson built and sent, seven lines typed to it by `liyab-check listen
+--say`, the copy written back, and the sum again. It is the same before and after.
+
+First at 20:58 to 21:06, as the sketch was then. Second at 21:10, as its lesson gives it now: the copy is not
+read again, because the chip still gives its sum.
+
+The own number of the board is left out, in what the tool prints and in the name of the file of the copy, and
+says so. A line that begins with > is one that was typed.
+
+==== 20:58 ====
+== the sum of the flash before, worked out by the chip itself, at 20:58:58
+before: 1265806501a102aeb197cca50225c431
+== copying its whole flash into scratch\hardware\esp32-c3-(its-number)-his-own-of-14-december-evening.bin
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T13:05:11Z INFO ] Flash content successfully read and written to 'scratch\hardware\esp32-c3-(its-number)-his-own-of-14-december-evening.bin'!
+read-flash ended with 0 at 21:05:11
+the copy: 4194304 bytes, md5 1265806501a102aeb197cca50225c431
+== the lesson, with lines typed to the board
+== the-board-listens on the esp32-c3-supermini, at 21:05:14
+Built in 17 s, 63 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\the-board-listens
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    111,520/4,128,768 bytes, 2.70%
+    Flashing has completed!
+It is on the board, after 2.3 s.
+Listening on COM9: the USB of an ESP32 chip for 16 s, as the serial monitor does.
+   1.50 s  > on
+   1.53 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=00014a0c vaddr=00000000 size
+   1.53 s  the light is on
+   3.02 s  > off
+   3.06 s  the light is off
+   4.52 s  > blink 200
+   4.53 s  blinking every 200 ms
+   6.00 s  > 3
+   6.91 s  flashed 3 times
+   7.51 s  > hello
+   7.55 s  I do not know 'hello'. Try on or blink 200.
+   9.00 s  > ON
+   9.03 s  the light is on
+  10.51 s  > -2
+  10.58 s  flashed 0 times
+8 lines in 16 s.
+== done at 21:05:50
+== the lesson said 0
+== writing the copy back on COM9, at 21:05:50
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T13:06:20Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 21:06:20
+== the sum of the flash after
+after:  1265806501a102aeb197cca50225c431
+the same as before: the board holds what it held
+== what it says now, heard for 5 s
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+0 lines in 5 s.
+== done at 21:06:31
+ended with 0  
+
+
+==== 21:10 ====
+== the sum of the flash before, worked out by the chip itself, at 21:10:43
+before: 1265806501a102aeb197cca50225c431
+== the copy of 21:05 is of what the chip holds now: it is not read again
+the copy: 4194304 bytes, md5 1265806501a102aeb197cca50225c431
+== the lesson, with lines typed to the board
+== the-board-listens on the esp32-c3-supermini, at 21:10:49
+Built in 3 s, 63 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\the-board-listens
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    111,584/4,128,768 bytes, 2.70%
+    Flashing has completed!
+It is on the board, after 2.3 s.
+Listening on COM9: the USB of an ESP32 chip for 16 s, as the serial monitor does.
+   1.51 s  > on
+   1.55 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=00014a0c vaddr=00000000 size
+   1.55 s  the light is on
+   3.00 s  > off
+   3.05 s  the light is off
+   4.50 s  > blink 200
+   4.53 s  blinking every 200 ms
+   6.01 s  > 3
+   6.97 s  flashed 3 times
+   7.51 s  > hello
+   7.54 s  I do not know 'hello'. Try on or blink 200.
+   9.01 s  > ON
+   9.03 s  the light is on
+  10.51 s  > -2
+  10.55 s  flashed 0 times
+8 lines in 16 s.
+== done at 21:11:12
+== the lesson said 0
+== writing the copy back on COM9, at 21:11:12
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T13:11:42Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 21:11:42
+== the sum of the flash after
+after:  1265806501a102aeb197cca50225c431
+the same as before: the board holds what it held
+== what it says now, heard for 5 s
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+0 lines in 5 s.
+== done at 21:11:52
+ended with 0  

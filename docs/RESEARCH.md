@@ -533,3 +533,39 @@ counts to about fifty-nine thousand in a tenth of a second when it asks the cloc
 round (59,159 to 59,697 in nine rounds), and where the four things of the lesson on the
 memory map lie: a function at 0x4201_0184, fixed text at 0x3C00_0120, a shared number at
 0x3FC8_1204 and a name inside `main` at 0x3FCC_E384.
+
+## 16. What build 11 asked: hearing what is typed, and knowing whether somebody listens
+
+The libraries got a word that gives a sketch what is typed in the serial monitor. How a
+chip receives that is different in each family, so each way was read in the source of the
+crate that is used, as cargo keeps it on this computer (`~/.cargo/registry/src/`), and not
+taken from memory or from a search.
+
+| Family | Read in | What it says |
+|---|---|---|
+| ESP32-C3, C6, S3 | esp-hal 1.2.3, `src/usb/usb_serial_jtag.rs` | The chip's own USB keeps what the computer sent. A bit says that a letter is there (`ep1_conf`, `serial_out_ep_data_avail`), and reading `ep1` takes it. The libraries read those two places and set nothing up, so printing is left as it was |
+| ESP32 | esp-hal 1.2.3, `src/uart/` | Reading the first serial port by its registers alone is not safe on this chip: its own errata are worked round in the driver (`low_level/v1.rs`). So the driver is used (`UartRx`), and made only when a sketch first asks, because making it resets the port |
+| ESP32-S2 | the same | It has no USB of the kind the C3 has. On the S2 Mini the socket is the other USB of the chip, which the libraries do not speak. It does not hear |
+| RP2040 | embassy-rp 0.10.0, `src/usb.rs`, and embassy-usb 0.6.0, `src/class/cdc_acm.rs` | A read that is given up loses nothing: what came stays in the chip until it is taken. So one task can wait for a change to the port and for what is typed at once. A write returns when the packet is handed to the chip, and the next write waits until the computer has taken it |
+| STM32F103, STM32F411 | embassy-stm32 0.6.0, `src/usart/mod.rs` | The way to read one letter without waiting is not open to a program outside the crate. The two registers are read through the crate that names them: a letter is there when `rxne` is set, and reading the letter clears what the port noted about it |
+
+**Whether somebody listens.** A board with its own USB can keep what a sketch prints until
+a serial monitor is open. To know that one is, the usual sign is the line called DTR, which
+most terminals raise when they open a port. Liyab's own monitor lets it go, on purpose
+(`ports.rs`: on an ESP32 with an adapter chip the two lines hold the chip in reset). What
+`embassy-rp` shows instead: a packet that was handed to the chip is taken by the computer
+only while a program there has the port open. So an empty packet is a knock that costs
+nothing and says who is there. Seen on the real RP2040-Zero on 14 December 2026, with
+Liyab's monitor, which raises no line: a sketch left alone for 20 seconds was then shown
+from its line 167 on.
+
+**What the ESP32-C3 does while nobody listens** was seen on the real chip and not read: the
+first 64 letters after a start are kept, which are the chip's own notes, and what a sketch
+prints after them is lost until a monitor is open.
+
+**Sound.** The recorder of Lia's voice ended with exit code 0xC00000FD on a line of twenty
+seconds. That code is a stack that ran out. It came from `soundfile.write` with the format
+OGG and the subtype VORBIS, on Windows, for one long block: written a second at a time
+the same line is recorded. No report of it was looked for. It was found by recording a
+line a sentence at a time, which worked, and then whole with Python's fault handler on,
+which named `soundfile.write` as the place where it ended.

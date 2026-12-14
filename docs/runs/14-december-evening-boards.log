@@ -1,0 +1,1022 @@
+The checks of the boards of build 11, on 14 December 2026, in a home that held nothing when the first began
+(scratch\home-b11) and with CARGO_NET_OFFLINE=true: every program was compiled for its board, and nothing was
+fetched. Three queues, one after another.
+
+The first, 19:18 to 20:54, ran a copy of the liyab-check of 19:18, before the board that listens was written.
+It was stopped by hand before its last part, because the libraries had changed. What stands of it: the eight
+sketches that join a network and the program of the lesson on joining, for the six ESP32 boards, which do not
+use the libraries.
+
+The second, 20:54 to 21:44, ran a copy of the liyab-check of 20:48: two boards of one chip turn about, the three
+new lessons, the two new examples and the lines of the 34 libraries for the ten boards, and every lesson and
+every example for the two boards that are here.
+
+The third, 21:44 to 21:45, ran a copy of the liyab-check of 21:07, after the sketch that listens was changed: that
+sketch for the ten boards, as an example and as the program of its lesson.
+
+==== the first queue ====
+== began at 19:18:38.36
+== two boards of one chip, turn about
+rp2040-zero          ok    kit-first-light    315 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light    325 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+rp2040-zero          ok    kit-first-light      1 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      1 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light    282 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light    276 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      3 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=0
+== two boards said 0, at 19:38:54.11
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    looking-inside-a-word / inside         9 s    60 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c3-supermini said 0, at 19:39:05.12
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    every-so-often / two                   9 s    61 kB  0 warnings
+== the lesson every-so-often for esp32-c3-supermini said 0, at 19:39:15.29
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-two-things      9 s     61 kB  0 warnings
+== the example kit-two-things for esp32-c3-supermini said 0, at 19:39:24.79
+== the libraries, for esp32-c3-supermini
+ESP32-C3 Super Mini: 33 Liyab library samples, 0 warnings, ok=true
+ESP32-C3 Super Mini: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-supermini said 0, at 19:41:25.41
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    looking-inside-a-word / inside        10 s    60 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c3-devkitm-1 said 0, at 19:41:36.94
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    every-so-often / two                  10 s    61 kB  0 warnings
+== the lesson every-so-often for esp32-c3-devkitm-1 said 0, at 19:41:48.22
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-two-things      9 s     61 kB  0 warnings
+== the example kit-two-things for esp32-c3-devkitm-1 said 0, at 19:41:57.99
+== the libraries, for esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 33 Liyab library samples, 0 warnings, ok=true
+ESP32-C3-DevKitM-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-devkitm-1 said 0, at 19:43:38.56
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    looking-inside-a-word / inside       359 s    64 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c6-devkitc-1 said 0, at 19:49:37.99
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    every-so-often / two                   8 s    65 kB  0 warnings
+== the lesson every-so-often for esp32-c6-devkitc-1 said 0, at 19:49:47.55
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-two-things      9 s     65 kB  0 warnings
+== the example kit-two-things for esp32-c6-devkitc-1 said 0, at 19:49:57.86
+== the libraries, for esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 33 Liyab library samples, 0 warnings, ok=true
+ESP32-C6-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c6-devkitc-1 said 0, at 19:51:56.09
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    looking-inside-a-word / inside       440 s    79 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-devkit-v1 said 0, at 19:59:17.16
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    every-so-often / two                  11 s    80 kB  0 warnings
+== the lesson every-so-often for esp32-devkit-v1 said 0, at 19:59:29.27
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-two-things     13 s     80 kB  0 warnings
+== the example kit-two-things for esp32-devkit-v1 said 0, at 19:59:43.09
+== the libraries, for esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 33 Liyab library samples, 0 warnings, ok=true
+ESP32 DevKit V1 (WROOM-32): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-devkit-v1 said 0, at 20:01:59.02
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    looking-inside-a-word / inside       492 s   162 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-s3-devkitc-1 said 0, at 20:10:12.33
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    every-so-often / two                  15 s   163 kB  0 warnings
+== the lesson every-so-often for esp32-s3-devkitc-1 said 0, at 20:10:29.45
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-two-things     10 s    163 kB  0 warnings
+== the example kit-two-things for esp32-s3-devkitc-1 said 0, at 20:10:40.28
+== the libraries, for esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 33 Liyab library samples, 0 warnings, ok=true
+ESP32-S3-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s3-devkitc-1 said 0, at 20:13:29.43
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    looking-inside-a-word / inside       454 s    81 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-s2-mini said 0, at 20:21:05.26
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    every-so-often / two                   4 s    82 kB  0 warnings
+== the lesson every-so-often for esp32-s2-mini said 0, at 20:21:09.82
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-two-things      4 s     82 kB  0 warnings
+== the example kit-two-things for esp32-s2-mini said 0, at 20:21:13.85
+== the libraries, for esp32-s2-mini
+ESP32-S2 Mini (Lolin): 33 Liyab library samples, 0 warnings, ok=true
+ESP32-S2 Mini (Lolin): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s2-mini said 0, at 20:22:40.70
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    looking-inside-a-word / inside        32 s    41 kB  0 warnings
+== the lesson looking-inside-a-word for rp2040-zero said 0, at 20:23:13.35
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    every-so-often / two                   9 s    43 kB  0 warnings
+== the lesson every-so-often for rp2040-zero said 0, at 20:23:22.77
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-two-things     11 s     43 kB  0 warnings
+== the example kit-two-things for rp2040-zero said 0, at 20:23:34.05
+== the libraries, for rp2040-zero
+Waveshare RP2040-Zero: 33 Liyab library samples, 0 warnings, ok=true
+== the libraries for rp2040-zero said 0, at 20:23:43.86
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    looking-inside-a-word / inside        22 s    33 kB  0 warnings
+== the lesson looking-inside-a-word for pico said 0, at 20:24:06.82
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    every-so-often / two                   9 s    35 kB  0 warnings
+== the lesson every-so-often for pico said 0, at 20:24:16.63
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-two-things      9 s     35 kB  0 warnings
+== the example kit-two-things for pico said 0, at 20:24:26.13
+== the libraries, for pico
+Raspberry Pi Pico: 33 Liyab library samples, 0 warnings, ok=true
+== the libraries for pico said 0, at 20:24:36.71
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    looking-inside-a-word / inside        81 s    14 kB  0 warnings
+== the lesson looking-inside-a-word for bluepill said 0, at 20:25:57.86
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    every-so-often / two                   6 s    16 kB  0 warnings
+== the lesson every-so-often for bluepill said 0, at 20:26:04.71
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-two-things      4 s     16 kB  0 warnings
+== the example kit-two-things for bluepill said 0, at 20:26:08.61
+== the libraries, for bluepill
+STM32 Blue Pill (STM32F103C8): 33 Liyab library samples, 0 warnings, ok=true
+== the libraries for bluepill said 0, at 20:26:19.81
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    looking-inside-a-word / inside        77 s    15 kB  0 warnings
+== the lesson looking-inside-a-word for blackpill-f411 said 0, at 20:27:38.27
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    every-so-often / two                   4 s    17 kB  0 warnings
+== the lesson every-so-often for blackpill-f411 said 0, at 20:27:42.48
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-two-things      4 s     17 kB  0 warnings
+== the example kit-two-things for blackpill-f411 said 0, at 20:27:46.63
+== the libraries, for blackpill-f411
+STM32 Black Pill (STM32F411CE): 33 Liyab library samples, 0 warnings, ok=true
+== the libraries for blackpill-f411 said 0, at 20:27:50.19
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    wifi-join       105 s    553 kB  0 warnings
+== the example wifi-join for esp32-c3-supermini said 0, at 20:29:35.50
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    http-get          6 s    562 kB  0 warnings
+== the example http-get for esp32-c3-supermini said 0, at 20:29:41.79
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    web-server        5 s    559 kB  0 warnings
+== the example web-server for esp32-c3-supermini said 0, at 20:29:47.62
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    web-led          11 s    561 kB  0 warnings
+== the example web-led for esp32-c3-supermini said 0, at 20:29:58.65
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    udp-messages      6 s    558 kB  0 warnings
+== the example udp-messages for esp32-c3-supermini said 0, at 20:30:05.23
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    sntp-time         5 s    561 kB  0 warnings
+== the example sntp-time for esp32-c3-supermini said 0, at 20:30:10.82
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    mqtt-publish      5 s    563 kB  0 warnings
+== the example mqtt-publish for esp32-c3-supermini said 0, at 20:30:16.43
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    mqtt-light        6 s    565 kB  0 warnings
+== the example mqtt-light for esp32-c3-supermini said 0, at 20:30:22.53
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    joining-wifi / wifi                    5 s   553 kB  0 warnings
+== the lesson joining-wifi for esp32-c3-supermini said 0, at 20:30:27.68
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    wifi-join        85 s    553 kB  0 warnings
+== the example wifi-join for esp32-c3-devkitm-1 said 0, at 20:31:53.26
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    http-get          6 s    562 kB  0 warnings
+== the example http-get for esp32-c3-devkitm-1 said 0, at 20:31:59.09
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    web-server        6 s    559 kB  0 warnings
+== the example web-server for esp32-c3-devkitm-1 said 0, at 20:32:05.70
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    web-led           7 s    561 kB  0 warnings
+== the example web-led for esp32-c3-devkitm-1 said 0, at 20:32:12.71
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    udp-messages      5 s    558 kB  0 warnings
+== the example udp-messages for esp32-c3-devkitm-1 said 0, at 20:32:17.60
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    sntp-time         5 s    561 kB  0 warnings
+== the example sntp-time for esp32-c3-devkitm-1 said 0, at 20:32:22.82
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    mqtt-publish      6 s    563 kB  0 warnings
+== the example mqtt-publish for esp32-c3-devkitm-1 said 0, at 20:32:28.75
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    mqtt-light        6 s    565 kB  0 warnings
+== the example mqtt-light for esp32-c3-devkitm-1 said 0, at 20:32:34.68
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    joining-wifi / wifi                    5 s   553 kB  0 warnings
+== the lesson joining-wifi for esp32-c3-devkitm-1 said 0, at 20:32:39.90
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    wifi-join       102 s    632 kB  0 warnings
+== the example wifi-join for esp32-c6-devkitc-1 said 0, at 20:34:22.23
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    http-get          6 s    642 kB  0 warnings
+== the example http-get for esp32-c6-devkitc-1 said 0, at 20:34:28.97
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    web-server        6 s    638 kB  0 warnings
+== the example web-server for esp32-c6-devkitc-1 said 0, at 20:34:35.52
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    web-led           7 s    640 kB  0 warnings
+== the example web-led for esp32-c6-devkitc-1 said 0, at 20:34:43.25
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    udp-messages      6 s    637 kB  0 warnings
+== the example udp-messages for esp32-c6-devkitc-1 said 0, at 20:34:49.84
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    sntp-time        12 s    640 kB  0 warnings
+== the example sntp-time for esp32-c6-devkitc-1 said 0, at 20:35:01.83
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    mqtt-publish     10 s    642 kB  0 warnings
+== the example mqtt-publish for esp32-c6-devkitc-1 said 0, at 20:35:12.67
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    mqtt-light        6 s    644 kB  0 warnings
+== the example mqtt-light for esp32-c6-devkitc-1 said 0, at 20:35:18.75
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    joining-wifi / wifi                    5 s   632 kB  0 warnings
+== the lesson joining-wifi for esp32-c6-devkitc-1 said 0, at 20:35:24.31
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    wifi-join       140 s    618 kB  0 warnings
+== the example wifi-join for esp32-devkit-v1 said 0, at 20:37:44.98
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    http-get         16 s    626 kB  0 warnings
+== the example http-get for esp32-devkit-v1 said 0, at 20:38:01.65
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    web-server       13 s    623 kB  0 warnings
+== the example web-server for esp32-devkit-v1 said 0, at 20:38:15.30
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    web-led          14 s    626 kB  0 warnings
+== the example web-led for esp32-devkit-v1 said 0, at 20:38:30.11
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    udp-messages     13 s    622 kB  0 warnings
+== the example udp-messages for esp32-devkit-v1 said 0, at 20:38:44.15
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    sntp-time        14 s    624 kB  0 warnings
+== the example sntp-time for esp32-devkit-v1 said 0, at 20:38:58.36
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    mqtt-publish     13 s    626 kB  0 warnings
+== the example mqtt-publish for esp32-devkit-v1 said 0, at 20:39:11.78
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    mqtt-light       14 s    629 kB  0 warnings
+== the example mqtt-light for esp32-devkit-v1 said 0, at 20:39:25.95
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    joining-wifi / wifi                   12 s   618 kB  0 warnings
+== the lesson joining-wifi for esp32-devkit-v1 said 0, at 20:39:38.99
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    wifi-join       187 s    726 kB  0 warnings
+== the example wifi-join for esp32-s3-devkitc-1 said 0, at 20:42:46.49
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    http-get         16 s    734 kB  0 warnings
+== the example http-get for esp32-s3-devkitc-1 said 0, at 20:43:03.11
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    web-server       19 s    731 kB  0 warnings
+== the example web-server for esp32-s3-devkitc-1 said 0, at 20:43:22.57
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    web-led          68 s    733 kB  0 warnings
+== the example web-led for esp32-s3-devkitc-1 said 0, at 20:44:33.80
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    udp-messages     16 s    730 kB  0 warnings
+== the example udp-messages for esp32-s3-devkitc-1 said 0, at 20:44:50.50
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    sntp-time        16 s    732 kB  0 warnings
+== the example sntp-time for esp32-s3-devkitc-1 said 0, at 20:45:06.83
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    mqtt-publish     14 s    734 kB  0 warnings
+== the example mqtt-publish for esp32-s3-devkitc-1 said 0, at 20:45:21.85
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    mqtt-light       15 s    737 kB  0 warnings
+== the example mqtt-light for esp32-s3-devkitc-1 said 0, at 20:45:37.73
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    joining-wifi / wifi                   13 s   726 kB  0 warnings
+== the lesson joining-wifi for esp32-s3-devkitc-1 said 0, at 20:45:52.98
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    wifi-join       178 s    634 kB  0 warnings
+== the example wifi-join for esp32-s2-mini said 0, at 20:48:51.31
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    http-get         14 s    643 kB  0 warnings
+== the example http-get for esp32-s2-mini said 0, at 20:49:06.51
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    web-server       20 s    640 kB  0 warnings
+== the example web-server for esp32-s2-mini said 0, at 20:49:26.96
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    web-led          16 s    641 kB  0 warnings
+== the example web-led for esp32-s2-mini said 0, at 20:49:43.76
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    udp-messages     16 s    639 kB  0 warnings
+== the example udp-messages for esp32-s2-mini said 0, at 20:50:00.42
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    sntp-time        15 s    641 kB  0 warnings
+== the example sntp-time for esp32-s2-mini said 0, at 20:50:15.81
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    mqtt-publish     16 s    643 kB  0 warnings
+== the example mqtt-publish for esp32-s2-mini said 0, at 20:50:31.96
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    mqtt-light       14 s    645 kB  0 warnings
+== the example mqtt-light for esp32-s2-mini said 0, at 20:50:46.19
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    joining-wifi / wifi                   14 s   634 kB  0 warnings
+== the lesson joining-wifi for esp32-s2-mini said 0, at 20:51:00.52
+== every program of every lesson, for esp32-c3-supermini
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    first-light / blink                   29 s    60 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            6 s    60 kB  0 warnings
+  ok    your-first-light / blink               5 s    58 kB  0 warnings
+  ok    the-editor / blink                     6 s    60 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  6 s    60 kB  0 warnings
+  ok    finding-a-mistake / three              7 s    60 kB  0 warnings
+  ok    looking-inside-a-word / inside         3 s    60 kB  0 warnings
+  ok    one-line-at-the-top / blink            6 s    60 kB  0 warnings
+  ok    the-board / blink                      6 s    60 kB  0 warnings
+  ok    the-light / colours                    6 s    60 kB  0 warnings
+  ok    the-light / own                        6 s    60 kB  0 warnings
+  ok    the-button / button                    6 s    60 kB  0 warnings
+  ok    pins-by-number / own                   6 s    60 kB  0 warnings
+  ok    analog-input / knob                    6 s    64 kB  0 warnings
+  ok    time-and-printing / hello              6 s    60 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          6 s    61 kB  0 warnings
+  ok    many-parts-one-bus / scan              6 s    62 kB  0 warnings
+  ok    many-parts-one-bus / station           7 s    66 kB  0 warnings
+  ok    the-sensors / dht                      6 s    61 kB  0 warnings
+  ok    displays-sound-and-motion / servo      6 s    60 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      6 s    60 kB  0 warnings
+  ok    a-part-of-your-own / own               6 s    60 kB  0 warnings
+  ok    every-so-often / two                   3 s    61 kB  0 warnings
+  ok    names-for-values / names               4 s    57 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             4 s    57 kB  0 warnings
+  ok    functions / functions                  4 s    57 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+== stopped here by hand at 20:54: the libraries had changed since this queue began, so every lesson was built by the second queue, with the tool of 20:48.
+
+
+==== the second queue ====
+== began at 20:54:25.56
+== two boards of one chip, turn about
+rp2040-zero          ok    kit-first-light     23 s     45 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light     25 s     36 kB  0 warnings its own name in it: True  the other board's: False its own program
+rp2040-zero          ok    kit-first-light      1 s     45 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      1 s     36 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      9 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light     34 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=0
+== two boards said 0, at 20:56:11.21
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-board-listens / listen             6 s    63 kB  0 warnings
+== the lesson the-board-listens for esp32-c3-supermini said 0, at 20:56:17.98
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    every-so-often / two                   5 s    61 kB  0 warnings
+== the lesson every-so-often for esp32-c3-supermini said 0, at 20:56:23.14
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    looking-inside-a-word / inside         6 s    60 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c3-supermini said 0, at 20:56:30.18
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-listen        7 s     63 kB  0 warnings
+== the example kit-listen for esp32-c3-supermini said 0, at 20:56:38.14
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-two-things     10 s     61 kB  0 warnings
+== the example kit-two-things for esp32-c3-supermini said 0, at 20:56:49.07
+== the libraries, for esp32-c3-supermini
+ESP32-C3 Super Mini: 34 Liyab library samples, 0 warnings, ok=true
+ESP32-C3 Super Mini: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-supermini said 0, at 20:57:01.62
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-board-listens / listen             9 s    63 kB  0 warnings
+== the lesson the-board-listens for esp32-c3-devkitm-1 said 0, at 20:57:11.89
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    every-so-often / two                   8 s    61 kB  0 warnings
+== the lesson every-so-often for esp32-c3-devkitm-1 said 0, at 20:57:20.98
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    looking-inside-a-word / inside         6 s    60 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c3-devkitm-1 said 0, at 20:57:28.89
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-listen        9 s     63 kB  0 warnings
+== the example kit-listen for esp32-c3-devkitm-1 said 0, at 20:57:38.11
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-two-things      7 s     61 kB  0 warnings
+== the example kit-two-things for esp32-c3-devkitm-1 said 0, at 20:57:45.53
+== the libraries, for esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 34 Liyab library samples, 0 warnings, ok=true
+ESP32-C3-DevKitM-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-devkitm-1 said 0, at 20:58:00.52
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-board-listens / listen            42 s    67 kB  0 warnings
+== the lesson the-board-listens for esp32-c6-devkitc-1 said 0, at 20:58:43.05
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    every-so-often / two                  11 s    65 kB  0 warnings
+== the lesson every-so-often for esp32-c6-devkitc-1 said 0, at 20:58:57.22
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    looking-inside-a-word / inside         7 s    64 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-c6-devkitc-1 said 0, at 20:59:05.24
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-listen        8 s     67 kB  0 warnings
+== the example kit-listen for esp32-c6-devkitc-1 said 0, at 20:59:13.85
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-two-things      6 s     65 kB  0 warnings
+== the example kit-two-things for esp32-c6-devkitc-1 said 0, at 20:59:21.14
+== the libraries, for esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 34 Liyab library samples, 0 warnings, ok=true
+ESP32-C6-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c6-devkitc-1 said 0, at 20:59:32.22
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-board-listens / listen            28 s    95 kB  0 warnings
+== the lesson the-board-listens for esp32-devkit-v1 said 0, at 21:00:00.93
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    every-so-often / two                   8 s    80 kB  0 warnings
+== the lesson every-so-often for esp32-devkit-v1 said 0, at 21:00:10.42
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    looking-inside-a-word / inside        10 s    79 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-devkit-v1 said 0, at 21:00:21.25
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-listen       10 s     95 kB  0 warnings
+== the example kit-listen for esp32-devkit-v1 said 0, at 21:00:32.35
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-two-things      8 s     80 kB  0 warnings
+== the example kit-two-things for esp32-devkit-v1 said 0, at 21:00:41.80
+== the libraries, for esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 34 Liyab library samples, 0 warnings, ok=true
+ESP32 DevKit V1 (WROOM-32): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-devkit-v1 said 0, at 21:00:56.46
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-board-listens / listen            21 s   165 kB  0 warnings
+== the lesson the-board-listens for esp32-s3-devkitc-1 said 0, at 21:01:18.68
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    every-so-often / two                   9 s   163 kB  0 warnings
+== the lesson every-so-often for esp32-s3-devkitc-1 said 0, at 21:01:29.11
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    looking-inside-a-word / inside        10 s   162 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-s3-devkitc-1 said 0, at 21:01:40.28
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-listen        9 s    165 kB  0 warnings
+== the example kit-listen for esp32-s3-devkitc-1 said 0, at 21:01:50.13
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-two-things     11 s    163 kB  0 warnings
+== the example kit-two-things for esp32-s3-devkitc-1 said 0, at 21:02:01.40
+== the libraries, for esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 34 Liyab library samples, 0 warnings, ok=true
+ESP32-S3-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s3-devkitc-1 said 0, at 21:02:16.07
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-board-listens / listen            17 s    84 kB  0 warnings
+== the lesson the-board-listens for esp32-s2-mini said 0, at 21:02:33.89
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    every-so-often / two                   9 s    82 kB  0 warnings
+== the lesson every-so-often for esp32-s2-mini said 0, at 21:02:43.63
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    looking-inside-a-word / inside         9 s    81 kB  0 warnings
+== the lesson looking-inside-a-word for esp32-s2-mini said 0, at 21:02:53.64
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-listen        9 s     84 kB  0 warnings
+== the example kit-listen for esp32-s2-mini said 0, at 21:03:03.46
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-two-things      8 s     82 kB  0 warnings
+== the example kit-two-things for esp32-s2-mini said 0, at 21:03:13.18
+== the libraries, for esp32-s2-mini
+ESP32-S2 Mini (Lolin): 34 Liyab library samples, 0 warnings, ok=true
+ESP32-S2 Mini (Lolin): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s2-mini said 0, at 21:03:28.97
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-board-listens / listen             9 s    47 kB  0 warnings
+== the lesson the-board-listens for rp2040-zero said 0, at 21:03:38.96
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    every-so-often / two                   7 s    45 kB  0 warnings
+== the lesson every-so-often for rp2040-zero said 0, at 21:03:46.91
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    looking-inside-a-word / inside         7 s    43 kB  0 warnings
+== the lesson looking-inside-a-word for rp2040-zero said 0, at 21:03:55.21
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-listen        8 s     47 kB  0 warnings
+== the example kit-listen for rp2040-zero said 0, at 21:04:03.61
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-two-things      6 s     45 kB  0 warnings
+== the example kit-two-things for rp2040-zero said 0, at 21:04:10.84
+== the libraries, for rp2040-zero
+Waveshare RP2040-Zero: 34 Liyab library samples, 0 warnings, ok=true
+== the libraries for rp2040-zero said 0, at 21:04:18.38
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-board-listens / listen             7 s    39 kB  0 warnings
+== the lesson the-board-listens for pico said 0, at 21:04:26.29
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    every-so-often / two                   6 s    36 kB  0 warnings
+== the lesson every-so-often for pico said 0, at 21:04:33.44
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    looking-inside-a-word / inside         6 s    35 kB  0 warnings
+== the lesson looking-inside-a-word for pico said 0, at 21:04:40.66
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-listen        7 s     39 kB  0 warnings
+== the example kit-listen for pico said 0, at 21:04:48.17
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-two-things      6 s     36 kB  0 warnings
+== the example kit-two-things for pico said 0, at 21:04:54.94
+== the libraries, for pico
+Raspberry Pi Pico: 34 Liyab library samples, 0 warnings, ok=true
+== the libraries for pico said 0, at 21:05:02.19
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-board-listens / listen            15 s    19 kB  0 warnings
+== the lesson the-board-listens for bluepill said 0, at 21:05:17.42
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    every-so-often / two                   5 s    16 kB  0 warnings
+== the lesson every-so-often for bluepill said 0, at 21:05:23.39
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    looking-inside-a-word / inside         6 s    14 kB  0 warnings
+== the lesson looking-inside-a-word for bluepill said 0, at 21:05:30.15
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-listen        5 s     19 kB  0 warnings
+== the example kit-listen for bluepill said 0, at 21:05:35.61
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-two-things      4 s     16 kB  0 warnings
+== the example kit-two-things for bluepill said 0, at 21:05:40.61
+== the libraries, for bluepill
+STM32 Blue Pill (STM32F103C8): 34 Liyab library samples, 0 warnings, ok=true
+== the libraries for bluepill said 0, at 21:05:46.03
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-board-listens / listen            16 s    20 kB  0 warnings
+== the lesson the-board-listens for blackpill-f411 said 0, at 21:06:02.29
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    every-so-often / two                   5 s    17 kB  0 warnings
+== the lesson every-so-often for blackpill-f411 said 0, at 21:06:07.89
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    looking-inside-a-word / inside         5 s    15 kB  0 warnings
+== the lesson looking-inside-a-word for blackpill-f411 said 0, at 21:06:13.59
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-listen        5 s     20 kB  0 warnings
+== the example kit-listen for blackpill-f411 said 0, at 21:06:18.80
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-two-things      5 s     17 kB  0 warnings
+== the example kit-two-things for blackpill-f411 said 0, at 21:06:24.19
+== the libraries, for blackpill-f411
+STM32 Black Pill (STM32F411CE): 34 Liyab library samples, 0 warnings, ok=true
+== the libraries for blackpill-f411 said 0, at 21:06:29.29
+== every program of every lesson, for esp32-c3-supermini
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    first-light / blink                    5 s    60 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    60 kB  0 warnings
+  ok    your-first-light / blink               1 s    58 kB  0 warnings
+  ok    the-editor / blink                     4 s    60 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  5 s    60 kB  0 warnings
+  ok    finding-a-mistake / three              5 s    60 kB  0 warnings
+  ok    looking-inside-a-word / inside         2 s    60 kB  0 warnings
+  ok    one-line-at-the-top / blink            5 s    60 kB  0 warnings
+  ok    the-board / blink                      5 s    60 kB  0 warnings
+  ok    the-light / colours                    5 s    60 kB  0 warnings
+  ok    the-light / own                        5 s    60 kB  0 warnings
+  ok    the-button / button                    5 s    60 kB  0 warnings
+  ok    pins-by-number / own                   5 s    60 kB  0 warnings
+  ok    analog-input / knob                    5 s    64 kB  0 warnings
+  ok    time-and-printing / hello              5 s    60 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          5 s    61 kB  0 warnings
+  ok    many-parts-one-bus / scan              6 s    62 kB  0 warnings
+  ok    many-parts-one-bus / station           5 s    66 kB  0 warnings
+  ok    the-sensors / dht                      5 s    61 kB  0 warnings
+  ok    displays-sound-and-motion / servo      5 s    60 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      5 s    60 kB  0 warnings
+  ok    a-part-of-your-own / own               5 s    60 kB  0 warnings
+  ok    every-so-often / two                   2 s    61 kB  0 warnings
+  ok    the-board-listens / listen             2 s    63 kB  0 warnings
+  ok    names-for-values / names               1 s    57 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             1 s    57 kB  0 warnings
+  ok    functions / functions                  1 s    57 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               2 s    58 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               6 s    58 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    choosing-and-repeating / flow          7 s    58 kB  0 warnings
+  ok    choosing-and-repeating / number    fails as it should: [E0308] line 23: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / five           fails as it should: [E0308] line 26: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / together           5 s    58 kB  0 warnings
+  ok    slices / slices                        5 s    58 kB  0 warnings
+  ok    text-on-a-chip / string            fails as it should: [E0425] line 18: This type needs memory that grows, and a chip has none to give
+  ok    text-on-a-chip / text                  5 s    58 kB  0 warnings
+  ok    structs / half                     fails as it should: [E0308] line 30: A value of one kind is used where another kind is wanted
+  ok    structs / reading                      5 s    79 kB  0 warnings
+  ok    methods / blinker                      4 s    58 kB  0 warnings
+  ok    methods / fixed                    fails as it should: [E0596] line 50: This was not declared as something that changes
+  ok    enums / modes                          9 s    59 kB  0 warnings
+  ok    match / air                            5 s    57 kB  0 warnings
+  ok    match / missing                    fails as it should: [E0004] line 30: This match leaves a case out
+  ok    option / found                         5 s    58 kB  0 warnings
+  ok    option / plus                      fails as it should: [E0369] line 39: This value may not be there, so it cannot be used as if it were
+  ok    result / ignored                   fails as it should: [E0277] line 54: The question mark has nobody to hand the failure to
+  ok    result / parse                         4 s    58 kB  0 warnings
+  ok    traits / half                      fails as it should: [E0046] line 47: This impl leaves out part of what the trait asks for
+  ok    traits / sensors                       5 s    57 kB  0 warnings
+  ok    generics / anything                fails as it should: [E0369] line 16: A type that could be anything cannot be assumed to do this
+  ok    generics / largest                     5 s    58 kB  0 warnings
+  ok    closures / fixed                   fails as it should: [E0596] line 31: This was not declared as something that changes
+  ok    closures / jobs                        5 s    58 kB  0 warnings
+  ok    iterators / readings                   4 s    58 kB  0 warnings
+  ok    iterators / sum                    fails as it should: [E0277] line 20: This type cannot do what is asked of it here
+  ok    const-and-static / changed         fails as it should: [E0070] line 43: A value is given to something that cannot hold one
+  ok    const-and-static / limits              4 s    57 kB  0 warnings
+  ok    bits / nine                        fails as it should: [arithmetic_overflow] line 25: This sum can never fit in its type
+  ok    bits / switches                        4 s    58 kB  0 warnings
+  ok    integer-overflow / big             fails as it should: [overflowing_literals] line 18: This number does not fit in the type
+  ok    integer-overflow / edges               4 s    57 kB  0 warnings
+  ok    converting / into                  fails as it should: [E0277] line 22: This conversion could lose part of the number, so it is not done quietly
+  ok    converting / sizes                     4 s    78 kB  0 warnings
+  ok    heapless / room                        4 s    58 kB  0 warnings
+  ok    shadowing-and-scope / outside      fails as it should: [E0425] line 28: There is no value with this name here
+  ok    shadowing-and-scope / scope            5 s    58 kB  0 warnings
+  ok    panic / brackets                       5 s    58 kB  0 warnings
+  ok    panic / known                      fails as it should: [unconditional_panic] line 29: This line would stop the program every time it ran
+  ok    fractions / millivolts                 4 s    77 kB  0 warnings
+  ok    fractions / mixed                  fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    what-is-inside-the-chip / inside       6 s    60 kB  0 warnings
+  ok    the-memory-map / map                   6 s    60 kB  0 warnings
+  ok    a-register-is-a-row-of-switches / row     7 s    60 kB  0 warnings
+  ok    one-bit-at-a-time / bits               6 s    60 kB  0 warnings
+  ok    blink-with-no-hal / blink              7 s    60 kB  0 warnings
+  ok    measuring-a-voltage / adc              4 s    59 kB  0 warnings
+  ok    a-knob / knob                          4 s    60 kB  0 warnings
+  ok    reading-a-battery / battery            4 s    60 kB  0 warnings
+  ok    a-light-sensor / ldr                   6 s    60 kB  0 warnings
+  ok    a-thermistor / heat                    4 s    80 kB  0 warnings
+  ok    a-joystick / stick                     5 s    60 kB  0 warnings
+  ok    soil-moisture / soil                   5 s    59 kB  0 warnings
+  ok    a-gas-sensor / gas                     5 s    60 kB  0 warnings
+  ok    an-led-of-your-own / led               5 s    58 kB  0 warnings
+  ok    debouncing / steady                    5 s    59 kB  0 warnings
+  ok    a-button-by-interrupt / main           5 s    60 kB  0 warnings
+  ok    pwm / pwm                              5 s    58 kB  0 warnings
+  ok    fading-an-led / fade                   5 s    64 kB  0 warnings
+  ok    an-rgb-led / colours                   5 s    64 kB  0 warnings
+  ok    a-buzzer / tune                        5 s    58 kB  0 warnings
+  ok    a-servo / servo                        4 s    64 kB  0 warnings
+  ok    a-dc-motor / motor                     7 s    65 kB  0 warnings
+  ok    a-stepper-motor / steps                4 s    59 kB  0 warnings
+  ok    a-relay / relay                        4 s    59 kB  0 warnings
+  ok    a-motion-sensor / pir                  5 s    59 kB  0 warnings
+  ok    distance-by-sound / echo               4 s    60 kB  0 warnings
+  ok    a-rotary-encoder / knob                4 s    59 kB  0 warnings
+  ok    switches-of-other-kinds / switch       4 s    59 kB  0 warnings
+  ok    modules-with-a-threshold / module      4 s    60 kB  0 warnings
+  ok    a-dht22 / dht                          4 s    60 kB  0 warnings
+  ok    a-four-digit-display / digits          4 s    59 kB  0 warnings
+  ok    a-shift-register / shift               5 s    59 kB  0 warnings
+  ok    a-keypad / keys                        5 s    59 kB  0 warnings
+  ok    one-wire / wire                        4 s    79 kB  0 warnings
+  ok    a-load-cell / scale                    9 s    59 kB  0 warnings
+  ok    an-infrared-remote / remote            4 s    59 kB  0 warnings
+  ok    i2c / bus                              4 s    74 kB  0 warnings
+  ok    scanning-the-bus / scan                4 s    74 kB  0 warnings
+  ok    reading-a-register / register          4 s    75 kB  0 warnings
+  ok    bme280 / air                          22 s    98 kB  0 warnings
+  ok    aht20 / aht                            5 s    94 kB  0 warnings
+  ok    mpu6050 / motion                       5 s    94 kB  0 warnings
+  ok    a-real-time-clock / clock              5 s    74 kB  0 warnings
+  ok    an-oled-display / oled                35 s    85 kB  0 warnings
+  ok    drawing-on-a-display / shapes          6 s    83 kB  0 warnings
+  ok    a-character-lcd / lcd                  5 s    74 kB  0 warnings
+  ok    sht31 / sht                            5 s    94 kB  0 warnings
+  ok    current-and-power / power              5 s    74 kB  0 warnings
+  ok    a-finer-converter / adc                5 s    74 kB  0 warnings
+  ok    more-pins / pins                       5 s    74 kB  0 warnings
+  ok    a-colour-sensor / colour               5 s    74 kB  0 warnings
+  ok    a-compass / compass                    4 s    94 kB  0 warnings
+  ok    a-thermometer-that-does-not-touch / glow     4 s    94 kB  0 warnings
+  ok    memory-that-survives / memory          4 s    74 kB  0 warnings
+  ok    carbon-dioxide / air                   4 s    95 kB  0 warnings
+  ok    spi / spi                              7 s    71 kB  0 warnings
+  ok    spi-loopback / loop                    5 s    71 kB  0 warnings
+  ok    an-led-matrix / matrix                 4 s    69 kB  0 warnings
+  ok    an-rfid-reader / rfid                  4 s    72 kB  0 warnings
+  ok    uart / uart                            4 s    74 kB  0 warnings
+  ok    reading-a-line / line                  4 s    74 kB  0 warnings
+  ok    a-gps-module / gps                     5 s   115 kB  0 warnings
+  ok    dust-in-the-air / dust                 4 s    73 kB  0 warnings
+  ok    question-and-answer / ask              5 s    74 kB  0 warnings
+  ok    a-button / button                      4 s    58 kB  0 warnings
+  ok    two-things-at-once / tasks            19 s    78 kB  0 warnings
+  ok    boards-that-talk / now                21 s   489 kB  0 warnings
+  ok    joining-wifi / wifi                    2 s   553 kB  0 warnings
+  ok    the-adc-of-an-esp32 / main             4 s    60 kB  0 warnings
+  ok    scanning-for-networks / main           7 s   493 kB  0 warnings
+  ok    dns / main                            13 s   562 kB  0 warnings
+  ok    tcp-by-hand / main                     8 s   562 kB  0 warnings
+  ok    http-by-hand / main                    8 s   562 kB  0 warnings
+  ok    a-web-server / main                    8 s   559 kB  0 warnings
+  ok    a-light-from-a-phone / main            8 s   561 kB  0 warnings
+  ok    udp / main                             8 s   558 kB  0 warnings
+  ok    time-from-the-internet / main          8 s   561 kB  0 warnings
+  ok    mqtt-a-sensor-that-reports / main      8 s   563 kB  0 warnings
+  ok    mqtt-a-light-that-listens / main       9 s   565 kB  0 warnings
+  ok    esp-now-to-one-board / main            7 s   488 kB  0 warnings
+  ok    esp-now-many-sensors / hub             6 s   484 kB  0 warnings
+  ok    esp-now-many-sensors / sensor          6 s   488 kB  0 warnings
+  ok    deep-sleep / main                      5 s    63 kB  0 warnings
+  ok    what-a-future-is / forgot              5 s    78 kB  1 warnings
+  ok    what-a-future-is / main                5 s    78 kB  0 warnings
+  ok    timers-and-tickers / main              5 s    79 kB  0 warnings
+  ok    timeouts / main                        5 s    77 kB  0 warnings
+  ok    channels / main                        6 s    81 kB  0 warnings
+  ok    signals / main                         5 s    77 kB  0 warnings
+  ok    async-pins / main                      6 s    80 kB  0 warnings
+  ok    join-and-select / main                 5 s    81 kB  0 warnings
+  ok    a-mutex-that-waits / main              6 s    80 kB  0 warnings
+  ok    blocking-in-async / main               6 s    79 kB  0 warnings
+  ok    one-sketch-two-boards / knob           6 s    64 kB  0 warnings
+== every lesson for esp32-c3-supermini said 0, at 21:21:26.00
+== every example, for esp32-c3-supermini
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-blink         6 s     60 kB  0 warnings
+  ok    kit-hello         6 s     60 kB  0 warnings
+  ok    kit-first-light      2 s     61 kB  0 warnings
+  ok    kit-button        7 s     60 kB  0 warnings
+  ok    kit-two-things      2 s     61 kB  0 warnings
+  ok    kit-listen        3 s     63 kB  0 warnings
+  ok    kit-colours       6 s     60 kB  0 warnings
+  ok    kit-own-led       6 s     60 kB  0 warnings
+  ok    kit-knob          6 s     64 kB  0 warnings
+  ok    kit-traffic-light      6 s     60 kB  0 warnings
+  ok    kit-dice          7 s     60 kB  0 warnings
+  ok    kit-ultrasonic      7 s     61 kB  0 warnings
+  ok    kit-dht22         6 s     61 kB  0 warnings
+  ok    kit-ds18b20       7 s     61 kB  0 warnings
+  ok    kit-i2c-scan      6 s     62 kB  0 warnings
+  ok    kit-bh1750        6 s     62 kB  0 warnings
+  ok    kit-sht31         6 s     62 kB  0 warnings
+  ok    kit-aht20         7 s     62 kB  0 warnings
+  ok    kit-bme280        8 s     65 kB  0 warnings
+  ok    kit-mpu6050       7 s     63 kB  0 warnings
+  ok    kit-clock         6 s     63 kB  0 warnings
+  ok    kit-hx711         6 s     61 kB  0 warnings
+  ok    kit-ir-remote      7 s     60 kB  0 warnings
+  ok    kit-encoder       7 s     61 kB  0 warnings
+  ok    kit-keypad        7 s     61 kB  0 warnings
+  ok    kit-ads1115       6 s     62 kB  0 warnings
+  ok    kit-ina219        6 s     62 kB  0 warnings
+  ok    kit-lm75          6 s     62 kB  0 warnings
+  ok    kit-pir           6 s     60 kB  0 warnings
+  ok    kit-soil          7 s     65 kB  0 warnings
+  ok    kit-oled          6 s     63 kB  0 warnings
+  ok    kit-lcd           8 s     63 kB  0 warnings
+  ok    kit-tm1637        6 s     61 kB  0 warnings
+  ok    kit-matrix        6 s     61 kB  0 warnings
+  ok    kit-buzzer        7 s     60 kB  0 warnings
+  ok    kit-servo         8 s     60 kB  0 warnings
+  ok    kit-stepper       7 s     61 kB  0 warnings
+  ok    kit-shift-register      8 s     60 kB  0 warnings
+  ok    kit-pcf8574       7 s     62 kB  0 warnings
+  ok    kit-relay         6 s     60 kB  0 warnings
+  ok    kit-thermometer      7 s     64 kB  0 warnings
+  ok    kit-parking       7 s     61 kB  0 warnings
+  ok    kit-night-light      7 s     65 kB  0 warnings
+  ok    kit-reaction      8 s     61 kB  0 warnings
+  ok    kit-desk-clock      7 s     63 kB  0 warnings
+  ok    kit-weather-station      8 s     66 kB  0 warnings
+  ok    kit-knob-servo      8 s     65 kB  0 warnings
+  ok    kit-plant-watcher      8 s     65 kB  0 warnings
+  ok    blink             6 s     58 kB  0 warnings
+  ok    hello             5 s     57 kB  0 warnings
+  ok    button            4 s     58 kB  0 warnings
+  ok    led-resistor      4 s     58 kB  0 warnings
+  ok    pwm-fade          6 s     64 kB  0 warnings
+  ok    pwm-by-hand       7 s     58 kB  0 warnings
+  ok    rgb-led           5 s     64 kB  0 warnings
+  ok    buzzer            4 s     58 kB  0 warnings
+  ok    debounce          5 s     59 kB  0 warnings
+  ok    button-interrupt      4 s     60 kB  0 warnings
+  ok    rotary-encoder      5 s     59 kB  0 warnings
+  ok    keypad            6 s     59 kB  0 warnings
+  ok    adc-read          5 s     59 kB  0 warnings
+  ok    potentiometer      4 s     60 kB  0 warnings
+  ok    millivolts        4 s     60 kB  0 warnings
+  ok    ldr               4 s     60 kB  0 warnings
+  ok    thermistor        5 s     80 kB  0 warnings
+  ok    joystick          4 s     60 kB  0 warnings
+  ok    soil-moisture      4 s     59 kB  0 warnings
+  ok    gas-sensor        8 s     60 kB  0 warnings
+  ok    servo             5 s     64 kB  0 warnings
+  ok    dc-motor          6 s     65 kB  0 warnings
+  ok    stepper           5 s     59 kB  0 warnings
+  ok    relay             5 s     59 kB  0 warnings
+  ok    pir               5 s     59 kB  0 warnings
+  ok    switch-sensors      5 s     59 kB  0 warnings
+  ok    comparator-modules      5 s     60 kB  0 warnings
+  ok    ir-receiver       5 s     59 kB  0 warnings
+  ok    ultrasonic        5 s     60 kB  0 warnings
+  ok    mpu6050           5 s     94 kB  0 warnings
+  ok    compass           4 s     94 kB  0 warnings
+  ok    gps               6 s    115 kB  0 warnings
+  ok    dht22             4 s     60 kB  0 warnings
+  ok    ds18b20           5 s     79 kB  0 warnings
+  ok    sht31             5 s     94 kB  0 warnings
+  ok    aht20             4 s     94 kB  0 warnings
+  ok    bme280            5 s     98 kB  0 warnings
+  ok    ir-thermometer      4 s     94 kB  0 warnings
+  ok    co2               5 s     95 kB  0 warnings
+  ok    thermocouple      4 s     71 kB  0 warnings
+  ok    dust              5 s     73 kB  0 warnings
+  ok    co2-uart          4 s     74 kB  0 warnings
+  ok    hx711             4 s     59 kB  0 warnings
+  ok    ina219            5 s     74 kB  0 warnings
+  ok    ads1115           5 s     74 kB  0 warnings
+  ok    bh1750            4 s     74 kB  0 warnings
+  ok    tcs34725          4 s     74 kB  0 warnings
+  ok    tm1637            4 s     59 kB  0 warnings
+  ok    shift-register      4 s     59 kB  0 warnings
+  ok    oled-text         8 s     85 kB  0 warnings
+  ok    oled-shapes       6 s     83 kB  0 warnings
+  ok    lcd1602           5 s     74 kB  0 warnings
+  ok    led-matrix        5 s     69 kB  0 warnings
+  ok    i2c-scan          5 s     74 kB  0 warnings
+  ok    i2c-register      5 s     75 kB  0 warnings
+  ok    pcf8574           5 s     74 kB  0 warnings
+  ok    spi-loopback      5 s     71 kB  0 warnings
+  ok    rfid              6 s     72 kB  0 warnings
+  ok    uart-echo         5 s     74 kB  0 warnings
+  ok    uart-line         6 s     74 kB  0 warnings
+  ok    ds3231            5 s     74 kB  0 warnings
+  ok    eeprom            4 s     74 kB  0 warnings
+  ok    two-tasks         5 s     78 kB  0 warnings
+  ok    async-future      6 s     78 kB  0 warnings
+  ok    async-ticker      7 s     79 kB  0 warnings
+  ok    async-join-select      5 s     81 kB  0 warnings
+  ok    async-timeout      7 s     77 kB  0 warnings
+  ok    async-channel      6 s     81 kB  0 warnings
+  ok    async-signal      6 s     77 kB  0 warnings
+  ok    async-mutex       6 s     80 kB  0 warnings
+  ok    async-button      6 s     80 kB  0 warnings
+  ok    async-blocking      5 s     79 kB  0 warnings
+  ok    wifi-join         2 s    553 kB  0 warnings
+  ok    wifi-scan         7 s    493 kB  0 warnings
+  ok    http-get          3 s    562 kB  0 warnings
+  ok    web-server        2 s    559 kB  0 warnings
+  ok    web-led           2 s    561 kB  0 warnings
+  ok    udp-messages      2 s    558 kB  0 warnings
+  ok    sntp-time         2 s    561 kB  0 warnings
+  ok    mqtt-publish      2 s    563 kB  0 warnings
+  ok    mqtt-light        2 s    565 kB  0 warnings
+  ok    esp-now           7 s    489 kB  0 warnings
+  ok    esp-now-peer      6 s    488 kB  0 warnings
+  ok    esp-now-sensor      6 s    488 kB  0 warnings
+  ok    esp-now-hub       6 s    484 kB  0 warnings
+  ok    deep-sleep        5 s     63 kB  0 warnings
+== every example for esp32-c3-supermini said 0, at 21:33:37.74
+== every program of every lesson, for rp2040-zero
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    first-light / blink                    9 s    43 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            9 s    44 kB  0 warnings
+  ok    the-editor / blink                     9 s    43 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  9 s    43 kB  0 warnings
+  ok    finding-a-mistake / three              8 s    43 kB  0 warnings
+  ok    looking-inside-a-word / inside         2 s    43 kB  0 warnings
+  ok    one-line-at-the-top / blink            9 s    43 kB  0 warnings
+  ok    the-board / blink                      9 s    43 kB  0 warnings
+  ok    the-light / colours                    8 s    43 kB  0 warnings
+  ok    the-light / own                        9 s    45 kB  0 warnings
+  ok    the-button / button                    8 s    44 kB  0 warnings
+  ok    pins-by-number / own                   8 s    45 kB  0 warnings
+  ok    analog-input / knob                    7 s    44 kB  0 warnings
+  ok    time-and-printing / hello              8 s    44 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          8 s    45 kB  0 warnings
+  ok    many-parts-one-bus / scan              7 s    46 kB  0 warnings
+  ok    many-parts-one-bus / station           8 s    48 kB  0 warnings
+  ok    the-sensors / dht                      7 s    45 kB  0 warnings
+  ok    displays-sound-and-motion / servo      7 s    44 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      8 s    43 kB  0 warnings
+  ok    a-part-of-your-own / own               8 s    44 kB  0 warnings
+  ok    every-so-often / two                   2 s    45 kB  0 warnings
+  ok    the-board-listens / listen             2 s    47 kB  0 warnings
+  ok    what-is-inside-the-chip / inside       7 s    43 kB  0 warnings
+  ok    the-memory-map / map                   7 s    43 kB  0 warnings
+  ok    a-register-is-a-row-of-switches / row     7 s    44 kB  0 warnings
+  ok    one-bit-at-a-time / bits               7 s    43 kB  0 warnings
+  ok    blink-with-no-hal / blink              7 s    44 kB  0 warnings
+  ok    the-rp2040 / colours                   8 s    43 kB  0 warnings
+  ok    a-board-that-is-a-drive / blink        9 s    43 kB  0 warnings
+  ok    one-sketch-two-boards / knob           8 s    44 kB  0 warnings
+  ok    the-rp2040-without-the-kit / blink     8 s    12 kB  0 warnings
+  ok    the-rp2040-without-the-kit / two       4 s    13 kB  0 warnings
+== every lesson for rp2040-zero said 0, at 21:37:55.63
+== every example, for rp2040-zero
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-blink         7 s     43 kB  0 warnings
+  ok    kit-hello         7 s     44 kB  0 warnings
+  ok    kit-first-light      2 s     45 kB  0 warnings
+  ok    kit-button        9 s     44 kB  0 warnings
+  ok    kit-two-things      2 s     45 kB  0 warnings
+  ok    kit-listen        2 s     47 kB  0 warnings
+  ok    kit-colours       8 s     43 kB  0 warnings
+  ok    kit-own-led       9 s     45 kB  0 warnings
+  ok    kit-knob         10 s     44 kB  0 warnings
+  ok    kit-traffic-light      9 s     44 kB  0 warnings
+  ok    kit-dice          8 s     44 kB  0 warnings
+  ok    kit-ultrasonic      9 s     45 kB  0 warnings
+  ok    kit-dht22         9 s     45 kB  0 warnings
+  ok    kit-ds18b20       8 s     45 kB  0 warnings
+  ok    kit-i2c-scan     10 s     46 kB  0 warnings
+  ok    kit-bh1750       10 s     45 kB  0 warnings
+  ok    kit-sht31         9 s     46 kB  0 warnings
+  ok    kit-aht20         8 s     46 kB  0 warnings
+  ok    kit-bme280        9 s     48 kB  0 warnings
+  ok    kit-mpu6050       9 s     47 kB  0 warnings
+  ok    kit-clock         9 s     47 kB  0 warnings
+  ok    kit-hx711        11 s     45 kB  0 warnings
+  ok    kit-ir-remote      8 s     44 kB  0 warnings
+  ok    kit-encoder       9 s     45 kB  0 warnings
+  ok    kit-keypad        8 s     45 kB  0 warnings
+  ok    kit-ads1115       7 s     46 kB  0 warnings
+  ok    kit-ina219        7 s     46 kB  0 warnings
+  ok    kit-lm75          6 s     45 kB  0 warnings
+  ok    kit-pir           9 s     44 kB  0 warnings
+  ok    kit-soil          7 s     44 kB  0 warnings
+  ok    kit-oled          8 s     47 kB  0 warnings
+  ok    kit-lcd           7 s     46 kB  0 warnings
+  ok    kit-tm1637        6 s     45 kB  0 warnings
+  ok    kit-matrix        7 s     45 kB  0 warnings
+  ok    kit-buzzer        7 s     44 kB  0 warnings
+  ok    kit-servo         7 s     44 kB  0 warnings
+  ok    kit-stepper       7 s     45 kB  0 warnings
+  ok    kit-shift-register      8 s     44 kB  0 warnings
+  ok    kit-pcf8574       7 s     46 kB  0 warnings
+  ok    kit-relay         7 s     44 kB  0 warnings
+  ok    kit-thermometer      7 s     47 kB  0 warnings
+  ok    kit-parking       7 s     45 kB  0 warnings
+  ok    kit-night-light      8 s     45 kB  0 warnings
+  ok    kit-reaction      7 s     44 kB  0 warnings
+  ok    kit-desk-clock      7 s     46 kB  0 warnings
+  ok    kit-weather-station      9 s     48 kB  0 warnings
+  ok    kit-knob-servo      7 s     45 kB  0 warnings
+  ok    kit-plant-watcher      7 s     45 kB  0 warnings
+  ok    rp-blink          3 s     12 kB  0 warnings
+  ok    rp-two-tasks      4 s     13 kB  0 warnings
+== every example for rp2040-zero said 0, at 21:44:10.85
+== all of it is over, at 21:44:10.85
+ended with 0  
+
+
+==== the third queue ====
+== began at 21:44:12.21
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-board-listens / listen             2 s    63 kB  0 warnings
+== the lesson the-board-listens for esp32-c3-supermini said 0, at 21:44:15.33
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-listen        2 s     63 kB  0 warnings
+== the example kit-listen for esp32-c3-supermini said 0, at 21:44:17.65
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-board-listens / listen             5 s    63 kB  0 warnings
+== the lesson the-board-listens for esp32-c3-devkitm-1 said 0, at 21:44:23.23
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-listen        2 s     63 kB  0 warnings
+== the example kit-listen for esp32-c3-devkitm-1 said 0, at 21:44:25.70
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-board-listens / listen             2 s    67 kB  0 warnings
+== the lesson the-board-listens for esp32-c6-devkitc-1 said 0, at 21:44:28.16
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-listen        2 s     67 kB  0 warnings
+== the example kit-listen for esp32-c6-devkitc-1 said 0, at 21:44:30.91
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-board-listens / listen             3 s    95 kB  0 warnings
+== the lesson the-board-listens for esp32-devkit-v1 said 0, at 21:44:34.61
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-listen        3 s     95 kB  0 warnings
+== the example kit-listen for esp32-devkit-v1 said 0, at 21:44:37.94
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-board-listens / listen             3 s   165 kB  0 warnings
+== the lesson the-board-listens for esp32-s3-devkitc-1 said 0, at 21:44:41.43
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-listen        3 s    165 kB  0 warnings
+== the example kit-listen for esp32-s3-devkitc-1 said 0, at 21:44:44.83
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-board-listens / listen             3 s    84 kB  0 warnings
+== the lesson the-board-listens for esp32-s2-mini said 0, at 21:44:48.24
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-listen        3 s     84 kB  0 warnings
+== the example kit-listen for esp32-s2-mini said 0, at 21:44:51.58
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-board-listens / listen             2 s    47 kB  0 warnings
+== the lesson the-board-listens for rp2040-zero said 0, at 21:44:53.57
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-listen        2 s     47 kB  0 warnings
+== the example kit-listen for rp2040-zero said 0, at 21:44:55.81
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-board-listens / listen             2 s    39 kB  0 warnings
+== the lesson the-board-listens for pico said 0, at 21:44:57.81
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-listen        1 s     39 kB  0 warnings
+== the example kit-listen for pico said 0, at 21:44:59.76
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-board-listens / listen             3 s    19 kB  0 warnings
+== the lesson the-board-listens for bluepill said 0, at 21:45:03.16
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-listen        2 s     19 kB  0 warnings
+== the example kit-listen for bluepill said 0, at 21:45:05.23
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-board-listens / listen             2 s    20 kB  0 warnings
+== the lesson the-board-listens for blackpill-f411 said 0, at 21:45:07.47
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-listen        2 s     20 kB  0 warnings
+== the example kit-listen for blackpill-f411 said 0, at 21:45:09.72
+== all of it is over, at 21:45:09.72
+ended with 0  

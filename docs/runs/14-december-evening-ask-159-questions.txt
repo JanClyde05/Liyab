@@ -1,0 +1,165 @@
+The 159 questions that were put to Ask on the evening of 14 December 2026, in two batches of 85 and 74, with
+the answer each gets from the liyab-check that is handed over: the name of the recording she speaks, which is
+the name of her note, of a library (kit-), of a word of one (word-), of a board (board-, led-) or of an error
+(code-). At first 13 had no note and 9 went to the wrong one: `docs/TESTS.md` says which were mended and which
+two were left.
+
+what is a for loop                                           ask/for
+how do I make a function                                     ask/functions
+what is an array                                             ask/arrays
+what does & mean                                             ask/borrowing
+what is a struct                                             ask/structs
+how to convert an integer to a float                         ask/casting
+what is ownership                                            ask/ownership
+what is a macro                                              ask/macros
+difference between let and const                             ask/constants
+what is u8                                                   ask/integers
+how do I use if else                                         ask/if
+what is a string                                             ask/strings
+how do I join two strings                                    ask/strings
+what is a pointer                                            ask/c-vs-rust
+difference between while and loop                            ask/while
+how do I use match                                           ask/match
+what is an enum                                              ask/enums
+what is Option                                               ask/option
+what is Result                                               ask/result
+what does unwrap do                                          ask/unwrap
+how do I handle errors                                       ask/result
+what is a trait                                              ask/traits
+what are generics                                            ask/generics
+what is a closure                                            ask/closures
+what is an iterator                                          ask/iterators
+what is a module                                             ask/modules
+what is recursion                                            ask/recursion
+bitwise operators                                            ask/bits
+what is hexadecimal                                          ask/hex-binary
+what happens on overflow                                     ask/overflow
+global variable                                              ask/constants
+what is an interrupt                                         ask/interrupts
+what is PWM                                                  ask/pwm
+how do I read an analog value                                ask/adc
+what is SPI                                                  ask/spi
+what is a pull-up resistor                                   ask/pull-up
+what resistor do I need for an LED                           ask/led
+what is a transistor                                         ask/transistor
+what is a relay                                              ask/relay
+how do I make the board sleep                                ask/sleep
+what is a watchdog                                           ask/watchdog
+stack and heap                                               ask/heap
+what is a bit                                                ask/bits
+how do I count in binary                                     ask/hex-binary
+what is an algorithm                                         ask/algorithm
+how do I sort numbers                                        ask/sorting
+what is a boolean                                            ask/bool
+how do I print a variable                                    ask/format
+what is a compiler                                           ask/compiler
+why is rust safe                                             ask/why-rust
+what is a semicolon for                                      ask/semicolon
+what does pub mean                                           ask/visibility
+what is impl                                                 ask/methods
+what is self                                                 ask/self
+what is a tuple                                              ask/tuples
+how do I comment code                                        ask/comments
+what is the difference between u32 and i32                   ask/integers
+how do I get a random number                                 ask/random
+how do I measure time                                        ask/timers
+what is a breadboard                                         ask/breadboard
+what is ground                                               ask/common-ground
+what is voltage                                              ask/ohms-law
+how do I use a button                                        ask/button
+my code does not compile                                     ask/errors
+what is a library                                            ask/crates
+how do I upload                                              ask/upload
+the board is not detected                                    ask/ports
+what is a baud rate                                          ask/uart
+what is a variable                                           ask/variables
+what is a constant                                           ask/constants
+how to divide numbers                                        ask/division
+what is modulo                                               ask/division
+what is a while loop                                         ask/while
+how to exit a loop                                           ask/break
+what is a vector                                             ask/heapless
+what is a slice                                              ask/slices
+what is a lifetime                                           ask/lifetimes
+what is async                                                ask/async
+what is a thread                                             ask/threads
+what is a mutex                                              ask/async-mutex
+what is DMA                                                  ask/dma
+what is a timer                                              ask/timers
+what is a state machine                                      ask/state-machine
+how do I debug                                               ask/debugging
+what is a breakpoint                                         ask/simulator
+how do I connect to wifi                                     ask/wifi
+how do I make a web server                                   ask/web-server
+how do I send data to the cloud                              ask/mqtt
+what is MQTT                                                 ask/mqtt
+how do I read a temperature sensor                           ask/temperature
+how do I use an ultrasonic sensor                            ask/kit-ultrasonic
+how do I control a servo                                     ask/kit-servo
+how do I drive a motor                                       ask/motor
+how do I use an OLED display                                 ask/kit-oled
+how do I show text on an LCD                                 ask/kit-lcd
+what is an RTC                                               ask/rtc
+how do I save a value when power is off                      ask/eeprom
+how do I use bluetooth                                       ask/ble
+what is ESP-NOW                                              ask/esp-now
+how do I update over the air                                 ask/ota
+what pins can I use                                          ask/gpio
+which pin is the LED                                         ask/led-esp32-c3-supermini
+what is GPIO                                                 ask/gpio
+why does my LED not light                                    ask/led
+my sensor reads zero                                         ask/i2c-scan
+the upload failed                                            ask/boot-mode
+what does this error mean                                    ask/verify-first
+what is a panic                                              ask/panic
+why does it say borrowed value does not live long enough     ask/lifetimes
+cannot find value in this scope                              ask/scope
+expected u32 found i32                                       ask/mismatched-types
+unused variable warning                                      ask/warnings
+what is cargo                                                ask/crates
+how do I add a library                                       ask/add-library
+how do I open an example                                     ask/examples-list
+how do I save my sketch                                      ask/save-sketch
+how do I change the board                                    ask/choose-board
+how do I zoom the editor                                     ask/shortcuts
+how do I step through my code                                ask/simulator
+what can you do                                              ask/who-is-lia
+who are you                                                  ask/who-is-lia
+who made Liyab                                               ask/who-is-lia
+is Liyab free                                                ask/licence
+can I sell what I make                                       ask/licence
+does it work offline                                         ask/offline
+how is this different from Arduino                           ask/arduino-sketch
+what is analogWrite in rust                                  ask/dac
+what is digitalWrite in rust                                 ask/arduino-words
+what is delay in rust                                        ask/arduino-words
+what is setup and loop                                       ask/arduino-sketch
+what is the difference between a microcontroller and a computer ask/microcontroller
+how much memory does it have                                 ask/flash-ram
+what is a crystal                                            ask/clock
+how fast is the chip                                         ask/clock
+what is 3.3 volts                                            ask/levels
+can I connect 5 volts                                        ask/levels
+what is a capacitor for                                      ask/decoupling
+how do I power it from a battery                             ask/battery
+what is deep sleep                                           ask/sleep
+what is a datasheet                                          ask/datasheet
+how do I read a schematic                                    ask/schematic
+what is a logic analyzer                                     ask/oscilloscope
+what is an oscilloscope                                      ask/oscilloscope
+what is a multimeter                                         ask/multimeter
+how do I solder                                              ask/soldering
+what is a PCB                                                ask/schematic
+what is firmware                                             ask/program
+what is a bootloader                                         ask/boot-mode
+what is a UF2 file                                           ask/uf2
+what is espflash                                             ask/espflash
+what is a HAL                                                ask/hal-pac
+what is embassy                                              ask/async
+what is esp-hal                                              ask/hal-pac
+what is no_std                                               ask/no-std
+what is a peripheral                                         ask/registers
+how do I learn rust                                          ask/learn
+what should I build first                                    ask/first-build
+what is a project idea                                       ask/project-ideas
+I am stuck                                                   ask/stuck

@@ -1,0 +1,598 @@
+The recording of Lia's new lines on 14 December 2026, by `tools\make_lia.py MODEL --record` and
+`--record-back`: each run records the lines that have no recording yet, one from the first of them and one
+from the last, and is run again until none is missing. "round N gave -1073741571" is a run that ended without
+a word: 0xC00000FD, a stack that ran out in the part that writes the sound. It was mended while these ran,
+and the rounds after it go through. The last two runs record the lines that were written later that evening.
+
+==== voice-record-1.log ====
+479 lines have no recording yet
+   1/479  ask/integers                       159166 bytes
+   2/479  ask/overflow                       141828 bytes
+   3/479  ask/casting                        125354 bytes
+   4/479  ask/floats                         138002 bytes
+   5/479  ask/division                       115539 bytes
+   6/479  ask/bool                           138352 bytes
+   7/479  ask/comparison                     134462 bytes
+   8/479  ask/if                             96841 bytes
+   9/479  ask/loop                           115375 bytes
+  10/479  ask/while                          90215 bytes
+  11/479  ask/for                            122858 bytes
+round 1 gave -1
+468 lines have no recording yet
+   1/468  ask/break                          90940 bytes
+   2/468  ask/functions                      127846 bytes
+   3/468  ask/return                         119272 bytes
+   4/468  ask/semicolon                      111965 bytes
+   5/468  ask/unit                           106800 bytes
+   6/468  ask/never                          110276 bytes
+   7/468  ask/tuples                         105127 bytes
+   8/468  ask/arrays                         126023 bytes
+   9/468  ask/slices                         100826 bytes
+  10/468  ask/strings                        129114 bytes
+  11/468  ask/char                           122968 bytes
+  12/468  ask/format                         139777 bytes
+  13/468  ask/structs                        90514 bytes
+  14/468  ask/methods                        126551 bytes
+  15/468  ask/self                           132070 bytes
+  16/468  ask/enums                          112398 bytes
+  17/468  ask/match                          97830 bytes
+  18/468  ask/option                         111181 bytes
+  19/468  ask/result                         113338 bytes
+  20/468  ask/question-mark                  119233 bytes
+  21/468  ask/unwrap                         118336 bytes
+  22/468  ask/if-let                         108295 bytes
+  23/468  ask/panic                          132780 bytes
+  24/468  ask/ownership                      132030 bytes
+  25/468  ask/borrowing                      134437 bytes
+  26/468  ask/lifetimes                      128803 bytes
+  27/468  ask/static-lifetime                134840 bytes
+  28/468  ask/copy-clone                     121386 bytes
+  29/468  ask/traits                         128900 bytes
+  30/468  ask/generics                       109450 bytes
+  31/468  ask/closures                       102271 bytes
+  32/468  ask/iterators                      116047 bytes
+  33/468  ask/modules                        123835 bytes
+  34/468  ask/visibility                     118268 bytes
+  35/468  ask/crates                         128109 bytes
+  36/468  ask/features                       119287 bytes
+  37/468  ask/macros                         99363 bytes
+  38/468  ask/attributes                     122550 bytes
+  39/468  ask/derive                         116176 bytes
+  40/468  ask/entry                          142845 bytes
+round 2 gave -1073741571
+296 lines have no recording yet
+   1/296  looking-inside-a-word/0            108868 bytes
+   2/296  looking-inside-a-word/1            94016 bytes
+   3/296  looking-inside-a-word/2            98447 bytes
+   4/296  looking-inside-a-word/3            99350 bytes
+   5/296  looking-inside-a-word/4            86464 bytes
+   6/296  looking-inside-a-word/5            118084 bytes
+   7/296  looking-inside-a-word/6            94195 bytes
+   8/296  looking-inside-a-word/7            99645 bytes
+   9/296  looking-inside-a-word/8            87647 bytes
+  10/296  looking-inside-a-word/9            92134 bytes
+round 3 gave -1073741571
+251 lines have no recording yet
+round 4 gave -1073741571
+246 lines have no recording yet
+round 5 gave -1073741571
+239 lines have no recording yet
+round 6 gave -1073741571
+232 lines have no recording yet
+round 7 gave -1073741571
+237 lines have no recording yet
+   1/237  every-so-often/0                   90448 bytes
+   2/237  every-so-often/1                   87474 bytes
+   3/237  every-so-often/2                   92501 bytes
+   4/237  every-so-often/3                   73652 bytes
+   5/237  every-so-often/4                   64408 bytes
+   6/237  every-so-often/5                   94933 bytes
+   7/237  every-so-often/6                   90665 bytes
+round 8 gave -1073741571
+231 lines have no recording yet
+round 9 gave -1073741571
+228 lines have no recording yet
+round 10 gave -1073741571
+ten rounds, and lines are still missing
+ended with 1  
+
+==== voice-record-2.log ====
+228 lines have no recording yet
+   1/228  ask/no-std                         160767 bytes
+   2/228  ask/heapless                       125822 bytes
+   3/228  ask/vec                            137565 bytes
+   4/228  ask/unsafe                         112275 bytes
+   5/228  ask/static-mut                     146181 bytes
+   6/228  ask/comments                       101563 bytes
+   7/228  ask/naming                         129885 bytes
+   8/228  ask/numbers-written                112310 bytes
+   9/228  ask/bits                           124289 bytes
+  10/228  ask/type-inference                 99530 bytes
+  11/228  ask/mismatched-types               126624 bytes
+  12/228  ask/warnings                       120106 bytes
+  13/228  ask/errors                         134594 bytes
+  14/228  ask/async                          148317 bytes
+  15/228  ask/future                         131075 bytes
+  16/228  ask/executor                       131335 bytes
+  17/228  ask/blocking                       112028 bytes
+  18/228  ask/channels                       112284 bytes
+  19/228  ask/async-mutex                    115815 bytes
+  20/228  ask/embedded-hal                   133521 bytes
+  21/228  ask/typestate                      143400 bytes
+  22/228  ask/microcontroller                124453 bytes
+  23/228  ask/flash-ram                      127162 bytes
+  24/228  ask/stack                          126821 bytes
+  25/228  ask/heap                           139878 bytes
+  26/228  ask/registers                      133121 bytes
+  27/228  ask/volatile                       149023 bytes
+  28/228  ask/hal-pac                        134524 bytes
+  29/228  ask/gpio                           128564 bytes
+  30/228  ask/pull-up                        116343 bytes
+  31/228  ask/floating                       116853 bytes
+  32/228  ask/active-low                     116150 bytes
+  33/228  ask/led                            154842 bytes
+  34/228  ask/ohms-law                       122073 bytes
+  35/228  ask/output-current                 122427 bytes
+  36/228  ask/transistor                     124641 bytes
+  37/228  ask/relay                          130940 bytes
+  38/228  ask/flyback                        122280 bytes
+  39/228  ask/common-ground                  113494 bytes
+  40/228  ask/levels                         133654 bytes
+  41/228  ask/voltage-divider                105109 bytes
+  42/228  ask/adc                            129036 bytes
+  43/228  ask/noise                          119592 bytes
+  44/228  ask/dac                            123854 bytes
+  45/228  ask/pwm                            131319 bytes
+  46/228  ask/servo                          129134 bytes
+  47/228  ask/motor                          115719 bytes
+  48/228  ask/stepper                        134131 bytes
+  49/228  ask/button                         113983 bytes
+  50/228  ask/debounce                       125263 bytes
+  51/228  ask/interrupts                     127689 bytes
+  52/228  ask/polling                        134725 bytes
+  53/228  ask/timers                         121328 bytes
+  54/228  ask/millis-pattern                 125606 bytes
+  55/228  ask/state-machine                  120840 bytes
+  56/228  ask/clock                          157309 bytes
+  57/228  ask/sleep                          128160 bytes
+  58/228  ask/battery                        140967 bytes
+  59/228  ask/regulator                      135522 bytes
+  60/228  ask/decoupling                     136959 bytes
+  61/228  ask/uart                           124944 bytes
+  62/228  ask/serial                         133548 bytes
+  63/228  ask/usb                            134916 bytes
+  64/228  ask/i2c                            133368 bytes
+  65/228  ask/i2c-scan                       134966 bytes
+  66/228  ask/spi                            128988 bytes
+  67/228  ask/one-wire                       114842 bytes
+  68/228  ask/shift-register                 137470 bytes
+  69/228  ask/multiplexing                   119209 bytes
+  70/228  ask/endianness                     125291 bytes
+  71/228  ask/twos-complement                150686 bytes
+  72/228  ask/checksum                       138843 bytes
+  73/228  ask/eeprom                         133478 bytes
+  74/228  ask/watchdog                       134644 bytes
+  75/228  ask/reset                          133184 bytes
+  76/228  ask/boot-mode                      117951 bytes
+  77/228  ask/strapping-pins                 106453 bytes
+  78/228  ask/upload                         115975 bytes
+  79/228  ask/debugging                      124866 bytes
+  80/228  ask/datasheet                      122326 bytes
+  81/228  ask/breadboard                     124958 bytes
+  82/228  ask/analog-sensors                 131266 bytes
+  83/228  ask/distance                       136390 bytes
+  84/228  ask/neopixel                       137727 bytes
+  85/228  ask/fixed-point                    119933 bytes
+  86/228  ask/optimisation                   126156 bytes
+  87/228  ask/first-build                    117511 bytes
+  88/228  ask/ports                          139091 bytes
+  89/228  ask/wifi                           136910 bytes
+  90/228  ask/ssid-password                  136480 bytes
+  91/228  ask/wifi-fails                     140045 bytes
+  92/228  ask/access-point                   115286 bytes
+  93/228  ask/ip-address                     124796 bytes
+  94/228  ask/dns                            114437 bytes
+  95/228  ask/tcp-udp                        147189 bytes
+  96/228  ask/ports-network                  139232 bytes
+  97/228  ask/http                           148362 bytes
+round 1 gave 0
+every line has its recording
+ended with 0  
+
+==== voice-record-back-1.log ====
+468 lines have no recording yet
+   1/468  ask/crate-nb                       17007 bytes
+   2/468  ask/crate-byteorder                19946 bytes
+   3/468  ask/crate-bme280                   18693 bytes
+   4/468  ask/crate-ssd1306                  22833 bytes
+   5/468  ask/crate-embeddedgraphics         21138 bytes
+   6/468  ask/crate-micromath                18564 bytes
+   7/468  ask/crate-embeddedio               15497 bytes
+   8/468  ask/crate-embeddedhal              25532 bytes
+   9/468  ask/crate-heapless                 18625 bytes
+  10/468  ask/word-pcf8574-read              15148 bytes
+  11/468  ask/word-pcf8574-write             34727 bytes
+  12/468  ask/word-pcf8574-at                70305 bytes
+  13/468  ask/word-pcf8574-new               18233 bytes
+  14/468  ask/word-lm75-read                 25776 bytes
+  15/468  ask/word-lm75-at                   41569 bytes
+  16/468  ask/word-lm75-new                  18249 bytes
+  17/468  ask/word-ina219-milliamperes       39288 bytes
+  18/468  ask/word-ina219-millivolts         20326 bytes
+  19/468  ask/word-ina219-at                 52106 bytes
+  20/468  ask/word-ina219-new                18393 bytes
+  21/468  ask/word-ads1115-millivolts        46181 bytes
+  22/468  ask/word-ads1115-at                42653 bytes
+  23/468  ask/word-ads1115-new               18249 bytes
+  24/468  ask/word-bme280-read               43243 bytes
+  25/468  ask/word-bme280-at                 44440 bytes
+  26/468  ask/word-bme280-new                63523 bytes
+  27/468  ask/word-weather-pressure          47116 bytes
+  28/468  ask/word-weather-humidity          47189 bytes
+  29/468  ask/word-weather-temperature       11240 bytes
+  30/468  ask/word-oled-print                35600 bytes
+  31/468  ask/word-oled-goto                 34554 bytes
+  32/468  ask/word-oled-clear                24194 bytes
+  33/468  ask/word-oled-at                   40069 bytes
+  34/468  ask/word-oled-new                  33675 bytes
+  35/468  ask/word-lcd-backlight             21568 bytes
+  36/468  ask/word-lcd-print                 30173 bytes
+  37/468  ask/word-lcd-goto                  27119 bytes
+  38/468  ask/word-lcd-clear                 24466 bytes
+  39/468  ask/word-lcd-at                    41402 bytes
+  40/468  ask/word-lcd-new                   50871 bytes
+  41/468  ask/word-mpu6050-read              29996 bytes
+  42/468  ask/word-mpu6050-at                36951 bytes
+  43/468  ask/word-mpu6050-new               18070 bytes
+  44/468  ask/word-motion-temperature        25301 bytes
+  45/468  ask/word-motion-turn               30516 bytes
+  46/468  ask/word-motion-pull               58620 bytes
+  47/468  ask/word-ds3231-temperature        50571 bytes
+  48/468  ask/word-ds3231-setdate            21627 bytes
+  49/468  ask/word-ds3231-settime            22340 bytes
+  50/468  ask/word-ds3231-date               24984 bytes
+  51/468  ask/word-ds3231-time               28627 bytes
+  52/468  ask/word-ds3231-new                22644 bytes
+  53/468  ask/word-date-day                  13315 bytes
+  54/468  ask/word-date-month                12205 bytes
+  55/468  ask/word-date-year                 20789 bytes
+  56/468  ask/word-time-second               14319 bytes
+  57/468  ask/word-time-minute               14319 bytes
+  58/468  ask/word-time-hour                 14805 bytes
+  59/468  ask/word-aht20-read                41077 bytes
+  60/468  ask/word-aht20-new                 22936 bytes
+  61/468  ask/word-sht31-read                52277 bytes
+  62/468  ask/word-sht31-at                  38435 bytes
+  63/468  ask/word-sht31-new                 18348 bytes
+  64/468  ask/word-bh1750-lux                37295 bytes
+  65/468  ask/word-bh1750-at                 37166 bytes
+  66/468  ask/word-bh1750-new                18428 bytes
+  67/468  ask/word-irremote-code             48467 bytes
+  68/468  ask/word-irremote-new              19895 bytes
+  69/468  ask/word-ircode-command            13324 bytes
+  70/468  ask/word-ircode-address            16644 bytes
+  71/468  ask/word-max7219-clear             14393 bytes
+  72/468  ask/word-max7219-brightness        17537 bytes
+  73/468  ask/word-max7219-show              15547 bytes
+  74/468  ask/word-max7219-row               30766 bytes
+  75/468  ask/word-max7219-new               39110 bytes
+  76/468  ask/word-keypad-waitforkey         25238 bytes
+  77/468  ask/word-keypad-key                23468 bytes
+  78/468  ask/word-keypad-new                30072 bytes
+  79/468  ask/word-rotaryencoder-position    25515 bytes
+  80/468  ask/word-rotaryencoder-poll        71146 bytes
+  81/468  ask/word-rotaryencoder-new         22848 bytes
+  82/468  ask/word-stepper-release           34672 bytes
+  83/468  ask/word-stepper-turn              16291 bytes
+  84/468  ask/word-stepper-step              77361 bytes
+  85/468  ask/word-stepper-new               29640 bytes
+  86/468  ask/word-shiftregister-writemany   36141 bytes
+  87/468  ask/word-shiftregister-write       35216 bytes
+  88/468  ask/word-shiftregister-new         45332 bytes
+  89/468  ask/word-hx711-grams               62097 bytes
+  90/468  ask/word-hx711-value               16488 bytes
+  91/468  ask/word-hx711-tare                31251 bytes
+  92/468  ask/word-hx711-read                36524 bytes
+  93/468  ask/word-hx711-new                 33302 bytes
+  94/468  ask/word-tm1637-clear              15315 bytes
+  95/468  ask/word-tm1637-brightness         30369 bytes
+  96/468  ask/word-tm1637-showtime           34001 bytes
+  97/468  ask/word-tm1637-shownumber         42653 bytes
+  98/468  ask/word-tm1637-showsegments       37008 bytes
+  99/468  ask/word-tm1637-new                30734 bytes
+ 100/468  ask/word-servo-turnto              74350 bytes
+ 101/468  ask/word-servo-pulses              69717 bytes
+ 102/468  ask/word-servo-new                 20093 bytes
+ 103/468  ask/word-buzzer-beep               28242 bytes
+ 104/468  ask/word-buzzer-tone               33029 bytes
+ 105/468  ask/word-buzzer-new                12037 bytes
+ 106/468  ask/word-ds18b20-read              32749 bytes
+ 107/468  ask/word-ds18b20-new               20530 bytes
+ 108/468  ask/word-dht-read                  69701 bytes
+ 109/468  ask/word-dht-dht11                 37120 bytes
+ 110/468  ask/word-dht-dht22                 46000 bytes
+ 111/468  ask/word-ultrasonic-distancecm     30516 bytes
+ 112/468  ask/word-ultrasonic-distancemm     51991 bytes
+ 113/468  ask/word-ultrasonic-echous         38098 bytes
+ 114/468  ask/word-ultrasonic-new            44441 bytes
+ 115/468  ask/word-climate-humidity          17230 bytes
+ 116/468  ask/word-climate-temperature       11240 bytes
+ 117/468  ask/word-i2c-scan                  37762 bytes
+ 118/468  ask/word-i2c-isthere               18528 bytes
+ 119/468  ask/word-i2c-setregister           16513 bytes
+ 120/468  ask/word-i2c-register              33307 bytes
+ 121/468  ask/word-i2c-writeread             34749 bytes
+ 122/468  ask/word-i2c-read                  24502 bytes
+ 123/468  ask/word-i2c-write                 19000 bytes
+ 124/468  ask/word-i2c-speed                 67386 bytes
+ 125/468  ask/word-i2cerror-busstuck         56285 bytes
+ 126/468  ask/word-i2cerror-refused          22713 bytes
+ 127/468  ask/word-i2cerror-noanswer         36825 bytes
+ 128/468  ask/word-board-i2c                 57436 bytes
+ 129/468  ask/word-board-analog              28907 bytes
+ 130/468  ask/word-board-inputpullup         36543 bytes
+ 131/468  ask/word-board-input               11919 bytes
+ 132/468  ask/word-board-output              23727 bytes
+ 133/468  ask/word-board-pin                 73582 bytes
+ 134/468  ask/word-board-start               32271 bytes
+ 135/468  ask/word-board-button              24436 bytes
+ 136/468  ask/word-board-led                 47354 bytes
+ 137/468  ask/word-analog-permille           43169 bytes
+ 138/468  ask/word-analog-millivolts         18549 bytes
+ 139/468  ask/word-button-waitforpress       38088 bytes
+ 140/468  ask/word-button-ispressed          18344 bytes
+ 141/468  ask/word-button-waspressed         60014 bytes
+ 142/468  ask/word-button-at                 70124 bytes
+ 143/468  ask/word-light-colour              69660 bytes
+ 144/468  ask/word-light-hascolour           20818 bytes
+ 145/468  ask/word-light-ison                13777 bytes
+ 146/468  ask/word-light-toggle              32152 bytes
+ 147/468  ask/word-light-set                 22846 bytes
+ 148/468  ask/word-light-off                 12833 bytes
+ 149/468  ask/word-light-on                  13148 bytes
+ 150/468  ask/word-light-at                  49476 bytes
+ 151/468  ask/word-pin-pulseus               60721 bytes
+ 152/468  ask/word-pin-waitfor               63232 bytes
+ 153/468  ask/word-pin-islow                 18088 bytes
+ 154/468  ask/word-pin-ishigh                17969 bytes
+ 155/468  ask/word-pin-toggle                42257 bytes
+ 156/468  ask/word-pin-set                   22900 bytes
+ 157/468  ask/word-pin-low                   19787 bytes
+ 158/468  ask/word-pin-high                  27292 bytes
+ 159/468  ask/word-pin-asopendrain           70820 bytes
+ 160/468  ask/word-pin-asinputpulldown       30258 bytes
+ 161/468  ask/word-pin-asinputpullup         51016 bytes
+ 162/468  ask/word-pin-asinput               25418 bytes
+ 163/468  ask/word-pin-asoutput              19880 bytes
+ 164/468  ask/word-pin-number                12912 bytes
+ 165/468  ask/word-tenths-asf32              26396 bytes
+ 166/468  ask/word-tenths-whole              14013 bytes
+ 167/468  ask/word-alone-println             17677 bytes
+ 168/468  ask/word-alone-print               25381 bytes
+ 169/468  ask/word-alone-waitms              28429 bytes
+ 170/468  ask/word-alone-waitus              27993 bytes
+ 171/468  ask/word-alone-millis              17961 bytes
+ 172/468  ask/word-alone-micros              20546 bytes
+ 173/468  ask/word-alone-scale               105455 bytes
+ 174/468  ask/word-alone-random              40319 bytes
+ 175/468  ask/kit-pcf8574                    29331 bytes
+ 176/468  ask/kit-shiftregister              24575 bytes
+ 177/468  ask/kit-stepper                    59179 bytes
+ 178/468  ask/kit-servo                      92405 bytes
+ 179/468  ask/kit-buzzer                     22989 bytes
+ 180/468  ask/kit-max7219                    24795 bytes
+ 181/468  ask/kit-tm1637                     26186 bytes
+ 182/468  ask/kit-lcd                        61923 bytes
+ 183/468  ask/kit-oled                       115688 bytes
+ 184/468  ask/kit-ina219                     33675 bytes
+ 185/468  ask/kit-ads1115                    32226 bytes
+ 186/468  ask/kit-keypad                     25647 bytes
+ 187/468  ask/kit-rotaryencoder              24596 bytes
+ 188/468  ask/kit-irremote                   27081 bytes
+ 189/468  ask/kit-hx711                      21218 bytes
+ 190/468  ask/kit-ds3231                     29960 bytes
+ 191/468  ask/kit-mpu6050                    31922 bytes
+ 192/468  ask/kit-lm75                       30221 bytes
+ 193/468  ask/kit-bme280                     30596 bytes
+ 194/468  ask/kit-aht20                      29429 bytes
+ 196/468  ask/kit-bh1750                     27876 bytes
+ 197/468  ask/kit-ds18b20                    71483 bytes
+ 198/468  ask/kit-dht                        98413 bytes
+ 199/468  ask/kit-ultrasonic                 121791 bytes
+ 200/468  ask/board-esp8266-nodemcu          133193 bytes
+round 1 gave -1073741571
+231 lines have no recording yet
+round 2 gave -1073741571
+228 lines have no recording yet
+round 3 gave -1073741571
+231 lines have no recording yet
+   1/231  ask/word-every-setms               27608 bytes
+   2/231  ask/word-every-isdue               85848 bytes
+   3/231  ask/word-every-ms                  28936 bytes
+round 4 gave -1073741571
+228 lines have no recording yet
+round 5 gave -1073741571
+228 lines have no recording yet
+round 6 gave -1
+228 lines have no recording yet
+   1/228  ask/board-pic18f4550               160245 bytes
+   2/228  ask/board-pic16f84a                157980 bytes
+   3/228  ask/board-pic16f877a               169242 bytes
+   4/228  ask/board-pic32mx                  123500 bytes
+   5/228  ask/board-nrf52840-dk              110707 bytes
+   6/228  ask/board-microbit-v2              124326 bytes
+   7/228  ask/led-blackpill-f411             90227 bytes
+   8/228  ask/board-blackpill-f411           145801 bytes
+   9/228  ask/led-bluepill                   87235 bytes
+  10/228  ask/board-bluepill                 128686 bytes
+  11/228  ask/board-pico2                    137574 bytes
+  12/228  ask/board-pico-w                   117586 bytes
+  13/228  ask/led-pico                       61781 bytes
+  14/228  ask/board-pico                     102460 bytes
+  15/228  ask/led-rp2040-zero                113092 bytes
+  16/228  ask/board-rp2040-zero              97198 bytes
+  17/228  ask/board-digispark                111486 bytes
+  18/228  ask/board-attiny85                 112405 bytes
+  19/228  ask/board-arduino-mega2560         119351 bytes
+  20/228  ask/board-arduino-nano             117575 bytes
+  21/228  ask/board-arduino-uno              117716 bytes
+  22/228  ask/led-esp32-s2-mini              73380 bytes
+  23/228  ask/board-esp32-s2-mini            87455 bytes
+  24/228  ask/led-esp32-s3-devkitc-1         102958 bytes
+  25/228  ask/board-esp32-s3-devkitc-1       85449 bytes
+  26/228  ask/led-esp32-devkit-v1            86007 bytes
+  27/228  ask/board-esp32-devkit-v1          115748 bytes
+  28/228  ask/led-esp32-c6-devkitc-1         103996 bytes
+  29/228  ask/board-esp32-c6-devkitc-1       80122 bytes
+  30/228  ask/led-esp32-c3-devkitm-1         105605 bytes
+  31/228  ask/board-esp32-c3-devkitm-1       125045 bytes
+  32/228  ask/led-esp32-c3-supermini         71152 bytes
+  33/228  ask/board-esp32-c3-supermini       101935 bytes
+  34/228  ask/code-e0070                     44504 bytes
+  35/228  ask/code-e0594                     45295 bytes
+  36/228  ask/code-e0046                     44911 bytes
+  37/228  ask/code-e0004                     35651 bytes
+  38/228  ask/code-e0608                     42109 bytes
+  39/228  ask/code-e0604                     36676 bytes
+  40/228  ask/code-e0606                     37399 bytes
+  41/228  ask/code-e0605                     37816 bytes
+  42/228  ask/code-e0616                     38780 bytes
+  44/228  ask/code-e0728                     44404 bytes
+  45/228  ask/code-e0152                     39515 bytes
+  46/228  ask/code-e0601                     37456 bytes
+  47/228  ask/code-e0554                     40583 bytes
+  48/228  ask/code-e0658                     41547 bytes
+  49/228  ask/code-e0015                     43551 bytes
+  50/228  ask/code-e0133                     43121 bytes
+  51/228  ask/code-e0373                     51463 bytes
+  52/228  ask/code-e0716                     42053 bytes
+  53/228  ask/code-e0515                     41374 bytes
+  54/228  ask/code-e0597                     41710 bytes
+  55/228  ask/code-e0106                     43268 bytes
+  56/228  ask/code-e0283                     39920 bytes
+  57/228  ask/code-e0282                     40562 bytes
+  58/228  ask/code-e0368                     42024 bytes
+  59/228  ask/code-e0369                     41185 bytes
+  60/228  ask/code-e0061                     43970 bytes
+  61/228  ask/code-e0424                     40981 bytes
+  62/228  ask/code-e0423                     41403 bytes
+  63/228  ask/code-e0412                     38119 bytes
+  64/228  ask/code-e0599                     38025 bytes
+  65/228  ask/code-e0463                     40887 bytes
+  66/228  ask/code-e0433                     36231 bytes
+  67/228  ask/code-e0432                     36665 bytes
+  68/228  ask/code-e0425                     38349 bytes
+  69/228  ask/code-e0277                     41814 bytes
+  70/228  ask/code-e0308                     48871 bytes
+  71/228  ask/code-e0384                     51154 bytes
+  72/228  ask/code-e0596                     44005 bytes
+  73/228  ask/code-e0507                     47554 bytes
+  74/228  ask/code-e0505                     48030 bytes
+  75/228  ask/code-e0502                     48646 bytes
+  76/228  ask/code-e0499                     42189 bytes
+  77/228  ask/code-e0382                     39042 bytes
+  78/228  ask/ask-well                       115943 bytes
+  79/228  ask/project-ideas                  116328 bytes
+  80/228  ask/learn                          128211 bytes
+  81/228  ask/git                            129856 bytes
+  82/228  ask/python-vs-rust                 126739 bytes
+  83/228  ask/c-vs-rust                      137180 bytes
+  84/228  ask/dry                            95896 bytes
+  85/228  ask/recursion                      112166 bytes
+  86/228  ask/random                         130335 bytes
+  87/228  ask/precedence                     118344 bytes
+  88/228  ask/logic                          105523 bytes
+  89/228  ask/ascii                          132251 bytes
+  90/228  ask/bytes                          135561 bytes
+  91/228  ask/hex-binary                     154591 bytes
+  92/228  ask/bug                            131976 bytes
+  93/228  ask/algorithm                      122476 bytes
+  94/228  ask/compiler                       129697 bytes
+  95/228  ask/program                        128159 bytes
+  96/228  ask/sensor-nothing                 127656 bytes
+  97/228  ask/pins-by-name                   129057 bytes
+  98/228  ask/why-rust                       134190 bytes
+  99/228  ask/arduino-types                  134183 bytes
+ 100/228  ask/arduino-words                  130865 bytes
+ 101/228  ask/arduino-sketch                 105784 bytes
+ 102/228  ask/who-is-lia                     136002 bytes
+ 103/228  ask/licence                        109149 bytes
+ 104/228  ask/offline                        120817 bytes
+ 105/228  ask/shortcuts                      147288 bytes
+ 106/228  ask/examples-list                  112716 bytes
+ 107/228  ask/save-sketch                    117746 bytes
+ 108/228  ask/choose-board                   116035 bytes
+ 109/228  ask/boards-supported               155953 bytes
+ 110/228  ask/simulator                      139979 bytes
+ 111/228  ask/peek                           130054 bytes
+ 112/228  ask/add-library                    141381 bytes
+ 113/228  ask/long-way                       144148 bytes
+ 114/228  ask/liyab-libraries                154912 bytes
+ 115/228  ask/thingspeak                     145202 bytes
+ 116/228  ask/iot                            125694 bytes
+ 117/228  ask/security                       125763 bytes
+ 118/228  ask/ota                            115814 bytes
+ 119/228  ask/wifi-power                     119125 bytes
+ 120/228  ask/rssi                           138676 bytes
+ 121/228  ask/lora                           126277 bytes
+ 122/228  ask/ble                            136558 bytes
+ 123/228  ask/mac-address                    123772 bytes
+ 124/228  ask/esp-now                        133303 bytes
+ 125/228  ask/ntp                            124075 bytes
+ 126/228  ask/json                           126698 bytes
+ 127/228  ask/mqtt                           148121 bytes
+ 128/228  ask/websocket                      148075 bytes
+ 129/228  ask/outside                        158087 bytes
+ 130/228  ask/web-server                     125450 bytes
+ 131/228  ask/https                          159945 bytes
+ 132/228  ask/http                           148362 bytes
+round 7 gave 0
+every line has its recording
+ended with 0  
+
+==== voice-record-3.log ====
+16 lines have no recording yet
+   1/16  what-is-inside-the-chip/4          137605 bytes
+   2/16  the-board-listens/0                100426 bytes
+   3/16  the-board-listens/1                93473 bytes
+   4/16  the-board-listens/2                95962 bytes
+   5/16  the-board-listens/3                103047 bytes
+   6/16  the-board-listens/4                86149 bytes
+   7/16  the-board-listens/5                93483 bytes
+   8/16  the-board-listens/6                101154 bytes
+round 1 gave 0
+every line has its recording
+ended with 0  
+
+==== voice-record-back-2.log ====
+16 lines have no recording yet
+   1/16  ask/word-line-numberafter          77882 bytes
+   2/16  ask/word-line-number               70465 bytes
+   3/16  ask/word-line-is                   60467 bytes
+   4/16  ask/word-line-text                 25377 bytes
+   5/16  ask/word-line-heard                103455 bytes
+   6/16  ask/typed-lines                    124643 bytes
+   7/16  the-board-listens/8                94750 bytes
+   8/16  the-board-listens/7                155365 bytes
+   9/16  the-board-listens/6                101154 bytes
+round 1 gave 0
+every line has its recording
+ended with 0  
+
+==== voice-record-4.log ====
+12 lines have no recording yet
+   1/12  ask/threads                        144018 bytes
+   2/12  ask/dma                            139638 bytes
+   3/12  ask/temperature                    183009 bytes
+   4/12  ask/rtc                            157407 bytes
+   5/12  ask/multimeter                     135707 bytes
+   6/12  ask/oscilloscope                   167590 bytes
+   7/12  ask/soldering                      133310 bytes
+   8/12  ask/schematic                      158016 bytes
+   9/12  ask/uf2                            161090 bytes
+  10/12  ask/espflash                       155331 bytes
+  11/12  ask/sorting                        128396 bytes
+  12/12  ask/stuck                          143532 bytes
+round 1 gave 0
+every line has its recording
+ended with 0  

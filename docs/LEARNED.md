@@ -690,3 +690,110 @@ works" got its first five lessons. What that afternoon leaves behind:
   Liyab writes the file with the libraries. A test holds that the terms are the same in
   all of them. *Rule: a decision about who may do what is written where the copy is, not
   only where the decision was made.*
+
+## From build 11: her voice in Ask, looking inside a word, and a board that listens (14 December, the evening)
+
+The owner asked for five things in one evening: a slower opening, a box of Ask that only he
+types in, Lia's voice and movement for every answer, a stronger light on what a lesson is
+about, and looking inside a word as an editor for programmers does. And he said to go on with
+the libraries. What that evening leaves behind:
+
+- **A tool that writes sound fell over without a word.** The recorder of her voice ended
+  twenty lines into about 470 new ones, with exit code 0xC00000FD and nothing printed: the
+  stack had run out. It was the Vorbis writer of libsndfile, handed a line of twenty
+  seconds in one piece. The lessons had never had a line that long. It was found by
+  recording a line a sentence at a time, which worked, and then whole with Python's fault
+  handler on, which named the call. *What was done:* the
+  sound is handed over a second at a time (`tools/make_lia.py`), the recorder was given a
+  way to record only what is missing and to be run again, and two of them ran from the two
+  ends of the list. *Rule: a tool that worked for short things is tried on the longest
+  thing before hundreds are fed to it. And a long job is made so that being cut short
+  costs only what it was doing at that moment.*
+- **What comes out of an encoder is not what went in.** One recording of 1.2 seconds, "The
+  buzzer on a pin.", went into the encoder at 0.85 of full scale and came back at 1.05.
+  The tool that packs the bank refuses anything at or above 1, so it stopped there, 1,834
+  recordings in. *What was done:* a recording is read back as soon as it is made, and one
+  that comes back near full scale is made again a little quieter. *Rule: what a lossy step
+  wrote is read back before it is believed, and by the tool that wrote it.*
+- **An answer that fits half the question is worse than none.** The first Ask answered by
+  the best note, however little of the question it covered. "The weather in Tokyo" got a
+  note about sensors. Now a note answers only when it covers enough of the words that
+  matter in the question (`COVERS`, 0.45 of their weight), and otherwise she says she has
+  no note on that yet, and offers what is nearest when something is. Questions she could
+  not answer are kept in `unanswered.txt` in Liyab's home, for whoever writes notes next.
+  *Rule: a tutor that cannot say "I do not know" cannot be believed when it does know.*
+- **Ask is asked in a beginner's words, in batches.** Before this build ended, 159
+  questions were put to it in two batches, in the words of somebody who has used other
+  tools: "how do I read what I type", "the board is not detected", "I am stuck". 13 had no
+  note and 9 went to the wrong one. Twelve notes were written, eight were given more ways
+  to be asked, and the questions were asked again: 20 of the 22 are right now, and 25
+  questions of that evening are held by a test. Two still go to a neighbour, and are left:
+  "what is analogWrite in rust" gets the note on analog output, which says that it is done
+  with PWM, and "what should I build first" gets the note on why the first build is slow.
+  *Rule: the questions are kept and asked again after every change to the notes. A note
+  that is added can take a question away from the note that had it.*
+- **A comment in a script must not hold a semicolon.** A script is split into commands at
+  line ends and at semicolons, so that a short one fits on one line of a terminal. A
+  comment that said "the box is empty; nothing is typed" became a comment and a command
+  called `nothing`, and the run ended there. *Rule: where one sign divides commands, it is
+  not used for anything else, a note included. The scripts are read for it before a run.*
+- **Before a board is taught to wait for a sign from the computer, read what the window
+  sends.** An RP2040 keeps what a sketch prints until somebody listens. To know whether
+  somebody listens, the first thought was the line called DTR, which most terminals raise
+  when they open a port. Liyab's own serial monitor lets both lines go, on purpose, because
+  on an ESP32 they hold the chip in reset. A kit that waited for DTR would have been
+  silent in Liyab and fine in every other terminal. It was found by reading `ports.rs`
+  before the kit was changed. *What was done:* the board knocks with an empty packet, which
+  the computer takes only while a program has the port open, whatever lines it raises.
+  *Rule: the two ends of a cable are read together, and the end that is yours is read
+  first.*
+- **The newest lines, not the oldest.** A monitor that was opened late on an RP2040 showed
+  the first thousand letters the sketch had ever printed, which could be hours old, and
+  then what it said now. It was written down as a limit in build 9. Now the oldest line
+  makes room for the newest while nobody listens. A sketch that counts ten lines a second
+  was left alone for 20 seconds on the real board, and the monitor then began at line 167,
+  not at line 1. *Rule: what is kept for later is what will be wanted later. For a log,
+  that is the end of it.*
+- **A first line is said again until somebody has heard it.** The sketch that listens
+  printed "Type on, off ..." once, at its start. On the RP2040 the kit kept it for the
+  monitor. On the real ESP32-C3 it was gone: what that chip says while nobody listens is
+  lost, but for one piece of its own notes. A student would have opened the monitor to
+  nothing. *What was done:* until the first line is typed to it, the sketch says every
+  three seconds what it knows. *Rule: an example is run on each kind of board that is
+  here, with the monitor opened the way a student opens it: late.*
+- **A board that was put back may have moved on.** The ESP32-C3 was given back its
+  owner's program at 17:05, and the sum of its flash was the sum of the copy. Two and a
+  half hours later the sum was another. The parts of the flash were summed one by one:
+  the loader, the table and the first program had changed, and the settings and the files
+  had not. So he had uploaded a program of his own from his own Liyab. *What was done:*
+  what the board held then was copied first, as the rule of this page's sister
+  (`docs/HARDWARE.md`) says, the test was run, the copy was put back, and the sum after
+  was the sum before. The copy of the afternoon was not put back: it was no longer his.
+  *Rule: "put back what was there" means what is there now, read now. A copy from before
+  is somebody's past.*
+- **A window that Windows opens can come after the tool has looked.** A tool that copies a
+  program to an RP2040 closes the folder window Windows opens for the drive. One evening
+  run left such a window open, in front of what the owner was doing: Windows had opened it
+  after the tool had looked, when the drive was already gone. *What was done:* the tool
+  looks once more three seconds later, and closes only a window that was not there before
+  and shows the top of a drive that is gone or can be pulled out. *Rule: what another
+  program does in answer to yours has its own time. Look again after it, and touch only
+  what you can prove is yours.*
+- **A search that finds nothing is tried on something that is there.** A helper that looks
+  for a word in the source was handed a file where it wanted a folder, and found nothing,
+  and "the simulator does not name the button" was nearly believed. *Rule: an empty answer
+  is held against a word that is known to be there, before anything is built on it.*
+- **A word Lia says is not always the word on the line.** The words of a lit line that she
+  says are marked for the eye. In the lesson on typed lines she says "for blink 200 it
+  gives two hundred", and the line under it has a name called `blink`, which is another
+  thing. It was marked. It was seen in the first picture of the step. *What was done:* the
+  four steps name their marks themselves. *Rule: what is worked out for a lesson is looked
+  at in the lesson, step by step, as build 10 said of lit lines. It holds for marks too.*
+- **The mouse was given to the scripts.** Looking inside a word has five ways in: two
+  keys, Ctrl and a click, the right button, and resting the pointer. The scripts could
+  work the keys and nothing else, and the first write-up said so. Then a script was given
+  the pointer: it names a word, the window finds where the word is drawn, and what a mouse
+  would send goes in with what the mouse itself sends. The note of a word, the menu of a
+  word and Ctrl with a click were each seen in a picture the same evening. Choosing a line
+  of the menu, and a click inside the panel, are still not worked by any script. *Rule:
+  "it cannot be tried" is first read as "the tool for trying it is not written yet".*

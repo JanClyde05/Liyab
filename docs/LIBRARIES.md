@@ -38,7 +38,7 @@ at the top of a sketch brings all of them in, as an include does in the Arduino 
 
     use liyab::prelude::*;
 
-There are 32 of them: 7 for the board itself and 25 for parts you wire to it. The
+There are 34 of them: 9 for the board itself and 25 for parts you wire to it. The
 same sketch builds for an ESP32, an RP2040 or an STM32, because what differs between the
 chips is inside the libraries and not in the sketch.
 
@@ -234,6 +234,51 @@ Waiting, the time, lines of text.
 | `wait_ms(milliseconds: u32)` | Waits so many milliseconds. A thousandth of a second each. |
 | `print!("words and {}", value)` | Writes to the serial monitor, with no new line at the end. |
 | `println!("words and {}", value)` | Writes a line to the serial monitor. |
+
+#### Every so often (`Every`)
+
+Two jobs at once, with no waiting.
+
+- Wiring: nothing to wire.
+- Example: **Two things at once** (`kit-two-things`), in the Examples list.
+
+Something that is due every so often. Ask it each time round the loop: it says yes once when its time has come, and the loop is free to do other things in between. A wait does not let it: while a program waits, it does nothing else.
+
+Nothing to wire: it reads the clock of the board. Make one for each thing that has a rhythm of its own.
+
+    let mut blink = Every::ms(500);
+    if blink.is_due() {
+        board.led.toggle();
+    }
+
+| Written | What it does |
+|---|---|
+| `Every::ms(milliseconds: u32) -> Every` | Due every so many milliseconds, the first time that long from now. |
+| `every.is_due() -> bool` | Whether its time has come round again. It says yes once each time, so ask it every time round the loop. It keeps its rhythm, and a loop that was held up for longer than that does not make it hurry afterwards. |
+| `every.set_ms(milliseconds: u32)` | Changes how often it is due. The new rhythm counts from now. |
+
+#### Typed lines (`Line`)
+
+What you type, heard by the board.
+
+- Wiring: nothing to wire.
+- Example: **The board listens** (`kit-listen`), in the Examples list.
+
+A line that was typed in the serial monitor and sent to the board. It holds 64 letters at most: what was typed beyond that is left out.
+
+It comes over the cable that `println!` goes out by, so there is nothing more to plug in.
+
+    if let Some(line) = heard() {
+        println!("you typed {}", line);
+    }
+
+| Written | What it does |
+|---|---|
+| `heard() -> Option<Line>` | A line that was typed in the serial monitor, once it was sent with Send or the Enter key. Ask every time round the loop: it gives each line once, and nothing while no whole line has come. A loop that waits long between asking hears late. |
+| `line.text() -> &str` | The line as text, without the spaces at its two ends. |
+| `line.is(word: &str) -> bool` | Whether the line is this word. Large and small letters are the same to it: "ON", "On" and "on" are all `line.is("on")`. |
+| `line.number() -> Option<i32>` | The line as a whole number, if it is one: "250" gives 250 and "-4" gives -4. Nothing for a line that is not a number. |
+| `line.number_after(word: &str) -> Option<i32>` | The number after a word: for the line "blink 200", `line.number_after("blink")` gives 200. Nothing if the line begins with another word, or no number follows. |
 
 #### The bus (`I2c`)
 
@@ -971,8 +1016,18 @@ interrupts or tasks that run side by side. For those, the lessons go on to the c
 libraries, and the Libraries list has the crates from crates.io beside these. A sketch may
 use both: the line at the top does not take anything away.
 
+A typed line reaches a sketch over the cable that carries what it prints. An RP2040 hears
+it over its own USB, and so do the ESP32-C3, the ESP32-C6 and the ESP32-S3 over theirs. An
+ESP32 DevKit V1 hears through the serial adapter on the board, and an STM32 on pin A10, from
+the TX of a USB-to-serial adapter. Two boards do not hear yet: the ESP32-S2 Mini, and an
+ESP32-C3-DevKitM-1 through its socket, which is a serial adapter and not the USB of the
+chip. On an ESP32-C6 or ESP32-S3 DevKitC, use the socket marked USB. It was run on a real
+RP2040-Zero and on a real ESP32-C3 Super Mini. On the other boards it builds, and was
+not run.
+
 The simulator in the Debug tab knows the light, the button, waiting and printing. It does
-not know the parts you wire. Verify builds the whole sketch, and a board runs it.
+not know the parts you wire, or what you type. Verify builds the whole sketch, and a board
+runs it.
 
 ## 8. The lessons
 
@@ -993,3 +1048,5 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 | Displays, sound and motion | 6 | The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. |
 | What the kit does for you, and what it costs | 6 | The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. |
 | A part of your own | 6 | A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. |
+| Two things at once: Every | 6 | A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. |
+| The board listens: heard | 6 | What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. |
