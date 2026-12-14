@@ -1,12 +1,341 @@
 # What was run, and what was not
 
-This document has two parts. The first is of build 8, the program that was linked at
-22:29:57 on 13 December 2026. The second, from "Build 7 and before" on, is the record of
-that morning and of 12 December, kept as it was written: its numbers are of those programs,
-not of this one.
+This document has three parts. The first is of build 9, the program that was linked at
+05:30:32 on 14 December 2026. The second is of build 8, the program of 22:29:57 on 13
+December. The third, from "Build 7 and before" on, is the record of that morning and of 12
+December. The second and the third are kept as they were written: their numbers are of those
+programs, not of this one.
 
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 9, in short
+
+- Liyab builds with no warnings, and its 211 tests pass: 84 in `liyab-app`, 115 in
+  `liyab-core`, 12 in `liyab-mascot`. The kit has 21 tests of its own, which run on the PC,
+  and they pass.
+- The window was worked by 16 scripts at 4 sizes: 64 runs, and every one ends with exit code
+  0. The scripts hold 89 things the window must say, at each size, and save 116 pictures at
+  each size, 464 in all.
+- **One board has run a program:** a Waveshare RP2040-Zero, on 13 and 14 December. It was
+  uploaded to with no finger on a button, and heard over USB. `docs/HARDWARE.md` is the
+  record, with the three faults the board found. No other board was touched.
+- **A fault in how a program is built for two boards of one chip was found at 05:10 on 14
+  December and mended.** Until then Liyab could hand over the program of one board as the
+  program of the other. Every board check before that hour, of build 8 too, has to be read
+  with "two boards of one chip" below.
+- After it was mended, everything was built again for all ten boards in a home that held
+  nothing: the lines of the 32 Liyab libraries, and every program of every lesson, 137
+  that build and 26 that fail on purpose for each of the six boards of the ESP32 family,
+  25 and 2 for each of the two RP2040 boards, 21 and 2 for each of the two STM32 boards.
+  The examples were built whole for the four boards that are not of the ESP32 family, and
+  the 46 examples of the libraries for the two boards of the ESP32-C3. 0 that should build did not.
+- Lia's voice has 1,355 recordings, 206 minutes. A speech recogniser heard them: 0.996 alike
+  on average, and nothing is left to look at. Nobody has listened to her.
+- The opening and the closing have a camera and 18 sounds. The sounds are held by tests to
+  what arithmetic can hold, and were written out as files. **Nobody has heard them.**
+- The file that was run is the file that is handed over (see below).
+- What was not run is at the end of this part.
+
+## Build 9: Liyab itself
+
+`cargo build --release`, then `cargo test --release --no-fail-fast`, so that a test that
+fails in one crate does not hide the tests of the next. `tools\check.ps1` does the
+same with the tests of the kit before it. It was run last at 06:56, with the program as it
+is handed over, and all of its steps passed (`14-december-check.log`).
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 211: 84 in `liyab-app`, 115 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests of the kit, on the PC | 21 pass |
+| Tests that fail | 0 |
+| The application | `target\release\liyab.exe`, 114,457,600 bytes. 97,502,369 of them are Lia's voice |
+| `liyab-check` | `target\release\liyab-check.exe`, 4,550,656 bytes |
+
+The last build and its tests ran from 05:26 to 05:32, after the last change to the code
+(`14-december-build-and-tests.log`). 29 tests are new in build 9. Some of what they hold:
+
+| Test | What it holds |
+|---|---|
+| `two_boards_never_share_what_the_compiler_keeps` | Each of the ten boards has a folder of its own for the compiler's work: see "two boards of one chip" |
+| `the_kit_beside_a_sketch_is_the_same_for_every_sketch_of_a_board` | The kit, which every sketch of a board is linked to, has nothing of any one sketch in it |
+| `the_two_lessons_on_stepping_show_what_they_say` | The simulator is run on the programs of the two lessons about it, and shows at each step what the lesson says it shows |
+| `every_word_of_the_kit_says_what_it_does` | No word of the Liyab libraries is without a sentence |
+| `the_guide_on_disk_is_the_one_the_source_gives` | `docs/LIBRARIES.md` is what the source of the libraries gives today |
+| `a_part_or_a_word_of_the_liyab_libraries_is_answered_from_their_source` | Ask answers "servo" and "what does turn_to do" from the source, and makes nothing up |
+| `every_lesson_lights_parts_that_exist_and_does_only_what_a_lesson_may` | A step lights only a part of the window that has a name, and its hands do only what a lesson may do |
+| `what_a_student_is_asked_to_do_can_be_seen_to_be_done` | A step that asks the student to do something names a thing the window can see |
+| `a_locked_port_is_known_by_its_device_and_is_never_chosen` | The lock on a port holds by the numbers of the device, and a locked port is not chosen |
+| `only_a_board_of_raspberry_pis_is_asked_for_its_loader` | An ESP32, an Arduino or an adapter is never asked to restart |
+| `a_board_that_has_run_says_so_and_no_other_does` | One board says that a real one has run a program: the RP2040-Zero |
+| `the_program_that_is_typed_is_a_blink_that_fits_the_editor` | What Lia types in the opening is the first example of the Liyab libraries, row for row |
+| `the_camera_goes_in_and_out_and_is_still_when_the_window_comes_up` | The camera of the opening, and that the mark flies to its true place |
+| `every_sound_begins_and_ends_in_silence_and_stays_within_the_device` | No sound clicks or passes full scale |
+| `each_sound_has_its_strength_where_it_is_meant_to` | The thud is low, the notes are at their pitches |
+| `the_opening_is_heard_in_the_order_it_is_seen` | Each sound comes with the moment it belongs to |
+
+## Build 9: the window
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`, from 06:33 to 06:54
+(`14-december-scripts-four-sizes.log`). Nothing else
+was at work on the laptop.
+
+A first try, from 05:34, was made while queues of the boards were building on the same
+laptop, and was stopped (`14-december-scripts-four-sizes-first-try.log`). A script that
+takes 5 seconds took 143, and at 1366 by 705 script 15 looked for a note in the bar that had
+already gone: a note stays seven seconds. It is not counted. The run here was made alone.
+
+| Script | What it does | Things the window must say | Pictures |
+|---|---|---|---|
+| `01-start` | The window as it opens for the first time | 2 | 1 |
+| `02-lesson` | The second lesson, which is written with the Liyab libraries: lit lines, a build that passes, one change | 7 | 6 |
+| `03-error` | The third lesson: a build that fails on purpose, and Lia's explanation | 3 | 7 |
+| `04-boards` | The boards: one with a pin map, one that is planned, one Rust cannot program | 4 | 6 |
+| `05-serial` | The serial monitor, with lines fed by the script: no board is read | 2 | 2 |
+| `06-cost` | How long a frame takes with a short program and with a long one | 0 | 0 |
+| `07-sizes` | Four screens at another size of window, and a build that failed not being spoken of after another program is opened | 2 | 4 |
+| `08-studio` | A click on Lia, five questions to Ask, a crate chosen from the list and taken off again, Step through on a blink and on a button | 9 | 7 |
+| `09-intro` | The opening, held still at fourteen moments, and once as it plays | 0 | 16 |
+| `10-lia` | What Lia does at the workbench while the student works | 0 | 8 |
+| `11-window` | The window's own buttons, the size of the editor's text, the borders that can be dragged, the window being put away, and the closing | 12 | 15 |
+| `12-poses` | Some of what Lia does for one thing and for no other | 0 | 6 |
+| `13-boards` | The RP2040-Zero and the two STM32 pills: a blink of the libraries built for each, and what the window says to do next | 12 | 7 |
+| `14-workbench` | Lia's workbench: pulled sideways, seen close, and both | 0 | 6 |
+| `15-libraries` | The Libraries list: the card of the servo, its example built, the crates | 9 | 7 |
+| `16-guide` | New in build 9. The light of a lesson on Verify, on the mark and on a button with its key; the pointer on its way to the rail and the list it opens; the simulator part by part, and a step that is the student's; a lesson on the Ask tab; Ask about a part and about a word; the words on the card of a library; the list of ports | 27 | 18 |
+
+64 runs, 0 that did not end well. A script calls what a click would call: it never moves a
+mouse, never uploads, and never opens a port. The list of ports showed COM8, the
+RP2040-Zero: reading that list opens nothing. All 116 pictures of each size are of this run:
+`tools\run-all.ps1` now counts only what a run made.
+
+Script 06 alone, at 1280 by 720 (`14-december-frame-cost.txt`): with a program of 97 lines
+Liyab's own drawing takes 0.5 ms a frame and the whole frame 1.8 ms. With one of 2,910
+lines it is 3.0 ms and 4.4 ms. Sixty frames a second leave 16.7 ms. Three hours before,
+with the program of 03:43, the same script measured 0.4 and 1.4, and 2.7 and 3.9: the
+laptop had been building all night by the last measurement, and that shows in it.
+
+The window was worked through all of it four times this night, each time after what was
+thought to be the last change: with the programs linked at 02:56, at 03:43, at 04:13 and at
+05:30. The numbers here are of the fourth. The first three runs also ended with 0 wrong,
+and the third is the one whose pictures showed the fault of the two boards.
+
+Looked at, of the last program: all 116 pictures of the run at 1280 by
+720, as five sheets of small ones, to see that none is empty or broken. `tools\readme_pictures.py`
+took the 30 pictures of the README from this run and named the five that show something
+other than in the run before: each of the five was looked at close to its full size, and
+so was the picture of the first build for a board. The other pictures of the README were
+looked at one by one in the run before, with the program of 04:13, and are the same in
+this one but for what breathes and blinks.
+
+What looking found is in `docs/LEARNED.md`: the keycap lying over the value a step was about,
+the name of a board running under the padlock, and, late, what no script held: the opening
+typed the long way, the Board tab of the RP2040-Zero said that no board had been tried, the
+bar told its owner to hold a button the board does not need held, and a blink for the
+RP2040-Zero had the size of the Pico's.
+
+What the pictures show that is not as good as it could be:
+
+- Lia's card about a build lies over the lower part of her panel for the seconds it stays:
+  over the foot of an explanation of an error, or of the Board tab.
+- At 960 by 540 the top bar has no room for the words "Debug" and "Focus": they are icons
+  there. The text of a step is a few lines high, and a longer step wants scrolling.
+- The line under the mark in the opening, `board.led.toggle();`, is as wide as the mark's
+  tile, and the ring of light crosses just under it for a moment.
+
+## Build 9: two boards of one chip
+
+Liyab kept what the compiler makes in one folder for a chip, so that the crates of the chip
+are compiled once. Two boards of one chip shared that folder: the RP2040-Zero and the Pico,
+and the ESP32-C3 Super Mini and the ESP32-C3-DevKitM-1. Cargo knows a crate by its name and
+by where it lies in its project, which are the same for one sketch on two boards, and it
+decides whether to compile again by the times of the files. A sketch built for the first
+board, then for the second, then for the first again was not compiled the third time, and
+the program of the second board was handed over as the program of the first.
+
+`tools\two-boards.ps1` builds one sketch, which prints the name of its board, for two boards
+of a chip turn about, and reads the names out of each program.
+
+With the `liyab-check` linked at 03:41, in the home of all the earlier checks
+(`14-december-two-boards-before.log`):
+
+| Built for | What was said | The name in the program |
+|---|---|---|
+| RP2040-Zero | ok, 10 s, 43 kB | its own |
+| Pico | ok, 0 s, 43 kB | **the RP2040-Zero's** |
+| RP2040-Zero | ok, 0 s, 43 kB | its own |
+| Pico | ok, 0 s, 43 kB | **the RP2040-Zero's** |
+| ESP32-C3 Super Mini | ok, 16 s, 61 kB | **the DevKitM-1's** |
+| ESP32-C3-DevKitM-1 | ok, 2 s, 61 kB | its own |
+| ESP32-C3 Super Mini | ok, 1 s, 61 kB | **the DevKitM-1's** |
+| ESP32-C3-DevKitM-1 | ok, 1 s, 61 kB | its own |
+
+Four of eight are the program of the other board, and every one of them said "ok".
+
+With the `liyab-check` linked at 05:26, in a home that held nothing
+(`14-december-two-boards-after.log`):
+
+| Built for | What was said | The name in the program |
+|---|---|---|
+| RP2040-Zero | ok, 60 s, 43 kB | its own |
+| Pico | ok, 1 s, 35 kB | its own |
+| RP2040-Zero | ok, 1 s, 43 kB | its own |
+| Pico | ok, 1 s, 35 kB | its own |
+| ESP32-C3 Super Mini | ok, 44 s, 61 kB | its own |
+| ESP32-C3-DevKitM-1 | ok, 5 s, 61 kB | its own |
+| ESP32-C3 Super Mini | ok, 1 s, 61 kB | its own |
+| ESP32-C3-DevKitM-1 | ok, 3 s, 61 kB | its own |
+
+Eight of eight are their own. The program for the Pico is 35 kB and the one for the
+RP2040-Zero 43 kB: before, both said 43.
+
+What was done: every board has a folder of its own for the compiler's work, named by the
+board, and the kit no longer holds the name of the sketch it is in, which was the same fault
+in small. The first build for a board takes minutes now where it took them for a chip.
+
+**What this means for the checks before it.** The run of every board of build 8, on 13
+December, built each program for its board: the hidden projects were new that day, so Cargo
+found them newer and compiled them. No row of it took 0 seconds, and the sizes of the Pico
+are not those of the RP2040-Zero. But nothing in that run would have noticed a program of
+the wrong board. The two queues of the boards earlier this night, at 03:18 and at 04:06, ran
+over a home that held all of that: a row of theirs may be a build in which nothing was
+compiled. They are not counted here, and their logs are kept with a note.
+
+**On a real board** the fault did no harm: the program that was put on the RP2040-Zero was
+compiled for it that minute, and it said "on the Waveshare RP2040-Zero" over USB.
+
+## Build 9: the boards
+
+Queues side by side, two or three at a time, from 06:57 to 08:06, with the `liyab-check`
+linked at 05:26, in a home that held nothing, so that every program was compiled for its
+board (`14-december-boards-queue-a.log` to `-e.log`). Nothing was fetched: the crates were
+the ones the laptop had, which are the ones of every earlier check.
+
+| Board | The lines of the 32 Liyab libraries | Programs of lessons that build | Wrong on purpose, and fail as the lesson says | Examples that build |
+|---|---|---|---|---|
+| Waveshare RP2040-Zero | built, 0 warnings | 25 | 2 | all 48 |
+| Raspberry Pi Pico | built, 0 warnings | 25 | 2 | all 48 |
+| STM32 Blue Pill (STM32F103C8) | built, 0 warnings | 21 | 2 | all 47 |
+| STM32 Black Pill (STM32F411CE) | built, 0 warnings | 21 | 2 | all 47 |
+| ESP32-C3 Super Mini | built, 0 warnings, and the nine crates | 137 | 26 | the 46 of the libraries |
+| ESP32-C3-DevKitM-1 | built, 0 warnings, and the nine crates | 137 | 26 | the 46 of the libraries |
+| ESP32-C6-DevKitC-1 | built, 0 warnings, and the nine crates | 137 | 26 | the one that is new, before the mend |
+| ESP32 DevKit V1 (WROOM-32) | built, 0 warnings, and the nine crates | 137 | 26 | the one that is new, before the mend |
+| ESP32-S3-DevKitC-1 | built, 0 warnings, and the nine crates | 137 | 26 | the one that is new, before the mend |
+| ESP32-S2 Mini (Lolin) | built, 0 warnings, and the nine crates | 137 | 26 | the one that is new, before the mend |
+
+0 that should build did not. One program gives a warning, on every board that has it: the
+one in the lesson on futures that forgets to wait for one, which is what its lesson is about.
+
+**What was not built again after the mend:** the examples of the other four boards of the
+ESP32 family, the C6, the DevKit V1, the S3 and the S2 Mini, and on every board of the
+family the 86 examples that are written for the ESP32 alone. The one example that is new in
+build 9, `kit-first-light`, was built for each of the six at 04:06, before the mend, and for
+the two ESP32-C3 boards again after it. The others were last built for build 8, all of them
+for all six boards, on the evening of 13 December. They did not change in build 9, and each
+of those four boards is the only one of its chip, so no other board's program could be
+taken for theirs. What lies under them did change twice: the libraries gained sentences
+over their functions, and after the mend the kit lost the name of the sketch. For that the
+lines of all 32 libraries were built for every board.
+
+What a build shows: the program compiles and links for that chip and that board, and fits
+its flash. It does not show that a light blinks. For that there is one board: the next
+section.
+
+## Build 9: on a real board
+
+`docs/HARDWARE.md` has it step by step. In short:
+
+- 13 December, 23:24 to 23:40: a Waveshare RP2040-Zero that came with MicroPython. A sketch
+  of the Liyab libraries was built, put on it, and heard over USB: "round 1 on the Waveshare
+  RP2040-Zero: red", green, blue, dark. Two faults of the upload were found and mended, and
+  five uploads were made with no finger on a button, each in under two seconds.
+- 14 December, 02:51: a third fault. The board was asked to restart before the program was
+  read, the name of the program was wrong, and the board stayed a drive. Windows opened a
+  folder window for that drive on the owner's screen. Mended: the file is made first. At
+  02:52 the board was given its program again and heard for 8 seconds
+  (`14-december-rp2040-zero-the-fault.log`, `14-december-rp2040-zero-upload-and-listening.log`).
+- The lock on a port was tried on the real port by a script that opens nothing, last with the
+  program that is handed over, at 06:56: locked, COM8 is not the chosen port and the bar says
+  so. Unlocked, it is chosen again (`14-december-rp2040-zero-the-lock.log`).
+
+The upload and the listening were done by `liyab --uf2`, which is what the Upload button of
+the window runs, and by `tools/hardware/listen.ps1`. They were done with the programs of 13
+December and of 02:43 on the 14th. The program that is handed over was not used to upload:
+see "what was not run".
+
+## Build 9: Lia's voice, and the sounds
+
+`tools/make_lia.py` recorded the 189 steps that were new and packed the bank again: 1,355
+recordings, 12,331 seconds, which is 3 hours and 26 minutes, in 97,502,369 bytes
+(`14-december-voice-made-1.log`, `-2.log`).
+
+`tools/check_voice.py` had the new ones heard by the speech recogniser. The model that heard
+build 8, `small`, was not found on the PC that night: its folder holds `small.en`, the one
+for English alone, and that one heard the 189. What was heard says which model heard it
+(`14-december-voice-heard-1.log` to `-3.log`). Of 1,354 recordings the likeness is 0.996 on
+average, the least is 0.79, and `python tools/check_voice.py --check` says 0 to look at
+(`14-december-voice-check.log`). The one at 0.79 is the sentence of numbers from build 8,
+judged by reading. A second sentence of numbers, in the lesson on analog input, was first
+counted as unlike, because the recogniser wrote "0" where the text says "nought": the
+comparison now takes the two as one word. Her two names were not heard again: the model for
+English cannot be set to Tagalog.
+
+The sounds are 18, made by arithmetic in `sound.rs`, and none is a recording. Five tests hold
+them: each begins and ends in silence and stays within full scale, each has its strength at
+the pitch it is meant to have, a sound is the same length at any rate of the device, a whole
+scene adds up without passing full scale, and each is played once and in its turn.
+`liyab --sounds FOLDER` wrote them as files with the program that is handed over: the opening
+is 7.05 seconds and the closing 3.50, the loudest moment of the opening is 0.80 of full scale
+and its mean level 0.083 (`14-december-sounds-written.log`). A picture of the opening as pitch
+over time, `docs/pictures/opening-sound.png`, shows each sound at the moment it belongs to.
+
+No run by a script plays a sound or a word: the scripts are silent. So the player of the
+sounds on the real device was not measured, and nothing was heard.
+
+## Build 9: the program that was run
+
+`target\release\liyab.exe`, linked at 05:30:32: 114,457,600 bytes, sha256
+`6183764a181ec5b286bbf3a8575b6d7f0c65cab0de64a936679b024f03b489e1`. The scripts ran a copy
+of it, `scratch\liyab-run.exe`, with the same sha256, taken when they ended. Nothing was
+built after them. `docs/runs/14-december-the-program-that-was-run.txt` has this with the
+times.
+
+## Build 9: what was not run
+
+- **The sounds were never heard, and neither was Lia.** Whoever built this cannot hear.
+- **What the light of the RP2040-Zero shows was not seen.** The program names red, green,
+  blue and dark as it sets them. Whether the light shows them in that order is the owner's to
+  say: one constant of the kit changes it.
+- **An upload from beginning to end with the program that is handed over.** The order of the
+  upload was changed after the last one on the board, so that the file is made before the
+  board is asked. In the new order it was run as far as a file that is not there. A whole
+  one would put a drive on the owner's screen again, and waits for his word.
+- The Upload button of the window was never pressed with a board there. What it runs,
+  `liyab --uf2`, was run from the command line.
+- No ESP32 and no STM32 has had a program put on it, and no serial port of one was opened.
+- No part was wired. The 25 parts of the kit follow their data sheets, and 21 tests hold
+  the arithmetic of them.
+- The opening and the closing were seen as pictures of their moments, fourteen and five, and
+  the opening once more as it played. They were never seen as movement: how the camera goes
+  between its stops is the owner's to see.
+- Nothing was pressed with a mouse or typed on a keyboard, and no hover text was seen. The
+  pointer of a lesson was seen in pictures, not followed with the eye.
+- The start that fills the screen was not seen: the scripts run the window at a size, off to
+  the side. The program was not started without a script in this build.
+- The three steps that are the student's were worked by a script that does what the step
+  asks. No student has taken a lesson.
+- The 86 examples written for the ESP32 alone were not built again for build 9, and the 46
+  of the libraries only for the two ESP32-C3 boards: see "the boards" above.
+- The 189 new recordings were heard by the model for English alone.
+- Nothing was built for AVR, the Pico W, the Pico 2, nRF or PIC32.
+- Liyab was never run without `LIYAB_HOME`, so nothing was written to the owner's `Documents`
+  or to `%LOCALAPPDATA%`.
+
+Two things reached the owner's screen and should not have. On 13 December at about 05:54 the
+program spoke aloud once (build 7). On 14 December at 02:51 a folder window opened for the
+board that had been left as a drive.
 
 ## Build 8, in short
 

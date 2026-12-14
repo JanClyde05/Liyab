@@ -1,0 +1,4 @@
+a short program: 97 lines, drawing 0.61 ms a frame, the whole frame 2.36 ms, over 119 frames
+a short program, measured: 97 lines, drawing 0.53 ms a frame, the whole frame 1.83 ms, over 241 frames
+a long program, first frames: 2910 lines, drawing 4.45 ms a frame, the whole frame 6.26 ms, over 119 frames
+a long program, measured: 2910 lines, drawing 3.02 ms a frame, the whole frame 4.41 ms, over 241 frames

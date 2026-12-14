@@ -1,0 +1,49 @@
+The program that was run is the program that is handed over: build 9
+
+target\release\liyab.exe
+  114,457,600 bytes, linked at 05:30:32 on 14 December 2026
+  sha256 6183764a181ec5b286bbf3a8575b6d7f0c65cab0de64a936679b024f03b489e1
+
+target\release\liyab-check.exe
+  4,550,656 bytes, linked at 05:26:54
+
+When what was run, with this program:
+
+  05:26 to 05:32   the kit's own tests, cargo build --release, the guide to the libraries written again,
+                   cargo test --release --no-fail-fast: 0 warnings, 211 tests pass
+                   (14-december-build-and-tests.log)
+  06:33 to 06:54   tools\run-all.ps1 at four sizes worked a copy of it, scratch\liyab-run.exe, with nothing
+                   else at work on the laptop: 64 runs, 0 wrong (14-december-scripts-four-sizes.log)
+  06:54            the sha256 of that copy, taken when the scripts had ended: the same as above
+  06:55            script 06 alone at 1280 by 720 (14-december-frame-cost.txt)
+  06:56            the lock on a port, on COM8, by a script that opens nothing
+                   (14-december-rp2040-zero-the-lock.log)
+  06:56            liyab --sounds (14-december-sounds-written.log)
+  06:56 to 06:57   tools\check.ps1: the kit, the build, the tests. All passed, and the program was not
+                   built again by it: its sha256 was taken once more and is the same (14-december-check.log)
+
+Nothing was built after 05:30:32.
+
+A first try of the window run, from 05:34, was made while queues of the boards were building on the same
+laptop. It was stopped at 06:33 and does not count: at 1366 by 705 script 15 looked for a note in the bar
+that had already gone. A note stays seven seconds, and the laptop was not keeping up.
+
+Four programs of that night were each thought to be the last, and the window was worked through all 64
+runs after each:
+
+  linked     bytes         sha256 begins   the window      what came after it
+  02:56:41   114,455,552   4df01de8        0 wrong of 64   the opening types the blink of the Liyab libraries, and a
+                                                           board says what a real one has done
+  03:43:09   114,458,112   b4d36366        0 wrong of 64   the sentence after a build for a board that takes a file
+  04:13:30   114,458,112   83271f18        0 wrong of 64   every board has its own folder for the compiler's work, and
+                                                           the kit no longer holds the name of the sketch
+  05:30:32   114,457,600   6183764a        0 wrong of 64   this is the program that is handed over
+
+The pictures of the third run are the ones in which the fault of the two boards was seen: a blink built
+for the RP2040-Zero said 33 kB, the size of the Pico's.
+
+What was done with earlier programs and not again with this one:
+
+  the upload to the RP2040-Zero and the listening to it: the programs of 13 December, and the one of
+  02:43 on 14 December (docs\HARDWARE.md)
+  the recordings of the voice and their hearing: they are files beside the program, and did not change

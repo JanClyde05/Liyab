@@ -1,0 +1,498 @@
+== lessons esp32-c6-devkitc-1
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    first-light / blink                   63 s    64 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            6 s    64 kB  0 warnings
+  ok    your-first-light / blink               9 s    62 kB  0 warnings
+  ok    the-editor / blink                     4 s    64 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  4 s    64 kB  0 warnings
+  ok    finding-a-mistake / three              5 s    64 kB  0 warnings
+  ok    one-line-at-the-top / blink            5 s    64 kB  0 warnings
+  ok    the-board / blink                      4 s    64 kB  0 warnings
+  ok    the-light / colours                    5 s    64 kB  0 warnings
+  ok    the-light / own                        6 s    64 kB  0 warnings
+  ok    the-button / button                    4 s    64 kB  0 warnings
+  ok    pins-by-number / own                   5 s    64 kB  0 warnings
+  ok    analog-input / knob                    7 s    70 kB  0 warnings
+  ok    time-and-printing / hello              4 s    64 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          4 s    65 kB  0 warnings
+  ok    many-parts-one-bus / scan              7 s    66 kB  0 warnings
+  ok    many-parts-one-bus / station           6 s    70 kB  0 warnings
+  ok    the-sensors / dht                      6 s    65 kB  0 warnings
+  ok    displays-sound-and-motion / servo      3 s    64 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      5 s    64 kB  0 warnings
+  ok    a-part-of-your-own / own               6 s    64 kB  0 warnings
+  ok    names-for-values / names               4 s    61 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             6 s    61 kB  0 warnings
+  ok    functions / functions                  5 s    61 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               6 s    62 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               4 s    62 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    choosing-and-repeating / flow          6 s    62 kB  0 warnings
+  ok    choosing-and-repeating / number    fails as it should: [E0308] line 23: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / five           fails as it should: [E0308] line 26: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / together           7 s    62 kB  0 warnings
+  ok    slices / slices                        7 s    63 kB  0 warnings
+  ok    text-on-a-chip / string            fails as it should: [E0425] line 18: This type needs memory that grows, and a chip has none to give
+  ok    text-on-a-chip / text                  4 s    62 kB  0 warnings
+  ok    structs / half                     fails as it should: [E0308] line 30: A value of one kind is used where another kind is wanted
+  ok    structs / reading                      4 s    83 kB  0 warnings
+  ok    methods / blinker                      5 s    62 kB  0 warnings
+  ok    methods / fixed                    fails as it should: [E0596] line 50: This was not declared as something that changes
+  ok    enums / modes                          5 s    63 kB  0 warnings
+  ok    match / air                            6 s    62 kB  0 warnings
+  ok    match / missing                    fails as it should: [E0004] line 30: This match leaves a case out
+  ok    option / found                         4 s    62 kB  0 warnings
+  ok    option / plus                      fails as it should: [E0369] line 39: This value may not be there, so it cannot be used as if it were
+  ok    result / ignored                   fails as it should: [E0277] line 54: The question mark has nobody to hand the failure to
+  ok    result / parse                         5 s    62 kB  0 warnings
+  ok    traits / half                      fails as it should: [E0046] line 47: This impl leaves out part of what the trait asks for
+  ok    traits / sensors                       9 s    61 kB  0 warnings
+  ok    generics / anything                fails as it should: [E0369] line 16: A type that could be anything cannot be assumed to do this
+  ok    generics / largest                     5 s    62 kB  0 warnings
+  ok    closures / fixed                   fails as it should: [E0596] line 31: This was not declared as something that changes
+  ok    closures / jobs                        5 s    62 kB  0 warnings
+  ok    iterators / readings                   4 s    62 kB  0 warnings
+  ok    iterators / sum                    fails as it should: [E0277] line 20: This type cannot do what is asked of it here
+  ok    const-and-static / changed         fails as it should: [E0070] line 43: A value is given to something that cannot hold one
+  ok    const-and-static / limits              5 s    61 kB  0 warnings
+  ok    bits / nine                        fails as it should: [arithmetic_overflow] line 25: This sum can never fit in its type
+  ok    bits / switches                        5 s    62 kB  0 warnings
+  ok    integer-overflow / big             fails as it should: [overflowing_literals] line 18: This number does not fit in the type
+  ok    integer-overflow / edges               5 s    61 kB  0 warnings
+  ok    converting / into                  fails as it should: [E0277] line 22: This conversion could lose part of the number, so it is not done quietly
+  ok    converting / sizes                     5 s    82 kB  0 warnings
+  ok    heapless / room                        5 s    62 kB  0 warnings
+  ok    shadowing-and-scope / outside      fails as it should: [E0425] line 28: There is no value with this name here
+  ok    shadowing-and-scope / scope            6 s    63 kB  0 warnings
+  ok    panic / brackets                       6 s    62 kB  0 warnings
+  ok    panic / known                      fails as it should: [unconditional_panic] line 29: This line would stop the program every time it ran
+  ok    fractions / millivolts                 6 s    82 kB  0 warnings
+  ok    fractions / mixed                  fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    measuring-a-voltage / adc              6 s    63 kB  0 warnings
+  ok    a-knob / knob                          5 s    64 kB  0 warnings
+  ok    reading-a-battery / battery            4 s    64 kB  0 warnings
+  ok    a-light-sensor / ldr                   5 s    64 kB  0 warnings
+  ok    a-thermistor / heat                    4 s    85 kB  0 warnings
+  ok    a-joystick / stick                     4 s    64 kB  0 warnings
+  ok    soil-moisture / soil                   6 s    63 kB  0 warnings
+  ok    a-gas-sensor / gas                     4 s    64 kB  0 warnings
+  ok    an-led-of-your-own / led               6 s    62 kB  0 warnings
+  ok    debouncing / steady                    6 s    63 kB  0 warnings
+  ok    a-button-by-interrupt / main           6 s    63 kB  0 warnings
+  ok    pwm / pwm                              6 s    62 kB  0 warnings
+  ok    fading-an-led / fade                   7 s    69 kB  0 warnings
+  ok    an-rgb-led / colours                   5 s    70 kB  0 warnings
+  ok    a-buzzer / tune                        4 s    62 kB  0 warnings
+  ok    a-servo / servo                        5 s    69 kB  0 warnings
+  ok    a-dc-motor / motor                     4 s    70 kB  0 warnings
+  ok    a-stepper-motor / steps                5 s    63 kB  0 warnings
+  ok    a-relay / relay                        4 s    63 kB  0 warnings
+  ok    a-motion-sensor / pir                  5 s    63 kB  0 warnings
+  ok    distance-by-sound / echo               7 s    64 kB  0 warnings
+  ok    a-rotary-encoder / knob                6 s    63 kB  0 warnings
+  ok    switches-of-other-kinds / switch       6 s    63 kB  0 warnings
+  ok    modules-with-a-threshold / module      4 s    64 kB  0 warnings
+  ok    a-dht22 / dht                          4 s    64 kB  0 warnings
+  ok    a-four-digit-display / digits          6 s    63 kB  0 warnings
+  ok    a-shift-register / shift               5 s    63 kB  0 warnings
+  ok    a-keypad / keys                        5 s    63 kB  0 warnings
+  ok    one-wire / wire                        5 s    83 kB  0 warnings
+  ok    a-load-cell / scale                    5 s    63 kB  0 warnings
+  ok    an-infrared-remote / remote            5 s    63 kB  0 warnings
+  ok    i2c / bus                              5 s    80 kB  0 warnings
+  ok    scanning-the-bus / scan                7 s    80 kB  0 warnings
+  ok    reading-a-register / register          4 s    81 kB  0 warnings
+  ok    bme280 / air                          90 s   104 kB  0 warnings
+  ok    aht20 / aht                            3 s   100 kB  0 warnings
+  ok    mpu6050 / motion                       3 s   100 kB  0 warnings
+  ok    a-real-time-clock / clock              3 s    80 kB  0 warnings
+  ok    an-oled-display / oled                15 s    91 kB  0 warnings
+  ok    drawing-on-a-display / shapes          4 s    88 kB  0 warnings
+  ok    a-character-lcd / lcd                  5 s    80 kB  0 warnings
+  ok    sht31 / sht                            4 s   100 kB  0 warnings
+  ok    current-and-power / power              6 s    80 kB  0 warnings
+  ok    a-finer-converter / adc                5 s    80 kB  0 warnings
+  ok    more-pins / pins                       5 s    80 kB  0 warnings
+  ok    a-colour-sensor / colour               5 s    80 kB  0 warnings
+  ok    a-compass / compass                    4 s   100 kB  0 warnings
+  ok    a-thermometer-that-does-not-touch / glow     5 s   100 kB  0 warnings
+  ok    memory-that-survives / memory          4 s    80 kB  0 warnings
+  ok    carbon-dioxide / air                   5 s   101 kB  0 warnings
+  ok    spi / spi                              6 s    79 kB  0 warnings
+  ok    spi-loopback / loop                    4 s    80 kB  0 warnings
+  ok    an-led-matrix / matrix                 3 s    78 kB  0 warnings
+  ok    an-rfid-reader / rfid                  4 s    81 kB  0 warnings
+  ok    uart / uart                            4 s    80 kB  0 warnings
+  ok    reading-a-line / line                  3 s    79 kB  0 warnings
+  ok    a-gps-module / gps                     3 s   121 kB  0 warnings
+  ok    dust-in-the-air / dust                 3 s    78 kB  0 warnings
+  ok    question-and-answer / ask              3 s    79 kB  0 warnings
+  ok    a-button / button                      4 s    62 kB  0 warnings
+  ok    two-things-at-once / tasks            89 s    81 kB  0 warnings
+  ok    boards-that-talk / now                78 s   569 kB  0 warnings
+  ok    joining-wifi / wifi                   22 s   632 kB  0 warnings
+  ok    the-adc-of-an-esp32 / main             4 s    64 kB  0 warnings
+  ok    scanning-for-networks / main           6 s   572 kB  0 warnings
+  ok    dns / main                             8 s   642 kB  0 warnings
+  ok    tcp-by-hand / main                     9 s   642 kB  0 warnings
+  ok    http-by-hand / main                   10 s   642 kB  0 warnings
+  ok    a-web-server / main                    8 s   638 kB  0 warnings
+  ok    a-light-from-a-phone / main            8 s   640 kB  0 warnings
+  ok    udp / main                             7 s   637 kB  0 warnings
+  ok    time-from-the-internet / main          8 s   640 kB  0 warnings
+  ok    mqtt-a-sensor-that-reports / main      8 s   642 kB  0 warnings
+  ok    mqtt-a-light-that-listens / main       7 s   644 kB  0 warnings
+  ok    esp-now-to-one-board / main            8 s   568 kB  0 warnings
+  ok    esp-now-many-sensors / hub             8 s   564 kB  0 warnings
+  ok    esp-now-many-sensors / sensor          7 s   568 kB  0 warnings
+  ok    deep-sleep / main                      7 s    69 kB  0 warnings
+  ok    what-a-future-is / forgot              7 s    81 kB  1 warnings
+  ok    what-a-future-is / main                7 s    81 kB  0 warnings
+  ok    timers-and-tickers / main              5 s    82 kB  0 warnings
+  ok    timeouts / main                        7 s    80 kB  0 warnings
+  ok    channels / main                        7 s    84 kB  0 warnings
+  ok    signals / main                         6 s    80 kB  0 warnings
+  ok    async-pins / main                      6 s    83 kB  0 warnings
+  ok    join-and-select / main                 5 s    83 kB  0 warnings
+  ok    a-mutex-that-waits / main              5 s    83 kB  0 warnings
+  ok    blocking-in-async / main               5 s    81 kB  0 warnings
+  ok    one-sketch-two-boards / knob           7 s    70 kB  0 warnings
+ended with 0  
+== lessons esp32-s3-devkitc-1
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    first-light / blink                  106 s   162 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello           14 s   162 kB  0 warnings
+  ok    your-first-light / blink              17 s   160 kB  0 warnings
+  ok    the-editor / blink                     8 s   162 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  9 s   162 kB  0 warnings
+  ok    finding-a-mistake / three              7 s   162 kB  0 warnings
+  ok    one-line-at-the-top / blink            8 s   162 kB  0 warnings
+  ok    the-board / blink                      7 s   162 kB  0 warnings
+  ok    the-light / colours                    7 s   162 kB  0 warnings
+  ok    the-light / own                        6 s   162 kB  0 warnings
+  ok    the-button / button                    7 s   162 kB  0 warnings
+  ok    pins-by-number / own                   7 s   162 kB  0 warnings
+  ok    analog-input / knob                    7 s   169 kB  0 warnings
+  ok    time-and-printing / hello              8 s   162 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          7 s   163 kB  0 warnings
+  ok    many-parts-one-bus / scan             11 s   164 kB  0 warnings
+  ok    many-parts-one-bus / station          14 s   167 kB  0 warnings
+  ok    the-sensors / dht                      7 s   163 kB  0 warnings
+  ok    displays-sound-and-motion / servo      7 s   162 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      6 s   162 kB  0 warnings
+  ok    a-part-of-your-own / own               8 s   162 kB  0 warnings
+  ok    names-for-values / names               8 s   159 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             8 s   159 kB  0 warnings
+  ok    functions / functions                  6 s   159 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               6 s   160 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               6 s   160 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    choosing-and-repeating / flow          6 s   161 kB  0 warnings
+  ok    choosing-and-repeating / number    fails as it should: [E0308] line 23: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / five           fails as it should: [E0308] line 26: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / together           8 s   160 kB  0 warnings
+  ok    slices / slices                        5 s   160 kB  0 warnings
+  ok    text-on-a-chip / string            fails as it should: [E0425] line 18: This type needs memory that grows, and a chip has none to give
+  ok    text-on-a-chip / text                  8 s   160 kB  0 warnings
+  ok    structs / half                     fails as it should: [E0308] line 30: A value of one kind is used where another kind is wanted
+  ok    structs / reading                      7 s   175 kB  0 warnings
+  ok    methods / blinker                      4 s   160 kB  0 warnings
+  ok    methods / fixed                    fails as it should: [E0596] line 50: This was not declared as something that changes
+  ok    enums / modes                          8 s   161 kB  0 warnings
+  ok    match / air                            7 s   159 kB  0 warnings
+  ok    match / missing                    fails as it should: [E0004] line 30: This match leaves a case out
+  ok    option / found                         6 s   160 kB  0 warnings
+  ok    option / plus                      fails as it should: [E0369] line 39: This value may not be there, so it cannot be used as if it were
+  ok    result / ignored                   fails as it should: [E0277] line 54: The question mark has nobody to hand the failure to
+  ok    result / parse                         5 s   160 kB  0 warnings
+  ok    traits / half                      fails as it should: [E0046] line 47: This impl leaves out part of what the trait asks for
+  ok    traits / sensors                       5 s   159 kB  0 warnings
+  ok    generics / anything                fails as it should: [E0369] line 16: A type that could be anything cannot be assumed to do this
+  ok    generics / largest                     5 s   160 kB  0 warnings
+  ok    closures / fixed                   fails as it should: [E0596] line 31: This was not declared as something that changes
+  ok    closures / jobs                        5 s   160 kB  0 warnings
+  ok    iterators / readings                   7 s   160 kB  0 warnings
+  ok    iterators / sum                    fails as it should: [E0277] line 20: This type cannot do what is asked of it here
+  ok    const-and-static / changed         fails as it should: [E0070] line 43: A value is given to something that cannot hold one
+  ok    const-and-static / limits              5 s   159 kB  0 warnings
+  ok    bits / nine                        fails as it should: [arithmetic_overflow] line 25: This sum can never fit in its type
+  ok    bits / switches                        7 s   160 kB  0 warnings
+  ok    integer-overflow / big             fails as it should: [overflowing_literals] line 18: This number does not fit in the type
+  ok    integer-overflow / edges               4 s   159 kB  0 warnings
+  ok    converting / into                  fails as it should: [E0277] line 22: This conversion could lose part of the number, so it is not done quietly
+  ok    converting / sizes                     6 s   175 kB  0 warnings
+  ok    heapless / room                        5 s   160 kB  0 warnings
+  ok    shadowing-and-scope / outside      fails as it should: [E0425] line 28: There is no value with this name here
+  ok    shadowing-and-scope / scope            8 s   160 kB  0 warnings
+  ok    panic / brackets                       5 s   160 kB  0 warnings
+  ok    panic / known                      fails as it should: [unconditional_panic] line 29: This line would stop the program every time it ran
+  ok    fractions / millivolts                 5 s   174 kB  0 warnings
+  ok    fractions / mixed                  fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    measuring-a-voltage / adc              8 s   161 kB  0 warnings
+  ok    a-knob / knob                          7 s   162 kB  0 warnings
+  ok    reading-a-battery / battery            6 s   163 kB  0 warnings
+  ok    a-light-sensor / ldr                   7 s   162 kB  0 warnings
+  ok    a-thermistor / heat                    5 s   178 kB  0 warnings
+  ok    a-joystick / stick                     6 s   162 kB  0 warnings
+  ok    soil-moisture / soil                   5 s   161 kB  0 warnings
+  ok    a-gas-sensor / gas                     6 s   163 kB  0 warnings
+  ok    an-led-of-your-own / led               4 s   160 kB  0 warnings
+  ok    debouncing / steady                    4 s   161 kB  0 warnings
+  ok    a-button-by-interrupt / main           5 s   161 kB  0 warnings
+  ok    pwm / pwm                              4 s   160 kB  0 warnings
+  ok    fading-an-led / fade                   9 s   168 kB  0 warnings
+  ok    an-rgb-led / colours                   4 s   168 kB  0 warnings
+  ok    a-buzzer / tune                        3 s   160 kB  0 warnings
+  ok    a-servo / servo                        4 s   168 kB  0 warnings
+  ok    a-dc-motor / motor                     5 s   169 kB  0 warnings
+  ok    a-stepper-motor / steps                5 s   161 kB  0 warnings
+  ok    a-relay / relay                        5 s   161 kB  0 warnings
+  ok    a-motion-sensor / pir                  7 s   161 kB  0 warnings
+  ok    distance-by-sound / echo               6 s   162 kB  0 warnings
+  ok    a-rotary-encoder / knob                4 s   161 kB  0 warnings
+  ok    switches-of-other-kinds / switch       4 s   161 kB  0 warnings
+  ok    modules-with-a-threshold / module      5 s   162 kB  0 warnings
+  ok    a-dht22 / dht                          5 s   162 kB  0 warnings
+  ok    a-four-digit-display / digits          4 s   161 kB  0 warnings
+  ok    a-shift-register / shift               5 s   161 kB  0 warnings
+  ok    a-keypad / keys                        6 s   161 kB  0 warnings
+  ok    one-wire / wire                        7 s   176 kB  0 warnings
+  ok    a-load-cell / scale                    6 s   161 kB  0 warnings
+  ok    an-infrared-remote / remote            6 s   161 kB  0 warnings
+  ok    i2c / bus                              8 s   180 kB  0 warnings
+  ok    scanning-the-bus / scan                6 s   180 kB  0 warnings
+  ok    reading-a-register / register          7 s   181 kB  0 warnings
+  ok    bme280 / air                         106 s   198 kB  0 warnings
+  ok    aht20 / aht                            8 s   195 kB  0 warnings
+  ok    mpu6050 / motion                      10 s   195 kB  0 warnings
+  ok    a-real-time-clock / clock             10 s   180 kB  0 warnings
+  ok    an-oled-display / oled                30 s   191 kB  0 warnings
+  ok    drawing-on-a-display / shapes          8 s   188 kB  0 warnings
+  ok    a-character-lcd / lcd                  6 s   180 kB  0 warnings
+  ok    sht31 / sht                            7 s   196 kB  0 warnings
+  ok    current-and-power / power              6 s   180 kB  0 warnings
+  ok    a-finer-converter / adc                7 s   180 kB  0 warnings
+  ok    more-pins / pins                       6 s   180 kB  0 warnings
+  ok    a-colour-sensor / colour               7 s   181 kB  0 warnings
+  ok    a-compass / compass                    8 s   195 kB  0 warnings
+  ok    a-thermometer-that-does-not-touch / glow     6 s   195 kB  0 warnings
+  ok    memory-that-survives / memory          7 s   180 kB  0 warnings
+  ok    carbon-dioxide / air                   6 s   196 kB  0 warnings
+  ok    spi / spi                             13 s   177 kB  0 warnings
+  ok    spi-loopback / loop                   11 s   177 kB  0 warnings
+  ok    an-led-matrix / matrix                 9 s   175 kB  0 warnings
+  ok    an-rfid-reader / rfid                  6 s   178 kB  0 warnings
+  ok    uart / uart                            9 s   182 kB  0 warnings
+  ok    reading-a-line / line                  5 s   178 kB  0 warnings
+  ok    a-gps-module / gps                     6 s   218 kB  0 warnings
+  ok    dust-in-the-air / dust                 7 s   177 kB  0 warnings
+  ok    question-and-answer / ask              5 s   179 kB  0 warnings
+  ok    a-button / button                      8 s   160 kB  0 warnings
+  ok    two-things-at-once / tasks           112 s   181 kB  0 warnings
+  ok    boards-that-talk / now                67 s   663 kB  0 warnings
+  ok    joining-wifi / wifi                   28 s   726 kB  0 warnings
+  ok    the-adc-of-an-esp32 / main             7 s   163 kB  0 warnings
+  ok    scanning-for-networks / main           9 s   666 kB  0 warnings
+  ok    dns / main                            12 s   734 kB  0 warnings
+  ok    tcp-by-hand / main                    11 s   734 kB  0 warnings
+  ok    http-by-hand / main                    8 s   734 kB  0 warnings
+  ok    a-web-server / main                    8 s   731 kB  0 warnings
+  ok    a-light-from-a-phone / main            8 s   733 kB  0 warnings
+  ok    udp / main                             8 s   730 kB  0 warnings
+  ok    time-from-the-internet / main          8 s   732 kB  0 warnings
+  ok    mqtt-a-sensor-that-reports / main      8 s   734 kB  0 warnings
+  ok    mqtt-a-light-that-listens / main       8 s   737 kB  0 warnings
+  ok    esp-now-to-one-board / main            6 s   663 kB  0 warnings
+  ok    esp-now-many-sensors / hub             7 s   659 kB  0 warnings
+  ok    esp-now-many-sensors / sensor          6 s   663 kB  0 warnings
+  ok    deep-sleep / main                      5 s   161 kB  0 warnings
+  ok    what-a-future-is / forgot              4 s   181 kB  1 warnings
+  ok    what-a-future-is / main                4 s   181 kB  0 warnings
+  ok    timers-and-tickers / main              4 s   182 kB  0 warnings
+  ok    timeouts / main                        4 s   180 kB  0 warnings
+  ok    channels / main                        4 s   184 kB  0 warnings
+  ok    signals / main                         7 s   180 kB  0 warnings
+  ok    async-pins / main                      6 s   183 kB  0 warnings
+  ok    join-and-select / main                 4 s   184 kB  0 warnings
+  ok    a-mutex-that-waits / main              5 s   183 kB  0 warnings
+  ok    blocking-in-async / main               6 s   182 kB  0 warnings
+  ok    one-sketch-two-boards / knob           5 s   169 kB  0 warnings
+ended with 0  
+== lessons esp32-s2-mini
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    first-light / blink                    6 s    81 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            5 s    81 kB  0 warnings
+  ok    your-first-light / blink               3 s    79 kB  0 warnings
+  ok    the-editor / blink                     4 s    81 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  5 s    81 kB  0 warnings
+  ok    finding-a-mistake / three              6 s    81 kB  0 warnings
+  ok    one-line-at-the-top / blink            6 s    81 kB  0 warnings
+  ok    the-board / blink                      6 s    81 kB  0 warnings
+  ok    the-light / colours                    5 s    81 kB  0 warnings
+  ok    the-light / own                        6 s    81 kB  0 warnings
+  ok    the-button / button                    5 s    81 kB  0 warnings
+  ok    pins-by-number / own                   8 s    81 kB  0 warnings
+  ok    analog-input / knob                    9 s    89 kB  0 warnings
+  ok    time-and-printing / hello             10 s    81 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          6 s    82 kB  0 warnings
+  ok    many-parts-one-bus / scan              7 s    83 kB  0 warnings
+  ok    many-parts-one-bus / station           9 s    86 kB  0 warnings
+  ok    the-sensors / dht                      8 s    82 kB  0 warnings
+  ok    displays-sound-and-motion / servo      6 s    81 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink     11 s    81 kB  0 warnings
+  ok    a-part-of-your-own / own               6 s    81 kB  0 warnings
+  ok    names-for-values / names               7 s    78 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             5 s    78 kB  0 warnings
+  ok    functions / functions                  6 s    78 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               6 s    79 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               7 s    79 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    choosing-and-repeating / flow          6 s    80 kB  0 warnings
+  ok    choosing-and-repeating / number    fails as it should: [E0308] line 23: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / five           fails as it should: [E0308] line 26: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / together           6 s    79 kB  0 warnings
+  ok    slices / slices                        6 s    80 kB  0 warnings
+  ok    text-on-a-chip / string            fails as it should: [E0425] line 18: This type needs memory that grows, and a chip has none to give
+  ok    text-on-a-chip / text                  5 s    79 kB  0 warnings
+  ok    structs / half                     fails as it should: [E0308] line 30: A value of one kind is used where another kind is wanted
+  ok    structs / reading                     10 s    95 kB  0 warnings
+  ok    methods / blinker                      4 s    79 kB  0 warnings
+  ok    methods / fixed                    fails as it should: [E0596] line 50: This was not declared as something that changes
+  ok    enums / modes                          5 s    80 kB  0 warnings
+  ok    match / air                            4 s    79 kB  0 warnings
+  ok    match / missing                    fails as it should: [E0004] line 30: This match leaves a case out
+  ok    option / found                         7 s    79 kB  0 warnings
+  ok    option / plus                      fails as it should: [E0369] line 39: This value may not be there, so it cannot be used as if it were
+  ok    result / ignored                   fails as it should: [E0277] line 54: The question mark has nobody to hand the failure to
+  ok    result / parse                         5 s    80 kB  0 warnings
+  ok    traits / half                      fails as it should: [E0046] line 47: This impl leaves out part of what the trait asks for
+  ok    traits / sensors                       6 s    78 kB  0 warnings
+  ok    generics / anything                fails as it should: [E0369] line 16: A type that could be anything cannot be assumed to do this
+  ok    generics / largest                    11 s    79 kB  0 warnings
+  ok    closures / fixed                   fails as it should: [E0596] line 31: This was not declared as something that changes
+  ok    closures / jobs                        7 s    80 kB  0 warnings
+  ok    iterators / readings                   8 s    79 kB  0 warnings
+  ok    iterators / sum                    fails as it should: [E0277] line 20: This type cannot do what is asked of it here
+  ok    const-and-static / changed         fails as it should: [E0070] line 43: A value is given to something that cannot hold one
+  ok    const-and-static / limits              7 s    78 kB  0 warnings
+  ok    bits / nine                        fails as it should: [arithmetic_overflow] line 25: This sum can never fit in its type
+  ok    bits / switches                        7 s    79 kB  0 warnings
+  ok    integer-overflow / big             fails as it should: [overflowing_literals] line 18: This number does not fit in the type
+  ok    integer-overflow / edges               7 s    79 kB  0 warnings
+  ok    converting / into                  fails as it should: [E0277] line 22: This conversion could lose part of the number, so it is not done quietly
+  ok    converting / sizes                     7 s    94 kB  0 warnings
+  ok    heapless / room                        6 s    79 kB  0 warnings
+  ok    shadowing-and-scope / outside      fails as it should: [E0425] line 28: There is no value with this name here
+  ok    shadowing-and-scope / scope            9 s    80 kB  0 warnings
+  ok    panic / brackets                       5 s    79 kB  0 warnings
+  ok    panic / known                      fails as it should: [unconditional_panic] line 29: This line would stop the program every time it ran
+  ok    fractions / millivolts                 4 s    93 kB  0 warnings
+  ok    fractions / mixed                  fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    measuring-a-voltage / adc              7 s    81 kB  0 warnings
+  ok    a-knob / knob                          6 s    81 kB  0 warnings
+  ok    reading-a-battery / battery            6 s    82 kB  0 warnings
+  ok    a-light-sensor / ldr                   6 s    81 kB  0 warnings
+  ok    a-thermistor / heat                    6 s    97 kB  0 warnings
+  ok    a-joystick / stick                     6 s    82 kB  0 warnings
+  ok    soil-moisture / soil                   6 s    80 kB  0 warnings
+  ok    a-gas-sensor / gas                     6 s    82 kB  0 warnings
+  ok    an-led-of-your-own / led               5 s    79 kB  0 warnings
+  ok    debouncing / steady                    4 s    80 kB  0 warnings
+  ok    a-button-by-interrupt / main           9 s    81 kB  0 warnings
+  ok    pwm / pwm                              5 s    79 kB  0 warnings
+  ok    fading-an-led / fade                   7 s    86 kB  0 warnings
+  ok    an-rgb-led / colours                   5 s    86 kB  0 warnings
+  ok    a-buzzer / tune                        5 s    80 kB  0 warnings
+  ok    a-servo / servo                        6 s    86 kB  0 warnings
+  ok    a-dc-motor / motor                     8 s    87 kB  0 warnings
+  ok    a-stepper-motor / steps                5 s    80 kB  0 warnings
+  ok    a-relay / relay                        6 s    80 kB  0 warnings
+  ok    a-motion-sensor / pir                  5 s    80 kB  0 warnings
+  ok    distance-by-sound / echo               7 s    82 kB  0 warnings
+  ok    a-rotary-encoder / knob                5 s    80 kB  0 warnings
+  ok    switches-of-other-kinds / switch       5 s    80 kB  0 warnings
+  ok    modules-with-a-threshold / module      5 s    81 kB  0 warnings
+  ok    a-dht22 / dht                          8 s    81 kB  0 warnings
+  ok    a-four-digit-display / digits          6 s    80 kB  0 warnings
+  ok    a-shift-register / shift               6 s    80 kB  0 warnings
+  ok    a-keypad / keys                        5 s    81 kB  0 warnings
+  ok    one-wire / wire                        6 s    95 kB  0 warnings
+  ok    a-load-cell / scale                    6 s    80 kB  0 warnings
+  ok    an-infrared-remote / remote            5 s    80 kB  0 warnings
+  ok    i2c / bus                              7 s    96 kB  0 warnings
+  ok    scanning-the-bus / scan                4 s    96 kB  0 warnings
+  ok    reading-a-register / register          4 s    97 kB  0 warnings
+  ok    bme280 / air                          96 s   114 kB  0 warnings
+  ok    aht20 / aht                            7 s   111 kB  0 warnings
+  ok    mpu6050 / motion                       6 s   111 kB  0 warnings
+  ok    a-real-time-clock / clock              7 s    96 kB  0 warnings
+  ok    an-oled-display / oled                22 s   107 kB  0 warnings
+  ok    drawing-on-a-display / shapes          6 s   104 kB  0 warnings
+  ok    a-character-lcd / lcd                  4 s    96 kB  0 warnings
+  ok    sht31 / sht                            4 s   111 kB  0 warnings
+  ok    current-and-power / power              4 s    96 kB  0 warnings
+  ok    a-finer-converter / adc                4 s    96 kB  0 warnings
+  ok    more-pins / pins                       4 s    96 kB  0 warnings
+  ok    a-colour-sensor / colour               5 s    96 kB  0 warnings
+  ok    a-compass / compass                    6 s   111 kB  0 warnings
+  ok    a-thermometer-that-does-not-touch / glow     5 s   111 kB  0 warnings
+  ok    memory-that-survives / memory          7 s    96 kB  0 warnings
+  ok    carbon-dioxide / air                   7 s   112 kB  0 warnings
+  ok    spi / spi                              8 s    93 kB  0 warnings
+  ok    spi-loopback / loop                    6 s    93 kB  0 warnings
+  ok    an-led-matrix / matrix                 6 s    91 kB  0 warnings
+  ok    an-rfid-reader / rfid                  6 s    94 kB  0 warnings
+  ok    uart / uart                            7 s    98 kB  0 warnings
+  ok    reading-a-line / line                  8 s    94 kB  0 warnings
+  ok    a-gps-module / gps                    11 s   134 kB  0 warnings
+  ok    dust-in-the-air / dust                 8 s    93 kB  0 warnings
+  ok    question-and-answer / ask              8 s    95 kB  0 warnings
+  ok    a-button / button                      8 s    80 kB  0 warnings
+  ok    two-things-at-once / tasks            96 s    96 kB  0 warnings
+  ok    boards-that-talk / now                71 s   572 kB  0 warnings
+  ok    joining-wifi / wifi                   39 s   634 kB  0 warnings
+  ok    the-adc-of-an-esp32 / main             7 s    82 kB  0 warnings
+  ok    scanning-for-networks / main          16 s   575 kB  0 warnings
+  ok    dns / main                            12 s   643 kB  0 warnings
+  ok    tcp-by-hand / main                    10 s   643 kB  0 warnings
+  ok    http-by-hand / main                   13 s   643 kB  0 warnings
+  ok    a-web-server / main                   10 s   640 kB  0 warnings
+  ok    a-light-from-a-phone / main            9 s   641 kB  0 warnings
+  ok    udp / main                            12 s   639 kB  0 warnings
+  ok    time-from-the-internet / main         13 s   641 kB  0 warnings
+  ok    mqtt-a-sensor-that-reports / main     11 s   643 kB  0 warnings
+  ok    mqtt-a-light-that-listens / main       8 s   645 kB  0 warnings
+  ok    esp-now-to-one-board / main            8 s   572 kB  0 warnings
+  ok    esp-now-many-sensors / hub             7 s   568 kB  0 warnings
+  ok    esp-now-many-sensors / sensor         10 s   571 kB  0 warnings
+  ok    deep-sleep / main                      5 s    80 kB  0 warnings
+  ok    what-a-future-is / forgot              7 s    97 kB  1 warnings
+  ok    what-a-future-is / main                6 s    97 kB  0 warnings
+  ok    timers-and-tickers / main              5 s    97 kB  0 warnings
+  ok    timeouts / main                        5 s    96 kB  0 warnings
+  ok    channels / main                        7 s    99 kB  0 warnings
+  ok    signals / main                         5 s    96 kB  0 warnings
+  ok    async-pins / main                      7 s    98 kB  0 warnings
+  ok    join-and-select / main                 7 s    98 kB  0 warnings
+  ok    a-mutex-that-waits / main              5 s    98 kB  0 warnings
+  ok    blocking-in-async / main               5 s    97 kB  0 warnings
+  ok    one-sketch-two-boards / knob           5 s    89 kB  0 warnings
+ended with 0  

@@ -373,3 +373,136 @@ Small things that each cost a quarter of an hour.
   of the session, with its log, it went on from what it had kept.
 - **Numbers in a document go stale in a day.** The README said 13 lessons when there were 130.
   The page of the sensors is written by a script from the files, and checks every name in it.
+
+## From build 9: a board for real, lessons that point, and what is heard
+
+- **The first ten minutes on a board find what a thousand builds do not.** Two faults in the
+  upload showed at once: a board that runs MicroPython was not asked for its loader, and a
+  board that restarts when it is asked made the upload say its port could not be opened.
+  Neither can be seen without a board. Whatever touches hardware is not done until it has
+  touched some. The record is `docs/HARDWARE.md`.
+- **A board that was asked to restart may take its port away in the middle of the call.** The
+  error that comes back is then the answer that was wanted. Look whether the port is still
+  there before calling it a failure.
+- **Not every program on a board answers the same sign.** MicroPython 1.19.1 on an RP2040 does
+  not restart at 1200 baud. It is asked at its own prompt. A search had said it would, and had
+  named other USB numbers than the board shows. The board was asked, and the board is right.
+- **A tool that touches a board says which boards it may touch, in numbers.** Every hardware
+  tool here opens a port only when its USB maker number is Raspberry Pi's and exactly one such
+  board is there. The owner had another board plugged in that must not be disturbed. In the
+  application that became a lock on a port, kept under the device's own numbers.
+- **Never walk all of `scratch/`.** It holds whole build trees. A search through it for one
+  kind of file did not come back in a minute. Look in the folder that is known.
+- **A path that took time to find is written down the first time.** The Python that has the
+  voice and the recogniser, and the folder of the voice's model, were found on the fourth try,
+  in an old test file. They are in `CONTEXT.md` now.
+- **The model that was there is not the model that was used.** The recogniser's folder holds
+  the model for English alone. The tool asked for the one for all languages and stopped. It can
+  now be told which to use, and writes into what it heard which model heard it.
+- **`cargo test` stops at the first crate that has a failure.** A failure in the application hid
+  the tests of the core from a log, and the log looked shorter, not wrong. `--no-fail-fast`.
+- **What a lesson asks a student to read has to be readable.** The simulator said "True: take
+  if" and "board = board". No test minded. Writing a lesson that tells a beginner to read the
+  panel did. It now says the test in the words of the sketch: "wait > 100 is true: the block
+  runs".
+- **A number in a lesson is a claim.** "Three steps on" and "advance 6" were guesses about what
+  the simulator does. A test now runs the lessons' own programs and holds each step to what the
+  lesson says of it.
+- **What is read from the source cannot fall behind the source.** The guide to the libraries,
+  the words on each card and what Ask says of a part are all read from the sentences over the
+  kit's own functions. A test fails when a word has no sentence, and when the page on disk is
+  not what the source gives.
+- **A count that is said aloud is said in many places.** The thirty-second library changed "six
+  for the board itself" in two lessons, four lines of the README, two tests and a recording.
+  Search for the number before changing what it counts.
+- **Look at the picture of the thing, not only at whether it ran.** The script of the lesson
+  light passed. The picture showed the keycap lying over the value the step was about, and
+  the name of a board running under the padlock. Both were mended after looking.
+- **In egui, layers of one order are drawn in no fixed order.** Three layers at three depths
+  need three orders, or the far one may land on top on another day. A layer that is moved also
+  needs a wider clip and a ground that goes on past the edges of the window.
+- **A camera over a picture made of squares stops where the squares stay whole.** In a window
+  of 1280 by 720 Lia is drawn eight points to a square. An eighth closer makes that nine, a
+  quarter closer ten. Anything else draws her squares uneven. Layers are moved by whole
+  pixels for the same reason. This was first written as if it held at every size. It does
+  not: at 1366 by 705 the scene is drawn at 0.979 of its size, a square is 7.8 points before
+  the camera does anything, and the stops only keep it from getting worse. Say at which
+  size a thing was true.
+- **Whoever cannot hear checks what can be checked.** The sounds are held to beginning and
+  ending in silence, staying within full scale, and having their strength at their pitches. A
+  picture of the whole opening as pitch over time shows each sound where it belongs. Whether it
+  is pleasant is for someone with ears. A laptop's speakers give little under 150 Hz, so a low
+  thud carries its double and triple.
+- **Nothing sounds and nothing comes to the front while somebody else is using the computer.**
+  The owner gave a presentation while this was built. Runs by a script are silent and off the
+  edge of the screen, and the sounds are written to files instead of being played.
+- **A count of pictures counts what the run made.** A run said 106 where it had taken 98: it had
+  counted what was in the folder. It counts what it moved there.
+- **Everything that can fail on the computer is done before the board is asked for anything.**
+  An upload asked the RP2040-Zero to restart as a drive and only then looked for the program,
+  under a name that was wrong by one underscore. The board stayed a drive, and Windows opened
+  a folder window on the owner's screen in the middle of his presentation. Now the file for
+  the board is made first, and a program that is not there ends the upload before the board
+  hears of it. The rule above, that nothing comes to the front, was broken by a board and
+  not by a window of Liyab's: what a device does to the desktop counts too.
+- **A picture in a document is a claim, and goes stale like one.** Five pictures of the
+  README were still of build 8 and showed a list of lessons that no longer exists. Looking at
+  them again found three faults that no test and no script had found: the three entries
+  below. Before a build is handed over, every picture of the window in the README is taken
+  from the last run, and looked at.
+- **"Everything" includes the first thing that is seen.** The owner asked that everything
+  start with the Liyab libraries. The new sketch, the list of examples and the lessons did.
+  The opening still had Lia type a blink against the library of the chip. She now types the
+  first example of the libraries, and a test holds the two together row for row. When a rule
+  says everything, list every place where the thing is shown: the opening, the examples, the
+  lessons, the new sketch, the documents, the pictures.
+- **A sentence that says something was not done has to be found on the day it is done.** The
+  Board tab of the RP2040-Zero said "An upload to a real board has not been tried yet" a day
+  after one was. A board now carries what a real one has done (`Board::ran`), a test names
+  the boards that may say so, and the Board tab and the list of boards show it.
+- **What the window says must not depend on what happens to be plugged in.** After a build
+  for a board that takes a file, the bar said to hold BOOT and plug the board in, which is
+  wrong for a board that already runs a Liyab program and takes the next one by itself. The
+  sentence now holds either way: press Upload, and hold BOOT only if no drive shows up. A
+  sentence that changed with the hardware would also make a script pass on one desk and
+  fail on another.
+- **Two boards must never share the folder in which the compiler keeps its work.** This was
+  the worst fault of builds 8 and 9, and it was in every board check of both. Liyab kept one
+  folder for a chip, so that the crates of the chip are compiled once. Two boards of one
+  chip, the RP2040-Zero and the Pico, or the two ESP32-C3 boards, wrote their projects into
+  folders of their own, but the compiler's work went into the one folder. Cargo knows a crate
+  by its name and by where it lies in its project, and both are the same for the same sketch
+  on two boards. It decides whether to compile again by the times of the files. So a sketch
+  built for the Zero, then for the Pico, then for the Zero again was not compiled the third
+  time: its files were older than the last build, and the program of the Pico was handed
+  over as the program of the Zero. It said "It builds", after a second or two in which
+  nothing was compiled. On a board the light would have stayed dark, or a wrong pin would
+  have been driven. Nobody with one board would
+  ever have seen it, and a classroom with two kinds of board would have.
+  *How it was found:* a picture of a run that had ended well said 33 kB for a blink on the
+  RP2040-Zero, where an hour before it had said 41. 33 kB is the size of the Pico's.
+  *What was done:* every board has a folder of its own (`Paths::target_dir`, named by the
+  board in `project::write`), and a test holds that no two boards share one. The kit no
+  longer holds the name of the sketch, which had the same fault in small: it is compiled
+  once for a board, so it held the name of whichever sketch was built first.
+  `tools/two-boards.ps1` builds one sketch for two boards of a chip turn about and reads the
+  name of the board out of each program. With the program of before it finds four wrong
+  programs of eight. Every board was then built again in a home that held nothing.
+  *Rules:* read what a check says, not only whether it passed: a size, a time, a count. A
+  size that changes when the sketch did not is a fault. A check that asks whether a program
+  builds for a board must build where nothing of another board can be taken for it. And
+  what two things share is a place where one can be mistaken for the other: name it by what
+  must not be mixed up.
+- **A check that waits on time, or measures it, is run alone.** To save twenty minutes the
+  window was worked while three queues built for the boards beside it, with five first
+  builds at once on four cores. A script that takes 5 seconds took 143, one script found a
+  note in the bar already gone and failed with nothing wrong in the program, and the owner's
+  laptop was slow while he was using it. It cost an hour. The window run was made again,
+  alone, and that one counts. Builds for different boards can run side by side now that
+  each board has its folder. Two or three at a time, not five, and never beside a run that
+  is timed.
+- **A home that holds nothing asks the network about every program.** Each new hidden
+  project has no list of its crates yet, so Cargo asks the index: six seconds a program,
+  with a lock held that every other build waits for. Once the crates are on the computer, a
+  check of many programs in a new home is run with `CARGO_NET_OFFLINE=true`. And
+  `git status --ignored` walks `scratch/`: the rule about never walking it holds for git.

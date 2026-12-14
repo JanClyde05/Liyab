@@ -1,5 +1,39 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+14 December 2026: build 9, the program that is handed over
+(target\release\liyab.exe, 114,457,600 bytes, linked at 05:30:32)
+
+  14-december-the-program-that-was-run.txt           its size, its time and its sha256, that it is the file the scripts ran, and the
+                                                     four programs of that night that were each thought to be the last
+  14-december-build-and-tests.log                    the kit's own tests, the build, the guide written again, and the 211 tests
+  14-december-check.log                              tools\check.ps1 with the program as it is handed over
+  14-december-scripts-four-sizes.log                 16 scripts at 4 sizes of window, alone on the laptop: 64 runs, 116 pictures a size
+  14-december-scripts-four-sizes-first-try.log       the same begun while the boards were being built beside it, and stopped: one
+                                                     script found a note already gone. It does not count
+  14-december-frame-cost.txt                         what script 06 measured at 1280 by 720, alone
+  14-december-two-boards-before.log                  the fault of the two boards of one chip, shown with the liyab-check of 03:41:
+                                                     four programs of eight are the other board's
+  14-december-two-boards-after.log                   the same after the mend, in a home that held nothing: eight of eight are their own
+  14-december-boards-queue-a.log                     after the mend, in that home: the libraries for all ten boards, the two boards
+                                                     turn about, and every lesson for the ESP32-C3 Super Mini
+  14-december-boards-queue-b.log                     every lesson and every example for the two RP2040 and the two STM32 boards
+  14-december-boards-queue-c.log                     every lesson for the ESP32-C3-DevKitM-1 and the ESP32 DevKit V1
+  14-december-boards-queue-d.log                     the 46 examples of the libraries for the two ESP32-C3 boards
+  14-december-boards-queue-e.log                     every lesson for the ESP32-C6, the ESP32-S3 and the ESP32-S2 boards
+  14-december-rp2040-zero-the-fault.log              02:51: the upload that left the board as a drive
+  14-december-rp2040-zero-upload-and-listening.log   02:52: the program copied onto it, and 8 seconds of what it said
+  14-december-rp2040-zero-the-lock.log               the lock on a port, on the real port, with the program that is handed over
+  14-december-voice-made-1.log, -2.log               the new recordings being made, and the bank packed
+  14-december-voice-heard-1.log, -2.log, -3.log      the new recordings as the recogniser heard them (the model small.en)
+  14-december-voice-check.log                        the check of the whole bank: 0 to look at
+  14-december-sounds-written.log                     liyab --sounds: the 18 sounds and the two scenes as files, with their lengths
+
+14 December 2026, earlier that night. These are kept and are NOT counted in docs\TESTS.md: they ran over a home in which two
+boards of one chip shared the compiler's folder, so a row of theirs may be a build in which nothing was compiled.
+
+  14-december-boards-earlier-queue-1.log             03:18 to 03:42, with the liyab-check linked at 02:38
+  14-december-boards-earlier-queue-2.log             04:06 to 04:48, with the liyab-check linked at 03:41
+
 13 December 2026, evening: build 8, the program that is handed over
 (target\release\liyab.exe, 103,173,632 bytes, linked at 22:29:57)
 

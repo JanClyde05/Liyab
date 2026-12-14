@@ -1,0 +1,25 @@
+== upload
+Found E:\ (Raspberry Pi RP2).
+Made scratch\home\target\rp-2026-12-rp2040\thumbv6m-none-eabi\release\kit-first-light.uf2 (172 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== upload ended with 0
+== what is plugged in
+COM8: a Raspberry Pi Pico running a program
+    may be: rp2040-zero, pico, pico-w
+== listen
+Listening on COM8 [USB\VID_2E8A&PID_000A&MI_00\6&8BCDC8E&0&0000] for 8 s.
+   0.07 s  round 1 on the Waveshare RP2040-Zero: red
+   0.08 s  round 1: green
+   0.08 s  round 1: blue
+   0.08 s  round 1: dark. Button held: false. 4503 ms since the start.
+   0.08 s  round 2 on the Waveshare RP2040-Zero: red
+   0.08 s  round 2: green
+   0.92 s  round 2: blue
+   2.29 s  round 2: dark. Button held: false. 10504 ms since the start.
+   3.77 s  round 3 on the Waveshare RP2040-Zero: red
+   5.29 s  round 3: green
+   6.89 s  round 3: blue
+11 lines in 8 s.
+== the lock
+== the lock ended with 0
+ended with 0  

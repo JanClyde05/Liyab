@@ -1,0 +1,37 @@
+== 1280x720
+01-start exit=0 seconds=8
+02-lesson exit=0 seconds=385
+03-error exit=0 seconds=24
+04-boards exit=0 seconds=9
+05-serial exit=0 seconds=4
+06-cost exit=0 seconds=15
+07-sizes exit=0 seconds=15
+08-studio exit=0 seconds=14
+09-intro exit=0 seconds=19
+10-lia exit=0 seconds=45
+11-window exit=0 seconds=13
+12-poses exit=0 seconds=23
+13-boards exit=0 seconds=1796
+14-workbench exit=0 seconds=31
+15-libraries exit=0 seconds=93
+16-guide exit=0 seconds=152
+   116 pictures of this run in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=143
+02-lesson exit=0 seconds=55
+03-error exit=0 seconds=30
+04-boards exit=0 seconds=26
+05-serial exit=0 seconds=28
+06-cost exit=0 seconds=18
+07-sizes exit=0 seconds=17
+08-studio exit=0 seconds=46
+09-intro exit=0 seconds=29
+10-lia exit=0 seconds=100
+11-window exit=0 seconds=49
+12-poses exit=0 seconds=37
+13-boards exit=0 seconds=51
+14-workbench exit=0 seconds=33
+15-libraries exit=3 seconds=19
+16-guide exit=0 seconds=99
+   110 pictures of this run in scratch\shots\at-1366x705
+== 1100x620

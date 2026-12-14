@@ -1,4 +1,4 @@
-# Liyab IDE: Rust-Based IDE
+# Liyab IDE: Embedded Rust, made simple
 
 Liyab IDE is where you write Rust for a microcontroller, build it and put it on the board, with
 a teacher beside the editor. It is laid out like the Arduino IDE: Verify, Upload, a board, a
@@ -13,7 +13,7 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
-13 December 2026, version 0.1.0, the eighth build.
+14 December 2026, version 0.1.0, the ninth build.
 
 | | |
 |---|---|
@@ -21,25 +21,38 @@ driver. Created by Jan Clyde T. Talosig.
 | Can put a program on | The 6 ESP32 boards, with espflash, and the two RP2040 boards, as a UF2 file copied to the drive the board shows. For the two STM32 boards it leaves a `.elf` and a `.bin` file for an ST-Link |
 | Knows of, and says what each still needs | 10 more boards: Arduino Uno, Nano and Mega, ATtiny85, Digispark, Pico W, Pico 2, micro:bit v2, nRF52840 DK, PIC32MX |
 | Says Rust cannot program | 4: three 8-bit PICs and the ESP8266 |
-| Lessons written | 131, with 1,154 steps, and Lia speaks each one. 235 more are planned and named |
-| Examples | 134: 86 for the ESP32, 45 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32 |
-| The Liyab libraries | 31, on the Libraries list: 6 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;` |
+| Lessons written | 153, with 1,320 steps, and Lia speaks each one. 239 more are planned and named |
+| Examples | 135: 86 for the ESP32, 46 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries |
+| The Liyab libraries | 32, on the Libraries list: 7 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md` |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
-| Put on a real board | **nothing yet** |
+| Put on a real board | **One: the Waveshare RP2040-Zero**, on 13 and 14 December 2026. A program of the Liyab libraries runs on it, prints over USB and reads its button, and is uploaded with no finger on a button. What its coloured light shows, a person still has to look at |
 
-Nothing has been uploaded and no serial port has been opened. An upload replaces what a board
-is running, so it waits for the owner's word. Everything else that is said here was run.
+One board has run what Liyab builds: `docs/HARDWARE.md` is the record. No ESP32 and no STM32
+has, and no part was wired. Everything else that is said here was run on the computer.
 `docs/TESTS.md` says how, and lists what was not run.
 
 ## What it does
 
 **It opens with Lia writing a program.** She waves, takes out her laptop, and the editor comes
-out of it. What she types goes across to the caret: a blink. She stops, has the idea for the
-rest, and types it faster. Verify builds it. She sends it over with a bolt from her hand, what
+out of it. What she types goes across to the caret: the blink of the Liyab libraries, the
+first example on the list, beginning with the one line that brings them in. She stops, has
+the idea for the rest, and types it faster. Verify builds it. She sends it over with a bolt from her hand, what
 was typed becomes the mark of Liyab, and the mark blinks as the program says. Then the name
 comes, Liyab IDE, and she shows it. It takes five and a half seconds, and a click, Esc or Space
 ends it sooner. Clicking the mark at the top left of the window plays it again.
+
+A camera goes through it. It begins close on Lia, draws back as the editor opens, goes in on
+the code as she types the rest, draws back for the bolt and is jolted by it, goes in on the
+mark as it comes whole, and draws back to the name. The board of pads behind her moves less
+than she does and a few sparks in front move more, so the scene has depth. And it is heard:
+her keys, the air of the editor opening, the two notes of the compiler's yes, the bolt, the
+thud of the mark, the tick of its light, five notes for the name. No sound is a recording:
+each is made by arithmetic, in `sound.rs`. The speaker button turns them off with her voice.
+
+![The camera of the opening at four moments](docs/pictures/opening-camera.png)
+
+![The opening as it is heard: pitch over time](docs/pictures/opening-sound.png)
 
 ![The opening: Lia types, has the idea, sends the program, and the mark blinks](docs/pictures/intro.png)
 
@@ -70,13 +83,38 @@ sees when you have done it.
 
 ![A lesson, with the lines it is about lit](docs/pictures/lesson.png)
 
+**A lesson points at what it speaks of.** When Lia speaks of a part of the window, a box of
+light goes to that part, the rest of the window steps back by a third, and a pointer travels
+there from her. The key that does the same thing is shown beside it. When a step opens a list
+or steps the simulator itself, the pointer goes to the control and presses it first, so
+nothing changes without your seeing what was pressed. With the setting that reduces motion
+everything is simply where it belongs.
+
+![The light on Verify, with its key](docs/pictures/lesson-light.png)
+
+**There is a lesson for every part of the window.** The shelf "The window, part by part" has
+13: the bar at the top, the six lists, the editor, what a build says, the serial monitor,
+stepping through, finding a mistake by stepping, Lia and Ask, the Board tab, the Libraries
+list, your sketches, tools and keys, and putting a program on a board. Some steps are yours:
+"open the Examples yourself", "press Step until the light goes off", "ask me something". Liyab
+sees when you have done it.
+
+![A step that is the student's: stepping the simulator](docs/pictures/your-turn.png)
+
+![A lesson on the Ask tab: its words and its buttons come along](docs/pictures/lesson-on-ask.png)
+
 **The short way: the Liyab libraries.** A program can be written in the words of the board, as
 in the Arduino IDE. One line at the top brings them all in: `use liyab::prelude::*;`. Then
 `Board::start()` gives the light, the button and the pins of the board that is chosen, and
 `board.led.toggle()` blinks it, on an ESP32, an RP2040 or an STM32 alike. 25 parts have a
 name: a DHT22, a BME280, an OLED screen, a servo, a load cell and others. Together they are
 the kit: Rust that Liyab writes beside your program, and a lesson opens it up and shows what
-is under it.
+is under it. A new sketch begins with them, and so do the lessons and the list of examples.
+
+They are explained in three places, all read from the sentences written over the functions of
+the libraries themselves, so that none can fall behind the code: the shelf of 13 lessons
+called "The Liyab libraries", the card of each library, which lists its every word, and
+`docs/LIBRARIES.md`, a guide of a thousand lines with the pins of every board.
 
 ![A blink in the words of the kit, and the examples written with it](docs/pictures/kit.png)
 
@@ -86,12 +124,13 @@ program takes.
 
 ![A build that passed](docs/pictures/built.png)
 
-**The first build for a chip says that it will take minutes.** Every crate the chip needs is
-built once. Here that took 2 minutes for the ESP32-C3. After it, a build takes seconds. The
-picture is of the build of the morning of 13 December: the three buttons at the top right
-came after it.
+**The first build for a board says that it will take minutes.** Every crate the board needs
+is built once, into a folder that is that board's alone, and after it a build takes seconds.
+On this laptop the first build took 2 minutes for the ESP32-C3 Super Mini with nothing else
+at work. No two boards share that folder, not even two with the same chip: when they did, a
+program built for one could be handed over as the program of the other.
 
-![The first build for a chip](docs/pictures/first-build.png)
+![The first build for a board](docs/pictures/first-build.png)
 
 **An error is shown before it is read.** The line is tinted and the word underlined. Lia says
 what it means and what to try, in words a beginner knows. 44 of the compiler's error numbers
@@ -102,19 +141,27 @@ have such an explanation.
 **Ask answers without the internet.** It is not a language model and it makes nothing up. It
 finds the nearest of the notes that were written for it, or reads the answer off what is in
 the window: the pin of the light, the board, the delay in your program, the error, a library, a
-step of a lesson. When it has no answer it says it needs one more clue.
+step of a lesson. Ask it "servo", or "what does turn_to do", and it answers from the source of
+the Liyab libraries: the wiring, the lines, and each word. When it has no answer it says it
+needs one more clue.
 
 ![Ask, with the pin of the light](docs/pictures/ask.png)
 
+![Ask about a library: what it is, how it is wired, its lines and its words](docs/pictures/ask-library.png)
+
 **Step through walks the program with no board.** A simulator reads the program as it is written
 and shows the line it is on, the names and their values, and the pin of the light going high and
-low. It can go back a step. It stops at what it cannot follow and says so. It does not guess.
+low. It says each operation in words, with a test in the words of the sketch: "wait > 100 is
+true: the block runs". It can go back a step. It stops at what it cannot follow and says so. It
+does not guess. Two lessons teach it: stepping, and finding a mistake by choosing one value
+and watching it.
 
 ![Stepping through a blink](docs/pictures/debug.png)
 
-**Libraries are a list, as in the Arduino IDE.** It has three parts. **Liyab** has the 31
-Liyab libraries: 6 for the board itself and 25 parts. A row opens to the few lines that use it,
-a button that opens its example and one that copies the lines. A search finds a part by what
+**Libraries are a list, as in the Arduino IDE.** It has three parts. **Liyab** has the 32
+Liyab libraries: 7 for the board itself and 25 parts. A row opens to the few lines that use it,
+a button that opens its example, one that copies the lines, and under them every word of the
+library with what it does. A search finds a part by what
 it is sold as: `hc-sr04` finds Ultrasonic, `74hc595` finds ShiftRegister. **Crates** has 9
 crates from crates.io. Choosing one writes a line into your program, Liyab reads that line and
 gives Cargo the crate and its version, and removing it takes that line and nothing else of
@@ -133,8 +180,16 @@ only where two sources agree on every pin. Four boards have one so far.
 
 **The RP2040-Zero and the Pico take a program as a file.** Liyab makes the UF2 file itself, and
 copies it to the drive the board shows when it is plugged in with BOOT held. A board that is
-already running a program of Liyab's can be asked to become that drive by itself. None of this
-was tried on a real board.
+already running a program of Liyab's, or MicroPython, is asked to become that drive by itself:
+an upload then takes under two seconds, with no finger on a button. This was done on a real
+RP2040-Zero.
+
+**A port can be locked.** Beside each port in the list at the top is a padlock. A locked port
+is never opened, never sent to, and never chosen by Liyab itself. It is for a board that is
+busy with other work. The lock is kept under the device's own numbers, so it holds when the
+device is plugged into another socket.
+
+![The list of ports, with one locked](docs/pictures/port-lock.png)
 
 ![The Waveshare RP2040-Zero, with what to know before wiring it](docs/pictures/board-rp2040-zero.png)
 
@@ -176,10 +231,14 @@ and of the output can be dragged, and a double click puts one back.
 
 You need Windows. Only Windows 10 was tried.
 
-If this folder already holds `target\release\liyab.exe`, start that. It is 103 MB
-(103,173,632 bytes). It opens filling the screen, plays the opening, and then Lia says hello
-aloud. The speaker at the top right turns her voice off. `liyab.exe --windowed` opens it as a
-window.
+If this folder already holds `target\release\liyab.exe`, start that. It is 114 MB
+(114,457,600 bytes). It opens filling the screen, plays the opening, and then Lia says hello
+aloud. The speaker at the top right turns her voice and the sounds off. `liyab.exe --windowed`
+opens it as a window.
+
+Her recordings, 97 MB, are built into the program and are not in the repository. A program
+built from the repository alone has everything but her voice, and `liyab --version` says so.
+With the file `lia.bank` beside it, she speaks.
 
 To build it yourself you need Rust 1.95 or newer, installed with [rustup](https://rustup.rs):
 
@@ -206,7 +265,7 @@ found and what is missing. Liyab installs nothing by itself yet.
 | Upload, to an RP2040 | nothing | Liyab makes the UF2 file and copies it |
 | Upload, to an STM32 | an ST-Link, and STM32CubeProgrammer or probe-rs | Liyab does not drive them. It leaves the files they open |
 
-The first Verify for a chip needs the internet once, for the crates.
+The first Verify for a board needs the internet once, for the crates.
 
 ## Use it
 
@@ -250,7 +309,7 @@ Where Liyab keeps things:
 | ESP32 DevKit V1 (WROOM-32) | Builds. Uploads with espflash. No pin map: two sources gave two orders for its pins. |
 | ESP32-S3-DevKitC-1 | Builds. Uploads with espflash. Has a pin map. |
 | ESP32-S2 Mini (Lolin) | Builds. Uploads with espflash. |
-| Waveshare RP2040-Zero | Builds, with the kit. Takes a UF2 file. No pin map yet. |
+| Waveshare RP2040-Zero | Builds, with the kit, and has run on a real board. Takes a UF2 file, and a board that runs a program of Liyab's takes it with no finger on a button. No pin map yet. |
 | Raspberry Pi Pico | Builds, with the kit. Takes a UF2 file. Has a pin map. |
 | STM32 Blue Pill (STM32F103C8) | Builds, with the kit. Liyab cannot upload to it: it leaves a `.elf` and a `.bin`. |
 | STM32 Black Pill (STM32F411CE) | Builds, with the kit. Liyab cannot upload to it: it leaves a `.elf` and a `.bin`. |
@@ -262,19 +321,24 @@ Where Liyab keeps things:
 | PIC16F877A, PIC16F84A, PIC18F4550 | Rust cannot program these: there is no Rust compiler for an 8-bit PIC. |
 | ESP8266 NodeMCU | Rust cannot program this one either. |
 
-"Builds" means that the examples for that board were built for it on this PC. The last time was the evening of 13 December, and 0 that should build did not.
-It does not mean a light was seen to blink: no program was put on any board. "Planned" means
+"Builds" means that the examples for that board were built for it on this PC. The last time
+all of them were built for all ten was the evening of 13 December, and 0 that should build
+did not. What the ninth build changed was built again on 14 December: `docs/TESTS.md` says
+for which boards. "Builds" does not mean a light was seen to blink. One board has run a
+program, the RP2040-Zero, and its Board tab says so: `docs/HARDWARE.md`. "Planned" means
 the board is in the list with what it needs, and nothing was built for it. What each family
 needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in is in
 `docs/PLAN.md`.
 
 ## The lessons
 
-131 are written, with 1,154 steps. `docs/CURRICULUM.md` has all 366 titles, shelf by shelf.
+153 are written, with 1,320 steps. `docs/CURRICULUM.md` has all 392 titles, shelf by shelf.
 
 | Shelf | Written | Steps | Planned |
 |---|---|---|---|
-| Start here | 9 | 79 | 5 |
+| Start here | 5 | 41 | 5 |
+| The window, part by part | 13 | 102 | 1 |
+| The Liyab libraries | 13 | 102 | 3 |
 | Rust from nothing, on a chip | 27 | 275 | 8 |
 | How a microcontroller works | 0 | 0 | 30 |
 | Pins, buses and parts, one by one | 59 | 462 | 12 |
@@ -285,8 +349,14 @@ needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in i
 | Writing drivers and libraries | 0 | 0 | 15 |
 | Mastery | 0 | 0 | 26 |
 
-127 of them are for the ESP32. 14 can be taken on an RP2040 and 11 on an STM32: those are
-the ones written with the kit, and the one about the board itself.
+The course begins with the Liyab libraries: a blink in six lines, the error made on purpose,
+the chip talking back. The same light written the long way, against the library of the chip,
+comes after. 149 lessons can be taken on an ESP32, 38 on an RP2040 and 35 on an STM32: those
+are the ones written with the libraries, the ones about the window, and the ones about the
+board itself.
+
+182 steps light a part of the window, 60 open or press something themselves, and 199 ask the
+student to do something that Liyab can see was done. 135 end in a question.
 
 A lesson is a TOML file in `crates/liyab-core/lessons/`. It counts as written when every
 program in it builds, the ones that are wrong on purpose fail with exactly the error the
@@ -314,19 +384,25 @@ four, so her picture is 40 pixels wide and 64 high.
 ![Her 57 poses, as her crate draws them](docs/pictures/lia-poses.png)
 
 She speaks. Every step of every lesson is recorded, and so are her greeting and the things she
-says when a build starts, passes or fails: 1,189 recordings, 183 minutes in
+says when a build starts, passes or fails: 1,355 recordings, 206 minutes in
 all. They were made on this PC by `tools/make_lia.py` with Kokoro, the voice `af_heart` raised
-in pitch, and are kept in `assets/lia.bank`, 86.6 MB (86,576,460 bytes). Her two
+in pitch, and are kept in `assets/lia.bank`, 97.5 MB (97,502,369 bytes). Her two
 names are given to the voice as sounds, so that Lia is said LEE-ya and Liyab li-YAB, as in
 Tagalog. She says hello when the opening ends and reads each step as it comes, unless the
 speaker button is off. She needs no internet and sends nothing anywhere.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recogniser and compares what
-it hears with what was to be said: of 1,188 recordings the likeness is 0.996
+it hears with what was to be said: of 1,354 recordings the likeness is 0.996
 on average, from nothing to one, and the least is 0.79. That one is a sentence of numbers, which
 the recogniser wrote as figures where the text spells them out: every word of it was heard. Set
-to Tagalog, the recogniser wrote her two names as Leah and Leab.
+to Tagalog, the recogniser wrote her two names as Leah and Leab. The 189 recordings of the
+ninth build were heard by the model for English alone, because the one for all languages was
+not found on the PC that day: what was heard says which model heard it.
+
+The sounds of the opening and the closing cannot be judged that way at all. They are held to
+what arithmetic can hold them to, and `liyab --sounds FOLDER` writes them out as files to
+listen to. Whether they are good is for an ear to say.
 
 A larger Lia, drawn in many more pixels and moving like a film, was tried on 12 and 13 December
 and set aside by the owner until she can be kept the same from one movement to the next. What
@@ -360,26 +436,51 @@ The first builds Liyab and runs its tests. `-Window` also works the window throu
 script at four sizes. `-Boards` also builds every example, every program of every lesson and
 every library for the boards, which takes hours. It ends with a table of what passed.
 
+Two more, for after a change:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\two-boards.ps1
+python tools\readme_pictures.py
+```
+
+The first builds one sketch for two boards of one chip, turn about, and reads the name of the
+board out of each program: run it when anything about the hidden project changes. The second
+takes the pictures of this page again from the last run of the scripts and says which of them
+show something other than before.
+
 | | Last result |
 |---|---|
-| Build, and 182 tests | 0 warnings. 69 in `liyab-app`, 101 in `liyab-core`, 12 in `liyab-mascot`. The kit has 21 more of its own |
-| Every example and every program of every lesson, for the ten boards | 0 that should build did not. Six ESP32 boards: 129 examples, 124 programs of lessons and 25 that fail on purpose, each. Two RP2040 boards: 45 and 11. Two STM32 boards: 44 and 7. It took 4 hours and 13 minutes |
-| The lines of the 31 Liyab libraries and the two examples written last, for the ten boards | 0 that did not build, 0 warnings |
-| The window, worked by 15 scripts at 4 sizes | 60 runs, 0 that did not end well. They hold 61 things the window must say, and save 98 pictures at each size |
-| Lia's voice, heard by a speech recogniser | 1,188 recordings heard: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
+| Build, and 211 tests | 0 warnings. 84 in `liyab-app`, 115 in `liyab-core`, 12 in `liyab-mascot`. The kit has 21 more of its own |
+| The window, worked by 16 scripts at 4 sizes | 64 runs, 0 that did not end well. They hold 89 things the window must say, and save 116 pictures at each size |
+| One sketch built turn about for two boards of one chip | The program of each board is its own, 8 times of 8 (`tools\two-boards.ps1`). Until 14 December it was not: 4 of 8 were the program of the other board. `docs/TESTS.md` says what that means for the checks before it |
+| The lines of the 32 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well |
+| Every program of every lesson, for the ten boards | 0 that should build did not. Each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2 |
+| The examples | All 48 for each RP2040 board and all 47 for each STM32 board. For the two ESP32-C3 boards the 46 examples of the libraries. The other examples of the ESP32 boards were last built for the eighth build, on 13 December, all of them for all six: they did not change |
+| Lia's voice, heard by a speech recogniser | 1,354 recordings heard: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
+| On a real board | One, the Waveshare RP2040-Zero: uploaded to with no finger on a button and heard over USB, on 13 and 14 December. `docs/HARDWARE.md` |
+
+The checks of the boards were made in a home that held nothing, so that every program was
+compiled for its board and none was taken from an earlier build.
 
 The scripts work the window by calling what a click would call. There is no command in them
 that uploads.
 
 ## Limits to know about
 
-- No program has been put on a board, and no board has been listened to. The copy of a UF2
-  file to a real RP2040, and asking a running one to become a drive, were never tried.
-- The RP2040 and the STM32 build with the kit, and their parts were compiled only. Printing
-  over USB on the RP2040, its coloured light, and everything of the STM32 wait for a board.
+- One board has run a program of Liyab's: an RP2040-Zero. What its coloured light shows was
+  not seen: the program names the colours, and nobody who built this can see the board. No
+  ESP32 and no STM32 has been uploaded to.
+- An upload was last run from beginning to end before its order was changed on 14 December,
+  so that the file is made before the board is asked. In the new order it was run on the
+  board only in parts: `docs/HARDWARE.md` says which.
+- The sounds of the opening and the closing were never heard by whoever made them.
+- The opening and the closing were seen as pictures of their moments, never as movement. How
+  the camera goes from one to the next is for a person to see.
 - Liyab cannot upload to an STM32. AVR, the Pico W, the Pico 2, nRF and PIC32 are planned.
-- 131 lessons of 366. The shelves on how a microcontroller works, on tools, on writing
+- 153 lessons of 392. The shelves on how a microcontroller works, on tools, on writing
   drivers and on mastery have titles so far.
+- The lessons on the window mostly show. Three of their steps ask the student to do the thing
+  and see that it was done. More should.
 - No part was wired. The drivers of the kit follow the data sheets.
 - Nothing was pressed with a mouse or typed on a keyboard. The scripts call the functions
   behind the buttons, so the lists that drop down, scrolling and typing were not tried. The
@@ -395,7 +496,6 @@ that uploads.
 - Ask knows what was written for it and what is in the window. It is not a chat.
 - One PC, Windows 10. Not a PC without Rust.
 - There is no installer, and no licence has been chosen.
-- It is not under version control yet: `git init` was not run.
 
 ## Where things are written down
 
@@ -405,13 +505,15 @@ that uploads.
 | `docs/RESEARCH.md` | What was looked up, with sources: toolchains, crates, boards, books, how others teach. |
 | `docs/CHIPS.md` | Which chips Liyab builds for, which Rust can program, which it cannot, and what adding a family costs. |
 | `docs/SENSORS.md` | 53 kinds of part: wiring, address, cautions, the example and the lesson of each. |
+| `docs/LIBRARIES.md` | The guide to the Liyab libraries: every word of them, with the pins of every board. Written by a program from their source. |
+| `docs/HARDWARE.md` | What was tried on a board that is really there, and what it showed. |
 | `docs/DESIGN.md` | The window and the rules it is built to, and the kit. |
 | `docs/CURRICULUM.md` | Every lesson, written and planned. |
 | `docs/PLAN.md` | What comes next, in order. |
 | `docs/TESTS.md` | What was run, and what was not. |
 | `docs/LEARNED.md` | What went wrong, and the rule each thing left behind. |
 | `docs/SKILLS.md` | The skills that were looked for. |
-| `docs/research/raw/` | The notes of the research as they were taken. |
+| `docs/research/` | The twelve questions of the ninth build as they were answered, with their sources. |
 | `docs/runs/` | The logs of the runs. |
 | `docs/pictures/` | The pictures in these documents. All of the window are the program's own. |
 
@@ -419,7 +521,8 @@ that uploads.
 
 Created by Jan Clyde T. Talosig.
 
-No licence has been chosen for Liyab. Until one is, nobody else has the right to copy it.
+The source is at https://github.com/JanClyde05/Liyab. No licence has been chosen for Liyab.
+Until one is, nobody else has the right to copy it.
 
 The two typefaces are in `assets/fonts/` with their licences: Plus Jakarta Sans and JetBrains
 Mono, both under the SIL Open Font License 1.1.

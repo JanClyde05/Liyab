@@ -1,0 +1,307 @@
+== lessons rp2040-zero
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    first-light / blink                   26 s    41 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            3 s    42 kB  0 warnings
+  ok    the-editor / blink                     5 s    41 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  4 s    41 kB  0 warnings
+  ok    finding-a-mistake / three             14 s    41 kB  0 warnings
+  ok    one-line-at-the-top / blink            3 s    41 kB  0 warnings
+  ok    the-board / blink                      2 s    41 kB  0 warnings
+  ok    the-light / colours                    2 s    42 kB  0 warnings
+  ok    the-light / own                        2 s    43 kB  0 warnings
+  ok    the-button / button                    3 s    42 kB  0 warnings
+  ok    pins-by-number / own                   2 s    43 kB  0 warnings
+  ok    analog-input / knob                    2 s    42 kB  0 warnings
+  ok    time-and-printing / hello              2 s    42 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          1 s    43 kB  0 warnings
+  ok    many-parts-one-bus / scan              2 s    44 kB  0 warnings
+  ok    many-parts-one-bus / station           2 s    47 kB  0 warnings
+  ok    the-sensors / dht                      4 s    43 kB  0 warnings
+  ok    displays-sound-and-motion / servo      1 s    43 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      2 s    41 kB  0 warnings
+  ok    a-part-of-your-own / own               2 s    43 kB  0 warnings
+  ok    the-rp2040 / colours                   5 s    42 kB  0 warnings
+  ok    a-board-that-is-a-drive / blink        4 s    41 kB  0 warnings
+  ok    one-sketch-two-boards / knob          10 s    42 kB  0 warnings
+  ok    the-rp2040-without-the-kit / blink     2 s    12 kB  0 warnings
+  ok    the-rp2040-without-the-kit / two       3 s    13 kB  0 warnings
+== examples rp2040-zero
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-blink         2 s     41 kB  0 warnings
+  ok    kit-hello         1 s     42 kB  0 warnings
+  ok    kit-first-light      1 s     43 kB  0 warnings
+  ok    kit-button        1 s     42 kB  0 warnings
+  ok    kit-colours       2 s     42 kB  0 warnings
+  ok    kit-own-led       2 s     43 kB  0 warnings
+  ok    kit-knob          2 s     42 kB  0 warnings
+  ok    kit-traffic-light      2 s     43 kB  0 warnings
+  ok    kit-dice          2 s     42 kB  0 warnings
+  ok    kit-ultrasonic      2 s     43 kB  0 warnings
+  ok    kit-dht22         1 s     43 kB  0 warnings
+  ok    kit-ds18b20       1 s     43 kB  0 warnings
+  ok    kit-i2c-scan      2 s     44 kB  0 warnings
+  ok    kit-bh1750        3 s     44 kB  0 warnings
+  ok    kit-sht31         3 s     44 kB  0 warnings
+  ok    kit-aht20         2 s     44 kB  0 warnings
+  ok    kit-bme280        1 s     46 kB  0 warnings
+  ok    kit-mpu6050       8 s     45 kB  0 warnings
+  ok    kit-clock         7 s     45 kB  0 warnings
+  ok    kit-hx711         7 s     43 kB  0 warnings
+  ok    kit-ir-remote      8 s     43 kB  0 warnings
+  ok    kit-encoder       8 s     44 kB  0 warnings
+  ok    kit-keypad        8 s     43 kB  0 warnings
+  ok    kit-ads1115       8 s     44 kB  0 warnings
+  ok    kit-ina219        9 s     44 kB  0 warnings
+  ok    kit-lm75         11 s     44 kB  0 warnings
+  ok    kit-pir          10 s     43 kB  0 warnings
+  ok    kit-soil         11 s     43 kB  0 warnings
+  ok    kit-oled         11 s     45 kB  0 warnings
+  ok    kit-lcd           9 s     45 kB  0 warnings
+  ok    kit-tm1637       10 s     43 kB  0 warnings
+  ok    kit-matrix        9 s     43 kB  0 warnings
+  ok    kit-buzzer       11 s     43 kB  0 warnings
+  ok    kit-servo         9 s     43 kB  0 warnings
+  ok    kit-stepper      11 s     43 kB  0 warnings
+  ok    kit-shift-register     12 s     43 kB  0 warnings
+  ok    kit-pcf8574      12 s     44 kB  0 warnings
+  ok    kit-relay        12 s     43 kB  0 warnings
+  ok    kit-thermometer      8 s     45 kB  0 warnings
+  ok    kit-parking       7 s     44 kB  0 warnings
+  ok    kit-night-light      7 s     43 kB  0 warnings
+  ok    kit-reaction      7 s     43 kB  0 warnings
+  ok    kit-desk-clock      9 s     44 kB  0 warnings
+  ok    kit-weather-station     10 s     47 kB  0 warnings
+  ok    kit-knob-servo      9 s     43 kB  0 warnings
+  ok    kit-plant-watcher     10 s     44 kB  0 warnings
+  ok    rp-blink          7 s     12 kB  0 warnings
+  ok    rp-two-tasks      6 s     13 kB  0 warnings
+== lessons pico
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    first-light / blink                   10 s    33 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            8 s    34 kB  0 warnings
+  ok    the-editor / blink                     9 s    33 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  8 s    33 kB  0 warnings
+  ok    finding-a-mistake / three              8 s    33 kB  0 warnings
+  ok    one-line-at-the-top / blink            8 s    33 kB  0 warnings
+  ok    the-board / blink                      8 s    33 kB  0 warnings
+  ok    the-light / colours                    8 s    33 kB  0 warnings
+  ok    the-light / own                        9 s    35 kB  0 warnings
+  ok    the-button / button                    9 s    34 kB  0 warnings
+  ok    pins-by-number / own                   9 s    35 kB  0 warnings
+  ok    analog-input / knob                   11 s    34 kB  0 warnings
+  ok    time-and-printing / hello              8 s    34 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht         11 s    34 kB  0 warnings
+  ok    many-parts-one-bus / scan              9 s    35 kB  0 warnings
+  ok    many-parts-one-bus / station          11 s    38 kB  0 warnings
+  ok    the-sensors / dht                      9 s    34 kB  0 warnings
+  ok    displays-sound-and-motion / servo      8 s    34 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink     10 s    33 kB  0 warnings
+  ok    a-part-of-your-own / own               8 s    34 kB  0 warnings
+  ok    the-rp2040 / colours                   7 s    33 kB  0 warnings
+  ok    a-board-that-is-a-drive / blink       10 s    33 kB  0 warnings
+  ok    one-sketch-two-boards / knob          10 s    34 kB  0 warnings
+  ok    the-rp2040-without-the-kit / blink    10 s    12 kB  0 warnings
+  ok    the-rp2040-without-the-kit / two       6 s    13 kB  0 warnings
+== examples pico
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-blink         6 s     33 kB  0 warnings
+  ok    kit-hello         6 s     34 kB  0 warnings
+  ok    kit-first-light      2 s     35 kB  0 warnings
+  ok    kit-button        5 s     34 kB  0 warnings
+  ok    kit-colours       7 s     33 kB  0 warnings
+  ok    kit-own-led       6 s     35 kB  0 warnings
+  ok    kit-knob          6 s     34 kB  0 warnings
+  ok    kit-traffic-light      6 s     34 kB  0 warnings
+  ok    kit-dice          6 s     34 kB  0 warnings
+  ok    kit-ultrasonic      7 s     34 kB  0 warnings
+  ok    kit-dht22         8 s     34 kB  0 warnings
+  ok    kit-ds18b20      11 s     34 kB  0 warnings
+  ok    kit-i2c-scan     14 s     35 kB  0 warnings
+  ok    kit-bh1750        8 s     35 kB  0 warnings
+  ok    kit-sht31        10 s     35 kB  0 warnings
+  ok    kit-aht20         7 s     35 kB  0 warnings
+  ok    kit-bme280        8 s     37 kB  0 warnings
+  ok    kit-mpu6050       7 s     37 kB  0 warnings
+  ok    kit-clock         6 s     36 kB  0 warnings
+  ok    kit-hx711         6 s     35 kB  0 warnings
+  ok    kit-ir-remote      6 s     34 kB  0 warnings
+  ok    kit-encoder       6 s     35 kB  0 warnings
+  ok    kit-keypad        8 s     35 kB  0 warnings
+  ok    kit-ads1115       9 s     35 kB  0 warnings
+  ok    kit-ina219       11 s     35 kB  0 warnings
+  ok    kit-lm75         10 s     35 kB  0 warnings
+  ok    kit-pir          11 s     34 kB  0 warnings
+  ok    kit-soil          9 s     34 kB  0 warnings
+  ok    kit-oled         10 s     36 kB  0 warnings
+  ok    kit-lcd          11 s     36 kB  0 warnings
+  ok    kit-tm1637       10 s     35 kB  0 warnings
+  ok    kit-matrix       11 s     34 kB  0 warnings
+  ok    kit-buzzer       10 s     34 kB  0 warnings
+  ok    kit-servo        10 s     34 kB  0 warnings
+  ok    kit-stepper       9 s     34 kB  0 warnings
+  ok    kit-shift-register      9 s     34 kB  0 warnings
+  ok    kit-pcf8574       8 s     35 kB  0 warnings
+  ok    kit-relay         9 s     34 kB  0 warnings
+  ok    kit-thermometer      9 s     37 kB  0 warnings
+  ok    kit-parking      10 s     35 kB  0 warnings
+  ok    kit-night-light     10 s     34 kB  0 warnings
+  ok    kit-reaction      6 s     35 kB  0 warnings
+  ok    kit-desk-clock      6 s     36 kB  0 warnings
+  ok    kit-weather-station      7 s     38 kB  0 warnings
+  ok    kit-knob-servo      8 s     35 kB  0 warnings
+  ok    kit-plant-watcher      6 s     35 kB  0 warnings
+  ok    rp-blink          4 s     12 kB  0 warnings
+  ok    rp-two-tasks      6 s     13 kB  0 warnings
+== lessons bluepill
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    first-light / blink                   16 s    14 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello           13 s    16 kB  0 warnings
+  ok    the-editor / blink                    10 s    14 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  5 s    14 kB  0 warnings
+  ok    finding-a-mistake / three             13 s    14 kB  0 warnings
+  ok    one-line-at-the-top / blink            6 s    14 kB  0 warnings
+  ok    the-board / blink                      5 s    14 kB  0 warnings
+  ok    the-light / colours                    8 s    14 kB  0 warnings
+  ok    the-light / own                       32 s    15 kB  0 warnings
+  ok    the-button / button                   24 s    15 kB  0 warnings
+  ok    pins-by-number / own                  16 s    15 kB  0 warnings
+  ok    analog-input / knob                    9 s    15 kB  0 warnings
+  ok    time-and-printing / hello              4 s    16 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          7 s    15 kB  0 warnings
+  ok    many-parts-one-bus / scan              8 s    16 kB  0 warnings
+  ok    many-parts-one-bus / station          11 s    21 kB  0 warnings
+  ok    the-sensors / dht                      3 s    15 kB  0 warnings
+  ok    displays-sound-and-motion / servo      4 s    15 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      3 s    14 kB  0 warnings
+  ok    a-part-of-your-own / own               3 s    15 kB  0 warnings
+  ok    the-stm32 / blink                      5 s    14 kB  0 warnings
+== examples bluepill
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-blink         5 s     14 kB  0 warnings
+  ok    kit-hello         4 s     16 kB  0 warnings
+  ok    kit-first-light      4 s     16 kB  0 warnings
+  ok    kit-button        4 s     15 kB  0 warnings
+  ok    kit-colours       4 s     14 kB  0 warnings
+  ok    kit-own-led       5 s     15 kB  0 warnings
+  ok    kit-knob          3 s     15 kB  0 warnings
+  ok    kit-traffic-light      5 s     15 kB  0 warnings
+  ok    kit-dice          7 s     14 kB  0 warnings
+  ok    kit-ultrasonic     13 s     15 kB  0 warnings
+  ok    kit-dht22         3 s     15 kB  0 warnings
+  ok    kit-ds18b20       5 s     15 kB  0 warnings
+  ok    kit-i2c-scan      5 s     16 kB  0 warnings
+  ok    kit-bh1750        5 s     16 kB  0 warnings
+  ok    kit-sht31         6 s     16 kB  0 warnings
+  ok    kit-aht20         5 s     16 kB  0 warnings
+  ok    kit-bme280        6 s     20 kB  0 warnings
+  ok    kit-mpu6050       5 s     18 kB  0 warnings
+  ok    kit-clock         5 s     17 kB  0 warnings
+  ok    kit-hx711         4 s     15 kB  0 warnings
+  ok    kit-ir-remote      4 s     15 kB  0 warnings
+  ok    kit-encoder       4 s     15 kB  0 warnings
+  ok    kit-keypad        5 s     16 kB  0 warnings
+  ok    kit-ads1115       4 s     16 kB  0 warnings
+  ok    kit-ina219        5 s     16 kB  0 warnings
+  ok    kit-lm75          6 s     16 kB  0 warnings
+  ok    kit-pir           5 s     15 kB  0 warnings
+  ok    kit-soil          6 s     16 kB  0 warnings
+  ok    kit-oled          5 s     17 kB  0 warnings
+  ok    kit-lcd           5 s     17 kB  0 warnings
+  ok    kit-tm1637        5 s     16 kB  0 warnings
+  ok    kit-matrix        4 s     16 kB  0 warnings
+  ok    kit-buzzer        3 s     15 kB  0 warnings
+  ok    kit-servo         3 s     15 kB  0 warnings
+  ok    kit-stepper       4 s     16 kB  0 warnings
+  ok    kit-shift-register      3 s     15 kB  0 warnings
+  ok    kit-pcf8574       4 s     16 kB  0 warnings
+  ok    kit-relay         3 s     15 kB  0 warnings
+  ok    kit-thermometer      3 s     18 kB  0 warnings
+  ok    kit-parking       4 s     17 kB  0 warnings
+  ok    kit-night-light      4 s     16 kB  0 warnings
+  ok    kit-reaction      4 s     16 kB  0 warnings
+  ok    kit-desk-clock      4 s     16 kB  0 warnings
+  ok    kit-weather-station      4 s     21 kB  0 warnings
+  ok    kit-knob-servo      3 s     16 kB  0 warnings
+  ok    kit-plant-watcher      9 s     17 kB  0 warnings
+  ok    stm-blink         5 s     10 kB  0 warnings
+== lessons blackpill-f411
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    first-light / blink                   33 s    15 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    16 kB  0 warnings
+  ok    the-editor / blink                     3 s    15 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  4 s    15 kB  0 warnings
+  ok    finding-a-mistake / three              5 s    15 kB  0 warnings
+  ok    one-line-at-the-top / blink            3 s    15 kB  0 warnings
+  ok    the-board / blink                      3 s    15 kB  0 warnings
+  ok    the-light / colours                    5 s    15 kB  0 warnings
+  ok    the-light / own                        3 s    16 kB  0 warnings
+  ok    the-button / button                    4 s    15 kB  0 warnings
+  ok    pins-by-number / own                   5 s    16 kB  0 warnings
+  ok    analog-input / knob                    3 s    16 kB  0 warnings
+  ok    time-and-printing / hello              5 s    16 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          5 s    16 kB  0 warnings
+  ok    many-parts-one-bus / scan              5 s    17 kB  0 warnings
+  ok    many-parts-one-bus / station           6 s    22 kB  0 warnings
+  ok    the-sensors / dht                      3 s    16 kB  0 warnings
+  ok    displays-sound-and-motion / servo      5 s    15 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      4 s    15 kB  0 warnings
+  ok    a-part-of-your-own / own               4 s    15 kB  0 warnings
+  ok    the-stm32 / blink                      6 s    15 kB  0 warnings
+== examples blackpill-f411
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-blink         5 s     15 kB  0 warnings
+  ok    kit-hello         6 s     16 kB  0 warnings
+  ok    kit-first-light      4 s     17 kB  0 warnings
+  ok    kit-button        3 s     15 kB  0 warnings
+  ok    kit-colours       4 s     15 kB  0 warnings
+  ok    kit-own-led       6 s     16 kB  0 warnings
+  ok    kit-knob          5 s     16 kB  0 warnings
+  ok    kit-traffic-light      5 s     15 kB  0 warnings
+  ok    kit-dice          4 s     15 kB  0 warnings
+  ok    kit-ultrasonic      6 s     16 kB  0 warnings
+  ok    kit-dht22         5 s     16 kB  0 warnings
+  ok    kit-ds18b20       3 s     16 kB  0 warnings
+  ok    kit-i2c-scan      5 s     17 kB  0 warnings
+  ok    kit-bh1750        4 s     17 kB  0 warnings
+  ok    kit-sht31         5 s     17 kB  0 warnings
+  ok    kit-aht20         6 s     17 kB  0 warnings
+  ok    kit-bme280        8 s     21 kB  0 warnings
+  ok    kit-mpu6050       4 s     19 kB  0 warnings
+  ok    kit-clock         4 s     17 kB  0 warnings
+  ok    kit-hx711         5 s     16 kB  0 warnings
+  ok    kit-ir-remote      4 s     16 kB  0 warnings
+  ok    kit-encoder       5 s     16 kB  0 warnings
+  ok    kit-keypad        4 s     17 kB  0 warnings
+  ok    kit-ads1115       4 s     17 kB  0 warnings
+  ok    kit-ina219        5 s     17 kB  0 warnings
+  ok    kit-lm75          5 s     17 kB  0 warnings
+  ok    kit-pir           5 s     16 kB  0 warnings
+  ok    kit-soil          6 s     17 kB  0 warnings
+  ok    kit-oled          6 s     18 kB  0 warnings
+  ok    kit-lcd           6 s     17 kB  0 warnings
+  ok    kit-tm1637        4 s     17 kB  0 warnings
+  ok    kit-matrix        5 s     16 kB  0 warnings
+  ok    kit-buzzer        5 s     15 kB  0 warnings
+  ok    kit-servo         5 s     15 kB  0 warnings
+  ok    kit-stepper       3 s     17 kB  0 warnings
+  ok    kit-shift-register      3 s     15 kB  0 warnings
+  ok    kit-pcf8574       4 s     17 kB  0 warnings
+  ok    kit-relay         4 s     15 kB  0 warnings
+  ok    kit-thermometer      5 s     19 kB  0 warnings
+  ok    kit-parking       4 s     17 kB  0 warnings
+  ok    kit-night-light      6 s     16 kB  0 warnings
+  ok    kit-reaction      6 s     17 kB  0 warnings
+  ok    kit-desk-clock      7 s     17 kB  0 warnings
+  ok    kit-weather-station      5 s     22 kB  0 warnings
+  ok    kit-knob-servo      4 s     17 kB  0 warnings
+  ok    kit-plant-watcher      7 s     18 kB  0 warnings
+  ok    stm-blink         5 s     10 kB  0 warnings
+ended with 0  

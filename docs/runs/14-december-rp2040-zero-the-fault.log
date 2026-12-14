@@ -1,0 +1,21 @@
+== what is plugged in
+COM8: a Raspberry Pi Pico running a program
+    may be: rp2040-zero, pico, pico-w
+== build
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\kit-first-light\liyab)
+       Compiling kit-first-light v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\kit-first-light)
+        Finished `release` profile [optimized + debuginfo] target(s) in 23.46s
+Built in 24 s, 43 kB, 0 warnings.
+== upload
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Could not read scratch\home\target\rp-2026-12-rp2040\thumbv6m-none-eabi\release\kit_first_light: The system cannot find the file specified. (os error 2)
+== upload ended with 1
+== listen
+Expected one running board of Raspberry Pi's with a serial port, found 0. Nothing was opened.
+== the lock
+expect port chosen: COM8; locked: none
+  is not what it says. It says: chosen: none; locked: none
+== the lock ended with 3
+ended with 0  

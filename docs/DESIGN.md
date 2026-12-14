@@ -290,15 +290,15 @@ seconds, and a click, Esc or Space ends it sooner.
 |---|---|
 | 0.15 s | Lia comes in and waves. |
 | 0.5 s | Her laptop is out, and the editor comes out of it, with a light from the laptop to its edge. |
-| 0.62 to 1.12 s | She types the first three lines of a blink, in the colours the editor gives the same words. What she types goes across from the laptop to the caret, as squares on a bow. |
+| 0.62 to 1.12 s | She types the first three lines of the blink of the Liyab libraries: `use liyab::prelude::*;`, which brings them in, `#[entry]` and `fn main`. They are in the colours the editor gives the same words. What she types goes across from the laptop to the caret, as squares on a bow. |
 | 1.12 to 1.5 s | She stops, and has the idea for the rest. The caret blinks. |
-| 1.5 to 1.95 s | She types the other five lines, faster. |
+| 1.5 to 1.95 s | She types the other six lines, faster: the board is started, and the loop toggles its light and waits. It is the first example on the list, row for row, and a test holds it to that. |
 | 2.02 to 2.3 s | Verify is pressed and the compiler answers. Her laptop answers in green. |
 | 2.42 to 2.9 s | Upload is pressed. She sends the program with a bolt from her hand to the caret, and what was typed goes into the caret. |
 | 2.85 to 3.3 s | The editor closes down to a tile, and the caret is left standing in it among three dots: the mark. |
-| 3.3 to 3.88 s | The program runs. The dash of the mark is its light: on, off, on, off, and on to stay, with `led.toggle();` under it each time. Lia cheers. |
+| 3.3 to 3.88 s | The program runs. The dash of the mark is its light: on, off, on, off, and on to stay, with `board.led.toggle();` under it each time. Lia cheers. |
 | 3.36 s | The name comes up a letter at a time: Liyab, and IDE after it, lighter. |
-| 3.75 s | "Created by" and the name, and the line EMBEDDED RUST, TAUGHT BY LIA. Lia shows the name and nods. |
+| 3.75 s | "Created by" and the name, and the line EMBEDDED RUST, MADE SIMPLE. Lia shows the name and nods. |
 | 5.0 s | The mark goes to its place at the top of the window, which is already there underneath. |
 
 The marketing line, "Rust-Based IDE", is not in the opening: the owner asked for the opening to
@@ -306,6 +306,106 @@ say the name alone. A script can hold the opening still at a moment with `openin
 
 All of it is drawn from the time since it started and nothing else, so it can be skipped or
 pictured at any moment and leaves nothing behind. Pressing the mark plays it again.
+
+## A lesson points (build 9)
+
+The owner asked for "highlighting pointers like Kislap have, or improve the graphics of it and
+make it better". The manner is Kislap's, with three things added. `guide.rs` has all of it.
+
+| | Kislap | Liyab |
+|---|---|---|
+| The light goes from one part to the next in | 0.3 s | 0.3 s |
+| The rest of the window steps back by | a third | a third, and comes forward again after 2.2 s so that it can be worked in. Lia's panel stays bright |
+| The pointer gets anywhere in | 0.9 s | 0.9 s, on a bowed path, from her picture, with a tail |
+| A press shows as | a ring, 0.5 s | a ring, 0.5 s, and the pointer dips |
+| The hands of a lesson wait | a third into her words, never before 1.3 s | the same |
+| Added | | two small lights run round the box; the key that does the same thing is shown as a key; the box is an ember one, unlike anything else in the window |
+
+A lesson file says it in three words. `show` names the part the light goes to: one of 50 names
+(`PARTS`), which the window registers as it draws them, the buttons of the simulator among
+them. `act` is what the step does itself, in the words of a script: `rail libraries; library
+Servo`. A step may open lists and tabs, step the simulator, ask a question and let a board be
+heard. It never builds, uploads or types. `key` is shown beside the part.
+
+A lesson that has brought the Ask or the Board tab forward still says its step and has its
+Back and Next at the foot of that tab. Nobody is left without a way on.
+
+With the setting that reduces motion, the light and the pointer are where they belong at once
+and nothing runs.
+
+## The opening and the closing: a camera, and sound (build 9)
+
+He asked for "amazing animations with immersive camera movements, and great sound effects".
+
+**The camera** is a view of the scene: how close, what it looks at, and a jolt. It goes a way
+of stops, and between two stops it sets out and arrives gently.
+
+| When | The camera |
+|---|---|
+| 0.0 s, Lia comes and waves | close on her, an eighth closer |
+| 0.4 to 0.9 s, the editor opens | draws back to the whole scene |
+| 0.9 to 1.5 s, she types, stops and thinks | drifts to the code, and a little back to her |
+| 1.5 to 1.95 s, she types the rest | goes in on the code |
+| 2.3 s, the compiler says yes | a small nudge closer |
+| 2.3 to 2.55 s, she sends it | draws back; the bolt jolts it |
+| 2.85 to 3.3 s, the editor closes to the mark | goes in on the mark, a quarter closer; the mark jolts it |
+| 3.55 to 4.6 s, the name | draws back to the mark and the name, and is still |
+| from 5.0 s, the window comes up | still: the mark has to fly to its true place |
+
+The scene is on layers at three depths. The ground and the board of pads are far behind and
+move 0.4 as much as the scene. A few sparks are in front and move 1.6 as much. The words that
+say who made it, and "Click to skip", do not move. Where the camera stays it is an eighth or
+a quarter closer and nothing else. In a window of 1280 by 720 a square of Lia's picture is
+eight points wide, so it is then nine or ten and stays whole. In a window of another size
+the scene is already drawn larger or smaller by a part of a point, and the stops only keep
+the camera from adding to that. Layers are moved by whole pixels at every size.
+
+The closing has the same camera the other way: still while the mark comes from its place in
+the window, slowly towards Lia as she waves, and at the end in on the mark, where the last
+light is.
+
+**The sounds** are 18, and none is a recording (`sound.rs`): a key (four of them), her wave,
+the editor opening and closing, the idea, the compiler's yes, the bolt, the thud of the mark,
+its light going on and off, the five notes of the name, her nod, the mark flying to its
+place, three notes for goodbye, and the last light going out. Each is arithmetic: noise
+through a filter whose pitch moves, a sine that falls, notes with a bell's tones beside them.
+They have a player of their own, so that her voice and its player are as they were. The
+speaker button turns them off. A run worked by a script is silent.
+
+## The lock on a port (build 9)
+
+He had a board plugged in that must not be disturbed, and said so. Beside each port in the list
+at the top is a padlock. A locked port is never opened by Upload or by the serial monitor,
+never sent to, and never chosen by Liyab itself. The lock is kept in the settings under the
+device's maker numbers and its own number, not under the name of the port, which the computer
+may give to another device tomorrow.
+
+## The Liyab libraries, explained from their source (build 9)
+
+Every function a sketch can call in the libraries has a sentence over it in their source. A
+reader (`kit_guide.rs`) takes those sentences and shows a word as a sketch writes it:
+`servo.turn_to(degrees: u32, hold_ms: u32)`. Three places show them: the card of a library,
+what Ask answers for a part or a word, and `docs/LIBRARIES.md`. A test fails when a word has
+no sentence, and when the page is not what the source gives.
+
+## What the compiler keeps: a folder for a board (build 9)
+
+A build leaves behind what it compiled, so that the next build takes seconds. Liyab keeps
+that in a folder of its own for every board, in its home under `target`, named by the board:
+`esp-2026-11-esp32-c3-supermini`, `rp-2026-12-rp2040-zero`. Every sketch for a board shares
+the folder of that board, and the first build for a board takes minutes.
+
+Until 14 December 2026 the folder was for a chip, and two boards of one chip shared it. That
+saved the minutes of a second first build, and it was wrong: Cargo could not tell the work
+for one board from the work for the other, and handed the program of one over as the
+program of the other (`docs/LEARNED.md` has how). So the rule is:
+
+- Nothing that differs from board to board is compiled into a folder two boards share.
+- Nothing that differs from sketch to sketch is compiled into the kit, which every sketch of
+  a board shares. The kit does not know the name of the sketch it is in.
+- `tools/two-boards.ps1` builds one sketch for two boards of a chip turn about and reads the
+  name of the board out of each program. It is run when anything about the hidden project
+  changes.
 
 ## Keys
 

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "D:\Antigravity\Projects\JIECEP Server\liyab\tools\check_voice.py", line 130, in <module>
+    sys.exit(main(sys.argv[1:]))
+  File "D:\Antigravity\Projects\JIECEP Server\liyab\tools\check_voice.py", line 112, in main
+    clips, heard = listen(Path(args[0]), args[1:])
+  File "D:\Antigravity\Projects\JIECEP Server\liyab\tools\check_voice.py", line 82, in listen
+    model = WhisperModel('small', device='cpu', compute_type='int8', download_root=str(models), local_files_only=True)
+  File "D:\Antigravity\Projects\JIECEP Server\reviewer\_scratch\venv\lib\site-packages\faster_whisper\transcribe.py", line 681, in __init__
+    model_path = download_model(
+  File "D:\Antigravity\Projects\JIECEP Server\reviewer\_scratch\venv\lib\site-packages\faster_whisper\utils.py", line 116, in download_model
+    return huggingface_hub.snapshot_download(repo_id, **kwargs)
+  File "D:\Antigravity\Projects\JIECEP Server\reviewer\_scratch\venv\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\Antigravity\Projects\JIECEP Server\reviewer\_scratch\venv\lib\site-packages\huggingface_hub\utils\_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "D:\Antigravity\Projects\JIECEP Server\reviewer\_scratch\venv\lib\site-packages\huggingface_hub\_snapshot_download.py", line 386, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input.
+ended with 1  

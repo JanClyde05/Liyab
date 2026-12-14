@@ -357,3 +357,130 @@ Kept as a warning for whoever works on this next.
    order that differs from the one asked about in two places near the USB end (GND and D13
    swapped on one side; D0 added and GND left out on the other). Which is right was not settled,
    so that board has no pin map in the application (`docs/research/raw/41-...md`).
+
+## 14. What build 9 asked: lessons that point, the tool that teaches itself, a camera, and sound
+
+Twelve questions were put to the search tool on 13 December 2026. Each answer, with its
+sources, is kept as it came in `docs/research/01` to `12`. An answer of that kind is a pointer
+to sources and not a source (section 0): where it gave a number about this hardware, the
+hardware was asked, and twice the answer was wrong (section 13 and `docs/HARDWARE.md`).
+
+### Marking what is spoken of (answer 03)
+
+Mayer's work on learning from words and pictures names three things with measured effects:
+signalling, which is marking what matters at the moment it is spoken of (an effect of about
+0.46 of a standard deviation), segmenting, which is cutting a lesson into parts the learner
+steps through at their own pace (about 0.70), and telling the names of things before the
+lesson uses them (about 0.46). The study of stencil tutorials at Carnegie Mellon (Kelleher and
+Pausch, 2005) found that a tutorial laid over the real interface, where the learner does the
+thing, beats instructions beside it. The Nielsen Norman Group warns against tours that are
+pushed at a user and against chains of tips, and asks that an overlay looks unlike the
+interface under it.
+
+What Liyab does with it:
+
+- A step of a lesson lights the part it speaks of, steps the rest of the window back by a
+  third, and sends a pointer there from Lia (`guide.rs`). That is signalling. Her own panel
+  stays bright, so the words stay readable beside the thing.
+- A lesson is steps of one sentence or two, and the student presses Next. That is segmenting.
+- A lesson is opened by the student and can be left at any step. Nothing is pushed.
+- The light is an ember box with two lights running round it, and a pointer made of squares:
+  it looks like nothing else in the window.
+- When a step opens a list or steps the simulator itself, the pointer goes to the control and
+  presses it first, so nothing changes without the student seeing what was pressed.
+
+What it does not do yet, and should: most steps of the lessons on the window show a thing and
+do not ask the student to do it. The application can only see a build, an upload and a change
+in the sketch. It cannot yet tick "you opened the list" or "you stepped three times". That is
+the next thing for these lessons (`docs/PLAN.md`).
+
+### Teaching the debugger (answer 04)
+
+The courses that teach it (Dartmouth's ENGS 28, the Ferrous Systems workbook, the maker's
+labs of NXP and TI) go in one order: stopping and stepping first, then looking at values, then
+the registers of the chip, then logging. They teach finding a fault as a method and say that
+needing it is no failure. Beginners trip on the difference between a line of source and an
+instruction, and on believing the debugger shows the chip as it is this instant.
+
+Liyab's two lessons follow that: "Step through" is stopping, stepping and reading values, on a
+sketch whose one value changes. "Finding a mistake by stepping" gives a sketch that builds and
+does the wrong thing, and the method: choose the value the fault depends on, say what it
+should be, look. Both say plainly that this is a simulator of the sketch and not the chip.
+Registers and logging from a real chip are not there: Liyab has no probe yet.
+
+### What a tool teaches about itself (answer 09)
+
+The Arduino IDE 2 has a tutorial for each of its parts: the sketchbook, the board manager, the
+library manager, the serial monitor, the plotter, the debugger, autocomplete. The micro:bit
+Python editor has a tour of its reference, its snippets, its error marks and its simulator.
+Thonny explains its variables view and its simple debugger.
+
+The shelf "The window, part by part" has a lesson for each part of Liyab in the same way, 13
+of them: the bar at the top, the six lists, the editor, what a build says, the serial monitor
+and its plot, stepping through, finding a mistake, Lia and Ask, the Board tab, the Libraries
+list, sketches, tools and keys, and putting a program on a board.
+
+### Where beginners fall (answer 05)
+
+The reports agree on the walls: a cable that only charges, a missing driver for the CH340 or
+the CP210x, the wrong board chosen, a chip that wants its BOOT button held, a serial monitor at
+the wrong speed, 5 V on a pin that takes 3.3 V, and pins the chip needs for itself. The lesson
+on putting a program on a board goes through the first five. The notes over the parts of the
+kit say which part gives 5 V and what goes in between. The pins a chip needs for itself are
+marked on the Board tab.
+
+### Teaching a library (answer 11)
+
+The libraries that beginners learn from (Arduino's reference, CircuitPython's guides,
+MicroPython's quick reference, the micro:bit's pages) keep two things apart and give both: a
+guide that goes step by step with a small program that runs as it stands, and a reference
+that lists every function with what goes in and what it does, with the pins of each board.
+
+Liyab has both now. The shelf "The Liyab libraries" is the guide, 13 lessons. The reference
+is `docs/LIBRARIES.md`, written by a program from the sentences over the functions of the
+libraries themselves, with a table of pins for every board, and the same words are on the card
+of each library and in what Ask answers. What it lacks that the best of them have: a drawing
+of the wiring for each part. The wiring is said in words.
+
+### A camera for the opening (answers 06 and 08)
+
+Motion design for a short ident: a slow push in, layers at different depths that move at 20
+to 40 percent of the speed of the nearest, a jolt that dies away at an impact, moves that
+set out and arrive gently, a hold at the end long enough to read, and sound that comes a
+thirtieth to a fifteenth of a second after what it belongs to. For a picture made of squares:
+scale by whole numbers, move by whole pixels, and let shaking be switched off.
+
+What the opening does: a camera that begins close on Lia, draws back as the editor opens, goes
+in on the code, draws back for the bolt, goes in on the mark as it comes whole, and draws back
+to the name. The board of pads is a layer at 0.4 of the depth of the scene, a few sparks are
+at 1.6. The bolt and the mark jolt it, and the jolt is gone in 0.4 s. Where the camera stays,
+it is an eighth or a quarter closer, so in a window of 1280 by 720 a square of Lia is nine or
+ten points and stays even (at another size of window the scene is scaled by a part of a
+point before the camera looks at it, and her squares are only nearly even),
+and layers move by whole pixels. With the setting that reduces motion the opening is not
+played at all. What it does not do: there is no blur of depth and no darkening of the corners,
+and while the camera moves between two stops her squares are, for those moments, not whole.
+
+### Sound made by arithmetic (answer 07)
+
+Recipes from Farnell's "Designing Sound" and from two programs that make interface sounds: a
+key is a few thousandths of a second of noise with a short tone; air is noise through a filter
+whose pitch moves; an impact is a low body near 80 Hz under a sharp edge; a bell has tones that
+are no whole multiple of its note; a laptop gives little under 150 Hz, so what is low needs
+its multiples; nothing should be louder than it needs to be.
+
+`sound.rs` makes 18 sounds that way and no recording is used. The thud of the mark rests at
+82 Hz with its double and triple. The notes of the name carry a tone at 2.76 times each note,
+as a bell does. The whole opening has a mean level of about a twelfth of full scale. Nobody
+who made them could hear them: `docs/TESTS.md` says what was checked instead.
+
+### The other answers
+
+- 01 and 02, the RP2040-Zero and the sign at 1200 baud: used to plan the run on the board, and
+  wrong in two places, which the board corrected.
+- 10, speech inside a program: three hours of speech at the rate used is about 90 MB, and a
+  program of that size starts no slower than a small one with a file beside it. The voice stays
+  inside the program.
+- 12, the chapters of the free books on embedded Rust: held against `docs/CURRICULUM.md` to
+  look for gaps. The gaps are the titles that page already lists as planned.
+

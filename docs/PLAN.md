@@ -83,13 +83,34 @@ Said here so that it is not taken for done.
    she can be kept the same from one movement to the next. The drawn Lia looks to the side and
    holds an arm out. She does not turn round.
 
+### Build 9: a board for real, lessons that point, the window taught (13 and 14 December 2026)
+
+- **A board has run it.** A program of the Liyab libraries on a Waveshare RP2040-Zero: it
+  prints over USB, reads its button, and is uploaded in under two seconds with no finger on a
+  button, from MicroPython and from a program of Liyab's. Three faults of the upload were found
+  on the board and mended. `docs/HARDWARE.md`.
+- **Everything begins with the Liyab libraries**: a new sketch, the Start shelf, the list of
+  examples, and the opening, in which Lia types the first example of them. The line with
+  the name is "Liyab IDE: Embedded Rust, made simple".
+- **A lesson points.** A box of light on the part it speaks of, the rest stepped back, a
+  pointer from Lia, the key beside it. What a step does itself, the pointer presses first.
+- **A lesson for every part of the window**: 13, the simulator among them, which now says each
+  operation in plain words. Three steps are the student's to do, and Liyab sees them done.
+- **The Liyab libraries explained**: 13 lessons, the words of each library on its card, Ask,
+  and `docs/LIBRARIES.md`, all read from the source of the libraries. The bus is the 32nd.
+- **The opening and the closing have a camera and are heard.** Layers at three depths, and 18
+  sounds made by arithmetic. Nobody who made the sounds could hear them.
+- **A port can be locked**, for a board that must not be disturbed.
+- **It is on GitHub**: https://github.com/JanClyde05/Liyab.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
 
-Needs the owner's word, because it writes to his board.
+Needs the owner's word, because it writes to his board. The ESP32-S3 of his thesis is never
+the board for this: it is locked in Liyab first, or unplugged. An ESP32-C3 is at hand.
 
-1. Upload to the ESP32 on COM6, and read it back over the serial monitor. The upload command is
+1. Upload to the ESP32-C3, and read it back over the serial monitor. The upload command is
    written and its text is tested. It has never been run.
 2. What happens when it goes wrong, each made to happen once: the wrong port, a port another
    program holds, a chip that is not in download mode.
@@ -99,6 +120,33 @@ Needs the owner's word, because it writes to his board.
 6. The pins a sketch uses are lit on the pin map.
 7. The serial plot against real numbers from a sensor.
 8. What Lia does when an upload ends was only seen as a preview. See it after a real one.
+
+### Phase 1b: what build 9 left open
+
+1. The colours of the light of the RP2040-Zero, once the owner has looked: the order of the
+   three colours is one constant in the kit.
+2. More steps in the lessons on the window that are the student's to do. A check exists for a
+   list opened, a tab brought forward, the simulator stepped and a question asked
+   (`did:` in a lesson file). Zooming, saving a copy and listening to a board want one too.
+3. A drawing of the wiring for each part of the libraries. The guide says it in words.
+4. The simulator knows the light, the button, waiting and printing. A sketch with a sensor
+   stops at the first word it does not know. Parts with made-up readings would let those be
+   stepped too.
+5. The sounds, once somebody has heard them: louder, softer, or other sounds.
+6. The recogniser's model of all languages is not on this PC any more. The two names can only
+   be heard as Tagalog with it.
+7. One upload to the RP2040-Zero from beginning to end with the program as it is now, when
+   the owner says that a drive may show up on his screen: the order of the upload was changed
+   after the last one, and the Upload button of the window was never pressed with a board
+   there.
+8. Everything for every board again, from a home that holds nothing: `tools\check-all.cmd`
+   with `LIYAB_HOME` set to a new folder. After the fault of the two boards was mended, the
+   libraries and the lessons were built that way for all ten boards, and the examples for
+   the four that are not of the ESP32 family. Most examples of the ESP32 boards were last
+   built for build 8. `docs/TESTS.md` has the table.
+9. A second sketch for a board compiles the kit once more, because its copy of the kit is
+   newer than the last build. Keeping one copy of the kit for a board, beside its sketches
+   and not inside each, would save those seconds. It changes where a lesson says the kit is.
 
 ### Phase 2: the ESP32 lessons
 

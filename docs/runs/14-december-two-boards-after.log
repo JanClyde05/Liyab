@@ -1,0 +1,10 @@
+== two boards of one chip, turn about
+rp2040-zero          ok    kit-first-light     60 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      1 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+rp2040-zero          ok    kit-first-light      1 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      1 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light     44 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      5 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      3 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=0

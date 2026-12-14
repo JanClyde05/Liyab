@@ -1,0 +1,10 @@
+rp2040-zero          ok    kit-first-light     10 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      0 s     43 kB  0 warnings its own name in it: False the other board's: True  NOT its own program
+rp2040-zero          ok    kit-first-light      0 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      0 s     43 kB  0 warnings its own name in it: False the other board's: True  NOT its own program
+esp32-c3-supermini   ok    kit-first-light     16 s     61 kB  0 warnings its own name in it: False the other board's: True  NOT its own program
+esp32-c3-devkitm-1   ok    kit-first-light      2 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: False the other board's: True  NOT its own program
+esp32-c3-devkitm-1   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=4
+ended with 4  
