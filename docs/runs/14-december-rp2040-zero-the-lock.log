@@ -1,5 +1,7 @@
 == what is plugged in
 COM8: a Raspberry Pi Pico running a program
     may be: rp2040-zero, pico, pico-w
-== the lock, with the program linked at 05:30:32
-== the lock ended with 0 at 06:56:12
+COM9: the USB of an ESP32 chip
+    may be: esp32-c3-supermini, esp32-c3-devkitm-1, esp32-c6-devkitc-1, esp32-s3-devkitc-1
+== the lock, by scratch\build-9\lock.script, with the program linked at 11:42:07
+== the lock ended with 0. Its last picture was saved at 12:11:35

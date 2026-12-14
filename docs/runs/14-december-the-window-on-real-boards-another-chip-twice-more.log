@@ -1,0 +1,13 @@
+the sum of the flash of the ESP32-C3 at 12:13:57: 0x1dd1040701c655bc1609236e030ca692
+== round 2
+== the window on COM9, with tools\hardware\wrong-chip.script, at 12:13:58
+== the window ended with 0 at 12:14:05
+the sum of the flash of the ESP32-C3 at 12:14:09: 0x1dd1040701c655bc1609236e030ca692
+== round 3
+== the window on COM9, with tools\hardware\wrong-chip.script, at 12:14:10
+== the window ended with 0 at 12:14:17
+the sum of the flash of the ESP32-C3 at 12:14:22: 0x1dd1040701c655bc1609236e030ca692
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 4 s.
+ended with 0  

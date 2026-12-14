@@ -1,0 +1,10 @@
+[2026-12-14T03:39:54Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T03:39:54Z INFO ] Serial port: 'COM9'
+[2026-12-14T03:39:54Z INFO ] Connecting...
+Error: espflash::chip_mismatch
+
+  × Chip provided with `-c/--chip` (esp32c6) does not match the detected chip
+  │ (esp32c3)
+  help: Ensure that the correct chip is selected, or remove the `-c/--chip`
+        option to autodetect the chip
+

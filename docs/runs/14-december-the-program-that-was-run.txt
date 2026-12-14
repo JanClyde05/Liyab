@@ -1,49 +1,67 @@
-The program that was run is the program that is handed over: build 9
+The program that was run is the program that is handed over: build 9, the morning after
 
 target\release\liyab.exe
-  114,457,600 bytes, linked at 05:30:32 on 14 December 2026
-  sha256 6183764a181ec5b286bbf3a8575b6d7f0c65cab0de64a936679b024f03b489e1
+  114,619,392 bytes, linked at 11:42:07 on 14 December 2026
+  sha256 fecde96d05401b7195a912a6c358f966592e64c8d5ff89b4b0e8bbfec898a6a0
 
 target\release\liyab-check.exe
-  4,550,656 bytes, linked at 05:26:54
+  4,729,344 bytes, linked at 11:41:34
+  sha256 6d8fc5a8affb8ee5fe7894563f022e265ef41bbc24f7472e7b94355f3ebbcb1a
 
 When what was run, with this program:
 
-  05:26 to 05:32   the kit's own tests, cargo build --release, the guide to the libraries written again,
-                   cargo test --release --no-fail-fast: 0 warnings, 211 tests pass
+  11:41 to 11:43   cargo build --release and cargo test --release --no-fail-fast: 0 warnings, 227 tests pass
                    (14-december-build-and-tests.log)
-  06:33 to 06:54   tools\run-all.ps1 at four sizes worked a copy of it, scratch\liyab-run.exe, with nothing
-                   else at work on the laptop: 64 runs, 0 wrong (14-december-scripts-four-sizes.log)
-  06:54            the sha256 of that copy, taken when the scripts had ended: the same as above
-  06:55            script 06 alone at 1280 by 720 (14-december-frame-cost.txt)
-  06:56            the lock on a port, on COM8, by a script that opens nothing
+  11:43 to 11:46   the real window on the two real boards, by tools\hardware\window.ps1 and its six scripts,
+                   which ran a copy of it, scratch\liyab-hw.exe (14-december-the-window-on-real-boards.log)
+  11:46            the kit's own tests, the build, the guide to the libraries written again, the tests: nothing
+                   was built by it, and the guide is the one that was there
+  11:46 to 11:48   from a terminal, with liyab-check: two uploads to the ESP32-C3 and what was heard, a program
+                   for another chip, and the owner's own program put back on the board
+                   (14-december-esp32-c3-from-a-terminal.log)
+  11:49            tools\check.ps1: the kit, the build, the tests. All passed (14-december-check.log)
+  11:49 to 12:07   tools\run-all.ps1 at four sizes worked a copy of it, scratch\liyab-run.exe: 64 runs, 0 wrong
+                   (14-december-scripts-four-sizes.log). Beside it two watchers, which read and change nothing
+                   (14-december-who-was-in-front.log, 14-december-the-mark-of-a-window-aside.log)
+  12:07            the sha256 of both copies, taken when the scripts had ended: the same as above
+  12:11 to 12:12   script 06 alone at 1280 by 720, three times (14-december-frame-cost.txt)
+  12:11            the lock on a port, on COM8, by a script that opens nothing
                    (14-december-rp2040-zero-the-lock.log)
-  06:56            liyab --sounds (14-december-sounds-written.log)
-  06:56 to 06:57   tools\check.ps1: the kit, the build, the tests. All passed, and the program was not
-                   built again by it: its sha256 was taken once more and is the same (14-december-check.log)
+  12:12            what the window answers Windows about a drive (14-december-the-answer-to-windows.log)
+  12:13 to 12:14   the script with the wrong chip twice more
+                   (14-december-the-window-on-real-boards-another-chip-twice-more.log)
+  12:14 on         with a copy of liyab-check, in a home that held nothing: two boards of one chip turn about,
+                   and the libraries for the two boards that are here (14-december-boards-after-the-morning.log)
 
-Nothing was built after 05:30:32.
+The program was not built after 11:42:07.
 
-A first try of the window run, from 05:34, was made while queues of the boards were building on the same
-laptop. It was stopped at 06:33 and does not count: at 1366 by 705 script 15 looked for a note in the bar
-that had already gone. A note stays seven seconds, and the laptop was not keeping up.
+At 12:32 two lines of a test in crates\liyab-core\src\ports.rs were changed: the numbers of two boards
+of the owner's that stood in them were replaced by made-up ones. A test is not part of the program. The
+125 tests of the core were run again after it and pass
+(14-december-tests-of-the-core-after-two-lines-of-a-test.log), which builds the tests and not the
+program: the sha256 of liyab.exe and of liyab-check.exe was taken once more after it, and both are the
+files above, linked at 11:42:07 and 11:41:34. A build from the repository is this program with another
+moment of linking written into it.
 
-Four programs of that night were each thought to be the last, and the window was worked through all 64
-runs after each:
+Build 9 was handed over once before: the program linked at 05:30:32 (114,457,600 bytes, sha256
+6183764a181ec5b286bbf3a8575b6d7f0c65cab0de64a936679b024f03b489e1), which was put on GitHub at 08:09.
+14-december-the-program-that-was-run-0530.txt is its record, and the logs with -0530 in their names are
+of it. Then the owner said that his boards may be written to, and the morning on them changed the program.
 
-  linked     bytes         sha256 begins   the window      what came after it
-  02:56:41   114,455,552   4df01de8        0 wrong of 64   the opening types the blink of the Liyab libraries, and a
-                                                           board says what a real one has done
-  03:43:09   114,458,112   b4d36366        0 wrong of 64   the sentence after a build for a board that takes a file
-  04:13:30   114,458,112   83271f18        0 wrong of 64   every board has its own folder for the compiler's work, and
-                                                           the kit no longer holds the name of the sketch
-  05:30:32   114,457,600   6183764a        0 wrong of 64   this is the program that is handed over
+Three programs of that morning were each thought to be the last:
 
-The pictures of the third run are the ones in which the fault of the two boards was seen: a blink built
-for the RP2040-Zero said 33 kB, the size of the Pico's.
+  linked     bytes         sha256 begins   the window      on the boards            what came after it
+  09:53:37   114,475,520   (not taken)     not worked      the upload could not     the monitor lets go of its port before the
+                                                           open the port            upload starts, and says so when it has
+  11:03:29   114,615,296   791f20b4        0 wrong of 64   5 scripts, all well      the window of a script had the keyboard;
+                                                                                    a program for another chip was sent on
+                                                                                    purpose, and Lia had nothing to say
+  11:42:07   114,619,392   fecde96d        0 wrong of 64   6 scripts, all well      this is the program that is handed over
 
 What was done with earlier programs and not again with this one:
 
-  the upload to the RP2040-Zero and the listening to it: the programs of 13 December, and the one of
-  02:43 on 14 December (docs\HARDWARE.md)
-  the recordings of the voice and their hearing: they are files beside the program, and did not change
+  every program of every lesson and every example for the ten boards: with the liyab-check of 05:26
+  (docs\TESTS.md says what did and did not change since)
+  the sounds written as files: with the program of 05:30. They did not change
+  the recordings of the voice and their hearing: they are files beside the program. Five were added at
+  10:33 and heard at 10:34, before this program was linked, and are inside it

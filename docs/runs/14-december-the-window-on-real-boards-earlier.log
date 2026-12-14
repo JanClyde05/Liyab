@@ -1,0 +1,190 @@
+Every run of the real window on the two real boards before the last one, in the order they were made,
+each under the name of its log in scratch\build-9, and each with the program as it was at that hour.
+A run that ended with 3 says what it found.
+
+---- hw-window-c3-1.log
+== the window on COM9, with tools\hardware\esp32-c3.script, at 09:35:14
+== the window ended with 0 at 09:35:40
+ended with 0
+
+---- hw-window-zero-1.log
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 09:37:33
+expect serial listening on COM8
+  is not what it says. It says: listening on COM9
+round 
+round 31: green
+round 31: blue
+round 31: dark. Button held: false. 184655 ms since the start.
+round 32 on the ESP32-C3 Super Mini: red
+round 32: green
+round 32: blue
+== the window ended with 3 at 09:38:40
+ended with 3
+
+---- hw-window-zero-2.log
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 09:43:47
+== the window ended with 0 at 09:44:16
+ended with 0
+
+---- hw-window-c3-2.log
+== the window on COM9, with tools\hardware\esp32-c3.script, at 09:44:58
+== the window ended with 0 at 09:45:20
+ended with 0
+
+---- hw-window-zero-3.log
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:01:36
+expect output Copied onto
+  is not what it says. It says: Building kit-first-light for the Waveshare RP2040-Zero.
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.34s
+It builds, in 0 s. It takes 43 kB of the chip's 2 MB of flash.
+Putting it on the board: liyab --uf2 D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-first-light 2097152 COM8
+COM8 could not be opened: Access is denied.
+Looking for a board that is waiting for a program. Hold its BOOT button and plug it in now, if it is not in yet.
+No board is waiting for a program. Hold the button marked BOOT, press and let go of RESET (or plug the cable in), then let go of BOOT: the board appears as a drive. Then upload again.
+It did not get onto the board.
+== the window ended with 3 at 10:02:06
+ended with 3
+
+---- hw-window-zero-4.log
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:12:01
+== the window ended with 0 at 10:12:24
+ended with 0
+
+---- hw-window-repeat-1.log
+== round 1, the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:12:38
+== the window ended with 0 at 10:13:00
+== round 1, the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 10:13:01
+== the window ended with 0 at 10:13:25
+== round 2, the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:13:26
+== the window ended with 0 at 10:13:47
+== round 2, the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 10:13:48
+== the window ended with 0 at 10:14:08
+== round 3, the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:14:09
+== the window ended with 0 at 10:14:31
+== round 3, the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 10:14:32
+== the window ended with 0 at 10:14:52
+ended with 0
+
+---- hw-window-wrong-1.log
+== the window on COM8, with tools\hardware\wrong-board.script, at 10:17:51
+expect output and that is not the ESP32-C3 Super Mini. Nothing was sent.
+  is not what it says. It says: Building kit-first-light for the ESP32-C3 Super Mini.
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.34s
+It builds, in 0 s. It takes 61 kB of the chip's 4 MB of flash.
+COM8 is a Raspberry Pi Pico running a program, and that is not the ESP32-C3 Super
+Mini. Nothing was sent. Choose the port of the board at the top, or choose the board
+that is plugged in.
+== the window ended with 3 at 10:17:58
+ended with 3
+
+---- hw-window-wrong-2.log
+== the window on COM8, with tools\hardware\wrong-board.script, at 10:18:17
+== the window ended with 0 at 10:18:23
+ended with 0
+
+---- hw-window-wrong-3.log
+== the window on COM8, with tools\hardware\wrong-board.script, at 10:25:00
+== the window ended with 0 at 10:25:07
+ended with 0
+
+---- hw-window-held-1.log
+== the RP2040-Zero
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 10:26:19
+== the window ended with 0 at 10:26:46
+== the ESP32-C3 Super Mini
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 10:26:50
+== the window ended with 0 at 10:26:56
+ended with 0
+
+---- hw-window-all-1.log
+== an upload to the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:39:04
+== the window ended with 0 at 10:39:27
+== an upload to the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 10:39:28
+== the window ended with 0 at 10:39:48
+== a port that is another board's
+== the window on COM8, with tools\hardware\wrong-board.script, at 10:39:49
+== the window ended with 0 at 10:39:55
+== the port of the RP2040-Zero, held by another program
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 10:39:59
+== the window ended with 0 at 10:40:25
+== the port of the ESP32-C3 Super Mini, held by another program
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 10:40:28
+== the window ended with 0 at 10:40:34
+ended with 0
+
+---- hw-window-all-2.log
+== an upload to the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:46:49
+== the window ended with 0 at 10:47:11
+== an upload to the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 10:47:12
+== the window ended with 0 at 10:47:32
+== a port that is another board's
+== the window on COM8, with tools\hardware\wrong-board.script, at 10:47:33
+== the window ended with 0 at 10:47:39
+== the port of the RP2040-Zero, held by another program
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 10:47:43
+== the window ended with 0 at 10:48:11
+== the port of the ESP32-C3 Super Mini, held by another program
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 10:48:14
+== the window ended with 0 at 10:48:19
+ended with 0
+
+---- hw-window-all-3.log
+== an upload to the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 10:59:36
+== the window ended with 0 at 10:59:58
+== an upload to the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 11:00:00
+== the window ended with 0 at 11:00:20
+== a port that is another board's
+== the window on COM8, with tools\hardware\wrong-board.script, at 11:00:21
+== the window ended with 0 at 11:00:28
+== the port of the RP2040-Zero, held by another program
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 11:00:31
+== the window ended with 0 at 11:00:59
+== the port of the ESP32-C3 Super Mini, held by another program
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 11:01:03
+== the window ended with 0 at 11:01:09
+ended with 0
+
+---- hw-window-c3-4.log
+== the window on COM9, with tools\hardware\esp32-c3.script, at 11:05:54
+== the window ended with 0 at 11:06:13
+ended with 0
+
+---- hw-window-all-4.log
+== an upload to the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 11:08:40
+== the window ended with 0 at 11:09:02
+== an upload to the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 11:09:03
+== the window ended with 0 at 11:09:23
+== a port that is another board's
+== the window on COM8, with tools\hardware\wrong-board.script, at 11:09:24
+== the window ended with 0 at 11:09:31
+== the port of the RP2040-Zero, held by another program
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 11:09:34
+== the window ended with 0 at 11:10:01
+== the port of the ESP32-C3 Super Mini, held by another program
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 11:10:05
+== the window ended with 0 at 11:10:11
+ended with 0

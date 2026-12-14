@@ -1,4 +1,18 @@
-a short program: 97 lines, drawing 0.61 ms a frame, the whole frame 2.36 ms, over 119 frames
-a short program, measured: 97 lines, drawing 0.53 ms a frame, the whole frame 1.83 ms, over 241 frames
-a long program, first frames: 2910 lines, drawing 4.45 ms a frame, the whole frame 6.26 ms, over 119 frames
-a long program, measured: 2910 lines, drawing 3.02 ms a frame, the whole frame 4.41 ms, over 241 frames
+Script 06 alone at 1280 by 720, three times, with the program linked at 11:42:07 on 14 December 2026.
+The first was made at 12:11, a minute after the 64 runs of the window had ended.
+
+== measurement 1
+a short program: 97 lines, drawing 1.98 ms a frame, the whole frame 5.08 ms, over 105 frames
+a short program, measured: 97 lines, drawing 0.38 ms a frame, the whole frame 1.61 ms, over 240 frames
+a long program, first frames: 2910 lines, drawing 4.06 ms a frame, the whole frame 5.48 ms, over 118 frames
+a long program, measured: 2910 lines, drawing 3.93 ms a frame, the whole frame 5.60 ms, over 239 frames
+== measurement 2
+a short program: 97 lines, drawing 0.55 ms a frame, the whole frame 1.91 ms, over 120 frames
+a short program, measured: 97 lines, drawing 0.57 ms a frame, the whole frame 1.73 ms, over 241 frames
+a long program, first frames: 2910 lines, drawing 2.48 ms a frame, the whole frame 3.59 ms, over 121 frames
+a long program, measured: 2910 lines, drawing 3.07 ms a frame, the whole frame 4.47 ms, over 241 frames
+== measurement 3
+a short program: 97 lines, drawing 0.60 ms a frame, the whole frame 2.54 ms, over 117 frames
+a short program, measured: 97 lines, drawing 0.51 ms a frame, the whole frame 1.71 ms, over 241 frames
+a long program, first frames: 2910 lines, drawing 2.70 ms a frame, the whole frame 3.84 ms, over 119 frames
+a long program, measured: 2910 lines, drawing 3.07 ms a frame, the whole frame 4.42 ms, over 241 frames

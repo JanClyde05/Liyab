@@ -98,7 +98,7 @@ The least the window can be is 960 by 540 points (`main.rs`). It opens filling t
 | 13 | She talks to "you", in short sentences, in simple words. | Mayer: personalisation (1.00). Denny 2021: simple words for those whose first language is not English. | Tests in `lessons.rs`: every step ends as a sentence, has no long dash, and none of the words on a list of jargon. A test in `explain.rs` holds the same for the explanations of errors. |
 | 14 | Nothing is called ready that was not built. | The owner's rule for his projects. | Each board has a `Standing`, and the word on the screen is that word: Builds, Planned, Rust cannot. "Builds" is given only after every example was built for that board (`docs/TESTS.md`). A board whose project is written and was not built yet would say "Not tried yet"; none stands there now. A lesson that is not written is shown in grey, by title. |
 | 15 | A pin map is drawn only where two sources agree on every pin. | A wrong pin on the screen is worse than none. | `boards.rs`: three boards have a map. The other three that build say that none is drawn, and why. For one of them two sources were looked up and did not agree. |
-| 16 | The board is never written to without being asked. | It replaces what the board runs. | Only the Upload button and Ctrl+U upload. The script language has no upload command, and a test keeps it so (`a_command_that_is_wrong_says_what_is_wrong`). |
+| 16 | The board is never written to without being asked. | It replaces what the board runs. | Only the Upload button and Ctrl+U upload. A script can press Upload, or open the serial monitor, only in a run whose starter named the port for it (`LIYAB_SCRIPT_MAY_USE`): without that the run ends at once with exit code 3. No script of `tools/scripts` uses either word. Two tests hold that: `a_script_touches_a_board_only_when_its_port_was_named_for_it` and `no_script_that_comes_with_liyab_touches_a_board`. |
 | 17 | Liyab does not change the Rust a person has installed. | It is theirs. | Liyab builds with what it finds and writes only in its own home folder and the sketchbook. Installing a compiler for it is planned for a folder of its own (`docs/PLAN.md`). |
 | 18 | The project around a sketch is hidden, not secret. | Arduino hides it for good; mastery needs the step out. | Tools has "Show the project Liyab wrote": a normal Cargo project that builds without Liyab. Each file in it says in a comment what it is for. |
 | 19 | Text can be read: at least 4.5 to 1 against its ground. | WCAG 2.1, 1.4.3. | A test in `theme.rs` computes the contrast of the text colours and the ember on every surface. |
@@ -115,6 +115,9 @@ The least the window can be is 960 by 540 points (`main.rs`). It opens filling t
 | 30 | Motion can be turned down. | Some people are made unwell by motion; a slow laptop is spared. | Tools has "Reduce motion": the opening is left out (`App::new`), Lia stands still and nothing in her room moves (`quiet` in `studio.rs`, `Shot::crisp`). "Skip intro" leaves out the opening alone. |
 | 31 | Who made it is named in full. | The owner: "Jan Clyde T. Talosig should be the one there". | `authors` in `Cargo.toml` is the name the opening shows (`intro::CREATOR`). A test holds it letter for letter. The hint on the mark says it too. |
 | 32 | The mark is Liyab's own. | The owner: "why did you took RAMS' logo straight to Liyab". | `icons.rs` draws it, and four tests hold its shape. See "The mark" below. |
+| 33 | A program goes only to a port that can be its board. | With two boards on the desk the port once went to the other board by itself: seen on real boards, 14 December. | `ports::likely_for` takes a port by itself only when it is the one free port that can be the board that is chosen. `App::upload_now` refuses a port that is known to be another board, and says which board it is. See "The port follows the board" below. |
+| 34 | A failure is explained by what failed. | Lia's card answered a refusal of Liyab's own with "what the compiler says", and her voice sent the student to an empty Problems tab after an upload. | `Trouble::words`: the plain explanation when there is one, Liyab's own sentence when it was Liyab that refused, and otherwise whose words the Output tab holds. An upload that fails has lines and poses of its own (`Cue::Lost`). |
+| 35 | What is not the student's is made to look like it is not. | An ESP32 writes thirty lines of its own before the first line of the program. | `ports::is_start_up_note`: such lines are shown in a quieter colour in the serial monitor, and their numbers are not plotted. |
 
 ## The kit: short words, the same on every chip
 
@@ -250,19 +253,26 @@ What she does of her own accord, each held by a test in `studio.rs`:
 
 ### What she says when something happens
 
-Six things happen: a check starts, it passes, an upload starts, it ends well, something is
-wrong, a lesson is finished. For each she has four or five poses and, but for the last, three
-things to say. A card comes up at the foot of her panel for a little over three seconds with
-the name of what happened and her line, and she says the line aloud.
+Seven things happen: a check starts, it passes, it fails, an upload starts, it ends well, it
+does not get onto the board, a lesson is finished. For each she has seven or eight poses and
+five things to say, three for the last. A card comes up at the foot of her panel for a little
+over three seconds with the name of what happened and her line, and she says the line aloud.
 
-| What happened | The card | Her lines |
+| What happened | The card | Three of her lines |
 |---|---|---|
 | A check starts | Verifying | "Let me check your code!" "A quick trip through the compiler!" "Checking those types!" |
 | It passes | Verified | "It builds! Nice work!" "All clear! Ready for the board?" "High five! Rust says yes!" |
+| It fails | Let's fix this | "Let's follow the first error together." "We have a clue. Take a look at Problems." "Let's see where it stopped." |
 | An upload starts | Uploading | "Rust up! Sending your sketch." "Off to the chip we go!" "Here comes the firmware!" |
 | It ends well | Upload complete | "Rust landed! Upload complete." "Your board has new code!" "Uploaded! Time to see it in action!" |
-| Something is wrong | Let's fix this | "Let's follow the first error together." "We have a clue. Take a look at Problems." "Let's see where it stopped." |
+| It does not get onto the board | Not uploaded yet | "It did not reach the board. Let's see why." "No landing this time. Let's check the board." "Your code is fine. It just did not get there." |
 | A lesson is finished | Lesson complete | "You did it! One more lesson in the bag!" |
+
+An upload that fails had no lines of its own until the morning of 14 December. It used the
+ones of a build that fails, and a real upload that could not open its port had her say "Take
+a look at Problems" over an empty Problems tab. Its five lines speak of the board and never
+of an error in the program, which has built by then, and a test holds that. She does not turn
+to the editor for it either: there is no line to show.
 
 Verify and Upload move as well. While one works a ring turns in it, and it reads Stop or
 Sending. When it ended well it has a green edge and its mark bounces for a little over a
@@ -379,6 +389,96 @@ at the top is a padlock. A locked port is never opened by Upload or by the seria
 never sent to, and never chosen by Liyab itself. The lock is kept in the settings under the
 device's maker numbers and its own number, not under the name of the port, which the computer
 may give to another device tomorrow.
+
+## The port follows the board (build 9, from real boards)
+
+Two boards were on the desk on 14 December, and the port went from one to the other by
+itself. So:
+
+- A port says what it can be: the USB numbers of the device name the boards it may be
+  (`Port::boards`). A port nobody knows the kind of, such as an adapter chip, may be any
+  board.
+- Liyab takes a port by itself only when it is the one free port that can be the board that
+  is chosen (`ports::likely_for`). When two could be it, none is taken, and the student
+  chooses. A locked port is never taken.
+- Choosing another board lets go of a port that is known to be a different one, and takes
+  the port of the new board if there is exactly one (`App::take_the_port_of_the_board`).
+- A port the student chose is kept, even one of another board. Upload then refuses, and says
+  what the port is and what was not done: "COM8 is a Raspberry Pi Pico running a program, and
+  that is not the ESP32-C3 Super Mini. Nothing was sent."
+- When what is plugged in is another board than the one at the top and no port is chosen,
+  the bar says so, and names the two ways out: choose its board, or choose its port.
+
+## The monitor and an upload share one port (build 9, from real boards)
+
+A port can be open in one program at a time, and Upload and the serial monitor both want it.
+
+- Upload closes the monitor before the tool that sends the program is started, and closing
+  waits until the port is free (`Drop for Monitor`). Started first, the tool found the port
+  taken on a real board.
+- A monitor that was open is opened again when the upload is over, however it went. The
+  board restarts, and one that takes a file is gone from the list of ports for a moment, so
+  the port is tried twice a second for eight seconds. The bar says "The serial monitor opens
+  again by itself" while that goes on, and "is listening to it again" when it is true.
+- An ESP32 says some thirty lines of its own while it starts. They are shown in a quieter
+  colour. The first 64 letters it could not send while nobody listened come glued to the
+  first line of the program: that piece gets a line of its own, marked "(the chip, while
+  starting)". Nothing the board sent is left out.
+
+## The card about a failure (build 9, from real boards)
+
+When a build or an upload fails, a card stands in Lia's panel where her words stood
+(`Trouble::words`). It has up to three parts:
+
+1. A title, when the failure is one that has been put in plain words (`explain.rs`): "The
+   board is not the one chosen at the top".
+2. Under it, a sentence about this one failure, with its names in it, when there is one:
+   the port that is locked or is another board's, when it was Liyab that refused, or the
+   chip the tool found where another was expected ("The chip on this port is an ESP32-C3.
+   ... Boards with an ESP32-C3: the ESP32-C3 Super Mini and the ESP32-C3-DevKitM-1"). When
+   there is none, what such a failure means in general. When nothing is known of it at all,
+   that there are no plain words for it yet and whose words the Output tab holds: the
+   compiler's after a build, those of the tool that sends the program after an upload.
+3. What to try, and a lesson, when the failure is one that has been put in plain words.
+
+The words a tool is known by are copied out of what the real tool wrote on a real board, and
+each is in a test: a port that is held, a chip that does not answer, a chip of another kind,
+a port that is gone. A script reads the card with `expect card`. `expect lia` reads her
+words, which the card covers.
+
+## Windows and the drive a board becomes (build 9, from real boards)
+
+A board of the Pico family takes a program as a file, on a drive that is there for a second.
+Windows treats it as a memory stick: with AutoPlay it asks what to do with it or opens a
+window of File Explorer, at every upload. Before it does, Windows asks the window in front,
+with a message named `QueryCancelAutoPlay`. Liyab's window answers yes while a program is
+copied onto such a board and for five seconds after, and at no other time (`autoplay.rs`).
+The setting of the computer is not touched.
+
+This was tried by asking the window the same question by hand. That Windows then opens
+nothing has not been seen: only the window in front is asked, and a run by a script is never
+in front (`docs/HARDWARE.md`).
+
+## A run on a real board (build 9)
+
+`tools/hardware/window.ps1` works the real window on a real board with a script. It finds the
+one board, by the maker number of the Pico family or by the own number of a board of
+Espressif's, writes its port into the script where `{PORT}` stands, and allows the run that
+one port. The window is off the screen and silent as in every run by a script. Six scripts
+are kept in `tools/hardware/`: an upload with the monitor open for each of the two boards
+that are here, a port that is another board's, a port another program holds, for each, and
+a program for another chip of the family. The last four write nothing to a board.
+
+## A window that a script runs never has the keyboard (build 9)
+
+A run by a script makes its window off the edge of the screen and does not put it in front.
+Windows can still give it the keyboard: when the window in front is closed, the next one
+below it is chosen. So such a window carries the mark of Windows' own that keeps it from
+being chosen (`WS_EX_NOACTIVATE`), looks at that mark on every frame, because the window
+toolkit writes the marks anew when the window changes its kind, and hands the keyboard to the
+next window of another program if it has it after all (`aside.rs`). A window a person opened
+is left as it is. `tools/who-is-in-front.ps1` writes down which program has the window in
+front, beside a run.
 
 ## The Liyab libraries, explained from their source (build 9)
 

@@ -103,28 +103,64 @@ Said here so that it is not taken for done.
 - **A port can be locked**, for a board that must not be disturbed.
 - **It is on GitHub**: https://github.com/JanClyde05/Liyab.
 
+### Build 9, the morning after: the Upload button on real boards (14 December 2026)
+
+The owner said "go ahead", and plugged in an ESP32-C3 Super Mini.
+
+- **An ESP32 has run it**: the ESP32-C3 Super Mini, with a sketch of the Liyab libraries and
+  with one written the long way, uploaded in about two seconds and heard over its own USB.
+- **The Upload button and the serial monitor of the real window were worked on both boards**,
+  by scripts, nine and ten times. The monitor that was open is open again after an upload.
+- **Eleven faults that only a real board could show were found and mended**: the port going
+  to the other board, the monitor holding the port an upload needs, two wrong explanations
+  and one that was missing, a line of Lia's that sent the student to an empty tab, the noise
+  of the tool, the chip's own start-up lines, a card that ran off the window, the folder
+  windows Windows opened. `docs/HARDWARE.md` has each.
+- **The chip that is there is named.** A program for another chip of the ESP32 family is
+  refused by the tool before it writes, and Lia says which chip is on the port and which
+  boards have it.
+- **The window of a script never has the keyboard.** It did, twice in two days.
+- **A program is not sent to a port that is known to be another board**, and the port that is
+  chosen follows the board that is chosen.
+- `liyab-check upload` and `liyab-check listen`: the Upload button and the monitor from a
+  terminal, each with its port named.
+- **The licence**: PolyForm Noncommercial 1.0.0, as Kislap has. `LICENSE`.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
 
-Needs the owner's word, because it writes to his board. The ESP32-S3 of his thesis is never
-the board for this: it is locked in Liyab first, or unplugged. An ESP32-C3 is at hand.
+Begun on 14 December with the owner's ESP32-C3 Super Mini. The ESP32-S3 of his thesis is
+never the board for this.
 
-1. Upload to the ESP32-C3, and read it back over the serial monitor. The upload command is
-   written and its text is tested. It has never been run.
-2. What happens when it goes wrong, each made to happen once: the wrong port, a port another
-   program holds, a chip that is not in download mode.
-3. The monitor opens again by itself after an upload.
-4. A drawing of where BOOT and RESET are on each board, shown when an upload times out.
-5. A USB device that is seen but has no port (no driver) is said to be that.
-6. The pins a sketch uses are lit on the pin map.
-7. The serial plot against real numbers from a sensor.
-8. What Lia does when an upload ends was only seen as a preview. See it after a real one.
+Done: an upload and what the board says after it, from a terminal and from the window. The
+wrong port, a port another program holds, and a program for another chip, each made to
+happen and explained. The monitor opening again by itself. What Lia does when a real upload
+ends.
+
+Left:
+
+1. **The monitor shows whole lines of now, and no old ones.** Opened late, it first shows
+   what the board kept from before: 1,024 letters on an RP2040, lines from the first seconds
+   and then one that is cut, and 64 letters on an ESP32. The libraries on the chip should
+   keep nothing while nobody listens, or only the newest whole lines. That is a change to
+   the kit, so every board is built again after it.
+2. **Whether Windows leaves the drive of an RP2040 alone** when Liyab's window is in front.
+   Liyab answers the question Windows asks. That no folder window opens then has to be seen
+   by a person at an upload.
+3. A chip that is not in download mode, made to happen once: it needs a hand on the board.
+4. WiFi on a real ESP32: joining, and the first of the internet lessons, read on the monitor.
+5. The other examples on the chip. Two programs ran on the ESP32-C3.
+6. A drawing of where BOOT and RESET are on each board, shown when an upload times out.
+7. A USB device that is seen but has no port (no driver) is said to be that.
+8. The pins a sketch uses are lit on the pin map.
+9. The serial plot against real numbers from a sensor.
+10. A part wired to a board: the first of the 25, with its lesson.
 
 ### Phase 1b: what build 9 left open
 
-1. The colours of the light of the RP2040-Zero, once the owner has looked: the order of the
-   three colours is one constant in the kit.
+1. Done on 14 December: the owner looked at the light of the RP2040-Zero. It shows what
+   the program names: red, green, blue, dark.
 2. More steps in the lessons on the window that are the student's to do. A check exists for a
    list opened, a tab brought forward, the simulator stepped and a question asked
    (`did:` in a lesson file). Zooming, saving a copy and listening to a board want one too.
@@ -135,10 +171,8 @@ the board for this: it is locked in Liyab first, or unplugged. An ESP32-C3 is at
 5. The sounds, once somebody has heard them: louder, softer, or other sounds.
 6. The recogniser's model of all languages is not on this PC any more. The two names can only
    be heard as Tagalog with it.
-7. One upload to the RP2040-Zero from beginning to end with the program as it is now, when
-   the owner says that a drive may show up on his screen: the order of the upload was changed
-   after the last one, and the Upload button of the window was never pressed with a board
-   there.
+7. Done on 14 December: an upload to the RP2040-Zero from beginning to end in the new
+   order, and the Upload button of the window pressed with the board there, nine times.
 8. Everything for every board again, from a home that holds nothing: `tools\check-all.cmd`
    with `LIYAB_HOME` set to a new folder. After the fault of the two boards was mended, the
    libraries and the lessons were built that way for all ten boards, and the examples for
@@ -186,8 +220,8 @@ What is known is in `docs/RESEARCH.md`, section 3. What it takes:
 Partly done on 13 December. The RP2040-Zero and the Pico build and have an upload. The Blue Pill
 and the Black Pill build.
 
-1. **An upload to the RP2040-Zero on a bench.** Liyab makes the UF2 file and copies it to the
-   drive, and asks a running board to become a drive. None of that has touched a real board.
+1. Done on 13 and 14 December: uploads to a real RP2040-Zero, from MicroPython and from a
+   program of Liyab's, with no finger on a button. The Pico itself was not tried.
 2. **A pin map for the RP2040-Zero**, once a second source agrees on the order of its edges.
 3. **An upload for the STM32**: `probe-rs` with an ST-Link, and DFU over USB for the Black Pill.
    Verify already leaves the `.elf` and the `.bin` that such a tool takes.
@@ -236,9 +270,11 @@ Step through reads the program as it is written. The next step is to run what th
 - The first build without the internet: the crates of a set packed with Liyab.
 - Liyab installs what a PC lacks, into its own folder, with one button: Rust, the targets,
   `espflash`, the `esp` toolchain.
-- An installer, a licence, a page to download it from. The licences of the 375 packages and of
-  the Kokoro voice read through.
-- Version control: `git init` was not run.
+- An installer, and a page to download it from. The licence of Liyab is chosen (PolyForm
+  Noncommercial 1.0.0). The licences of the 375 packages and of the Kokoro voice are still
+  to be read through, and whether the Liyab libraries, which become part of every program a
+  student builds, should have a freer licence than the application is a question for the
+  owner.
 - egui 0.38.
 - Linux and macOS: nothing in the code is tied to Windows except how a process is started
   quietly and where the Arduino IDE keeps its tools, but neither was tried.
@@ -272,9 +308,10 @@ section 6). She comes back into Liyab when every movement of hers is the same gi
    her waving hand left her arm on two beats. It was seen on a sheet and mended, not tested.
 10. **Not every pose of hers is seen in the window.** The scripts reach about fifteen of the 57. A
     script that plays each pose in turn and saves a picture would show them all in the program.
-11. **A window run aside was once the window in front.** `--aside` asks Windows not to make it
-    so. On 13 December the laptop named a scripted window as the one with the keyboard, once.
-    Find out when that happens: a key pressed in that moment goes to the script's window.
+11. Mended on 14 December: a window run aside was the window in front once on the 13th and
+    once on the 14th. Windows gives the keyboard to the next window when the one in front is
+    closed. The window of a script now carries the mark that keeps it from that (`aside.rs`),
+    and `tools/who-is-in-front.ps1` watches a run.
 12. **Her voice is 86.6 MB, and it is inside the program**, which is 103 MB with it. It could
     be recorded at a lower rate, or kept as a file beside the program. Making all of it again
     takes four hours of this laptop, and checking it two.

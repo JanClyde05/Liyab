@@ -1,0 +1,40 @@
+== 1. the port is held by another program while Upload is pressed, at 09:48:57
+Built in 36 s, 57 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\hello
+    Serial port: 'COM9'
+    Connecting...
+    Error:   × Failed to open serial port COM9
+      ╰─▶ Error while connecting to device
+It did not get onto the board.
+Lia: The chip did not answer. To take a new program the chip must be in download mode. Most boards switch to it by themselves; some need a hand.
+     try: Hold the BOOT button, press Upload, and let go when the upload starts.
+     try: Check that the cable carries data. Many USB cables only charge.
+     try: Check that the port chosen at the top is this board's.
+== ended with 1
+== 2. the same sketch, written against the library of the chip, with the port free, at 09:49:37
+Built in 1 s, 57 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\hello
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    105,808/4,128,768 bytes, 2.56%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+== ended with 0
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+   0.01 s  I (100) esp_image: segment 3: paddr=000146bc vaddr=00000000 sizeHello from the ESP32-C3. I have said this 1 times.
+   1.02 s  Hello from the ESP32-C3. I have said this 2 times.
+   2.02 s  Hello from the ESP32-C3. I have said this 3 times.
+   3.02 s  Hello from the ESP32-C3. I have said this 4 times.
+   4.02 s  Hello from the ESP32-C3. I have said this 5 times.
+5 lines in 5 s.
+== 3. a port that is another board: the RP2040-Zero is named for an ESP32-C3
+COM8 is a Raspberry Pi Pico running a program, and that is not the ESP32-C3 Super Mini. Nothing was sent.
+== ended with 2
+== done at 09:49:47
+ended with 0  

@@ -1,0 +1,60 @@
+== 1. the sketch written the long way, then the monitor at once, at 10:41:53
+Built in 1 s, 57 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\hello
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    105,808/4,128,768 bytes, 2.56%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+== ended with 0
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   1.00 s  I (100) esp_image: segment 3: paddr=000146bc vaddr=00000000 size
+   1.00 s  Hello from the ESP32-C3. I have said this 1 times.
+   2.00 s  Hello from the ESP32-C3. I have said this 2 times.
+   3.00 s  Hello from the ESP32-C3. I have said this 3 times.
+4 lines in 4 s.
+== 2. the monitor again, two seconds after it was closed
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   0.26 s  Hello from the ESP32-C3. I have said this 
+   0.93 s  Hello from the ESP32-C3. I have said this 7 times.
+   1.93 s  Hello from the ESP32-C3. I have said this 8 times.
+   2.93 s  Hello from the ESP32-C3. I have said this 9 times.
+   3.94 s  Hello from the ESP32-C3. I have said this 10 times.
+5 lines in 4 s.
+== 3. a sketch of the Liyab libraries, then the monitor at once, at 10:42:07
+Built in 7 s, 61 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\kit-first-light
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    109,184/4,128,768 bytes, 2.64%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+== ended with 0
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+   0.01 s  I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size
+   0.01 s  round 1 on the ESP32-C3 Super Mini: red
+   1.51 s  round 1: green
+   3.01 s  round 1: blue
+   4.50 s  round 1: dark. Button held: false. 4648 ms since the start.
+5 lines in 5 s.
+== 4. the monitor again, three seconds after it was closed
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+   0.30 s  round 
+   0.91 s  round 2: blue
+   2.42 s  round 2: dark. Button held: false. 10654 ms since the start.
+   3.91 s  round 3 on the ESP32-C3 Super Mini: red
+4 lines in 5 s.
+== done at 10:42:30
+ended with 0  

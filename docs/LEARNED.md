@@ -506,3 +506,98 @@ Small things that each cost a quarter of an hour.
   with a lock held that every other build waits for. Once the crates are on the computer, a
   check of many programs in a new home is run with `CARGO_NET_OFFLINE=true`. And
   `git status --ignored` walks `scratch/`: the rule about never walking it holds for git.
+
+## From the morning the boards were written to (14 December)
+
+The owner said "go ahead", and plugged in an ESP32-C3 Super Mini beside the RP2040-Zero. From
+09:00 to 11:50 the real window pressed Upload on real boards for the first time. It found
+eleven faults in a program that 211 tests and 64 runs of the window had passed.
+`docs/HARDWARE.md` has the record. What they leave behind:
+
+- **A check that passed by luck is not a check.** The serial monitor was told to stop when
+  an upload began, and let go of the port when its last read came back, up to 40 ms later.
+  The tool that sends the program was started in the same breath. Twice it found the port
+  free, and the run ended well. The third time, after a build that changed nothing about
+  it, it was told "Access is denied". *What was done:* closing the monitor waits until the
+  port is free, and that is held by a test with a pretend port that says when it is let go
+  of, twelve times at twelve moments of a read. The monitor is closed before the tool is
+  started. *Rule: when a thing works only if one of two happens first, make it happen
+  first, and run it more than once before it counts. Three runs running, not one.*
+- **What is plugged in must not decide what is written to.** After an upload to the
+  RP2040-Zero the board is gone from the list of ports for a moment. The port that was
+  chosen was gone, so Liyab took "the likely port", and with two boards on the desk that
+  was the ESP32-C3. The monitor then listened to the wrong board, and the next upload would
+  have gone to it. Nobody with one board would have seen it. *Rule: a port is taken by
+  itself only when it can be the board that is chosen, and when it is the only one that
+  can. A port that is known to be another board is never taken, and never sent to.*
+- **Two kinds of board can show the same numbers.** The ESP32-C3 Super Mini that may be
+  used and the ESP32-S3 of the thesis that must never be touched are both 303A:1001. The
+  kind of such a board cannot be told from its USB numbers. *Rule: a tool that writes to a
+  board of Espressif's asks for the one board by its own number, wants exactly one such
+  board plugged in, and reads a list of boards that are never touched before anything
+  else.*
+- **A board is copied before it is written to.** The ESP32-C3 was handed over to try, and
+  it held a program of the owner's, for another project of his. Nothing had said so. It
+  was heard first, its whole flash was read into a file, and when the work was
+  over the file was written back and the chip asked for the sum of what it holds. *Rule: a
+  board that is not Liyab's own is listened to and copied before the first write, and put
+  back after the last. Six minutes for the copy is the price.*
+- **What a tool says is read on the real tool.** The explanation for a port that is held
+  had been written from memory of what such a tool says. The real one says "Failed to open
+  serial port" and then, of the same failure, "Error while connecting to device", which is
+  also what it says of a chip that does not answer. Lia explained the second. The real
+  tool also stamps its lines with a date, warns of options nobody gave, and announces its
+  newer version. And for the likeliest mistake there is with an ESP32, a program for
+  another chip of the family, Lia had nothing to say at all: her explanation waited for
+  "does not match detected chip", and the tool says "does not match the detected chip".
+  One word. It was found only because the mistake was made on purpose, on a real board,
+  after everything else was thought done. *Rule: the words a tool is known by are copied
+  out of a log of that tool, version and all, into the test that holds them. And each
+  failure a student is likely to meet is made to happen once on a real board.*
+- **Words are checked in the place where they are shown.** A script held Lia to her words
+  after a refusal, and passed. But when something fails, a card stands where her words
+  stood, and the card said "I have no plain words for this one yet. What the compiler
+  says..." about a refusal that Liyab itself had put in plain words one line before. The
+  script read a place the student could not see. And the picture looked right at a glance,
+  because the Output tab under it said the right thing. *Rule: an `expect` reads what the
+  window draws there now, and a part that can stand in for another has a name of its own.
+  The card has: `expect card`.*
+- **Words made for one thing are wrong for the next thing that uses them.** Lia's lines
+  for a failed build were said after a failed upload too: "We have a clue. Take a look at
+  Problems." The Problems tab was empty, because the program had built. *Rule: when a
+  second kind of thing begins to use the words of a first, read every one of them as if
+  for the second. Here it took five new lines, and a test that none of them speaks of an
+  error.*
+- **A side effect on the owner's screen is mended the first time it is seen.** At 02:51
+  Windows opened a folder window for the drive the RP2040-Zero became, in the middle of his
+  presentation. It was written down, and the fault that kept the drive there was mended.
+  That Windows opens such a window at every upload was left. By 11:00 three of them lay on
+  his screen. Windows asks the window in front before it does this, and Liyab now answers.
+  The tools close what their runs leave. *Rule: what a run does to the desktop is part of
+  what the run does. Look at the desktop after the first run with a new kind of thing, not
+  after the tenth.*
+- **A window that is off the screen can still take the keyboard.** A run by a script
+  makes its window without putting it in front. But when the window in front is closed,
+  Windows gives the keyboard to the next one below it, and at 11:29 that was the window of
+  a script: whatever the owner typed then went to a window he could not see. It had been
+  seen once the day before, written into the plan as a small thing, and left. *What was
+  done:* a window that a script runs aside carries the mark of Windows' own that keeps it
+  from ever being chosen, and hands the keyboard on if it has it after all. A small tool
+  writes down which program is in front, four times a second, beside a run. *Rule: "it
+  happened once" about the owner's keyboard or screen is not a small thing. Find the cause
+  the first time.*
+- **A thing that is only known to work in part is said to be so.** Liyab's answer to
+  Windows was tried by asking the window the same question by hand: 0, then 1 during an
+  upload, then 0. That Windows then opens nothing was not seen, because a run by a script
+  is never the window in front. Both halves are written where the owner reads them.
+- **A button is as wide as its words.** The title of a lesson, on a button in a narrow
+  card, pushed the card out past the edge of the window. Only a failure that has a lesson
+  with a long title showed it. *Rule: text that comes from a list somebody else fills, a
+  title, a name, a path, is given a way to wrap or to end in "..." where it is shown.*
+- **The first thing a chip says is not the program's.** An ESP32 writes some thirty lines
+  of its own while it starts, and keeps the first 64 letters nobody took. A monitor that
+  opens fast shows the lines, and one that opens late gets the 64 letters glued to the
+  front of the program's first line. To a beginner both look like a fault in their
+  program. They are shown, in a quieter colour, and the glued piece gets a line that says
+  what it is. *Rule: what comes from the board is shown as it came, and what is not the
+  student's is made to look like it is not.*

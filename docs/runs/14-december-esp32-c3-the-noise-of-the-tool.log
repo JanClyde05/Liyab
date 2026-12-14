@@ -1,0 +1,14 @@
+== espflash flash without --non-interactive, at 09:17:56
+[2026-12-14T01:17:57Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T01:17:57Z INFO ] Serial port: 'COM9'
+[2026-12-14T01:17:57Z INFO ] Connecting...
+[2026-12-14T01:17:57Z INFO ] Using flash stub
+Chip type:         esp32c3 (revision v0.4)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+App/part. size:    109,184/4,128,768 bytes, 2.64%
+[2026-12-14T01:17:57Z INFO ] Flashing has completed!
+== ended with 0 after 0.8 s
+ended with 0  

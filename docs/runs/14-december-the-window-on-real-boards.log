@@ -1,0 +1,23 @@
+== an upload to the RP2040-Zero
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 11:43:55
+== the window ended with 0 at 11:44:19
+== an upload to the ESP32-C3 Super Mini
+== the window on COM9, with tools\hardware\esp32-c3.script, at 11:44:20
+== the window ended with 0 at 11:44:42
+== a port that is another board's
+== the window on COM8, with tools\hardware\wrong-board.script, at 11:44:43
+== the window ended with 0 at 11:44:50
+== the port of the RP2040-Zero, held by another program
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 11:44:53
+== the window ended with 0 at 11:45:21
+== the port of the ESP32-C3 Super Mini, held by another program
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 11:45:24
+== the window ended with 0 at 11:45:31
+== a program for an ESP32-C6, with the ESP32-C3 plugged in
+the sum of the flash of the ESP32-C3 at 11:45:35: 0x753e72ba576560830d9c046d6e6cb7d5
+== the window on COM9, with tools\hardware\wrong-chip.script, at 11:45:36
+== the window ended with 0 at 11:45:49
+the sum of the flash of the ESP32-C3 at 11:45:53: 0x753e72ba576560830d9c046d6e6cb7d5
+ended with 0  

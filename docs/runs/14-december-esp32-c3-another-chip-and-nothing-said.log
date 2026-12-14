@@ -1,0 +1,24 @@
+== the sum of the whole flash before, at 11:34:43
+0x1dd1040701c655bc1609236e030ca692
+== a program for the ESP32-C6-DevKitC-1, sent to the ESP32-C3 on COM9, at 11:34:46
+Built in 129 s, 65 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c6 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c6-devkitc-1\riscv32imac-unknown-none-elf\release\kit-first-light
+    Serial port: 'COM9'
+    Connecting...
+    error: espflash::chip_mismatch
+      Chip provided with `-c/--chip` (esp32c6) does not match the detected chip
+      │ (esp32c3)
+      help: Ensure that the correct chip is selected, or remove the `-c/--chip`
+            option to autodetect the chip
+It did not get onto the board.
+Lia has nothing to say about this one.
+== ended with 1 at 11:36:55
+== the sum of the whole flash after
+0x1dd1040701c655bc1609236e030ca692
+the same: nothing was written
+== what it says now
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 4 s.
+== done at 11:37:07
+ended with 0  

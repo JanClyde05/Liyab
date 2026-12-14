@@ -1,16 +1,68 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
 14 December 2026: build 9, the program that is handed over
+(target\release\liyab.exe, 114,619,392 bytes, linked at 11:42:07)
+
+Two things are left out of the logs of the boards as they are kept here: the own number of the owner's
+ESP32-C3, and the lines his own program wrote before Liyab's was put on the board and after his was put
+back. Where a line was left out, the log says so. Nothing else in them was changed.
+
+  14-december-the-program-that-was-run.txt           its size, its time and its sha256, that it is the file the scripts ran, and
+                                                     the three programs of that morning that were each thought to be the last
+  14-december-build-and-tests.log                    the build and the 227 tests
+  14-december-tests-of-the-core-after-two-lines-of-a-test.log
+                                                     12:32: the 125 tests of the core again, after the numbers of two boards in a
+                                                     test were replaced by made-up ones. The program was not built by it
+  14-december-check.log                              tools\check.ps1 with the program as it is handed over
+  14-december-scripts-four-sizes.log                 16 scripts at 4 sizes of window: 64 runs, 116 pictures a size
+  14-december-who-was-in-front.log                   beside that run: which program had the window in front, asked 4,337 times
+  14-december-the-mark-of-a-window-aside.log         beside that run: whether the window of each script carried the mark that keeps
+                                                     it from being the window in front, read 1,946 times
+  14-december-frame-cost.txt                         what script 06 measured at 1280 by 720, alone, three times
+  14-december-rp2040-zero-the-lock.log               the lock on a port, on the real port
+  14-december-the-answer-to-windows.log              what the window answers when it is asked whether a drive may be opened: before,
+                                                     during and after an upload to a board that shows up as one
+  14-december-boards-after-the-morning.log           in a home that held nothing: one sketch for two boards of a chip turn about,
+                                                     and the lines of the libraries for the two boards that are here for real
+  14-december-voice-made-3.log                       five lines for an upload that fails being recorded, and the bank packed
+  14-december-voice-heard-4.log                      those five as the recogniser heard them
+  14-december-voice-check.log                        the check of the whole bank: 1,359 heard, 0 to look at
+
+On the real boards, 14 December from 08:59:
+
+  14-december-rp2040-zero-a-whole-upload.log         08:59: the RP2040-Zero asked, found as a drive, copied to, and heard
+  14-december-esp32-c3-what-it-is.log                09:06: the ESP32-C3 Super Mini, as espflash reads it
+  14-december-esp32-c3-the-first-upload.log          09:07 to 09:15: what it ran, the copy of its flash, the first program of
+                                                     Liyab's on an ESP32, and what the board said
+  14-december-esp32-c3-the-noise-of-the-tool.log     09:17: the warning espflash gives whatever it is told
+  14-december-esp32-c3-when-it-goes-wrong.log        09:48: a port that another program holds, explained wrongly then; a sketch
+                                                     written the long way; a port that is another board's
+  14-december-esp32-c3-the-start-up-note.log         10:41: the first line of the program without the piece of the chip's notes
+  14-december-the-window-on-real-boards-earlier.log  09:35 to 11:10: every run of the real window on the boards before the last,
+                                                     with the three that did not end well
+  14-december-esp32-c3-put-back-the-first-time.log   11:12: the copy of its flash written back, and the sum of the chip's flash
+  14-december-esp32-c3-another-chip-and-nothing-said.log
+                                                     11:34: a program for an ESP32-C6 sent to it. The tool refused, nothing was
+                                                     written, and Lia had nothing to say
+  14-december-esp32-c3-another-chip-every-letter.txt what espflash wrote then, every letter
+  14-december-the-window-on-real-boards.log          11:43 to 11:46: the six scripts with the program that is handed over
+  14-december-esp32-c3-from-a-terminal.log           11:46 to 11:48: two uploads and what was heard, a program for another chip
+                                                     with what Lia says of it now, and the owner's program put back
+  14-december-the-window-on-real-boards-another-chip-twice-more.log
+                                                     12:13: the script with the wrong chip twice more, the sum of the flash around each
+
+14 December 2026: build 9 as it was first handed over, at 08:09
 (target\release\liyab.exe, 114,457,600 bytes, linked at 05:30:32)
 
-  14-december-the-program-that-was-run.txt           its size, its time and its sha256, that it is the file the scripts ran, and the
+  14-december-the-program-that-was-run-0530.txt      its size, its time and its sha256, that it is the file the scripts ran, and the
                                                      four programs of that night that were each thought to be the last
-  14-december-build-and-tests.log                    the kit's own tests, the build, the guide written again, and the 211 tests
-  14-december-check.log                              tools\check.ps1 with the program as it is handed over
-  14-december-scripts-four-sizes.log                 16 scripts at 4 sizes of window, alone on the laptop: 64 runs, 116 pictures a size
+  14-december-build-and-tests-0530.log               the kit's own tests, the build, the guide written again, and the 211 tests
+  14-december-check-0530.log                         tools\check.ps1 with that program
+  14-december-scripts-four-sizes-0530.log            16 scripts at 4 sizes of window, alone on the laptop: 64 runs, 116 pictures a size
+  14-december-scripts-four-sizes-1103.log            the same at 11:16 with the program of 11:03, which was changed after it: 64 runs
   14-december-scripts-four-sizes-first-try.log       the same begun while the boards were being built beside it, and stopped: one
                                                      script found a note already gone. It does not count
-  14-december-frame-cost.txt                         what script 06 measured at 1280 by 720, alone
+  14-december-frame-cost-0530.txt                    what script 06 measured at 1280 by 720, alone
   14-december-two-boards-before.log                  the fault of the two boards of one chip, shown with the liyab-check of 03:41:
                                                      four programs of eight are the other board's
   14-december-two-boards-after.log                   the same after the mend, in a home that held nothing: eight of eight are their own
@@ -22,10 +74,10 @@ The logs of the runs, as they were written. docs\TESTS.md says what each one sho
   14-december-boards-queue-e.log                     every lesson for the ESP32-C6, the ESP32-S3 and the ESP32-S2 boards
   14-december-rp2040-zero-the-fault.log              02:51: the upload that left the board as a drive
   14-december-rp2040-zero-upload-and-listening.log   02:52: the program copied onto it, and 8 seconds of what it said
-  14-december-rp2040-zero-the-lock.log               the lock on a port, on the real port, with the program that is handed over
+  14-december-rp2040-zero-the-lock-0530.log          the lock on a port, on the real port, with that program
   14-december-voice-made-1.log, -2.log               the new recordings being made, and the bank packed
   14-december-voice-heard-1.log, -2.log, -3.log      the new recordings as the recogniser heard them (the model small.en)
-  14-december-voice-check.log                        the check of the whole bank: 0 to look at
+  14-december-voice-check-0530.log                   the check of the whole bank then: 0 to look at
   14-december-sounds-written.log                     liyab --sounds: the 18 sounds and the two scenes as files, with their lengths
 
 14 December 2026, earlier that night. These are kept and are NOT counted in docs\TESTS.md: they ran over a home in which two

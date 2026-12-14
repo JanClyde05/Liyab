@@ -4,9 +4,9 @@ The tests of Liyab ...
 
 Step                             Result Seconds Said          
 ----                             ------ ------- ----          
-The kit, tested on this computer passed       3 21 tests pass 
-Liyab builds                     passed      27               
-The tests of Liyab               passed      63 211 tests pass
+The kit, tested on this computer passed       0 21 tests pass 
+Liyab builds                     passed       1               
+The tests of Liyab               passed      20 227 tests pass
 
 
 

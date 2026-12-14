@@ -1,0 +1,18 @@
+== two boards of one chip, turn about
+rp2040-zero          ok    kit-first-light    119 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light    133 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+rp2040-zero          ok    kit-first-light      1 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      0 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light    133 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light    129 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=0
+== the libraries, for the Waveshare RP2040-Zero
+Waveshare RP2040-Zero: 32 Liyab library samples, 0 warnings, ok=true
+ended with 0
+== the libraries, for the ESP32-C3 Super Mini
+ESP32-C3 Super Mini: 32 Liyab library samples, 0 warnings, ok=true
+ESP32-C3 Super Mini: 9 library samples, 0 warnings, ok=true
+ended with 0
+ended with 0  

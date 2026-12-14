@@ -1,0 +1,35 @@
+== what is plugged in
+COM8: a Raspberry Pi Pico running a program
+    may be: rp2040-zero, pico, pico-w
+COM9: the USB of an ESP32 chip
+    may be: esp32-c3-supermini, esp32-c3-devkitm-1, esp32-c6-devkitc-1, esp32-s3-devkitc-1
+== build
+       Compiling kit-first-light v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\kit-first-light)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\kit-first-light\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 24.19s
+Built in 24 s, 43 kB, 0 warnings.
+== upload, at  8:59:01.28
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\kit-first-light.uf2 (172 blocks, 43 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== upload ended with 0 at  8:59:02.98
+== what is plugged in
+COM8: a Raspberry Pi Pico running a program
+    may be: rp2040-zero, pico, pico-w
+COM9: the USB of an ESP32 chip
+    may be: esp32-c3-supermini, esp32-c3-devkitm-1, esp32-c6-devkitc-1, esp32-s3-devkitc-1
+== listen
+Listening on COM8 [USB\VID_2E8A&PID_000A&MI_00\6&8BCDC8E&0&0000] for 8 s.
+   0.02 s  round 1 on the Waveshare RP2040-Zero: red
+   0.02 s  round 1: green
+   0.02 s  round 1: blue
+   0.49 s  round 1: dark. Button held: false. 4503 ms since the start.
+   1.99 s  round 2 on the Waveshare RP2040-Zero: red
+   3.49 s  round 2: green
+   5.00 s  round 2: blue
+   6.50 s  round 2: dark. Button held: false. 10504 ms since the start.
+   8.00 s  round 3 on the Waveshare RP2040-Zero: red
+9 lines in 8 s.
+ended with 0  

@@ -1,0 +1,115 @@
+== upload and listen
+== 1. the sketch written the long way, then the monitor at once, at 11:47:16
+Built in 1 s, 57 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\hello
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    105,808/4,128,768 bytes, 2.56%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+== ended with 0
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   0.98 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000146bc vaddr=00000000 size
+   0.98 s  Hello from the ESP32-C3. I have said this 1 times.
+   1.99 s  Hello from the ESP32-C3. I have said this 2 times.
+   2.99 s  Hello from the ESP32-C3. I have said this 3 times.
+   3.98 s  Hello from the ESP32-C3. I have said this 4 times.
+5 lines in 4 s.
+== 2. the monitor again, two seconds after it was closed
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   0.28 s  Hello from the ESP32-C3. I have said this 
+   0.94 s  Hello from the ESP32-C3. I have said this 7 times.
+   1.94 s  Hello from the ESP32-C3. I have said this 8 times.
+   2.94 s  Hello from the ESP32-C3. I have said this 9 times.
+   3.96 s  Hello from the ESP32-C3. I have said this 10 times.
+5 lines in 4 s.
+== 3. a sketch of the Liyab libraries, then the monitor at once, at 11:47:29
+Built in 1 s, 61 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\kit-first-light
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    109,184/4,128,768 bytes, 2.64%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+== ended with 0
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+   1.49 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size
+   1.49 s  round 1: green
+   2.99 s  round 1: blue
+   4.49 s  round 1: dark. Button held: false. 4652 ms since the start.
+4 lines in 5 s.
+== 4. the monitor again, three seconds after it was closed
+Listening on COM9: the USB of an ESP32 chip for 5 s, as the serial monitor does.
+   0.26 s  round 
+   0.92 s  round 2: blue
+   2.41 s  round 2: dark. Button held: false. 10658 ms since the start.
+   3.92 s  round 3 on the ESP32-C3 Super Mini: red
+4 lines in 5 s.
+== done at 11:47:46
+== a program for another chip
+== the sum of the whole flash before, at 11:47:47
+0x7ca6997d12ef8c988eb771d86492804d
+== a program for the ESP32-C6-DevKitC-1, sent to the ESP32-C3 on COM9, at 11:47:50
+Built in 1 s, 65 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c6 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c6-devkitc-1\riscv32imac-unknown-none-elf\release\kit-first-light
+    Serial port: 'COM9'
+    Connecting...
+    error: espflash::chip_mismatch
+      Chip provided with `-c/--chip` (esp32c6) does not match the detected chip
+      (esp32c3)
+      help: Ensure that the correct chip is selected, or remove the `-c/--chip`
+            option to autodetect the chip
+It did not get onto the board.
+Lia: The board is not the one chosen at the top. The chip on this port is an ESP32-C3. The program was built for the ESP32-C6-DevKitC-1, which has an ESP32-C6, so nothing was written to the board. Boards with an ESP32-C3: the ESP32-C3 Super Mini and the ESP32-C3-DevKitM-1. Choose yours at the top, and press Upload again.
+     try: Choose the board you really have at the top, then press Upload again. The program is built again for it.
+     try: The Output tab names both chips: the one the program is for, and in brackets on the next line the one that was found.
+== ended with 1 at 11:47:52
+== the sum of the whole flash after
+0x7ca6997d12ef8c988eb771d86492804d
+the same: nothing was written
+== what it says now
+Listening on COM9: the USB of an ESP32 chip for 4 s, as the serial monitor does.
+   0.96 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size
+   0.96 s  round 1: blue
+   2.46 s  round 1: dark. Button held: false. 4652 ms since the start.
+   3.96 s  round 2 on the ESP32-C3 Super Mini: red
+4 lines in 4 s.
+== done at 11:48:03
+== what the board held before is put back
+the copy: 4194304 bytes, sha256 f07f7fa9628aacb734a414cc403dee1977ad8f56a4b3690a93f680f0284000c0, md5 1dd1040701c655bc1609236e030ca692
+== writing it back on COM9, at 11:48:05
+[2026-12-14T03:48:05Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T03:48:05Z INFO ] Serial port: 'COM9'
+[2026-12-14T03:48:05Z INFO ] Connecting...
+[2026-12-14T03:48:05Z INFO ] Using flash stub
+Chip type:         esp32c3 (revision v0.4)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T03:48:34Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 11:48:34
+== the sum of the whole flash, worked out by the chip itself
+[2026-12-14T03:48:34Z INFO ] Serial port: 'COM9'
+[2026-12-14T03:48:34Z INFO ] Connecting...
+[2026-12-14T03:48:35Z INFO ] Using flash stub
+0x1dd1040701c655bc1609236e030ca692
+the same as the copy: 1dd1040701c655bc1609236e030ca692
+== what it says now, heard for 6 s, at 11:48:40
+Listening on COM9: the USB of an ESP32 chip for 6 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 6 s.
+== done at 11:48:46
+ended with 0  

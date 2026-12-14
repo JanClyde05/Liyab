@@ -1,0 +1,19 @@
+What Liyab's window answers when it is asked what Windows asks the window in front before it opens a
+drive that was plugged in (the message QueryCancelAutoPlay): 1 is "leave the drive alone", 0 is "do as
+you always do". Asked four times a second by scratch\build-9\autoplay-ask.ps1 while a script ran the
+window with the program linked at 11:42:07: three seconds of nothing, an upload to the RP2040-Zero whose
+port a second program held, so that the upload waited twenty seconds for a drive that did not come, and
+ten seconds of nothing. Only a change of the answer is written down.
+
+== COM8 is held open by a second program
+== the window on COM8, with scratch\build-9\autoplay.script, at 12:12:41
+== the window ended with 0 at 12:13:21
+ended with 0
+
+the question has the number 49726
+  0.1 s  no window
+  5.9 s  answer 0
+ 10.0 s  answer 1
+ 36.4 s  answer 0
+ 41.8 s  no window
+ 50.3 s  done

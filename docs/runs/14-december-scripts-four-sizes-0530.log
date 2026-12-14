@@ -1,0 +1,74 @@
+== 1280x720
+01-start exit=0 seconds=22
+02-lesson exit=0 seconds=24
+03-error exit=0 seconds=17
+04-boards exit=0 seconds=9
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=14
+07-sizes exit=0 seconds=6
+08-studio exit=0 seconds=13
+09-intro exit=0 seconds=18
+10-lia exit=0 seconds=37
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=24
+13-boards exit=0 seconds=18
+14-workbench exit=0 seconds=20
+15-libraries exit=0 seconds=16
+16-guide exit=0 seconds=65
+   116 pictures of this run in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=25
+02-lesson exit=0 seconds=20
+03-error exit=0 seconds=17
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=9
+08-studio exit=0 seconds=17
+09-intro exit=0 seconds=21
+10-lia exit=0 seconds=46
+11-window exit=0 seconds=16
+12-poses exit=0 seconds=23
+13-boards exit=0 seconds=14
+14-workbench exit=0 seconds=23
+15-libraries exit=0 seconds=16
+16-guide exit=0 seconds=65
+   116 pictures of this run in scratch\shots\at-1366x705
+== 1100x620
+01-start exit=0 seconds=23
+02-lesson exit=0 seconds=19
+03-error exit=0 seconds=17
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=13
+08-studio exit=0 seconds=13
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=37
+11-window exit=0 seconds=14
+12-poses exit=0 seconds=24
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=21
+15-libraries exit=0 seconds=14
+16-guide exit=0 seconds=63
+   116 pictures of this run in scratch\shots\at-1100x620
+== 960x540
+01-start exit=0 seconds=30
+02-lesson exit=0 seconds=17
+03-error exit=0 seconds=15
+04-boards exit=0 seconds=8
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=12
+09-intro exit=0 seconds=17
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=13
+12-poses exit=0 seconds=22
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=21
+15-libraries exit=0 seconds=14
+16-guide exit=0 seconds=62
+   116 pictures of this run in scratch\shots\at-960x540
+wrong=0
+ended with 0  

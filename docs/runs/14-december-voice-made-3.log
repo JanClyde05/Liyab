@@ -1,0 +1,1362 @@
+   1  hello                               3.57 s
+   2  hello2                              2.66 s
+   3  hello3                              1.86 s
+   4  check1                              1.19 s
+   5  check2                              1.53 s
+   6  check3                              1.14 s
+   7  check4                              1.52 s
+   8  check5                              1.20 s
+   9  ok1                                 1.26 s
+  10  ok2                                 1.56 s
+  11  ok3                                 1.53 s
+  12  ok4                                 1.92 s
+  13  ok5                                 1.98 s
+  14  up1                                 1.55 s
+  15  up2                                 1.22 s
+  16  up3                                 1.18 s
+  17  up4                                 1.59 s
+  18  up5                                 1.40 s
+  19  sent1                               1.84 s
+  20  sent2                               1.30 s
+  21  sent3                               1.90 s
+  22  sent4                               2.06 s
+  23  sent5                               1.86 s
+  24  oops1                               1.80 s
+  25  oops2                               2.04 s
+  26  oops3                               1.18 s
+  27  oops4                               2.40 s
+  28  oops5                               1.89 s
+  29  lost1                               2.11 s
+  30  lost2                               2.37 s
+  31  lost3                               2.29 s
+  32  lost4                               2.25 s
+  33  lost5                               2.21 s
+  34  finish1                             1.90 s
+  35  finish2                             2.09 s
+  36  finish3                             1.86 s
+  37  bye1                                1.58 s
+  38  bye2                                1.69 s
+  39  bye3                                2.02 s
+  40  name                                1.16 s
+  41  what-a-future-is/0                 12.43 s
+  42  what-a-future-is/1                  6.79 s
+  43  what-a-future-is/2                  9.77 s
+  44  what-a-future-is/3                  4.52 s
+  45  what-a-future-is/4                 13.46 s
+  46  what-a-future-is/5                 15.65 s
+  47  what-a-future-is/6                  5.28 s
+  48  what-a-future-is/7                  7.66 s
+  49  what-a-future-is/8                  9.54 s
+  50  what-a-future-is/9                  4.95 s
+  51  timers-and-tickers/0                8.77 s
+  52  timers-and-tickers/1               13.96 s
+  53  timers-and-tickers/2                9.72 s
+  54  timers-and-tickers/3                3.51 s
+  55  timers-and-tickers/4               10.74 s
+  56  timers-and-tickers/5                7.87 s
+  57  timers-and-tickers/6                9.83 s
+  58  timers-and-tickers/7                9.62 s
+  59  timers-and-tickers/8                2.39 s
+  60  timeouts/0                         10.65 s
+  61  timeouts/1                          6.13 s
+  62  timeouts/2                         11.42 s
+  63  timeouts/3                          5.35 s
+  64  timeouts/4                         11.17 s
+  65  timeouts/5                          5.70 s
+  66  timeouts/6                          9.15 s
+  67  timeouts/7                          3.06 s
+  68  channels/0                         14.35 s
+  69  channels/1                          6.57 s
+  70  channels/2                          9.74 s
+  71  channels/3                          5.02 s
+  72  channels/4                          2.15 s
+  73  channels/5                         11.81 s
+  74  channels/6                          7.43 s
+  75  channels/7                         10.30 s
+  76  channels/8                          5.22 s
+  77  channels/9                          2.65 s
+  78  signals/0                          10.84 s
+  79  signals/1                           3.80 s
+  80  signals/2                           8.38 s
+  81  signals/3                           4.64 s
+  82  signals/4                           7.91 s
+  83  signals/5                           4.42 s
+  84  signals/6                           9.60 s
+  85  signals/7                           2.72 s
+  86  async-pins/0                       12.82 s
+  87  async-pins/1                       11.23 s
+  88  async-pins/2                        8.80 s
+  89  async-pins/3                        9.41 s
+  90  async-pins/4                        9.62 s
+  91  async-pins/5                       12.16 s
+  92  async-pins/6                        4.81 s
+  93  async-pins/7                        2.83 s
+  94  join-and-select/0                   9.27 s
+  95  join-and-select/1                   5.31 s
+  96  join-and-select/2                  11.68 s
+  97  join-and-select/3                   7.27 s
+  98  join-and-select/4                   4.81 s
+  99  join-and-select/5                  13.67 s
+ 100  join-and-select/6                   8.42 s
+ 101  join-and-select/7                   7.25 s
+ 102  join-and-select/8                   3.49 s
+ 103  a-mutex-that-waits/0               13.19 s
+ 104  a-mutex-that-waits/1                8.07 s
+ 105  a-mutex-that-waits/2                3.78 s
+ 106  a-mutex-that-waits/3               12.18 s
+ 107  a-mutex-that-waits/4                9.54 s
+ 108  a-mutex-that-waits/5                5.08 s
+ 109  a-mutex-that-waits/6                9.70 s
+ 110  a-mutex-that-waits/7               13.11 s
+ 111  a-mutex-that-waits/8                4.91 s
+ 112  a-mutex-that-waits/9                2.39 s
+ 113  blocking-in-async/0                14.49 s
+ 114  blocking-in-async/1                 3.65 s
+ 115  blocking-in-async/2                 5.68 s
+ 116  blocking-in-async/3                10.36 s
+ 117  blocking-in-async/4                 4.58 s
+ 118  blocking-in-async/5                14.25 s
+ 119  blocking-in-async/6                 4.19 s
+ 120  blocking-in-async/7                12.80 s
+ 121  blocking-in-async/8                 4.64 s
+ 122  which-chips-rust-can-program/0      9.43 s
+ 123  which-chips-rust-can-program/1     12.16 s
+ 124  which-chips-rust-can-program/2     10.88 s
+ 125  which-chips-rust-can-program/3     14.56 s
+ 126  which-chips-rust-can-program/4      6.90 s
+ 127  which-chips-rust-can-program/5     12.14 s
+ 128  which-chips-rust-can-program/6     13.28 s
+ 129  which-chips-rust-can-program/7     13.34 s
+ 130  which-chips-rust-can-program/8     10.59 s
+ 131  which-chips-rust-can-program/9      5.18 s
+ 132  the-rp2040/0                       10.86 s
+ 133  the-rp2040/1                       10.86 s
+ 134  the-rp2040/2                       11.95 s
+ 135  the-rp2040/3                        7.47 s
+ 136  the-rp2040/4                       10.08 s
+ 137  the-rp2040/5                       11.99 s
+ 138  the-rp2040/6                        3.49 s
+ 139  the-rp2040/7                        9.33 s
+ 140  the-rp2040/8                        4.09 s
+ 141  a-board-that-is-a-drive/0           9.79 s
+ 142  a-board-that-is-a-drive/1           9.77 s
+ 143  a-board-that-is-a-drive/2           7.15 s
+ 144  a-board-that-is-a-drive/3           8.90 s
+ 145  a-board-that-is-a-drive/4           2.79 s
+ 146  a-board-that-is-a-drive/5           9.74 s
+ 147  a-board-that-is-a-drive/6          10.61 s
+ 148  a-board-that-is-a-drive/7           7.18 s
+ 149  a-board-that-is-a-drive/8           3.01 s
+ 150  one-sketch-two-boards/0            10.61 s
+ 151  one-sketch-two-boards/1             9.10 s
+ 152  one-sketch-two-boards/2            13.21 s
+ 153  one-sketch-two-boards/3             9.58 s
+ 154  one-sketch-two-boards/4             2.54 s
+ 155  one-sketch-two-boards/5            10.84 s
+ 156  one-sketch-two-boards/6            12.90 s
+ 157  one-sketch-two-boards/7             3.96 s
+ 158  the-rp2040-without-the-kit/0        9.74 s
+ 159  the-rp2040-without-the-kit/1        7.31 s
+ 160  the-rp2040-without-the-kit/2       11.97 s
+ 161  the-rp2040-without-the-kit/3        6.67 s
+ 162  the-rp2040-without-the-kit/4        8.67 s
+ 163  the-rp2040-without-the-kit/5        7.47 s
+ 164  the-rp2040-without-the-kit/6        7.00 s
+ 165  the-rp2040-without-the-kit/7        3.00 s
+ 166  the-rp2040-without-the-kit/8        6.75 s
+ 167  the-rp2040-without-the-kit/9        4.29 s
+ 168  the-rp2040-without-the-kit/10       3.08 s
+ 169  the-rp2040-without-the-kit/11       4.27 s
+ 170  the-stm32/0                         9.43 s
+ 171  the-stm32/1                         9.29 s
+ 172  the-stm32/2                        11.64 s
+ 173  the-stm32/3                        11.33 s
+ 174  the-stm32/4                         7.85 s
+ 175  the-stm32/5                         9.58 s
+ 176  the-stm32/6                         9.04 s
+ 177  the-stm32/7                        11.11 s
+ 178  the-stm32/8                         6.94 s
+ 179  a-button/0                          7.74 s
+ 180  a-button/1                         13.27 s
+ 181  a-button/2                         14.51 s
+ 182  a-button/3                         10.69 s
+ 183  a-button/4                          9.50 s
+ 184  a-button/5                         11.58 s
+ 185  a-button/6                          9.43 s
+ 186  two-things-at-once/0               13.96 s
+ 187  two-things-at-once/1               11.38 s
+ 188  two-things-at-once/2               10.84 s
+ 189  two-things-at-once/3                9.95 s
+ 190  two-things-at-once/4               13.96 s
+ 191  two-things-at-once/5                5.28 s
+ 192  two-things-at-once/6               12.45 s
+ 193  boards-that-talk/0                 17.42 s
+ 194  boards-that-talk/1                 10.41 s
+ 195  boards-that-talk/2                 16.62 s
+ 196  boards-that-talk/3                 12.53 s
+ 197  boards-that-talk/4                  9.25 s
+ 198  boards-that-talk/5                  9.23 s
+ 199  boards-that-talk/6                 12.16 s
+ 200  boards-that-talk/7                 14.89 s
+ 201  joining-wifi/0                     14.68 s
+ 202  joining-wifi/1                     11.71 s
+ 203  joining-wifi/2                     11.34 s
+ 204  joining-wifi/3                     13.87 s
+ 205  joining-wifi/4                     12.57 s
+ 206  joining-wifi/5                      7.11 s
+ 207  joining-wifi/6                     15.86 s
+ 208  joining-wifi/7                      9.64 s
+ 209  joining-wifi/8                     13.13 s
+ 210  the-esp32-family/0                 13.81 s
+ 211  the-esp32-family/1                 20.31 s
+ 212  the-esp32-family/2                 11.19 s
+ 213  the-esp32-family/3                 13.52 s
+ 214  the-esp32-family/4                 15.84 s
+ 215  the-esp32-family/5                 13.11 s
+ 216  the-esp32-family/6                 14.29 s
+ 217  the-esp32-family/7                 10.88 s
+ 218  the-esp32-family/8                 15.53 s
+ 219  pins-that-are-not-free/0           13.65 s
+ 220  pins-that-are-not-free/1           18.25 s
+ 221  pins-that-are-not-free/2           19.37 s
+ 222  pins-that-are-not-free/3           20.50 s
+ 223  pins-that-are-not-free/4           13.73 s
+ 224  pins-that-are-not-free/5           15.32 s
+ 225  pins-that-are-not-free/6           15.92 s
+ 226  pins-that-are-not-free/7           10.61 s
+ 227  pins-that-are-not-free/8            3.06 s
+ 228  the-adc-of-an-esp32/0              11.46 s
+ 229  the-adc-of-an-esp32/1              12.63 s
+ 230  the-adc-of-an-esp32/2              20.85 s
+ 231  the-adc-of-an-esp32/3              13.11 s
+ 232  the-adc-of-an-esp32/4              13.30 s
+ 233  the-adc-of-an-esp32/5               8.59 s
+ 234  the-adc-of-an-esp32/6               8.22 s
+ 235  the-adc-of-an-esp32/7               6.50 s
+ 236  the-adc-of-an-esp32/8              16.51 s
+ 237  the-adc-of-an-esp32/9               4.47 s
+ 238  scanning-for-networks/0            13.65 s
+ 239  scanning-for-networks/1            12.14 s
+ 240  scanning-for-networks/2             4.71 s
+ 241  scanning-for-networks/3             7.06 s
+ 242  scanning-for-networks/4            13.85 s
+ 243  scanning-for-networks/5             6.36 s
+ 244  scanning-for-networks/6            12.57 s
+ 245  scanning-for-networks/7             5.97 s
+ 246  scanning-for-networks/8             5.62 s
+ 247  dns/0                              13.92 s
+ 248  dns/1                              10.16 s
+ 249  dns/2                              10.80 s
+ 250  dns/3                              12.35 s
+ 251  dns/4                               7.76 s
+ 252  dns/5                               2.73 s
+ 253  dns/6                              12.06 s
+ 254  dns/7                               5.68 s
+ 255  dns/8                               2.93 s
+ 256  tcp-by-hand/0                      17.44 s
+ 257  tcp-by-hand/1                      10.71 s
+ 258  tcp-by-hand/2                       4.58 s
+ 259  tcp-by-hand/3                       4.25 s
+ 260  tcp-by-hand/4                      12.59 s
+ 261  tcp-by-hand/5                      11.02 s
+ 262  tcp-by-hand/6                      10.43 s
+ 263  tcp-by-hand/7                       6.23 s
+ 264  tcp-by-hand/8                       5.26 s
+ 265  tcp-by-hand/9                      16.56 s
+ 266  tcp-by-hand/10                      3.57 s
+ 267  http-by-hand/0                     13.81 s
+ 268  http-by-hand/1                      8.73 s
+ 269  http-by-hand/2                     11.56 s
+ 270  http-by-hand/3                     13.07 s
+ 271  http-by-hand/4                      3.39 s
+ 272  http-by-hand/5                     13.96 s
+ 273  http-by-hand/6                     11.04 s
+ 274  http-by-hand/7                     17.24 s
+ 275  http-by-hand/8                      6.75 s
+ 276  http-by-hand/9                      3.47 s
+ 277  a-web-server/0                     12.26 s
+ 278  a-web-server/1                      6.67 s
+ 279  a-web-server/2                      7.29 s
+ 280  a-web-server/3                      9.19 s
+ 281  a-web-server/4                     11.71 s
+ 282  a-web-server/5                      8.55 s
+ 283  a-web-server/6                      9.10 s
+ 284  a-web-server/7                      9.08 s
+ 285  a-web-server/8                     15.57 s
+ 286  a-web-server/9                      3.26 s
+ 287  a-light-from-a-phone/0             11.56 s
+ 288  a-light-from-a-phone/1             12.61 s
+ 289  a-light-from-a-phone/2              8.15 s
+ 290  a-light-from-a-phone/3              8.46 s
+ 291  a-light-from-a-phone/4              8.49 s
+ 292  a-light-from-a-phone/5              9.93 s
+ 293  a-light-from-a-phone/6              6.26 s
+ 294  a-light-from-a-phone/7             13.58 s
+ 295  a-light-from-a-phone/8              4.52 s
+ 296  udp/0                              16.48 s
+ 297  udp/1                               8.82 s
+ 298  udp/2                               7.35 s
+ 299  udp/3                               9.31 s
+ 300  udp/4                               7.29 s
+ 301  udp/5                               5.51 s
+ 302  udp/6                              12.12 s
+ 303  udp/7                               5.33 s
+ 304  udp/8                              13.40 s
+ 305  udp/9                               2.40 s
+ 306  time-from-the-internet/0           13.89 s
+ 307  time-from-the-internet/1           10.34 s
+ 308  time-from-the-internet/2           11.75 s
+ 309  time-from-the-internet/3            8.26 s
+ 310  time-from-the-internet/4           14.66 s
+ 311  time-from-the-internet/5            7.68 s
+ 312  time-from-the-internet/6           10.90 s
+ 313  time-from-the-internet/7            8.38 s
+ 314  time-from-the-internet/8            4.79 s
+ 315  time-from-the-internet/9           12.96 s
+ 316  time-from-the-internet/10           2.72 s
+ 317  mqtt/0                             12.35 s
+ 318  mqtt/1                             13.17 s
+ 319  mqtt/2                             12.59 s
+ 320  mqtt/3                             13.46 s
+ 321  mqtt/4                             13.30 s
+ 322  mqtt/5                             12.41 s
+ 323  mqtt/6                             13.32 s
+ 324  mqtt/7                             10.49 s
+ 325  mqtt-a-sensor-that-reports/0       12.74 s
+ 326  mqtt-a-sensor-that-reports/1       10.08 s
+ 327  mqtt-a-sensor-that-reports/2        7.97 s
+ 328  mqtt-a-sensor-that-reports/3        6.92 s
+ 329  mqtt-a-sensor-that-reports/4       15.69 s
+ 330  mqtt-a-sensor-that-reports/5        7.29 s
+ 331  mqtt-a-sensor-that-reports/6       10.18 s
+ 332  mqtt-a-sensor-that-reports/7       10.65 s
+ 333  mqtt-a-sensor-that-reports/8        9.77 s
+ 334  mqtt-a-sensor-that-reports/9        8.80 s
+ 335  mqtt-a-sensor-that-reports/10      14.72 s
+ 336  mqtt-a-sensor-that-reports/11       3.04 s
+ 337  mqtt-a-light-that-listens/0        14.62 s
+ 338  mqtt-a-light-that-listens/1        11.60 s
+ 339  mqtt-a-light-that-listens/2         5.08 s
+ 340  mqtt-a-light-that-listens/3        11.38 s
+ 341  mqtt-a-light-that-listens/4        13.15 s
+ 342  mqtt-a-light-that-listens/5        13.60 s
+ 343  mqtt-a-light-that-listens/6         9.85 s
+ 344  mqtt-a-light-that-listens/7         6.85 s
+ 345  mqtt-a-light-that-listens/8         6.98 s
+ 346  mqtt-a-light-that-listens/9        12.06 s
+ 347  mqtt-a-light-that-listens/10        3.37 s
+ 348  esp-now-to-one-board/0             12.74 s
+ 349  esp-now-to-one-board/1             12.72 s
+ 350  esp-now-to-one-board/2             10.07 s
+ 351  esp-now-to-one-board/3             12.33 s
+ 352  esp-now-to-one-board/4             13.42 s
+ 353  esp-now-to-one-board/5              4.58 s
+ 354  esp-now-to-one-board/6              7.89 s
+ 355  esp-now-to-one-board/7             11.21 s
+ 356  esp-now-to-one-board/8              2.56 s
+ 357  esp-now-many-sensors/0             14.02 s
+ 358  esp-now-many-sensors/1             10.30 s
+ 359  esp-now-many-sensors/2             14.06 s
+ 360  esp-now-many-sensors/3              9.21 s
+ 361  esp-now-many-sensors/4              5.64 s
+ 362  esp-now-many-sensors/5             10.98 s
+ 363  esp-now-many-sensors/6              4.27 s
+ 364  esp-now-many-sensors/7             10.07 s
+ 365  esp-now-many-sensors/8             11.27 s
+ 366  esp-now-many-sensors/9              6.56 s
+ 367  esp-now-many-sensors/10             3.65 s
+ 368  deep-sleep/0                       14.74 s
+ 369  deep-sleep/1                       13.09 s
+ 370  deep-sleep/2                        9.70 s
+ 371  deep-sleep/3                        9.12 s
+ 372  deep-sleep/4                        9.93 s
+ 373  deep-sleep/5                       14.47 s
+ 374  deep-sleep/6                        9.85 s
+ 375  deep-sleep/7                        5.80 s
+ 376  deep-sleep/8                       15.53 s
+ 377  deep-sleep/9                       14.45 s
+ 378  deep-sleep/10                       9.87 s
+ 379  one-line-at-the-top/0              12.06 s
+ 380  one-line-at-the-top/1              10.25 s
+ 381  one-line-at-the-top/2               6.13 s
+ 382  one-line-at-the-top/3               7.16 s
+ 383  one-line-at-the-top/4              10.76 s
+ 384  one-line-at-the-top/5              13.36 s
+ 385  one-line-at-the-top/6               8.30 s
+ 386  one-line-at-the-top/7              13.38 s
+ 387  one-line-at-the-top/8               5.18 s
+ 388  the-board/0                        10.24 s
+ 389  the-board/1                        11.77 s
+ 390  the-board/2                         9.08 s
+ 391  the-board/3                        13.09 s
+ 392  the-board/4                        16.81 s
+ 393  the-board/5                         5.55 s
+ 394  the-light/0                         9.77 s
+ 395  the-light/1                        12.61 s
+ 396  the-light/2                         4.38 s
+ 397  the-light/3                         7.00 s
+ 398  the-light/4                         8.61 s
+ 399  the-light/5                         4.94 s
+ 400  the-light/6                         3.49 s
+ 401  the-button/0                        9.43 s
+ 402  the-button/1                        6.13 s
+ 403  the-button/2                        8.34 s
+ 404  the-button/3                        9.19 s
+ 405  the-button/4                        9.08 s
+ 406  the-button/5                        8.53 s
+ 407  the-button/6                        3.49 s
+ 408  pins-by-number/0                    9.15 s
+ 409  pins-by-number/1                    7.54 s
+ 410  pins-by-number/2                   10.95 s
+ 411  pins-by-number/3                    8.01 s
+ 412  pins-by-number/4                    9.41 s
+ 413  pins-by-number/5                    9.29 s
+ 414  pins-by-number/6                   11.05 s
+ 415  pins-by-number/7                    6.11 s
+ 416  pins-by-number/8                    6.77 s
+ 417  pins-by-number/9                    7.41 s
+ 418  analog-input/0                     11.73 s
+ 419  analog-input/1                      7.97 s
+ 420  analog-input/2                     10.07 s
+ 421  analog-input/3                      3.53 s
+ 422  analog-input/4                      9.99 s
+ 423  analog-input/5                     11.33 s
+ 424  analog-input/6                      3.45 s
+ 425  time-and-printing/0                 9.44 s
+ 426  time-and-printing/1                 8.32 s
+ 427  time-and-printing/2                 9.89 s
+ 428  time-and-printing/3                11.27 s
+ 429  time-and-printing/4                 7.06 s
+ 430  time-and-printing/5                 3.49 s
+ 431  a-sensor-in-three-lines/0          11.66 s
+ 432  a-sensor-in-three-lines/1           6.69 s
+ 433  a-sensor-in-three-lines/2           3.18 s
+ 434  a-sensor-in-three-lines/3           6.90 s
+ 435  a-sensor-in-three-lines/4          10.01 s
+ 436  a-sensor-in-three-lines/5          11.17 s
+ 437  a-sensor-in-three-lines/6           3.57 s
+ 438  a-sensor-in-three-lines/7          12.49 s
+ 439  a-sensor-in-three-lines/8           4.50 s
+ 440  many-parts-one-bus/0               10.63 s
+ 441  many-parts-one-bus/1                8.65 s
+ 442  many-parts-one-bus/2                9.27 s
+ 443  many-parts-one-bus/3                3.10 s
+ 444  many-parts-one-bus/4                5.53 s
+ 445  many-parts-one-bus/5               10.08 s
+ 446  many-parts-one-bus/6                5.88 s
+ 447  many-parts-one-bus/7               12.41 s
+ 448  many-parts-one-bus/8                3.55 s
+ 449  many-parts-one-bus/9                4.38 s
+ 450  the-sensors/0                       7.00 s
+ 451  the-sensors/1                       3.67 s
+ 452  the-sensors/2                      14.08 s
+ 453  the-sensors/3                       4.71 s
+ 454  the-sensors/4                      10.57 s
+ 455  the-sensors/5                       9.29 s
+ 456  the-sensors/6                       3.45 s
+ 457  displays-sound-and-motion/0        10.14 s
+ 458  displays-sound-and-motion/1         3.49 s
+ 459  displays-sound-and-motion/2         4.96 s
+ 460  displays-sound-and-motion/3        11.05 s
+ 461  displays-sound-and-motion/4         5.22 s
+ 462  displays-sound-and-motion/5         5.55 s
+ 463  displays-sound-and-motion/6        10.71 s
+ 464  displays-sound-and-motion/7         3.45 s
+ 465  what-the-kit-does-for-you/0         5.39 s
+ 466  what-the-kit-does-for-you/1         9.35 s
+ 467  what-the-kit-does-for-you/2        11.77 s
+ 468  what-the-kit-does-for-you/3         9.81 s
+ 469  what-the-kit-does-for-you/4        14.60 s
+ 470  what-the-kit-does-for-you/5        10.26 s
+ 471  what-the-kit-does-for-you/6        12.10 s
+ 472  what-the-kit-does-for-you/7         2.19 s
+ 473  what-the-kit-does-for-you/8         4.65 s
+ 474  a-part-of-your-own/0                6.77 s
+ 475  a-part-of-your-own/1                3.34 s
+ 476  a-part-of-your-own/2                6.75 s
+ 477  a-part-of-your-own/3                8.18 s
+ 478  a-part-of-your-own/4                6.96 s
+ 479  a-part-of-your-own/5                9.35 s
+ 480  a-part-of-your-own/6                3.41 s
+ 481  measuring-a-voltage/0              13.54 s
+ 482  measuring-a-voltage/1              11.68 s
+ 483  measuring-a-voltage/2              13.44 s
+ 484  measuring-a-voltage/3              15.48 s
+ 485  measuring-a-voltage/4               6.28 s
+ 486  measuring-a-voltage/5              10.98 s
+ 487  measuring-a-voltage/6               5.47 s
+ 488  measuring-a-voltage/7              10.38 s
+ 489  a-knob/0                           13.09 s
+ 490  a-knob/1                            6.56 s
+ 491  a-knob/2                           18.31 s
+ 492  a-knob/3                           13.34 s
+ 493  a-knob/4                            7.76 s
+ 494  a-knob/5                            8.05 s
+ 495  a-knob/6                            7.21 s
+ 496  reading-a-battery/0                15.42 s
+ 497  reading-a-battery/1                14.00 s
+ 498  reading-a-battery/2                12.53 s
+ 499  reading-a-battery/3                 7.68 s
+ 500  reading-a-battery/4                12.26 s
+ 501  reading-a-battery/5                10.63 s
+ 502  reading-a-battery/6                11.69 s
+ 503  a-light-sensor/0                   14.02 s
+ 504  a-light-sensor/1                   16.58 s
+ 505  a-light-sensor/2                    7.20 s
+ 506  a-light-sensor/3                   14.58 s
+ 507  a-light-sensor/4                    4.75 s
+ 508  a-light-sensor/5                    9.13 s
+ 509  a-thermistor/0                     14.12 s
+ 510  a-thermistor/1                     14.53 s
+ 511  a-thermistor/2                     13.28 s
+ 512  a-thermistor/3                     15.90 s
+ 513  a-thermistor/4                     11.68 s
+ 514  a-thermistor/5                     13.32 s
+ 515  a-thermistor/6                      6.28 s
+ 516  a-thermistor/7                      8.18 s
+ 517  a-joystick/0                       10.05 s
+ 518  a-joystick/1                        7.99 s
+ 519  a-joystick/2                       13.30 s
+ 520  a-joystick/3                        6.44 s
+ 521  a-joystick/4                        9.13 s
+ 522  a-joystick/5                        7.76 s
+ 523  a-joystick/6                        4.46 s
+ 524  soil-moisture/0                    15.20 s
+ 525  soil-moisture/1                    10.80 s
+ 526  soil-moisture/2                     9.77 s
+ 527  soil-moisture/3                    11.27 s
+ 528  soil-moisture/4                     8.01 s
+ 529  soil-moisture/5                    10.43 s
+ 530  a-gas-sensor/0                     17.05 s
+ 531  a-gas-sensor/1                     11.38 s
+ 532  a-gas-sensor/2                      8.51 s
+ 533  a-gas-sensor/3                      4.75 s
+ 534  a-gas-sensor/4                     11.50 s
+ 535  a-gas-sensor/5                      5.39 s
+ 536  a-gas-sensor/6                      7.04 s
+ 537  an-led-of-your-own/0               14.12 s
+ 538  an-led-of-your-own/1               18.62 s
+ 539  an-led-of-your-own/2               14.18 s
+ 540  an-led-of-your-own/3               11.60 s
+ 541  an-led-of-your-own/4               13.19 s
+ 542  an-led-of-your-own/5                5.33 s
+ 543  an-led-of-your-own/6                6.85 s
+ 544  debouncing/0                       12.68 s
+ 545  debouncing/1                       11.54 s
+ 546  debouncing/2                        9.56 s
+ 547  debouncing/3                       10.69 s
+ 548  debouncing/4                        8.15 s
+ 549  debouncing/5                        6.24 s
+ 550  debouncing/6                        6.32 s
+ 551  debouncing/7                        7.60 s
+ 552  a-button-by-interrupt/0            13.76 s
+ 553  a-button-by-interrupt/1            12.10 s
+ 554  a-button-by-interrupt/2             9.72 s
+ 555  a-button-by-interrupt/3            12.92 s
+ 556  a-button-by-interrupt/4            10.36 s
+ 557  a-button-by-interrupt/5            12.02 s
+ 558  a-button-by-interrupt/6             6.67 s
+ 559  a-button-by-interrupt/7            11.40 s
+ 560  a-button-by-interrupt/8             7.66 s
+ 561  a-button-by-interrupt/9            13.48 s
+ 562  a-button-by-interrupt/10            5.80 s
+ 563  pwm/0                              12.59 s
+ 564  pwm/1                               9.91 s
+ 565  pwm/2                               9.52 s
+ 566  pwm/3                               5.39 s
+ 567  pwm/4                              10.57 s
+ 568  pwm/5                               5.00 s
+ 569  pwm/6                              10.32 s
+ 570  fading-an-led/0                    15.05 s
+ 571  fading-an-led/1                    11.27 s
+ 572  fading-an-led/2                     9.69 s
+ 573  fading-an-led/3                     9.62 s
+ 574  fading-an-led/4                    12.79 s
+ 575  fading-an-led/5                     4.95 s
+ 576  fading-an-led/6                     5.04 s
+ 577  fading-an-led/7                     7.29 s
+ 578  an-rgb-led/0                       13.12 s
+ 579  an-rgb-led/1                        5.78 s
+ 580  an-rgb-led/2                        4.77 s
+ 581  an-rgb-led/3                        9.54 s
+ 582  an-rgb-led/4                       14.20 s
+ 583  an-rgb-led/5                        3.39 s
+ 584  an-rgb-led/6                        5.20 s
+ 585  a-buzzer/0                         13.40 s
+ 586  a-buzzer/1                          6.98 s
+ 587  a-buzzer/2                         12.61 s
+ 588  a-buzzer/3                          9.17 s
+ 589  a-buzzer/4                          3.96 s
+ 590  a-buzzer/5                         11.69 s
+ 591  a-buzzer/6                          3.36 s
+ 592  a-buzzer/7                          6.34 s
+ 593  a-servo/0                          11.17 s
+ 594  a-servo/1                          12.78 s
+ 595  a-servo/2                           8.80 s
+ 596  a-servo/3                          14.29 s
+ 597  a-servo/4                          14.33 s
+ 598  a-servo/5                          11.11 s
+ 599  a-servo/6                           4.07 s
+ 600  a-servo/7                           8.71 s
+ 601  a-dc-motor/0                       12.43 s
+ 602  a-dc-motor/1                        6.52 s
+ 603  a-dc-motor/2                        6.40 s
+ 604  a-dc-motor/3                        8.03 s
+ 605  a-dc-motor/4                        8.12 s
+ 606  a-dc-motor/5                       11.85 s
+ 607  a-dc-motor/6                        6.38 s
+ 608  a-dc-motor/7                        5.20 s
+ 609  a-stepper-motor/0                  13.56 s
+ 610  a-stepper-motor/1                  10.51 s
+ 611  a-stepper-motor/2                   5.70 s
+ 612  a-stepper-motor/3                  10.32 s
+ 613  a-stepper-motor/4                   4.81 s
+ 614  a-stepper-motor/5                   8.84 s
+ 615  a-stepper-motor/6                  14.95 s
+ 616  a-stepper-motor/7                   4.21 s
+ 617  a-stepper-motor/8                   7.00 s
+ 618  a-relay/0                          13.21 s
+ 619  a-relay/1                          16.50 s
+ 620  a-relay/2                           9.15 s
+ 621  a-relay/3                           4.21 s
+ 622  a-relay/4                           8.16 s
+ 623  a-relay/5                           3.94 s
+ 624  a-relay/6                          12.74 s
+ 625  a-motion-sensor/0                  14.66 s
+ 626  a-motion-sensor/1                   9.97 s
+ 627  a-motion-sensor/2                   8.69 s
+ 628  a-motion-sensor/3                  12.10 s
+ 629  a-motion-sensor/4                  11.91 s
+ 630  a-motion-sensor/5                   5.16 s
+ 631  a-motion-sensor/6                   7.47 s
+ 632  distance-by-sound/0                10.20 s
+ 633  distance-by-sound/1                 3.82 s
+ 634  distance-by-sound/2                13.48 s
+ 635  distance-by-sound/3                11.30 s
+ 636  distance-by-sound/4                 9.73 s
+ 637  distance-by-sound/5                14.72 s
+ 638  distance-by-sound/6                10.40 s
+ 639  distance-by-sound/7                 6.50 s
+ 640  distance-by-sound/8                 5.18 s
+ 641  a-rotary-encoder/0                 10.80 s
+ 642  a-rotary-encoder/1                 10.34 s
+ 643  a-rotary-encoder/2                  6.24 s
+ 644  a-rotary-encoder/3                  8.15 s
+ 645  a-rotary-encoder/4                  5.47 s
+ 646  a-rotary-encoder/5                  5.80 s
+ 647  a-rotary-encoder/6                  5.45 s
+ 648  a-rotary-encoder/7                  8.61 s
+ 649  switches-of-other-kinds/0          12.33 s
+ 650  switches-of-other-kinds/1          12.45 s
+ 651  switches-of-other-kinds/2          17.01 s
+ 652  switches-of-other-kinds/3           9.56 s
+ 653  switches-of-other-kinds/4           7.93 s
+ 654  switches-of-other-kinds/5           4.29 s
+ 655  switches-of-other-kinds/6           6.21 s
+ 656  modules-with-a-threshold/0         13.71 s
+ 657  modules-with-a-threshold/1         13.91 s
+ 658  modules-with-a-threshold/2          7.06 s
+ 659  modules-with-a-threshold/3         11.23 s
+ 660  modules-with-a-threshold/4         11.87 s
+ 661  modules-with-a-threshold/5          9.41 s
+ 662  modules-with-a-threshold/6          5.51 s
+ 663  modules-with-a-threshold/7          8.53 s
+ 664  a-dht22/0                          13.67 s
+ 665  a-dht22/1                          13.85 s
+ 666  a-dht22/2                           4.44 s
+ 667  a-dht22/3                           9.23 s
+ 668  a-dht22/4                          14.49 s
+ 669  a-dht22/5                           8.69 s
+ 670  a-dht22/6                          13.07 s
+ 671  a-dht22/7                           9.06 s
+ 672  a-dht22/8                           6.11 s
+ 673  a-dht22/9                           7.27 s
+ 674  a-four-digit-display/0             13.19 s
+ 675  a-four-digit-display/1              9.33 s
+ 676  a-four-digit-display/2             12.68 s
+ 677  a-four-digit-display/3              7.82 s
+ 678  a-four-digit-display/4             10.34 s
+ 679  a-four-digit-display/5             10.26 s
+ 680  a-four-digit-display/6              7.21 s
+ 681  a-four-digit-display/7              7.25 s
+ 682  a-shift-register/0                 14.74 s
+ 683  a-shift-register/1                  8.71 s
+ 684  a-shift-register/2                  8.36 s
+ 685  a-shift-register/3                 12.32 s
+ 686  a-shift-register/4                  9.83 s
+ 687  a-shift-register/5                  5.43 s
+ 688  a-shift-register/6                  5.28 s
+ 689  a-shift-register/7                  6.92 s
+ 690  a-keypad/0                         15.61 s
+ 691  a-keypad/1                          4.32 s
+ 692  a-keypad/2                          6.44 s
+ 693  a-keypad/3                         11.99 s
+ 694  a-keypad/4                          6.28 s
+ 695  a-keypad/5                         10.88 s
+ 696  a-keypad/6                          4.91 s
+ 697  a-keypad/7                          5.10 s
+ 698  a-keypad/8                          9.00 s
+ 699  one-wire/0                         15.07 s
+ 700  one-wire/1                          6.96 s
+ 701  one-wire/2                         13.27 s
+ 702  one-wire/3                          9.37 s
+ 703  one-wire/4                         10.72 s
+ 704  one-wire/5                         12.41 s
+ 705  one-wire/6                          9.79 s
+ 706  one-wire/7                          5.74 s
+ 707  one-wire/8                          5.10 s
+ 708  one-wire/9                          8.40 s
+ 709  a-load-cell/0                      15.30 s
+ 710  a-load-cell/1                       7.43 s
+ 711  a-load-cell/2                      11.64 s
+ 712  a-load-cell/3                       9.89 s
+ 713  a-load-cell/4                      11.60 s
+ 714  a-load-cell/5                       9.60 s
+ 715  a-load-cell/6                       9.74 s
+ 716  a-load-cell/7                       5.16 s
+ 717  a-load-cell/8                       4.65 s
+ 718  an-infrared-remote/0               17.96 s
+ 719  an-infrared-remote/1               13.63 s
+ 720  an-infrared-remote/2                8.11 s
+ 721  an-infrared-remote/3               11.31 s
+ 722  an-infrared-remote/4               11.25 s
+ 723  an-infrared-remote/5               12.57 s
+ 724  an-infrared-remote/6                3.80 s
+ 725  an-infrared-remote/7                4.73 s
+ 726  i2c/0                              16.74 s
+ 727  i2c/1                               9.85 s
+ 728  i2c/2                              11.87 s
+ 729  i2c/3                              12.10 s
+ 730  i2c/4                               9.83 s
+ 731  i2c/5                              12.14 s
+ 732  i2c/6                              14.06 s
+ 733  i2c/7                               5.31 s
+ 734  i2c/8                               6.83 s
+ 735  scanning-the-bus/0                 11.19 s
+ 736  scanning-the-bus/1                 12.68 s
+ 737  scanning-the-bus/2                 12.51 s
+ 738  scanning-the-bus/3                 11.00 s
+ 739  scanning-the-bus/4                 11.13 s
+ 740  scanning-the-bus/5                 11.54 s
+ 741  reading-a-register/0               14.14 s
+ 742  reading-a-register/1                6.73 s
+ 743  reading-a-register/2                9.46 s
+ 744  reading-a-register/3               11.87 s
+ 745  reading-a-register/4                7.93 s
+ 746  reading-a-register/5                6.15 s
+ 747  reading-a-register/6                6.40 s
+ 748  reading-a-register/7                6.59 s
+ 749  bme280/0                           16.47 s
+ 750  bme280/1                           11.46 s
+ 751  bme280/2                           10.65 s
+ 752  bme280/3                            7.08 s
+ 753  bme280/4                           12.24 s
+ 754  bme280/5                            5.08 s
+ 755  bme280/6                           11.54 s
+ 756  aht20/0                            12.59 s
+ 757  aht20/1                             7.64 s
+ 758  aht20/2                             9.74 s
+ 759  aht20/3                             9.56 s
+ 760  aht20/4                             9.04 s
+ 761  aht20/5                             9.60 s
+ 762  aht20/6                             3.82 s
+ 763  mpu6050/0                          15.24 s
+ 764  mpu6050/1                           3.82 s
+ 765  mpu6050/2                          13.21 s
+ 766  mpu6050/3                          10.53 s
+ 767  mpu6050/4                          15.57 s
+ 768  mpu6050/5                           9.76 s
+ 769  mpu6050/6                           4.60 s
+ 770  mpu6050/7                           8.92 s
+ 771  a-real-time-clock/0                12.47 s
+ 772  a-real-time-clock/1                 7.99 s
+ 773  a-real-time-clock/2                12.68 s
+ 774  a-real-time-clock/3                 9.41 s
+ 775  a-real-time-clock/4                11.81 s
+ 776  a-real-time-clock/5                 9.23 s
+ 777  a-real-time-clock/6                 4.85 s
+ 778  a-real-time-clock/7                 6.57 s
+ 779  an-oled-display/0                  13.91 s
+ 780  an-oled-display/1                  10.16 s
+ 781  an-oled-display/2                   9.37 s
+ 782  an-oled-display/3                   7.93 s
+ 783  an-oled-display/4                   6.75 s
+ 784  an-oled-display/5                  10.47 s
+ 785  an-oled-display/6                   8.46 s
+ 786  an-oled-display/7                   4.89 s
+ 787  an-oled-display/8                   5.10 s
+ 788  drawing-on-a-display/0             13.34 s
+ 789  drawing-on-a-display/1              9.68 s
+ 790  drawing-on-a-display/2              5.62 s
+ 791  drawing-on-a-display/3              4.71 s
+ 792  drawing-on-a-display/4              6.38 s
+ 793  drawing-on-a-display/5              7.76 s
+ 794  drawing-on-a-display/6              4.98 s
+ 795  drawing-on-a-display/7              5.70 s
+ 796  a-character-lcd/0                  14.18 s
+ 797  a-character-lcd/1                  12.28 s
+ 798  a-character-lcd/2                  12.61 s
+ 799  a-character-lcd/3                   9.44 s
+ 800  a-character-lcd/4                  11.85 s
+ 801  a-character-lcd/5                   8.94 s
+ 802  a-character-lcd/6                   8.37 s
+ 803  a-character-lcd/7                  10.38 s
+ 804  a-character-lcd/8                  11.52 s
+ 805  a-character-lcd/9                   4.44 s
+ 806  sht31/0                            13.56 s
+ 807  sht31/1                             9.02 s
+ 808  sht31/2                             8.44 s
+ 809  sht31/3                            14.22 s
+ 810  sht31/4                             6.79 s
+ 811  sht31/5                            13.07 s
+ 812  sht31/6                             3.68 s
+ 813  sht31/7                             8.01 s
+ 814  current-and-power/0                14.99 s
+ 815  current-and-power/1                14.97 s
+ 816  current-and-power/2                 8.34 s
+ 817  current-and-power/3                10.82 s
+ 818  current-and-power/4                 8.05 s
+ 819  current-and-power/5                 5.92 s
+ 820  current-and-power/6                 9.25 s
+ 821  a-finer-converter/0                16.02 s
+ 822  a-finer-converter/1                 4.09 s
+ 823  a-finer-converter/2                10.61 s
+ 824  a-finer-converter/3                 9.06 s
+ 825  a-finer-converter/4                 4.98 s
+ 826  a-finer-converter/5                14.31 s
+ 827  a-finer-converter/6                 6.85 s
+ 828  a-finer-converter/7                 6.54 s
+ 829  more-pins/0                        13.25 s
+ 830  more-pins/1                         6.17 s
+ 831  more-pins/2                        12.16 s
+ 832  more-pins/3                         7.31 s
+ 833  more-pins/4                        11.21 s
+ 834  more-pins/5                         9.48 s
+ 835  more-pins/6                         4.58 s
+ 836  a-colour-sensor/0                  12.32 s
+ 837  a-colour-sensor/1                   9.29 s
+ 838  a-colour-sensor/2                   9.21 s
+ 839  a-colour-sensor/3                   9.73 s
+ 840  a-colour-sensor/4                  10.82 s
+ 841  a-colour-sensor/5                  11.25 s
+ 842  a-colour-sensor/6                   5.66 s
+ 843  a-compass/0                        10.88 s
+ 844  a-compass/1                         8.65 s
+ 845  a-compass/2                         4.95 s
+ 846  a-compass/3                        11.73 s
+ 847  a-compass/4                        11.97 s
+ 848  a-compass/5                         6.52 s
+ 849  a-compass/6                        13.63 s
+ 850  a-thermometer-that-does-not-touch/0 12.43 s
+ 851  a-thermometer-that-does-not-touch/1  9.83 s
+ 852  a-thermometer-that-does-not-touch/2 11.91 s
+ 853  a-thermometer-that-does-not-touch/3 10.22 s
+ 854  a-thermometer-that-does-not-touch/4  7.95 s
+ 855  a-thermometer-that-does-not-touch/5 10.51 s
+ 856  a-thermometer-that-does-not-touch/6  4.15 s
+ 857  memory-that-survives/0             13.44 s
+ 858  memory-that-survives/1              8.88 s
+ 859  memory-that-survives/2             11.69 s
+ 860  memory-that-survives/3             10.49 s
+ 861  memory-that-survives/4              9.50 s
+ 862  memory-that-survives/5              6.52 s
+ 863  memory-that-survives/6             11.60 s
+ 864  carbon-dioxide/0                   14.45 s
+ 865  carbon-dioxide/1                    9.12 s
+ 866  carbon-dioxide/2                   10.55 s
+ 867  carbon-dioxide/3                    8.65 s
+ 868  carbon-dioxide/4                   10.65 s
+ 869  carbon-dioxide/5                    4.95 s
+ 870  carbon-dioxide/6                    8.42 s
+ 871  spi/0                              16.25 s
+ 872  spi/1                               9.68 s
+ 873  spi/2                              12.39 s
+ 874  spi/3                               5.20 s
+ 875  spi/4                              12.12 s
+ 876  spi/5                               8.26 s
+ 877  spi/6                               6.36 s
+ 878  spi/7                               6.57 s
+ 879  spi-loopback/0                     10.14 s
+ 880  spi-loopback/1                     10.05 s
+ 881  spi-loopback/2                     10.63 s
+ 882  spi-loopback/3                      9.25 s
+ 883  spi-loopback/4                      4.01 s
+ 884  spi-loopback/5                     14.66 s
+ 885  an-led-matrix/0                    15.03 s
+ 886  an-led-matrix/1                     8.34 s
+ 887  an-led-matrix/2                     9.41 s
+ 888  an-led-matrix/3                     9.19 s
+ 889  an-led-matrix/4                    10.73 s
+ 890  an-led-matrix/5                     3.94 s
+ 891  an-led-matrix/6                     3.88 s
+ 892  an-led-matrix/7                     9.43 s
+ 893  an-rfid-reader/0                   13.77 s
+ 894  an-rfid-reader/1                   11.44 s
+ 895  an-rfid-reader/2                   12.72 s
+ 896  an-rfid-reader/3                   11.11 s
+ 897  an-rfid-reader/4                    7.52 s
+ 898  an-rfid-reader/5                    8.16 s
+ 899  an-rfid-reader/6                    9.68 s
+ 900  an-rfid-reader/7                    9.08 s
+ 901  an-rfid-reader/8                    5.97 s
+ 902  an-rfid-reader/9                   11.91 s
+ 903  uart/0                             11.73 s
+ 904  uart/1                             14.14 s
+ 905  uart/2                             11.04 s
+ 906  uart/3                              4.83 s
+ 907  uart/4                              9.77 s
+ 908  uart/5                             14.04 s
+ 909  uart/6                              4.25 s
+ 910  uart/7                              9.58 s
+ 911  reading-a-line/0                   13.21 s
+ 912  reading-a-line/1                    9.89 s
+ 913  reading-a-line/2                    4.03 s
+ 914  reading-a-line/3                    9.97 s
+ 915  reading-a-line/4                   10.65 s
+ 916  reading-a-line/5                   10.26 s
+ 917  reading-a-line/6                    6.21 s
+ 918  reading-a-line/7                    7.85 s
+ 919  a-gps-module/0                     15.28 s
+ 920  a-gps-module/1                     12.82 s
+ 921  a-gps-module/2                     11.56 s
+ 922  a-gps-module/3                     10.18 s
+ 923  a-gps-module/4                     17.86 s
+ 924  a-gps-module/5                     11.25 s
+ 925  a-gps-module/6                      4.87 s
+ 926  a-gps-module/7                      5.80 s
+ 927  a-gps-module/8                      6.75 s
+ 928  dust-in-the-air/0                  13.34 s
+ 929  dust-in-the-air/1                  10.82 s
+ 930  dust-in-the-air/2                  11.21 s
+ 931  dust-in-the-air/3                  10.34 s
+ 932  dust-in-the-air/4                  11.09 s
+ 933  dust-in-the-air/5                  10.88 s
+ 934  dust-in-the-air/6                   4.81 s
+ 935  dust-in-the-air/7                   7.08 s
+ 936  question-and-answer/0              15.32 s
+ 937  question-and-answer/1               8.82 s
+ 938  question-and-answer/2               8.24 s
+ 939  question-and-answer/3               3.96 s
+ 940  question-and-answer/4               9.35 s
+ 941  question-and-answer/5               9.54 s
+ 942  question-and-answer/6               5.02 s
+ 943  names-for-values/0                 10.05 s
+ 944  names-for-values/1                 10.80 s
+ 945  names-for-values/2                  8.16 s
+ 946  names-for-values/3                  9.85 s
+ 947  names-for-values/4                  6.59 s
+ 948  names-for-values/5                 12.97 s
+ 949  names-for-values/6                  6.88 s
+ 950  names-for-values/7                 10.53 s
+ 951  numbers-have-sizes/0               11.16 s
+ 952  numbers-have-sizes/1               18.50 s
+ 953  numbers-have-sizes/2               14.20 s
+ 954  numbers-have-sizes/3                7.35 s
+ 955  numbers-have-sizes/4                8.22 s
+ 956  numbers-have-sizes/5               12.24 s
+ 957  numbers-have-sizes/6                9.08 s
+ 958  numbers-have-sizes/7               11.23 s
+ 959  functions/0                         8.36 s
+ 960  functions/1                        11.09 s
+ 961  functions/2                        10.65 s
+ 962  functions/3                        12.06 s
+ 963  functions/4                         6.26 s
+ 964  functions/5                         3.96 s
+ 965  functions/6                        11.58 s
+ 966  functions/7                         8.57 s
+ 967  who-owns-the-pin/0                 14.20 s
+ 968  who-owns-the-pin/1                 12.04 s
+ 969  who-owns-the-pin/2                 14.08 s
+ 970  who-owns-the-pin/3                  5.95 s
+ 971  who-owns-the-pin/4                 13.85 s
+ 972  who-owns-the-pin/5                  7.70 s
+ 973  who-owns-the-pin/6                 15.22 s
+ 974  lending-the-light/0                10.82 s
+ 975  lending-the-light/1                15.92 s
+ 976  lending-the-light/2                 9.02 s
+ 977  lending-the-light/3                10.62 s
+ 978  lending-the-light/4                 3.26 s
+ 979  lending-the-light/5                 8.36 s
+ 980  lending-the-light/6                11.46 s
+ 981  lending-the-light/7                14.53 s
+ 982  lending-the-light/8                16.21 s
+ 983  choosing-and-repeating/0           12.37 s
+ 984  choosing-and-repeating/1            7.00 s
+ 985  choosing-and-repeating/2           13.25 s
+ 986  choosing-and-repeating/3            9.76 s
+ 987  choosing-and-repeating/4            8.20 s
+ 988  choosing-and-repeating/5            6.73 s
+ 989  choosing-and-repeating/6           10.40 s
+ 990  choosing-and-repeating/7           13.54 s
+ 991  choosing-and-repeating/8            5.47 s
+ 992  tuples-and-arrays/0                 9.40 s
+ 993  tuples-and-arrays/1                11.07 s
+ 994  tuples-and-arrays/2                 6.46 s
+ 995  tuples-and-arrays/3                 9.41 s
+ 996  tuples-and-arrays/4                 8.80 s
+ 997  tuples-and-arrays/5                10.88 s
+ 998  tuples-and-arrays/6                 4.38 s
+ 999  tuples-and-arrays/7                 5.62 s
+1000  tuples-and-arrays/8                 7.52 s
+1001  tuples-and-arrays/9                 8.57 s
+1002  tuples-and-arrays/10                6.65 s
+1003  slices/0                           13.48 s
+1004  slices/1                           10.08 s
+1005  slices/2                            5.78 s
+1006  slices/3                            8.40 s
+1007  slices/4                           11.02 s
+1008  slices/5                            5.90 s
+1009  slices/6                            5.97 s
+1010  slices/7                            5.10 s
+1011  slices/8                            8.44 s
+1012  text-on-a-chip/0                   12.76 s
+1013  text-on-a-chip/1                   10.24 s
+1014  text-on-a-chip/2                   13.36 s
+1015  text-on-a-chip/3                   13.63 s
+1016  text-on-a-chip/4                   10.51 s
+1017  text-on-a-chip/5                    6.40 s
+1018  text-on-a-chip/6                    7.80 s
+1019  text-on-a-chip/7                   13.52 s
+1020  text-on-a-chip/8                    5.85 s
+1021  structs/0                          14.29 s
+1022  structs/1                           7.74 s
+1023  structs/2                           6.40 s
+1024  structs/3                           6.24 s
+1025  structs/4                           2.27 s
+1026  structs/5                          11.23 s
+1027  structs/6                           6.94 s
+1028  structs/7                           6.50 s
+1029  structs/8                           6.03 s
+1030  structs/9                           8.03 s
+1031  structs/10                          8.49 s
+1032  methods/0                           8.40 s
+1033  methods/1                           3.28 s
+1034  methods/2                          10.47 s
+1035  methods/3                           9.43 s
+1036  methods/4                           9.58 s
+1037  methods/5                           5.62 s
+1038  methods/6                           5.66 s
+1039  methods/7                           6.44 s
+1040  methods/8                           9.99 s
+1041  methods/9                           5.78 s
+1042  enums/0                            10.80 s
+1043  enums/1                            11.89 s
+1044  enums/2                            12.06 s
+1045  enums/3                            10.74 s
+1046  enums/4                             8.55 s
+1047  enums/5                             8.88 s
+1048  enums/6                             3.92 s
+1049  enums/7                             7.27 s
+1050  match/0                            10.40 s
+1051  match/1                             8.86 s
+1052  match/2                            10.84 s
+1053  match/3                             9.83 s
+1054  match/4                             5.55 s
+1055  match/5                             4.58 s
+1056  match/6                             8.79 s
+1057  match/7                            14.89 s
+1058  match/8                             4.13 s
+1059  option/0                           14.02 s
+1060  option/1                           10.49 s
+1061  option/2                            7.91 s
+1062  option/3                           10.28 s
+1063  option/4                            8.84 s
+1064  option/5                            7.45 s
+1065  option/6                           10.15 s
+1066  option/7                           12.96 s
+1067  option/8                            4.56 s
+1068  option/9                            6.38 s
+1069  option/10                           8.11 s
+1070  option/11                           5.35 s
+1071  result/0                           13.56 s
+1072  result/1                            6.92 s
+1073  result/2                            5.72 s
+1074  result/3                            5.70 s
+1075  result/4                           15.90 s
+1076  result/5                            7.33 s
+1077  result/6                           10.49 s
+1078  result/7                            9.93 s
+1079  result/8                            6.40 s
+1080  result/9                            4.50 s
+1081  result/10                           8.11 s
+1082  result/11                           5.33 s
+1083  traits/0                           12.84 s
+1084  traits/1                            7.87 s
+1085  traits/2                            8.20 s
+1086  traits/3                            6.15 s
+1087  traits/4                            3.41 s
+1088  traits/5                            9.72 s
+1089  traits/6                           10.34 s
+1090  traits/7                            4.73 s
+1091  traits/8                           11.04 s
+1092  traits/9                            4.64 s
+1093  traits/10                           3.78 s
+1094  traits/11                           5.06 s
+1095  generics/0                         12.30 s
+1096  generics/1                          9.33 s
+1097  generics/2                         11.93 s
+1098  generics/3                          4.87 s
+1099  generics/4                          5.47 s
+1100  generics/5                          3.10 s
+1101  generics/6                         11.42 s
+1102  generics/7                          5.97 s
+1103  generics/8                          8.88 s
+1104  generics/9                          3.86 s
+1105  generics/10                         8.01 s
+1106  generics/11                         3.88 s
+1107  closures/0                          7.80 s
+1108  closures/1                         12.49 s
+1109  closures/2                          2.68 s
+1110  closures/3                          8.13 s
+1111  closures/4                         16.21 s
+1112  closures/5                          9.09 s
+1113  closures/6                          4.85 s
+1114  closures/7                         13.34 s
+1115  closures/8                          3.98 s
+1116  closures/9                          6.30 s
+1117  closures/10                         3.30 s
+1118  iterators/0                        12.30 s
+1119  iterators/1                        13.28 s
+1120  iterators/2                         5.91 s
+1121  iterators/3                         8.80 s
+1122  iterators/4                         4.65 s
+1123  iterators/5                         8.71 s
+1124  iterators/6                        12.22 s
+1125  iterators/7                         6.07 s
+1126  iterators/8                         3.96 s
+1127  iterators/9                         9.21 s
+1128  iterators/10                        3.74 s
+1129  const-and-static/0                 11.62 s
+1130  const-and-static/1                 13.87 s
+1131  const-and-static/2                  9.48 s
+1132  const-and-static/3                 12.24 s
+1133  const-and-static/4                 15.15 s
+1134  const-and-static/5                  9.60 s
+1135  const-and-static/6                  2.15 s
+1136  const-and-static/7                  6.46 s
+1137  const-and-static/8                  3.88 s
+1138  const-and-static/9                  6.94 s
+1139  const-and-static/10                10.65 s
+1140  bits/0                             12.61 s
+1141  bits/1                              9.68 s
+1142  bits/2                              5.60 s
+1143  bits/3                             10.71 s
+1144  bits/4                              4.17 s
+1145  bits/5                              3.61 s
+1146  bits/6                             13.03 s
+1147  bits/7                              7.16 s
+1148  bits/8                              4.89 s
+1149  bits/9                              5.04 s
+1150  bits/10                             8.38 s
+1151  bits/11                             4.01 s
+1152  integer-overflow/0                 13.65 s
+1153  integer-overflow/1                  7.68 s
+1154  integer-overflow/2                  9.58 s
+1155  integer-overflow/3                  9.35 s
+1156  integer-overflow/4                  9.99 s
+1157  integer-overflow/5                 15.82 s
+1158  integer-overflow/6                  6.09 s
+1159  integer-overflow/7                  5.24 s
+1160  integer-overflow/8                  5.95 s
+1161  integer-overflow/9                  3.26 s
+1162  converting/0                       14.93 s
+1163  converting/1                        7.23 s
+1164  converting/2                        5.39 s
+1165  converting/3                       11.19 s
+1166  converting/4                        4.69 s
+1167  converting/5                       16.39 s
+1168  converting/6                        7.10 s
+1169  converting/7                        7.04 s
+1170  converting/8                        3.80 s
+1171  converting/9                        5.57 s
+1172  converting/10                      10.12 s
+1173  converting/11                       3.98 s
+1174  heapless/0                         17.11 s
+1175  heapless/1                         12.10 s
+1176  heapless/2                          5.64 s
+1177  heapless/3                         12.57 s
+1178  heapless/4                          3.70 s
+1179  heapless/5                          4.13 s
+1180  heapless/6                          7.84 s
+1181  heapless/7                         10.26 s
+1182  heapless/8                          4.36 s
+1183  heapless/9                          6.75 s
+1184  heapless/10                        11.71 s
+1185  shadowing-and-scope/0               9.06 s
+1186  shadowing-and-scope/1              11.17 s
+1187  shadowing-and-scope/2              15.46 s
+1188  shadowing-and-scope/3              10.34 s
+1189  shadowing-and-scope/4               6.56 s
+1190  shadowing-and-scope/5               2.25 s
+1191  shadowing-and-scope/6               9.02 s
+1192  shadowing-and-scope/7              11.50 s
+1193  shadowing-and-scope/8               3.36 s
+1194  shadowing-and-scope/9               5.22 s
+1195  shadowing-and-scope/10              5.96 s
+1196  panic/0                            13.83 s
+1197  panic/1                             8.28 s
+1198  panic/2                            10.74 s
+1199  panic/3                            11.89 s
+1200  panic/4                             5.59 s
+1201  panic/5                            18.19 s
+1202  panic/6                             7.14 s
+1203  panic/7                             7.58 s
+1204  panic/8                             3.43 s
+1205  panic/9                            12.32 s
+1206  panic/10                            4.52 s
+1207  fractions/0                        18.50 s
+1208  fractions/1                        14.76 s
+1209  fractions/2                        10.72 s
+1210  fractions/3                        18.09 s
+1211  fractions/4                        12.99 s
+1212  fractions/5                        14.43 s
+1213  fractions/6                         6.65 s
+1214  fractions/7                         8.90 s
+1215  fractions/8                         7.41 s
+1216  fractions/9                        10.14 s
+1217  fractions/10                        5.49 s
+1218  what-liyab-is/0                     9.54 s
+1219  what-liyab-is/1                     9.12 s
+1220  what-liyab-is/2                    12.39 s
+1221  what-liyab-is/3                     6.13 s
+1222  what-liyab-is/4                     7.99 s
+1223  what-liyab-is/5                     9.04 s
+1224  what-liyab-is/6                     6.67 s
+1225  what-liyab-is/7                     9.44 s
+1226  what-liyab-is/8                     6.28 s
+1227  first-light/0                      12.02 s
+1228  first-light/1                      15.50 s
+1229  first-light/2                      10.47 s
+1230  first-light/3                      13.48 s
+1231  first-light/4                       7.80 s
+1232  first-light/5                       9.79 s
+1233  first-light/6                       6.13 s
+1234  first-light/7                       8.67 s
+1235  first-light/8                       9.97 s
+1236  first-light/9                      12.66 s
+1237  when-it-goes-red/0                 14.43 s
+1238  when-it-goes-red/1                  6.15 s
+1239  when-it-goes-red/2                 11.96 s
+1240  when-it-goes-red/3                 14.33 s
+1241  when-it-goes-red/4                  5.06 s
+1242  when-it-goes-red/5                 11.52 s
+1243  the-chip-talks-back/0              11.23 s
+1244  the-chip-talks-back/1              13.60 s
+1245  the-chip-talks-back/2              10.26 s
+1246  the-chip-talks-back/3               8.03 s
+1247  the-chip-talks-back/4               9.62 s
+1248  your-first-light/0                 13.05 s
+1249  your-first-light/1                 15.50 s
+1250  your-first-light/2                 16.08 s
+1251  your-first-light/3                 11.54 s
+1252  your-first-light/4                 12.94 s
+1253  your-first-light/5                 12.14 s
+1254  your-first-light/6                 10.57 s
+1255  your-first-light/7                  4.25 s
+1256  your-first-light/8                  8.65 s
+1257  your-first-light/9                  9.89 s
+1258  your-first-light/10                12.66 s
+1259  the-bar-at-the-top/0                7.91 s
+1260  the-bar-at-the-top/1                8.69 s
+1261  the-bar-at-the-top/2                6.85 s
+1262  the-bar-at-the-top/3                7.16 s
+1263  the-bar-at-the-top/4                7.33 s
+1264  the-bar-at-the-top/5               10.36 s
+1265  the-bar-at-the-top/6                5.74 s
+1266  the-bar-at-the-top/7                3.82 s
+1267  the-bar-at-the-top/8               10.34 s
+1268  the-lists/0                         7.84 s
+1269  the-lists/1                         7.84 s
+1270  the-lists/2                         5.64 s
+1271  the-lists/3                        10.05 s
+1272  the-lists/4                         8.79 s
+1273  the-lists/5                         5.66 s
+1274  the-lists/6                         7.60 s
+1275  the-lists/7                         7.43 s
+1276  the-lists/8                         6.09 s
+1277  the-lists/9                         2.35 s
+1278  the-editor/0                        7.31 s
+1279  the-editor/1                        6.67 s
+1280  the-editor/2                        9.91 s
+1281  the-editor/3                       12.33 s
+1282  the-editor/4                        9.10 s
+1283  the-editor/5                        7.68 s
+1284  the-editor/6                        5.68 s
+1285  what-a-build-says/0                 8.40 s
+1286  what-a-build-says/1                 9.68 s
+1287  what-a-build-says/2                 9.95 s
+1288  what-a-build-says/3                 8.80 s
+1289  what-a-build-says/4                 5.57 s
+1290  what-a-build-says/5                 8.26 s
+1291  what-a-build-says/6                 5.47 s
+1292  what-a-build-says/7                 2.97 s
+1293  the-serial-monitor/0                5.66 s
+1294  the-serial-monitor/1               10.96 s
+1295  the-serial-monitor/2                6.37 s
+1296  the-serial-monitor/3                9.37 s
+1297  the-serial-monitor/4                8.18 s
+1298  the-serial-monitor/5                6.54 s
+1299  the-serial-monitor/6                7.29 s
+1300  step-through/0                     10.96 s
+1301  step-through/1                      8.15 s
+1302  step-through/2                     10.57 s
+1303  step-through/3                     11.98 s
+1304  step-through/4                      8.54 s
+1305  step-through/5                      7.76 s
+1306  step-through/6                     12.02 s
+1307  step-through/7                      9.64 s
+1308  step-through/8                      5.28 s
+1309  step-through/9                      9.83 s
+1310  finding-a-mistake/0                12.99 s
+1311  finding-a-mistake/1                 5.17 s
+1312  finding-a-mistake/2                 8.80 s
+1313  finding-a-mistake/3                 5.88 s
+1314  finding-a-mistake/4                 8.30 s
+1315  finding-a-mistake/5                 6.81 s
+1316  finding-a-mistake/6                11.95 s
+1317  lia-and-ask/0                      11.04 s
+1318  lia-and-ask/1                       8.51 s
+1319  lia-and-ask/2                       4.58 s
+1320  lia-and-ask/3                       3.59 s
+1321  lia-and-ask/4                      10.38 s
+1322  lia-and-ask/5                       7.28 s
+1323  lia-and-ask/6                       8.48 s
+1324  lia-and-ask/7                      12.19 s
+1325  lia-and-ask/8                       3.24 s
+1326  the-board-tab/0                     6.67 s
+1327  the-board-tab/1                     8.94 s
+1328  the-board-tab/2                    11.79 s
+1329  the-board-tab/3                     6.96 s
+1330  the-board-tab/4                     3.49 s
+1331  the-libraries-list/0               12.51 s
+1332  the-libraries-list/1               11.07 s
+1333  the-libraries-list/2                7.74 s
+1334  the-libraries-list/3               10.16 s
+1335  the-libraries-list/4                8.53 s
+1336  the-libraries-list/5                8.40 s
+1337  the-libraries-list/6                3.92 s
+1338  the-libraries-list/7                4.29 s
+1339  your-sketches/0                     8.61 s
+1340  your-sketches/1                    10.30 s
+1341  your-sketches/2                     9.77 s
+1342  your-sketches/3                     8.49 s
+1343  your-sketches/4                     3.04 s
+1344  tools-and-keys/0                    7.72 s
+1345  tools-and-keys/1                    9.23 s
+1346  tools-and-keys/2                    8.34 s
+1347  tools-and-keys/3                    5.62 s
+1348  tools-and-keys/4                    7.49 s
+1349  tools-and-keys/5                    5.88 s
+1350  tools-and-keys/6                    7.74 s
+1351  tools-and-keys/7                    2.75 s
+1352  getting-a-program-onto-a-board/0    7.60 s
+1353  getting-a-program-onto-a-board/1   12.20 s
+1354  getting-a-program-onto-a-board/2   12.73 s
+1355  getting-a-program-onto-a-board/3   12.55 s
+1356  getting-a-program-onto-a-board/4   14.18 s
+1357  getting-a-program-onto-a-board/5   11.62 s
+1358  getting-a-program-onto-a-board/6   11.31 s
+1359  getting-a-program-onto-a-board/7    9.19 s
+1360  getting-a-program-onto-a-board/8    7.08 s
+1360 clips, 5 recorded now, 12342.5 seconds in 97606403 bytes
+ended with 0  
