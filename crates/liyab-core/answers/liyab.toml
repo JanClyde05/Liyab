@@ -1,0 +1,205 @@
+# Liyab itself, its libraries, and coming to it from Arduino.
+#
+# What Lia answers in Ask when a question is about one of these. `ask` is the ways the
+# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# sentences and holds no code that cannot be said. `more` is shown under it and not
+# spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
+# how she holds herself while she says it, and `see` names the notes beside this one.
+
+[[note]]
+id = "liyab-libraries"
+title = "The Liyab libraries"
+ask = "liyab libraries|liyab library|kit|prelude|use liyab|what are the liyab libraries|short way|easy way|arduino like"
+say = "The Liyab libraries are short words for what a first program does: start the board, switch its light, read its button, wait, print, and talk to common parts. One line at the top of a sketch brings them all in. The same sketch then builds for an ESP32, an RP2040 or an STM32. Their source is beside your sketch, and you may read it."
+more = '''
+use liyab::prelude::*;
+'''
+lesson = "one-line-at-the-top"
+manner = "crate"
+see = ["long-way", "add-library", "peek"]
+
+[[note]]
+id = "long-way"
+title = "The long way: the chip's own library"
+ask = "long way|without liyab libraries|esp-hal directly|bare|real rust|professional way|esp_hal::init|production code"
+say = "Under the Liyab libraries is the library of each chip family, which is what Rust programs for these chips are normally written with. A sketch may use it directly: it is longer, differs from chip to chip, and gives you everything the chip can do. The examples and many lessons come both ways, so you can see what the short words stand for."
+lesson = "your-first-light"
+manner = "crate"
+see = ["liyab-libraries", "hal-pac", "peek"]
+
+[[note]]
+id = "add-library"
+title = "Adding a library"
+ask = "add library|add a crate|install library|library manager|include library|how to use a library|import library|dependencies list"
+say = "Open Libraries at the left. The Liyab libraries come first: each has a card with its wiring, its words and an example to open. Under Crates are libraries from the public registry: choose one and it is added to your sketch with a line at the top. Verify builds it. The first time, a crate may need to be downloaded."
+lesson = "the-libraries-list"
+manner = "tool"
+see = ["liyab-libraries", "crates"]
+
+[[note]]
+id = "peek"
+title = "Looking inside a word"
+ask = "peek|go to definition|what is inside|how does this function work|see the source|definition|f12|look inside a function|where is this defined|step into"
+say = "Put the cursor on a word and press Alt and F12, or hold Control and click it: a panel opens under the line with the place where the word is written, whether that is in your sketch or inside the Liyab libraries. F12 goes there. Resting the pointer on a word shows what goes in and what comes out."
+lesson = "the-editor"
+manner = "tool"
+see = ["liyab-libraries", "simulator"]
+
+[[note]]
+id = "simulator"
+title = "Step through: a board in the window"
+ask = "step through|simulator|debugger|breakpoint|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board"
+say = "Step through runs a sketch a line at a time inside the window, with no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
+lesson = "step-through"
+manner = "tool"
+see = ["debugging", "peek"]
+
+[[note]]
+id = "boards-supported"
+title = "Which boards Liyab programs"
+ask = "which boards|supported boards|does liyab support|arduino uno|attiny|pic|avr|stm32|raspberry pi pico|esp8266|what chips"
+say = "Liyab builds today for the ESP32 family, the RP2040 boards and the STM32 blue and black pills. The Boards list shows each board and how far it is: builds, uploads, or what it still lacks. A chip that Rust itself cannot program yet, such as most PICs, is listed too, with the reason and what to take instead."
+lesson = "which-chips-rust-can-program"
+manner = "chip"
+see = ["choose-board", "upload"]
+
+[[note]]
+id = "choose-board"
+title = "Choosing the board"
+ask = "choose board|select board|which board do i have|change board|wrong board|board not listed|chip mismatch"
+say = "The board is chosen at the top of the window. Liyab reads what is plugged in and offers the board on that port. The choice sets the compiler, the pins and the upload, so a sketch built for one board is not sent to another: Liyab stops and says which chip it found."
+lesson = "the-bar-at-the-top"
+manner = "tool"
+see = ["boards-supported", "ports"]
+
+[[note]]
+id = "save-sketch"
+title = "Where sketches are kept"
+ask = "save|save sketch|where are my files|open sketch|new sketch|sketch folder|file location|rename sketch|ctrl s"
+say = "A sketch is one file, kept in the Liyab folder inside your documents, and listed under Sketches at the left. Control and S saves. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
+lesson = "your-sketches"
+manner = "tool"
+see = ["examples-list", "shortcuts"]
+
+[[note]]
+id = "examples-list"
+title = "The examples"
+ask = "examples|example|sample code|where are examples|open example|starter code|template"
+say = "Examples at the left holds a working sketch for each part and each idea, most of them both ways: with the Liyab libraries, and with the chip's own. Each is built for every board it lists before a release. Open one, read it, change one thing, and press Verify."
+lesson = "the-lists"
+manner = "tool"
+see = ["liyab-libraries", "save-sketch"]
+
+[[note]]
+id = "shortcuts"
+title = "Keys"
+ask = "shortcut|shortcuts|keyboard|keys|hotkey|ctrl r|ctrl u|f5|f10|f11|zoom in|bigger text"
+say = "Control and R verifies, Control and U uploads, Control and S saves. Control with plus or minus changes the size of the text, and Control with the wheel does the same. F11 fills the screen and Shift F11 hides the side panels. F12 goes to where a word is defined, and Alt F12 peeks at it."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["peek", "simulator"]
+
+[[note]]
+id = "offline"
+title = "Does Liyab need the internet?"
+ask = "offline|internet|need internet|without internet|no connection|download|works offline"
+say = "Liyab works without a network: the lessons, my voice, my notes and the simulator are all inside it. The compiler has to be installed once, and a crate that is new to this computer is fetched the first time it is built. After that, building and uploading need no network either."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["first-build", "add-library"]
+
+[[note]]
+id = "licence"
+title = "May I use what I build?"
+ask = "licence|license|can i sell|mit|open source|copyright|commercial|share my code|who owns my program|is liyab free|do i have to pay"
+say = "What you build is yours. The Liyab libraries, the examples and the programs of the lessons carry the MIT License, so a program made with them may be used, shared and sold. Liyab itself, the application, is free to use and may not be sold."
+lesson = "one-line-at-the-top"
+manner = "idea"
+see = ["liyab-libraries"]
+
+[[note]]
+id = "who-is-lia"
+title = "Who I am"
+ask = "who are you|what are you|lia|your name|are you an ai|are you real|what can you do|help"
+say = "I am Lia. I live in Liyab and help you learn Rust for small chips. Ask me about a word of Rust, a part you want to wire, an error by its number, or your own sketch: say explain my sketch, or name a line. I answer from notes and lessons kept on this computer, so I never guess, and I say so when I have no note."
+lesson = "lia-and-ask"
+manner = "idea"
+see = ["simulator", "errors"]
+
+[[note]]
+id = "arduino-sketch"
+title = "Coming from Arduino: setup and loop"
+ask = "arduino|setup and loop|void setup|void loop|coming from arduino|arduino to rust|difference from arduino|c++ to rust"
+say = "An Arduino sketch has setup, run once, and loop, run for ever. In Rust both are in main: what is done once comes first, and then a loop that never ends. The board is started in one line, and its light, button and pins are reached through it."
+more = '''
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start(); // setup
+    loop {
+        board.led.toggle();          // loop
+        wait_ms(500);
+    }
+}
+'''
+lesson = "one-line-at-the-top"
+manner = "code"
+see = ["arduino-words", "entry", "liyab-libraries"]
+
+[[note]]
+id = "arduino-words"
+title = "Arduino words and their Liyab words"
+ask = "digitalWrite|digitalRead|pinMode|delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of"
+say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is millis. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
+more = '''
+let mut pin = board.output(PIN_A);  // pinMode(A, OUTPUT)
+pin.high();                         // digitalWrite(A, HIGH)
+let down = board.input_pullup(PIN_B).is_low();
+wait_ms(500);                       // delay(500)
+let now = millis();
+let volts = board.analog(PIN_C).millivolts();
+println!("{}", volts);             // Serial.println(volts)
+'''
+lesson = "pins-by-number"
+manner = "code"
+see = ["arduino-sketch", "gpio", "adc"]
+
+[[note]]
+id = "arduino-types"
+title = "int, void and String in Rust"
+ask = "unsigned long|int in arduino|void in arduino|byte in arduino|String arduino|#define|#include|c types|float arduino|char array"
+say = "An Arduino int is i16 or i32 depending on the board: in Rust you say which. byte is u8, unsigned long is u32, and void is simply no arrow. A define for a number is a const, and an include is use. A String that grows becomes a heapless String with a fixed room."
+more = '''
+const LED_PIN: u8 = 8;          // #define LED_PIN 8
+let count: i32 = 0;             // int count = 0;
+let started: u32 = 0;           // unsigned long started = 0;
+'''
+lesson = "numbers-have-sizes"
+manner = "code"
+see = ["arduino-words", "integers", "strings"]
+
+[[note]]
+id = "why-rust"
+title = "Why Rust on a microcontroller?"
+ask = "why rust|rust vs c|rust vs arduino|rust vs micropython|is rust good for embedded|advantages of rust|rust or c++|instead of c|better than c|why not c|why not arduino|benefits of rust|is it worth learning|should i choose rust|why is rust safe|is rust safe|memory safe|safe language|what makes rust safe"
+say = "Rust finds at build time the mistakes that in C show up on the bench at midnight: a value used after it was given away, two parts of a program changing one thing, an index past the end. It is as fast and as small as C, with no collector pausing it. The price is a compiler that argues with you first."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["ownership", "borrowing", "errors"]
+
+[[note]]
+id = "pins-by-name"
+title = "PIN_A, SDA and other names"
+ask = "PIN_A|PIN_B|pin names|which pin is PIN_A|SDA|SCL|LED pin|pin number|what pin should i use|pin constants"
+say = "The Liyab libraries name a few pins so that one sketch fits every board: PIN_A to PIN_D are four free pins, SDA and SCL are the usual two for I2C, and LED is the light. The Board tab shows which real pin each is on your board. You may always write a number instead."
+lesson = "pins-by-number"
+manner = "chip"
+see = ["gpio", "strapping-pins", "liyab-libraries"]
+
+[[note]]
+id = "sensor-nothing"
+title = "When a sensor gives nothing"
+ask = "sensor not working|sensor returns none|no reading|sensor gives nothing|always zero|None from sensor|read failed|sensor not responding"
+say = "A part of the Liyab libraries gives None when the part did not answer, instead of a made-up number. Check four things in this order: power and ground, the pins in the sketch against the wires, the pull-up or the level the part needs, and whether it needs a moment after power on before the first reading."
+lesson = "a-sensor-in-three-lines"
+manner = "fix"
+see = ["option", "i2c-scan", "common-ground"]

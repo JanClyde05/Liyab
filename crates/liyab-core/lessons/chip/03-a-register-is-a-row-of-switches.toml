@@ -3,7 +3,7 @@ title = "A register is a row of switches"
 shelf = "chip"
 minutes = 7
 about = "A register is thirty-two switches at one address. A sketch reads the row that drives the pins, and one switch in it follows a pin as the libraries drive it high and low."
-sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers", "ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG", "RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers", "ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG", "RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT", "Run on a real ESP32-C3 Super Mini on 14 December 2026", "Run on a real RP2040-Zero on 14 December 2026"]
 families = ["esp", "rp"]
 
 [[step]]

@@ -16,10 +16,21 @@
 //! liyab-check upload FILE --board ID --port PORT
 //!                                        builds one file and puts it on the board on PORT,
 //!                                        with the command the Upload button runs
-//! liyab-check listen --port PORT [--seconds N] [--baud N]
+//! liyab-check listen --port PORT [--seconds N] [--baud N] [--say LINE]...
 //!                                        opens PORT as the serial monitor does, and prints
-//!                                        what the board says
+//!                                        what the board says. Each --say is a line typed
+//!                                        and sent as the Send box sends it: the first
+//!                                        after --after seconds (1.5), the rest --apart
+//!                                        seconds (1.5) from one another
 //! liyab-check curriculum FILE            writes the course as a document
+//! liyab-check ask QUESTION [--board ID] [--sketch FILE]
+//!                                        what Lia answers in Ask, as the window would show
+//!                                        it: the sketch is the board's first example unless
+//!                                        one is named
+//! liyab-check ask-lines [FILE]           every line she speaks in Ask that is no step of a
+//!                                        lesson, for the tool that records her voice
+//! liyab-check marks [--board ID]         the words each step of each lesson marks in the
+//!                                        lines it lights, a line a step
 //! ```
 //!
 //! `--only NAME` keeps to one example or one lesson. `LIYAB_HOME` says where it builds.
@@ -502,6 +513,11 @@ fn build_file(args: &[String], paths: &Paths) -> Result<bool, String> {
         size(built.outcome.flash_bytes),
         built.warnings
     );
+    // Where the program is, for whoever sends it on: a tool that copies it to a board
+    // that takes a file.
+    if let Some(program) = built.outcome.program.as_ref().filter(|_| built.outcome.ok) {
+        println!("The program: {}", program.display());
+    }
     Ok(built.outcome.ok)
 }
 
@@ -553,6 +569,17 @@ fn upload_file(args: &[String], paths: &Paths) -> Result<bool, String> {
             "{} is {}, and that is not the {}. Nothing was sent.",
             port.name, port.what, board.name
         ));
+    }
+    // The Upload button of the window does not send a sketch that still holds a
+    // placeholder where the name of a network goes. This tool is for testing boards, and
+    // what a board says to a placeholder is a thing to test: so it says so, and goes on.
+    let yours = liyab_core::placeholders::find(&source);
+    if !yours.is_empty() {
+        println!(
+            "This sketch still holds a placeholder on {}. The window would not send it: {}",
+            liyab_core::placeholders::lines(&yours),
+            liyab_core::placeholders::refusal(&yours)
+        );
     }
     let found = toolchain::look(paths);
     let name = std::path::Path::new(file)
@@ -630,11 +657,31 @@ fn listen(args: &[String], paths: &Paths) -> Result<bool, String> {
     let baud: u32 = argument(args, "--baud")
         .and_then(|text| text.parse().ok())
         .unwrap_or(115_200);
+    // What is typed and sent meanwhile, each line at its moment.
+    let seconds_of = |name: &str, otherwise: f32| {
+        argument(args, name).and_then(|text| text.parse().ok()).unwrap_or(otherwise)
+    };
+    let (after, apart) = (seconds_of("--after", 1.5), seconds_of("--apart", 1.5));
+    let mut to_say: std::collections::VecDeque<(f32, String)> = args
+        .iter()
+        .enumerate()
+        .filter(|(_, word)| *word == "--say")
+        .filter_map(|(at, _)| args.get(at + 1))
+        .enumerate()
+        .map(|(index, line)| (after + apart * index as f32, line.clone()))
+        .collect();
     println!("Listening on {} for {seconds:.0} s, as the serial monitor does.", port.label());
     let monitor = ports::Monitor::open(&port.name, baud)?;
     let started = std::time::Instant::now();
     let mut count = 0;
     while started.elapsed().as_secs_f32() < seconds {
+        if to_say.front().is_some_and(|(at, _)| started.elapsed().as_secs_f32() >= *at) {
+            if let Some((_, line)) = to_say.pop_front() {
+                // As the Send box of the window sends it: the line, and a line end.
+                monitor.send(&format!("{line}\n"));
+                println!("{:7.2} s  > {line}", started.elapsed().as_secs_f32());
+            }
+        }
         for line in monitor.poll() {
             count += 1;
             println!("{:7.2} s  {line}", started.elapsed().as_secs_f32());
@@ -647,6 +694,118 @@ fn listen(args: &[String], paths: &Paths) -> Result<bool, String> {
     }
     println!("{count} lines in {:.0} s.", started.elapsed().as_secs_f32());
     Ok(count > 0)
+}
+
+/// The words each step of each lesson marks in its lit lines, for a board: what a
+/// student's eye is drawn to. One line a step, and how many steps light lines in all.
+fn list_marks(args: &[String]) -> Result<bool, String> {
+    let board = match argument(args, "--board") {
+        Some(_) => board_named(args)?,
+        None => boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?,
+    };
+    let only = argument(args, "--only");
+    let (mut lit, mut marked, mut named) = (0, 0, 0);
+    for lesson in lessons::all() {
+        if !lesson.fits(board.family) || only.as_deref().is_some_and(|name| name != lesson.id) {
+            continue;
+        }
+        for (index, step) in lesson.steps.iter().enumerate() {
+            if step.focus.is_none() {
+                continue;
+            }
+            let Some(text) = lesson.program_at(index).and_then(|name| lesson.code_for(name, board)) else {
+                continue;
+            };
+            lit += 1;
+            let words: Vec<&str> = step.marks(&text).into_iter().map(|(from, to)| &text[from..to]).collect();
+            if !words.is_empty() {
+                marked += 1;
+            }
+            if step.mark.is_some() {
+                named += 1;
+            }
+            println!(
+                "{}/{} {}{}",
+                lesson.id,
+                index + 1,
+                if step.mark.is_some() { "(named) " } else { "" },
+                if words.is_empty() { "-".to_string() } else { words.join("  ") }
+            );
+        }
+    }
+    println!("{lit} steps light lines for the {}; {marked} of them mark words, {named} by name", board.name);
+    Ok(true)
+}
+
+/// The run of a sketch in the simulator, an operation a line: its number counted from
+/// nought, its line, how many functions deep it is, and what happened.
+fn show_trace(args: &[String]) -> Result<bool, String> {
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("trace wants a file: liyab-check trace sketch.rs --board ID")?;
+    let board = board_named(args)?;
+    let source = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let trace = liyab_core::debug::trace(&source, board, &[])?;
+    for (index, frame) in trace.frames.iter().enumerate() {
+        println!("{index:3}  line {:3}  depth {}  {}", frame.line, frame.depth(), frame.effect);
+    }
+    println!("{}", trace.end);
+    Ok(true)
+}
+
+/// What Lia answers to a question, printed as the window lays it out.
+fn ask(args: &[String]) -> Result<bool, String> {
+    use liyab_core::tutor::{self, Context};
+    let question = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("ask wants a question: liyab-check ask \"what is a slice\"")?;
+    let board = match argument(args, "--board") {
+        Some(_) => board_named(args)?,
+        None => boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?,
+    };
+    let source = match argument(args, "--sketch") {
+        Some(file) => std::fs::read_to_string(&file).map_err(|error| format!("{file}: {error}"))?,
+        None => examples::first(board).unwrap_or_default(),
+    };
+    let answer = tutor::ask(
+        question,
+        Context {
+            board,
+            source: &source,
+            help: None,
+            problem: None,
+            lesson: None,
+        },
+    );
+    println!("{}", answer.title);
+    println!("  says:  {}", answer.text);
+    if !answer.also.is_empty() {
+        println!("  also:  {}", answer.also);
+    }
+    for line in answer.more.lines() {
+        println!("  |  {line}");
+    }
+    println!(
+        "  voice: {}   manner: {:?}   lesson: {}   line: {}",
+        answer.voice.as_deref().unwrap_or("none"),
+        answer.manner,
+        answer.lesson.unwrap_or("none"),
+        answer.line.map_or("none".to_string(), |line| line.to_string())
+    );
+    if !answer.related.is_empty() {
+        let labels: Vec<&str> = answer.related.iter().map(|(label, _)| label.as_str()).collect();
+        println!("  next:  {}", labels.join(" | "));
+    }
+    if args.iter().any(|word| word == "--why") {
+        let (words, fits) = tutor::why(question);
+        println!("  words: {}", words.join(" "));
+        for (name, score, covers) in fits {
+            println!("  {score:5.2} fits, covers {covers:4.2}: {name}");
+        }
+    }
+    Ok(true)
 }
 
 fn main() -> ExitCode {
@@ -688,8 +847,21 @@ fn main() -> ExitCode {
                 Ok(true)
             }
         },
+        Some("ask") => ask(&args),
+        Some("marks") => list_marks(&args),
+        Some("trace") => show_trace(&args),
+        // Every line she speaks in Ask, for the tool that records her.
+        Some("ask-lines") => match args.get(1) {
+            Some(file) => std::fs::write(file, liyab_core::tutor::spoken_lines_as_json())
+                .map(|_| true)
+                .map_err(|error| format!("{file}: {error}")),
+            None => {
+                print!("{}", liyab_core::tutor::spoken_lines_as_json());
+                Ok(true)
+            }
+        },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] | ask-lines [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

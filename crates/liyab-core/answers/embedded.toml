@@ -1,0 +1,818 @@
+# The chip and what is wired to it.
+#
+# What Lia answers in Ask when a question is about one of these. `ask` is the ways the
+# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# sentences and holds no code that cannot be said. `more` is shown under it and not
+# spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
+# how she holds herself while she says it, and `see` names the notes beside this one.
+
+[[note]]
+id = "microcontroller"
+title = "What a microcontroller is"
+ask = "microcontroller|mcu|what is a microcontroller|chip|difference between microcontroller and computer|microprocessor|soc|what is inside"
+say = "A microcontroller is a whole small computer in one chip: a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers and a radio. It runs one program from the moment it gets power, with no operating system under it."
+lesson = "what-is-inside-the-chip"
+manner = "chip"
+see = ["flash-ram", "gpio", "registers"]
+
+[[note]]
+id = "flash-ram"
+title = "Flash and RAM"
+ask = "flash|ram|memory|rom|storage|how much memory|program memory|where is my program stored|out of memory|region overflowed"
+say = "Flash keeps the program, and keeps it without power. RAM is where the program works: it is faster, far smaller, and empty at every start. A value in a let lives in RAM. Text and tables that never change stay in flash. The bar under the editor shows how much of the flash a build takes."
+lesson = "the-memory-map"
+manner = "chip"
+see = ["stack", "heap", "eeprom"]
+
+[[note]]
+id = "stack"
+title = "The stack"
+ask = "stack|stack overflow|stack size|local variable memory|big array crash|where are variables stored|recursion crash"
+say = "The stack is the part of RAM where a function keeps its values while it runs, and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static."
+lesson = "the-memory-map"
+manner = "chip"
+see = ["heap", "flash-ram", "recursion"]
+
+[[note]]
+id = "heap"
+title = "The heap"
+ask = "heap|dynamic allocation|malloc|allocator|heap size|fragmentation|esp_alloc heap|allocate memory"
+say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out or break into pieces too small to use, hours into a run. So small programs do without one. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
+lesson = "heapless"
+manner = "chip"
+see = ["stack", "vec", "heapless"]
+
+[[note]]
+id = "registers"
+title = "Registers"
+ask = "register|registers|what is a register|memory mapped|peripheral register|row of switches|gpio register|control register"
+say = "A register is a row of switches at one address inside the chip: thirty-two of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers and the radio are all worked through registers. A sensor has registers of its own, reached over its bus."
+lesson = "a-register-is-a-row-of-switches"
+manner = "chip"
+see = ["volatile", "bits", "hal-pac"]
+
+[[note]]
+id = "volatile"
+title = "Writing to an address"
+ask = "volatile|read_volatile|write_volatile|raw pointer|write to address|address directly|register by hand|without hal|no hal|pointer to register|write to an address without a library|why volatile"
+say = "A register is reached by its address: a raw pointer, and write_volatile or read_volatile on it. Volatile means do it now, every time and exactly once: the compiler may not skip a write that nothing seems to read. It stands inside unsafe, because Rust cannot check that the address is right. The libraries do the same underneath."
+more = '''
+const GPIO_OUT: *mut u32 = 0x6000_4004 as *mut u32;
+unsafe { GPIO_OUT.write_volatile(1 << 8) };
+'''
+lesson = "blink-with-no-hal"
+manner = "chip"
+see = ["registers", "unsafe", "bits"]
+
+[[note]]
+id = "hal-pac"
+title = "HAL, PAC and board crates"
+ask = "hal|pac|bsp|esp-hal|embassy-rp|embassy-stm32|peripheral access crate|svd|svd2rust|layers|which crate for my chip"
+say = "Three layers sit between a sketch and the chip. A PAC names every register, and is made by a tool from the maker's description of the chip. A HAL is written on top of it and gives pins, buses and timers that are safe to use. A board crate, or the Liyab libraries, add the names of one board and its parts."
+lesson = "what-the-kit-does-for-you"
+manner = "crate"
+see = ["registers", "embedded-hal", "long-way"]
+
+[[note]]
+id = "gpio"
+title = "GPIO: the pins"
+ask = "gpio|pin|pins|digital pin|general purpose|what is gpio|pinMode|pin as output|pin as input|digital output|digital input"
+say = "A GPIO is a pin the program controls. As an output it drives its wire high, which is 3.3 volts here, or low, which is 0. As an input it reads which of the two the wire is at. Most pins can also be handed to a part inside the chip, such as a bus or a timer."
+more = '''
+let mut relay = board.output(PIN_A);
+relay.high();
+let door = board.input_pullup(PIN_B);
+if door.is_low() { /* closed */ }
+'''
+lesson = "pins-by-number"
+manner = "chip"
+see = ["pull-up", "output-current", "floating"]
+
+[[note]]
+id = "pull-up"
+title = "Pull-up and pull-down"
+ask = "pull up|pullup|pull-up|pull down|pulldown|internal pull up|resistor on button|why does button read low|input_pullup"
+say = "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, switched on from the program."
+more = '''
+let button = board.input_pullup(PIN_A);
+if button.is_low() {
+    println!("pressed");
+}
+'''
+lesson = "the-button"
+manner = "wire"
+see = ["floating", "button", "debounce"]
+
+[[note]]
+id = "floating"
+title = "A floating pin"
+ask = "floating pin|floating input|random readings|input changes by itself|noisy input|unconnected pin|reads random"
+say = "An input that is connected to nothing floats: it picks up whatever is near, even your hand, and reads high and low at random. Every input needs something that decides its level when the switch is open: a pull-up or a pull-down, inside the chip or on the board."
+lesson = "the-button"
+manner = "wire"
+see = ["pull-up", "button"]
+
+[[note]]
+id = "active-low"
+title = "Lit when low"
+ask = "active low|inverted|led inverted|why is led on when low|backwards led|lit when low|sink current|opposite"
+say = "Many boards wire their light between the supply and the pin, so it lights when the pin is low and goes dark when it is high. It is called active low. Nothing is wrong with the board. With the Liyab libraries you never see it: on means lit, whichever way the board is wired."
+lesson = "the-light"
+manner = "wire"
+see = ["led", "gpio"]
+
+[[note]]
+id = "led"
+title = "An LED and its resistor"
+ask = "led|resistor for led|which resistor|led burns|220 ohm|330 ohm|long leg|anode|cathode|led not lighting"
+say = "An LED lets current through one way only, from its long leg to its short one, and takes far too much if nothing limits it. Put a resistor in series: 220 to 330 ohms suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps."
+lesson = "an-led-of-your-own"
+manner = "wire"
+see = ["ohms-law", "output-current", "active-low"]
+
+[[note]]
+id = "ohms-law"
+title = "Ohm's law"
+ask = "ohm|ohms law|voltage current resistance|calculate resistor|V = IR|how much current|resistance|what is voltage|what is current|what is resistance"
+say = "Voltage is current times resistance. Turned round, the current through a resistor is the voltage across it divided by its ohms. So 3.3 volts across 330 ohms drives 10 milliamps. It is the one sum behind every resistor you choose."
+lesson = "an-led-of-your-own"
+manner = "wire"
+see = ["led", "voltage-divider"]
+
+[[note]]
+id = "output-current"
+title = "How much a pin can drive"
+ask = "current limit|how much current pin|pin current|drive a motor from a pin|max current|pin too weak|burn a pin|milliamps per pin"
+say = "A pin can give a few milliamps: enough for an LED or the input of another chip, and nothing more. A motor, a relay coil or a strip of lights takes far more and would damage it. Let the pin switch a transistor or a driver board, and let that carry the load from its own supply."
+lesson = "a-dc-motor"
+manner = "warn"
+see = ["transistor", "relay", "motor"]
+
+[[note]]
+id = "transistor"
+title = "A transistor as a switch"
+ask = "transistor|mosfet|npn|switch a load|drive a load|2n2222|bjt|logic level mosfet|high current"
+say = "A transistor lets a pin switch a current many times larger than it can give. The pin goes through a resistor to the base of an NPN transistor, or straight to the gate of a logic-level MOSFET. The load sits between its supply and the transistor, and the grounds are joined."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["output-current", "relay", "flyback", "common-ground"]
+
+[[note]]
+id = "relay"
+title = "A relay"
+ask = "relay|relay module|switch mains|ac load|switch a lamp|normally open|normally closed|opto|clicking"
+say = "A relay is a switch worked by a small coil, so a 3.3 volt pin can turn on something with a supply of its own. Use a relay module, which has the transistor and the diode on it. Many are active low. Mains voltage can kill: do not wire it unless someone trained checks your work."
+more = '''
+let mut relay = board.output(PIN_A);
+relay.high();
+'''
+lesson = "a-relay"
+manner = "warn"
+see = ["transistor", "flyback", "active-low"]
+
+[[note]]
+id = "flyback"
+title = "The diode across a coil"
+ask = "flyback|diode across motor|diode across relay|back emf|inductive kick|voltage spike|freewheeling diode|resets when motor stops"
+say = "A coil pushes back when its current is cut: a motor or a relay throws a spike of high voltage that can kill the transistor or reset the chip. A diode across the coil, pointing against the supply, gives that current a path. Driver boards and relay modules have it built in."
+lesson = "a-dc-motor"
+manner = "warn"
+see = ["relay", "motor", "transistor"]
+
+[[note]]
+id = "common-ground"
+title = "A common ground"
+ask = "ground|common ground|gnd|connect grounds|two power supplies|no reading|garbage values wiring|shared ground"
+say = "A voltage is always between two points. For two boards or supplies to understand each other, their grounds must be joined, so that high and low are measured from the same place. A sensor on its own supply with no ground wire to the board gives nonsense."
+manner = "wire"
+see = ["levels", "regulator"]
+
+[[note]]
+id = "levels"
+title = "3.3 volts and 5 volts"
+ask = "3.3v|5v|logic level|level shifter|5 volt sensor|voltage levels|is 5v safe|tolerant|level converter"
+say = "These boards work at 3.3 volts, and most of their pins are harmed by more. A part that runs on 5 volts and answers with 5 volt signals needs a level shifter or a voltage divider on each line coming back. Outputs from the board usually read as high to a 5 volt part without help."
+manner = "warn"
+see = ["voltage-divider", "common-ground", "regulator"]
+
+[[note]]
+id = "voltage-divider"
+title = "A voltage divider"
+ask = "voltage divider|divider|two resistors|measure battery|reduce voltage|scale voltage|read 5v on adc|measure 12v"
+say = "Two resistors in a row between a voltage and ground give a share of it at the point between them: the lower resistor over the sum of both. It brings a voltage that is too high down to what a pin can measure. Two equal resistors give half."
+lesson = "reading-a-battery"
+manner = "wire"
+see = ["adc", "ohms-law", "levels"]
+
+[[note]]
+id = "adc"
+title = "ADC: measuring a voltage"
+ask = "adc|analog|analog read|analogRead|analog input|measure voltage|potentiometer reading|12 bit|resolution|analog to digital"
+say = "An ADC turns a voltage on a pin into a number. With twelve bits it counts from 0 to 4,095 across its range. Only some pins have one. The Liyab libraries give the answer in millivolts, or as a share of the range in thousandths, so the same sketch works on every chip."
+more = '''
+let knob = board.analog(PIN_A);
+println!("{} mV", knob.millivolts());
+'''
+lesson = "analog-input"
+manner = "chip"
+see = ["voltage-divider", "noise", "dac"]
+
+[[note]]
+id = "noise"
+title = "Readings that jump about"
+ask = "noise|noisy|unstable reading|jumps|fluctuating|smoothing|average|filter|moving average|jitter in readings"
+say = "A measured value never stands quite still. Take several readings and use their mean, or let each new one move a running value a little way: both calm it at the price of answering later. Short wires, a common ground and a small capacitor at the sensor help at the source."
+more = '''
+let mut total = 0;
+for _ in 0..8 {
+    total += knob.millivolts();
+    wait_ms(2);
+}
+let calm = total / 8;
+'''
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["adc", "debounce"]
+
+[[note]]
+id = "dac"
+title = "Analog output"
+ask = "dac|analog output|analogWrite|output a voltage|digital to analog|true analog"
+say = "Most pins can only be high or low. A voltage in between is faked by PWM: switching fast and changing how much of the time the pin is high, which dims a light or slows a motor well. A few chips have a DAC, which gives a real steady voltage on one or two pins."
+lesson = "pwm"
+manner = "chip"
+see = ["pwm", "adc"]
+
+[[note]]
+id = "pwm"
+title = "PWM"
+ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|motor speed|analogWrite pwm|frequency|analogwrite|analog write|fade an led"
+say = "PWM switches a pin on and off faster than the eye or a motor can follow. The share of each round that it is on is the duty: at a quarter an LED looks dim, at full it is bright. The rounds per second are the frequency. A servo reads the length of the on time instead."
+lesson = "pwm"
+manner = "time"
+see = ["dac", "servo", "motor"]
+
+[[note]]
+id = "servo"
+title = "How a servo is told its angle"
+ask = "servo|servo angle|sg90|servo jitter|servo pulse|servo not moving|1.5 ms|servo power|servo twitch"
+say = "A hobby servo gets a pulse fifty times a second, and the length of the pulse is the angle: about one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give: feed it from 5 volts of its own and join the grounds, or the board resets."
+more = '''
+let mut servo = Servo::new(board.pin(PIN_A));
+servo.turn_to(90, 500);
+'''
+lesson = "a-servo"
+manner = "wire"
+see = ["pwm", "regulator", "common-ground"]
+
+[[note]]
+id = "motor"
+title = "Driving a motor"
+ask = "motor|dc motor|h bridge|l298|l293|tb6612|motor driver|reverse a motor|motor direction|motor speed"
+say = "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both: two pins set the direction, and PWM on a third sets the speed. The motor gets its own supply through the driver, with the grounds joined."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["pwm", "output-current", "flyback", "stepper"]
+
+[[note]]
+id = "stepper"
+title = "A stepper motor"
+ask = "stepper|stepper motor|28byj|uln2003|steps per revolution|a4988|step and direction|half step"
+say = "A stepper turns one small fixed step each time its coils are switched in order, so the program always knows how far it went. A driver board carries the current. The small 28BYJ-48 with its ULN2003 board takes four pins and about two thousand steps for one turn."
+more = '''
+let mut stepper = Stepper::new([board.pin(PIN_A), board.pin(PIN_B), board.pin(PIN_C), board.pin(PIN_D)]);
+stepper.turn(90);
+'''
+lesson = "a-stepper-motor"
+manner = "wire"
+see = ["motor", "output-current"]
+
+[[note]]
+id = "button"
+title = "Reading a button"
+ask = "button|push button|switch|read a button|button press|is pressed|digitalRead|button not working"
+say = "Wire a button between a pin and ground and turn on the pull-up: the pin reads low while it is held. To do a thing once for each press, act on the change from up to down, not on the level. The Liyab libraries have was_pressed for that, which also waits out the bounce."
+more = '''
+if board.button.was_pressed() {
+    board.led.toggle();
+}
+'''
+lesson = "the-button"
+manner = "wire"
+see = ["pull-up", "debounce", "interrupts"]
+
+[[note]]
+id = "debounce"
+title = "Debouncing"
+ask = "debounce|bounce|bouncing|button triggers twice|multiple presses|double press|contact bounce|chatter"
+say = "The contacts of a button bounce for a few thousandths of a second, and a fast chip sees each bounce as a press. Debouncing is taking a change only when it has stayed for a while: read, wait ten to twenty milliseconds, read again. A small capacitor across the button does it in hardware."
+lesson = "debouncing"
+manner = "time"
+see = ["button", "noise", "interrupts"]
+
+[[note]]
+id = "interrupts"
+title = "Interrupts"
+ask = "interrupt|interrupts|isr|interrupt handler|attachInterrupt|external interrupt|rising edge|falling edge|react immediately|interrupt service routine"
+say = "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. Keep the function tiny: set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded."
+lesson = "a-button-by-interrupt"
+manner = "chip"
+see = ["static-mut", "polling", "debounce"]
+
+[[note]]
+id = "polling"
+title = "Polling or interrupts?"
+ask = "polling|poll|check in a loop|interrupt vs polling|which is better interrupt or loop|busy loop"
+say = "Polling is asking again and again in the loop: is the button down now? It is simple, and enough when the loop comes round fast. An interrupt is for what must not be missed or must be timed exactly. With async, a task simply awaits the pin, which is as readable as polling and as prompt as an interrupt."
+lesson = "async-pins"
+manner = "idea"
+see = ["interrupts", "async", "millis-pattern"]
+
+[[note]]
+id = "timers"
+title = "Timers"
+ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|timer interrupt|measure time|stopwatch"
+say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. millis and micros in the Liyab libraries read one that has run since the board started."
+more = '''
+let started = millis();
+// ...
+let took = millis() - started;
+'''
+lesson = "time-and-printing"
+manner = "time"
+see = ["millis-pattern", "pwm", "clock"]
+
+[[note]]
+id = "millis-pattern"
+title = "Doing two things without waiting"
+ask = "millis|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
+say = "A wait stops everything. To blink a light and still watch a button, do not wait: note the time, and each time round the loop ask whether enough has passed. The Liyab libraries have a word that keeps the time for you, Every. Past two or three jobs, async tasks say the same thing more plainly."
+more = '''
+let mut blink = Every::ms(500);
+loop {
+    if blink.is_due() {
+        board.led.toggle();
+    }
+    if board.button.was_pressed() {
+        println!("pressed");
+    }
+}
+'''
+lesson = "every-so-often"
+manner = "time"
+see = ["blocking", "async", "state-machine"]
+
+[[note]]
+id = "state-machine"
+title = "A state machine"
+ask = "state machine|states|finite state machine|fsm|traffic light logic|sequence of steps|modes|mode switching"
+say = "A state machine is a program that is always in one of a few named states, and moves between them when something happens. An enum names the states and a match in the loop says what each does and when it moves on. It keeps a program that does things in order from turning into a knot of flags."
+more = '''
+enum Light { Red, Green, Amber }
+let mut now = Light::Red;
+loop {
+    now = match now {
+        Light::Red => { wait_ms(3000); Light::Green }
+        Light::Green => { wait_ms(3000); Light::Amber }
+        Light::Amber => { wait_ms(1000); Light::Red }
+    };
+}
+'''
+lesson = "enums"
+manner = "idea"
+see = ["enums", "match", "millis-pattern"]
+
+[[note]]
+id = "clock"
+title = "The clock of a chip"
+ask = "clock|clock speed|mhz|crystal|oscillator|cpu frequency|pll|how fast is the chip|clock tree"
+say = "Everything in the chip moves in step with a clock: a crystal or an oscillator inside, multiplied up to the speed the processor runs at. An ESP32-C3 runs at 160 million steps a second, an RP2040 at 125 million. Baud rates and timers are all counted from it, so the libraries set it first."
+lesson = "what-is-inside-the-chip"
+manner = "chip"
+see = ["timers", "sleep"]
+
+[[note]]
+id = "sleep"
+title = "Sleep and saving power"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|light sleep|save battery|current consumption|microamps"
+say = "A chip that waits in a loop burns power all the while. Asleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. In deep sleep an ESP32 forgets nearly everything and starts again from the top on waking, so it measures, sends, and sleeps again."
+lesson = "deep-sleep"
+manner = "chip"
+see = ["battery", "clock", "wifi-power"]
+
+[[note]]
+id = "battery"
+title = "Running from a battery"
+ask = "battery|lipo|18650|power bank|how long will it run|battery powered|charge|tp4056|milliamp hours|power from battery"
+say = "A battery's size is in milliamp hours: divide it by the current the board draws to get the hours it lasts. A lithium cell gives 4.2 volts down to about 3, so it goes through a regulator to make 3.3. Never charge one without a proper charger board. Sleeping between readings is what makes weeks out of days."
+lesson = "reading-a-battery"
+manner = "wire"
+see = ["sleep", "regulator", "voltage-divider"]
+
+[[note]]
+id = "regulator"
+title = "Power for the board"
+ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|brown out|brownout|board resets"
+say = "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power: give the hungry part a supply of its own."
+manner = "wire"
+see = ["battery", "servo", "decoupling", "common-ground"]
+
+[[note]]
+id = "decoupling"
+title = "The small capacitor by a chip"
+ask = "capacitor|decoupling|bypass capacitor|100nf|0.1uf|capacitor near chip|noise on power|electrolytic"
+say = "A chip draws current in sudden gulps, and the wire to it cannot keep up. A small capacitor right at its supply pins, 100 nanofarads by custom, is a little store that fills the gulps. Modules have theirs on board. On a breadboard, a larger one across the supply rails steadies motors and radios."
+manner = "wire"
+see = ["regulator", "noise"]
+
+[[note]]
+id = "uart"
+title = "UART: serial"
+ask = "uart|serial|rx|tx|baud|baud rate|115200|9600|serial port|rs232|garbage characters|serial communication|usart"
+say = "A UART sends bytes one bit after another on one wire, with no clock wire: both ends agree on the speed beforehand, the baud rate. TX of one side goes to RX of the other, and the grounds are joined. Strange letters on the screen nearly always mean the two speeds differ."
+lesson = "uart"
+manner = "wire"
+see = ["serial", "usb", "common-ground"]
+
+[[note]]
+id = "serial"
+title = "The serial monitor"
+ask = "serial monitor|monitor|see output|print to computer|where does println go|nothing in serial monitor|serial empty|com port output"
+say = "println! sends a line of text from the chip to the computer over the USB cable, and the Serial tab under the editor shows it. It is the first tool for finding a mistake: print the value you are unsure of. If nothing comes, check that the port at the top is this board's and that no other program has it open."
+more = '''
+println!("reading = {}", reading);
+'''
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["typed-lines", "format", "ports", "debugging"]
+
+[[note]]
+id = "usb"
+title = "USB on these boards"
+ask = "usb|usb cable|usb serial|cdc|charge only cable|no com port|cable|driver|ch340|cp2102|usb to serial"
+say = "The cable does three jobs: power, putting a program on the board, and carrying what the program prints. Some chips speak USB themselves, and others go through a small converter chip that may need a driver. A cable made only for charging has no data wires: if no port appears, try another cable first."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["ports", "boot-mode", "serial"]
+
+[[note]]
+id = "i2c"
+title = "I2C"
+ask = "i2c|iic|twi|sda|scl|i2c address|two wire|i2c pull up|i2c not working|no ack|address 0x"
+say = "I2C joins many parts to a board with two wires: SDA for the data and SCL for the clock. Each part has an address, and the board speaks to one at a time by it. Both wires need a pull-up resistor, which most modules have. If a part does not answer, scan the bus to see which addresses do."
+more = '''
+let bus = board.i2c(SDA, SCL);
+for address in bus.scan() {
+    println!("0x{:02x}", address);
+}
+'''
+lesson = "i2c"
+manner = "wire"
+see = ["i2c-scan", "spi", "pull-up"]
+
+[[note]]
+id = "i2c-scan"
+title = "Finding a part on the bus"
+ask = "i2c scan|scan the bus|find address|what address is my sensor|scanner|device not found|no device|NoAnswer"
+say = "A scan asks every address on the bus in turn whether anyone is there, and lists those that answer. No answer at all means wiring: SDA and SCL swapped, no power, or no ground. An answer at another address than you expected means the module has an address jumper, or is another part."
+lesson = "scanning-the-bus"
+manner = "fix"
+see = ["i2c", "common-ground"]
+
+[[note]]
+id = "spi"
+title = "SPI"
+ask = "spi|mosi|miso|sck|chip select|cs pin|spi mode|clock polarity|sd card|fast bus|four wire"
+say = "SPI is a fast bus with a clock wire, a wire each way for data, and one select wire for each part: the board pulls a part's select low to speak to it. There are no addresses. The clock has four modes, and the part's datasheet says which. Displays, SD cards and radios use it."
+lesson = "spi"
+manner = "wire"
+see = ["i2c", "uart", "shift-register"]
+
+[[note]]
+id = "one-wire"
+title = "1-Wire"
+ask = "1-wire|one wire|onewire|ds18b20|dallas|single wire sensor|4.7k resistor"
+say = "1-Wire carries data and can even carry power on a single wire, with a 4.7 kilohm pull-up on it. Each part has a number of its own burnt in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with."
+more = '''
+let mut thermometer = Ds18b20::new(board.pin(PIN_A));
+if let Some(reading) = thermometer.read() {
+    println!("{} C", reading.whole());
+}
+'''
+lesson = "one-wire"
+manner = "wire"
+see = ["i2c", "pull-up"]
+
+[[note]]
+id = "shift-register"
+title = "More outputs from three pins"
+ask = "shift register|74hc595|more outputs|not enough pins|expand pins|io expander|pcf8574|more pins|port expander"
+say = "When the pins run out, a shift register turns three of them into eight outputs: bits are clocked in one after another, and a latch shows them all at once. Registers chain for more. An I2C expander such as the PCF8574 gives eight pins that can also be inputs, on a bus you may already have."
+lesson = "a-shift-register"
+manner = "wire"
+see = ["spi", "i2c", "multiplexing"]
+
+[[note]]
+id = "multiplexing"
+title = "Multiplexing"
+ask = "multiplex|multiplexing|led matrix|seven segment|keypad scanning|rows and columns|charlieplexing|scan a matrix"
+say = "Multiplexing drives many things with few pins by lighting or reading them one group at a time, faster than can be seen. A keypad is read a row at a time, and an LED matrix is lit a row at a time. The eye joins the rows into one steady picture."
+lesson = "a-keypad"
+manner = "idea"
+see = ["shift-register", "pwm"]
+
+[[note]]
+id = "endianness"
+title = "Which byte comes first"
+ask = "endian|endianness|little endian|big endian|byte order|combine two bytes|high byte low byte|msb|lsb"
+say = "A number larger than a byte is sent as several bytes, and the order is a choice. Big endian sends the most significant first, as most sensors do. Little endian sends the least first, as these chips store them. from_be_bytes and from_le_bytes put a number back together either way."
+more = '''
+let raw = [0x01, 0xF4];
+let value = u16::from_be_bytes(raw); // 500
+'''
+lesson = "reading-a-register"
+manner = "count"
+see = ["bits", "hex-binary", "i2c"]
+
+[[note]]
+id = "twos-complement"
+title = "Negative numbers from a sensor"
+ask = "negative|negative temperature|signed|twos complement|two's complement|i16 from bytes|wrong negative value|sign bit|65535"
+say = "A sensor gives a reading below zero in two's complement: the top bit means minus. Read into an unsigned type, a small negative number shows up as a huge one, like 65,535 for minus one. Put the bytes together as the signed type the datasheet names, usually i16, and it comes out right."
+more = '''
+let value = i16::from_be_bytes([high, low]);
+'''
+lesson = "reading-a-register"
+manner = "count"
+see = ["endianness", "integers"]
+
+[[note]]
+id = "checksum"
+title = "Checksums and CRC"
+ask = "checksum|crc|crc8|crc16|data corrupted|verify data|parity|bad reading from sensor|data integrity"
+say = "A checksum is a small number sent after the data, worked out from it. The receiver works it out again: if the two differ, something changed on the way and the reading is thrown out. A CRC is a stronger kind. The DHT22 and the DS18B20 send one, and a driver that gives nothing has seen it fail."
+lesson = "a-dht22"
+manner = "count"
+see = ["uart", "one-wire"]
+
+[[note]]
+id = "eeprom"
+title = "Keeping a value without power"
+ask = "eeprom|save a setting|store data permanently|remember after reset|non volatile|flash storage|nvs|keep value after power off|write cycles|save a value when power is off|remember a value|keep a value|store settings|save settings|persistent|remember after power off"
+say = "What is in RAM is gone when the power goes. To keep a setting, write it to memory that holds: an EEPROM chip on the I2C bus, or a part of the chip's own flash set aside for it. Such memory wears out after many thousands of writes, so save when a value changes, not every time round the loop."
+lesson = "memory-that-survives"
+manner = "chip"
+see = ["flash-ram", "i2c"]
+
+[[note]]
+id = "watchdog"
+title = "The watchdog"
+ask = "watchdog|wdt|watchdog reset|keeps resetting|feed the watchdog|program hangs recover|task watchdog"
+say = "A watchdog is a timer that restarts the chip unless the program resets it in time. A program that has hung stops doing so, and the board recovers by itself. It is how a device runs for months unattended. A loop that never gives the watchdog its turn causes a restart by mistake."
+manner = "chip"
+see = ["reset", "panic"]
+
+[[note]]
+id = "reset"
+title = "Why a board restarts"
+ask = "reset|restart|reboot|keeps restarting|boot loop|reset reason|resets randomly|board restarts"
+say = "A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where."
+manner = "fix"
+see = ["watchdog", "regulator", "panic"]
+
+[[note]]
+id = "boot-mode"
+title = "The BOOT button"
+ask = "boot|boot button|boot mode|download mode|hold boot|bootloader|bootsel|upload fails connecting|flash mode"
+say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. When a program has locked the board up, hold BOOT while you plug it in or press reset: the chip then waits for an upload and runs nothing of its own."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["upload", "usb", "strapping-pins"]
+
+[[note]]
+id = "strapping-pins"
+title = "Pins with a job at start"
+ask = "strapping|strapping pins|pins i should not use|gpio0|gpio9|gpio2|boot fails with sensor|which pins are safe|reserved pins|flash pins"
+say = "A few pins are read by the chip at the moment it starts, to decide how to boot, and a few more are wired to its flash memory. A part that pulls one of them the wrong way keeps the board from starting. The Board tab marks them. Use the others first."
+lesson = "pins-that-are-not-free"
+manner = "warn"
+see = ["boot-mode", "gpio"]
+
+[[note]]
+id = "upload"
+title = "Verify and Upload"
+ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board"
+say = "Verify builds the program for the board you chose and touches nothing: it tells you whether the Rust is right. Upload builds it and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["boot-mode", "first-build", "ports"]
+
+[[note]]
+id = "debugging"
+title = "Finding a mistake"
+ask = "debug|debugging|find a bug|not working|why doesn't it work|troubleshoot|program does nothing|how to debug"
+say = "Make the program tell you what it sees. Print a value just before the line you doubt, and blink the light where you think the program should get to. Change one thing at a time and try again. Halve the problem: comment out half and see which half holds it. Step through lets you watch a sketch a line at a time, with no board."
+more = '''
+println!("got here, reading = {}", reading);
+'''
+lesson = "finding-a-mistake"
+manner = "fix"
+see = ["serial", "simulator", "errors"]
+
+[[note]]
+id = "datasheet"
+title = "Reading a datasheet"
+ask = "datasheet|data sheet|how to read a datasheet|pinout of sensor|register map|specifications|absolute maximum"
+say = "A datasheet is the maker's account of a part. Four places are enough to begin with: the pinout, the supply voltage and absolute maximum ratings, the bus address and timing, and the register map, which says what each byte means. The Liyab libraries were written from those pages."
+lesson = "reading-a-register"
+manner = "idea"
+see = ["registers", "i2c", "levels"]
+
+[[note]]
+id = "breadboard"
+title = "A breadboard"
+ask = "breadboard|how breadboard works|jumper wires|rails|loose connection|prototype|solderless"
+say = "On a breadboard the holes of each short row of five are joined, and the long rails down the sides are joined along their length, for power and ground. The gap down the middle separates the two halves, so a chip sits across it. Many faults are a wire one hole off, or a rail that is split halfway."
+manner = "wire"
+see = ["common-ground", "led"]
+
+[[note]]
+id = "analog-sensors"
+title = "Sensors that give a voltage"
+ask = "ldr|photoresistor|thermistor|potentiometer|soil moisture|gas sensor|mq2|analog sensor|light sensor|knob"
+say = "Many simple sensors are a resistor that changes: with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply, and a little arithmetic or a table turns it into the thing measured."
+more = '''
+let knob = board.analog(PIN_A);
+let share = knob.per_mille(); // 0 to 1000
+'''
+lesson = "a-knob"
+manner = "wire"
+see = ["adc", "voltage-divider", "noise"]
+
+[[note]]
+id = "distance"
+title = "Measuring distance by sound"
+ask = "ultrasonic|hc-sr04|distance sensor|measure distance|echo|trigger|sonar|range finder"
+say = "An ultrasonic sensor sends a click too high to hear and times the echo. Sound covers about a third of a millimetre in a microsecond, there and back, so the time gives the distance. The HC-SR04 answers at 5 volts: its echo line needs a divider before a 3.3 volt pin."
+more = '''
+let mut sonar = Ultrasonic::new(board.pin(PIN_A), board.pin(PIN_B));
+if let Some(distance) = sonar.distance_cm() {
+    println!("{} cm", distance);
+}
+'''
+lesson = "distance-by-sound"
+manner = "wire"
+see = ["levels", "voltage-divider", "option"]
+
+[[note]]
+id = "neopixel"
+title = "Coloured lights on one wire"
+ask = "neopixel|ws2812|rgb led strip|addressable led|led strip|pixel|colour led on board|sk6812"
+say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its colour as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light: there, the Liyab libraries let you give it a colour."
+more = '''
+board.led.colour(255, 60, 0);
+'''
+lesson = "the-light"
+manner = "wire"
+see = ["pwm", "regulator"]
+
+[[note]]
+id = "fixed-point"
+title = "Fractions without floats"
+ask = "fixed point|without float|tenths|avoid floating point|integer math|scale by 1000|millivolts instead of volts"
+say = "Keep a fraction as a whole number of a smaller unit: tenths of a degree, millivolts, thousandths. Multiply before you divide so nothing is lost, and use a wider type for the middle of the sum so it cannot overflow. It is exact, fast, and needs no float hardware."
+more = '''
+let millivolts = raw * 3300 / 4095;
+println!("{}.{:03} V", millivolts / 1000, millivolts % 1000);
+'''
+lesson = "fractions"
+manner = "count"
+see = ["floats", "division", "overflow"]
+
+[[note]]
+id = "optimisation"
+title = "The size and speed of a build"
+ask = "optimize|optimisation|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster"
+say = "The compiler can build for speed, for size, or for easy debugging. Liyab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in: formatting floats and large tables are the usual weight."
+lesson = "what-a-build-says"
+manner = "tool"
+see = ["flash-ram", "first-build"]
+
+[[note]]
+id = "first-build"
+title = "Why the first build is slow"
+ask = "first build|slow build|build takes long|compiling takes minutes|why so slow|cargo slow|waiting for build"
+say = "The first build for a board compiles every crate the board needs, once, and that takes minutes. The results are kept, so the next build compiles only your sketch and takes seconds. A new board, or a crate added from the Libraries list, means some more to build the first time."
+lesson = "what-a-build-says"
+manner = "tool"
+see = ["upload", "crates"]
+
+[[note]]
+id = "ports"
+title = "Ports"
+ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognised|not recognized|computer does not see the board|no board shows"
+say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it. No port at all usually means the cable."
+lesson = "the-bar-at-the-top"
+manner = "tool"
+see = ["usb", "serial", "upload"]
+
+[[note]]
+id = "typed-lines"
+title = "Typing to the board: heard"
+ask = "read what i type|read serial|serial read|serial input|read input|input from the computer|send text to the board|send a command|type a command|typed line|typed lines|keyboard input|read a line|read line|readline|get input|user input|how does the board hear|talk to the board|send to the board|serial available|read string|parse a number i typed|command from the monitor|read what i type in the serial monitor|type in the serial monitor|read from the serial monitor|send from the serial monitor|serial monitor send box|read a number from the keyboard|read a number|enter a number|type a number|keyboard"
+say = "The serial monitor has a box at the bottom with a Send button. What you type there goes down the cable to the board, and the word heard gives it to your sketch, a whole line at a time. Ask it every time round the loop: most times it gives nothing. A line can be compared with a word, or read as a number."
+more = '''
+if let Some(line) = heard() {
+    if line.is("on") {
+        board.led.on();
+    }
+}
+'''
+lesson = "the-board-listens"
+manner = "tool"
+see = ["serial", "option", "millis-pattern"]
+
+[[note]]
+id = "threads"
+title = "Threads and tasks"
+ask = "thread|threads|multithreading|multi threading|run in parallel|parallel|two loops|second loop|background task|run at the same time|concurrency|concurrent"
+say = "A thread is a line of work that runs beside another, with an operating system switching between them. A small chip has no operating system, so a sketch has one line of work: main and its loop. To do things side by side it asks an Every whether it is time yet, or it uses async tasks, which take turns each time one of them waits."
+lesson = "every-so-often"
+manner = "idea"
+see = ["millis-pattern", "async", "executor"]
+
+[[note]]
+id = "dma"
+title = "DMA: data moved without the processor"
+ask = "dma|direct memory access|move data without the cpu|dma channel|dma transfer"
+say = "DMA is short for direct memory access. It is a part of the chip that moves data between a peripheral and memory by itself, while the processor does something else. A program says where from, where to and how much, and is told when it is done. It is how fast things are fed: sound, a long strip of lights, a display."
+manner = "chip"
+see = ["interrupts", "spi", "hal-pac"]
+
+[[note]]
+id = "temperature"
+title = "Measuring temperature"
+ask = "temperature sensor|read a temperature|read a temperature sensor|thermometer|how warm|how hot|measure temperature|celsius"
+say = "There are many ways to measure temperature, and the Liyab libraries have six parts for it. A DS18B20 is on one wire and can go on a long cable. A DHT22 gives humidity too. On the two wires of the bus there are the LM75, the AHT20, the SHT31 and the BME280, which also gives the pressure of the air. Each has a card in the Libraries list, with its wiring and its lines."
+lesson = "a-sensor-in-three-lines"
+manner = "wire"
+see = ["sensor-nothing", "one-wire", "i2c"]
+
+[[note]]
+id = "rtc"
+title = "A clock that keeps the time"
+ask = "rtc|real time clock|ds3231|ds1307|keep the time|clock module|date and time|time without wifi|what is an rtc"
+say = "A chip counts time from the moment it starts, and forgets it when the power goes. A real time clock is a small part with a battery of its own that goes on counting the days and the hours. The DS3231 is a good one, on the two wires of the bus, and the Liyab libraries read it by that name. With Wi-Fi, a board can ask the network for the time instead."
+lesson = "a-real-time-clock"
+manner = "time"
+see = ["ntp", "i2c", "millis-pattern"]
+
+[[note]]
+id = "multimeter"
+title = "A multimeter"
+ask = "multimeter|measure voltage with a meter|measure resistance|continuity|tester|voltmeter|check a wire|is the wire broken"
+say = "A multimeter is the first tool to buy. Set to volts, it tells you whether a part really gets its 3.3 volts. Set to the beep, it tells you whether two points are joined, which finds a loose wire or a wrong row of the breadboard in seconds. Measure before you blame the program: many faults are in the wiring."
+manner = "tool"
+see = ["breadboard", "common-ground", "debugging"]
+
+[[note]]
+id = "oscilloscope"
+title = "Seeing a signal: scope, logic analyser"
+ask = "oscilloscope|logic analyzer|logic analyser|see a signal|see the pulses|waveform|signal on a wire"
+say = "A multimeter shows a voltage that stands still. A signal that changes thousands of times a second needs a tool that draws it over time. An oscilloscope draws the voltage itself, with its shape and its noise. A logic analyser draws only high and low, on many wires at once, and can name the bytes of a bus for you. A small one costs little and plugs into USB."
+manner = "tool"
+see = ["multimeter", "uart", "i2c"]
+
+[[note]]
+id = "soldering"
+title = "Soldering"
+ask = "solder|soldering|solder pins|header pins|soldering iron|how to solder|pins are loose"
+say = "Many boards come with their pins loose, and the pins have to be soldered on before the board sits firmly in a breadboard. Heat the pad and the pin together for a second or two, then feed the solder to the joint and not to the iron. A good joint is a small shiny cone. Work where the air moves, and wash your hands after."
+manner = "wire"
+see = ["breadboard", "multimeter"]
+
+[[note]]
+id = "schematic"
+title = "Schematics and circuit boards"
+ask = "schematic|circuit diagram|read a schematic|pcb|printed circuit board|circuit board|wiring diagram|kicad"
+say = "A schematic is the drawing of a circuit: each part is a symbol, and each line is a wire. Lines that share a name are joined, even when no line is drawn between them. A printed circuit board, a PCB, is the same circuit made real, with copper tracks in place of the wires. Read a schematic from where the power comes in, then follow one signal at a time."
+manner = "idea"
+see = ["datasheet", "breadboard", "common-ground"]
+
+[[note]]
+id = "uf2"
+title = "UF2: a program as a file"
+ask = "uf2|uf2 file|rpi-rp2|board as a drive|drag and drop a program|copy a file to the board|bootsel drive|why is my board a drive"
+say = "An RP2040 takes its program as a file. Started with BOOT held down, the board shows up on the computer as a small drive, and a file of the kind UF2 that is copied onto it becomes its program. When you press Upload, Liyab makes that file, asks the board to become a drive, and copies it. A board that does not answer is plugged in again with BOOT held down."
+lesson = "a-board-that-is-a-drive"
+manner = "tool"
+see = ["upload", "boot-mode", "ports"]
+
+[[note]]
+id = "espflash"
+title = "espflash: the tool that uploads"
+ask = "espflash|esptool|flash tool|flashing|flash the chip|what uploads the program|what is flashing"
+say = "espflash is the program that puts a build onto a chip of the ESP32 family. It talks to a small loader inside the chip over the USB cable, sends the program in pieces, checks them, and restarts the chip. Liyab runs it for you when you press Upload, and shows what it says in the Output tab. When it cannot reach the chip, hold BOOT and try again."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["upload", "boot-mode", "ports"]

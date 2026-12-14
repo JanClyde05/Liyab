@@ -16,7 +16,7 @@ use liyab_core::paths::{file_name, Paths};
 use liyab_core::ports::{self, Monitor, Port};
 use liyab_core::runner::{self, Diagnostic, Event, Job, Kind, Level, Outcome};
 use liyab_core::toolchain::{self, Found};
-use liyab_core::{examples, project, upload};
+use liyab_core::{examples, placeholders, project, upload};
 use crate::outro::{Leaving, Tuck};
 use liyab_mascot::{Mood, Pose};
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -215,6 +215,9 @@ pub struct LessonRun {
     pub uploads_before: u32,
     /// How many questions Lia had been asked when the step was shown.
     pub asks_before: u32,
+    /// How many words had been looked into, and how many definitions gone to, when the
+    /// step was shown.
+    pub looks_before: (u32, u32),
     /// Whether what the step asks for was seen to be done. It stays done.
     pub ticked: bool,
     /// The choice picked for the step's question.
@@ -254,6 +257,11 @@ pub struct Trouble {
     /// a tool found where another was expected. It is in plain words already. The card
     /// shows it in the place of what the failure means in general.
     pub said: Option<String>,
+    /// The line of the sketch to go to, when nothing failed: something of the student's
+    /// own still has to be written there before an upload makes sense, the name of their
+    /// network in the place of a placeholder. The card is amber then and not red, and
+    /// it has a button that goes to that line.
+    pub before: Option<usize>,
 }
 
 impl Trouble {
@@ -327,6 +335,9 @@ pub struct App {
     pub highlighter: Highlighter,
     /// A line to put the cursor on and bring into view, counted from one.
     pub jump_to: Option<usize>,
+    /// Looking inside a word of the sketch: the panel that is open, what was asked for,
+    /// and the way back from a definition.
+    pub looking: crate::ui_peek::Looking,
 
     pub job: Option<Job>,
     upload_after: bool,
@@ -383,6 +394,12 @@ pub struct App {
     script: VecDeque<Command>,
     /// What a script is typing into the editor, and when its next key goes down.
     keys_to_type: VecDeque<char>,
+    /// What a script does with the pointer of the mouse: for each frame to come, what a
+    /// mouse would have sent in it, and whether Ctrl is held meanwhile. The window takes
+    /// them as it takes the mouse itself.
+    pub(crate) pointer_frames: VecDeque<(Vec<egui::Event>, bool)>,
+    /// Where the pointer of a script is.
+    pub(crate) pointer_at: Option<egui::Pos2>,
     next_key: f64,
     waiting_until: f64,
     waiting_for_build: bool,
@@ -395,6 +412,9 @@ pub struct App {
     cost_whole: (f64, u32),
     quitting: bool,
     pub scripted: bool,
+    /// How long she thinks before an answer in Ask in a run worked by a script: nought,
+    /// unless the script says otherwise, so that an answer can be read at once.
+    thinks_for: f64,
     started: Instant,
 
     /// Whether the window fills the whole screen, as far as Liyab asked for it.
@@ -409,6 +429,8 @@ pub struct App {
 }
 
 pub(crate) const HELLO: &str = "Hello, I am Lia. Want to make your first LED blink?";
+/// How long she thinks before she answers in Ask, in seconds: long enough to be seen to.
+pub(crate) const THINKS_FOR: f64 = 0.65;
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>, args: Args) -> App {
@@ -477,6 +499,7 @@ impl App {
             open_shelves: HashSet::new(),
             highlighter: Highlighter::default(),
             jump_to: None,
+            looking: Default::default(),
             job: None,
             upload_after: false,
             doing: String::new(),
@@ -510,6 +533,8 @@ impl App {
             guide: Guide::default(),
             script: args.commands.into(),
             keys_to_type: VecDeque::new(),
+            pointer_frames: VecDeque::new(),
+            pointer_at: None,
             next_key: 0.0,
             waiting_until: 0.0,
             waiting_for_build: false,
@@ -519,6 +544,7 @@ impl App {
             cost_whole: (0.0, 0),
             quitting: false,
             scripted,
+            thinks_for: 0.0,
             started: Instant::now(),
             full_screen: false,
             fill_first,
@@ -631,6 +657,9 @@ impl App {
     /// board it was for is no longer the one on the screen, and what is there now has not
     /// been built.
     pub fn forget_the_build(&mut self) {
+        // What was looked into belonged to the program that was there. How often a word
+        // has been looked into is kept: a lesson counts from where it was.
+        self.looking = self.looking.afresh();
         self.studio.clear();
         self.last = Last::Nothing;
         self.program = None;
@@ -948,6 +977,15 @@ impl App {
             }
             return;
         }
+        // A sketch that still holds a placeholder where the name of a network goes is
+        // checked like any other, and not sent: on the board it could never join.
+        if then_upload {
+            let yours = placeholders::find(&self.buffer.text);
+            if !yours.is_empty() {
+                self.fill_in_first(&yours);
+                return;
+            }
+        }
         if matches!(self.buffer.origin, Origin::Sketch(_)) && self.buffer.changed() {
             if let Err(error) = self.save() {
                 self.note(error);
@@ -988,6 +1026,24 @@ impl App {
                 self.say(error);
             }
         }
+    }
+
+    /// Says that the sketch still holds placeholders, where they are and what goes
+    /// there, and shows the first of them. Nothing failed, so nothing is red.
+    fn fill_in_first(&mut self, yours: &[placeholders::Placeholder]) {
+        let words = placeholders::refusal(yours);
+        self.workspace.focus = false;
+        self.tell(Tone::Warn, words.clone());
+        self.jump_to = Some(yours[0].line);
+        self.trouble = Some(Trouble {
+            diagnostic: None,
+            help: explain::of_text(&words),
+            said: Some(words.clone()),
+            before: Some(yours[0].line),
+        });
+        self.side = Side::Lia;
+        self.last = Last::Nothing;
+        self.say(words);
     }
 
     pub fn stop(&mut self) {
@@ -1123,6 +1179,12 @@ impl App {
                 self.say(format!(
                     "It builds.{size} Liyab cannot put it on this board itself yet. The Board tab says what does."
                 ));
+            } else if self.built_with_placeholders() {
+                let yours = placeholders::find(&self.buffer.text);
+                self.say(format!(
+                    "It builds.{size} Before you upload, put the real name of your network and its password on {}: what stands there now is a placeholder.",
+                    placeholders::lines(&yours)
+                ));
             } else if self.takes_a_file() {
                 self.say(format!(
                     "It builds.{size} Press Upload. A board that already runs a program of the Liyab libraries becomes a drive by itself and takes it. If no drive shows up, hold the BOOT button while you plug the board in."
@@ -1187,6 +1249,7 @@ impl App {
                 diagnostic: first,
                 help,
                 said: None,
+                before: None,
             });
             self.side = Side::Lia;
             self.workspace.focus = false;
@@ -1394,6 +1457,7 @@ impl App {
             diagnostic: None,
             help: explain::of_text(&error),
             said: Some(error.clone()),
+            before: None,
         });
         self.say(error);
     }
@@ -1437,6 +1501,7 @@ impl App {
                 help: explain::of_text(&all),
                 // When the chip on the port is another, it is said which chip it is.
                 said: upload::the_chip_is_another(&all, self.board),
+                before: None,
             });
             self.side = Side::Lia;
             // The board still runs what it ran: a monitor that was open listens on.
@@ -1467,6 +1532,20 @@ impl App {
             }
             Err(error) => self.note(error),
         }
+    }
+
+    /// Sends the line that is typed in the box of the serial monitor to the board, as the
+    /// Send button and the Enter key do, and shows it among what was heard with a mark in
+    /// front of it. A sketch takes it with `heard()`.
+    pub fn send_typed(&mut self) {
+        if self.to_send.is_empty() {
+            return;
+        }
+        if let Some(monitor) = &self.monitor {
+            monitor.send(&format!("{}\n", self.to_send));
+        }
+        self.heard.push_back(format!("> {}", self.to_send));
+        self.to_send.clear();
     }
 
     /// Takes a line a board sent: keeps it to show, and its numbers to plot.
@@ -1568,6 +1647,7 @@ impl App {
             failed_before: 0,
             uploads_before: 0,
             asks_before: 0,
+            looks_before: (0, 0),
             ticked: false,
             picked: None,
             loaded: Vec::new(),
@@ -1596,6 +1676,7 @@ impl App {
         run.failed_before = self.failed;
         run.uploads_before = self.uploads;
         run.asks_before = self.asks;
+        run.looks_before = (self.looking.peeks, self.looking.goes);
         run.ticked = false;
         run.picked = None;
         let lesson = run.lesson;
@@ -1655,8 +1736,16 @@ impl App {
             .unwrap_or_default();
         let spoken = crate::voice::seconds(&format!("{}/{}", lesson.id, step))
             .map_or(words / 20.0, f64::from);
+        // A step that names no part of the window still has something to look at: the
+        // lines it lights, or the program it has just put in the editor.
+        let lights = match (shown.show.as_deref(), shown.focus) {
+            (Some(part), _) => Some(part),
+            (None, Some(_)) => Some("lines"),
+            (None, None) if shown.code.is_some() => Some("editor"),
+            (None, None) => None,
+        };
         self.guide
-            .begin(shown.show.as_deref(), acts, shown.key.as_deref(), spoken, now);
+            .begin(lights, acts, shown.key.as_deref(), spoken, now);
     }
 
     /// Whether what the step asks the student to do has been done.
@@ -1678,14 +1767,15 @@ impl App {
                 .built_text
                 .as_deref()
                 .is_some_and(|built| squeezed(built).contains(&squeezed(&text))),
-            Some(Check::Did(what)) => self.did(&what, run.asks_before),
+            Some(Check::Did(what)) => self.did(&what, run.asks_before, run.looks_before),
         }
     }
 
     /// Whether the student has done a thing in the window that a step asked for: a list
-    /// opened, a tab brought forward, the simulator stepped as far as an operation, or a
-    /// question put to Lia since the step was shown.
-    fn did(&self, what: &str, asks_before: u32) -> bool {
+    /// opened, a tab brought forward, the simulator stepped as far as an operation, a
+    /// question put to Lia, a word looked into or a definition gone to since the step
+    /// was shown.
+    fn did(&self, what: &str, asks_before: u32, looks_before: (u32, u32)) -> bool {
         let (doing, rest) = what.split_once(' ').unwrap_or((what, ""));
         match doing {
             "rail" => self.rail.is_some() && self.rail == Rail::named(rest),
@@ -1711,6 +1801,8 @@ impl App {
                 self.tab == Tab::Debug && self.studio.debug.index >= far
             }
             "asked" => self.asks > asks_before,
+            "peeked" => self.looking.peeks > looks_before.0,
+            "went" => self.looking.goes > looks_before.1,
             _ => false,
         }
     }
@@ -1793,7 +1885,13 @@ impl App {
             return;
         }
         self.asks += 1;
-        self.studio.question = text.chars().take(240).collect();
+        // The box of Ask is for typing in, and nothing is ever typed into it for the
+        // student. It used to be filled with whatever was asked, a button's question too,
+        // and that had to be rubbed out before the next question could be typed: "it is a
+        // pain to remove", the owner, 14 December 2026. What was asked is kept beside its
+        // answer instead, and the box is empty for the next question.
+        self.studio.asked = text.chars().take(240).collect();
+        self.studio.question.clear();
         let current = self
             .trouble
             .as_ref()
@@ -1810,7 +1908,7 @@ impl App {
         };
         let reply = step_answer.unwrap_or_else(|| {
             tutor::ask(
-                &self.studio.question,
+                &self.studio.asked,
                 Context {
                     board: self.board,
                     source: &self.buffer.text,
@@ -1820,21 +1918,80 @@ impl App {
                 },
             )
         });
-        // An answer has its own look: what she found, a crate, the board, or an idea.
-        let pose = if reply.simulate {
-            Pose::Inspect
-        } else if reply.library.is_some() {
-            Pose::Crate
-        } else if reply.kit.is_some() || reply.show_board {
-            Pose::Chip
+        // What she had no note for is written down on this computer, and nowhere else,
+        // so that whoever looks after her notes can see what is missing.
+        if reply.manner == liyab_core::answers::Manner::Unknown && !self.scripted {
+            self.keep_unanswered();
+        }
+        // She thinks for a moment, and then says it: in her voice when the sound is on,
+        // and with movements that suit what it is about. A run worked by a script hears
+        // nothing, and waits only as long as the script says.
+        let now = self.now();
+        let recorded = reply
+            .voice
+            .clone()
+            .filter(|key| crate::voice::seconds(key).is_some());
+        let seconds = recorded
+            .as_deref()
+            .and_then(crate::voice::seconds)
+            .map_or((reply.text.len() as f64 / 16.0).clamp(3.0, 14.0), f64::from);
+        let heard = !self.settings.muted && !self.scripted;
+        let thinks_for = if self.settings.reduced_motion {
+            0.0
+        } else if self.scripted {
+            self.thinks_for
         } else {
-            Pose::Idea
+            THINKS_FOR
         };
         self.side = Side::Ask;
         self.studio.cancel();
         self.studio.reset_caption();
-        self.studio.fidget(pose, self.now(), 2.6);
+        self.studio
+            .answer(reply.manner, recorded.filter(|_| heard), seconds, thinks_for, now);
         self.studio.reply = Some(reply);
+    }
+
+    /// Looks inside a word of the sketch where it first stands, for a script or a
+    /// lesson that names the word. The editor does it when it is next drawn.
+    pub fn look_for(&mut self, word: &str, go: bool) {
+        // From the line the cursor is on, and from the top when it is not below that.
+        let text = &self.buffer.text;
+        let from = self
+            .workspace
+            .caret
+            .map(|(line, _)| {
+                text.split_inclusive('\n')
+                    .take(line.saturating_sub(1))
+                    .map(str::len)
+                    .sum::<usize>()
+            })
+            .unwrap_or(0)
+            .min(text.len());
+        let place = liyab_core::peek::first_place(&text[from..], word)
+            .map(|at| from + at)
+            .or_else(|| liyab_core::peek::first_place(text, word));
+        match place {
+            Some(byte) => self.looking.wanted = Some(crate::ui_peek::Wanted::At { byte, go }),
+            None => self.note(format!("{word} is not a word of this sketch.")),
+        }
+    }
+
+    /// Adds the question that was just asked to the list of those she had no note for:
+    /// `unanswered.txt` in Liyab's home. The list is kept short enough to read: when it
+    /// passes two hundred questions the oldest go.
+    fn keep_unanswered(&self) {
+        let file = self.paths.home.join("unanswered.txt");
+        let mut lines: Vec<String> = std::fs::read_to_string(&file)
+            .map(|text| text.lines().map(str::to_string).collect())
+            .unwrap_or_default();
+        let question = squeezed(&self.studio.asked);
+        if question.is_empty() || lines.iter().any(|line| line.eq_ignore_ascii_case(&question)) {
+            return;
+        }
+        lines.push(question);
+        let from = lines.len().saturating_sub(200);
+        // Nothing depends on this list: if it cannot be written, nothing is said.
+        let _ = std::fs::write(&file, lines[from..].join("\n") + "\n");
     }
 
     pub fn say(&mut self, text: String) {
@@ -1903,6 +2060,12 @@ impl App {
         self.now() - self.said_at < for_seconds
     }
 
+    /// Whether the sketch that was just built still holds a placeholder, on a board that
+    /// Liyab can send it to.
+    fn built_with_placeholders(&self) -> bool {
+        self.board.can_upload() && !placeholders::find(&self.buffer.text).is_empty()
+    }
+
     /// The one thing to do next, for the bar at the bottom, and how it is coloured.
     pub fn hint(&self) -> (String, Tone) {
         if let Some((text, at)) = &self.notice {
@@ -1928,6 +2091,15 @@ impl App {
         }
         if let Some(blocked) = self.blocked(false) {
             return (blocked.short, Tone::Warn);
+        }
+        // An upload was asked for with a placeholder still in the sketch.
+        if let Some(line) = self.trouble.as_ref().and_then(|trouble| trouble.before) {
+            if !placeholders::find(&self.buffer.text).is_empty() {
+                return (
+                    format!("Nothing was sent. Put the real name and password of your network in, from line {line}, then press Upload (Ctrl+U)."),
+                    Tone::Warn,
+                );
+            }
         }
         match &self.last {
             Last::BuildFailed => {
@@ -1977,6 +2149,7 @@ impl App {
         match &self.last {
             Last::Built { .. } if !self.board.can_upload() => ("It builds. Liyab cannot put it on this board itself yet: the Board tab says what does.".to_string(), Tone::Good),
             Last::Built { .. } if self.takes_a_file() => ("It builds. Press Upload (Ctrl+U). If no drive shows up, hold BOOT while you plug the board in.".to_string(), Tone::Good),
+            Last::Built { .. } if self.built_with_placeholders() => (format!("It builds. Before you upload, put the real name and password of your network on {}.", placeholders::lines(&placeholders::find(&self.buffer.text))), Tone::Good),
             Last::Built { .. } if self.another_board_is_plugged_in() => (format!("It builds. What is plugged in is not the {}: choose its board at the top, or its port.", self.board.name), Tone::Good),
             Last::Built { .. } if self.port.is_empty() => ("It builds. Plug the board in with a USB cable to put the program on it.".to_string(), Tone::Good),
             Last::Built { .. } => (format!("It builds. Press Upload (Ctrl+U) to put it on the board on {}.", self.port), Tone::Good),
@@ -2126,6 +2299,60 @@ impl App {
             Command::Debug => self.start_debug(),
             Command::Advance(count) => self.debug_step(count.min(256) as isize),
             Command::Boot => self.debug_press(),
+            Command::Think(seconds) => self.thinks_for = seconds.clamp(0.0, 5.0) as f64,
+            // The editor does these when it is next drawn: what follows waits for that.
+            Command::Peek(word) => {
+                self.look_for(&word, false);
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::Definition(word) => {
+                self.look_for(&word, true);
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::PeekClose => {
+                self.close_peek();
+            }
+            // The pointer of the mouse, worked by a script. The editor finds where the
+            // word is when it is next drawn, and the pointer is there the frame after.
+            Command::Point(word) => {
+                if word == "away" {
+                    self.pointer_at = None;
+                    self.pointer_frames.push_back((vec![egui::Event::PointerGone], false));
+                } else {
+                    self.looking.point_at = Some(word);
+                }
+                self.waiting_until = self.now() + 0.3;
+            }
+            Command::Click(how) => match self.pointer_at {
+                Some(pos) => {
+                    let (button, ctrl) = match how.as_str() {
+                        "right" => (egui::PointerButton::Secondary, false),
+                        "ctrl" => (egui::PointerButton::Primary, true),
+                        _ => (egui::PointerButton::Primary, false),
+                    };
+                    let modifiers = if ctrl { egui::Modifiers::COMMAND | egui::Modifiers::CTRL } else { egui::Modifiers::NONE };
+                    // Down in one frame and up in the next, where it went down.
+                    for pressed in [true, false] {
+                        self.pointer_frames.push_back((
+                            vec![egui::Event::PointerButton { pos, button, pressed, modifiers }],
+                            ctrl,
+                        ));
+                    }
+                    self.waiting_until = self.now() + 0.3;
+                }
+                None => {
+                    println!("script: `click` needs the pointer on a word first: point WORD");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+            },
+            Command::GoBack => {
+                self.go_back();
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::Over => self.debug_over(),
+            Command::Out => self.debug_out(),
             Command::Intro => self.open_intro(true),
             Command::Opening(at) => self.hold_intro(at),
             Command::LandingPreview => self.preview_landing(),
@@ -2176,6 +2403,19 @@ impl App {
                     self.open_monitor();
                 }
             }
+            // A line goes to a board only through a monitor that is open, and a script
+            // has one open only in a run that was given its port.
+            Command::Send(line) => {
+                if self.monitor.is_some() {
+                    self.to_send = line;
+                    self.send_typed();
+                } else {
+                    println!("script: `send` types a line to the board through the serial monitor, and the monitor is not open.");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+            }
             Command::Shot(path) => {
                 self.shots.push_back(path);
                 self.shot_asked = self.now();
@@ -2195,7 +2435,11 @@ impl App {
             Command::Cost(label) => self.write_cost(&label),
             Command::Leave => self.close_lesson(),
             Command::Expect(place, text) => {
-                let found = self.says(&place);
+                let found = if place == "peek" {
+                    self.peek_says()
+                } else {
+                    self.says(&place)
+                };
                 if !found.contains(&text) {
                     // Said on the way out. The rest of the script is not run: what
                     // follows a wrong screen says nothing about a right one.
@@ -2252,6 +2496,13 @@ impl App {
                 )
             }
             "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
+            // What the pointer of the mouse is told, and the word whose menu is open.
+            "pointer" => self.pointer_says(),
+            // The line and the column the cursor is on in the editor.
+            "caret" => match self.workspace.caret {
+                Some((line, column)) => format!("line {line}, column {column}"),
+                None => "no cursor".to_string(),
+            },
             // What the serial monitor has heard, and whether it is listening.
             "serial" => format!(
                 "{}\n{}",
@@ -2261,12 +2512,20 @@ impl App {
                 },
                 self.heard.iter().map(String::as_str).collect::<Vec<_>>().join("\n")
             ),
+            // The answer in Ask: its title, what she says, and what is shown under that.
             "ask" => self
                 .studio
                 .reply
                 .as_ref()
-                .map(|r| format!("{} {}", r.title, r.text))
+                .map(|r| format!("{} {} {} {}", r.title, r.text, r.also, r.more))
                 .unwrap_or_default(),
+            // What stands in the box of Ask, where only the student types, and the
+            // question the answer is to.
+            "ask.box" => format!(
+                "box: {}; asked: {}",
+                if self.studio.question.is_empty() { "empty" } else { &self.studio.question },
+                self.studio.asked
+            ),
             "debug" => {
                 let dbg = &self.studio.debug;
                 match dbg.trace.frames.get(dbg.index) {
@@ -2399,11 +2658,40 @@ impl App {
         if pressed(Key::Num9) {
             self.workspace.fit_zoom = true;
         }
+        // Esc puts away what is on top first: the panel that looks inside a word, and
+        // then the editor's being alone.
+        if self.looking.peek.is_some()
+            && !ctx.memory(|m| m.any_popup_open())
+            && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
+        {
+            self.close_peek();
+        }
         if self.workspace.focus
             && !ctx.memory(|m| m.any_popup_open())
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
         {
             self.workspace.focus = false;
+        }
+        // Looking inside a word, as the editors students go on to have it: F12 goes to
+        // where the word under the cursor is written, Alt+F12 opens it under the line,
+        // Alt and the left arrow goes back, and Esc puts the panel away.
+        if ctx.input_mut(|i| i.consume_key(Modifiers::ALT, Key::F12)) {
+            self.looking.wanted = Some(crate::ui_peek::Wanted::AtTheCursor { go: false });
+        } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F12)) {
+            self.looking.wanted = Some(crate::ui_peek::Wanted::AtTheCursor { go: true });
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::ALT, Key::ArrowLeft)) && !self.go_back() {
+            self.note("There is nowhere to go back to: F12 on a word goes to where it is written.");
+        }
+        // In the simulator: F8 steps over a function that is called, and Shift+F8 runs
+        // to the end of the function the program is in. F10 goes on taking one step,
+        // into whatever is called.
+        if self.debug_visible() && !self.studio.debug.trace.frames.is_empty() {
+            if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::F8)) {
+                self.debug_out();
+            } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F8)) {
+                self.debug_over();
+            }
         }
         if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::F10)) {
             if self.debug_visible() {
@@ -2445,6 +2733,18 @@ impl App {
 }
 
 impl eframe::App for App {
+    /// What a script does with the pointer goes in with what the mouse itself sent, a
+    /// frame at a time, so that the window answers it as it answers a hand.
+    fn raw_input_hook(&mut self, _ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        if let Some((events, ctrl)) = self.pointer_frames.pop_front() {
+            if ctrl {
+                raw_input.modifiers.ctrl = true;
+                raw_input.modifiers.command = true;
+            }
+            raw_input.events.extend(events);
+        }
+    }
+
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         self.hear_job();
         self.hear_monitor();
@@ -2454,8 +2754,11 @@ impl eframe::App for App {
         if self.takes_a_file() && self.job.as_ref().is_some_and(|job| job.kind == Kind::Upload) {
             crate::autoplay::keep_away();
         }
-        // A line that waited for the end of another gets its turn.
+        // A line that waited for the end of another gets its turn, and an answer in Ask
+        // is begun when she has thought about it.
         self.studio.voice.tick();
+        let now = self.now();
+        self.studio.answer_tick(now);
         // What is plugged in is looked at again every two seconds: it costs nothing to
         // ask, and a board that was just plugged in should simply appear.
         if self.now() - self.ports_asked > 2.0 && !self.building() {
@@ -2754,6 +3057,7 @@ mod tests {
             diagnostic: None,
             help: explain::of_text(refusal),
             said: Some(refusal.to_string()),
+            before: None,
         };
         assert_eq!(own.words(true), (None, refusal));
         // What a tool said, and nobody has put plainly: it is said whose words they are.
@@ -2761,6 +3065,7 @@ mod tests {
             diagnostic: None,
             help: None,
             said: None,
+            before: None,
         };
         assert!(unknown.words(true).1.contains("the tool that sends the program"));
         assert!(unknown.words(false).1.contains("the compiler"));
@@ -2770,6 +3075,7 @@ mod tests {
             diagnostic: None,
             help: explain::of_text("error: Failed to open serial port COM9"),
             said: None,
+            before: None,
         };
         assert_eq!(
             known.words(true),
@@ -2784,6 +3090,7 @@ mod tests {
             diagnostic: None,
             help: explain::of_text(tool),
             said: upload::the_chip_is_another(tool, chosen),
+            before: None,
         };
         let (title, under) = another.words(true);
         assert_eq!(title, Some("The board is not the one chosen at the top"));

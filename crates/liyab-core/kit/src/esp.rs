@@ -31,6 +31,14 @@ esp_bootloader_esp_idf::esp_app_desc!(
 /// Starts the chip at its full speed, so that pulses are timed as finely as it can.
 pub fn start() -> Option<Pixel> {
     let _ = esp_hal::init(esp_hal::Config::default().with_cpu_clock(CpuClock::max()));
+    // What came from the computer before this program started was not meant for it: the
+    // tool that uploads talks to the chip over the same cable.
+    #[cfg(any(feature = "esp32c3", feature = "esp32c6", feature = "esp32s3"))]
+    for _ in 0..256 {
+        if typed().is_none() {
+            break;
+        }
+    }
     None
 }
 
@@ -44,6 +52,71 @@ pub fn wait_us(microseconds: u32) {
 
 pub fn print(what: core::fmt::Arguments) {
     let _ = esp_println::Printer.write_fmt(what);
+}
+
+/// One letter of what was typed at the computer, if there is one.
+///
+/// These chips have a USB port of their own, the one `println!` goes out by, and what is
+/// typed arrives there: the chip keeps it until it is read. A board whose socket is a
+/// serial adapter instead does not hear yet.
+#[cfg(any(feature = "esp32c3", feature = "esp32c6", feature = "esp32s3"))]
+pub fn typed() -> Option<u8> {
+    let usb = esp_hal::peripherals::USB_DEVICE::regs();
+    if usb.ep1_conf().read().serial_out_ep_data_avail().bit_is_set() {
+        Some(usb.ep1().read().rdwr_byte().bits())
+    } else {
+        None
+    }
+}
+
+/// The half of the first serial port that listens, once it has been asked for.
+#[cfg(feature = "esp32")]
+static HEARS: critical_section::Mutex<
+    core::cell::RefCell<Option<esp_hal::uart::UartRx<'static, Blocking>>>,
+> = critical_section::Mutex::new(core::cell::RefCell::new(None));
+
+/// One letter of what was typed at the computer, if there is one.
+///
+/// This chip talks to the computer through its first serial port and the adapter on the
+/// board. The port is made to listen the first time this is asked, so that a sketch that
+/// never asks is left exactly as it was.
+#[cfg(feature = "esp32")]
+pub fn typed() -> Option<u8> {
+    use esp_hal::uart::{Config, UartRx};
+
+    critical_section::with(|held| {
+        let mut port = HEARS.borrow(held).borrow_mut();
+        if port.is_none() {
+            // What was printed a moment ago is still leaving the port. Setting the port
+            // up would cut it off, so it is let out first: a letter takes 87 millionths
+            // of a second.
+            let uart = esp_hal::peripherals::UART0::regs();
+            for _ in 0..2000 {
+                if uart.status().read().txfifo_cnt().bits() == 0 {
+                    break;
+                }
+                wait_us(100);
+            }
+            wait_us(200);
+            // Nothing else in the kit holds this port, and pin 3 is where it listens.
+            let (serial, pin) = unsafe {
+                (esp_hal::peripherals::UART0::steal(), esp_hal::peripherals::GPIO3::steal())
+            };
+            *port = UartRx::new(serial, Config::default()).ok().map(|listening| listening.with_rx(pin));
+        }
+        let mut one = [0u8; 1];
+        match port.as_mut()?.read_buffered(&mut one) {
+            Ok(1) => Some(one[0]),
+            _ => None,
+        }
+    })
+}
+
+/// The socket of this board is the USB of the chip, of a kind the kit does not speak
+/// yet: nothing that is typed reaches a sketch.
+#[cfg(feature = "esp32s2")]
+pub fn typed() -> Option<u8> {
+    None
 }
 
 /// No board of this family has its button anywhere but on a pin.

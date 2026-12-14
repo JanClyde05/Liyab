@@ -51,7 +51,7 @@ expect ask Writing to an address
 expect ask every time and exactly once
 ask how do I clear one bit
 wait 0.8
-expect ask One bit at a time
+expect ask Working on single bits
 expect ask row &= !(1 << 3)
 shot scratch\shots\17-ask-knows-the-shelf.png
 quit

@@ -537,6 +537,16 @@ impl KitLibrary {
             && (names(sketch, self.word) || self.signs.iter().any(|sign| says(sketch, sign)))
     }
 
+    /// The words that stand alone and are this library's own: `heard` is how a `Line` is
+    /// got, so it is told of on the card of the typed lines. They are the signs that are
+    /// the beginning of a call and not of a word asked of the board.
+    pub(crate) fn words_that_stand_alone(&self) -> impl Iterator<Item = &'static str> {
+        self.signs
+            .iter()
+            .filter(|sign| !sign.starts_with('.'))
+            .filter_map(|sign| sign.strip_suffix('('))
+    }
+
     /// Whether it is sold or spoken of under this word, in lower case: `sg90` for the
     /// servo.
     pub fn known_as(&self, word: &str) -> bool {
@@ -657,6 +667,37 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         sample: concat!(
             "println!(\"up for {} ms\", millis());\n",
             "wait_ms(1000);",
+        ),
+    },
+    KitLibrary {
+        group: "The board",
+        name: "Every so often",
+        word: "Every",
+        signs: &[],
+        blurb: "Two jobs at once, with no waiting.",
+        also: "millis timer interval multitask non-blocking without delay rhythm two things at once",
+        wires: "nothing to wire",
+        example: "kit-two-things",
+        sample: concat!(
+            "let mut blink = Every::ms(500);\n",
+            "if blink.is_due() {\n",
+            "    board.led.toggle();\n",
+            "}",
+        ),
+    },
+    KitLibrary {
+        group: "The board",
+        name: "Typed lines",
+        word: "Line",
+        signs: &["heard("],
+        blurb: "What you type, heard by the board.",
+        also: "serial read input type typed command send keyboard listen hear heard receive",
+        wires: "nothing to wire",
+        example: "kit-listen",
+        sample: concat!(
+            "if let Some(line) = heard() {\n",
+            "    println!(\"you typed {}\", line);\n",
+            "}",
         ),
     },
     KitLibrary {
@@ -1963,6 +2004,15 @@ mod tests {
         let _ = std::fs::remove_dir_all(&home);
     }
 
+    /// The libraries of the list that a search finds, by their words.
+    fn found_among(query: &str) -> Vec<&'static str> {
+        KIT_LIBRARIES
+            .iter()
+            .filter(|library| library.found_by(query))
+            .map(|library| library.word)
+            .collect()
+    }
+
     #[test]
     fn the_liyab_libraries_are_the_board_and_every_part_of_the_kit() {
         // What the kit has as a part is on the list, and the list has nothing the kit lacks.
@@ -1989,7 +2039,10 @@ mod tests {
         listed.sort_unstable();
         assert_eq!(listed, in_the_kit);
         assert_eq!(listed.len(), 25);
-        assert_eq!(KIT_LIBRARIES.len(), 32);
+        // And nine for the board itself: `Every` and `Line` came in build 11.
+        assert_eq!(KIT_LIBRARIES.len(), 34);
+        assert_eq!(found_among("without delay"), ["Every"]);
+        assert_eq!(found_among("serial read"), ["Line"]);
         for (index, library) in KIT_LIBRARIES.iter().enumerate() {
             assert!(
                 KIT_LIBRARIES[..index].iter().all(|other| other.name != library.name),
@@ -2003,13 +2056,7 @@ mod tests {
             assert!(library.found_by(&library.word.to_ascii_lowercase()));
         }
         // A part is found by what it is sold as, and by what it does.
-        let found = |query: &str| -> Vec<&str> {
-            KIT_LIBRARIES
-                .iter()
-                .filter(|library| library.found_by(query))
-                .map(|library| library.word)
-                .collect()
-        };
+        let found = found_among;
         assert_eq!(found("hc-sr04"), ["Ultrasonic"]);
         assert_eq!(found("74hc595"), ["ShiftRegister"]);
         assert_eq!(found("28byj"), ["Stepper"]);

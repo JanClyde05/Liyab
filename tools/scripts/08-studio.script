@@ -1,8 +1,10 @@
 # Isolated exercises only. No port is opened and no firmware is written.
+# The opening plays for a little over ten seconds. Six seconds in, the program is on its way
+# to the board. After eleven the window is there.
 intro
-wait 2.75
+wait 6.0
 shot scratch\shots\08-intro.png
-wait 2.9
+wait 5.2
 board esp32-c3-supermini
 example blink
 side lia
@@ -12,10 +14,13 @@ shot scratch\shots\08-heart.png
 ask Why is the LED inverted?
 expect ask GPIO8
 expect ask low
+# Nothing is typed into the box for the student: after a question it is empty again, and
+# the question stands over its answer.
+expect ask.box box: empty; asked: Why is the LED inverted?
 wait 0.25
 shot scratch\shots\08-ask.png
 ask How can I blink faster?
-expect ask Blink timing
+expect ask The timing of your sketch
 ask Explain my sketch
 expect ask simulation
 ask E0382

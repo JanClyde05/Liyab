@@ -3,7 +3,7 @@ title = "The memory map: everything has an address"
 shelf = "chip"
 minutes = 7
 about = "Every byte the processor can reach has a number. A sketch prints the addresses of four of its own things, and the first figures say whether each lives in flash or in RAM."
-sources = ["The Embedded Rust Book: Memory Mapped Registers", "The Embedonomicon: Memory layout", "ESP32-C3 Technical Reference Manual: System and Memory", "RP2040 Datasheet: section 2.2, Address map", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "The Embedonomicon: Memory layout", "ESP32-C3 Technical Reference Manual: System and Memory", "RP2040 Datasheet: section 2.2, Address map", "Run on a real ESP32-C3 Super Mini on 14 December 2026", "Run on a real RP2040-Zero on 14 December 2026"]
 families = ["esp", "rp", "stm32"]
 
 [[step]]

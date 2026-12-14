@@ -1,0 +1,245 @@
+# Networks and the internet of things.
+#
+# What Lia answers in Ask when a question is about one of these. `ask` is the ways the
+# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# sentences and holds no code that cannot be said. `more` is shown under it and not
+# spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
+# how she holds herself while she says it, and `see` names the notes beside this one.
+
+[[note]]
+id = "wifi"
+title = "Joining Wi-Fi"
+ask = "wifi|wi-fi|connect to wifi|join network|access point|station|router|connect esp32 to internet|wireless network"
+say = "A board joins a network the way a phone does: it gives the name of the network and its password, and the router gives it an address. It is then called a station. Joining and getting an address are two steps, and a program waits for both before it uses the network. These chips hear 2.4 gigahertz networks only."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["ssid-password", "ip-address", "wifi-fails"]
+
+[[note]]
+id = "ssid-password"
+title = "The name and the password"
+ask = "ssid|password|wifi password|credentials|YOUR_WIFI_NAME|YOUR_WIFI_PASSWORD|placeholder|where do i put my wifi|network name|hide password"
+say = "The SSID is simply the name of a network, as a phone lists it. The examples hold a placeholder where it goes, and another for the password. Put your own between the quotes, exactly as written, capitals and spaces too. Liyab will not send a sketch that still holds the placeholders. Put them back before you share a sketch."
+more = '''
+const SSID: &str = "YOUR_WIFI_NAME";
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD";
+'''
+lesson = "joining-wifi"
+manner = "warn"
+see = ["wifi", "wifi-fails"]
+
+[[note]]
+id = "wifi-fails"
+title = "When it will not join"
+ask = "wifi not connecting|cannot connect to wifi|wifi fails|no access point found|wrong password|keeps disconnecting|5ghz|wifi drops|could not join"
+say = "If the board says the network was not found, the name is wrong or the network is 5 gigahertz only. If it is found and refused, it is the password. A phone's hotspot works well for a test: set it to 2.4 gigahertz. Networks drop now and then, so a program that runs for long joins again by itself."
+lesson = "joining-wifi"
+manner = "fix"
+see = ["ssid-password", "wifi", "rssi"]
+
+[[note]]
+id = "access-point"
+title = "The board as its own network"
+ask = "access point mode|ap mode|soft ap|board makes its own wifi|hotspot from esp32|no router|setup network|captive portal"
+say = "A board can make a network of its own instead of joining one: it is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["wifi", "web-server"]
+
+[[note]]
+id = "ip-address"
+title = "IP addresses and DHCP"
+ask = "ip|ip address|dhcp|static ip|address of the board|192.168|find the board on the network|gateway|subnet"
+say = "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins, by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has one: that is what you type into a browser to reach it."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["wifi", "dns", "ports-network"]
+
+[[note]]
+id = "dns"
+title = "DNS: names into addresses"
+ask = "dns|domain name|resolve a name|hostname|look up address|name server|example.com to ip"
+say = "The network runs on numbers, and people use names. DNS is the service that turns a name such as example.com into its address. A board asks the DNS server its router told it about, gets the address, and only then opens a connection."
+lesson = "dns"
+manner = "radio"
+see = ["ip-address", "http", "tcp-udp"]
+
+[[note]]
+id = "tcp-udp"
+title = "TCP and UDP"
+ask = "tcp|udp|socket|difference between tcp and udp|connection|packet|datagram|reliable|stream"
+say = "TCP is a connection: what goes in at one end comes out at the other, whole and in order, or you are told it failed. UDP sends single packets with no promise at all, which is lighter and quicker. The web and MQTT ride on TCP. A reading sent every second can go by UDP, since the next one is on its way."
+lesson = "tcp-by-hand"
+manner = "radio"
+see = ["ports-network", "http", "mqtt"]
+
+[[note]]
+id = "ports-network"
+title = "Port numbers"
+ask = "port number|port 80|port 1883|tcp port|listening port|which port|open port|socket address"
+say = "One address can run many services, and a port number says which is meant: 80 is the web, 1883 is MQTT, 123 is the time. A server listens on a port, and a client connects to the address and that port. It has nothing to do with the COM port of the USB cable."
+lesson = "tcp-by-hand"
+manner = "radio"
+see = ["tcp-udp", "ip-address"]
+
+[[note]]
+id = "http"
+title = "HTTP"
+ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client"
+say = "HTTP is how a page is asked for: the client sends a few lines of text that name the page, and the server answers with a status, such as 200 for found or 404 for not found, some headers, and the page. GET asks for something and POST sends something. An API is the same exchange with data in place of a page."
+lesson = "http-by-hand"
+manner = "radio"
+see = ["https", "web-server", "json"]
+
+[[note]]
+id = "https"
+title = "HTTPS and encryption"
+ask = "https|tls|ssl|encryption|secure connection|certificate|secure|encrypted"
+say = "HTTPS is HTTP inside an encrypted connection, so that nobody between can read or change it. The encryption takes a good deal of memory and care with certificates on a small chip. Learn with plain HTTP inside your own network, and never send a real password over it. For real devices, use TLS or keep them behind a gateway."
+lesson = "http-by-hand"
+manner = "warn"
+see = ["http", "security"]
+
+[[note]]
+id = "web-server"
+title = "A web server on the board"
+ask = "web server|webserver|serve a page|control from phone|control from browser|html page|web page on esp32|button on web page|local server"
+say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached."
+lesson = "a-web-server"
+manner = "radio"
+see = ["http", "ip-address", "websocket", "outside"]
+
+[[note]]
+id = "outside"
+title = "Reaching it from outside your home"
+ask = "from outside|from anywhere|over the internet|remote access|port forwarding|access from another network|cloud|control from far away|nat"
+say = "Your router lets connections out and keeps strangers from coming in, so a board at home cannot simply be reached from elsewhere. The safe way round is for the board to connect outward to a service that both it and your phone can reach: an MQTT broker is the usual one. Opening a port on the router to a little server with no password is asking for trouble."
+lesson = "mqtt"
+manner = "warn"
+see = ["mqtt", "web-server", "security"]
+
+[[note]]
+id = "websocket"
+title = "WebSocket"
+ask = "websocket|web socket|live updates|real time graph|push to browser|two way|live data on page"
+say = "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment: a board can push each new reading to a page with no asking. Liyab has no lesson that builds one yet. The web server and the lessons on TCP are the ground it stands on."
+lesson = "a-web-server"
+manner = "radio"
+see = ["http", "web-server", "mqtt"]
+
+[[note]]
+id = "mqtt"
+title = "MQTT"
+ask = "mqtt|broker|publish|subscribe|topic|mosquitto|iot protocol|qos|retain|send sensor data to cloud|home assistant"
+say = "MQTT is a way for small devices to exchange short messages through a server called a broker. A device publishes a message under a topic, which is a name like home/desk/temperature, and every device that subscribed to that topic gets it. Neither needs to know the other. It is the common language of home automation."
+lesson = "mqtt"
+manner = "radio"
+see = ["tcp-udp", "outside", "json", "security"]
+
+[[note]]
+id = "json"
+title = "JSON"
+ask = "json|parse json|serde|serialize|deserialize|format data|send data as text|key value|serde_json"
+say = "JSON is a way to write data as text that every language reads: names and values between braces. It suits what a board sends to a server. On a chip, writing it is easy with a formatted line. Reading it takes a parser that needs no heap: the crate serde-json-core does that."
+more = '''
+println!("{{\"temperature\":{},\"humidity\":{}}}", temperature, humidity);
+'''
+lesson = "mqtt-a-sensor-that-reports"
+manner = "code"
+see = ["mqtt", "http", "format"]
+
+[[note]]
+id = "ntp"
+title = "The time of day"
+ask = "ntp|time|real time|clock time|date and time|get current time|sntp|what time is it|timestamp|rtc"
+say = "A chip counts time from when it started and knows nothing of the date. On a network it asks a time server by a protocol called NTP, and counts on from the answer. With no network, a clock chip with a coin cell, such as the DS3231, keeps the time through a power cut."
+lesson = "time-from-the-internet"
+manner = "time"
+see = ["timers", "wifi"]
+
+[[note]]
+id = "esp-now"
+title = "ESP-NOW"
+ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network"
+say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel. It suits sensors that report to one hub."
+lesson = "boards-that-talk"
+manner = "radio"
+see = ["mac-address", "wifi", "ble"]
+
+[[note]]
+id = "mac-address"
+title = "A board's own address"
+ask = "mac|mac address|hardware address|unique id|board id|address of the radio|identify a board"
+say = "Every radio is given a number of its own when it is made: six bytes, written in hexadecimal with colons. It is the MAC address. ESP-NOW sends to a board by it, and a router lists the devices on it by it. It is not the IP address, which the router hands out and may change."
+lesson = "esp-now-to-one-board"
+manner = "radio"
+see = ["esp-now", "ip-address"]
+
+[[note]]
+id = "ble"
+title = "Bluetooth Low Energy"
+ask = "bluetooth|ble|bluetooth low energy|gatt|advertise|phone app bluetooth|beacon|characteristic|classic bluetooth"
+say = "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. These chips have the radio for it. Liyab has no lesson on it yet, and it says so on the shelf of what is to come."
+lesson = "the-esp32-family"
+manner = "radio"
+see = ["esp-now", "wifi"]
+
+[[note]]
+id = "lora"
+title = "LoRa: far and slow"
+ask = "lora|lorawan|long range|kilometres|sx1276|rfm95|far away sensor|range of wifi"
+say = "Wi-Fi reaches some tens of metres. LoRa is a radio that trades speed for distance: a few bytes, sent slowly, heard kilometres away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams."
+manner = "radio"
+see = ["spi", "esp-now", "sleep"]
+
+[[note]]
+id = "rssi"
+title = "Signal strength"
+ask = "rssi|signal strength|dbm|weak signal|range|how strong is the wifi|antenna|bars"
+say = "Signal strength is given in dBm, a negative number: nearer to nought is stronger. Minus 50 is excellent, minus 70 is fair, and past minus 85 a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all."
+lesson = "scanning-for-networks"
+manner = "radio"
+see = ["wifi-fails", "wifi"]
+
+[[note]]
+id = "wifi-power"
+title = "Wi-Fi and the battery"
+ask = "wifi power consumption|wifi battery|radio current|esp32 battery life wifi|modem sleep|turn off wifi"
+say = "The radio is by far the hungriest part of the chip: some hundreds of milliamps in bursts while it sends. On a battery, do not stay on the network. Wake, join, send, and sleep again, or use ESP-NOW, which needs no joining and is done in a fraction of a second."
+lesson = "deep-sleep"
+manner = "radio"
+see = ["sleep", "battery", "esp-now"]
+
+[[note]]
+id = "ota"
+title = "Updating over the air"
+ask = "ota|over the air|update firmware wirelessly|remote update|wireless upload|update without usb"
+say = "Over the air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. Liyab uploads over USB only for now, and has no lesson on this yet."
+manner = "radio"
+see = ["upload", "security"]
+
+[[note]]
+id = "security"
+title = "Keeping a device safe"
+ask = "security|secure my device|hacking|password in code|secret|safe iot|protect|api key|token"
+say = "Three habits go a long way. Keep passwords and keys out of any sketch you share: put the placeholders back. Do not open a board to the internet: let it connect outward instead. And send nothing over plain HTTP or plain MQTT that you would mind a stranger reading."
+manner = "warn"
+see = ["ssid-password", "https", "outside"]
+
+[[note]]
+id = "iot"
+title = "The internet of things"
+ask = "iot|internet of things|what is iot|smart home|connected device|iot project|how do i start with iot|send data to the internet"
+say = "The internet of things is small devices that measure or switch something and tell the network about it. Nearly every such project is the same four steps: read a sensor, join a network, send the reading to something that keeps it, and sleep. The ESP32 shelf takes them one at a time."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["wifi", "mqtt", "web-server", "sleep"]
+
+[[note]]
+id = "thingspeak"
+title = "Putting readings on a dashboard"
+ask = "dashboard|thingspeak|blynk|adafruit io|graph my data|cloud dashboard|log data online|google sheets|firebase|store readings"
+say = "A dashboard service keeps what your board sends and draws it. Most take a reading as an HTTP request or an MQTT message with a key that says whose it is. The board's side is what the lessons on HTTP and MQTT show. The key is a secret, like a password: keep it out of anything you share."
+lesson = "mqtt-a-sensor-that-reports"
+manner = "radio"
+see = ["mqtt", "http", "security"]

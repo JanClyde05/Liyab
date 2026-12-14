@@ -888,7 +888,7 @@ static BOARDS: &[Board] = &[
             "The blue light is on when GPIO8 is low, not when it is high.",
         ],
         lacks: "",
-        ran: "A real one has run a program of the Liyab libraries, on 14 December 2026: Upload put it there with espflash in under three seconds, and what it printed came back over USB.",
+        ran: "A real one has run a program of the Liyab libraries, on 14 December 2026: Upload put it there with espflash in under three seconds, what it printed came back over USB, and it did what was typed to it in the serial monitor.",
     },
     Board {
         id: "esp32-c3-devkitm-1",
@@ -910,6 +910,7 @@ static BOARDS: &[Board] = &[
         cautions: &[
             "Its pins work at 3.3 V. 5 V on a pin harms the chip.",
             "GPIO2, GPIO8 and GPIO9 decide how the chip starts.",
+            "Its socket is a serial adapter, not the USB of the chip. What a sketch prints comes through it, but a sketch does not hear what is typed in the serial monitor yet.",
         ],
         lacks: "",
         ran: "",
@@ -1014,6 +1015,7 @@ static BOARDS: &[Board] = &[
         cautions: &[
             "Its pins work at 3.3 V.",
             "To upload, hold the button marked 0, press RST, then let go: the chip then waits for a program.",
+            "A sketch does not hear what is typed in the serial monitor on this board yet.",
         ],
         lacks: "",
         ran: "",
@@ -1055,7 +1057,7 @@ static BOARDS: &[Board] = &[
             "Upload asks a board that runs a program of the Liyab libraries, or MicroPython, to restart as a drive by itself. Any other: hold BOOT, press and let go of RESET, then let go of BOOT, and it shows up as a drive.",
         ],
         lacks: "",
-        ran: "A real one has run a program of the Liyab libraries, on 13 and 14 December 2026: Upload put it there with no finger on a button, it printed over USB and read the BOOT button, and its light showed red, green and blue as the program named them.",
+        ran: "A real one has run a program of the Liyab libraries, on 13 and 14 December 2026: Upload put it there with no finger on a button, it printed over USB and read the BOOT button, its light showed red, green and blue as the program named them, and it did what was typed to it in the serial monitor.",
     },
     Board {
         id: "pico",
@@ -1109,7 +1111,7 @@ static BOARDS: &[Board] = &[
             "A pin has a letter and a number: A0 to A15, B0 to B15, C13 to C15. In a sketch they are written PA0, PB12, PC13.",
             "Its light is on C13 and is lit when the pin is low.",
             "It has no button a program can read. `board.button` reads A0: wire a button from A0 to ground.",
-            "What a sketch prints leaves pin A9 at 115200 baud. A USB-to-serial adapter carries it to the computer: A9 to the RX of the adapter, ground to ground.",
+            "What a sketch prints leaves pin A9 at 115200 baud, and what is typed to it comes in on pin A10. A USB-to-serial adapter carries both: A9 to the RX of the adapter, A10 to its TX, ground to ground.",
             "A11 and A12 are the USB lines, A13 and A14 are for the ST-Link, and A15, B3 and B4 belong to the debugger when the chip starts. The kit leaves all of them alone.",
             "Many boards sold as Blue Pills carry a copy of the chip. Most behave the same. Some do not.",
         ],
@@ -1138,7 +1140,7 @@ static BOARDS: &[Board] = &[
             "A pin has a letter and a number: A0 to A15, B0 to B15, C13 to C15. In a sketch they are written PA0, PB12, PC13.",
             "Its light is on C13 and is lit when the pin is low.",
             "Its button, marked KEY, is on A0 and reads low while it is held.",
-            "What a sketch prints leaves pin A9 at 115200 baud. A USB-to-serial adapter carries it to the computer: A9 to the RX of the adapter, ground to ground.",
+            "What a sketch prints leaves pin A9 at 115200 baud, and what is typed to it comes in on pin A10. A USB-to-serial adapter carries both: A9 to the RX of the adapter, A10 to its TX, ground to ground.",
             "A11 and A12 are the USB lines, and A13 and A14 are for the ST-Link. The kit leaves them alone.",
             "Held BOOT0 while NRST is pressed, the chip waits for a program over its own USB. Liyab does not send one that way yet.",
         ],

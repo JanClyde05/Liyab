@@ -1,0 +1,18 @@
+# A sketch that joins Wi-Fi still holds the placeholders for the name of the network and its
+# password. Upload does not send it: it says which lines to fill in, and no port is opened
+# and nothing is built. A script may not press Upload unless whoever started it named the
+# port, and this one is never run that way: it asks through Lia's card what a press would say.
+wait 0.6
+board esp32-c3-supermini
+example wifi-join
+wait 0.4
+expect editor const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+expect editor const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
+shot scratch\shots\20-placeholders-in-the-sketch.png
+# Lia knows what they are, and says where they go.
+ask where do I put my wifi password
+expect ask The name and the password
+expect ask Liyab will not send a sketch that still holds the placeholders.
+wait 0.8
+shot scratch\shots\20-lia-on-the-placeholders.png
+quit

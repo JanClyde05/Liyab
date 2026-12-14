@@ -123,11 +123,22 @@ pub enum Pose {
     Tap,
     /// She looks one way and then the other.
     Look,
+    /// Her hand at her chin, her eyes aside, and a thought rising beside her: she is
+    /// working out what to answer.
+    Think,
+    /// She talks with her hands: one raised, then the other held out.
+    Explain,
+    /// A finger up, and bits beside her that change: ones and noughts.
+    Count,
+    /// A watch held up, its hand going round.
+    Clock,
+    /// A finger up and a mark of warning beside her: take care with this.
+    Warn,
 }
 
 impl Pose {
     /// Every pose, in the order they are listed above.
-    pub const ALL: [Self; 57] = [
+    pub const ALL: [Self; 62] = [
         Self::Rest,
         Self::Wave,
         Self::Wink,
@@ -185,6 +196,11 @@ impl Pose {
         Self::Shrug,
         Self::Tap,
         Self::Look,
+        Self::Think,
+        Self::Explain,
+        Self::Count,
+        Self::Clock,
+        Self::Warn,
     ];
     pub const IDLES: [Self; 13] = [
         Self::Read,
@@ -242,11 +258,18 @@ enum Arm {
     Lips,
 }
 
-/// Her arm on the left of the picture and her arm on the right of it.
-fn arms(pose: Pose) -> (Arm, Arm) {
+/// Her arm on the left of the picture and her arm on the right of it, at a beat of the
+/// pose. Nearly every pose holds its arms where they are; she moves them as she explains.
+fn arms(pose: Pose, beat: usize) -> (Arm, Arm) {
     use Arm as A;
     use Pose::*;
     match pose {
+        // One hand up to make the point, then the other held out with it.
+        Explain if beat < 4 => (A::Down, A::Raised),
+        Explain => (A::Reach, A::Down),
+        Think => (A::Chin, A::Down),
+        Count | Warn => (A::Down, A::Raised),
+        Clock => (A::Hip, A::Raised),
         Ponder | Concern | Ask => (A::Chin, A::Down),
         Heart | Read | Tinker | Type | Keep | Note | Paper | Crate | Bow | Pinch | Clap | Sorry => {
             (A::Hold, A::Hold)
@@ -467,7 +490,9 @@ impl Sprite {
         let left = LEFT + step;
         let gaze = match p {
             Left | Inspect | Point | Watch | Bug => -1,
-            Right | Sip | Send | Plug | Chip | Signal | Ask => 1,
+            Right | Sip | Send | Plug | Chip | Signal | Ask | Clock | Count => 1,
+            // Thinking, her eyes go aside and stay there, and come back with the answer.
+            Think => [0, 1, 1, 1, 1, 1, 1, 1][t],
             Peek => [0, 0, 0, -1, -1, 1, 1, 0][t],
             Look => [-1, -1, -1, 0, 1, 1, 1, 0][t],
             Nope => [-1, 1, -1, 1, -1, 1, 0, 0][t],
@@ -521,14 +546,14 @@ impl Sprite {
         } else if matches!(
             p,
             Sleep | Sip | Listen | Magnify | Note | Bug | Ask | Headset | Paper | Tap | Shrug
-                | Hush | Look
+                | Hush | Look | Think | Warn
         ) {
             (7, &["T"])
         } else {
             (6, &["^^"])
         };
         canvas.stamp(left + mouth_col, top + 8, mouth, false);
-        let (on_left, on_right) = arms(p);
+        let (on_left, on_right) = arms(p, t);
         for (right, arm) in [(false, on_left), (true, on_right)] {
             // An arm is drawn for the left of the picture and mirrored for the right,
             // about the middle of her fourteen columns.
@@ -696,6 +721,38 @@ impl Sprite {
                 }
             }
             Nope => canvas.stamp(beside, base + 2, WRONG, false),
+            Think => {
+                // A thought rises beside her: a dot, a second, and then the thought.
+                canvas.stamp(beside, base + 7, &["c"], false);
+                if t >= 2 {
+                    canvas.stamp(beside + 1, base + 5, &["c"], false);
+                }
+                if t >= 4 {
+                    canvas.stamp(beside, base + 1, CLOUD, false);
+                    // What is in it comes and goes while she thinks.
+                    if t % 2 == 0 {
+                        canvas.stamp(beside + 1, base + 2, &["m"], false);
+                    }
+                }
+            }
+            Count => {
+                // A one and a nought, and they change places.
+                let (upper, lower) = if t % 4 < 2 { (ONE, NOUGHT) } else { (NOUGHT, ONE) };
+                canvas.stamp(beside, base, upper, false);
+                canvas.stamp(beside, base + 6, lower, false);
+            }
+            Clock => {
+                canvas.stamp(left + 12, top + 5, WATCH, false);
+                // Its hand goes round: up, right, down, left.
+                let (col, row) = [(1, 0), (2, 1), (1, 2), (0, 1)][(t / 2) % 4];
+                canvas.stamp(left + 12 + col, top + 5 + row, &["o"], false);
+            }
+            Warn => {
+                // The mark is there for six beats in eight: it is not an alarm.
+                if t % 4 != 3 {
+                    canvas.stamp(beside + 1, base + 1, CARE, false);
+                }
+            }
             Sing | Dance => {
                 canvas.stamp(beside, base + 5 - (t as i32 % 4), TUNE, false);
                 if p == Dance {
@@ -808,6 +865,12 @@ const BANG: &[&str] = &[";", ";", ".", ";"];
 const QUERY: &[&str] = &["mm.", "..m", ".m.", "...", ".m."];
 const BULB: &[&str] = &[".y.", "yyy", "yyy", ".g."];
 const TUNE: &[&str] = &[".ii", ".i.", "ii.", "ii."];
+// A thought, a one and a nought, the face of a watch, and a mark that says take care.
+const CLOUD: &[&str] = &[".ww", "www", "www", "ww."];
+const ONE: &[&str] = &[".i.", "ii.", ".i.", ".i.", "iii"];
+const NOUGHT: &[&str] = &["iii", "i.i", "i.i", "i.i", "iii"];
+const WATCH: &[&str] = &["ccc", "cwc", "ccc"];
+const CARE: &[&str] = &["m", "m", "m", ".", "m"];
 // Headphones: a band over her hair and a cup at each ear.
 const BAND: &[&str] = &[
     "....gggggg....",
@@ -919,7 +982,7 @@ const LAB: &[&str] = &[
 mod tests {
     use super::*;
     use Pose::*;
-    const ALL: [Pose; 57] = Pose::ALL;
+    const ALL: [Pose; 62] = Pose::ALL;
     /// A pose on a beat on which she neither breathes in nor is off the ground.
     fn sprite(pose: Pose) -> Sprite {
         Sprite {

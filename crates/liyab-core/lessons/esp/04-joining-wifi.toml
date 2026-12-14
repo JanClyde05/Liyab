@@ -11,7 +11,7 @@ say = "To be part of the internet of things, a board first has to get onto a net
 code = "wifi"
 
 [[step]]
-say = "Put the name of your network and its password between the quotes. The board can only see 2.4 GHz networks. A const is a name for a value that is fixed for the whole program and is written in capitals."
+say = "The two lines in the light hold placeholders: words in capitals that stand where your own words go. Before you upload, put the real name of your network, which is also called its SSID, and its real password between the quotes. The board can only see 2.4 GHz networks. A const is a name for a value that is fixed for the whole program."
 focus = [23, 24]
 
 [[step]]
@@ -35,7 +35,7 @@ say = "Look at how joining is written. connect_async can fail, so it answers wit
 focus = [81, 87]
 
 [[step]]
-say = "Verify it. It builds with the name and password as they are. To really join, put yours in and upload: the serial monitor will show the address within a few seconds."
+say = "Verify it. It builds with the placeholders as they are. To really join, put your own name and password in, and then upload. Liyab does not send a sketch that still holds a placeholder, because it could never join: it tells you which lines to fill in. After the upload, the serial monitor shows the address within a few seconds."
 check = "builds"
 do = "Press Verify."
 

@@ -427,9 +427,16 @@ pub struct Shot {
     crisp: bool,
     /// Her mouth is moving.
     talk: bool,
+    /// Whether her mouth is open at this very moment, when it follows the sound of her
+    /// voice. Without it a mouth that is moving opens and shuts at a steady pace.
+    voiced: Option<bool>,
 }
 
 impl Shot {
+    /// How loud her voice has to be for her mouth to open, in thousandths of full scale.
+    /// Her recordings peak at 850, and the quiet between two words is under 40.
+    const HEARD: usize = 110;
+
     pub fn play(pose: Pose, elapsed: f64, seconds: f64) -> Self {
         let phase = (elapsed / seconds.max(0.05)).clamp(0.0, 1.0) as f32;
         Self {
@@ -449,7 +456,17 @@ impl Shot {
             beside: None,
             crisp: false,
             talk: false,
+            voiced: None,
         }
+    }
+
+    /// The same shot, with her mouth as loud as her voice is at this moment: open on a
+    /// sound, shut between words. `level` is the loudest of the last moment of what is
+    /// heard, in thousandths of full scale.
+    pub fn voiced(mut self, level: usize) -> Self {
+        self.talk = true;
+        self.voiced = Some(level > Self::HEARD);
+        self
     }
 
     /// The same shot, with her mouth moving or still.
@@ -594,7 +611,10 @@ impl Shot {
         Sprite {
             pose,
             beat: beat as u8,
-            talk: self.talk && (time * 7.0) as u64 % 2 == 0,
+            talk: match self.voiced {
+                Some(open) => self.talk && open,
+                None => self.talk && (time * 7.0) as u64 % 2 == 0,
+            },
             blink: (time + 1.3) % 3.9 < 0.13,
         }
     }
@@ -675,6 +695,10 @@ pub struct Screen {
     cut: Option<f64>,
     /// The sprite on show and its camera, and the texture it is in.
     drawn: Option<((Sprite, Camera), TextureHandle)>,
+    /// How far the face camera has drawn back, from nought, her head and shoulders, to
+    /// one, all of her to the waist with what is in the air beside her. It draws back
+    /// while she answers in Ask, so that her hands can be seen.
+    pub back: f32,
 }
 
 impl Screen {
@@ -769,6 +793,12 @@ impl Screen {
 /// fourteen of her pixels each way. Its top is one row of hers above her hair while
 /// she stands still, and its edges fall between pixels of hers, never through one.
 const BUST: [usize; 4] = [6, 4, 34, 32];
+/// What the face camera shows when it has drawn back: all twenty columns of her picture,
+/// so that what she holds up and what is in the air beside her are in it, from the row
+/// under the top one down to her waist. Nineteen of her rows: in the panel of Ask, which
+/// is a hundred and fifty-four points high, a pixel of hers is then four points and not
+/// three, and she is not small in it.
+const HALF: [usize; 4] = [0, 2, 40, 40];
 
 impl Screen {
     /// Paints the sprite: all of her standing on the bottom of `area`, or her head
@@ -785,20 +815,23 @@ impl Screen {
         let ctx = painter.ctx();
         let time = ctx.input(|input| input.time);
         let sprite = shot.sprite(time);
+        // The whole of her picture is the texture, and a camera shows a part of it.
+        let whole = [liyab_mascot::WIDTH as f32, liyab_mascot::HEIGHT as f32];
+        let back = if camera == Camera::Face { self.back.clamp(0.0, 1.0) } else { 0.0 };
         let [left, top, right, bottom] = match camera {
-            Camera::Bench => [0, 0, liyab_mascot::WIDTH, liyab_mascot::HEIGHT],
-            Camera::Face => BUST,
+            Camera::Bench => [0.0, 0.0, whole[0], whole[1]],
+            Camera::Face => {
+                let between = |index: usize| BUST[index] as f32 + (HALF[index] as f32 - BUST[index] as f32) * back;
+                [between(0), between(1), between(2), between(3)]
+            }
         };
         let size = [right - left, bottom - top];
         if self.drawn.as_ref().map(|(key, _)| *key) != Some((sprite, camera)) {
-            let all = sprite.pixels();
-            let mut pixels = Vec::with_capacity(size[0] * size[1] * 4);
-            for y in top..bottom {
-                for x in left..right {
-                    pixels.extend_from_slice(&all[y * liyab_mascot::WIDTH + x]);
-                }
-            }
-            let picture = ColorImage::from_rgba_unmultiplied(size, &pixels);
+            let pixels: Vec<u8> = sprite.pixels().into_iter().flatten().collect();
+            let picture = ColorImage::from_rgba_unmultiplied(
+                [liyab_mascot::WIDTH, liyab_mascot::HEIGHT],
+                &pixels,
+            );
             match &mut self.drawn {
                 Some((key, texture)) => {
                     texture.set(picture, TextureOptions::NEAREST);
@@ -810,16 +843,30 @@ impl Screen {
                 }
             }
         }
-        let fits = (area.width() / size[0] as f32).min(area.height() / size[1] as f32);
         let per_point = painter.pixels_per_point();
-        let scale = if fits * per_point >= 2.5 {
-            (fits * per_point).floor() / per_point
-        } else {
-            fits
+        // A pixel of hers is a whole number of pixels of the window, where she is large.
+        let whole_pixels = |size: [f32; 2]| {
+            let fits = (area.width() / size[0]).min(area.height() / size[1]);
+            if fits * per_point >= 2.5 {
+                (fits * per_point).floor() / per_point
+            } else {
+                fits
+            }
         };
-        let drawn = vec2(size[0] as f32, size[1] as f32) * scale;
+        let scale = if camera == Camera::Face && back > 0.0 && back < 1.0 {
+            // On its way back the camera goes evenly from the one whole size to the other.
+            let near = whole_pixels([(BUST[2] - BUST[0]) as f32, (BUST[3] - BUST[1]) as f32]);
+            let far = whole_pixels([(HALF[2] - HALF[0]) as f32, (HALF[3] - HALF[1]) as f32]);
+            near + (far - near) * back
+        } else {
+            whole_pixels(size)
+        };
+        let drawn = vec2(size[0], size[1]) * scale;
         let dest = Rect::from_center_size(area.center_bottom() - vec2(0.0, drawn.y * 0.5), drawn);
-        let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+        let uv = Rect::from_min_max(
+            pos2(left / whole[0], top / whole[1]),
+            pos2(right / whole[0], bottom / whole[1]),
+        );
         let texture = &self.drawn.as_ref().expect("just made").1;
         painter.image(
             texture.id(),

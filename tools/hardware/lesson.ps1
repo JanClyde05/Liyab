@@ -11,9 +11,13 @@
 # The board is the one board of Espressif's with that number, and tools\hardware\port-of.ps1
 # decides whether it may be used. An upload replaces what the board was running: a board
 # that holds somebody's program is copied first, and the copy is put back after.
+#
+# -Say types lines to the board while it is heard, as the Send box of the serial monitor
+# sends them.
 param(
     [Parameter(Mandatory = $true)][string]$Serial,
     [Parameter(Mandatory = $true)][string[]]$Lessons,
+    [string[]]$Say = @(),
     [string]$Board = "esp32-c3-supermini",
     [int]$Seconds = 8,
     [string]$Check = "target\release\liyab-check.exe"
@@ -29,6 +33,10 @@ if (-not $env:LIYAB_HOME) { $env:LIYAB_HOME = Join-Path $liyab "scratch\home" }
 $folder = Join-Path "scratch\hardware\lessons" $Board
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 # Started with -File, a list of names arrives as one word with commas in it.
+$typed = @()
+foreach ($line in ($Say -join ',' -split ',' | Where-Object { $_ })) {
+    $typed += @("--say", $line)
+}
 foreach ($lesson in ($Lessons -join ',' -split ',')) {
     $file = Join-Path $folder "$lesson.rs"
     "== $lesson on the $Board, at $(Get-Date -Format 'HH:mm:ss')"
@@ -42,6 +50,6 @@ foreach ($lesson in ($Lessons -join ',' -split ',')) {
         "== it did not get onto the board: $LASTEXITCODE"
         exit 3
     }
-    & $Check listen --port $port --seconds $Seconds 2>&1 | ForEach-Object { "$_" }
+    & $Check listen --port $port --seconds $Seconds @typed 2>&1 | ForEach-Object { "$_" }
 }
 "== done at $(Get-Date -Format 'HH:mm:ss')"

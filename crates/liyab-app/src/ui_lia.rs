@@ -421,7 +421,9 @@ impl App {
             theme::TEXT,
             width,
         );
-        if let Some(run) = &self.lesson {
+        // The step and how many there are, over a step of a lesson: an answer in Ask has
+        // no step, though a lesson may be open behind it.
+        if let Some(run) = self.lesson.as_ref().filter(|_| lesson) {
             ui.painter().text(
                 bar.right_center() - vec2(75.0, 0.0),
                 Align2::RIGHT_CENTER,
@@ -514,13 +516,28 @@ impl App {
             self.studio.page = i;
         }
         let index = self.studio.page.min(pages.len() - 1);
+        // In a step of a lesson, the words of the program that are marked in the editor
+        // are in ember here too, where she says them: the same word, the same colour.
+        let lesson_key = self
+            .lesson
+            .as_ref()
+            .map(|run| format!("{}/{}", run.lesson.id, run.step));
+        let marked: Vec<String> = if lesson_key.as_deref() == Some(key) {
+            self.lit_marks()
+                .into_iter()
+                .filter_map(|(from, to)| self.buffer.text.get(from..to).map(str::to_string))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        let marked: Vec<&str> = marked.iter().map(String::as_str).collect();
         egui::Frame::new()
             .fill(theme::PANEL_RAISED)
             .corner_radius(theme::radius(12))
             .inner_margin(egui::Margin::symmetric(13, 11))
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                widgets::words(
+                widgets::words_marked(
                     ui,
                     if self.studio.expanded {
                         text
@@ -529,6 +546,8 @@ impl App {
                     },
                     theme::body(13.0),
                     theme::TEXT,
+                    &marked,
+                    theme::mix(theme::EMBER, Color32::WHITE, 0.25),
                 );
                 if pages.len() < 2 {
                     return;
@@ -618,13 +637,24 @@ impl App {
         let mut submit = None;
         ui.horizontal(|ui| {
             let width = (ui.available_width() - 38.0).max(90.0);
+            // Only the student types in this box. What it says while it is empty is a
+            // placeholder, faint, and gone at the first key: nothing has to be rubbed out.
             let entry = ui.add_sized(
                 [width, 30.0],
                 egui::TextEdit::singleline(&mut self.studio.question)
                     .char_limit(240)
-                    .hint_text("Sketch, concept, crate or error…"),
+                    .hint_text(
+                        egui::RichText::new("Type your question here")
+                            .font(theme::body(13.0))
+                            .color(theme::TEXT_FAINT),
+                    ),
             );
             let enter = entry.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+            if enter {
+                // The box is emptied when the question is asked, and stays ready for the
+                // next one.
+                entry.request_focus();
+            }
             let send = widgets::button(
                 ui,
                 Some(Icon::Upload),
@@ -657,6 +687,29 @@ impl App {
             self.ask_lia(&text);
         }
         ui.add_space(9.0);
+        if self.studio.thinking(self.now()) {
+            // She is thinking: three dots that rise one after another, and no answer yet.
+            let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::hover());
+            let painter = ui.painter();
+            painter.text(
+                row.left_center(),
+                Align2::LEFT_CENTER,
+                "Lia is thinking",
+                theme::body(13.0),
+                theme::TEXT_DIM,
+            );
+            let clock = self.now() as f32;
+            for dot in 0..3 {
+                let lift = ((clock * 7.0 - dot as f32 * 0.9).sin().max(0.0)) * 4.0;
+                painter.circle_filled(
+                    pos2(row.left() + 104.0 + dot as f32 * 9.0, row.center().y + 3.0 - lift),
+                    2.2,
+                    theme::EMBER,
+                );
+            }
+            ui.ctx().request_repaint();
+            return;
+        }
         let Some(reply) = self.studio.reply.clone() else {
             widgets::words(
                 ui,
@@ -673,9 +726,54 @@ impl App {
             );
             return;
         };
-        widgets::words(ui, &reply.title, theme::heading(13.5), theme::TEXT);
-        ui.add_space(3.0);
-        self.caption(ui, &reply.text, "offline-answer");
+        // The question stands over its answer, since the box no longer holds it.
+        if !self.studio.asked.is_empty() {
+            widgets::words(
+                ui,
+                &format!("You asked: {}", self.studio.asked),
+                theme::body(12.0),
+                theme::TEXT_DIM,
+            );
+            ui.add_space(3.0);
+        }
+        // What she says, with the button that says it again. The caption follows her
+        // voice, as it does in a lesson.
+        let voice = reply
+            .voice
+            .clone()
+            .filter(|key| crate::voice::seconds(key).is_some());
+        match &voice {
+            Some(key) => self.listen_row(ui, &reply.title, key, false),
+            None => {
+                widgets::words(ui, &reply.title, theme::heading(13.5), theme::TEXT);
+                ui.add_space(3.0);
+            }
+        }
+        self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
+        if !reply.also.is_empty() {
+            ui.add_space(6.0);
+            widgets::words(ui, &reply.also, theme::body(12.5), theme::TEXT);
+        }
+        if !reply.more.is_empty() {
+            // Lines of a program, or the words of a part: shown, and never spoken.
+            ui.add_space(6.0);
+            egui::Frame::new()
+                .fill(theme::CANVAS)
+                .stroke(Stroke::new(1.0, theme::STRIP))
+                .corner_radius(theme::radius(8))
+                .inner_margin(egui::Margin::symmetric(10, 8))
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(&reply.more)
+                                .font(theme::mono(11.0))
+                                .color(theme::TEXT_DIM),
+                        )
+                        .wrap(),
+                    );
+                });
+        }
         ui.add_space(6.0);
         ui.horizontal_wrapped(|ui| {
             if let Some(line) = reply.line {
@@ -749,6 +847,30 @@ impl App {
                 }
             }
         });
+        // What stands beside this answer: each is a question, asked by a press.
+        if !reply.related.is_empty() {
+            ui.add_space(8.0);
+            ui.label(
+                egui::RichText::new(if reply.manner == liyab_core::answers::Manner::Unknown {
+                    "Nearest to it"
+                } else {
+                    "Ask next"
+                })
+                .font(theme::medium(11.0))
+                .color(theme::TEXT_FAINT),
+            );
+            let mut next = None;
+            ui.horizontal_wrapped(|ui| {
+                for (label, asks) in &reply.related {
+                    if widgets::button(ui, None, label, Look::Quiet, true).clicked() {
+                        next = Some(asks.clone());
+                    }
+                }
+            });
+            if let Some(asks) = next {
+                self.ask_lia(&asks);
+            }
+        }
     }
 
     fn lesson_controls(&mut self, ui: &mut Ui) {
@@ -947,6 +1069,12 @@ impl App {
 
     /// What went wrong, in plain words first.
     fn trouble_card(&mut self, ui: &mut Ui) {
+        // A card about placeholders has done its work when they are filled in.
+        if self.trouble.as_ref().is_some_and(|trouble| trouble.before.is_some())
+            && liyab_core::placeholders::find(&self.buffer.text).is_empty()
+        {
+            self.trouble = None;
+        }
         let Some(trouble) = &self.trouble else {
             return;
         };
@@ -968,13 +1096,16 @@ impl App {
             .diagnostic
             .as_ref()
             .is_some_and(|error| error.level == Level::Warning);
-        let tint = if warning { theme::AMBER } else { theme::RED };
+        // Something the student still has to write is no failure either.
+        let before = trouble.before;
+        let tint = if warning || before.is_some() { theme::AMBER } else { theme::RED };
         let after_upload = matches!(self.last, crate::app::Last::UploadFailed);
         widgets::card(ui, Some(tint), |ui| {
             ui.horizontal(|ui| {
                 let place = match &trouble.diagnostic {
                     Some(error) if error.in_sketch && error.line > 0 => format!("Line {}", error.line),
                     Some(_) => "Outside the sketch".to_string(),
+                    None if before.is_some() => "Before you upload".to_string(),
                     None => "It did not work".to_string(),
                 };
                 ui.label(egui::RichText::new(place).font(theme::medium(12.0)).color(tint));
@@ -1074,6 +1205,12 @@ impl App {
                 None => {
                     let (_, words) = trouble.words(after_upload);
                     widgets::words(ui, words, theme::body(12.5), theme::TEXT);
+                }
+            }
+            if let Some(line) = before {
+                ui.add_space(6.0);
+                if widgets::button(ui, None, &format!("Go to line {line}"), Look::Quiet, true).clicked() {
+                    go_to = Some(line);
                 }
             }
             if let Some(error) = trouble.diagnostic.as_ref().filter(|_| whole) {

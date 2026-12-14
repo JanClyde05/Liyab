@@ -10,6 +10,7 @@
 //! `src/bin`) does the same work from a terminal, which is how the tests build every
 //! example and every program of every lesson.
 
+pub mod answers;
 pub mod boards;
 pub mod debug;
 pub mod examples;
@@ -18,6 +19,8 @@ pub mod flat;
 pub mod kit_guide;
 pub mod lessons;
 pub mod paths;
+pub mod peek;
+pub mod placeholders;
 pub mod ports;
 pub mod project;
 pub mod runner;

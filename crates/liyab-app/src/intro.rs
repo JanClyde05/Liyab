@@ -21,7 +21,9 @@
 //! for the name (`sound.rs`).
 //!
 //! All of it is drawn from the time since it started and nothing else, so it can
-//! be skipped or photographed at any moment and leaves nothing behind.
+//! be skipped or photographed at any moment and leaves nothing behind. Its moments are
+//! counted on a clock of its own, five and a half seconds long; it is played about twice
+//! as slowly as that (`PACE`), a little over ten seconds, so that it can be followed.
 
 use crate::app::App;
 use crate::icons;
@@ -75,6 +77,67 @@ const LEAVES: f32 = 5.0;
 pub(crate) const LENGTH: f32 = 5.45;
 /// Over a window that is already open, it comes in this fast.
 const ARRIVES: f32 = 0.18;
+
+/// How slowly the opening is played. Every moment above is counted on the opening's own
+/// clock, and a picture or a script holds it at such a moment. The clock on the wall runs
+/// slower than that: by the number given here at each moment, and evenly from one to the
+/// next, so that nothing jolts where the pace changes. Played as it is counted the
+/// opening took five and a half seconds, and the owner found that too fast to follow on
+/// 14 December 2026. It is slowest where there is something to read, her typing and the
+/// name, and nearest its own count where something has to hit: the bolt, the thud of the
+/// mark, the mark flying to its place.
+const PACE: [(f32, f32); 11] = [
+    (0.0, 2.2),
+    (TYPES, 2.4),
+    (STOPS, 2.4),
+    (RESUMES, 2.3),
+    (TYPED, 2.1),
+    (UPLOADS, 1.6),
+    (WHOLE, 1.6),
+    (3.9, 1.9),
+    (NODS, 2.2),
+    (LEAVES, 1.5),
+    (LENGTH, 1.2),
+];
+
+/// How many seconds have gone by on the wall when the opening is at a moment of its own.
+pub(crate) fn wall(moment: f32) -> f32 {
+    let mut seconds = 0.0;
+    for pair in PACE.windows(2) {
+        let ((from, slow), (to, slower)) = (pair[0], pair[1]);
+        if moment <= from {
+            return seconds;
+        }
+        let reached = moment.min(to) - from;
+        let pace_there = slow + (slower - slow) * reached / (to - from);
+        seconds += reached * (slow + pace_there) / 2.0;
+    }
+    seconds + (moment - LENGTH).max(0.0) * PACE[PACE.len() - 1].1
+}
+
+/// The moment of its own that the opening is at, so many seconds on the wall after it
+/// began: `wall` the other way round.
+pub(crate) fn moment(seconds: f32) -> f32 {
+    let mut left = seconds.max(0.0);
+    for pair in PACE.windows(2) {
+        let ((from, slow), (to, slower)) = (pair[0], pair[1]);
+        let span = to - from;
+        let whole = span * (slow + slower) / 2.0;
+        if left >= whole {
+            left -= whole;
+            continue;
+        }
+        // Within this stretch the seconds grow as `slow * x + bend * x * x`.
+        let bend = (slower - slow) / (2.0 * span);
+        let reached = if bend.abs() < 1e-6 {
+            left / slow
+        } else {
+            ((slow * slow + 4.0 * bend * left).sqrt() - slow) / (2.0 * bend)
+        };
+        return from + reached.clamp(0.0, span);
+    }
+    LENGTH + left / PACE[PACE.len() - 1].1
+}
 
 /// What a word of the program is, for its colour.
 #[derive(Clone, Copy)]
@@ -437,7 +500,7 @@ pub(crate) fn layers(ctx: &egui::Context, name: &'static str, view: View, s: f32
     }
 }
 
-/// What is heard in the opening, and when.
+/// What is heard in the opening, and when: in seconds on the wall, as it is played.
 pub(crate) fn sounds() -> &'static [Cue] {
     static CUES: OnceLock<Vec<Cue>> = OnceLock::new();
     CUES.get_or_init(|| {
@@ -473,13 +536,18 @@ pub(crate) fn sounds() -> &'static [Cue] {
             let typed = (typed_share(t) * whole) as usize;
             let apart = if t < STOPS { 0.05 } else { 0.038 };
             if at_the_keys(t) && typed > last_letters && t - last_key >= apart {
-                // They are quiet: there are twenty of them in two seconds.
+                // They are quiet: there are twenty of them, eight or nine to the second
+                // as it is played, which is how fast a quick hand types.
                 cues.push((t, Sound::Key((key % 4) as u8), 0.45 + 0.2 * noise(4000 + key)));
                 key += 1 + (noise(4100 + key) * 3.0) as u32;
                 last_key = t;
                 last_letters = typed;
             }
             t += 1.0 / 240.0;
+        }
+        // All of that was counted on the opening's own clock. It is heard on the wall's.
+        for cue in &mut cues {
+            cue.0 = wall(cue.0);
         }
         cues.sort_by(|one, other| one.0.total_cmp(&other.0));
         cues
@@ -749,9 +817,11 @@ impl App {
             ctx.request_repaint();
             return true;
         }
-        // Held at a moment for a picture, it neither runs on nor can be skipped.
+        // Held at a moment for a picture, it neither runs on nor can be skipped. Played,
+        // it is at the moment that the seconds on the wall have brought it to.
         let held = self.studio.intro_held;
-        let mut t = held.unwrap_or((now - started) as f32);
+        let mut seconds = (now - started) as f32;
+        let mut t = held.unwrap_or_else(|| moment(seconds));
         if t >= LENGTH {
             self.end_intro(true);
             return false;
@@ -765,7 +835,8 @@ impl App {
             });
         if skipped {
             // Skipping goes to the end of it: the mark still takes its place.
-            self.studio.intro = Some(now - LEAVES as f64);
+            seconds = wall(LEAVES);
+            self.studio.intro = Some(now - seconds as f64);
             t = LEAVES;
         }
         // What is heard. Held for a picture it is silent, and skipped it has one sound:
@@ -775,10 +846,10 @@ impl App {
                 self.studio.effects.play(Sound::Away, 0.8);
             } else {
                 let before = self.studio.intro_sounded;
-                self.studio.effects.play_due(sounds(), before, t);
+                self.studio.effects.play_due(sounds(), before, seconds);
             }
         }
-        self.studio.intro_sounded = t;
+        self.studio.intro_sounded = seconds;
 
         let screen = ctx.screen_rect();
         let s = (screen.width() / 1280.0)
@@ -1339,7 +1410,37 @@ mod tests {
             UPLOADED, CHEERS, WHOLE, CREDIT, WHOLE + BLINKS, SHOWS, NODS, LEAVES, LENGTH,
         ];
         assert!(order.windows(2).all(|pair| pair[0] < pair[1]), "{order:?}");
-        assert!(LENGTH <= 5.5, "nobody waits longer than that for a window");
+        assert!(LENGTH <= 5.5, "its own count is what the pictures and the scripts go by");
+        // Played, it is slow enough to follow and not so long that it is in the way.
+        let played = wall(LENGTH);
+        assert!((9.0..=11.0).contains(&played), "{played} seconds");
+    }
+
+    #[test]
+    fn the_clock_on_the_wall_is_slower_and_the_two_agree() {
+        // The pace is set at moments in order, from the first to the last, and is never
+        // faster than the opening's own count nor slower than two and a half times it.
+        assert_eq!(PACE[0].0, 0.0);
+        assert_eq!(PACE[PACE.len() - 1].0, LENGTH);
+        assert!(PACE.windows(2).all(|pair| pair[0].0 < pair[1].0));
+        assert!(PACE.iter().all(|(_, slow)| (1.1..=2.5).contains(slow)));
+        // Going one way and back comes out where it began, and time never stands still
+        // or runs back.
+        let mut before = -1.0;
+        for step in 0..=(LENGTH * 200.0) as usize {
+            let at = step as f32 / 200.0;
+            let seconds = wall(at);
+            assert!(seconds > before, "{at}: {seconds} after {before}");
+            assert!((moment(seconds) - at).abs() < 0.002, "{at} came back as {}", moment(seconds));
+            before = seconds;
+        }
+        assert_eq!(wall(0.0), 0.0);
+        assert_eq!(moment(0.0), 0.0);
+        assert!(moment(wall(LENGTH) + 0.01) >= LENGTH, "it would never end");
+        // Her typing is given more than twice its count; the bolt much less than that.
+        let typing = (wall(TYPED) - wall(TYPES)) / (TYPED - TYPES);
+        let bolt = (wall(UPLOADED) - wall(UPLOADS)) / (UPLOADED - UPLOADS);
+        assert!(typing > 2.2 && bolt < 1.7, "{typing} and {bolt}");
     }
 
     #[test]
@@ -1501,28 +1602,34 @@ mod tests {
 
     #[test]
     fn the_opening_is_heard_in_the_order_it_is_seen() {
+        // The cues are in seconds on the wall, each at the moment it is seen.
         let cues = sounds();
         assert!(cues.windows(2).all(|pair| pair[0].0 <= pair[1].0), "out of order");
-        assert!(cues.iter().all(|(at, _, loud)| (0.0..=LENGTH).contains(at) && *loud > 0.0 && *loud <= 1.2));
+        assert!(cues.iter().all(|(at, _, loud)| (0.0..=wall(LENGTH)).contains(at) && *loud > 0.0 && *loud <= 1.2));
         let when = |sound: Sound| cues.iter().find(|cue| cue.1 == sound).map(|cue| cue.0).unwrap();
         assert!(when(Sound::Wave) < when(Sound::Open));
         assert!(when(Sound::Open) < when(Sound::Idea));
-        assert!((when(Sound::Verified) - VERIFIED).abs() < 0.001);
-        assert!((when(Sound::Bolt) - UPLOADS).abs() < 0.05);
-        assert!((when(Sound::Whole) - WHOLE).abs() < 0.001);
+        assert!((when(Sound::Verified) - wall(VERIFIED)).abs() < 0.001);
+        assert!((when(Sound::Bolt) - wall(UPLOADS)).abs() < 0.1);
+        assert!((when(Sound::Whole) - wall(WHOLE)).abs() < 0.001);
         assert!(when(Sound::Whole) < when(Sound::Name) && when(Sound::Name) < when(Sound::Nod));
-        assert!((when(Sound::Away) - LEAVES).abs() < 0.001);
+        assert!((when(Sound::Away) - wall(LEAVES)).abs() < 0.001);
         // Her keys are heard only while she types, several of them, and apart enough to
-        // be heard as keys.
+        // be heard as keys: no faster than a quick hand.
         let keys: Vec<f32> = cues
             .iter()
-            .filter(|cue| matches!(cue.1, Sound::Key(_)) && cue.0 < TYPED)
+            .filter(|cue| matches!(cue.1, Sound::Key(_)) && cue.0 < wall(TYPED))
             .map(|cue| cue.0)
             .collect();
         assert!(keys.len() >= 14 && keys.len() <= 30, "{} keys", keys.len());
-        assert!(keys.iter().all(|at| at_the_keys(*at)));
-        assert!(keys.windows(2).all(|pair| pair[1] - pair[0] >= 0.037));
-        assert!(!keys.iter().any(|at| (STOPS..RESUMES).contains(at)), "a key while she thinks");
+        // (Going from seconds back to a moment is right to a few thousandths.)
+        assert!(keys.iter().all(|at| {
+            let near = moment(*at);
+            [-0.004, 0.0, 0.004].iter().any(|slip| at_the_keys(near + slip))
+        }));
+        assert!(keys.windows(2).all(|pair| pair[1] - pair[0] >= 0.075));
+        let thinks = wall(STOPS) + 0.01..wall(RESUMES) - 0.01;
+        assert!(!keys.iter().any(|at| thinks.contains(at)), "a key while she thinks");
         // The light of the mark ticks five times: on, off, on, off, on.
         let light: Vec<Sound> = cues
             .iter()
@@ -1531,7 +1638,7 @@ mod tests {
             .collect();
         assert_eq!(light, [Sound::LightOn, Sound::LightOff, Sound::LightOn, Sound::LightOff, Sound::LightOn]);
         // All of it together stays within what a device can give.
-        let whole = crate::sound::mix(cues, LENGTH + 1.5, 24_000);
+        let whole = crate::sound::mix(cues, wall(LENGTH) + 1.5, 24_000);
         let loudest = whole.iter().fold(0.0f32, |most, value| most.max(value.abs()));
         assert!(loudest > 0.3 && loudest <= 1.0, "{loudest}");
     }

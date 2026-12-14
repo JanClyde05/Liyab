@@ -1,0 +1,44 @@
+id = "every-so-often"
+title = "Two things at once: Every"
+shelf = "libraries"
+minutes = 6
+about = "A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere."
+sources = ["Arduino: Blink Without Delay", "The Embedded Rust Book: Concurrency", "The Liyab libraries: lib.rs, Every"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A wait stops everything. While a program waits half a second for its light, it cannot look at its button: a press in that time is missed, or is felt late. This sketch does two things at once, and waits nowhere."
+code = "two"
+
+[[step]]
+say = "Each thing with a rhythm of its own gets an Every. This one is due every five hundred milliseconds, and the second every five seconds. Making one does not wait for anything: it only notes the time."
+focus = [16, 17]
+
+[[step]]
+say = "Each time round the loop, the sketch asks: is it due? is_due says yes once, when the five hundred milliseconds have come round, and no all the rest of the time. So the light changes on time, and the loop is never held."
+focus = [20, 22]
+
+[[step]]
+say = "Because nothing waits, the button is looked at many thousands of times a second, and a press is seen at once. Here each press changes the rhythm of the light, with set_ms."
+focus = [23, 28]
+
+[[step]]
+say = "And the second Every reports every five seconds, on a rhythm of its own. Two rhythms and a button, in one loop, in words that say what they do."
+focus = [29, 31]
+
+[[step]]
+say = "Verify it. On a board, press the button and watch the light change its pace at once. Then put the cursor on is_due and press Alt with F twelve, to look inside it: it is a few lines, and you could have written them yourself."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "When a program has more than a few rhythms, or has to wait for the network, tasks say the same thing more plainly. That is the shelf on async. For a light, a button and a sensor, Every is all it takes."
+
+[step.quiz]
+ask = "Why does this sketch not use wait_ms to time the light?"
+choices = ["Because wait_ms is not exact enough.", "Because while a program waits it does nothing else, and the button would be missed.", "Because a loop may hold only one wait."]
+right = 1
+why = "A wait holds the whole loop. Asking whether it is time yet takes no time at all, so the loop stays free for the button."
+
+[code.two]
+kit = "@kit-two-things"

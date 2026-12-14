@@ -1,0 +1,100 @@
+id = "looking-inside-a-word"
+title = "Looking inside a word"
+shelf = "window"
+minutes = 7
+about = "Where a word of your program is written: look at it under your own line, go to it and come back, and step over or out of a function in the simulator."
+sources = ["Visual Studio: Peek Definition and Go To Definition", "Visual Studio Code: code navigation, Go to Definition and Peek", "rust-analyzer manual: Go to Definition, Hover", "Research on teaching debugging: predict, run, compare (docs/research/04-teaching-the-debugger.md)"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A program is made of words, and most of them were written somewhere else: a few lines up in your own sketch, or inside the Liyab libraries. This lesson shows how to look at the place a word is written without losing your own place. Here is a sketch to try it on."
+code = "inside"
+
+[[step]]
+say = "Rest the pointer on a word, and wait half a second. A note opens beside it: what goes into the word, what comes out of it, and the first sentence its writer left over it. Try it on wait_ms, in the line in the light."
+focus = [13, 13]
+mark = ["wait_ms"]
+
+[[step]]
+say = "To see the whole of it, put the cursor on the word and press Alt with F twelve. A panel opens under the line, with the place the word is written. This one is in the Liyab libraries, and the panel says in which file and on which line."
+show = "peek"
+act = "peek wait_ms"
+key = "Alt+F12"
+
+[[step]]
+say = "These are the real lines, with the numbers they have in their own file. Nothing is hidden from you. A word inside the panel can be looked into in turn with a click, and Back returns. Escape, or the cross, puts the panel away."
+show = "peek"
+act = "peek wait_ms"
+key = "Esc"
+
+[[step]]
+say = "A word of your own sketch works the same way. blink is written a few lines up. F twelve does more than look: it takes the cursor there. Put the cursor on blink in the line in the light, and press F twelve."
+focus = [22, 22]
+mark = ["blink"]
+key = "F12"
+check = "did:went"
+do = "Click on blink in line 22, then press F12."
+
+[[step]]
+say = "You are at the line where blink is written, and what is written over it says what it is for. Alt with the left arrow takes you back to the line you came from. A word of the libraries is not gone to, because those lines are not yours to change by accident: it opens under your line."
+focus = [10, 16]
+mark = ["blink"]
+key = "Alt+Left"
+
+[[step]]
+say = "For a hand that is on the mouse: hold Control and click a word, and it does what F twelve does. The right mouse button on a word opens a small menu with all three ways: look inside it, go to it, and ask me about it."
+focus = [22, 24]
+
+[[step]]
+say = "The simulator has the same idea. Step takes one operation at a time, and goes into blink line by line. Over runs the whole of blink as a single step. Out, from inside blink, runs on to the line where it gives back."
+show = "sim.controls"
+act = "debug\nadvance 3"
+key = "F10   F8   Shift+F8"
+
+[[step]]
+say = "Now you. The program is about to call blink. Press Over, or the key F eight, and watch: the light goes on and off, three hundred milliseconds pass, and you are on the next line of main, all in one step."
+show = "sim.over"
+act = "debug\nadvance 3"
+key = "F8"
+check = "did:stepped 10"
+do = "Press Over (F8) once."
+
+[[step]]
+say = "And on a line that calls a word of the libraries, Look inside opens that word under the line, so that you can read what the chip is really asked to do. It is the same panel as before, opened from the simulator."
+show = "sim.controls"
+
+[step.quiz]
+ask = "You press F12 on a word that is written inside the Liyab libraries. What happens?"
+choices = ["The cursor goes into the libraries, and you can change them.", "A panel opens under your line with the place the word is written.", "Nothing: only words of your own sketch can be looked into."]
+right = 1
+why = "The libraries are shown under your line, with their own line numbers, and are not opened to be changed. A word of your own sketch is gone to, because that you may change."
+
+[code.inside]
+kit = '''
+//! A light that blinks twice and rests, to look inside.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+const REST_MS: u32 = 800;
+
+/// Turns the light on and off once.
+fn blink(lamp: &mut Light) {
+    lamp.on();
+    wait_ms(150);
+    lamp.off();
+    wait_ms(150);
+}
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    loop {
+        blink(&mut board.led);
+        blink(&mut board.led);
+        wait_ms(REST_MS);
+    }
+}
+'''

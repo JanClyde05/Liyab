@@ -73,12 +73,27 @@ impl App {
         if self.debug_visible() {
             return self.studio.debug.line().map(|n| (n, n));
         }
+        self.step_in_its_program()?.focus.map(|[first, last]| (first, last))
+    }
+
+    /// The step of the open lesson, while the lesson's own program is the one in the
+    /// editor: what the step lights and marks is lines and words of that program.
+    pub(crate) fn step_in_its_program(&self) -> Option<&'static liyab_core::lessons::Step> {
         let run = self.lesson.as_ref()?;
         let its_program = matches!(&self.buffer.origin, crate::app::Origin::Lesson { lesson, program } if *lesson == run.lesson.id && run.lesson.program_at(run.step) == Some(program.as_str()));
-        if !its_program {
-            return None;
+        its_program.then(|| run.current())
+    }
+
+    /// The words of the lit lines that the step is about, each from a byte of the program
+    /// to a byte. None while the simulator has the editor: there the line that is lit is
+    /// the one that runs.
+    pub(crate) fn lit_marks(&self) -> Vec<(usize, usize)> {
+        if self.debug_visible() {
+            return Vec::new();
         }
-        run.current().focus.map(|[first, last]| (first, last))
+        self.step_in_its_program()
+            .map(|step| step.marks(&self.buffer.text))
+            .unwrap_or_default()
     }
 
     /// What is shown where the editor would be when there is no program to show: the
@@ -170,6 +185,10 @@ impl App {
         let gutter = (GUTTER * zoom.clamp(0.85, 2.2)).round();
         let number_font = theme::mono((11.0 * zoom).clamp(9.0, 26.0));
         let lit = self.lit_lines();
+        let marks = self.lit_marks();
+        // The light of a lesson goes to the lit lines themselves when the step is about
+        // lines of the program and it is the lesson that lit them.
+        let lit_by_the_lesson = lit.is_some() && !self.debug_visible();
         let id = egui::Id::new("code");
         let row_height = ui.fonts(|fonts| fonts.row_height(&font));
         let rows_to_fill = ((area.height() - 16.0) / row_height).floor().max(4.0) as usize;
@@ -192,7 +211,7 @@ impl App {
                     ui.add_space(gutter);
                     let highlighter = &mut self.highlighter;
                     let mut layouter = |ui: &Ui, text: &str, _wrap_width: f32| {
-                        let job = highlighter.job_for(text, font.clone(), lit);
+                        let job = highlighter.job_for(text, font.clone(), lit, &marks);
                         ui.fonts(|fonts| fonts.layout_job(job))
                     };
                     let mut output = egui::TextEdit::multiline(&mut self.buffer.text)
@@ -265,6 +284,8 @@ impl App {
                     let mut line = 1;
                     let mut starts_a_line = true;
                     let mut row_of_line: Vec<Rect> = Vec::new();
+                    // The rows that are lit, for the bar beside them and the light round them.
+                    let mut lit_rows: Vec<Rect> = Vec::new();
                     for row in &galley.rows {
                         let rect = row.rect.translate(origin.to_vec2());
                         let band = Rect::from_min_max(
@@ -278,11 +299,14 @@ impl App {
                             behind.push(Shape::rect_filled(band, 0, theme::STRIP));
                         }
                         if in_the_light {
+                            // Twice as strong as it was: a band that had to be looked
+                            // for did not say where to look.
                             behind.push(Shape::rect_filled(
                                 band,
                                 egui::CornerRadius::ZERO,
-                                theme::with_alpha(theme::EMBER, 0.075),
+                                theme::with_alpha(theme::EMBER, 0.14),
                             ));
+                            lit_rows.push(rect);
                         }
                         if let Some(error) = wrong {
                             let tint = if error.level == Level::Error {
@@ -303,7 +327,7 @@ impl App {
                                     (Some(error), _) if error.level == Level::Error => theme::RED,
                                     (Some(_), _) => theme::AMBER,
                                     (None, _) if active_line == Some(line) => theme::EMBER,
-                                    (None, true) => theme::TEXT,
+                                    (None, true) => theme::EMBER,
                                     (None, false) => theme::TEXT_FAINT,
                                 };
                                 numbers.push((rect.center().y, line, ink));
@@ -379,6 +403,34 @@ impl App {
                         [pos2(edge, view.top()), pos2(edge, view.bottom())],
                         Stroke::new(1., theme::STRIP),
                     );
+                    // A bar of ember down the edge of the lit lines, where the numbers end.
+                    for row in &lit_rows {
+                        painter.rect_filled(
+                            Rect::from_min_max(pos2(edge - 1.5, row.top()), pos2(edge + 1.5, row.bottom())),
+                            egui::CornerRadius::ZERO,
+                            theme::EMBER,
+                        );
+                    }
+                    // Where the light of the lesson goes for a step about lines: round the
+                    // lit lines as far as their longest reaches, and what of them is in view.
+                    if let (true, Some(first), Some(last)) = (lit_by_the_lesson, lit_rows.first(), lit_rows.last()) {
+                        let reach = lit_rows.iter().map(|row| row.right()).fold(f32::MIN, f32::max);
+                        let left = view.left() + gutter - 6.0;
+                        let right = (reach + 18.0).clamp(left + 240.0, (view.right() - 6.0).max(left + 240.0));
+                        let top = first.top().max(view.top() + 2.0);
+                        let bottom = last.bottom().min(view.bottom() - 2.0);
+                        if bottom - top >= row_height * 0.6 {
+                            self.places
+                                .insert("lines", Rect::from_min_max(pos2(left, top), pos2(right, bottom)));
+                            // The pointer comes to rest past the end of the first of them,
+                            // where it covers no letter of what is to be read.
+                            let rest = pos2(
+                                (first.right() + 12.0).clamp(left + 30.0, right - 4.0),
+                                (first.center().y + 1.0).clamp(top, bottom),
+                            );
+                            self.places.insert("lines.tip", Rect::from_center_size(rest, vec2(2.0, 2.0)));
+                        }
+                    }
                     for (y, number, ink) in numbers {
                         if self.debug_visible() {
                             let at = pos2(view.left() + 9.0, y);
@@ -441,8 +493,27 @@ impl App {
                                 ui.memory_mut(|memory| memory.request_focus(id));
                             }
                             ui.scroll_to_rect(rect.expand2(vec2(0.0, 60.0)), Some(Align::Center));
+                            // The cursor is there from now, whoever asks where it is.
+                            self.workspace.caret = Some((line, 1));
                         }
                     }
+
+                    // Looking inside a word: what was asked for, and the panel.
+                    if output.response.changed() {
+                        // What was typed moved the lines the panel hangs under.
+                        self.looking.peek = None;
+                    }
+                    let seen = crate::ui_peek::EditorView {
+                        galley: &galley,
+                        origin,
+                        view,
+                        rows: &row_of_line,
+                        gutter,
+                        font: font.clone(),
+                        row_height,
+                        response: &output.response,
+                    };
+                    self.peek_frame(ui, &seen);
                 });
             });
     }
@@ -852,6 +923,20 @@ impl App {
             self.studio.fidget(liyab_mascot::Pose::Walk, now, 0.9);
         }
     }
+    /// A step over: a function that is called from here is run through as one step.
+    pub fn debug_over(&mut self) {
+        self.studio.debug.playing = false;
+        let to = self.studio.debug.trace.over(self.studio.debug.index);
+        self.debug_seek(to);
+    }
+
+    /// A step out: on to where the function the program is in gives back.
+    pub fn debug_out(&mut self) {
+        self.studio.debug.playing = false;
+        let to = self.studio.debug.trace.out(self.studio.debug.index);
+        self.debug_seek(to);
+    }
+
     pub fn debug_seek(&mut self, index: usize) {
         let now = self.now();
         let dbg = &mut self.studio.debug;
@@ -916,12 +1001,52 @@ impl App {
             )
             .on_hover_text("The next operation · F10");
             self.places.insert("sim.step", step.rect);
-            self.places
-                .insert("sim.controls", restart.rect.union(step.rect));
             if step.clicked() {
                 self.studio.debug.playing = false;
                 self.debug_step(1);
             }
+            // Over a function that is called here, and out of the one the program is in:
+            // the two steps the debuggers students go on to have beside the plain one.
+            let deep = self
+                .studio
+                .debug
+                .trace
+                .frames
+                .get(index)
+                .map_or(0, liyab_core::debug::Frame::depth);
+            let over = widgets::button(
+                ui,
+                Some(Icon::ChevronRight),
+                if compact { "" } else { "Over" },
+                Look::Quiet,
+                index + 1 < size,
+            )
+            .on_hover_text("Step over: a function that is called on this line is run through as one step · F8");
+            self.places.insert("sim.over", over.rect);
+            if over.clicked() {
+                self.debug_over();
+            }
+            let out = widgets::button(
+                ui,
+                Some(Icon::ChevronUp),
+                if compact { "" } else { "Out" },
+                Look::Quiet,
+                index + 1 < size && deep > 1,
+            )
+            .on_hover_text("Step out: run on to where the function the program is in gives back · Shift+F8");
+            self.places.insert("sim.out", out.rect);
+            if out.clicked() {
+                self.debug_out();
+            }
+            // What the line that runs is made of can be looked into, where Liyab has it.
+            let line = self.studio.debug.line();
+            let inside = widgets::button(ui, Some(Icon::Code), if compact { "" } else { "Look inside" }, Look::Quiet, line.is_some())
+                .on_hover_text("Look inside the function this line calls: in your sketch, or in the Liyab libraries");
+            if let (true, Some(line)) = (inside.clicked(), line) {
+                self.look_inside_line(line);
+            }
+            self.places
+                .insert("sim.controls", restart.rect.union(inside.rect));
             // The button of the board: read with the library of the chip, or with the kit.
             let has_button = ["Input::new", "board.button", "Button::at"]
                 .iter()
@@ -1267,6 +1392,7 @@ impl App {
                 help: explain::of(&problem),
                 diagnostic: Some(problem),
                 said: None,
+                before: None,
             });
             self.side = crate::app::Side::Lia;
         }
@@ -1332,12 +1458,8 @@ impl App {
                     );
                     let entered =
                         field.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
-                    if (send || entered) && !self.to_send.is_empty() {
-                        if let Some(monitor) = &self.monitor {
-                            monitor.send(&format!("{}\n", self.to_send));
-                        }
-                        self.heard.push_back(format!("> {}", self.to_send));
-                        self.to_send.clear();
+                    if send || entered {
+                        self.send_typed();
                     }
                 });
             }

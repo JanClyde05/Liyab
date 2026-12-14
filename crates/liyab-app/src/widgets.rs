@@ -217,6 +217,50 @@ pub fn button_that_wraps(ui: &mut Ui, icon: Option<Icon>, text: &str) -> Respons
     response.on_hover_cursor(CursorIcon::PointingHand)
 }
 
+/// Words that wrap inside the width there is, with some of them in another colour: the
+/// words of a program that are marked in the editor, where Lia says them. A word is
+/// coloured where it stands as a word of its own, and `on` is not coloured in `button`.
+pub fn words_marked(ui: &mut Ui, text: &str, font: FontId, color: Color32, marked: &[&str], ink: Color32) -> Response {
+    if marked.is_empty() {
+        return words(ui, text, font, color);
+    }
+    let wordy = |letter: char| letter.is_ascii_alphanumeric() || letter == '_';
+    // Where each marked word stands, in order, none inside another.
+    let mut spans: Vec<(usize, usize)> = Vec::new();
+    for word in marked.iter().filter(|word| !word.is_empty()) {
+        for (at, _) in text.match_indices(word) {
+            let before = text[..at].chars().next_back();
+            let after = text[at + word.len()..].chars().next();
+            if !before.is_some_and(wordy) && !after.is_some_and(wordy) {
+                spans.push((at, at + word.len()));
+            }
+        }
+    }
+    spans.sort();
+    let mut job = egui::text::LayoutJob::default();
+    let plain = egui::text::TextFormat {
+        font_id: font.clone(),
+        color,
+        ..Default::default()
+    };
+    let bright = egui::text::TextFormat {
+        font_id: font,
+        color: ink,
+        ..Default::default()
+    };
+    let mut at = 0;
+    for (from, to) in spans {
+        if from < at {
+            continue;
+        }
+        job.append(&text[at..from], 0.0, plain.clone());
+        job.append(&text[from..to], 0.0, bright.clone());
+        at = to;
+    }
+    job.append(&text[at..], 0.0, plain);
+    ui.add(egui::Label::new(job).wrap().selectable(false))
+}
+
 /// Words that wrap inside the width there is.
 pub fn words(ui: &mut Ui, text: &str, font: FontId, color: Color32) -> Response {
     ui.add(

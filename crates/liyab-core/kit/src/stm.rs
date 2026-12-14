@@ -3,7 +3,7 @@
 //! The crate underneath is `embassy-stm32`. The chip is clocked from the oscillator inside
 //! it, so a board whose crystal is missing or of another value still starts. Text goes out
 //! of the first serial port, pin A9, at 115200 baud: a USB-to-serial adapter carries it to
-//! the computer.
+//! the computer. What is typed there comes in on pin A10.
 
 use core::cell::RefCell;
 use core::fmt::Write;
@@ -12,7 +12,7 @@ use critical_section::Mutex;
 use embassy_stm32::gpio::{AnyPin, Flex, Pull, Speed};
 use embassy_stm32::mode::Blocking;
 use embassy_stm32::pac;
-use embassy_stm32::usart::{Config as SerialConfig, UartTx};
+use embassy_stm32::usart::{Config as SerialConfig, Uart, UartTx};
 use embassy_time::{Duration, Instant};
 
 pub use cortex_m_rt::entry;
@@ -67,8 +67,15 @@ pub fn start() -> Option<Pixel> {
 
     let mut serial = SerialConfig::default();
     serial.baudrate = 115_200;
-    if let Ok(port) = UartTx::new_blocking(chip.USART1, chip.PA9, serial) {
-        critical_section::with(|held| SERIAL.borrow(held).replace(Some(port)));
+    // The wire that listens is held high from inside the chip, so that a pin with nothing
+    // on it hears nothing.
+    serial.rx_pull = Pull::Up;
+    if let Ok(port) = Uart::new_blocking(chip.USART1, chip.PA10, chip.PA9, serial) {
+        let (sends, listens) = port.split();
+        critical_section::with(|held| SERIAL.borrow(held).replace(Some(sends)));
+        // The half that listens is read through its registers, in `typed`. It is never
+        // let go of, so that the port goes on listening.
+        core::mem::forget(listens);
     }
     converter_on();
     None
@@ -116,6 +123,21 @@ pub fn print(what: core::fmt::Arguments) {
         let _ = ToComputer(&mut port).write_fmt(what);
         critical_section::with(|held| SERIAL.borrow(held).replace(Some(port)));
     }
+}
+
+/// One letter of what was typed at the computer, if there is one. It comes in on pin
+/// A10, from the TX of the USB-to-serial adapter.
+pub fn typed() -> Option<u8> {
+    let port = pac::USART1;
+    let status = port.sr().read();
+    if status.rxne() || status.ore() {
+        // Reading the letter also clears what the port noted about it.
+        let letter = port.dr().read().dr() as u8;
+        if status.rxne() {
+            return Some(letter);
+        }
+    }
+    None
 }
 
 /// These boards have no button that is not on a pin: the kit reads the pin itself.

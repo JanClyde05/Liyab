@@ -1,6 +1,6 @@
 //! Joining Wi-Fi: the board gets an address on your network.
 //!
-//! Put the name and the password of your network in the two lines below. The board joins
+//! Put the real name (SSID) and password of your network in the two lines below. The board joins
 //! a 2.4 GHz network; it cannot see a 5 GHz one.
 
 #![no_std]
@@ -20,8 +20,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 
 // What the network keeps for its connections. It must live as long as the program.
 static RESOURCES: StaticCell<StackResources<3>> = StaticCell::new();

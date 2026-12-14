@@ -1,0 +1,990 @@
+# The language: what a word of Rust is and does.
+#
+# What Lia answers in Ask when a question is about one of these. `ask` is the ways the
+# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# sentences and holds no code that cannot be said. `more` is shown under it and not
+# spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
+# how she holds herself while she says it, and `see` names the notes beside this one.
+
+[[note]]
+id = "variables"
+title = "A name for a value"
+ask = "variable|variables|let|declare a variable|make a variable|what is let|binding|store a value|create a variable"
+say = "A variable is a name for a value, made with let. Rust works out its type from the value, or you write the type after a colon. Once named, the value cannot be changed unless you say so with mut."
+more = '''
+let count = 0;          // cannot change
+let mut total: u32 = 0; // may change
+total += 5;
+'''
+lesson = "names-for-values"
+manner = "code"
+see = ["mutability", "shadowing", "types"]
+
+[[note]]
+id = "mutability"
+title = "mut: a value that may change"
+ask = "mut|mutable|immutable|cannot assign twice|change a variable|reassign|let mut|why mut|assign twice to immutable"
+say = "In Rust a value does not change unless you allow it. Write let mut when a name will be given a new value later, as a counter is. Leaving mut out is a promise the compiler holds you to, and it catches changes you did not mean."
+more = '''
+let mut count = 0;
+count += 1;
+'''
+lesson = "names-for-values"
+manner = "code"
+see = ["variables", "borrowing"]
+
+[[note]]
+id = "shadowing"
+title = "Shadowing: the same name again"
+ask = "shadowing|shadow|same name twice|let again|declare again|reuse a name|redeclare"
+say = "Writing let with a name that already exists makes a new value under that name, and the old one is hidden from there on. It is called shadowing. It is handy for turning a value into another form, such as text into a number, without thinking up a second name."
+more = '''
+let reading = 512;
+let reading = reading * 3300 / 1023; // now millivolts
+'''
+lesson = "shadowing-and-scope"
+manner = "code"
+see = ["variables", "scope"]
+
+[[note]]
+id = "scope"
+title = "Scope: where a name lives"
+ask = "scope|curly braces|out of scope|lifetime of a variable|where is a variable valid|dropped|braces|code block"
+say = "A name lives from the line that makes it to the closing brace of the block it is in. Past that brace it is gone, and what it owned is given back. This is why a pin made inside a loop is not there after the loop."
+lesson = "shadowing-and-scope"
+manner = "code"
+see = ["shadowing", "ownership"]
+
+[[note]]
+id = "constants"
+title = "const and static"
+ask = "const|constant|static|global variable|difference between const and static|global|capital letters name|fixed value"
+say = "A const is a name for a value that is fixed when the program is built, like a pin number or a limit. It is written in capitals and needs its type. A static is one place in memory that lasts as long as the program. Use const for numbers, and static for something that must live for ever."
+more = '''
+const BLINK_MS: u32 = 500;
+static GREETING: &str = "hello";
+'''
+lesson = "const-and-static"
+manner = "code"
+see = ["variables", "static-mut"]
+
+[[note]]
+id = "types"
+title = "Types: what kind of value"
+ask = "type|types|data type|data types|what types are there|kind of value|type annotation|type of a variable"
+say = "Every value has a type, which says what it is and how much room it takes. Whole numbers are u8, u16, u32 and their signed sisters i8, i16, i32. There are f32 for fractions, bool for true or false, and char for one letter. The compiler usually works the type out for you."
+more = '''
+let small: u8 = 255;
+let level: i32 = -40;
+let ratio: f32 = 0.5;
+let ready: bool = true;
+'''
+lesson = "numbers-have-sizes"
+manner = "code"
+see = ["integers", "floats", "casting"]
+
+[[note]]
+id = "integers"
+title = "Whole numbers and their sizes"
+ask = "u8|u16|u32|u64|i8|i16|i32|integer|integers|unsigned|signed|how big can a number be|number range|usize|whole number"
+say = "The number in the name of a type is how many bits it has. A u8 holds 0 to 255, a u16 up to 65,535 and a u32 up to about four thousand million. The i types give half of that to negative numbers. usize is the size the chip counts places in memory with, and it is what an index is."
+lesson = "numbers-have-sizes"
+manner = "count"
+see = ["overflow", "casting", "types"]
+
+[[note]]
+id = "overflow"
+title = "When a number gets too big"
+ask = "overflow|integer overflow|wraps around|wrapping|attempt to add with overflow|number too big|checked add|saturating|255 plus 1"
+say = "A u8 that holds 255 has no room for 256. In a build for testing, Rust stops the program there with a panic. In a build for speed it wraps round to 0. Say what you want instead: wrapping_add wraps, saturating_add stops at the top, and checked_add gives nothing when it does not fit."
+more = '''
+let a: u8 = 250;
+let b = a.wrapping_add(10);   // 4
+let c = a.saturating_add(10); // 255
+let d = a.checked_add(10);    // None
+'''
+lesson = "integer-overflow"
+manner = "count"
+see = ["integers", "option"]
+
+[[note]]
+id = "casting"
+title = "Changing one number type to another"
+ask = "cast|casting|as|convert type|convert u8 to u32|type conversion|from and into|try_from|mismatched types number|convert number|convert an integer to a float|int to float|integer to float|float to integer|convert a number|convert between number types"
+say = "A small number goes into a larger type safely with from or into, as the lines below do. Going from large to small can lose part of the number: as cuts it off without a word, and try_from tells you when it does not fit. Prefer from where it exists, and try_from where a value might be too big."
+more = '''
+let small: u8 = 200;
+let big = u32::from(small);
+let back = u8::try_from(big).unwrap_or(255);
+let cut = 300u32 as u8; // 44
+'''
+lesson = "converting"
+manner = "code"
+see = ["integers", "overflow"]
+
+[[note]]
+id = "floats"
+title = "Numbers with a fraction"
+ask = "float|floats|f32|f64|decimal|fraction|floating point|decimal number|division gives zero|numbers after the point|floats on a microcontroller|should i use floats"
+say = "f32 is a number with a fraction, such as 21.5. Many small chips have no hardware for it, so it is done in software, which is slow and takes room. Often a whole number in a smaller unit does the job: tenths of a degree, or millivolts. The Liyab libraries give such numbers for that reason."
+more = '''
+let tenths = 215;                 // 21.5 degrees
+println!("{}.{}", tenths / 10, tenths % 10);
+'''
+lesson = "fractions"
+manner = "count"
+see = ["integers", "division"]
+
+[[note]]
+id = "division"
+title = "Division and remainder"
+ask = "division|divide|remainder|modulo|percent sign|integer division|why is 5 / 2 equal to 2|rounding"
+say = "Dividing two whole numbers gives a whole number, and what is left over is thrown away: 7 divided by 2 is 3. The percent sign gives what is left over, which for 7 and 2 is 1. To keep more of the answer, multiply first and divide last."
+more = '''
+let half = 7 / 2;      // 3
+let rest = 7 % 2;      // 1
+let percent = part * 100 / whole;
+'''
+lesson = "fractions"
+manner = "count"
+see = ["floats", "integers"]
+
+[[note]]
+id = "bool"
+title = "true and false"
+ask = "bool|boolean|true|false|and or not|logical operators|double ampersand|condition value"
+say = "A bool is either true or false. A comparison gives one: whether a reading is above 500 is a bool. Two of them are joined with two ampersands for and, two upright bars for or, and turned round with an exclamation mark for not. An if takes a bool and nothing else: Rust does not treat 0 as false."
+more = '''
+let dark = light < 200;
+if dark && !switch_off {
+    lamp.on();
+}
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["if", "comparison"]
+
+[[note]]
+id = "comparison"
+title = "Comparing values"
+ask = "compare|comparison|equal|not equal|greater than|less than|double equals|equals sign|operators"
+say = "Two equals signs ask whether two values are the same, and an exclamation mark with an equals sign asks whether they differ. A single equals sign gives a name a value, which is another thing. Less than and greater than are the two angle brackets, and with an equals sign after them they include the value itself."
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["bool", "if"]
+
+[[note]]
+id = "if"
+title = "if and else"
+ask = "if|else|if else|condition|conditional|else if|choose between|decision|branch|if statement|if condition"
+say = "if runs a block when its condition is true, and else runs another when it is not. The condition needs no brackets but the block always needs braces. In Rust an if also gives a value, so it can stand to the right of let."
+more = '''
+let level = if reading > 2000 { "bright" } else { "dark" };
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["bool", "match"]
+
+[[note]]
+id = "loop"
+title = "loop: again and again for ever"
+ask = "loop|forever|infinite loop|loop keyword|repeat forever|main loop|why loop|never ends|endless"
+say = "loop repeats its block until something breaks out of it. A program on a chip has nowhere to return to, so its main ends in a loop that never stops: read, decide, act, wait, and again. That is the same thing the loop function of an Arduino sketch does."
+more = '''
+loop {
+    board.led.toggle();
+    wait_ms(500);
+}
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["while", "for", "break"]
+
+[[note]]
+id = "while"
+title = "while: repeat as long as"
+ask = "while|while loop|repeat until|repeat while|loop with condition|wait until"
+say = "while checks its condition before every round, and stops when it is false. It suits waiting for something: while the button is not pressed, do nothing. Take care that the condition can change, or the loop never ends."
+more = '''
+while !board.button.is_pressed() {
+    wait_ms(10);
+}
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["loop", "for"]
+
+[[note]]
+id = "for"
+title = "for: once for each"
+ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times"
+say = "for goes through a row of things one at a time. A range is written with two dots between its ends: from 0 to 10 it counts 0 to 9, and an equals sign after the dots includes the 10. Over an array or a slice it gives each item in turn, with no index to get wrong."
+more = '''
+for count in 0..3 {
+    board.led.toggle();
+    wait_ms(200);
+}
+for value in readings.iter() {
+    println!("{}", value);
+}
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["loop", "iterators", "arrays"]
+
+[[note]]
+id = "break"
+title = "break and continue"
+ask = "break|continue|leave a loop|exit loop|skip|stop a loop|get out of a loop|label"
+say = "break leaves the loop it is in at once. continue skips the rest of this round and starts the next. A loop can even give a value back through break, which is how you try something until it works and keep the result."
+more = '''
+let found = loop {
+    if let Some(value) = sensor.read() {
+        break value;
+    }
+    wait_ms(100);
+};
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["loop", "while"]
+
+[[note]]
+id = "functions"
+title = "Functions"
+ask = "function|functions|fn|define a function|make a function|call a function|parameter|parameters|argument|arguments"
+say = "A function is a named piece of work. fn starts it, its parameters stand in brackets with their types, and an arrow gives the type it returns. The last line without a semicolon is the value it gives back. Splitting a program into functions with good names is most of what makes it readable."
+more = '''
+fn millivolts(raw: u32) -> u32 {
+    raw * 3300 / 4095
+}
+'''
+lesson = "functions"
+manner = "code"
+see = ["semicolon", "return"]
+
+[[note]]
+id = "return"
+title = "Giving a value back"
+ask = "return|return keyword|return value|give back|how to return|last expression|missing return|expected u32 found unit"
+say = "A function gives back its last line, if that line has no semicolon. The word return is only needed to leave early. A semicolon on the last line turns it into a statement that gives nothing, and the compiler then says it expected a value and found the empty one."
+more = '''
+fn larger(a: u32, b: u32) -> u32 {
+    if a > b {
+        return a;
+    }
+    b
+}
+'''
+lesson = "functions"
+manner = "code"
+see = ["functions", "semicolon", "unit"]
+
+[[note]]
+id = "semicolon"
+title = "What the semicolon does"
+ask = "semicolon|missing semicolon|expression|statement|expected semicolon|why no semicolon|end of line"
+say = "A semicolon ends a statement: something that is done. A line without one at the end of a block is an expression: its value is the value of the block. So most lines end in a semicolon, and the last line of a function that returns a value does not."
+lesson = "functions"
+manner = "code"
+see = ["return", "unit"]
+
+[[note]]
+id = "unit"
+title = "The empty value ()"
+ask = "unit|empty tuple|parentheses|returns nothing|void|no return value|found unit type"
+say = "A function that gives nothing back really gives back the empty value, written as two brackets. It is what void is in C. When the compiler says it found that where it expected a number, a semicolon has usually ended the line that should have been the result."
+lesson = "functions"
+manner = "code"
+see = ["return", "semicolon", "never"]
+
+[[note]]
+id = "never"
+title = "main never returns: -> !"
+ask = "never type|exclamation mark|arrow bang|fn main|main never returns|why does main have !|-> !|no return from main|diverging"
+say = "The exclamation mark after the arrow says that the function never comes back. On a chip there is no operating system to return to, so main must run for ever, and the compiler checks that it does: it ends in a loop, or in something else that never ends."
+more = '''
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    loop {
+        // for as long as there is power
+    }
+}
+'''
+lesson = "your-first-light"
+manner = "code"
+see = ["loop", "entry", "no-std"]
+
+[[note]]
+id = "tuples"
+title = "Tuples: a few values together"
+ask = "tuple|tuples|several values|return two values|pair|dot zero|group values"
+say = "A tuple holds a few values of any types in brackets, such as a pair of readings. Its parts are reached by number after a dot, or taken apart with let into names of their own. It is the easy way for a function to give two things back."
+more = '''
+let pair = (21, 60);
+let (temperature, humidity) = pair;
+println!("{} {}", pair.0, humidity);
+'''
+lesson = "tuples-and-arrays"
+manner = "code"
+see = ["arrays", "structs"]
+
+[[note]]
+id = "arrays"
+title = "Arrays: a fixed row of values"
+ask = "array|arrays|list|list of values|index|index out of bounds|square brackets|store many values|length of array|fixed size"
+say = "An array is a row of values of one type whose length is fixed when the program is built. Its type says both what is in it and how many. Items are counted from 0. Asking for one past the end stops the program instead of reading whatever is there, which is how C gets its worst bugs."
+more = '''
+let mut readings = [0u16; 5];
+readings[0] = 512;
+println!("{}", readings.len());
+'''
+lesson = "tuples-and-arrays"
+manner = "code"
+see = ["slices", "for", "vec"]
+
+[[note]]
+id = "slices"
+title = "Slices: a view of part of a row"
+ask = "slice|slices|part of an array|ampersand brackets|&[u8]|borrow an array|buffer|pass an array to a function"
+say = "A slice is a borrowed view of some of the items in a row, with its length carried along. A function that takes a slice works with an array of any length. Buffers for a bus or a radio are nearly always handed over as slices."
+more = '''
+fn sum(values: &[u16]) -> u32 {
+    values.iter().map(|value| u32::from(*value)).sum()
+}
+let total = sum(&readings[1..4]);
+'''
+lesson = "slices"
+manner = "code"
+see = ["arrays", "borrowing", "strings"]
+
+[[note]]
+id = "strings"
+title = "Text: &str and String"
+ask = "string|strings|str|text|&str|String|concatenate|join text|text on a chip|char array|format text"
+say = "Text between quotes is a str, which lives in the program itself and cannot grow. A String can grow, but it needs memory handed out while the program runs, which a small chip does not have by default. On a chip, use str for fixed words and a heapless String, which has a fixed room, for text you build."
+more = '''
+let name: &str = "Lia";
+let mut line: heapless::String<32> = heapless::String::new();
+let _ = line.push_str(name);
+'''
+lesson = "text-on-a-chip"
+manner = "code"
+see = ["heapless", "format", "char"]
+
+[[note]]
+id = "char"
+title = "char: one letter"
+ask = "char|character|single quotes|letter|one letter|byte string|b quote"
+say = "A char is one letter in single quotes, and it can be any letter of any language, so it takes four bytes. A byte is a u8 and holds one letter of plain English. Parts that speak text over a wire, like a GPS, send bytes, and a b before the quote gives you the byte of a letter."
+more = '''
+let letter: char = 'A';
+let byte: u8 = b'A'; // 65
+'''
+lesson = "text-on-a-chip"
+manner = "code"
+see = ["strings", "ascii"]
+
+[[note]]
+id = "format"
+title = "Printing values: {} and {:?}"
+ask = "print|println|format|curly braces|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding"
+say = "println! puts each value where a pair of braces stands in the text. A colon and a question mark inside the braces print the form made for programmers, which every list and Option has. Other marks after the colon say how: pad with zeros, write in hexadecimal, or write in binary. The lines below show each."
+more = '''
+println!("t={} h={}", temperature, humidity);
+println!("{:?}", reading);
+println!("{:02}:{:02}", hour, minute);
+println!("0x{:02x} {:08b}", value, value);
+'''
+lesson = "the-chip-talks-back"
+manner = "code"
+see = ["serial", "strings"]
+
+[[note]]
+id = "structs"
+title = "Structs: values that belong together"
+ask = "struct|structs|structure|record|fields|group data|make my own type|custom type|object"
+say = "A struct gathers values that belong together under one name, each with a field name of its own: a reading with its temperature and its humidity. You make one by naming every field, and reach a field with a dot."
+more = '''
+struct Reading {
+    temperature: i32,
+    humidity: u32,
+}
+let now = Reading { temperature: 215, humidity: 60 };
+println!("{}", now.temperature);
+'''
+lesson = "structs"
+manner = "code"
+see = ["methods", "enums", "derive"]
+
+[[note]]
+id = "methods"
+title = "Methods and impl"
+ask = "method|methods|impl|dot call|associated function|double colon new|constructor|class|object oriented|new function"
+say = "An impl block gives a struct its functions. One that takes self works on a value and is called with a dot. One without self is called with the name of the type and two colons, and new is the usual name for the one that makes a value. Rust has no classes: a struct and its impl do that work."
+more = '''
+impl Reading {
+    fn new() -> Self {
+        Reading { temperature: 0, humidity: 0 }
+    }
+    fn is_hot(&self) -> bool {
+        self.temperature > 300
+    }
+}
+'''
+lesson = "methods"
+manner = "code"
+see = ["structs", "self", "traits"]
+
+[[note]]
+id = "self"
+title = "self, &self and &mut self"
+ask = "self|&self|&mut self|self parameter|this|what is self|capital Self"
+say = "self is the value a method was called on. Written with an ampersand, the method only looks at it. Written with an ampersand and mut, it may change it, which is why a light must be declared mut before it can be switched. Plain self takes the value for good. Self with a capital is the type itself."
+lesson = "methods"
+manner = "code"
+see = ["methods", "borrowing", "mutability"]
+
+[[note]]
+id = "enums"
+title = "Enums: one of several"
+ask = "enum|enums|enumeration|variants|one of several|state|states|choice between|named values"
+say = "An enum is a type whose value is one of a few named choices: a light that is Off, Dim or Bright. Each choice can carry values of its own. With match, the compiler makes sure every choice is handled, which is why enums are the Rust way to write states."
+more = '''
+enum Mode {
+    Off,
+    Blink { every_ms: u32 },
+    On,
+}
+'''
+lesson = "enums"
+manner = "code"
+see = ["match", "option", "state-machine"]
+
+[[note]]
+id = "match"
+title = "match: one arm for each case"
+ask = "match|match statement|switch|switch case|arms|pattern|patterns|underscore arm|non exhaustive patterns|case|fat arrow|=>"
+say = "match looks at a value and runs the arm that fits it. It is the switch of C with two differences: every possible case must be covered, and nothing falls through to the next arm. An underscore is the arm for everything else."
+more = '''
+match key {
+    '1' => lamp.on(),
+    '0' => lamp.off(),
+    'A'..='D' => buzzer.beep(),
+    _ => {}
+}
+'''
+lesson = "match"
+manner = "code"
+see = ["enums", "if-let", "option"]
+
+[[note]]
+id = "option"
+title = "Option: a value, or nothing"
+ask = "option|some|none|null|nothing|optional|maybe a value|no value|Option<u32>|null pointer"
+say = "An Option is either Some with a value in it, or None. Rust has no null: a function that may have nothing to give says so in its type, and you cannot use the value without first saying what happens when it is missing. A sensor that did not answer gives None."
+more = '''
+match sensor.distance_cm() {
+    Some(distance) => println!("{} cm", distance),
+    None => println!("no echo"),
+}
+'''
+lesson = "option"
+manner = "code"
+see = ["if-let", "unwrap", "result"]
+
+[[note]]
+id = "result"
+title = "Result: it worked, or why not"
+ask = "result|ok|err|error handling|handle errors|Result type|function can fail|try"
+say = "A Result is either Ok with the value, or Err with what went wrong. Anything that can fail gives one: a bus, a radio, a conversion. Rust has no exceptions, so a failure cannot go by unseen. You match on it, or pass it up with a question mark."
+more = '''
+match bus.write(0x3C, &[0x00]) {
+    Ok(()) => println!("sent"),
+    Err(error) => println!("failed: {:?}", error),
+}
+'''
+lesson = "result"
+manner = "code"
+see = ["question-mark", "unwrap", "option"]
+
+[[note]]
+id = "question-mark"
+title = "The question mark"
+ask = "question mark|? operator|try operator|propagate error|return error|pass the error up|early return error"
+say = "A question mark after a Result means: if this failed, stop here and hand the error to whoever called this function. If it worked, give me the value. It keeps a chain of steps that can each fail readable. The function it stands in must itself return a Result or an Option."
+more = '''
+fn id(bus: &I2c) -> Result<u8, I2cError> {
+    let value = bus.register(0x76, 0xD0)?;
+    Ok(value)
+}
+'''
+lesson = "result"
+manner = "code"
+see = ["result", "option"]
+
+[[note]]
+id = "unwrap"
+title = "unwrap and expect"
+ask = "unwrap|expect|unwrap_or|panicked at unwrap|called unwrap on a none value|should i use unwrap|unwrap or default"
+say = "unwrap takes the value out of an Option or a Result, and stops the whole program if there is none. That is fine for what cannot fail, and for a first try. For anything real, say what to do instead: unwrap_or gives a value to use, and if let or match lets you carry on."
+more = '''
+let distance = sensor.distance_cm().unwrap_or(0);
+'''
+lesson = "option"
+manner = "fix"
+see = ["option", "result", "panic", "if-let"]
+
+[[note]]
+id = "if-let"
+title = "if let and while let"
+ask = "if let|while let|let else|pattern matching shortcut|only the some case|unpack option"
+say = "if let is a match with one arm: if the value has this shape, take out what is inside and run the block. It is the usual way to act only when a sensor gave an answer. while let does the same again and again for as long as values keep coming."
+more = '''
+if let Some(reading) = dht.read() {
+    println!("{:?}", reading);
+}
+'''
+lesson = "option"
+manner = "code"
+see = ["option", "match"]
+
+[[note]]
+id = "panic"
+title = "A panic: the program stops"
+ask = "panic|panicked|panic handler|program stopped|crash|what happens on panic|esp_backtrace|panic_halt|abort"
+say = "A panic is Rust stopping a program that has reached something impossible: an index past the end, an unwrap of nothing, a number that overflowed. On a chip a small piece called the panic handler decides what then: print where it happened, halt, or restart. The serial monitor shows the file and the line."
+lesson = "panic"
+manner = "fix"
+see = ["unwrap", "overflow", "arrays"]
+
+[[note]]
+id = "ownership"
+title = "Ownership: one owner for each value"
+ask = "ownership|owner|owns|moved|move|use of moved value|value used after move|borrow of moved value|give away|E0382"
+say = "Every value has one owner. Handing it to a function or to another name moves it there, and the old name is empty. For a pin this is exactly right: there is one pin on the chip, and two parts of a program that both think they own it would fight over it. Lend it with an ampersand when the owner needs it back."
+lesson = "who-owns-the-pin"
+manner = "idea"
+see = ["borrowing", "copy-clone", "scope"]
+
+[[note]]
+id = "borrowing"
+title = "Borrowing: & and &mut"
+ask = "borrow|borrowing|reference|references|ampersand|&mut|lend|borrow checker|cannot borrow as mutable|E0499|E0502|pass by reference"
+say = "An ampersand lends a value without giving it away. With a plain ampersand the borrower may look, and many may look at once. With an ampersand and mut it may change the value, and then nobody else may touch it until it is done. That one rule is what keeps two parts of a program from changing the same thing at the same moment."
+more = '''
+fn blink(lamp: &mut Light) {
+    lamp.toggle();
+}
+blink(&mut board.led);
+'''
+lesson = "lending-the-light"
+manner = "idea"
+see = ["ownership", "lifetimes", "self"]
+
+[[note]]
+id = "lifetimes"
+title = "Lifetimes"
+ask = "lifetime|lifetimes|tick a|'a|does not live long enough|borrowed value does not live long enough|missing lifetime specifier|E0106|E0597"
+say = "A lifetime is how long a borrowed value stays valid. The compiler follows every borrow and refuses a program in which something is used after what it points to is gone. Mostly it works this out alone. A tick and a name is how you tell it, when it cannot, that two borrows last equally long."
+lesson = "lending-the-light"
+manner = "idea"
+see = ["borrowing", "static-lifetime", "scope"]
+
+[[note]]
+id = "static-lifetime"
+title = "'static: for the whole program"
+ask = "'static|static lifetime|tick static|lives forever|must be static|static cell|StaticCell|task needs static"
+say = "'static means valid for as long as the program runs. Text in quotes is, and so is anything in a static. A task that runs for ever may only hold things that live that long, which is why an async task asks for it. StaticCell is the usual tool for making something once that then lives for ever."
+lesson = "const-and-static"
+manner = "idea"
+see = ["lifetimes", "constants", "async"]
+
+[[note]]
+id = "copy-clone"
+title = "Copy and Clone"
+ask = "copy|clone|.clone()|duplicate|copy a value|why is a number not moved|derive copy|copy trait"
+say = "Small plain values such as numbers and bools are Copy: handing one over copies it, and the old name keeps its value. Larger things are moved instead. Clone is a copy you ask for by name, with clone. A pin is neither, because a second copy of a pin would be a lie."
+lesson = "who-owns-the-pin"
+manner = "idea"
+see = ["ownership", "derive"]
+
+[[note]]
+id = "traits"
+title = "Traits: what a type can do"
+ask = "trait|traits|interface|implement a trait|impl for|trait bound|the trait is not implemented|E0277|shared behaviour"
+say = "A trait is a list of things a type can do, such as be written to or be printed. A type gains them with an impl of that trait. A function can then ask for anything that has the trait, which is how one driver for a sensor works on every chip: it asks only for something that speaks I2C."
+more = '''
+trait Sensor {
+    fn read(&mut self) -> Option<i32>;
+}
+impl Sensor for Thermometer {
+    fn read(&mut self) -> Option<i32> {
+        Some(215)
+    }
+}
+'''
+lesson = "traits"
+manner = "code"
+see = ["generics", "embedded-hal", "derive"]
+
+[[note]]
+id = "generics"
+title = "Generics: one function, many types"
+ask = "generic|generics|angle brackets|type parameter|<T>|impl Trait|where clause|turbofish|template"
+say = "A generic function is written once for many types. The type stands in angle brackets as a letter, with what it must be able to do after a colon. The compiler makes a copy for each type that is really used, so it costs nothing while the program runs."
+more = '''
+fn largest<T: PartialOrd + Copy>(values: &[T]) -> T {
+    let mut most = values[0];
+    for value in values {
+        if *value > most {
+            most = *value;
+        }
+    }
+    most
+}
+'''
+lesson = "generics"
+manner = "code"
+see = ["traits", "embedded-hal"]
+
+[[note]]
+id = "closures"
+title = "Closures: a function written in place"
+ask = "closure|closures|lambda|anonymous function|vertical bars|pipe symbols|move closure|callback|Fn FnMut FnOnce"
+say = "A closure is a small function written where it is used, with its parameters between two upright bars. It can use the names around it. The word move in front makes it take those values with it, which a task or an interrupt needs."
+more = '''
+let double = |value: u32| value * 2;
+let total: u32 = readings.iter().map(|value| u32::from(*value)).sum();
+'''
+lesson = "closures"
+manner = "code"
+see = ["iterators", "functions"]
+
+[[note]]
+id = "iterators"
+title = "Iterators: map, filter, sum"
+ask = "iterator|iterators|iter|map|filter|sum|collect|for each|chain|enumerate|average of an array|max of an array"
+say = "An iterator gives the items of a row one at a time. Small steps are put after it with dots: map changes each item, filter keeps some, and sum, max or count finish with one answer. It reads as what you want and is as fast as a loop written by hand."
+more = '''
+let total: u32 = readings.iter().map(|value| u32::from(*value)).sum();
+let mean = total / readings.len() as u32;
+let highest = readings.iter().max();
+'''
+lesson = "iterators"
+manner = "code"
+see = ["for", "closures", "arrays"]
+
+[[note]]
+id = "modules"
+title = "Modules and use"
+ask = "module|modules|mod|use|import|include|double colon|path|namespace|prelude|bring into scope"
+say = "use brings a name in from somewhere else, so that it need not be written in full each time. The two colons are the path to it: crate, then module, then the thing. A prelude is a module of the names nearly every program wants, which is why one line brings in all of the Liyab libraries."
+more = '''
+use liyab::prelude::*;
+use heapless::Vec;
+'''
+lesson = "one-line-at-the-top"
+manner = "code"
+see = ["crates", "visibility"]
+
+[[note]]
+id = "visibility"
+title = "pub: what others may use"
+ask = "pub|public|private|visibility|function is private|field is private|E0603|E0616|export"
+say = "Everything in Rust is private to its module unless pub stands in front of it. That lets a library keep its insides to itself and show only what is meant to be used. If the compiler says something is private, either it was not meant for you, or its pub is missing."
+manner = "code"
+see = ["modules", "crates"]
+
+[[note]]
+id = "crates"
+title = "Crates and Cargo"
+ask = "crate|crates|cargo|Cargo.toml|dependency|dependencies|package|library|crates.io|add a crate|version|cargo build"
+say = "A crate is a library or a program. Cargo is the tool that fetches crates, builds them and builds yours. The file Cargo.toml lists what a program depends on. In Liyab you do not write that file: the Libraries list adds a crate to your sketch, and Liyab hands Cargo the version."
+lesson = "the-libraries-list"
+manner = "crate"
+see = ["modules", "features"]
+
+[[note]]
+id = "features"
+title = "Features of a crate"
+ask = "feature|features|cargo features|enable a feature|optional|cfg feature|default features"
+say = "A feature is a switch on a crate that turns a part of it on or off, so that a chip is not given code it will not use. The crate for a chip family has one for each chip, for instance. Liyab sets the features a sketch needs from the board you chose and the names the sketch uses."
+manner = "crate"
+see = ["crates", "attributes"]
+
+[[note]]
+id = "macros"
+title = "Macros: the words with a !"
+ask = "macro|macros|exclamation mark after name|println!|vec!|macro_rules|what does the ! mean|bang"
+say = "A name with an exclamation mark is a macro: code that writes code before the program is built. println! is one because it takes any number of values, which a function cannot. You use macros far more often than you write them."
+lesson = "the-chip-talks-back"
+manner = "code"
+see = ["format", "attributes"]
+
+[[note]]
+id = "attributes"
+title = "Attributes: #[...]"
+ask = "attribute|attributes|hash bracket|#[derive]|#[entry]|#![no_std]|#[allow]|cfg|annotation|pound sign"
+say = "A line that starts with a hash and square brackets is an attribute: a note to the compiler about what follows. derive writes common code for a type, entry marks where the chip starts, and allow silences one warning. With an exclamation mark after the hash it speaks about the whole file."
+lesson = "your-first-light"
+manner = "code"
+see = ["derive", "entry", "no-std"]
+
+[[note]]
+id = "derive"
+title = "derive: code written for you"
+ask = "derive|#[derive(Debug)]|Clone|Copy|PartialEq|cannot be formatted|doesn't implement Debug|compare structs"
+say = "derive asks the compiler to write the usual code for a type. Debug lets it be printed in the form made for programmers, Clone and Copy let it be copied, and PartialEq lets two of them be compared with two equals signs. Put it on the line above a struct or an enum."
+more = '''
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Reading {
+    temperature: i32,
+    humidity: u32,
+}
+'''
+lesson = "structs"
+manner = "code"
+see = ["traits", "format", "copy-clone"]
+
+[[note]]
+id = "entry"
+title = "#[entry]: where the chip starts"
+ask = "entry|#[entry]|entry point|where does the program start|main function|no_main|setup function|start of program"
+say = "When a chip gets power it runs a little startup code that readies memory, and then jumps to one function. The word entry, in square brackets after a hash, marks that function. It is main by custom, and it must never return. What an Arduino sketch puts in setup goes at its top, and what it puts in loop goes inside the loop."
+lesson = "your-first-light"
+manner = "chip"
+see = ["never", "no-std", "arduino-sketch"]
+
+[[note]]
+id = "no-std"
+title = "#![no_std]: no operating system"
+ask = "no_std|no std|#![no_std]|standard library|std|core|alloc|can't find crate for std|E0463|bare metal|without std"
+say = "The standard library of Rust expects an operating system for files, threads and memory. A chip has none, so the line no_std at the top of a sketch leaves it out. What remains is called core, and it is most of the language: numbers, slices, Option, Result, iterators. What is missing is mainly Vec and String, which the crate heapless replaces."
+lesson = "your-first-light"
+manner = "chip"
+see = ["heapless", "heap", "entry"]
+
+[[note]]
+id = "heapless"
+title = "heapless: lists with a fixed room"
+ask = "heapless|heapless vec|vector|vec|Vec|growable list|push|dynamic array|list that grows|queue|buffer of values"
+say = "A Vec grows by asking for memory while the program runs, and a small chip has nobody to ask. heapless gives the same things with a room that is fixed in the type: a Vec of at most sixteen items, a String of at most sixty-four letters. Adding to a full one gives an error instead of crashing."
+more = '''
+let mut values: heapless::Vec<u16, 16> = heapless::Vec::new();
+if values.push(512).is_err() {
+    println!("full");
+}
+'''
+lesson = "heapless"
+manner = "code"
+see = ["arrays", "strings", "heap"]
+
+[[note]]
+id = "vec"
+title = "Vec and Box on a chip"
+ask = "box|Box|allocator on a chip|alloc|dynamic memory|malloc|heap allocation|esp_alloc|why is there no vec|std vec"
+say = "Vec, Box and String take memory from a heap while the program runs. That needs an allocator, which a chip has only if the program sets one up. The radio of an ESP32 needs one, so those sketches do. For your own data, a fixed array or a heapless list is simpler and cannot run out by surprise."
+lesson = "heapless"
+manner = "chip"
+see = ["heapless", "heap", "stack"]
+
+[[note]]
+id = "unsafe"
+title = "unsafe"
+ask = "unsafe|unsafe block|is unsafe bad|raw pointer|dereference raw pointer|why unsafe|E0133|unsafe function"
+say = "unsafe marks a place where you promise something the compiler cannot check: that an address is right, or that nothing else touches this at the same time. It turns no check off elsewhere. Libraries keep it small and inside, so that a sketch built on them needs none."
+lesson = "blink-with-no-hal"
+manner = "warn"
+see = ["volatile", "static-mut", "registers"]
+
+[[note]]
+id = "static-mut"
+title = "Sharing a value with an interrupt"
+ask = "static mut|global mutable|share between interrupt and main|share data|critical section|atomic|AtomicBool|RefCell|shared variable|volatile variable"
+say = "A value that both the main loop and an interrupt touch must be guarded, or one may see it half changed. For a single number or flag, an atomic such as AtomicBool does it with no fuss. For anything larger, a Mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mut is the thing to avoid."
+more = '''
+use core::sync::atomic::{AtomicBool, Ordering};
+static PRESSED: AtomicBool = AtomicBool::new(false);
+// in the interrupt
+PRESSED.store(true, Ordering::Relaxed);
+// in the loop
+if PRESSED.swap(false, Ordering::Relaxed) { /* act */ }
+'''
+lesson = "a-button-by-interrupt"
+manner = "warn"
+see = ["interrupts", "unsafe", "async-mutex"]
+
+[[note]]
+id = "comments"
+title = "Comments"
+ask = "comment|comments|two slashes|doc comment|three slashes|documentation|comment out|notes in code"
+say = "Two slashes start a comment: the rest of the line is for people, and the compiler skips it. Three slashes start one that documents what follows, and tools show it as help. A good comment says why, since the code already says what."
+manner = "code"
+see = ["naming"]
+
+[[note]]
+id = "naming"
+title = "How names are written"
+ask = "naming|snake case|camel case|naming convention|should have a snake case name|upper case|capital letters|style"
+say = "Rust has a habit that the compiler reminds you of. Names of values and functions are small letters with underscores, as blink_ms. Types and traits start each word with a capital, as SensorReading. Constants are all capitals. Keeping to it lets anyone see what a name is at a glance."
+manner = "code"
+see = ["comments", "constants"]
+
+[[note]]
+id = "numbers-written"
+title = "Writing numbers: hex, binary, underscores"
+ask = "0x|0b|binary literal|underscore in number|number literal|suffix|500u32|octal|write a number in hex"
+say = "A number can be written in the base that suits it. 0x starts hexadecimal, as addresses and registers are given, and 0b starts binary, where each digit is one bit. Underscores may break up a long number, and a type may be stuck on the end."
+more = '''
+let address = 0x3C;
+let mask = 0b0000_1000;
+let baud = 115_200;
+let wait = 500u32;
+'''
+lesson = "bits"
+manner = "count"
+see = ["bits", "hex-binary"]
+
+[[note]]
+id = "bits"
+title = "Working on single bits"
+ask = "bit|bits|set a bit|clear a bit|toggle a bit|test a bit|bit mask|mask|bitwise|shift|shift left|and or xor|bit manipulation|flip a bit|flip one bit|one bit|clear one bit"
+say = "A shift makes a number with one bit set: 1 shifted left by 3 is bit 3. Or with it sets that bit, and with its opposite clears it, xor flips it, and and asks whether it is set. Each of them leaves the other bits as they were. Bits are counted from the right, starting at 0."
+more = '''
+row |= 1 << 3;        // set bit 3
+row &= !(1 << 3);     // clear it
+row ^= 1 << 3;        // flip it
+let set = row & (1 << 3) != 0;
+'''
+lesson = "one-bit-at-a-time"
+manner = "count"
+see = ["numbers-written", "registers", "hex-binary"]
+
+[[note]]
+id = "type-inference"
+title = "Why a type is sometimes asked for"
+ask = "type annotations needed|cannot infer type|E0282|E0283|infer|inference|turbofish|specify type|consider giving a type"
+say = "Rust works a type out from how a value is used. Where nothing settles it, as with a number that could be any size or a parse that could give anything, it asks you. Write the type after the name with a colon, or stick it on the number."
+more = '''
+let total: u32 = 0;
+let wait = 500u64;
+'''
+lesson = "numbers-have-sizes"
+manner = "fix"
+see = ["types", "integers"]
+
+[[note]]
+id = "mismatched-types"
+title = "Mismatched types"
+ask = "mismatched types|E0308|expected u32 found u8|expected found|type mismatch|wrong type|expected integer found"
+say = "The compiler found one type where another was needed. Often it is two sizes of number: Rust never changes one into another behind your back. Convert on purpose, with from for a safe widening or try_from where the value might not fit. The message names both types and the line."
+more = '''
+let wait: u32 = u32::from(small_value);
+'''
+lesson = "converting"
+manner = "fix"
+see = ["casting", "integers", "errors"]
+
+[[note]]
+id = "warnings"
+title = "Warnings"
+ask = "warning|warnings|unused variable|unused|dead code|yellow|never used|unused mut|underscore name|allow"
+say = "A warning is the compiler pointing at something odd that still builds: a name never used, a mut that never changes. The program runs all the same. Fix them while they are few. A name that is unused on purpose starts with an underscore, and that silences it."
+lesson = "what-a-build-says"
+manner = "fix"
+see = ["errors"]
+
+[[note]]
+id = "errors"
+title = "Reading a compiler error"
+ask = "error|errors|compiler error|red|does not compile|wont compile|build failed|how to read an error|error message|fix error"
+say = "Start with the first error: the others often follow from it. It has a number like E0382, a sentence, and an arrow to the file, line and column. Under the code, the compiler marks the very spot and often says what to try. In Liyab the line is marked in the editor and I say what it means."
+lesson = "when-it-goes-red"
+manner = "fix"
+see = ["warnings", "mismatched-types", "panic"]
+
+[[note]]
+id = "async"
+title = "async and await"
+ask = "async|await|asynchronous|.await|async fn|embassy|non blocking|do two things at once|concurrency|multitasking|tasks"
+say = "An async function can pause where it says await, and let other work run until what it waits for is ready. On a chip that means several tasks on one processor with no operating system: one blinks, one reads a sensor, one serves the network. A small program called an executor runs them in turn. Embassy is the one these boards use."
+more = '''
+#[embassy_executor::task]
+async fn blink(mut lamp: Output<'static>) {
+    loop {
+        lamp.toggle();
+        Timer::after_millis(500).await;
+    }
+}
+'''
+lesson = "two-things-at-once"
+manner = "idea"
+see = ["future", "executor", "blocking"]
+
+[[note]]
+id = "future"
+title = "What a future is"
+ask = "future|futures|pending|ready|lazy|what does await do|what is a future|state machine async"
+say = "A future is work that is not finished yet. Calling an async function does nothing by itself: it hands you a future. await runs it, and pauses your function whenever the future says it is not ready. Underneath, the compiler turns each async function into a small machine that remembers where it stopped."
+lesson = "what-a-future-is"
+manner = "idea"
+see = ["async", "executor"]
+
+[[note]]
+id = "executor"
+title = "The executor and its tasks"
+ask = "executor|spawner|spawn|spawn a task|task|tasks|#[embassy_executor::task]|scheduler|run tasks|background task"
+say = "The executor is the loop that runs tasks: it wakes each one when what it awaits is ready, and sleeps the processor when none is. A task is an async function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up."
+lesson = "two-things-at-once"
+manner = "idea"
+see = ["async", "blocking", "channels"]
+
+[[note]]
+id = "blocking"
+title = "Blocking: waiting that holds everything up"
+ask = "blocking|block|delay in async|busy wait|blocking delay|why does my task stop|other task does not run|freeze|hang"
+say = "A blocking wait keeps the processor to itself: nothing else runs until it ends. In a plain sketch with one loop that is fine. In an async program it starves every other task, so there you await a timer instead, which gives the others their turn."
+more = '''
+Timer::after_millis(500).await; // not a blocking delay
+'''
+lesson = "blocking-in-async"
+manner = "time"
+see = ["async", "executor", "millis-pattern"]
+
+[[note]]
+id = "channels"
+title = "Channels and signals between tasks"
+ask = "channel|channels|signal|send between tasks|message passing|queue between tasks|share between tasks|communicate between tasks"
+say = "Tasks talk through a channel: one puts values in at one end, another takes them out at the other, and neither touches the other's data. A channel keeps every value up to its room. A signal keeps only the newest, which suits a reading that goes out of date."
+lesson = "channels"
+manner = "idea"
+see = ["async", "async-mutex", "executor"]
+
+[[note]]
+id = "async-mutex"
+title = "A mutex: one at a time"
+ask = "mutex|lock|shared bus|share a peripheral between tasks|two tasks one bus|guard|deadlock"
+say = "A mutex lets one task at a time use something they share, such as an I2C bus with two sensors on it. A task asks for the lock, uses the thing, and lets go, and the others wait their turn. The async kind waits with await, so the waiting costs nothing."
+lesson = "a-mutex-that-waits"
+manner = "idea"
+see = ["channels", "static-mut", "i2c"]
+
+[[note]]
+id = "embedded-hal"
+title = "embedded-hal: one driver, every chip"
+ask = "embedded-hal|embedded hal|driver|portable driver|write a driver|sensor crate|generic driver|hardware abstraction"
+say = "embedded-hal is a set of traits that every chip's library implements: a pin that can be set, a bus that can be written to, a delay. A driver for a sensor is written against those traits alone, so the same driver crate works on an ESP32, an RP2040 and an STM32."
+lesson = "traits"
+manner = "crate"
+see = ["traits", "hal-pac", "crates"]
+
+[[note]]
+id = "typestate"
+title = "Why a pin's type says what it is"
+ask = "typestate|pin type|Output type|Input type|type state|wrong pin mode|method not found on pin|E0599 pin|into_output"
+say = "The libraries for these chips put the state of a pin into its type: a pin set up as an output is another type than one set up as an input. So asking an input to go high is not a bug that shows on the bench, it is a program that does not build. The Liyab libraries take the other road for beginners: one Pin, set as the program runs."
+lesson = "pins-by-number"
+manner = "idea"
+see = ["traits", "gpio", "methods"]

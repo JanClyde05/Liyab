@@ -29,11 +29,25 @@
 //!                         puts it back where Liyab lays it out
 //! pose NAME               Lia does one of her poses, by its name: Bye, Trophy, Hush
 //! filter TEXT             search the lesson list; use an empty filter to clear
-//! ask QUESTION            ask the offline tutor
+//! ask QUESTION            ask Lia, as the box of Ask does
+//! think SECONDS           how long she thinks before the answers that follow. In a run
+//!                         worked by a script she answers at once unless this says so
 //! library NAME            a crate of the shelf: add it to the open sketch, or take it
 //!                         out. A Liyab library, by its word (Servo, Dht): open its card.
 //!                         liyab | crates | in use: show that part of the list
+//! peek WORD | peek close   look inside a word of the sketch where it first stands, as
+//!                         Alt+F12 does, and put the panel away again
+//! definition WORD         go to where a word is written, as F12 does
+//! go-back                 back to where the cursor was before that, as Alt+Left does
+//! point WORD | point away the pointer of the mouse put on a word of the sketch, where it
+//!                         first stands from the line of the cursor on, and taken away.
+//!                         The window takes it as it takes the mouse itself
+//! click [ctrl | right]    a click where the pointer is: plain, with Ctrl held as for
+//!                         going to where a word is written, or with the right button
+//!                         for the menu of the word
 //! debug | advance N       start or step through the teaching simulator
+//! over | out              step over a function that is called, and run to the end of the
+//!                         one the simulator is in, as F8 and Shift+F8 do
 //! boot                    change the simulated button state
 //! intro | gesture         preview the opening or the heart gesture
 //! camera                  the close view of Lia's workbench, and back
@@ -47,18 +61,27 @@
 //! upload                  press Upload. Only in a run that may: see below
 //! monitor | monitor off   open the serial monitor on the chosen port, or close it.
 //!                         Opening only in a run that may: see below
+//! send TEXT               type a line in the box of the serial monitor and send it to
+//!                         the board, as the Send button does. Only while the monitor
+//!                         is open: without it the run ends there, with exit code 3
 //! replace OLD => NEW      change text in the editor
 //! type TEXT               type it at the end of the program, a key at a time
 //! goto LINE               put the cursor on a line
 //! hear TEXT               a line as if a board had sent it, for the serial monitor
 //! leave                   leave the lesson that is open
 //! expect WHERE TEXT       WHERE has to say TEXT, or the run ends there with exit code 3.
-//!                         WHERE is bar | lia | card | output | editor | ask | debug |
-//!                         zoom | window | light | port | serial. `light` is the part a
-//!                         lesson lights, and whether the window has drawn it: `verify,
-//!                         on the screen`. `serial` is what the monitor has heard. `card`
-//!                         is the card about the last failure, which stands where Lia's
-//!                         words stood: `lia` does not read it
+//!                         WHERE is bar | lia | card | output | editor | ask | ask.box |
+//!                         debug | zoom | window | light | port | serial. `light` is the
+//!                         part a lesson lights, and whether the window has drawn it:
+//!                         `verify, on the screen`. `serial` is what the monitor has
+//!                         heard. `card` is the card about the last failure, which stands
+//!                         where Lia's words stood: `lia` does not read it. `ask.box` is
+//!                         the box of Ask, `box: empty` when nothing is typed in it, and
+//!                         the question the answer is to. `peek` is the panel that looks
+//!                         inside a word: the word, what it is and where, and its lines.
+//!                         `caret` is the line the cursor is on: `line 12`. `pointer`
+//!                         is what the pointer of the mouse is told of the word it
+//!                         rests on, and the word whose menu is open
 //! shot FILE.png           save a picture of the window. Nothing else is done until the
 //!                         picture is taken; one that does not come ends the run, code 3
 //! grow N                  make the program N times as long, to measure the editor
@@ -97,6 +120,24 @@ pub enum Command {
     Dock,
     Filter(String),
     Ask(String),
+    /// How long Lia thinks before the answers that follow, in seconds.
+    Think(f32),
+    /// Looks inside a word of the sketch where it first stands, as Alt+F12 does.
+    Peek(String),
+    /// Goes to where a word is written, as F12 does: in the sketch, or looks inside it.
+    Definition(String),
+    /// Puts the panel away, as Esc does.
+    PeekClose,
+    /// Goes back to where the cursor was, as Alt and the left arrow does.
+    GoBack,
+    /// Puts the pointer of the mouse on a word of the sketch, or takes it away.
+    Point(String),
+    /// A click where the pointer is: plain, with Ctrl held, or with the right button.
+    Click(String),
+    /// Steps over a function in the simulator, as F8 does.
+    Over,
+    /// Runs to the end of the function the simulator is in, as Shift+F8 does.
+    Out,
     Library(String),
     Debug,
     Advance(usize),
@@ -125,6 +166,7 @@ pub enum Command {
     /// Opens the serial monitor on the port that is chosen, or closes it. Opening is
     /// refused as `Upload` is.
     Monitor(bool),
+    Send(String),
     Leave,
     Expect(String, String),
     Shot(PathBuf),
@@ -204,6 +246,25 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         "dock" => Command::Dock,
         "filter" => Command::Filter(rest.to_owned()),
         "ask" => Command::Ask(needs("a question")?),
+        "peek" => match rest {
+            "" => return Err("`peek` needs a word of the sketch, or `peek close`".to_string()),
+            "close" => Command::PeekClose,
+            word => Command::Peek(word.to_string()),
+        },
+        "definition" => Command::Definition(needs("a word of the sketch")?),
+        "go-back" => Command::GoBack,
+        "point" => Command::Point(needs("a word of the sketch, or `away`")?),
+        "click" => match rest {
+            "" | "ctrl" | "right" => Command::Click(rest.to_string()),
+            other => return Err(format!("`click` is a click, `click ctrl` or `click right`, not `click {other}`")),
+        },
+        "over" => Command::Over,
+        "out" => Command::Out,
+        "think" => Command::Think(
+            needs("a number of seconds")?
+                .parse::<f32>()
+                .map_err(|_| format!("`think {rest}`: not a number of seconds"))?,
+        ),
         "library" => Command::Library(needs("a library name")?),
         "debug" => Command::Debug,
         "advance" => Command::Advance(number("number of steps")?),
@@ -238,16 +299,17 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             "off" => Command::Monitor(false),
             other => return Err(format!("`monitor` opens the serial monitor and `monitor off` closes it, not `monitor {other}`")),
         },
+        "send" => Command::Send(needs("the line to send to the board")?),
         "leave" => Command::Leave,
         "expect" => {
             let (place, text) = rest
                 .split_once(char::is_whitespace)
                 .ok_or("`expect` is written as: expect WHERE TEXT")?;
-            if !["bar", "lia", "card", "output", "editor", "ask", "debug", "zoom", "window", "light", "port", "serial"]
+            if !["bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom", "window", "light", "port", "serial"]
                 .contains(&place)
             {
                 return Err(format!(
-                    "`expect {place}`: the place is bar, lia, card, output, editor, ask, debug, zoom, window, light, port or serial"
+                    "`expect {place}`: the place is bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port or serial"
                 ));
             }
             Command::Expect(place.to_string(), text.trim().to_string())
@@ -329,7 +391,20 @@ mod tests {
         assert!(parse("expect").unwrap_err().contains("WHERE"));
         assert!(parse("expect roof It builds")
             .unwrap_err()
-            .contains("bar, lia, card, output, editor, ask, debug, zoom, window, light, port or serial"));
+            .contains("bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port or serial"));
+        // The pointer of the mouse, and a line typed to a board.
+        assert_eq!(
+            parse("point toggle\nclick\nclick ctrl\nclick right\npoint away\nexpect pointer menu: toggle").unwrap(),
+            vec![
+                Command::Point("toggle".into()),
+                Command::Click(String::new()),
+                Command::Click("ctrl".into()),
+                Command::Click("right".into()),
+                Command::Point("away".into()),
+                Command::Expect("pointer".into(), "menu: toggle".into())
+            ]
+        );
+        assert!(parse("click twice").unwrap_err().contains("click ctrl"));
         // The card about a failure has a name of its own: Lia's words are not shown then.
         assert_eq!(
             parse("expect card Nothing was sent.").unwrap(),
@@ -381,15 +456,17 @@ mod tests {
     fn a_script_touches_a_board_only_when_its_port_was_named_for_it() {
         // The words exist, for a run on a real board that a tool has made sure of.
         assert_eq!(
-            parse("port COM9\nupload\nwait-build\nmonitor\nmonitor off").unwrap(),
+            parse("port COM9\nupload\nwait-build\nmonitor\nsend blink 200\nmonitor off").unwrap(),
             vec![
                 Command::Port("COM9".into()),
                 Command::Upload,
                 Command::WaitBuild,
                 Command::Monitor(true),
+                Command::Send("blink 200".into()),
                 Command::Monitor(false),
             ]
         );
+        assert!(parse("send").unwrap_err().contains("the line to send"));
         // They do nothing unless exactly the chosen port was named by whoever started
         // the run.
         assert!(!may_use("COM9", None));
@@ -416,7 +493,10 @@ mod tests {
             let commands = parse(&text).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
             for command in &commands {
                 assert!(
-                    !matches!(command, Command::Upload | Command::Monitor(true) | Command::Port(_)),
+                    !matches!(
+                        command,
+                        Command::Upload | Command::Monitor(true) | Command::Port(_) | Command::Send(_)
+                    ),
                     "{} has {command:?}",
                     path.display()
                 );

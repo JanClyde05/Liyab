@@ -55,6 +55,7 @@ mod theme;
 mod ui_editor;
 mod ui_frame;
 mod ui_lia;
+mod ui_peek;
 mod voice;
 mod widgets;
 
@@ -128,12 +129,26 @@ fn write_sounds(folder: &str) -> i32 {
         .collect();
     files.push((
         "the-opening".to_string(),
-        sound::mix(intro::sounds(), intro::LENGTH + 1.6, RATE),
+        sound::mix(intro::sounds(), intro::wall(intro::LENGTH) + 1.6, RATE),
     ));
     files.push((
         "the-closing".to_string(),
         sound::mix(&outro::sounds(), outro::LENGTH + 1.2, RATE),
     ));
+    // The opening is played slower than it is counted. For whoever draws what is heard:
+    // each twentieth of a second of its own count, and the second it is played at.
+    let mut clock = String::from("moment seconds\n");
+    let mut step = 0;
+    while step as f32 * 0.05 <= intro::LENGTH + 0.001 {
+        let moment = step as f32 * 0.05;
+        clock.push_str(&format!("{moment:.2} {:.3}\n", intro::wall(moment)));
+        step += 1;
+    }
+    let clock_file = folder.join("the-opening-clock.txt");
+    if let Err(error) = std::fs::write(&clock_file, clock) {
+        println!("{}: {error}", clock_file.display());
+        return 1;
+    }
     for (name, samples) in files {
         let file = folder.join(format!("{name}.wav"));
         if let Err(error) = std::fs::write(&file, sound::wav(&samples, RATE)) {

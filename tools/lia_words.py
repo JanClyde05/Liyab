@@ -16,6 +16,11 @@ BANK = ROOT / 'assets' / 'lia.bank'
 # repository, and this is what a Liyab built without the bank shows of her.
 WORDS = ROOT / 'assets' / 'lia.words.json'
 LESSONS = ROOT / 'crates' / 'liyab-core' / 'lessons'
+# What she says in Ask that is no step of a lesson: her notes, the parts and the words of
+# the libraries, the crates, the numbered errors, the boards. The program is the one that
+# knows them, and writes them here: `liyab-check ask-lines assets\lia.ask.json`. A test
+# of the program holds this file to what the program says now.
+ASK = ROOT / 'assets' / 'lia.ask.json'
 
 # Short lines for what happens in the program. A number at the end is one of several ways
 # to say the same thing, so that she does not repeat herself.
@@ -76,6 +81,9 @@ SAID = [
     ('28BYJ-48', '28 B Y J 48'), ('74HC595', '74 H C 595'), ('WHO_AM_I', 'who am I'),
     ('CONNACK', 'con ack'), ('ASCII', 'askey'), ('dBm', 'D B M'), ('LEDs', 'L E Ds'),
     ('Duty10Bit', 'duty ten bit'), ('FnMut', 'F N mute'), ('PartialOrd', 'partial ord'),
+    ('PartialEq', 'partial E Q'), ('AtomicBool', 'atomic bool'), ('StaticCell', 'static cell'),
+    ('embedded-hal', 'embedded hal'), ('serde-json-core', 'serde jason core'),
+    ('H-bridge', 'H bridge'), ('1 0 1 0', 'one, zero, one, zero'),
     ('from_utf8', 'from U T F 8'), ('atan2', 'A tan two'), ('ssd1306', 'S S D 13 06'),
     ('to_le_bytes', 'to L E bytes'), ('from_le_bytes', 'from L E bytes'),
     ('from_be_bytes', 'from B E bytes'), ('recv_from', 'receive from'),
@@ -115,7 +123,8 @@ AS_WORDS = {'RAM', 'ROM', 'LED', 'NOT', 'AND', 'OR', 'ON', 'OFF', 'HIGH', 'LOW',
             'MAX', 'BUSY', 'COMMAND', 'CONNECT', 'PUBLISH', 'SUBSCRIBE', 'ECHO', 'TRIG', 'DRY', 'WET', 'CAN',
             'ERROR', 'READY', 'START', 'STOP', 'DATA', 'TIME', 'ZONE', 'HOURS', 'OTHER', 'SENSOR', 'TOPIC',
             'BROKER', 'CLIENT', 'HOST', 'PORT', 'SERVER', 'LIGHT', 'NEWEST', 'EVENTS', 'ROUNDS', 'TABLE',
-            'SAMPLES', 'LIMIT', 'GREETING', 'WAKES', 'TOP', 'BOTTOM'}
+            'SAMPLES', 'LIMIT', 'GREETING', 'WAKES', 'TOP', 'BOTTOM', 'MOSFET', 'YOUR', 'NAME',
+            'PASSWORD'}
 UNITS = [
     ('ms', 'milliseconds'), ('mA', 'milliamps'), ('mV', 'millivolts'), ('mm', 'millimetres'),
     ('cm', 'centimetres'), ('Hz', 'hertz'), ('V', 'volts'), ('s', 'seconds'), ('m', 'metres'),
@@ -170,6 +179,8 @@ def lines():
             raise ValueError(f'{path}: expected one single-line TOML string per step')
         for n, raw in enumerate(steps):
             yield f'{name}/{n}', json.loads(raw)
+    # Her answers in Ask, in the order the program lists them.
+    yield from json.loads(ASK.read_text(encoding='utf8')).items()
 
 
 def bank(path=BANK):

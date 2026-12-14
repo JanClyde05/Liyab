@@ -1,0 +1,28 @@
+# A sketch that joins Wi-Fi, with the placeholders for the name of the network and its
+# password still in it, and the Upload button pressed in the real window with a real board
+# on the port. Liyab does not send it: it says which lines to fill in. Nothing is built,
+# the port is not opened and the board is not written to: it runs what it ran.
+#
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\hardware\window.ps1 -Script tools\hardware\placeholder.script -Serial AA:BB:CC:DD:EE:FF
+wait 0.6
+board esp32-c3-supermini
+port {PORT}
+example wifi-join
+wait 0.4
+upload
+wait 0.8
+expect card The name and password of your network are not in yet
+expect card Nothing was sent to the board, because this sketch still holds a placeholder. Line 23 still says YOUR_WIFI_NAME and line 24 still says YOUR_WIFI_PASSWORD.
+expect card Where it says YOUR_WIFI_NAME, put the name of your network
+expect bar Nothing was sent. Put the real name and password of your network in, from line 23, then press Upload (Ctrl+U).
+expect output Nothing was sent to the board, because this sketch still holds a
+expect caret line 23
+shot scratch\shots\hw-placeholder-not-sent.png
+# With the two lines filled in, the card has done its work and goes. The script stops
+# here: pressing Upload now would really send the sketch.
+replace "YOUR_WIFI_NAME" => "Bahay ni Lola"
+replace "YOUR_WIFI_PASSWORD" => "kape-at-pandesal"
+wait 0.6
+expect bar Press Verify (Ctrl+R) to check this program.
+shot scratch\shots\hw-placeholder-filled-in.png
+quit

@@ -1,6 +1,6 @@
 //! A web page, fetched by hand: DNS, then TCP, then HTTP as plain text.
 //!
-//! Put the name and the password of your network in the two lines below.
+//! Put the real name (SSID) and password of your network in the two lines below.
 
 #![no_std]
 #![no_main]
@@ -21,8 +21,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 /// The server to ask. Plain HTTP only: no encryption.
 const HOST: &str = "example.com";
 

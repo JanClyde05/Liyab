@@ -51,14 +51,15 @@ pub enum Check {
     /// The student did a thing in the window that the application can see, in the words
     /// of `DOINGS`: opened a list (`did:rail examples`), brought a tab forward
     /// (`did:tab serial`, `did:side ask`), stepped the simulator as far as an operation
-    /// counted from nought (`did:stepped 9`), or asked Lia something (`did:asked`).
+    /// counted from nought (`did:stepped 9`), asked Lia something (`did:asked`), looked
+    /// inside a word (`did:peeked`) or went to where one is written (`did:went`).
     Did(String),
 }
 
 /// What a step can ask a student to do in the window itself, by its first word. Research
 /// on tutorials inside a tool finds that doing the thing teaches more than being shown it
 /// (`docs/RESEARCH.md`, section 14).
-pub const DOINGS: &[&str] = &["rail", "tab", "side", "stepped", "asked"];
+pub const DOINGS: &[&str] = &["rail", "tab", "side", "stepped", "asked", "peeked", "went"];
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct Step {
@@ -70,6 +71,12 @@ pub struct Step {
     /// The first and the last line to light, counted from one.
     #[serde(default)]
     pub focus: Option<[usize; 2]>,
+    /// The words in the lit lines that the step is about, as the program writes them:
+    /// `mark = ["connect_async", "Err"]`. They are marked in the editor, so that the eye
+    /// goes to the very word and not only to its line. A step that names none has them
+    /// found for it: the words of its lit lines that Lia says (`Step::marks`).
+    #[serde(default)]
+    pub mark: Option<Vec<String>>,
     /// What the student is asked to do.
     #[serde(default, rename = "do")]
     pub task: Option<String>,
@@ -95,7 +102,144 @@ pub struct Step {
     pub quiz: Option<Quiz>,
 }
 
+/// Words that are in nearly every sentence and are words of a program too: `for`, `in`,
+/// `on`, `new`. Where Lia says one of them it is nearly always the English word, so it is
+/// not taken for the word of the program. A step that is about one of them names it in
+/// `mark`.
+const SAID_ANYWAY: &[&str] = &[
+    "a", "an", "and", "as", "at", "be", "by", "do", "else", "for", "if", "in", "is", "it", "let", "no",
+    "not", "of", "off", "on", "or", "out", "so", "the", "to", "up", "use", "new", "one", "two", "set",
+    "get", "end", "all", "any", "some", "true", "false", "return", "break", "continue", "self", "type",
+    "move", "where", "while", "then", "this", "that", "with", "from", "into", "has", "have", "can",
+    "will", "was", "its", "i", "now", "here", "there", "line", "first", "last", "next", "same", "more",
+    "each", "every", "name", "value", "time", "once", "start", "read", "write", "wait", "main",
+];
+/// A step marks no more words than this by itself: with more than a few marked, none of
+/// them stands out.
+const MARKS_AT_MOST: usize = 5;
+
+/// The words of a stretch of a program: each with where it begins, in bytes from the
+/// start of the stretch. Comments and what is between quotes are passed over.
+fn words_of(code: &str) -> Vec<(usize, &str)> {
+    let bytes = code.as_bytes();
+    let mut found = Vec::new();
+    let mut at = 0;
+    let wordy = |byte: u8| byte.is_ascii_alphanumeric() || byte == b'_';
+    while at < bytes.len() {
+        let byte = bytes[at];
+        if byte == b'/' && bytes.get(at + 1) == Some(&b'/') {
+            // A comment runs to the end of its line.
+            while at < bytes.len() && bytes[at] != b'\n' {
+                at += 1;
+            }
+        } else if byte == b'"' {
+            at += 1;
+            while at < bytes.len() && bytes[at] != b'"' {
+                at += if bytes[at] == b'\\' { 2 } else { 1 };
+            }
+            at += 1;
+        } else if wordy(byte) {
+            let from = at;
+            while at < bytes.len() && wordy(bytes[at]) {
+                at += 1;
+            }
+            found.push((from, &code[from..at]));
+        } else {
+            at += 1;
+        }
+    }
+    found
+}
+
+/// Whether a text says a word as a word of its own: `on` is not said by `connection`.
+fn says_the_word(text: &str, word: &str) -> bool {
+    let wordy = |letter: char| letter.is_ascii_alphanumeric() || letter == '_';
+    text.match_indices(word).any(|(at, _)| {
+        let before = text[..at].chars().next_back();
+        let after = text[at + word.len()..].chars().next();
+        !before.is_some_and(wordy) && !after.is_some_and(wordy)
+    })
+}
+
 impl Step {
+    /// The words of a program that this step is about: where each begins and ends, in
+    /// bytes, in the order they stand. They are within the lines the step lights.
+    ///
+    /// A step that names its words in `mark` has those, each where it first stands in
+    /// the lit lines. Any other step has the words of its lit lines that Lia says, each
+    /// where it first stands: she says `connect_async`, and the program says it on a lit
+    /// line, so that is the word to look at. Words that are English as much as Rust are
+    /// left out, and so is everything when the lines hold more such words than a few.
+    pub fn marks(&self, program: &str) -> Vec<(usize, usize)> {
+        let Some([first, last]) = self.focus else {
+            return Vec::new();
+        };
+        // Where the lit lines begin and end in the program.
+        let mut from = program.len();
+        let mut to = program.len();
+        let mut at = 0;
+        for (index, line) in program.split_inclusive('\n').enumerate() {
+            if index + 1 == first {
+                from = at;
+            }
+            at += line.len();
+            if index + 1 == last {
+                to = at;
+            }
+        }
+        if from >= to {
+            return Vec::new();
+        }
+        let lit = &program[from..to];
+        let mut marks: Vec<(usize, usize)> = match &self.mark {
+            Some(named) => named
+                .iter()
+                .filter(|text| !text.is_empty())
+                .filter_map(|text| lit.find(text.as_str()).map(|at| (from + at, from + at + text.len())))
+                .collect(),
+            None => {
+                let mut seen: Vec<&str> = Vec::new();
+                let mut marks = Vec::new();
+                for (at, word) in words_of(lit) {
+                    let small = word.to_ascii_lowercase();
+                    if seen.contains(&word) || SAID_ANYWAY.contains(&small.as_str()) {
+                        continue;
+                    }
+                    seen.push(word);
+                    if says_the_word(&self.say, word) {
+                        marks.push((from + at, from + at + word.len()));
+                    }
+                }
+                if marks.len() > MARKS_AT_MOST {
+                    // More than a few: those that could only be words of a program are
+                    // kept before those that are English too, and the longer before the
+                    // shorter.
+                    let of_a_program = |word: &str| {
+                        word.contains('_')
+                            || word.bytes().any(|byte| byte.is_ascii_digit())
+                            || word.bytes().skip(1).any(|byte| byte.is_ascii_uppercase())
+                    };
+                    marks.sort_by_key(|(start, end)| {
+                        let word = &program[*start..*end];
+                        (!of_a_program(word), std::cmp::Reverse(word.len()), *start)
+                    });
+                    marks.truncate(MARKS_AT_MOST);
+                }
+                marks
+            }
+        };
+        marks.sort();
+        // Two that overlap are one.
+        let mut joined: Vec<(usize, usize)> = Vec::new();
+        for (start, end) in marks {
+            match joined.last_mut() {
+                Some(before) if start <= before.1 => before.1 = before.1.max(end),
+                _ => joined.push((start, end)),
+            }
+        }
+        joined
+    }
+
     pub fn checked_by(&self) -> Option<Check> {
         let text = self.check.as_deref()?;
         Some(match text {
@@ -227,6 +371,7 @@ const FILES: &[&str] = &[
     include_str!("../lessons/window/11-your-sketches.toml"),
     include_str!("../lessons/window/12-tools-and-keys.toml"),
     include_str!("../lessons/window/13-getting-a-program-onto-a-board.toml"),
+    include_str!("../lessons/window/14-looking-inside-a-word.toml"),
     include_str!("../lessons/libraries/01-one-line-at-the-top.toml"),
     include_str!("../lessons/libraries/02-the-board.toml"),
     include_str!("../lessons/libraries/03-the-light.toml"),
@@ -240,6 +385,8 @@ const FILES: &[&str] = &[
     include_str!("../lessons/libraries/11-displays-sound-and-motion.toml"),
     include_str!("../lessons/libraries/12-what-the-kit-does-for-you.toml"),
     include_str!("../lessons/libraries/13-a-part-of-your-own.toml"),
+    include_str!("../lessons/libraries/14-every-so-often.toml"),
+    include_str!("../lessons/libraries/15-the-board-listens.toml"),
     include_str!("../lessons/rust/01-names-for-values.toml"),
     include_str!("../lessons/rust/02-numbers-have-sizes.toml"),
     include_str!("../lessons/rust/03-functions.toml"),
@@ -554,6 +701,74 @@ mod tests {
     }
 
     #[test]
+    fn the_words_a_step_is_about_are_marked_in_its_lit_lines() {
+        let step = |say: &str, focus: [usize; 2], mark: Option<Vec<&str>>| Step {
+            say: say.to_string(),
+            code: None,
+            focus: Some(focus),
+            mark: mark.map(|words| words.into_iter().map(str::to_string).collect()),
+            task: None,
+            check: None,
+            show: None,
+            act: None,
+            key: None,
+            quiz: None,
+        };
+        let program = "use liyab::prelude::*;\nfn main() -> ! {\n    let mut board = Board::start(); // start it\n    loop {\n        board.led.toggle();\n        wait_ms(500);\n        println!(\"on the board\");\n    }\n}\n";
+        let words = |step: &Step| -> Vec<&str> {
+            step.marks(program).into_iter().map(|(from, to)| &program[from..to]).collect()
+        };
+        // What she says, where the lit lines say it: toggle and wait_ms, each once.
+        let said = step("toggle changes the light, and wait_ms waits. The loop goes on for ever.", [4, 6], None);
+        assert_eq!(words(&said), ["loop", "toggle", "wait_ms"]);
+        // A word that is English as much as Rust is not taken for the program's: `on`
+        // is said here, and `for`, and neither is marked. Nor is what stands in a comment
+        // or between quotes: `start` in the comment, `board` in the text that is printed.
+        let plain = step("The board is started on the first line, for good. Start it once.", [3, 7], None);
+        assert_eq!(words(&plain), ["board"]);
+        assert_eq!(program[plain.marks(program)[0].0..].lines().next().unwrap(), "board = Board::start(); // start it");
+        // A word is marked where it is a word: `led` is not marked inside `toggled`.
+        assert!(says_the_word("the led is lit", "led") && !says_the_word("it toggled", "led"));
+        // What a step names is marked as it names it, a mark of several words too, and
+        // nothing else is.
+        let named = step("The board is started here, with its light.", [3, 3], Some(vec!["Board::start()", "mut"]));
+        assert_eq!(words(&named), ["mut", "Board::start()"]);
+        // An empty list says: mark nothing in this step.
+        assert!(words(&step("toggle and wait_ms", [4, 6], Some(vec![]))).is_empty());
+        // Out of the lit lines nothing is marked, and a step without lit lines marks nothing.
+        assert!(words(&step("wait_ms waits.", [1, 2], None)).is_empty());
+        let mut unlit = step("wait_ms waits.", [4, 6], None);
+        unlit.focus = None;
+        assert!(unlit.marks(program).is_empty());
+        // More than a few: the words that could only be a program's are kept.
+        let many = step("loop, board, led, toggle, wait_ms, println, main and Board are all said.", [1, 8], None);
+        let kept = words(&many);
+        assert_eq!(kept.len(), MARKS_AT_MOST);
+        assert!(kept.contains(&"wait_ms") && kept.contains(&"println"), "{kept:?}");
+
+        // In the lessons themselves: what a step names is there to be marked, on every
+        // family the lesson has a program for.
+        for lesson in all() {
+            for (index, step) in lesson.steps.iter().enumerate() {
+                let Some(named) = &step.mark else { continue };
+                let which = format!("{}, step {}", lesson.id, index + 1);
+                assert!(step.focus.is_some(), "{which} marks words and lights no lines");
+                let program = lesson.program_at(index).unwrap_or_else(|| panic!("{which} has no program"));
+                let mut checked = 0;
+                for board in crate::boards::all() {
+                    if !lesson.fits(board.family) {
+                        continue;
+                    }
+                    let Some(text) = lesson.code_for(program, board) else { continue };
+                    assert_eq!(step.marks(&text).len(), named.len(), "{which} on the {}: {named:?}", board.name);
+                    checked += 1;
+                }
+                assert!(checked > 0, "{which}: no board has its program");
+            }
+        }
+    }
+
+    #[test]
     fn a_lesson_with_the_kit_is_the_same_program_on_every_family() {
         let small = crate::boards::find("esp32-c3-supermini").unwrap();
         let zero = crate::boards::find("rp2040-zero").unwrap();
@@ -612,6 +827,7 @@ mod tests {
             say: String::new(),
             code: None,
             focus: None,
+            mark: None,
             task: None,
             check: Some(check.to_string()),
             show: None,

@@ -1,0 +1,70 @@
+# The board listens: a line typed in the serial monitor reaches the sketch. The card of the
+# library, its example built, its lesson with the lines it is about lit, the word looked
+# into, and what Ask says of it. Nothing here opens a port or writes to a board: what a
+# board would say is fed by the script.
+wait 0.6
+board esp32-c3-supermini
+example kit-listen
+rail libraries
+wait 0.6
+library Line
+wait 0.9
+expect bar Typed lines. What you type, heard by the board.
+expect editor if let Some(line) = heard() {
+shot scratch\shots\21-library-typed-lines.png
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+# The lesson: the line that asks is lit, with the word it is about marked in it.
+lesson the-board-listens
+wait 1.2
+next
+wait 1.4
+expect light lines, on the screen
+expect lia heard asks one thing: has a whole line come?
+shot scratch\shots\21-lesson-heard.png
+step 4
+wait 1.4
+expect light lines, on the screen
+expect lia number_after looks for a word with a number behind it
+shot scratch\shots\21-lesson-number-after.png
+leave
+# Looking inside the word: it is a few lines of the libraries.
+example kit-listen
+wait 0.4
+peek heard
+expect peek heard: a function, in the Liyab libraries (lib.rs, line
+expect peek pub fn heard() -> Option<Line>
+wait 0.5
+shot scratch\shots\21-peek-heard.png
+peek close
+# What the serial monitor shows of it. The lines are fed by the script, and no board is read.
+tab serial
+hear Type on, off, blink 200 or a number, and send it.
+hear > on
+hear the light is on
+hear > blink 200
+hear blinking every 200 ms
+wait 0.6
+shot scratch\shots\21-serial.png
+# Ask knows the way there, in the words of somebody who has used other tools.
+side ask
+ask how do I read what I type in the serial monitor
+expect ask Typing to the board: heard
+expect ask the word heard gives it to your sketch, a whole line at a time
+wait 1.0
+shot scratch\shots\21-ask.png
+ask what does number_after do
+expect ask The number after a word
+# The same sketch for a board with another chip.
+board rp2040-zero
+wait 0.6
+example kit-listen
+wait 0.4
+expect editor if let Some(line) = heard() {
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+quit

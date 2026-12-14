@@ -60,10 +60,14 @@ shot scratch\shots\09-intro-5.25.png
 # Past its end it is put away.
 opening 9
 wait 0.4
-# And once as it plays by itself, from its start to the window underneath.
+# And once as it plays by itself, from its start to the window underneath. It is played
+# slower than it is counted: six seconds in it is at the moment 2.8 of its own count, the
+# program on its way to the board, and it is over a little after ten and a half seconds.
 intro
-wait 2.75
+wait 6.0
 shot scratch\shots\09-intro-as-it-plays.png
-wait 3.4
+wait 3.6
+shot scratch\shots\09-intro-near-its-end.png
+wait 1.8
 shot scratch\shots\09-after.png
 quit

@@ -9,6 +9,7 @@ use crate::voice::{self, Player};
 use egui::{
     pos2, vec2, Align2, Color32, CursorIcon, Painter, Pos2, Rect, Sense, Stroke, TextureHandle, Ui,
 };
+use liyab_core::answers::Manner;
 use liyab_core::{debug::Trace, runner::Kind};
 use liyab_mascot::{Mood, Pose};
 use std::collections::{HashMap, HashSet};
@@ -112,6 +113,52 @@ impl Act {
     }
 }
 
+/// She is answering a question in Ask. She thinks for a moment, then says it with
+/// movements that suit what it is about, and ends on a nod, a thumb or a shrug. The
+/// owner asked for this on 14 December 2026: her voice in Ask, "so her responses feel
+/// alive", with animations of their own.
+#[derive(Clone)]
+struct Answering {
+    asked: f64,
+    /// When she stops thinking and begins.
+    begins: f64,
+    /// When she is done: her voice has ended, or the words have had time to be read.
+    ends: f64,
+    /// The recording that is played when she begins, if she is to be heard.
+    voice: Option<String>,
+    /// Whether her voice is heard. Not heard, her mouth moves at its own pace.
+    heard: bool,
+    moves: [Pose; 3],
+    last: Pose,
+}
+
+/// How long one movement of an answer takes, and how long the one she ends on.
+const MOVE: f64 = 2.6;
+const LAST: f64 = 1.5;
+/// How long the camera stays back when she is done.
+const LINGERS: f64 = 0.7;
+
+/// What she does while she says a thing in a manner, and what she ends on. Each list is
+/// drawn from without putting back, so two answers of one kind do not look the same.
+fn ways(manner: Manner) -> (&'static [Pose], Pose) {
+    use Pose::*;
+    match manner {
+        Manner::Idea => (&[Idea, Explain, Wide, Point, Pinch], Yes),
+        Manner::Code => (&[Explain, Type, Paper, Note, Point], Thumb),
+        Manner::Chip => (&[Chip, Tinker, Inspect, Explain], Yes),
+        Manner::Wire => (&[Plug, Tinker, Wrench, Explain], Thumb),
+        Manner::Radio => (&[Signal, Send, Headset, Explain], Yes),
+        Manner::Tool => (&[Point, Magnify, Note, Explain], Thumb),
+        Manner::Fix => (&[Wrench, Magnify, Explain, Idea], Thumb),
+        Manner::Count => (&[Count, Pinch, Wide, Explain], Yes),
+        Manner::Time => (&[Clock, Tap, Explain, Count], Yes),
+        Manner::Warn => (&[Warn, Hush, Explain, Nope], Yes),
+        Manner::Crate => (&[Crate, Keep, Paper, Explain], Thumb),
+        Manner::Look => (&[Magnify, Inspect, Note, Point], Yes),
+        Manner::Unknown => (&[Shrug, Ponder, Look, Ask], Sorry),
+    }
+}
+
 /// Sample without replacement. On a refill, never put the item just played first.
 #[derive(Default)]
 struct Bag {
@@ -188,7 +235,7 @@ pub struct Studio {
     pub voice: Player,
     /// The sounds that are no speech: those of the opening and the closing.
     pub effects: crate::sound::Effects,
-    /// The moment of the opening up to which its sounds have been played.
+    /// How far into the opening its sounds have been played, in seconds on the wall.
     pub intro_sounded: f32,
     /// When the opening started, while it is on.
     pub intro: Option<f64>,
@@ -214,7 +261,12 @@ pub struct Studio {
     pub sandbox_light: bool,
     pub show_plan: bool,
     pub debug: Debugger,
+    /// What is being typed in the box of Ask. Only the student writes in it: it is empty
+    /// until they type, and empty again as soon as what they typed has been asked.
     pub question: String,
+    /// The question the answer in Ask is to, whoever asked it: the student in the box, or
+    /// a button such as Explain code. It is shown over its answer.
+    pub asked: String,
     pub reply: Option<liyab_core::tutor::Answer>,
 
     pub(crate) stage: Screen,
@@ -228,6 +280,11 @@ pub struct Studio {
     poses: HashMap<Cue, Bag>,
     lines: HashMap<Cue, Bag>,
     idles: Bag,
+    /// The answer she is giving in Ask, while she gives it.
+    answering: Option<Answering>,
+    answers: HashMap<Manner, Bag>,
+    /// How far the camera of Ask has drawn back from her face, on its way: nought to one.
+    portrait_back: f32,
     /// The gesture she is making, if any.
     act: Option<Act>,
     /// The pose of the last small idle gesture, so the next one differs.
@@ -279,6 +336,9 @@ impl Studio {
             poses: HashMap::new(),
             lines: HashMap::new(),
             idles: Bag::default(),
+            answering: None,
+            answers: HashMap::new(),
+            portrait_back: 0.0,
             act: None,
             idle: Pose::Wave,
             next_idle: 5.5,
@@ -299,6 +359,7 @@ impl Studio {
             show_plan: false,
             debug: Debugger::default(),
             question: String::new(),
+            asked: String::new(),
             reply: None,
         }
     }
@@ -341,8 +402,82 @@ impl Studio {
     pub fn cancel(&mut self) {
         self.action = None;
         self.act = None;
+        self.answering = None;
         self.presenting_until = 0.0;
         self.voice.stop();
+    }
+    /// A question was asked in Ask, and this is how its answer is given: in a manner,
+    /// with a recording if she is to be heard, taking so many seconds, after she has
+    /// thought for a moment.
+    pub fn answer(&mut self, manner: Manner, voice: Option<String>, seconds: f64, thinks_for: f64, now: f64) {
+        let (ways, last) = ways(manner);
+        let bag = self.answers.entry(manner).or_default();
+        let mut moves = [Pose::Explain; 3];
+        for slot in &mut moves {
+            *slot = ways[bag.draw(ways.len(), &mut self.random)];
+        }
+        let begins = now + thinks_for;
+        self.act = None;
+        self.presenting_until = 0.0;
+        self.turn = Turntable::default();
+        self.answering = Some(Answering {
+            asked: now,
+            begins,
+            // Long enough for one movement and the one she ends on, however short it is.
+            ends: begins + seconds.max(MOVE * 0.6 + LAST),
+            heard: voice.is_some(),
+            voice,
+            moves,
+            last,
+        });
+        self.next_idle = begins + seconds + 4.0;
+    }
+    /// Whether she is still thinking about what was asked: the answer is not shown yet.
+    pub fn thinking(&self, now: f64) -> bool {
+        self.answering.as_ref().is_some_and(|answer| now < answer.begins)
+    }
+    /// Whether the camera of Ask is back from her face: she is answering, or just has.
+    pub fn drawn_back(&self, now: f64) -> bool {
+        self.answering.as_ref().is_some_and(|answer| now < answer.ends + LINGERS)
+    }
+    /// Whether her mouth moves though nothing is heard: she answers with the sound off.
+    pub fn mouths(&self, now: f64) -> bool {
+        self.answering
+            .as_ref()
+            .is_some_and(|answer| !answer.heard && now >= answer.begins && now < answer.ends - LAST)
+    }
+    /// To be called every frame: she begins to speak when she has thought, and the
+    /// answer is over a little after she is done.
+    pub fn answer_tick(&mut self, now: f64) {
+        let Some(answer) = &mut self.answering else {
+            return;
+        };
+        if now >= answer.begins {
+            if let Some(key) = answer.voice.take() {
+                self.voice.play(&key);
+            }
+        }
+        if now > answer.ends + LINGERS + 0.5 {
+            self.answering = None;
+        }
+    }
+    /// What she is doing at a moment of an answer.
+    fn answer_shot(&self, now: f64) -> Option<Shot> {
+        let answer = self.answering.as_ref()?;
+        if now < answer.begins {
+            // Six beats of thinking: the thought has risen when she begins.
+            return Some(Shot::play(Pose::Think, now - answer.asked, 2.0));
+        }
+        let last_from = answer.ends - LAST;
+        if now < last_from {
+            let since = now - answer.begins;
+            let index = (since / MOVE) as usize % answer.moves.len();
+            return Some(Shot::play(answer.moves[index], since % MOVE, MOVE));
+        }
+        if now < answer.ends + 0.3 {
+            return Some(Shot::play(answer.last, now - last_from, LAST + 0.3));
+        }
+        None
     }
     pub fn reset_caption(&mut self) {
         self.expanded = false;
@@ -409,6 +544,10 @@ impl Studio {
         if quiet {
             self.gaze.reset(now);
             return Shot::still().crisp();
+        }
+        if let Some(shot) = self.answer_shot(now) {
+            self.gaze.reset(now);
+            return shot;
         }
         if now >= self.next_idle {
             // Gentle, infrequent idle movement. No victory dance while a build
@@ -592,11 +731,31 @@ impl App {
                 );
             }
         }
-        let speaking = self.studio.voice.active();
-        let shot = self
-            .studio
-            .shot(now, self.mood(), speaking, quiet, Camera::Face)
-            .talking(speaking);
+        // While she answers, the camera draws back so that her hands and what is in the
+        // air beside her are in the picture, and it comes close again when she is done.
+        let wanted = if self.studio.drawn_back(now) && !quiet { 1.0 } else { 0.0 };
+        let step = ui.input(|input| input.stable_dt).min(0.1) / 0.34;
+        let back = self.studio.portrait_back;
+        self.studio.portrait_back = if quiet {
+            wanted
+        } else if back < wanted {
+            (back + step).min(wanted)
+        } else {
+            (back - step).max(wanted)
+        };
+        let back = self.studio.portrait_back;
+        self.studio.stage.back = back * back * (3.0 - 2.0 * back);
+        if back != wanted {
+            ui.ctx().request_repaint();
+        }
+        // Her mouth opens on each sound of her voice. With the sound off it moves at a
+        // pace of its own for as long as the answer takes.
+        let voice = &self.studio.voice;
+        let speaking = voice.active() && !voice.paused();
+        let level = voice.level();
+        let mouths = self.studio.mouths(now);
+        let shot = self.studio.shot(now, self.mood(), speaking, quiet, Camera::Face);
+        let shot = if speaking { shot.voiced(level) } else { shot.talking(mouths) };
         self.studio.stage.paint(&draw, rect, Camera::Face, shot);
         icons::paint(
             &draw,
@@ -815,6 +974,8 @@ impl App {
             )
         };
         let shot = self.studio.shot(now, mood, talking, quiet, lens).talking(talking);
+        // The close view of the workbench is her face: only in Ask does it draw back.
+        self.studio.stage.back = 0.0;
         self.studio.stage.paint(&draw, area, lens, shot);
         draw.rect_filled(camera, 7, Color32::from_black_alpha(165));
         icons::paint(
@@ -1082,6 +1243,52 @@ mod tests {
         let portrait =
             image::load_from_memory_with_format(ASK_PORTRAIT, image::ImageFormat::Png).unwrap();
         assert_eq!((portrait.width(), portrait.height()), (336, 336));
+    }
+
+    #[test]
+    fn she_thinks_answers_in_a_manner_and_ends_as_the_answer_does() {
+        let mut stage = Studio::new(false);
+        stage.next_idle = 1000.0;
+        let pose_at = |stage: &mut Studio, now: f64| stage.shot(now, Mood::Calm, false, false, Camera::Face).sprite(now).pose;
+        // A question about a radio, answered in nine seconds after she has thought.
+        stage.answer(Manner::Radio, None, 9.0, 0.65, 100.0);
+        assert!(stage.thinking(100.3) && !stage.thinking(100.7));
+        assert_eq!(pose_at(&mut stage, 100.3), Pose::Think);
+        // The camera is back from her face from the question on, and a little after.
+        assert!(stage.drawn_back(100.1) && stage.drawn_back(109.9) && !stage.drawn_back(110.5));
+        // While she says it she makes three movements of that manner, one after another.
+        let (radio, last) = ways(Manner::Radio);
+        let first = pose_at(&mut stage, 100.8);
+        let second = pose_at(&mut stage, 100.65 + MOVE + 0.2);
+        assert!(radio.contains(&first) && radio.contains(&second), "{first:?} and {second:?}");
+        assert_ne!(first, second, "the same movement twice running");
+        // She ends on the one that manner ends on, and then stands as she always does.
+        assert_eq!(pose_at(&mut stage, 109.0), last);
+        assert_eq!(pose_at(&mut stage, 111.0), Pose::Rest);
+        stage.answer_tick(111.0);
+        assert!(stage.answering.is_none());
+        // With the sound off her mouth moves at its own pace, but not while she thinks or
+        // while she nods at the end.
+        stage.answer(Manner::Unknown, None, 5.0, 0.65, 200.0);
+        assert!(!stage.mouths(200.3) && stage.mouths(201.5) && !stage.mouths(205.0));
+        assert_eq!(pose_at(&mut stage, 205.0), Pose::Sorry, "she is sorry she has no note");
+        // A recording is begun when she has thought, and not before.
+        stage.voice = Player::default();
+        stage.answer(Manner::Idea, Some("ask/variables".to_string()), 6.0, 0.65, 300.0);
+        stage.answer_tick(300.3);
+        assert!(stage.answering.as_ref().unwrap().voice.is_some(), "she spoke while thinking");
+        assert!(!stage.mouths(301.0), "a mouth that is heard follows the sound");
+        // Every manner has enough movements to draw three from, all of them poses she
+        // has, and no two answers of a manner begin the same way twice running.
+        for manner in Manner::ALL {
+            let (moves, _) = ways(manner);
+            assert!(moves.len() >= 4, "{manner:?}");
+        }
+        for round in 0..12 {
+            stage.answer(Manner::Code, None, 9.0, 0.0, 400.0 + round as f64 * 20.0);
+            let moves = stage.answering.as_ref().unwrap().moves;
+            assert!(moves.windows(2).all(|pair| pair[0] != pair[1]), "{moves:?}");
+        }
     }
 
     /// What the workbench camera shows at thirty pictures a second, from `from` on.

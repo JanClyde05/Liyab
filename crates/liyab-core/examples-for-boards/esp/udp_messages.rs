@@ -1,6 +1,6 @@
 //! UDP: short messages with no connection.
 //!
-//! Put the name and the password of your network in the two lines below. Put the program
+//! Put the real name (SSID) and password of your network in the two lines below. Put the program
 //! on two boards, and each prints what the other calls out.
 
 #![no_std]
@@ -26,8 +26,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 /// Any number from 1024 to 65535 that both sides agree on.
 const PORT: u16 = 4210;
 

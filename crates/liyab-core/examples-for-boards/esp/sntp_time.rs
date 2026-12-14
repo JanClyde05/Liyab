@@ -1,6 +1,6 @@
 //! The time from the internet: SNTP, a 48-byte question and a 48-byte answer.
 //!
-//! Put the name and the password of your network in the two lines below.
+//! Put the real name (SSID) and password of your network in the two lines below.
 
 #![no_std]
 #![no_main]
@@ -23,8 +23,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 /// A pool of public time servers.
 const SERVER: &str = "pool.ntp.org";
 /// The seconds between 1900, where network time starts, and 1970, where computer time starts.

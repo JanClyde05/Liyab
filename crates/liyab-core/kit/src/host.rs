@@ -2,10 +2,13 @@
 
 extern crate std;
 
-use std::sync::OnceLock;
+use std::collections::VecDeque;
+use std::sync::{Mutex, OnceLock};
 use std::time::Instant;
 
 static START: OnceLock<Instant> = OnceLock::new();
+/// What was typed and has not been asked for yet.
+static TYPED: Mutex<VecDeque<u8>> = Mutex::new(VecDeque::new());
 
 pub fn start() -> Option<Pixel> {
     None
@@ -24,6 +27,17 @@ pub fn wait_us(microseconds: u32) {
 
 pub fn print(what: core::fmt::Arguments) {
     std::print!("{what}");
+}
+
+/// One letter of what was typed, if there is one.
+pub fn typed() -> Option<u8> {
+    TYPED.lock().unwrap().pop_front()
+}
+
+/// For the tests: as if this had been typed in the serial monitor and sent.
+#[cfg(test)]
+pub fn type_in(text: &str) {
+    TYPED.lock().unwrap().extend(text.bytes());
 }
 
 pub fn board_button() -> bool {

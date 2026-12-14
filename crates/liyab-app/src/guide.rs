@@ -59,8 +59,10 @@ pub const PARTS: &[&str] = &[
     "rail.tools",
     "list",
     "list.search",
-    // The editor.
+    // The editor, in it the lines a step is about, and the panel that looks inside a word.
     "editor",
+    "lines",
+    "peek",
     "editor.name",
     "zoom",
     "save-copy",
@@ -81,6 +83,8 @@ pub const PARTS: &[&str] = &[
     "sim.back",
     "sim.play",
     "sim.step",
+    "sim.over",
+    "sim.out",
     "sim.boot",
     "sim.now",
     "sim.values",
@@ -116,7 +120,9 @@ pub fn place_of(command: &Command) -> Option<String> {
         Command::Dock => "dock".to_string(),
         Command::Camera | Command::Pose(_) => "lia.picture".to_string(),
         Command::Ask(_) => "side.ask".to_string(),
-        Command::Goto(_) => "editor".to_string(),
+        Command::Goto(_) | Command::Peek(_) | Command::PeekClose => "editor".to_string(),
+        Command::Over => "sim.over".to_string(),
+        Command::Out => "sim.out".to_string(),
         Command::Hear(_) => "tab.serial".to_string(),
         _ => return None,
     })
@@ -434,16 +440,26 @@ impl Guide {
 
         // The rest of the window steps back, and comes forward again after a while, so
         // that it can be worked in. Lia's own panel stays bright: her words are there.
+        // Round lines of the program, or the editor itself, the window comes all the way
+        // forward again: the step is about a program the student is about to work on.
+        let rest = if name == "lines" || name == "editor" { 0.0 } else { 0.14 };
         let strength = if calm {
-            0.14
+            rest
         } else if since < HUSH {
             0.32
         } else {
-            0.32 - 0.18 * ease_out(((since - HUSH) / 0.8).clamp(0.0, 1.0) as f32)
+            0.32 - (0.32 - rest) * ease_out(((since - HUSH) / 0.8).clamp(0.0, 1.0) as f32)
         };
         let mut bright = vec![light];
         if let Some(lia) = places.get("lia") {
             bright.push(*lia);
+        }
+        // The lines a step is about are read with the lines round them: the whole editor
+        // stays bright, and in it the box, the band and the marked words say where.
+        if name == "lines" {
+            if let Some(editor) = places.get("editor") {
+                bright.push(*editor);
+            }
         }
         hush(&painter, screen, &bright, strength * shown);
 
@@ -488,7 +504,18 @@ impl Guide {
             let size = words.size() + vec2(18.0, 9.0);
             let beside = name.starts_with("sim.")
                 && light.right() + 12.0 + size.x < screen.right() - 6.0;
-            let mut at = if beside {
+            // The buttons of the simulator stand in a row, with more buttons beside them
+            // and what they show under them: there the key stands over its button.
+            let in_the_row = matches!(
+                name.as_str(),
+                "sim.controls" | "sim.restart" | "sim.back" | "sim.play" | "sim.step" | "sim.over" | "sim.out" | "sim.boot"
+            );
+            // Lines of the program have more lines under them, which are to be read: the
+            // key stands past their end.
+            let past_the_lines = name == "lines" && light.right() + 12.0 + size.x < screen.right() - 6.0;
+            let mut at = if in_the_row {
+                pos2(light.center().x - size.x / 2.0, light.top() - 10.0 - size.y)
+            } else if beside || past_the_lines {
                 pos2(light.right() + 12.0, light.center().y - size.y / 2.0)
             } else {
                 pos2(light.center().x - size.x / 2.0, light.bottom() + 10.0)
@@ -513,8 +540,12 @@ impl Guide {
             painter.galley(cap.min + vec2(9.0, 4.5), words, theme::TEXT);
         }
 
-        // The pointer: a bowed path to its place, a tail while it travels.
-        let to = aim(place);
+        // The pointer: a bowed path to its place, a tail while it travels. For lines of
+        // the program the editor says where it comes to rest: past the end of the first.
+        let to = match places.get("lines.tip").filter(|_| name == "lines") {
+            Some(tip) => tip.center(),
+            None => aim(place),
+        };
         let from = self.pointer_from.unwrap_or(to + vec2(70.0, 46.0));
         let travelled = if calm {
             1.0
@@ -625,6 +656,10 @@ mod tests {
             "ask which pin is the light on?",
             "goto 12",
             "hear t=24.5 h=61",
+            "peek toggle",
+            "peek close",
+            "over",
+            "out",
         ] {
             let command = script::parse_line(line).unwrap().unwrap();
             let part = place_of(&command).unwrap_or_else(|| panic!("`{line}` presses nothing"));
@@ -690,6 +725,20 @@ mod tests {
         }
         assert!(lit >= 50, "only {lit} steps light a part of the window");
         let _ = done;
+    }
+
+    #[test]
+    fn a_step_about_lines_of_the_program_lights_those_lines() {
+        assert!(PARTS.contains(&"lines"));
+        let mut guide = Guide::default();
+        guide.begin(Some("lines"), Vec::new(), None, 6.0, 10.0);
+        // The editor says where the lit lines are, and where the pointer rests by them.
+        let mut seen = places(&["editor", "lia"]);
+        assert_eq!(guide.says(&seen, 10.5), "lines, not on the screen");
+        seen.insert("lines", Rect::from_min_size(pos2(60.0, 200.0), vec2(400.0, 54.0)));
+        assert_eq!(guide.says(&seen, 10.5), "lines, on the screen");
+        // It stays on them for as long as the step is open: there is nothing after them.
+        assert_eq!(guide.part(500.0), Some("lines"));
     }
 
     #[test]

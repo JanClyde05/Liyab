@@ -20,7 +20,7 @@ import sys
 import wave
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / 'scratch' / 'shots'
@@ -56,6 +56,15 @@ PLAN = {
     'lesson-on-the-chip.png': '17-three-rows-by-their-addresses.png',
     'lesson-another-chip.png': '17-the-same-lesson-for-another-chip.png',
     'ask-the-shelf.png': '17-ask-knows-the-shelf.png',
+    'ask-answer.png': '18-borrowing.png',
+    'ask-no-note.png': '18-no-note.png',
+    'lesson-marked.png': '21-lesson-number-after.png',
+    'peek.png': '19-peek-toggle.png',
+    'peek-told.png': '19-told-of-a-word.png',
+    'peek-menu.png': '19-menu-of-a-word.png',
+    'step-over.png': '19-over.png',
+    'typed-lines.png': '21-library-typed-lines.png',
+    'placeholders.png': '20-placeholders-in-the-sketch.png',
 }
 # The window on real boards. These are taken by the scripts of tools\hardware, which need the
 # boards plugged in, so they are of the last time that was done and not of the last run.
@@ -67,6 +76,8 @@ REAL = {
     'real-wrong-board.png': 'hw-wrong-board.png',
     'real-wrong-chip.png': 'hw-wrong-chip.png',
     'real-port-held.png': 'hw-port-held-zero.png',
+    'real-zero-listens.png': 'hw-zero-listens.png',
+    'real-placeholder.png': 'hw-placeholder-not-sent.png',
 }
 # The smallest window, from the run at that size.
 SMALL = ('small-window.png', '960x540', '01-start.png')
@@ -81,7 +92,8 @@ CAMERA = [
 # Lia at work, three times: her panel cut out of three pictures of the run.
 LIA = ['10-watches-typing.png', '10-built.png', '12-trophy.png']
 LIA_PANEL = (962, 60, 1280, 420)
-# When each sound of the opening begins, for the picture of what is heard.
+# When each sound of the opening begins, on the opening's own count. It is played slower
+# than it is counted, and the picture of what is heard puts each at the second it is played.
 HEARD = [
     (0.15, 'she waves'), (0.5, 'the editor opens'), (0.62, 'her keys'), (1.22, 'the idea'),
     (1.5, 'her keys'), (2.02, 'Verify'), (2.3, 'it builds'), (2.42, 'the bolt'),
@@ -92,7 +104,9 @@ HEARD = [
 
 # The parts of the window in which nothing breathes or blinks: the bar at the top, the rail
 # and the list at the left, the bar at the bottom. Each as shares of the width and the height.
-STILL = [(0.0, 0.0, 1.0, 0.065), (0.0, 0.065, 0.2, 0.83), (0.0, 0.966, 1.0, 1.0)]
+STILL = [(0.0, 0.0, 1.0, 0.065), (0.0, 0.065, 0.27, 0.83), (0.0, 0.966, 1.0, 1.0)]
+# A still part is held in pieces of this many pixels, about three letters of the list.
+PIECE = (48, 24)
 
 
 def apart(one, other, size):
@@ -100,6 +114,18 @@ def apart(one, other, size):
     small_one = one.resize(size, Image.BILINEAR).tobytes()
     small_other = other.resize(size, Image.BILINEAR).tobytes()
     return sum(abs(a - b) for a, b in zip(small_one, small_other)) / len(small_one)
+
+
+def differs_in_a_piece(one, other):
+    """Whether two pictures of a still part of the window differ anywhere in them.
+
+    The part is cut into pieces of 48 by 24 pixels, about three letters each, and it
+    differs when the pixels of any one piece are more than two steps of brightness apart on
+    average. One figure that changed is four to eight steps in its piece.
+    """
+    difference = ImageChops.difference(one, other).convert('L')
+    pieces = (max(1, -(-difference.width // PIECE[0])), max(1, -(-difference.height // PIECE[1])))
+    return difference.resize(pieces, Image.BOX).getextrema()[1] > 2
 
 
 def same(first, second, window=True):
@@ -112,11 +138,19 @@ def same(first, second, window=True):
     That alone is too coarse for a picture of the window. On 14 December 2026 the first
     picture of the README showed a port that Liyab no longer chooses, and a list of lessons
     that was five lessons short, and by that measure it was "the same": one word in the bar
-    at the top is a twentieth of a step. So the parts of the window where nothing moves are
-    held on their own, a quarter of their size, and there a single letter counts. A picture
-    in which a lesson's light stands in one of those parts is taken anew at every run,
-    because the light moves. With `window=False` only the whole is compared: for a sheet put
-    together from several pictures.
+    at the top is a twentieth of a step. So the parts of the window where nothing moves were
+    held on their own, a quarter of their size, with a mean over each part. That evening it
+    was too coarse again: the list said "0 / 158" in the picture and "0 / 161" in the run,
+    and two figures in a list of a quarter of a million pixels are far below any mean worth
+    having. And the figures stood at the right edge of the list, which is wider than the
+    part that was held: the part ended four pixels into them, and in the smallest window
+    before them. So the list is held to its whole width at every size now, with the
+    numbers of the lines beside it, and a still part piece by piece, each about three
+    letters large: one piece that differs is enough (`differs_in_a_piece`). A picture in
+    which a lesson's
+    light stands in one of those parts is taken anew at every run, because the light moves.
+    With `window=False` only the whole is compared: for a sheet put together from several
+    pictures.
     """
     if not first.exists() or not second.exists():
         return False
@@ -131,8 +165,7 @@ def same(first, second, window=True):
             width, height = one.size
             for left, top, right, bottom in STILL:
                 box = (int(left * width), int(top * height), int(right * width), int(bottom * height))
-                size = (max(1, (box[2] - box[0]) // 4), max(1, (box[3] - box[1]) // 4))
-                if apart(one.crop(box), other.crop(box), size) >= 0.02:
+                if differs_in_a_piece(one.crop(box), other.crop(box)):
                     return False
     return True
 
@@ -267,9 +300,15 @@ def sound_picture(folder):
     pitch.set_ylim(50, 12000)
     pitch.set_ylabel('pitch, Hz')
     pitch.set_xlabel('seconds since the opening began')
-    for at, what in HEARD:
+    # liyab --sounds writes the clock beside the sound: a moment of the opening's own count
+    # and the second it is played at.
+    rows = (Path(folder) / 'the-opening-clock.txt').read_text(encoding='utf-8').splitlines()[1:]
+    moments = [float(row.split()[0]) for row in rows]
+    seconds = [float(row.split()[1]) for row in rows]
+    for moment, what in HEARD:
+        at = float(np.interp(moment, moments, seconds))
         pitch.axvline(at, color='white', linewidth=0.5, alpha=0.55)
-        pitch.text(at + 0.025, 10500, what, rotation=90, color='white', fontsize=7, va='top')
+        pitch.text(at + 0.04, 10500, what, rotation=90, color='white', fontsize=7, va='top')
     figure.tight_layout()
     path = PICTURES / 'opening-sound.png'
     figure.savefig(path, dpi=100)
@@ -337,8 +376,10 @@ def main(arguments):
     for name in hidden:
         print(f'The own number of the board is painted over in docs\\pictures\\{name}.')
     if changed:
-        verb = 'is' if len(changed) == 1 else 'are'
-        print(f'{len(changed)} {verb} not what they were, and were taken anew. Look at each:')
+        if len(changed) == 1:
+            print('1 is not what it was, and was taken anew. Look at it:')
+        else:
+            print(f'{len(changed)} are not what they were, and were taken anew. Look at each:')
         for name in changed:
             print(f'   docs\\pictures\\{name}')
     else:

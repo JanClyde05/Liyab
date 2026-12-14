@@ -307,6 +307,21 @@ fn read() -> Vec<Part> {
             read_item(item, &mut parts);
         }
     }
+    // A word that stands alone and is a library's own is told of with that library, and
+    // not among the words of time and printing: `heard` is how a `Line` is got.
+    for library in KIT_LIBRARIES.iter().filter(|library| library.word != "println!") {
+        for name in library.words_that_stand_alone() {
+            let Some(at) = parts[0].words.iter().position(|word| word.name == name) else {
+                continue;
+            };
+            let Some(home) = parts.iter().position(|part| part.name == library.word) else {
+                continue;
+            };
+            let mut word = parts[0].words.remove(at);
+            word.owner = library.word.to_string();
+            parts[home].words.insert(0, word);
+        }
+    }
     parts
 }
 
@@ -543,7 +558,8 @@ pub fn as_document() -> String {
 
     text += "\n## 7. What the libraries do not do\n\n";
     text += "They are for a first program and for the common parts. They do not do Wi-Fi, Bluetooth,\ninterrupts or tasks that run side by side. For those, the lessons go on to the chip's own\nlibraries, and the Libraries list has the crates from crates.io beside these. A sketch may\nuse both: the line at the top does not take anything away.\n\n";
-    text += "The simulator in the Debug tab knows the light, the button, waiting and printing. It does\nnot know the parts you wire. Verify builds the whole sketch, and a board runs it.\n\n";
+    text += "A typed line reaches a sketch over the cable that carries what it prints. An RP2040 hears\nit over its own USB, and so do the ESP32-C3, the ESP32-C6 and the ESP32-S3 over theirs. An\nESP32 DevKit V1 hears through the serial adapter on the board, and an STM32 on pin A10, from\nthe TX of a USB-to-serial adapter. Two boards do not hear yet: the ESP32-S2 Mini, and an\nESP32-C3-DevKitM-1 through its socket, which is a serial adapter and not the USB of the\nchip. On an ESP32-C6 or ESP32-S3 DevKitC, use the socket marked USB. It was run on a real\nRP2040-Zero and on a real ESP32-C3 Super Mini. On the other boards it builds, and was\nnot run.\n\n";
+    text += "The simulator in the Debug tab knows the light, the button, waiting and printing. It does\nnot know the parts you wire, or what you type. Verify builds the whole sketch, and a board\nruns it.\n\n";
 
     text += "## 8. The lessons\n\n";
     text += "The shelf **The Liyab libraries** in the Lessons list, in order:\n\n";
@@ -590,6 +606,10 @@ mod tests {
         assert_eq!(written("Bh1750", "new"), "Bh1750::new(bus: &I2c) -> Bh1750");
         assert_eq!(written("Lcd", "new"), "Lcd::new(bus: &I2c) -> Option<Lcd>");
         assert_eq!(written("Ultrasonic", "distance_cm"), "ultrasonic.distance_cm() -> Option<u32>");
+        // A word that stands alone and is a library's own is on the card of that library.
+        assert_eq!(written("Line", "heard"), "heard() -> Option<Line>");
+        assert_eq!(written("Line", "number_after"), "line.number_after(word: &str) -> Option<i32>");
+        assert!(part("").unwrap().words.iter().all(|word| word.name != "heard"));
         assert_eq!(written("ShiftRegister", "write"), "shift_register.write(byte: u8)");
         assert_eq!(written("I2c", "is_there"), "bus.is_there(address: u8) -> bool");
         assert_eq!(written("Board", "led"), "board.led: Light");

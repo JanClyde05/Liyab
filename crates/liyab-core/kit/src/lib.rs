@@ -54,8 +54,8 @@ pub mod prelude {
     #[cfg(not(feature = "host"))]
     pub use crate::entry;
     pub use crate::{
-        micros, millis, print, println, random, scale, wait_ms, wait_us, Analog, Board, Button,
-        I2c, I2cError, Light, Pin, Tenths,
+        heard, micros, millis, print, println, random, scale, wait_ms, wait_us, Analog, Board,
+        Button, Every, I2c, I2cError, Light, Line, Pin, Tenths,
     };
 }
 
@@ -389,6 +389,138 @@ impl Button {
     }
 }
 
+/// Something that is due every so often. Ask it each time round the loop: it says yes
+/// once when its time has come, and the loop is free to do other things in between. A
+/// wait does not let it: while a program waits, it does nothing else.
+///
+/// Nothing to wire: it reads the clock of the board. Make one for each thing that has a
+/// rhythm of its own.
+pub struct Every {
+    each_us: u64,
+    next: u64,
+}
+
+impl Every {
+    /// Due every so many milliseconds, the first time that long from now.
+    pub fn ms(milliseconds: u32) -> Every {
+        let each_us = u64::from(milliseconds.max(1)) * 1000;
+        Every { each_us, next: micros() + each_us }
+    }
+
+    /// Whether its time has come round again. It says yes once each time, so ask it every
+    /// time round the loop. It keeps its rhythm, and a loop that was held up for longer
+    /// than that does not make it hurry afterwards.
+    pub fn is_due(&mut self) -> bool {
+        let now = micros();
+        if now < self.next {
+            return false;
+        }
+        self.next += self.each_us;
+        if self.next <= now {
+            self.next = now + self.each_us;
+        }
+        true
+    }
+
+    /// Changes how often it is due. The new rhythm counts from now.
+    pub fn set_ms(&mut self, milliseconds: u32) {
+        self.each_us = u64::from(milliseconds.max(1)) * 1000;
+        self.next = micros() + self.each_us;
+    }
+}
+
+/// How many letters a typed line holds.
+const LINE_ROOM: usize = 64;
+
+/// A line that was typed in the serial monitor and sent to the board. It holds 64 letters
+/// at most: what was typed beyond that is left out.
+///
+/// It comes over the cable that `println!` goes out by, so there is nothing more to plug
+/// in.
+#[derive(Clone, Copy)]
+pub struct Line {
+    letters: [u8; LINE_ROOM],
+    count: usize,
+}
+
+impl Line {
+    const fn empty() -> Line {
+        Line { letters: [0; LINE_ROOM], count: 0 }
+    }
+
+    /// The line as text, without the spaces at its two ends.
+    pub fn text(&self) -> &str {
+        let letters = &self.letters[..self.count];
+        let whole = match core::str::from_utf8(letters) {
+            Ok(text) => text,
+            // A letter of several bytes was cut in two at the end. What is whole is kept.
+            Err(cut) => core::str::from_utf8(&letters[..cut.valid_up_to()]).unwrap_or(""),
+        };
+        whole.trim()
+    }
+
+    /// Whether the line is this word. Large and small letters are the same to it: "ON",
+    /// "On" and "on" are all `line.is("on")`.
+    pub fn is(&self, word: &str) -> bool {
+        self.text().eq_ignore_ascii_case(word.trim())
+    }
+
+    /// The line as a whole number, if it is one: "250" gives 250 and "-4" gives -4.
+    /// Nothing for a line that is not a number.
+    pub fn number(&self) -> Option<i32> {
+        self.text().parse().ok()
+    }
+
+    /// The number after a word: for the line "blink 200", `line.number_after("blink")`
+    /// gives 200. Nothing if the line begins with another word, or no number follows.
+    pub fn number_after(&self, word: &str) -> Option<i32> {
+        let mut words = self.text().split_whitespace();
+        if !words.next()?.eq_ignore_ascii_case(word.trim()) {
+            return None;
+        }
+        words.next()?.parse().ok()
+    }
+}
+
+impl core::fmt::Display for Line {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str(self.text())
+    }
+}
+
+/// What is being typed, until its line is whole.
+static TYPING: Mutex<Cell<Line>> = Mutex::new(Cell::new(Line::empty()));
+
+/// A line that was typed in the serial monitor, once it was sent with Send or the Enter
+/// key. Ask every time round the loop: it gives each line once, and nothing while no
+/// whole line has come. A loop that waits long between asking hears late.
+pub fn heard() -> Option<Line> {
+    let mut so_far = critical_section::with(|cs| TYPING.borrow(cs).get());
+    let mut whole = None;
+    while let Some(letter) = sys::typed() {
+        match letter {
+            b'\n' | b'\r' => {
+                // A line end is often two letters, and a line of nothing is not a line.
+                let line = core::mem::replace(&mut so_far, Line::empty());
+                if !line.text().is_empty() {
+                    whole = Some(line);
+                    break;
+                }
+            }
+            // The key that takes a letter back, from a terminal that sends every key.
+            8 | 127 => so_far.count = so_far.count.saturating_sub(1),
+            _ => {
+                if so_far.count < LINE_ROOM {
+                    so_far.letters[so_far.count] = letter;
+                    so_far.count += 1;
+                }
+            }
+        }
+    }
+    critical_section::with(|cs| TYPING.borrow(cs).set(so_far));
+    whole
+}
+
 /// A pin that measures a voltage.
 pub struct Analog {
     raw: sys::RawAnalog,
@@ -560,6 +692,87 @@ mod tests {
         assert!(seen.iter().all(|&face| face), "a die of six sides never showed one of them");
         assert_eq!(random(0), 0);
         assert_eq!(random(1), 0);
+    }
+
+    #[test]
+    fn what_is_due_every_so_often_says_so_once_each_time() {
+        let mut slow = Every::ms(10_000);
+        assert!(!slow.is_due(), "it is not due the moment it is made");
+        // A loop that goes round far more often than that: it is due about every 20 ms,
+        // once each time, and never twice running. The clock is read before it is made,
+        // so that it cannot be due more often than is counted here: after 20, 40, 60, 80
+        // and 100 ms. A computer that was busy with something else for a moment can make
+        // it miss a turn, and never gain one: this test failed with six on a busy laptop
+        // on 14 December 2026, when the clock was read after.
+        let began = micros();
+        let mut every = Every::ms(20);
+        let (mut times, mut before) = (0, false);
+        while micros() - began < 110_000 {
+            let due = every.is_due();
+            assert!(!(due && before), "due twice running");
+            before = due;
+            times += u32::from(due);
+        }
+        assert!((3..=5).contains(&times), "{times} times in 110 ms");
+        // Held up for several of its turns, it is due once, and then keeps to its rhythm
+        // from there: it does not make up for the turns it missed.
+        wait_ms(90);
+        assert!(every.is_due());
+        assert!(!every.is_due());
+        // And its rhythm can be changed. The new one counts from now.
+        every.set_ms(10_000);
+        assert!(!every.is_due());
+        every.set_ms(5);
+        wait_ms(6);
+        assert!(every.is_due());
+    }
+
+    #[test]
+    fn a_line_that_was_typed_is_heard_once_it_is_whole() {
+        // This is the one test that types: what is typed is kept in one place.
+        assert!(heard().is_none(), "a line was heard and nothing was typed");
+        crate::sys::type_in("on\n");
+        let line = heard().expect("a whole line was typed");
+        assert_eq!(line.text(), "on");
+        assert!(line.is("on") && line.is("ON") && line.is(" On "));
+        assert!(!line.is("off"));
+        assert_eq!(format!("{line}"), "on");
+        assert!(heard().is_none(), "the same line was given twice");
+
+        // Half a line is not a line yet. A line end of two letters ends one line, not two.
+        crate::sys::type_in("of");
+        assert!(heard().is_none());
+        crate::sys::type_in("f\r\n  \r\n");
+        assert!(heard().is_some_and(|line| line.is("off")));
+        assert!(heard().is_none(), "a line of nothing was given as a line");
+
+        // Two lines that came together are given one at a time, in their order.
+        crate::sys::type_in("250\n-4\nfast\n");
+        assert_eq!(heard().and_then(|line| line.number()), Some(250));
+        assert_eq!(heard().and_then(|line| line.number()), Some(-4));
+        assert_eq!(heard().and_then(|line| line.number()), None);
+
+        // A word and its number.
+        crate::sys::type_in("Blink 200\nblink\nfade 3\nblink fast\n");
+        assert_eq!(heard().and_then(|line| line.number_after("blink")), Some(200));
+        assert_eq!(heard().and_then(|line| line.number_after("blink")), None);
+        assert_eq!(heard().and_then(|line| line.number_after("blink")), None);
+        assert_eq!(heard().and_then(|line| line.number_after("blink")), None);
+
+        // The key that takes a letter back.
+        crate::sys::type_in("onn\u{8}\n");
+        assert!(heard().is_some_and(|line| line.is("on")));
+
+        // A line that is too long is cut, and the line after it is whole.
+        let long = "x".repeat(100);
+        crate::sys::type_in(&format!("{long}\nnext\n"));
+        assert_eq!(heard().map(|line| line.text().len()), Some(64));
+        assert!(heard().is_some_and(|line| line.is("next")));
+
+        // A letter of several bytes that was cut in two is left out, not shown broken.
+        let wide = format!("{}\u{e9}\n", "y".repeat(63));
+        crate::sys::type_in(&wide);
+        assert_eq!(heard().map(|line| line.text().len()), Some(63));
     }
 
     #[test]

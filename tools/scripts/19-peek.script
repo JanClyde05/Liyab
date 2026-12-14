@@ -1,0 +1,105 @@
+# Looking inside a word: the panel under the line, a word of the libraries and a word of the
+# sketch, going to where a word is written and back, and stepping over a function and out of
+# one in the simulator. Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+lesson looking-inside-a-word
+wait 1.2
+# A step that puts a program in the editor and names no part of the window lights the editor.
+expect light editor, on the screen
+shot scratch\shots\19-program.png
+# A step about a line lights that line, with the word it is about marked in it.
+next
+wait 1.4
+expect light lines, on the screen
+shot scratch\shots\19-lit-line.png
+# The lesson opens the panel itself: the pointer goes to the editor first, then it is there.
+next
+wait 6.5
+expect peek wait_ms: a function, in the Liyab libraries (lib.rs, line
+expect peek pub fn wait_ms(milliseconds: u32)
+expect peek Waits so many milliseconds.
+expect light peek, on the screen
+shot scratch\shots\19-peek-in-a-lesson.png
+leave
+# Outside a lesson, by the name of a word, as Alt+F12 does at the cursor. Whose toggle it is
+# is worked out: board.led is a Light.
+example kit-blink
+wait 0.4
+peek toggle
+expect peek toggle: a function of Light, in the Liyab libraries (lib.rs, line
+expect peek pub fn toggle(&mut self)
+wait 0.5
+shot scratch\shots\19-peek-toggle.png
+peek close
+expect peek nothing is looked into
+# A word Liyab has no source for is said to have none.
+peek loop
+expect peek loop: Liyab has no source for it
+wait 0.5
+shot scratch\shots\19-peek-no-source.png
+peek close
+# A name made in the sketch itself: the line that makes it.
+peek board
+expect peek board: a name made in this sketch, in this sketch, line
+peek close
+# The same with a hand on the mouse. The pointer rests on a word, and after a moment it is
+# told what the word is.
+point toggle
+wait 1.2
+expect pointer told: pub fn toggle(&mut self)
+expect pointer a function of Light, in the Liyab libraries
+expect pointer menu: closed
+shot scratch\shots\19-told-of-a-word.png
+# The right button opens the menu of the word, with the same three things in it.
+click right
+wait 0.6
+expect pointer menu: toggle
+shot scratch\shots\19-menu-of-a-word.png
+# A click somewhere else puts the menu away.
+point board
+click
+wait 0.5
+expect pointer menu: closed
+point away
+# Going to where a word of the sketch is written, and back again.
+lesson looking-inside-a-word
+step 5
+wait 0.5
+goto 22
+wait 0.3
+definition blink
+expect caret line 11
+expect bar Line 11: where blink is written. Alt and the left arrow goes back to line 22.
+wait 0.4
+shot scratch\shots\19-went-to-blink.png
+go-back
+expect caret line 22
+# Ctrl and a click on the word does what F12 does.
+point blink
+wait 0.4
+click ctrl
+wait 0.5
+expect caret line 11
+expect bar Line 11: where blink is written. Alt and the left arrow goes back to line 22.
+shot scratch\shots\19-ctrl-click.png
+go-back
+expect caret line 22
+point away
+# The simulator: a step over runs blink as one step, and a step out runs to where it ends.
+leave
+lesson looking-inside-a-word
+step 8
+wait 6.5
+expect debug Step 4, line 22: Call blink()
+over
+expect debug Step 11, line 23: Call blink()
+wait 0.4
+shot scratch\shots\19-over.png
+advance 1
+expect debug Step 12, line 11: blink begins
+out
+expect debug Step 18, line 24: Wait 800 ms
+wait 0.4
+shot scratch\shots\19-out.png
+quit

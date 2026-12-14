@@ -18,10 +18,48 @@ pub struct Frame {
     pub ms: u64,
 }
 
+impl Frame {
+    /// How many functions deep the program is at this operation: one in `main`, two in a
+    /// function that `main` called.
+    pub fn depth(&self) -> usize {
+        self.stack.split(" > ").filter(|name| !name.is_empty()).count()
+    }
+}
+
 #[derive(Default, Debug)]
 pub struct Trace {
     pub frames: Vec<Frame>,
     pub end: String,
+}
+
+impl Trace {
+    /// The operation a step over comes to from an operation: the next one that is not
+    /// deeper. A function that is called from here is run through as one step, and the
+    /// step ends on the line after the call. Where nothing is called, it is the next
+    /// operation. At the last operation it stays there.
+    pub fn over(&self, index: usize) -> usize {
+        let Some(here) = self.frames.get(index) else {
+            return self.frames.len().saturating_sub(1);
+        };
+        let depth = here.depth();
+        self.frames[index + 1..]
+            .iter()
+            .position(|frame| frame.depth() <= depth)
+            .map_or(self.frames.len() - 1, |ahead| index + 1 + ahead)
+    }
+
+    /// The operation a step out comes to: the first one back in the function that called
+    /// this one. In `main`, which nothing called, it is the last operation there is.
+    pub fn out(&self, index: usize) -> usize {
+        let Some(here) = self.frames.get(index) else {
+            return self.frames.len().saturating_sub(1);
+        };
+        let depth = here.depth();
+        self.frames[index + 1..]
+            .iter()
+            .position(|frame| frame.depth() < depth)
+            .map_or(self.frames.len() - 1, |ahead| index + 1 + ahead)
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -83,9 +121,45 @@ pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace>
     let file =
         syn::parse_file(source).map_err(|e| format!("Line {}: {e}", e.span().start().line))?;
     let mut funcs = BTreeMap::new();
+    // What is named at the top of a sketch for the whole of it: `const BLINK_MS: u32 = 500;`.
+    // A number or a true or false that is written out is known here; one that is worked
+    // out from other things is not, and the run stops where it is first needed.
+    let mut consts = BTreeMap::new();
     for item in &file.items {
-        if let Item::Fn(f) = item {
-            funcs.insert(f.sig.ident.to_string(), f);
+        match item {
+            Item::Fn(f) => {
+                funcs.insert(f.sig.ident.to_string(), f);
+            }
+            Item::Const(named) => {
+                let kind = match &*named.ty {
+                    syn::Type::Path(path) => path.path.segments.last().map(|last| last.ident.to_string()),
+                    _ => None,
+                }
+                .unwrap_or_default();
+                let bits = match kind.trim_start_matches(['u', 'i']) {
+                    "8" => 8,
+                    "16" => 16,
+                    "64" => 64,
+                    _ => 32,
+                };
+                let written = match &*named.expr {
+                    Expr::Lit(written) => Some((&written.lit, 1)),
+                    Expr::Unary(minus) if matches!(minus.op, syn::UnOp::Neg(_)) => match &*minus.expr {
+                        Expr::Lit(written) => Some((&written.lit, -1)),
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                let value = match written {
+                    Some((Lit::Int(number), sign)) => number.base10_parse::<i64>().ok().map(|value| Int(value * sign, bits)),
+                    Some((Lit::Bool(flag), _)) => Some(Bool(flag.value)),
+                    _ => None,
+                };
+                if let Some(value) = value {
+                    consts.insert(named.ident.to_string(), value);
+                }
+            }
+            _ => {}
         }
     }
     let main = funcs
@@ -99,6 +173,7 @@ pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace>
         board,
         input,
         funcs,
+        consts,
         scopes: vec![],
         calls: vec![],
         trace: Trace::default(),
@@ -123,6 +198,8 @@ struct Machine<'a> {
     board: &'a Board,
     input: &'a [(usize, bool)],
     funcs: BTreeMap<String, &'a ItemFn>,
+    /// What the sketch names at its top for the whole of it, where the value is written out.
+    consts: BTreeMap<String, Value>,
     scopes: Vec<BTreeMap<String, Value>>,
     calls: Vec<(String, usize)>,
     trace: Trace,
@@ -267,6 +344,7 @@ impl<'a> Machine<'a> {
             .iter()
             .rev()
             .find_map(|s| s.get(name).cloned())
+            .or_else(|| self.consts.get(name).cloned())
             .ok_or_else(|| format!("Cannot simulate {name}."))
     }
     fn assign(&mut self, name: String, value: Value, line: usize) -> Sim<Value> {
@@ -819,6 +897,52 @@ mod tests {
             .any(|f| f.stack == "main > double" && f.line == 2));
         assert!(t.frames.iter().any(|f| f.line == 5 && f.effect == "k = 12"));
     }
+    #[test]
+    fn a_number_named_at_the_top_of_a_sketch_is_known_all_through_it() {
+        let source = "const PAUSE: u32 = 250;\nconst LOW: i32 = -5;\nconst WORKED_OUT: u32 = PAUSE * 2;\nfn main() {\n    let a = PAUSE + 1;\n    let b = LOW;\n    let c = WORKED_OUT;\n}\n";
+        let trace = trace(source, c3(), &[]).unwrap();
+        let named = |frame: &Frame, name: &str| {
+            frame
+                .locals
+                .iter()
+                .find(|(key, _)| key == name)
+                .map(|(_, value)| value.clone())
+        };
+        let last = trace.frames.last().unwrap();
+        assert_eq!(named(last, "a").as_deref(), Some("251"));
+        assert_eq!(named(last, "b").as_deref(), Some("-5"));
+        // The names themselves are not among what changes: they are the same all through.
+        assert!(named(last, "PAUSE").is_none());
+        // One that is worked out from another is not known, and the run says where it stopped.
+        assert_eq!(trace.end, "Stopped at line 7: Cannot simulate WORKED_OUT.");
+    }
+
+    #[test]
+    fn a_function_is_stepped_over_as_one_step_and_stepped_out_of_to_its_caller() {
+        let source = "fn double(x: u32) -> u32 {\n    let twice = x * 2;\n    twice\n}\nfn main() {\n    let a = 3;\n    let b = double(a);\n    let c = b + 1;\n}\n";
+        let trace = trace(source, c3(), &[]).unwrap();
+        let depths: Vec<usize> = trace.frames.iter().map(Frame::depth).collect();
+        assert!(depths.contains(&1) && depths.contains(&2), "{depths:?}");
+        let call = trace.frames.iter().position(|frame| frame.depth() == 2).unwrap() - 1;
+        assert_eq!(trace.frames[call].depth(), 1);
+        // One step on goes into the function. A step over runs it through and ends back
+        // in main, on a later operation, with what it gave.
+        assert_eq!(trace.frames[call + 1].stack, "main > double");
+        let over = trace.over(call);
+        assert!(over > call + 1 && trace.frames[over].depth() == 1, "{over} from {call}");
+        assert!(trace.frames[call + 1..over].iter().all(|frame| frame.depth() == 2));
+        // From inside it, a step out ends on the same operation, and a step over there
+        // only takes one step: nothing is called from inside.
+        assert_eq!(trace.out(call + 1), over);
+        assert_eq!(trace.over(call + 1), call + 2);
+        // In main a step out runs to the end, and nothing goes past the last operation.
+        let last = trace.frames.len() - 1;
+        assert_eq!(trace.out(call), last);
+        assert_eq!(trace.over(last), last);
+        assert_eq!(trace.out(last), last);
+        assert_eq!(trace.over(last + 10), last);
+    }
+
     #[test]
     fn supported_rust_lessons_run_the_actual_expressions() {
         for id in [

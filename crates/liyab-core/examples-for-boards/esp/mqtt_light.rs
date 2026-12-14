@@ -1,6 +1,6 @@
 //! MQTT: a light that listens to a topic, with every packet read by hand.
 //!
-//! Put the name and the password of your network in the two lines below. Then send the
+//! Put the real name (SSID) and password of your network in the two lines below. Then send the
 //! word on or off to the topic from anywhere, for example with the Mosquitto tools:
 //! mosquitto_pub -h test.mosquitto.org -t liyab/demo/light -m on
 
@@ -28,8 +28,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 /// The broker: the post office of MQTT.
 const BROKER: &str = "test.mosquitto.org";
 /// A name for this device. Two devices with one name throw each other out.

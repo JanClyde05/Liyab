@@ -1,0 +1,55 @@
+id = "the-board-listens"
+title = "The board listens: heard"
+shelf = "libraries"
+minutes = 6
+about = "What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers."
+sources = ["Arduino: Serial.available, Serial.readStringUntil and Serial.parseInt", "The Liyab libraries: lib.rs, heard and Line", "Run on a real RP2040-Zero and on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "So far the board has talked and you have listened. It goes the other way too. The serial monitor has a box at the bottom with a Send button, and what you type there goes down the cable to the board. This sketch hears it, and does what it is told."
+code = "listen"
+
+[[step]]
+say = "heard asks one thing: has a whole line come? Most times round the loop the answer is nothing, and the loop goes on. Once a line was typed and sent, heard gives it, one time only. The if let takes it out and names it line."
+focus = [26, 26]
+
+[[step]]
+say = "A line has a few words of its own. is compares it with a word, and large and small letters are the same to it, so on in capitals works as well. The board answers with a line of its own, and you can see that it understood."
+focus = [29, 34]
+mark = ["line.is"]
+
+[[step]]
+say = "A command often comes with a number. number_after looks for a word with a number behind it: for blink 200 it gives two hundred. When the line begins with another word, or no number follows, it gives nothing, and the next else has its turn."
+focus = [35, 39]
+mark = ["number_after", "pause"]
+
+[[step]]
+say = "number reads the whole line as a number. Type 3 and the light flashes three times. clamp keeps it between nought and twenty, so that a slip of the finger does not keep the light flashing for an hour."
+focus = [40, 47]
+mark = ["line.number()", "clamp"]
+
+[[step]]
+say = "And a line that is none of these is not passed over in silence: the sketch says that it does not know it. A program that listens should always answer something. No answer looks just like a cable that is not plugged in."
+focus = [48, 50]
+mark = ["I do not know"]
+
+[[step]]
+say = "Verify it. On a board, upload it and open the serial monitor. Type on in the box at the bottom and send it. Then try blink 200, and a number alone. The board does not see you typing: it hears the line when it is sent."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "The line comes back up the cable that carries what the board prints. An RP2040 hears it over its own USB, and so do the ESP32 C3, C6 and S3 over theirs. An ESP32 DevKit hears through its serial adapter, and an STM32 on pin A10. Two boards do not hear yet: the S2 Mini, and the C3 DevKitM, whose socket is a serial adapter."
+
+[[step]]
+say = "A board that listens can be told things while it runs: a new rhythm, a limit, a name. Four words do it: heard, is, number and number_after. Put the cursor on heard and press Alt with F twelve to look inside it."
+
+[step.quiz]
+ask = "When does heard give a line?"
+choices = ["As soon as the first letter is typed.", "Once the whole line was sent, and then only once.", "Every time round the loop, until the next line comes."]
+right = 1
+why = "The serial monitor sends a line when you press Send. heard keeps its letters until the end of the line has come, gives the line once, and then says nothing again."
+
+[code.listen]
+kit = "@kit-listen"

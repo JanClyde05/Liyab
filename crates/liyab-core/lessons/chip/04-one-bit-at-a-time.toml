@@ -3,7 +3,7 @@ title = "Setting, clearing and toggling one bit"
 shelf = "chip"
 minutes = 7
 about = "The four moves on a register: set a bit, clear it, flip it, and ask whether it is set. And why most chips have a row that sets and a row that clears."
-sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers, and RTRM: reading the reference manual", "The Rust Reference: Arithmetic and logical binary operators", "ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers, and RTRM: reading the reference manual", "The Rust Reference: Arithmetic and logical binary operators", "ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG", "Run on a real ESP32-C3 Super Mini on 14 December 2026", "Run on a real RP2040-Zero on 14 December 2026"]
 families = ["esp", "rp", "stm32"]
 
 [[step]]

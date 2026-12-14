@@ -1,0 +1,43 @@
+# A Waveshare RP2040-Zero for real, and the Send box of the serial monitor: the window puts
+# the sketch that listens on the board, types lines to it as a student would, and reads
+# what the board answers. Run by tools\hardware\window.ps1, which makes sure of the board
+# and names its port. The board is left running that sketch.
+board rp2040-zero
+wait 0.6
+expect port chosen: {PORT}; locked: none
+example kit-listen
+side lia
+tab serial
+monitor
+wait 3
+expect serial listening on {PORT}
+upload
+wait-build
+wait 0.8
+expect output Upload finished in
+# The board restarts and its port is gone for a moment. The monitor finds it again, and
+# the first line of the sketch is there, though it was said before the monitor was back.
+wait 9
+expect serial listening on {PORT}
+expect serial Type on, off, blink 200 or a number, and send it.
+send on
+wait 1
+expect serial > on
+expect serial the light is on
+send blink 200
+wait 1
+expect serial blinking every 200 ms
+send 3
+wait 2
+expect serial flashed 3 times
+send hello
+wait 1
+expect serial I do not know 'hello'. Try on or blink 200.
+tab serial
+wait 0.4
+shot scratch\shots\hw-zero-listens.png
+send off
+wait 1
+expect serial the light is off
+monitor off
+quit

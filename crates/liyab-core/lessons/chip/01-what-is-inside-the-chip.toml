@@ -3,7 +3,7 @@ title = "What is inside the chip: processor, flash, RAM, peripherals"
 shelf = "chip"
 minutes = 6
 about = "The four parts of every microcontroller, and a sketch that asks the chip itself how wide its processor is and how fast it counts."
-sources = ["The Embedded Rust Book: Hardware", "Discovery: Meet your hardware", "ESP32-C3 Series Datasheet: functional block diagram", "RP2040 Datasheet: chapter 2, System description", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+sources = ["The Embedded Rust Book: Hardware", "Discovery: Meet your hardware", "ESP32-C3 Series Datasheet: functional block diagram", "RP2040 Datasheet: chapter 2, System description", "Run on a real ESP32-C3 Super Mini on 14 December 2026", "Run on a real RP2040-Zero on 14 December 2026"]
 families = ["esp", "rp", "stm32"]
 
 [[step]]
@@ -22,7 +22,7 @@ say = "The processor takes its orders one at a time, and works on numbers of a f
 focus = [15, 17]
 
 [[step]]
-say = "And how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32-C3 got to fifty-nine thousand."
+say = "And how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32-C3 got to fifty-nine thousand, and a real RP2040 to thirty-three thousand."
 focus = [18, 24]
 
 [[step]]

@@ -195,9 +195,10 @@
   "alike": 1.0
  },
  "joining-wifi/1": {
-  "mark": "cffb6d421f0d856b14b0",
-  "heard": "put the name of your network and its password between the quotes. The board can only see 2.4 GHz networks. A const is a name for a value that is fixed for the whole program and is written in capitals.",
-  "alike": 0.981
+  "mark": "56c710c2c81424b4c00a",
+  "heard": "The two lines in the light hold placeholders, words and capitals that stand where your own words go. Before you upload, put the real name of your network, which is also called its SSID and its real password between the quotes. The board can only see 2.4 GHz networks. A const is a name for a value that is fixed for the whole program.",
+  "by": "small.en",
+  "alike": 0.975
  },
  "joining-wifi/2": {
   "mark": "fce028cc486992cde0a5",
@@ -225,8 +226,9 @@
   "alike": 0.99
  },
  "joining-wifi/7": {
-  "mark": "80dd7455313b82c20325",
-  "heard": "Verify it, it builds with the name and password as they are. To really join, put yours in and upload. The serial monitor will show the address within a few seconds.",
+  "mark": "b6c45e4fdd86448e8f5a",
+  "heard": "Verify it, it builds with the placeholders as they are. To really join, put your own name and password in, and then upload. Liab does not send a sketch that still holds a placeholder because it could never join. It tells you which lines to fill in. After the upload, the serial monitor shows the address within a few seconds.",
+  "by": "small.en",
   "alike": 1.0
  },
  "joining-wifi/8": {
@@ -2826,8 +2828,9 @@
   "alike": 1.0
  },
  "a-dc-motor/0": {
-  "mark": "5a2f53ed223808a37e24",
-  "heard": "A motor needs far more current than a pin can give, and it should turn both ways. An H-bridge does both. It has four switches around the motor, worked by small signals, which can send the current through it in either direction.",
+  "mark": "7a7939b7d3c9ccd424c9",
+  "heard": "A motor needs far more current than a pin can give, and it should turn both ways. An H bridge does both. It has four switches around the motor, worked by small signals, which can send the current through it in either direction.",
+  "by": "small.en",
   "alike": 0.991
  },
  "a-dc-motor/1": {
@@ -7012,10 +7015,10 @@
   "alike": 1.0
  },
  "what-is-inside-the-chip/4": {
-  "mark": "5a3233e37124f838936f",
-  "heard": "And how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32C3 got to 59,000.",
+  "mark": "b1f27b02be7541b60064",
+  "heard": "and how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32C3 got to 59,000 and a real RP2040 to 33,000.",
   "by": "small.en",
-  "alike": 0.97
+  "alike": 0.947
  },
  "what-is-inside-the-chip/5": {
   "mark": "fd6a06c09ce1e4dd7415",
@@ -7254,6 +7257,3282 @@
  "blink-with-no-hal/9": {
   "mark": "3b37f66b4e21866e0577",
   "heard": "A blink is two writes, a one into the row that sets, and a one into the row that clears. Everything a library does to a pin comes down to this.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "every-so-often/0": {
+  "mark": "ca705511e0f7f731638c",
+  "heard": "A weight stops everything. While a program waits half a second for its light, it cannot look at its button. A press in that time is missed or is felt late. This sketch does two things at once and waits nowhere.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "every-so-often/1": {
+  "mark": "21e0cb91d288cc7b92b7",
+  "heard": "Each thing with a rhythm of its own gets an every. This one is due every 500 milliseconds and the second every 5 seconds. Making one does not wait for anything, it only notes the time.",
+  "by": "small.en",
+  "alike": 0.969
+ },
+ "every-so-often/2": {
+  "mark": "0b670bd300355ff94607",
+  "heard": "Each time round the loop, the sketch asks, is it due? Is due says yes once when the 500 milliseconds have come round and know all the rest of the time. So the light changes on time and the loop is never held.",
+  "by": "small.en",
+  "alike": 0.966
+ },
+ "every-so-often/3": {
+  "mark": "d819c315d58722b48219",
+  "heard": "Because nothing waits, the button is looked at many thousands of times a second, and a press is seen at once. Here each press changes the rhythm of the light, with set MS.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "every-so-often/4": {
+  "mark": "396364151577d6f10c49",
+  "heard": "and the second every reports every five seconds on a rhythm of its own. Two rhythms and a button in one loop in words that say what they do.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "every-so-often/5": {
+  "mark": "011a539dac48c5316f7e",
+  "heard": "Verify it. On a board, press the button and watch the light change its pace at once. Then put the cursor on Is Due and press Alt with F12 to look inside it. It is a few lines and you could have written them yourself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "every-so-often/6": {
+  "mark": "1affd1bd699f83c93d71",
+  "heard": "When a program has more than a few rhythms, or has to wait for the network, tasks say the same thing more plainly. That is the shelf on a sink. For a light, a button and a sensor, every is all it takes.",
+  "by": "small.en",
+  "alike": 0.987
+ },
+ "the-board-listens/0": {
+  "mark": "6bc0c207526d82dd7204",
+  "heard": "So far the board has talked and you have listened. It goes the other way too. The serial monitor has a box at the bottom with a send button and what you type there goes down the cable to the board. This sketch hears it and does what it is told.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-listens/1": {
+  "mark": "8496836221a5f85a73ba",
+  "heard": "Heard asks one thing, has a whole line come? Most times around the loop the answer is nothing and the loop goes on. Once a line was typed and sent, Heard gives it, one time only. The iflet takes it out and names it line.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "the-board-listens/2": {
+  "mark": "56d6728982648da97962",
+  "heard": "A line has a few words of its own. It compares it with a word, and large and small letters are the same to it, so on in capitals works as well. The board answers with a line of its own, and you can see that it understood.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "the-board-listens/3": {
+  "mark": "17f106b30620daf70795",
+  "heard": "A command often comes with a number. Number after looks for a word with a number behind it. For blink 200 it gives 200. When the line begins with another word, or no number follows, it gives nothing, and the next else has its turn.",
+  "by": "small.en",
+  "alike": 0.975
+ },
+ "the-board-listens/4": {
+  "mark": "fc5e8da09f107085b345",
+  "heard": "Number reads the whole line as a number. Type 3 and the light flashes three times. Clamp keeps it between 0 and 20 so that a slip of the finger does not keep the light flashing for an hour.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-listens/5": {
+  "mark": "2ba35c77ec62d85488ca",
+  "heard": "and a line that is none of these is not passed over in silence. The sketch says that it does not know it. A program that listens should always answer something. No answer looks just like a cable that is not plugged in.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-listens/6": {
+  "mark": "19161c84848605dae541",
+  "heard": "Verify it. On a board, upload it and open the serial monitor. Type on in the box at the bottom and send it. Then try blink 200 and a number alone. The board does not see you typing. It hears the line when it is sent.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-listens/7": {
+  "mark": "f84f77a9eda1931a458d",
+  "heard": "The line comes back up the cable that carries with the board prints. An RP2040 hears it over its own USB, and so do the ESP32C3, C6, and S3 over theirs. An ESP32 DevKit hears through its serial adapter, and an STM32 on pin a 10. Two boards do not hear yet, the S2 Mini, and the C3 DevKit M, whose socket is a serial adapter.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "the-board-listens/8": {
+  "mark": "b96f0c34b9500d3e232b",
+  "heard": "A board that listens can be told things while it runs. A new rhythm, a limit, a name. Four words do it. Heard is number and number after. Put the cursor on heard and press alt with F12 to look inside it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/0": {
+  "mark": "97569f1ca7d2747bd959",
+  "heard": "A program is made of words, and most of them were written somewhere else—a few lines up in your own sketch, or inside the Liab libraries. This lesson shows how to look at the place a word is written without losing your own place. Here is a sketch to try it on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/1": {
+  "mark": "f43b43631b2623bb46a5",
+  "heard": "Rest the pointer on a word and wait half a second. A note opens beside it. What goes into the word, what comes out of it, and the first sentence, it's right or left over it. Try it on Wait MS in the line in the light.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "looking-inside-a-word/2": {
+  "mark": "4c6e83a7c523476277a3",
+  "heard": "To see the whole of it, put the cursor on the word and press Alt with F12. A panel opens under the line, with the place the word is written. This one is in the Liab libraries, and the panel says in which file and on which line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/3": {
+  "mark": "e8731e5abd018488f378",
+  "heard": "These are the real lines with the numbers they have in their own file. Nothing is hidden from you. A word inside the panel can be looked into in turn with a click and back returns. Escape or the cross puts the panel away.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/4": {
+  "mark": "8b6cc4c28e644fdf3b8c",
+  "heard": "A word of your own sketch works the same way. Blink is written a few lines up. F12 does more than look. It takes the cursor there. Put the cursor on Blink in the line in the light and press F12.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/5": {
+  "mark": "41daa60745e7d186adf9",
+  "heard": "You are at the line where blink is written, and what is written over it says what it is for. Alt with the left arrow takes you back to the line you came from. A word of the libraries is not gone to, because those lines are not yours to change by accident. It opens under your line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/6": {
+  "mark": "0efd2c7cbfc2b09ad14f",
+  "heard": "for a hand that is on the mouse. Hold control and click a word, and it does what F12 does. The right mouse button on a word opens a small menu with all three ways. Look inside it, go to it, and ask me about it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/7": {
+  "mark": "9ee1b9cd3bc7dfa86cd8",
+  "heard": "The simulator has the same idea. Step takes one operation at a time and goes into blink line by line, overruns the whole of blink as a single step. Out from inside blink runs onto the line where it gives back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "looking-inside-a-word/8": {
+  "mark": "7d16aea571294dae74e2",
+  "heard": "Now you, the program is about to call blink. Press over or the key F8 and watch. The light goes on and off, 300 milliseconds pass, and you are on the next line of main, all in one step.",
+  "by": "small.en",
+  "alike": 0.968
+ },
+ "looking-inside-a-word/9": {
+  "mark": "fa5259ea89e873df788d",
+  "heard": "and on a line that calls a word of the libraries, Look Inside opens that word under the line so that you can read what the chip is really asked to do. It is the same panel as before, opened from the simulator.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/the-sketch": {
+  "mark": "35fec7f1a9c5d2fbf018",
+  "heard": "I ran your sketch in my head, here is what it does first, press debug to step through it yourself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/a-line": {
+  "mark": "312158cb6a5429b37850",
+  "heard": "Here is what happens from that line on, as I ran it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/not-reached": {
+  "mark": "db6fc3895ace53008a2c",
+  "heard": "That line was not reached when I ran the sketch. It may be in a branch that was not taken, or it may not be a line that does something.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/cannot-run": {
+  "mark": "6f7e58728e42356a5b80",
+  "heard": "I cannot run this sketch in my head, so I cannot step through it. What stands in the way is written below.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/a-step": {
+  "mark": "f9d143125b558df20b96",
+  "heard": "Here is what happens at this step and where the program goes next.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/a-hint": {
+  "mark": "08eab1b3ac099fa94b27",
+  "heard": "Here is what this step asks of you.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/the-timing": {
+  "mark": "8dd1ea4ef093ef0901a9",
+  "heard": "Here are the weights in your sketch. A smaller number is a shorter weight and a faster blink. Change one, then press verify.",
+  "by": "small.en",
+  "alike": 0.957
+ },
+ "ask/no-timing": {
+  "mark": "858865a8bf638020ac94",
+  "heard": "I did not find a weight in the sketch. In a blink, the weights after the light changes at how fast it blinks. Shorter weights, faster blinking.",
+  "by": "small.en",
+  "alike": 0.918
+ },
+ "ask/an-error": {
+  "mark": "200be3844cd5868944fd",
+  "heard": "Here is what that error means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/verify-first": {
+  "mark": "d2c2af6612d5c5b4faf0",
+  "heard": "Press Verify first, then ask me about the first error. You can also give me the number of an error, such as E0382.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/no-code": {
+  "mark": "396c2de77ac28e49d738",
+  "heard": "I do not have that error number in my notes. Look at the first error in the Problems tab. The compiler says they're what it found and where.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/no-led": {
+  "mark": "03d873afdef4f442423d",
+  "heard": "I have no light written down for this board, so I cannot say which pin it is on. The board tab shows what I know of its pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/unknown": {
+  "mark": "8534dba950a24375ce36",
+  "heard": "I have no note on that yet, and I would rather say so than guess. Here is what I know that is nearest to it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/nothing-near": {
+  "mark": "285b4aaccd65403338a8",
+  "heard": "I have no note on that yet, and I would rather say so than guess. Ask me about a word of rust, a part, an error by its number, or your own sketch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/variables": {
+  "mark": "f7f7f1344df0a6dff753",
+  "heard": "A variable is a name for a value, made with let. Rust works out its type from the value, or you write the type after a colon. Once named, the value cannot be changed unless you say so with mute.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/mutability": {
+  "mark": "8d4b92d425c1d6bfd700",
+  "heard": "In Rust, a value does not change unless you allow it. Write let mute when a name will be given a new value later, as a counter is. Leaving mute out is a promise the compiler holds you to, and it catches changes you did not mean.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/shadowing": {
+  "mark": "e3369d8572476ffbf728",
+  "heard": "Writing, let with a name, that already exists, makes a new value under that name, and the old one is hidden from there on. It is called shadowing. It is handy for turning a value into another form, such as text into a number, without thinking up a second name.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/scope": {
+  "mark": "d2f4098b3030f3de1c37",
+  "heard": "A name lives from the line that makes it to the closing brace of the block it is in. Past that brace it is gone, and what it owned is given back. This is why a pin made inside a loop is not there after the loop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/constants": {
+  "mark": "88371176cbd6c54f2e37",
+  "heard": "A const is a name for a value that is fixed when the program is built, like a pin number or a limit. It is written in capitals and needs its type. A static is one place in memory that lasts as long as the program. Use const for numbers and static for something that must live forever.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/types": {
+  "mark": "fd2674aad4ab9fef9896",
+  "heard": "Every value has a type, which says what it is and how much room it takes. Whole numbers are U8, U16, U32, and their sign sisters I8, I16, I32. There are F32 for fractions, bool for true or false, and char for one letter. The compiler usually works the type out for you.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/integers": {
+  "mark": "b884da6f1deafb94a233",
+  "heard": "The number in the name of a type is how many bits it has. A U8 holds zero to 255, a U16 up to 65,535, and a U32 up to about 4,000 million. The I types give half of that to negative numbers. U size is the size the chip counts places in memory with, and it is what an index is.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/overflow": {
+  "mark": "90336ba23942827c6ba4",
+  "heard": "A U8 that holds 255 has no room for 256. In a build for testing, Rust stops the program there with a panic. In a build for speed it wraps round to zero. Say what you want instead, wrapping add wraps, saturating add stops at the top, and checked add gives nothing when it does not fit.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/casting": {
+  "mark": "d0e84b8bb525ba424a12",
+  "heard": "A small number goes into a larger type safely with from or into, as the lines below do. Going from large to small can lose part of the number. As cuts it off without a word, and try from tells you when it does not fit. Prefer from where it exists, and try from where a value might be too big.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/floats": {
+  "mark": "1291cae1bba2e0c0cbfd",
+  "heard": "F32 is a number with a fraction, such as 21.5. Many small chips have no hardware for it, so it is done in software, which is slow and takes room. Often a whole number in a smaller unit does the job, tenths of a degree or millivolts. The Liab libraries give such numbers for that reason. Thanks for watching!",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "ask/division": {
+  "mark": "57d19415a7e45f183954",
+  "heard": "Dividing two whole numbers gives a whole number, and what is left over is thrown away. Seven divided by two is three. The percent sign gives what is left over, which for seven and two is one. To keep more of the answer, multiply first and divide last.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/bool": {
+  "mark": "d232553e6a421e6a8744",
+  "heard": "A bool is either true or false. A comparison gives one, whether a reading is above 500 is a bool. Two of them are joined with two ampersands for, and two upright bars for or, and turned round with an exclamation mark for not. And if takes a bool and nothing else. Rust does not treat zero as false.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/comparison": {
+  "mark": "076101e3e1adbb45d866",
+  "heard": "Two equal signs ask whether two values are the same, and an exclamation mark with an equal sign asks whether they differ. A single equal sign gives a name of value, which is another thing. Less than and greater than are the two angle brackets, and with an equal sign after them, they include the value itself.",
+  "by": "small.en",
+  "alike": 0.912
+ },
+ "ask/if": {
+  "mark": "16e3a19fe92e8505aa5a",
+  "heard": "if runs a block when its condition is true and else runs another when it is not. The condition needs no brackets, but the block always needs braces. In Rust and if also gives a value so it can stand to the right of let.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/loop": {
+  "mark": "9466720467392e3c41cf",
+  "heard": "Loop repeats its block until something breaks out of it. A program on a chip has nowhere to return to, so its main ends in a loop that never stops. Read, decide, act, wait, and again. That is the same thing the loop function of an Arduino sketch does.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/while": {
+  "mark": "ae39ff57d372ad3ace45",
+  "heard": "while checks its condition before every round and stops when it is false. It suits waiting for something, while the button is not pressed, do nothing. Take care that the condition can change or the loop never ends.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/for": {
+  "mark": "51633e11805ab31b48d7",
+  "heard": "for goes through a row of things one at a time. A range is written with two dots between its ends. From zero to 10, it counts zero to nine, and an equal sign after the dots includes the 10. Over an array or a slice, it gives each item in turn with no index to get wrong.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/break": {
+  "mark": "773e2d9a53c3c93728c2",
+  "heard": "Break leaves the loop it is in at once. Continue skips the rest of this round and starts the next. A loop can even give a value back through break, which is how you try something until it works and keep the result.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/functions": {
+  "mark": "b1cbe332039940713e7b",
+  "heard": "A function is a named piece of work. FN starts it, its parameters stand in brackets with their types, and an arrow gives the type it returns. The last line without a semicolon is the value it gives back. Splitting a program into functions with good names is most of what makes it readable.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/return": {
+  "mark": "b3c706fb86181ea5dd05",
+  "heard": "A function gives back its last line, if that line has no semicolon. The word return is only needed to leave early. A semicolon on the last line turns it into a statement that gives nothing, and the compiler then says it expected a value and found the empty one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/semicolon": {
+  "mark": "13bb717a4048cebd7196",
+  "heard": "A semicolon ends a statement, something that is done. A line without one at the end of a block is an expression. Its value is the value of the block. So most lines end in a semicolon, and the last line of a function that returns a value does not.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/unit": {
+  "mark": "43aaa23796cfac90af24",
+  "heard": "A function that gives nothing back really gives back the empty value, written as 2 brackets. It is what void is in C. When the compiler says it found that where it expected a number, a semicolon has usually ended the line that should have been the result.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/never": {
+  "mark": "9bf0489e51ce42d32ba5",
+  "heard": "The exclamation mark after the arrow says that the function never comes back. On a chip, there is no operating system to return to, so main must run forever, and the compiler checks that it does. It ends in a loop or in something else that never ends.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/tuples": {
+  "mark": "39b092d4f839467ab96f",
+  "heard": "A tuple holds a few values of any types in brackets, such as a pair of readings. Its parts are reached by number after a dot, or taken apart with led into names of their own. It is the easy way for a function to give two things back.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "ask/arrays": {
+  "mark": "bb97cebebc25d1ffe941",
+  "heard": "An array is a row of values of one type whose length is fixed when the program is built. Its type says both what is in it and how many. Items are counted from zero. Asking for one past the end stops the program instead of reading whatever is there, which is how C gets its worst bugs.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/slices": {
+  "mark": "de5966ab528daee43540",
+  "heard": "A slice is a borrowed view of some of the items in a row, with its length carried along. A function that takes a slice works with an array of any length. Buffers for a bus or a radio are nearly always handed over as slices.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/strings": {
+  "mark": "b4f5ca5f138abb7c80d1",
+  "heard": "Text between quotes is a str, which lives in the program itself and cannot grow. A string can grow, but it needs memory handed out while the program runs, which a small chip does not have by default. On a chip, you str for fixed words and a heapless string, which has a fixed room for text you build.",
+  "by": "small.en",
+  "alike": 0.949
+ },
+ "ask/char": {
+  "mark": "4cee4fd05f69c02f74b7",
+  "heard": "A char is one letter in single quotes, and it can be any letter of any language, so it takes four bytes. A byte is a U8 and holds one letter of plain English. Parts that speak text over a wire, like a GPS, send bytes, and a B before the quote gives you the byte of a letter.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/format": {
+  "mark": "7c4659bffce05401dc2f",
+  "heard": "Print line puts each value where a pair of braces stands in the text. A colon and a question mark inside the braces print the form made for programmers, which every list and option has. Other marks after the colon say how, pad with zeros, right in hexadecimal, or right in binary. The lines below show each.",
+  "by": "small.en",
+  "alike": 0.965
+ },
+ "ask/structs": {
+  "mark": "e145698030143297c5bc",
+  "heard": "A struct gathers values that belong together under one name, each with a field name of its own, a reading with its temperature and its humidity. You make one by naming every field and reach a field with a dot.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/methods": {
+  "mark": "cd7ed4dcbba1ba81438b",
+  "heard": "An Imple block gives a struct its functions. One that takes self works on a value and is called with a dot. One without self is called with the name of the type and two colons, and new is the usual name for the one that makes a value. Rust has no classes. A struct and its Imple do that work.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/self": {
+  "mark": "53d2ce5243e01718571a",
+  "heard": "Self is the value a method was called on. Written with an ampersand, the method only looks at it. Written with an ampersand and mute, it may change it, which is why a light must be declared mute before it can be switched. Plain self takes the value for good. Self with a capital is the type itself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/enums": {
+  "mark": "f2c9d9eb65b129cea0e2",
+  "heard": "An enum is a type whose value is one of a few named choices, a light that is off, dim, or bright. Each choice can carry values of its own. With Match, the compiler makes sure every choice is handled, which is why enums are the rust way to write states.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/match": {
+  "mark": "282d9fe4f6cbb3460a0d",
+  "heard": "Match looks at a value and runs the arm that fits it. It is the switch of C with two differences. Every possible case must be covered and nothing falls through to the next arm. An underscore is the arm for everything else.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/option": {
+  "mark": "55bd55286db899332482",
+  "heard": "An option is either some with a value in it or none. Rust has no null, a function that may have nothing to give says so in its type, and you cannot use the value without first saying what happens when it is missing. A sensor that did not answer gives none.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/result": {
+  "mark": "a1e1bbd25c8998da2cd4",
+  "heard": "A result is either okay with the value or air with what went wrong. Anything that can fail gives one. A bus, a radio, a conversion. Rust has no exceptions, so a failure cannot go by unseen. You match on it or pass it up with a question mark.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/question-mark": {
+  "mark": "0f529c32a19452d83704",
+  "heard": "A question mark after a result means, if this failed, stop here and hand the error to whoever called this function. If it worked, give me the value. It keeps a chain of steps that can each fail readable. The function it stands in must itself return a result or an option.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/unwrap": {
+  "mark": "4fff9c6782a4688fef1e",
+  "heard": "Unwrap takes the value out of an option or a result and stops the whole program if there is none. That is fine for what cannot fail, and for a first try. For anything real, say what to do instead. Unwrap or gives a value to use, and if let or match lets you carry on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/if-let": {
+  "mark": "c4c914071547af9d2723",
+  "heard": "If let is a match with one arm, if the value has this shape, take out what is inside and run the block. It is the usual way to act only when a sensor gave an answer. While let does the same again and again for as long as values keep coming.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/panic": {
+  "mark": "72184a786401de5c2a04",
+  "heard": "A panic is rust-stopping a program that has reached something impossible, an index past the end, an unwrap of nothing, a number that overflowed. On a chip, a small piece called the panic handler decides what then, print where it happened, halt, or restart. The serial monitor shows the file and the line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ownership": {
+  "mark": "bf6105f268230a5a1af1",
+  "heard": "Every value has one owner. Handing it to a function or to another name moves it there, and the old name is empty. For a pin, this is exactly right. There is one pin on the chip, and two parts of a program that both think they own it would fight over it. Lend it with an ampersand when the owner needs it back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/borrowing": {
+  "mark": "b5632ab1154d1316ca0d",
+  "heard": "An ampersand lends a value without giving it away. With a plain ampersand, the borrower may look, and many may look at once. With an ampersand and mute, it may change the value, and then nobody else may touch it until it is done. That one rule is what keeps two parts of a program from changing the same thing at the same moment.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/lifetimes": {
+  "mark": "38809bb06aa46bc856db",
+  "heard": "A lifetime is how long a borrowed value stays valid. The compiler follows every borrow and refuses a program in which something is used after what it points to is gone. Mostly it works this out alone. A tick and a name is how you tell it, when it cannot, that two borrows last equally long.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/static-lifetime": {
+  "mark": "3d574dd5b866dae2e72e",
+  "heard": "Static means valid for as long as the program runs. Text in quotes is, and so is anything in a static. A task that runs forever may only hold things that live that long, which is why in a sync task asks for it. Static cell is the usual tool for making something once that then lives forever.",
+  "by": "small.en",
+  "alike": 0.932
+ },
+ "ask/copy-clone": {
+  "mark": "28d7aafa6126121583be",
+  "heard": "Small plane values such as numbers and bools are copy. Handing 1 over cop is it, and the old name keeps its value. Larger things are moved instead. Clone is a copy you ask for by name, with clone. A pin is neither, because a second copy of a pin would be a lie.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "ask/traits": {
+  "mark": "3a38fc409af84ba72427",
+  "heard": "A trait is a list of things a type can do, such as be written to or be printed. A type gains them with an impulse of that trait. A function can then ask for anything that has the trait, which is how one driver for a sensor works on every chip. It asks only for something that speaks I2C.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/generics": {
+  "mark": "35c789ec0fa42b9351e7",
+  "heard": "A generic function is written once for many types. The type stands in angle brackets as a letter, with what it must be able to do after a colon. The compiler makes a copy for each type that is really used, so it costs nothing while the program runs.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/closures": {
+  "mark": "6d8abd2de17275d588cb",
+  "heard": "A closure is a small function written where it is used, with its parameters between two upright bars. It can use the names around it. The word move in front makes it take those values with it, which a task or an interrupt needs.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/iterators": {
+  "mark": "05284b52fc458291cf7f",
+  "heard": "An iterator gives the items of a row one at a time. Small steps are put after it with dots. Map changes each item, filter keeps some, and some, max or count finish with one answer. It reads as what you want and is as fast as a loop written by hand.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/modules": {
+  "mark": "752d254196a1e5966176",
+  "heard": "use brings a name in from somewhere else, so that it need not be written in full each time. The two colons are the path to it, crate, then module, then the thing. A prelude is a module of the names nearly every program wants, which is why one line brings in all of the Lyab libraries.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/visibility": {
+  "mark": "8734b4bc4eb79eb52f16",
+  "heard": "Everything in Rust is private to its module, unless Pub stands in front of it. That lets a library keep its insides to itself, and show only what is meant to be used. If the compiler says something is private, either it was not meant for you, or its pub is missing.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crates": {
+  "mark": "4b9886bfe323cd115de2",
+  "heard": "A crate is a library or a program. Cargo is the tool that fetches crates, builds them, and builds yours. The file Cargo, Toml lists what a program depends on. In Liab, you do not write that file. The libraries list adds a crate to your sketch, and Liab hands Cargo the version.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/features": {
+  "mark": "f0c222a5c3b9c987631d",
+  "heard": "A feature is a switch on a crate that turns a part of it on or off, so that a chip is not given code it will not use. The crate for a chip family has one for each chip, for instance. Liab sets the features, a sketch needs from the board you chose, and the names the sketch uses.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/macros": {
+  "mark": "5a5d0aa2f9502ed7b682",
+  "heard": "A name with an exclamation mark is a macro, code that writes code before the program is built. Printline is one because it takes any number of values, which a function cannot. You use macros far more often than you write them.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/attributes": {
+  "mark": "98715174c3aa62047cdf",
+  "heard": "A line that starts with a hash and square brackets is an attribute, a note to the compiler about what follows. Derive writes common code for a type, entry marks where the chip starts, and allows silences one warning. With an exclamation mark after the hash, it speaks about the whole file.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/derive": {
+  "mark": "c7c2f619fa9e9460bff3",
+  "heard": "Derive asks the compiler to write the usual code for a type. Debug lets it be printed in the form made for programmers, clone and copy let it be copied, and partial EQ lets two of them be compared with two equal signs. Put it on the line above a struct or an enum.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "ask/entry": {
+  "mark": "fbab4f1ddf14e236f1e5",
+  "heard": "When a chip gets power, it runs a little startup code that readies memory and then jumps to one function. The word entry in square brackets after a hash marks that function. It is main by custom and it must never return. What an Arduino sketch puts in setup goes at its top and what it puts in loop goes inside the loop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/no-std": {
+  "mark": "a8e2a099e081fbc85a07",
+  "heard": "The standard library of Rust expects an operating system for files, threads, and memory. A chip has none, so the line no standard library at the top of a sketch leaves it out. What remains is called core, and it is most of the language. Numbers, slices, option, result, iterators. What is missing is mainly vec and string, which the crate heap-less replaces.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/heapless": {
+  "mark": "8a26043bb5679b0fa15f",
+  "heard": "A VEK grows by asking for memory while the program runs, and a small chip has nobody to ask. Heapless gives the same things with a room that is fixed in the type. A VEK of at most 16 items, a string of at most 64 letters. Adding to a full one gives an error instead of crashing.",
+  "by": "small.en",
+  "alike": 0.966
+ },
+ "ask/vec": {
+  "mark": "8d7d4b04765540824daa",
+  "heard": "VEC, box, and string take memory from a heap while the program runs. That needs an allocator, which a chip has only if the program sets one up. The radio of an ESP32 needs one, so those sketches do. For your own data, a fixed array or a heapless list is simpler and cannot run out by surprise.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/unsafe": {
+  "mark": "4dba18804af20ef454ca",
+  "heard": "Unsafe marks a place where you promise something the compiler cannot check, that an address is right, or that nothing else touches this at the same time. It turns no check off elsewhere. Libraries keep it small and inside, so that a sketch built on them needs none.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/static-mut": {
+  "mark": "99137553b6514d731930",
+  "heard": "A value that both the main loop and an interrupt touch must be guarded, or one may see it half-changed. For a single number or flag, an atomic such as atomic bool does it with no fuss. For anything larger, a mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mute is the thing to avoid.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/comments": {
+  "mark": "e6c99dbe81dc726a9783",
+  "heard": "Two slashes start a comment. The rest of the line is for people, and the compiler skips it. Three slashes start one that documents what follows, and tools show it as help. A good comment says why, since the code already says what.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/naming": {
+  "mark": "80cd9225428ed072d753",
+  "heard": "Rust has a habit that the compiler reminds you of. Names of values and functions are small letters with underscores, as blink-ms. Types and traits start each word with a capital, as sensor reading. Constants are all capitals. Keeping to it lets anyone see what a name is at a glance.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/numbers-written": {
+  "mark": "7b953a1b43d979474597",
+  "heard": "A number can be written in the base that suits it. 0x starts hexadecimal, as addresses and registers are given, and 0b starts binary, where each digit is one bit. Underscores may break up a long number, and a type may be stuck on the end.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/bits": {
+  "mark": "b0977880a2f603b9608c",
+  "heard": "A shift makes a number with one bit set. One shifted left by three is bit three, or with it sets that bit, and with its opposite clears it, Zor flips it, and an asks whether it is set. Each of them leaves the other bits as they were. Bits are counted from the right, starting at zero.",
+  "by": "small.en",
+  "alike": 0.993
+ },
+ "ask/type-inference": {
+  "mark": "e211149d58825be33609",
+  "heard": "Rust works a type out from how a value is used. Where nothing settles it, as with a number that could be any size or a parse that could give anything, it asks you. Write the type after the name with a colon or stick it on the number.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/mismatched-types": {
+  "mark": "3e2539a7f89c657fc085",
+  "heard": "The compiler found one type where another was needed. Often it is two sizes of number. Rust never changes one into another behind your back. Convert on purpose for a safe widening or try from where the value might not fit. The message names both types and the line.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "ask/warnings": {
+  "mark": "ab0106f02e8f4a97327e",
+  "heard": "A warning is the compiler pointing at something odd that still builds. A name never used, a mute that never changes. The program runs all the same. Fix them while they are few. A name that is unused on purpose starts with an underscore and that silences it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/errors": {
+  "mark": "19d05d88ec07ded9cd84",
+  "heard": "Start with the first error. The others often follow from it. It has a number like E0 382, a sentence, and an arrow to the file, line, and column. Under the code, the compiler marks the very spot and often says what to try. In Liab, the line is marked in the editor, and I say what it means.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/async": {
+  "mark": "80876c46f4c995750ede",
+  "heard": "and a sync function can pause where it says await and let other work run until what it waits for is ready. On a chip, that means several tasks on one processor with no operating system. One blinks, one reads a sensor, one serves the network. A small program called an executor runs them in turn. Embassy is the one these boards use.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/future": {
+  "mark": "3539d546645462fad8c3",
+  "heard": "A future is work that is not finished yet. Calling an async function does nothing by itself. It hands you a future. Await runs it and pauses your function whenever the future says it is not ready. Underneath, the compiler turns each async function into a small machine that remembers where it stopped.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/executor": {
+  "mark": "60abe317eebea1a14c4a",
+  "heard": "The executor is the loop that runs tasks. It wakes each one when what it awaits is ready and sleeps the processor when none is. A task is in a sync function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/blocking": {
+  "mark": "4f5b560ca78621f7b7f6",
+  "heard": "A blocking wait keeps the processor to itself. Nothing else runs until it ends. In a plain sketch with one loop that is fine. In an async program, it starves every other task. So there you await a timer instead, which gives the others their turn.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/channels": {
+  "mark": "b88ec63e1ff25ef3e12a",
+  "heard": "Tasks talk through a channel. One puts values in at one end, another takes them out at the other, and neither touches the other's data. A channel keeps every value up to its room. A signal keeps only the newest, which suits a reading that goes out of date.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/async-mutex": {
+  "mark": "7f7ba20984af2034a422",
+  "heard": "A muteX lets one task at a time use something they share, such as an I2C bus with two sensors on it. A task asks for the lock, uses the thing, and lets go, and the others wait their turn. The async kind waits with a wait, so the waiting costs nothing.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/embedded-hal": {
+  "mark": "6741826e69cc86b517f7",
+  "heard": "Embedded HAL is a set of traits that every chip's library implements. A pin that can be set, a bus that can be written to, a delay. A driver for a sensor is written against those traits alone, so the same driver crate works on an ESP32, an RP2040, and an STM32.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/typestate": {
+  "mark": "0757fc77ac35d902615a",
+  "heard": "The libraries for these chips put the state of a pin into its type. A pin set up as an output is another type than one set up as an input. So asking an input to go high is not a bug that shows on the bench. It is a program that does not build. The Liab libraries take the other road for beginners. One pin, set as the program runs.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/microcontroller": {
+  "mark": "49d8d49eab997185437c",
+  "heard": "A microcontroller is a whole small computer in one chip, a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers, and a radio. It runs one program from the moment it gets power, with no operating system under it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/flash-ram": {
+  "mark": "d00c76ee55f3a4f327c6",
+  "heard": "Flash keeps the program and keeps it without power. RAM is where the program works. It is faster, far smaller, and empty at every start. A value in a let lives in RAM. Text and tables that never change stay in Flash. The bar under the editor shows how much of the Flash a build takes.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/stack": {
+  "mark": "884882dd0081dd7a469d",
+  "heard": "The stack is the part of RAM where a function keeps its values while it runs and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/heap": {
+  "mark": "0af48ae3fc0d2157fc86",
+  "heard": "The heap is memory handed out and given back while the program runs. It lets things grow, at a price. It can run out or break into pieces too small to use, hours into a run. So small programs do without one. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of Maine.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/registers": {
+  "mark": "9ae409950633bc0b5d91",
+  "heard": "A register is a row of switches at one address inside the chip, 32 of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers, and the radio are all worked through registers. A sensor has registers of its own, reached over its bus.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/volatile": {
+  "mark": "b433b02cc807537f4c9a",
+  "heard": "A register is reached by its address, a raw pointer, and write volatile or read volatile on it. Volatile means do it now, every time and exactly once. The compiler may not skip a write that nothing seems to read. It stands inside unsafe, because Rust cannot check that the address is right. The libraries do the same underneath.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/hal-pac": {
+  "mark": "4efda1b522e75a4bc1fe",
+  "heard": "Three layers sit between a sketch and the chip. A pack names every register and is made by a tool from the maker's description of the chip. A HAL is written on top of it and gives pins, buses, and timers that are safe to use. A board crate, or the Liab libraries, add the names of one board and its parts.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/gpio": {
+  "mark": "3f3d97b16f89dd35aa99",
+  "heard": "A GPIO is a pin the program controls. As an output, it drives its wire high, which is 3.3 volts here, or low, which is zero. As an input, it reads which of the two the wire is at. Most pins can also be handed to a part inside the chip, such as a bus or a timer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/pull-up": {
+  "mark": "690438974c26a0e13a06",
+  "heard": "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, switched on from the program.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/floating": {
+  "mark": "c05200670fa4cc7cfdbd",
+  "heard": "An input that is connected to nothing floats. It picks up whatever is near, even your hand, and reads high and low at random. Every input needs something that decides its level when the switch is open, a pull-up or a pull-down, inside the chip or on the board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/active-low": {
+  "mark": "02e1c60399caa8254925",
+  "heard": "Many boards wire their light between the supply and the pin so it lights when the pin is low and goes dark when it is high. It is called active low. Nothing is wrong with the board. With the Liab libraries you never see it. On means lit, whichever way the board is wired.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led": {
+  "mark": "88f6eec073071cfad136",
+  "heard": "An LED lets current through one-way only, from its long leg to its short one, and takes far too much if nothing limits it. Put a resistor in series, 220 to 330 ohms, suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ohms-law": {
+  "mark": "eece3303a36f918b5d18",
+  "heard": "Voltage is current times resistance. Turned round, the current through a resistor is the voltage across it divided by its ohms. So 3.3 volts across 330 ohms drives 10 milliamps. It is the one sum behind every resistor you choose.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/output-current": {
+  "mark": "c462a0bb1464da7db9f5",
+  "heard": "A pin can give a few milliamps, enough for an LED or the input of another chip, and nothing more. A motor, a relay coil or a strip of lights takes far more and would damage it. Let the pin switch a transistor or a driver board and let that carry the load from its own supply.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/transistor": {
+  "mark": "e78c05dfd893afacae2e",
+  "heard": "A transistor lets a pin switch a current many times larger than it can give. The pin goes through a resistor to the base of an NPN transistor, or straight to the gate of a logic-level MOSFET. The load sits between its supply and the transistor, and the grounds are joined.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/relay": {
+  "mark": "759ef5394c894bad4b63",
+  "heard": "A relay is a switch worked by a small coil, so a 3.3 volt pin can turn on something with a supply of its own. Use a relay module, which has the transistor and the diode on it. Many are active low. Mains voltage can kill. Do not wire it unless someone trained checks your work.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/flyback": {
+  "mark": "131b21373b2ca0848134",
+  "heard": "A coil pushes back when its current is cut. A motor or a relay throws a spike of high voltage that can kill the transistor or reset the chip. A diode across the coil, pointing against the supply, gives that current a path. Driver boards and relay modules have it built in.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/common-ground": {
+  "mark": "ab5dcac1bc7365bc54ea",
+  "heard": "A voltage is always between two points. For two boards or supplies to understand each other, their grounds must be joined, so that high and low are measured from the same place. A sensor on its own supply with no ground wire to the board gives nonsense.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/levels": {
+  "mark": "bbc928a971421ee5341b",
+  "heard": "These boards work at 3.3 volts and most of their pins are harmed by more. A part that runs on 5 volts and answers with 5 volt signals needs a level shifter or a voltage divider on each line coming back. Outputs from the board usually read as high to a 5 volt part without help.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/voltage-divider": {
+  "mark": "0b720ed5426f7a2f2404",
+  "heard": "Two resistors in a row between a voltage and ground give a share of it at the point between them, the lower resistor over the sum of both. It brings a voltage that is too high down to what a pin can measure. Two equal resistors give half.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/adc": {
+  "mark": "8163febde38d51116731",
+  "heard": "and a DC turns a voltage on a pin into a number. With 12 bits, it counts from 0 to 4,095 across its range. Only some pins have one. The Liab libraries give the answer in millivolts or as a share of the range in thousandths, so the same sketch works on every chip.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/noise": {
+  "mark": "70f1a806187d7b564f59",
+  "heard": "A measured value never stands quite still. Take several readings and use their mean, or let each new one move a running value a little way. Both comment at the price of answering later. Short wires, a common ground, and a small capacitor at the sensor help at the source.",
+  "by": "small.en",
+  "alike": 0.979
+ },
+ "ask/dac": {
+  "mark": "38afa45dc079514c63f3",
+  "heard": "Most pins can only be high or low. A voltage in between is faked by PWM, switching fast and changing how much of the time the pin is high, which dims a light or slows a motor well. A few chips have a DSC, which gives a real steady voltage on one or two pins.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/pwm": {
+  "mark": "28993ba1bd1e508a7bd1",
+  "heard": "PWM switches a pin on and off faster than the eye, or a motor can follow. The share of each round that it is on is the duty. At a quarter an LED looks dim, at full it is bright. The rounds per second are the frequency. A servo reads the length of the on time instead.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/servo": {
+  "mark": "b19b20d6819b95c4da83",
+  "heard": "A hobby servo gets a pulse 50 times a second, and the length of the pulse is the angle — about one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give — feed it from five volts of its own and join the grounds, or the board resets.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/motor": {
+  "mark": "72a463b5b949a822daca",
+  "heard": "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both, two pins set the direction, and PWM on a third sets the speed. The motor gets its own supply through the driver, with the grounds joined.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/stepper": {
+  "mark": "809e983b7f903c39ecdb",
+  "heard": "A stepper turns one small fixed step each time its coils are switched in order, so the program always knows how far it went. A driver board carries the current. The small 28BYJ48, with its ULN2003 board, takes four pins and about 2,000 steps for one turn.",
+  "by": "small.en",
+  "alike": 0.972
+ },
+ "ask/button": {
+  "mark": "666e614f143cbc5a461e",
+  "heard": "Wire a button between a pin and ground and turn on the pull-up. The pin reads low while it is held. To do a thing once for each press, act on the change from up to down, not on the level. The Liab libraries have was pressed for that, which also weights out the bounce.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "ask/debounce": {
+  "mark": "dedb27545925e8b9859a",
+  "heard": "The contacts of a button bounce for a few thousandths of a second, and a fast chip sees each bounce as a press. Debouncing is taking a change only when it has stayed for a while. Read. Wait 10 to 20 milliseconds. Read again. A small capacitor across the button does it in hardware.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/interrupts": {
+  "mark": "beef41f29d0fc4ee3008",
+  "heard": "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. Keep the function tiny, set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/polling": {
+  "mark": "47678ad69ef6e89ccd3f",
+  "heard": "Polling is asking again and again in the loop. Is the button down now? It is simple, and enough when the loop comes round fast. An interrupt is for what must not be missed or must be timed exactly. With a sync, a task simply awaits the pin, which is as readable as polling and as prompt as an interrupt.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/timers": {
+  "mark": "9640d28d4db941cf98cc",
+  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. Millis and micros in the Lyabbe libraries read one that has run since the board started.",
+  "by": "small.en",
+  "alike": 0.993
+ },
+ "ask/millis-pattern": {
+  "mark": "9be580aac201a81515a9",
+  "heard": "A wait stops everything. To blink a light and still watch a button, do not wait. Note the time, and each time round the loop ask whether enough has passed. The Liab libraries have a word that keeps the time for you, every. Past two or three jobs, a sync task say the same thing more plainly.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "ask/state-machine": {
+  "mark": "bbe58d04cd11cf4cdedb",
+  "heard": "A state machine is a program that is always in one of a few named states, and moves between them when something happens. An enum names the states, and a match in the loop says what each does, and when it moves on. It keeps a program that does things in order from turning into a knot of flags.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/clock": {
+  "mark": "2ca318f900a41fda17bf",
+  "heard": "Everything in the chip moves in step with a clock. A crystal or an oscillator inside, multiplied up to the speed the processor runs at. An ESP32C3 runs at 160 million steps a second, and RP2040 at 125 million. BOD rates and timers are all counted from it, so the library set it first.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "ask/sleep": {
+  "mark": "72af7b5c33318258e0a2",
+  "heard": "A chip that waits in a loop burns power all the while. A sleep it stops its clock and takes a tiny share of that until a timer or a pin wakes it. In deep sleep, an ESP32 forgets nearly everything and starts again from the top on waking, so it measures, sends, and sleeps again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/battery": {
+  "mark": "a6d3d48d66cd65ef6b3a",
+  "heard": "A battery size is in milliamp hours. Divide it by the current, the board draws to get the hours it lasts. A lithium cell gives 4.2 volts down to about 3, so it goes through a regulator to make 3.3. Never charge one without a proper charger board. Sleeping between readings is what makes weeks out of days.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/regulator": {
+  "mark": "d11b78959c513ce7b6af",
+  "heard": "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power. Give the hungry part a supply of its own.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/decoupling": {
+  "mark": "44bcb064ba6f9c0fe2f6",
+  "heard": "A chip draws current in sudden gulps, and the wire to it cannot keep up. A small capacitor right at its supply pins, 100 nanofarads by custom, is a little store that fills the gulps. Modules have theirs on board. On a breadboard, a larger one across the supply rails steadies motors and radios.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/uart": {
+  "mark": "df1868858ec6fcac5669",
+  "heard": "A UART sends bytes one bit after another on one wire, with no clock wire. Both ends agree on the speed beforehand, the baud rate. TX of one side goes to RX of the other, and the grounds are joined. Strange letters on the screen nearly always mean the two speeds differ.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/serial": {
+  "mark": "ae1287cc76a676d6fe52",
+  "heard": "Printline sends a line of text from the chip to the computer over the USB cable, and the serial tab under the editor shows it. It is the first tool for finding a mistake. Print the value you are unsure of. If nothing comes, check that the port at the top is this board's, and that no other program has it open.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/usb": {
+  "mark": "1a906b947a51e5773793",
+  "heard": "The cable does three jobs—power, putting a program on the board, and carrying what the program prints. Some chips speak USB themselves, and others go through a small converter chip that may need a driver. A cable made only for charging has no data wires. If no port appears, try another cable first.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/i2c": {
+  "mark": "e87e582db9652cce43ae",
+  "heard": "I2C joins many parts to a board with two wires, SD for the data and SCL for the clock. Each part has an address, and the board speaks to one at a time by it. Both wires need a pull-up resistor, which most modules have. If a part does not answer, scan the bus to see which address is due.",
+  "by": "small.en",
+  "alike": 0.977
+ },
+ "ask/i2c-scan": {
+  "mark": "12d81380e8a2ec9eb4d0",
+  "heard": "A scan asks every address on the bus in turn whether anyone is there, and lists those that answer. No answer at all means wiring, SD and SCL swapped, no power, or no ground. An answer at another address than you expected means the module has an address jumper, or is another part.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/spi": {
+  "mark": "483176e252ad676314d5",
+  "heard": "SPI is a fast bus with a clock wire, a wire each way for data, and one select wire for each part. The board pulls apart select low to speak to it. There are no addresses. The clock has four modes, and the part's datasheet says which. Displays, SD cards, and radios use it.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/one-wire": {
+  "mark": "90290a8c43d1c5311611",
+  "heard": "One wire carries data and can even carry power on a single wire, with a 4.7-kylone pull-up on it. Each part has a number of its own burnt in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "ask/shift-register": {
+  "mark": "2ac795501e15800f169f",
+  "heard": "When the pins run out, a shift register turns three of them into eight outputs. Bits are clocked in one after another, and a latch shows them all at once. Registers chain for more. An I2C expander such as the PC-F8574 gives eight pins that can also be inputs, on a bus you may already have.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/multiplexing": {
+  "mark": "4755d572906260f87295",
+  "heard": "Multiplexing drives many things with few pins by lighting or reading them one group at a time, faster than can be seen. A keypad is read a row at a time and an LED matrix is lit a row at a time. The eye joins the rows into one steady picture.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/endianness": {
+  "mark": "52b613ebb90898f4f8ee",
+  "heard": "A number larger than a byte is sent as several bytes, and the order is a choice. Big Endian sends the most significant first, as most sensors do. Little Endian sends the least first, as these chips store them. From B-E bytes and from L-E bytes put a number back together either way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/twos-complement": {
+  "mark": "16846fcb3e2604b76c24",
+  "heard": "A sensor gives a reading below zero in two's complement. The top bit means minus. Read into an unsigned type. A small negative number shows up as a huge one, like 65,535 for minus one. Put the bytes together as the sine type the datasheet names, usually I-16, and it comes out right.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "ask/checksum": {
+  "mark": "7e9edaacd9755a8f1744",
+  "heard": "A checksum is a small number sent after the data, worked out from it. The receiver works it out again. If the two differ, something changed on the way and the reading is thrown out. A CRC is a stronger kind. The DHT22 and the DS18B20 send one, and a driver that gives nothing has seen it fail.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/eeprom": {
+  "mark": "a678d23b23faa399624b",
+  "heard": "What is in RAM is gone when the power goes. To keep a setting, write it to memory that holds, an EEPROM chip on the I2C bus, or a part of the chip's own flash set aside for it. Such memory wears out after many thousands of writes, so save when a value changes, not every time round the loop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/watchdog": {
+  "mark": "9b67ec1cb7f95a84d0b7",
+  "heard": "A watchdog is a timer that restarts the chip, unless the program resets it in time. A program that has hung stops doing so, and the board recovers by itself. It is how a device runs for months unattended. A loop that never gives the watchdog its turn causes a restart by mistake.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/reset": {
+  "mark": "3929bfe750e5ba46f9c3",
+  "heard": "A board restarts for a few reasons. The reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/boot-mode": {
+  "mark": "d1a1cfd9b790459f4713",
+  "heard": "A small program in the chip, the bootloader, takes a new program over USB. Liab asks the board to enter it by itself. When a program has locked the board up, hold boot while you plug it in or press reset. The chip then waits for an upload and runs nothing of its own.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/strapping-pins": {
+  "mark": "23ca3b2534f011190c4b",
+  "heard": "A few pins are read by the chip at the moment it starts to decide how to boot, and a few more are wired to its flash memory. A part that pulls one of them the wrong way keeps the board from starting. The board tab marks them. Use the others first.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/upload": {
+  "mark": "ffe8a1dc246d758e1bd5",
+  "heard": "Verify builds the program for the board you chose and touches nothing. It tells you whether the rust is right. Upload builds it, and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/debugging": {
+  "mark": "0208f74d254b75396635",
+  "heard": "Make the program tell you what it sees. Print a value just before the line you doubt and blink the light where you think the program should get to. Change one thing at a time and try again. Have the problem, comment out half and see which half holds it. Step through, lets you watch a sketch a line at a time with no board.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/datasheet": {
+  "mark": "b05b8ade75f29ccce15d",
+  "heard": "A datasheet is the maker's account of a part. Four places are enough to begin with. The pin-out, the supply voltage and absolute maximum ratings, the bus address and timing, and the register map, which says what each byte means. The Liab libraries were written from those pages.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/breadboard": {
+  "mark": "cc3f1f497140f0605905",
+  "heard": "On a breadboard, the holes of each short row of five are joined, and the long rails down the sides are joined along their length, for power and ground. The gap down the middle separates the two halves, so a chip sits across it. Many faults are a wire one hole off, or a rail that is split halfway.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/analog-sensors": {
+  "mark": "dce03437920fb7cad736",
+  "heard": "Many simple sensors are a resistor that changes, with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply and a little arithmetic or a table turns it into the thing measured.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/distance": {
+  "mark": "bd2d05ff63c4eae354ed",
+  "heard": "An ultrasonic sensor sends a click too high to hear and times the echo. Sound covers about a third of a millimeter in a microsecond, there and back, so the time gives the distance. The HC-SR04 answers at 5 volts. Its echo line needs a divider before a 3.3 volt pin.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/neopixel": {
+  "mark": "f3d116d73a53ce27c168",
+  "heard": "A WS2812, sold as Neopixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light, there, the Liab libraries let you give it a color.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/fixed-point": {
+  "mark": "cca64a7c2c299a84bfba",
+  "heard": "Keep a fraction as a whole number of a smaller unit, tenths of a degree, millivolts, thousandths. Multiply before you divide so nothing is lost, and use a wider type for the middle of the sum so it cannot overflow. It is exact, fast, and needs no float hardware.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/optimisation": {
+  "mark": "bba65d20308a9f2ac1cf",
+  "heard": "The compiler can build for speed, for size, or for easy debugging. Liab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in. Formatting floats and large tables are the usual weight.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/first-build": {
+  "mark": "2933984a0838f3f098fe",
+  "heard": "The first build for a board compiles every crate the board needs, once, and that takes minutes. The results are kept, so the next build compiles only your sketch and takes seconds. A new board, or a crate added from the Libraries list, means some more to build the first time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ports": {
+  "mark": "38bfba0302cc1369450b",
+  "heard": "A board on a USB cable shows up as a port, with a name like COM7. Liab lists the ports at the top, and says what is on each. Only one program can hold a port at a time. If an upload or the monitor is refused, another monitor or a second window has it. No port at all usually means the cable.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/typed-lines": {
+  "mark": "f39562b3e3456da13525",
+  "heard": "The serial monitor has a box at the bottom with a send button. What you type there goes down the cable to the board, and the word heard gives it to your sketch, a whole line at a time. Ask it every time around the loop. Most times it gives nothing. A line can be compared with a word or read as a number.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/wifi": {
+  "mark": "69dfefdcbdfd72e1e354",
+  "heard": "A board joins a network the way a phone does. It gives the name of the network and its password, and the router gives it an address. It is then called a station. Joining and getting an address are two steps, and a program waits for both before it uses the network. These chips hear 2.4 GHz networks only.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "ask/ssid-password": {
+  "mark": "70a5b70ecef06ef45de1",
+  "heard": "The SSID is simply the name of a network, as a phone lists it. The examples hold a placeholder where it goes, and another for the password. Put your own between the quotes, exactly as written, capitals, and spaces too. Liab will not send a sketch that still holds the placeholders. Put them back before you share a sketch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/wifi-fails": {
+  "mark": "9f83fb71c2ac89f8e377",
+  "heard": "If the board says the network was not found, the name is wrong or the network is 5 GHz only. If it is found and refused, it is the password. A phone's hotspot works well for a test. Set it to 2.4 GHz. Networks drop now and then, so a program that runs for long joins again by itself.",
+  "by": "small.en",
+  "alike": 0.966
+ },
+ "ask/access-point": {
+  "mark": "7673859a1580da164e1b",
+  "heard": "A board can make a network of its own instead of joining one. It is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ip-address": {
+  "mark": "0599f5d50ef69d98a75f",
+  "heard": "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has won. That is what you type into a browser to reach it.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "ask/dns": {
+  "mark": "d79518e573b0a292b915",
+  "heard": "the network runs on numbers, and people use names. DNS is the service that turns a name, such as example.com, into its address. A board asks the DNS server its router told it about, gets the address, and only then opens a connection.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/tcp-udp": {
+  "mark": "e01dd90adf6741c60f93",
+  "heard": "TCP is a connection. What goes in at one end comes out at the other, whole and in order, or you are told it failed. UDP sends single packets with no promise at all, which is lighter and quicker. The Web and MQTT ride on TCP. A reading sent every second can go by UDP, since the next one is on its way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ports-network": {
+  "mark": "6272db7811374b74d5fa",
+  "heard": "One address can run many services, and a port number says which is meant. 80 is the web, 1,883 is MQTT, 123 is the time. A server listens on a port, and a client connects to the address and that port. It has nothing to do with the COM port of the USB cable.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/http": {
+  "mark": "e87e138f17afef4aea20",
+  "heard": "HTTP is how a page is asked for. The client sends a few lines of text that name the page, and the server answers with a status, such as 200 for found or 404 for not found, some headers, and the page. Get asks for something and posts send something. And a PI is the same exchange with data in place of a page.",
+  "by": "small.en",
+  "alike": 0.934
+ },
+ "ask/https": {
+  "mark": "e68d651875fc399cfb96",
+  "heard": "HTTPS is HTTP inside an encrypted connection so that nobody between can read or change it. The encryption takes a good deal of memory and care with certificates on a small chip. Learn with plain HTTP inside your own network and never send a real password over it. For real devices, use TLS or keep them behind a gateway.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/web-server": {
+  "mark": "9d19573b30711c6e6fae",
+  "heard": "A board can be the server, it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/outside": {
+  "mark": "97049d14e81bf1e49865",
+  "heard": "Your router lets connections out and keeps strangers from coming in, so a board at home cannot simply be reached from elsewhere. The safe way round is for the board to connect outward to a service that both it and your phone can reach. An MQTT broker is the usual one. Opening a port on the router to a little server with no password is asking for trouble.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/websocket": {
+  "mark": "5de5f140db6cc32e2cc5",
+  "heard": "An HTTP request gets one answer and ends. A web socket starts as one and then stays open, so either side can send at any moment. A board can push each new reading to a page with no asking. Liab has no lesson that builds one yet. The web server and the lessons on TCP are the ground it stands on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/mqtt": {
+  "mark": "3a137661abc1e98b77d6",
+  "heard": "MQTT is a way for small devices to exchange short messages through a server called a broker. A device publishes a message under a topic, which is a name like home slash desk slash temperature, and every device that subscribed to that topic gets it. Neither needs to know the other. It is the common language of home automation.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "ask/json": {
+  "mark": "692feda19e26a0ba91d9",
+  "heard": "JSON is a way to write data as text that every language reads, names, and values between braces. It suits what a board sends to a server. On a chip, writing it is easy with a formatted line. Reading it takes a parser that needs no heap. The crate-sir JSON core does that.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "ask/ntp": {
+  "mark": "a39e4d68ee2d5b07471d",
+  "heard": "A chip counts time from when it started and knows nothing of the date. On a network it asks a time server by a protocol called NTP and counts on from the answer. With no network, a clock chip with a coin cell, such as the DS3231, keeps the time through a power cut.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/esp-now": {
+  "mark": "310c0f73b797bdf2afb4",
+  "heard": "ESP now lets expressive boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel. It suits sensors that report to one hub.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/mac-address": {
+  "mark": "967713377ec6adedb63e",
+  "heard": "Every radio is given a number of its own when it is made. Six bytes, written in hexadecimal with colons. It is the MAC address. ESP now sends to a board by it and a router lists the devices on it by it. It is not the IP address, which the router hands out and may change.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ble": {
+  "mark": "ff3eb7f2ba9e84a513f0",
+  "heard": "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. These chips have the radio for it. Liab has no lesson on it yet, and it says so on the shelf of what is to come.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/lora": {
+  "mark": "fa8288d2b6c65976aebc",
+  "heard": "Wi-Fi reaches some tens of meters. LoRa is a radio that trades speed for distance. A few bytes, sent slowly, heard kilometers away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/rssi": {
+  "mark": "cddff9740880db50be66",
+  "heard": "Signal strength is given in dBm, a negative number. Nearer to not is stronger. Minus 50 is excellent, minus 70 is fair, and past minus 85, a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/wifi-power": {
+  "mark": "cab2d5d0cb03b34834eb",
+  "heard": "The radio is by far the hungriest part of the chip. Some hundreds of milliamps in bursts while it sends. On a battery, do not stay on the network. Wake, join, send, and sleep again. Or use ESP now, which needs no joining and is done in a fraction of a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ota": {
+  "mark": "747c76af3ccab0c2d8e8",
+  "heard": "Over the air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. Liab uploads over USB only for now, and has no lesson on this yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/security": {
+  "mark": "33a31dba15fe88d22ef1",
+  "heard": "Three habits go a long way. Keep passwords and keys out of any sketch you share. Put the placeholders back. Do not open a board to the internet. Let it connect outward instead. And send nothing over plain HTTP or plain MQTT that you would mind a stranger reading.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/iot": {
+  "mark": "19471a5fc4034881be56",
+  "heard": "The Internet of Things is small devices that measure or switch something and tell the network about it. Nearly every such project is the same four steps. Read a sensor, join a network, send the reading to something that keeps it, and sleep. The ESP32 shelf takes them one at a time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/thingspeak": {
+  "mark": "2d3c1fb875759b3b11ca",
+  "heard": "A dashboard service keeps what your board sends and draws it. Most take a reading as an HTTP request or an MQTT message with a key that says whose it is. The board's side is what the lessons on HTTP and MQTT show. The key is a secret, like a password. Keep it out of anything you share.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/liyab-libraries": {
+  "mark": "5f18cfae358030f7cf24",
+  "heard": "The Liab libraries are short words for what a first program does. Start the board, switch its light, read its button, wait, print, and talk to common parts. One line at the top of a sketch brings them all in. The same sketch then builds for an ESP32, an RP2040, or an STM32. Their source is beside your sketch, and you may read it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/long-way": {
+  "mark": "810d59ca3db29b6d3368",
+  "heard": "Under the Liab libraries is the library of each chip family, which is what Rust programs for these chips are normally written with. A sketch may use it directly. It is longer, differs from chip to chip, and gives you everything the chip can do. The examples and many lessons come both ways, so you can see what the short words stand for.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/add-library": {
+  "mark": "f5a6ea9834c7584b60c1",
+  "heard": "Open libraries at the left. The Liab libraries come first. Each has a card with its wiring, its words, and an example to open. Under crates are libraries from the public registry. Choose one, and it is added to your sketch with a line at the top. Verify builds it. The first time, a crate may need to be downloaded.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/peek": {
+  "mark": "fbd7b9b8099935127f89",
+  "heard": "put the cursor on a word and press Alt and F12, or hold Ctrl and click it. A panel opens under the line with the place where the word is written, whether that is in your sketch or inside the Liab libraries. F12 goes there. Resting the pointer on a word shows what goes in and what comes out.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "ask/simulator": {
+  "mark": "7601a3e100e58991022b",
+  "heard": "Step Through runs a sketch a line at a time inside the window, with no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function, and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/boards-supported": {
+  "mark": "285739038f7706fdb405",
+  "heard": "Liab builds today for the ESP32 family, the RP2040 boards, and the STM32 blue and black pills. The boards list shows each board and how far it is—builds, uploads, or what it still lacks. A chip that rust itself cannot program yet, such as most PICs, is listed too, with the reason and what to take instead.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/choose-board": {
+  "mark": "ab327395631df44d330b",
+  "heard": "The board is chosen at the top of the window. Liab reads what is plugged in and offers the board on that port. The choice sets the compiler, the pins, and the upload. So a sketch built for one board is not sent to another. Liab stops and says which chip it found.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/save-sketch": {
+  "mark": "80c94e688b31ffcfbccf",
+  "heard": "A sketch is one file, kept in the Liab folder inside your documents, and listed under Sketches at the left. Control and S saves. An example or a lessons program becomes a sketch of yours the first time you save it, so the original stays as it was.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/examples-list": {
+  "mark": "7c5fa8853c55c20342ce",
+  "heard": "Examples at the left holds a working sketch for each part and each idea, most of them both ways, with the Liab libraries and with the chip's own. Each is built for every board it lists before a release. Open one, read it, change one thing, and press verify.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/shortcuts": {
+  "mark": "a60b6e2aef8b22a610cb",
+  "heard": "control and R verifies, control and U uploads, control and S saves. Control with plus or minus changes the size of the text and control with the wheel does the same. F11 fills the screen and shift F11 hides the side panels. F12 goes to where a word is defined and alt F12 peaks at it.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/offline": {
+  "mark": "736d0f45a1e609b8b0af",
+  "heard": "Liab works without a network. The lessons, my voice, my notes, and the simulator are all inside it. The compiler has to be installed once, and a crate that is new to this computer is fetched the first time it is built. After that, building and uploading need no network either.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/licence": {
+  "mark": "41c58fb8486abb633ac9",
+  "heard": "What you build is yours. The Liab libraries, the examples, and the programs of the lessons carry the M IT license. So a program made with them may be used, shared, and sold. Liab itself, the application, is free to use and may not be sold.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/who-is-lia": {
+  "mark": "04facd07c43b98214ec4",
+  "heard": "I am Leah. I live in Liab and help you learn Rust for small chips. Ask me about a word of Rust, a part you want to wire, an error by its number, or your own sketch. Say, explain my sketch or name a line. I answer from notes and lessons kept on this computer, so I never guess, and I say so when I have no note.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/arduino-sketch": {
+  "mark": "7da6a9180a2eab7cbaba",
+  "heard": "Arduino sketch has set up run once and loop run forever in Rust both are in Maine what is done once comes first and then a loop that never ends the board is started in one line and it's light button and pins are reached through it",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/arduino-words": {
+  "mark": "1cbf6f7b5c689605a642",
+  "heard": "Pin mode and digital write become one pin taken from the board and told high or low. Digital read is is high. Delay is weight MS and millies is millies. Analog read is an analog pin asked for its millivolts. Serial, print line is print line with no begin and no baud rate to set.",
+  "by": "small.en",
+  "alike": 0.883
+ },
+ "ask/arduino-types": {
+  "mark": "f4af5f6d150381d11759",
+  "heard": "An Arduino int is I16 or I32 depending on the board. In Rust you say which. Byte is U8, unsigned long is U32, and void is simply no arrow. A define for a number is a const, and an include is use. A string that grows becomes a heapless string with a fixed room.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/why-rust": {
+  "mark": "49ded98a319b27b8d64d",
+  "heard": "Rust finds at build time the mistakes that in C show up on the bench at midnight, a value used after it was given away, two parts of a program changing one thing and index past the end. It is as fast and as small as C, with no collector pausing it. The price is a compiler that argues with you first.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/pins-by-name": {
+  "mark": "cc7060894f706f684cb5",
+  "heard": "The Liab libraries name a few pins so that one sketch fits every board. Pinna to pin D are four free pins, SD and SCL are the usual two for I2C, and LED is the light. The board tab shows which real pin each is on your board. You may always write a number instead.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/sensor-nothing": {
+  "mark": "22e5afe83d390dfbe6b8",
+  "heard": "A part of the Liab libraries gives none when the part did not answer, instead of a made-up number. Check four things in this order—power and ground, the pins in the sketch against the wires, the pull-up or the level the part needs, and whether it needs a moment after power-on before the first reading.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/program": {
+  "mark": "38eba06a445825d1a779",
+  "heard": "A program is a list of exact steps for a processor, which does them one after another, very fast, and never guesses what you meant. You write it as text. A compiler turns the text into the numbers the processor runs. A program that lives in a chip and runs it is also called firmware.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/compiler": {
+  "mark": "f3a8b330d581a7767e0b",
+  "heard": "A compiler reads the whole program and turns it into machine code before it ever runs. It checks a great deal on the way, and Rust checks more than most. An interpreter, as Python has, reads and runs a line at a time on the device, which is easier to begin with and far slower and larger.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/algorithm": {
+  "mark": "234d85cd08ae0397aff7",
+  "heard": "An algorithm is a way of doing something, written as steps exact enough that a machine could follow them. Before writing code, say the steps in plain words. Read the sensor, if it is dark turn the lamp on, wait again. If you can say it that way, turning it into rust is the small part.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/bug": {
+  "mark": "ce0757752eb1ab71bedb",
+  "heard": "A bug is a program doing what you wrote and not what you meant. There are three kinds. A mistake in the writing, which the compiler refuses. A mistake that stops the program as it runs, which is a panic. And a mistake in the thinking, where it runs happily and does the wrong thing. For that one, print and look.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/hex-binary": {
+  "mark": "d0285294b2884dddd29a",
+  "heard": "Binary writes a number with two digits, each one bit. One, zero, one, zero is eight plus two, which is 10. Hexadecimal packs four bits into one digit, zero to nine, and then a to F, so a byte is exactly two digits. FF is 255. Addresses and registers are given in hexadecimal because the bits can be read straight off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/bytes": {
+  "mark": "26e1f2c1664115fb5794",
+  "heard": "A bit is one switch, zero or one. Eight bits make a byte, which holds a number from zero to 255 or one plain letter. A kilobyte is about a thousand bytes and a megabyte about a million. A chip with four megabytes of flash and 400 kilobytes of RAM is large for a microcontroller.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ascii": {
+  "mark": "879cba11ccd9d8f58491",
+  "heard": "To a computer, a letter is a number. ASCII is the old table for English. I was 65, I was 97, the digit zero is 48. UTF-8 extends it to every language and keeps the English part as it was. To turn the letter of a digit into its number, take the letter zero away from it.",
+  "by": "small.en",
+  "alike": 0.969
+ },
+ "ask/logic": {
+  "mark": "e64723d64db7c9327765",
+  "heard": "and is true only when both sides are, or is true when at least one is, not turns true into false, exclusive or is true when the two differ. The same four ideas work on a whole condition in an if and on every bit of a number at once.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/precedence": {
+  "mark": "eb16fa25b30fbcd981e2",
+  "heard": "Multiplying and dividing come before adding and taking away, as in school, and comparisons come after the arithmetic. Shifts and the bit operators come in an order few people remember. When in doubt, put brackets. They cost nothing and nobody has to wonder.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/random": {
+  "mark": "0fab35e326e22e176d26",
+  "heard": "A processor only follows steps, so real chance has to come from outside, noise in the radio or in an unconnected analog pin. The Liab libraries have random, which gives a whole number below the one you name. It is fine for a game or a dice, and not for anything that guards a secret.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/recursion": {
+  "mark": "fb5cf967e7617dd5c5d8",
+  "heard": "A function may call itself to break a job into a smaller one of the same kind, as long as some case ends it. Each call takes room on the stack until it returns. A chip stack is small, so on a microcontroller a loop is nearly always the better tool.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/dry": {
+  "mark": "d0694a9e70bf8c0bf509",
+  "heard": "When the same lines appear a third time, give them a name, make a function of them. When a number means something, give it a name too as a const. Then a change is made in one place and the name tells a reader what the lines are for.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/c-vs-rust": {
+  "mark": "2965436868e31fefe4da",
+  "heard": "Much carries over from C, structs, functions, loops, bits. What changes is who checks. A pointer becomes a reference that the compiler proves is valid. There is no null. Option says when something may be missing. Memory is given back when its owner goes with no free to forget. Headers become modules.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/python-vs-rust": {
+  "mark": "cc1828e39c9d3a54e570",
+  "heard": "Python decides types as it runs and reads a line at a time. Rust wants every type settled and the whole program checked before it runs once. So Rust asks more of you at the start and surprises you less afterwards. Blocks are marked by braces and not by how far lines are moved in.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/git": {
+  "mark": "aae12706110594c5c7f2",
+  "heard": "Version control keeps every state your project has been in, so a change that broke things can be undone and two people can work on one program. Git is the tool nearly everyone uses, and GitHub is a place to keep a copy. Begin with three habits. Commit when something works, say what changed, and push.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/learn": {
+  "mark": "7c20b0ec9f31a23fe279",
+  "heard": "Start with the lessons under Start here, in order. They take an hour and end with a light you made blink. Then follow what you want to build. Read working code before writing your own, change one thing at a time, and guess what will happen before you press verify. Being wrong about the guess is where the learning is.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/project-ideas": {
+  "mark": "eda3aa0e88f4bd562676",
+  "heard": "Good first projects use one input and one output, a nightlight with a light sensor, a plant that asks for water, a thermometer on a small display, a door that reports when it opens. The examples list has each of these as a finished sketch to begin from.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ask-well": {
+  "mark": "0ec662a9e18fb10f4bf3",
+  "heard": "Say three things. What you wanted to happen, what happened instead, and the smallest program that shows it. Give the exact words of the error, not a retelling. Very often, cutting the program down to the smallest one that still fails shows you the answer before you have asked.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0382": {
+  "mark": "46585dc932cf5414de72",
+  "heard": "This value was already given away. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0499": {
+  "mark": "685305041d78c9e1f478",
+  "heard": "Two things want to change this at the same time. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0502": {
+  "mark": "4a13f86e3cc08c2f17b2",
+  "heard": "Something is reading this while something else wants to change it. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0505": {
+  "mark": "dbb75184a28eafbcabdc",
+  "heard": "This value is still lent out, so it cannot be given away. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0507": {
+  "mark": "07c5960d93f4ef466e34",
+  "heard": "This value is still lent out, so it cannot be given away. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0596": {
+  "mark": "b164f1dd156951598756",
+  "heard": "This was not declared as something that changes. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0384": {
+  "mark": "4c1142fee502a3cda908",
+  "heard": "A second value is given to a name that was not made to change. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0308": {
+  "mark": "3858672b19842e573c54",
+  "heard": "A value of one kind is used where another kind is wanted. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0277": {
+  "mark": "e7044cfec26d89a66688",
+  "heard": "This type cannot do what is asked of it here. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0425": {
+  "mark": "418998ffad55827a67de",
+  "heard": "There is no value with this name here. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0432": {
+  "mark": "a32afe5bf374bd0a48e7",
+  "heard": "This path does not lead anywhere. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0433": {
+  "mark": "f97c1c210da262470e4b",
+  "heard": "This path does not lead anywhere. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0463": {
+  "mark": "1b87b9b8fd2f0d752a5f",
+  "heard": "A crate the program names is not there. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0599": {
+  "mark": "adf60d35385e15231801",
+  "heard": "This type has no method of that name. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0412": {
+  "mark": "97a4ba70664e8ee3cdc4",
+  "heard": "There is no type with this name here. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0423": {
+  "mark": "334d2a22d9c175872af6",
+  "heard": "A name is used as something it is not. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0424": {
+  "mark": "def04e076b4f7eb7e702",
+  "heard": "A name is used as something it is not. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0061": {
+  "mark": "73d9081499dedf41f687",
+  "heard": "This function is given the wrong number of things. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0369": {
+  "mark": "a1614e93e362fb137d4c",
+  "heard": "These two cannot be put together with this sign. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0368": {
+  "mark": "6ed720af9847103f0263",
+  "heard": "These two cannot be put together with this sign. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0282": {
+  "mark": "4e014c54da172c6fd4f3",
+  "heard": "Rust cannot tell which type this is. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0283": {
+  "mark": "6ae8c46d19ec3b265a97",
+  "heard": "Rust cannot tell which type this is. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0106": {
+  "mark": "5e29cf4aa3a1f88a945d",
+  "heard": "A reference needs to be told how long it lives. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0597": {
+  "mark": "45f415d32f2d22ac1b8e",
+  "heard": "This is borrowed for longer than it exists. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0515": {
+  "mark": "ffc98a3d527cc8f4a1fd",
+  "heard": "This is borrowed for longer than it exists. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0716": {
+  "mark": "8577097c21d52c5fdf4e",
+  "heard": "This is borrowed for longer than it exists. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0373": {
+  "mark": "f5808ab5f6ea2c18d6a7",
+  "heard": "A task or closure borrows something that may be gone by then. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0133": {
+  "mark": "d4159ff003a792eee958",
+  "heard": "This is only allowed where you promise it is safe. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0015": {
+  "mark": "9379fde4d0db300eaeed",
+  "heard": "This cannot be worked out before the program runs. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0658": {
+  "mark": "d7f0b5111ad462fb80d5",
+  "heard": "This part of rust is not finished yet. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0554": {
+  "mark": "aa0e6f2fc58a72920aaf",
+  "heard": "This part of rust is not finished yet. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0601": {
+  "mark": "37f75b88304f06ca518a",
+  "heard": "The program has no beginning. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0152": {
+  "mark": "697101a48992322a482f",
+  "heard": "Two things want to be the panic handler. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0728": {
+  "mark": "47d3ca0f31c97d7cabbe",
+  "heard": "Dot await is used outside in a sync function. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 0.987
+ },
+ "ask/code-e0603": {
+  "mark": "6775752b04512d010017",
+  "heard": "This is private to the crate it is in. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0616": {
+  "mark": "6775752b04512d010017",
+  "heard": "This is private to the crate it is in. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0605": {
+  "mark": "70bedf7fb52a0aa9bea8",
+  "heard": "This cannot be converted with as. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0606": {
+  "mark": "9e2c6d24ed3ad49900b0",
+  "heard": "This cannot be converted with as. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0604": {
+  "mark": "1d6e6df0533811d63748",
+  "heard": "This cannot be converted with as. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0608": {
+  "mark": "968acd8b14c91ff2e21a",
+  "heard": "This cannot be indexed with square brackets. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0004": {
+  "mark": "8c7311dcc2d8da353470",
+  "heard": "This match leaves a case out. Here's what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/code-e0046": {
+  "mark": "be14e3dbe7f71fe91841",
+  "heard": "This impl leaves out part of what the trait asks for. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "ask/code-e0594": {
+  "mark": "ec68a97f0a860763a887",
+  "heard": "A value that was not made to change is being changed. Here is what that means and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/code-e0070": {
+  "mark": "b0cb1655c87eef9ca8e7",
+  "heard": "A value is given to something that cannot hold one. Here is what that means, and the first thing to try.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-c3-supermini": {
+  "mark": "2e956f1ac4b4988fe698",
+  "heard": "The ESP32C3 Super Mini has the ESP32C3 chip, small and cheap with Wi-Fi and Bluetooth. Plugs in by USB-C with no other chip in between, a good first board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-esp32-c3-supermini": {
+  "mark": "d7c15cc184b576e67c4b",
+  "heard": "The light of the ESP32C3 supermini is on GPIO8. It lights when the pin is driven low and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-c3-devkitm-1": {
+  "mark": "08e06f64e4c669046437",
+  "heard": "The ESP32C3DevKit M1 has the ESP32C3 chip, Espressif's own board for the ESP32C3. Its light is a color LED that wants data, not just a level. So a first blink uses an LED of your own.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-esp32-c3-devkitm-1": {
+  "mark": "6e924b07ec60fa624ec2",
+  "heard": "The ESP32C 3Dev kit M1 has no light of its own that a pin simply switches. A first blink uses an LED of your own with a resistor on GPIO4. It lights when the pin is driven high.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-c6-devkitc-1": {
+  "mark": "a8e9f3c11f5d89b55bb5",
+  "heard": "The ESP32C6Dev Kit C1 has the ESP32C6 chip, Wi-Fi 6, Bluetooth, and the radio of Thread and Zigbee on one chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-esp32-c6-devkitc-1": {
+  "mark": "1d360e30b0bf0c1de0fb",
+  "heard": "The ESP32C 6Dev Kit C1 has no light of its own that a pin simply switches. A first blink uses an LED of your own with a resistor on GPIO10. It lights when the pin is driven high.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-devkit-v1": {
+  "mark": "7a6ace263a1132f40b9c",
+  "heard": "The ESP32 DevKit V1 WR00M32 has the ESP32 chip. The ESP32 most kits come with 30 or 38 pins, a USB to serial chip, a blue light on GPIO2.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "ask/led-esp32-devkit-v1": {
+  "mark": "6d63334b4f1f687399b8",
+  "heard": "The light of the ESP32 DevKit V1 WROOM32 is on GPIO2. It lights when the pin is driven high and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-s3-devkitc-1": {
+  "mark": "a946078ea0e3a97e755d",
+  "heard": "the ESP32S3DevKit C1 has the ESP32S3 chip. Two cores, WiFi, Bluetooth, its own USB, and room for a camera or a display.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-esp32-s3-devkitc-1": {
+  "mark": "5a3cb3f83746777ed68c",
+  "heard": "The ESP32S3Dev Kit C1 has no light of its own that a pin simply switches. A first blink uses an LED of your own with a resistor on GPIO4. It lights when the pin is driven high.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp32-s2-mini": {
+  "mark": "38428f598d9f4ff203e6",
+  "heard": "The ESP32S2 Mini, Lalen, has the ESP32S2 chip. One core, Wi-Fi, no Bluetooth, its own USB. Its light is on GPIO 15.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/led-esp32-s2-mini": {
+  "mark": "ae245e4fc4692a95c3b9",
+  "heard": "The light of the ESP32S2 Mini, Lalen, is on GPiO15. It lights when the pin is driven high and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 0.979
+ },
+ "ask/board-arduino-uno": {
+  "mark": "e657bd2ab418fcb3284a",
+  "heard": "The Arduino Uno, a Tmega328P, has the Tmega328P chip. It needs a nightly rust of a fixed date and the AVR linker, which comes with the Arduino IDE. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/board-arduino-nano": {
+  "mark": "08a15d5a127a2ead7996",
+  "heard": "The Arduino Nano, a Tmega 328P, has the a Tmega 328P chip. It needs a nightly rust of a fixed date and the AVR linker, which comes with the Arduino IDE. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-arduino-mega2560": {
+  "mark": "2317f110dcdded3a1725",
+  "heard": "The Arduino Mega 2560 has the ATmega 2560 chip. It needs a nightly rust of a fixed date and the AVR linker, which comes with the Arduino IDE. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-attiny85": {
+  "mark": "e8f01afaf3101e569494",
+  "heard": "The ATtiny85, the chip, with a programmer, has the ATtiny85 chip. It needs a nightly rust of a fixed date and the AVR linker, which comes with the Arduino IDE. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-digispark": {
+  "mark": "4df0301bd52bb25bda4c",
+  "heard": "The Digispark, a T-Tiny 85 with USB, has the a T-Tiny 85 chip. It needs a nightly rust of a fixed date and the AVR linker, which comes with the Arduino IDE. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-rp2040-zero": {
+  "mark": "a9ca7049d3073fdee4a5",
+  "heard": "The WaveShare RP2040-0 has the RP2040 chip. The chip of the Raspberry Pi pico on a board the size of a thumbnail with a colored light. Hold boot while plugging it in and it is a drive.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/led-rp2040-zero": {
+  "mark": "163c6a8a057908b752ad",
+  "heard": "The light of the Waveshare RP2040-0 is a colored one, on GP16. It takes its color as data on that pin, so a plain high or low does not light it. With the Liab libraries, the word on lights it, and the word color gives it a color.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/board-pico": {
+  "mark": "53d194ee177c3269fa6c",
+  "heard": "The Raspberry Pi Pico has the RP2040 chip. Two cores, two megabytes of flash, and pins that can be programmed as small machines of their own. Hold B-O-O-T-S-E-L while plugging it in, and it is a drive.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-pico": {
+  "mark": "323e2f92913adbbbd798",
+  "heard": "The light of the Raspberry Pi Pico is on GP25. It lights when the pin is driven high and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-pico-w": {
+  "mark": "ff31b6f38f7e717e4d38",
+  "heard": "The Raspberry Pi Pico W has the RP2040 chip. Its light and its radio are on a second chip, which wants a driver and files of its own. Liab does not write those yet. A program built for the Raspberry Pi Pico runs on it without the light.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-pico2": {
+  "mark": "bc6de24bb805c75412ea",
+  "heard": "The Raspberry Pi Pico II RP2350 has the RP2350 chip. It needs one more target of rust, thumb of 8 meters, main Nunnibeth, and the RP2350 side of the same crates. The recipe of the Pico is close, but nobody has built it here yet.",
+  "by": "small.en",
+  "alike": 0.951
+ },
+ "ask/board-bluepill": {
+  "mark": "2bec346aa0e4221a5e3c",
+  "heard": "The ST-M32 Blue Pill, ST-M32 F103C8, has the ST-M32 F103C8 chip, a cheap A-R M board with many timers and a CAN bus. Liab builds for it with the kit, putting the program on it wants an ST-Link.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-bluepill": {
+  "mark": "8d9cd2dc39222a057fd7",
+  "heard": "The light of the STM32 blue pill, STM32F103C8, is on PC13. It lights when the pin is driven low and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-blackpill-f411": {
+  "mark": "b30f66910196e57f85fd",
+  "heard": "The STM32 Black Pill, STM32 F411CE, has the STM32 F411CE chip, a faster RM board, with arithmetic on fractions in hardware and a button of its own. The app builds for it with the kit. Putting the program on it wants an ST link.",
+  "by": "small.en",
+  "alike": 0.972
+ },
+ "ask/led-blackpill-f411": {
+  "mark": "812b568037c7643ea777",
+  "heard": "The light of the STM32 black pill, STM32F411CE, is on PC13. It lights when the pin is driven low and goes dark at the other level.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-microbit-v2": {
+  "mark": "fe5bfd76de68cc8acbe3",
+  "heard": "The BBC Micro, Bit V2, NRF 52833, has the NRF 52833 chip. It needs only the rust that rust up hands out, with one more target. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-nrf52840-dk": {
+  "mark": "5f313534f71fe24c2e24",
+  "heard": "The NRF 52840DK has the NRF 52840 chip. It needs only the rust that rust up hands out, with one more target. Liab has no recipe for this family yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-pic32mx": {
+  "mark": "4dca304cf12590a07f8d",
+  "heard": "The PIC32MX M IPS has the PIC32MX chip. It needs nightly rust, a linker script for the exact part, and a HEX file made for the maker's programmer. The crates are KIFIs pick 32 HAL. Not built here yet.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/board-pic16f877a": {
+  "mark": "929e86dd96f9d224ce83",
+  "heard": "The PIC-16 F877 amps has the PIC-16 F877 amps chip. Rust is compiled through LLVM, and LLVM has no part for the 8-bit PIC processor. Nobody can compile Rust for it today. Kislap runs this chip with programs in C. In Rust, the PIC-32 is the PIC to take.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-pic16f84a": {
+  "mark": "978265ee48b7eb8df445",
+  "heard": "The PIC16F84 amps has the PIC16F84 amps chip. Rust is compiled through LLVM, and LLVM has no part for the 8-bit PIC processor. Nobody can compile Rust for it today. Kislap runs this chip with programs in C. In Rust, the PIC32 is the PIC to take.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-pic18f4550": {
+  "mark": "ca0ab98b43abc3ef8f44",
+  "heard": "The PIC18F4550 has the PIC18F4550 chip. Rust is compiled through LLVM, and LLVM has no part for the 8-bit PIC processor. Nobody can compile Rust for it today. Kislap runs this chip with programs in C. In Rust, the PIC32 is the PIC to take.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/board-esp8266-nodemcu": {
+  "mark": "a825ba50cdf7ca2f0367",
+  "heard": "The ESP8266 node MCU has the ESP8266 chip. The rust work for this chip stopped years ago, and the tool chain for the ESP32 family does not build for it. In rust, take an ESP32C3. It costs about the same.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-ultrasonic": {
+  "mark": "af54aa737c64e8a17bfb",
+  "heard": "Distance by sound, HCSR04. It needs two pins. The echo pin of the sensor gives five volts. A pin of these boards takes 3.3 volts. Put two resistors between them, one kyloam from echo to the pin, two kyloam from the pin to ground.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/kit-dht": {
+  "mark": "dd896c975db42b5660fd",
+  "heard": "Temperature, humidity, DHT22, it needs one pin. The wire wants a 10-kylohm resistor to 3V3. A sensor on a small board has it already. Ask no more often than every two seconds.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/kit-ds18b20": {
+  "mark": "efbea97d7d8eeeb699d1",
+  "heard": "Temperature from a sealed probe. It needs one pin. Its data leg wants a 4.7-kylome resistor to 3V3. One sensor on the wire.",
+  "by": "small.en",
+  "alike": 0.978
+ },
+ "ask/kit-bh1750": {
+  "mark": "0da563e4685e98a2fca6",
+  "heard": "How bright it is in lux. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.939
+ },
+ "ask/kit-sht31": {
+  "mark": "3829018ece8edd4cdf8a",
+  "heard": "temperature and humidity. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.946
+ },
+ "ask/kit-aht20": {
+  "mark": "3829018ece8edd4cdf8a",
+  "heard": "temperature and humidity. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.946
+ },
+ "ask/kit-bme280": {
+  "mark": "4040c8d0d478f64ec1fc",
+  "heard": "Temperature Humidity Pressure. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.952
+ },
+ "ask/kit-lm75": {
+  "mark": "0e803a3ff59716138a54",
+  "heard": "Temperature to half a degree. It needs SD ONSCL.",
+  "by": "small.en",
+  "alike": 0.949
+ },
+ "ask/kit-mpu6050": {
+  "mark": "47d95b1a03fa8a79bf39",
+  "heard": "tilt and turning on three axes. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.944
+ },
+ "ask/kit-ds3231": {
+  "mark": "4924ef36446883bc788e",
+  "heard": "the time and date on a battery. It needs SD on SCL.",
+  "by": "small.en",
+  "alike": 0.949
+ },
+ "ask/kit-hx711": {
+  "mark": "e6999a88ffae7f8610b1",
+  "heard": "Wait from a load cell. It needs two pins.",
+  "by": "small.en",
+  "alike": 0.933
+ },
+ "ask/kit-irremote": {
+  "mark": "76489c0f6f5f759f291b",
+  "heard": "The buttons of an infrared remote. It needs one pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-rotaryencoder": {
+  "mark": "472aedf7df7bbfc74c6d",
+  "heard": "A knob that turns without end. It needs two pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-keypad": {
+  "mark": "65f1325ab2d8df549f87",
+  "heard": "16 keys on 8 pins. It needs 8 pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-ads1115": {
+  "mark": "a521dfdc0965c9cbf842",
+  "heard": "4 voltages to 16 bits. It needs SD and an SCL.",
+  "by": "small.en",
+  "alike": 0.955
+ },
+ "ask/kit-ina219": {
+  "mark": "29517f2752d7a38e6978",
+  "heard": "voltage and current of a circuit. It needs SD ONSCL.",
+  "by": "small.en",
+  "alike": 0.952
+ },
+ "ask/kit-oled": {
+  "mark": "a5fee80eee0b0e88a22f",
+  "heard": "Text on a small screen, SSD 1306. It needs SD and SCL. Text goes onto it with print or with write as onto any writer. For drawing, the crates SSD 1306 and embedded graphics are the next step.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/kit-lcd": {
+  "mark": "b9e04299d2dd4994088f",
+  "heard": "Text on 16 by two letters. It needs SD and SCL. Text goes onto it with print or with write as onto any writer.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "ask/kit-tm1637": {
+  "mark": "8923edfe53b730fa232b",
+  "heard": "Four digits of seven segments. It needs two pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-max7219": {
+  "mark": "8b1d459cdb79f430f531",
+  "heard": "A square of 8x8 lights, it needs three pins.",
+  "by": "small.en",
+  "alike": 0.951
+ },
+ "ask/kit-buzzer": {
+  "mark": "b19a1e519d062e7d4130",
+  "heard": "A tone of a pitch for a time, it needs one pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-servo": {
+  "mark": "6ce0b4cb13c276fc9c81",
+  "heard": "A hobby servo turned to an angle. It needs one pin. A servo takes more current than a pin of the board or its 3V3 gives. Power it from 5 volts, with its ground joined to the board's ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-stepper": {
+  "mark": "54dcd73cd0812200e052",
+  "heard": "A stepper turned by degrees, it needs four pins. The motor is powered from five volts, not from a pin, with the grounds joined.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-shiftregister": {
+  "mark": "0e3567acf56ace189207",
+  "heard": "Eight outputs from three pins. It needs three pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/kit-pcf8574": {
+  "mark": "ba7e41aa206041d62e8b",
+  "heard": "Eight more pins over the bus. It needs SDM and SCL.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-alone-random": {
+  "mark": "bc1347c1009d925e2ade",
+  "heard": "A number from zero up to, but not reaching below. Good for a game, not for a secret.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-scale": {
+  "mark": "0f2e1876f750f455409c",
+  "heard": "takes a number from one range to another. Scale, knob, zero, 1000, zero, 180, makes a knob share a full scale and angle for a servo. A number outside the first range is taken as its nearest end.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "ask/word-alone-micros": {
+  "mark": "caf79e9a90c37dd3cf93",
+  "heard": "microseconds since the board started.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-millis": {
+  "mark": "3b02ca2394f295411358",
+  "heard": "milliseconds since the board started.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-waitus": {
+  "mark": "2ea9832dace2d2feb0ec",
+  "heard": "Wait so many microseconds, a millionth of a second each.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/word-alone-waitms": {
+  "mark": "c64bedb86afbcdf98ad5",
+  "heard": "Wait so many milliseconds, a thousandth of a second each.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/word-alone-print": {
+  "mark": "9b03c62529cf58aa18e8",
+  "heard": "Rights to the serial monitor, with no new line at the end.",
+  "by": "small.en",
+  "alike": 0.956
+ },
+ "ask/word-alone-println": {
+  "mark": "7ca94bdf7905eed279a9",
+  "heard": "writes a line to the serial monitor.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tenths-whole": {
+  "mark": "d7a8ff24f8df1709df1b",
+  "heard": "the part before the point.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tenths-asf32": {
+  "mark": "ab9fbc2e39c20ef38f92",
+  "heard": "the number as a fraction, for a arithmetic that wants one.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/word-pin-number": {
+  "mark": "1627499425f056b3ec58",
+  "heard": "the number of the pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-asoutput": {
+  "mark": "a0aa11a6332b59aa617a",
+  "heard": "Makes the pin drive its wire high or low.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-asinput": {
+  "mark": "f8300695962edd104eb4",
+  "heard": "makes the pin listen, with nothing pulling it either way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-asinputpullup": {
+  "mark": "b25fd5df599c70b71e52",
+  "heard": "makes the pin listen, held high by a resistor inside the chip. A button to ground then reads low when pressed.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-asinputpulldown": {
+  "mark": "7309029fc8cd040c744d",
+  "heard": "makes the pin listen, held low by a resistor inside the chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-asopendrain": {
+  "mark": "655dcdd41f6a13a0aa86",
+  "heard": "makes the pin able only to pull its wire low or to let it go, which is how wires are shared by several parts. A resistor inside the chip pulls it high.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-high": {
+  "mark": "80c54fd6526048aa005f",
+  "heard": "Drives the wire high, 3.3 volts on these boards.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-low": {
+  "mark": "fa277193b5351d5f968b",
+  "heard": "Drives the wire low, 0 Volts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-set": {
+  "mark": "9c2888a474b7ca828a06",
+  "heard": "drives the wire high for true and low for false.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-toggle": {
+  "mark": "80b56958064a14a66a5c",
+  "heard": "changes the wire to the other level. High if it was driven low, low if it was driven high.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-ishigh": {
+  "mark": "cd2619884595e20ad9d1",
+  "heard": "whether the wire is high at this moment.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-islow": {
+  "mark": "3ee266f91ce44ae17cf2",
+  "heard": "whether the wire is low at this moment.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-waitfor": {
+  "mark": "bbb7a7191d9ffa6622ab",
+  "heard": "Waits until the pin reads high or low, but no longer than so many microseconds. Gives how long it took or nothing if the time ran out.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pin-pulseus": {
+  "mark": "1f5d3775e35f5f53c62d",
+  "heard": "measures one pulse, waits for the pin to go to the level, then times how long it stays there. Nothing if either took longer than at most us.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-at": {
+  "mark": "4628b9d9114f8f98f96a",
+  "heard": "an LED of your own, from the pin through a resistor of 220 to 1,000 ohm to ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-on": {
+  "mark": "df889085ffd40b5b2371",
+  "heard": "switches the light on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-off": {
+  "mark": "5508331bb5913a45ce59",
+  "heard": "switches the light off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-set": {
+  "mark": "980170e78eea7d579e36",
+  "heard": "switches the light on for true and off for false.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-toggle": {
+  "mark": "6c066e54675f3903794a",
+  "heard": "changes the light to the other state on if it was off off if it was on",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-ison": {
+  "mark": "b83e3f7d4b3b3c584128",
+  "heard": "Whether the light is on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-hascolour": {
+  "mark": "6673067dc9edb802240f",
+  "heard": "whether the light of this board can show colors.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-colour": {
+  "mark": "a962c0ed4a1d5db86a91",
+  "heard": "shows a color, how much red, green, and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-button-at": {
+  "mark": "16d85a1b6dbe02c61f93",
+  "heard": "a button of your own from the pin to ground. The pin is held high from inside the chip, so it reads low while the button is down and no resistor is needed.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-button-waspressed": {
+  "mark": "cc5d239c6cb987d000e0",
+  "heard": "Whether it has been pressed since this was last asked, true once for each press, however long the button is held. Ask it every few milliseconds.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-button-ispressed": {
+  "mark": "b63da9ab902a6b7d706d",
+  "heard": "whether it is held down at this moment.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-button-waitforpress": {
+  "mark": "9157ebb10e08f867bd25",
+  "heard": "Waits for one press, down and up again. The short waits let the contacts settle.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-every-ms": {
+  "mark": "6f59f0080e15a3c843b7",
+  "heard": "Do every so many milliseconds, the first time that long from now.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-every-isdue": {
+  "mark": "cd22e893e867856d47cf",
+  "heard": "whether its time has come round again. It says yes once each time, so ask it every time round the loop. It keeps its rhythm, and a loop that was held up for longer than that does not make it hurry afterwards.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-every-setms": {
+  "mark": "af25993150a62eec884d",
+  "heard": "Changes how often it is due the new rhythm counts from now",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-line-heard": {
+  "mark": "3e1fd343eb56cb6542ed",
+  "heard": "A line that was typed in the serial monitor, once it was sent with send or the enter key. Ask every time around the loop. It gives each line once and nothing while no whole line has come. A loop that waits long between asking hears late.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/word-line-text": {
+  "mark": "2b9937fcf85ec0b3bc7b",
+  "heard": "The line is text, without the spaces at its two ends.",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "ask/word-line-is": {
+  "mark": "77e1337b6232afc3584a",
+  "heard": "Whether the line is this word, large and small letters are the same to it. On, on, and on are all line is on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-line-number": {
+  "mark": "ea0f54eb2b237810b292",
+  "heard": "The line as a whole number, if it is 1, 250 gives 250 and minus 4 gives minus 4. Nothing for a line that is not a number.",
+  "by": "small.en",
+  "alike": 0.962
+ },
+ "ask/word-line-numberafter": {
+  "mark": "4615e0aaee30f1683d0a",
+  "heard": "The number after a word. For the line, blink 200, line number after, blink gives 200. Nothing if the line begins with another word or no number follows.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-millivolts": {
+  "mark": "703c61f5ca5da08b9bf3",
+  "heard": "The voltage at the pin in millivolts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-permille": {
+  "mark": "02ded283e0ae7b9f985b",
+  "heard": "The voltage as a share of full scale. Zero for nothing, 1000 for all the pin can measure.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-led": {
+  "mark": "42869e829bb7b4f7f3d1",
+  "heard": "The light on the board, where a board has no light of its own, an LED you put on the pin LED.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-button": {
+  "mark": "6bafd442c9bd6b0a257a",
+  "heard": "The button on the board, the one marked boot on most.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-start": {
+  "mark": "f284f6559df0f1c83fca",
+  "heard": "starts the chip and hands over the board. Call it once, first thing in Maine.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/word-board-pin": {
+  "mark": "e8c415621a1080eb84c7",
+  "heard": "takes a pin by its number. A pin can be taken once. Two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-output": {
+  "mark": "ea9dd0fab573a93e20fb",
+  "heard": "A pin that drives its wire, low to begin with.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-input": {
+  "mark": "f851547caaf723759286",
+  "heard": "A pin that listens.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-inputpullup": {
+  "mark": "1a092a59337a031c932a",
+  "heard": "A pin that listens and is held high from inside the chip, for a button to ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-analog": {
+  "mark": "a3424be5c62e27fdebf2",
+  "heard": "A pin that measures a voltage, only some pins of a chip can.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-board-i2c": {
+  "mark": "811d637d5a7576e9fd44",
+  "heard": "An I2C bus on two pins, data and clock. Many parts can share the two wires, hand each of them ampersand bus.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2cerror-noanswer": {
+  "mark": "a24076241a3a99c9c817",
+  "heard": "No part answered at the address. The wiring, the power, or the address is wrong.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2cerror-refused": {
+  "mark": "5e4eb58b00b531af2ea3",
+  "heard": "A part answered, then stopped taking what was sent.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2cerror-busstuck": {
+  "mark": "40a929fd9c7884c34028",
+  "heard": "A wire stays low and never comes back up. A pull-up resistor is missing, the two wires are swapped, or a part is stuck.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-speed": {
+  "mark": "4169ee8e58457100dfb9",
+  "heard": "Sets how fast the bus runs in kilohertz. 100 is what it starts with and what every part can follow. Long wires want less. Try 20.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-write": {
+  "mark": "4448e76f63dd0f52e945",
+  "heard": "sends bytes to the part at an address.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-read": {
+  "mark": "c6f69bf02e0f82adc6c0",
+  "heard": "Fills the buffer with bytes from the part at an address.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-writeread": {
+  "mark": "ebfd347367633ac8e7d9",
+  "heard": "Sends Bites then reads the answer, without letting go of the bus in between.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "ask/word-i2c-register": {
+  "mark": "6cfbc21ead0b6011aba4",
+  "heard": "reads one register of a part, the most common question on this bus.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-setregister": {
+  "mark": "c1ab809dde0081807f56",
+  "heard": "writes one register of a part.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-i2c-isthere": {
+  "mark": "784b14be2304e719c960",
+  "heard": "Weather Apart answers at an address.",
+  "by": "small.en",
+  "alike": 0.967
+ },
+ "ask/word-i2c-scan": {
+  "mark": "6b898c15f9b72e6eb09f",
+  "heard": "every address at which a part answers, from hex 08 to hex 77.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-climate-temperature": {
+  "mark": "1fdd1089a1776053763c",
+  "heard": "degrees Celsius.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-climate-humidity": {
+  "mark": "420f251138e8ec3f1da3",
+  "heard": "percent of relative humidity.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ultrasonic-new": {
+  "mark": "fd8035507584998e354d",
+  "heard": "The sensor on two pins, the one that starts a ping trig, and the one the echo comes back on echo.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ultrasonic-echous": {
+  "mark": "78f9e9fb90f4a8f3fd23",
+  "heard": "how long the ping took to come back in microseconds. Nothing if none came back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ultrasonic-distancemm": {
+  "mark": "bc502982d48e20c00def",
+  "heard": "The distance in millimeters. Sound goes 0.343 millimeters in a microsecond, there and back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ultrasonic-distancecm": {
+  "mark": "c66c9009db97ce9413dc",
+  "heard": "The distance in whole centimeters, nothing if no echo came back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-dht-dht22": {
+  "mark": "a83699eccbce06cc3dbd",
+  "heard": "a DHT22 on a pin. The white one also sold as a M2302.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-dht-dht11": {
+  "mark": "aa38dc989608467d085c",
+  "heard": "a DHT11 on a pin, the blue one, which measures to a whole degree.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-dht-read": {
+  "mark": "e773da53a74e244fed68",
+  "heard": "measures and gives the temperature and the humidity. Nothing if the sensor did not answer or what it sent did not add up. Wait two seconds and ask again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds18b20-new": {
+  "mark": "c4d1b4efb1c2cb7b0ad9",
+  "heard": "The sensor, with its data lag on a pin.",
+  "by": "small.en",
+  "alike": 0.966
+ },
+ "ask/word-ds18b20-read": {
+  "mark": "6c7f34a83287e3f2b2ee",
+  "heard": "measures and gives the temperature. It takes three-quarters of a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-buzzer-new": {
+  "mark": "104c9914ff6691406d73",
+  "heard": "The buzzer on a pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-buzzer-tone": {
+  "mark": "6a13d9562834b37cdb86",
+  "heard": "Sounds a pitch for so many milliseconds. Nothing else happens meanwhile.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-buzzer-beep": {
+  "mark": "aa225182202e1b19d69b",
+  "heard": "A short high beep, 2000 hertz for 80 milliseconds.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-servo-new": {
+  "mark": "e2ec417f4c9d6dd5b6ff",
+  "heard": "The servo with its signal wire on a pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-servo-pulses": {
+  "mark": "46d18f2ba95e083a5350",
+  "heard": "the length of the pulse at zero and at 180 degrees. If this servo wants others, then 500 and 2,400 microseconds.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "ask/word-servo-turnto": {
+  "mark": "669d3164ef98fe50bd8b",
+  "heard": "turns to an angle from 0 to 180 and holds it for so many milliseconds. A servo is told its angle 50 times a second by the length of a pulse.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tm1637-new": {
+  "mark": "12f8db75f4fa8d74fa57",
+  "heard": "The display on two pins, clock CLK and data DIO.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tm1637-showsegments": {
+  "mark": "c339ca339e678d3ff758",
+  "heard": "Light segments directly, one byte for each digit, one bit for each segment.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/word-tm1637-shownumber": {
+  "mark": "7d4834bfbbfc67446715",
+  "heard": "shows a number from minus 999 to 9,999.",
+  "by": "small.en",
+  "alike": 0.933
+ },
+ "ask/word-tm1637-showtime": {
+  "mark": "c806a62cab451679cda4",
+  "heard": "shows two numbers of two digits, as a clock does with or without the colon.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tm1637-brightness": {
+  "mark": "efbd527c3c65f9ce7721",
+  "heard": "How bright from 0 to 7. It counts from the next thing shown.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tm1637-clear": {
+  "mark": "b3c51c9d89ffe95c53f1",
+  "heard": "Switches every segment off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-hx711-new": {
+  "mark": "81c24e2efffefd88f2b0",
+  "heard": "the amplifier on two pins, data DT and clock SCK.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-hx711-read": {
+  "mark": "973af205fce5ad944548",
+  "heard": "One raw reading. The chip measures ten times a second, so this may wait a tenth.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-hx711-tare": {
+  "mark": "b26e3d30f6a6470506db",
+  "heard": "takes what the scale reads now as nothing. Call it with the scale empty.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-hx711-value": {
+  "mark": "605880ea205332e2d2bf",
+  "heard": "the reading above the empty scale.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-hx711-grams": {
+  "mark": "dfda1044e3637dcd3ba2",
+  "heard": "the weight in grams when you know how many counts one gram is. Find it once with a weight you know, the value it reads divided by its grams.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-shiftregister-new": {
+  "mark": "cff419f99b821246b71b",
+  "heard": "The chip on three pins, data SER, clock SRCLK, and latch RCLK.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-shiftregister-write": {
+  "mark": "947820969e115902ce05",
+  "heard": "Sets the 8 outputs. Bit 0 is output QA, bit 7 is QH.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-shiftregister-writemany": {
+  "mark": "b10b71cebb0a88af4722",
+  "heard": "Sets the outputs of several chips in a row. The first byte ends in the last chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-stepper-new": {
+  "mark": "16cff0153151faf74027",
+  "heard": "the driver board on four pins in one, two, and four in that order.",
+  "by": "small.en",
+  "alike": 0.925
+ },
+ "ask/word-stepper-step": {
+  "mark": "1b2c8e7d235b07acf176",
+  "heard": "Take steps, forward if the number is above nothing, back if below. A step takes so many microseconds and no less than 900. Faster, and this motor only hums.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/word-stepper-turn": {
+  "mark": "af91984f6359da6422cb",
+  "heard": "Turns by an angle in degrees.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-stepper-release": {
+  "mark": "ef1525a369467ecab443",
+  "heard": "switches the coils off. The shaft then turns freely and the motor stays cool.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-rotaryencoder-new": {
+  "mark": "9d16372601b1a89b36e2",
+  "heard": "The knob on two pins, CLK and DT.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-rotaryencoder-poll": {
+  "mark": "a10c393a93a78433fce6",
+  "heard": "looks at the knob, call it often a thousand times a second or so, gives plus one for a click one way, minus one for a click the other way, zero for none.",
+  "by": "small.en",
+  "alike": 0.969
+ },
+ "ask/word-rotaryencoder-position": {
+  "mark": "f3b11ca1c0b65c9581ff",
+  "heard": "The clicks counted since the start, one way less the other.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-keypad-new": {
+  "mark": "eed2edaa02666acac99d",
+  "heard": "The keypad on 8 pins. It's 4 rows, then it's 4 columns.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-keypad-key": {
+  "mark": "da9aa68dcdeff8e1010c",
+  "heard": "The key that is held down at this moment, if one is.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-keypad-waitforkey": {
+  "mark": "de52f787df379ea7aebf",
+  "heard": "waits for a key to be pressed and let go, and gives it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-max7219-new": {
+  "mark": "ddd0e0ab2086d9c5f982",
+  "heard": "The module on three pins, data DIN, clock CLK, and load CS.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-max7219-row": {
+  "mark": "461d9855578217c63a8f",
+  "heard": "Sets 1 row from 0 to 7, 1 bit for each light in it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-max7219-show": {
+  "mark": "ece357fd3a27f0cd6d66",
+  "heard": "shows a picture of eight rows.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-max7219-brightness": {
+  "mark": "758cc04eeae13caab93d",
+  "heard": "How bright, from 0 to 15.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-max7219-clear": {
+  "mark": "d5b6ec54dfbaa3a68808",
+  "heard": "Switches every light off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ircode-address": {
+  "mark": "c696138048520fe8e386",
+  "heard": "which device the remote is for.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ircode-command": {
+  "mark": "f43c25dd2df6306a6bc8",
+  "heard": "Which button was pressed?",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-irremote-new": {
+  "mark": "c173a16d9a359153519c",
+  "heard": "the receiver with its output leg on a pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-irremote-code": {
+  "mark": "83fa14cdab50b6d1937e",
+  "heard": "waits up to so many milliseconds for a button. Nothing if none came or if what came was not a whole code.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-bh1750-new": {
+  "mark": "3f36388e10ebbe2287e6",
+  "heard": "at the usual address, hex 23.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-bh1750-at": {
+  "mark": "265bdd0e20531641d84b",
+  "heard": "Add another address, hex 5C, when the ADDR pin of the sensor is high.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-bh1750-lux": {
+  "mark": "524465fda5522f38dc0b",
+  "heard": "measures and gives the brightness in lux, nothing if the sensor did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-sht31-new": {
+  "mark": "e81375608159f91ca5cb",
+  "heard": "at the usual address, hex four four.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-sht31-at": {
+  "mark": "1726797a8d3c91161ae3",
+  "heard": "Add another address, hex 4 5, when the ADDR pin of the sensor is high.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-sht31-read": {
+  "mark": "3e098ecf8022b4d9c412",
+  "heard": "measures and gives the temperature and the humidity. Nothing if the sensor did not answer or a check did not hold.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-aht20-new": {
+  "mark": "9b5effaf7fe1f5b1668c",
+  "heard": "The sensor has one address only, hex 3-8.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-aht20-read": {
+  "mark": "466ee4c621eadc771dda",
+  "heard": "measures and gives the temperature and the humidity. Nothing if the sensor did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-time-hour": {
+  "mark": "42cc6cb0d5d62740a509",
+  "heard": "from 0 to 23.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-time-minute": {
+  "mark": "773fa06f1145d8da5300",
+  "heard": "from 0 to 59.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-time-second": {
+  "mark": "a81031690b17d7691ee4",
+  "heard": "from 0 to 59.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-date-year": {
+  "mark": "adde1c8f481d46291377",
+  "heard": "the whole year as 2026.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-date-month": {
+  "mark": "e682bdf933b9cccca5bc",
+  "heard": "from 1 to 12.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-date-day": {
+  "mark": "23840a360127704f5069",
+  "heard": "from 1 to 31.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-new": {
+  "mark": "21c7e6fd8a6877ac6da0",
+  "heard": "The clock has one address only, hex six eight.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-time": {
+  "mark": "5b7fef55eabe533cebce",
+  "heard": "The time of day the clock has, nothing if it did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-date": {
+  "mark": "252ecf0e1a6d6b4c2451",
+  "heard": "The day the clock has, nothing if it did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-settime": {
+  "mark": "b0fb026b36c12c284cb0",
+  "heard": "Sets the time, gives whether the clock took it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-setdate": {
+  "mark": "3ef90bd8fe4d0f59a1f2",
+  "heard": "Sets the day, gives whether the clock took it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ds3231-temperature": {
+  "mark": "77d20e7997035474db5c",
+  "heard": "the temperature of the clock chip itself to a quarter of a degree. A DS1307 has no such thing.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-motion-pull": {
+  "mark": "79779b870e52cfa4791b",
+  "heard": "The pole along X, Y, and Z in thousandths of the pole of the Earth. Lying flat and still, Z reads about one thousand.",
+  "by": "small.en",
+  "alike": 0.888
+ },
+ "ask/word-motion-turn": {
+  "mark": "756b0125acceb89e9387",
+  "heard": "how fast it turns round X, Y and Z, in degrees a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-motion-temperature": {
+  "mark": "b853f6e043c51d1c9607",
+  "heard": "the temperature of the chip itself, in degrees Celsius.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-mpu6050-new": {
+  "mark": "b29bf254f74c0a3ba535",
+  "heard": "at the usual address, hex 6 8.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-mpu6050-at": {
+  "mark": "b7ea31e95356e9dbec59",
+  "heard": "Add another address, HEX69, when the AD0 pin of the sensor is high.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-mpu6050-read": {
+  "mark": "272630054160855d462d",
+  "heard": "What the sensor feels at this moment, nothing if it did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lcd-new": {
+  "mark": "c75082cb5b0901765862",
+  "heard": "At the usual address, hex two seven. Nothing if no part answers there. Try LCD at bus, hex three F.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lcd-at": {
+  "mark": "33c87e2e3ccca7603835",
+  "heard": "Add another address, hex 3F on some adapters. Nothing if no part answers there.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/word-lcd-clear": {
+  "mark": "72df0d33c1d410c4c649",
+  "heard": "wipes the screen and goes back to its first place.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lcd-goto": {
+  "mark": "6f41bedf6ddf27ce5c01",
+  "heard": "moves to a column and a row, both counted from zero.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lcd-print": {
+  "mark": "6ef89caff6be33f130ed",
+  "heard": "writes text from where the screen is, letters of plain English only.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lcd-backlight": {
+  "mark": "684abe191e348135c04a",
+  "heard": "switches the light behind the letters on or off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-oled-new": {
+  "mark": "c2a0c54e68dae6c775f8",
+  "heard": "At the usual address, hex 3C, nothing if no screen answers there.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-oled-at": {
+  "mark": "c7a3ebe32ea5a725b311",
+  "heard": "Add another address, hex 3D on some screens, nothing if no screen answers there.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/word-oled-clear": {
+  "mark": "93b1871f56d0748567dd",
+  "heard": "wipes the screen and goes back to its first place.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-oled-goto": {
+  "mark": "7c3f5a739f5f3c3c4169",
+  "heard": "moves to a column from 0 to 20, and a row from 0 to 7.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-oled-print": {
+  "mark": "0c78a91f4971827c78bc",
+  "heard": "writes text from where the screen is. A new line goes to the start of the next row.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-weather-temperature": {
+  "mark": "02c4098cdbe45ae48530",
+  "heard": "degrees Celsius.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-weather-humidity": {
+  "mark": "6283c8be7828e3472521",
+  "heard": "percent of relative humidity. A BMP-280 has no such sensor and gives zero.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-weather-pressure": {
+  "mark": "6017be3f88a7273567d6",
+  "heard": "the pressure of the air in pascals. At sea level, it is about 101,325.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-bme280-new": {
+  "mark": "a2090a870cf0995af76a",
+  "heard": "at the usual address, HEX 76. Nothing if no such sensor answers. Try BME 280 at bus, HEX 77.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-bme280-at": {
+  "mark": "fa3fd5d7e2467a9e8259",
+  "heard": "Add another address, HEX77, on some boards. Nothing if no such sensor answers there.",
+  "by": "small.en",
+  "alike": 0.977
+ },
+ "ask/word-bme280-read": {
+  "mark": "1a281f4e6b2625ce6267",
+  "heard": "measures and gives temperature, pressure and humidity. Nothing if the sensor did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ads1115-new": {
+  "mark": "05b5a8c8d958c5564cb7",
+  "heard": "at the usual address, hex 4 8.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ads1115-at": {
+  "mark": "9748f097f1dc81275d87",
+  "heard": "Add another address, hex four nine to hex four B, set by the a DDR pin of the chip.",
+  "by": "small.en",
+  "alike": 0.971
+ },
+ "ask/word-ads1115-millivolts": {
+  "mark": "f54360566a3c765760c6",
+  "heard": "The voltage at one of the inputs is 0 to a 3, in millivolts, up to 4096.",
+  "by": "small.en",
+  "alike": 0.97
+ },
+ "ask/word-ina219-new": {
+  "mark": "6214a94ecb258713e8ef",
+  "heard": "at the usual address, hex four zero.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-at": {
+  "mark": "e306a50eba1d449eb997",
+  "heard": "Add another address, hex four one, hex four four, or hex four five, set by the two address pads of the module.",
+  "by": "small.en",
+  "alike": 0.977
+ },
+ "ask/word-ina219-millivolts": {
+  "mark": "1b00f6dcbf89e24cb1a4",
+  "heard": "the voltage of the supply in millivolts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-milliamperes": {
+  "mark": "e2cefae8f3a0a6688a89",
+  "heard": "The current in milliamperes, with the 0.1 ohm resistor the modules carry.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lm75-new": {
+  "mark": "4569ec9e5182be3f0025",
+  "heard": "at the usual address, hex 4 8.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-lm75-at": {
+  "mark": "37dc0f82a6c10da24039",
+  "heard": "Add another address, hex four nine to hex four F, set by the three address pins of the chip.",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "ask/word-lm75-read": {
+  "mark": "e6e3b9122c0d7f50e301",
+  "heard": "The temperature, nothing if the sensor did not answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pcf8574-new": {
+  "mark": "807fe766b1e5c77ae545",
+  "heard": "at the usual address, hex two zero.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pcf8574-at": {
+  "mark": "f127000bc710ae417b4d",
+  "heard": "At another address, hex 2 1 to hex 2 7, set by the three address pins. A PCF8574 amps starts at hex 3 8.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-pcf8574-write": {
+  "mark": "1ccecd09c700aaf8ed55",
+  "heard": "Sets the eight pins at once, one bit for each, gives weather the chip took it.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "ask/word-pcf8574-read": {
+  "mark": "87feaab50f390b2324c8",
+  "heard": "reads the eight pins at once.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-heapless": {
+  "mark": "323b5ab06180b5aee249",
+  "heard": "Fix size strings and cues in RAM.",
+  "by": "small.en",
+  "alike": 0.893
+ },
+ "ask/crate-embeddedhal": {
+  "mark": "f61c0ec361d9812df683",
+  "heard": "Shared Pin, SPI, Delay and I2C Traits",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-embeddedio": {
+  "mark": "78bb85c25aa1701669e2",
+  "heard": "read and write byte streams.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-micromath": {
+  "mark": "bd81b66465ae7e96ac35",
+  "heard": "small floating point approximations.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-embeddedgraphics": {
+  "mark": "e7d09c11eed2d7fe3bf7",
+  "heard": "graphics, fonts, and shapes for displays.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-ssd1306": {
+  "mark": "253902f15ac038ee53a6",
+  "heard": "Driver for monochrome OLED screens.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-bme280": {
+  "mark": "77be1767a119ae055cb8",
+  "heard": "temperature, humidity, and pressure.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-byteorder": {
+  "mark": "c4f43665c2d61df019ce",
+  "heard": "Pack integers into radio messages.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/crate-nb": {
+  "mark": "ac3f026762877aa46edf",
+  "heard": "non-blacking calls and would black.",
+  "by": "small.en",
+  "alike": 0.931
+ },
+ "ask/threads": {
+  "mark": "774afc0d377d6fb76a37",
+  "heard": "A thread is a line of work that runs beside another, with an operating system switching between them. A small chip has no operating system, so a sketch has one line of work—main and its loop. To do things side by side, it asks in every weather it is time yet, or it uses async tasks, which take turns each time one of them waits.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "ask/dma": {
+  "mark": "91a530f87c303e1eb62a",
+  "heard": "DM is short for direct memory access. It is a part of the chip that moves data between a peripheral and memory by itself, while the processor does something else. A program says where from, where to and how much, and is told when it is done. It is how fast things are fed. Sound, a long strip of lights, a display.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/temperature": {
+  "mark": "94fb508c18f1f9bfc6ae",
+  "heard": "There are many ways to measure temperature, and the Liab libraries have six parts for it. A DS18B20 is on one wire and can go on a long cable. A DHT22 gives humidity too. On the two wires of the bus, there are the LM75, the HT20, the SHT31, and the BME280, which also gives the pressure of the air. Each has a card in the libraries list with its wiring and its lines.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/rtc": {
+  "mark": "2047dfd826e8238dc16c",
+  "heard": "A chip counts time from the moment it starts, and forgets it when the power goes. A real-time clock is a small part with a battery of its own that goes on counting the days and the hours. The DS-3231 is a good one, on the two wires of the bus, and the Liab libraries read it by that name. With Wi-Fi, a board can ask the network for the time instead.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/multimeter": {
+  "mark": "697925a88f5a49c28458",
+  "heard": "A multimeter is the first tool to buy. Set to volts, it tells you whether a part really gets its 3.3 volts. Set to the beep, it tells you whether two points are joined, which finds a loose wire or a wrong row of the breadboard in seconds. Measure before you blame the program, many faults are in the wiring.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/oscilloscope": {
+  "mark": "d84c851814800936ae1a",
+  "heard": "A multimeter shows a voltage that stands still. A signal that changes thousands of times a second needs a tool that draws it over time. An oscilloscope draws the voltage itself with its shape and its noise. A logic analyzer draws only high and low on many wires at once and can name the bytes of a bus for you. A small one costs little and plugs into USB.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/soldering": {
+  "mark": "23c0146c360c801dbd0e",
+  "heard": "Many boards come with their pins loose, and the pins have to be soldered on before the board sits firmly in a breadboard. Heat the pad and the pin together for a second or two, then feed the solder to the joint and not to the iron. A good joint is a small, shiny cone. Work where the air moves and wash your hands after.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/schematic": {
+  "mark": "d8e0f912b9b42125e9fe",
+  "heard": "A schematic is the drawing of a circuit. Each part is a symbol, and each line is a wire. Lines that share a name are joined, even when no line is drawn between them. A printed circuit board, a PCB, is the same circuit made real with copper tracks in place of the wires. Read a schematic from where the power comes in, then follow one signal at a time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/uf2": {
+  "mark": "04d77a73938cd40b73fb",
+  "heard": "an RP2040 takes its program as a file. Started with boot held down, the board shows up on the computer as a small drive, and a file of the kind UF2 that is copied onto it becomes its program. When you press upload, Liab makes that file, asks the board to become a drive, and copies it. A board that does not answer is plugged in again with boot held down.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/espflash": {
+  "mark": "980df0214838e5424a4f",
+  "heard": "Esplash is the program that puts a build onto a chip of the ESP32 family. It talks to a small loader inside the chip over the USB cable, sends the program in pieces, checks them, and restarts the chip. Liab runs it for you when you press upload, and shows what it says in the output tab. When it cannot reach the chip, hold boot and try again.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/sorting": {
+  "mark": "1c727f6a2d75415f7dfa",
+  "heard": "To put values in order, sort them. A slice sorts itself in place with sort unstable, which needs no extra memory and so works on a chip. For another order, give it a rule with sort unstable by. Sorting a few readings and taking the middle one is a good way to ignore one wild value.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/stuck": {
+  "mark": "1e6b180a2859446aef98",
+  "heard": "Everybody gets stuck, and it passes. Make the problem smaller. Take lines out until the program works again, then put them back one at a time. Print the value you are unsure of. Read the first error only, and ask me about its number. And if it still will not move, leave it for 10 minutes. It is surprising how often that is the fix.",
   "by": "small.en",
   "alike": 1.0
  }

@@ -338,7 +338,22 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
 pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
-    Some(if has("could not be opened") && has("No board is waiting for a program") {
+    Some(if has("still holds a placeholder") {
+        // Liyab's own refusal (`placeholders.rs`): an upload was asked for, and the sketch
+        // still says YOUR_WIFI_NAME where the name of a network goes.
+        help(
+            "The name and password of your network are not in yet",
+            "A program that joins Wi-Fi has to be told which network and its password, and only you know them. Where they go, the sketch holds a placeholder in capitals. With a placeholder in it the board could never join, so the sketch was not sent.",
+            &[
+                "Where it says YOUR_WIFI_NAME, put the name of your network, which is also called its SSID. Write it exactly as your phone shows it in its list of networks: capitals and spaces count.",
+                "Where it says YOUR_WIFI_PASSWORD, put the password of that network.",
+                "The board joins 2.4 GHz networks only. If your router has two names, take the one that does not end in 5G.",
+                "Verify works with the placeholders as they are, so the program can be checked before you fill them in.",
+                "Your password is now in the sketch. Put the placeholders back before you give the sketch to somebody else.",
+            ],
+            Some("joining-wifi"),
+        )
+    } else if has("could not be opened") && has("No board is waiting for a program") {
         // A board that takes a file is asked through its port to become a drive. When the
         // port will not open, the board is never asked, and no drive comes. Seen on a real
         // RP2040-Zero on 14 December 2026, and what was said then was only the second half:

@@ -267,32 +267,62 @@ fn string_from(letters: &[(usize, char)], at: usize) -> Option<usize> {
     Some(letters.len())
 }
 
+/// How far the lines a lesson is not about are taken towards the ground they stand on.
+/// They can still be read, and nobody reads them first. It was a little over half until
+/// the owner found, on 14 December 2026, that what a step is about did not stand out
+/// enough.
+const OUT_OF_THE_LIGHT: f32 = 0.6;
+
 /// The program as coloured text for the editor. With `lit`, the first and last line a
-/// lesson is about (counted from one), every other line is dimmed.
-pub fn job(source: &str, font: FontId, lit: Option<(usize, usize)>) -> LayoutJob {
+/// lesson is about (counted from one), every other line is dimmed. `marks` are the words
+/// of the lit lines that the step is about, each from a byte to a byte: they stand on a
+/// ground of ember with a line under them, so that the eye goes to the very word.
+pub fn job(source: &str, font: FontId, lit: Option<(usize, usize)>, marks: &[(usize, usize)]) -> LayoutJob {
     let mut job = LayoutJob::default();
     job.wrap.max_width = f32::INFINITY;
     let mut line = 1;
+    let mut add = |text: &str, colour: Color32, marked: bool| {
+        let mut format = TextFormat {
+            font_id: font.clone(),
+            color: colour,
+            ..Default::default()
+        };
+        if marked {
+            // Brighter than it was, so that it is the brightest thing on its line.
+            format.color = theme::mix(colour, Color32::WHITE, 0.35);
+            format.background = theme::with_alpha(theme::EMBER, 0.30);
+            format.underline = egui::Stroke::new(1.5, theme::EMBER);
+        }
+        job.append(text, 0.0, format);
+    };
     for token in tokens(source) {
         let colour = token.kind.colour();
         // A run that goes over several lines is cut at each line end, so that a line can
         // be dimmed without its neighbours.
+        let mut at = token.start;
         for piece in source[token.start..token.end].split_inclusive('\n') {
             let in_the_light = lit.is_none_or(|(first, last)| line >= first && line <= last);
             let colour = if in_the_light {
                 colour
             } else {
-                theme::mix(colour, theme::CANVAS, 0.52)
+                theme::mix(colour, theme::CANVAS, OUT_OF_THE_LIGHT)
             };
-            job.append(
-                piece,
-                0.0,
-                TextFormat {
-                    font_id: font.clone(),
-                    color: colour,
-                    ..Default::default()
-                },
-            );
+            // And a piece is cut where a mark begins or ends within it.
+            let end = at + piece.len();
+            let mut from = at;
+            while from < end {
+                let mark = marks.iter().find(|(start, stop)| *start < end && *stop > from);
+                let (to, marked) = match mark {
+                    Some((start, _)) if *start > from => (*start, false),
+                    Some((_, stop)) => ((*stop).min(end), true),
+                    None => (end, false),
+                };
+                // A mark never cuts a letter in two.
+                let to = (to..=end).find(|byte| source.is_char_boundary(*byte)).unwrap_or(end);
+                add(&source[from..to], colour, marked);
+                from = to;
+            }
+            at = end;
             if piece.ends_with('\n') {
                 line += 1;
             }
@@ -315,16 +345,18 @@ impl Highlighter {
         source: &str,
         font: FontId,
         lit: Option<(usize, usize)>,
+        marks: &[(usize, usize)],
     ) -> LayoutJob {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
         source.hash(&mut hasher);
         font.size.to_bits().hash(&mut hasher);
         lit.hash(&mut hasher);
+        marks.hash(&mut hasher);
         let key = hasher.finish();
         match &self.job {
             Some(job) if self.key == key => job.clone(),
             _ => {
-                let made = job(source, font, lit);
+                let made = job(source, font, lit, marks);
                 self.key = key;
                 self.job = Some(made.clone());
                 made
@@ -409,8 +441,8 @@ mod tests {
     #[test]
     fn lines_out_of_the_light_are_dimmed_and_the_text_is_unchanged() {
         let source = "let a = 1;\nlet b = 2;\nlet c = 3;\n";
-        let plain = job(source, theme::mono(13.0), None);
-        let lit = job(source, theme::mono(13.0), Some((2, 2)));
+        let plain = job(source, theme::mono(13.0), None, &[]);
+        let lit = job(source, theme::mono(13.0), Some((2, 2)), &[]);
         assert_eq!(plain.text, source);
         assert_eq!(lit.text, source);
         let keyword = Kind::Keyword.colour();
@@ -437,14 +469,58 @@ mod tests {
     }
 
     #[test]
+    fn the_words_a_step_is_about_stand_on_a_ground_of_their_own() {
+        let source = "let pause = 500;\nwait_ms(pause);\n";
+        let from = source.find("wait_ms").unwrap();
+        let marks = [(from, from + "wait_ms".len())];
+        let marked = job(source, theme::mono(13.0), Some((2, 2)), &marks);
+        // The text is what it was: a mark changes how a word looks and not what it says.
+        assert_eq!(marked.text, source);
+        let on_a_ground: Vec<&str> = marked
+            .sections
+            .iter()
+            .filter(|section| section.format.background != Color32::TRANSPARENT)
+            .map(|section| &source[section.byte_range.clone()])
+            .collect();
+        assert_eq!(on_a_ground, ["wait_ms"]);
+        let section = marked
+            .sections
+            .iter()
+            .find(|section| section.byte_range.start == from)
+            .unwrap();
+        assert!(section.format.underline.width > 0.0);
+        assert_ne!(section.format.color, Kind::Function.colour(), "a marked word is brighter");
+        // A mark that begins in the middle of a run cuts the run there, and one that
+        // covers several runs marks each of them: `Board::start()` is five runs.
+        let source = "let mut board = Board::start();\n";
+        let from = source.find("Board").unwrap();
+        let marks = [(from, from + "Board::start()".len())];
+        let marked = job(source, theme::mono(13.0), Some((1, 1)), &marks);
+        let on_a_ground: String = marked
+            .sections
+            .iter()
+            .filter(|section| section.format.background != Color32::TRANSPARENT)
+            .map(|section| &source[section.byte_range.clone()])
+            .collect();
+        assert_eq!(on_a_ground, "Board::start()");
+        assert_eq!(marked.text, source);
+        // The colouring kept for the next frame is made again when the marks change.
+        let mut highlighter = Highlighter::default();
+        highlighter.job_for(source, theme::mono(13.0), Some((1, 1)), &[]);
+        let key = highlighter.key;
+        highlighter.job_for(source, theme::mono(13.0), Some((1, 1)), &marks);
+        assert_ne!(key, highlighter.key);
+    }
+
+    #[test]
     fn the_same_program_is_not_read_twice() {
         let mut highlighter = Highlighter::default();
-        let first = highlighter.job_for("fn main() {}", theme::mono(13.0), None);
+        let first = highlighter.job_for("fn main() {}", theme::mono(13.0), None, &[]);
         let key = highlighter.key;
-        let second = highlighter.job_for("fn main() {}", theme::mono(13.0), None);
+        let second = highlighter.job_for("fn main() {}", theme::mono(13.0), None, &[]);
         assert_eq!(key, highlighter.key);
         assert_eq!(first.text, second.text);
-        highlighter.job_for("fn main() { }", theme::mono(13.0), None);
+        highlighter.job_for("fn main() { }", theme::mono(13.0), None, &[]);
         assert_ne!(key, highlighter.key);
     }
 }

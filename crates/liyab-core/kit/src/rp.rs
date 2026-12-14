@@ -3,14 +3,16 @@
 //!
 //! One thing is more than a few lines. This chip has no serial port to the computer but
 //! its own USB, and USB wants answering all the time. So a small task runs beside the
-//! sketch, on an interrupt, and hands what `println!` wrote to the computer. The coloured
-//! light of a board that has one is driven by a second small task.
+//! sketch, on an interrupt. It hands what `println!` wrote to the computer, and keeps what
+//! was typed there for `heard`. The coloured light of a board that has one is driven by a
+//! second small task.
 
 use core::fmt::Write;
 use core::sync::atomic::{AtomicBool, Ordering};
 
 use embassy_executor::InterruptExecutor;
 use embassy_futures::join::join3;
+use embassy_futures::select::{select, Either};
 use embassy_rp::adc::{self, Adc};
 use embassy_rp::gpio::{AnyPin, Flex, Level, Pull};
 use embassy_rp::interrupt;
@@ -46,8 +48,14 @@ unsafe fn SWI_IRQ_1() {
 
 /// What `println!` wrote and the computer has not taken yet.
 static TO_COMPUTER: Pipe<CriticalSectionRawMutex, 1024> = Pipe::new();
+/// Raised each time the sketch writes, for the task that hands the text over.
+static WRITTEN: Signal<CriticalSectionRawMutex, ()> = Signal::new();
 /// Set when the text piled up and nobody took it: no serial monitor is open.
 static NOBODY_LISTENS: AtomicBool = AtomicBool::new(false);
+/// What was typed at the computer and the sketch has not asked for yet.
+static FROM_COMPUTER: Pipe<CriticalSectionRawMutex, 256> = Pipe::new();
+/// The longest line that is dropped whole when the newest text needs its room.
+const LONGEST_LINE: usize = 160;
 /// The colour the light should show next.
 static COLOUR: Signal<CriticalSectionRawMutex, (u8, u8, u8)> = Signal::new();
 
@@ -94,16 +102,28 @@ async fn usb_task() {
     );
     let class = CdcAcmClass::new(&mut builder, &mut state, 64);
     let mut device = builder.build();
-    let (mut sender, receiver, changes) = class.split_with_control();
+    let (mut sender, mut receiver, changes) = class.split_with_control();
 
     let hand_over = async {
+        let mut text = [0u8; 63];
         loop {
             sender.wait_connection().await;
-            let mut text = [0u8; 63];
-            loop {
-                // One less than a full packet at a time, so that the computer never waits
-                // for a packet that would only say "that was all".
-                let count = TO_COMPUTER.read(&mut text).await;
+            // Nothing to do until the sketch has written. None of it is taken yet.
+            while TO_COMPUTER.is_empty() {
+                WRITTEN.wait().await;
+            }
+            // First a knock: two packets with nothing in them. The second is let in only
+            // when the first was taken, and the computer takes one only while a program
+            // there has the port open. So what follows goes to somebody. Until then the
+            // text stays in the pipe, where the newest lines push out the oldest: a
+            // monitor that is opened late is shown what the board said last.
+            if sender.write_packet(&[]).await.is_err() || sender.write_packet(&[]).await.is_err() {
+                continue;
+            }
+            NOBODY_LISTENS.store(false, Ordering::Relaxed);
+            // One less than a full packet at a time, so that the computer never waits
+            // for a packet that would only say "that was all".
+            while let Ok(count) = TO_COMPUTER.try_read(&mut text) {
                 if sender.write_packet(&text[..count]).await.is_err() {
                     break;
                 }
@@ -111,19 +131,31 @@ async fn usb_task() {
         }
     };
 
-    // A computer that opens the port at 1200 baud and lets go of it is asking for the
-    // loader: the chip then restarts as a drive that takes a new program. It is how a
-    // program is uploaded without a finger on the BOOT button.
-    let listen_for_the_loader = async {
+    // Two things come from the computer. A change to the port: a computer that opens it
+    // at 1200 baud and lets go of it is asking for the loader, and the chip then restarts
+    // as a drive that takes a new program. It is how a program is uploaded without a
+    // finger on the BOOT button. And what is typed there, which is kept for the sketch.
+    let listen = async {
+        let mut typed = [0u8; 64];
+        receiver.wait_connection().await;
         loop {
-            changes.control_changed().await;
-            if receiver.line_coding().data_rate() == 1200 && !receiver.dtr() {
-                embassy_rp::rom_data::reset_to_usb_boot(0, 0);
+            match select(changes.control_changed(), receiver.read_packet(&mut typed)).await {
+                Either::First(()) => {
+                    if receiver.line_coding().data_rate() == 1200 && !receiver.dtr() {
+                        embassy_rp::rom_data::reset_to_usb_boot(0, 0);
+                    }
+                }
+                // What does not fit is left out: a sketch that never asks for what was
+                // typed must not keep the computer waiting.
+                Either::Second(Ok(count)) => {
+                    let _ = FROM_COMPUTER.try_write(&typed[..count]);
+                }
+                Either::Second(Err(_)) => receiver.wait_connection().await,
             }
         }
     };
 
-    join3(device.run(), hand_over, listen_for_the_loader).await;
+    join3(device.run(), hand_over, listen).await;
 }
 
 /// The coloured light: a WS2812, which wants its colour as a train of exact pulses. One of
@@ -177,20 +209,22 @@ impl Write for ToComputer {
             match TO_COMPUTER.try_write(bytes) {
                 Ok(count) => {
                     bytes = &bytes[count..];
-                    NOBODY_LISTENS.store(false, Ordering::Relaxed);
+                    WRITTEN.signal(());
                 }
                 Err(_) => {
-                    // The pipe is full. If nobody has been taking the text, drop it: a
-                    // sketch must not stop because no monitor is open.
-                    if NOBODY_LISTENS.load(Ordering::Relaxed) {
-                        break;
-                    }
-                    let from = micros();
-                    while TO_COMPUTER.is_full() {
-                        if micros() - from > 50_000 {
+                    // The pipe is full. A monitor that is open takes the text within a
+                    // moment, so it is waited for, once.
+                    if !NOBODY_LISTENS.load(Ordering::Relaxed) {
+                        let from = micros();
+                        while TO_COMPUTER.is_full() && micros() - from < 50_000 {}
+                        if TO_COMPUTER.is_full() {
                             NOBODY_LISTENS.store(true, Ordering::Relaxed);
-                            return Ok(());
                         }
+                    }
+                    // Nobody is taking it: no monitor is open. A sketch must not stop
+                    // for that, so the oldest line makes room for the newest.
+                    if NOBODY_LISTENS.load(Ordering::Relaxed) {
+                        drop_the_oldest_line();
                     }
                 }
             }
@@ -199,8 +233,27 @@ impl Write for ToComputer {
     }
 }
 
+/// Takes the oldest line out of the pipe, so that it begins with a whole line again.
+fn drop_the_oldest_line() {
+    let mut one = [0u8; 1];
+    for _ in 0..LONGEST_LINE {
+        if TO_COMPUTER.try_read(&mut one).is_err() || one[0] == b'\n' {
+            break;
+        }
+    }
+}
+
 pub fn print(what: core::fmt::Arguments) {
     let _ = ToComputer.write_fmt(what);
+}
+
+/// One letter of what was typed at the computer, if there is one.
+pub fn typed() -> Option<u8> {
+    let mut one = [0u8; 1];
+    match FROM_COMPUTER.try_read(&mut one) {
+        Ok(1) => Some(one[0]),
+        _ => None,
+    }
 }
 
 /// The button of these boards is BOOTSEL, which is not on a pin: it is on a wire of the

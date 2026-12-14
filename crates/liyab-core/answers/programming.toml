@@ -1,0 +1,205 @@
+# Programming in general, for somebody who is new to it.
+#
+# What Lia answers in Ask when a question is about one of these. `ask` is the ways the
+# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# sentences and holds no code that cannot be said. `more` is shown under it and not
+# spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
+# how she holds herself while she says it, and `see` names the notes beside this one.
+
+[[note]]
+id = "program"
+title = "What a program is"
+ask = "what is a program|what is code|what is programming|how does a program work|what is software|what is firmware|source code"
+say = "A program is a list of exact steps for a processor, which does them one after another, very fast, and never guesses what you meant. You write it as text. A compiler turns the text into the numbers the processor runs. A program that lives in a chip and runs it is also called firmware."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["compiler", "algorithm", "bug"]
+
+[[note]]
+id = "compiler"
+title = "What the compiler does"
+ask = "compiler|compile|what is a compiler|interpreter|compiled vs interpreted|rustc|machine code"
+say = "A compiler reads the whole program and turns it into machine code before it ever runs. It checks a great deal on the way, and Rust's checks more than most. An interpreter, as Python has, reads and runs a line at a time on the device, which is easier to begin with and far slower and larger."
+lesson = "what-a-build-says"
+manner = "idea"
+see = ["program", "errors", "first-build"]
+
+[[note]]
+id = "algorithm"
+title = "An algorithm"
+ask = "algorithm|what is an algorithm|steps to solve|logic|how do i plan a program|flowchart|pseudocode|plan my code"
+say = "An algorithm is a way of doing something, written as steps exact enough that a machine could follow them. Before writing code, say the steps in plain words: read the sensor, if it is dark turn the lamp on, wait, again. If you can say it that way, turning it into Rust is the small part."
+manner = "idea"
+see = ["program", "state-machine", "functions"]
+
+[[note]]
+id = "bug"
+title = "A bug"
+ask = "what is a bug|logic error|runtime error|syntax error|types of errors|wrong output|unexpected behaviour"
+say = "A bug is a program doing what you wrote and not what you meant. There are three kinds. A mistake in the writing, which the compiler refuses. A mistake that stops the program as it runs, which is a panic. And a mistake in the thinking, where it runs happily and does the wrong thing: for that one, print and look."
+lesson = "finding-a-mistake"
+manner = "fix"
+see = ["debugging", "errors", "panic"]
+
+[[note]]
+id = "hex-binary"
+title = "Binary and hexadecimal"
+ask = "binary|hexadecimal|hex|convert binary|convert hex|base 2|base 16|what is 0xFF|bits to number|decimal to binary"
+say = "Binary writes a number with two digits, each one bit: 1 0 1 0 is eight plus two, which is ten. Hexadecimal packs four bits into one digit, 0 to 9 and then A to F, so a byte is exactly two digits: FF is 255. Addresses and registers are given in hexadecimal because the bits can be read straight off."
+more = '''
+let value = 0xA5;          // 1010 0101, or 165
+println!("{:08b} {:02x} {}", value, value, value);
+'''
+lesson = "bits"
+manner = "count"
+see = ["bits", "bytes", "numbers-written"]
+
+[[note]]
+id = "bytes"
+title = "Bits, bytes and kilobytes"
+ask = "byte|bytes|bit vs byte|kilobyte|megabyte|how many bits|size of memory|kb|mb|nibble|word size"
+say = "A bit is one switch: 0 or 1. Eight bits make a byte, which holds a number from 0 to 255 or one plain letter. A kilobyte is about a thousand bytes and a megabyte about a million. A chip with 4 megabytes of flash and 400 kilobytes of RAM is large for a microcontroller."
+lesson = "numbers-have-sizes"
+manner = "count"
+see = ["hex-binary", "flash-ram", "integers"]
+
+[[note]]
+id = "ascii"
+title = "Letters as numbers"
+ask = "ascii|utf8|utf-8|character code|letter to number|char to int|convert digit to number|unicode|encoding"
+say = "To a computer a letter is a number. ASCII is the old table for English: A is 65, a is 97, the digit 0 is 48. UTF-8 extends it to every language and keeps the English part as it was. To turn the letter of a digit into its number, take the letter 0 away from it."
+more = '''
+let digit = b'7' - b'0'; // 7
+'''
+lesson = "text-on-a-chip"
+manner = "count"
+see = ["char", "strings", "bytes"]
+
+[[note]]
+id = "logic"
+title = "And, or, not"
+ask = "truth table|and gate|or gate|logic gates|boolean logic|not gate|xor meaning|logical and|logical or"
+say = "And is true only when both sides are. Or is true when at least one is. Not turns true into false. Exclusive or is true when the two differ. The same four ideas work on a whole condition in an if, and on every bit of a number at once."
+lesson = "bits"
+manner = "count"
+see = ["bool", "bits"]
+
+[[note]]
+id = "precedence"
+title = "What is worked out first"
+ask = "precedence|order of operations|brackets|which operator first|bodmas|pemdas|parentheses in expression"
+say = "Multiplying and dividing come before adding and taking away, as in school, and comparisons come after the arithmetic. Shifts and the bit operators come in an order few people remember. When in doubt, put brackets: they cost nothing and nobody has to wonder."
+more = '''
+let mask = (1 << bit) | other;
+'''
+manner = "count"
+see = ["bits", "division"]
+
+[[note]]
+id = "random"
+title = "Random numbers"
+ask = "random|random number|dice|rng|random between|pick randomly|seed|unpredictable"
+say = "A processor only follows steps, so real chance has to come from outside: noise in the radio, or in an unconnected analog pin. The Liyab libraries have random, which gives a whole number below the one you name. It is fine for a game or a dice, and not for anything that guards a secret."
+more = '''
+let roll = random(6) + 1;
+'''
+lesson = "time-and-printing"
+manner = "count"
+see = ["adc"]
+
+[[note]]
+id = "recursion"
+title = "A function that calls itself"
+ask = "recursion|recursive|function calls itself|factorial|stack overflow recursion|base case"
+say = "A function may call itself to break a job into a smaller one of the same kind, as long as some case ends it. Each call takes room on the stack until it returns. A chip's stack is small, so on a microcontroller a loop is nearly always the better tool."
+lesson = "functions"
+manner = "idea"
+see = ["stack", "functions", "loop"]
+
+[[note]]
+id = "dry"
+title = "Do not repeat yourself"
+ask = "repeat code|duplicate code|dry|clean code|refactor|tidy code|make code shorter|magic number|best practice|good code"
+say = "When the same lines appear a third time, give them a name: make a function of them. When a number means something, give it a name too, as a const. Then a change is made in one place, and the name tells a reader what the lines are for."
+more = '''
+const BLINK_MS: u32 = 500;
+fn blink(lamp: &mut Light) {
+    lamp.toggle();
+    wait_ms(BLINK_MS);
+}
+'''
+lesson = "functions"
+manner = "idea"
+see = ["functions", "constants", "naming"]
+
+[[note]]
+id = "c-vs-rust"
+title = "From C to Rust"
+ask = "c language|pointer|pointers|null pointer|segfault|header file|malloc free|c to rust|printf|struct in c"
+say = "Much carries over from C: structs, functions, loops, bits. What changes is who checks. A pointer becomes a reference that the compiler proves is valid. There is no null: Option says when something may be missing. Memory is given back when its owner goes, with no free to forget. Headers become modules."
+lesson = "who-owns-the-pin"
+manner = "idea"
+see = ["borrowing", "option", "ownership", "why-rust"]
+
+[[note]]
+id = "python-vs-rust"
+title = "From Python to Rust"
+ask = "python|micropython|circuitpython|python to rust|indentation|dynamic typing|def|print in python"
+say = "Python decides types as it runs and reads a line at a time. Rust wants every type settled and the whole program checked before it runs once. So Rust asks more of you at the start and surprises you less afterwards. Blocks are marked by braces and not by how far lines are moved in."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["types", "compiler", "why-rust"]
+
+[[note]]
+id = "git"
+title = "Keeping versions of your work"
+ask = "git|github|version control|backup|undo changes|commit|save versions|share project"
+say = "Version control keeps every state your project has been in, so a change that broke things can be undone and two people can work on one program. Git is the tool nearly everyone uses, and GitHub is a place to keep a copy. Begin with three habits: commit when something works, say what changed, and push."
+manner = "idea"
+see = ["save-sketch"]
+
+[[note]]
+id = "learn"
+title = "How to learn this"
+ask = "how to learn|where do i start|i am a beginner|learn rust|learn embedded|what should i learn first|roadmap|study plan|i don't understand"
+say = "Start with the lessons under Start here, in order: they take an hour and end with a light you made blink. Then follow what you want to build. Read working code before writing your own, change one thing at a time, and guess what will happen before you press Verify. Being wrong about the guess is where the learning is."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["who-is-lia", "debugging"]
+
+[[note]]
+id = "project-ideas"
+title = "Ideas for a first project"
+ask = "project ideas|what can i build|what should i make|beginner project|capstone idea|thesis idea|mini project|what should i build|what should i build first|build first|first project|what to make"
+say = "Good first projects use one input and one output: a night light with a light sensor, a plant that asks for water, a thermometer on a small display, a door that reports when it opens. The Examples list has each of these as a finished sketch to begin from."
+manner = "idea"
+see = ["examples-list", "iot", "analog-sensors"]
+
+[[note]]
+id = "ask-well"
+title = "Asking a good question"
+ask = "how to ask|ask for help|stack overflow|forum|get help|describe my problem"
+say = "Say three things: what you wanted to happen, what happened instead, and the smallest program that shows it. Give the exact words of the error, not a retelling. Very often, cutting the program down to the smallest one that still fails shows you the answer before you have asked."
+manner = "idea"
+see = ["debugging", "errors"]
+
+[[note]]
+id = "sorting"
+title = "Sorting: putting values in order"
+ask = "sort|sorting|sort numbers|sort an array|put in order|order values|smallest first|largest first|median|middle value|sort a list"
+say = "To put values in order, sort them. A slice sorts itself in place with sort_unstable, which needs no extra memory and so works on a chip. For another order, give it a rule with sort_unstable_by. Sorting a few readings and taking the middle one is a good way to ignore one wild value."
+more = '''
+let mut readings = [23, 19, 41, 22, 21];
+readings.sort_unstable();
+let middle = readings[2]; // 22
+'''
+manner = "code"
+see = ["arrays", "slices", "noise"]
+
+[[note]]
+id = "stuck"
+title = "When you are stuck"
+ask = "i am stuck|stuck|i do not understand|i dont understand|i don't get it|confused|i am lost|help me|i need help|this is hard|too hard|i give up"
+say = "Everybody gets stuck, and it passes. Make the problem smaller: take lines out until the program works again, then put them back one at a time. Print the value you are unsure of. Read the first error only, and ask me about its number. And if it still will not move, leave it for ten minutes. It is surprising how often that is the fix."
+manner = "idea"
+see = ["debugging", "errors", "ask-well"]

@@ -1,6 +1,6 @@
 //! MQTT: a sensor that reports to a broker, with every packet built by hand.
 //!
-//! Put the name and the password of your network in the two lines below. The broker here
+//! Put the real name (SSID) and password of your network in the two lines below. The broker here
 //! is a public one for trying things out: anybody can read what you send to it.
 
 #![no_std]
@@ -23,8 +23,8 @@ use static_cell::StaticCell;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const SSID: &str = "the name of your network";
-const PASSWORD: &str = "its password";
+const SSID: &str = "YOUR_WIFI_NAME"; // put the real name of your network here
+const PASSWORD: &str = "YOUR_WIFI_PASSWORD"; // and its real password here
 /// The broker: the post office of MQTT.
 const BROKER: &str = "test.mosquitto.org";
 /// A name for this device. Two devices with one name throw each other out.
