@@ -1,0 +1,81 @@
+id = "a-register-is-a-row-of-switches"
+title = "A register is a row of switches"
+shelf = "chip"
+minutes = 7
+about = "A register is thirty-two switches at one address. A sketch reads the row that drives the pins, and one switch in it follows a pin as the libraries drive it high and low."
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers", "ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG", "RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp"]
+
+[[step]]
+say = "A peripheral is worked through registers. A register is thirty-two switches in a row, at one address. Some of the switches you set, and the chip acts on them. Others the chip sets, and you read them. This sketch reads the row that says what every pin is driven to."
+code = "row"
+
+[[step]]
+say = "This line names the row. The number in it is the address of the row on your chip, and Liyab wrote it in for the board that is chosen at the top. The star says it is an address and not a value, const that we only read from it, and u32 that thirty-two bits live there."
+focus = [10, 12]
+
+[[step]]
+say = "The libraries start the chip and make pin A an output, as you know them to. Nothing here is new yet."
+focus = [16, 17]
+
+[[step]]
+say = "Now the pin is driven high, in the words of the libraries. Then the row is read, and printed as thirty-two ones and noughts. Each figure is one switch, and each switch is one pin: pin nought at the right end, and the higher pins to the left of it."
+focus = [19, 21]
+
+[[step]]
+say = "Reading a place by its address is something Rust cannot check for you: the address might be wrong. So it has to stand inside unsafe, which means I have checked this myself. read_volatile says read it now, every time, even if it seems plain what is there."
+focus = [20, 20]
+
+[[step]]
+say = "Then the pin is driven low and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with nought: it is at the place of pin A."
+focus = [23, 25]
+
+[[step]]
+say = "On a real ESP32-C3 Super Mini, where pin A is pin five, the row is all noughts but for two ones. One of them, at place five, comes and goes: that is pin A. The other, at place eight, stays: that is the pin of the light on that board, which is dark while its pin is high."
+
+[[step]]
+say = "Verify it. With a board, upload it and watch the serial monitor: two lines, again and again, that differ in one figure. High and low were never more than this: one switch in a row."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A register is a row of switches at an address. Each switch has its place, counted from the right, and each means one thing."
+
+[step.quiz]
+ask = "In the row for the pins, which figure belongs to pin nought?"
+choices = ["The one at the right end.", "The one at the left end.", "None. Counting begins at one."]
+right = 0
+why = "Bits are counted from the right, beginning with nought. The figure at place five is the sixth from the right."
+
+[code.row]
+kit = '''
+//! A register is a row of switches: reading the row that drives the pins.
+//!
+//! Nothing needs to be wired. Upload it and open the serial monitor.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+/// The row of switches that says what each pin is driven to, by its
+/// address on the {{CHIP}}. Liyab wrote it in for the board you chose.
+const PINS: *const u32 = {{PINS_OUT}} as *const u32;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let mut pin = board.output(PIN_A);
+    loop {
+        pin.high();
+        let row = unsafe { PINS.read_volatile() };
+        println!("pin {} high: {:#034b}", PIN_A, row);
+        wait_ms(1500);
+        pin.low();
+        let row = unsafe { PINS.read_volatile() };
+        println!("pin {} low:  {:#034b}", PIN_A, row);
+        wait_ms(1500);
+    }
+}
+'''

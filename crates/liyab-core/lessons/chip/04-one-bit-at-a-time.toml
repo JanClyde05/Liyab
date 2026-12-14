@@ -1,0 +1,79 @@
+id = "one-bit-at-a-time"
+title = "Setting, clearing and toggling one bit"
+shelf = "chip"
+minutes = 7
+about = "The four moves on a register: set a bit, clear it, flip it, and ask whether it is set. And why most chips have a row that sets and a row that clears."
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "Discovery: Registers, and RTRM: reading the reference manual", "The Rust Reference: Arithmetic and logical binary operators", "ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A register holds many switches, and you nearly always want to change one of them and leave the rest alone. There are four moves: set a bit, clear it, flip it, and ask whether it is set. This sketch makes them on a row of eight, so that every figure fits on a line."
+code = "bits"
+
+[[step]]
+say = "The row begins with two switches on: bit six and bit nought. Bits are counted from the right, beginning with nought."
+focus = [14, 15]
+
+[[step]]
+say = "To set a bit, make a number with a one at that place and noughts everywhere else: a one, pushed three places to the left. Then join it to the row with the bar, which is called OR. It turns a switch on where either side has a one, so bit three comes on, and every other switch stays as it was."
+focus = [16, 17]
+
+[[step]]
+say = "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called AND. It keeps a switch on only where both sides have a one. The number that was turned over has a nought at one place only, so only that switch goes off."
+focus = [18, 19]
+
+[[step]]
+say = "To flip a bit, use the little roof, which is called XOR, short for exclusive or. It changes a switch where the other side has a one, and leaves it alone where the other side has a nought."
+focus = [20, 21]
+
+[[step]]
+say = "And to ask whether a bit is set, use the ampersand once more, with the one-bit number as it is. It keeps the one switch you ask about and drops the rest. If anything is left, the switch was on. If nothing is left, it was off."
+focus = [22, 23]
+
+[[step]]
+say = "Each of the first three moves reads the row, changes it, and writes it back: three steps. On a chip, something else may change the row between the reading and the writing, and that change is then lost. So for the row of the pins, most chips have two more rows beside it: one in which a one sets a switch, and one in which a one clears it. One write, and nothing to lose. The next lesson uses them."
+
+[[step]]
+say = "Verify it. With a board, upload it and read the five lines. They end with true: bit three was set in the second line, and nothing after it touched that switch."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Four moves. The bar sets a bit. The ampersand with a number turned over clears it. The little roof flips it. The ampersand alone asks about it. One bit each time, and the others untouched."
+
+[step.quiz]
+ask = "Which line clears bit 4 of row and leaves the other bits alone?"
+choices = ["row &= !(1 << 4);", "row = 0;", "row |= 1 << 4;"]
+right = 0
+why = "The number that is turned over has a nought at place four and ones everywhere else, and AND keeps a switch only where both sides have a one. The second line clears every bit, and the third sets bit four."
+
+[code.bits]
+kit = '''
+//! One bit at a time: set it, clear it, flip it, and ask whether it is set.
+//!
+//! Nothing needs to be wired. Upload it and open the serial monitor.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let _board = Board::start();
+    loop {
+        let mut row: u8 = 0b0100_0001;
+        println!("to begin with   {:#010b}", row);
+        row |= 1 << 3;
+        println!("bit 3 set       {:#010b}", row);
+        row &= !(1 << 6);
+        println!("bit 6 cleared   {:#010b}", row);
+        row ^= 1 << 0;
+        println!("bit 0 flipped   {:#010b}", row);
+        let set = row & (1 << 3) != 0;
+        println!("is bit 3 set?   {}", set);
+        wait_ms(4000);
+    }
+}
+'''

@@ -3,7 +3,7 @@
 Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change
 `shelves.toml` or a lesson file and run the tool again.
 
-**153 lessons are written. 392 are planned in all.** A lesson counts as written when its file is
+**158 lessons are written. 392 are planned in all.** A lesson counts as written when its file is
 there, every program in it builds, and the tests of the lessons pass. The others are titles: they say what
 will be taught, in the order it will be taught, so that nothing is forgotten.
 
@@ -15,7 +15,7 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 | The window, part by part | 13 | 1 |
 | The Liyab libraries | 13 | 3 |
 | Rust from nothing, on a chip | 27 | 8 |
-| How a microcontroller works | 0 | 30 |
+| How a microcontroller works | 5 | 25 |
 | Pins, buses and parts, one by one | 59 | 12 |
 | The ESP32 and the internet of things | 21 | 64 |
 | Async and Embassy | 9 | 16 |
@@ -123,11 +123,11 @@ The language, in the order of The Rust Programming Language, but every idea is s
 
 What is under the HAL: memory, registers, start-up, interrupts. The Embedded Rust Book and the Embedonomicon, taken apart into lessons.
 
-- What is inside the chip: processor, flash, RAM, peripherals
-- The memory map: everything has an address
-- A register is a row of switches
-- Setting, clearing and toggling one bit
-- Blink with no HAL: writing to the address yourself
+- **What is inside the chip: processor, flash, RAM, peripherals** (6 min, written). The four parts of every microcontroller, and a sketch that asks the chip itself how wide its processor is and how fast it counts. *Draws on: The Embedded Rust Book: Hardware; Discovery: Meet your hardware; ESP32-C3 Series Datasheet: functional block diagram; RP2040 Datasheet: chapter 2, System description; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **The memory map: everything has an address** (7 min, written). Every byte the processor can reach has a number. A sketch prints the addresses of four of its own things, and the first figures say whether each lives in flash or in RAM. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: Memory layout; ESP32-C3 Technical Reference Manual: System and Memory; RP2040 Datasheet: section 2.2, Address map; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **A register is a row of switches** (7 min, written). A register is thirty-two switches at one address. A sketch reads the row that drives the pins, and one switch in it follows a pin as the libraries drive it high and low. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers; ESP32-C3 Technical Reference Manual: IO MUX and GPIO Matrix, register GPIO_OUT_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers, GPIO_OUT; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **Setting, clearing and toggling one bit** (7 min, written). The four moves on a register: set a bit, clear it, flip it, and ask whether it is set. And why most chips have a row that sets and a row that clears. *Draws on: The Embedded Rust Book: Memory Mapped Registers; Discovery: Registers, and RTRM: reading the reference manual; The Rust Reference: Arithmetic and logical binary operators; ESP32-C3 Technical Reference Manual: GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **Blink with no HAL: writing to the address yourself** (8 min, written). The sketch drives a pin with its own hands: it writes a one into the row that sets and the row that clears, and reads the pins back to see that it worked. *Draws on: The Embedded Rust Book: Memory Mapped Registers; The Embedonomicon: the smallest no_std program; ESP32-C3 Technical Reference Manual: GPIO_OUT_REG, GPIO_OUT_W1TS_REG, GPIO_OUT_W1TC_REG; RP2040 Datasheet: section 2.3.1.7, SIO registers GPIO_OUT, GPIO_OUT_SET, GPIO_OUT_CLR; The crates esp32c3 0.34.0 and rp-pac 7.0.0, for the addresses; Run on a real ESP32-C3 Super Mini on 14 December 2026.*
 - Why volatile: the compiler must not be clever here
 - The peripheral access crate: registers with names
 - From registers to a HAL: the same blink at three levels

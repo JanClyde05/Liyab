@@ -47,6 +47,11 @@ folder beside your sketch when it builds, so you can open it and read it. Each w
 few lines over the chip's own library (esp-hal on an ESP32, embassy-rp on an RP2040). When
 a program outgrows them, the libraries underneath are still there to use.
 
+And what you build with them is yours. The application may not be sold, but the libraries
+have a licence of their own, the MIT License, which is in that folder as `LICENSE`: a
+program made with them, and the examples and the programs of the lessons with it, may be
+used, shared and sold.
+
 ## 2. A sketch, line by line
 
     #![no_std]

@@ -433,6 +433,46 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(all_well)
 }
 
+/// A program that a lesson shows, as Liyab writes it for a board: printed, or written to
+/// a file. With it, what is put on a real board is the very text a student is given.
+///
+/// `liyab-check program LESSON [NAME] [--to FILE] [--board ID]`. Without a name it is the
+/// first program the lesson names.
+fn lesson_program(args: &[String]) -> Result<bool, String> {
+    let word = |at: usize| args.get(at).filter(|word| !word.starts_with("--"));
+    let id = word(1).ok_or("Which lesson? liyab-check program LESSON [NAME] [--to FILE] [--board ID]")?;
+    let lesson = lessons::find(id).ok_or_else(|| format!("There is no lesson called '{id}'."))?;
+    let board = board_named(args)?;
+    if !lesson.fits(board.family) {
+        return Err(format!("The lesson '{id}' is not for the {}.", board.name));
+    }
+    let name = match word(2) {
+        Some(name) => name.clone(),
+        None => lesson
+            .steps
+            .iter()
+            .find_map(|step| step.code.clone())
+            .ok_or_else(|| format!("The lesson '{id}' shows no program."))?,
+    };
+    let source = lesson.code_for(&name, board).ok_or_else(|| {
+        let names: Vec<&str> = lesson.code.keys().map(String::as_str).collect();
+        format!(
+            "The lesson '{id}' has no program '{name}' for the {}. It has: {}.",
+            board.name,
+            names.join(", ")
+        )
+    })?;
+    match argument(args, "--to") {
+        Some(file) => std::fs::write(&file, &source)
+            .map(|_| true)
+            .map_err(|error| format!("{file}: {error}")),
+        None => {
+            print!("{source}");
+            Ok(true)
+        }
+    }
+}
+
 fn build_file(args: &[String], paths: &Paths) -> Result<bool, String> {
     let file = args
         .get(1)
@@ -625,6 +665,7 @@ fn main() -> ExitCode {
         Some("examples") => check_examples(&args, &paths),
         Some("libraries") => check_libraries(&args, &paths),
         Some("lessons") => check_lessons(&args, &paths),
+        Some("program") => lesson_program(&args),
         Some("build") => build_file(&args, &paths),
         Some("upload") => upload_file(&args, &paths),
         Some("listen") => listen(&args, &paths),
@@ -648,7 +689,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

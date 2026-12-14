@@ -53,6 +53,9 @@ PLAN = {
     'board-bluepill-built.png': 'b8-05-bluepill-built.png',
     'libraries-in-use.png': 'l9-04-servo-built.png',
     'opening-she-sends-it.png': '09-intro-2.6.png',
+    'lesson-on-the-chip.png': '17-three-rows-by-their-addresses.png',
+    'lesson-another-chip.png': '17-the-same-lesson-for-another-chip.png',
+    'ask-the-shelf.png': '17-ask-knows-the-shelf.png',
 }
 # The window on real boards. These are taken by the scripts of tools\hardware, which need the
 # boards plugged in, so they are of the last time that was done and not of the last run.
@@ -87,36 +90,119 @@ HEARD = [
 ]
 
 
-def same(first, second):
+# The parts of the window in which nothing breathes or blinks: the bar at the top, the rail
+# and the list at the left, the bar at the bottom. Each as shares of the width and the height.
+STILL = [(0.0, 0.0, 1.0, 0.065), (0.0, 0.065, 0.2, 0.83), (0.0, 0.966, 1.0, 1.0)]
+
+
+def apart(one, other, size):
+    """How far two pictures are apart: the mean difference of their pixels, made small first."""
+    small_one = one.resize(size, Image.BILINEAR).tobytes()
+    small_other = other.resize(size, Image.BILINEAR).tobytes()
+    return sum(abs(a - b) for a, b in zip(small_one, small_other)) / len(small_one)
+
+
+def same(first, second, window=True):
     """Whether two picture files show the same thing.
 
     Two pictures of the same moment are never the same pixel for pixel: Lia breathes, a caret
     blinks, a spark has moved on. So both are made small, and they count as the same when
-    their pixels differ by less than a quarter of a step of brightness on average. A word
-    that changed, or a list with one more row, is well above that.
+    their pixels differ by less than a quarter of a step of brightness on average.
+
+    That alone is too coarse for a picture of the window. On 14 December 2026 the first
+    picture of the README showed a port that Liyab no longer chooses, and a list of lessons
+    that was five lessons short, and by that measure it was "the same": one word in the bar
+    at the top is a twentieth of a step. So the parts of the window where nothing moves are
+    held on their own, a quarter of their size, and there a single letter counts. A picture
+    in which a lesson's light stands in one of those parts is taken anew at every run,
+    because the light moves. With `window=False` only the whole is compared: for a sheet put
+    together from several pictures.
     """
     if not first.exists() or not second.exists():
         return False
     with Image.open(first) as one, Image.open(second) as other:
         if one.size != other.size:
             return False
-        small_one = one.convert('RGB').resize((192, 108), Image.BILINEAR).tobytes()
-        small_other = other.convert('RGB').resize((192, 108), Image.BILINEAR).tobytes()
-    apart = sum(abs(a - b) for a, b in zip(small_one, small_other)) / len(small_one)
-    return apart < 0.25
+        one = one.convert('RGB')
+        other = other.convert('RGB')
+        if apart(one, other, (192, 108)) >= 0.25:
+            return False
+        if window:
+            width, height = one.size
+            for left, top, right, bottom in STILL:
+                box = (int(left * width), int(top * height), int(right * width), int(bottom * height))
+                size = (max(1, (box[2] - box[0]) // 4), max(1, (box[3] - box[1]) // 4))
+                if apart(one.crop(box), other.crop(box), size) >= 0.02:
+                    return False
+    return True
 
 
-def keep(picture, name, changed):
+def keep(picture, name, changed, window=False):
     """Saves a picture that was put together here, and notes whether it is a new one."""
     path = PICTURES / name
     fresh = PICTURES / (name + '.new.png')
     picture.save(fresh)
-    if same(fresh, path):
+    if same(fresh, path, window=window):
         # The one that is there shows the same: it stays.
         fresh.unlink()
     else:
         changed.append(name)
         fresh.replace(path)
+
+
+# What the tool that uploads to an ESP32 writes before the own number of the board.
+NUMBER_LABEL = 'MAC address:'
+# The text of the Output tab: JetBrains Mono at 11.5 points, a point to a pixel in a run.
+OUTPUT_FONT = (ROOT / 'assets' / 'fonts' / 'JetBrainsMono-Regular.ttf', 11.5)
+
+
+def alike(one, other):
+    """How alike two rows of grey values are, from -1 to 1."""
+    mean_one = sum(one) / len(one)
+    mean_other = sum(other) / len(other)
+    top = sum((a - mean_one) * (b - mean_other) for a, b in zip(one, other))
+    spread = (sum((a - mean_one) ** 2 for a in one) * sum((b - mean_other) ** 2 for b in other)) ** 0.5
+    return top / spread if spread else 0.0
+
+
+def without_the_number_of_the_board(picture):
+    """A picture of the window with the own number of a board painted over, and whether
+    anything was painted.
+
+    After an upload to an ESP32 the Output tab shows what the tool wrote, and one line of
+    it is the own number of the board, its MAC address. The pictures of the documents are
+    of the owner's own board, and that number is his. So the line is found by its label,
+    drawn here in the typeface of the Output tab and held against the picture, and what
+    follows the label is painted over with the words "(not shown here)". It is the one
+    place where a picture of these pages is not as the program drew it. The program
+    itself shows the number: it is the student's own board on the student's own screen.
+    """
+    font = ImageFont.truetype(str(OUTPUT_FONT[0]), OUTPUT_FONT[1])
+    left, top, right, bottom = font.getbbox(NUMBER_LABEL)
+    label = Image.new('L', (right - left + 2, bottom - top + 2), 0)
+    ImageDraw.Draw(label).text((1 - left, 1 - top), NUMBER_LABEL, font=font, fill=255)
+    wanted = list(label.tobytes())
+    picture = picture.convert('RGB')
+    grey = picture.convert('L')
+    width, height = grey.size
+    # The lines of the Output tab begin a little right of the list at the left.
+    first = int(width * 0.243) - 4
+    best, place = 0.0, None
+    for x in range(first, first + 9):
+        column = grey.crop((x, 0, x + label.width, height)).tobytes()
+        for y in range(height // 3, height - label.height):
+            start = y * label.width
+            score = alike(column[start:start + len(wanted)], wanted)
+            if score > best:
+                best, place = score, (x, y)
+    if best < 0.55:
+        return picture, False
+    x, y = place
+    ground = picture.getpixel((x - 6, y + label.height // 2))
+    pen = ImageDraw.Draw(picture)
+    pen.rectangle((x + label.width + 1, y - 2, x + label.width + 300, y + label.height + 2), fill=ground)
+    pen.text((x + label.width + 50, y + 1 - top), '(not shown here)', font=font, fill=(130, 132, 148))
+    return picture, True
 
 
 def moments_sheet(run):
@@ -224,12 +310,19 @@ def main(arguments):
         shutil.copyfile(lock, PICTURES / 'port-lock.png')
     # And so is the window on real boards, by the scripts of tools\hardware.
     real = 0
+    hidden = []
     for name, source in REAL.items():
         taken = SHOTS / source
         if taken.exists():
-            if not same(taken, PICTURES / name):
-                changed.append(name)
-                shutil.copyfile(taken, PICTURES / name)
+            with Image.open(taken) as picture:
+                shown, painted = without_the_number_of_the_board(picture)
+            if painted:
+                # A picture that was painted is always written: what is painted is small,
+                # and the measure of "the same" would let the number stand.
+                hidden.append(name)
+                shown.save(PICTURES / name)
+            else:
+                keep(shown, name, changed, window=True)
             real += 1
     if '--sound' in arguments:
         folder = arguments[arguments.index('--sound') + 1]
@@ -241,6 +334,8 @@ def main(arguments):
     print(f'{total} pictures of the run in {run} were held against the ones in the documents.')
     if real:
         print(f'{real} pictures of the window on real boards, from {SHOTS}, as well.')
+    for name in hidden:
+        print(f'The own number of the board is painted over in docs\\pictures\\{name}.')
     if changed:
         verb = 'is' if len(changed) == 1 else 'are'
         print(f'{len(changed)} {verb} not what they were, and were taken anew. Look at each:')

@@ -1,0 +1,75 @@
+id = "what-is-inside-the-chip"
+title = "What is inside the chip: processor, flash, RAM, peripherals"
+shelf = "chip"
+minutes = 6
+about = "The four parts of every microcontroller, and a sketch that asks the chip itself how wide its processor is and how fast it counts."
+sources = ["The Embedded Rust Book: Hardware", "Discovery: Meet your hardware", "ESP32-C3 Series Datasheet: functional block diagram", "RP2040 Datasheet: chapter 2, System description", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The small black square on your board is a whole computer. It has four parts: a processor that does the work, flash that keeps the program, RAM for what the program is working on, and peripherals, the parts that reach the world outside. This sketch asks the chip about itself."
+code = "inside"
+
+[[step]]
+say = "Flash is where your program lives. It keeps what is written to it when the power goes, which is why a board still blinks after a night in a drawer. Every time you verify, the last line at the bottom says how much of the flash your program takes."
+show = "output"
+
+[[step]]
+say = "RAM is the desk the program works on. It is fast, it is small, and it is wiped when the power goes. A PC has thousands of millions of bytes of it. The chips on these boards have between twenty thousand and half a million. That is why a program for a chip is careful with what it keeps."
+
+[[step]]
+say = "The processor takes its orders one at a time, and works on numbers of a fixed width. These two lines ask how wide: the size of an address in bytes, times eight. On every board Liyab builds for, the answer is thirty-two bits."
+focus = [15, 17]
+
+[[step]]
+say = "And how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32-C3 got to fifty-nine thousand."
+focus = [18, 24]
+
+[[step]]
+say = "The peripherals are everything else in the chip: the pins, the timers, the converter that measures a voltage, the buses that parts talk on, and on an ESP32 the radio. The processor does not reach them by magic. Each one is a handful of numbered places, and the next lessons open them up."
+
+[[step]]
+say = "Verify it. With a board, upload it and open the serial monitor: the chip says its name, the width of its processor, and how far it counted."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Four parts: a processor, flash, RAM and peripherals. The program is kept in one of them and works in another."
+
+[step.quiz]
+ask = "The power goes off and comes back. What is still there?"
+choices = ["The program, because flash keeps what is written to it.", "The values the program was working on, because RAM keeps them.", "Nothing. The board has to be uploaded to again."]
+right = 0
+why = "Flash keeps the program without power. RAM is wiped, so the program starts again from its first line, with fresh values."
+
+[code.inside]
+kit = '''
+//! What is inside the chip: it says what it is, and how fast it counts.
+//!
+//! Nothing needs to be wired. Upload it and open the serial monitor.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let _board = Board::start();
+    loop {
+        println!("This is the {}.", liyab::BOARD);
+        // An address fills one word of the processor. Eight bits to a byte.
+        let bits = 8 * core::mem::size_of::<usize>();
+        println!("Its processor works with {} bits at a time.", bits);
+        // Count for a tenth of a second, and see how far it gets.
+        let started = millis();
+        let mut count: u32 = 0;
+        while millis() - started < 100 {
+            count += 1;
+        }
+        println!("In a tenth of a second it counted to {}.", count);
+        wait_ms(3000);
+    }
+}
+'''

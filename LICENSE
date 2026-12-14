@@ -6,9 +6,14 @@ Required Notice: Copyright (c) 2026 Jan Clyde T. Talosig (https://github.com/Jan
 Liyab is free and may not be sold. In short: anyone may use it, read how it is made,
 change it and hand it on, for any purpose that earns no money. Schools, universities and
 other public bodies may use it however they are funded. Selling Liyab, a changed copy of
-it, or a program built on it, is not allowed. A sketch a person writes with Liyab is their
-own. The Liyab libraries, which Liyab compiles into the program of a sketch that uses
-them, stay under these terms. Whoever needs more than that asks its creator.
+it, or another application made from it, is not allowed. Whoever needs more than that asks
+its creator.
+
+What a person builds with Liyab, a sketch and the program of it for a chip, is their own:
+to use, to share and to sell. So that it can be, three parts of Liyab are not under the
+terms below but under the MIT License, in the file LICENSE-MIT: the Liyab libraries, which
+Liyab compiles into the program of a sketch that uses them, the examples, and the programs
+that the lessons show.
 
 That summary is not the licence. The terms are those of the PolyForm Noncommercial
 License 1.0.0, which follow word for word; where the summary and the terms differ, the

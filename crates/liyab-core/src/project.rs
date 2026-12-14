@@ -462,6 +462,12 @@ const KIT_FILES: &[(&str, &str)] = &[
     ("host.rs", include_str!("../kit/src/host.rs")),
 ];
 
+/// The licence of the kit, which is written beside it: the MIT License. The application
+/// has another, which does not let it be sold. The libraries are compiled into every
+/// program a student builds with them, so theirs is one that leaves that program the
+/// student's own. The owner decided so on 14 December 2026.
+const KIT_LICENCE: &str = include_str!("../kit/LICENSE");
+
 /// The source of one file of the kit, by its name: `parts.rs`. The guide to the
 /// libraries is read from these.
 pub(crate) fn kit_source(name: &str) -> Option<&'static str> {
@@ -1241,11 +1247,13 @@ pub fn kit_manifest(board: &Board) -> String {
     format!(
         r#"# The Liyab kit: short words for a first program. Liyab wrote this crate beside the
 # sketch, for the {board}. Everything in it can be read: start with src/lib.rs.
+# It is yours to build on, and what you build with it is yours: see LICENSE.
 
 [package]
 name = "liyab"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [lib]
 path = "src/lib.rs"
@@ -1590,6 +1598,8 @@ pub fn write(
             return Err(format!("The Liyab kit is not written for the {} yet.", board.name));
         }
         files.push(("liyab/Cargo.toml".to_string(), kit_manifest(board)));
+        // The licence of the kit goes with it: what is built with it is the student's.
+        files.push(("liyab/LICENSE".to_string(), KIT_LICENCE.to_string()));
         files.push(("liyab/src/board.rs".to_string(), kit_board_rs(board)?));
         for (name, text) in KIT_FILES {
             files.push((format!("liyab/src/{name}"), text.to_string()));
@@ -1825,8 +1835,34 @@ mod tests {
             for file in ["lib.rs", "parts.rs", "soft_i2c.rs", "esp.rs", "rp.rs", "host.rs"] {
                 assert!(project.dir.join("liyab").join("src").join(file).is_file(), "{id} {file}");
             }
+            // The kit comes with its licence, which leaves what is built with it the
+            // student's own: the MIT License, in the manifest and as a file.
+            assert_eq!(kit["package"]["license"].as_str(), Some("MIT"), "{id}");
+            let licence = read("liyab/LICENSE");
+            assert!(licence.starts_with("The Liyab libraries"), "{id}");
+            assert!(licence.contains("MIT License") && licence.contains("Jan Clyde T. Talosig"), "{id}");
+            assert!(licence.contains("to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"), "{id}");
         }
         let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn the_three_parts_that_go_into_a_sketch_have_the_licence_that_frees_it() {
+        // The same words in the three places a person may look: beside the libraries,
+        // beside the examples, and at the top of the repository.
+        let of_the_kit = KIT_LICENCE;
+        let of_the_examples = include_str!("../examples-for-boards/LICENSE");
+        let at_the_top = include_str!("../../../LICENSE-MIT");
+        let terms = |text: &'static str| text.split_once("MIT License\n").expect("the MIT License is in it").1;
+        assert_eq!(terms(of_the_kit), terms(of_the_examples));
+        assert_eq!(terms(of_the_kit), terms(at_the_top));
+        for part in ["the Liyab libraries", "the examples", "the programs that the lessons show"] {
+            assert!(at_the_top.contains(part), "{part}");
+        }
+        // And the licence of the application says so, where it says what may not be sold.
+        let of_the_application = include_str!("../../../LICENSE");
+        assert!(of_the_application.contains("LICENSE-MIT"));
+        assert!(of_the_application.contains("PolyForm Noncommercial License 1.0.0"));
     }
 
     #[test]

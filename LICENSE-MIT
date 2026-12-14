@@ -1,0 +1,35 @@
+The parts of Liyab that go into what you build
+
+Three parts of Liyab are not under the PolyForm Noncommercial License of the application
+(the file LICENSE) but under the MIT License below, so that what a person builds with
+Liyab is theirs, to use, to share and to sell:
+
+  - the Liyab libraries: crates/liyab-core/kit, the crate `liyab` that Liyab writes beside
+    a sketch and compiles into its program;
+  - the examples: crates/liyab-core/examples-for-boards;
+  - the programs that the lessons show: the text under `[code.` in the files of
+    crates/liyab-core/lessons. What Lia says in a lesson is part of the application.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Jan Clyde T. Talosig
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

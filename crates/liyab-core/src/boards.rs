@@ -478,9 +478,65 @@ impl Board {
         }
     }
 
+    /// The three rows of switches through which a program drives the pins of this
+    /// board's chip, each by its address: the row that says what every pin is driven
+    /// to, the row in which a 1 drives a pin high, and the row in which a 1 drives it
+    /// low. They hold the pins numbered below 32, one bit a pin, at the place of its
+    /// number. `None` for a chip that keeps its pins another way: an STM32 has a set of
+    /// rows for every port of sixteen pins.
+    ///
+    /// The addresses are read out of the crates that name the registers of each chip, as
+    /// they lie on the computer this was written on: esp32c3 0.34.0, esp32c6 0.25.0,
+    /// esp32 0.42.0, esp32s2 0.33.0 and esp32s3 0.37.0 (the block GPIO, and in it `out`
+    /// at 0x04, `out_w1ts` at 0x08, `out_w1tc` at 0x0c), and rp-pac 7.0.0 (the block SIO
+    /// at 0xd000_0000, and in it the pins at 0x10: the value, set at 0x04, clear at
+    /// 0x08). Those of the ESP32-C3 were then read and written on a real chip, on 14
+    /// December 2026: a 1 written to 0x6000_4008 showed in the row at 0x6000_4004.
+    pub fn pin_rows(&self) -> Option<PinRows> {
+        let block = match self.chip_name {
+            "esp32c3" | "esp32s3" => 0x6000_4000,
+            "esp32c6" => 0x6009_1000,
+            "esp32" => 0x3FF4_4000,
+            "esp32s2" => 0x3F40_4000,
+            "rp2040" => {
+                return Some(PinRows {
+                    out: 0xD000_0010,
+                    set: 0xD000_0014,
+                    clear: 0xD000_0018,
+                })
+            }
+            _ => return None,
+        };
+        Some(PinRows {
+            out: block + 0x04,
+            set: block + 0x08,
+            clear: block + 0x0C,
+        })
+    }
+
+    /// The pin a program can drive by writing to those rows itself, once the libraries
+    /// have started the board: its name, its number, and whether it is the pin of the
+    /// light. It is the light where the light is a plain one, which the libraries make
+    /// an output as they start. Where the light wants data, as a coloured one does, it
+    /// is pin A, which the sketch asks the libraries to make an output.
+    pub fn raw_pin(&self) -> Option<(&'static str, u8, bool)> {
+        self.pin_rows()?;
+        let plain = self.led.filter(|led| !led.pixel).map(|led| (led.pin, true));
+        let (name, is_light) = plain.or_else(|| self.wires().map(|wires| (wires.pin_a, false)))?;
+        let number = pin_number(name).filter(|number| *number < 32)?;
+        Some((name, number, is_light))
+    }
+
     /// What goes where a sketch says `{{LED}}`, `{{LED_ON}}`, `{{LED_OFF}}`, `{{BUTTON}}`,
     /// and where it names a job of [`Wires`]: `{{SDA}}`, `{{ANALOG}}`, `{{PIN_A}}`.
     /// `{{ADC_MAX}}` is the largest number the converter of the chip gives.
+    ///
+    /// For the lessons that write to the chip with no library between, there are the
+    /// addresses of [`Board::pin_rows`], `{{PINS_OUT}}`, `{{PINS_SET}}` and
+    /// `{{PINS_CLEAR}}`, and the pin of [`Board::raw_pin`]: `{{RAW_PIN}}` is its number,
+    /// `{{RAW_PIN_NAME}}` says which pin it is, and `{{RAW_SETUP}}` is the three lines in
+    /// which the libraries start the board and make that pin an output. Three lines on
+    /// every board, so that a lesson lights the same lines whatever board is chosen.
     pub fn fill(&self, text: &str) -> String {
         let led = self.led.map(|led| led.pin).unwrap_or("GPIO2");
         let low = self.led.map(|led| led.lit_when_low).unwrap_or(false);
@@ -503,8 +559,41 @@ impl Board {
             }
             filled = filled.replace("{{ADC_MAX}}", &wires.adc_max.to_string());
         }
+        if let (Some(rows), Some((name, number, is_light))) = (self.pin_rows(), self.raw_pin()) {
+            let address = |at: u32| format!("0x{:04X}_{:04X}", at >> 16, at & 0xFFFF);
+            let (which, setup) = if is_light {
+                (
+                    format!("{name}, the pin of the light"),
+                    "    // The libraries start the chip. In starting it they made the pin of\n    // the light an output: that is all they do here.\n    let _board = Board::start();",
+                )
+            } else {
+                (
+                    format!("{name}, pin A of this board"),
+                    "    // The libraries start the chip and make pin A an output. That is all.\n    let mut board = Board::start();\n    let _pin = board.output(PIN_A);",
+                )
+            };
+            filled = filled
+                .replace("{{PINS_OUT}}", &address(rows.out))
+                .replace("{{PINS_SET}}", &address(rows.set))
+                .replace("{{PINS_CLEAR}}", &address(rows.clear))
+                .replace("{{RAW_PIN}}", &number.to_string())
+                .replace("{{RAW_PIN_NAME}}", &which)
+                .replace("{{RAW_SETUP}}", setup);
+        }
         filled
     }
+}
+
+/// The addresses of the three rows of switches for the pins of a chip: see
+/// [`Board::pin_rows`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PinRows {
+    /// What every pin is driven to. Reading it shows the switches as they stand.
+    pub out: u32,
+    /// A 1 written here drives the pin at that place high. A 0 changes nothing.
+    pub set: u32,
+    /// A 1 written here drives the pin at that place low. A 0 changes nothing.
+    pub clear: u32,
 }
 
 const ESP_NATIVE_USB: Usb = usb(0x303A, 0x1001);
@@ -1140,6 +1229,54 @@ mod tests {
         let count = ids.len();
         ids.dedup();
         assert_eq!(ids.len(), count, "two boards share an id");
+    }
+
+    #[test]
+    fn the_rows_of_switches_of_every_chip_are_where_its_register_crate_has_them() {
+        // Board, the row that is read, and the pin a sketch drives through it. The
+        // addresses are the ones the crates of the chips have (see `Board::pin_rows`):
+        // a wrong one here is a program that writes to a place it knows nothing of.
+        for (id, out, name, number, is_light) in [
+            ("esp32-c3-supermini", 0x6000_4004u32, "GPIO8", 8u8, true),
+            ("esp32-c3-devkitm-1", 0x6000_4004, "GPIO4", 4, true),
+            ("esp32-c6-devkitc-1", 0x6009_1004, "GPIO10", 10, true),
+            ("esp32-devkit-v1", 0x3FF4_4004, "GPIO2", 2, true),
+            ("esp32-s3-devkitc-1", 0x6000_4004, "GPIO4", 4, true),
+            ("esp32-s2-mini", 0x3F40_4004, "GPIO15", 15, true),
+            // The light of the RP2040-Zero wants data, so there it is pin A.
+            ("rp2040-zero", 0xD000_0010, "GP2", 2, false),
+            ("pico", 0xD000_0010, "GP25", 25, true),
+        ] {
+            let board = find(id).unwrap();
+            let rows = board.pin_rows().unwrap();
+            assert_eq!(rows.out, out, "{id}");
+            // The row that sets comes straight after the row that is read, and the row
+            // that clears after that, on every one of these chips.
+            assert_eq!((rows.set, rows.clear), (out + 4, out + 8), "{id}");
+            assert_eq!(board.raw_pin(), Some((name, number, is_light)), "{id}");
+        }
+        // An STM32 has rows for every port, and no lesson writes to them yet.
+        for id in ["bluepill", "blackpill-f411"] {
+            assert_eq!(find(id).unwrap().pin_rows(), None);
+            assert_eq!(find(id).unwrap().raw_pin(), None);
+        }
+        // What a sketch of such a lesson becomes: the addresses written in, and three
+        // lines in which the libraries start the board, on every board.
+        let sketch = "const PINS: *const u32 = {{PINS_OUT}} as *const u32;\nconst SET: *mut u32 = {{PINS_SET}} as *mut u32;\nconst CLEAR: *mut u32 = {{PINS_CLEAR}} as *mut u32;\n// {{RAW_PIN_NAME}}\nconst SWITCH: u32 = 1 << {{RAW_PIN}};\n{{RAW_SETUP}}\n";
+        let small = find("esp32-c3-supermini").unwrap().fill(sketch);
+        assert!(small.contains("0x6000_4004 as *const u32"), "{small}");
+        assert!(small.contains("0x6000_4008 as *mut u32") && small.contains("0x6000_400C as *mut u32"));
+        assert!(small.contains("// GPIO8, the pin of the light") && small.contains("1 << 8;"));
+        assert!(small.contains("let _board = Board::start();"));
+        let zero = find("rp2040-zero").unwrap().fill(sketch);
+        assert!(zero.contains("0xD000_0010 as *const u32") && zero.contains("0xD000_0014 as *mut u32"));
+        assert!(zero.contains("// GP2, pin A of this board") && zero.contains("1 << 2;"));
+        assert!(zero.contains("let _pin = board.output(PIN_A);"));
+        for board in all().iter().filter(|board| board.pin_rows().is_some()) {
+            let filled = board.fill(sketch);
+            assert!(!filled.contains("{{"), "{}: {filled}", board.id);
+            assert_eq!(filled.lines().count(), small.lines().count(), "{}", board.id);
+        }
     }
 
     #[test]

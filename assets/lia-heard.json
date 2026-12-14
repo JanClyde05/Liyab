@@ -6986,5 +6986,275 @@
   "heard": "Not on the board yet, one thing at a time.",
   "by": "small.en",
   "alike": 1.0
+ },
+ "what-is-inside-the-chip/0": {
+  "mark": "0d4e8a512a0255c2ced3",
+  "heard": "The small black square on your board is a whole computer. It has four parts, a processor that does the work, flash that keeps the program, RAM for what the program is working on, and peripherals, the parts that reach the world outside. This sketch asks the chip about itself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-is-inside-the-chip/1": {
+  "mark": "b041ce260a0f76891d6c",
+  "heard": "Flash is where your program lives. It keeps what is written to it when the power goes, which is why a board still blinks after a night in a drawer. Every time you verify, the last line at the bottom says how much of the flash your program takes.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-is-inside-the-chip/2": {
+  "mark": "b4e42545dbaee5c42d86",
+  "heard": "RAM is the desk the program works on. It is fast, it is small, and it is wiped when the power goes. A PC has thousands of millions of bytes of it. The chips on these boards have between 20,000 and half a million. That is why a program for a chip is careful with what it keeps.",
+  "by": "small.en",
+  "alike": 0.948
+ },
+ "what-is-inside-the-chip/3": {
+  "mark": "e9b916af3a96f3ee1362",
+  "heard": "The processor takes its orders one at a time and works on numbers of a fixed width. These two lines ask how wide, the size of an address in bytes, times 8. On every board Liab builds for, the answer is 32 bits.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-is-inside-the-chip/4": {
+  "mark": "5a3233e37124f838936f",
+  "heard": "And how fast is it? This loop counts for a tenth of a second and then says how far it got. Each time round it also asks the clock what time it is, and that takes most of the time. A real ESP32C3 got to 59,000.",
+  "by": "small.en",
+  "alike": 0.97
+ },
+ "what-is-inside-the-chip/5": {
+  "mark": "fd6a06c09ce1e4dd7415",
+  "heard": "The peripherals are everything else in the chip. The pins, the timers, the converter that measures a voltage, the buses that parts talk on, and on an ESP32, the radio. The processor does not reach them by magic. Each one is a handful of numbered places and the next lessons open them up.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-is-inside-the-chip/6": {
+  "mark": "6f130eb87e1d3ec5fdda",
+  "heard": "Verify it, with a board, upload it and open the serial monitor. The chip says its name, the width of its processor, and how far it counted.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-is-inside-the-chip/7": {
+  "mark": "95555eea07480422723c",
+  "heard": "Four parts, a processor, flash, RAM, and peripherals. The program is kept in one of them and works in another.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/0": {
+  "mark": "0811278e84ceeba3f0f3",
+  "heard": "Every byte the processor can reach has a number, its address. The program is at some addresses, the values it works on at others, and the pins at others again. The list of what is where is called the memory map. This sketch prints four addresses of its own, so you can see the map of your chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/1": {
+  "mark": "fae68c3e1e8c9b7511f6",
+  "heard": "First, the function double. A function is machine code, and code is kept in flash. So this address is a place in the flash of the chip as the processor sees it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/2": {
+  "mark": "588866819fdaa8a0025e",
+  "heard": "Next the text in greeting, it never changes, so it is kept in flash as well, in a part set aside for fixed data. On some chips the two lie side by side. On others the processor sees them in two different places.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/3": {
+  "mark": "15574440c25d46fe4913",
+  "heard": "Rounds is a number that changes as the program runs, so it cannot be in flash, which a running program does not write to. It lives in RAM. The word atomic says it may be changed safely from anywhere in the program. Today, only its address matters.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/4": {
+  "mark": "7dceedbe06ef57880546",
+  "heard": "and local is a name inside main. It is in RAM 2, but in another part of it, the stack, where each function keeps its own things for as long as it runs. Look for it far from rounds.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "the-memory-map/5": {
+  "mark": "d7ea7ba7f5eb0e6af418",
+  "heard": "On a real ESP32C3, the function is at an address that begins with 42, the text at 1 that begins with 3C, and rounds and local at 2 that begin with 3FC. The first figures say which part of the chip an address is in. And RP2040 keeps its flash from 1-0 and its RAM from 2-0.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "the-memory-map/6": {
+  "mark": "79fe0dd915d4637748b2",
+  "heard": "Not everything with an address is memory. The pins, the timers, and the radio have addresses, too. Writing a number to such an address does not store it. It switches something in the chip. That is the whole secret of how a program reaches the world, and the next lesson reads one of those places.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/7": {
+  "mark": "7d2c211684658d736fd9",
+  "heard": "Verify it, with a board, upload it and read the four addresses in the serial monitor. Compare their first figures. Two of them are in Flash and two in RAM.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-memory-map/8": {
+  "mark": "bdff9c112bb3885f7827",
+  "heard": "Everything has an address, the program, its values, and the parts of the chip. The first figures of an address say what kind of place it is.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-register-is-a-row-of-switches/0": {
+  "mark": "14286cac245e6e4d22e3",
+  "heard": "A peripheral is worked through registers. A register is 32 switches in a row at one address. Some of the switches you set and the chip acts on them. Others the chip sets and you read them. This sketch reads the row that says what every pin is driven to.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-register-is-a-row-of-switches/1": {
+  "mark": "44668554c537b55b0f30",
+  "heard": "This line names the row. The number in it is the address of the row on your chip, and Liab wrote it in for the board that is chosen at the top. The star says it is an address and not a value, const that we only read from it, and u32 that 32 bits live there.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-register-is-a-row-of-switches/2": {
+  "mark": "e55974e9d1c7f57ed382",
+  "heard": "The libraries start the chip and make pin-on output, as you know them to. Nothing here is new yet.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "a-register-is-a-row-of-switches/3": {
+  "mark": "e2b96325d90fb23762f0",
+  "heard": "Now the pin is driven high, in the words of the libraries. Then the row is read and printed as 32 ones and knots. Each figure is one switch, and each switch is one pin, pin knot at the right end, and the higher pins to the left of it.",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "a-register-is-a-row-of-switches/4": {
+  "mark": "7ef158e052b490bb71bd",
+  "heard": "Reading a place by its address is something Rust cannot check for you. The address might be wrong, so it has to stand inside unsafe, which means I have checked this myself. Read Volatile says read it now, every time, even if it seems plain what is there.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-register-is-a-row-of-switches/5": {
+  "mark": "13e9beb022a3649fad74",
+  "heard": "Then the pin is driven low, and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with not. It is at the place of pin A.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "a-register-is-a-row-of-switches/6": {
+  "mark": "b77d6fe6b71529b90919",
+  "heard": "On a real ESP32C3 supermini, where pin O is pin 5, the row is all knots but for two ones. One of them, at place 5, comes and goes. That is pin A. The other, at place 8, stays. That is the pin of the light on that board, which is dark while its pin is high.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "a-register-is-a-row-of-switches/7": {
+  "mark": "104a4603ac75fceebfa9",
+  "heard": "Verify it. With a board, upload it and watch the serial monitor. Two lines, again and again, that differ in one figure. High and low were never more than this. One switch in a row.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-register-is-a-row-of-switches/8": {
+  "mark": "cba2d55a4c1e5840da5a",
+  "heard": "A register is a row of switches at an address. Each switch has its place, counted from the right, and each means one thing.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-bit-at-a-time/0": {
+  "mark": "396fcb819822802b4ded",
+  "heard": "A register holds many switches, and you nearly always want to change one of them and leave the rest alone. There are four moves—set a bit, clear it, flip it—and ask whether it is set. This sketch makes them on a row of eight, so that every figure fits on a line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-bit-at-a-time/1": {
+  "mark": "9c1824c7781c35927ccb",
+  "heard": "The row begins with two switches on, bit six and bit not. Bits are counted from the right, beginning with not.",
+  "by": "small.en",
+  "alike": 0.95
+ },
+ "one-bit-at-a-time/2": {
+  "mark": "d64f4b47bf791e78d627",
+  "heard": "To set a bit, make a number with a 1 at that place and knots everywhere else. A 1 pushed 3 places to the left. Then join it to the row with the bar, which is called OR. It turns a switch on where either side has a 1, so bit 3 comes on, and every other switch stays as it was.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "one-bit-at-a-time/3": {
+  "mark": "e36d29b4e38daed2138a",
+  "heard": "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called, and it keeps a switch on only where both sides have a one. The number that was turned over has a knot at one place only, so only that switch goes off.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "one-bit-at-a-time/4": {
+  "mark": "5c39d6c66ef0bf825d16",
+  "heard": "To flip a bit, use the little roof, which is called XOR, short for exclusive or… It changes a switch where the other side has a 1, and leaves it alone where the other side has a not.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "one-bit-at-a-time/5": {
+  "mark": "0987a00e76f778bfc97e",
+  "heard": "And to ask whether a bit is set, use the ampersand once more, with the one-bit number as it is. It keeps the one switch you ask about and drops the rest. If anything is left, the switch was on. If nothing is left, it was off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-bit-at-a-time/6": {
+  "mark": "dea4f88eee235011f382",
+  "heard": "Each of the first three moves reads the row, changes it, and writes it back, three steps. On a chip, something else may change the row between the reading and the writing, and that change is then lost. So for the row of the pins, most chips have two more rows beside it. One in which a one sets a switch, and one in which a one clears it. One right, and nothing to lose. The next lesson uses them.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "one-bit-at-a-time/7": {
+  "mark": "30a8100e8dfcd4c3c26c",
+  "heard": "Verify it, with a board, upload it and read the five lines. They end with true. Bit 3 was set in the second line and nothing after it touched that switch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-bit-at-a-time/8": {
+  "mark": "165b0d6b86704d661dbf",
+  "heard": "Four moves, the bar sets a bit. The ampersand with a number turned over clears it. The little roof flips it. The ampersand alone asks about it. One bit each time, and the other's untouched.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "blink-with-no-hal/0": {
+  "mark": "0da65531d5291f8661bd",
+  "heard": "Until now, a library switched the pin for you. This sketch does it with its own hands. It writes a number to an address, and a pin changes. The library still start the chip, wait, and print. The switching is ours.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "blink-with-no-hal/1": {
+  "mark": "3144d473a04602bdd028",
+  "heard": "Three rows at three addresses that Liab wrote in for your chip. The first you know, what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A knot in either of them changes nothing, so one right changes one pin and no other.",
+  "by": "small.en",
+  "alike": 0.966
+ },
+ "blink-with-no-hal/2": {
+  "mark": "3386c49cea71e49542dc",
+  "heard": "This is the switch we want, a one pushed left to the place of the pin. The line above it says which pin that is on your board. Where the board has a plain light, it is the pin of the light. Where the light is a colored one that wants data, it is pin A.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "blink-with-no-hal/3": {
+  "mark": "f1a7d2ad9bb6274c73bc",
+  "heard": "The libraries start the chip, and one pin is an output when they are done. That part is still their work. Before a pin can be driven, the chip has to be told that it is an output at all, and that takes a few registers more.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "blink-with-no-hal/4": {
+  "mark": "602a0d0f2fdd87a0a2ef",
+  "heard": "Here it is, right volatile puts our number into the row that sets. The chip sees the one at the place of our pin and drives the pin high. Volatile means really write it now, even if it looks as though nothing reads it. And unsafe means that we answer for the address.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "blink-with-no-hal/5": {
+  "mark": "7185638341e22748e4c1",
+  "heard": "To see that it worked, the first row is read back and printed. The switch of our pin is on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "blink-with-no-hal/6": {
+  "mark": "3da4f69e270c02b49fc6",
+  "heard": "Then the same number goes into the row that clears. The pin goes low and the row shows the switch off. Half a second each way forever, a blink.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "blink-with-no-hal/7": {
+  "mark": "7c3e204578dc891d12b1",
+  "heard": "On a real ESP32C3 supermini, the two lines differ at place 8, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a knot there. Whether the light of a board is lit by high or by low is in the board tab.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "blink-with-no-hal/8": {
+  "mark": "701d881433fd4ba24009",
+  "heard": "Verify it. With a board, upload it. If your board has a plain light, it blinks now and no library switched it. On any board, the serial monitor shows one switch going on and off.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "blink-with-no-hal/9": {
+  "mark": "3b37f66b4e21866e0577",
+  "heard": "A blink is two writes, a one into the row that sets, and a one into the row that clears. Everything a library does to a pin comes down to this.",
+  "by": "small.en",
+  "alike": 1.0
  }
 }

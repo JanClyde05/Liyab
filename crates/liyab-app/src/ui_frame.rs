@@ -1078,6 +1078,7 @@ impl App {
             let (symbol, title, ink) = match shelf.id.as_str() {
                 "start" => (Icon::Lessons, "Start here", theme::EMBER),
                 "rust" => (Icon::Code, "Rust basics", theme::VIOLET),
+                "chip" => (Icon::Boards, "Inside the chip", theme::GREEN),
                 "esp" => (Icon::Radio, "ESP32 & IoT", theme::BLUE),
                 _ => (Icon::ChevronRight, shelf.title.as_str(), theme::TEXT_DIM),
             };

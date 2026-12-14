@@ -1,0 +1,86 @@
+id = "the-memory-map"
+title = "The memory map: everything has an address"
+shelf = "chip"
+minutes = 7
+about = "Every byte the processor can reach has a number. A sketch prints the addresses of four of its own things, and the first figures say whether each lives in flash or in RAM."
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "The Embedonomicon: Memory layout", "ESP32-C3 Technical Reference Manual: System and Memory", "RP2040 Datasheet: section 2.2, Address map", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Every byte the processor can reach has a number: its address. The program is at some addresses, the values it works on at others, and the pins at others again. The list of what is where is called the memory map. This sketch prints four addresses of its own, so you can see the map of your chip."
+code = "map"
+
+[[step]]
+say = "First the function double. A function is machine code, and code is kept in flash. So this address is a place in the flash of the chip, as the processor sees it."
+focus = [28, 28]
+
+[[step]]
+say = "Next the text in GREETING. It never changes, so it is kept in flash as well, in a part set aside for fixed data. On some chips the two lie side by side. On others the processor sees them in two different places."
+focus = [29, 29]
+
+[[step]]
+say = "ROUNDS is a number that changes as the program runs, so it cannot be in flash, which a running program does not write to. It lives in RAM. The word Atomic says it may be changed safely from anywhere in the program. Today only its address matters."
+focus = [30, 30]
+
+[[step]]
+say = "And local is a name inside main. It is in RAM too, but in another part of it: the stack, where each function keeps its own things for as long as it runs. Look for it far from ROUNDS."
+focus = [31, 31]
+
+[[step]]
+say = "On a real ESP32-C3 the function is at an address that begins with four two, the text at one that begins with three C, and ROUNDS and local at two that begin with three F C. The first figures say which part of the chip an address is in. An RP2040 keeps its flash from one zero and its RAM from two zero."
+
+[[step]]
+say = "Not everything with an address is memory. The pins, the timers and the radio have addresses too. Writing a number to such an address does not store it: it switches something in the chip. That is the whole secret of how a program reaches the world, and the next lesson reads one of those places."
+
+[[step]]
+say = "Verify it. With a board, upload it and read the four addresses in the serial monitor. Compare their first figures: two of them are in flash and two in RAM."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Everything has an address: the program, its values, and the parts of the chip. The first figures of an address say what kind of place it is."
+
+[step.quiz]
+ask = "A value that changes while the program runs is kept where?"
+choices = ["In flash, beside the program.", "In RAM.", "In the serial monitor."]
+right = 1
+why = "A running program does not write to flash. What changes lives in RAM: shared values in one part of it, and the names of each function on the stack."
+
+[code.map]
+kit = '''
+//! The memory map: where the parts of a program live, by their addresses.
+//!
+//! Nothing needs to be wired. Upload it and open the serial monitor.
+
+#![no_std]
+#![no_main]
+
+use core::sync::atomic::{AtomicU32, Ordering};
+use liyab::prelude::*;
+
+/// A number that changes while the program runs.
+static ROUNDS: AtomicU32 = AtomicU32::new(0);
+/// Text that never changes.
+static GREETING: &str = "Hello from the chip";
+
+fn double(number: u32) -> u32 {
+    number * 2
+}
+
+#[entry]
+fn main() -> ! {
+    let _board = Board::start();
+    loop {
+        let round = ROUNDS.load(Ordering::Relaxed) + 1;
+        ROUNDS.store(round, Ordering::Relaxed);
+        let local = double(round);
+        println!("round {}, and twice that is {}", round, local);
+        println!("  the function double is at {:p}", double as *const ());
+        println!("  the text GREETING is at   {:p}", GREETING.as_ptr());
+        println!("  the number ROUNDS is at   {:p}", &ROUNDS);
+        println!("  the name local is at      {:p}", &local);
+        wait_ms(3000);
+    }
+}
+'''

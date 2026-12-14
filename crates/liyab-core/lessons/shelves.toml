@@ -55,11 +55,6 @@ id = "chip"
 title = "How a microcontroller works"
 about = "What is under the HAL: memory, registers, start-up, interrupts. The Embedded Rust Book and the Embedonomicon, taken apart into lessons."
 planned = [
-  "What is inside the chip: processor, flash, RAM, peripherals",
-  "The memory map: everything has an address",
-  "A register is a row of switches",
-  "Setting, clearing and toggling one bit",
-  "Blink with no HAL: writing to the address yourself",
   "Why volatile: the compiler must not be clever here",
   "The peripheral access crate: registers with names",
   "From registers to a HAL: the same blink at three levels",

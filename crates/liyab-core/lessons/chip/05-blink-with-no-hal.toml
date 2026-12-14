@@ -1,0 +1,89 @@
+id = "blink-with-no-hal"
+title = "Blink with no HAL: writing to the address yourself"
+shelf = "chip"
+minutes = 8
+about = "The sketch drives a pin with its own hands: it writes a one into the row that sets and the row that clears, and reads the pins back to see that it worked."
+sources = ["The Embedded Rust Book: Memory Mapped Registers", "The Embedonomicon: the smallest no_std program", "ESP32-C3 Technical Reference Manual: GPIO_OUT_REG, GPIO_OUT_W1TS_REG, GPIO_OUT_W1TC_REG", "RP2040 Datasheet: section 2.3.1.7, SIO registers GPIO_OUT, GPIO_OUT_SET, GPIO_OUT_CLR", "The crates esp32c3 0.34.0 and rp-pac 7.0.0, for the addresses", "Run on a real ESP32-C3 Super Mini on 14 December 2026"]
+families = ["esp", "rp"]
+
+[[step]]
+say = "Until now a library switched the pin for you. This sketch does it with its own hands: it writes a number to an address, and a pin changes. The libraries still start the chip, wait and print. The switching is ours."
+code = "blink"
+
+[[step]]
+say = "Three rows, at three addresses that Liyab wrote in for your chip. The first you know: what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A nought in either of them changes nothing, so one write changes one pin and no other."
+focus = [10, 16]
+
+[[step]]
+say = "This is the switch we want: a one, pushed left to the place of the pin. The line above it says which pin that is on your board. Where the board has a plain light, it is the pin of the light. Where the light is a coloured one that wants data, it is pin A."
+focus = [17, 18]
+
+[[step]]
+say = "The libraries start the chip, and one pin is an output when they are done. That part is still their work: before a pin can be driven, the chip has to be told that it is an output at all, and that takes a few registers more."
+focus = [22, 24]
+
+[[step]]
+say = "Here it is. write_volatile puts our number into the row that sets. The chip sees the one at the place of our pin and drives the pin high. Volatile means really write it, now, even if it looks as though nothing reads it. And unsafe means that we answer for the address."
+focus = [26, 26]
+
+[[step]]
+say = "To see that it worked, the first row is read back and printed. The switch of our pin is on."
+focus = [27, 27]
+
+[[step]]
+say = "Then the same number goes into the row that clears. The pin goes low, and the row shows the switch off. Half a second each way, for ever: a blink."
+focus = [29, 30]
+
+[[step]]
+say = "On a real ESP32-C3 Super Mini the two lines differ at place eight, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a nought there. Whether the light of a board is lit by high or by low is in the Board tab."
+show = "side.board"
+
+[[step]]
+say = "Verify it. With a board, upload it. If your board has a plain light, it blinks now, and no library switched it. On any board, the serial monitor shows one switch going on and off."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A blink is two writes: a one into the row that sets, and a one into the row that clears. Everything a library does to a pin comes down to this."
+
+[step.quiz]
+ask = "The sketch writes a one at the place of its pin into the row that clears. What happens to the other pins?"
+choices = ["Nothing. A nought in that row changes nothing.", "They all go low.", "They all go high."]
+right = 0
+why = "That is what the two rows are for: one write changes the pins that have a one in it, and leaves every other pin as it was."
+
+[code.blink]
+kit = '''
+//! Blink with no library between: the program writes to the addresses.
+//!
+//! Nothing needs to be wired. Upload it and open the serial monitor.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+// Three rows of switches of the {{CHIP}}, each by its address.
+// What each pin is driven to:
+const PINS: *const u32 = {{PINS_OUT}} as *const u32;
+// A 1 written here drives a pin high:
+const PINS_SET: *mut u32 = {{PINS_SET}} as *mut u32;
+// A 1 written here drives a pin low:
+const PINS_CLEAR: *mut u32 = {{PINS_CLEAR}} as *mut u32;
+// The switch of {{RAW_PIN_NAME}}: a 1 at its place.
+const SWITCH: u32 = 1 << {{RAW_PIN}};
+
+#[entry]
+fn main() -> ! {
+{{RAW_SETUP}}
+    loop {
+        unsafe { PINS_SET.write_volatile(SWITCH) };
+        println!("high: {:#034b}", unsafe { PINS.read_volatile() });
+        wait_ms(500);
+        unsafe { PINS_CLEAR.write_volatile(SWITCH) };
+        println!("low:  {:#034b}", unsafe { PINS.read_volatile() });
+        wait_ms(500);
+    }
+}
+'''

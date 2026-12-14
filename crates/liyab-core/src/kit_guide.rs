@@ -418,6 +418,7 @@ pub fn as_document() -> String {
         KIT_LIBRARIES.len()
     );
     text += "Nothing in them is hidden. They are a crate called `liyab` that Liyab writes into a\nfolder beside your sketch when it builds, so you can open it and read it. Each word is a\nfew lines over the chip's own library (esp-hal on an ESP32, embassy-rp on an RP2040). When\na program outgrows them, the libraries underneath are still there to use.\n\n";
+    text += "And what you build with them is yours. The application may not be sold, but the libraries\nhave a licence of their own, the MIT License, which is in that folder as `LICENSE`: a\nprogram made with them, and the examples and the programs of the lessons with it, may be\nused, shared and sold.\n\n";
 
     text += "## 2. A sketch, line by line\n\n";
     text += &indented("#![no_std]\n#![no_main]\n\nuse liyab::prelude::*;\n\n#[entry]\nfn main() -> ! {\n    let mut board = Board::start();\n    loop {\n        board.led.toggle();\n        wait_ms(500);\n    }\n}");

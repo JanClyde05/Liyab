@@ -98,6 +98,14 @@ const EXAMPLES: &[(Intent, &str)] = &[
         "mut|let|immutable|variable|reassign|mutable binding"),
     (Intent::Note("Functions", "A function names a job. fn twice(x: u16) -> u32 { u32::from(x) * 2 } returns its last expression. The conversion happens before the multiplication.", Some("functions")),
         "functions|function|fn|return value|parameter"),
+    // The shelf on how a microcontroller works. Each says in a few sentences what its
+    // lesson shows on a chip.
+    (Intent::Note("A register", "A register is a row of switches at one address inside the chip: thirty-two of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers and the radio are all worked through registers. A sensor has registers of its own, which are reached over its bus.", Some("a-register-is-a-row-of-switches")),
+        "register|registers|what is a register|memory mapped register|peripheral register|row of switches|gpio register"),
+    (Intent::Note("Writing to an address", "A register is reached by its address: a raw pointer, and write_volatile or read_volatile on it. Volatile means do it now, every time and exactly once: the compiler may not skip a write that nothing seems to read, or read once and remember. It stands inside unsafe, because Rust cannot check that the address is right. The libraries do the same underneath.", Some("blink-with-no-hal")),
+        "volatile|read volatile|write volatile|raw pointer|write to address|write address without library|address directly|register by hand|without hal|no hal"),
+    (Intent::Note("One bit at a time", "To set bit 3 of a row: row |= 1 << 3. To clear it: row &= !(1 << 3). To flip it: row ^= 1 << 3. To ask whether it is set: row & (1 << 3) != 0. Each of them changes or reads one bit and leaves the others as they were. Bits are counted from the right, beginning with 0.", Some("one-bit-at-a-time")),
+        "set bit|clear bit|clear one bit|toggle bit|flip bit|test bit|one bit|bit mask|mask|bitwise|shift left|xor"),
 ];
 
 fn terms(text: &str) -> BTreeSet<String> {
@@ -573,6 +581,12 @@ mod tests {
             ("Can a WebSocket push values?", "joining-wifi"),
             ("How do I await in Rust?", "two-things-at-once"),
             ("Is there an allocator on bare metal?", "your-first-light"),
+            // The shelf on how a microcontroller works.
+            ("What is a register inside the chip?", "a-register-is-a-row-of-switches"),
+            ("Why must a write to a register be volatile?", "blink-with-no-hal"),
+            ("How do I write to an address without a library?", "blink-with-no-hal"),
+            ("How do I flip just one bit of a number?", "one-bit-at-a-time"),
+            ("How do I clear one bit?", "one-bit-at-a-time"),
         ] {
             let reply = question(query);
             assert_eq!(reply.lesson, Some(id), "{query}: {reply:?}");
