@@ -1,0 +1,24 @@
+# A program built for one board is not sent to another. The board at the top is the
+# ESP32-C3 Super Mini, and the port that is named is that of a board of the Pico family.
+# Upload builds, and then refuses: nothing is sent to anything, and nothing is opened.
+# Run by tools\hardware\window.ps1 without -Serial, which names the port of the one board
+# of Raspberry Pi's that is plugged in.
+board esp32-c3-supermini
+wait 0.6
+example kit-first-light
+port {PORT}
+wait 0.3
+expect port chosen: {PORT}; locked: none
+side lia
+upload
+wait-build
+wait 0.8
+expect output {PORT} is a Raspberry Pi Pico running a program
+expect output Nothing was sent.
+expect bar The program did not get onto the board
+expect lia Nothing was sent
+expect card {PORT} is a Raspberry Pi Pico running a program, and that is not the ESP32-C3 Super Mini. Nothing was sent.
+tab output
+wait 0.4
+shot scratch\shots\hw-wrong-board.png
+quit

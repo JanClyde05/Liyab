@@ -174,6 +174,49 @@ pub fn section(ui: &mut Ui, text: &str) {
     ui.add_space(1.0);
 }
 
+/// A quiet button whose words go on to the next line when one line is not room enough.
+/// The plain `button` is as wide as its words, and a long name in a narrow place, such
+/// as the title of a lesson in a card of Lia's panel, pushed the card out past the edge
+/// of the window. This one is never wider than the room it is given.
+pub fn button_that_wraps(ui: &mut Ui, icon: Option<Icon>, text: &str) -> Response {
+    let icon_room = if icon.is_some() { 20.0 } else { 0.0 };
+    let padding = 12.0;
+    let room = (ui.available_width() - icon_room - 2.0 * padding).max(40.0);
+    let galley =
+        ui.fonts(|fonts| fonts.layout(text.to_owned(), theme::medium(12.5), theme::TEXT, room));
+    let size = vec2(
+        galley.size().x + icon_room + 2.0 * padding,
+        (galley.size().y + 14.0).max(30.0),
+    );
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+    if ui.is_rect_visible(rect) {
+        let fill = if response.hovered() {
+            theme::PANEL_HOVER
+        } else {
+            theme::PANEL_RAISED
+        };
+        let painter = ui.painter();
+        painter.rect_filled(rect, theme::radius(8), fill);
+        let mut x = rect.left() + padding;
+        if let Some(icon) = icon {
+            // Beside the first line, where it is on a button of one line.
+            icons::paint(
+                painter,
+                Rect::from_center_size(pos2(x + 7.0, rect.top() + 15.0), vec2(14.0, 14.0)),
+                icon,
+                theme::TEXT,
+            );
+            x += icon_room;
+        }
+        painter.galley(
+            pos2(x, rect.center().y - galley.size().y / 2.0),
+            galley,
+            theme::TEXT,
+        );
+    }
+    response.on_hover_cursor(CursorIcon::PointingHand)
+}
+
 /// Words that wrap inside the width there is.
 pub fn words(ui: &mut Ui, text: &str, font: FontId, color: Color32) -> Response {
     ui.add(

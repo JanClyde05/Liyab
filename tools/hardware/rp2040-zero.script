@@ -1,0 +1,35 @@
+# A Waveshare RP2040-Zero for real: the window listens to the board, builds a sketch of the
+# Liyab libraries, asks the board to become a drive, copies the program, and listens again.
+# Run by tools\hardware\window.ps1, which makes sure of the board and names its port.
+board rp2040-zero
+wait 0.6
+# The port follows the board that is chosen.
+expect port chosen: {PORT}; locked: none
+example kit-first-light
+side lia
+tab serial
+monitor
+wait 4
+expect serial listening on {PORT}
+shot scratch\shots\hw-zero-1-listening.png
+upload
+wait-build
+wait 0.8
+expect output Copied onto
+expect output Upload finished in
+expect bar It is on the board
+tab output
+wait 0.4
+shot scratch\shots\hw-zero-2-uploaded.png
+# The board restarts and its port is gone for a moment. The monitor finds it again.
+wait 9
+expect serial listening on {PORT}
+expect serial on the Waveshare RP2040-Zero: red
+# And the port is still this board's: it did not go to another board that is plugged in.
+expect port chosen: {PORT}; locked: none
+expect bar It is on the board. The serial monitor is listening to it again.
+tab serial
+wait 0.5
+shot scratch\shots\hw-zero-3-listening-again.png
+monitor off
+quit

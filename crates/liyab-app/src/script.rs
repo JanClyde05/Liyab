@@ -41,16 +41,24 @@
 //!                         looks left, from 15 she looks right, between them she faces front
 //! landing-preview         show a labeled animation, never start an upload
 //! verify                  press Verify
-//! wait-build              wait until the build is over
+//! wait-build              wait until the build is over, and the upload after it if
+//!                         there is one
+//! port NAME               choose a port, as a click on its row in the list does
+//! upload                  press Upload. Only in a run that may: see below
+//! monitor | monitor off   open the serial monitor on the chosen port, or close it.
+//!                         Opening only in a run that may: see below
 //! replace OLD => NEW      change text in the editor
 //! type TEXT               type it at the end of the program, a key at a time
 //! goto LINE               put the cursor on a line
 //! hear TEXT               a line as if a board had sent it, for the serial monitor
 //! leave                   leave the lesson that is open
 //! expect WHERE TEXT       WHERE has to say TEXT, or the run ends there with exit code 3.
-//!                         WHERE is bar | lia | output | editor | ask | debug | zoom |
-//!                         window | light. `light` is the part a lesson lights, and
-//!                         whether the window has drawn it: `verify, on the screen`
+//!                         WHERE is bar | lia | card | output | editor | ask | debug |
+//!                         zoom | window | light | port | serial. `light` is the part a
+//!                         lesson lights, and whether the window has drawn it: `verify,
+//!                         on the screen`. `serial` is what the monitor has heard. `card`
+//!                         is the card about the last failure, which stands where Lia's
+//!                         words stood: `lia` does not read it
 //! shot FILE.png           save a picture of the window. Nothing else is done until the
 //!                         picture is taken; one that does not come ends the run, code 3
 //! grow N                  make the program N times as long, to measure the editor
@@ -58,7 +66,11 @@
 //! quit                    close
 //! ```
 //!
-//! There is no command that uploads: a script never writes to a board.
+//! A script does not write to a board or open a port by itself. `upload` and `monitor` are
+//! refused, and the run ends with exit code 3, unless whoever started the run named the
+//! port that is chosen in the environment: `LIYAB_SCRIPT_MAY_USE=COM9`. The scripts of
+//! `tools/scripts` are never run with it. A run on a real board is started by a tool of
+//! `tools/hardware`, which first makes sure which board is on the port.
 
 use std::path::PathBuf;
 
@@ -105,6 +117,14 @@ pub enum Command {
     Lock(String),
     /// Opens the list of ports at the top, as a click on Port does.
     Ports,
+    /// Chooses a port by its name, as a click on its row does.
+    Port(String),
+    /// Presses Upload: builds, and puts the program on the board. Refused unless the run
+    /// was started with the port named in `LIYAB_SCRIPT_MAY_USE`.
+    Upload,
+    /// Opens the serial monitor on the port that is chosen, or closes it. Opening is
+    /// refused as `Upload` is.
+    Monitor(bool),
     Leave,
     Expect(String, String),
     Shot(PathBuf),
@@ -114,6 +134,12 @@ pub enum Command {
 }
 
 /// Reads one command. An empty line or one that starts with `#` is no command.
+/// Whether a script may open a port or send a program to it: only when whoever started
+/// the run named exactly that port. `named` is what `LIYAB_SCRIPT_MAY_USE` holds.
+pub fn may_use(port: &str, named: Option<&str>) -> bool {
+    !port.is_empty() && named.is_some_and(|named| named.eq_ignore_ascii_case(port))
+}
+
 pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
     let line = line.trim();
     if line.is_empty() || line.starts_with('#') {
@@ -205,16 +231,23 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         "hear" => Command::Hear(needs("the text of a line")?),
         "lock" => Command::Lock(needs("the name of a port")?),
         "ports" => Command::Ports,
+        "port" => Command::Port(needs("the name of a port")?),
+        "upload" => Command::Upload,
+        "monitor" => match rest.trim() {
+            "" | "on" => Command::Monitor(true),
+            "off" => Command::Monitor(false),
+            other => return Err(format!("`monitor` opens the serial monitor and `monitor off` closes it, not `monitor {other}`")),
+        },
         "leave" => Command::Leave,
         "expect" => {
             let (place, text) = rest
                 .split_once(char::is_whitespace)
                 .ok_or("`expect` is written as: expect WHERE TEXT")?;
-            if !["bar", "lia", "output", "editor", "ask", "debug", "zoom", "window", "light", "port"]
+            if !["bar", "lia", "card", "output", "editor", "ask", "debug", "zoom", "window", "light", "port", "serial"]
                 .contains(&place)
             {
                 return Err(format!(
-                    "`expect {place}`: the place is bar, lia, output, editor, ask, debug, zoom, window, light or port"
+                    "`expect {place}`: the place is bar, lia, card, output, editor, ask, debug, zoom, window, light, port or serial"
                 ));
             }
             Command::Expect(place.to_string(), text.trim().to_string())
@@ -296,7 +329,12 @@ mod tests {
         assert!(parse("expect").unwrap_err().contains("WHERE"));
         assert!(parse("expect roof It builds")
             .unwrap_err()
-            .contains("bar, lia, output, editor, ask, debug, zoom, window, light or port"));
+            .contains("bar, lia, card, output, editor, ask, debug, zoom, window, light, port or serial"));
+        // The card about a failure has a name of its own: Lia's words are not shown then.
+        assert_eq!(
+            parse("expect card Nothing was sent.").unwrap(),
+            vec![Command::Expect("card".into(), "Nothing was sent.".into())]
+        );
         assert_eq!(
             parse("expect zoom 120 %\nexpect window full screen").unwrap(),
             vec![
@@ -334,11 +372,58 @@ mod tests {
     fn a_command_that_is_wrong_says_what_is_wrong() {
         assert!(parse("lesson").unwrap_err().contains("needs"));
         assert!(parse("step two").unwrap_err().contains("whole number"));
-        assert!(
-            parse("upload").unwrap_err().contains("not a command"),
-            "a script must not be able to write to a board"
-        );
+        assert!(parse("flash").unwrap_err().contains("not a command"));
+        assert!(parse("monitor loudly").unwrap_err().contains("monitor off"));
         assert!(parse("replace a b").unwrap_err().contains("=>"));
+    }
+
+    #[test]
+    fn a_script_touches_a_board_only_when_its_port_was_named_for_it() {
+        // The words exist, for a run on a real board that a tool has made sure of.
+        assert_eq!(
+            parse("port COM9\nupload\nwait-build\nmonitor\nmonitor off").unwrap(),
+            vec![
+                Command::Port("COM9".into()),
+                Command::Upload,
+                Command::WaitBuild,
+                Command::Monitor(true),
+                Command::Monitor(false),
+            ]
+        );
+        // They do nothing unless exactly the chosen port was named by whoever started
+        // the run.
+        assert!(!may_use("COM9", None));
+        assert!(!may_use("COM9", Some("")));
+        assert!(!may_use("COM9", Some("COM8")));
+        assert!(!may_use("COM9", Some("COM99")));
+        assert!(!may_use("", Some("")), "no port is no permission");
+        assert!(may_use("COM9", Some("COM9")));
+        assert!(may_use("COM9", Some("com9")));
+    }
+
+    #[test]
+    fn no_script_that_comes_with_liyab_touches_a_board() {
+        // The scripts of tools/scripts work the window on any computer, with whatever is
+        // plugged in. None of them may upload, open the monitor or choose a port.
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/scripts");
+        let mut read = 0;
+        for entry in std::fs::read_dir(&folder).expect("tools/scripts") {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|extension| extension != "script") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).unwrap();
+            let commands = parse(&text).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+            for command in &commands {
+                assert!(
+                    !matches!(command, Command::Upload | Command::Monitor(true) | Command::Port(_)),
+                    "{} has {command:?}",
+                    path.display()
+                );
+            }
+            read += 1;
+        }
+        assert!(read >= 16, "only {read} scripts were found in {}", folder.display());
     }
 
     #[test]

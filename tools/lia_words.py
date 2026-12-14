@@ -48,6 +48,13 @@ CLIPS = {
     'oops3': "Let's see where it stopped.",
     'oops4': 'No worries. Errors are how Rust teaches.',
     'oops5': 'Almost there! One fix at a time.',
+    # An upload that did not get onto the board. The program built, so none of these
+    # speaks of an error in it or of the Problems tab.
+    'lost1': "It did not reach the board. Let's see why.",
+    'lost2': "No landing this time. Let's check the board.",
+    'lost3': "That did not go through. Let's find out why.",
+    'lost4': 'Your code is fine. It just did not get there.',
+    'lost5': 'Not on the board yet. One thing at a time.',
     'finish1': 'You did it! One more lesson in the bag!',
     'finish2': 'Lesson complete! You are getting good at this!',
     'finish3': 'Another one done! On to the next!',

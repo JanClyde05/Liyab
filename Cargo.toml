@@ -8,6 +8,8 @@ version = "0.1.0"
 authors = ["Jan Clyde T. Talosig"]
 edition = "2021"
 rust-version = "1.95"
+# Free, and never to be sold: the file `LICENSE` has the terms.
+license = "PolyForm-Noncommercial-1.0.0"
 publish = false
 
 # One optimised profile for the work and for the tests, so the dependencies are built once.

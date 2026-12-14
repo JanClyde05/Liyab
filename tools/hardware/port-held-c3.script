@@ -1,0 +1,20 @@
+# Another program has the port of an ESP32-C3 Super Mini open when Upload is pressed. The
+# tool that sends the program cannot open the port, and says so in the same breath as it
+# says the chip did not answer. Lia has to name the port. Nothing is sent to the board.
+# Run by tools\hardware\window.ps1 with -Hold and -Serial, which has a second program
+# listen on the port meanwhile.
+board esp32-c3-supermini
+wait 0.6
+expect port chosen: {PORT}; locked: none
+example kit-first-light
+side lia
+upload
+wait-build
+wait 0.8
+expect output Failed to open serial port {PORT}
+expect bar The program did not get onto the board
+expect card Another program is holding the port
+tab output
+wait 0.4
+shot scratch\shots\hw-port-held-c3.png
+quit

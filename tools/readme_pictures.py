@@ -10,7 +10,9 @@ found three faults no test had found. Run this after `tools\run-all.ps1` has wor
 window at its four sizes, and then look at what it wrote. It says which pictures show
 something other than they did.
 
-It reads scratch\shots and writes docs\pictures. It starts nothing and opens no port.
+It reads scratch\shots and writes docs\pictures: only the pictures that show something other
+than before, so that a picture that was looked at stays the one that was looked at. It starts
+nothing and opens no port.
 PYTHON is one with Pillow, and for --sound also numpy and matplotlib.
 """
 import shutil
@@ -51,6 +53,17 @@ PLAN = {
     'board-bluepill-built.png': 'b8-05-bluepill-built.png',
     'libraries-in-use.png': 'l9-04-servo-built.png',
     'opening-she-sends-it.png': '09-intro-2.6.png',
+}
+# The window on real boards. These are taken by the scripts of tools\hardware, which need the
+# boards plugged in, so they are of the last time that was done and not of the last run.
+REAL = {
+    'real-zero-uploaded.png': 'hw-zero-2-uploaded.png',
+    'real-zero-monitor.png': 'hw-zero-3-listening-again.png',
+    'real-c3-uploaded.png': 'hw-c3-2-uploaded.png',
+    'real-c3-monitor.png': 'hw-c3-3-listening-again.png',
+    'real-wrong-board.png': 'hw-wrong-board.png',
+    'real-wrong-chip.png': 'hw-wrong-chip.png',
+    'real-port-held.png': 'hw-port-held-zero.png',
 }
 # The smallest window, from the run at that size.
 SMALL = ('small-window.png', '960x540', '01-start.png')
@@ -98,9 +111,12 @@ def keep(picture, name, changed):
     path = PICTURES / name
     fresh = PICTURES / (name + '.new.png')
     picture.save(fresh)
-    if not same(fresh, path):
+    if same(fresh, path):
+        # The one that is there shows the same: it stays.
+        fresh.unlink()
+    else:
         changed.append(name)
-    fresh.replace(path)
+        fresh.replace(path)
 
 
 def moments_sheet(run):
@@ -189,21 +205,32 @@ def main(arguments):
         print('The run did not leave these pictures: ' + ', '.join(sorted(set(missing))))
         return 1
 
+    # A picture that shows the same as the one that is there is left as it is: two pictures
+    # of one moment are never the same letter for letter, and thirty new files at every run
+    # would fill the repository with pictures nobody can tell apart.
     changed = []
     for name, source in list(PLAN.items()) + [(SMALL[0], None)]:
         taken = small if source is None else run / source
         if not same(taken, PICTURES / name):
             changed.append(name)
-        shutil.copyfile(taken, PICTURES / name)
+            shutil.copyfile(taken, PICTURES / name)
     keep(moments_sheet(run), 'intro.png', changed)
     keep(camera_sheet(run), 'opening-camera.png', changed)
     keep(lia_sheet(run), 'lia.png', changed)
     # The lock on a port is tried on a real port by a script of its own, when a board is there.
     lock = SHOTS / 'lock-the-port-is-locked.png'
-    if lock.exists():
-        if not same(lock, PICTURES / 'port-lock.png'):
-            changed.append('port-lock.png')
+    if lock.exists() and not same(lock, PICTURES / 'port-lock.png'):
+        changed.append('port-lock.png')
         shutil.copyfile(lock, PICTURES / 'port-lock.png')
+    # And so is the window on real boards, by the scripts of tools\hardware.
+    real = 0
+    for name, source in REAL.items():
+        taken = SHOTS / source
+        if taken.exists():
+            if not same(taken, PICTURES / name):
+                changed.append(name)
+                shutil.copyfile(taken, PICTURES / name)
+            real += 1
     if '--sound' in arguments:
         folder = arguments[arguments.index('--sound') + 1]
         sound_picture(folder)
@@ -211,14 +238,16 @@ def main(arguments):
 
     # The ones of the plan, the small window, and the three sheets put together here.
     total = len(PLAN) + 1 + 3 + lock.exists()
-    print(f'{total} pictures taken from the run in {run}.')
+    print(f'{total} pictures of the run in {run} were held against the ones in the documents.')
+    if real:
+        print(f'{real} pictures of the window on real boards, from {SHOTS}, as well.')
     if changed:
         verb = 'is' if len(changed) == 1 else 'are'
-        print(f'{len(changed)} {verb} not what they were. Look at each:')
+        print(f'{len(changed)} {verb} not what they were, and were taken anew. Look at each:')
         for name in changed:
             print(f'   docs\\pictures\\{name}')
     else:
-        print('None of them changed.')
+        print('None of them changed, and none was written.')
     return 0
 
 

@@ -39,6 +39,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod aside;
+mod autoplay;
 mod guide;
 mod highlight;
 mod icons;
@@ -302,6 +304,8 @@ fn main() -> eframe::Result {
     };
     let mut args = args;
     args.plain_window |= window.aside || window.size.is_some();
+    // A window that a script runs off the screen never takes the keyboard: see `aside`.
+    aside::asked_for(window.aside);
     let scripted = !args.commands.is_empty();
     let size = window.size.unwrap_or([1280.0, 720.0]);
     let mut viewport = eframe::egui::ViewportBuilder::default()

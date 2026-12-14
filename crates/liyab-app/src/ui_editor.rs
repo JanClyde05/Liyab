@@ -1266,6 +1266,7 @@ impl App {
             self.trouble = Some(crate::app::Trouble {
                 help: explain::of(&problem),
                 diagnostic: Some(problem),
+                said: None,
             });
             self.side = crate::app::Side::Lia;
         }
@@ -1377,11 +1378,17 @@ impl App {
                 .stick_to_bottom(true)
                 .show_rows(&mut text_ui, row_height, self.heard.len(), |ui, rows| {
                     for index in rows {
+                        let line = &self.heard[index];
+                        // What the chip said while it started is not the program's: it
+                        // stands back.
+                        let ink = if liyab_core::ports::is_start_up_note(line) {
+                            theme::TEXT_DIM
+                        } else {
+                            theme::TEXT
+                        };
                         ui.add(
                             egui::Label::new(
-                                egui::RichText::new(&self.heard[index])
-                                    .font(font.clone())
-                                    .color(theme::TEXT),
+                                egui::RichText::new(line).font(font.clone()).color(ink),
                             )
                             .extend(),
                         );

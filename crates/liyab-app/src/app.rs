@@ -249,6 +249,33 @@ pub struct Trouble {
     /// The error itself, when it is one of the compiler's with a place.
     pub diagnostic: Option<Diagnostic>,
     pub help: Option<Help>,
+    /// A sentence of Liyab's own about this one failure, with its names in it: the port
+    /// that is locked or is another board's, when it was Liyab that refused, or the chip
+    /// a tool found where another was expected. It is in plain words already. The card
+    /// shows it in the place of what the failure means in general.
+    pub said: Option<String>,
+}
+
+impl Trouble {
+    /// What the card says first: a title, when the failure is one that has been put in
+    /// plain words, and under it the sentence about this one failure, or what such a
+    /// failure means. `after_upload` says whose words the Output tab holds when nobody
+    /// has put them plainly: an upload has no compiler in it.
+    pub fn words(&self, after_upload: bool) -> (Option<&'static str>, &str) {
+        let title = self.help.as_ref().map(|help| help.title);
+        let under = match (&self.said, &self.help) {
+            // A sentence with the names in it says more than the general one.
+            (Some(said), _) => said.as_str(),
+            (None, Some(help)) => help.means,
+            (None, None) if after_upload => {
+                "I have no plain words for this one yet. What the tool that sends the program said is in the Output tab."
+            }
+            (None, None) => {
+                "I have no plain words for this one yet. What the compiler says about it is in the Output tab."
+            }
+        };
+        (title, under)
+    }
 }
 
 /// Transient view state, independent of the selected sketch and the serial connection.
@@ -328,6 +355,13 @@ pub struct App {
     pub studio: Studio,
 
     pub monitor: Option<Monitor>,
+    /// The monitor was open when an upload began. It is opened again when the upload has
+    /// ended well, as soon as the port is there, and is tried for until this moment.
+    monitor_again: Option<f64>,
+    /// When opening it again was last tried.
+    monitor_tried: f64,
+    /// Whether the monitor was open when the upload that is running began.
+    monitor_was_open: bool,
     pub heard: VecDeque<String>,
     pub to_send: String,
     /// The numbers the board sent, a row of them a line, for the plot.
@@ -379,6 +413,15 @@ pub(crate) const HELLO: &str = "Hello, I am Lia. Want to make your first LED bli
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>, args: Args) -> App {
         crate::theme::apply(&cc.egui_ctx);
+        // The window answers Windows when it asks whether to open a drive: see `autoplay`.
+        {
+            use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            if let Ok(RawWindowHandle::Win32(window)) = cc.window_handle().map(|handle| handle.as_raw()) {
+                crate::autoplay::answer_for(window.hwnd.get());
+                // And in a run that a script works aside, it never takes the keyboard.
+                crate::aside::keep_behind(window.hwnd.get());
+            }
+        }
         let paths = Paths::find();
         let found = toolchain::look(&paths);
         let settings = Settings::load(&paths.settings());
@@ -388,13 +431,17 @@ impl App {
         let ports = ports::list();
         // The port of the last run is taken again, unless it has been locked since. A
         // locked port is never chosen.
-        let remembered = ports
-            .iter()
-            .any(|port| port.name == settings.port && !port.locked_by(&settings.locked_ports));
+        // Nor is a port that is known to be another board than the one that is chosen:
+        // the name of a port can go to another device between two runs.
+        let remembered = ports.iter().any(|port| {
+            port.name == settings.port
+                && !port.locked_by(&settings.locked_ports)
+                && !ports::is_another_board(port, board.id)
+        });
         let port = if remembered {
             settings.port.clone()
         } else {
-            ports::likely(&ports, &settings.locked_ports)
+            ports::likely_for(&ports, &settings.locked_ports, board.id)
                 .map(|port| port.name.clone())
                 .unwrap_or_default()
         };
@@ -456,6 +503,9 @@ impl App {
             notice: None,
             places: HashMap::new(),
             asks: 0,
+            monitor_again: None,
+            monitor_tried: 0.0,
+            monitor_was_open: false,
             open_port_list: false,
             guide: Guide::default(),
             script: args.commands.into(),
@@ -778,6 +828,7 @@ impl App {
         let family_before = self.board.family;
         self.board = board;
         self.settings.board = board.id.to_string();
+        self.take_the_port_of_the_board();
         // She holds up the chip that was chosen.
         let now = self.now();
         self.studio.fidget(Pose::Chip, now, 2.2);
@@ -959,6 +1010,16 @@ impl App {
         for event in job.poll() {
             match event {
                 Event::Line(line) => {
+                    // The tool that uploads is shown without the date on each of its
+                    // lines, and without what it says to itself.
+                    let line = if kind == Kind::Upload {
+                        match upload::tidy(&line) {
+                            Some(line) => line,
+                            None => continue,
+                        }
+                    } else {
+                        line
+                    };
                     let word = line.trim_start();
                     let tone = if word.starts_with("error") {
                         Tone::Bad
@@ -1066,6 +1127,11 @@ impl App {
                 self.say(format!(
                     "It builds.{size} Press Upload. A board that already runs a program of the Liyab libraries becomes a drive by itself and takes it. If no drive shows up, hold the BOOT button while you plug the board in."
                 ));
+            } else if self.another_board_is_plugged_in() {
+                self.say(format!(
+                    "It builds.{size} What is plugged in is not the {}. Choose the board it is at the top, or pick its port there yourself.",
+                    self.board.name
+                ));
             } else if self.port.is_empty() {
                 self.say(format!(
                     "It builds.{size} Plug a board in to put it on the chip."
@@ -1120,6 +1186,7 @@ impl App {
             self.trouble = Some(Trouble {
                 diagnostic: first,
                 help,
+                said: None,
             });
             self.side = Side::Lia;
             self.workspace.focus = false;
@@ -1175,6 +1242,40 @@ impl App {
         self.board.upload == liyab_core::boards::Upload::Uf2
     }
 
+    /// Takes the port of the board that was just chosen, when that can be told. A port that
+    /// can be this board, or that nobody knows the kind of, is kept. One that is known to
+    /// be another board is let go of: `ports::likely_for` says which port to take in its
+    /// place, and it may say none.
+    fn take_the_port_of_the_board(&mut self) {
+        let board = self.board.id;
+        let keeps = self
+            .ports
+            .iter()
+            .find(|port| port.name == self.port)
+            .is_some_and(|port| !ports::is_another_board(port, board));
+        if keeps {
+            return;
+        }
+        let name = ports::likely_for(&self.ports, &self.settings.locked_ports, board)
+            .map(|port| port.name.clone())
+            .unwrap_or_default();
+        // What was being listened to is another board's: that ends.
+        if self.monitor.as_ref().is_some_and(|monitor| monitor.port != name) {
+            self.monitor = None;
+        }
+        self.port = name;
+    }
+
+    /// Whether something is plugged in that is known to be another board than the one that
+    /// is chosen, while no port is chosen: the board at the top is then the thing to change.
+    fn another_board_is_plugged_in(&self) -> bool {
+        self.port.is_empty()
+            && self.ports.iter().any(|port| {
+                ports::is_another_board(port, self.board.id)
+                    && !port.locked_by(&self.settings.locked_ports)
+            })
+    }
+
     /// Whether a port is locked: by its name, as it is listed now.
     pub fn is_locked(&self, name: &str) -> bool {
         self.ports
@@ -1207,7 +1308,7 @@ impl App {
                 self.monitor = None;
             }
             if self.port == name {
-                self.port = ports::likely(&self.ports, &self.settings.locked_ports)
+                self.port = ports::likely_for(&self.ports, &self.settings.locked_ports, self.board.id)
                     .map(|port| port.name.clone())
                     .unwrap_or_default();
             }
@@ -1230,13 +1331,33 @@ impl App {
             self.upload_failed(words);
             return;
         }
+        // A port that is known to be another kind of board is not sent to: the program
+        // was built for the board that is chosen, and that is not what is on the port.
+        if let Some(port) = self
+            .ports
+            .iter()
+            .find(|port| port.name == self.port && ports::is_another_board(port, self.board.id))
+        {
+            let words = format!(
+                "{} is {}, and that is not the {}. Nothing was sent. Choose the port of the board at the top, or choose the board that is plugged in.",
+                port.name, port.what, self.board.name
+            );
+            self.upload_failed(words);
+            return;
+        }
         match upload::command(self.board, &program, &self.port, &self.found) {
             Ok((command, written)) => {
                 self.push(Tone::Ours, format!("Putting it on the board: {written}"));
+                // The port cannot be listened to and written to at once, so the monitor
+                // lets go of it before the tool is started, not after: started first,
+                // the tool found the port taken on a real board on 14 December 2026.
+                // Dropping the monitor waits until the port is free. A monitor that was
+                // open is opened again when the upload is over, however it went.
+                self.monitor_was_open = self.monitor.is_some();
+                self.monitor_again = None;
+                self.monitor = None;
                 match runner::run(command, Kind::Upload) {
                     Ok(job) => {
-                        // The port cannot be listened to and written to at once.
-                        self.monitor = None;
                         self.job = Some(job);
                         self.doing = if self.takes_a_file() {
                             "Copying the program onto the board".to_string()
@@ -1245,21 +1366,34 @@ impl App {
                         };
                         self.react(Cue::Send);
                     }
-                    Err(error) => self.upload_failed(error),
+                    Err(error) => {
+                        self.listen_again_if_it_was_listening();
+                        self.upload_failed(error);
+                    }
                 }
             }
             Err(error) => self.upload_failed(error),
         }
     }
 
+    /// After an upload, opens the monitor again if it was open before it. The board
+    /// restarts, and one that takes a file is gone from the list of ports for a moment,
+    /// so it is tried for eight seconds.
+    fn listen_again_if_it_was_listening(&mut self) {
+        if std::mem::take(&mut self.monitor_was_open) {
+            self.monitor_again = Some(self.now() + 8.0);
+        }
+    }
+
     fn upload_failed(&mut self, error: String) {
         self.tell(Tone::Bad, error.clone());
-        self.react(Cue::Problem);
+        self.react(Cue::Lost);
         self.last = Last::UploadFailed;
         self.last_at = self.now();
         self.trouble = Some(Trouble {
             diagnostic: None,
             help: explain::of_text(&error),
+            said: Some(error.clone()),
         });
         self.say(error);
     }
@@ -1279,11 +1413,17 @@ impl App {
                     seconds(outcome.seconds)
                 ),
             );
-            self.say(
-                "Upload complete. Open Serial monitor to check what your board says.".to_string(),
-            );
+            if self.monitor_was_open {
+                self.listen_again_if_it_was_listening();
+                self.say("Upload complete. The serial monitor opens again by itself.".to_string());
+            } else {
+                self.say(
+                    "Upload complete. Open Serial monitor to check what your board says."
+                        .to_string(),
+                );
+            }
         } else {
-            self.react(Cue::Problem);
+            self.react(Cue::Lost);
             self.last = Last::UploadFailed;
             let all: String = self
                 .output
@@ -1295,8 +1435,12 @@ impl App {
             self.trouble = Some(Trouble {
                 diagnostic: None,
                 help: explain::of_text(&all),
+                // When the chip on the port is another, it is said which chip it is.
+                said: upload::the_chip_is_another(&all, self.board),
             });
             self.side = Side::Lia;
+            // The board still runs what it ran: a monitor that was open listens on.
+            self.listen_again_if_it_was_listening();
         }
     }
 
@@ -1345,7 +1489,41 @@ impl App {
         }
     }
 
+    /// Opens the monitor again after an upload, when it was open before it. The port of
+    /// a board that restarted is not there at once, so it is tried twice a second until
+    /// it opens or the time is up. It says nothing when it gives up: the Serial tab still
+    /// has its button.
+    fn open_the_monitor_again(&mut self) {
+        let Some(until) = self.monitor_again else {
+            return;
+        };
+        let now = self.now();
+        if self.monitor.is_some() || now > until || self.building() {
+            self.monitor_again = None;
+            return;
+        }
+        if now < self.monitor_tried + 0.5 {
+            return;
+        }
+        self.monitor_tried = now;
+        if self.port.is_empty() || self.is_locked(&self.port) {
+            return;
+        }
+        // Only a port that is there now is opened: the list is read afresh for it.
+        if !ports::list().iter().any(|port| port.name == self.port) {
+            return;
+        }
+        if let Ok(monitor) = Monitor::open(&self.port, 115_200) {
+            self.heard.clear();
+            self.plotted.clear();
+            self.plot_names.clear();
+            self.monitor = Some(monitor);
+            self.monitor_again = None;
+        }
+    }
+
     fn hear_monitor(&mut self) {
+        self.open_the_monitor_again();
         let Some(monitor) = &self.monitor else {
             return;
         };
@@ -1799,8 +1977,12 @@ impl App {
         match &self.last {
             Last::Built { .. } if !self.board.can_upload() => ("It builds. Liyab cannot put it on this board itself yet: the Board tab says what does.".to_string(), Tone::Good),
             Last::Built { .. } if self.takes_a_file() => ("It builds. Press Upload (Ctrl+U). If no drive shows up, hold BOOT while you plug the board in.".to_string(), Tone::Good),
+            Last::Built { .. } if self.another_board_is_plugged_in() => (format!("It builds. What is plugged in is not the {}: choose its board at the top, or its port.", self.board.name), Tone::Good),
             Last::Built { .. } if self.port.is_empty() => ("It builds. Plug the board in with a USB cable to put the program on it.".to_string(), Tone::Good),
             Last::Built { .. } => (format!("It builds. Press Upload (Ctrl+U) to put it on the board on {}.", self.port), Tone::Good),
+            Last::Uploaded { .. } if self.monitor.is_some() => ("It is on the board. The serial monitor is listening to it again.".to_string(), Tone::Good),
+            // The board is restarting, and its port may be gone for a moment.
+            Last::Uploaded { .. } if self.monitor_again.is_some() => ("It is on the board. The serial monitor opens again by itself.".to_string(), Tone::Good),
             Last::Uploaded { .. } => ("It is on the board. Open the Serial tab to read what the chip says.".to_string(), Tone::Good),
             _ => ("Press Verify (Ctrl+R) to check this program. It builds the program without touching the board.".to_string(), Tone::Plain),
         }
@@ -1970,6 +2152,30 @@ impl App {
                 self.toggle_port_lock(&name);
             }
             Command::Ports => self.open_port_list = true,
+            Command::Port(name) => {
+                self.ports = ports::list();
+                if self.is_locked(&name) {
+                    self.note(Self::locked_words(&name));
+                } else if self.ports.iter().any(|port| port.name == name) {
+                    self.port = name;
+                } else {
+                    eprintln!("script: there is no port `{name}` now");
+                }
+            }
+            // The two words that touch a board. They do nothing unless whoever started
+            // the run named the port for them: see `script_may_use_the_port`.
+            Command::Upload => {
+                if self.script_may_use_the_port() {
+                    self.verify(true);
+                }
+            }
+            Command::Monitor(on) => {
+                if !on {
+                    self.monitor = None;
+                } else if self.script_may_use_the_port() {
+                    self.open_monitor();
+                }
+            }
             Command::Shot(path) => {
                 self.shots.push_back(path);
                 self.shot_asked = self.now();
@@ -2003,6 +2209,26 @@ impl App {
         }
     }
 
+    /// Whether a script may open the port that is chosen, or send a program to it. It may
+    /// only when whoever started the run named exactly that port in `LIYAB_SCRIPT_MAY_USE`.
+    /// No script of `tools/scripts` is run with it, so none of those can reach a board: a
+    /// run on a real board is started by a tool that has first made sure which board is
+    /// on the port. Without the name the run ends there, with exit code 3.
+    fn script_may_use_the_port(&mut self) -> bool {
+        let named = std::env::var("LIYAB_SCRIPT_MAY_USE").unwrap_or_default();
+        if crate::script::may_use(&self.port, Some(&named)) {
+            return true;
+        }
+        println!(
+            "script: this run may not touch a board. The port that is chosen is `{}`, and LIYAB_SCRIPT_MAY_USE names `{named}`.",
+            self.port
+        );
+        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+        self.script.clear();
+        self.quitting = true;
+        false
+    }
+
     /// What a part of the window says, so that a script can hold it to its word: the bar
     /// at the bottom, Lia, the Output tab, the editor, the last answer in Ask, the step of
     /// the debugger. It is read from what the window is drawn from, not from the picture.
@@ -2026,6 +2252,15 @@ impl App {
                 )
             }
             "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
+            // What the serial monitor has heard, and whether it is listening.
+            "serial" => format!(
+                "{}\n{}",
+                match &self.monitor {
+                    Some(monitor) => format!("listening on {}", monitor.port),
+                    None => "not listening".to_string(),
+                },
+                self.heard.iter().map(String::as_str).collect::<Vec<_>>().join("\n")
+            ),
             "ask" => self
                 .studio
                 .reply
@@ -2044,6 +2279,20 @@ impl App {
                     None => dbg.trace.end.clone(),
                 }
             }
+            // The card about the last failure, which stands where her words stood: its
+            // title if it has one, what it means, and what to try.
+            "card" => match &self.trouble {
+                Some(trouble) => {
+                    let (title, means) = trouble.words(matches!(self.last, Last::UploadFailed));
+                    let tries = trouble
+                        .help
+                        .as_ref()
+                        .map(|help| help.try_this.join("\n"))
+                        .unwrap_or_default();
+                    format!("{}\n{means}\n{tries}", title.unwrap_or_default())
+                }
+                None => String::new(),
+            },
             "lia" => match &self.lesson {
                 Some(run) => run.current().say.clone(),
                 // Her greeting is shown in the words she speaks it in.
@@ -2199,6 +2448,12 @@ impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         self.hear_job();
         self.hear_monitor();
+        crate::aside::still_behind();
+        // While a program is copied onto a board that shows up as a drive, Windows is
+        // asked not to open a window of its own for that drive.
+        if self.takes_a_file() && self.job.as_ref().is_some_and(|job| job.kind == Kind::Upload) {
+            crate::autoplay::keep_away();
+        }
         // A line that waited for the end of another gets its turn.
         self.studio.voice.tick();
         // What is plugged in is looked at again every two seconds: it costs nothing to
@@ -2212,7 +2467,7 @@ impl eframe::App for App {
                 .any(|port| port.name == self.port && !port.locked_by(&self.settings.locked_ports));
             if !still_there {
                 let had_one = !self.port.is_empty();
-                self.port = ports::likely(&self.ports, &self.settings.locked_ports)
+                self.port = ports::likely_for(&self.ports, &self.settings.locked_ports, self.board.id)
                     .map(|port| port.name.clone())
                     .unwrap_or_default();
                 // A board was plugged in, or the one there was pulled out: she sees it.
@@ -2486,6 +2741,54 @@ mod tests {
             assert!(project::LIBRARIES.iter().all(|lib| lib.name != library.word && lib.name != library.name));
         }
         assert_eq!(Shelf::default(), Shelf::Liyab);
+    }
+
+    #[test]
+    fn the_card_about_a_failure_never_blames_the_wrong_thing() {
+        // Liyab's own refusal is the words of the card: it used to be answered with "I
+        // have no plain words for this one yet. What the compiler says..." while the
+        // refusal, in plain words, stood in the Output tab. Seen in the real window on
+        // 14 December 2026, with a port that was another board's.
+        let refusal = "COM8 is a Raspberry Pi Pico running a program, and that is not the ESP32-C3 Super Mini. Nothing was sent.";
+        let own = Trouble {
+            diagnostic: None,
+            help: explain::of_text(refusal),
+            said: Some(refusal.to_string()),
+        };
+        assert_eq!(own.words(true), (None, refusal));
+        // What a tool said, and nobody has put plainly: it is said whose words they are.
+        let unknown = Trouble {
+            diagnostic: None,
+            help: None,
+            said: None,
+        };
+        assert!(unknown.words(true).1.contains("the tool that sends the program"));
+        assert!(unknown.words(false).1.contains("the compiler"));
+        assert!(!unknown.words(true).1.contains("compiler"));
+        // And what has been put plainly comes with its title.
+        let known = Trouble {
+            diagnostic: None,
+            help: explain::of_text("error: Failed to open serial port COM9"),
+            said: None,
+        };
+        assert_eq!(
+            known.words(true),
+            (Some("Another program is holding the port"), "A serial port can be open in one program at a time.")
+        );
+        // A chip that is not the one of the board: the title, and under it the chip that
+        // is there, by name. Seen on a real ESP32-C3, to which a program for an ESP32-C6
+        // was sent on 14 December 2026.
+        let tool = "error: espflash::chip_mismatch\n  Chip provided with `-c/--chip` (esp32c6) does not match the detected chip\n  (esp32c3)";
+        let chosen = boards::find("esp32-c6-devkitc-1").unwrap();
+        let another = Trouble {
+            diagnostic: None,
+            help: explain::of_text(tool),
+            said: upload::the_chip_is_another(tool, chosen),
+        };
+        let (title, under) = another.words(true);
+        assert_eq!(title, Some("The board is not the one chosen at the top"));
+        assert!(under.starts_with("The chip on this port is an ESP32-C3."), "{under}");
+        assert!(under.contains("the ESP32-C3 Super Mini"), "{under}");
     }
 
     #[test]

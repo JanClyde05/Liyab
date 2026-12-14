@@ -969,6 +969,7 @@ impl App {
             .as_ref()
             .is_some_and(|error| error.level == Level::Warning);
         let tint = if warning { theme::AMBER } else { theme::RED };
+        let after_upload = matches!(self.last, crate::app::Last::UploadFailed);
         widgets::card(ui, Some(tint), |ui| {
             ui.horizontal(|ui| {
                 let place = match &trouble.diagnostic {
@@ -1032,7 +1033,9 @@ impl App {
                 Some(help) => {
                     widgets::words(ui, help.title, theme::heading(13.5), theme::TEXT);
                     ui.add_space(2.0);
-                    widgets::words(ui, help.means, theme::body(12.5), theme::TEXT);
+                    // What it means, or the sentence about this one failure.
+                    let (_, under) = trouble.words(after_upload);
+                    widgets::words(ui, under, theme::body(12.5), theme::TEXT);
                     if whole && !help.try_this.is_empty() {
                         ui.add_space(6.0);
                         ui.label(
@@ -1055,12 +1058,11 @@ impl App {
                             .filter(|lesson| current_lesson.as_deref() != Some(lesson.id.as_str()))
                         {
                             ui.add_space(6.0);
-                            if widgets::button(
+                            // The title of a lesson is as long as it is: it wraps.
+                            if widgets::button_that_wraps(
                                 ui,
                                 Some(Icon::Lessons),
                                 &format!("Lesson: {}", lesson.title),
-                                Look::Quiet,
-                                true,
                             )
                             .clicked()
                             {
@@ -1070,12 +1072,8 @@ impl App {
                     }
                 }
                 None => {
-                    widgets::words(
-                        ui,
-                        "I have no plain words for this one yet. What the compiler says about it is in the Output tab.",
-                        theme::body(12.5),
-                        theme::TEXT,
-                    );
+                    let (_, words) = trouble.words(after_upload);
+                    widgets::words(ui, words, theme::body(12.5), theme::TEXT);
                 }
             }
             if let Some(error) = trouble.diagnostic.as_ref().filter(|_| whole) {

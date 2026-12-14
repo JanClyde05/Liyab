@@ -28,6 +28,9 @@ pub enum Cue {
     Send,
     Land,
     Problem,
+    /// An upload that did not get onto the board. The program is not at fault, since it
+    /// built: the Problems tab is empty, and there is no line of the editor to show.
+    Lost,
     Finish,
 }
 impl Cue {
@@ -45,6 +48,12 @@ impl Cue {
                 "oops",
                 &[Concern, Ponder, Inspect, Point, Startle, Sorry, Bug],
             ),
+            // Her words for a failed build speak of errors and of the Problems tab, and
+            // an upload that fails has neither. It has words and poses of its own.
+            Cue::Lost => (
+                "lost",
+                &[Concern, Ponder, Plug, Signal, Sorry, Startle, Inspect],
+            ),
             Cue::Finish => ("finish", &[Heart, Jump, Cheer, Star, Trophy, Clap, Bow]),
         }
     }
@@ -53,7 +62,7 @@ impl Cue {
     fn patience(self) -> f32 {
         match self {
             // What a build came to is worth a short wait.
-            Cue::Built | Cue::Land | Cue::Problem => 3.0,
+            Cue::Built | Cue::Land | Cue::Problem | Cue::Lost => 3.0,
             Cue::Check | Cue::Send => 1.2,
             Cue::Finish => 0.0,
         }
@@ -65,6 +74,7 @@ impl Cue {
             Cue::Send => "Uploading",
             Cue::Land => "Upload complete",
             Cue::Problem => "Let's fix this",
+            Cue::Lost => "Not uploaded yet",
             Cue::Finish => "Lesson complete",
         }
     }
@@ -882,7 +892,7 @@ impl App {
         let y = place.top() + 18.0 * (1.0 - opacity);
         let ink = match action.cue {
             Cue::Built | Cue::Land | Cue::Finish => theme::GREEN,
-            Cue::Problem => theme::AMBER,
+            Cue::Problem | Cue::Lost => theme::AMBER,
             _ => theme::EMBER,
         };
         let label = if action.preview {
@@ -1214,9 +1224,32 @@ mod tests {
     }
 
     #[test]
+    fn an_upload_that_fails_is_not_spoken_of_as_an_error_in_the_program() {
+        // After a real upload that could not open its port she said "We have a clue.
+        // Take a look at Problems." The Problems tab was empty: the program had built.
+        // Seen in the real window on 14 December 2026.
+        let (prefix, _) = Cue::Lost.choices();
+        let ways = voice::variants(prefix);
+        assert!(ways >= 3, "only {ways} ways to say that an upload failed");
+        for way in 1..=ways {
+            let words = voice::words(&format!("{prefix}{way}")).unwrap();
+            for wrong in ["Problems", "error", "Error", "compiler", "line"] {
+                assert!(!words.contains(wrong), "`{words}` speaks of `{wrong}`");
+            }
+        }
+        // And she does not turn to the editor to show a place in it: there is none.
+        let mut stage = Studio::new(false);
+        stage.next_idle = 1000.0;
+        stage.trigger(Cue::Lost, 4.0, false);
+        assert!(!stage.presenting(4.1));
+        stage.trigger(Cue::Problem, 8.0, false);
+        assert!(stage.presenting(8.1));
+    }
+
+    #[test]
     fn repeated_events_change_pose_and_line_even_across_a_refill() {
         let mut stage = Studio::new(false);
-        for cue in [Cue::Built, Cue::Send, Cue::Check, Cue::Problem, Cue::Land] {
+        for cue in [Cue::Built, Cue::Send, Cue::Check, Cue::Problem, Cue::Lost, Cue::Land] {
             let mut previous: Option<Reaction> = None;
             for i in 0..36 {
                 stage.trigger(cue, i as f64, false);

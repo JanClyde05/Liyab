@@ -13,10 +13,19 @@
 //! liyab-check libraries --board ID       builds the lines of every Liyab library, and the
 //!                                        imports and snippets of the crates, each together
 //! liyab-check build FILE --board ID      builds one file, and explains what goes wrong
+//! liyab-check upload FILE --board ID --port PORT
+//!                                        builds one file and puts it on the board on PORT,
+//!                                        with the command the Upload button runs
+//! liyab-check listen --port PORT [--seconds N] [--baud N]
+//!                                        opens PORT as the serial monitor does, and prints
+//!                                        what the board says
 //! liyab-check curriculum FILE            writes the course as a document
 //! ```
 //!
 //! `--only NAME` keeps to one example or one lesson. `LIYAB_HOME` says where it builds.
+//!
+//! `upload` and `listen` are the only two that touch a board. Each wants its port named: a
+//! port is never chosen for them. Neither opens a port that is locked in Liyab.
 
 use liyab_core::boards::{self, Board};
 use liyab_core::paths::Paths;
@@ -456,6 +465,150 @@ fn build_file(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(built.outcome.ok)
 }
 
+/// The ports that are locked in the settings of this home, each by what it is kept under.
+fn locked_ports(paths: &Paths) -> Vec<String> {
+    std::fs::read_to_string(paths.settings())
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|settings| settings.get("locked_ports").cloned())
+        .and_then(|locked| serde_json::from_value(locked).ok())
+        .unwrap_or_default()
+}
+
+/// The port that was named, if it is there now and Liyab may use it.
+fn port_named(args: &[String], paths: &Paths) -> Result<ports::Port, String> {
+    let name = argument(args, "--port")
+        .ok_or("Which port? Name it, as in --port COM9. A port is never chosen here.")?;
+    let port = ports::list()
+        .into_iter()
+        .find(|port| port.name.eq_ignore_ascii_case(&name))
+        .ok_or_else(|| format!("{name} is not there. `liyab-check ports` lists what is plugged in."))?;
+    if port.locked_by(&locked_ports(paths)) {
+        return Err(format!(
+            "{} is locked in Liyab, so it is not opened and nothing is sent to it.",
+            port.name
+        ));
+    }
+    Ok(port)
+}
+
+/// Builds one file and puts it on the board on the port that is named, with the command
+/// the Upload button of the window runs.
+fn upload_file(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let file = args
+        .get(1)
+        .ok_or("Which file? liyab-check upload FILE --board ID --port PORT")?;
+    let source = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let board = board_named(args)?;
+    if board.upload != boards::Upload::Espflash {
+        return Err(format!(
+            "This is for a board that is sent to over its port. The {} takes its program another way: for an RP2040 it is `liyab --uf2`.",
+            board.name
+        ));
+    }
+    let port = port_named(args, paths)?;
+    // A port that is known to be something else is not sent to.
+    if !port.boards.is_empty() && !port.boards.contains(&board.id) {
+        return Err(format!(
+            "{} is {}, and that is not the {}. Nothing was sent.",
+            port.name, port.what, board.name
+        ));
+    }
+    let found = toolchain::look(paths);
+    let name = std::path::Path::new(file)
+        .file_stem()
+        .map(|stem| stem.to_string_lossy().to_string())
+        .unwrap_or_else(|| "sketch".to_string());
+    let built = build(paths, board, &found, &name, &board.fill(&source), false)?;
+    for error in &built.errors {
+        say_error(error);
+    }
+    let Some(program) = built.outcome.program.clone().filter(|_| built.outcome.ok) else {
+        println!("It did not build, so nothing was sent.");
+        return Ok(false);
+    };
+    println!(
+        "Built in {:.0} s, {}, {} warnings.",
+        built.outcome.seconds,
+        size(built.outcome.flash_bytes),
+        built.warnings
+    );
+    let (command, written) = liyab_core::upload::command(board, &program, &port.name, &found)?;
+    println!("Putting it on the board: {written}");
+    let job = runner::run(command, runner::Kind::Upload)?;
+    // What the tool says is shown as it comes, as the window shows it.
+    let mut said: Vec<String> = Vec::new();
+    loop {
+        for event in job.poll() {
+            match event {
+                Event::Line(line) => {
+                    if let Some(line) = liyab_core::upload::tidy(&line) {
+                        println!("    {line}");
+                        said.push(line);
+                    }
+                }
+                Event::Diagnostic(_) => {}
+                Event::Finished(outcome) => {
+                    if outcome.ok {
+                        println!("It is on the board, after {:.1} s.", outcome.seconds);
+                    } else {
+                        println!("It did not get onto the board.");
+                        // What Lia would say of it in the window.
+                        let all = said.join("\n");
+                        // The sentence with the names in it, where there is one, in the
+                        // place of what such a failure means in general: as on her card.
+                        let about_this = liyab_core::upload::the_chip_is_another(&all, board);
+                        match explain::of_text(&all) {
+                            Some(help) => {
+                                println!(
+                                    "Lia: {}. {}",
+                                    help.title,
+                                    about_this.as_deref().unwrap_or(help.means)
+                                );
+                                for step in help.try_this {
+                                    println!("     try: {step}");
+                                }
+                            }
+                            None => println!("Lia has nothing to say about this one."),
+                        }
+                    }
+                    return Ok(outcome.ok);
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(40));
+    }
+}
+
+/// Opens the port that is named as the serial monitor of the window does, and prints what
+/// the board says, each line with the moment it came.
+fn listen(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let port = port_named(args, paths)?;
+    let seconds: f32 = argument(args, "--seconds")
+        .and_then(|text| text.parse().ok())
+        .unwrap_or(8.0);
+    let baud: u32 = argument(args, "--baud")
+        .and_then(|text| text.parse().ok())
+        .unwrap_or(115_200);
+    println!("Listening on {} for {seconds:.0} s, as the serial monitor does.", port.label());
+    let monitor = ports::Monitor::open(&port.name, baud)?;
+    let started = std::time::Instant::now();
+    let mut count = 0;
+    while started.elapsed().as_secs_f32() < seconds {
+        for line in monitor.poll() {
+            count += 1;
+            println!("{:7.2} s  {line}", started.elapsed().as_secs_f32());
+        }
+        if monitor.has_ended() {
+            println!("The port closed: the board was unplugged, or restarted.");
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    println!("{count} lines in {:.0} s.", started.elapsed().as_secs_f32());
+    Ok(count > 0)
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let paths = Paths::find();
@@ -473,6 +626,8 @@ fn main() -> ExitCode {
         Some("libraries") => check_libraries(&args, &paths),
         Some("lessons") => check_lessons(&args, &paths),
         Some("build") => build_file(&args, &paths),
+        Some("upload") => upload_file(&args, &paths),
+        Some("listen") => listen(&args, &paths),
         Some("curriculum") => match args.get(1) {
             Some(file) => std::fs::write(file, lessons::as_document())
                 .map(|_| true)
@@ -493,7 +648,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | curriculum [FILE] | library-guide [FILE]   [--board ID] [--only NAME] [--loud]");
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

@@ -1,0 +1,22 @@
+# Another program has the port of an RP2040-Zero open when Upload is pressed. The board
+# cannot be asked to become a drive, so no drive comes, and Lia has to name the cause:
+# the port, before the button. Nothing is sent to the board, and it runs what it ran.
+# Run by tools\hardware\window.ps1 with -Hold, which has a second program listen on the
+# port meanwhile. The wait for a drive is twenty seconds long.
+board rp2040-zero
+wait 0.6
+expect port chosen: {PORT}; locked: none
+example kit-first-light
+side lia
+upload
+wait-build
+wait 0.8
+expect output {PORT} could not be opened
+expect output No board is waiting for a program
+expect bar The program did not get onto the board
+expect card The board could not be asked to take a program
+expect card Close anything else that listens to the board
+tab output
+wait 0.4
+shot scratch\shots\hw-port-held-zero.png
+quit

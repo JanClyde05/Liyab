@@ -1,0 +1,39 @@
+# An ESP32-C3 Super Mini for real: the window listens to the board, builds a sketch of the
+# Liyab libraries, puts it on the board, and listens again by itself.
+# Run by tools\hardware\window.ps1, which makes sure of the board and names its port.
+board esp32-c3-supermini
+wait 0.6
+# The port follows the board that is chosen.
+expect port chosen: {PORT}; locked: none
+example kit-first-light
+side lia
+tab serial
+monitor
+wait 4
+expect serial listening on {PORT}
+shot scratch\shots\hw-c3-1-listening.png
+upload
+wait-build
+wait 0.8
+expect output Flashing has completed!
+expect output Upload finished in
+expect bar It is on the board
+tab output
+wait 0.4
+shot scratch\shots\hw-c3-2-uploaded.png
+# The monitor was open before the upload: it is open again without a click. What the chip
+# said while it started is a line of its own that says what it is, and the first line of the
+# program is whole.
+tab serial
+wait 1.0
+expect serial listening on {PORT}
+expect serial (the chip, while starting) I (
+expect serial round 1 on the ESP32-C3 Super Mini: red
+shot scratch\shots\hw-c3-3-listening-again.png
+wait 6
+expect serial round 2 on the ESP32-C3 Super Mini: red
+# And the port is still this board's: it did not go to another board that is plugged in.
+expect port chosen: {PORT}; locked: none
+expect bar It is on the board. The serial monitor is listening to it again.
+monitor off
+quit

@@ -799,7 +799,7 @@ static BOARDS: &[Board] = &[
             "The blue light is on when GPIO8 is low, not when it is high.",
         ],
         lacks: "",
-        ran: "",
+        ran: "A real one has run a program of the Liyab libraries, on 14 December 2026: Upload put it there with espflash in under three seconds, and what it printed came back over USB.",
     },
     Board {
         id: "esp32-c3-devkitm-1",
@@ -966,7 +966,7 @@ static BOARDS: &[Board] = &[
             "Upload asks a board that runs a program of the Liyab libraries, or MicroPython, to restart as a drive by itself. Any other: hold BOOT, press and let go of RESET, then let go of BOOT, and it shows up as a drive.",
         ],
         lacks: "",
-        ran: "A real one has run a program of the Liyab libraries, on 13 and 14 December 2026: Upload put it there with no finger on a button, it printed over USB and read the BOOT button. What its coloured light showed has not been looked at yet.",
+        ran: "A real one has run a program of the Liyab libraries, on 13 and 14 December 2026: Upload put it there with no finger on a button, it printed over USB and read the BOOT button, and its light showed red, green and blue as the program named them.",
     },
     Board {
         id: "pico",
@@ -1180,15 +1180,15 @@ mod tests {
 
     #[test]
     fn a_board_that_has_run_says_so_and_no_other_does() {
-        // One kind of board has had a program of Liyab's on it: `docs/HARDWARE.md` is the
-        // record. A board goes on this list when a real one has run something, and not
-        // before.
+        // Two kinds of board have had a program of Liyab's on them: `docs/HARDWARE.md` is
+        // the record. A board goes on this list when a real one has run something, and
+        // not before.
         let ran: Vec<&str> = all()
             .iter()
             .filter(|board| board.has_run())
             .map(|board| board.id)
             .collect();
-        assert_eq!(ran, ["rp2040-zero"]);
+        assert_eq!(ran, ["esp32-c3-supermini", "rp2040-zero"]);
         for board in all() {
             let sentence = board.standing_sentence();
             if board.has_run() {

@@ -1,0 +1,24 @@
+# A program built for one chip is not written to another. The board at the top is the
+# ESP32-C6-DevKitC-1, and what is plugged in is an ESP32-C3 Super Mini. The two show the
+# computer the same USB numbers, so Liyab takes the port for the board, and it is the tool
+# that finds the chip to be another. It looks before it writes: the chip is restarted, and
+# nothing is written to it. Lia says which chip is there, and which boards have it.
+# Run by tools\hardware\window.ps1 with -Serial, on the port of the ESP32-C3.
+board esp32-c6-devkitc-1
+wait 0.6
+expect port chosen: {PORT}; locked: none
+example kit-first-light
+side lia
+upload
+wait-build
+wait 0.8
+expect output does not match the detected chip
+expect output (esp32c3)
+expect bar The program did not get onto the board
+expect card The board is not the one chosen at the top
+expect card The chip on this port is an ESP32-C3.
+expect card Boards with an ESP32-C3: the ESP32-C3 Super Mini and the ESP32-C3-DevKitM-1.
+tab output
+wait 0.4
+shot scratch\shots\hw-wrong-chip.png
+quit

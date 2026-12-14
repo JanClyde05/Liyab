@@ -6,7 +6,7 @@
 //! busy is not disturbed.
 
 use crate::boards;
-use std::io::{Read, Write};
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
@@ -97,18 +97,46 @@ pub fn list() -> Vec<Port> {
     ports
 }
 
-/// The port most likely to be a board: one with a known USB device on it. A locked
-/// port is never the answer.
-pub fn likely<'a>(ports: &'a [Port], locked: &[String]) -> Option<&'a Port> {
-    let free = |port: &&Port| !port.locked_by(locked);
-    ports
-        .iter()
-        .filter(free)
-        .find(|port| !port.boards.is_empty())
-        .or_else(|| ports.iter().filter(free).find(|port| port.usb.is_some()))
+/// The port to take for a board without asking: the one free port that can be that board.
+///
+/// With an RP2040-Zero and an ESP32-C3 both plugged in, the port then follows the board
+/// that is chosen. Three things are never done here, because each has sent a program, or
+/// the monitor, to the wrong board:
+///
+/// - A port that is known to be another kind of board is not taken. Before 14 December
+///   2026 it was: while an RP2040-Zero restarted after an upload its port was gone for a
+///   moment, and the port of the ESP32-C3 beside it was taken in its place.
+/// - When two ports could be the board, neither is taken. Which one is for the person to
+///   say.
+/// - A locked port is never the answer.
+///
+/// A port nobody knows the kind of, such as an adapter with numbers Liyab has not seen,
+/// may be the board, and is taken when it is the only one of its sort.
+pub fn likely_for<'a>(ports: &'a [Port], locked: &[String], board: &str) -> Option<&'a Port> {
+    let free = || ports.iter().filter(|port| !port.locked_by(locked));
+    let mut could_be = free().filter(|port| port.boards.iter().any(|id| *id == board));
+    match (could_be.next(), could_be.next()) {
+        (Some(port), None) => return Some(port),
+        (Some(_), Some(_)) => return None,
+        _ => {}
+    }
+    let mut unknown = free().filter(|port| port.boards.is_empty() && port.usb.is_some());
+    match (unknown.next(), unknown.next()) {
+        (Some(port), None) => Some(port),
+        _ => None,
+    }
+}
+
+/// Whether a port is known to be boards of another kind than this one, and so is not a
+/// place to send this board's program.
+pub fn is_another_board(port: &Port, board: &str) -> bool {
+    !port.boards.is_empty() && !port.boards.iter().any(|id| *id == board)
 }
 
 /// A port that is open and being listened to.
+///
+/// When it is dropped the port is let go of, and it is waited for: the line after the
+/// drop can count on the port being free. See `Drop` below for why.
 pub struct Monitor {
     pub port: String,
     pub baud: u32,
@@ -117,10 +145,93 @@ pub struct Monitor {
     stop: Arc<AtomicBool>,
     /// Why it ended, if it did: the board was unplugged.
     ended: Arc<AtomicBool>,
+    /// Hears once, when the port has been let go of.
+    let_go: Receiver<()>,
+}
+
+/// How many letters the USB of an ESP32 chip keeps when nobody is listening.
+const ESP_USB_HOLDS: usize = 64;
+
+/// The USB that an ESP32-C3, C6 or S3 has of its own, without an adapter chip.
+const ESP_OWN_USB: (u16, u16) = (0x303A, 0x1001);
+
+/// What the monitor puts before a piece of the chip's start-up notes, when it gives that
+/// piece as a line of its own. The line then says what it is, in the window and in
+/// `liyab-check listen`, and its numbers are not taken for readings of the program.
+pub const START_UP_NOTE: &str = "(the chip, while starting) ";
+
+/// Whether a line is what an ESP32 says of itself while it starts, and not a line of the
+/// program on it.
+///
+/// A monitor that is open while the chip restarts, as it is after every upload from the
+/// window, hears some thirty of these before the first line of the program: seen on a real
+/// ESP32-C3 on 14 December 2026. The window shows them, in a quieter colour, and none of
+/// their numbers is taken for a reading.
+pub fn is_start_up_note(line: &str) -> bool {
+    if line.starts_with(START_UP_NOTE) {
+        return true;
+    }
+    // The part of the chip that cannot be changed says these before anything else runs.
+    let of_the_chip = ["ESP-ROM:", "rst:0x", "Saved PC:0x", "SPIWP:0x", "load:0x", "entry 0x"]
+        .iter()
+        .any(|start| line.starts_with(start))
+        || line.starts_with("mode:") && line.contains(", clock div:")
+        || line.starts_with("Build:") && !line.starts_with("Build: ");
+    if of_the_chip {
+        return true;
+    }
+    // Its loader writes `I (132) boot: Loaded app from partition at offset 0x10000`: a
+    // letter for how grave it is, the milliseconds since the start, and who is speaking.
+    let mut parts = line.splitn(3, ' ');
+    let (Some(level), Some(time), Some(rest)) = (parts.next(), parts.next(), parts.next()) else {
+        return false;
+    };
+    let counted = time
+        .strip_prefix('(')
+        .and_then(|time| time.strip_suffix(')'))
+        .is_some_and(|time| !time.is_empty() && time.bytes().all(|byte| byte.is_ascii_digit()));
+    let named = rest.split_once(':').is_some_and(|(who, _)| {
+        !who.is_empty()
+            && who
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'.')
+    });
+    matches!(level, "I" | "W" | "E" | "D" | "V") && counted && named
+}
+
+/// Takes a piece of the chip's start-up notes off the front of a line of the program.
+///
+/// The first line after the port of an ESP32's own USB is opened often reads
+/// `I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 sizeHello`. The chip wrote
+/// notes while it started and nobody listened. It keeps the first 64 letters it could not
+/// send, and hands them over when somebody listens at last, with what the program says
+/// now straight after them. Seen on a real ESP32-C3 on 14 December 2026, at every opening
+/// of the monitor. This gives the two apart: the piece of the notes, and the line.
+pub fn split_boot_note(line: &str) -> Option<(&str, &str)> {
+    if line.len() <= ESP_USB_HOLDS || !line.is_char_boundary(ESP_USB_HOLDS) {
+        return None;
+    }
+    let (note, rest) = line.split_at(ESP_USB_HOLDS);
+    // A note of the chip's loader begins with a letter for how grave it is, and the
+    // milliseconds since the chip started in brackets: `I (100) `.
+    let mut parts = note.splitn(3, ' ');
+    let (Some(level), Some(time), Some(_)) = (parts.next(), parts.next(), parts.next()) else {
+        return None;
+    };
+    let counted = time
+        .strip_prefix('(')
+        .and_then(|time| time.strip_suffix(')'))
+        .is_some_and(|time| !time.is_empty() && time.chars().all(|c| c.is_ascii_digit()));
+    (matches!(level, "I" | "W" | "E" | "D" | "V") && counted).then_some((note, rest))
 }
 
 impl Monitor {
     pub fn open(port: &str, baud: u32) -> Result<Monitor, String> {
+        // Whether this is the own USB of an ESP32, which hands over a piece of old notes
+        // first. Asking what is plugged in opens nothing.
+        let first_of_an_esp = list()
+            .iter()
+            .any(|listed| listed.name == port && listed.usb == Some(ESP_OWN_USB));
         let mut serial = serialport::new(port, baud)
             .timeout(Duration::from_millis(40))
             .open()
@@ -128,60 +239,38 @@ impl Monitor {
         // Both lines let go, which on most boards means: run the program, do not hold reset.
         let _ = serial.write_data_terminal_ready(false);
         let _ = serial.write_request_to_send(false);
+        Ok(Monitor::listening_to(port, baud, serial, first_of_an_esp))
+    }
 
+    /// Listens to something that is read as a port is: a port, or what stands for one in
+    /// a test. A read of it that has nothing to give must come back after a moment, as a
+    /// port's does when it was opened with a time to wait.
+    fn listening_to<P>(port: &str, baud: u32, serial: P, first_of_an_esp: bool) -> Monitor
+    where
+        P: std::io::Read + std::io::Write + Send + 'static,
+    {
         let (send_line, lines) = channel::<String>();
         let (out, to_port) = channel::<Vec<u8>>();
+        let (tell, let_go) = channel::<()>();
         let stop = Arc::new(AtomicBool::new(false));
         let ended = Arc::new(AtomicBool::new(false));
         let stopping = Arc::clone(&stop);
         let ending = Arc::clone(&ended);
         std::thread::spawn(move || {
-            let mut buffer = [0u8; 1024];
-            let mut pending: Vec<u8> = Vec::new();
-            let mut last_byte = Instant::now();
-            while !stopping.load(Ordering::Relaxed) {
-                for bytes in to_port.try_iter() {
-                    let _ = serial.write_all(&bytes);
-                }
-                match serial.read(&mut buffer) {
-                    Ok(0) => {}
-                    Ok(count) => {
-                        pending.extend_from_slice(&buffer[..count]);
-                        last_byte = Instant::now();
-                        while let Some(end) = pending.iter().position(|byte| *byte == b'\n') {
-                            let line: Vec<u8> = pending.drain(..=end).collect();
-                            let text = String::from_utf8_lossy(&line)
-                                .trim_end_matches(['\r', '\n'])
-                                .to_string();
-                            if send_line.send(text).is_err() {
-                                return;
-                            }
-                        }
-                    }
-                    Err(error) if error.kind() == std::io::ErrorKind::TimedOut => {}
-                    Err(_) => {
-                        ending.store(true, Ordering::Relaxed);
-                        return;
-                    }
-                }
-                // What has no line end yet is shown after a moment, so a prompt is not lost.
-                if !pending.is_empty() && last_byte.elapsed() > Duration::from_millis(250) {
-                    let text = String::from_utf8_lossy(&pending).to_string();
-                    pending.clear();
-                    if send_line.send(text).is_err() {
-                        return;
-                    }
-                }
-            }
+            // The port is given to this, which lets go of it when it comes back. Only
+            // then is it said that the port is free.
+            listen(serial, first_of_an_esp, &to_port, &send_line, &stopping, &ending);
+            let _ = tell.send(());
         });
-        Ok(Monitor {
+        Monitor {
             port: port.to_string(),
             baud,
             lines,
             out,
             stop,
             ended,
-        })
+            let_go,
+        }
     }
 
     /// The lines that have come since the last time it was asked.
@@ -199,8 +288,80 @@ impl Monitor {
 }
 
 impl Drop for Monitor {
+    /// Lets go of the port, and waits until that is done.
+    ///
+    /// It used to only say "stop" and return, and the port stayed open until the read
+    /// that was going on came back, up to 40 ms later. An upload that began straight
+    /// after found the port taken: on a real RP2040-Zero on 14 December 2026 the window
+    /// closed its monitor, started the upload, and was told "COM8 could not be opened:
+    /// Access is denied". The two runs before it had been lucky. So this waits for the
+    /// word that the port is free. It is not waited for longer than 600 ms: a window
+    /// must not hang on a port that never comes back.
     fn drop(&mut self) {
         self.stop.store(true, Ordering::Relaxed);
+        let _ = self.let_go.recv_timeout(Duration::from_millis(600));
+    }
+}
+
+/// Reads a port until it is told to stop, the port fails, or nobody takes its lines any
+/// more. The port is its own, and is let go of when this comes back.
+fn listen<P>(
+    mut serial: P,
+    mut first_of_an_esp: bool,
+    to_port: &Receiver<Vec<u8>>,
+    send_line: &Sender<String>,
+    stopping: &AtomicBool,
+    ending: &AtomicBool,
+) where
+    P: std::io::Read + std::io::Write,
+{
+    let mut buffer = [0u8; 1024];
+    let mut pending: Vec<u8> = Vec::new();
+    let mut last_byte = Instant::now();
+    while !stopping.load(Ordering::Relaxed) {
+        for bytes in to_port.try_iter() {
+            let _ = serial.write_all(&bytes);
+        }
+        match serial.read(&mut buffer) {
+            Ok(0) => {}
+            Ok(count) => {
+                pending.extend_from_slice(&buffer[..count]);
+                last_byte = Instant::now();
+                while let Some(end) = pending.iter().position(|byte| *byte == b'\n') {
+                    let line: Vec<u8> = pending.drain(..=end).collect();
+                    let mut text = String::from_utf8_lossy(&line)
+                        .trim_end_matches(['\r', '\n'])
+                        .to_string();
+                    // The first line of an ESP32's own USB may begin with a piece of its
+                    // start-up notes: that piece gets a line of its own.
+                    if std::mem::take(&mut first_of_an_esp) {
+                        if let Some((note, rest)) = split_boot_note(&text) {
+                            let (note, rest) = (format!("{START_UP_NOTE}{note}"), rest.to_string());
+                            if send_line.send(note).is_err() {
+                                return;
+                            }
+                            text = rest;
+                        }
+                    }
+                    if send_line.send(text).is_err() {
+                        return;
+                    }
+                }
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::TimedOut => {}
+            Err(_) => {
+                ending.store(true, Ordering::Relaxed);
+                return;
+            }
+        }
+        // What has no line end yet is shown after a moment, so a prompt is not lost.
+        if !pending.is_empty() && last_byte.elapsed() > Duration::from_millis(250) {
+            let text = String::from_utf8_lossy(&pending).to_string();
+            pending.clear();
+            if send_line.send(text).is_err() {
+                return;
+            }
+        }
     }
 }
 
@@ -254,27 +415,39 @@ pub fn ask_for_the_loader(name: &str) -> Result<Asked, String> {
     match how {
         Asked::NotSuchABoard => {}
         Asked::At1200Baud => {
-            let opened = serialport::new(name, 1200)
-                .timeout(Duration::from_millis(200))
-                .open();
-            match opened {
-                Ok(mut serial) => {
-                    // The board may restart at the first of these and take the port away.
-                    // That is the answer that was asked for, so what the two calls say
-                    // does not matter.
-                    let _ = serial.write_data_terminal_ready(true);
-                    std::thread::sleep(Duration::from_millis(80));
-                    let _ = serial.write_data_terminal_ready(false);
-                    std::thread::sleep(Duration::from_millis(80));
-                }
-                Err(error) => {
-                    // A board with a program of the kit restarts the moment its port is
-                    // set to 1200 baud, before the opening is done, and the computer then
-                    // says the port does not exist. Seen on an RP2040-Zero on 13 December
-                    // 2026. If the port is gone, the board heard.
-                    std::thread::sleep(Duration::from_millis(300));
-                    if list().iter().any(|port| port.name == name) {
-                        return Err(format!("{name} could not be opened: {error}"));
+            // A port that something let go of a moment ago is not always free at once,
+            // so a port that is there and does not open is tried four times, a third of
+            // a second apart, before it is given up.
+            let mut tries = 0;
+            loop {
+                let opened = serialport::new(name, 1200)
+                    .timeout(Duration::from_millis(200))
+                    .open();
+                match opened {
+                    Ok(mut serial) => {
+                        // The board may restart at the first of these and take the port
+                        // away. That is the answer that was asked for, so what the two
+                        // calls say does not matter.
+                        let _ = serial.write_data_terminal_ready(true);
+                        std::thread::sleep(Duration::from_millis(80));
+                        let _ = serial.write_data_terminal_ready(false);
+                        std::thread::sleep(Duration::from_millis(80));
+                        break;
+                    }
+                    Err(error) => {
+                        // A board with a program of the kit restarts the moment its port
+                        // is set to 1200 baud, before the opening is done, and the
+                        // computer then says the port does not exist. Seen on an
+                        // RP2040-Zero on 13 December 2026. If the port is gone, the
+                        // board heard.
+                        std::thread::sleep(Duration::from_millis(300));
+                        if !list().iter().any(|port| port.name == name) {
+                            break;
+                        }
+                        tries += 1;
+                        if tries == 4 {
+                            return Err(format!("{name} could not be opened: {error}"));
+                        }
                     }
                 }
             }
@@ -376,6 +549,9 @@ fn piece_of(chunk: &str) -> Piece {
 /// sentence with a number in it, as "I have said this 0 times", is not: its 0 would draw
 /// a line that means nothing. Neither is what a chip says while it starts.
 pub fn readings(line: &str) -> Vec<Reading> {
+    if is_start_up_note(line) {
+        return Vec::new();
+    }
     let mut pieces: Vec<Piece> = Vec::new();
     let mut chunk = String::new();
     for letter in line.chars() {
@@ -448,7 +624,7 @@ mod tests {
         let port = Port {
             name: "COM6".to_string(),
             usb: Some((0x303A, 0x1001)),
-            serial: Some("1C:29:04:CC:5F:98".to_string()),
+            serial: Some("AA:BB:CC:00:00:01".to_string()),
             what: "the USB of an ESP32 chip".to_string(),
             boards: vec!["esp32-c3-supermini"],
         };
@@ -462,8 +638,9 @@ mod tests {
         };
         assert_eq!(bare.label(), "COM1");
         let ports = [bare.clone(), port.clone()];
-        assert_eq!(likely(&ports, &[]), Some(&port));
-        assert_eq!(likely(&[bare], &[]), None);
+        // A port with no USB device on it is a port of the computer itself: never taken.
+        assert_eq!(likely_for(&ports, &[], "esp32-c3-supermini"), Some(&port));
+        assert_eq!(likely_for(&[bare], &[], "esp32-c3-supermini"), None);
     }
 
     #[test]
@@ -471,7 +648,7 @@ mod tests {
         let thesis = Port {
             name: "COM6".to_string(),
             usb: Some((0x303A, 0x1001)),
-            serial: Some("1C:29:04:CC:5F:98".to_string()),
+            serial: Some("AA:BB:CC:00:00:01".to_string()),
             what: "the USB of an ESP32 chip".to_string(),
             boards: vec!["esp32-s3-devkitc-1"],
         };
@@ -483,7 +660,7 @@ mod tests {
             boards: vec!["rp2040-zero"],
         };
         // The lock is on the device: its maker's numbers and its own number.
-        assert_eq!(thesis.identity(), "303A:1001 1C:29:04:CC:5F:98");
+        assert_eq!(thesis.identity(), "303A:1001 AA:BB:CC:00:00:01");
         let locked = vec![thesis.identity()];
         assert!(thesis.locked_by(&locked) && !zero.locked_by(&locked));
         // Plugged into another socket tomorrow, it has another port and is locked still.
@@ -508,12 +685,95 @@ mod tests {
         };
         assert_eq!(plain.identity(), "1A86:7523 on COM4");
         // Alone, the locked board is not chosen: no port is. With another board beside
-        // it, the other is chosen, whichever comes first.
-        assert_eq!(likely(&[thesis.clone()], &locked), None);
-        assert_eq!(likely(&[thesis.clone(), zero.clone()], &locked), Some(&zero));
-        assert_eq!(likely(&[thesis.clone(), zero.clone()], &[]), Some(&thesis));
+        // it, the other is chosen when it is the board that is wanted.
+        assert_eq!(likely_for(&[thesis.clone()], &locked, "esp32-s3-devkitc-1"), None);
+        let two = [thesis.clone(), zero.clone()];
+        assert_eq!(likely_for(&two, &locked, "rp2040-zero"), Some(&zero));
+        assert_eq!(likely_for(&two, &locked, "esp32-s3-devkitc-1"), None);
+        // Without its lock it is taken for the board it can be. That is what the lock is
+        // for.
+        assert_eq!(likely_for(&two, &[], "esp32-s3-devkitc-1"), Some(&thesis));
         // And it is never asked for its loader, locked or not: it is no Pico.
         assert_eq!(how_to_ask(thesis.usb), Asked::NotSuchABoard);
+    }
+
+    #[test]
+    fn a_piece_of_the_start_up_notes_is_taken_off_the_first_line() {
+        // What a real ESP32-C3 handed over first, each time its port was opened.
+        let note = "I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size";
+        assert_eq!(note.len(), ESP_USB_HOLDS);
+        let glued = format!("{note}Hello from the ESP32-C3. I have said this 1 times.");
+        assert_eq!(
+            split_boot_note(&glued),
+            Some((note, "Hello from the ESP32-C3. I have said this 1 times."))
+        );
+        let glued = format!("{note}round 174: dark. Button held: false.");
+        assert_eq!(split_boot_note(&glued).unwrap().1, "round 174: dark. Button held: false.");
+        // The piece alone, with nothing after it, is a line as it is.
+        assert_eq!(split_boot_note(note), None);
+        // A line of the program is never cut, however long, unless it begins as a note of
+        // the loader does.
+        let long = "Hello from the ESP32-C3. I have said this 1 times. And once more for good measure.";
+        assert!(long.len() > ESP_USB_HOLDS);
+        assert_eq!(split_boot_note(long), None);
+        assert_eq!(split_boot_note("I am a long line that begins with a capital I and says nothing of a chip at all"), None);
+        assert_eq!(split_boot_note("t=24.4 h=60.2"), None);
+    }
+
+    #[test]
+    fn the_port_follows_the_board_that_is_chosen() {
+        // What was plugged in on 14 December 2026: an RP2040-Zero and an ESP32-C3.
+        let zero = Port {
+            name: "COM8".to_string(),
+            usb: Some(PICO_RUNNING),
+            serial: Some("LIYAB".to_string()),
+            what: "a Pico-family board".to_string(),
+            boards: vec!["rp2040-zero", "pico"],
+        };
+        let c3 = Port {
+            name: "COM9".to_string(),
+            usb: Some((0x303A, 0x1001)),
+            serial: Some("AA:BB:CC:00:00:02".to_string()),
+            what: "the USB of an ESP32 chip".to_string(),
+            boards: vec!["esp32-c3-supermini", "esp32-s3-devkitc-1"],
+        };
+        let both = [zero.clone(), c3.clone()];
+        assert_eq!(likely_for(&both, &[], "esp32-c3-supermini"), Some(&c3));
+        assert_eq!(likely_for(&both, &[], "rp2040-zero"), Some(&zero));
+        // While the Zero restarts after an upload its port is gone. The port of the other
+        // board is not taken in its place: that sent the monitor to the wrong board.
+        assert_eq!(likely_for(&[c3.clone()], &[], "rp2040-zero"), None);
+        assert!(is_another_board(&c3, "rp2040-zero") && !is_another_board(&c3, "esp32-c3-supermini"));
+        // Nor is a port taken for a board that nothing plugged in can be.
+        assert_eq!(likely_for(&both, &[], "bluepill"), None);
+        // A locked port is not taken, not even for the board it is.
+        let locked = vec![c3.identity()];
+        assert_eq!(likely_for(&both, &locked, "esp32-c3-supermini"), None);
+        assert_eq!(likely_for(&[c3.clone()], &locked, "esp32-c3-supermini"), None);
+        // Two boards that could both be the one that is chosen: neither is taken. One of
+        // them may be a board that is busy with other work and was not locked.
+        let thesis = Port {
+            name: "COM6".to_string(),
+            serial: Some("AA:BB:CC:00:00:01".to_string()),
+            ..c3.clone()
+        };
+        assert_eq!(likely_for(&[thesis.clone(), c3.clone()], &[], "esp32-c3-supermini"), None);
+        // With the busy one locked, the other is the only one, and is taken.
+        assert_eq!(
+            likely_for(&[thesis.clone(), c3.clone()], &[thesis.identity()], "esp32-c3-supermini"),
+            Some(&c3)
+        );
+        // An adapter nobody knows the kind of may be any board: alone, it is taken.
+        let adapter = Port {
+            name: "COM4".to_string(),
+            usb: Some((0x1234, 0x5678)),
+            serial: None,
+            what: String::new(),
+            boards: Vec::new(),
+        };
+        assert!(!is_another_board(&adapter, "bluepill"));
+        assert_eq!(likely_for(&[adapter.clone()], &[], "esp32-devkit-v1"), Some(&adapter));
+        assert_eq!(likely_for(&[adapter.clone(), c3.clone()], &[], "esp32-c3-supermini"), Some(&c3));
     }
 
     #[test]
@@ -573,6 +833,168 @@ mod tests {
         assert_eq!(how_to_ask(Some((0x2E8A, 0x0003))), Asked::NotSuchABoard);
         assert_eq!(how_to_ask(Some((0x2E8A, 0x000C))), Asked::NotSuchABoard);
         assert_eq!(how_to_ask(None), Asked::NotSuchABoard);
+    }
+
+    /// What stands for a port in a test. It gives what it was told to say, then has
+    /// nothing more, and it tells when it is let go of.
+    struct PretendPort {
+        says: std::collections::VecDeque<Vec<u8>>,
+        let_go: Arc<AtomicBool>,
+    }
+
+    impl std::io::Read for PretendPort {
+        fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+            match self.says.pop_front() {
+                Some(bytes) => {
+                    buffer[..bytes.len()].copy_from_slice(&bytes);
+                    Ok(bytes.len())
+                }
+                None => {
+                    // As a port that was opened with 40 ms to wait.
+                    std::thread::sleep(Duration::from_millis(40));
+                    Err(std::io::ErrorKind::TimedOut.into())
+                }
+            }
+        }
+    }
+
+    impl std::io::Write for PretendPort {
+        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+
+    impl Drop for PretendPort {
+        fn drop(&mut self) {
+            self.let_go.store(true, Ordering::SeqCst);
+        }
+    }
+
+    fn pretend(says: &[&[u8]]) -> (PretendPort, Arc<AtomicBool>) {
+        let let_go = Arc::new(AtomicBool::new(false));
+        let port = PretendPort {
+            says: says.iter().map(|bytes| bytes.to_vec()).collect(),
+            let_go: Arc::clone(&let_go),
+        };
+        (port, let_go)
+    }
+
+    #[test]
+    fn a_monitor_that_is_closed_has_let_go_of_its_port() {
+        // An upload starts on the line after the monitor is closed. The port has to be
+        // free by then, every time, and not only when the read that was going on
+        // happens to be over.
+        for round in 0..12 {
+            let (port, let_go) = pretend(&[]);
+            let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+            // It is in the middle of a read now, at a different place each round.
+            std::thread::sleep(Duration::from_millis(3 * round));
+            assert!(!let_go.load(Ordering::SeqCst));
+            drop(monitor);
+            assert!(
+                let_go.load(Ordering::SeqCst),
+                "the port was still held when the monitor was gone, in round {round}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_monitor_gives_whole_lines_and_what_has_no_end_after_a_moment() {
+        let (port, _) = pretend(&[b"round 1: red\r\nround 2", b": green\r\nready> "]);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        let mut lines = Vec::new();
+        let started = Instant::now();
+        while lines.len() < 3 && started.elapsed() < Duration::from_secs(3) {
+            lines.extend(monitor.poll());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert_eq!(lines, ["round 1: red", "round 2: green", "ready> "]);
+        assert!(!monitor.has_ended());
+    }
+
+    #[test]
+    fn the_first_line_of_an_esp_comes_without_the_start_up_note() {
+        let note = "I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size";
+        assert_eq!(note.len(), ESP_USB_HOLDS);
+        let first = format!("{note}Hello from the ESP32-C3. I have said this 7 times.\r\n");
+        let again = format!("{note}and this is a line of the program\r\n");
+        // On the own USB of an ESP32 the note is taken off the first line, and only there.
+        let (port, _) = pretend(&[first.as_bytes(), again.as_bytes()]);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, true);
+        let mut lines = Vec::new();
+        let started = Instant::now();
+        while lines.len() < 3 && started.elapsed() < Duration::from_secs(3) {
+            lines.extend(monitor.poll());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert_eq!(
+            lines,
+            [
+                format!("(the chip, while starting) {note}"),
+                "Hello from the ESP32-C3. I have said this 7 times.".to_string(),
+                format!("{note}and this is a line of the program"),
+            ]
+        );
+        // The note has numbers in it, and none of them is a reading of the program.
+        assert!(readings(&lines[0]).is_empty());
+        // On any other port a line is left as the board sent it.
+        let (port, _) = pretend(&[first.as_bytes()]);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        let mut lines = Vec::new();
+        let started = Instant::now();
+        while lines.is_empty() && started.elapsed() < Duration::from_secs(3) {
+            lines.extend(monitor.poll());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert_eq!(lines, [first.trim_end().to_string()]);
+    }
+
+    #[test]
+    fn what_a_chip_says_while_it_starts_is_told_from_what_the_program_says() {
+        // What a real ESP32-C3 writes when it is restarted, in the order it writes it.
+        let of_the_chip = [
+            "ESP-ROM:esp32c3-api1-20210207",
+            "Build:Feb  7 2021",
+            "rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)",
+            "Saved PC:0x40380834",
+            "SPIWP:0xee",
+            "mode:DIO, clock div:1",
+            "load:0x3fcd5820,len:0x1738",
+            "entry 0x403cc71a",
+            "I (24) boot: ESP-IDF v5.1-beta1-378-gea5e0ff298-dirt 2nd stage bootloader",
+            "I (28) boot.esp32c3: SPI Speed      : 40MHz",
+            "I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size=0ffffh ( 65535) map",
+            "I (132) boot: Loaded app from partition at offset 0x10000",
+            "I (132) boot: Disabling RNG early entropy source...",
+            "W (140) boot: something to be careful about",
+            "(the chip, while starting) I (100) esp_image: segment 3: paddr=000148c0 vaddr=00000000 size",
+        ];
+        for line in of_the_chip {
+            assert!(is_start_up_note(line), "{line}");
+            assert!(readings(line).is_empty(), "{line}");
+        }
+        // What a program says stays the program's, also where it looks a little alike.
+        let of_the_program = [
+            "round 1 on the ESP32-C3 Super Mini: red",
+            "Hello from the ESP32-C3. I have said this 7 times.",
+            "mode: 3",
+            "Build: done",
+            "load: 42",
+            "I (think) so: yes",
+            "I am here",
+            "t=24.5 h=61",
+            "E: 12",
+            "",
+        ];
+        for line in of_the_program {
+            assert!(!is_start_up_note(line), "{line}");
+        }
+        assert_eq!(readings("t=24.5 h=61").len(), 2);
+        assert_eq!(readings("mode: 3").len(), 1);
     }
 
     #[test]

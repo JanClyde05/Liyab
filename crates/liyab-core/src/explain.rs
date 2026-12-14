@@ -338,7 +338,21 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
 pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
-    Some(if has("No board is waiting for a program") {
+    Some(if has("could not be opened") && has("No board is waiting for a program") {
+        // A board that takes a file is asked through its port to become a drive. When the
+        // port will not open, the board is never asked, and no drive comes. Seen on a real
+        // RP2040-Zero on 14 December 2026, and what was said then was only the second half:
+        // hold the button. The first half is the cause.
+        help(
+            "The board could not be asked to take a program",
+            "Liyab asks a running board through its port to restart as a drive. The port would not open, which nearly always means another program has it open. So the board was never asked, and it runs what it ran.",
+            &[
+                "Close anything else that listens to the board: another serial monitor, the Arduino IDE, a second window of Liyab. Then upload again.",
+                "Or do by hand what could not be asked: hold BOOT, press and let go of RESET (or plug the cable in), then let go of BOOT. The board appears as a drive. Then upload again.",
+            ],
+            Some("a-board-that-is-a-drive"),
+        )
+    } else if has("No board is waiting for a program") {
         help(
             "The board is not showing up as a drive",
             "A board of this kind takes a program as a file. For that it must be in its loader, where the computer sees it as a small drive called RPI-RP2.",
@@ -514,6 +528,11 @@ pub fn of_text(text: &str) -> Option<Help> {
         || has("Permission denied")
         || has("in use")
         || has("being used by another")
+        // What espflash 4.4.0 says on Windows when a monitor has the port open: seen on
+        // a real ESP32-C3 on 14 December 2026. It goes on to say "Error while connecting
+        // to device", which is also what it says of a chip that does not answer, so this
+        // is asked first.
+        || has("Failed to open serial port")
     {
         help(
             "Another program is holding the port",
@@ -542,14 +561,24 @@ pub fn of_text(text: &str) -> Option<Help> {
     } else if has("does not match detected chip")
         || has("Chip argument")
         || has("chip type mismatch")
+        // What espflash 4.4.0 really says: seen on 14 December 2026, when a program for
+        // an ESP32-C6 was sent to a real ESP32-C3. Until then Lia had nothing to say of
+        // it, because the words above were written from memory.
+        || has("chip_mismatch")
+        || has("does not match the detected chip")
     {
         help(
             "The board is not the one chosen at the top",
-            "The program was built for one chip, and the board on this port has another.",
-            &["Choose the board you really have, then press Upload again. The program is built again for it."],
+            "The program was built for one chip, and the board on this port has another. The tool looked before it wrote, so the board still holds what it held.",
+            &[
+                "Choose the board you really have at the top, then press Upload again. The program is built again for it.",
+                "The Output tab names both chips: the one the program is for, and in brackets on the next line the one that was found.",
+            ],
             None,
         )
     } else if has("No serial ports could be detected")
+        || has("serial_not_found")
+        || has("serial port") && has("could not be found")
         || has("cannot find the file specified")
         || has("No such file or directory") && has("COM")
     {
@@ -678,7 +707,43 @@ mod tests {
         assert!(
             of_text("Chip argument (esp32c3) does not match detected chip (esp32s3)").is_some()
         );
+        // What espflash 4.4.0 wrote when a program for an ESP32-C6 was sent to a real
+        // ESP32-C3, as the window shows it.
+        assert_eq!(
+            of_text("Connecting...\nerror: espflash::chip_mismatch\n  Chip provided with `-c/--chip` (esp32c6) does not match the detected chip\n  (esp32c3)\n  help: Ensure that the correct chip is selected, or remove the `-c/--chip`\n        option to autodetect the chip")
+                .unwrap()
+                .title,
+            "The board is not the one chosen at the top"
+        );
+        // What espflash 4.4.0 wrote for a real ESP32-C3 whose port a monitor had open. It
+        // names the chip not answering as well, and that is not what happened.
+        assert_eq!(
+            of_text("Serial port: 'COM9'\nConnecting...\nerror: Failed to open serial port COM9\n  Error while connecting to device")
+                .unwrap()
+                .title,
+            "Another program is holding the port"
+        );
+        // And for a port that is not there.
+        assert_eq!(
+            of_text("error: espflash::serial_not_found\n  The serial port 'COM77' could not be found")
+                .unwrap()
+                .title,
+            "The port is gone"
+        );
         assert_eq!(of_text("all is well"), None);
+    }
+
+    #[test]
+    fn a_port_that_would_not_open_is_named_before_the_button() {
+        // What the window showed for a real RP2040-Zero whose port was still held.
+        let said = "COM8 could not be opened: Access is denied.\nLooking for a board that is waiting for a program. Hold its BOOT button and plug it in now, if it is not in yet.\nNo board is waiting for a program. Hold the button marked BOOT, press and let go of RESET (or plug the cable in), then let go of BOOT: the board appears as a drive. Then upload again.";
+        let help = of_text(said).unwrap();
+        assert_eq!(help.title, "The board could not be asked to take a program");
+        assert!(help.try_this[0].contains("Close anything else"));
+        assert!(help.try_this[1].contains("hold BOOT"));
+        // Without that first line it is the plain case: no board is a drive.
+        let plain = of_text("No board is waiting for a program. Hold the button marked BOOT").unwrap();
+        assert_eq!(plain.title, "The board is not showing up as a drive");
     }
 
     #[test]

@@ -1320,6 +1320,7 @@ dependencies = [
  "liyab-mascot",
  "miniz_oxide 0.8.9",
  "png",
+ "raw-window-handle",
  "serde",
  "serde_json",
  "wgpu",
