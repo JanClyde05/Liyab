@@ -1,5 +1,47 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+14 December 2026, the afternoon: build 10, the program that is handed over
+(target\release\liyab.exe, 119,014,400 bytes, linked at 13:58:58)
+
+As before, two things are left out of the logs of the boards as they are kept here: the own number of the
+owner's ESP32-C3, and the lines his own program wrote after it was put back. Where a line was left out, the
+log says so. Nothing else in them was changed.
+
+  14-december-afternoon-the-program-that-was-run.txt its size, its time and its sha256, that it is the file the scripts ran,
+                                                     and what was run with it and what before it
+  14-december-afternoon-build-and-tests.log          13:58: the tests of the kit, the build, the guide, and the 229 tests
+  14-december-afternoon-check.log                    14:01: tools\check.ps1 with the program as it is handed over
+  14-december-afternoon-scripts-four-sizes.log       14:01 to 14:21: 17 scripts at 4 sizes of window, 68 runs, 122 pictures a size
+  14-december-afternoon-who-was-in-front.log         beside that run: which program had the window in front, asked 6,001 times
+  14-december-afternoon-frame-cost.txt               14:21: what script 06 measured at 1280 by 720, alone
+  14-december-afternoon-rp2040-zero-the-lock.log     14:21: the lock on a port, on the real port
+  14-december-afternoon-boards.log                   14:22 to 15:09, in a home that held nothing, with the network off: one
+                                                     sketch for two boards of a chip turn about, the five new lessons and the
+                                                     libraries for all ten boards, every lesson for the two boards that are here
+  14-december-afternoon-the-pictures-of-the-documents.log
+                                                     14:22 and 14:28: what the tool that takes the pictures of the documents
+                                                     said before and after it was mended, and how far apart the pictures were
+  14-december-afternoon-first-verify-in-a-fresh-home.log
+                                                     14:31: scripts 01 and 02 in a home that held nothing, for one picture
+  14-december-afternoon-voice-made.log               13:34: one step recorded again, and the whole bank listed
+  14-december-afternoon-voice-heard.log              13:35: that step as the recogniser heard it
+  14-december-afternoon-one-recording-heard-in-pieces.log
+                                                     13:33: the recording that was heard badly as a whole, measured and
+                                                     heard in pieces
+  14-december-afternoon-voice-check.log              14:38: the check of the whole bank: 1,404 heard, 0 to look at
+
+On the real ESP32-C3, 14 December from 13:40:
+
+  14-december-afternoon-esp32-c3-five-lessons-the-first-time.log
+                                                     13:40 to 13:43: the programs of the five new lessons as the lessons gave
+                                                     them then, sent and heard, and the owner's program put back
+  14-december-afternoon-esp32-c3-five-lessons.log    13:49 to 13:51: the same with the programs as they are now
+  14-december-afternoon-the-window-on-real-boards.log
+                                                     15:09 to 15:23: the real window by five of its six scripts, and the upload
+                                                     to the ESP32-C3 twice more for its picture
+
+The logs of the first making and the first hearing of the 45 new recordings were deleted by mistake at 13:34.
+
 14 December 2026: build 9, the program that is handed over
 (target\release\liyab.exe, 114,619,392 bytes, linked at 11:42:07)
 

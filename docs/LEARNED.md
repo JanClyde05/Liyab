@@ -601,3 +601,92 @@ eleven faults in a program that 211 tests and 64 runs of the window had passed.
   program. They are shown, in a quieter colour, and the glued piece gets a line that says
   what it is. *Rule: what comes from the board is shown as it came, and what is not the
   student's is made to look like it is not.*
+
+## From build 10: the chip under the libraries, and whose a program is (14 December, the afternoon)
+
+The owner said yes to a freer licence for the libraries, and the shelf "How a microcontroller
+works" got its first five lessons. What that afternoon leaves behind:
+
+- **What a lesson says a chip does is seen on a chip, with the text the lesson gives.**
+  The new lessons say what a real ESP32-C3 prints: how far it counts in a tenth of a
+  second, where four of its things lie, which switch in a row comes and goes. Each number
+  was read off the board and then written into the lesson. The programs were first tried
+  as files of their own. Then a tool was made that writes out a program exactly as a
+  lesson gives it for a board (`liyab-check program`), and one that sends that text and
+  listens (`tools/hardware/lesson.ps1`), and the five were run again. When the notes in
+  two of the programs were made shorter after that, the five were sent a third time.
+  *Rule: a sentence about a real chip is checked with the very text a student is given,
+  and checked again when that text changes, even by a comment.*
+- **Not every chip can add to a shared number in one step.** The lesson on the memory map
+  first counted its rounds with `fetch_add`. It did not build for the ESP32-C3: that
+  processor has no instruction that reads, adds and writes back as one, so Rust leaves the
+  method out for it. Reading a shared number and writing it, each as one step, is there on
+  every board, and the lesson uses those. *Rule: a program meant for every board is built
+  for every board before a sentence is written about it. What the laptop's own processor
+  can do says nothing.*
+- **A caption is read as it will be said.** "Then OR it into the row" is clear on the
+  screen. Lia says a short word in capitals as the word it spells, so the ear got "then or
+  it into the row", and from the next step "and and it in". They were written again before
+  a recording was made: the sign is named, "the bar, which is called OR". *Rule: before a
+  line is recorded, read what goes to the voice, not what goes to the screen.
+  `tools/make_lia.py MODEL --say "..."` prints it.*
+- **A recogniser that stops is not a recording that stops.** One of the 45 new recordings
+  came back 0.49 alike: the recogniser wrote the first sentence, then "L", and no more.
+  The recording was as long as its words need and as loud in its last second as in its
+  first. Cut into pieces, every word of it was heard. The recogniser had stopped at
+  "Liyab", a name said as Tagalog, which came straight after a colon. With "and" in place
+  of the colon the whole was heard, 1.00 alike. *Rule: a recording that is heard badly is
+  measured and heard in pieces before it is called broken, or excused. And a wording that
+  is heard whole is better than a line on the list of excuses.*
+- **A line that is lit has to fit.** A lesson lit the three lines that name the rows of
+  switches, each with a note behind it. At 1280 points wide the editor shows 76 letters of
+  a line, and those ran to 82: the very words the step was about were cut off at the edge.
+  It was seen in the first picture of the lesson. The notes went onto lines of their own,
+  and no line of the five programs is longer than 76 letters now, for any board. *Rule: a
+  lesson is looked at in the window, at its usual size, at each step that lights a line,
+  before it counts. 22 older lessons have programs with longer lines: `docs/PLAN.md`.*
+- **Ask is asked about a new shelf.** With the lessons in, "what does volatile mean" got
+  "I need one more clue", and "how do I write to an address without a library" got the
+  note about the list of libraries, because of the word library. Ask finds its answer by
+  the words of a question, and the words of a shelf are spread thin over its steps. Three
+  notes were written for the shelf, and a test holds five questions that use other words
+  than the notes do. *Rule: when a shelf is opened, Ask is asked about it in a beginner's
+  words before the shelf counts.*
+- **A measure that says "the same" is tried on a change it must not miss.** The tool that
+  takes the pictures of the documents again leaves a picture alone when it shows the same
+  as before. Lia breathes and a caret blinks, so "the same" was a mean over the whole
+  picture, made small, below a quarter of a step of brightness. Its own note said a changed
+  word is well above that. It is not: one word in the bar at the top is a twentieth of a
+  step. So fifteen pictures of the README had shown a port that Liyab stopped choosing on
+  the morning of 14 December, the first picture of the page among them: an ESP32-C3 with
+  the port of the RP2040-Zero, and four boards that were not plugged in with a port at all.
+  That morning's record says the pictures that stayed were the same "but for what breathes
+  and blinks". Nobody had looked, because the tool had said so. It was found in build 10
+  only because the list of lessons had grown and the first picture was not on the list of
+  those that changed. *What was done:* the parts of the window where nothing moves are
+  held on their own, and there a letter counts. 23 pictures were taken anew and each was
+  looked at. *Rule: before a tool is trusted to say "nothing changed", change one small
+  thing on purpose and see that it says so. And a picture nobody looked at is not checked,
+  whatever a tool says of it.*
+- **A picture is read as a log is read.** Every log of the boards was kept without the own
+  number of the owner's ESP32-C3 from the first morning, and a rule said so. The picture of
+  the upload to that board, the one the README shows, had the number in plain letters in
+  the Output tab, and was put on GitHub at noon. Nobody had read the picture for what must
+  not be in it. It was found three hours later by looking at the picture when it was taken
+  again. *What was done:* the tool that takes the pictures finds the line by its label and
+  paints over the number, in every picture of the window on a real board, and says so. The
+  owner was told that the picture of noon is in the history. *Rule: what must not be in a
+  log must not be in a picture either, and a picture of a real board is read letter by
+  letter before it is kept.*
+- **A log is kept until the run that replaces it has ended.** The step that was heard badly
+  was recorded again, and the two logs of the first making and hearing of all 45 were
+  deleted to make room for the new ones, by one line of a loop that was meant for the new
+  names. What they said is known from the chat and not from a file. *Rule: a new run gets a
+  new name. Nothing is deleted to make room.*
+- **A licence is carried to every place a person meets the thing.** The application may not
+  be sold, and the libraries are compiled into every program a student builds. Now that
+  they are under the MIT License, the terms stand at the top of the repository, in the
+  folder of the libraries, in the folder of the examples, and beside every sketch, where
+  Liyab writes the file with the libraries. A test holds that the terms are the same in
+  all of them. *Rule: a decision about who may do what is written where the copy is, not
+  only where the decision was made.*

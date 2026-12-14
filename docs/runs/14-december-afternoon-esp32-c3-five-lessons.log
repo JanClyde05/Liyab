@@ -1,0 +1,174 @@
+tools\hardware\lesson.ps1 on the owner's ESP32-C3 Super Mini, 13:49 to 13:51 on 14 December 2026, with the
+liyab-check linked at 13:48:25: the program of each of the five lessons as the lesson gives it for that board,
+built, sent and heard. Then what the board held before is put back. The five files that were sent are, letter
+for letter, what the liyab-check that is handed over (linked at 13:58:55) writes for those lessons.
+The own number of the board and the lines of the owner's own program are left out, and say so.
+
+== what-is-inside-the-chip on the esp32-c3-supermini, at 13:49:47
+Built in 1 s, 60 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\what-is-inside-the-chip
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    108,368/4,128,768 bytes, 2.62%
+    Flashing has completed!
+It is on the board, after 2.4 s.
+Listening on COM9: the USB of an ESP32 chip for 9 s, as the serial monitor does.
+   0.01 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148b8 vaddr=00000000 size
+   0.01 s  This is the ESP32-C3 Super Mini.
+   0.01 s  Its processor works with 32 bits at a time.
+   0.10 s  In a tenth of a second it counted to 59302.
+   3.11 s  This is the ESP32-C3 Super Mini.
+   3.11 s  Its processor works with 32 bits at a time.
+   3.21 s  In a tenth of a second it counted to 59339.
+   6.20 s  This is the ESP32-C3 Super Mini.
+   6.21 s  Its processor works with 32 bits at a time.
+   6.31 s  In a tenth of a second it counted to 59159.
+10 lines in 9 s.
+== the-memory-map on the esp32-c3-supermini, at 13:50:00
+Built in 1 s, 60 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\the-memory-map
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    108,704/4,128,768 bytes, 2.63%
+    Flashing has completed!
+It is on the board, after 2.2 s.
+Listening on COM9: the USB of an ESP32 chip for 9 s, as the serial monitor does.
+   2.98 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148e4 vaddr=00000000 size
+   2.98 s  round 2, and twice that is 4
+   2.98 s    the function double is at 0x42010184
+   2.98 s    the text GREETING is at   0x3c000120
+   2.98 s    the number ROUNDS is at   0x3fc81204
+   2.98 s    the name local is at      0x3fcce384
+   5.98 s  round 3, and twice that is 6
+   5.99 s    the function double is at 0x42010184
+   5.99 s    the text GREETING is at   0x3c000120
+   5.99 s    the number ROUNDS is at   0x3fc81204
+   5.99 s    the name local is at      0x3fcce384
+   9.00 s  round 4, and twice that is 8
+   9.00 s    the function double is at 0x42010184
+   9.00 s    the text GREETING is at   0x3c000120
+   9.00 s    the number ROUNDS is at   0x3fc81204
+   9.00 s    the name local is at      0x3fcce384
+16 lines in 9 s.
+== a-register-is-a-row-of-switches on the esp32-c3-supermini, at 13:50:12
+Built in 1 s, 60 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\a-register-is-a-row-of-switches
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    108,688/4,128,768 bytes, 2.63%
+    Flashing has completed!
+It is on the board, after 2.1 s.
+Listening on COM9: the USB of an ESP32 chip for 9 s, as the serial monitor does.
+   1.50 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148c8 vaddr=00000000 size
+   1.50 s  pin 5 low:  0b00000000000000000000000100000000
+   3.01 s  pin 5 high: 0b00000000000000000000000100100000
+   4.51 s  pin 5 low:  0b00000000000000000000000100000000
+   6.02 s  pin 5 high: 0b00000000000000000000000100100000
+   7.51 s  pin 5 low:  0b00000000000000000000000100000000
+6 lines in 9 s.
+== one-bit-at-a-time on the esp32-c3-supermini, at 13:50:24
+Built in 1 s, 60 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\one-bit-at-a-time
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    108,464/4,128,768 bytes, 2.63%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+Listening on COM9: the USB of an ESP32 chip for 9 s, as the serial monitor does.
+   3.99 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=000148ac vaddr=00000000 size
+   3.99 s  to begin with   0b01000001
+   3.99 s  bit 3 set       0b01001001
+   3.99 s  bit 6 cleared   0b00001001
+   3.99 s  bit 0 flipped   0b00001000
+   3.99 s  is bit 3 set?   true
+   7.99 s  to begin with   0b01000001
+   7.99 s  bit 3 set       0b01001001
+   7.99 s  bit 6 cleared   0b00001001
+   7.99 s  bit 0 flipped   0b00001000
+   7.99 s  is bit 3 set?   true
+11 lines in 9 s.
+== blink-with-no-hal on the esp32-c3-supermini, at 13:50:37
+Built in 2 s, 60 kB, 0 warnings.
+Putting it on the board: espflash flash --chip esp32c3 --port COM9 --non-interactive --skip-update-check D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\blink-with-no-hal
+    Serial port: 'COM9'
+    Connecting...
+    Using flash stub
+    Chip type:         esp32c3 (revision v0.4)
+    Crystal frequency: 40 MHz
+    Flash size:        4MB
+    Features:          WiFi, BLE
+    MAC address:       (the own number of this board)
+    App/part. size:    108,320/4,128,768 bytes, 2.62%
+    Flashing has completed!
+It is on the board, after 2.0 s.
+Listening on COM9: the USB of an ESP32 chip for 9 s, as the serial monitor does.
+   0.50 s  (the chip, while starting) I (100) esp_image: segment 3: paddr=00014854 vaddr=00000000 size
+   0.50 s  low:  0b00000000000000000000000000000000
+   1.01 s  high: 0b00000000000000000000000100000000
+   1.51 s  low:  0b00000000000000000000000000000000
+   2.02 s  high: 0b00000000000000000000000100000000
+   2.52 s  low:  0b00000000000000000000000000000000
+   3.02 s  high: 0b00000000000000000000000100000000
+   3.52 s  low:  0b00000000000000000000000000000000
+   4.02 s  high: 0b00000000000000000000000100000000
+   4.53 s  low:  0b00000000000000000000000000000000
+   5.03 s  high: 0b00000000000000000000000100000000
+   5.53 s  low:  0b00000000000000000000000000000000
+   6.04 s  high: 0b00000000000000000000000100000000
+   6.54 s  low:  0b00000000000000000000000000000000
+   7.04 s  high: 0b00000000000000000000000100000000
+   7.54 s  low:  0b00000000000000000000000000000000
+   8.05 s  high: 0b00000000000000000000000100000000
+   8.55 s  low:  0b00000000000000000000000000000000
+18 lines in 9 s.
+== done at 13:50:50
+== the lessons are over: exit 0
+the copy: 4194304 bytes, sha256 f07f7fa9628aacb734a414cc403dee1977ad8f56a4b3690a93f680f0284000c0, md5 1dd1040701c655bc1609236e030ca692
+== writing it back on COM9, at 13:50:51
+[2026-12-14T05:50:51Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T05:50:51Z INFO ] Serial port: 'COM9'
+[2026-12-14T05:50:51Z INFO ] Connecting...
+[2026-12-14T05:50:51Z INFO ] Using flash stub
+Chip type:         esp32c3 (revision v0.4)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T05:51:21Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 13:51:21
+== the sum of the whole flash, worked out by the chip itself
+[2026-12-14T05:51:21Z INFO ] Serial port: 'COM9'
+[2026-12-14T05:51:21Z INFO ] Connecting...
+[2026-12-14T05:51:21Z INFO ] Using flash stub
+0x1dd1040701c655bc1609236e030ca692
+the same as the copy: 1dd1040701c655bc1609236e030ca692
+== what it says now, heard for 6 s, at 13:51:26
+Listening on COM9: the USB of an ESP32 chip for 6 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 6 s.
+== done at 13:51:32
+ended with 0  

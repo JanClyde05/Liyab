@@ -13,7 +13,7 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
-14 December 2026, version 0.1.0, the ninth build.
+14 December 2026, version 0.1.0, the tenth build.
 
 | | |
 |---|---|
@@ -21,16 +21,22 @@ driver. Created by Jan Clyde T. Talosig.
 | Can put a program on | The 6 ESP32 boards, with espflash, and the two RP2040 boards, as a UF2 file copied to the drive the board shows. For the two STM32 boards it leaves a `.elf` and a `.bin` file for an ST-Link |
 | Knows of, and says what each still needs | 10 more boards: Arduino Uno, Nano and Mega, ATtiny85, Digispark, Pico W, Pico 2, micro:bit v2, nRF52840 DK, PIC32MX |
 | Says Rust cannot program | 4: three 8-bit PICs and the ESP8266 |
-| Lessons written | 153, with 1,320 steps, and Lia speaks each one. 239 more are planned and named |
+| Lessons written | 158, with 1,365 steps, and Lia speaks each one. 234 more are planned and named |
 | Examples | 135: 86 for the ESP32, 46 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries |
 | The Liyab libraries | 32, on the Libraries list: 7 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md` |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
-| Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colours the program names: its owner looked |
+| Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colours the program names: its owner looked, and he has uploaded to it from his own window. The ESP32-C3 ran the programs of five lessons exactly as the lessons give them |
+| What you build with it | Is yours, to use, to share and to sell: the Liyab libraries, the examples and the programs of the lessons are under the MIT License. The application itself is free and may not be sold |
 
 Two boards have run what Liyab builds: `docs/HARDWARE.md` is the record, with the fourteen
-faults the boards found. No STM32 has, and no part was wired. Everything else that is said
+faults the boards found in the program and one in the record of it. No STM32 has, and no
+part was wired. Everything else that is said
 here was run on the computer. `docs/TESTS.md` says how, and lists what was not run.
+
+The tenth build is of the afternoon of 14 December: what a student builds became theirs, and
+the shelf "How a microcontroller works" got its first five lessons, each run on the real
+ESP32-C3.
 
 ## What it does
 
@@ -103,6 +109,19 @@ sees when you have done it.
 
 ![A lesson on the Ask tab: its words and its buttons come along](docs/pictures/lesson-on-ask.png)
 
+**Under the libraries is the chip, and five lessons open it up.** The shelf "How a
+microcontroller works" begins with what is inside the chip and where everything in it has
+its address. Then a register: a row of switches at one address. One lesson reads the row
+that says what every pin is driven to, and watches one switch follow a pin. The next writes
+to the rows itself, and the light blinks with no library switching it. The address in the
+program is the one of the chip of the board that is chosen: 0x6000_4004 on an ESP32-C3,
+0xD000_0010 on an RP2040. What those lessons say a real chip prints was read off a real
+ESP32-C3 Super Mini, with the program exactly as the lesson gives it.
+
+![Three registers by their addresses, for the ESP32-C3](docs/pictures/lesson-on-the-chip.png)
+
+![The same lesson for the RP2040-Zero: other addresses, and another pin](docs/pictures/lesson-another-chip.png)
+
 **The short way: the Liyab libraries.** A program can be written in the words of the board, as
 in the Arduino IDE. One line at the top brings them all in: `use liyab::prelude::*;`. Then
 `Board::start()` gives the light, the button and the pins of the board that is chosen, and
@@ -142,12 +161,15 @@ have such an explanation.
 finds the nearest of the notes that were written for it, or reads the answer off what is in
 the window: the pin of the light, the board, the delay in your program, the error, a library, a
 step of a lesson. Ask it "servo", or "what does turn_to do", and it answers from the source of
-the Liyab libraries: the wiring, the lines, and each word. When it has no answer it says it
-needs one more clue.
+the Liyab libraries: the wiring, the lines, and each word. Ask it what volatile means, or
+how to clear one bit, and it answers from its note for the shelf on the chip and names the
+lesson. When it has no answer it says it needs one more clue.
 
 ![Ask, with the pin of the light](docs/pictures/ask.png)
 
 ![Ask about a library: what it is, how it is wired, its lines and its words](docs/pictures/ask-library.png)
+
+![Ask about one bit: the four lines, and the lesson](docs/pictures/ask-the-shelf.png)
 
 **Step through walks the program with no board.** A simulator reads the program as it is written
 and shows the line it is on, the names and their values, and the pin of the light going high and
@@ -194,7 +216,7 @@ shown in a quieter colour, so that the lines of the program stand out.
 
 ![The serial monitor, open again by itself after the upload](docs/pictures/real-c3-monitor.png)
 
-![The same on a real RP2040-Zero](docs/pictures/real-zero-monitor.png)
+![The same on a real RP2040-Zero, on the morning of 14 December, when the course was five lessons shorter](docs/pictures/real-zero-monitor.png)
 
 **A program goes only to its own board.** The port that is chosen follows the board that is
 chosen. With two boards on the desk, Liyab does not send the program of one to the other: a
@@ -261,12 +283,12 @@ and of the output can be dragged, and a double click puts one back.
 
 You need Windows. Only Windows 10 was tried.
 
-If this folder already holds `target\release\liyab.exe`, start that. It is 114 MB
-(114,619,392 bytes). It opens filling the screen, plays the opening, and then Lia says hello
+If this folder already holds `target\release\liyab.exe`, start that. It is 119 MB
+(119,014,400 bytes). It opens filling the screen, plays the opening, and then Lia says hello
 aloud. The speaker at the top right turns her voice and the sounds off. `liyab.exe --windowed`
 opens it as a window.
 
-Her recordings, 98 MB, are built into the program and are not in the repository. A program
+Her recordings, 102 MB, are built into the program and are not in the repository. A program
 built from the repository alone has everything but her voice, and `liyab --version` says so.
 With the file `lia.bank` beside it, she speaks.
 
@@ -354,8 +376,8 @@ Where Liyab keeps things:
 
 "Builds" means that the examples for that board were built for it on this PC. The last time
 all of them were built for all ten was the evening of 13 December, and 0 that should build
-did not. What the ninth build changed was built again on 14 December: `docs/TESTS.md` says
-for which boards. "Builds" does not mean a light was seen to blink. Two boards have run a
+did not. What the ninth build changed was built again on 14 December, and what the tenth
+changed that afternoon: `docs/TESTS.md` says for which boards. "Builds" does not mean a light was seen to blink. Two boards have run a
 program, the RP2040-Zero and the ESP32-C3 Super Mini, and their Board tabs say so:
 `docs/HARDWARE.md`. "Planned" means
 the board is in the list with what it needs, and nothing was built for it. What each family
@@ -364,7 +386,7 @@ needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in i
 
 ## The lessons
 
-153 are written, with 1,320 steps. `docs/CURRICULUM.md` has all 392 titles, shelf by shelf.
+158 are written, with 1,365 steps. `docs/CURRICULUM.md` has all 392 titles, shelf by shelf.
 
 | Shelf | Written | Steps | Planned |
 |---|---|---|---|
@@ -372,7 +394,7 @@ needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in i
 | The window, part by part | 13 | 102 | 1 |
 | The Liyab libraries | 13 | 102 | 3 |
 | Rust from nothing, on a chip | 27 | 275 | 8 |
-| How a microcontroller works | 0 | 0 | 30 |
+| How a microcontroller works | 5 | 45 | 25 |
 | Pins, buses and parts, one by one | 59 | 462 | 12 |
 | The ESP32 and the internet of things | 21 | 200 | 64 |
 | Async and Embassy | 9 | 81 | 16 |
@@ -383,12 +405,12 @@ needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in i
 
 The course begins with the Liyab libraries: a blink in six lines, the error made on purpose,
 the chip talking back. The same light written the long way, against the library of the chip,
-comes after. 149 lessons can be taken on an ESP32, 38 on an RP2040 and 35 on an STM32: those
+comes after. 154 lessons can be taken on an ESP32, 43 on an RP2040 and 38 on an STM32: those
 are the ones written with the libraries, the ones about the window, and the ones about the
 board itself.
 
-182 steps light a part of the window, 60 open or press something themselves, and 199 ask the
-student to do something that Liyab can see was done. 135 end in a question.
+189 steps light a part of the window, 60 open or press something themselves, and 204 ask the
+student to do something that Liyab can see was done. 140 end in a question.
 
 A lesson is a TOML file in `crates/liyab-core/lessons/`. It counts as written when every
 program in it builds, the ones that are wrong on purpose fail with exactly the error the
@@ -416,21 +438,22 @@ four, so her picture is 40 pixels wide and 64 high.
 ![Her 57 poses, as her crate draws them](docs/pictures/lia-poses.png)
 
 She speaks. Every step of every lesson is recorded, and so are her greeting and the things she
-says when a build or an upload starts, goes well or does not: 1,360 recordings, 206 minutes
+says when a build or an upload starts, goes well or does not: 1,405 recordings, 215 minutes
 in all. They were made on this PC by `tools/make_lia.py` with Kokoro, the voice `af_heart` raised
-in pitch, and are kept in `assets/lia.bank`, 97.6 MB (97,606,403 bytes). Her two
+in pitch, and are kept in `assets/lia.bank`, 102 MB (101,970,825 bytes). Her two
 names are given to the voice as sounds, so that Lia is said LEE-ya and Liyab li-YAB, as in
 Tagalog. She says hello when the opening ends and reads each step as it comes, unless the
 speaker button is off. She needs no internet and sends nothing anywhere.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recogniser and compares what
-it hears with what was to be said: of 1,359 recordings the likeness is 0.996
+it hears with what was to be said: of 1,404 recordings the likeness is 0.996
 on average, from nothing to one, and the least is 0.79. That one is a sentence of numbers, which
 the recogniser wrote as figures where the text spells them out: every word of it was heard. Set
 to Tagalog, the recogniser wrote her two names as Leah and Leab. The 194 recordings of the
-ninth build were heard by the model for English alone, because the one for all languages was
-not found on the PC that day: what was heard says which model heard it.
+ninth build and the 45 of the tenth were heard by the model for English alone, because the
+one for all languages was not found on the PC on those days: what was heard says which model
+heard it.
 
 The sounds of the opening and the closing cannot be judged that way at all. They are held to
 what arithmetic can hold them to, and `liyab --sounds FOLDER` writes them out as files to
@@ -444,9 +467,9 @@ was made of her is in `assets/lia/` and `docs/Lia-handoff.zip`, and is not in th
 
 | Crate | What it is | Lines of Rust |
 |---|---|---|
-| `crates/liyab-core` | Boards, the hidden project, running cargo, reading the compiler, explaining errors, lessons, libraries, the tutor behind Ask, the simulator, ports, upload, the UF2 file. No window. Also `liyab-check`, the same work from a terminal, with `upload` and `listen` for a real board. | 11,694 |
+| `crates/liyab-core` | Boards, the hidden project, running cargo, reading the compiler, explaining errors, lessons, libraries, the tutor behind Ask, the simulator, ports, upload, the UF2 file. No window. Also `liyab-check`, the same work from a terminal, with `upload` and `listen` for a real board, and `program`, which writes out the program of a lesson as it is given for a board. | 11,928 |
 | `crates/liyab-core/kit` | The Liyab kit: the words of a board and of 25 parts, written once for the ESP32, the RP2040 and the STM32. Liyab writes it beside a program that uses it. | 3,488 |
-| `crates/liyab-app` | The window: egui 0.31.1 through eframe, drawn with Direct3D 12. | 18,318 |
+| `crates/liyab-app` | The window: egui 0.31.1 through eframe, drawn with Direct3D 12. | 18,319 |
 | `crates/liyab-mascot` | Lia and her room. | 1,111 |
 
 The crates for the chips are pinned to versions that were built here with Rust 1.95: for the
@@ -485,6 +508,8 @@ And on a real board, which the checks above never touch:
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\hardware\window.ps1 -Script tools\hardware\rp2040-zero.script
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\hardware\window.ps1 -Script tools\hardware\esp32-c3.script -Serial AA:BB:CC:DD:EE:FF
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\hardware\lesson.ps1 -Serial AA:BB:CC:DD:EE:FF -Lessons the-memory-map,blink-with-no-hal
+target\release\liyab-check program the-memory-map --board esp32-c3-supermini
 target\release\liyab-check upload FILE --board esp32-c3-supermini --port COM9
 target\release\liyab-check listen --port COM9
 ```
@@ -492,39 +517,53 @@ target\release\liyab-check listen --port COM9
 The first two work the real window on a real board: the monitor, Upload, the monitor again.
 An upload replaces what the board was running. `-Serial` is the own number of the one board
 of the ESP32 family that may be used, its address, which Windows shows as the last part of
-the device's path. The tool refuses any other board. The last two are the
-Upload button and the serial monitor from a terminal, each with its port named.
-`docs/HARDWARE.md` has the rules for anything that touches a board.
+the device's path. The tool refuses any other board. The third puts the program of a
+lesson on that board exactly as the lesson gives it, and prints what the board then says:
+it is how a sentence of a lesson about a real chip is held against a real chip. The fourth
+only prints such a program. The last two are the Upload button and the serial monitor from
+a terminal, each with its port named. `docs/HARDWARE.md` has the rules for anything that
+touches a board.
 
 | | Last result |
 |---|---|
-| Build, and 227 tests | 0 warnings. 90 in `liyab-app`, 125 in `liyab-core`, 12 in `liyab-mascot`. The kit has 21 more of its own |
-| The window, worked by 16 scripts at 4 sizes | 64 runs, 0 that did not end well. They hold 89 things the window must say, and save 116 pictures at each size |
-| The real window on two real boards, worked by 6 scripts | An upload with the monitor open: 10 times on the RP2040-Zero and 11 times on the ESP32-C3 Super Mini. A port that is another board's, a port another program holds, a chip that is another: each refused or explained as it should be. They hold 43 things the window must say |
-| One sketch built turn about for two boards of one chip | The program of each board is its own, 8 times of 8 (`tools\two-boards.ps1`). Until 14 December it was not: 4 of 8 were the program of the other board. `docs/TESTS.md` says what that means for the checks before it |
-| The lines of the 32 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well |
-| Every program of every lesson, for the ten boards | 0 that should build did not. Each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2 |
+| Build, and 229 tests | 0 warnings. 90 in `liyab-app`, 127 in `liyab-core`, 12 in `liyab-mascot`. The kit has 21 more of its own |
+| The window, worked by 17 scripts at 4 sizes | 68 runs, 0 that did not end well. They hold 103 things the window must say, and save 122 pictures at each size |
+| The real window on two real boards, worked by 6 scripts | An upload with the monitor open: 10 times on the RP2040-Zero and 11 times on the ESP32-C3 Super Mini. A port that is another board's, a port another program holds, a chip that is another: each refused or explained as it should be. They hold 43 things the window must say. That was with the program of the ninth build. With the program of the tenth, five of the six ran again: the upload to the ESP32-C3 three times, and the four that refuse or explain. No script uploaded to the RP2040-Zero that afternoon |
+| One sketch built turn about for two boards of one chip | The program of each board is its own, 8 times of 8 (`tools\two-boards.ps1`), with the program of the tenth build as with the ninth. Until 14 December it was not: 4 of 8 were the program of the other board. `docs/TESTS.md` says what that means for the checks before it |
+| The lines of the 32 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well. Built again for all ten with the program of the tenth build, now that the libraries come with their licence |
+| Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the programs of the five new lessons for all ten boards, 46 in all, and every program of every lesson again for the two boards that are here, 142 and 26 for the ESP32-C3 Super Mini, 30 and 2 for the RP2040-Zero |
 | The examples | All 48 for each RP2040 board and all 47 for each STM32 board. For the two ESP32-C3 boards the 46 examples of the libraries. The other examples of the ESP32 boards were last built for the eighth build, on 13 December, all of them for all six: they did not change |
-| Lia's voice, heard by a speech recogniser | 1,359 recordings heard: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
-| On real boards | Two, the Waveshare RP2040-Zero and the ESP32-C3 Super Mini: uploaded to with no finger on a button and heard over USB, from a terminal and from the window, on 13 and 14 December. `docs/HARDWARE.md` |
+| Lia's voice, heard by a speech recogniser | 1,404 recordings heard: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
+| On real boards | Two, the Waveshare RP2040-Zero and the ESP32-C3 Super Mini: uploaded to with no finger on a button and heard over USB, from a terminal and from the window, on 13 and 14 December. The programs of the five lessons on the chip itself ran on the ESP32-C3 as the lessons give them, and what the lessons say that chip prints is what it printed. `docs/HARDWARE.md` |
 
 The checks of the boards were made in a home that held nothing, so that every program was
-compiled for its board and none was taken from an earlier build. They were made with the
-program of 05:30 on 14 December. What changed after it is how a program is sent and heard,
-not how it is built: `docs/TESTS.md` says what was built again with the program of 11:42.
+compiled for its board and none was taken from an earlier build. Those of the ninth build
+were made with the program of 05:30 on 14 December, and those of the tenth with the program
+of 13:58 that afternoon, with the network off. `docs/TESTS.md` says what each of them built.
 
-The scripts work the window by calling what a click would call. The 16 scripts of
+The scripts work the window by calling what a click would call. The 17 scripts of
 `tools/scripts` never upload and never open a port: a script can do either only when whoever
 starts the run names the port for it, and only `tools/hardware/window.ps1` does.
 
+One picture on this page is not quite as the program drew it. After an upload to an ESP32
+the Output tab shows a line with the own number of the board, its MAC address. The board in
+the picture is the owner's, so `tools/readme_pictures.py` paints over that number and
+writes "(not shown here)" in its place. The program itself shows the number.
+
 ## Limits to know about
 
-- Two boards have run a program of Liyab's: an RP2040-Zero and an ESP32-C3 Super Mini. One
-  program ran on the first and two on the second. No STM32 has been uploaded to, none of
-  the other five ESP32 boards, and not the Pico. WiFi was never switched on on a chip.
+- Two boards have run a program of Liyab's: an RP2040-Zero and an ESP32-C3 Super Mini. Two
+  programs ran on the first, one of them sent by its owner, and seven on the second. No
+  STM32 has been uploaded to, none of the other five ESP32 boards, and not the Pico. WiFi
+  was never switched on on a chip.
+- The five lessons on the chip itself ran on the ESP32-C3 Super Mini and on no other board.
+  The addresses they write in for the other chips were read from the crates of those chips,
+  never from a chip. On an STM32 the two lessons that read and write the rows of the pins
+  are not offered: it keeps its pins another way.
 - When Liyab's window is in front, it asks Windows not to open the drive an RP2040 becomes
-  for a second at every upload. The window was heard to answer. That Windows then opens no
-  folder window was not seen: a run by a script is never the window in front.
+  for a second at every upload. The owner uploaded so and no folder window opened. An
+  upload from a terminal or by a script is not from the window in front, and Windows opens
+  one for those.
 - A serial monitor that is opened late shows first what the board kept from before: a
   thousand letters of old lines on an RP2040, and one cut piece on an ESP32. A monitor that
   is open before the board starts, as it is after an upload from the window, shows what the
@@ -533,14 +572,15 @@ starts the run names the port for it, and only `tools/hardware/window.ps1` does.
 - The opening and the closing were seen as pictures of their moments, never as movement. How
   the camera goes from one to the next is for a person to see.
 - Liyab cannot upload to an STM32. AVR, the Pico W, the Pico 2, nRF and PIC32 are planned.
-- 153 lessons of 392. The shelves on how a microcontroller works, on tools, on writing
-  drivers and on mastery have titles so far.
+- 158 lessons of 392. The shelf on how a microcontroller works has its first 5 of 30. The
+  shelves on tools, on writing drivers and on mastery have titles so far.
 - The lessons on the window mostly show. Three of their steps ask the student to do the thing
   and see that it was done. More should.
 - No part was wired. The drivers of the kit follow the data sheets.
-- Nothing was pressed with a mouse or typed on a keyboard. The scripts call the functions
-  behind the buttons, so the lists that drop down, scrolling and typing were not tried. The
-  sentences that show when the pointer rests on something were never seen on screen.
+- Almost nothing was pressed with a mouse or typed on a keyboard: the owner pressed Upload
+  once, and said what he saw. The scripts call the functions behind the buttons, so the
+  lists that drop down, scrolling and typing were not tried. The sentences that show when
+  the pointer rests on something were never seen on screen.
 - The start that fills the screen was not seen: the scripts run the window at a size, off to
   the side.
 - The drawn Lia has no back and no side view. Pulled sideways she looks and reaches that way.
@@ -569,7 +609,7 @@ starts the run names the port for it, and only `tools/hardware/window.ps1` does.
 | `docs/TESTS.md` | What was run, and what was not. |
 | `docs/LEARNED.md` | What went wrong, and the rule each thing left behind. |
 | `docs/SKILLS.md` | The skills that were looked for. |
-| `docs/research/` | The twelve questions of the ninth build as they were answered, with their sources. |
+| `docs/research/` | The twelve questions of the ninth build as they were answered, with their sources, and one of the tenth. |
 | `docs/runs/` | The logs of the runs. |
 | `docs/pictures/` | The pictures in these documents. All of the window are the program's own. |
 
@@ -581,13 +621,16 @@ The source is at https://github.com/JanClyde05/Liyab. Liyab is under the PolyFor
 Noncommercial License 1.0.0, as Kislap is: `LICENSE` has its words. In short: anyone may use
 it, read how it is made, change it and hand it on, for any purpose that earns no money.
 Schools, universities and other public bodies may use it however they are funded. Selling
-Liyab, a changed copy of it, or a program built on it, is not allowed without the word of
-its creator.
+Liyab, a changed copy of it, or another application made from it, is not allowed without
+the word of its creator.
 
-A sketch a person writes with Liyab is their own. The Liyab libraries, which Liyab compiles
-into the program of a sketch that uses them, stay under that licence, so such a program may
-be used and shared and not sold. Whether the libraries should have a freer licence than the
-application is a question that is still open.
+**What a person builds with Liyab is their own**, to use, to share and to sell. So that it
+can be, three parts of Liyab are under the MIT License and not under the licence of the
+application: the Liyab libraries, which Liyab compiles into the program of a sketch that
+uses them, the examples, and the programs that the lessons show. `LICENSE-MIT` has the
+words. The same words lie in the folder of the libraries and in the folder of the examples,
+and Liyab writes them beside every sketch, with the libraries. The owner decided this on
+14 December 2026. What Lia says in a lesson is part of the application.
 
 The two typefaces are in `assets/fonts/` with their licences: Plus Jakarta Sans and JetBrains
 Mono, both under the SIL Open Font License 1.1.

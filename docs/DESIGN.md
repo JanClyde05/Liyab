@@ -507,6 +507,62 @@ program of the other (`docs/LEARNED.md` has how). So the rule is:
   name of the board out of each program. It is run when anything about the hidden project
   changes.
 
+## What a student builds is theirs (build 10)
+
+The application is under a licence that does not let it be sold. The Liyab libraries are
+compiled into every program that uses them, so under that licence a student could have used
+and shared such a program and not sold it. The owner decided on 14 December 2026 that the
+libraries get a freer licence. They are under the MIT License now, and so are the two other
+parts of Liyab that end up in what a person builds: the examples, and the programs that the
+lessons show. What Lia says in a lesson is part of the application.
+
+| Where the words are | For whom |
+|---|---|
+| `LICENSE`, in its first lines | Whoever reads what may be done with Liyab: the application may not be sold, and what is built with it is the builder's own |
+| `LICENSE-MIT` | The three parts, by their folders, and the terms |
+| `crates/liyab-core/kit/LICENSE`, and `license = "MIT"` in the kit's own description | Whoever takes the libraries from the repository |
+| `liyab/LICENSE` beside every sketch | The student. Liyab writes it with the libraries, each time it writes them |
+| `crates/liyab-core/examples-for-boards/LICENSE` | Whoever copies an example |
+| The first part of the guide to the libraries, in the window and in `docs/LIBRARIES.md` | Whoever reads about the libraries before using them |
+
+A test holds that the terms are the same in the three files, that the libraries beside a
+sketch come with theirs for every board, and that the licence of the application points to
+the other. Extending the owner's yes from the libraries to the examples and the lessons'
+programs was a reading of what he meant. It is one sentence in two files to take back.
+
+## A lesson that shows the chip itself (build 10)
+
+The shelf "How a microcontroller works" is about what is under the libraries, and its first
+lessons still start the chip with them: `Board::start()`, `println!`, `wait_ms`. So a lesson
+can show one new thing, a register read or written by its address, with nothing else new
+around it, and it builds for every board the libraries build for.
+
+- **The address is the one of the chip that is chosen.** A program of a lesson says
+  `{{PINS_OUT}}`, `{{PINS_SET}}` and `{{PINS_CLEAR}}`, and Liyab writes in the three addresses
+  for the chip of the board at the top (`Board::pin_rows`). They come from the crates that
+  name the registers of each chip (`docs/RESEARCH.md`, section 15), and a test holds every
+  one of them.
+- **The pin is one the libraries have already made an output.** Before a pin can be driven
+  by a write to those rows, other registers have to say that it is an output. That is a
+  later lesson. Here the libraries do it: where the board has a plain light, starting the
+  board makes the pin of the light an output, and the lesson writes to that one, so the
+  light really blinks. Where the light is a coloured one that wants data, the sketch asks
+  for pin A as an output and writes to that (`Board::raw_pin`).
+- **The same lines on every board.** The lines that start the board are three on every
+  board, whichever of the two it is (`{{RAW_SETUP}}`), so a step lights the same lines
+  whatever board is chosen.
+- **No line longer than 76 letters.** That is what the editor shows at 1280 points wide
+  with both panels open, and a line that is lit must not be cut off.
+- **What a real chip printed is said as that.** "A real ESP32-C3 got to fifty-nine
+  thousand." The number is from the board, the lesson names the board, and a student with
+  another board is told to look at their own.
+- **An STM32 is left out where it differs.** It keeps its pins in ports of sixteen. The
+  three lessons that do not need the rows are for every board, and the two that do are for
+  the ESP32 family and the RP2040.
+
+Ask has a note for each of the three ideas of the shelf, a register, writing to an address,
+and one bit at a time, and each names its lesson.
+
 ## Keys
 
 | Key | What it does |

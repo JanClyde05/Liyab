@@ -1,0 +1,410 @@
+Build 10, 14:22 to 15:09 on 14 December 2026, with a copy of the liyab-check that is handed over (linked at
+13:58:55), in a home that held nothing (scratch\home-b10), with the network off. Two queues, one after the other.
+
+== began at 14:22:30.75
+== two boards of one chip, turn about
+rp2040-zero          ok    kit-first-light    140 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light    139 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+rp2040-zero          ok    kit-first-light      1 s     43 kB  0 warnings its own name in it: True  the other board's: False its own program
+pico                 ok    kit-first-light      1 s     35 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light    135 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light    131 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-supermini   ok    kit-first-light      2 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+esp32-c3-devkitm-1   ok    kit-first-light      1 s     61 kB  0 warnings its own name in it: True  the other board's: False its own program
+wrong=0
+== two boards said 0, at 14:31:45.96
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    what-is-inside-the-chip / inside       8 s    60 kB  0 warnings
+== what-is-inside-the-chip for esp32-c3-supermini said 0, at 14:31:55.73
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-memory-map / map                   8 s    60 kB  0 warnings
+== the-memory-map for esp32-c3-supermini said 0, at 14:32:04.84
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    a-register-is-a-row-of-switches / row     9 s    60 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-c3-supermini said 0, at 14:32:14.50
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    one-bit-at-a-time / bits               8 s    60 kB  0 warnings
+== one-bit-at-a-time for esp32-c3-supermini said 0, at 14:32:23.11
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    blink-with-no-hal / blink              7 s    60 kB  0 warnings
+== blink-with-no-hal for esp32-c3-supermini said 0, at 14:32:31.15
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    what-is-inside-the-chip / inside       8 s    60 kB  0 warnings
+== what-is-inside-the-chip for esp32-c3-devkitm-1 said 0, at 14:32:40.29
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-memory-map / map                   8 s    60 kB  0 warnings
+== the-memory-map for esp32-c3-devkitm-1 said 0, at 14:32:49.54
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    a-register-is-a-row-of-switches / row     8 s    60 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-c3-devkitm-1 said 0, at 14:32:58.07
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    one-bit-at-a-time / bits              10 s    60 kB  0 warnings
+== one-bit-at-a-time for esp32-c3-devkitm-1 said 0, at 14:33:10.57
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    blink-with-no-hal / blink             10 s    60 kB  0 warnings
+== blink-with-no-hal for esp32-c3-devkitm-1 said 0, at 14:33:22.57
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    what-is-inside-the-chip / inside     202 s    64 kB  0 warnings
+== what-is-inside-the-chip for esp32-c6-devkitc-1 said 0, at 14:36:45.82
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-memory-map / map                   5 s    64 kB  0 warnings
+== the-memory-map for esp32-c6-devkitc-1 said 0, at 14:36:51.05
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    a-register-is-a-row-of-switches / row     3 s    64 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-c6-devkitc-1 said 0, at 14:36:54.86
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    one-bit-at-a-time / bits               4 s    64 kB  0 warnings
+== one-bit-at-a-time for esp32-c6-devkitc-1 said 0, at 14:36:59.51
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    blink-with-no-hal / blink              6 s    64 kB  0 warnings
+== blink-with-no-hal for esp32-c6-devkitc-1 said 0, at 14:37:05.79
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    what-is-inside-the-chip / inside     183 s    79 kB  0 warnings
+== what-is-inside-the-chip for esp32-devkit-v1 said 0, at 14:40:08.99
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-memory-map / map                   5 s    79 kB  0 warnings
+== the-memory-map for esp32-devkit-v1 said 0, at 14:40:14.05
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    a-register-is-a-row-of-switches / row     5 s    79 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-devkit-v1 said 0, at 14:40:19.10
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    one-bit-at-a-time / bits               5 s    79 kB  0 warnings
+== one-bit-at-a-time for esp32-devkit-v1 said 0, at 14:40:23.99
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    blink-with-no-hal / blink              5 s    79 kB  0 warnings
+== blink-with-no-hal for esp32-devkit-v1 said 0, at 14:40:28.86
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    what-is-inside-the-chip / inside     187 s   162 kB  0 warnings
+== what-is-inside-the-chip for esp32-s3-devkitc-1 said 0, at 14:43:36.50
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-memory-map / map                   5 s   162 kB  0 warnings
+== the-memory-map for esp32-s3-devkitc-1 said 0, at 14:43:41.46
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    a-register-is-a-row-of-switches / row     6 s   162 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-s3-devkitc-1 said 0, at 14:43:47.30
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    one-bit-at-a-time / bits               5 s   162 kB  0 warnings
+== one-bit-at-a-time for esp32-s3-devkitc-1 said 0, at 14:43:52.21
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    blink-with-no-hal / blink              6 s   162 kB  0 warnings
+== blink-with-no-hal for esp32-s3-devkitc-1 said 0, at 14:43:58.44
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    what-is-inside-the-chip / inside     159 s    81 kB  0 warnings
+== what-is-inside-the-chip for esp32-s2-mini said 0, at 14:46:37.75
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-memory-map / map                   5 s    81 kB  0 warnings
+== the-memory-map for esp32-s2-mini said 0, at 14:46:42.79
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    a-register-is-a-row-of-switches / row     6 s    81 kB  0 warnings
+== a-register-is-a-row-of-switches for esp32-s2-mini said 0, at 14:46:48.79
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    one-bit-at-a-time / bits               6 s    81 kB  0 warnings
+== one-bit-at-a-time for esp32-s2-mini said 0, at 14:46:54.80
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    blink-with-no-hal / blink              5 s    81 kB  0 warnings
+== blink-with-no-hal for esp32-s2-mini said 0, at 14:46:59.88
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    what-is-inside-the-chip / inside       6 s    42 kB  0 warnings
+== what-is-inside-the-chip for rp2040-zero said 0, at 14:47:05.94
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-memory-map / map                   6 s    42 kB  0 warnings
+== the-memory-map for rp2040-zero said 0, at 14:47:12.39
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    a-register-is-a-row-of-switches / row     5 s    43 kB  0 warnings
+== a-register-is-a-row-of-switches for rp2040-zero said 0, at 14:47:18.32
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    one-bit-at-a-time / bits               4 s    42 kB  0 warnings
+== one-bit-at-a-time for rp2040-zero said 0, at 14:47:23.01
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    blink-with-no-hal / blink              5 s    43 kB  0 warnings
+== blink-with-no-hal for rp2040-zero said 0, at 14:47:28.07
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    what-is-inside-the-chip / inside       4 s    33 kB  0 warnings
+== what-is-inside-the-chip for pico said 0, at 14:47:32.17
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-memory-map / map                   4 s    34 kB  0 warnings
+== the-memory-map for pico said 0, at 14:47:36.77
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    a-register-is-a-row-of-switches / row     4 s    34 kB  0 warnings
+== a-register-is-a-row-of-switches for pico said 0, at 14:47:41.47
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    one-bit-at-a-time / bits               5 s    33 kB  0 warnings
+== one-bit-at-a-time for pico said 0, at 14:47:46.90
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    blink-with-no-hal / blink              4 s    33 kB  0 warnings
+== blink-with-no-hal for pico said 0, at 14:47:51.17
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    what-is-inside-the-chip / inside      66 s    15 kB  0 warnings
+== what-is-inside-the-chip for bluepill said 0, at 14:48:57.00
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-memory-map / map                   4 s    15 kB  0 warnings
+== the-memory-map for bluepill said 0, at 14:49:00.90
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+== a-register-is-a-row-of-switches for bluepill said 0, at 14:49:01.23
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    one-bit-at-a-time / bits               3 s    15 kB  0 warnings
+== one-bit-at-a-time for bluepill said 0, at 14:49:05.05
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+== blink-with-no-hal for bluepill said 0, at 14:49:05.47
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    what-is-inside-the-chip / inside      66 s    16 kB  0 warnings
+== what-is-inside-the-chip for blackpill-f411 said 0, at 14:50:11.53
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-memory-map / map                   4 s    15 kB  0 warnings
+== the-memory-map for blackpill-f411 said 0, at 14:50:15.99
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+== a-register-is-a-row-of-switches for blackpill-f411 said 0, at 14:50:16.28
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    one-bit-at-a-time / bits               3 s    15 kB  0 warnings
+== one-bit-at-a-time for blackpill-f411 said 0, at 14:50:19.43
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+== blink-with-no-hal for blackpill-f411 said 0, at 14:50:19.78
+== the libraries, for rp2040-zero
+Waveshare RP2040-Zero: 32 Liyab library samples, 0 warnings, ok=true
+== the libraries for rp2040-zero said 0, at 14:50:25.03
+== the libraries, for esp32-c3-supermini
+ESP32-C3 Super Mini: 32 Liyab library samples, 0 warnings, ok=true
+ESP32-C3 Super Mini: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-supermini said 0, at 14:51:11.79
+== the libraries, for bluepill
+STM32 Blue Pill (STM32F103C8): 32 Liyab library samples, 0 warnings, ok=true
+== the libraries for bluepill said 0, at 14:51:15.83
+== the libraries, for esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 32 Liyab library samples, 0 warnings, ok=true
+ESP32-S3-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s3-devkitc-1 said 0, at 14:52:17.18
+== every program of every lesson, for esp32-c3-supermini
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    first-light / blink                    4 s    60 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    60 kB  0 warnings
+  ok    your-first-light / blink               3 s    58 kB  0 warnings
+  ok    the-editor / blink                     3 s    60 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  4 s    60 kB  0 warnings
+  ok    finding-a-mistake / three              4 s    60 kB  0 warnings
+  ok    one-line-at-the-top / blink            4 s    60 kB  0 warnings
+  ok    the-board / blink                      4 s    60 kB  0 warnings
+  ok    the-light / colours                    4 s    60 kB  0 warnings
+  ok    the-light / own                        4 s    60 kB  0 warnings
+  ok    the-button / button                    4 s    60 kB  0 warnings
+  ok    pins-by-number / own                   4 s    60 kB  0 warnings
+  ok    analog-input / knob                    4 s    64 kB  0 warnings
+  ok    time-and-printing / hello              5 s    60 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          4 s    61 kB  0 warnings
+  ok    many-parts-one-bus / scan              4 s    62 kB  0 warnings
+  ok    many-parts-one-bus / station           3 s    66 kB  0 warnings
+  ok    the-sensors / dht                      4 s    61 kB  0 warnings
+  ok    displays-sound-and-motion / servo      3 s    60 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      3 s    60 kB  0 warnings
+  ok    a-part-of-your-own / own               4 s    60 kB  0 warnings
+  ok    names-for-values / names               3 s    57 kB  0 warnings
+  ok    names-for-values / twice           fails as it should: [E0384] line 25: A second value is given to a name that was not made to change
+  ok    numbers-have-sizes / mixed         fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    numbers-have-sizes / sizes             2 s    57 kB  0 warnings
+  ok    functions / functions                  4 s    57 kB  0 warnings
+  ok    functions / two                    fails as it should: [E0061] line 25: This function is given the wrong number of things
+  ok    who-owns-the-pin / owner               3 s    58 kB  0 warnings
+  ok    who-owns-the-pin / twice           fails as it should: [E0382] line 22: This value was already given away
+  ok    lending-the-light / lend               2 s    58 kB  0 warnings
+  ok    lending-the-light / moved          fails as it should: [E0382] line 32: This value was already given away
+  ok    choosing-and-repeating / flow          3 s    58 kB  0 warnings
+  ok    choosing-and-repeating / number    fails as it should: [E0308] line 23: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / five           fails as it should: [E0308] line 26: A value of one kind is used where another kind is wanted
+  ok    tuples-and-arrays / together           2 s    58 kB  0 warnings
+  ok    slices / slices                        2 s    58 kB  0 warnings
+  ok    text-on-a-chip / string            fails as it should: [E0425] line 18: This type needs memory that grows, and a chip has none to give
+  ok    text-on-a-chip / text                  2 s    58 kB  0 warnings
+  ok    structs / half                     fails as it should: [E0308] line 30: A value of one kind is used where another kind is wanted
+  ok    structs / reading                      3 s    79 kB  0 warnings
+  ok    methods / blinker                      3 s    58 kB  0 warnings
+  ok    methods / fixed                    fails as it should: [E0596] line 50: This was not declared as something that changes
+  ok    enums / modes                          3 s    59 kB  0 warnings
+  ok    match / air                            3 s    57 kB  0 warnings
+  ok    match / missing                    fails as it should: [E0004] line 30: This match leaves a case out
+  ok    option / found                         3 s    58 kB  0 warnings
+  ok    option / plus                      fails as it should: [E0369] line 39: This value may not be there, so it cannot be used as if it were
+  ok    result / ignored                   fails as it should: [E0277] line 54: The question mark has nobody to hand the failure to
+  ok    result / parse                         4 s    58 kB  0 warnings
+  ok    traits / half                      fails as it should: [E0046] line 47: This impl leaves out part of what the trait asks for
+  ok    traits / sensors                       2 s    57 kB  0 warnings
+  ok    generics / anything                fails as it should: [E0369] line 16: A type that could be anything cannot be assumed to do this
+  ok    generics / largest                     3 s    58 kB  0 warnings
+  ok    closures / fixed                   fails as it should: [E0596] line 31: This was not declared as something that changes
+  ok    closures / jobs                        3 s    58 kB  0 warnings
+  ok    iterators / readings                   3 s    58 kB  0 warnings
+  ok    iterators / sum                    fails as it should: [E0277] line 20: This type cannot do what is asked of it here
+  ok    const-and-static / changed         fails as it should: [E0070] line 43: A value is given to something that cannot hold one
+  ok    const-and-static / limits              3 s    57 kB  0 warnings
+  ok    bits / nine                        fails as it should: [arithmetic_overflow] line 25: This sum can never fit in its type
+  ok    bits / switches                        3 s    58 kB  0 warnings
+  ok    integer-overflow / big             fails as it should: [overflowing_literals] line 18: This number does not fit in the type
+  ok    integer-overflow / edges               4 s    57 kB  0 warnings
+  ok    converting / into                  fails as it should: [E0277] line 22: This conversion could lose part of the number, so it is not done quietly
+  ok    converting / sizes                     2 s    78 kB  0 warnings
+  ok    heapless / room                        3 s    58 kB  0 warnings
+  ok    shadowing-and-scope / outside      fails as it should: [E0425] line 28: There is no value with this name here
+  ok    shadowing-and-scope / scope            3 s    58 kB  0 warnings
+  ok    panic / brackets                       4 s    58 kB  0 warnings
+  ok    panic / known                      fails as it should: [unconditional_panic] line 29: This line would stop the program every time it ran
+  ok    fractions / millivolts                 4 s    77 kB  0 warnings
+  ok    fractions / mixed                  fails as it should: [E0308] line 21: A value of one kind is used where another kind is wanted
+  ok    what-is-inside-the-chip / inside       2 s    60 kB  0 warnings
+  ok    the-memory-map / map                   1 s    60 kB  0 warnings
+  ok    a-register-is-a-row-of-switches / row     1 s    60 kB  0 warnings
+  ok    one-bit-at-a-time / bits               2 s    60 kB  0 warnings
+  ok    blink-with-no-hal / blink              2 s    60 kB  0 warnings
+  ok    measuring-a-voltage / adc              3 s    59 kB  0 warnings
+  ok    a-knob / knob                          3 s    60 kB  0 warnings
+  ok    reading-a-battery / battery            2 s    60 kB  0 warnings
+  ok    a-light-sensor / ldr                   4 s    60 kB  0 warnings
+  ok    a-thermistor / heat                    3 s    80 kB  0 warnings
+  ok    a-joystick / stick                     3 s    60 kB  0 warnings
+  ok    soil-moisture / soil                   3 s    59 kB  0 warnings
+  ok    a-gas-sensor / gas                     3 s    60 kB  0 warnings
+  ok    an-led-of-your-own / led               4 s    58 kB  0 warnings
+  ok    debouncing / steady                    3 s    59 kB  0 warnings
+  ok    a-button-by-interrupt / main           3 s    60 kB  0 warnings
+  ok    pwm / pwm                              4 s    58 kB  0 warnings
+  ok    fading-an-led / fade                   3 s    64 kB  0 warnings
+  ok    an-rgb-led / colours                   4 s    64 kB  0 warnings
+  ok    a-buzzer / tune                        2 s    58 kB  0 warnings
+  ok    a-servo / servo                        2 s    64 kB  0 warnings
+  ok    a-dc-motor / motor                     2 s    65 kB  0 warnings
+  ok    a-stepper-motor / steps                4 s    59 kB  0 warnings
+  ok    a-relay / relay                        3 s    59 kB  0 warnings
+  ok    a-motion-sensor / pir                  3 s    59 kB  0 warnings
+  ok    distance-by-sound / echo               4 s    60 kB  0 warnings
+  ok    a-rotary-encoder / knob                3 s    59 kB  0 warnings
+  ok    switches-of-other-kinds / switch       2 s    59 kB  0 warnings
+  ok    modules-with-a-threshold / module      3 s    60 kB  0 warnings
+  ok    a-dht22 / dht                          3 s    60 kB  0 warnings
+  ok    a-four-digit-display / digits          2 s    59 kB  0 warnings
+  ok    a-shift-register / shift               3 s    59 kB  0 warnings
+  ok    a-keypad / keys                        4 s    59 kB  0 warnings
+  ok    one-wire / wire                        3 s    79 kB  0 warnings
+  ok    a-load-cell / scale                    3 s    59 kB  0 warnings
+  ok    an-infrared-remote / remote            2 s    59 kB  0 warnings
+  ok    i2c / bus                              4 s    74 kB  0 warnings
+  ok    scanning-the-bus / scan                3 s    74 kB  0 warnings
+  ok    reading-a-register / register          5 s    75 kB  0 warnings
+  ok    bme280 / air                          14 s    98 kB  0 warnings
+  ok    aht20 / aht                            3 s    94 kB  0 warnings
+  ok    mpu6050 / motion                       3 s    94 kB  0 warnings
+  ok    a-real-time-clock / clock              3 s    74 kB  0 warnings
+  ok    an-oled-display / oled                11 s    85 kB  0 warnings
+  ok    drawing-on-a-display / shapes          4 s    83 kB  0 warnings
+  ok    a-character-lcd / lcd                  2 s    74 kB  0 warnings
+  ok    sht31 / sht                            2 s    94 kB  0 warnings
+  ok    current-and-power / power              3 s    74 kB  0 warnings
+  ok    a-finer-converter / adc                3 s    74 kB  0 warnings
+  ok    more-pins / pins                       3 s    74 kB  0 warnings
+  ok    a-colour-sensor / colour               4 s    74 kB  0 warnings
+  ok    a-compass / compass                    3 s    94 kB  0 warnings
+  ok    a-thermometer-that-does-not-touch / glow     3 s    94 kB  0 warnings
+  ok    memory-that-survives / memory          2 s    74 kB  0 warnings
+  ok    carbon-dioxide / air                   3 s    95 kB  0 warnings
+  ok    spi / spi                              3 s    71 kB  0 warnings
+  ok    spi-loopback / loop                    3 s    71 kB  0 warnings
+  ok    an-led-matrix / matrix                 3 s    69 kB  0 warnings
+  ok    an-rfid-reader / rfid                  3 s    72 kB  0 warnings
+  ok    uart / uart                            3 s    74 kB  0 warnings
+  ok    reading-a-line / line                  3 s    74 kB  0 warnings
+  ok    a-gps-module / gps                     4 s   115 kB  0 warnings
+  ok    dust-in-the-air / dust                 3 s    73 kB  0 warnings
+  ok    question-and-answer / ask              3 s    74 kB  0 warnings
+  ok    a-button / button                      3 s    58 kB  0 warnings
+  ok    two-things-at-once / tasks            52 s    78 kB  0 warnings
+  ok    boards-that-talk / now                30 s   489 kB  0 warnings
+  ok    joining-wifi / wifi                   16 s   553 kB  0 warnings
+  ok    the-adc-of-an-esp32 / main             3 s    60 kB  0 warnings
+  ok    scanning-for-networks / main           5 s   493 kB  0 warnings
+  ok    dns / main                             5 s   562 kB  0 warnings
+  ok    tcp-by-hand / main                     5 s   562 kB  0 warnings
+  ok    http-by-hand / main                    6 s   562 kB  0 warnings
+  ok    a-web-server / main                    5 s   559 kB  0 warnings
+  ok    a-light-from-a-phone / main            5 s   561 kB  0 warnings
+  ok    udp / main                             4 s   558 kB  0 warnings
+  ok    time-from-the-internet / main          5 s   561 kB  0 warnings
+  ok    mqtt-a-sensor-that-reports / main      5 s   563 kB  0 warnings
+  ok    mqtt-a-light-that-listens / main       4 s   565 kB  0 warnings
+  ok    esp-now-to-one-board / main            6 s   488 kB  0 warnings
+  ok    esp-now-many-sensors / hub             3 s   484 kB  0 warnings
+  ok    esp-now-many-sensors / sensor          4 s   488 kB  0 warnings
+  ok    deep-sleep / main                      3 s    63 kB  0 warnings
+  ok    what-a-future-is / forgot              2 s    78 kB  1 warnings
+  ok    what-a-future-is / main                3 s    78 kB  0 warnings
+  ok    timers-and-tickers / main              3 s    79 kB  0 warnings
+  ok    timeouts / main                        3 s    77 kB  0 warnings
+  ok    channels / main                        4 s    81 kB  0 warnings
+  ok    signals / main                         4 s    77 kB  0 warnings
+  ok    async-pins / main                      3 s    80 kB  0 warnings
+  ok    join-and-select / main                 3 s    81 kB  0 warnings
+  ok    a-mutex-that-waits / main              3 s    80 kB  0 warnings
+  ok    blocking-in-async / main               2 s    79 kB  0 warnings
+  ok    one-sketch-two-boards / knob           4 s    64 kB  0 warnings
+== every lesson for esp32-c3-supermini said 0, at 15:02:47.37
+== every program of every lesson, for rp2040-zero
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    first-light / blink                    5 s    41 kB  0 warnings
+  ok    when-it-goes-red / broken          fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    the-chip-talks-back / hello            4 s    42 kB  0 warnings
+  ok    the-editor / blink                     4 s    41 kB  0 warnings
+  ok    what-a-build-says / broken         fails as it should: [E0596] line 12: This was not declared as something that changes
+  ok    step-through / faster                  4 s    41 kB  0 warnings
+  ok    finding-a-mistake / three              4 s    41 kB  0 warnings
+  ok    one-line-at-the-top / blink            4 s    41 kB  0 warnings
+  ok    the-board / blink                      4 s    41 kB  0 warnings
+  ok    the-light / colours                    5 s    42 kB  0 warnings
+  ok    the-light / own                        4 s    43 kB  0 warnings
+  ok    the-button / button                    4 s    42 kB  0 warnings
+  ok    pins-by-number / own                   4 s    43 kB  0 warnings
+  ok    analog-input / knob                    6 s    42 kB  0 warnings
+  ok    time-and-printing / hello              5 s    42 kB  0 warnings
+  ok    a-sensor-in-three-lines / dht          5 s    43 kB  0 warnings
+  ok    many-parts-one-bus / scan              5 s    44 kB  0 warnings
+  ok    many-parts-one-bus / station           5 s    47 kB  0 warnings
+  ok    the-sensors / dht                      5 s    43 kB  0 warnings
+  ok    displays-sound-and-motion / servo      5 s    43 kB  0 warnings
+  ok    what-the-kit-does-for-you / blink      4 s    41 kB  0 warnings
+  ok    a-part-of-your-own / own               4 s    43 kB  0 warnings
+  ok    what-is-inside-the-chip / inside       2 s    42 kB  0 warnings
+  ok    the-memory-map / map                   2 s    42 kB  0 warnings
+  ok    a-register-is-a-row-of-switches / row     2 s    43 kB  0 warnings
+  ok    one-bit-at-a-time / bits               1 s    42 kB  0 warnings
+  ok    blink-with-no-hal / blink              2 s    43 kB  0 warnings
+  ok    the-rp2040 / colours                   4 s    42 kB  0 warnings
+  ok    a-board-that-is-a-drive / blink        5 s    41 kB  0 warnings
+  ok    one-sketch-two-boards / knob           5 s    42 kB  0 warnings
+  ok    the-rp2040-without-the-kit / blink     4 s    12 kB  0 warnings
+  ok    the-rp2040-without-the-kit / two       2 s    13 kB  0 warnings
+== every lesson for rp2040-zero said 0, at 15:04:55.08
+== all of it is over, at 15:04:55.08
+ended with 0  
+
+== the second queue: the libraries for the six boards the first left out
+== began at 15:05:20.11
+== the libraries, for esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 32 Liyab library samples, 0 warnings, ok=true
+ESP32-C3-DevKitM-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c3-devkitm-1 said 0, at 15:06:05.99
+== the libraries, for esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 32 Liyab library samples, 0 warnings, ok=true
+ESP32-C6-DevKitC-1: 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-c6-devkitc-1 said 0, at 15:06:52.79
+== the libraries, for esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 32 Liyab library samples, 0 warnings, ok=true
+ESP32 DevKit V1 (WROOM-32): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-devkit-v1 said 0, at 15:07:46.80
+== the libraries, for esp32-s2-mini
+ESP32-S2 Mini (Lolin): 32 Liyab library samples, 0 warnings, ok=true
+ESP32-S2 Mini (Lolin): 9 library samples, 0 warnings, ok=true
+== the libraries for esp32-s2-mini said 0, at 15:08:43.39
+== the libraries, for pico
+Raspberry Pi Pico: 32 Liyab library samples, 0 warnings, ok=true
+== the libraries for pico said 0, at 15:08:47.77
+== the libraries, for blackpill-f411
+STM32 Black Pill (STM32F411CE): 32 Liyab library samples, 0 warnings, ok=true
+== the libraries for blackpill-f411 said 0, at 15:08:50.37
+== all of it is over, at 15:08:50.37
+ended with 0  

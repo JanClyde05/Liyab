@@ -1,0 +1,9 @@
+tools\check_voice.py with the model small.en at 13:35 on 14 December 2026: the one step that was recorded again,
+as the recogniser heard it. The 45 new recordings were heard at 13:27 to 13:33, and the log of that run was
+deleted by mistake. What it heard of each is kept in assets\lia-heard.json, and docs\TESTS.md says what it said.
+
+1405 recordings in the bank, 1 to hear with the model small.en
+   1/1  a-register-is-a-row-of-switches/1  1.00
+1404 heard. Least alike 0.79, mean 0.996. 0 to look at.
+The names, heard as Tagalog: Leah, Leab.. As English: Leah, Leab..
+ended with 0  

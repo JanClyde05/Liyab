@@ -1,0 +1,60 @@
+tools\readme_pictures.py, twice, after the 68 runs of the window on 14 December 2026.
+
+== 14:22, as the tool was
+33 pictures of the run in scratch\shots\at-1280x720 were held against the ones in the documents.
+7 pictures of the window on real boards, from scratch\shots, as well.
+7 are not what they were, and were taken anew. Look at each:
+   docs\pictures\lesson.png
+   docs\pictures\built.png
+   docs\pictures\error-explained.png
+   docs\pictures\lesson-on-the-chip.png
+   docs\pictures\lesson-another-chip.png
+   docs\pictures\ask-the-shelf.png
+   docs\pictures\lia.png
+
+The first picture of the README, docs\pictures\window.png, was not among them, and its list of lessons had
+changed. How far the run and the documents were apart, by the tool's own measure (below 0.25 is "the same") and in
+three parts of the window where nothing moves, each held a quarter of its size:
+
+   picture                        whole    bar at the top   list at the left   bar at the bottom
+   window.png                     0.226    0.037            0.522              0.000
+   ask.png                        0.230    0.037            0.522              0.000
+   libraries.png                  0.054    0.037            0.000              0.000
+   zoom.png                       0.231    0.037            0.522              0.000
+   board-planned.png              0.064    0.380            0.287              0.000
+   lia-close-view.png             0.226    0.037            0.522              0.000
+   rust-cannot.png                0.064    0.372            0.287              0.000
+   lesson-light.png               0.032    0.261            0.051              0.000
+   libraries-liyab.png            0.132    0.000            0.171              0.043
+   serial-plot.png                0.003    0.037            0.000              0.000
+   tools.png                      0.020    0.374            0.000              0.000
+   board-rp2040-zero.png          0.111    0.000            0.287              0.000
+   board-bluepill-built.png       0.146    0.424            0.287              0.000
+   libraries-in-use.png           0.218    0.123            0.000              0.000
+
+0.037 in the bar at the top is one letter: COM8 where the run shows COM9. 0.37 and more is a port where the run
+shows "No port". The pictures that are not in this list were 0.000 in all three parts.
+
+== 14:28, with the still parts of the window held on their own (0.02 and more is a change)
+33 pictures of the run in scratch\shots\at-1280x720 were held against the ones in the documents.
+7 pictures of the window on real boards, from scratch\shots, as well.
+16 are not what they were, and were taken anew. Look at each:
+   docs\pictures\window.png
+   docs\pictures\ask.png
+   docs\pictures\libraries.png
+   docs\pictures\zoom.png
+   docs\pictures\board-planned.png
+   docs\pictures\lia-close-view.png
+   docs\pictures\rust-cannot.png
+   docs\pictures\lesson-light.png
+   docs\pictures\libraries-liyab.png
+   docs\pictures\serial-plot.png
+   docs\pictures\tools.png
+   docs\pictures\board-rp2040-zero.png
+   docs\pictures\board-bluepill-built.png
+   docs\pictures\libraries-in-use.png
+   docs\pictures\small-window.png
+   docs\pictures\port-lock.png
+
+Each of the 23 was looked at. docs\pictures\first-build.png is not held by the tool: it showed the same wrong
+port, and was made again at 14:31 by scripts 01 and 02 in a home that held nothing.

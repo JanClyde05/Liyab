@@ -1,0 +1,7 @@
+Script 06 alone at 1280 by 720, once, at 14:21 on 14 December 2026, with the program linked at 13:58:58.
+It was made straight after the 68 runs of the window had ended.
+
+a short program: 97 lines, drawing 0.47 ms a frame, the whole frame 1.75 ms, over 118 frames
+a short program, measured: 97 lines, drawing 0.43 ms a frame, the whole frame 1.50 ms, over 240 frames
+a long program, first frames: 2910 lines, drawing 2.98 ms a frame, the whole frame 4.10 ms, over 118 frames
+a long program, measured: 2910 lines, drawing 2.32 ms a frame, the whole frame 3.36 ms, over 240 frames

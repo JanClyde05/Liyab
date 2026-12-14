@@ -126,6 +126,28 @@ The owner said "go ahead", and plugged in an ESP32-C3 Super Mini.
   terminal, each with its port named.
 - **The licence**: PolyForm Noncommercial 1.0.0, as Kislap has. `LICENSE`.
 
+### Build 10: whose a program is, and the chip under the libraries (14 December 2026, the afternoon)
+
+The owner answered three questions: he would try the upload himself, yes to a freer licence
+for the libraries, and the third was left to whoever builds.
+
+- **What a student builds is theirs.** The Liyab libraries, the examples and the programs
+  that the lessons show are under the MIT License. The application stays as it was: free,
+  and not to be sold. `docs/DESIGN.md` says where the words are.
+- **The shelf "How a microcontroller works" has its first five lessons**: what is inside
+  the chip, the memory map, a register as a row of switches, one bit at a time, and a blink
+  that writes to the address itself. Each still starts the chip with the libraries, so each
+  shows one new thing. The addresses in them are those of the chip of the board that is
+  chosen.
+- **All five ran on the real ESP32-C3 Super Mini**, as the lessons give them, and what the
+  lessons say that chip prints is what it printed. They build for the other boards and ran
+  on none of them.
+- **Ask knows the shelf**: a register, writing to an address, one bit at a time.
+- `liyab-check program LESSON` writes out a program as a lesson gives it for a board, and
+  `tools/hardware/lesson.ps1` puts it on a real board of Espressif's and listens.
+- **The owner uploaded to the RP2040-Zero from his own window, and no folder window
+  opened.** What was only half known since the morning is seen.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
@@ -145,9 +167,10 @@ Left:
    and then one that is cut, and 64 letters on an ESP32. The libraries on the chip should
    keep nothing while nobody listens, or only the newest whole lines. That is a change to
    the kit, so every board is built again after it.
-2. **Whether Windows leaves the drive of an RP2040 alone** when Liyab's window is in front.
-   Liyab answers the question Windows asks. That no folder window opens then has to be seen
-   by a person at an upload.
+2. Done on 14 December: whether Windows leaves the drive of an RP2040 alone when Liyab's
+   window is in front. The owner uploaded from his own window and no folder window opened.
+   A run by a script or from a terminal is not the window in front, so Windows still opens
+   one for those, and the tools close what their runs leave.
 3. A chip that is not in download mode, made to happen once: it needs a hand on the board.
 4. WiFi on a real ESP32: joining, and the first of the internet lessons, read on the monitor.
 5. The other examples on the chip. Two programs ran on the ESP32-C3.
@@ -182,6 +205,36 @@ Left:
    newer than the last build. Keeping one copy of the kit for a board, beside its sketches
    and not inside each, would save those seconds. It changes where a lesson says the kit is.
 
+### Phase 1c: what build 10 left open
+
+1. **The five lessons on the chip, on the RP2040-Zero.** They build for it. They were not
+   uploaded: an upload from a terminal makes Windows open a folder window, and the owner
+   was at work on the laptop. The lesson that writes to the rows drives pin A there (GP2),
+   so the row is read back on the monitor and nothing is seen on the board.
+2. **The next lessons of the shelf**, in the order of `docs/CURRICULUM.md`: why volatile, the
+   crate that gives the registers names, the same blink at three levels. Each is run on the
+   ESP32-C3 as the lesson gives it before it counts.
+3. **A pin made an output by its registers alone.** The two lessons that use the rows let
+   the libraries make the pin an output. Doing that by hand is other registers on every
+   chip, and belongs with the lesson on the crate that names them.
+4. **The ports of an STM32.** It keeps its pins sixteen to a port, so the two lessons on the
+   rows are not for it. A lesson of its own is not written, and no STM32 is here to try it.
+5. **The lines of older lessons.** 22 lessons have a program of their own with a line longer
+   than the 76 letters the editor shows at 1280 points wide. Where such a line is lit by a
+   step, its end is cut off. The examples were not counted.
+6. **A note of Ask's names one lesson.** When that lesson is not for the board that is
+   chosen, the button still leads to it.
+7. **With the drawer under the editor at its lowest, the last line of the output is cut
+   off**, and that is the line that says whether it built. The list is told its rows are
+   two points lower than they are.
+8. **The upload to the RP2040-Zero by the real window, with the program of build 10.** The
+   other five scripts of `tools/hardware` ran with it. This one waits for the same word as
+   number 1.
+9. **A drawing or a picture of a student's own may show the number of their board.** After
+   an upload to an ESP32 the Output tab shows its MAC address. That is right on their own
+   screen. A sentence in the lesson on uploading could say what the number is, and that it
+   is theirs to share or not.
+
 ### Phase 2: the ESP32 lessons
 
 "ESP32 should have tons of lessons, since we can do IoT there." The titles are planned. Each is
@@ -198,7 +251,8 @@ voice. In this order, because each needs the one before:
 7. Bluetooth LE with TrouBLE: advertising, a service, notifications.
 8. Low power: sleep, wake sources, measuring the current.
 9. **Bare metal**: registers without a HAL, the memory map, the start-up code, the linker script,
-   writing a small HAL.
+   writing a small HAL. Begun in build 10 with five lessons, on the shelf "How a
+   microcontroller works".
 10. Writing a driver from a datasheet.
 
 ### Phase 3: AVR, with the Uno, the Nano and the ATtiny85
@@ -271,10 +325,10 @@ Step through reads the program as it is written. The next step is to run what th
 - Liyab installs what a PC lacks, into its own folder, with one button: Rust, the targets,
   `espflash`, the `esp` toolchain.
 - An installer, and a page to download it from. The licence of Liyab is chosen (PolyForm
-  Noncommercial 1.0.0). The licences of the 375 packages and of the Kokoro voice are still
-  to be read through, and whether the Liyab libraries, which become part of every program a
-  student builds, should have a freer licence than the application is a question for the
-  owner.
+  Noncommercial 1.0.0), and so is that of what goes into a student's program: the Liyab
+  libraries, the examples and the programs of the lessons are under the MIT License since
+  14 December. The licences of the 375 packages and of the Kokoro voice are still to be
+  read through.
 - egui 0.38.
 - Linux and macOS: nothing in the code is tied to Windows except how a process is started
   quietly and where the Arduino IDE keeps its tools, but neither was tried.

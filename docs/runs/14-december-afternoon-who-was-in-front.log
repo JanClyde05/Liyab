@@ -1,0 +1,6 @@
+tools\who-is-in-front.ps1 -Seconds 1800, beside the run of the window, from 14:01:10 on 14 December 2026.
+Each line is a moment at which another program had the window in front than the moment before.
+
+14:01:10  Vector
+looked 6001 times, and a window of Liyab's was in front in 0 of them
+ended with 0  

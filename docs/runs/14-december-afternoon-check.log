@@ -1,0 +1,15 @@
+== tools\check.ps1, at 14:01:10.07
+The kit, tested on this computer ...
+Liyab builds ...
+The tests of Liyab ...
+
+Step                             Result Seconds Said          
+----                             ------ ------- ----          
+The kit, tested on this computer passed       0 21 tests pass 
+Liyab builds                     passed       1               
+The tests of Liyab               passed      28 229 tests pass
+
+
+
+All of it passed.
+== check.ps1 said 0, at 14:01:40.45

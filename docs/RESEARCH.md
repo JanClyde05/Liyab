@@ -484,3 +484,52 @@ who made them could hear them: `docs/TESTS.md` says what was checked instead.
 - 12, the chapters of the free books on embedded Rust: held against `docs/CURRICULUM.md` to
   look for gaps. The gaps are the titles that page already lists as planned.
 
+
+## 15. What build 10 asked: where the rows of switches for the pins are
+
+The shelf "How a microcontroller works" has two lessons that reach a register by its address:
+one reads the row that says what every pin is driven to, the other writes to the rows that
+set and clear. A wrong address in such a lesson is worse than no lesson, so no address was
+taken from memory or from a search.
+
+**First hand: the crates that name the registers of each chip**, as cargo keeps their source
+on this computer (`~/.cargo/registry/src/`). Each is written by a program from the
+manufacturer's own description of the chip.
+
+| Chip | Crate | The block | What the pins are driven to | A 1 drives a pin high | A 1 drives a pin low |
+|---|---|---|---|---|---|
+| ESP32-C3 | esp32c3 0.34.0 | GPIO, 0x6000_4000 | `out`, 0x6000_4004 | `out_w1ts`, 0x6000_4008 | `out_w1tc`, 0x6000_400C |
+| ESP32-S3 | esp32s3 0.37.0 | GPIO, 0x6000_4000 | 0x6000_4004 | 0x6000_4008 | 0x6000_400C |
+| ESP32-C6 | esp32c6 0.25.0 | GPIO, 0x6009_1000 | 0x6009_1004 | 0x6009_1008 | 0x6009_100C |
+| ESP32 | esp32 0.42.0 | GPIO, 0x3FF4_4000 | 0x3FF4_4004 | 0x3FF4_4008 | 0x3FF4_400C |
+| ESP32-S2 | esp32s2 0.33.0 | GPIO, 0x3F40_4000 | 0x3F40_4004 | 0x3F40_4008 | 0x3F40_400C |
+| RP2040 | rp-pac 7.0.0 | SIO, 0xD000_0000 | 0xD000_0010 | 0xD000_0014 | 0xD000_0018 |
+
+The rows of an ESP32 with more than 32 pins hold the first 32. The pin the lesson writes
+to is below 32 on every board, which a test holds, and so is pin A, which the lesson that
+reads drives through the libraries.
+
+An STM32 was looked at in stm32-metapac 21.0.0 and left out of the two lessons. It keeps its
+pins in ports of sixteen, each with rows of its own (port B of an STM32F103 at 0x4001_0C00,
+with the row of what is driven at 0x0C, set and clear in one row at 0x10, clear at 0x14; port
+B of an STM32F411 at 0x4002_0400, with 0x14 and 0x18), and the light of both boards is on
+port C. A lesson for the ports of an STM32 is not written.
+
+**Then the chip.** On the owner's ESP32-C3 Super Mini the lesson's own program read
+0x6000_4004 and wrote 0x6000_4008 and 0x6000_400C: a 1 written to the row that sets showed
+at once in the first row, at the place of the pin, and a 1 written to the row that clears
+took it away (`docs/HARDWARE.md`). The addresses of the other five chips were never read on a
+chip. Their programs build.
+
+**Last, a search**, for the sections of the manufacturers' documents that the lessons name
+as what they draw on (`docs/research/13-where-the-rows-of-the-pins-are.md`): the address map
+of the RP2040 is section 2.2 of its datasheet and the registers of its SIO block are in
+2.3.1.7, and Espressif's manual for the ESP32-C3 has the three registers in its chapter "IO
+MUX and GPIO Matrix" as GPIO_OUT_REG, GPIO_OUT_W1TS_REG and GPIO_OUT_W1TC_REG. The answer
+agrees with the crates. The documents themselves were not opened.
+
+Two things the lessons say that came from the chip and from nowhere else: that an ESP32-C3
+counts to about fifty-nine thousand in a tenth of a second when it asks the clock each time
+round (59,159 to 59,697 in nine rounds), and where the four things of the lesson on the
+memory map lie: a function at 0x4201_0184, fixed text at 0x3C00_0120, a shared number at
+0x3FC8_1204 and a name inside `main` at 0x3FCC_E384.

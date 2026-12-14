@@ -1,0 +1,310 @@
+== the kit, tested on this computer
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src\lib.rs (..\..\..\scratch\kit-target\debug\deps\liyab-b206ffae0984c8fe.exe)
+
+running 21 tests
+test parts::tests::a_clock_counts_in_tens_and_ones ... ok
+test parts::tests::a_dht11_keeps_whole_numbers_and_tenths_apart ... ok
+test parts::tests::a_bme280_computes_as_the_data_sheet_of_bosch_does ... ok
+test parts::tests::a_dht22_is_read_as_its_data_sheet_reads_it ... ok
+test parts::tests::a_number_of_24_bits_keeps_its_sign ... ok
+test parts::tests::a_remote_is_believed_only_when_its_check_fits ... ok
+test parts::tests::a_ds18b20_counts_in_sixteenths ... ok
+test parts::tests::an_aht20_packs_two_numbers_of_twenty_bits ... ok
+test parts::tests::an_sht31_spans_its_whole_range ... ok
+test parts::tests::an_mpu6050_lying_flat_feels_the_earth_on_one_axis ... ok
+test parts::tests::four_digits_show_a_number_from_the_right ... ok
+test parts::tests::rounding_goes_to_the_nearest_on_both_sides_of_nothing ... ok
+test parts::tests::the_check_of_an_sht31_is_the_one_of_its_data_sheet ... ok
+test parts::tests::the_check_of_one_wire_is_the_one_of_the_application_note ... ok
+test parts::tests::the_font_has_every_letter_a_keyboard_has ... ok
+test parts::tests::the_humidity_in_whole_numbers_agrees_with_the_formula_in_fractions ... ok
+test tests::a_number_is_taken_from_one_range_to_another ... ok
+test tests::a_pin_is_handed_out_once ... ok
+test tests::random_numbers_stay_below_what_was_asked ... ok
+test tests::tenths_print_with_one_digit_after_the_point ... ok
+test tests::nobody_answers_on_a_bus_with_nothing_on_it ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests liyab
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== the build
+   Compiling liyab-core v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-core)
+   Compiling liyab-app v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-app)
+    Finished `release` profile [optimized] target(s) in 15.75s
+== the guide to the libraries, written again
+== the tests
+   Compiling liyab-core v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-core)
+   Compiling liyab-app v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\crates\liyab-app)
+    Finished `release` profile [optimized] target(s) in 13.12s
+     Running unittests src\main.rs (target\release\deps\liyab-d27779f5f853b4c4.exe)
+
+running 90 tests
+test app::tests::a_list_is_found_by_its_name ... ok
+test app::tests::a_program_is_built_in_a_project_named_after_where_it_came_from ... ok
+test app::tests::a_long_sentence_is_broken_at_its_spaces ... ok
+test app::tests::a_script_names_each_part_of_the_libraries_list ... ok
+test app::tests::a_script_waits_for_the_picture_it_asked_for ... ok
+test app::tests::a_text_is_cut_into_its_sentences ... ok
+test app::tests::sketches_are_listed_the_way_their_names_are_read ... ok
+test app::tests::the_card_about_a_failure_never_blames_the_wrong_thing ... ok
+test app::tests::the_file_of_the_program_carries_the_name_in_full ... ok
+test app::tests::times_and_sizes_are_said_in_words_a_person_uses ... ok
+test app::tests::what_a_student_typed_is_found_however_it_is_spaced ... ok
+test aside::tests::a_window_a_person_opened_is_left_as_it_is ... ok
+test autoplay::tests::the_answer_is_yes_only_around_a_copy_to_a_board ... ok
+test guide::tests::a_part_has_one_name_and_every_name_is_plain ... ok
+test guide::tests::the_light_goes_round_its_box_and_comes_back ... ok
+test guide::tests::her_hands_wait_for_her_words_and_do_each_thing_once ... ok
+test guide::tests::what_a_lesson_presses_is_a_part_of_the_window ... ok
+test highlight::tests::a_comment_runs_to_the_end_of_its_line_and_no_further ... ok
+test highlight::tests::a_lifetime_is_not_a_character ... ok
+test highlight::tests::a_macro_takes_its_mark_and_not_equal_does_not_make_one ... ok
+test highlight::tests::a_string_ends_at_its_own_quote ... ok
+test highlight::tests::an_attribute_is_one_run ... ok
+test highlight::tests::every_byte_of_a_program_is_in_exactly_one_run ... ok
+test highlight::tests::lines_out_of_the_light_are_dimmed_and_the_text_is_unchanged ... ok
+test highlight::tests::the_parts_of_a_line_are_told_apart ... ok
+test highlight::tests::the_same_program_is_not_read_twice ... ok
+test icons::tests::the_dash_stands_and_the_mark_is_seven_units_by_three_on_its_tile ... ok
+test icons::tests::the_mark_is_the_first_letter_of_the_name_in_morse_code ... ok
+test intro::tests::a_layer_moves_more_the_nearer_it_is_and_not_at_all_when_the_camera_is_still ... ok
+test intro::tests::lia_writes_it_sends_it_cheers_and_shows ... ok
+test intro::tests::she_types_the_first_rows_stops_and_types_the_rest ... ok
+test intro::tests::the_camera_goes_in_and_out_and_is_still_when_the_window_comes_up ... ok
+test intro::tests::the_creator_is_named_in_full ... ok
+test intro::tests::the_light_of_the_mark_blinks_as_the_program_says ... ok
+test intro::tests::the_opening_is_in_order_and_short ... ok
+test intro::tests::the_program_that_is_typed_is_a_blink_that_fits_the_editor ... ok
+test motion::tests::a_reaction_does_not_wait_long_for_her_to_face_the_student ... ok
+test motion::tests::drag_reaches_both_profiles_and_the_back_on_both_cameras ... ok
+test motion::tests::only_a_change_of_place_is_a_cut ... ok
+test motion::tests::gestures_stay_clear_of_the_camera_cut ... ok
+test motion::tests::she_looks_shows_and_comes_back_without_a_jump ... ok
+test outro::tests::only_a_person_who_did_not_ask_for_a_window_gets_the_whole_screen ... ok
+test outro::tests::the_camera_of_the_closing_waits_for_the_mark_and_ends_on_it ... ok
+test outro::tests::every_goodbye_fits_under_the_name ... ok
+test outro::tests::the_closing_is_in_order_and_short ... ok
+test script::tests::a_command_that_is_wrong_says_what_is_wrong ... ok
+test script::tests::a_script_can_say_what_it_expects_to_read ... ok
+test icons::tests::the_icon_is_the_mark_with_only_its_caret_in_ember ... ok
+test script::tests::a_script_is_read_a_line_at_a_time ... ok
+test script::tests::a_script_saved_with_a_mark_at_its_start_is_read ... ok
+test script::tests::a_script_touches_a_board_only_when_its_port_was_named_for_it ... ok
+test script::tests::text_to_change_keeps_its_semicolons ... ok
+test script::tests::the_window_and_the_size_of_the_text_can_be_worked ... ok
+test settings::tests::the_text_of_the_editor_grows_in_steps_and_stays_within_bounds ... ok
+test motion::tests::the_films_run_into_each_other_on_the_same_picture ... ok
+test settings::tests::what_is_saved_is_what_is_loaded ... ok
+test settings::tests::a_file_that_is_missing_or_broken_gives_a_first_run ... ok
+test script::tests::no_script_that_comes_with_liyab_touches_a_board ... ok
+test guide::tests::every_lesson_lights_parts_that_exist_and_does_only_what_a_lesson_may ... ok
+test sound::tests::what_is_due_is_played_once_and_only_in_its_turn ... ok
+test studio::tests::a_failed_build_has_her_show_the_editor_not_turn_away ... ok
+test studio::tests::a_lesson_step_is_shown_with_a_hand_and_ends_on_a_nod ... ok
+test studio::tests::an_upload_that_fails_is_not_spoken_of_as_an_error_in_the_program ... ok
+test studio::tests::ask_portrait_is_square_at_double_display_resolution ... ok
+test studio::tests::of_her_own_accord_she_looks_at_the_editor_now_and_then ... ok
+test studio::tests::repeated_events_change_pose_and_line_even_across_a_refill ... ok
+test studio::tests::she_looks_while_the_student_types_and_up_when_they_stop ... ok
+test studio::tests::she_watches_a_build_and_turns_to_the_student_with_the_news ... ok
+test theme::tests::a_colour_let_through_half_is_half_as_strong ... ok
+test theme::tests::mixing_goes_from_the_first_colour_to_the_second ... ok
+test theme::tests::text_can_be_read_on_every_surface_it_is_put_on ... ok
+test ui_editor::tests::a_line_is_found_by_its_number ... ok
+test ui_editor::tests::a_new_line_starts_under_the_one_before_it ... ok
+test ui_lia::tests::captions_keep_every_word_in_order ... ok
+test voice::tests::a_clip_that_plays_out_is_marked_ended_and_let_go ... ok
+test sound::tests::a_sound_is_the_same_length_at_any_rate ... ok
+test voice::tests::a_reaction_waits_for_a_sentence_that_is_ending_and_is_dropped_when_it_is_late ... ok
+test voice::tests::every_lesson_step_has_the_right_caption ... ok
+test voice::tests::every_short_line_has_several_ways_to_be_said ... ok
+test voice::tests::nothing_begins_or_ends_with_a_step ... ok
+test intro::tests::the_opening_is_heard_in_the_order_it_is_seen ... ok
+test voice::tests::the_same_sound_goes_to_every_channel_and_a_pause_keeps_her_place ... ok
+test voice::tests::the_written_words_are_the_words_of_the_bank ... ok
+test voice::tests::stretching_keeps_a_tone_and_adds_nothing_above_it ... ok
+test sound::tests::a_scene_adds_up_without_passing_full_scale ... ok
+test sound::tests::each_sound_has_its_strength_where_it_is_meant_to ... ok
+test icons::tests::the_icon_file_in_assets_is_the_mark_as_the_code_draws_it ... ok
+test sound::tests::every_sound_begins_and_ends_in_silence_and_stays_within_the_device ... ok
+test motion::tests::every_film_decodes_one_transparent_frame_at_a_time ... ok
+test voice::tests::all_voice_clips_decode_and_have_a_signal ... ok
+
+test result: ok. 90 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.70s
+
+     Running unittests src\lib.rs (target\release\deps\liyab_core-c0b3e6e35bc9006f.exe)
+
+running 127 tests
+test boards::tests::a_board_that_builds_says_how ... ok
+test boards::tests::a_careful_pin_says_what_to_be_careful_of ... ok
+test boards::tests::a_board_that_has_run_says_so_and_no_other_does ... ok
+test boards::tests::a_pin_is_known_by_the_number_in_its_name ... ok
+test boards::tests::a_pin_of_an_stm32_is_numbered_by_its_letter_and_its_number ... ok
+test boards::tests::every_board_has_its_own_name ... ok
+test boards::tests::a_board_that_does_not_build_says_why ... ok
+test boards::tests::every_board_that_builds_says_where_the_parts_go ... ok
+test boards::tests::jobs_an_example_uses_together_are_on_different_pins ... ok
+test boards::tests::the_boards_with_an_rp2040_are_ones_liyab_writes_a_project_for ... ok
+test boards::tests::a_sketch_gets_the_pins_of_its_board_for_every_job ... ok
+test boards::tests::the_esp32_on_usb_is_found_by_its_numbers ... ok
+test boards::tests::the_light_of_a_sketch_is_the_light_of_the_board ... ok
+test boards::tests::the_two_headers_of_a_pin_map_are_the_same_length ... ok
+test boards::tests::the_rows_of_switches_of_every_chip_are_where_its_register_crate_has_them ... ok
+test debug::tests::descending_into_a_function_moves_the_pc_and_binds_an_argument ... ok
+test debug::tests::no_infinite_loops_or_invented_values ... ok
+test debug::tests::a_counter_reaches_the_printed_sentence ... ok
+test examples::tests::a_new_sketch_is_the_blink_of_its_board ... ok
+test debug::tests::the_button_of_the_kit_is_counted_once_for_each_press ... ok
+test examples::tests::no_two_examples_share_a_name_and_each_says_what_it_is ... ok
+test debug::tests::a_switch_can_change_the_route_during_the_run ... ok
+test examples::tests::the_examples_of_the_kit_are_the_same_for_every_board_that_has_it ... ok
+test examples::tests::the_list_is_in_headings_and_each_heading_comes_once ... ok
+test examples::tests::the_radio_examples_say_so_and_name_the_radio ... ok
+test explain::tests::a_port_that_would_not_open_is_named_before_the_button ... ok
+test debug::tests::the_coloured_light_of_a_board_is_named_as_it_is_set ... ok
+test explain::tests::a_warning_is_said_not_to_be_an_error ... ok
+test explain::tests::every_listed_number_has_help_written_as_sentences ... ok
+test explain::tests::help_is_written_without_the_words_it_is_there_to_explain ... ok
+test explain::tests::std_on_a_chip_gets_its_own_answer ... ok
+test debug::tests::the_blink_of_the_kit_runs_on_every_board_that_has_it ... ok
+test explain::tests::what_the_upload_tool_says_is_known_by_its_words ... ok
+test flat::tests::a_board_knows_where_its_flash_begins_when_liyab_makes_its_file ... ok
+test flat::tests::a_program_too_long_for_the_flash_is_refused_in_words ... ok
+test flat::tests::both_files_are_written_beside_the_program ... ok
+test flat::tests::the_parts_lie_where_they_belong_and_a_gap_reads_as_erased_flash ... ok
+test flat::tests::what_is_meant_for_ram_is_left_out ... ok
+test debug::tests::actual_blink_loops_back_and_an_active_low_led_lights ... ok
+test explain::tests::what_the_compiler_refuses_without_a_number_is_explained_too ... ok
+test explain::tests::what_the_message_says_chooses_between_answers_to_one_number ... ok
+test explain::tests::a_lesson_that_help_points_to_exists ... ok
+test debug::tests::the_two_lessons_on_stepping_show_what_they_say ... ok
+test lessons::tests::a_check_is_read_from_its_word ... ok
+test lessons::tests::a_lesson_says_what_it_draws_on_and_how_long_it_is ... ok
+test lessons::tests::a_lesson_with_the_kit_is_the_same_program_on_every_family ... ok
+test debug::tests::supported_rust_lessons_run_the_actual_expressions ... ok
+test lessons::tests::a_step_says_one_thing_in_sentences_a_beginner_can_read ... ok
+test lessons::tests::a_step_shows_the_program_named_at_or_before_it ... ok
+test lessons::tests::a_title_is_planned_or_written_and_not_both ... ok
+test lessons::tests::every_lesson_reads_and_stands_on_a_shelf_that_exists ... ok
+test lessons::tests::no_two_lessons_share_a_name ... ok
+test lessons::tests::the_course_is_larger_than_what_is_written_and_says_so ... ok
+test lessons::tests::the_lessons_on_the_window_ask_the_student_to_do_some_of_it ... ok
+test lessons::tests::what_a_student_is_asked_to_do_can_be_seen_to_be_done ... ok
+test paths::tests::a_name_becomes_a_folder ... ok
+test paths::tests::a_named_home_holds_the_sketches_too ... ok
+test lessons::tests::a_program_a_step_names_is_there_and_its_lit_lines_exist ... ok
+test ports::tests::a_line_of_readings_is_plotted_and_a_sentence_is_not ... ok
+test ports::tests::a_locked_port_is_known_by_its_device_and_is_never_chosen ... ok
+test ports::tests::a_piece_of_the_start_up_notes_is_taken_off_the_first_line ... ok
+test ports::tests::a_port_is_named_by_what_is_on_it ... ok
+test examples::tests::an_example_leaves_nothing_open_once_it_is_for_a_board ... ok
+test ports::tests::listing_ports_does_not_fail_on_any_computer ... ok
+test ports::tests::only_a_board_of_raspberry_pis_is_asked_for_its_loader ... ok
+test ports::tests::a_port_that_is_not_a_running_pico_is_left_alone ... ok
+test kit_guide::tests::a_word_is_shown_as_a_sketch_writes_it ... ok
+test kit_guide::tests::every_library_on_the_list_has_words_and_knows_what_it_gives ... ok
+test kit_guide::tests::every_word_of_the_kit_says_what_it_does ... ok
+test ports::tests::the_port_follows_the_board_that_is_chosen ... ok
+test ports::tests::what_a_chip_says_while_it_starts_is_told_from_what_the_program_says ... ok
+test project::tests::a_blink_gets_only_what_a_blink_needs ... ok
+test project::tests::a_crate_is_named_only_as_a_whole_word_outside_a_comment ... ok
+test project::tests::a_board_that_cannot_be_built_for_says_why_instead ... ok
+test kit_guide::tests::the_guide_on_disk_is_the_one_the_source_gives ... ok
+test kit_guide::tests::the_guide_is_whole_and_in_plain_text ... ok
+test project::tests::a_library_gets_the_features_a_sketch_needs_and_no_others ... ok
+test project::tests::a_sketch_that_names_the_radio_gets_the_radio_and_what_it_stands_on ... ok
+test project::tests::a_sketch_uses_the_kit_only_when_it_names_a_path_into_it ... ok
+test project::tests::an_stm32_sketch_with_the_kit_gets_the_kit_and_one_without_gets_the_crates ... ok
+test project::tests::adding_a_library_roundtrips_and_skips_inner_attributes ... ok
+test project::tests::a_sketch_for_an_rp2040_gets_the_crates_it_names ... ok
+test project::tests::the_crates_under_a_sketch_for_xtensa_are_one_unit_each ... ok
+test project::tests::every_liyab_library_has_an_example_that_uses_it_and_lines_that_do ... ok
+test project::tests::radio_and_library_only_declare_a_dependency_once ... ok
+test project::tests::a_project_is_written_where_the_home_is ... ok
+test project::tests::the_liyab_libraries_are_the_board_and_every_part_of_the_kit ... ok
+test project::tests::the_three_parts_that_go_into_a_sketch_have_the_licence_that_frees_it ... ok
+test project::tests::the_two_kinds_of_processor_get_their_own_flags ... ok
+test project::tests::the_pins_of_the_kit_are_the_usable_ones_of_the_board ... ok
+test project::tests::the_lines_of_every_liyab_library_make_one_sketch ... ok
+test runner::tests::a_file_that_is_not_a_program_has_no_size ... ok
+test runner::tests::a_program_is_as_large_as_what_it_loads ... ok
+test runner::tests::an_error_of_the_compiler_becomes_a_place_and_a_sentence ... ok
+test runner::tests::what_is_not_about_the_program_is_left_out ... ok
+test tests::the_name_in_full_is_the_name_and_the_kind ... ok
+test toolchain::tests::a_board_that_is_only_planned_needs_nothing_yet ... ok
+test toolchain::tests::a_channel_is_the_name_without_the_computer ... ok
+test toolchain::tests::a_program_can_be_checked_without_the_tool_that_uploads ... ok
+test toolchain::tests::a_toolchain_says_which_rust_it_is_and_what_it_builds_for ... ok
+test toolchain::tests::a_version_is_read_from_what_rustc_says ... ok
+test toolchain::tests::an_empty_computer_is_told_what_to_get_first ... ok
+test toolchain::tests::an_rp2040_needs_rust_and_its_own_target_and_no_tool_to_upload ... ok
+test ports::tests::the_first_line_of_an_esp_comes_without_the_start_up_note ... ok
+test tutor::tests::explains_the_selected_visit_not_the_first_visit ... ok
+test tutor::tests::a_part_or_a_word_of_the_liyab_libraries_is_answered_from_their_source ... ok
+test tutor::tests::no_made_up_answers_or_actions ... ok
+test tutor::tests::responds_to_the_current_sketch_and_board ... ok
+test tutor::tests::shelf_is_searchable_without_networking ... ok
+test runner::tests::a_command_that_runs_says_its_lines_and_how_it_ended ... ok
+test uf2::tests::a_piece_that_starts_inside_a_page_lands_at_the_right_place_in_it ... ok
+test uf2::tests::a_program_becomes_whole_pages_with_their_addresses ... ok
+test tutor::tests::held_out_topic_wordings ... ok
+test uf2::tests::what_is_not_a_program_is_refused_in_words ... ok
+test upload::tests::a_board_that_is_a_drive_needs_no_tool_and_no_port ... ok
+test upload::tests::a_program_for_another_chip_is_answered_with_the_chip_that_is_there ... ok
+test upload::tests::an_error_of_the_uploading_tool_is_shown_in_plain_signs ... ok
+test upload::tests::an_upload_names_the_chip_and_the_port_and_asks_nobody_anything ... ok
+test upload::tests::what_the_uploading_tool_says_is_shown_without_its_date ... ok
+test upload::tests::without_the_tool_or_a_port_it_says_what_is_missing ... ok
+test uf2::tests::a_drive_is_known_by_the_file_its_bootloader_keeps_on_it ... ok
+test uf2::tests::a_program_is_copied_onto_the_drive_as_a_file_beside_its_own ... ok
+test ports::tests::the_monitor_gives_whole_lines_and_what_has_no_end_after_a_moment ... ok
+test ports::tests::a_monitor_that_is_closed_has_let_go_of_its_port ... ok
+test project::tests::the_kit_beside_a_sketch_is_the_same_for_every_sketch_of_a_board ... ok
+test project::tests::a_sketch_with_the_kit_gets_the_kit_beside_it_for_its_board ... ok
+test project::tests::two_boards_never_share_what_the_compiler_keeps ... ok
+
+test result: ok. 127 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running unittests src\bin\liyab-check.rs (target\release\deps\liyab_check-706a87af90909aff.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\liyab_mascot-04ebc18434ae50ce.exe)
+
+running 12 tests
+test tests::a_red_crab_with_two_eyes_on_her_fringe ... ok
+test tests::glad_she_shuts_her_eyes_as_her_sisters_do_and_shows_no_tongue ... ok
+test tests::a_complete_room ... ok
+test tests::cheeks_and_skin_tone ... ok
+test tests::her_feet_stay_planted_while_she_breathes ... ok
+test tests::her_eyes_are_two_pixels_by_two_with_a_light_in_them ... ok
+test tests::her_hand_moves_while_she_waves ... ok
+test tests::she_is_as_tall_and_as_wide_as_rami ... ok
+test tests::each_pixel_of_hers_is_four_of_the_picture ... ok
+test tests::speech_and_blink_are_independent ... ok
+test tests::the_fringe_reaches_her_eyes ... ok
+test tests::every_pose_has_its_colours_and_stays_in_the_picture ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests liyab_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests liyab_mascot
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+ended with 0  

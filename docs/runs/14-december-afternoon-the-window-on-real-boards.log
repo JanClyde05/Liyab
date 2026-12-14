@@ -1,0 +1,98 @@
+The real window on the real boards, by tools\hardware\window.ps1, with the program that is handed over (linked
+at 13:58:58, run as the copy scratch\liyab-hw.exe), 15:09 to 15:11 on 14 December 2026. Five of the six scripts:
+nothing was written to the RP2040-Zero, because its owner was at work on the laptop and an upload by a script
+makes Windows open a folder window. At the end the ESP32-C3 gets back what it held before.
+The own number of the board and the lines of the owner's own program are left out, and say so.
+
+== an upload to the ESP32-C3 Super Mini, at 15:09:10.74
+== the window on COM9, with tools\hardware\esp32-c3.script, at 15:09:13
+== the window ended with 0 at 15:09:38
+== a port that is another board's, at 15:09:38.17
+== the window on COM8, with tools\hardware\wrong-board.script, at 15:09:39
+== the window ended with 0 at 15:09:46
+== the port of the RP2040-Zero, held by another program, at 15:09:46.97
+== COM8 is held open by a second program
+== the window on COM8, with tools\hardware\port-held-zero.script, at 15:09:50
+== the window ended with 0 at 15:10:21
+== the port of the ESP32-C3 Super Mini, held by another program, at 15:10:21.71
+== COM9 is held open by a second program
+== the window on COM9, with tools\hardware\port-held-c3.script, at 15:10:25
+== the window ended with 0 at 15:10:31
+== a program for an ESP32-C6, with the ESP32-C3 plugged in, at 15:10:31.48
+the sum of the flash of the ESP32-C3 at 15:10:35: 0x753e72ba576560830d9c046d6e6cb7d5
+== the window on COM9, with tools\hardware\wrong-chip.script, at 15:10:36
+== the window ended with 0 at 15:10:54
+the sum of the flash of the ESP32-C3 at 15:10:58: 0x753e72ba576560830d9c046d6e6cb7d5
+== what the board held before is put back, at 15:10:58.99
+the copy: 4194304 bytes, sha256 f07f7fa9628aacb734a414cc403dee1977ad8f56a4b3690a93f680f0284000c0, md5 1dd1040701c655bc1609236e030ca692
+== writing it back on COM9, at 15:11:00
+[2026-12-14T07:11:00Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T07:11:00Z INFO ] Serial port: 'COM9'
+[2026-12-14T07:11:00Z INFO ] Connecting...
+[2026-12-14T07:11:00Z INFO ] Using flash stub
+Chip type:         esp32c3 (revision v0.4)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T07:11:29Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 15:11:29
+== the sum of the whole flash, worked out by the chip itself
+[2026-12-14T07:11:29Z INFO ] Serial port: 'COM9'
+[2026-12-14T07:11:29Z INFO ] Connecting...
+[2026-12-14T07:11:30Z INFO ] Using flash stub
+0x1dd1040701c655bc1609236e030ca692
+the same as the copy: 1dd1040701c655bc1609236e030ca692
+== what it says now, heard for 6 s, at 15:11:35
+Listening on COM9: the USB of an ESP32 chip for 6 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 6 s.
+== done at 15:11:41
+ended with 0  
+
+== 15:14, the upload to the ESP32-C3 by the window once more, with the drawer under the editor at its lowest,
+== to keep the own number of the board out of the picture. It did not: the line was still in it. The board
+== was put back after it, with the same sum
+== an upload to the ESP32-C3 Super Mini, at 15:14:35.71
+== the window on COM9, with tools\hardware\esp32-c3.script, at 15:14:37
+== the window ended with 0 at 15:14:58
+== what the board held before is put back, at 15:14:58.69
+== writing it back on COM9, at 15:14:59
+write-bin ended with 0 at 15:15:29
+== the sum of the whole flash, worked out by the chip itself
+the same as the copy: 1dd1040701c655bc1609236e030ca692
+== what it says now, heard for 6 s, at 15:15:34
+== done at 15:15:40
+ended with 0  
+
+== 15:22, the same upload a third time, with the script as it is, for the picture that is in the documents.
+== In that picture the number is painted over by tools\readme_pictures.py
+== an upload to the ESP32-C3 Super Mini, at 15:22:01.22
+== the window on COM9, with tools\hardware\esp32-c3.script, at 15:22:02
+== the window ended with 0 at 15:22:23
+== what the board held before is put back, at 15:22:23.49
+the copy: 4194304 bytes, sha256 f07f7fa9628aacb734a414cc403dee1977ad8f56a4b3690a93f680f0284000c0, md5 1dd1040701c655bc1609236e030ca692
+== writing it back on COM9, at 15:22:24
+[2026-12-14T07:22:24Z WARN ] Monitor options were provided, but `--monitor/-M` flag isn't set. These options will be ignored.
+[2026-12-14T07:22:24Z INFO ] Serial port: 'COM9'
+[2026-12-14T07:22:24Z INFO ] Connecting...
+[2026-12-14T07:22:24Z INFO ] Using flash stub
+Chip type:         esp32c3 (revision v0.4)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE
+MAC address:       (the own number of this board)
+[2026-12-14T07:22:53Z INFO ] Binary successfully written to flash!
+write-bin ended with 0 at 15:22:53
+== the sum of the whole flash, worked out by the chip itself
+[2026-12-14T07:22:53Z INFO ] Serial port: 'COM9'
+[2026-12-14T07:22:53Z INFO ] Connecting...
+[2026-12-14T07:22:54Z INFO ] Using flash stub
+0x1dd1040701c655bc1609236e030ca692
+the same as the copy: 1dd1040701c655bc1609236e030ca692
+== what it says now, heard for 6 s, at 15:22:59
+Listening on COM9: the USB of an ESP32 chip for 6 s, as the serial monitor does.
+   (5 lines of the owner's own program, which are not kept in this copy)
+5 lines in 6 s.
+== done at 15:23:05
+ended with 0  

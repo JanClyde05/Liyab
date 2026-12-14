@@ -1,0 +1,12 @@
+The recording of step 2 of the lesson "A register is a row of switches" as it was first made, which the
+recogniser had heard as 0.49 alike: how long it is, how loud it is second by second, and what the recogniser
+writes for the whole of it and for three pieces of it. 13:33 on 14 December 2026.
+
+a-register-is-a-row-of-switches/1 15.282458333333333 seconds
+  as said: This line names the row. The number in it is the address of the row on your chip: Liyab wrote it in for the board that is chosen at the top. The star says it is an address and not a value, const that we only read from it, and u 32 that thirty-two bits live there.
+  loudness by second: 0.127 0.062 0.141 0.110 0.094 0.128 0.097 0.041 0.128 0.101 0.099 0.125 0.104 0.088 0.086 0.029
+  from 0 to None: This line names the row. The number in it is the address of the row on your chip. L
+  from 0 to 7: This line names the row. The number in it is the address of the row on your chip. Liab wrote it in for the board that is chosen.
+  from 6 to None: board that is chosen at the top. The star says it is an address and not a value, const that we only read from it, and u32 that 32 bits live there.
+  from 8 to None: The star says it is an address and not a value, const that we only read from it, and u32 that 32 bits live there.
+ended with 0  

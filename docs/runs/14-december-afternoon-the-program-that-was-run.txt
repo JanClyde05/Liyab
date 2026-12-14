@@ -1,0 +1,74 @@
+The program that was run is the program that is handed over: build 10, the afternoon of 14 December 2026
+
+target\release\liyab.exe
+  119,014,400 bytes, linked at 13:58:58 on 14 December 2026
+  sha256 c015c276f392ec13bba19dc3d36a219c9d5ab4e0a619e866c50174eeeaff801d
+
+target\release\liyab-check.exe
+  4,763,648 bytes, linked at 13:58:55
+  sha256 7843e621c06e6ba26d5faef5de73c46cd2dc069bdb6f39a6fd623917ae65deb7
+
+When what was run, with this program:
+
+  13:58 to 13:59   the kit's own tests, cargo build --release, the guide to the libraries written again, and
+                   cargo test --release --no-fail-fast: 0 warnings, 229 tests pass
+                   (14-december-afternoon-build-and-tests.log)
+  14:00            script 17 alone, at 1280 by 720: a first look at the new shelf in the window
+  14:01            tools\check.ps1: the kit, the build, the tests. All passed, and nothing was built by it
+                   (14-december-afternoon-check.log)
+  14:01 to 14:21   tools\run-all.ps1 at four sizes worked a copy of it, scratch\liyab-run.exe: 68 runs, 0 wrong
+                   (14-december-afternoon-scripts-four-sizes.log). Beside it a watcher, which reads and changes
+                   nothing (14-december-afternoon-who-was-in-front.log)
+  14:21            script 06 alone at 1280 by 720 (14-december-afternoon-frame-cost.txt), and the lock on a
+                   port, on COM8, by a script that opens nothing (14-december-afternoon-rp2040-zero-the-lock.log)
+  14:21            the sha256 of both files and of the copy the scripts worked: the same as above
+  14:22 to 15:09   with a copy of liyab-check, in a home that held nothing, with the network off: two boards of
+                   one chip turn about, the five new lessons for the ten boards, the libraries for the ten
+                   boards, every program of every lesson for the two boards that are here
+                   (14-december-afternoon-boards.log)
+  14:22 to 14:30   tools\readme_pictures.py, as it was and mended: 23 pictures of the documents taken anew from
+                   the run (14-december-afternoon-the-pictures-of-the-documents.log)
+  14:31 to 14:35   scripts 01 and 02 in a home that held nothing, for the picture of a first build
+                   (14-december-afternoon-first-verify-in-a-fresh-home.log)
+  15:09 to 15:11   the real window on the real boards, by tools\hardware\window.ps1 and five of its six scripts,
+                   which ran a copy of it, scratch\liyab-hw.exe: an upload to the ESP32-C3 with the monitor open,
+                   a port that is another board's, a port another program holds on each board, a chip that is
+                   another. Then the owner's own program put back on the ESP32-C3
+                   (14-december-afternoon-the-window-on-real-boards.log)
+  15:14, 15:22     the upload to the ESP32-C3 by the window twice more, for its picture, the board put back
+                   after each
+  15:23            the sha256 of liyab.exe, of liyab-check.exe and of both copies once more: the same as above
+
+The program was not built after 13:58:58.
+
+What was run before this program was linked, and is in it or holds for it:
+
+  13:15 to 13:35   the 45 recordings of the new lessons were made and heard, and one of them made again. They
+                   are inside this program (14-december-afternoon-voice-made.log, -voice-heard.log,
+                   -one-recording-heard-in-pieces.log). The check of the whole bank was made at 14:38
+                   (14-december-afternoon-voice-check.log)
+  13:49 to 13:51   the programs of the five new lessons on the real ESP32-C3, sent by the liyab-check linked at
+                   13:48:25 (14-december-afternoon-esp32-c3-five-lessons.log). The five files that were sent
+                   are, letter for letter, what this liyab-check writes for those lessons: they were compared
+                   at 14:55. What changed between the two is three notes for Ask and a test
+  13:40 to 13:43   the same five as they were given before the notes in two of them were shortened
+                   (14-december-afternoon-esp32-c3-five-lessons-the-first-time.log)
+
+Two programs of that afternoon came before this one:
+
+  linked     bytes         what came after it
+  13:37      (not taken)   the lessons were looked at in the window: three lit lines were cut off at the edge
+                           of the editor, and the programs of two lessons were written with shorter lines
+  13:48:28   119,012,864   Ask was asked about the new shelf and knew two of six: three notes were written
+  13:58:58   119,014,400   this is the program that is handed over
+
+What was done with earlier programs and not again with this one:
+
+  an upload to the RP2040-Zero: by the real window and its script with the program of 11:42:07 that morning,
+  and by the owner himself, with a mouse, at about 12:43 with the same program. What sends a program did not
+  change since
+  every example for the ten boards: for build 8 and build 9 (docs\TESTS.md says which). The examples did not
+  change
+  every program of every lesson for the eight boards that are not here: with the liyab-check of 05:26 that
+  morning. Of those lessons nothing changed, and the five new ones were built for all ten boards
+  the sounds written as files: with the program of 05:30. They did not change
