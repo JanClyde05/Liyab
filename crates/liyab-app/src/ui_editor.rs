@@ -586,11 +586,16 @@ impl App {
         if changed {
             painter.circle_filled(tab.right_center() - vec2(14., 0.), 3.5, theme::EMBER);
         }
+        // A sketch says where its file lies: it can be anywhere on the computer.
+        let whole = match &self.buffer.origin {
+            crate::app::Origin::Sketch(path) => path.display().to_string(),
+            _ => name.clone(),
+        };
         ui.interact(tab, egui::Id::new("filename"), Sense::hover())
             .on_hover_text(if changed {
-                format!("{name} · Unsaved changes")
+                format!("{whole} · Unsaved changes")
             } else {
-                name
+                whole
             });
         if show_kind {
             widgets::tag_at(
@@ -608,11 +613,13 @@ impl App {
             Look::Bare,
             !is_sketch || changed,
         )
-        .on_hover_text("Keep this program in your sketchbook. Ctrl+S");
+        .on_hover_text(if is_sketch {
+            "Save this sketch in its file. Ctrl+S. File, at the top, saves it under another name."
+        } else {
+            "Keep this program in your sketchbook, as a sketch of your own. Ctrl+S"
+        });
         if save.clicked() {
-            if let Err(error) = self.save() {
-                self.note(error);
-            }
+            self.save_and_say();
         }
         let mut x = zoom_left;
         for (name, width) in zoom_parts {

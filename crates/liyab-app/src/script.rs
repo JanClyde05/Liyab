@@ -67,11 +67,22 @@
 //! replace OLD => NEW      change text in the editor
 //! type TEXT               type it at the end of the program, a key at a time
 //! goto LINE               put the cursor on a line
+//! file                    press File at the top: its menu opens, and at the next
+//!                         `file` it is put away again
+//! new-sketch              a new sketch, as File, New sketch does
+//! open-file PATH          open a sketch from anywhere, as File, Open does once a file
+//!                         is chosen in the window of Windows
+//! save                    save what is in the editor, as Ctrl+S does
+//! save-as PATH            save it under that name and in that place, as File, Save as
+//!                         does once a place is chosen. A file that is there is
+//!                         written over
+//! choose open | save      show the window of Windows that chooses a file, as File,
+//!                         Open and File, Save as do. Only in a run that may: see below
 //! hear TEXT               a line as if a board had sent it, for the serial monitor
 //! leave                   leave the lesson that is open
 //! expect WHERE TEXT       WHERE has to say TEXT, or the run ends there with exit code 3.
 //!                         WHERE is bar | lia | card | output | editor | ask | ask.box |
-//!                         debug | zoom | window | light | port | serial. `light` is the
+//!                         debug | zoom | window | light | port | serial | file. `light` is the
 //!                         part a lesson lights, and whether the window has drawn it:
 //!                         `verify, on the screen`. `serial` is what the monitor has
 //!                         heard. `card` is the card about the last failure, which stands
@@ -81,7 +92,9 @@
 //!                         inside a word: the word, what it is and where, and its lines.
 //!                         `caret` is the line the cursor is on: `line 12`. `pointer`
 //!                         is what the pointer of the mouse is told of the word it
-//!                         rests on, and the word whose menu is open
+//!                         rests on, and the word whose menu is open. `file` is the
+//!                         file in the editor, where it is kept, whether it was
+//!                         changed, and the list of recent files
 //! shot FILE.png           save a picture of the window. Nothing else is done until the
 //!                         picture is taken; one that does not come ends the run, code 3
 //! grow N                  make the program N times as long, to measure the editor
@@ -94,6 +107,11 @@
 //! port that is chosen in the environment: `LIYAB_SCRIPT_MAY_USE=COM9`. The scripts of
 //! `tools/scripts` are never run with it. A run on a real board is started by a tool of
 //! `tools/hardware`, which first makes sure which board is on the port.
+//!
+//! Nor does a script show a window of Windows. `choose` is refused in the same way unless
+//! the run was started with `LIYAB_SCRIPT_MAY_SHOW=files`: that window stands in front of
+//! whoever uses the computer until it is answered. `tools/files-window.ps1` starts such a
+//! run and answers the window itself.
 
 use std::path::PathBuf;
 
@@ -153,6 +171,19 @@ pub enum Command {
     Replace(String, String),
     Type(String),
     Goto(usize),
+    /// Presses File at the top: its menu opens, or is put away again.
+    FileMenu,
+    /// A new sketch, as File, New sketch does.
+    NewSketch,
+    /// Opens a sketch from anywhere, as File, Open does once a file is chosen.
+    OpenFile(PathBuf),
+    /// Saves what is in the editor, as Ctrl+S does.
+    Save,
+    /// Saves it under a name and in a place, as File, Save as does once one is chosen.
+    SaveAs(PathBuf),
+    /// Shows the window of Windows that chooses a file: `open` or `save`. Refused
+    /// unless the run was started with `LIYAB_SCRIPT_MAY_SHOW=files`.
+    Choose(String),
     Hear(String),
     /// Locks a port by its name, or takes its lock off.
     Lock(String),
@@ -289,6 +320,15 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         }
         "type" => Command::Type(needs("the text to type")?),
         "goto" => Command::Goto(number("the line")?),
+        "file" => Command::FileMenu,
+        "new-sketch" => Command::NewSketch,
+        "open-file" => Command::OpenFile(PathBuf::from(needs("the path of a sketch")?)),
+        "save" => Command::Save,
+        "save-as" => Command::SaveAs(PathBuf::from(needs("the path to save the sketch under")?)),
+        "choose" => match rest {
+            "open" | "save" => Command::Choose(rest.to_string()),
+            other => return Err(format!("`choose` is `choose open` or `choose save`, not `choose {other}`")),
+        },
         "hear" => Command::Hear(needs("the text of a line")?),
         "lock" => Command::Lock(needs("the name of a port")?),
         "ports" => Command::Ports,
@@ -305,11 +345,11 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             let (place, text) = rest
                 .split_once(char::is_whitespace)
                 .ok_or("`expect` is written as: expect WHERE TEXT")?;
-            if !["bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom", "window", "light", "port", "serial"]
+            if !["bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom", "window", "light", "port", "serial", "file"]
                 .contains(&place)
             {
                 return Err(format!(
-                    "`expect {place}`: the place is bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port or serial"
+                    "`expect {place}`: the place is bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port, serial or file"
                 ));
             }
             Command::Expect(place.to_string(), text.trim().to_string())
@@ -391,7 +431,21 @@ mod tests {
         assert!(parse("expect").unwrap_err().contains("WHERE"));
         assert!(parse("expect roof It builds")
             .unwrap_err()
-            .contains("bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port or serial"));
+            .contains("bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port, serial or file"));
+        // The File menu, and the files of a person.
+        assert_eq!(
+            parse("file\nnew-sketch\nsave\nsave-as scratch\\class\\my light.rs\nopen-file scratch\\class\\my light.rs\nexpect file my light.rs").unwrap(),
+            vec![
+                Command::FileMenu,
+                Command::NewSketch,
+                Command::Save,
+                Command::SaveAs(PathBuf::from("scratch\\class\\my light.rs")),
+                Command::OpenFile(PathBuf::from("scratch\\class\\my light.rs")),
+                Command::Expect("file".into(), "my light.rs".into())
+            ]
+        );
+        assert!(parse("open-file").unwrap_err().contains("the path of a sketch"));
+        assert!(parse("choose a file").unwrap_err().contains("choose open"));
         // The pointer of the mouse, and a line typed to a board.
         assert_eq!(
             parse("point toggle\nclick\nclick ctrl\nclick right\npoint away\nexpect pointer menu: toggle").unwrap(),
@@ -500,6 +554,8 @@ mod tests {
                     "{} has {command:?}",
                     path.display()
                 );
+                // Nor may one show a window of Windows, which nothing there would answer.
+                assert!(!matches!(command, Command::Choose(_)), "{} has {command:?}", path.display());
             }
             read += 1;
         }

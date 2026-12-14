@@ -8,13 +8,19 @@ lesson the-bar-at-the-top
 wait 1.4
 expect light logo, on the screen
 shot scratch\shots\16-light-on-the-mark.png
+# The second step is about File, and opens its menu itself once the pointer is there.
 next
 wait 0.4
 shot scratch\shots\16-pointer-on-its-way.png
-wait 1.4
+wait 2.4
+expect light file, on the screen
+shot scratch\shots\16-the-file-menu-in-its-lesson.png
+# The step after it puts the menu away again: nothing was clicked to close it.
+next
+wait 1.8
 expect light verify, on the screen
 shot scratch\shots\16-light-on-verify.png
-step 7
+step 8
 wait 1.6
 expect light focus, on the screen
 shot scratch\shots\16-light-on-focus-with-its-key.png

@@ -6355,50 +6355,50 @@
   "alike": 1.0
  },
  "the-bar-at-the-top/1": {
-  "mark": "4a440a7c48bd23f08067",
+  "mark": "361d30f051100bff1d69",
+  "heard": "File is for the sketch itself. A new sketch, when you open from anywhere on this computer, save and save as, which keeps it under another name or in another folder. Under them are the sketches you had opened last.",
+  "by": "small.en",
+  "alike": 0.979
+ },
+ "the-bar-at-the-top/2": {
+  "mark": "8fabbca46178796c7e62",
   "heard": "Verify builds the sketch in the editor and tells you whether Rust accepts it. Nothing is sent to a board. While it builds, the same button stops the build.",
   "by": "small.en",
   "alike": 1.0
  },
- "the-bar-at-the-top/2": {
-  "mark": "d0d5ff7ecc324ace7f66",
-  "heard": "Upload builds the sketch 2 and then puts it on the board. It lights up once the sketch is built and there is a board to send it to.",
+ "the-bar-at-the-top/3": {
+  "mark": "8c4de049e48362abdd48",
+  "heard": "Upload builds the sketch 2, and then puts it on the board. It lights up once the sketch is built, and there is a board to send it to.",
   "by": "small.en",
   "alike": 0.98
  },
- "the-bar-at-the-top/3": {
-  "mark": "74b811acbead8fca9d3e",
+ "the-bar-at-the-top/4": {
+  "mark": "d05b0639af2846313580",
   "heard": "Debug steps through the sketch in a simulator, a line at a time, with no board at all. It has two lessons of its own on the shelf.",
   "by": "small.en",
   "alike": 0.985
  },
- "the-bar-at-the-top/4": {
-  "mark": "eaa82e59495c2ad92657",
+ "the-bar-at-the-top/5": {
+  "mark": "ffd035f2f80e41a7917f",
   "heard": "Here you say which board you have. The lists and the examples follow it. Choose another board and the pins in an example change with it.",
   "by": "small.en",
   "alike": 1.0
  },
- "the-bar-at-the-top/5": {
-  "mark": "673f7657bc33740de264",
+ "the-bar-at-the-top/6": {
+  "mark": "e495e71d79e9bc44d8de",
   "heard": "And here is the port the board is on. I name each port by what is plugged into it, so you do not have to guess between numbers. A board that takes its program as a file needs no port at all.",
   "by": "small.en",
   "alike": 1.0
  },
- "the-bar-at-the-top/6": {
-  "mark": "4f83a5c0d8ad4c582278",
+ "the-bar-at-the-top/7": {
+  "mark": "9f6c72cdd6cbe0c93e8c",
   "heard": "Focus puts the lists in me away so that the editor has the whole window. The same button brings us back.",
   "by": "small.en",
   "alike": 0.982
  },
- "the-bar-at-the-top/7": {
-  "mark": "88481c4e37df0110f89b",
-  "heard": "This switches my voice off and on. My words stay on the screen either way.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "the-bar-at-the-top/8": {
-  "mark": "e924a8e2fb1b8887defb",
-  "heard": "Liab fills the whole screen, so it has three buttons of its own. Put the window away, step down into a window, and close. The key F11 goes between the whole screen and a window.",
+  "mark": "6209d1a88a734efe31c1",
+  "heard": "This switches my voice off and on. My words stay on the screen either way.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -6823,22 +6823,22 @@
   "alike": 1.0
  },
  "your-sketches/2": {
-  "mark": "c947c0d3c419ad208700",
-  "heard": "Behind every sketch I write a whole project of the kind Russ' own tools expect, you never have to look at it. When you want to, Tools has a button that opens its folder.",
-  "by": "small.en",
-  "alike": 0.996
- },
- "your-sketches/3": {
-  "mark": "c435bb2d024d0dff920e",
-  "heard": "A sketch that uses the Liab libraries gets them written beside it in that project as a folder called Liab. Every line of them is there to read.",
+  "mark": "8ef9dedb4f2b8e67f0c3",
+  "heard": "A sketch does not have to live in that folder. File at the top opens one from anywhere, a memory stick, the folder of your class, and save as keeps the one in the editor wherever you say, under the name you give it.",
   "by": "small.en",
   "alike": 1.0
  },
- "your-sketches/4": {
-  "mark": "b4dd2f392f985896fabc",
-  "heard": "When you start Liab again, the sketch you had opened comes back.",
+ "your-sketches/3": {
+  "mark": "50b6239352438fc1533a",
+  "heard": "Behind every sketch I write a whole project of the kind Russ's own tools expect, you never have to look at it. When you want to, Tools has a button that opens its folder.",
   "by": "small.en",
-  "alike": 0.98
+  "alike": 0.992
+ },
+ "your-sketches/4": {
+  "mark": "9fcb378eb32a5dac5ce0",
+  "heard": "A sketch that uses the Liab libraries gets them written beside it in that project as a folder called Liab. Every line of them is there to read.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "tools-and-keys/0": {
   "mark": "ecfc94ec07327bbc6bbf",
@@ -6865,26 +6865,26 @@
   "alike": 1.0
  },
  "tools-and-keys/4": {
-  "mark": "cd22d5ed11ebccdb26ac",
-  "heard": "Control with plus and minus change the size of the text. Control and not puts it back, and control and nine fits it to the editor.",
+  "mark": "3d2d30b43892e7108c27",
+  "heard": "for the sketch itself. Control and N starts a new one, Control and O opens one from anywhere, and Control with Shift and S saves it under another name.",
   "by": "small.en",
-  "alike": 0.985
+  "alike": 1.0
  },
  "tools-and-keys/5": {
-  "mark": "b0288a4717416d360c4c",
+  "mark": "94794bdf5825b35ab642",
+  "heard": "Control with plus and minus change the size of the text. Control and not puts it back, and control and nine fits it to the editor.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "tools-and-keys/6": {
+  "mark": "ded93085f46141d647cf",
   "heard": "In the simulator, F5 plays and pauses, F10 steps on, and shift with F10 steps back.",
   "by": "small.en",
   "alike": 1.0
  },
- "tools-and-keys/6": {
-  "mark": "3a2f35ce44b67013c389",
-  "heard": "F11 is the whole screen, shift with F11 is the editor alone, and control and J folds the drawer at the bottom.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "tools-and-keys/7": {
-  "mark": "38ec558c56622dbecbb2",
-  "heard": "That is every key there is. I will put the lessons back.",
+  "mark": "cebaf5e8a31d4c6bdf84",
+  "heard": "F11 is the whole screen, shift with F11 is the editor alone, and control and J folds the drawer at the bottom.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8575,8 +8575,8 @@
   "alike": 1.0
  },
  "ask/save-sketch": {
-  "mark": "80c94e688b31ffcfbccf",
-  "heard": "A sketch is one file, kept in the Liab folder inside your documents, and listed under Sketches at the left. Control and S saves. An example or a lessons program becomes a sketch of yours the first time you save it, so the original stays as it was.",
+  "mark": "16a596ada2941493611a",
+  "heard": "A sketch is one file. File at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liab folder inside your documents and listed under sketches at the left. An example or a lessons program becomes a sketch of yours the first time you save it, so the original stays as it was.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8587,8 +8587,8 @@
   "alike": 1.0
  },
  "ask/shortcuts": {
-  "mark": "a60b6e2aef8b22a610cb",
-  "heard": "control and R verifies, control and U uploads, control and S saves. Control with plus or minus changes the size of the text and control with the wheel does the same. F11 fills the screen and shift F11 hides the side panels. F12 goes to where a word is defined and alt F12 peaks at it.",
+  "mark": "05804949075118448063",
+  "heard": "Control and R verifies, control and U uploads, control and S saves. Control and N starts a new sketch and control and O opens one from anywhere. Control with plus or minus changes the size of the text and control with the wheel does the same. F11 fills the screen and Shift F11 hides the side panels. F12 goes to where a word is defined and Alt F12 peaks at it.",
   "by": "small.en",
   "alike": 0.996
  },
@@ -10533,6 +10533,24 @@
  "ask/stuck": {
   "mark": "1e6b180a2859446aef98",
   "heard": "Everybody gets stuck, and it passes. Make the problem smaller. Take lines out until the program works again, then put them back one at a time. Print the value you are unsure of. Read the first error only, and ask me about its number. And if it still will not move, leave it for 10 minutes. It is surprising how often that is the fix.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/9": {
+  "mark": "ce3d86ad050bdc1b3291",
+  "heard": "Liab fills the whole screen, so it has three buttons of its own. Put the window away, step down into a window, and close. The key F11 goes between the whole screen and a window.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/5": {
+  "mark": "a0d096c3a17f1f776a0a",
+  "heard": "When you start Liab again, the sketch you had opened comes back.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "tools-and-keys/8": {
+  "mark": "4a5be321c59796fd36df",
+  "heard": "Those are the keys of the whole window. Looking inside a word and stepping over a function have keys of their own and their lessons name them. I will put the lessons back.",
   "by": "small.en",
   "alike": 1.0
  }

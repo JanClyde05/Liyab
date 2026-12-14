@@ -27,6 +27,11 @@ show = "verify"
 key = "Ctrl+R   Ctrl+U   Ctrl+S"
 
 [[step]]
+say = "For the sketch itself: Control and N starts a new one, Control and O opens one from anywhere, and Control with Shift and S saves it under another name."
+show = "file"
+key = "Ctrl+N   Ctrl+O   Ctrl+Shift+S"
+
+[[step]]
 say = "Control with plus and minus change the size of the text. Control and nought puts it back, and Control and nine fits it to the editor."
 show = "zoom"
 key = "Ctrl +   Ctrl -   Ctrl 0   Ctrl 9"
@@ -42,6 +47,6 @@ show = "window"
 key = "F11   Shift+F11   Ctrl+J"
 
 [[step]]
-say = "That is every key there is. I will put the lessons back."
+say = "Those are the keys of the whole window. Looking inside a word and stepping over a function have keys of their own, and their lessons name them. I will put the lessons back."
 show = "rail.lessons"
 act = "rail lessons"

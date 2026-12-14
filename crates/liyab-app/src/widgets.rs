@@ -134,6 +134,71 @@ pub fn button(ui: &mut Ui, icon: Option<Icon>, text: &str, look: Look, enabled: 
     }
 }
 
+/// A line of a menu: what it does at the left, and at the right the keys that do the same,
+/// or a word about it, such as the folder a file lies in.
+pub fn menu_row(ui: &mut Ui, icon: Option<Icon>, text: &str, beside: &str, enabled: bool) -> Response {
+    let (rect, response) = ui.allocate_exact_size(
+        vec2(ui.available_width(), 30.0),
+        if enabled {
+            Sense::click()
+        } else {
+            Sense::hover()
+        },
+    );
+    if ui.is_rect_visible(rect) {
+        if enabled && response.hovered() {
+            ui.painter()
+                .rect_filled(rect, theme::radius(6), theme::PANEL_HOVER);
+        }
+        let (ink, dim) = if enabled {
+            (theme::TEXT, theme::TEXT_DIM)
+        } else {
+            (theme::TEXT_FAINT, theme::TEXT_FAINT)
+        };
+        if let Some(icon) = icon {
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(pos2(rect.left() + 17.0, rect.center().y), vec2(14.0, 14.0)),
+                icon,
+                dim,
+            );
+        }
+        // What stands at the right keeps its room, up to half the line: a long name
+        // at the left ends in three dots before it reaches it.
+        let beside_font = theme::body(11.5);
+        let beside_room = (rect.width() / 2.0 - 12.0).max(8.0);
+        let beside_width = if beside.is_empty() {
+            0.0
+        } else {
+            text_width(ui, beside, beside_font.clone()).min(beside_room)
+        };
+        let room = rect.width() - 34.0 - beside_width - 24.0;
+        paint_line(
+            ui,
+            pos2(rect.left() + 34.0, rect.center().y),
+            text,
+            theme::medium(12.5),
+            ink,
+            room,
+        );
+        if !beside.is_empty() {
+            paint_line(
+                ui,
+                pos2(rect.right() - 12.0 - beside_width, rect.center().y),
+                beside,
+                beside_font,
+                theme::TEXT_FAINT,
+                beside_width + 1.0,
+            );
+        }
+    }
+    if enabled {
+        response.on_hover_cursor(CursorIcon::PointingHand)
+    } else {
+        response
+    }
+}
+
 /// A small word on a tinted ground: the state of a board, the kind of a file.
 pub fn tag(ui: &mut Ui, text: &str, color: Color32) -> Response {
     let font = theme::medium(10.5);

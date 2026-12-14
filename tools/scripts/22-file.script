@@ -1,0 +1,77 @@
+# The File button at the top: a new sketch, one opened from anywhere on the computer,
+# save and save as, and the files of last time. A script names its files itself: the window
+# of Windows that a person chooses them in is never shown here. Nothing opens a port.
+board esp32-c3-supermini
+wait 0.6
+example kit-blink
+wait 0.3
+expect file kit-blink.rs: an example, not a sketch yet, as it was saved
+expect file recent: none
+# The menu before anything was saved: nothing is recent yet.
+file
+wait 0.5
+shot scratch\shots\22-file-menu-at-first.png
+file
+wait 0.3
+# Save as: the example becomes a sketch of the student's, in a folder they chose.
+save-as scratch\elsewhere\class\first-light
+wait 0.4
+expect bar Saved as first-light.rs, in
+expect file first-light.rs: a sketch, kept in
+expect file class, as it was saved
+expect file recent: first-light.rs
+expect lia first-light.rs is yours now
+shot scratch\shots\22-saved-as.png
+# A change, and Ctrl+S: it goes into that file.
+replace wait_ms(500); => wait_ms(120);
+wait 0.3
+expect file changed since
+save
+wait 0.3
+expect bar Saved first-light.rs.
+expect file as it was saved
+# A second sketch beside it, from another example.
+example kit-button
+save-as scratch\elsewhere\class\door-bell.rs
+wait 0.3
+expect file recent: door-bell.rs, first-light.rs
+# Open: the first one comes back as it was saved, with the change in it.
+open-file scratch\elsewhere\class\first-light.rs
+wait 0.4
+expect bar Opened first-light.rs, from
+expect editor wait_ms(120);
+expect file recent: first-light.rs, door-bell.rs
+expect lia A sketch of yours, kept in
+# The Sketches list says where a sketch from somewhere else is kept.
+rail sketches
+wait 0.4
+shot scratch\shots\22-a-sketch-from-elsewhere.png
+rail lessons
+# The menu now: the two files of this run under Recent.
+file
+wait 0.5
+shot scratch\shots\22-file-menu.png
+file
+wait 0.3
+# It builds as any sketch does.
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+shot scratch\shots\22-a-sketch-from-elsewhere-built.png
+# What cannot be a sketch is not opened, and says why.
+open-file scratch\elsewhere\class\notes.txt
+wait 0.3
+expect bar notes.txt is not a file of Rust: the name of a sketch ends in .rs. Nothing was opened.
+open-file scratch\elsewhere\class\gone.rs
+wait 0.3
+expect bar gone.rs is not in
+expect bar any more. Nothing was opened.
+expect file first-light.rs: a sketch
+# A new sketch, as File, New sketch makes it: in the sketchbook, beginning as the blink.
+new-sketch
+wait 0.4
+expect bar A new sketch, sketch
+expect editor board.led.toggle();
+expect file a sketch, kept in
+quit

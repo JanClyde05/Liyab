@@ -127,6 +127,15 @@ pub enum Side {
     Board,
 }
 
+/// What the window of Windows that chooses a file is wanted for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FileWanted {
+    /// A sketch to open, from anywhere on the computer.
+    Open,
+    /// A place and a name to save what is in the editor under.
+    SaveAs,
+}
+
 /// Where the program in the editor came from.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Origin {
@@ -388,6 +397,15 @@ pub struct App {
     pub asks: u32,
     /// A script asked for the list of ports to be opened, for a picture of it.
     pub open_port_list: bool,
+    /// File is to be pressed, which opens its menu or puts it away: a script asked for
+    /// it, or a step of a lesson.
+    pub open_file_menu: bool,
+    /// The File menu is to be put away, if it is open: the lesson that opened it has
+    /// gone on to its next step, and nothing was clicked to close it.
+    pub close_file_menu: bool,
+    /// The window of Windows that chooses a file is to be shown, before the next frame
+    /// is drawn: File, Open or File, Save as was pressed.
+    pub file_wanted: Option<FileWanted>,
     /// The light and the pointer of the step that is open.
     pub guide: Guide,
 
@@ -440,6 +458,8 @@ impl App {
             use raw_window_handle::{HasWindowHandle, RawWindowHandle};
             if let Ok(RawWindowHandle::Win32(window)) = cc.window_handle().map(|handle| handle.as_raw()) {
                 crate::autoplay::answer_for(window.hwnd.get());
+                // The window of Windows that chooses a file stands on this one.
+                crate::files::belongs_to(window.hwnd.get());
                 // And in a run that a script works aside, it never takes the keyboard.
                 crate::aside::keep_behind(window.hwnd.get());
             }
@@ -530,6 +550,9 @@ impl App {
             monitor_tried: 0.0,
             monitor_was_open: false,
             open_port_list: false,
+            open_file_menu: false,
+            close_file_menu: false,
+            file_wanted: None,
             guide: Guide::default(),
             script: args.commands.into(),
             keys_to_type: VecDeque::new(),
@@ -737,15 +760,92 @@ impl App {
     pub fn open_sketch(&mut self, path: &std::path::Path) -> Result<(), String> {
         let text = std::fs::read_to_string(path)
             .map_err(|error| format!("{}: {error}", path.display()))?;
+        self.show_sketch(path, text);
+        Ok(())
+    }
+
+    /// Puts a sketch in the editor, and remembers it as the one that is open.
+    fn show_sketch(&mut self, path: &std::path::Path, text: String) {
         let name = path
             .file_stem()
             .map(|stem| stem.to_string_lossy().to_string())
             .unwrap_or_else(|| "sketch".into());
         self.set_buffer(name, Origin::Sketch(path.to_path_buf()), text);
-        self.settings.sketch = path
+        self.remember_sketch(path);
+    }
+
+    /// Remembers a sketch as the one that is open, for the next start and for the list
+    /// of recent files. One of the sketchbook is kept by its name, as it always was, and
+    /// one from anywhere else by its whole path.
+    fn remember_sketch(&mut self, path: &std::path::Path) {
+        let whole = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+        let in_the_sketchbook = whole.parent() == Some(self.paths.sketchbook().as_path());
+        self.settings.sketch = if in_the_sketchbook {
+            whole.file_name().map(|name| name.to_string_lossy().to_string())
+        } else {
+            Some(whole.to_string_lossy().to_string())
+        };
+        crate::files::remember(&mut self.settings.recent, &whole);
+    }
+
+    /// Opens a file a person chose, from anywhere on the computer: with File, Open, from
+    /// the list of recent files, or because a script named it. Says what was opened, or
+    /// why nothing was.
+    pub fn open_from(&mut self, path: &std::path::Path) {
+        let path = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+        let name = path
             .file_name()
-            .map(|name| name.to_string_lossy().to_string());
-        Ok(())
+            .map(|name| name.to_string_lossy().to_string())
+            .unwrap_or_else(|| path.display().to_string());
+        let folder = path
+            .parent()
+            .map(|folder| folder.display().to_string())
+            .unwrap_or_default();
+        if !crate::files::is_rust(&path) {
+            self.note(format!(
+                "{name} is not a file of Rust: the name of a sketch ends in .rs. Nothing was opened."
+            ));
+            return;
+        }
+        let size = match std::fs::metadata(&path) {
+            Ok(found) if found.is_file() => found.len(),
+            _ => {
+                // It was moved or deleted: it leaves the list of recent files.
+                crate::files::forget(&mut self.settings.recent, &path);
+                self.note(format!(
+                    "{name} is not in {folder} any more. Nothing was opened."
+                ));
+                return;
+            }
+        };
+        if size > crate::files::LARGEST {
+            self.note(format!(
+                "{name} is {}: too large to be a sketch. Nothing was opened.",
+                megabytes(size)
+            ));
+            return;
+        }
+        let text = match std::fs::read(&path).map(String::from_utf8) {
+            Ok(Ok(text)) => text,
+            Ok(Err(_)) => {
+                self.note(format!(
+                    "{name} is not text that Liyab can read. Nothing was opened."
+                ));
+                return;
+            }
+            Err(error) => {
+                self.note(format!("{name} could not be read: {error}. Nothing was opened."));
+                return;
+            }
+        };
+        self.show_sketch(&path, text);
+        self.note(format!("Opened {name}, from {folder}."));
+        self.say(format!(
+            "{name}. A sketch of yours, kept in {folder}. Ctrl+S saves what you change in it."
+        ));
+        // She holds the sheet it is written on.
+        let now = self.now();
+        self.studio.fidget(Pose::Paper, now, 2.2);
     }
 
     /// The sketches in the sketchbook, in the order a person reads their names:
@@ -819,15 +919,125 @@ impl App {
                     .file_stem()
                     .map(|stem| stem.to_string_lossy().to_string())
                     .unwrap_or_default();
-                self.settings.sketch = path
-                    .file_name()
-                    .map(|name| name.to_string_lossy().to_string());
+                self.remember_sketch(&path);
                 self.buffer.origin = Origin::Sketch(path);
                 self.note(format!("Saved as the sketch {}.", self.buffer.name));
                 let now = self.now();
                 self.studio.fidget(Pose::Keep, now, 1.8);
                 Ok(())
             }
+        }
+    }
+
+    /// Saves because a person asked for it, with the Save button, with File, Save or
+    /// with Ctrl+S, and says in the bar that it is done.
+    pub fn save_and_say(&mut self) {
+        if self.buffer.is_nothing() {
+            return;
+        }
+        let was_a_sketch = matches!(self.buffer.origin, Origin::Sketch(_));
+        match self.save() {
+            Ok(()) if was_a_sketch => self.note(format!("Saved {}.rs.", self.buffer.name)),
+            // What became a sketch just now has said so itself.
+            Ok(()) => {}
+            Err(error) => self.note(error),
+        }
+    }
+
+    /// Saves what is in the editor under a name and in a place a person chose. From then
+    /// on the editor is that sketch. A file that is there already is written over: the
+    /// window of Windows has asked before.
+    pub fn save_as(&mut self, path: &std::path::Path) -> Result<(), String> {
+        let whole = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+        let path = crate::files::as_rust(&whole);
+        Self::write_sketch(&path, &self.buffer.text)?;
+        self.buffer.saved = self.buffer.text.clone();
+        self.buffer.name = path
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().to_string())
+            .unwrap_or_else(|| "sketch".into());
+        self.buffer.origin = Origin::Sketch(path.clone());
+        self.remember_sketch(&path);
+        let folder = path
+            .parent()
+            .map(|folder| folder.display().to_string())
+            .unwrap_or_default();
+        self.note(format!("Saved as {}.rs, in {folder}.", self.buffer.name));
+        self.say(format!(
+            "{}.rs is yours now, kept in {folder}. Ctrl+S saves what you change in it.",
+            self.buffer.name
+        ));
+        let now = self.now();
+        self.studio.fidget(Pose::Keep, now, 1.8);
+        Ok(())
+    }
+
+    /// The folder the window of Windows begins in: where the sketch that is open lies,
+    /// and the sketchbook for a program that came with Liyab.
+    fn folder_to_begin_in(&self) -> PathBuf {
+        match &self.buffer.origin {
+            Origin::Sketch(path) => path
+                .parent()
+                .map(|folder| folder.to_path_buf())
+                .unwrap_or_else(|| self.paths.sketchbook()),
+            _ => self.paths.sketchbook(),
+        }
+    }
+
+    /// Shows the window of Windows that chooses a file, and does what was chosen in it.
+    /// Liyab waits meanwhile, as every program does. A run worked by a script shows it
+    /// only when whoever started the run said that it may: see `script_may_show_windows`.
+    fn choose_a_file(&mut self, wanted: FileWanted) {
+        if self.scripted && !Self::script_may_show_windows() {
+            self.note("A script names the file itself, with open-file and save-as. The window of Windows was not shown.");
+            return;
+        }
+        let folder = self.folder_to_begin_in();
+        // A folder that is not there yet would send Windows to a place of its own choosing.
+        let _ = std::fs::create_dir_all(&folder);
+        match wanted {
+            FileWanted::Open => {
+                if let Some(path) = crate::files::choose_to_open(&folder) {
+                    self.open_from(&path);
+                }
+            }
+            FileWanted::SaveAs => {
+                let name = format!("{}.rs", self.buffer.name);
+                if let Some(path) = crate::files::choose_to_save(&folder, &name) {
+                    if let Err(error) = self.save_as(&path) {
+                        self.note(error);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Whether a run worked by a script may show the window of Windows that chooses a
+    /// file. It may only when whoever started the run said so, with
+    /// `LIYAB_SCRIPT_MAY_SHOW=files`: that window stands in front of whoever uses the
+    /// computer until something answers it. No script of `tools/scripts` is run so.
+    /// `tools\files-window.ps1` is, and answers the window itself.
+    fn script_may_show_windows() -> bool {
+        std::env::var("LIYAB_SCRIPT_MAY_SHOW").is_ok_and(|what| what.eq_ignore_ascii_case("files"))
+    }
+
+    /// Opens the folder of the sketch in File Explorer with the sketch marked, or the
+    /// sketchbook when what is in the editor came with Liyab and is no file yet.
+    pub fn show_where_it_is_kept(&mut self) {
+        if self.scripted {
+            self.note("A script does not open File Explorer.");
+            return;
+        }
+        let shown = match &self.buffer.origin {
+            Origin::Sketch(path) if path.is_file() => crate::files::show_in_its_folder(path),
+            _ => {
+                let folder = self.paths.sketchbook();
+                let _ = std::fs::create_dir_all(&folder);
+                crate::files::open_folder(&folder)
+            }
+        };
+        if let Err(error) = shown {
+            self.note(error);
         }
     }
 
@@ -1660,6 +1870,7 @@ impl App {
     pub fn close_lesson(&mut self) {
         self.studio.cancel();
         self.guide.end();
+        self.close_file_menu = true;
         self.lesson = None;
         self.settings.lesson = None;
         self.say(HELLO.to_string());
@@ -1682,6 +1893,8 @@ impl App {
         let lesson = run.lesson;
         // What the bar was saying belongs to the step before: this one has its own to say.
         self.notice = None;
+        // So does a menu that the step before opened to show it.
+        self.close_file_menu = true;
         self.settings.lesson = Some((lesson.id.clone(), step));
         self.said_at = self.now();
         // The program of a step is the one it names, or the last one named before it, so
@@ -2372,6 +2585,36 @@ impl App {
             }
             Command::Type(text) => self.keys_to_type.extend(text.chars()),
             Command::Goto(line) => self.jump_to = Some(line),
+            // The File menu. A script names its files itself, and never sees the window
+            // of Windows that a person chooses them in.
+            Command::FileMenu => self.open_file_menu = true,
+            Command::NewSketch => self.new_sketch(),
+            Command::OpenFile(path) => self.open_from(&path),
+            Command::Save => self.save_and_say(),
+            Command::SaveAs(path) => {
+                if let Err(error) = self.save_as(&path) {
+                    self.note(error);
+                }
+            }
+            // The one word that shows a window of Windows. It does nothing unless
+            // whoever started the run said it may: see `script_may_show_windows`.
+            Command::Choose(what) => {
+                if Self::script_may_show_windows() {
+                    self.file_wanted = Some(if what == "save" {
+                        FileWanted::SaveAs
+                    } else {
+                        FileWanted::Open
+                    });
+                    // The window is shown before the next frame, and what follows in
+                    // the script waits for that frame.
+                    self.waiting_until = self.now() + 0.1;
+                } else {
+                    println!("script: this run may not show a window of Windows. LIYAB_SCRIPT_MAY_SHOW does not say `files`.");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+            }
             Command::Hear(line) => self.hear(line),
             Command::Lock(name) => {
                 // The list of ports is read afresh: a script may come before the first look.
@@ -2496,6 +2739,32 @@ impl App {
                 )
             }
             "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
+            // The file in the editor: its name, what it is and where it is kept, whether
+            // it was changed since, and the files the File menu lists as recent.
+            "file" => {
+                let kept = match &self.buffer.origin {
+                    Origin::Sketch(path) => format!(
+                        "a sketch, kept in {}",
+                        path.parent().map(|folder| folder.display().to_string()).unwrap_or_default()
+                    ),
+                    Origin::Example(_) => "an example, not a sketch yet".to_string(),
+                    Origin::Lesson { .. } => "the program of a lesson, not a sketch yet".to_string(),
+                };
+                let recent: Vec<String> = self
+                    .settings
+                    .recent
+                    .iter()
+                    .take(crate::files::SHOWN)
+                    .filter_map(|path| std::path::Path::new(path).file_name())
+                    .map(|name| name.to_string_lossy().to_string())
+                    .collect();
+                format!(
+                    "{}.rs: {kept}, {}; recent: {}",
+                    self.buffer.name,
+                    if self.buffer.changed() { "changed since" } else { "as it was saved" },
+                    if recent.is_empty() { "none".to_string() } else { recent.join(", ") }
+                )
+            }
             // What the pointer of the mouse is told, and the word whose menu is open.
             "pointer" => self.pointer_says(),
             // The line and the column the cursor is on in the editor.
@@ -2724,10 +2993,21 @@ impl App {
         if pressed(Key::U) {
             self.verify(true);
         }
-        if pressed(Key::S) {
-            if let Err(error) = self.save() {
-                self.note(error);
+        // The File menu by its keys. Ctrl+Shift+S is asked for before Ctrl+S, which
+        // would take it too: Shift held as well is still Ctrl and S.
+        let save_as = KeyboardShortcut::new(Modifiers::COMMAND | Modifiers::SHIFT, Key::S);
+        if ctx.input_mut(|input| input.consume_shortcut(&save_as)) {
+            if !self.buffer.is_nothing() {
+                self.file_wanted = Some(FileWanted::SaveAs);
             }
+        } else if pressed(Key::S) {
+            self.save_and_say();
+        }
+        if pressed(Key::O) {
+            self.file_wanted = Some(FileWanted::Open);
+        }
+        if pressed(Key::N) {
+            self.new_sketch();
         }
     }
 }
@@ -2746,6 +3026,11 @@ impl eframe::App for App {
     }
 
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        // File, Open and File, Save as: the window of Windows is shown here, before
+        // anything of this frame is drawn, and Liyab waits until it is closed.
+        if let Some(wanted) = self.file_wanted.take() {
+            self.choose_a_file(wanted);
+        }
         self.hear_job();
         self.hear_monitor();
         crate::aside::still_behind();

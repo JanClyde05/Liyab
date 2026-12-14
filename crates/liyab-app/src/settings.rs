@@ -22,8 +22,12 @@ pub struct Settings {
     pub done: Vec<String>,
     /// The lesson that was open, and the step it was at.
     pub lesson: Option<(String, usize)>,
-    /// The sketch that was open, by its file name.
+    /// The sketch that was open: by its file name when it lies in the sketchbook, and
+    /// by its whole path when it lies anywhere else.
     pub sketch: Option<String>,
+    /// The sketches that were opened or saved last, by their whole paths, newest first:
+    /// the list of recent files in the File menu.
+    pub recent: Vec<String>,
     pub muted: bool,
     pub reduced_motion: bool,
     pub skip_intro: bool,
@@ -49,6 +53,7 @@ impl Default for Settings {
             done: Vec::new(),
             lesson: None,
             sketch: None,
+            recent: Vec::new(),
             muted: false,
             reduced_motion: false,
             skip_intro: false,
@@ -130,6 +135,7 @@ mod tests {
         settings.mark_done("your-first-light");
         settings.mark_done("your-first-light");
         settings.lesson = Some(("functions".into(), 3));
+        settings.recent = vec!["D:\\class\\light.rs".into()];
         settings.save(&path).unwrap();
         assert_eq!(Settings::load(&path), settings);
         assert_eq!(settings.done.len(), 1, "a lesson is done once");
@@ -153,6 +159,7 @@ mod tests {
         let older = Settings::load(&path);
         assert_eq!(older.board, "esp32-c6-devkitc-1");
         assert!(older.full_screen && older.zoom == 1.0 && older.list_width.is_none());
+        assert!(older.recent.is_empty());
         let _ = std::fs::remove_dir_all(&folder);
     }
 

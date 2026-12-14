@@ -30,6 +30,12 @@
 //!                           become one. The Upload button runs this.
 //!       [--sounds FOLDER]   write every sound of the opening and the closing, and each
 //!                           of the two whole, as WAV files into a folder, and end
+//!       [--choose open FOLDER ANSWER | --choose save FOLDER NAME ANSWER]
+//!                           show the window of Windows that chooses a file, alone, as
+//!                           File, Open and File, Save as show it, write what was
+//!                           chosen in it into the file ANSWER, and end.
+//!                           `tools\files-window.ps1` answers that window without a
+//!                           hand, to see that Windows is asked rightly
 //!       [--version]         say the version, and end
 //! ```
 //!
@@ -41,6 +47,7 @@
 mod app;
 mod aside;
 mod autoplay;
+mod files;
 mod guide;
 mod highlight;
 mod icons;
@@ -112,6 +119,30 @@ struct Window {
 fn stop(message: String) -> ! {
     eprintln!("{message}");
     std::process::exit(2);
+}
+
+/// Shows the window of Windows that chooses a file, alone, and writes what was chosen in
+/// it into a file: a program that is made for a window has no console to say it on.
+/// `open FOLDER ANSWER` or `save FOLDER NAME ANSWER`. Ends with 0 when a file was
+/// chosen, with 1 when the window was closed without one.
+fn choose_alone(words: &[String]) -> i32 {
+    let (chosen, answer) = match words {
+        [what, folder, answer] if what == "open" => {
+            (files::choose_to_open(std::path::Path::new(folder)), answer)
+        }
+        [what, folder, name, answer] if what == "save" => {
+            (files::choose_to_save(std::path::Path::new(folder), name), answer)
+        }
+        _ => stop("--choose is written as `--choose open FOLDER ANSWER` or `--choose save FOLDER NAME ANSWER`".to_string()),
+    };
+    let (said, code) = match chosen {
+        Some(path) => (format!("chosen: {}\n", path.display()), 0),
+        None => ("nothing was chosen\n".to_string(), 1),
+    };
+    if let Err(error) = std::fs::write(answer, said) {
+        stop(format!("{answer}: {error}"));
+    }
+    code
 }
 
 /// Writes every sound of the opening and the closing, and the two scenes whole, as
@@ -195,6 +226,10 @@ fn parse_args() -> (Args, Window) {
             "--sounds" => {
                 let folder = words.next().unwrap_or_else(|| stop("--sounds needs the name of a folder".to_string()));
                 std::process::exit(write_sounds(&folder));
+            }
+            "--choose" => {
+                let rest: Vec<String> = words.by_ref().collect();
+                std::process::exit(choose_alone(&rest));
             }
             "--icon" => {
                 let file = words.next().unwrap_or_else(|| stop("--icon needs the name of a file".to_string()));

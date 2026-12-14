@@ -56,16 +56,25 @@ function Get-FolderWindows {
 }
 $before = @(Get-FolderWindows | ForEach-Object { [int64]$_.HWND })
 function Close-NewFolderWindows {
-    # Only a window that was not there before, and that shows the top of a drive that is
-    # gone again or can be pulled out: a folder its owner opened meanwhile is left alone.
+    # Only a window that was not there before the run, and that shows the top of a drive
+    # that is gone again or can be pulled out, or what Windows shows in such a window once
+    # its drive went while it was still opening: the Desktop, or This PC. Three windows of
+    # that last kind stood on the owner's screen on 15 December 2026.
+    $desktop = [Environment]::GetFolderPath('Desktop')
     foreach ($window in Get-FolderWindows) {
         if ($before -contains [int64]$window.HWND) { continue }
+        $where = ''
+        try { $where = [string]$window.Document.Folder.Self.Path } catch { }
+        $ours = $false
         if ([string]$window.LocationURL -match '^file:///([A-Za-z]):/$') {
             $letter = $Matches[1].ToUpper()
             $drive = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='${letter}:'"
-            if (-not $drive -or $drive.DriveType -eq 2) {
-                try { $window.Quit() } catch { }
-            }
+            $ours = (-not $drive -or $drive.DriveType -eq 2)
+        } elseif ($where -eq $desktop -or $where -like '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}*') {
+            $ours = $true
+        }
+        if ($ours) {
+            try { $window.Quit() } catch { }
         }
     }
 }

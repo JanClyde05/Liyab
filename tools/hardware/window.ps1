@@ -51,7 +51,8 @@ Copy-Item $Program "scratch\liyab-hw.exe" -Force
 # a drive can have Windows open one for that drive (AutoPlay). The window of the program asks
 # Windows not to, but only the window in front is asked, and the window of a run by a script
 # is never in front. So what such a run leaves is closed after it: a window that was not
-# there before, and that shows the top of a drive that is gone again or can be pulled out.
+# there before, and that shows the top of a drive that is gone again or can be pulled out,
+# or what Windows shows in its place once the drive is gone.
 function Get-FolderWindows {
     $shell = New-Object -ComObject Shell.Application
     @($shell.Windows() | Where-Object { $_.FullName -like '*\explorer.exe' })
@@ -81,15 +82,29 @@ if ($holder -and -not $holder.HasExited) {
     Stop-Process -Id $holder.Id -Force
 }
 Start-Sleep -Milliseconds 800
+# The window Windows opened for the drive of the board closes by itself when the drive goes,
+# most times. When the drive went while that window was still opening, Windows leaves it
+# standing and shows the Desktop in it, or This PC: three such stood on the owner's screen
+# on 15 December 2026. So a window that was not there before the run is closed when it shows
+# the top of a drive that is gone or can be pulled out, the Desktop, or This PC.
+$desktop = [Environment]::GetFolderPath('Desktop')
 foreach ($window in Get-FolderWindows) {
     if ($before -contains [int64]$window.HWND) { continue }
+    $where = ''
+    try { $where = [string]$window.Document.Folder.Self.Path } catch { }
+    $shows = ''
     if ([string]$window.LocationURL -match '^file:///([A-Za-z]):/$') {
         $letter = $Matches[1].ToUpper()
         $drive = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='${letter}:'"
-        if (-not $drive -or $drive.DriveType -eq 2) {
-            $window.Quit()
-            "== closed the window Windows had opened for the drive ${letter}:"
-        }
+        if (-not $drive -or $drive.DriveType -eq 2) { $shows = "the drive ${letter}:" }
+    } elseif ($where -eq $desktop) {
+        $shows = "a drive that was gone, and showed the Desktop"
+    } elseif ($where -like '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}*') {
+        $shows = "a drive that was gone, and showed This PC"
+    }
+    if ($shows) {
+        try { $window.Quit() } catch { }
+        "== closed the window Windows had opened for $shows"
     }
 }
 "== the window ended with $code at $(Get-Date -Format 'HH:mm:ss')"

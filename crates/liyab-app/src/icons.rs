@@ -66,6 +66,8 @@ pub enum Icon {
     Lock,
     /// A padlock that is open: this port may be used.
     Unlock,
+    /// A folder: the File menu, and opening a sketch from anywhere.
+    Folder,
 }
 
 /// A point inside the square of an icon, from nought to one both ways.
@@ -601,6 +603,22 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
                 painter,
                 rect,
                 &[(0.88, 0.58), (0.88, 0.88), (0.58, 0.88)],
+                stroke,
+            );
+        }
+        Icon::Folder => {
+            // The tab of a folder at the top left, and the folder under it.
+            closed(
+                painter,
+                rect,
+                &[
+                    (0.12, 0.22),
+                    (0.4, 0.22),
+                    (0.5, 0.36),
+                    (0.88, 0.36),
+                    (0.88, 0.82),
+                    (0.12, 0.82),
+                ],
                 stroke,
             );
         }

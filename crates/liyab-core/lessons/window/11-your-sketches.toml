@@ -2,7 +2,7 @@ id = "your-sketches"
 title = "Your sketches, and the project behind them"
 shelf = "window"
 minutes = 4
-about = "Where your work is kept, how an example becomes yours, and the whole Cargo project Liyab writes round a sketch."
+about = "Where your work is kept, how an example becomes yours, a sketch from anywhere on the computer, and the whole Cargo project Liyab writes round a sketch."
 sources = ["Arduino IDE 2: the sketchbook (docs.arduino.cc)", "The Cargo Book: the layout of a package", "docs/DESIGN.md: the project around a sketch is hidden, not secret"]
 families = ["any"]
 
@@ -15,6 +15,11 @@ act = "rail sketches"
 say = "An example or the program of a lesson becomes yours the moment you save a copy of it. Until then, whatever you change in it is only tried, and the example stays as it was."
 show = "save-copy"
 key = "Ctrl+S"
+
+[[step]]
+say = "A sketch does not have to live in that folder. File, at the top, opens one from anywhere: a memory stick, the folder of your class. And save as keeps the one in the editor wherever you say, under the name you give it."
+show = "file"
+act = "file"
 
 [[step]]
 say = "Behind every sketch I write a whole project, of the kind Rust's own tools expect. You never have to look at it. When you want to, Tools has a button that opens its folder."

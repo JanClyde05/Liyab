@@ -41,6 +41,7 @@ const LINGER: f64 = 1.6;
 pub const PARTS: &[&str] = &[
     // The bar at the top.
     "logo",
+    "file",
     "verify",
     "upload",
     "debug",
@@ -114,6 +115,7 @@ pub fn place_of(command: &Command) -> Option<String> {
         Command::Library(_) => "list".to_string(),
         Command::Filter(_) => "list.search".to_string(),
         Command::Debug => "debug".to_string(),
+        Command::FileMenu => "file".to_string(),
         Command::Advance(_) => "sim.step".to_string(),
         Command::Boot => "sim.boot".to_string(),
         Command::Focus => "focus".to_string(),

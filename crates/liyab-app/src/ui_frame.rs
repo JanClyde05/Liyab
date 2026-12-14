@@ -14,6 +14,7 @@ use crate::widgets::{self, Look, Row};
 use egui::{pos2, vec2, Align2, Color32, CursorIcon, Rect, Sense, Ui};
 use liyab_core::boards::{self, Standing};
 use liyab_core::{examples, lessons, toolchain};
+use std::path::PathBuf;
 
 const TOP: f32 = 56.0;
 const HINT: f32 = 28.0;
@@ -304,7 +305,14 @@ impl App {
     }
 
     fn top_bar(&mut self, ui: &mut Ui) {
-        let compact = ui.available_width() < 1010.0;
+        // How much the bar says in words depends on how wide the window is. Under 1070
+        // points the name is short and Debug is its picture alone, under 1180 Focus is
+        // too, and under 1240 so is File. Those are the widths at which the longest name
+        // of a board, "No port" and "Exit focus" still leave every button its room.
+        let wide = ui.ctx().screen_rect().width();
+        let compact = wide < 1070.0;
+        let focus_in_words = wide >= 1180.0;
+        let file_in_words = wide >= 1240.0;
         ui.horizontal_centered(|ui| {
             ui.spacing_mut().item_spacing.x = 8.0;
             let (mark, identity) = ui.allocate_exact_size(vec2(32.0, 32.0), Sense::click());
@@ -347,6 +355,7 @@ impl App {
             let (separator, _) = ui.allocate_exact_size(vec2(1.0, 24.0), Sense::hover());
             ui.painter().rect_filled(separator, 0, theme::BORDER);
             ui.add_space(if compact { 0.0 } else { 5.0 });
+            self.file_menu(ui, file_in_words);
             let building = self.building();
             let built = matches!(self.last, Last::Built { .. } | Last::Uploaded { .. })
                 && !self.buffer_changed_since_build();
@@ -431,8 +440,8 @@ impl App {
                 }
                 let focus = self.workspace.focus;
                 let icon = if focus { Icon::Restore } else { Icon::Expand };
-                let label = match (compact, focus) {
-                    (true, _) => "",
+                let label = match (focus_in_words, focus) {
+                    (false, _) => "",
                     (_, true) => "Exit focus",
                     _ => "Focus",
                 };
@@ -450,6 +459,187 @@ impl App {
                 }
             });
         });
+    }
+
+    /// The File button and its menu: a new sketch, one opened from anywhere on the
+    /// computer, save and save as, the files of last time, and where the sketch is kept.
+    /// What the Arduino IDE has under File, for the one file a sketch is.
+    fn file_menu(&mut self, ui: &mut Ui, in_words: bool) {
+        let response = if in_words {
+            let font = theme::medium(12.5);
+            let width = widgets::text_width(ui, "File", font.clone()) + 61.0;
+            let (rect, response) = ui.allocate_exact_size(vec2(width, 32.0), Sense::click());
+            let fill = if response.hovered() {
+                theme::PANEL_HOVER
+            } else {
+                theme::PANEL_RAISED
+            };
+            ui.painter().rect_filled(rect, theme::radius(8), fill);
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(rect.left_center() + vec2(17., 0.), vec2(15., 15.)),
+                Icon::Folder,
+                theme::EMBER,
+            );
+            ui.painter().text(
+                rect.left_center() + vec2(31., 0.),
+                egui::Align2::LEFT_CENTER,
+                "File",
+                font,
+                theme::TEXT,
+            );
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(rect.right_center() - vec2(15., 0.), vec2(11., 11.)),
+                Icon::ChevronDown,
+                theme::TEXT_DIM,
+            );
+            response.on_hover_cursor(CursorIcon::PointingHand)
+        } else {
+            // Where the bar is short of room, the folder alone, in the same colour.
+            let (rect, response) = ui.allocate_exact_size(vec2(32.0, 30.0), Sense::click());
+            let fill = if response.hovered() {
+                theme::PANEL_HOVER
+            } else {
+                theme::PANEL_RAISED
+            };
+            ui.painter().rect_filled(rect, theme::radius(8), fill);
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(rect.center(), vec2(15., 15.)),
+                Icon::Folder,
+                theme::EMBER,
+            );
+            response.on_hover_cursor(CursorIcon::PointingHand)
+        };
+        let response = response
+            .on_hover_text("File: a new sketch, open one from anywhere, save it, save it under another name");
+        self.places.insert("file", response.rect);
+        let popup = ui.make_persistent_id("file-menu");
+        if response.clicked() {
+            ui.memory_mut(|memory| memory.toggle_popup(popup));
+        }
+        // A lesson that opened the menu to show it puts it away when it goes on.
+        if std::mem::take(&mut self.close_file_menu) && ui.memory(|memory| memory.is_popup_open(popup)) {
+            ui.memory_mut(|memory| memory.close_popup());
+        }
+        // A script and a step of a lesson press File as a click does: once opens the
+        // menu, and once more puts it away.
+        if std::mem::take(&mut self.open_file_menu) {
+            ui.memory_mut(|memory| memory.toggle_popup(popup));
+        }
+        /// What a line of the menu does.
+        enum Chosen {
+            New,
+            Open,
+            Save,
+            SaveAs,
+            Recent(PathBuf),
+            Folder,
+        }
+        let mut chosen = None;
+        egui::popup_below_widget(
+            ui,
+            popup,
+            &response,
+            egui::PopupCloseBehavior::CloseOnClickOutside,
+            |ui| {
+                ui.set_min_width(310.0);
+                ui.spacing_mut().item_spacing.y = 1.0;
+                let something = !self.buffer.is_nothing();
+                let is_sketch = matches!(self.buffer.origin, Origin::Sketch(_));
+                if widgets::menu_row(ui, Some(Icon::Plus), "New sketch", "Ctrl+N", true)
+                    .on_hover_text("A sketch of your own in the sketchbook. It starts as the blink program.")
+                    .clicked()
+                {
+                    chosen = Some(Chosen::New);
+                }
+                if widgets::menu_row(ui, Some(Icon::Folder), "Open\u{2026}", "Ctrl+O", true)
+                    .on_hover_text("A sketch from anywhere on this computer: a memory stick, a folder of your class, your downloads.")
+                    .clicked()
+                {
+                    chosen = Some(Chosen::Open);
+                }
+                // A sketch that was not changed has nothing to save. What came with
+                // Liyab becomes a sketch of the student's the first time it is saved.
+                let (save, hint) = if is_sketch {
+                    ("Save", "Writes what you changed into the file of this sketch.")
+                } else {
+                    ("Save copy", "Keeps this program in your sketchbook, as a sketch of your own.")
+                };
+                if widgets::menu_row(
+                    ui,
+                    Some(Icon::Save),
+                    save,
+                    "Ctrl+S",
+                    something && (!is_sketch || self.buffer.changed()),
+                )
+                .on_hover_text(hint)
+                .clicked()
+                {
+                    chosen = Some(Chosen::Save);
+                }
+                if widgets::menu_row(ui, Some(Icon::Save), "Save as\u{2026}", "Ctrl+Shift+S", something)
+                    .on_hover_text("Saves it under a name and in a folder you choose. From then on you work on that file.")
+                    .clicked()
+                {
+                    chosen = Some(Chosen::SaveAs);
+                }
+                // The files of last time, newest first. One that is gone says so when it
+                // is asked for, and leaves the list.
+                let recent: Vec<PathBuf> = self
+                    .settings
+                    .recent
+                    .iter()
+                    .take(crate::files::SHOWN)
+                    .map(PathBuf::from)
+                    .collect();
+                if !recent.is_empty() {
+                    ui.add_space(4.0);
+                    ui.separator();
+                    widgets::section(ui, "Recent");
+                    for path in recent {
+                        let name = path
+                            .file_name()
+                            .map(|name| name.to_string_lossy().to_string())
+                            .unwrap_or_default();
+                        let folder = crate::files::short_folder(&path);
+                        if widgets::menu_row(ui, Some(Icon::Sketch), &name, &folder, true)
+                            .on_hover_text(path.display().to_string())
+                            .clicked()
+                        {
+                            chosen = Some(Chosen::Recent(path));
+                        }
+                    }
+                }
+                ui.add_space(4.0);
+                ui.separator();
+                let (label, hint) = if is_sketch {
+                    ("Show it in its folder", "Opens the folder of this sketch in File Explorer, with the sketch marked.")
+                } else {
+                    ("Open the sketchbook folder", "Opens the folder your own sketches are kept in, in File Explorer.")
+                };
+                if widgets::menu_row(ui, Some(Icon::Search), label, "", true)
+                    .on_hover_text(hint)
+                    .clicked()
+                {
+                    chosen = Some(Chosen::Folder);
+                }
+            },
+        );
+        let Some(chosen) = chosen else {
+            return;
+        };
+        ui.memory_mut(|memory| memory.close_popup());
+        match chosen {
+            Chosen::New => self.new_sketch(),
+            // The window of Windows is shown before the next frame: see `App::update`.
+            Chosen::Open => self.file_wanted = Some(crate::app::FileWanted::Open),
+            Chosen::Save => self.save_and_say(),
+            Chosen::SaveAs => self.file_wanted = Some(crate::app::FileWanted::SaveAs),
+            Chosen::Recent(path) => self.open_from(&path),
+            Chosen::Folder => self.show_where_it_is_kept(),
+        }
     }
 
     /// Whether the editor was changed after the program was last built.
@@ -516,10 +706,11 @@ impl App {
             "Board",
             self.board.name,
             theme::TEXT,
-            if ui.ctx().screen_rect().width() < 1100.0 {
-                160.0
-            } else {
-                215.0
+            // A long name ends in three dots where the bar is short of room: see `top_bar`.
+            match ui.ctx().screen_rect().width() {
+                width if width < 1070.0 => 150.0,
+                width if width < 1100.0 => 160.0,
+                _ => 215.0,
             },
         );
         let response =
@@ -1634,9 +1825,23 @@ impl App {
     }
 
     fn sketch_list(&mut self, ui: &mut Ui) {
-        if widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Quiet, true).clicked() {
-            self.new_sketch();
-        }
+        // The two ways a sketch comes to be here: a new one, and one from anywhere on
+        // the computer. Side by side where the list is wide enough for both.
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
+            if widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Quiet, true)
+                .on_hover_text("A sketch of your own. It starts as the blink program. Ctrl+N")
+                .clicked()
+            {
+                self.new_sketch();
+            }
+            if widgets::button(ui, Some(Icon::Folder), "Open\u{2026}", Look::Quiet, true)
+                .on_hover_text("A sketch from anywhere on this computer. Ctrl+O")
+                .clicked()
+            {
+                self.file_wanted = Some(crate::app::FileWanted::Open);
+            }
+        });
         ui.add_space(8.0);
         let sketches = self.sketches();
         if sketches.is_empty() {
@@ -1651,6 +1856,25 @@ impl App {
             Origin::Sketch(path) => Some(path.clone()),
             _ => None,
         };
+        // A sketch that was opened from somewhere else is not on this list: it says
+        // where it is, so that nobody looks for it here.
+        if let Some(path) = current.as_ref().filter(|path| !sketches.contains(*path)) {
+            widgets::words(
+                ui,
+                &format!(
+                    "Open now: {}, which is kept in {}",
+                    path.file_name()
+                        .map(|name| name.to_string_lossy().to_string())
+                        .unwrap_or_default(),
+                    path.parent()
+                        .map(|folder| folder.display().to_string())
+                        .unwrap_or_default()
+                ),
+                theme::body(11.5),
+                theme::TEXT_DIM,
+            );
+            ui.add_space(8.0);
+        }
         let mut to_open = None;
         for path in &sketches {
             let name = path

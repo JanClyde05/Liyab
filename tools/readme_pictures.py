@@ -15,6 +15,7 @@ than before, so that a picture that was looked at stays the one that was looked 
 nothing and opens no port.
 PYTHON is one with Pillow, and for --sound also numpy and matplotlib.
 """
+import os
 import shutil
 import sys
 import wave
@@ -65,6 +66,7 @@ PLAN = {
     'step-over.png': '19-over.png',
     'typed-lines.png': '21-library-typed-lines.png',
     'placeholders.png': '20-placeholders-in-the-sketch.png',
+    'file-menu.png': '22-file-menu.png',
 }
 # The window on real boards. These are taken by the scripts of tools\hardware, which need the
 # boards plugged in, so they are of the last time that was done and not of the last run.
@@ -181,6 +183,85 @@ def keep(picture, name, changed, window=False):
     else:
         changed.append(name)
         fresh.replace(path)
+
+
+# The pictures that show the Tools list, which says where the tools of this PC were found:
+# in the folder of whoever uses the PC, which carries that person's name.
+SHOWS_A_FOLDER = ['tools.png']
+# The text of a list at the left: Plus Jakarta Sans at 11.5 points.
+LIST_FONT = (ROOT / 'assets' / 'fonts' / 'PlusJakartaSans-Regular.ttf', 11.5)
+# Where the list at the left stands in a picture of 1280 by 720, and where in it a path
+# begins after the words "Found at" or "Found in".
+LIST_BOX = (70, 90, 297, 700)
+PATH_BEGINS = (120, 175)
+
+
+def ink_columns(grey, box, ground, margin=28):
+    """The columns of a box in which something is drawn that is not the ground."""
+    left, top, right, bottom = box
+    return [x for x in range(left, right) if max(grey.crop((x, top, x + 1, bottom)).tobytes()) > ground + margin]
+
+
+def without_the_folder_of_the_owner(picture):
+    """A picture of the Tools list with the folder of the PC's owner painted over, and
+    how many lines were painted.
+
+    The Tools list says where each tool was found, and on most computers that is inside
+    the folder of the person who uses it, which carries their name: C:\\Users\\NAME. The
+    pictures of the documents are of the owner's PC. From 13 to 15 December 2026 the
+    picture of the Tools list showed that folder, in three lines, and nobody had seen it:
+    the texts of the documents are searched for it, and a picture is no text.
+
+    So the beginning of that folder, up to the name, is drawn here in the typeface of the
+    list and looked for in the picture. Where it stands, the rest of the line is painted
+    over with "(not shown here)", and so is the rest of the name where it goes on in the
+    line below. The name itself is in no file of this tool: it is taken from the computer
+    the tool runs on. The program shows the folder: it is the student's own PC.
+    """
+    home = os.environ.get('USERPROFILE', '')
+    if '\\' not in home:
+        return picture.convert('RGB'), 0
+    head, name = home.rsplit('\\', 1)
+    font = ImageFont.truetype(str(LIST_FONT[0]), LIST_FONT[1])
+    left, top, right, bottom = font.getbbox(head + '\\')
+    label = Image.new('L', (right - left + 2, bottom - top + 2), 0)
+    ImageDraw.Draw(label).text((1 - left, 1 - top), head + '\\', font=font, fill=255)
+    wanted = list(label.tobytes())
+    picture = picture.convert('RGB')
+    grey = picture.convert('L')
+    places = []
+    for y in range(LIST_BOX[1], LIST_BOX[3] - label.height):
+        for x in range(PATH_BEGINS[0], PATH_BEGINS[1]):
+            score = alike(grey.crop((x, y, x + label.width, y + label.height)).tobytes(), wanted)
+            if score > 0.6:
+                near = [n for n, (_, px, py) in enumerate(places) if abs(px - x) < 6 and abs(py - y) < 6]
+                if not near:
+                    places.append((score, x, y))
+                elif score > places[near[0]][0]:
+                    places[near[0]] = (score, x, y)
+    pen = ImageDraw.Draw(picture)
+    for _, x, y in places:
+        band = (y - 3, y + label.height + 2)
+        ground = picture.getpixel((LIST_BOX[2] - 2, y + label.height // 2))
+        level = sum(ground) // 3
+        # How much of the name stands on this line: up to where its letters end.
+        columns = ink_columns(grey, (x, band[0], LIST_BOX[2], band[1]), level)
+        room = (max(columns) if columns else x) - (x + label.width) + 2
+        here = next((count for count in range(len(name), -1, -1) if font.getlength(name[:count]) <= room + 3), 0)
+        rest = name[here:].lstrip()
+        pen.rectangle((x - 1, band[0], LIST_BOX[2], band[1]), fill=ground)
+        pen.text((x + 3, y + 1 - top), '(not shown here)', font=font, fill=(171, 175, 190))
+        if not rest:
+            continue
+        # The line under it begins with the rest of the name.
+        for row in range(band[1] + 1, band[1] + 14):
+            if max(grey.crop((LIST_BOX[0], row, LIST_BOX[2], row + 1)).tobytes()) > level + 28:
+                columns = ink_columns(grey, (LIST_BOX[0] + 30, row - 2, LIST_BOX[2], row + label.height + 2), level, margin=10)
+                if columns:
+                    start = min(columns)
+                    pen.rectangle((start - 3, row - 4, start + int(font.getlength(rest)) - 3, row + label.height + 3), fill=ground)
+                break
+    return picture, len(places)
 
 
 # What the tool that uploads to an ESP32 writes before the own number of the board.
@@ -334,9 +415,21 @@ def main(arguments):
     # of one moment are never the same letter for letter, and thirty new files at every run
     # would fill the repository with pictures nobody can tell apart.
     changed = []
+    folders = []
     for name, source in list(PLAN.items()) + [(SMALL[0], None)]:
         taken = small if source is None else run / source
-        if not same(taken, PICTURES / name):
+        if name in SHOWS_A_FOLDER:
+            # The picture is painted first and then held against the one that is there,
+            # which is painted too.
+            with Image.open(taken) as picture:
+                shown, lines = without_the_folder_of_the_owner(picture)
+            if not lines:
+                print(f'{taken} should show where the tools of this PC are, and the folder was not found in it.')
+                print(f'docs\\pictures\\{name} was left as it is. Look at both before anything is committed.')
+                return 1
+            folders.append(name)
+            keep(shown, name, changed, window=True)
+        elif not same(taken, PICTURES / name):
             changed.append(name)
             shutil.copyfile(taken, PICTURES / name)
     keep(moments_sheet(run), 'intro.png', changed)
@@ -375,6 +468,8 @@ def main(arguments):
         print(f'{real} pictures of the window on real boards, from {SHOTS}, as well.')
     for name in hidden:
         print(f'The own number of the board is painted over in docs\\pictures\\{name}.')
+    for name in folders:
+        print(f'The folder of the owner of this PC is painted over in docs\\pictures\\{name}.')
     if changed:
         if len(changed) == 1:
             print('1 is not what it was, and was taken anew. Look at it:')
