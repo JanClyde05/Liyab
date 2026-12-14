@@ -1,0 +1,49 @@
+id = "displays-sound-and-motion"
+title = "Displays, sound and motion"
+shelf = "libraries"
+minutes = 6
+about = "The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Tower Pro: SG90 data sheet", "Solomon Systech: SSD1306 data sheet", "docs/SENSORS.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Nine of the libraries make something happen: screens that show, a buzzer that sounds, motors that turn. They follow one pattern too: make it from its pins, then tell it what to do."
+code = "servo"
+show = "editor"
+
+[[step]]
+say = "A servo is made from one pin: the one its signal wire is on."
+focus = [14, 14]
+
+[[step]]
+say = "Turn to takes an angle in degrees, and how long to hold it there, in thousandths of a second."
+focus = [19, 19]
+
+[[step]]
+say = "A screen is written to with words you know from the serial monitor: print, and go to for the place. The O L E D holds eight rows of twenty one letters, the L C D two rows of sixteen."
+show = "list"
+act = "rail libraries; library Oled"
+
+[[step]]
+say = "The buzzer plays a tone of a pitch for a time, and the notes have names, from C four to C six."
+show = "list"
+act = "rail libraries; library Buzzer"
+
+[[step]]
+say = "A stepper turns by degrees and stays where it is put. And a relay is simply a pin: high switches it."
+show = "list"
+act = "rail libraries; library Stepper"
+
+[[step]]
+say = "One rule for all of them. A motor never takes its power from a pin. A pin gives a signal. The power comes from the five volt pin, or from a supply of its own with the grounds joined."
+show = "editor"
+act = "rail lessons"
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.servo]
+kit = "@kit-servo"

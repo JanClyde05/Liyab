@@ -151,7 +151,7 @@ fn doctor(args: &[String], paths: &Paths) -> Result<bool, String> {
         "\n{} ({}): {}",
         board.name,
         board.chip,
-        board.standing.sentence()
+        board.standing_sentence()
     );
     if !board.lacks.is_empty() {
         println!("  {}", board.lacks);
@@ -482,8 +482,18 @@ fn main() -> ExitCode {
                 Ok(true)
             }
         },
+        // The guide to the Liyab libraries, written from the source of the kit.
+        Some("library-guide") => match args.get(1) {
+            Some(file) => std::fs::write(file, liyab_core::kit_guide::as_document())
+                .map(|_| true)
+                .map_err(|error| format!("{file}: {error}")),
+            None => {
+                print!("{}", liyab_core::kit_guide::as_document());
+                Ok(true)
+            }
+        },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | curriculum [FILE]   [--board ID] [--only NAME] [--loud]");
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | build FILE | curriculum [FILE] | library-guide [FILE]   [--board ID] [--only NAME] [--loud]");
             Ok(true)
         }
     };

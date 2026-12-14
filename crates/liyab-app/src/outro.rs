@@ -6,15 +6,23 @@
 //! the middle, Lia waves and says goodbye, the dots of the mark go out one after another,
 //! and the caret, which was the first thing lit, is the last light to go.
 //!
+//! Its camera is that of the opening, going the other way: still while the mark comes
+//! to the middle, then slowly towards Lia as she waves, and at the end in on the mark,
+//! where the last light is. It is heard too: the air of the window being covered, three
+//! notes going down under her goodbye, and the last light going out.
+//!
 //! Like the opening it is drawn from the time since it started and nothing else: it can
 //! be ended by any key or click, held at a moment for a picture, and it leaves nothing
 //! behind. A run worked by a script does not play it.
 
 use crate::app::App;
 use crate::icons;
-use crate::intro::{between, ease_in_out, ease_out, embers, glow, ramp, spaced, KIND_GAP};
+use crate::intro::{
+    along, between, ease_in_out, ease_out, embers, glow, layers, ramp, spaced, View, KIND_GAP,
+};
 use crate::motion::{Camera, Shot};
 use crate::settings::Settings;
+use crate::sound::{Cue, Sound};
 use crate::theme;
 use crate::voice;
 use egui::emath::GuiRounding;
@@ -41,6 +49,31 @@ const PATIENCE: f32 = 3.8;
 const TUCK: f32 = 0.24;
 const BACK: f32 = 0.34;
 
+/// The way of the camera through the closing. It is still while the mark comes from
+/// its place in the window, goes slowly towards Lia while she waves, and ends on the mark.
+const WAY: [(f32, f32, f32, f32); 5] = [
+    (0.0, 1.0, 0.0, 0.0),
+    (ARRIVED, 1.0, 0.0, 0.0),
+    (DIMS, 1.06, 70.0, -12.0),
+    (OUT, 1.18, -250.0, -32.0),
+    (LENGTH, 1.2, -260.0, -32.0),
+];
+
+/// Where the camera of the closing is at a moment.
+pub(crate) fn view(t: f32) -> View {
+    along(&WAY, t)
+}
+
+/// What is heard in the closing, and when. Her goodbye is spoken over the notes, so
+/// they are soft.
+pub(crate) fn sounds() -> [Cue; 3] {
+    [
+        (0.02, Sound::Close, 0.8),
+        (SAYS, Sound::Goodbye, 0.6),
+        (OUT - 0.06, Sound::Out, 1.0),
+    ]
+}
+
 /// The closing that is playing.
 pub struct Leaving {
     since: f64,
@@ -48,6 +81,8 @@ pub struct Leaving {
     held: Option<f32>,
     /// The line she says.
     key: String,
+    /// The moment up to which its sounds have been played.
+    sounded: f32,
 }
 
 /// The window on its way to the taskbar or back.
@@ -128,6 +163,7 @@ impl App {
         self.studio.intro_stage.wipe();
         if !self.settings.muted && !self.scripted {
             self.studio.voice.play(&key);
+            self.studio.effects.warm();
         }
         ctx.memory_mut(|memory| {
             if let Some(id) = memory.focused() {
@@ -138,6 +174,7 @@ impl App {
             since: self.now(),
             held,
             key,
+            sounded: -1.0,
         });
     }
 
@@ -177,14 +214,37 @@ impl App {
             return true;
         }
 
+        // What is heard. Held for a picture it is silent.
+        if held.is_none() && self.sounds_on() {
+            let before = self
+                .leaving
+                .as_mut()
+                .map(|leaving| std::mem::replace(&mut leaving.sounded, t))
+                .unwrap_or(t);
+            self.studio.effects.play_due(&sounds(), before, t);
+        }
+
         let s = (screen.width() / 1280.0)
             .min(screen.height() / 720.0)
             .clamp(0.7, 1.7);
         let covered = ease_in_out(ramp(t, 0.0, COVERED));
         let dark = ease_in_out(ramp(t, OUT, LENGTH));
-        let mut ground = top.clone();
+        // The camera, and the layers it looks through, as in the opening.
+        let layers = layers(ctx, "outro", view(t), s);
+        let top = layers.main.clone();
+        let mut ground = layers.far.clone();
         ground.set_opacity(covered);
-        ground.rect_filled(screen, 0, theme::mix(theme::CANVAS, Color32::BLACK, dark));
+        ground.rect_filled(
+            screen.expand(4000.0),
+            0,
+            theme::mix(theme::CANVAS, Color32::BLACK, dark),
+        );
+        let mut far = layers.far.clone();
+        far.set_opacity(covered * (1.0 - dark));
+        let mut near = layers.near.clone();
+        near.set_opacity(covered * (1.0 - dark));
+        let mut words_layer = layers.words.clone();
+        words_layer.set_opacity(covered * (1.0 - dark));
         let mut scene = top.clone();
         scene.set_opacity(covered * (1.0 - dark));
 
@@ -204,34 +264,37 @@ impl App {
         // How much of the mark's light is left as its dots go out.
         let light = 1.0 - ramp(t, DIMS, OUT);
 
+        // The light behind the mark and the board of pads are far behind the scene.
+        let behind_mark = layers.behind(home.center());
         glow(
-            &scene,
-            home.center(),
+            &far,
+            behind_mark,
             280.0 * (0.35 + 0.65 * light) * s,
             theme::with_alpha(theme::EMBER, 0.10 * came * light),
         );
         // The board of pads of the opening. As the mark goes out a ring of light runs
         // in from the edges to it: the opening sent one out.
         let pitch = 32.0 * s;
+        let beyond = 8.0 * pitch;
         let first = pos2(
-            screen.center().x - (screen.width() / 2.0 / pitch).ceil() * pitch,
-            screen.center().y - (screen.height() / 2.0 / pitch).ceil() * pitch,
+            screen.center().x - (screen.width() / 2.0 / pitch).ceil() * pitch - beyond,
+            screen.center().y - (screen.height() / 2.0 / pitch).ceil() * pitch - beyond,
         );
-        let far = screen.width().max(screen.height());
+        let reach = screen.width().max(screen.height());
         let gathers = ramp(t, DIMS - 0.4, OUT - 0.08);
-        let ring = far * (1.0 - ease_in_out(gathers));
+        let ring = reach * (1.0 - ease_in_out(gathers));
         let mut y = first.y;
-        while y < screen.bottom() {
+        while y < screen.bottom() + beyond {
             let mut x = first.x;
-            while x < screen.right() {
-                let from_mark = pos2(x, y).distance(home.center());
+            while x < screen.right() + beyond {
+                let from_mark = pos2(x, y).distance(behind_mark);
                 let lit = if gathers > 0.0 && gathers < 1.0 {
                     (1.0 - (from_mark - ring).abs() / (64.0 * s)).max(0.0)
                 } else {
                     0.0
                 };
                 let colour = theme::mix(Color32::from_gray(66), theme::EMBER, lit);
-                scene.rect_filled(
+                far.rect_filled(
                     Rect::from_center_size(pos2(x, y).round(), vec2(2.0, 2.0)),
                     0,
                     theme::with_alpha(colour, 0.42 + 0.5 * lit),
@@ -361,8 +424,8 @@ impl App {
                 here,
             );
         }
-        embers(&scene, screen, t, s, 0.24 * light, 70_000);
-        scene.text(
+        embers(&near, screen, t, s, 0.24 * light, 70_000);
+        words_layer.text(
             screen.right_bottom() - vec2(22.0, 17.0),
             Align2::RIGHT_BOTTOM,
             "Click to leave now",
@@ -442,6 +505,23 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_camera_of_the_closing_waits_for_the_mark_and_ends_on_it() {
+        // While the mark comes from its place in the window, nothing may move it.
+        for step in 0..=50 {
+            assert_eq!(view(step as f32 * 0.01), View::STILL);
+        }
+        // It ends on the mark, close, and stays there however long her goodbye takes.
+        let last = view(LENGTH);
+        assert!(last.zoom > 1.15 && last.look.x < -240.0, "{last:?}");
+        assert_eq!(view(PATIENCE), last);
+        // What is heard comes in the order it is seen.
+        let cues = sounds();
+        assert!(cues.windows(2).all(|pair| pair[0].0 < pair[1].0));
+        assert!(cues.iter().all(|cue| cue.0 < LENGTH));
+        assert_eq!(cues[2].1, Sound::Out);
+    }
 
     #[test]
     fn the_closing_is_in_order_and_short() {

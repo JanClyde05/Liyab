@@ -36,6 +36,8 @@ enum Value {
     KitBoard,
     KitLight,
     KitButton,
+    /// A piece of text the kit knows: the name of the board, or of the sketch.
+    Text(String),
     Unit,
 }
 use Value::*;
@@ -65,6 +67,7 @@ impl Value {
             KitBoard => "board".into(),
             KitLight => "light".into(),
             KitButton => "button".into(),
+            Text(text) => text.clone(),
             Delay => "timer".into(),
             Unit => "()".into(),
         }
@@ -110,7 +113,7 @@ pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace>
         Ok(_) => "main returned.".into(),
         Err(why) if run.trace.frames.is_empty() => return Err(why),
         Err(why) if run.trace.frames.len() >= LIMIT => why,
-        Err(why) => format!("Paused at L{}: {why}", run.line),
+        Err(why) => format!("Stopped at line {}: {why}", run.line),
     };
     Ok(run.trace)
 }
@@ -175,6 +178,29 @@ fn arg(args: &[Value]) -> Sim<&Value> {
     args.first().ok_or_else(|| "An argument is missing.".into())
 }
 
+/// A test in the words the sketch has it in, for a sentence about it: `wait > 100`. A
+/// test too long to read in one line is called "The test".
+fn said(test: &Expr) -> String {
+    let words = test
+        .span()
+        .source_text()
+        .map(|text| text.split_whitespace().collect::<Vec<_>>().join(" "))
+        .unwrap_or_default();
+    if words.is_empty() || words.chars().count() > 44 {
+        "The test".to_string()
+    } else {
+        words
+    }
+}
+
+/// What is said of a word the simulator has no model of.
+fn not_known(what: &str) -> String {
+    format!(
+        "The simulator does not know {what}. It knows the light, the button, waiting and \
+         printing. Verify checks the whole sketch."
+    )
+}
+
 impl<'a> Machine<'a> {
     fn pressed(&self) -> bool {
         let now = self.trace.frames.len();
@@ -189,7 +215,9 @@ impl<'a> Machine<'a> {
     }
     fn mark(&mut self, line: usize, effect: String) -> Sim<()> {
         if self.trace.frames.len() >= LIMIT {
-            return Err(format!("{LIMIT} steps. Replay or change the sketch."));
+            return Err(format!(
+                "That is {LIMIT} operations, as far as the simulator goes. Restart it to watch again."
+            ));
         }
         let mut locals = BTreeMap::new();
         for scope in &self.scopes[self.height()..] {
@@ -272,11 +300,14 @@ impl<'a> Machine<'a> {
             params.insert(key, fit(arg, bits)?);
         }
         self.scopes.push(params);
-        self.mark(f.sig.ident.span().start().line, format!("Enter {name}()"))?;
+        self.mark(f.sig.ident.span().start().line, format!("{name} begins"))?;
         let answer = self.block(&f.block)?;
         self.mark(
             f.block.brace_token.span.close().start().line,
-            format!("{name} returns {}", answer.label()),
+            match &answer {
+                Unit => format!("{name} ends"),
+                value => format!("{name} gives back {}", value.label()),
+            },
         )?;
         self.scopes.pop();
         self.calls.pop();
@@ -297,8 +328,12 @@ impl<'a> Machine<'a> {
                         .ok_or("Initialize each name when you declare it.")?;
                     let v = fit(self.eval(&init.expr)?, bits)?;
                     let text = format!("{name} = {}", v.label());
+                    // The board has just said that it started: its name adds nothing.
+                    let said_already = matches!(v, KitBoard);
                     self.scopes.last_mut().unwrap().insert(name, v);
-                    self.mark(line, text)?;
+                    if !said_already {
+                        self.mark(line, text)?;
+                    }
                 }
                 Stmt::Expr(e, semi) => {
                     let before = self.trace.frames.len();
@@ -370,6 +405,8 @@ impl<'a> Machine<'a> {
             Expr::Path(_) => match path(e)?.as_str() {
                 "Level::High" => Ok(Bool(true)),
                 "Level::Low" => Ok(Bool(false)),
+                // What the kit knows of the board it was built for.
+                "liyab::BOARD" | "BOARD" => Ok(Text(self.board.name.to_string())),
                 name => self.lookup(name),
             },
             Expr::Paren(p) => self.eval(&p.expr),
@@ -382,20 +419,37 @@ impl<'a> Machine<'a> {
                 match (self.eval(&f.base)?, member.to_string().as_str()) {
                     (KitBoard, "led") => Ok(KitLight),
                     (KitBoard, "button") => Ok(KitButton),
-                    _ => Err(format!("No simulation for .{member}.")),
+                    _ => Err(not_known(&format!(".{member}"))),
                 }
             }
             Expr::Unary(u) if matches!(u.op, syn::UnOp::Not(_)) => {
                 Ok(Bool(!self.eval(&u.expr)?.flag()?))
             }
-            Expr::Loop(lp) => loop {
-                self.mark(line, "Repeat this block".into())?;
-                self.block(&lp.body)?;
-            },
+            Expr::Loop(lp) => {
+                let mut begun = false;
+                loop {
+                    let words = if begun {
+                        "Back to the top of the loop"
+                    } else {
+                        "The loop begins"
+                    };
+                    self.mark(line, words.into())?;
+                    begun = true;
+                    self.block(&lp.body)?;
+                }
+            }
             Expr::While(w) => {
                 loop {
                     let test = self.eval(&w.cond)?.flag()?;
-                    self.mark(line, format!("while: {test}"))?;
+                    let asked = said(&w.cond);
+                    self.mark(
+                        line,
+                        if test {
+                            format!("{asked} is true: once round the loop")
+                        } else {
+                            format!("{asked} is false: the loop ends")
+                        },
+                    )?;
                     if !test {
                         break;
                     }
@@ -421,7 +475,10 @@ impl<'a> Machine<'a> {
                 for i in start..stop {
                     self.scopes
                         .push(BTreeMap::from([(name.clone(), Int(i, 0))]));
-                    self.mark(line, format!("Iteration {}", i - start + 1))?;
+                    self.mark(
+                        line,
+                        format!("Round {} of the loop: {name} = {i}", i - start + 1),
+                    )?;
                     self.block(&fl.body)?;
                     self.scopes.pop();
                 }
@@ -429,16 +486,16 @@ impl<'a> Machine<'a> {
             }
             Expr::If(branch) => {
                 let test = self.eval(&branch.cond)?.flag()?;
+                let asked = said(&branch.cond);
                 self.mark(
                     line,
                     if test {
-                        "True: take if"
+                        format!("{asked} is true: the block runs")
                     } else if branch.else_branch.is_some() {
-                        "False: take else"
+                        format!("{asked} is false: the else block runs")
                     } else {
-                        "False: skip block"
-                    }
-                    .into(),
+                        format!("{asked} is false: the block is skipped")
+                    },
                 )?;
                 if test {
                     self.block(&branch.then_branch)
@@ -545,7 +602,7 @@ impl<'a> Machine<'a> {
                         let f = *self
                             .funcs
                             .get(&name)
-                            .ok_or_else(|| format!("No simulation for {name}()."))?;
+                            .ok_or_else(|| not_known(&format!("{name}()")))?;
                         let args = c
                             .args
                             .iter()
@@ -578,6 +635,26 @@ impl<'a> Machine<'a> {
                         self.mark(line, format!("The light goes {}", if lit { "on" } else { "off" }))?;
                         Ok(Unit)
                     }
+                    (KitLight, "colour") => {
+                        let led = self.board.led.ok_or("This board has no light to simulate.")?;
+                        let mut shares = [0_i64; 3];
+                        for (share, value) in shares.iter_mut().zip(&args) {
+                            *share = value.number()?;
+                        }
+                        let [red, green, blue] = shares;
+                        let lit = red + green + blue > 0;
+                        self.level = Some(lit != led.lit_when_low);
+                        self.mark(
+                            line,
+                            if lit {
+                                format!("The light shows red {red}, green {green}, blue {blue}")
+                            } else {
+                                "The light goes off".to_string()
+                            },
+                        )?;
+                        Ok(Unit)
+                    }
+                    (KitLight, "has_colour") => Ok(Bool(self.board.led.is_some_and(|led| led.pixel))),
                     (KitLight, "is_on") => {
                         let led = self.board.led.ok_or("This board has no light to simulate.")?;
                         Ok(Bool(self.level.is_some_and(|level| level != led.lit_when_low)))
@@ -617,7 +694,7 @@ impl<'a> Machine<'a> {
                         let amount = arg(&args)?.number()?;
                         Ok(Int(n.wrapping_add(amount).rem_euclid(1_i64 << bits), *bits))
                     }
-                    _ => Err(format!("No simulation for .{method}().")),
+                    _ => Err(not_known(&format!(".{method}()"))),
                 }
             }
             _ => Err(
@@ -713,7 +790,11 @@ mod tests {
             .take(9)
             .any(|f| f.led == Some(true)));
         // Releasing BOOT changes the next input read, not the output latch.
-        assert_eq!(t.frames[22].effect, "False: take else");
+        assert!(
+            t.frames[22].effect.ends_with("is false: the else block runs"),
+            "{}",
+            t.frames[22].effect
+        );
         assert_eq!(t.frames[22].led, Some(true));
         assert!(t.frames.iter().skip(23).all(|f| f.led == Some(false)));
     }
@@ -756,6 +837,64 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn the_two_lessons_on_stepping_show_what_they_say() {
+        let board = boards::find("rp2040-zero").unwrap();
+        // "Step through": the wait is given, used, and made shorter down to a hundred.
+        let lesson = lessons::find("step-through").unwrap();
+        let source = lesson.code_for("faster", board).unwrap();
+        let t = trace(&source, board, &[]).unwrap();
+        let said: Vec<&str> = t.frames.iter().map(|f| f.effect.as_str()).collect();
+        assert_eq!(said[0], "main begins");
+        assert_eq!(said[1], "The board starts, with its light off");
+        assert_eq!(said[2], "wait = 400");
+        assert_eq!(said[3], "The loop begins");
+        assert_eq!(said[5], "Wait 400 ms");
+        assert_eq!((t.frames[5].ms, t.frames[5].led), (400, Some(true)));
+        assert_eq!(said[6], "wait > 100 is true: the block runs");
+        assert_eq!(said[7], "wait = 300");
+        assert_eq!(said[8], "Back to the top of the loop");
+        assert!(said.contains(&"wait = 100") && !said.contains(&"wait = 0"));
+        assert!(said.contains(&"wait > 100 is false: the block is skipped"));
+
+        // "Finding a mistake": three blinks, and the count that never moves.
+        let lesson = lessons::find("finding-a-mistake").unwrap();
+        let source = lesson.code_for("three", board).unwrap().replace("\r\n", "\n");
+        let t = trace(&source, board, &[]).unwrap();
+        let skipped = "blinks == 3 is false: the block is skipped";
+        assert_eq!(t.frames[8].effect, skipped);
+        assert_eq!(t.frames[20].effect, skipped);
+        assert!(t.frames[20].locals.contains(&("blinks".to_string(), "0".to_string())));
+        assert!(t.frames.iter().all(|f| f.effect != "Wait 1000 ms"));
+        // Mended as the lesson asks: the count climbs, and the pause comes.
+        let second_wait = "board.led.off();\n        wait_ms(100);\n";
+        assert!(source.contains(second_wait), "{source}");
+        let mended = source.replacen(
+            second_wait,
+            "board.led.off();\n        wait_ms(100);\n        blinks += 1;\n",
+            1,
+        );
+        let t = trace(&mended, board, &[]).unwrap();
+        assert!(t.frames.iter().any(|f| f.effect == "blinks = 3"));
+        assert!(t.frames.iter().any(|f| f.effect == "Wait 1000 ms"));
+    }
+
+    #[test]
+    fn the_coloured_light_of_a_board_is_named_as_it_is_set() {
+        let board = boards::find("rp2040-zero").unwrap();
+        let source = examples::find(board.family, "kit-first-light").unwrap().for_board(board);
+        let t = trace(&source, board, &[]).unwrap();
+        assert_eq!(t.frames.len(), LIMIT, "{}", t.end);
+        let said: Vec<&str> = t.frames.iter().take(16).map(|f| f.effect.as_str()).collect();
+        assert!(said.contains(&"The light shows red 40, green 0, blue 0"), "{said:?}");
+        assert!(said.contains(&"The light shows red 0, green 40, blue 0"), "{said:?}");
+        let first = format!("Print: round 1 on the {}: red", board.name);
+        assert!(said.contains(&first.as_str()), "{said:?}");
+        // Dark is the light going off, and the clock has gone four and a half seconds.
+        let dark = t.frames.iter().find(|f| f.effect == "The light goes off").unwrap();
+        assert_eq!((dark.ms, dark.led), (4500, Some(false)));
+    }
+
     #[test]
     fn no_infinite_loops_or_invented_values() {
         assert_eq!(

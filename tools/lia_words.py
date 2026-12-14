@@ -12,6 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / 'assets' / 'lia.bank'
+# Her short lines, by key, without their recordings. The bank is too large for the
+# repository, and this is what a Liyab built without the bank shows of her.
+WORDS = ROOT / 'assets' / 'lia.words.json'
 LESSONS = ROOT / 'crates' / 'liyab-core' / 'lessons'
 
 # Short lines for what happens in the program. A number at the end is one of several ways
@@ -172,7 +175,7 @@ def bank(path=BANK):
 
 
 SMALL = {
-    'zero': 0, 'oh': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7,
+    'zero': 0, 'oh': 0, 'nought': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7,
     'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14,
     'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19,
 }

@@ -1,0 +1,46 @@
+id = "the-libraries-list"
+title = "The Libraries list"
+shelf = "window"
+minutes = 5
+about = "Two kinds of library and three tabs: the Liyab libraries that come with Liyab, the crates other people publish, and what the open sketch uses."
+sources = ["Arduino IDE 2: installing libraries (docs.arduino.cc)", "The Cargo Book: dependencies", "docs/research/11-teaching-a-hardware-library.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A library is code somebody wrote so that you do not have to. This list has two kinds. The Liyab libraries come with Liyab. Crates are published by other people, and are fetched from the internet the first time you build with one."
+show = "list"
+act = "rail libraries"
+
+[[step]]
+say = "The first tab is the Liyab libraries: seven for the board itself, and twenty five for parts you can wire to it. One line at the top of a sketch brings all of them in, and the button copies that line."
+show = "list"
+act = "rail libraries; library liyab"
+
+[[step]]
+say = "A click on a library opens its card: what it needs for wiring, the few lines that use it, a button that copies them, and its example."
+show = "list"
+act = "rail libraries; library Servo"
+
+[[step]]
+say = "Under that, the card lists every word of the library with a sentence on what it does. The sentences are read from the source of the library itself, so the card cannot fall behind the code."
+show = "list"
+act = "rail libraries; library Servo"
+
+[[step]]
+say = "The search finds a library by its name, by what the part does, or by the number printed on it, as H C S R zero four for the distance sensor."
+show = "list.search"
+
+[[step]]
+say = "The second tab is the crates. Adding one writes its line at the top of your sketch, marked as added by Liyab. Taking it out removes only that line."
+show = "list"
+act = "rail libraries; library crates"
+
+[[step]]
+say = "The third tab shows what the sketch in the editor uses now, each with a tick."
+show = "list"
+act = "rail libraries; library in use"
+
+[[step]]
+say = "The shelf after this one is about the Liyab libraries themselves, one at a time."
+show = "rail.lessons"
+act = "library liyab; rail lessons"

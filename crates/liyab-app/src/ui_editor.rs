@@ -471,6 +471,7 @@ impl App {
             rect.right_top() + vec2(-button_width - 6., 5.),
             vec2(button_width, 30.),
         );
+        self.places.insert("save-copy", place);
         // Smaller, the size, larger and fit, to the left of Save where there is room.
         let zoom_parts: &[(&str, f32)] = if rect.width() >= 600. {
             &[("smaller", 26.), ("size", 46.), ("larger", 26.), ("fit", 28.)]
@@ -495,6 +496,7 @@ impl App {
             ),
         );
         painter.rect_filled(tab, 0, theme::CANVAS);
+        self.places.insert("editor.name", tab);
 
         icons::paint(
             &painter,
@@ -667,6 +669,7 @@ impl App {
         self.places.insert("output", ui.max_rect());
         self.places.insert("serial", ui.max_rect());
         let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
+        self.places.insert("tabs", bar);
         ui.painter().line_segment(
             [bar.left_bottom(), bar.right_bottom()],
             Stroke::new(1.0, theme::BORDER),
@@ -704,6 +707,15 @@ impl App {
                 32.0
             };
             let rect = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(width, 26.0));
+            self.places.insert(
+                match tab {
+                    Tab::Output => "tab.output",
+                    Tab::Problems => "tab.problems",
+                    Tab::Serial => "tab.serial",
+                    Tab::Debug => "tab.debug",
+                },
+                rect,
+            );
             let r = ui.interact(rect, egui::Id::new(("tab", label.as_str())), Sense::click());
             let ink = if tab == Tab::Problems && errors > 0 {
                 theme::RED
@@ -745,6 +757,7 @@ impl App {
             x += width + 2.0;
         }
         let toggle = Rect::from_center_size(bar.right_center() - vec2(20., 0.), vec2(28., 26.));
+        self.places.insert("dock", toggle);
         let response = ui.interact(toggle, egui::Id::new("dock-toggle"), Sense::click());
         if response.hovered() {
             ui.painter()
@@ -769,6 +782,7 @@ impl App {
         }
         if bar.right() - x > 232.0 && self.tab != Tab::Debug {
             let meter = Rect::from_min_max(pos2(x, bar.top()), bar.right_bottom() - vec2(35., 0.));
+            self.places.insert("flash", meter);
             self.flash_meter(ui, meter);
         }
         // The panel will have the new height on the next frame. Prevent overflow
@@ -861,62 +875,69 @@ impl App {
 
     fn debug_panel(&mut self, ui: &mut Ui) {
         let compact = ui.available_width() < 450.0;
-        let about="A source simulator, not a running board. Click the gutter for breakpoints. Verify separately to check the Rust types.";
+        let about = "This runs your sketch on this computer, not on a board. Click beside a line number to make Play stop there. Verify checks the types of the whole sketch.";
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             let index = self.studio.debug.index;
             let size = self.studio.debug.trace.frames.len();
             let playing = self.studio.debug.playing;
-            if widgets::button(ui, Some(Icon::Reset), "", Look::Quiet, true)
-                .on_hover_text("Restart simulator")
-                .clicked()
-            {
+            // A lesson lights each of these by name, and its pointer presses them.
+            let restart = widgets::button(ui, Some(Icon::Reset), "", Look::Quiet, true)
+                .on_hover_text("Start the simulator again");
+            self.places.insert("sim.restart", restart.rect);
+            if restart.clicked() {
                 self.start_debug();
             }
-            if widgets::button(ui, Some(Icon::Back), "", Look::Quiet, index > 0)
-                .on_hover_text("Step back · Shift+F10")
-                .clicked()
-            {
+            let back = widgets::button(ui, Some(Icon::Back), "", Look::Quiet, index > 0)
+                .on_hover_text("Step back · Shift+F10");
+            self.places.insert("sim.back", back.rect);
+            if back.clicked() {
                 self.studio.debug.playing = false;
                 self.debug_step(-1);
             }
-            if widgets::button(
+            let play = widgets::button(
                 ui,
                 Some(if playing { Icon::Pause } else { Icon::Play }),
                 "",
                 Look::Quiet,
                 index + 1 < size,
             )
-            .on_hover_text("Play or pause · F5")
-            .clicked()
-            {
+            .on_hover_text("Play or pause · F5");
+            self.places.insert("sim.play", play.rect);
+            if play.clicked() {
                 self.studio.debug.playing = !playing;
             }
-            if widgets::button(
+            let step = widgets::button(
                 ui,
                 Some(Icon::Step),
                 if compact { "" } else { "Step" },
                 Look::Primary,
                 index + 1 < size,
             )
-            .on_hover_text("Next operation · F10")
-            .clicked()
-            {
+            .on_hover_text("The next operation · F10");
+            self.places.insert("sim.step", step.rect);
+            self.places
+                .insert("sim.controls", restart.rect.union(step.rect));
+            if step.clicked() {
                 self.studio.debug.playing = false;
                 self.debug_step(1);
             }
-            if self.buffer.text.contains("Input::new") {
+            // The button of the board: read with the library of the chip, or with the kit.
+            let has_button = ["Input::new", "board.button", "Button::at"]
+                .iter()
+                .any(|word| self.buffer.text.contains(word));
+            if has_button {
                 let held = self.studio.debug.pressed();
-                if widgets::button(
+                let boot = widgets::button(
                     ui,
                     None,
                     if held { "Release" } else { "BOOT" },
                     if held { Look::Primary } else { Look::Quiet },
                     size > 0,
                 )
-                .on_hover_text("Toggle the simulated BOOT button for the next input read")
-                .clicked()
-                {
+                .on_hover_text("Press or let go of the button of the board, for the next time the sketch reads it");
+                self.places.insert("sim.boot", boot.rect);
+                if boot.clicked() {
                     self.debug_press();
                 }
             }
@@ -934,6 +955,8 @@ impl App {
         });
         ui.add_space(2.0);
         let mut jump = None;
+        // Where the words of the operation, the values and the row of tiles are drawn.
+        let (mut now_rect, mut values_rect, mut tiles_rect) = (None, None, None);
         egui::ScrollArea::vertical()
             .id_salt("trace")
             .auto_shrink([false, false])
@@ -942,11 +965,12 @@ impl App {
                 let frames = &dbg.trace.frames;
                 if let Some(debug) = frames.get(dbg.index) {
                     let previous = dbg.index.checked_sub(1).and_then(|i| frames.get(i));
-                    ui.horizontal_wrapped(|ui| {
+                    let what = ui.horizontal_wrapped(|ui| {
                         widgets::tag(ui, &format!("L{}", debug.line), theme::EMBER);
                         widgets::words(ui, &debug.effect, theme::heading(13.0), theme::TEXT);
                     });
-                    ui.horizontal_wrapped(|ui| {
+                    now_rect = Some(what.response.rect);
+                    let values = ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing.x = 5.0;
                         widgets::tag(ui, &debug.stack, theme::TEXT_DIM);
                         widgets::tag(ui, &format!("{} ms", debug.ms), theme::TEXT_DIM);
@@ -972,10 +996,12 @@ impl App {
                             );
                         }
                     });
+                    values_rect = Some(values.response.rect);
                     // Each tile is an operation, not a line in source order. A
                     // loop can therefore visit the same line several times.
                     let (bar, _) =
                         ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::hover());
+                    tiles_rect = Some(bar);
                     let visible = ((bar.width() / 30.0).floor() as usize).clamp(1, 25);
                     let start = dbg
                         .index
@@ -1054,6 +1080,15 @@ impl App {
                 };
                 widgets::words(ui, msg, theme::body(12.0), theme::AMBER);
             });
+        for (name, rect) in [
+            ("sim.now", now_rect),
+            ("sim.values", values_rect),
+            ("sim.tiles", tiles_rect),
+        ] {
+            if let Some(rect) = rect {
+                self.places.insert(name, rect);
+            }
+        }
         if let Some(index) = jump {
             self.debug_seek(index);
         }

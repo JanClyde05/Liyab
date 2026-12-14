@@ -176,6 +176,10 @@ impl Shelf {
 
 pub struct Studio {
     pub voice: Player,
+    /// The sounds that are no speech: those of the opening and the closing.
+    pub effects: crate::sound::Effects,
+    /// The moment of the opening up to which its sounds have been played.
+    pub intro_sounded: f32,
     /// When the opening started, while it is on.
     pub intro: Option<f64>,
     /// Whether it comes in over a window that is already open.
@@ -247,6 +251,8 @@ impl Studio {
             page: 0,
             expanded: false,
             voice: Player::default(),
+            effects: crate::sound::Effects::default(),
+            intro_sounded: -1.0,
             search: String::new(),
             chosen: None,
             chosen_kit: None,
@@ -610,6 +616,7 @@ impl App {
         let height = (width * 80.0 / 156.0).round();
         let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click_and_drag());
         self.studio.turn.drag(&response, self.now());
+        self.places.insert("lia.picture", rect);
         if !ui.is_rect_visible(rect) {
             return;
         }

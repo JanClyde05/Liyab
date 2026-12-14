@@ -17,6 +17,8 @@ pub struct Port {
     /// `COM6`, `/dev/ttyUSB0`.
     pub name: String,
     pub usb: Option<(u16, u16)>,
+    /// The number its maker gave this one device, when it has one.
+    pub serial: Option<String>,
     /// What it is, in words: "the USB of an ESP32 chip".
     pub what: String,
     /// The boards it may be, by id, the ones Liyab can build for first.
@@ -32,6 +34,27 @@ impl Port {
             format!("{}: {}", self.name, self.what)
         }
     }
+
+    /// What a lock on this port is kept under: the device, and not the name of the port,
+    /// which the computer may give to another device tomorrow. A device with a number of
+    /// its own is known by it wherever it is plugged in. One without is known by its kind
+    /// and the port it is on.
+    pub fn identity(&self) -> String {
+        match (self.usb, self.serial.as_deref()) {
+            (Some((vid, pid)), Some(serial)) if !serial.is_empty() => {
+                format!("{vid:04X}:{pid:04X} {serial}")
+            }
+            (Some((vid, pid)), _) => format!("{vid:04X}:{pid:04X} on {}", self.name),
+            (None, _) => self.name.clone(),
+        }
+    }
+
+    /// Whether this port is among the locked ones. Liyab never opens a locked port, never
+    /// sends a program to it, and never chooses it by itself: it is for a board that is
+    /// busy with something else.
+    pub fn locked_by(&self, locked: &[String]) -> bool {
+        locked.contains(&self.identity())
+    }
 }
 
 /// Every serial port there is now.
@@ -43,12 +66,14 @@ pub fn list() -> Vec<Port> {
             let mut port = Port {
                 name: info.port_name,
                 usb: None,
+                serial: None,
                 what: String::new(),
                 boards: Vec::new(),
             };
             match info.port_type {
                 serialport::SerialPortType::UsbPort(usb) => {
                     port.usb = Some((usb.vid, usb.pid));
+                    port.serial = usb.serial_number.clone();
                     port.boards = boards::with_usb(usb.vid, usb.pid)
                         .iter()
                         .map(|board| board.id)
@@ -72,12 +97,15 @@ pub fn list() -> Vec<Port> {
     ports
 }
 
-/// The port most likely to be a board: one with a known USB device on it.
-pub fn likely(ports: &[Port]) -> Option<&Port> {
+/// The port most likely to be a board: one with a known USB device on it. A locked
+/// port is never the answer.
+pub fn likely<'a>(ports: &'a [Port], locked: &[String]) -> Option<&'a Port> {
+    let free = |port: &&Port| !port.locked_by(locked);
     ports
         .iter()
+        .filter(free)
         .find(|port| !port.boards.is_empty())
-        .or_else(|| ports.iter().find(|port| port.usb.is_some()))
+        .or_else(|| ports.iter().filter(free).find(|port| port.usb.is_some()))
 }
 
 /// A port that is open and being listened to.
@@ -176,35 +204,99 @@ impl Drop for Monitor {
     }
 }
 
+/// The USB maker number of Raspberry Pi. Every board of the Pico family carries it.
+pub const RASPBERRY_PI: u16 = 0x2E8A;
+
 /// The USB device a Pico-family board shows while it runs a program that talks over USB:
 /// the one the Liyab kit makes, and the one of the Pico's own C kit.
-pub const PICO_RUNNING: (u16, u16) = (0x2E8A, 0x000A);
+pub const PICO_RUNNING: (u16, u16) = (RASPBERRY_PI, 0x000A);
+
+/// The USB device a Pico-family board shows while it runs MicroPython, which many boards
+/// do when they come out of their bag.
+pub const PICO_MICROPYTHON: (u16, u16) = (RASPBERRY_PI, 0x0005);
+
+/// How a running board was asked to restart as a drive.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Asked {
+    /// The port is not a running board of the Pico family. Nothing was opened.
+    NotSuchABoard,
+    /// The sign the Arduino IDE gives: the port is opened at 1200 baud and let go of.
+    At1200Baud,
+    /// A board that runs MicroPython does not answer that sign (seen on MicroPython 1.19.1
+    /// on an RP2040-Zero). It is asked at its own prompt, in its own words.
+    MicroPython,
+}
+
+/// How a USB device is asked for its loader, by its numbers alone. Only a board of
+/// Raspberry Pi's is ever asked: an ESP32, an Arduino or an adapter is left alone.
+pub fn how_to_ask(usb: Option<(u16, u16)>) -> Asked {
+    match usb {
+        Some(PICO_MICROPYTHON) => Asked::MicroPython,
+        // The loader itself, the loader of the second Pico and the two debug probes are
+        // not boards that run somebody's program.
+        Some((RASPBERRY_PI, 0x0003 | 0x000F | 0x0004 | 0x000C)) => Asked::NotSuchABoard,
+        Some((RASPBERRY_PI, _)) => Asked::At1200Baud,
+        _ => Asked::NotSuchABoard,
+    }
+}
 
 /// Asks a running Pico-family board to restart as a drive, so that a new program can be
-/// copied onto it without a finger on its button. The sign is the one the Arduino IDE
-/// gives: the port is opened at 1200 baud and let go of.
+/// copied onto it without a finger on its button.
 ///
-/// Nothing is opened unless the port is such a board now. `Ok(false)` says it is something
-/// else, and that it was left alone.
-pub fn ask_for_the_loader(name: &str) -> Result<bool, String> {
-    let is_a_pico = list()
-        .iter()
-        .any(|port| port.name == name && port.usb == Some(PICO_RUNNING));
-    if !is_a_pico {
-        return Ok(false);
+/// Nothing is opened unless the port is such a board now. `Asked::NotSuchABoard` says it
+/// is something else, and that it was left alone.
+pub fn ask_for_the_loader(name: &str) -> Result<Asked, String> {
+    let usb = list()
+        .into_iter()
+        .find(|port| port.name == name)
+        .and_then(|port| port.usb);
+    let how = how_to_ask(usb);
+    match how {
+        Asked::NotSuchABoard => {}
+        Asked::At1200Baud => {
+            let opened = serialport::new(name, 1200)
+                .timeout(Duration::from_millis(200))
+                .open();
+            match opened {
+                Ok(mut serial) => {
+                    // The board may restart at the first of these and take the port away.
+                    // That is the answer that was asked for, so what the two calls say
+                    // does not matter.
+                    let _ = serial.write_data_terminal_ready(true);
+                    std::thread::sleep(Duration::from_millis(80));
+                    let _ = serial.write_data_terminal_ready(false);
+                    std::thread::sleep(Duration::from_millis(80));
+                }
+                Err(error) => {
+                    // A board with a program of the kit restarts the moment its port is
+                    // set to 1200 baud, before the opening is done, and the computer then
+                    // says the port does not exist. Seen on an RP2040-Zero on 13 December
+                    // 2026. If the port is gone, the board heard.
+                    std::thread::sleep(Duration::from_millis(300));
+                    if list().iter().any(|port| port.name == name) {
+                        return Err(format!("{name} could not be opened: {error}"));
+                    }
+                }
+            }
+        }
+        Asked::MicroPython => {
+            let mut serial = serialport::new(name, 115_200)
+                .timeout(Duration::from_millis(200))
+                .open()
+                .map_err(|error| format!("{name} could not be opened: {error}"))?;
+            let _ = serial.write_data_terminal_ready(true);
+            // Stop what it runs, take its mode for whole programs, and say the word. The
+            // board restarts in the middle of this, so what the calls say does not matter.
+            let _ = serial.write_all(b"\r\x03\x03");
+            std::thread::sleep(Duration::from_millis(300));
+            let _ = serial.write_all(b"\x01");
+            std::thread::sleep(Duration::from_millis(200));
+            let _ = serial.write_all(b"import machine\nmachine.bootloader()\n\x04");
+            let _ = serial.flush();
+            std::thread::sleep(Duration::from_millis(200));
+        }
     }
-    let mut serial = serialport::new(name, 1200)
-        .timeout(Duration::from_millis(200))
-        .open()
-        .map_err(|error| format!("{name} could not be opened: {error}"))?;
-    // The board may restart at the first of these and take the port away. That is the
-    // answer that was asked for, so what the two calls say does not matter.
-    let _ = serial.write_data_terminal_ready(true);
-    std::thread::sleep(Duration::from_millis(80));
-    let _ = serial.write_data_terminal_ready(false);
-    std::thread::sleep(Duration::from_millis(80));
-    drop(serial);
-    Ok(true)
+    Ok(how)
 }
 
 /// A number a board sent, and the name it came with, if it had one.
@@ -356,6 +448,7 @@ mod tests {
         let port = Port {
             name: "COM6".to_string(),
             usb: Some((0x303A, 0x1001)),
+            serial: Some("1C:29:04:CC:5F:98".to_string()),
             what: "the USB of an ESP32 chip".to_string(),
             boards: vec!["esp32-c3-supermini"],
         };
@@ -363,13 +456,64 @@ mod tests {
         let bare = Port {
             name: "COM1".to_string(),
             usb: None,
+            serial: None,
             what: String::new(),
             boards: Vec::new(),
         };
         assert_eq!(bare.label(), "COM1");
         let ports = [bare.clone(), port.clone()];
-        assert_eq!(likely(&ports), Some(&port));
-        assert_eq!(likely(&[bare]), None);
+        assert_eq!(likely(&ports, &[]), Some(&port));
+        assert_eq!(likely(&[bare], &[]), None);
+    }
+
+    #[test]
+    fn a_locked_port_is_known_by_its_device_and_is_never_chosen() {
+        let thesis = Port {
+            name: "COM6".to_string(),
+            usb: Some((0x303A, 0x1001)),
+            serial: Some("1C:29:04:CC:5F:98".to_string()),
+            what: "the USB of an ESP32 chip".to_string(),
+            boards: vec!["esp32-s3-devkitc-1"],
+        };
+        let zero = Port {
+            name: "COM8".to_string(),
+            usb: Some(PICO_RUNNING),
+            serial: Some("LIYAB".to_string()),
+            what: "a Pico-family board".to_string(),
+            boards: vec!["rp2040-zero"],
+        };
+        // The lock is on the device: its maker's numbers and its own number.
+        assert_eq!(thesis.identity(), "303A:1001 1C:29:04:CC:5F:98");
+        let locked = vec![thesis.identity()];
+        assert!(thesis.locked_by(&locked) && !zero.locked_by(&locked));
+        // Plugged into another socket tomorrow, it has another port and is locked still.
+        let moved = Port {
+            name: "COM11".to_string(),
+            ..thesis.clone()
+        };
+        assert!(moved.locked_by(&locked));
+        // Another chip of the same kind, with a number of its own, is not locked by it.
+        let another = Port {
+            serial: Some("AA:BB:CC:DD:EE:FF".to_string()),
+            ..thesis.clone()
+        };
+        assert!(!another.locked_by(&locked));
+        // A device with no number of its own is known by its kind and its port.
+        let plain = Port {
+            name: "COM4".to_string(),
+            usb: Some((0x1A86, 0x7523)),
+            serial: None,
+            what: "a CH340 adapter".to_string(),
+            boards: Vec::new(),
+        };
+        assert_eq!(plain.identity(), "1A86:7523 on COM4");
+        // Alone, the locked board is not chosen: no port is. With another board beside
+        // it, the other is chosen, whichever comes first.
+        assert_eq!(likely(&[thesis.clone()], &locked), None);
+        assert_eq!(likely(&[thesis.clone(), zero.clone()], &locked), Some(&zero));
+        assert_eq!(likely(&[thesis.clone(), zero.clone()], &[]), Some(&thesis));
+        // And it is never asked for its loader, locked or not: it is no Pico.
+        assert_eq!(how_to_ask(thesis.usb), Asked::NotSuchABoard);
     }
 
     #[test]
@@ -413,8 +557,22 @@ mod tests {
     #[test]
     fn a_port_that_is_not_a_running_pico_is_left_alone() {
         // Neither name is a port, so nothing is opened: the answer is that it was left alone.
-        assert_eq!(ask_for_the_loader("NO-SUCH-PORT"), Ok(false));
-        assert_eq!(ask_for_the_loader(""), Ok(false));
+        assert_eq!(ask_for_the_loader("NO-SUCH-PORT"), Ok(Asked::NotSuchABoard));
+        assert_eq!(ask_for_the_loader(""), Ok(Asked::NotSuchABoard));
+    }
+
+    #[test]
+    fn only_a_board_of_raspberry_pis_is_asked_for_its_loader() {
+        assert_eq!(how_to_ask(Some((0x2E8A, 0x000A))), Asked::At1200Baud);
+        assert_eq!(how_to_ask(Some((0x2E8A, 0x0005))), Asked::MicroPython);
+        // The USB of an ESP32 chip, a CH340 and an Arduino are never opened by this.
+        assert_eq!(how_to_ask(Some((0x303A, 0x1001))), Asked::NotSuchABoard);
+        assert_eq!(how_to_ask(Some((0x1A86, 0x7523))), Asked::NotSuchABoard);
+        assert_eq!(how_to_ask(Some((0x2341, 0x0043))), Asked::NotSuchABoard);
+        // A board that is a drive already and a debug probe are not asked either.
+        assert_eq!(how_to_ask(Some((0x2E8A, 0x0003))), Asked::NotSuchABoard);
+        assert_eq!(how_to_ask(Some((0x2E8A, 0x000C))), Asked::NotSuchABoard);
+        assert_eq!(how_to_ask(None), Asked::NotSuchABoard);
     }
 
     #[test]

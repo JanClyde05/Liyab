@@ -23,7 +23,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 from kokoro_onnx import Kokoro
 
-from lia_words import BANK, NAME, ROOT, SOUND, lines, speak_as
+from lia_words import BANK, NAME, ROOT, SOUND, WORDS, lines, speak_as
 
 CACHE = ROOT / 'scratch' / 'lia-ogg'
 
@@ -123,6 +123,9 @@ def main(model):
     pack = struct.pack('<I', len(head)) + head + body
     if not BANK.exists() or BANK.read_bytes() != pack:
         BANK.write_bytes(pack)
+    short = {key: entry[3] for key, entry in index.items() if '/' not in key}
+    written = json.dumps(short, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+    WORDS.write_text(written, encoding='utf-8', newline='\n')
     print(f'{len(index)} clips, {made} recorded now, {total:.1f} seconds in {len(pack)} bytes')
 
 

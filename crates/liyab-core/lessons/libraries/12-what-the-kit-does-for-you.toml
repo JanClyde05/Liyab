@@ -1,6 +1,6 @@
 id = "what-the-kit-does-for-you"
 title = "What the kit does for you, and what it costs"
-shelf = "start"
+shelf = "libraries"
 minutes = 6
 about = "The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed."
 sources = ["crates/liyab-core/kit/src/lib.rs", "crates/liyab-core/src/project.rs"]

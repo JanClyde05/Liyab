@@ -2,6 +2,10 @@
 
     PYTHON tools/check_voice.py MODELS            hears every recording that was not heard yet
     PYTHON tools/check_voice.py MODELS rust- esp-  only those whose name begins so
+    PYTHON tools/check_voice.py MODELS --model small.en
+                                                  with another model than `small`: the one for
+                                                  English alone hears the sentences as well, and
+                                                  cannot hear the two names as Tagalog
     python tools/check_voice.py --check           hears nothing: says whether every recording
                                                   in the bank was heard as it is there, and
                                                   says the words of its caption
@@ -77,20 +81,27 @@ def judge(clips, heard, by_ear):
     return wrong
 
 
-def listen(models, only):
+def listen(models, only, name='small'):
     from faster_whisper import WhisperModel
-    model = WhisperModel('small', device='cpu', compute_type='int8', download_root=str(models), local_files_only=True)
+    model = WhisperModel(name, device='cpu', compute_type='int8', download_root=str(models), local_files_only=True)
     clips = bank()
     heard = {key: entry for key, entry in load(HEARD).items() if key in clips}
     todo = [key for key, (data, _, _) in clips.items()
             if heard.get(key, {}).get('mark') != mark(data) and (not only or key.startswith(tuple(only)))]
-    print(f'{len(clips)} recordings in the bank, {len(todo)} to hear', flush=True)
+    if name.endswith('.en') and 'name' in todo:
+        # A model for English alone cannot be set to Tagalog.
+        todo.remove('name')
+        print('The two names are left unheard: they need the model of all languages, `small`.', flush=True)
+    print(f'{len(clips)} recordings in the bank, {len(todo)} to hear with the model {name}', flush=True)
     for n, key in enumerate(todo, 1):
         data, samples, text = clips[key]
         # The caption is not given as a hint: a hint makes a recogniser write what it expects.
         parts, _ = model.transcribe(io.BytesIO(data), language='en', beam_size=5, condition_on_previous_text=False)
         said = ' '.join(part.text.strip() for part in parts)
         entry = {'mark': mark(data), 'heard': said}
+        if name != 'small':
+            # Which model heard it, when it was not the usual one.
+            entry['by'] = name
         if key == 'name':
             parts, _ = model.transcribe(io.BytesIO(data), language='tl', beam_size=5)
             entry['tagalog'] = ' '.join(part.text.strip() for part in parts)
@@ -109,7 +120,13 @@ def main(args):
     if args and args[0] == '--check':
         clips, heard = bank(), load(HEARD)
     elif args:
-        clips, heard = listen(Path(args[0]), args[1:])
+        rest = args[1:]
+        name = 'small'
+        if '--model' in rest:
+            at = rest.index('--model')
+            name = rest[at + 1]
+            rest = rest[:at] + rest[at + 2:]
+        clips, heard = listen(Path(args[0]), rest, name)
     else:
         print(__doc__)
         return 2

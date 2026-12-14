@@ -52,8 +52,15 @@ impl Paths {
         self.home.join("build").join(board).join(file_name(sketch))
     }
 
-    /// What the compiler keeps. One folder for a family of chips, shared by every sketch,
-    /// so that the crates of a board are compiled once and not once a sketch.
+    /// What the compiler keeps. One folder for a board, shared by every sketch for that
+    /// board, so that its crates are compiled once and not once a sketch.
+    ///
+    /// Two boards never share one, not even two boards with the same chip. Cargo knows a
+    /// crate by its name and by where it lies in its project, and both are the same for the
+    /// same sketch on two boards. In a shared folder it took what it had compiled for one
+    /// board as good for the other whenever the files of the other were older: on 14
+    /// December 2026 a blink built for the Raspberry Pi Pico had the light of the
+    /// RP2040-Zero in it. `project::write` names the folder by the board.
     pub fn target_dir(&self, pack: &str) -> PathBuf {
         self.home.join("target").join(pack)
     }

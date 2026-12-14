@@ -25,8 +25,10 @@ $steps = @(
        Command = "cargo test --target-dir `"$root\scratch\kit-target`"" },
     @{ Name = "Liyab builds"; Log = "build.log"; Dir = ".";
        Command = "cargo build --release -j 3 --workspace" },
+    # Every crate is tested even when one of them fails: without --no-fail-fast a failure
+    # in the first crate hides the tests of the others.
     @{ Name = "The tests of Liyab"; Log = "tests.log"; Dir = ".";
-       Command = "cargo test --release -j 3 --workspace" }
+       Command = "cargo test --release -j 3 --workspace --no-fail-fast" }
 )
 if ($Window) {
     $steps += @{ Name = "The window, worked by its scripts"; Log = "window.log"; Dir = ".";

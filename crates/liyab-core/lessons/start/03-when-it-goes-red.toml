@@ -3,8 +3,8 @@ title = "When it goes red"
 shelf = "start"
 minutes = 6
 about = "A program with one small mistake, on purpose: how to read what the compiler says, and where to look first."
-sources = ["The Rust Programming Language, 3.1: Variables and Mutability", "Becker and others 2019 on error messages for beginners (docs/RESEARCH.md, section 9)"]
-families = ["esp"]
+sources = ["The Rust Programming Language: Variables and Mutability", "rustc: error code E0596", "Research on novices and compiler messages (docs/RESEARCH.md, section 9)"]
+families = ["esp", "rp", "stm32"]
 
 [[step]]
 say = "Everybody's program goes red. That is not failing: it is the compiler doing its work before the chip has to. Rust's compiler is strict on purpose. On a microcontroller that is a gift, because a mistake that reaches the chip is much harder to see."
@@ -21,52 +21,39 @@ say = "Three things happened. The line is marked in the editor. I say here what 
 show = "output"
 
 [[step]]
-say = "The compiler says the light is being changed, and that it was not declared as something that changes. In Rust a name keeps its value unless you write mut. That one word works both ways: where it is missing, you can trust that nothing changes behind your back."
-focus = [21, 21]
+say = "The compiler says the board is being changed, and that it was not declared as something that changes. In Rust a name keeps its value unless you write mut. That one word works both ways: where it is missing, you can trust that nothing changes behind your back."
+focus = [12, 12]
 
 [[step]]
-say = "Mend it. Put mut after let on the marked line, so that it reads let mut led, and verify again."
+say = "Mend it. Two lines up, put mut after let, so that it reads let mut board, and verify again."
 check = "builds"
-focus = [21, 21]
-do = "Write let mut led on the marked line and verify."
+do = "Write let mut board on line 10 and verify."
+focus = [10, 10]
 
 [[step]]
 say = "It builds. That is the round you will go many times a day: write, verify, read, mend. Nobody writes it right the first time, and with Rust most of what would go wrong on the chip is caught here instead."
 
 [step.quiz]
-ask = "The compiler reports five errors. Which do you read first?"
-choices = ["The last one, because it is the newest.", "The first one, because later ones often follow from it.", "The shortest one."]
+ask = "The compiler reports three errors. Which one do you read first?"
+choices = ["The last one: it is the newest.", "The first one: the ones after it are often only its echo.", "The shortest one."]
 right = 1
-why = "One mistake often causes several messages. Mend the first, verify, and see what is left."
+why = "A first mistake often makes the compiler stumble again further down. Mend the first, verify, and see what is left."
 
 [code.broken]
-esp = '''
-//! A blink with one thing wrong in it.
-//!
-//! The light is on {{LED}} of the {{BOARD}}.
+kit = '''
+//! Blink, with one small thing wrong in it.
 
 #![no_std]
 #![no_main]
 
-use esp_backtrace as _;
-use esp_hal::{
-    delay::Delay,
-    gpio::{Level, Output, OutputConfig},
-    main,
-};
+use liyab::prelude::*;
 
-esp_bootloader_esp_idf::esp_app_desc!();
-
-#[main]
+#[entry]
 fn main() -> ! {
-    let peripherals = esp_hal::init(esp_hal::Config::default());
-
-    let led = Output::new(peripherals.{{LED}}, {{LED_OFF}}, OutputConfig::default());
-    let delay = Delay::new();
-
+    let board = Board::start();
     loop {
-        led.toggle();
-        delay.delay_millis(500);
+        board.led.toggle();
+        wait_ms(500);
     }
 }
 '''

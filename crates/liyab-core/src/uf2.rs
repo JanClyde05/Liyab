@@ -120,18 +120,32 @@ pub struct Drive {
     pub root: PathBuf,
     /// The line `Model:` of its INFO_UF2.TXT, such as "Raspberry Pi RP2".
     pub model: String,
+    /// The line `Board-ID:` of the same file, such as "RPI-RP2". Empty when it has none.
+    pub board_id: String,
+}
+
+impl Drive {
+    /// Whether it is the loader of an RP2040: the chip of the Pico and of the RP2040-Zero.
+    /// A program is copied only onto a drive of the chip it was built for. Other boards
+    /// show up as such a drive too, an ESP32-S3 with the right loader among them.
+    pub fn is_rp2040(&self) -> bool {
+        self.board_id == "RPI-RP2"
+    }
 }
 
 /// What a folder says about itself, if it is the drive of a board in its bootloader.
 pub fn drive_at(root: &Path) -> Option<Drive> {
     let info = std::fs::read_to_string(root.join("INFO_UF2.TXT")).ok()?;
-    let model = info
-        .lines()
-        .find_map(|line| line.strip_prefix("Model:"))
-        .unwrap_or("a board")
-        .trim()
-        .to_string();
-    Some(Drive { root: root.to_path_buf(), model })
+    let line_of = |name: &str| -> Option<String> {
+        info.lines()
+            .find_map(|line| line.strip_prefix(name))
+            .map(|rest| rest.trim().to_string())
+    };
+    Some(Drive {
+        root: root.to_path_buf(),
+        model: line_of("Model:").unwrap_or_else(|| "a board".to_string()),
+        board_id: line_of("Board-ID:").unwrap_or_default(),
+    })
 }
 
 #[cfg(windows)]
@@ -178,12 +192,13 @@ pub fn drives() -> Vec<Drive> {
     found
 }
 
-/// Waits for a board to show up as a drive, but no longer than so long. This is the time
-/// somebody has to hold the button and plug the cable in after pressing Upload.
-pub fn wait_for_drive(at_most: std::time::Duration) -> Option<Drive> {
+/// Waits for a board of the wanted kind to show up as a drive, but no longer than so
+/// long. This is the time somebody has to hold the button and plug the cable in after
+/// pressing Upload.
+pub fn wait_for_drive(at_most: std::time::Duration, wanted: fn(&Drive) -> bool) -> Option<Drive> {
     let until = std::time::Instant::now() + at_most;
     loop {
-        if let Some(drive) = drives().into_iter().next() {
+        if let Some(drive) = drives().into_iter().find(wanted) {
             return Some(drive);
         }
         if std::time::Instant::now() >= until {
@@ -240,12 +255,12 @@ pub fn copy_to(drive: &Drive, elf: &Path, family: u32, flash: (u32, u32)) -> Res
     ])
 }
 
-/// Makes the UF2 file of a program and copies it onto the board that is waiting now.
-pub fn send(elf: &Path, family: u32, flash: (u32, u32)) -> Result<Vec<String>, String> {
-    match drives().first() {
-        Some(drive) => copy_to(drive, elf, family, flash),
-        None => Err(NO_DRIVE.to_string()),
-    }
+/// What to tell somebody whose drive is of another kind of board than the program is for.
+pub fn not_for(drive: &Drive, chip: &str) -> String {
+    format!(
+        "A board is waiting as a drive ({}), but it is not one with the {chip}, and this program is for the {chip}. Nothing was copied.",
+        drive.model
+    )
 }
 
 #[cfg(test)]
@@ -350,6 +365,20 @@ mod tests {
         )
         .unwrap();
         assert_eq!(drive_at(&folder).unwrap().model, "Raspberry Pi RP2");
+        assert!(drive_at(&folder).unwrap().is_rp2040());
+        // The drive of another kind of board is known for what it is, and is not taken
+        // for an RP2040: a program for one chip must not be offered to another.
+        std::fs::write(
+            folder.join("INFO_UF2.TXT"),
+            "TinyUF2 Bootloader 0.18\r\nModel: ESP32-S3 Super Mini\r\nBoard-ID: ESP32S3-SuperMini\r\n",
+        )
+        .unwrap();
+        let other = drive_at(&folder).unwrap();
+        assert!(!other.is_rp2040());
+        assert!(not_for(&other, "RP2040").contains("ESP32-S3 Super Mini"));
+        // The second Pico has another chip, and says so.
+        std::fs::write(folder.join("INFO_UF2.TXT"), "Model: Raspberry Pi RP2350\r\nBoard-ID: RP2350\r\n").unwrap();
+        assert!(!drive_at(&folder).unwrap().is_rp2040());
         std::fs::remove_dir_all(&folder).unwrap();
     }
 }

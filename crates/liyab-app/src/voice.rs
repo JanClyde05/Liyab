@@ -29,18 +29,63 @@ use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-static BANK: &[u8] = include_bytes!("../../../assets/lia.bank");
+/// The bank as it is built into the program. `build.rs` hands over `assets/lia.bank` when
+/// that file is there, and four noughts when it is not: the bank is one large file that
+/// is not in the repository, and Liyab has to build without it.
+static BUILT_IN: &[u8] = include_bytes!(env!("LIA_BANK"));
+/// What Lia says in her short lines, by key. The bank holds the same words with their
+/// recordings. This small file is in the repository, so that a Liyab built without the
+/// bank still shows what she would say. `tools/make_lia.py` writes both.
+static WRITTEN: &str = include_str!("../../../assets/lia.words.json");
+
+/// The bank that is used: the one built in, or the file `lia.bank` beside the program or
+/// in Liyab's home. With neither, Lia has no voice, and her words are only shown.
+fn bank_bytes() -> &'static [u8] {
+    static BYTES: OnceLock<&'static [u8]> = OnceLock::new();
+    BYTES.get_or_init(|| {
+        if BUILT_IN.len() > 4 {
+            return BUILT_IN;
+        }
+        let beside = std::env::current_exe()
+            .ok()
+            .and_then(|program| program.parent().map(|folder| folder.join("lia.bank")));
+        let at_home = Some(liyab_core::paths::Paths::find().home.join("lia.bank"));
+        for place in [beside, at_home].into_iter().flatten() {
+            if let Ok(bytes) = std::fs::read(&place) {
+                if bytes.len() > 4 {
+                    // It is read once and kept for as long as the program runs.
+                    return Box::leak(bytes.into_boxed_slice());
+                }
+            }
+        }
+        BUILT_IN
+    })
+}
+
 type Entry = (usize, usize, usize, String);
 fn bank() -> &'static (HashMap<String, Entry>, &'static [u8]) {
     static PARTS: OnceLock<(HashMap<String, Entry>, &[u8])> = OnceLock::new();
     PARTS.get_or_init(|| {
-        let n = u32::from_le_bytes(BANK[..4].try_into().unwrap()) as usize;
-        let (head, data) = BANK[4..].split_at(n);
-        (
-            serde_json::from_slice(head).expect("Lia's recording index"),
-            data,
-        )
+        let all = bank_bytes();
+        let read = || -> Option<(HashMap<String, Entry>, &'static [u8])> {
+            let n = u32::from_le_bytes(all.get(..4)?.try_into().ok()?) as usize;
+            let head = all.get(4..4 + n)?;
+            let index = serde_json::from_slice(head).ok()?;
+            Some((index, &all[4 + n..]))
+        };
+        // A bank that is not there, or does not read, is no bank: she is silent.
+        read().unwrap_or_else(|| (HashMap::new(), &[][..]))
     })
+}
+
+fn written() -> &'static HashMap<String, String> {
+    static PARSED: OnceLock<HashMap<String, String>> = OnceLock::new();
+    PARSED.get_or_init(|| serde_json::from_str(WRITTEN).expect("assets/lia.words.json does not read"))
+}
+
+/// Whether Lia can be heard in this program: her recordings are built in, or beside it.
+pub fn has_voice() -> bool {
+    !bank().0.is_empty()
 }
 
 /// The rate every recording is kept at.
@@ -59,13 +104,22 @@ const REST_AFTER: Duration = Duration::from_secs(8);
 const CLOSE_AFTER: Duration = Duration::from_secs(150);
 
 pub fn words(key: &str) -> Option<&'static str> {
-    bank().0.get(key).map(|entry| entry.3.as_str())
+    bank()
+        .0
+        .get(key)
+        .map(|entry| entry.3.as_str())
+        .or_else(|| written().get(key).map(String::as_str))
+}
+
+/// How long a recording lasts, in seconds, when there is one.
+pub fn seconds(key: &str) -> Option<f32> {
+    bank().0.get(key).map(|entry| entry.2 as f32 / RECORDED as f32)
 }
 
 /// How many ways there are to say a short line: `ok1`, `ok2` and so on.
 pub fn variants(prefix: &str) -> usize {
     (1..)
-        .take_while(|n| bank().0.contains_key(&format!("{prefix}{n}")))
+        .take_while(|n| words(&format!("{prefix}{n}")).is_some())
         .count()
 }
 
@@ -860,6 +914,8 @@ mod tests {
 
     #[test]
     fn all_voice_clips_decode_and_have_a_signal() {
+        // In a Liyab built without the bank there is nothing to decode: the test of the
+        // written words below then holds what she says.
         for (key, entry) in &bank().0 {
             let pcm = decode(key).unwrap();
             assert!(
@@ -870,6 +926,23 @@ mod tests {
             );
             assert!(pcm.iter().any(|s| s.abs() > 0.036), "{key}");
             assert!(pcm.iter().all(|s| s.abs() <= 1.0), "{key}");
+        }
+    }
+
+    #[test]
+    fn the_written_words_are_the_words_of_the_bank() {
+        assert!(written().len() >= 30, "only {} short lines are written down", written().len());
+        assert!(written().contains_key("hello") && written().contains_key("bye1"));
+        let (index, _) = bank();
+        if index.is_empty() {
+            return;
+        }
+        // With the bank there, the two must say the same: a line that is recorded anew
+        // is written down anew.
+        let short: Vec<(&String, &Entry)> = index.iter().filter(|(key, _)| !key.contains('/')).collect();
+        assert_eq!(short.len(), written().len());
+        for (key, entry) in short {
+            assert_eq!(written().get(key), Some(&entry.3), "{key}");
         }
     }
 

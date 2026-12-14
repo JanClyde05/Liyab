@@ -28,6 +28,8 @@
 //!                           the size of the board's flash. When no drive is there and PORT
 //!                           is a Pico-family board that is running, it is first asked to
 //!                           become one. The Upload button runs this.
+//!       [--sounds FOLDER]   write every sound of the opening and the closing, and each
+//!                           of the two whole, as WAV files into a folder, and end
 //!       [--version]         say the version, and end
 //! ```
 //!
@@ -37,6 +39,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod guide;
 mod highlight;
 mod icons;
 mod intro;
@@ -44,6 +47,7 @@ mod motion;
 mod outro;
 mod script;
 mod settings;
+mod sound;
 mod studio;
 mod theme;
 mod ui_editor;
@@ -107,6 +111,38 @@ fn stop(message: String) -> ! {
     std::process::exit(2);
 }
 
+/// Writes every sound of the opening and the closing, and the two scenes whole, as
+/// files to listen to. Says each file and how long it is.
+fn write_sounds(folder: &str) -> i32 {
+    const RATE: u32 = 44_100;
+    let folder = std::path::Path::new(folder);
+    if let Err(error) = std::fs::create_dir_all(folder) {
+        println!("{}: {error}", folder.display());
+        return 1;
+    }
+    let mut files: Vec<(String, Vec<f32>)> = sound::ALL
+        .iter()
+        .map(|sound| (sound.file(), sound::make(*sound, RATE)))
+        .collect();
+    files.push((
+        "the-opening".to_string(),
+        sound::mix(intro::sounds(), intro::LENGTH + 1.6, RATE),
+    ));
+    files.push((
+        "the-closing".to_string(),
+        sound::mix(&outro::sounds(), outro::LENGTH + 1.2, RATE),
+    ));
+    for (name, samples) in files {
+        let file = folder.join(format!("{name}.wav"));
+        if let Err(error) = std::fs::write(&file, sound::wav(&samples, RATE)) {
+            println!("{}: {error}", file.display());
+            return 1;
+        }
+        println!("{:<16} {:.2} s", format!("{name}.wav"), samples.len() as f32 / RATE as f32);
+    }
+    0
+}
+
 fn parse_args() -> (Args, Window) {
     let mut args = Args::default();
     let mut window = Window {
@@ -118,6 +154,10 @@ fn parse_args() -> (Args, Window) {
         match word.as_str() {
             "--version" => {
                 println!("{} {}", liyab_core::FULL_NAME, env!("CARGO_PKG_VERSION"));
+                // A Liyab built without her recordings says so, and where it looks for them.
+                if !voice::has_voice() {
+                    println!("Lia's recordings are not in this program. With lia.bank beside it, she speaks.");
+                }
                 std::process::exit(0);
             }
             "--script" => {
@@ -134,6 +174,10 @@ fn parse_args() -> (Args, Window) {
                 let flash = words.next().and_then(|word| word.parse::<u32>().ok()).unwrap_or(2 * 1024 * 1024);
                 let port = words.next().unwrap_or_default();
                 std::process::exit(send_uf2(&file, flash, &port));
+            }
+            "--sounds" => {
+                let folder = words.next().unwrap_or_else(|| stop("--sounds needs the name of a folder".to_string()));
+                std::process::exit(write_sounds(&folder));
             }
             "--icon" => {
                 let file = words.next().unwrap_or_else(|| stop("--icon needs the name of a file".to_string()));
@@ -173,25 +217,51 @@ fn parse_args() -> (Args, Window) {
 /// The board has twenty seconds to show up as a drive: time to hold its button and plug
 /// the cable in after pressing Upload.
 fn send_uf2(file: &str, flash_bytes: u32, port: &str) -> i32 {
+    use liyab_core::ports::Asked;
     use liyab_core::uf2;
     use std::io::Write;
-    if !port.is_empty() && uf2::drives().is_empty() {
-        // A board that is running a program of the kit restarts as a drive when it is asked.
-        // A port that is anything else is left alone.
+    // The program is made into its file before the board is asked for anything. A board
+    // must not be left waiting as a drive for a program that is not there: a wrong name
+    // left one so on 14 December 2026.
+    let flash = (0x1000_0000, 0x1000_0000 + flash_bytes);
+    if let Err(problem) = uf2::make(std::path::Path::new(file), uf2::family::RP2040, flash) {
+        println!("{problem}");
+        println!("The board was not asked for anything, and runs what it ran.");
+        return 1;
+    }
+    let waiting = uf2::drives().into_iter().any(|drive| drive.is_rp2040());
+    let mut asked = false;
+    if !port.is_empty() && !waiting {
+        // A board that is running a program of the kit, or MicroPython, restarts as a drive
+        // when it is asked. A port that is anything else is left alone.
         match liyab_core::ports::ask_for_the_loader(port) {
-            Ok(true) => println!("Asked the board on {port} to restart as a drive."),
-            Ok(false) => {}
+            Ok(Asked::At1200Baud) => {
+                asked = true;
+                println!("Asked the board on {port} to restart as a drive.");
+            }
+            Ok(Asked::MicroPython) => {
+                asked = true;
+                println!("The board on {port} runs MicroPython. Asked it to restart as a drive. This program takes MicroPython's place on the board. To have MicroPython again, copy its UF2 file onto the board the same way.");
+            }
+            Ok(Asked::NotSuchABoard) => {}
             Err(problem) => println!("{problem}"),
         }
     }
-    println!("Looking for a board that is waiting for a program. Hold its BOOT button and plug it in now, if it is not in yet.");
+    if asked {
+        println!("Waiting for its drive.");
+    } else if !waiting {
+        println!("Looking for a board that is waiting for a program. Hold its BOOT button and plug it in now, if it is not in yet.");
+    }
     let _ = std::io::stdout().flush();
-    let Some(drive) = uf2::wait_for_drive(std::time::Duration::from_secs(20)) else {
-        println!("{}", uf2::NO_DRIVE);
+    let Some(drive) = uf2::wait_for_drive(std::time::Duration::from_secs(20), uf2::Drive::is_rp2040) else {
+        // A drive of another kind of board is not written to. It is said that it is there.
+        match uf2::drives().first() {
+            Some(other) => println!("{}", uf2::not_for(other, "RP2040")),
+            None => println!("{}", uf2::NO_DRIVE),
+        }
         return 1;
     };
     println!("Found {} ({}).", drive.root.display(), drive.model);
-    let flash = (0x1000_0000, 0x1000_0000 + flash_bytes);
     match uf2::copy_to(&drive, std::path::Path::new(file), uf2::family::RP2040, flash) {
         Ok(said) => {
             for line in said {

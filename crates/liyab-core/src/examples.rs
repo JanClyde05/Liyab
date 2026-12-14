@@ -73,139 +73,142 @@ macro_rules! rp_example {
 
 /// The examples written with the kit, for every board that has it.
 static KIT: &[Example] = &[
-    kit_example!("The Liyab kit: first steps", "kit-blink", "Blink, the short way",
+    kit_example!("First steps", "kit-blink", "Blink, the short way",
         "The light of the board, on and off, in six lines.",
         "kit_blink"),
-    kit_example!("The Liyab kit: first steps", "kit-hello", "Hello, the short way",
+    kit_example!("First steps", "kit-hello", "Hello, the short way",
         "The board writes a line to the computer every second.",
         "kit_hello"),
-    kit_example!("The Liyab kit: first steps", "kit-button", "The button of the board",
+    kit_example!("First steps", "kit-first-light", "First light: is the board alive?",
+        "Red, green, blue and dark, each named in the serial monitor as it is shown.",
+        "kit_first_light"),
+    kit_example!("First steps", "kit-button", "The button of the board",
         "The light is on while the button is held, and each press is counted.",
         "kit_button"),
-    kit_example!("The Liyab kit: first steps", "kit-colours", "Colours",
+    kit_example!("First steps", "kit-colours", "Colours",
         "The light of the board goes through the colours, if it is a coloured one.",
         "kit_colours"),
-    kit_example!("The Liyab kit: first steps", "kit-own-led", "An LED and a button of your own",
+    kit_example!("First steps", "kit-own-led", "An LED and a button of your own",
         "A light and a button on the breadboard: each press switches the light.",
         "kit_own_led"),
-    kit_example!("The Liyab kit: first steps", "kit-knob", "A knob",
+    kit_example!("First steps", "kit-knob", "A knob",
         "A potentiometer is read as a voltage, and sets how fast the light blinks.",
         "kit_knob"),
-    kit_example!("The Liyab kit: first steps", "kit-traffic-light", "A traffic light",
+    kit_example!("First steps", "kit-traffic-light", "A traffic light",
         "Three lights take turns, each for its own time.",
         "kit_traffic_light"),
-    kit_example!("The Liyab kit: first steps", "kit-dice", "A dice",
+    kit_example!("First steps", "kit-dice", "A dice",
         "Press the button and the light blinks a number from one to six.",
         "kit_dice"),
-    kit_example!("The Liyab kit: sensors", "kit-ultrasonic", "Distance with an HC-SR04",
+    kit_example!("Sensors", "kit-ultrasonic", "Distance with an HC-SR04",
         "A ping of sound and its echo give the distance to what is in front.",
         "kit_ultrasonic"),
-    kit_example!("The Liyab kit: sensors", "kit-dht22", "Temperature and humidity with a DHT22",
+    kit_example!("Sensors", "kit-dht22", "Temperature and humidity with a DHT22",
         "One wire carries both, as pulses of two lengths.",
         "kit_dht22"),
-    kit_example!("The Liyab kit: sensors", "kit-ds18b20", "Temperature with a DS18B20",
+    kit_example!("Sensors", "kit-ds18b20", "Temperature with a DS18B20",
         "A sensor that answers with a number, over one wire, and checks what it sent.",
         "kit_ds18b20"),
-    kit_example!("The Liyab kit: sensors", "kit-i2c-scan", "Which parts are on the bus",
+    kit_example!("Sensors", "kit-i2c-scan", "Which parts are on the bus",
         "Every address of the I2C bus is asked whether a part is there.",
         "kit_i2c_scan"),
-    kit_example!("The Liyab kit: sensors", "kit-bh1750", "Light with a BH1750",
+    kit_example!("Sensors", "kit-bh1750", "Light with a BH1750",
         "How bright it is, in lux, from a sensor on the bus.",
         "kit_bh1750"),
-    kit_example!("The Liyab kit: sensors", "kit-sht31", "Climate with an SHT31",
+    kit_example!("Sensors", "kit-sht31", "Climate with an SHT31",
         "Temperature and humidity, each checked as it arrives.",
         "kit_sht31"),
-    kit_example!("The Liyab kit: sensors", "kit-aht20", "Climate with an AHT20",
+    kit_example!("Sensors", "kit-aht20", "Climate with an AHT20",
         "Temperature and humidity from the small sensor of many modules.",
         "kit_aht20"),
-    kit_example!("The Liyab kit: sensors", "kit-bme280", "Weather with a BME280",
+    kit_example!("Sensors", "kit-bme280", "Weather with a BME280",
         "Temperature, humidity and the pressure of the air, from one sensor.",
         "kit_bme280"),
-    kit_example!("The Liyab kit: sensors", "kit-mpu6050", "Tilt with an MPU6050",
+    kit_example!("Sensors", "kit-mpu6050", "Tilt with an MPU6050",
         "Which way is down, and how fast the board is turned.",
         "kit_mpu6050"),
-    kit_example!("The Liyab kit: sensors", "kit-clock", "The time from a DS3231",
+    kit_example!("Sensors", "kit-clock", "The time from a DS3231",
         "A clock with its own battery keeps the time while the board is off.",
         "kit_clock"),
-    kit_example!("The Liyab kit: sensors", "kit-hx711", "Weight with an HX711",
+    kit_example!("Sensors", "kit-hx711", "Weight with an HX711",
         "A load cell and its amplifier make a kitchen scale.",
         "kit_hx711"),
-    kit_example!("The Liyab kit: sensors", "kit-ir-remote", "A remote control",
+    kit_example!("Sensors", "kit-ir-remote", "A remote control",
         "The buttons of an infrared remote arrive as numbers.",
         "kit_ir_remote"),
-    kit_example!("The Liyab kit: sensors", "kit-encoder", "A rotary encoder",
+    kit_example!("Sensors", "kit-encoder", "A rotary encoder",
         "A knob that turns for ever, and counts its clicks both ways.",
         "kit_encoder"),
-    kit_example!("The Liyab kit: sensors", "kit-keypad", "A keypad",
+    kit_example!("Sensors", "kit-keypad", "A keypad",
         "Sixteen keys on eight pins, read a row at a time.",
         "kit_keypad"),
-    kit_example!("The Liyab kit: sensors", "kit-ads1115", "Four more analog pins",
+    kit_example!("Sensors", "kit-ads1115", "Four more analog pins",
         "An ADS1115 on the bus measures four voltages to sixteen bits.",
         "kit_ads1115"),
-    kit_example!("The Liyab kit: sensors", "kit-ina219", "Voltage and current with an INA219",
+    kit_example!("Sensors", "kit-ina219", "Voltage and current with an INA219",
         "What a circuit takes from its supply, measured on the way through.",
         "kit_ina219"),
-    kit_example!("The Liyab kit: sensors", "kit-lm75", "Temperature with an LM75",
+    kit_example!("Sensors", "kit-lm75", "Temperature with an LM75",
         "A small sensor on the bus that says the temperature to half a degree.",
         "kit_lm75"),
-    kit_example!("The Liyab kit: sensors", "kit-pir", "A motion sensor",
+    kit_example!("Sensors", "kit-pir", "A motion sensor",
         "A PIR sensor says when something warm moves in front of it.",
         "kit_pir"),
-    kit_example!("The Liyab kit: sensors", "kit-soil", "Soil moisture and other analog sensors",
+    kit_example!("Sensors", "kit-soil", "Soil moisture and other analog sensors",
         "Any sensor that answers with a voltage is read the same way.",
         "kit_soil"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-oled", "Text on an OLED",
+    kit_example!("Displays, sound and motion", "kit-oled", "Text on an OLED",
         "Words and numbers on a small screen, written as to the serial monitor.",
         "kit_oled"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-lcd", "Text on an LCD",
+    kit_example!("Displays, sound and motion", "kit-lcd", "Text on an LCD",
         "Two rows of sixteen letters, behind the small adapter most are sold with.",
         "kit_lcd"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-tm1637", "Four digits",
+    kit_example!("Displays, sound and motion", "kit-tm1637", "Four digits",
         "A number, and then a clock with a blinking colon, on a TM1637 display.",
         "kit_tm1637"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-matrix", "A square of lights",
+    kit_example!("Displays, sound and motion", "kit-matrix", "A square of lights",
         "Pictures of eight by eight dots on a MAX7219 module.",
         "kit_matrix"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-buzzer", "A tune on a buzzer",
+    kit_example!("Displays, sound and motion", "kit-buzzer", "A tune on a buzzer",
         "Notes by name, each a pin switched on and off at its pitch.",
         "kit_buzzer"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-servo", "A servo",
+    kit_example!("Displays, sound and motion", "kit-servo", "A servo",
         "A small motor that turns to an angle and holds it.",
         "kit_servo"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-stepper", "A stepper motor",
+    kit_example!("Displays, sound and motion", "kit-stepper", "A stepper motor",
         "A motor that turns by exact steps: a quarter turn, and back.",
         "kit_stepper"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-shift-register", "Eight outputs from three pins",
+    kit_example!("Displays, sound and motion", "kit-shift-register", "Eight outputs from three pins",
         "A 74HC595 turns three pins into eight, and a light runs along them.",
         "kit_shift_register"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-pcf8574", "Eight more pins over the bus",
+    kit_example!("Displays, sound and motion", "kit-pcf8574", "Eight more pins over the bus",
         "A PCF8574 gives eight pins for two wires: a light on one, a button on another.",
         "kit_pcf8574"),
-    kit_example!("The Liyab kit: displays, sound and motion", "kit-relay", "A relay",
+    kit_example!("Displays, sound and motion", "kit-relay", "A relay",
         "A pin switches something that a pin could never drive itself.",
         "kit_relay"),
-    kit_example!("The Liyab kit: small projects", "kit-thermometer", "A thermometer with a screen",
+    kit_example!("Small projects", "kit-thermometer", "A thermometer with a screen",
         "A DHT22 measures and an OLED shows it: two parts in one program.",
         "kit_thermometer"),
-    kit_example!("The Liyab kit: small projects", "kit-parking", "A parking sensor",
+    kit_example!("Small projects", "kit-parking", "A parking sensor",
         "The nearer the wall, the faster the beeps.",
         "kit_parking"),
-    kit_example!("The Liyab kit: small projects", "kit-night-light", "A night light",
+    kit_example!("Small projects", "kit-night-light", "A night light",
         "A light that comes on by itself when it gets dark.",
         "kit_night_light"),
-    kit_example!("The Liyab kit: small projects", "kit-reaction", "A reaction game",
+    kit_example!("Small projects", "kit-reaction", "A reaction game",
         "The light comes on after a wait nobody can guess, and the press is timed.",
         "kit_reaction"),
-    kit_example!("The Liyab kit: small projects", "kit-desk-clock", "A desk clock",
+    kit_example!("Small projects", "kit-desk-clock", "A desk clock",
         "A clock module keeps the time and four digits show it.",
         "kit_desk_clock"),
-    kit_example!("The Liyab kit: small projects", "kit-weather-station", "A weather station",
+    kit_example!("Small projects", "kit-weather-station", "A weather station",
         "Two parts share one bus: a BME280 measures and an LCD shows it.",
         "kit_weather_station"),
-    kit_example!("The Liyab kit: small projects", "kit-knob-servo", "A knob that turns a servo",
+    kit_example!("Small projects", "kit-knob-servo", "A knob that turns a servo",
         "What a knob reads becomes the angle of a motor.",
         "kit_knob_servo"),
-    kit_example!("The Liyab kit: small projects", "kit-plant-watcher", "A plant that asks for water",
+    kit_example!("Small projects", "kit-plant-watcher", "A plant that asks for water",
         "A probe in the soil, and a beep when it is dry.",
         "kit_plant_watcher"),
 ];
@@ -243,17 +246,16 @@ static STM: &[Example] = &[
 
 /// The heading under which a first program for a board of the ESP32 family stands. The
 /// kit comes after it in the list, and everything else after the kit.
-const FIRST_STEPS: &str = "First steps";
 
 /// The examples for the ESP32 family, in the order of the list: heading by heading.
 static ESP: &[Example] = &[
-    example!("First steps", "blink", "Blink",
+    example!("Without the libraries: first steps", "blink", "Blink",
         "A light that goes on and off. The first program for any board.",
         false, "blink"),
-    example!("First steps", "hello", "Hello",
+    example!("Without the libraries: first steps", "hello", "Hello",
         "The chip writes a line to the computer every second.",
         false, "hello"),
-    example!("First steps", "button", "Button",
+    example!("Without the libraries: first steps", "button", "Button",
         "The light is on while the button is held.",
         false, "button"),
     example!("Lights and sound", "led-resistor", "An LED of your own",
@@ -510,14 +512,9 @@ static ESP: &[Example] = &[
 /// The examples there are for a board, in the order of the list.
 pub fn for_family(family: Family) -> Vec<&'static Example> {
     match family {
-        // The first programs of the lessons stay first. The kit is the short way to the
-        // same, and comes straight after them.
-        Family::EspRiscv | Family::EspXtensa => ESP
-            .iter()
-            .filter(|example| example.group == FIRST_STEPS)
-            .chain(KIT)
-            .chain(ESP.iter().filter(|example| example.group != FIRST_STEPS))
-            .collect(),
+        // Everything starts with the Liyab libraries (the owner, 13 December 2026). The
+        // same programs in the words of the chip's own crates come after them.
+        Family::EspRiscv | Family::EspXtensa => KIT.iter().chain(ESP).collect(),
         Family::Rp => KIT.iter().chain(RP).collect(),
         Family::Stm32 => KIT.iter().chain(STM).collect(),
         _ => Vec::new(),
@@ -540,10 +537,11 @@ pub fn groups(family: Family) -> Vec<(&'static str, Vec<&'static Example>)> {
     found
 }
 
-/// What a new sketch holds: the blink of the board.
+/// What a new sketch holds: the blink of the board, written with the Liyab libraries
+/// where the board has them.
 pub fn first(board: &Board) -> Option<String> {
-    find(board.family, "blink")
-        .or_else(|| find(board.family, "kit-blink"))
+    find(board.family, "kit-blink")
+        .or_else(|| find(board.family, "blink"))
         .map(|example| example.for_board(board))
 }
 
@@ -584,13 +582,16 @@ mod tests {
 
     #[test]
     fn a_new_sketch_is_the_blink_of_its_board() {
-        let board = crate::boards::find("esp32-c3-supermini").unwrap();
-        let text = first(board).unwrap();
-        assert!(text.contains("peripherals.GPIO8, Level::High"));
+        // Every board that has the Liyab libraries begins with them.
+        for id in ["esp32-c3-supermini", "esp32-s3-devkitc-1", "rp2040-zero", "pico", "bluepill"] {
+            let text = first(crate::boards::find(id).unwrap()).unwrap();
+            assert!(text.contains("use liyab::prelude::*;") && text.contains("board.led.toggle()"), "{id}");
+        }
         assert!(first(crate::boards::find("arduino-uno").unwrap()).is_none());
-        // A board that has only the kit begins with the blink of the kit.
-        let zero = first(crate::boards::find("rp2040-zero").unwrap()).unwrap();
-        assert!(zero.contains("use liyab::prelude::*;") && zero.contains("board.led.toggle()"));
+        // The blink in the words of the chip's own crates is still there, by its name.
+        let board = crate::boards::find("esp32-c3-supermini").unwrap();
+        let raw = find(board.family, "blink").unwrap().for_board(board);
+        assert!(raw.contains("peripherals.GPIO8, Level::High"));
     }
 
     #[test]
@@ -602,8 +603,8 @@ mod tests {
         };
         assert_eq!(kit(&esp), kit(&rp));
         assert!(kit(&rp).len() >= 40, "only {} examples with the kit", kit(&rp).len());
-        // The kit comes straight after the first steps, and its own first is the blink.
-        assert_eq!(groups(Family::EspRiscv)[1].1[0].id, "kit-blink");
+        // The kit comes first, and its own first is the blink.
+        assert_eq!(groups(Family::EspRiscv)[0].1[0].id, "kit-blink");
         assert_eq!(rp[0].id, "kit-blink");
         // An example without the kit names the pins as the crates of its chip do.
         let zero = crate::boards::find("rp2040-zero").unwrap();
@@ -630,7 +631,10 @@ mod tests {
     fn the_list_is_in_headings_and_each_heading_comes_once() {
         let groups = groups(Family::EspRiscv);
         assert_eq!(groups[0].0, "First steps");
-        assert_eq!(groups[0].1[0].id, "blink");
+        assert_eq!(groups[0].1[0].id, "kit-blink");
+        // After the four headings of the Liyab libraries, the same first steps without them.
+        assert_eq!(groups[4].0, "Without the libraries: first steps");
+        assert_eq!(groups[4].1[0].id, "blink");
         let total: usize = groups.iter().map(|(_, members)| members.len()).sum();
         assert_eq!(total, for_family(Family::EspRiscv).len());
         // An example of a heading never stands apart from the others of that heading.

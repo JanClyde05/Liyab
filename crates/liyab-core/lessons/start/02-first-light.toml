@@ -1,0 +1,62 @@
+id = "first-light"
+title = "Your first light"
+shelf = "start"
+minutes = 8
+about = "The blink program, written with the Liyab libraries and taken line by line: what kind of program runs on a chip, and what each part of it is for."
+sources = ["The Embedded Rust Book: no_std", "Discovery: Hello World", "Arduino: Blink, the first sketch of every board", "The Liyab kit: lib.rs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Every course on microcontrollers begins with the same program: a light that blinks. It proves that the whole chain works: your code, the compiler, the cable and the chip. Read it once before I take it apart."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "Two lines at the top say what kind of program this is. no_std means there is no operating system under it, so the big library of a PC is left out. no_main means nothing calls main for us: the chip jumps into our program by itself when it gets power."
+focus = [7, 8]
+
+[[step]]
+say = "One line brings the Liyab libraries in. Together they are called the kit. The star means everything a sketch usually wants: the board, the waits, printing, and the parts you can wire to it."
+focus = [10, 10]
+
+[[step]]
+say = "This word marks where the program starts. The arrow and the exclamation mark say that main never returns. A chip has nothing to return to: when its program ends, there is nobody left to run. So main always ends in a loop."
+focus = [12, 13]
+
+[[step]]
+say = "Board start wakes the chip and hands you the board. Call it once, first thing. The word mut says the board will change: we are about to switch its light."
+focus = [14, 14]
+
+[[step]]
+say = "The board has a light, and the light can toggle. You did not have to know which pin it is on, or whether it lights when the pin is high or when it is low. The kit knows that for your board."
+focus = [16, 16]
+
+[[step]]
+say = "This line waits. The number is in milliseconds, thousandths of a second, so five hundred is half a second."
+focus = [17, 17]
+
+[[step]]
+say = "Press Verify. If this is the first build for this board, it will take a few minutes: you can watch the crates go by at the bottom. I will tell you when it is done."
+show = "verify"
+key = "Ctrl+R"
+check = "builds"
+do = "Press Verify, and wait for the build to finish."
+
+[[step]]
+say = "It builds. Now change one thing: make the 500 into 100, and verify again. Changing one thing in a program that works, and seeing what happens, is how this is learned."
+check = "built:wait_ms(100)"
+do = "Change wait_ms(500) to wait_ms(100) and verify."
+focus = [17, 17]
+
+[[step]]
+say = "With a board plugged in and its port chosen at the top, Upload would put this on the chip, and its light would blink five times a second. Without a board you have still done what matters today: you changed a program, and Rust accepted it."
+show = "upload"
+
+[step.quiz]
+ask = "Why does main end in a loop that never stops?"
+choices = ["Because Rust requires every function to have a loop.", "Because a chip has nothing to return to: if main ended, nothing would be running.", "Because the light would be too bright otherwise."]
+right = 1
+why = "There is no operating system to go back to. The program is all there is, so it must not end."
+
+[code.blink]
+kit = "@kit-blink"

@@ -18,6 +18,24 @@ planned = [
 ]
 
 [[shelf]]
+id = "window"
+title = "The window, part by part"
+about = "A lesson for every part of Liyab: what it is for, where it is, and the key that does the same. Lia points at each thing as she speaks of it, and opens it for you."
+planned = [
+  "Liyab on a second screen, and at other sizes of text",
+]
+
+[[shelf]]
+id = "libraries"
+title = "The Liyab libraries"
+about = "The short words that come with Liyab, one library at a time: the board, the light, the button, pins, time, the bus and the twenty five parts. Then what is under them, and how to write one."
+planned = [
+  "The sound of a buzzer: notes, tunes and silence",
+  "Numbers on a display: four digits and a square of lights",
+  "Weight, current and the finer converter",
+]
+
+[[shelf]]
 id = "rust"
 title = "Rust from nothing, on a chip"
 about = "The language, in the order of The Rust Programming Language, but every idea is seen on a light or in the serial monitor instead of on a PC."

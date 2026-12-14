@@ -1,0 +1,110 @@
+# The light and the pointer of a lesson, the lessons on the window itself, the simulator
+# read step by step, and the Liyab libraries asked about. Nothing here opens a port or
+# writes to a board.
+board rp2040-zero
+wait 0.5
+# The bar at the top: the light goes from part to part, with the key beside it.
+lesson the-bar-at-the-top
+wait 1.4
+expect light logo, on the screen
+shot scratch\shots\16-light-on-the-mark.png
+next
+wait 0.4
+shot scratch\shots\16-pointer-on-its-way.png
+wait 1.4
+expect light verify, on the screen
+shot scratch\shots\16-light-on-verify.png
+step 7
+wait 1.6
+expect light focus, on the screen
+shot scratch\shots\16-light-on-focus-with-its-key.png
+# A lesson opens a list by itself: the pointer goes to the rail first, and presses.
+lesson the-lists
+step 4
+wait 0.7
+expect light rail.examples, on the screen
+shot scratch\shots\16-pointer-goes-to-the-rail.png
+wait 3.6
+expect light list, on the screen
+shot scratch\shots\16-the-list-it-opened.png
+# A step that asks the student to open a list is ticked when the list is opened.
+rail tools
+step 9
+wait 0.6
+expect bar Click Examples, in the row of pictures at the left.
+rail examples
+wait 0.3
+expect bar Step 9 of 10. Read what Lia says, then press Next.
+# Stepping through: the lesson starts the simulator, steps it, and says what to read.
+lesson step-through
+step 3
+wait 5.6
+expect debug Step 3, line 11: wait = 400
+expect light sim.now, on the screen
+shot scratch\shots\16-simulator-a-name-is-given-a-value.png
+next
+wait 6.4
+expect debug Step 6, line 14: Wait 400 ms
+expect light sim.values, on the screen
+shot scratch\shots\16-simulator-the-facts-of-a-moment.png
+next
+wait 5.2
+expect debug Step 8, line 16: wait = 300
+shot scratch\shots\16-simulator-a-value-has-changed.png
+# Now the student steps: the step is ticked when the simulator has got as far as asked.
+next
+wait 4.4
+expect debug Step 8, line 16: wait = 300
+expect bar Press Step (F10) until the light goes off.
+shot scratch\shots\16-simulator-your-turn.png
+advance 2
+wait 0.3
+expect debug Step 10, line 13: The light goes off
+expect bar Step 6 of 10. Read what Lia says, then press Next.
+next
+wait 1.6
+expect light sim.tiles, on the screen
+shot scratch\shots\16-simulator-the-row-of-tiles.png
+next
+wait 1.6
+expect light sim.controls, on the screen
+shot scratch\shots\16-simulator-its-buttons-and-keys.png
+# Finding a mistake: the test is read in the words of the sketch.
+lesson finding-a-mistake
+step 3
+wait 6.6
+expect debug Step 9, line 17: blinks == 3 is false: the block is skipped
+shot scratch\shots\16-simulator-the-count-that-never-moves.png
+# The card of a library has its words, each with what its source says of it.
+lesson the-libraries-list
+step 4
+wait 6.2
+expect light list, on the screen
+expect bar Servo. A hobby servo, turned to an angle.
+shot scratch\shots\16-the-words-of-a-library.png
+# A lesson that has the Ask tab in front still says its step, and has its way on.
+lesson lia-and-ask
+step 7
+wait 3.6
+expect bar Type a question in the box under Ask, and press Enter.
+shot scratch\shots\16-a-lesson-on-the-ask-tab.png
+ask what is wait_ms?
+wait 0.4
+expect bar Step 7 of 9. Read what Lia says, then press Next.
+leave
+# Ask answers from the source of the libraries: a word, and a part.
+ask what does turn_to do
+wait 0.6
+expect ask turn_to · a word of Servo
+expect ask servo.turn_to(degrees: u32, hold_ms: u32)
+shot scratch\shots\16-ask-about-a-word.png
+ask servo
+wait 0.6
+expect ask Servo · a Liyab library
+expect ask power it from 5 V
+shot scratch\shots\16-ask-about-a-part.png
+# The list of ports, with a padlock beside each.
+ports
+wait 0.6
+shot scratch\shots\16-the-list-of-ports.png
+quit

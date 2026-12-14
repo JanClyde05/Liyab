@@ -1,0 +1,40 @@
+id = "the-button"
+title = "The button"
+shelf = "libraries"
+minutes = 5
+about = "Is it pressed now, was it pressed since I last asked, and wait for a press: three words, with the bouncing of the contacts already dealt with."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Ganssle: A Guide to Debouncing"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A button looks simple and is not. Its contacts bounce for a few thousandths of a second, so one press can look like five. The button of the libraries has that dealt with."
+code = "button"
+show = "editor"
+
+[[step]]
+say = "Is pressed says whether it is held down at this moment. Here it sets the light: on for as long as you hold the button."
+focus = [21, 21]
+
+[[step]]
+say = "Was pressed is true once for each press, however long the button is held. That is the one to count with. Ask it often, every few thousandths of a second."
+focus = [17, 20]
+
+[[step]]
+say = "There is a third word, wait for press. It stops the program until the button has gone down and come up again. It suits a program that does one thing for each press."
+
+[[step]]
+say = "For a button of your own there is Button at, with a pin. Wire the button between that pin and ground. No resistor is needed: the pin is held high from inside the chip."
+
+[[step]]
+say = "You can try a button without having one. The simulator has a switch for the button of the board. Step through this sketch, flip the switch, and watch the count go up."
+show = "output"
+act = "debug"
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.button]
+kit = "@kit-button"

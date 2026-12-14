@@ -106,6 +106,14 @@ impl App {
                 vec2(segment, track.height()),
             );
             let response = ui.interact(rect, egui::Id::new(("side", title)), Sense::click());
+            self.places.insert(
+                match tab {
+                    Side::Lia => "side.lia",
+                    Side::Ask => "side.ask",
+                    Side::Board => "side.board",
+                },
+                rect,
+            );
             let selected = tab == self.side;
             let ink = if selected || response.hovered() {
                 theme::TEXT
@@ -181,8 +189,26 @@ impl App {
             }
             top = stage.min_rect().bottom() + if head_pinned { 10.0 } else { 5.0 };
         }
-        let foot = if in_lesson { NAV_HEIGHT } else { 0.0 };
-        let gap = if in_lesson { 7.0 } else { 1.0 };
+        // A lesson that has brought another tab forward still says its step, and still
+        // has its way on, at the foot of the panel. Her words are never out of sight, and
+        // nobody is left without a Next.
+        let away = self.lesson.is_some() && self.side != Side::Lia;
+        let said = self.lesson.as_ref().filter(|_| away).map(|run| {
+            let step = run.current();
+            let mut text = step.say.clone();
+            if let Some(task) = &step.task {
+                text += "\n\nYour turn: ";
+                text += task;
+            }
+            (text, run.step + 1, run.lesson.steps.len())
+        });
+        let said_height = said.as_ref().map_or(0.0, |(text, _, _)| {
+            let wide = whole.width() - 24.0;
+            let words = ui.fonts(|fonts| fonts.layout(text.clone(), theme::body(12.0), theme::TEXT, wide));
+            words.size().y + 44.0
+        });
+        let foot = if in_lesson || away { NAV_HEIGHT } else { 0.0 } + said_height;
+        let gap = if in_lesson || away { 7.0 } else { 1.0 };
         let notice = Rect::from_min_size(
             pos2(
                 whole.left(),
@@ -257,8 +283,35 @@ impl App {
                 theme::TEXT_DIM,
             );
         }
-        if in_lesson {
-            let place = Rect::from_min_max(pos2(whole.left(), whole.bottom() - foot), whole.max);
+        if in_lesson || away {
+            let place = Rect::from_min_max(
+                pos2(whole.left(), whole.bottom() - NAV_HEIGHT),
+                whole.max,
+            );
+            if let Some((text, step, steps)) = &said {
+                let card = Rect::from_min_max(
+                    pos2(whole.left(), whole.bottom() - foot),
+                    pos2(whole.right(), place.top() - 6.0),
+                );
+                ui.painter()
+                    .rect_filled(card, theme::radius(10), theme::PANEL_RAISED);
+                ui.painter().rect_stroke(
+                    card,
+                    theme::radius(10),
+                    Stroke::new(1.0, theme::with_alpha(theme::EMBER, 0.5)),
+                    egui::StrokeKind::Inside,
+                );
+                let mut inside = ui.new_child(
+                    egui::UiBuilder::new().max_rect(card.shrink2(vec2(12.0, 8.0))),
+                );
+                widgets::words(
+                    &mut inside,
+                    &format!("Lia, step {step} of {steps}"),
+                    theme::medium(11.0),
+                    theme::EMBER,
+                );
+                widgets::words(&mut inside, text, theme::body(12.0), theme::TEXT);
+            }
             self.lesson_nav(ui, place);
         }
         ui.advance_cursor_after_rect(whole);
@@ -328,6 +381,13 @@ impl App {
                 }
                 ui.add_space(4.0);
                 if !self.buffer.is_nothing() {
+                    // Where the two buttons will be, so that a lesson can point at each.
+                    let row = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), 34.0));
+                    let half = (row.width() + 6.0) / 2.0;
+                    let size = vec2(half - 6.0, row.height());
+                    self.places.insert("explain", Rect::from_min_size(row.min, size));
+                    self.places
+                        .insert("step-through", Rect::from_min_size(row.min + vec2(half, 0.0), size));
                     match widgets::action_row(
                         ui,
                         &[(Icon::Code, "Explain code"), (Icon::Debug, "Step through")],
@@ -661,6 +721,15 @@ impl App {
                     .map(|index| LIBRARIES[index].name.to_owned())
                     .unwrap_or_default();
             }
+            if let Some(index) = reply.kit {
+                if widgets::button(ui, Some(Icon::Spark), "Its card", Look::Quiet, true)
+                    .on_hover_text("Open it in the Libraries list, with its example")
+                    .clicked()
+                {
+                    self.show_kit_library(index);
+                    self.studio.bring_kit_into_view = true;
+                }
+            }
             if let Some(lesson) = reply
                 .lesson
                 .and_then(lessons::find)
@@ -831,6 +900,7 @@ impl App {
     /// every step, however much the step says, so a lesson can be gone through without
     /// looking for the button each time.
     fn lesson_nav(&mut self, ui: &mut Ui, place: Rect) {
+        self.places.insert("lesson.nav", place);
         let Some(run) = &self.lesson else {
             return;
         };
@@ -1408,13 +1478,17 @@ impl App {
                     .color(theme::TEXT_DIM),
             );
             widgets::tag(ui, board.standing.word(), standing_colour(board.standing));
+            // A kind of board that a real one has run a program on says so.
+            if board.has_run() {
+                widgets::tag(ui, "Ran on a real board", theme::EMBER);
+            }
         });
         ui.add_space(4.0);
         widgets::words(ui, board.about, theme::body(12.5), theme::TEXT);
         ui.add_space(2.0);
         widgets::words(
             ui,
-            board.standing.sentence(),
+            &board.standing_sentence(),
             theme::body(12.0),
             theme::TEXT_DIM,
         );

@@ -1,0 +1,57 @@
+id = "the-lists"
+title = "The six lists at the left"
+shelf = "window"
+minutes = 5
+about = "Lessons, examples, libraries, sketches, boards and tools: what is in each list, and how to find something in it."
+sources = ["Arduino IDE 2: sketchbook, boards manager and library manager (docs.arduino.cc)", "docs/research/09-know-your-tool-courses.md"]
+families = ["any"]
+
+[[step]]
+say = "At the left is a rail of six lists. A click opens one. A second click on the same one closes it again, which gives the editor more room."
+show = "rail"
+
+[[step]]
+say = "Lessons is where you are now. The shelves are in the order of a course, each lesson says how long it takes, and a tick marks the ones you have finished."
+show = "list"
+act = "rail lessons"
+
+[[step]]
+say = "Every list has a search box. Type a few letters of what you are looking for, and only what matches stays."
+show = "list.search"
+act = "rail lessons"
+
+[[step]]
+say = "Examples are sketches that already work, in groups. A click puts one in the editor. Change it and save, and it becomes a sketch of your own. The example stays as it was."
+show = "list"
+act = "rail examples"
+
+[[step]]
+say = "Libraries holds the Liyab libraries, each with the few lines that use it, and the crates other people have published. There is a lesson about this list further down."
+show = "list"
+act = "rail libraries"
+
+[[step]]
+say = "Sketches are your own programs. They are kept in a folder called Liyab in your documents, one file each."
+show = "list"
+act = "rail sketches"
+
+[[step]]
+say = "Boards lists every board I know: the ones I can build for, the ones that are planned, and the ones Rust cannot program yet, with the reason."
+show = "list"
+act = "rail boards"
+
+[[step]]
+say = "Tools looks at what is installed on this computer and says what a board still needs, with the command that gets it. The settings are there too."
+show = "list"
+act = "rail tools"
+
+[[step]]
+say = "Now you. The Tools list is open. Open the Examples yourself: it is the second picture from the top."
+show = "rail.examples"
+check = "did:rail examples"
+do = "Click Examples, in the row of pictures at the left."
+
+[[step]]
+say = "That is all six. I will put the lessons back."
+show = "rail.lessons"
+act = "rail lessons"

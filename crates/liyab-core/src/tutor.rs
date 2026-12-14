@@ -1,7 +1,8 @@
 //! Local, retrieval-based tutor. The sparse model is fitted once on the bundled
 //! examples and lesson text. No sketch, diagnostic or prompt enters the training
 //! data. A reply is an authored note or a fact from the current IDE state.
-use crate::{boards::Board, debug, explain, lessons, project::LIBRARIES, runner::Diagnostic};
+use crate::project::{KIT_BOARD_GROUP, KIT_LIBRARIES, LIBRARIES};
+use crate::{boards::Board, debug, explain, kit_guide, lessons, runner::Diagnostic};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
@@ -20,6 +21,8 @@ pub struct Answer {
     pub line: Option<usize>,
     pub lesson: Option<&'static str>,
     pub library: Option<usize>,
+    /// The Liyab library the answer is about, counted as the Libraries list counts them.
+    pub kit: Option<usize>,
     pub simulate: bool,
     pub show_board: bool,
 }
@@ -343,6 +346,11 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
             }
         }
     }
+    // The Liyab libraries come first: a part or a word of theirs is answered from their
+    // own source.
+    if let Some(answer) = kit_answer(question) {
+        return answer;
+    }
     for (index, library) in LIBRARIES.iter().enumerate() {
         if terms.is_superset(&self::terms(library.name)) {
             return library_answer(index, cx.source);
@@ -365,15 +373,24 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
             };
             let kind = if led.on_board { "On-board LED" } else { "External LED with a resistor" };
             let level = if led.lit_when_low { "low" } else { "high" };
+            let mut text = format!("{kind}: {}. Driving it {level} turns it on. The other level turns it off.", led.pin);
+            // A sketch written with the Liyab libraries does not name the pin: it says
+            // board.led, and the library knows the rest.
+            let in_the_sketch = source_line(cx.source, led.pin).or_else(|| {
+                let line = source_line(cx.source, "board.led")?;
+                text.push_str(" In this sketch it is board.led: the Liyab libraries know the pin and which level lights it, so board.led.on() lights it on every board.");
+                Some(line)
+            });
             Answer {
                 show_board: true,
-                line: source_line(cx.source, led.pin),
-                ..Answer::new(board.name, format!("{kind}: {}. Driving it {level} turns it on. The other level turns it off.",led.pin)).lesson("your-first-light")
+                line: in_the_sketch,
+                ..Answer::new(board.name, text).lesson("your-first-light")
             }
         }
         Some(Intent::Speed) => {
             let line = source_line(cx.source, "delay_millis(")
-                .or_else(|| source_line(cx.source, "delay_ms("));
+                .or_else(|| source_line(cx.source, "delay_ms("))
+                .or_else(|| source_line(cx.source, "wait_ms("));
             let tip = if line.is_some() {
                 "Try reducing the wait in the blink loop. With one toggle every 250 ms, the LED completes two cycles per second. Verify after editing."
             } else {
@@ -389,6 +406,96 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
         Some(Intent::Note(title, text, lesson)) => Answer { lesson, ..Answer::new(title, text) },
         Some(Intent::Step(lesson, i)) => Answer::new(format!("{} · step {}", lesson.title, i + 1), &lesson.steps[i].say).lesson(&lesson.id),
         None => Answer::new("I need one more clue", "I can look up a library, a compiler code or a topic from my lessons. Try ‘explain my sketch’, ‘line 21’ or ‘which LED pin?’"),
+    }
+}
+
+/// A question that names a part of the Liyab libraries, or one of their words, is
+/// answered from the source of the libraries: what the part needs, the lines that use it,
+/// and what each of its words does.
+fn kit_answer(question: &str) -> Option<Answer> {
+    let asked: Vec<String> = question
+        .to_ascii_lowercase()
+        .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '!'))
+        .filter(|word| !word.is_empty())
+        .map(str::to_owned)
+        .collect();
+    // A crate of the same name is another thing, and has an answer of its own.
+    let of_a_crate = ["crate", "crates", "cargo", "version", "dependency"];
+    if asked.iter().any(|word| of_a_crate.contains(&word.as_str())) {
+        return None;
+    }
+    // A word with an underscore or an exclamation mark names itself beyond doubt.
+    for word in asked.iter().filter(|word| word.contains('_') || word.ends_with('!')) {
+        let words = kit_guide::named(word);
+        if !words.is_empty() {
+            return Some(word_answer(&words));
+        }
+    }
+    // The name of a part, as its library has it or as it is sold: servo, oled, sg90.
+    let joined = asked.join("");
+    for (index, library) in KIT_LIBRARIES.iter().enumerate() {
+        if library.group == KIT_BOARD_GROUP {
+            continue;
+        }
+        let word = library.word.to_ascii_lowercase();
+        let by_name = if word.len() >= 5 {
+            joined.contains(&word)
+        } else {
+            asked.contains(&word)
+        };
+        let by_number = asked.iter().any(|word| {
+            word.len() >= 4 && word.bytes().any(|byte| byte.is_ascii_digit()) && library.known_as(word)
+        });
+        if by_name || by_number {
+            return Some(part_answer(index));
+        }
+    }
+    None
+}
+
+/// What one of the Liyab libraries is, in an answer.
+fn part_answer(index: usize) -> Answer {
+    let library = &KIT_LIBRARIES[index];
+    let mut text = format!("{} It needs {}.", library.blurb, library.wires);
+    if let Some(part) = kit_guide::part(library.word) {
+        // What it needs beyond its wires is the second thing its source says of it.
+        if let Some((_, needs)) = part.says.split_once("\n\n") {
+            text.push(' ');
+            text += &needs.replace("\n\n", " ");
+        }
+    }
+    text += "\n\nIn a sketch, after the board is started:\n";
+    text += library.sample;
+    text += "\n\nIts words:";
+    for word in kit_guide::words_of(library) {
+        text += &format!("\n{}: {}", word.written, word.says.replace("\n\n", " "));
+    }
+    if LIBRARIES.iter().any(|lib| lib.name.eq_ignore_ascii_case(library.word)) {
+        text += "\n\nThere is a crate of the same name as well, on the same list under Crates.";
+    }
+    Answer {
+        kit: Some(index),
+        ..Answer::new(format!("{} · a Liyab library", library.name), text)
+    }
+}
+
+/// What a word of the Liyab libraries does, in an answer. A word that several parts have
+/// is given for each of them.
+fn word_answer(words: &[&'static kit_guide::Word]) -> Answer {
+    let first = words[0];
+    let text = words
+        .iter()
+        .map(|word| format!("{}\n{}", word.written, word.says))
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    let title = match (first.owner.as_str(), words.len()) {
+        ("", _) => format!("{} · a word of the Liyab libraries", first.name),
+        (owner, 1) => format!("{} · a word of {owner}", first.name),
+        (_, count) => format!("{} · a word of {count} parts", first.name),
+    };
+    Answer {
+        kit: kit_guide::library_of(&first.owner),
+        ..Answer::new(title, text)
     }
 }
 
@@ -446,8 +553,11 @@ mod tests {
 
     #[test]
     fn responds_to_the_current_sketch_and_board() {
+        // A new sketch is written with the Liyab libraries: the answer names the pin of
+        // the board all the same, and the line that says board.led.
         let led = question("Why is the LED inverted?");
         assert!(led.text.contains("GPIO8") && led.text.contains("low"));
+        assert!(led.text.contains("board.led"), "{}", led.text);
         assert!(led.line.is_some());
         assert!(question("How can I speed up blinking?").line.is_some());
         assert!(question("Explain my sketch").simulate);
@@ -472,11 +582,41 @@ mod tests {
     #[test]
     fn shelf_is_searchable_without_networking() {
         for (index, library) in LIBRARIES.iter().enumerate() {
+            // A part may have a Liyab library and a crate of one name. The Liyab library
+            // comes first, and the crate is asked for as a crate.
             assert_eq!(
-                question(&format!("How do I use {}?", library.name)).library,
-                Some(index)
+                question(&format!("How do I use the crate {}?", library.name)).library,
+                Some(index),
+                "{}",
+                library.name
             );
         }
+    }
+
+    #[test]
+    fn a_part_or_a_word_of_the_liyab_libraries_is_answered_from_their_source() {
+        let servo = question("How do I use the servo?");
+        assert_eq!(servo.title, "Servo · a Liyab library");
+        assert_eq!(KIT_LIBRARIES[servo.kit.unwrap()].word, "Servo");
+        assert!(servo.text.contains("It needs one pin."), "{}", servo.text);
+        assert!(servo.text.contains("power it from 5 V"), "{}", servo.text);
+        assert!(servo.text.contains("servo.turn_to(degrees: u32, hold_ms: u32): Turns to an angle"));
+        assert_eq!(question("shift register").title, "ShiftRegister · a Liyab library");
+        assert_eq!(question("is there an OLED?").title, "Oled · a Liyab library");
+
+        let word = question("what does turn_to do");
+        assert_eq!(word.title, "turn_to · a word of Servo");
+        assert!(word.text.starts_with("servo.turn_to(degrees: u32, hold_ms: u32)\n"), "{}", word.text);
+        assert_eq!(question("go_to").title, "go_to · a word of 2 parts");
+        let alone = question("what is wait_ms?");
+        assert_eq!(alone.title, "wait_ms · a word of the Liyab libraries");
+        assert_eq!(KIT_LIBRARIES[alone.kit.unwrap()].name, "Time and printing");
+        assert_eq!(question("println!").title, "println! · a word of the Liyab libraries");
+
+        // What is asked of the sketch and the board keeps its own answer.
+        assert!(question("Why is the LED inverted?").kit.is_none());
+        assert!(question("How can I speed up blinking?").kit.is_none());
+        assert!(question("delay_ms").kit.is_none());
     }
 
     #[test]

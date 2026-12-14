@@ -1,6 +1,6 @@
 id = "many-parts-one-bus"
 title = "Many parts on one bus"
-shelf = "start"
+shelf = "libraries"
 minutes = 7
 about = "The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once."
 sources = ["NXP UM10204, the I2C-bus specification", "crates/liyab-core/kit/src/soft_i2c.rs"]

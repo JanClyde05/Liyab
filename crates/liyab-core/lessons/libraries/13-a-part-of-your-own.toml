@@ -1,0 +1,92 @@
+id = "a-part-of-your-own"
+title = "A part of your own"
+shelf = "libraries"
+minutes = 6
+about = "A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "The Rust Programming Language: structs and method syntax", "The Embedded Rust Book: design patterns for drivers"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Every Liyab library is made the same way, and you can make one like them. This sketch has a part of its own: a traffic light."
+code = "own"
+show = "editor"
+
+[[step]]
+say = "A struct holds what the part is made of. Here that is three lights."
+focus = [12, 16]
+
+[[step]]
+say = "New takes the pins and gives back the part, ready to use. That is the first half of every library: make it from its pins."
+focus = [20, 28]
+
+[[step]]
+say = "And a method says what the part can do, in a word that means something to whoever reads the sketch. Ampersand mut self says: this changes the part."
+focus = [31, 40]
+
+[[step]]
+say = "Now main reads like a sentence. That is the whole point of a library. The sketch says what happens, and the part knows how."
+focus = [45, 50]
+
+[[step]]
+say = "The sensors and the screens of Liyab are written in this manner, in the folder called liyab beside your sketch. Reading one of them is the best lesson in writing your own."
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.own]
+kit = '''
+//! A part of your own, in the manner of the Liyab libraries: three lights that know
+//! how to be a traffic light.
+//!
+//! Wiring: LEDs on {{PIN_A}}, {{PIN_B}} and {{PIN_C}}, each through a resistor to GND.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+/// Three lights, and the order a traffic light shows them in.
+struct TrafficLight {
+    red: Light,
+    amber: Light,
+    green: Light,
+}
+
+impl TrafficLight {
+    /// A traffic light on three pins. It starts on red.
+    fn new(red: Pin, amber: Pin, green: Pin) -> TrafficLight {
+        let mut made = TrafficLight {
+            red: Light::at(red),
+            amber: Light::at(amber),
+            green: Light::at(green),
+        };
+        made.red.on();
+        made
+    }
+
+    /// Goes once round: green, amber, and back to red.
+    fn go(&mut self, green_ms: u32) {
+        self.red.off();
+        self.green.on();
+        wait_ms(green_ms);
+        self.green.off();
+        self.amber.on();
+        wait_ms(1000);
+        self.amber.off();
+        self.red.on();
+    }
+}
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let mut lights = TrafficLight::new(board.pin(PIN_A), board.pin(PIN_B), board.pin(PIN_C));
+    loop {
+        wait_ms(3000);
+        lights.go(4000);
+    }
+}
+'''

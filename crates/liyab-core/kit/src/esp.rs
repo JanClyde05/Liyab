@@ -14,9 +14,11 @@ use esp_hal::time::Instant;
 pub use esp_hal::main as entry;
 
 // What the loader of the chip reads before it starts a program: its name and its version.
+// The name is the same for every sketch: this library is compiled once for a board and
+// every sketch for that board is linked to it, so it cannot know which sketch it is in.
 esp_bootloader_esp_idf::esp_app_desc!(
     "0.1.0",
-    crate::board::SKETCH,
+    "liyab-sketch",
     esp_bootloader_esp_idf::BUILD_TIME,
     esp_bootloader_esp_idf::BUILD_DATE,
     esp_bootloader_esp_idf::ESP_IDF_COMPATIBLE_VERSION,

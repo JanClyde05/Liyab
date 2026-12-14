@@ -3,6 +3,7 @@
 //! The window is drawn from this state sixty times a second (`ui_*.rs`); nothing here
 //! draws. A build runs beside the application and is asked for news once a frame.
 
+use crate::guide::Guide;
 use crate::highlight::Highlighter;
 use crate::motion::Want;
 use crate::script::Command;
@@ -212,6 +213,8 @@ pub struct LessonRun {
     pub passed_before: u32,
     pub failed_before: u32,
     pub uploads_before: u32,
+    /// How many questions Lia had been asked when the step was shown.
+    pub asks_before: u32,
     /// Whether what the step asks for was seen to be done. It stays done.
     pub ticked: bool,
     /// The choice picked for the step's question.
@@ -336,6 +339,12 @@ pub struct App {
     pub notice: Option<(String, f64)>,
     /// Where things are on the screen, so a lesson can point at them.
     pub places: HashMap<&'static str, egui::Rect>,
+    /// How many questions Lia has been asked in this run.
+    pub asks: u32,
+    /// A script asked for the list of ports to be opened, for a picture of it.
+    pub open_port_list: bool,
+    /// The light and the pointer of the step that is open.
+    pub guide: Guide,
 
     script: VecDeque<Command>,
     /// What a script is typing into the editor, and when its next key goes down.
@@ -377,10 +386,15 @@ impl App {
             boards::find("esp32-c3-supermini").expect("the first board is listed")
         });
         let ports = ports::list();
-        let port = if ports.iter().any(|port| port.name == settings.port) {
+        // The port of the last run is taken again, unless it has been locked since. A
+        // locked port is never chosen.
+        let remembered = ports
+            .iter()
+            .any(|port| port.name == settings.port && !port.locked_by(&settings.locked_ports));
+        let port = if remembered {
             settings.port.clone()
         } else {
-            ports::likely(&ports)
+            ports::likely(&ports, &settings.locked_ports)
                 .map(|port| port.name.clone())
                 .unwrap_or_default()
         };
@@ -441,6 +455,9 @@ impl App {
             plot_names: Vec::new(),
             notice: None,
             places: HashMap::new(),
+            asks: 0,
+            open_port_list: false,
+            guide: Guide::default(),
             script: args.commands.into(),
             keys_to_type: VecDeque::new(),
             next_key: 0.0,
@@ -792,7 +809,7 @@ impl App {
             self.say(format!(
                 "{}. {} {}",
                 board.name,
-                board.standing.sentence(),
+                board.standing_sentence(),
                 board.lacks
             ));
         }
@@ -828,7 +845,7 @@ impl App {
                 Standing::NoRust => format!("Rust cannot program the {}. The Board tab on the right says why, and what to take instead.", board.name),
                 _ => format!("Liyab cannot build for the {} yet. The Board tab on the right says what it still needs.", board.name),
             };
-            let mut whole = vec![board.standing.sentence().to_string()];
+            let mut whole = vec![board.standing_sentence()];
             whole.extend(sentences(board.lacks));
             return Some(Blocked {
                 short,
@@ -905,7 +922,7 @@ impl App {
             format!("Building {} for the {}.", self.buffer.name, self.board.name),
         );
         if self.first_build {
-            self.tell(Tone::Ours, "This is the first build for this chip, so every crate it needs is built once. That takes minutes. After it, a build takes seconds.");
+            self.tell(Tone::Ours, "This is the first build for this board, so every crate it needs is built once. That takes minutes. After it, a build takes seconds.");
         }
         match runner::build(&project, &self.found) {
             Ok(job) => {
@@ -1047,7 +1064,7 @@ impl App {
                 ));
             } else if self.takes_a_file() {
                 self.say(format!(
-                    "It builds.{size} Press Upload, then hold the BOOT button of the board and plug it in: it shows up as a drive and takes the program."
+                    "It builds.{size} Press Upload. A board that already runs a program of the Liyab libraries becomes a drive by itself and takes it. If no drive shows up, hold the BOOT button while you plug the board in."
                 ));
             } else if self.port.is_empty() {
                 self.say(format!(
@@ -1158,11 +1175,61 @@ impl App {
         self.board.upload == liyab_core::boards::Upload::Uf2
     }
 
+    /// Whether a port is locked: by its name, as it is listed now.
+    pub fn is_locked(&self, name: &str) -> bool {
+        self.ports
+            .iter()
+            .any(|port| port.name == name && port.locked_by(&self.settings.locked_ports))
+    }
+
+    /// What is said when something would have used a locked port.
+    fn locked_words(name: &str) -> String {
+        format!("{name} is locked, so Liyab does not open it or send anything to it. The lock is in the list of ports at the top: click the padlock to take it off.")
+    }
+
+    /// Locks a port, or takes its lock off. A locked port is never opened, never sent
+    /// to, and never chosen: it is for a board that is busy with something else.
+    pub fn toggle_port_lock(&mut self, name: &str) {
+        let Some(port) = self.ports.iter().find(|port| port.name == name) else {
+            return;
+        };
+        let identity = port.identity();
+        if let Some(at) = self.settings.locked_ports.iter().position(|locked| *locked == identity) {
+            self.settings.locked_ports.remove(at);
+            if self.port.is_empty() {
+                self.port = name.to_string();
+            }
+            self.note(format!("{name} is unlocked. Liyab may use it again."));
+        } else {
+            self.settings.locked_ports.push(identity);
+            if self.monitor.as_ref().is_some_and(|monitor| monitor.port == name) {
+                // It was being listened to: that ends now.
+                self.monitor = None;
+            }
+            if self.port == name {
+                self.port = ports::likely(&self.ports, &self.settings.locked_ports)
+                    .map(|port| port.name.clone())
+                    .unwrap_or_default();
+            }
+            self.note(format!("{name} is locked. Liyab will not open it or send a program to it, until you unlock it."));
+        }
+        // A lock is kept at once, not only when the window closes: it is there to be
+        // relied on.
+        if !self.scripted {
+            let _ = self.settings.save(&self.paths.settings());
+        }
+    }
+
     /// Puts the program that was built on the board.
     fn upload_now(&mut self) {
         let Some(program) = self.program.clone() else {
             return;
         };
+        if self.is_locked(&self.port) {
+            let words = Self::locked_words(&self.port);
+            self.upload_failed(words);
+            return;
+        }
         match upload::command(self.board, &program, &self.port, &self.found) {
             Ok((command, written)) => {
                 self.push(Tone::Ours, format!("Putting it on the board: {written}"));
@@ -1238,6 +1305,10 @@ impl App {
     pub fn open_monitor(&mut self) {
         if self.port.is_empty() {
             self.note("No port is chosen. Plug the board in and pick its port at the top.");
+            return;
+        }
+        if self.is_locked(&self.port) {
+            self.note(Self::locked_words(&self.port));
             return;
         }
         match Monitor::open(&self.port, 115_200) {
@@ -1318,6 +1389,7 @@ impl App {
             passed_before: 0,
             failed_before: 0,
             uploads_before: 0,
+            asks_before: 0,
             ticked: false,
             picked: None,
             loaded: Vec::new(),
@@ -1329,6 +1401,7 @@ impl App {
 
     pub fn close_lesson(&mut self) {
         self.studio.cancel();
+        self.guide.end();
         self.lesson = None;
         self.settings.lesson = None;
         self.say(HELLO.to_string());
@@ -1344,9 +1417,12 @@ impl App {
         run.passed_before = self.passed;
         run.failed_before = self.failed;
         run.uploads_before = self.uploads;
+        run.asks_before = self.asks;
         run.ticked = false;
         run.picked = None;
         let lesson = run.lesson;
+        // What the bar was saying belongs to the step before: this one has its own to say.
+        self.notice = None;
         self.settings.lesson = Some((lesson.id.clone(), step));
         self.said_at = self.now();
         // The program of a step is the one it names, or the last one named before it, so
@@ -1384,13 +1460,25 @@ impl App {
         }
         let words = lesson.steps[step].say.len() as f64;
         self.studio.present(now + (words / 20.0).clamp(4.5, 12.0), true);
-        match lesson.steps[step].show.as_deref() {
+        let shown = &lesson.steps[step];
+        match shown.show.as_deref() {
             // The tab a step points at is brought to the front. Lia's own panel is never
             // changed by a step: what she says has to stay where it can be read.
             Some("output") => self.open_tab(Tab::Output),
             Some("serial") => self.open_tab(Tab::Serial),
             _ => {}
         }
+        // The light goes to the part the step is about. What the step does itself is done
+        // by the pointer, a thing at a time, once she has said what is coming.
+        let acts = shown
+            .act
+            .as_deref()
+            .and_then(|act| crate::script::parse(act).ok())
+            .unwrap_or_default();
+        let spoken = crate::voice::seconds(&format!("{}/{}", lesson.id, step))
+            .map_or(words / 20.0, f64::from);
+        self.guide
+            .begin(shown.show.as_deref(), acts, shown.key.as_deref(), spoken, now);
     }
 
     /// Whether what the step asks the student to do has been done.
@@ -1412,6 +1500,40 @@ impl App {
                 .built_text
                 .as_deref()
                 .is_some_and(|built| squeezed(built).contains(&squeezed(&text))),
+            Some(Check::Did(what)) => self.did(&what, run.asks_before),
+        }
+    }
+
+    /// Whether the student has done a thing in the window that a step asked for: a list
+    /// opened, a tab brought forward, the simulator stepped as far as an operation, or a
+    /// question put to Lia since the step was shown.
+    fn did(&self, what: &str, asks_before: u32) -> bool {
+        let (doing, rest) = what.split_once(' ').unwrap_or((what, ""));
+        match doing {
+            "rail" => self.rail.is_some() && self.rail == Rail::named(rest),
+            "tab" => {
+                let wanted = match rest {
+                    "problems" => Tab::Problems,
+                    "serial" => Tab::Serial,
+                    "debug" => Tab::Debug,
+                    _ => Tab::Output,
+                };
+                self.workspace.dock_open && self.tab == wanted
+            }
+            "side" => {
+                let wanted = match rest {
+                    "board" => Side::Board,
+                    "ask" => Side::Ask,
+                    _ => Side::Lia,
+                };
+                self.side == wanted
+            }
+            "stepped" => {
+                let far = rest.parse::<usize>().unwrap_or(usize::MAX);
+                self.tab == Tab::Debug && self.studio.debug.index >= far
+            }
+            "asked" => self.asks > asks_before,
+            _ => false,
         }
     }
 
@@ -1437,6 +1559,7 @@ impl App {
             let title = run.lesson.title.clone();
             self.settings.mark_done(&id);
             self.lesson = None;
+            self.guide.end();
             self.settings.lesson = None;
             let then = match lessons::after(&id) {
                 Some(next) => format!("You finished {title}. The next lesson is {}.", next.title),
@@ -1491,6 +1614,7 @@ impl App {
         if text.is_empty() {
             return;
         }
+        self.asks += 1;
         self.studio.question = text.chars().take(240).collect();
         let current = self
             .trouble
@@ -1523,7 +1647,7 @@ impl App {
             Pose::Inspect
         } else if reply.library.is_some() {
             Pose::Crate
-        } else if reply.show_board {
+        } else if reply.kit.is_some() || reply.show_board {
             Pose::Chip
         } else {
             Pose::Idea
@@ -1615,7 +1739,7 @@ impl App {
                 "Building"
             };
             let first = if self.first_build && job.kind == Kind::Build {
-                " The first build for a chip takes minutes; after it, seconds."
+                " The first build for a board takes minutes; after it, seconds."
             } else {
                 ""
             };
@@ -1674,7 +1798,7 @@ impl App {
         }
         match &self.last {
             Last::Built { .. } if !self.board.can_upload() => ("It builds. Liyab cannot put it on this board itself yet: the Board tab says what does.".to_string(), Tone::Good),
-            Last::Built { .. } if self.takes_a_file() => ("It builds. Press Upload (Ctrl+U), then hold the BOOT button of the board and plug it in.".to_string(), Tone::Good),
+            Last::Built { .. } if self.takes_a_file() => ("It builds. Press Upload (Ctrl+U). If no drive shows up, hold BOOT while you plug the board in.".to_string(), Tone::Good),
             Last::Built { .. } if self.port.is_empty() => ("It builds. Plug the board in with a USB cable to put the program on it.".to_string(), Tone::Good),
             Last::Built { .. } => (format!("It builds. Press Upload (Ctrl+U) to put it on the board on {}.", self.port), Tone::Good),
             Last::Uploaded { .. } => ("It is on the board. Open the Serial tab to read what the chip says.".to_string(), Tone::Good),
@@ -1724,147 +1848,159 @@ impl App {
             let Some(command) = self.script.pop_front() else {
                 break;
             };
-            match command {
-                Command::Wait(seconds) => self.waiting_until = self.now() + seconds as f64,
-                Command::Board(id) => match boards::find(&id) {
-                    Some(board) => self.choose_board(board),
-                    None => eprintln!("script: there is no board called {id}"),
-                },
-                Command::Example(id) => self.show_example(&id),
-                Command::Lesson(id) => self.open_lesson(&id),
-                Command::Step(number) => self.show_step(number.saturating_sub(1)),
-                Command::Next => self.next_step(),
-                Command::Back => self.back_step(),
-                Command::Answer(choice) => self.answer(choice.saturating_sub(1)),
-                Command::Rail(name) => self.rail = Rail::named(&name),
-                Command::Tab(name) => {
-                    self.workspace.reveal_dock();
-                    self.tab = match name.as_str() {
-                        "problems" => Tab::Problems,
-                        "serial" => Tab::Serial,
-                        "debug" => Tab::Debug,
-                        _ => Tab::Output,
-                    }
-                }
-                Command::Focus => self.toggle_focus(),
-                Command::Closing(at) => self.begin_leaving(ctx, Some(at)),
-                Command::Tuck(share) => self.tuck = Some(Tuck::Held(share)),
-                Command::Fullscreen => {
-                    let on = !self.full_screen;
-                    self.set_full_screen(ctx, on);
-                }
-                Command::Zoom(how) => match how.as_str() {
-                    "in" => self.zoom_by(0.1),
-                    "out" => self.zoom_by(-0.1),
-                    "reset" => self.zoom_to(1.0),
-                    "fit" => self.workspace.fit_zoom = true,
-                    percent => match percent.trim_end_matches('%').trim().parse::<f32>() {
-                        Ok(percent) => self.zoom_to(percent / 100.0),
-                        Err(_) => eprintln!("script: zoom is in, out, reset, fit or a number of hundredths, not `{how}`"),
-                    },
-                },
-                Command::Drag(which, size) => {
-                    let size = (size > 0.0).then_some(size);
-                    match which.as_str() {
-                        "list" => self.settings.list_width = size,
-                        "lia" => self.settings.lia_width = size,
-                        "output" => self.settings.output_height = size,
-                        _ => eprintln!("script: drag moves the border of list, lia or output, not `{which}`"),
-                    }
-                }
-                Command::Pose(name) => {
-                    match Pose::ALL.into_iter().find(|pose| format!("{pose:?}").eq_ignore_ascii_case(&name)) {
-                        Some(pose) => self.studio.gesture(pose, self.now(), 2.4),
-                        None => eprintln!("script: Lia has no pose called `{name}`"),
-                    }
-                }
-                Command::Dock => self.toggle_dock(),
-                Command::Filter(filter) => self.workspace.lesson_filter = filter,
-                Command::Side(name) => {
-                    self.side = match name.as_str() {
-                        "board" => Side::Board,
-                        "ask" => Side::Ask,
-                        _ => Side::Lia,
-                    }
-                }
-                Command::Ask(question) => self.ask_lia(&question),
-                Command::Library(name) => {
-                    if let Some(index) = project::LIBRARIES.iter().position(|lib| lib.name == name)
-                    {
-                        self.rail = Some(Rail::Libraries);
-                        self.toggle_lib(index);
-                    } else if let Some(index) = project::KIT_LIBRARIES
-                        .iter()
-                        .position(|library| library.word == name || library.name == name)
-                    {
-                        // A Liyab library is not added: its card is opened, as a click does.
-                        self.show_kit_library(index);
-                        self.studio.bring_kit_into_view = true;
-                    } else if let Some(shelf) = Shelf::named(&name) {
-                        self.rail = Some(Rail::Libraries);
-                        self.studio.shelf = shelf;
-                    } else {
-                        eprintln!("script: unknown library {name}");
-                        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
-                        self.quitting = true;
-                    }
-                }
-                Command::Debug => self.start_debug(),
-                Command::Advance(count) => self.debug_step(count.min(256) as isize),
-                Command::Boot => self.debug_press(),
-                Command::Intro => self.open_intro(true),
-                Command::Opening(at) => self.hold_intro(at),
-                Command::LandingPreview => self.preview_landing(),
-                Command::Camera => self.studio.close_camera = !self.studio.close_camera,
-                Command::Turn(stop) => self.studio.turn.set(stop.min(24) as f32 / 24.0, self.now()),
-                Command::Gesture => {
-                    self.studio.gesture(Pose::Heart, self.now(), 2.0);
-                }
-                Command::Verify => self.verify(false),
-                Command::WaitBuild => self.waiting_for_build = true,
-                Command::Replace(old, new) => {
-                    if self.buffer.text.contains(&old) {
-                        self.buffer.text = self.buffer.text.replacen(&old, &new, 1);
-                    } else {
-                        eprintln!("script: the editor has no `{old}` to replace");
-                    }
-                }
-                Command::Type(text) => self.keys_to_type.extend(text.chars()),
-                Command::Goto(line) => self.jump_to = Some(line),
-                Command::Hear(line) => self.hear(line),
-                Command::Shot(path) => {
-                    self.shots.push_back(path);
-                    self.shot_asked = self.now();
-                    ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(
-                        egui::UserData::default(),
-                    ));
-                    // The picture is of the next frame. Nothing else happens until it has
-                    // come, and not sooner than a quarter of a second.
-                    self.waiting_until = self.now() + 0.25;
-                }
-                Command::Grow(times) => {
-                    let once = self.buffer.text.clone();
-                    self.buffer.text = once.repeat(times.max(1));
-                    self.cost = (0.0, 0);
-                    self.cost_whole = (0.0, 0);
-                }
-                Command::Cost(label) => self.write_cost(&label),
-                Command::Leave => self.close_lesson(),
-                Command::Expect(place, text) => {
-                    let found = self.says(&place);
-                    if !found.contains(&text) {
-                        // Said on the way out. The rest of the script is not run: what
-                        // follows a wrong screen says nothing about a right one.
-                        println!("expect {place} {text}\n  is not what it says. It says: {found}");
-                        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
-                        self.script.clear();
-                        self.quitting = true;
-                    }
-                }
-                Command::Quit => self.quitting = true,
-            }
+            self.carry_out(ctx, command);
         }
         ctx.request_repaint();
+    }
+
+    /// Does one thing as a user would do it: what a script asks for, and what a step
+    /// of a lesson does itself.
+    pub fn carry_out(&mut self, ctx: &egui::Context, command: Command) {
+        match command {
+            Command::Wait(seconds) => self.waiting_until = self.now() + seconds as f64,
+            Command::Board(id) => match boards::find(&id) {
+                Some(board) => self.choose_board(board),
+                None => eprintln!("script: there is no board called {id}"),
+            },
+            Command::Example(id) => self.show_example(&id),
+            Command::Lesson(id) => self.open_lesson(&id),
+            Command::Step(number) => self.show_step(number.saturating_sub(1)),
+            Command::Next => self.next_step(),
+            Command::Back => self.back_step(),
+            Command::Answer(choice) => self.answer(choice.saturating_sub(1)),
+            Command::Rail(name) => self.rail = Rail::named(&name),
+            Command::Tab(name) => {
+                self.workspace.reveal_dock();
+                self.tab = match name.as_str() {
+                    "problems" => Tab::Problems,
+                    "serial" => Tab::Serial,
+                    "debug" => Tab::Debug,
+                    _ => Tab::Output,
+                }
+            }
+            Command::Focus => self.toggle_focus(),
+            Command::Closing(at) => self.begin_leaving(ctx, Some(at)),
+            Command::Tuck(share) => self.tuck = Some(Tuck::Held(share)),
+            Command::Fullscreen => {
+                let on = !self.full_screen;
+                self.set_full_screen(ctx, on);
+            }
+            Command::Zoom(how) => match how.as_str() {
+                "in" => self.zoom_by(0.1),
+                "out" => self.zoom_by(-0.1),
+                "reset" => self.zoom_to(1.0),
+                "fit" => self.workspace.fit_zoom = true,
+                percent => match percent.trim_end_matches('%').trim().parse::<f32>() {
+                    Ok(percent) => self.zoom_to(percent / 100.0),
+                    Err(_) => eprintln!("script: zoom is in, out, reset, fit or a number of hundredths, not `{how}`"),
+                },
+            },
+            Command::Drag(which, size) => {
+                let size = (size > 0.0).then_some(size);
+                match which.as_str() {
+                    "list" => self.settings.list_width = size,
+                    "lia" => self.settings.lia_width = size,
+                    "output" => self.settings.output_height = size,
+                    _ => eprintln!("script: drag moves the border of list, lia or output, not `{which}`"),
+                }
+            }
+            Command::Pose(name) => {
+                match Pose::ALL.into_iter().find(|pose| format!("{pose:?}").eq_ignore_ascii_case(&name)) {
+                    Some(pose) => self.studio.gesture(pose, self.now(), 2.4),
+                    None => eprintln!("script: Lia has no pose called `{name}`"),
+                }
+            }
+            Command::Dock => self.toggle_dock(),
+            Command::Filter(filter) => self.workspace.lesson_filter = filter,
+            Command::Side(name) => {
+                self.side = match name.as_str() {
+                    "board" => Side::Board,
+                    "ask" => Side::Ask,
+                    _ => Side::Lia,
+                }
+            }
+            Command::Ask(question) => self.ask_lia(&question),
+            Command::Library(name) => {
+                if let Some(index) = project::LIBRARIES.iter().position(|lib| lib.name == name)
+                {
+                    self.rail = Some(Rail::Libraries);
+                    self.toggle_lib(index);
+                } else if let Some(index) = project::KIT_LIBRARIES
+                    .iter()
+                    .position(|library| library.word == name || library.name == name)
+                {
+                    // A Liyab library is not added: its card is opened, as a click does.
+                    self.show_kit_library(index);
+                    self.studio.bring_kit_into_view = true;
+                } else if let Some(shelf) = Shelf::named(&name) {
+                    self.rail = Some(Rail::Libraries);
+                    self.studio.shelf = shelf;
+                } else {
+                    eprintln!("script: unknown library {name}");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.quitting = true;
+                }
+            }
+            Command::Debug => self.start_debug(),
+            Command::Advance(count) => self.debug_step(count.min(256) as isize),
+            Command::Boot => self.debug_press(),
+            Command::Intro => self.open_intro(true),
+            Command::Opening(at) => self.hold_intro(at),
+            Command::LandingPreview => self.preview_landing(),
+            Command::Camera => self.studio.close_camera = !self.studio.close_camera,
+            Command::Turn(stop) => self.studio.turn.set(stop.min(24) as f32 / 24.0, self.now()),
+            Command::Gesture => {
+                self.studio.gesture(Pose::Heart, self.now(), 2.0);
+            }
+            Command::Verify => self.verify(false),
+            Command::WaitBuild => self.waiting_for_build = true,
+            Command::Replace(old, new) => {
+                if self.buffer.text.contains(&old) {
+                    self.buffer.text = self.buffer.text.replacen(&old, &new, 1);
+                } else {
+                    eprintln!("script: the editor has no `{old}` to replace");
+                }
+            }
+            Command::Type(text) => self.keys_to_type.extend(text.chars()),
+            Command::Goto(line) => self.jump_to = Some(line),
+            Command::Hear(line) => self.hear(line),
+            Command::Lock(name) => {
+                // The list of ports is read afresh: a script may come before the first look.
+                self.ports = ports::list();
+                self.toggle_port_lock(&name);
+            }
+            Command::Ports => self.open_port_list = true,
+            Command::Shot(path) => {
+                self.shots.push_back(path);
+                self.shot_asked = self.now();
+                ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(
+                    egui::UserData::default(),
+                ));
+                // The picture is of the next frame. Nothing else happens until it has
+                // come, and not sooner than a quarter of a second.
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::Grow(times) => {
+                let once = self.buffer.text.clone();
+                self.buffer.text = once.repeat(times.max(1));
+                self.cost = (0.0, 0);
+                self.cost_whole = (0.0, 0);
+            }
+            Command::Cost(label) => self.write_cost(&label),
+            Command::Leave => self.close_lesson(),
+            Command::Expect(place, text) => {
+                let found = self.says(&place);
+                if !found.contains(&text) {
+                    // Said on the way out. The rest of the script is not run: what
+                    // follows a wrong screen says nothing about a right one.
+                    println!("expect {place} {text}\n  is not what it says. It says: {found}");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+            }
+            Command::Quit => self.quitting = true,
+        }
     }
 
     /// What a part of the window says, so that a script can hold it to its word: the bar
@@ -1872,8 +2008,23 @@ impl App {
     /// the debugger. It is read from what the window is drawn from, not from the picture.
     fn says(&self, place: &str) -> String {
         match place {
+            "light" => self.guide.says(&self.places, self.now()),
             "bar" => self.hint().0,
             "zoom" => format!("{} %", self.settings.zoom_percent()),
+            // The port that is chosen, and the ports that are locked.
+            "port" => {
+                let locked: Vec<&str> = self
+                    .ports
+                    .iter()
+                    .filter(|port| port.locked_by(&self.settings.locked_ports))
+                    .map(|port| port.name.as_str())
+                    .collect();
+                format!(
+                    "chosen: {}; locked: {}",
+                    if self.port.is_empty() { "none" } else { &self.port },
+                    if locked.is_empty() { "none".to_string() } else { locked.join(", ") }
+                )
+            }
             "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
             "ask" => self
                 .studio
@@ -2055,9 +2206,13 @@ impl eframe::App for App {
         if self.now() - self.ports_asked > 2.0 && !self.building() {
             self.ports_asked = self.now();
             self.ports = ports::list();
-            if !self.ports.iter().any(|port| port.name == self.port) {
+            let still_there = self
+                .ports
+                .iter()
+                .any(|port| port.name == self.port && !port.locked_by(&self.settings.locked_ports));
+            if !still_there {
                 let had_one = !self.port.is_empty();
-                self.port = ports::likely(&self.ports)
+                self.port = ports::likely(&self.ports, &self.settings.locked_ports)
                     .map(|port| port.name.clone())
                     .unwrap_or_default();
                 // A board was plugged in, or the one there was pulled out: she sees it.

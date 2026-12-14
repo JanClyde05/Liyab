@@ -1,0 +1,39 @@
+id = "the-serial-monitor"
+title = "The serial monitor: the board talks"
+shelf = "window"
+minutes = 6
+about = "Where the words of a board arrive, how numbers in them become a graph, and why only one program can listen to a port."
+sources = ["Arduino IDE 2: the Serial Monitor and the Serial Plotter (docs.arduino.cc)", "Discovery: the serial port", "docs/LEARNED.md, entry 9: the plot drew a sentence"]
+families = ["any"]
+
+[[step]]
+say = "A board has no screen, so it writes to the computer. This is where its words arrive: the serial monitor."
+show = "serial"
+act = "tab serial"
+
+[[step]]
+say = "With a board plugged in, Open the monitor starts listening on the port chosen at the top. Only one program can listen to a port at a time. While the monitor is open, nothing else can use that port."
+show = "serial"
+act = "tab serial"
+
+[[step]]
+say = "I will let you hear a board without having one. These lines are what the Hello example prints, one after another."
+show = "serial"
+act = "tab serial\nhear Hello number 1 from the board\nhear Hello number 2 from the board\nhear Hello number 3 from the board"
+
+[[step]]
+say = "When a line is nothing but readings, a name, an equals sign and a number, the monitor draws them. Here a board sends a temperature and a humidity, again and again."
+show = "serial"
+act = "tab serial\nhear t=24.5 h=61\nhear t=24.7 h=60\nhear t=25.1 h=58\nhear t=25.6 h=57\nhear t=25.2 h=59\nhear t=24.8 h=60"
+
+[[step]]
+say = "A sentence with a number in it is not drawn. Only whole lines of readings are. So print your measurements on a line of their own, and you get a graph for nothing."
+show = "serial"
+
+[[step]]
+say = "While the monitor is open there is a box to type a line into. The line is sent to the board, for a program that listens."
+show = "serial"
+
+[[step]]
+say = "What a board prints is the first tool for finding out what a program really does. The lesson called The chip talks back shows how to print."
+show = "tab.serial"

@@ -1,0 +1,61 @@
+id = "one-line-at-the-top"
+title = "One line at the top"
+shelf = "libraries"
+minutes = 5
+about = "What the Liyab libraries are, the one line that brings them into a sketch, and where to find every one of them."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "The Rust Programming Language: bringing paths into scope with use"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Arduino made microcontrollers easy with one idea: short words for what a board does. Liyab has the same idea, in Rust. The words are called the Liyab libraries, and all of them together are the kit."
+code = "blink"
+show = "editor"
+
+[[step]]
+say = "They come into a sketch with one line. Use means: bring these names in. Liyab is the crate, the prelude is the part of it a sketch usually wants, and the star means all of that."
+focus = [10, 10]
+
+[[step]]
+say = "The Libraries list shows every one of them: seven for the board itself, and twenty five for parts you wire to it."
+show = "list"
+act = "rail libraries; library liyab"
+
+[[step]]
+say = "Each has a card with the lines that use it, and a button that copies them. The lines go inside main, after the board is started."
+show = "list"
+act = "rail libraries; library Buzzer"
+
+[[step]]
+say = "Under the lines, the card lists every word of the library with a sentence on what it does. Those sentences are read from the source of the library itself, so the card cannot fall behind the code."
+show = "list"
+act = "rail libraries; library Buzzer"
+
+[[step]]
+say = "You can also ask me. Type the name of a part in Ask, servo for one, and I answer with its wiring, its lines and its words. The whole guide is a page as well, in the docs folder, called LIBRARIES."
+show = "side.ask"
+
+[[step]]
+say = "Nearly every sketch begins the same way: start the board, and keep it in a name. Everything else is asked of that board, or made from one of its pins."
+show = "editor"
+focus = [14, 14]
+
+[[step]]
+say = "The libraries are not another language. They are ordinary Rust that I write beside your sketch, in a folder called liyab. When you outgrow a word, the library of the chip itself is underneath, and a lesson on this shelf shows where the border is."
+show = "editor"
+act = "rail lessons"
+
+[[step]]
+say = "Build it once. The first build with the libraries takes a little longer, because they are built too."
+show = "verify"
+key = "Ctrl+R"
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "What does the star at the end of that line mean?"
+choices = ["Multiply.", "Everything the prelude holds: the board, the waits, printing and the parts.", "That the line is a comment."]
+right = 1
+why = "A star at the end of a use line brings in every name of that module."
+
+[code.blink]
+kit = "@kit-blink"

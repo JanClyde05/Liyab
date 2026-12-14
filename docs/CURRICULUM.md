@@ -3,7 +3,7 @@
 Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change
 `shelves.toml` or a lesson file and run the tool again.
 
-**131 lessons are written. 366 are planned in all.** A lesson counts as written when its file is
+**153 lessons are written. 392 are planned in all.** A lesson counts as written when its file is
 there, every program in it builds, and the tests of the lessons pass. The others are titles: they say what
 will be taught, in the order it will be taught, so that nothing is forgotten.
 
@@ -11,7 +11,9 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 
 | Shelf | Written | Still to come |
 |---|---|---|
-| Start here | 9 | 5 |
+| Start here | 5 | 5 |
+| The window, part by part | 13 | 1 |
+| The Liyab libraries | 13 | 3 |
 | Rust from nothing, on a chip | 27 | 8 |
 | How a microcontroller works | 0 | 30 |
 | Pins, buses and parts, one by one | 59 | 12 |
@@ -27,19 +29,55 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 The window, a first program, a first error, and the chip talking back. No board is needed for any of it.
 
 - **Liyab in five minutes** (5 min, written). A walk round the window: where the program is written, checked, sent to the board and heard back from. *Draws on: The layout of the Arduino IDE 2; docs/DESIGN.md.*
-- **Your first light** (8 min, written). The blink program, line by line: what kind of program runs on a chip, and what each part of it is for. *Draws on: The Rust on ESP Book: Application Startup and Bootloader; The Embedded Rust Book: no_std; Discovery: Hello World; esp-generate 2.0.0: the blocking template.*
-- **When it goes red** (6 min, written). A program with one small mistake, on purpose: how to read what the compiler says, and where to look first. *Draws on: The Rust Programming Language, 3.1: Variables and Mutability; Becker and others 2019 on error messages for beginners (docs/RESEARCH.md, section 9).*
-- **The chip talks back** (6 min, written). Printing from the chip to the computer: the first tool for finding out what a program is really doing. *Draws on: The Rust on ESP Book: Logging; Discovery: Serial Port, UART; impl Rust for ESP32: Quick Start.*
-- **The short way: the Liyab kit** (6 min, written). The same blink in six lines, with a small library that knows your board, and where to read every line of it. *Draws on: The Arduino core: what digitalWrite and delay stand on; crates/liyab-core/kit/src/lib.rs.*
-- **Pins by their numbers** (7 min, written). A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once. *Draws on: The Arduino core: pinMode, digitalWrite and digitalRead; crates/liyab-core/kit/src/lib.rs.*
-- **What the kit does for you, and what it costs** (6 min, written). The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. *Draws on: crates/liyab-core/kit/src/lib.rs; crates/liyab-core/src/project.rs.*
-- **A sensor in three lines** (7 min, written). A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. *Draws on: Aosong DHT22 data sheet; crates/liyab-core/kit/src/parts.rs.*
-- **Many parts on one bus** (7 min, written). The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. *Draws on: NXP UM10204, the I2C-bus specification; crates/liyab-core/kit/src/soft_i2c.rs.*
+- **Your first light** (8 min, written). The blink program, written with the Liyab libraries and taken line by line: what kind of program runs on a chip, and what each part of it is for. *Draws on: The Embedded Rust Book: no_std; Discovery: Hello World; Arduino: Blink, the first sketch of every board; The Liyab kit: lib.rs.*
+- **When it goes red** (6 min, written). A program with one small mistake, on purpose: how to read what the compiler says, and where to look first. *Draws on: The Rust Programming Language: Variables and Mutability; rustc: error code E0596; Research on novices and compiler messages (docs/RESEARCH.md, section 9).*
+- **The chip talks back** (6 min, written). Printing from the chip to the computer: the first tool for finding out what a program is really doing. *Draws on: The Embedded Rust Book: Semihosting and printing; Discovery: the serial port; The Liyab kit: print and println.*
+- **The long way: the same light without the libraries** (8 min, written). The blink again, with nothing between the sketch and the library of the chip: what the Liyab libraries do for you, seen from underneath. *Draws on: The Rust on ESP Book: Application Startup and Bootloader; The Embedded Rust Book: no_std; Discovery: Hello World; esp-generate 2.0.0: the blocking template.*
 - Plugging a board in: cables, ports and drivers
 - Your first upload, and what to do when it will not go
 - Choosing a board: what the chips are and what they cost
 - How to read a pin map
 - Electricity for programmers: voltage, current, and why an LED needs a resistor
+
+## The window, part by part
+
+A lesson for every part of Liyab: what it is for, where it is, and the key that does the same. Lia points at each thing as she speaks of it, and opens it for you.
+
+- **The bar at the top** (5 min, written). Verify, Upload, Debug, the board and its port, Focus, the voice and the window's own buttons: what each is for, from left to right. *Draws on: Arduino IDE 2: the toolbar (docs.arduino.cc); Nielsen Norman Group: onboarding and contextual help; docs/research/03-guided-tutorials-in-tools.md.*
+- **The six lists at the left** (5 min, written). Lessons, examples, libraries, sketches, boards and tools: what is in each list, and how to find something in it. *Draws on: Arduino IDE 2: sketchbook, boards manager and library manager (docs.arduino.cc); docs/research/09-know-your-tool-courses.md.*
+- **The editor** (5 min, written). Where a sketch is written: line numbers, colours, the size of the text, saving, and the borders you can drag. *Draws on: Visual Studio Code: basic editing; Arduino IDE 2: the editor (docs.arduino.cc).*
+- **What a build says: Output and Problems** (6 min, written). The drawer under the editor: the compiler's own account, the list of problems, how much of the chip a program takes, and the bar that says where things stand. *Draws on: Arduino IDE 2: verify, output and error messages (docs.arduino.cc); rustc: how diagnostics are laid out; docs/research/05-beginner-walls-arduino-esp32-rp2040.md.*
+- **The serial monitor: the board talks** (6 min, written). Where the words of a board arrive, how numbers in them become a graph, and why only one program can listen to a port. *Draws on: Arduino IDE 2: the Serial Monitor and the Serial Plotter (docs.arduino.cc); Discovery: the serial port; docs/LEARNED.md, entry 9: the plot drew a sentence.*
+- **Step through: watch a program run** (7 min, written). The simulator: a sketch run on this computer one operation at a time, with its light, its clock and its values in view. *Draws on: Research on teaching debugging: predict, run, compare (docs/research/04-teaching-the-debugger.md); Ferrous Systems: Workbook for Embedded Workshops, Using GDB; ENGS 28, Dartmouth: Debugging Embedded Programs.*
+- **Finding a mistake by stepping** (7 min, written). A sketch that builds and still does the wrong thing: how to find the place by choosing one value and watching it. *Draws on: Research on teaching debugging: a method, not a talent (docs/research/04-teaching-the-debugger.md); The Embedded Rust Book: debugging; Agans: Debugging, the nine rules (quit thinking and look).*
+- **Lia, and asking her** (5 min, written). Lia's side of the window: her words, Explain code, Step through, and the Ask tab, with what she knows and what she does not. *Draws on: Mayer: the modality and segmenting principles (docs/research/03-guided-tutorials-in-tools.md); JetBrains IDE Features Trainer: learn inside the tool.*
+- **The Board tab and the Boards list** (4 min, written). What Liyab knows about your board: its chip, its pins, what to be careful with, and what the words Builds and Planned mean. *Draws on: Arduino IDE 2: selecting a board and a port (docs.arduino.cc); docs/CHIPS.md.*
+- **The Libraries list** (5 min, written). Two kinds of library and three tabs: the Liyab libraries that come with Liyab, the crates other people publish, and what the open sketch uses. *Draws on: Arduino IDE 2: installing libraries (docs.arduino.cc); The Cargo Book: dependencies; docs/research/11-teaching-a-hardware-library.md.*
+- **Your sketches, and the project behind them** (4 min, written). Where your work is kept, how an example becomes yours, and the whole Cargo project Liyab writes round a sketch. *Draws on: Arduino IDE 2: the sketchbook (docs.arduino.cc); The Cargo Book: the layout of a package; docs/DESIGN.md: the project around a sketch is hidden, not secret.*
+- **Tools, settings and the keys** (5 min, written). What Liyab found on this computer, the two settings, and every key that saves a reach for the mouse. *Draws on: rustup: toolchains and targets; Web Content Accessibility Guidelines: animation from interactions; Arduino IDE 2: keyboard shortcuts.*
+- **Getting a program onto a board** (6 min, written). What Upload does for each kind of board: a port for an ESP32, a drive for a Raspberry Pi Pico, two files for an STM32, and what to do when it will not go. *Draws on: Espressif: boot mode selection, and espflash; Raspberry Pi: the UF2 bootloader of the RP2040; Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md; docs/research/05-beginner-walls-arduino-esp32-rp2040.md.*
+- Liyab on a second screen, and at other sizes of text
+
+## The Liyab libraries
+
+The short words that come with Liyab, one library at a time: the board, the light, the button, pins, time, the bus and the twenty five parts. Then what is under them, and how to write one.
+
+- **One line at the top** (5 min, written). What the Liyab libraries are, the one line that brings them into a sketch, and where to find every one of them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: bringing paths into scope with use.*
+- **The board: start it once** (5 min, written). Board::start, what it hands over, why it is called once, and the names of the pins that are the same on every board. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Embedded Rust Book: singletons.*
+- **The light** (5 min, written). On, off, toggle, set and colour: the light of the board, and an LED of your own on any pin. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Worldsemi: WS2812B data sheet; Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md.*
+- **The button** (5 min, written). Is it pressed now, was it pressed since I last asked, and wait for a press: three words, with the bouncing of the contacts already dealt with. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Ganssle: A Guide to Debouncing.*
+- **Pins by their numbers** (7 min, written). A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once. *Draws on: The Arduino core: pinMode, digitalWrite and digitalRead; crates/liyab-core/kit/src/lib.rs.*
+- **Analog input: how much, not only whether** (5 min, written). A pin that measures a voltage: millivolts, a share of full scale, and a number taken from one range to another. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Espressif: ADC of the ESP32 family; Raspberry Pi: RP2040 data sheet, the ADC.*
+- **Time and printing** (5 min, written). Waiting, asking what time it is, writing lines to the serial monitor, tenths, and a number nobody can guess. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Arduino: BlinkWithoutDelay; The Rust Programming Language: println! and its braces.*
+- **A sensor in three lines** (7 min, written). A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. *Draws on: Aosong DHT22 data sheet; crates/liyab-core/kit/src/parts.rs.*
+- **Many parts on one bus** (7 min, written). The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. *Draws on: NXP UM10204, the I2C-bus specification; crates/liyab-core/kit/src/soft_i2c.rs.*
+- **The sensors: make it, read it, check it** (6 min, written). The sixteen sensor libraries read the same way. One of them taken apart, and how to read the others off their cards. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Aosong: DHT22 data sheet; docs/SENSORS.md.*
+- **Displays, sound and motion** (6 min, written). The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Tower Pro: SG90 data sheet; Solomon Systech: SSD1306 data sheet; docs/SENSORS.md.*
+- **What the kit does for you, and what it costs** (6 min, written). The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. *Draws on: crates/liyab-core/kit/src/lib.rs; crates/liyab-core/src/project.rs.*
+- **A part of your own** (6 min, written). A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: structs and method syntax; The Embedded Rust Book: design patterns for drivers.*
+- The sound of a buzzer: notes, tunes and silence
+- Numbers on a display: four digits and a square of lights
+- Weight, current and the finer converter
 
 ## Rust from nothing, on a chip
 

@@ -67,12 +67,22 @@ impl Standing {
         }
     }
 
+    /// The sentence of a board that stands there. A board that builds and has run on a
+    /// real one says more: [`Board::standing_sentence`].
     pub fn sentence(self) -> &'static str {
         match self {
             Standing::Builds => "Liyab writes the project for this board and builds it. An upload to a real board has not been tried yet.",
             Standing::Written => "Liyab writes the project for this board. Nobody has built it yet.",
             Standing::Listed => "Rust can program this chip and what it needs is known. Liyab cannot build for it yet.",
             Standing::NoRust => "No Rust compiler exists for this chip.",
+        }
+    }
+
+    /// The sentence for all the boards that stand there, over their group in the list.
+    pub fn of_the_group(self) -> &'static str {
+        match self {
+            Standing::Builds => "Liyab writes the project for these boards and builds it. The Board tab of each says whether a real one has run a program.",
+            other => other.sentence(),
         }
     }
 }
@@ -398,11 +408,30 @@ pub struct Board {
     pub cautions: &'static [&'static str],
     /// What Liyab still lacks for it, or why Rust cannot do it.
     pub lacks: &'static str,
+    /// What a real board of this kind has done with a program Liyab built, and when: a
+    /// sentence for the Board tab. Empty where none was ever plugged in.
+    /// `docs/HARDWARE.md` is the record.
+    pub ran: &'static str,
 }
 
 impl Board {
     pub fn can_build(&self) -> bool {
         matches!(self.standing, Standing::Builds | Standing::Written)
+    }
+
+    /// Whether a real board of this kind has run a program Liyab built.
+    pub fn has_run(&self) -> bool {
+        !self.ran.is_empty()
+    }
+
+    /// How far Liyab has come with this board, in a sentence or two. Where a real one
+    /// has run a program, that is said in place of "not tried yet".
+    pub fn standing_sentence(&self) -> String {
+        if self.standing == Standing::Builds && self.has_run() {
+            format!("Liyab writes the project for this board and builds it. {}", self.ran)
+        } else {
+            self.standing.sentence().to_string()
+        }
     }
 
     /// Whether Liyab can put a built program on this board itself.
@@ -733,6 +762,7 @@ const fn listed(
         right: NO_PINS,
         cautions: &[],
         lacks,
+        ran: "",
     }
 }
 
@@ -742,7 +772,7 @@ const ARM_LACKS: &str = "It needs only the Rust that rustup hands out, with one 
 const PICO_W_LACKS: &str = "Its light and its radio are on a second chip, which wants a driver and files of its own. Liyab does not write those yet. A program built for the Raspberry Pi Pico runs on it, without the light.";
 const PICO2_LACKS: &str = "It needs one more target of Rust (thumbv8m.main-none-eabihf) and the RP2350 side of the same crates. The recipe of the Pico is close, but nobody has built it here yet.";
 const TWO_MB: u32 = 2 * 1024 * 1024;
-const PICO_USB: &[Usb] = &[usb(0x2E8A, 0x0003), usb(0x2E8A, 0x000A)];
+const PICO_USB: &[Usb] = &[usb(0x2E8A, 0x0003), usb(0x2E8A, 0x000A), usb(0x2E8A, 0x0005)];
 const PIC8_WHY: &str = "Rust is compiled through LLVM, and LLVM has no part for the 8-bit PIC processor. Nobody can compile Rust for it today. Kislap runs this chip with programs in C; in Rust, the PIC32 is the PIC to take.";
 
 static BOARDS: &[Board] = &[
@@ -769,6 +799,7 @@ static BOARDS: &[Board] = &[
             "The blue light is on when GPIO8 is low, not when it is high.",
         ],
         lacks: "",
+        ran: "",
     },
     Board {
         id: "esp32-c3-devkitm-1",
@@ -792,6 +823,7 @@ static BOARDS: &[Board] = &[
             "GPIO2, GPIO8 and GPIO9 decide how the chip starts.",
         ],
         lacks: "",
+        ran: "",
     },
     Board {
         id: "esp32-c6-devkitc-1",
@@ -816,6 +848,7 @@ static BOARDS: &[Board] = &[
             "GPIO12 and GPIO13 are the USB lines.",
         ],
         lacks: "",
+        ran: "",
     },
     Board {
         id: "esp32-devkit-v1",
@@ -843,6 +876,7 @@ static BOARDS: &[Board] = &[
             "If an upload stops at 'Connecting...', hold BOOT until it goes on.",
         ],
         lacks: "",
+        ran: "",
     },
     Board {
         id: "esp32-s3-devkitc-1",
@@ -869,6 +903,7 @@ static BOARDS: &[Board] = &[
             "The light on the board is a colour LED that wants data, on GPIO48 or GPIO38 by the board's version. A first blink uses an LED of your own.",
         ],
         lacks: "",
+        ran: "",
     },
     Board {
         id: "esp32-s2-mini",
@@ -892,6 +927,7 @@ static BOARDS: &[Board] = &[
             "To upload, hold the button marked 0, press RST, then let go: the chip then waits for a program.",
         ],
         lacks: "",
+        ran: "",
     },
     listed("arduino-uno", "Arduino Uno (ATmega328P)", "ATmega328P", Family::Avr, "avr-none", "nightly-2026-10-31", Upload::Ravedude("uno"),
         "The board most people begin on: 5 V, 14 digital pins, 6 analog inputs, 32 kB for the program.", AVR_LACKS,
@@ -927,9 +963,10 @@ static BOARDS: &[Board] = &[
             "Its light is a coloured one on GP16. It wants data and not just a level: the Liyab kit drives it, as `board.led`.",
             "GP0 to GP15 and GP26 to GP29 are on the edges of the board. GP17 to GP25 are small pads underneath.",
             "The BOOT button is not on a pin. A program can still read it, slowly, as `board.button`.",
-            "To upload, hold BOOT, press and let go of RESET, then let go of BOOT: the board shows up as a drive.",
+            "Upload asks a board that runs a program of the Liyab libraries, or MicroPython, to restart as a drive by itself. Any other: hold BOOT, press and let go of RESET, then let go of BOOT, and it shows up as a drive.",
         ],
         lacks: "",
+        ran: "A real one has run a program of the Liyab libraries, on 13 and 14 December 2026: Upload put it there with no finger on a button, it printed over USB and read the BOOT button. What its coloured light showed has not been looked at yet.",
     },
     Board {
         id: "pico",
@@ -955,6 +992,7 @@ static BOARDS: &[Board] = &[
             "To upload, hold BOOTSEL while plugging the cable in: the board shows up as a drive.",
         ],
         lacks: "",
+        ran: "",
     },
     listed("pico-w", "Raspberry Pi Pico W", "RP2040", Family::Rp, "thumbv6m-none-eabi", "stable", Upload::Uf2,
         "The Pico with Wi-Fi and Bluetooth. Its light is on the radio chip, not on a pin of the RP2040.", PICO_W_LACKS, PICO_USB),
@@ -987,6 +1025,7 @@ static BOARDS: &[Board] = &[
             "Many boards sold as Blue Pills carry a copy of the chip. Most behave the same. Some do not.",
         ],
         lacks: STM_LACKS,
+        ran: "",
     },
     Board {
         id: "blackpill-f411",
@@ -1015,6 +1054,7 @@ static BOARDS: &[Board] = &[
             "Held BOOT0 while NRST is pressed, the chip waits for a program over its own USB. Liyab does not send one that way yet.",
         ],
         lacks: STM_LACKS,
+        ran: "",
     },
     listed("microbit-v2", "BBC micro:bit v2 (nRF52833)", "nRF52833", Family::Nrf, "thumbv7em-none-eabihf", "stable", Upload::ProbeRs("nRF52833_xxAA"),
         "25 lights, two buttons, a compass, a microphone, Bluetooth, and a debug probe already on the board. The book Discovery is written for it.", ARM_LACKS, &[usb(0x0D28, 0x0204)]),
@@ -1073,6 +1113,7 @@ pub fn usb_name(vid: u16, pid: u16) -> Option<&'static str> {
         (0x2E8A, 0x0003) => "a Raspberry Pi Pico waiting for a program",
         (0x2E8A, 0x000F) => "a Raspberry Pi Pico 2 waiting for a program",
         (0x2E8A, 0x000A) | (0x2E8A, 0x0009) => "a Raspberry Pi Pico running a program",
+        (0x2E8A, 0x0005) => "a Raspberry Pi Pico running MicroPython",
         (0x2E8A, 0x000C) => "a Raspberry Pi Debug Probe",
         (0x0483, 0x3748) => "an ST-Link V2",
         (0x0483, 0x374B) | (0x0483, 0x3752) => "an ST-Link V2-1",
@@ -1135,6 +1176,31 @@ mod tests {
                 board.id
             );
         }
+    }
+
+    #[test]
+    fn a_board_that_has_run_says_so_and_no_other_does() {
+        // One kind of board has had a program of Liyab's on it: `docs/HARDWARE.md` is the
+        // record. A board goes on this list when a real one has run something, and not
+        // before.
+        let ran: Vec<&str> = all()
+            .iter()
+            .filter(|board| board.has_run())
+            .map(|board| board.id)
+            .collect();
+        assert_eq!(ran, ["rp2040-zero"]);
+        for board in all() {
+            let sentence = board.standing_sentence();
+            if board.has_run() {
+                assert!(board.can_upload(), "{} ran, and cannot be uploaded to", board.id);
+                assert!(!sentence.contains("not been tried"), "{sentence}");
+                assert!(sentence.contains("December 2026"), "{} does not say when", board.id);
+            } else {
+                assert_eq!(sentence, board.standing.sentence(), "{}", board.id);
+            }
+        }
+        // The group of the boards that build no longer says that none was tried.
+        assert!(!Standing::Builds.of_the_group().contains("not been tried"));
     }
 
     #[test]

@@ -1,0 +1,67 @@
+id = "what-a-build-says"
+title = "What a build says: Output and Problems"
+shelf = "window"
+minutes = 6
+about = "The drawer under the editor: the compiler's own account, the list of problems, how much of the chip a program takes, and the bar that says where things stand."
+sources = ["Arduino IDE 2: verify, output and error messages (docs.arduino.cc)", "rustc: how diagnostics are laid out", "docs/research/05-beginner-walls-arduino-esp32-rp2040.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A build tells you three things: what it is doing, what went wrong, and how large the program is. Let us make one go wrong on purpose. Press Verify."
+code = "broken"
+show = "verify"
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "Output is the compiler's own account, line by line. While a build runs you can watch its work go by here. When it fails, the error is here in the compiler's words."
+show = "output"
+act = "tab output"
+
+[[step]]
+say = "Problems is the same errors as a list, each with its line. A click on one takes the editor there. Read the first one first: the ones after it are often only its echo."
+show = "tab.problems"
+act = "tab problems"
+
+[[step]]
+say = "And I say in plain words what the first error means and what to try. I know forty four of the compiler's error numbers. For the others, I show you its own words."
+show = "lia"
+
+[[step]]
+say = "Mend this one. On line ten, put mut after let, so that it reads let mut board, and verify again."
+check = "builds"
+do = "Write let mut board on line 10 and verify."
+focus = [10, 10]
+
+[[step]]
+say = "It builds. At the right of the tabs is how much of the chip's flash memory the program takes. A blink is small. A program with the radio in it is not."
+show = "flash"
+act = "tab output"
+
+[[step]]
+say = "The bar at the bottom always says in one line where things stand: what to do next, or what just happened."
+show = "bar"
+
+[[step]]
+say = "And this arrow folds the whole drawer away, and brings it back."
+show = "dock"
+key = "Ctrl+J"
+
+[code.broken]
+kit = '''
+//! Blink, with one small thing wrong in it.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let board = Board::start();
+    loop {
+        board.led.toggle();
+        wait_ms(500);
+    }
+}
+'''

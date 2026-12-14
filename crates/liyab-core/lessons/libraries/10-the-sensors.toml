@@ -1,0 +1,44 @@
+id = "the-sensors"
+title = "The sensors: make it, read it, check it"
+shelf = "libraries"
+minutes = 6
+about = "The sixteen sensor libraries read the same way. One of them taken apart, and how to read the others off their cards."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Aosong: DHT22 data sheet", "docs/SENSORS.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Sixteen of the libraries are sensors, and they all read the same way. Learn one, and you can read the others off their cards."
+code = "dht"
+show = "editor"
+
+[[step]]
+say = "First, make it: the name of the part, and the pin or the bus it is on."
+focus = [15, 15]
+
+[[step]]
+say = "Then read it. A reading can fail: a wire is loose, or the sensor is busy. So read gives either Some, with the reading in it, or None. Match makes you say what to do in both cases, and a sketch written so never prints a number that was not measured."
+focus = [19, 22]
+
+[[step]]
+say = "The card of a part says what it needs for wiring, and has these same lines ready to copy."
+show = "list"
+act = "rail libraries; library Dht"
+
+[[step]]
+say = "Some sensors need one pin, as this one. Some need two, as the one that measures distance by sound. And many share the two wires of a bus, which has a lesson of its own on this shelf."
+show = "list"
+act = "rail libraries; library Ultrasonic"
+
+[[step]]
+say = "When a sensor says nothing, do not change the program first. Check the wiring against the card. For a part on the bus, run the example that lists which parts answer."
+show = "editor"
+act = "rail lessons"
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.dht]
+kit = "@kit-dht22"

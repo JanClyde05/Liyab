@@ -3,20 +3,20 @@ title = "The chip talks back"
 shelf = "start"
 minutes = 6
 about = "Printing from the chip to the computer: the first tool for finding out what a program is really doing."
-sources = ["The Rust on ESP Book: Logging", "Discovery: Serial Port, UART", "impl Rust for ESP32: Quick Start"]
-families = ["esp"]
+sources = ["The Embedded Rust Book: Semihosting and printing", "Discovery: the serial port", "The Liyab kit: print and println"]
+families = ["esp", "rp", "stm32"]
 
 [[step]]
 say = "A chip has no screen. So how do you find out what your program is doing in there? The oldest answer is still the best one: let it write to you. This sketch sends a line of text to the computer every second."
 code = "hello"
 
 [[step]]
-say = "println is the same word you would use on a PC, and it comes from the crate esp_println. The text travels down the USB cable. The braces mark where a value goes into the sentence: here, the count."
-focus = [21, 21]
+say = "println is the same word you would use on a PC. With the Liyab libraries it needs nothing more: the text travels down the USB cable. Each pair of braces marks where a value goes into the sentence, in the order the values are given."
+focus = [16, 16]
 
 [[step]]
-say = "count is a number that starts at nought and grows by one each time round. The u32 after it is its type: a whole number that is never negative, in 32 bits. The next shelf is about what that means."
-focus = [19, 22]
+say = "count is a number that starts at nought and grows by one each time round. millis gives the thousandths of a second since the board started, so each line also says when it was written."
+focus = [13, 16]
 
 [[step]]
 say = "Verify it. Then, with a board plugged in, Upload it and open the serial monitor at the bottom. You will see the lines arrive, one a second."
@@ -28,10 +28,10 @@ do = "Press Verify."
 say = "Printing a value at the place where you are unsure of it is how most problems on a chip are found. When a program does not do what you meant, do not stare at it: make it tell you what it sees."
 
 [step.quiz]
-ask = "What are the braces { } in the text of println for?"
-choices = ["They mark where a value is put into the text.", "They make the text bold.", "They end the line."]
-right = 0
-why = "Each pair of braces is filled with the next value after the text, in order."
+ask = "A sketch reads a sensor and the light never comes on. What do you do first?"
+choices = ["Read the whole sketch again, slowly.", "Print the value the sketch reads, and look at it in the serial monitor.", "Change the pin and hope."]
+right = 1
+why = "Until you have seen the value, every reason is a guess. One printed line tells you whether the sensor, the wiring or the test is at fault."
 
 [code.hello]
-esp = "@hello"
+kit = "@kit-hello"

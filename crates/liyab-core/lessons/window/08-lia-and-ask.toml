@@ -1,0 +1,49 @@
+id = "lia-and-ask"
+title = "Lia, and asking her"
+shelf = "window"
+minutes = 5
+about = "Lia's side of the window: her words, Explain code, Step through, and the Ask tab, with what she knows and what she does not."
+sources = ["Mayer: the modality and segmenting principles (docs/research/03-guided-tutorials-in-tools.md)", "JetBrains IDE Features Trainer: learn inside the tool"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "This is me, at my workbench. I look at what you do. When you type I look at the editor, and when a build fails I am there with you. The small button in the corner of my picture brings me closer, and back."
+show = "lia.picture"
+
+[[step]]
+say = "Under my picture are my words. A long explanation comes in pages, with arrows to turn them. The round button says a step aloud once more."
+show = "lia"
+
+[[step]]
+say = "Explain code walks through the sketch that is in the editor, and says in order what it does."
+show = "explain"
+
+[[step]]
+say = "Step through opens the simulator, the same as Debug at the top."
+show = "step-through"
+
+[[step]]
+say = "Ask is where you put a question in your own words. I answer from notes that are kept on this computer, and from what is in the window: your sketch, your board, the last error. Nothing is sent anywhere."
+show = "side.ask"
+act = "side ask"
+
+[[step]]
+say = "I have asked one for you: which pin is the light on? The answer names the pin of your board, and marks the line of your sketch that uses it."
+show = "lia"
+act = "side ask\nask Which pin is the light on?"
+
+[[step]]
+say = "Now ask me something yourself. Click in the box under Ask, type servo, and press Enter. I answer with its wiring, its lines and its words."
+show = "side.ask"
+act = "side ask"
+check = "did:asked"
+do = "Type a question in the box under Ask, and press Enter."
+
+[[step]]
+say = "I am not a person, and I am not a large language model. I know what is in my notes: the lessons, the Liyab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up."
+show = "lia"
+
+[[step]]
+say = "A lesson always speaks from the first tab, so I will go back to it."
+show = "side.lia"
+act = "side lia"

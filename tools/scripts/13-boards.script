@@ -16,7 +16,7 @@ verify
 wait-build
 wait 0.8
 expect output It builds, in
-expect bar It builds. Press Upload (Ctrl+U), then hold the BOOT button
+expect bar It builds. Press Upload (Ctrl+U). If no drive shows up, hold BOOT
 shot scratch\shots\b8-03-rp2040-zero-built.png
 # A Blue Pill builds, and says plainly that Liyab cannot put the program on it yet.
 rail boards

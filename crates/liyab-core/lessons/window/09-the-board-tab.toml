@@ -1,0 +1,31 @@
+id = "the-board-tab"
+title = "The Board tab and the Boards list"
+shelf = "window"
+minutes = 4
+about = "What Liyab knows about your board: its chip, its pins, what to be careful with, and what the words Builds and Planned mean."
+sources = ["Arduino IDE 2: selecting a board and a port (docs.arduino.cc)", "docs/CHIPS.md"]
+families = ["any"]
+
+[[step]]
+say = "The Board tab is about the board chosen at the top: which chip it has, how a program gets onto it, and what to be careful with."
+show = "side.board"
+act = "side board"
+
+[[step]]
+say = "For a board whose pins I am sure of, there is a pin map: each pin with its number and what it can do, coloured by kind. Pins that are not free to use are marked."
+show = "lia"
+act = "side board"
+
+[[step]]
+say = "The Boards list has all of them. Builds means every example and every lesson was built for that board. Planned means it is on the way. And for some chips there is no Rust compiler at all: the list says why."
+show = "list"
+act = "rail boards"
+
+[[step]]
+say = "Choose a board at the top, and three things follow it: the pins in the examples, the lessons you can take, and the way Upload works."
+show = "board"
+
+[[step]]
+say = "That is what I know of a board. I will put things back as they were."
+show = "side.lia"
+act = "side lia; rail lessons"

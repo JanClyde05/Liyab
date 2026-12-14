@@ -1,6 +1,6 @@
 id = "pins-by-number"
 title = "Pins by their numbers"
-shelf = "start"
+shelf = "libraries"
 minutes = 7
 about = "A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once."
 sources = ["The Arduino core: pinMode, digitalWrite and digitalRead", "crates/liyab-core/kit/src/lib.rs"]

@@ -49,7 +49,8 @@
 //! leave                   leave the lesson that is open
 //! expect WHERE TEXT       WHERE has to say TEXT, or the run ends there with exit code 3.
 //!                         WHERE is bar | lia | output | editor | ask | debug | zoom |
-//!                         window
+//!                         window | light. `light` is the part a lesson lights, and
+//!                         whether the window has drawn it: `verify, on the screen`
 //! shot FILE.png           save a picture of the window. Nothing else is done until the
 //!                         picture is taken; one that does not come ends the run, code 3
 //! grow N                  make the program N times as long, to measure the editor
@@ -100,6 +101,10 @@ pub enum Command {
     Type(String),
     Goto(usize),
     Hear(String),
+    /// Locks a port by its name, or takes its lock off.
+    Lock(String),
+    /// Opens the list of ports at the top, as a click on Port does.
+    Ports,
     Leave,
     Expect(String, String),
     Shot(PathBuf),
@@ -198,16 +203,18 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         "type" => Command::Type(needs("the text to type")?),
         "goto" => Command::Goto(number("the line")?),
         "hear" => Command::Hear(needs("the text of a line")?),
+        "lock" => Command::Lock(needs("the name of a port")?),
+        "ports" => Command::Ports,
         "leave" => Command::Leave,
         "expect" => {
             let (place, text) = rest
                 .split_once(char::is_whitespace)
                 .ok_or("`expect` is written as: expect WHERE TEXT")?;
-            if !["bar", "lia", "output", "editor", "ask", "debug", "zoom", "window"]
+            if !["bar", "lia", "output", "editor", "ask", "debug", "zoom", "window", "light", "port"]
                 .contains(&place)
             {
                 return Err(format!(
-                    "`expect {place}`: the place is bar, lia, output, editor, ask, debug, zoom or window"
+                    "`expect {place}`: the place is bar, lia, output, editor, ask, debug, zoom, window, light or port"
                 ));
             }
             Command::Expect(place.to_string(), text.trim().to_string())
@@ -289,7 +296,7 @@ mod tests {
         assert!(parse("expect").unwrap_err().contains("WHERE"));
         assert!(parse("expect roof It builds")
             .unwrap_err()
-            .contains("bar, lia, output, editor, ask, debug, zoom or window"));
+            .contains("bar, lia, output, editor, ask, debug, zoom, window, light or port"));
         assert_eq!(
             parse("expect zoom 120 %\nexpect window full screen").unwrap(),
             vec![

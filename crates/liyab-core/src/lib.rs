@@ -15,6 +15,7 @@ pub mod debug;
 pub mod examples;
 pub mod explain;
 pub mod flat;
+pub mod kit_guide;
 pub mod lessons;
 pub mod paths;
 pub mod ports;
@@ -34,8 +35,9 @@ pub const KIND: &str = "IDE";
 /// say it.
 pub const FULL_NAME: &str = "Liyab IDE";
 /// The line that goes with the name where the application is announced:
-/// "Liyab IDE: Rust-Based IDE". The opening leaves it out, and says the name alone.
-pub const TAGLINE: &str = "Rust-Based IDE";
+/// "Liyab IDE: Embedded Rust, made simple". The owner chose it on 13 December 2026. The
+/// opening types it under the name.
+pub const TAGLINE: &str = "Embedded Rust, made simple";
 
 /// The name with its line, as it is announced.
 pub fn announced() -> String {
@@ -65,6 +67,6 @@ mod tests {
     #[test]
     fn the_name_in_full_is_the_name_and_the_kind() {
         assert_eq!(FULL_NAME, format!("{NAME} {KIND}"));
-        assert_eq!(announced(), "Liyab IDE: Rust-Based IDE");
+        assert_eq!(announced(), "Liyab IDE: Embedded Rust, made simple");
     }
 }

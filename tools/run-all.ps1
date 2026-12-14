@@ -29,18 +29,23 @@ foreach ($size in ($Sizes -join "," -split ",")) {
             "   $line"
         }
     }
-    # The pictures of this run, and only of this run, go with their size.
+    # The pictures of this run, and only of this run, go with their size, and are counted.
+    $taken = 0
     Get-ChildItem "scratch\shots\*.png" |
         Where-Object { $_.LastWriteTime -ge $began } |
-        ForEach-Object { Move-Item $_.FullName (Join-Path $kept $_.Name) -Force }
+        ForEach-Object {
+            Move-Item $_.FullName (Join-Path $kept $_.Name) -Force
+            $taken += 1
+        }
     $sizes = "scratch\shots\sizes-$size"
     if (Test-Path $sizes) {
         Get-ChildItem "$sizes\*.png" | ForEach-Object {
             Move-Item $_.FullName (Join-Path $kept ("07-" + $_.Name)) -Force
+            $taken += 1
         }
         Remove-Item $sizes -Recurse -Force
     }
-    "   $((Get-ChildItem "$kept\*.png").Count) pictures in $kept"
+    "   $taken pictures of this run in $kept"
 }
 "wrong=$wrong"
 exit $wrong

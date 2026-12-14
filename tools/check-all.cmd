@@ -1,6 +1,6 @@
 @echo off
 rem Builds every example and every program of every lesson, for every board that builds.
-rem A first build for a chip takes minutes. It needs the internet once, for the crates.
+rem A first build for a board takes minutes. It needs the internet once, for the crates.
 rem The boards with the kit and the crates of their own chip come first: they are quick.
 for %%B in (rp2040-zero pico bluepill blackpill-f411) do (
     target\release\liyab-check.exe examples --board %%B

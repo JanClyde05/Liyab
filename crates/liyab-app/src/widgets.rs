@@ -300,29 +300,6 @@ pub fn card<R>(ui: &mut Ui, tint: Option<Color32>, add: impl FnOnce(&mut Ui) -> 
         .inner
 }
 
-/// A ring of light around a part of the window a lesson is pointing at. It breathes, so
-/// it is seen without being loud.
-pub fn ring(ctx: &egui::Context, rect: Rect, seconds: f64) {
-    let painter = ctx.layer_painter(egui::LayerId::new(
-        egui::Order::Foreground,
-        egui::Id::new("lesson-ring"),
-    ));
-    let breath = 0.55 + 0.45 * ((seconds * 2.6).sin() as f32 * 0.5 + 0.5);
-    let around = rect.expand(4.0);
-    painter.rect_stroke(
-        around,
-        theme::radius(10),
-        Stroke::new(2.0, theme::with_alpha(theme::EMBER, breath)),
-        egui::StrokeKind::Outside,
-    );
-    painter.rect_stroke(
-        around.expand(3.0),
-        theme::radius(13),
-        Stroke::new(3.0, theme::with_alpha(theme::EMBER, breath * 0.22)),
-        egui::StrokeKind::Outside,
-    );
-}
-
 /// An even row of actions. Labels stay centred and every icon has a caption.
 pub fn action_row(ui: &mut Ui, items: &[(Icon, &str)], enabled: bool) -> Option<usize> {
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());

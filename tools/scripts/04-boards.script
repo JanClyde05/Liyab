@@ -20,7 +20,8 @@ board esp32-devkit-v1
 rail tools
 wait 0.6
 expect lia ESP32 DevKit V1 (WROOM-32).
-expect editor GPIO2
+# A sketch nobody has changed is written again for the board that is chosen.
+expect editor pins of the ESP32 DevKit V1 (WROOM-32)
 expect bar Press Verify (Ctrl+R)
 shot scratch\shots\19-tools-esp32.png
 quit

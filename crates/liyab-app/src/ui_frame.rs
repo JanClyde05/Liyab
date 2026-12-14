@@ -53,6 +53,16 @@ pub fn tone_colour(tone: Tone) -> Color32 {
     }
 }
 
+/// What stands under the name of a board in a list: its chip, and, where a real one has
+/// run a program Liyab built, that it has.
+fn under_a_board(board: &boards::Board) -> String {
+    if board.has_run() {
+        format!("{} \u{b7} ran on a real board", board.chip)
+    } else {
+        board.chip.to_string()
+    }
+}
+
 pub fn standing_colour(standing: Standing) -> Color32 {
     match standing {
         Standing::Builds => theme::GREEN,
@@ -111,10 +121,11 @@ impl App {
             .exact_height(TOP)
             .frame(panel(theme::PANEL, 12, 0))
             .show(ctx, |ui| self.top_bar(ui));
-        egui::TopBottomPanel::bottom("hint")
+        let hint = egui::TopBottomPanel::bottom("hint")
             .exact_height(HINT)
             .frame(panel(theme::PANEL, 12, 0))
             .show(ctx, |ui| self.hint_bar(ui));
+        self.places.insert("bar", hint.response.rect);
         egui::SidePanel::left("rail")
             .exact_width(RAIL)
             .resizable(false)
@@ -129,6 +140,7 @@ impl App {
                     .frame(panel(theme::PANEL, 10, 10))
                     .show(ctx, |ui| self.list(ui, rail));
                 let at = shown.response.rect;
+                self.places.insert("list", at);
                 let strip = Rect::from_min_max(pos2(at.right() - 6.0, at.top()), at.right_bottom());
                 borders.push((Border::List, strip, shelf_width, (LIST_LEAST, list_most), 1.0));
             }
@@ -157,17 +169,22 @@ impl App {
             .frame(panel(theme::CANVAS, 0, 0))
             .show(ctx, |ui| self.editor(ui));
 
-        // A lesson may point at a part of the window.
-        let pointed = self
-            .lesson
-            .as_ref()
-            .and_then(|run| run.current().show.clone());
-        if let Some(name) = pointed {
-            if let Some(rect) = self.places.get(name.as_str()) {
-                widgets::ring(ctx, *rect, self.now());
-                ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        // The search box of a list says where it is by a note of its own, since it is
+        // drawn by a function that has no way to the places.
+        let noted = ctx.data(|data| data.get_temp::<(Rect, f64)>(egui::Id::new("list.search")));
+        if let Some((rect, when)) = noted {
+            if when == ctx.input(|input| input.time) {
+                self.places.insert("list.search", rect);
             }
         }
+        // A lesson lights the part of the window it speaks of, and does a thing itself now
+        // and then: the pointer presses, and then it happens.
+        let now = self.now();
+        for command in self.guide.due(&self.places, now) {
+            self.carry_out(ctx, command);
+        }
+        let calm = self.settings.reduced_motion;
+        self.guide.draw(ctx, &self.places, now, calm);
     }
 
     /// A border that is dragged to make a part of the window larger or smaller. A
@@ -366,6 +383,7 @@ impl App {
                 !self.buffer.is_nothing(),
             )
             .on_hover_text("Step through this sketch in the simulator. Never touches a board.");
+            self.places.insert("debug", debug.rect);
             if debug.clicked() {
                 self.start_debug();
             }
@@ -377,7 +395,7 @@ impl App {
             self.port_picker(ui);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 self.window_buttons(ui);
-                if widgets::button(
+                let sound = widgets::button(
                     ui,
                     Some(if self.settings.muted {
                         Icon::Silent
@@ -392,9 +410,9 @@ impl App {
                     "Turn Lia's voice on"
                 } else {
                     "Mute Lia"
-                })
-                .clicked()
-                {
+                });
+                self.places.insert("sound", sound.rect);
+                if sound.clicked() {
                     self.settings.muted = !self.settings.muted;
                     let now = self.now();
                     if self.settings.muted {
@@ -418,16 +436,16 @@ impl App {
                     (_, true) => "Exit focus",
                     _ => "Focus",
                 };
-                if widgets::button(
+                let alone = widgets::button(
                     ui,
                     Some(icon),
                     label,
                     if focus { Look::Primary } else { Look::Quiet },
                     true,
                 )
-                .on_hover_text("Show the editor alone, or bring the lists and Lia back. Shift+F11")
-                .clicked()
-                {
+                .on_hover_text("Show the editor alone, or bring the lists and Lia back. Shift+F11");
+                self.places.insert("focus", alone.rect);
+                if alone.clicked() {
                     self.toggle_focus();
                 }
             });
@@ -538,9 +556,10 @@ impl App {
                             }
                             widgets::section(ui, standing.word());
                             for board in of_this {
+                                let under = under_a_board(board);
                                 let row = Row {
                                     title: board.name,
-                                    under: board.chip,
+                                    under: &under,
                                     selected: std::ptr::eq(board, self.board),
                                     enabled: true,
                                     mark: None,
@@ -562,11 +581,22 @@ impl App {
 
     fn port_picker(&mut self, ui: &mut Ui) {
         let current = self.ports.iter().find(|p| p.name == self.port);
+        let locked: Vec<&str> = self
+            .ports
+            .iter()
+            .filter(|port| port.locked_by(&self.settings.locked_ports))
+            .map(|port| port.name.as_str())
+            .collect();
         let (value, hint, colour) = match current {
             Some(port) => (
                 port.name.as_str(),
                 format!("Selected port: {}", port.label()),
                 theme::TEXT,
+            ),
+            None if !locked.is_empty() => (
+                "No port",
+                format!("{} is locked, and Liyab does not use it. Open the list to choose a port, or to take the lock off.", locked.join(" and ")),
+                theme::TEXT_DIM,
             ),
             None => (
                 "No port",
@@ -580,14 +610,18 @@ impl App {
         if response.clicked() {
             ui.memory_mut(|memory| memory.toggle_popup(popup));
         }
+        if std::mem::take(&mut self.open_port_list) {
+            ui.memory_mut(|memory| memory.open_popup(popup));
+        }
         let mut chosen: Option<String> = None;
+        let mut lock_pressed: Option<String> = None;
         egui::popup_below_widget(
             ui,
             popup,
             &response,
             egui::PopupCloseBehavior::CloseOnClickOutside,
             |ui| {
-                ui.set_min_width(330.0);
+                ui.set_min_width(360.0);
                 ui.spacing_mut().item_spacing.y = 1.0;
                 if self.ports.is_empty() {
                     widgets::words(
@@ -598,7 +632,10 @@ impl App {
                 );
                 }
                 for port in &self.ports {
-                    let under = if port.boards.is_empty() {
+                    let is_locked = port.locked_by(&self.settings.locked_ports);
+                    let under = if is_locked {
+                        "Locked: Liyab does not open it or send to it.".to_string()
+                    } else if port.boards.is_empty() {
                         String::new()
                     } else {
                         let names: Vec<&str> = port
@@ -615,16 +652,65 @@ impl App {
                         title: &label,
                         under: &under,
                         selected: port.name == self.port,
-                        enabled: true,
+                        enabled: !is_locked,
                         mark: None,
                         raised: true,
                     };
-                    if widgets::row(ui, row).clicked() {
+                    // The row leaves room at its end for a padlock. A port that is
+                    // locked is never opened: it is for a board that is busy with
+                    // something else.
+                    let whole = ui.available_width();
+                    let row = ui
+                        .scope(|ui| {
+                            ui.set_max_width(whole - 38.0);
+                            widgets::row(ui, row)
+                        })
+                        .inner;
+                    let lock = Rect::from_center_size(
+                        pos2(row.rect.right() + 19.0, row.rect.center().y),
+                        vec2(28.0, 28.0),
+                    );
+                    let pressed = ui.interact(
+                        lock,
+                        ui.id().with(("port-lock", port.name.as_str())),
+                        Sense::click(),
+                    );
+                    if pressed.hovered() {
+                        ui.painter()
+                            .rect_filled(lock, theme::radius(6), theme::PANEL_RAISED);
+                    }
+                    icons::paint(
+                        ui.painter(),
+                        lock.shrink(6.0),
+                        if is_locked { Icon::Lock } else { Icon::Unlock },
+                        if is_locked {
+                            theme::AMBER
+                        } else if pressed.hovered() {
+                            theme::TEXT
+                        } else {
+                            theme::TEXT_DIM
+                        },
+                    );
+                    let says = if is_locked {
+                        "Take the lock off: Liyab may use this port again"
+                    } else {
+                        "Lock this port: Liyab will never open it or send a program to it"
+                    };
+                    if pressed
+                        .on_hover_text(says)
+                        .on_hover_cursor(CursorIcon::PointingHand)
+                        .clicked()
+                    {
+                        lock_pressed = Some(port.name.clone());
+                    } else if row.clicked() {
                         chosen = Some(port.name.clone());
                     }
                 }
             },
         );
+        if let Some(port) = lock_pressed {
+            self.toggle_port_lock(&port);
+        }
         if let Some(port) = chosen {
             ui.memory_mut(|memory| memory.close_popup());
             self.port = port;
@@ -692,6 +778,17 @@ impl App {
                 ui.add_space((ui.available_height() - 55.).max(0.));
             }
             let (rect, response) = ui.allocate_exact_size(vec2(RAIL, 54.0), Sense::click());
+            self.places.insert(
+                match rail {
+                    Rail::Sketches => "rail.sketches",
+                    Rail::Examples => "rail.examples",
+                    Rail::Lessons => "rail.lessons",
+                    Rail::Boards => "rail.boards",
+                    Rail::Tools => "rail.tools",
+                    Rail::Libraries => "rail.libraries",
+                },
+                rect,
+            );
             let selected = self.rail == Some(rail) && !self.workspace.focus;
             let ink = if selected {
                 theme::TEXT
@@ -750,6 +847,9 @@ impl App {
 
     fn search_box(ui: &mut Ui, filter: &mut String, hint: &str) {
         let (field, _) = ui.allocate_exact_size(vec2(ui.available_width(), 31.), Sense::hover());
+        // Where it is, and in which frame: a lesson can point at it (see `App::draw`).
+        let frame = ui.input(|input| input.time);
+        ui.data_mut(|data| data.insert_temp(egui::Id::new("list.search"), (field, frame)));
         let edit = Rect::from_min_max(field.min + vec2(29., 6.), field.max - vec2(24., 3.));
         let id = ui.id().with(hint);
         let focused = ui.memory(|m| m.has_focus(id));
@@ -1310,6 +1410,41 @@ impl App {
                         theme::body(11.0),
                         theme::TEXT_DIM,
                     );
+                    // Every word of the library, with the sentence its source has over it.
+                    let words = liyab_core::kit_guide::words_of(library);
+                    if !words.is_empty() {
+                        ui.add_space(6.0);
+                        widgets::words(ui, "Its words", theme::heading(11.5), theme::TEXT);
+                        for word in words {
+                            ui.add_space(2.0);
+                            widgets::words(ui, &word.written, theme::mono(10.5), theme::TEXT);
+                            widgets::words(
+                                ui,
+                                &word.says.replace("\n\n", " "),
+                                theme::body(11.0),
+                                theme::TEXT_DIM,
+                            );
+                        }
+                    }
+                    for given in liyab_core::kit_guide::given_by(library) {
+                        ui.add_space(6.0);
+                        widgets::words(
+                            ui,
+                            &format!("What a {} holds", given.name),
+                            theme::heading(11.5),
+                            theme::TEXT,
+                        );
+                        for word in &given.words {
+                            ui.add_space(2.0);
+                            widgets::words(ui, &word.written, theme::mono(10.5), theme::TEXT);
+                            widgets::words(
+                                ui,
+                                &word.says.replace("\n\n", " "),
+                                theme::body(11.0),
+                                theme::TEXT_DIM,
+                            );
+                        }
+                    }
                 });
             }
         }
@@ -1463,7 +1598,7 @@ impl App {
                 &format!(
                     "There are no examples for the {} yet. {}",
                     self.board.name,
-                    self.board.standing.sentence()
+                    self.board.standing_sentence()
                 ),
                 theme::body(12.5),
                 theme::TEXT_DIM,
@@ -1565,13 +1700,14 @@ impl App {
             ui.horizontal(|ui| {
                 ui.add_space(6.0);
                 widgets::tag(ui, standing.word(), standing_colour(standing))
-                    .on_hover_text(standing.sentence());
+                    .on_hover_text(standing.of_the_group());
             });
             ui.add_space(2.0);
             for board in of_this {
+                let under = under_a_board(board);
                 let row = Row {
                     title: board.name,
-                    under: board.chip,
+                    under: &under,
                     selected: std::ptr::eq(board, self.board),
                     enabled: true,
                     mark: None,
@@ -1595,7 +1731,7 @@ impl App {
         if !self.board.can_build() {
             widgets::words(
                 ui,
-                &format!("{} {}", self.board.standing.sentence(), self.board.lacks),
+                &format!("{} {}", self.board.standing_sentence(), self.board.lacks),
                 theme::body(12.0),
                 theme::TEXT_DIM,
             );

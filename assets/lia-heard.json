@@ -480,8 +480,9 @@
   "alike": 1.0
  },
  "your-first-light/0": {
-  "mark": "d070a8db4e5d2a2e7253",
-  "heard": "Every course on microcontrollers begins with the same program, a light that blinks. It proves that the whole chain works, your code, the compiler, the cable, and the chip. Read it once before I take it apart.",
+  "mark": "2846524816741ebfca27",
+  "heard": "You have blinked a light with the Liab libraries. This is the same blink with nothing between your sketch and the library of the chip itself, the long way. It is a page where the short way was six lines. Read it once before I take it apart.",
+  "by": "small.en",
   "alike": 1.0
  },
  "your-first-light/1": {
@@ -550,13 +551,15 @@
   "alike": 1.0
  },
  "when-it-goes-red/3": {
-  "mark": "4b38f48c9d26a14bb76a",
-  "heard": "The compiler says the light is being changed, and that it was not declared as something that changes. In Rust, a name keeps its value unless you write mute. That one word works both ways. Where it is missing, you can trust that nothing changes behind your back.",
+  "mark": "bf2a92d4b30bc65b5451",
+  "heard": "The compiler says the board is being changed and that it was not declared as something that changes. In Rust, a name keeps its value unless you write mute. That one word works both ways. Where it is missing, you can trust that nothing changes behind your back.",
+  "by": "small.en",
   "alike": 1.0
  },
  "when-it-goes-red/4": {
-  "mark": "bbe37587335dfdf7b5bf",
-  "heard": "Mend it, put mute after let on the marked line, so that it reads let mute LED and verify again.",
+  "mark": "cb55aaec691863ea5b38",
+  "heard": "Mend it, two lines up, put mute after let, so that it reads let mute board and verify again.",
+  "by": "small.en",
   "alike": 1.0
  },
  "when-it-goes-red/5": {
@@ -570,14 +573,16 @@
   "alike": 1.0
  },
  "the-chip-talks-back/1": {
-  "mark": "2da7dc7d971d0e5242fb",
-  "heard": "Println is the same word you would use on a PC and it comes from the Crate ESP print line. The text travels down the USB cable. The braces mark where a value goes into the sentence. Here, the count.",
-  "alike": 1.0
+  "mark": "8b018e462f0b274e6f7f",
+  "heard": "Printlen is the same word you would use on a PC. With the Liab libraries, it needs nothing more. The text travels down the USB cable. Each pair of braces marks where a value goes into the sentence in the order the values are given.",
+  "by": "small.en",
+  "alike": 0.997
  },
  "the-chip-talks-back/2": {
-  "mark": "8371a818d612cfe09708",
-  "heard": "Count is a number that starts at naught and grows by one each time round. The U32 after it is its type, a whole number that is never negative in 32 bits. The next shelf is about what that means.",
-  "alike": 0.993
+  "mark": "6dc98611afd886e60b86",
+  "heard": "Count is a number that starts at 0 and grows by 1 each time round. Millie's gives the thousandths of a second since the board started, so each line also says when it was written.",
+  "by": "small.en",
+  "alike": 0.972
  },
  "the-chip-talks-back/3": {
   "mark": "f3f8dba2af2369b3a563",
@@ -5705,56 +5710,6 @@
   "heard": "Pick a unit small enough that you need no fraction. Multiply first, divide last, and leave room.",
   "alike": 1.0
  },
- "the-short-way/0": {
-  "mark": "0d3872a85b62ef40da0d",
-  "heard": "The first light you blinked took a page of rust. Most of that page is the same in every program. Start the chip, find the pin of the light, make a clock to wait with. This lesson shows a shorter way to say it.",
-  "alike": 1.0
- },
- "the-short-way/1": {
-  "mark": "00d3ce9423ed35d107c8",
-  "heard": "This is the same blink, written with the Liab kit. The kit is a small library that I write beside your sketch. It knows the light, the button and the pins of your board so your sketch does not have to.",
-  "alike": 1.0
- },
- "the-short-way/2": {
-  "mark": "7d2bcb83d5216ac74e03",
-  "heard": "One line brings the kid in. The star means everything a sketch usually wants. The board, the weights, printing, and the parts you can wire to it.",
-  "alike": 0.973
- },
- "the-short-way/3": {
-  "mark": "c2f3ad51b7862144fad8",
-  "heard": "This word marks where the program starts. Maine still says that it never returns because a chip has nowhere to return to.",
-  "alike": 0.995
- },
- "the-short-way/4": {
-  "mark": "d203332cc6d3f0e9a34f",
-  "heard": "Board start wakes the chip and hands you the board. Call it once first thing. If a program calls it twice, the program stops and says so.",
-  "alike": 1.0
- },
- "the-short-way/5": {
-  "mark": "d5df2b352690245046ed",
-  "heard": "The board has a light and the light can toggle. You did not have to know which pin it is on or whether it lights when the pin is high or when it is low. The kit knows that for your board.",
-  "alike": 1.0
- },
- "the-short-way/6": {
-  "mark": "2e2ae594da5b0f5c283b",
-  "heard": "This line waits. The number is in milliseconds, thousandths of a second, so 500 is half a second.",
-  "alike": 0.943
- },
- "the-short-way/7": {
-  "mark": "68e0df2118f7e57532cc",
-  "heard": "Build it, the first build with the kit takes a little longer because the kit itself is built too.",
-  "alike": 1.0
- },
- "the-short-way/8": {
-  "mark": "6416fe36986491f64f2e",
-  "heard": "Nothing in the kit is hidden. Tools can show the project I wrote for your sketch. In it is a folder called liab, and in that folder is every line of the kit. A later lesson takes it apart.",
-  "alike": 1.0
- },
- "the-short-way/9": {
-  "mark": "a8ebb7198bde1de4a0cf",
-  "heard": "The short way and the long way make the same light blink. The long way teaches how a chip is driven. The short way lets you build something this afternoon. Use both.",
-  "alike": 1.0
- },
  "pins-by-number/0": {
   "mark": "3a5f1cf73bd174e07f88",
   "heard": "The light on the board is one pin. A board has many more and each can drive apart or listen to one. With the kit, you ask the board for a pin by its number.",
@@ -5851,8 +5806,9 @@
   "alike": 1.0
  },
  "a-sensor-in-three-lines/0": {
-  "mark": "29055978f6751edab632",
-  "heard": "The lessons on parts read this sensor by timing 40 pulses one by one. That is worth doing once. After that, you want the temperature and not the pulses.",
+  "mark": "3346b60500eaaeb975cc",
+  "heard": "This sensor answers with 40 pulses of two lengths on one wire. A lesson on the shelf of parts times them one by one, and that is worth doing once. Here you want the temperature and not the pulses.",
+  "by": "small.en",
   "alike": 1.0
  },
  "a-sensor-in-three-lines/1": {
@@ -5943,6 +5899,1062 @@
  "many-parts-one-bus/9": {
   "mark": "cc0fc53387bb87646547",
   "heard": "Two wires, many parts, and each part borrows the bus when it has something to say.",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/0": {
+  "mark": "9ff06784b61c288a3e34",
+  "heard": "Arduino made microcontrollers easy with one idea, short words for what a board does. Liab has the same idea in Rust. The words are called the Liab libraries, and all of them together are the kit.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/1": {
+  "mark": "90291fb1a327c1dbaf3a",
+  "heard": "They come into a sketch with one line. Use means, bring these names in. Liab is the crate, the prelude is the part of it a sketch usually wants, and the star means all of that.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/2": {
+  "mark": "fd2788f2f83746f5af4f",
+  "heard": "The Libraries list shows every one of them, seven for the board itself, and 25 for parts you wire to it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/3": {
+  "mark": "066b0b718fd911af0bc1",
+  "heard": "Each has a card with the lines that you sit and a button that copies them. The lines go inside main, after the board is started.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "one-line-at-the-top/4": {
+  "mark": "402fedefc5432d6c0117",
+  "heard": "Under the lines, the card lists every word of the library with a sentence on what it does. Those sentences are read from the source of the library itself, so the card cannot fall behind the code.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/5": {
+  "mark": "8b301981b448268ae487",
+  "heard": "You can also ask me. Type the name of a part in Ask, Servo41, and I answer with its wiring, its lines, and its words. The whole guide is a page as well, in the Docs folder, called L-I-B-R-R-I-E-S.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "one-line-at-the-top/6": {
+  "mark": "d616648cdb1fd28743ad",
+  "heard": "Nearly every sketch begins the same way. Start the board and keep it in a name. Everything else is asked of that board or made from one of its pins.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/7": {
+  "mark": "16ed07a75ed3c49a8b9e",
+  "heard": "The libraries are not another language. They are ordinary rust that I write beside your sketch in a folder called Liab. When you outgrow a word, the library of the chip itself is underneath, and a lesson on this shelf shows where the border is.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "one-line-at-the-top/8": {
+  "mark": "74c11b1f79c35a4e82a0",
+  "heard": "Build it once. The first build with the libraries takes a little longer, because they are built too.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board/0": {
+  "mark": "f76e11fe616f016f9da2",
+  "heard": "Board Start does three things. It starts the clocks of the chip. It takes the pins and the devices of the chip into its keeping, and it hands you the board with its light and its button ready.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board/1": {
+  "mark": "58cfb4f65095d5478b0c",
+  "heard": "It may be called once. A chip has one set of pins, and two parts of a program that both think they own a pin is how hardware gets damaged. Call it twice, and the program stops and says so with a line.",
+  "by": "small.en",
+  "alike": 0.987
+ },
+ "the-board/2": {
+  "mark": "f8c1f18c06ec3e6691ea",
+  "heard": "The board has two things on it already, board.led and board.button. For your board I know which pin each is on, and which level lights the light.",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "the-board/3": {
+  "mark": "e76c1e33f54f871251b6",
+  "heard": "Everything else is asked of the board by the number of a pin. A pin, an output, an input, an analog pin, and two pins for a bus. A pin can be taken once as well. Take it twice, and the program stops and names the pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board/4": {
+  "mark": "0088b2ad67c8e988c5ce",
+  "heard": "The pins of the examples have names. Pin A, pin B, pin C, and pin D, a N, a L, O, G, an S, D, an S, C, L for the bus. They stand for different numbers on different boards, so an example is the same sketch on every board. The board tab says which pins they are on yours.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "the-board/5": {
+  "mark": "8609ea88e0356d9d8a07",
+  "heard": "A sketch can also ask what it runs on. LIABORD is the name of the board as text.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "the-light/0": {
+  "mark": "a79dad657e058fcd93fe",
+  "heard": "A light has five words—on, off, toggle, set, and is on. Toggle changes it to the other state. Set takes true or false, which is handy when something else decides.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-light/1": {
+  "mark": "42cf404673f471b2e760",
+  "heard": "Some boards have a light that shows colors. Color takes three numbers from 0 to 255. How much red, how much green, how much blue. On a board with a plain light, anything but black simply switches it on.",
+  "by": "small.en",
+  "alike": 0.947
+ },
+ "the-light/2": {
+  "mark": "5b2b9b72ac38b74e116c",
+  "heard": "His color says which kind your board has, so that one's sketch does the right thing on both.",
+  "by": "small.en",
+  "alike": 0.95
+ },
+ "the-light/3": {
+  "mark": "8b2024b0721d8b7db451",
+  "heard": "These are the colors it goes through. The numbers are small on purpose. A light of this kind at full strength is uncomfortably bright.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-light/4": {
+  "mark": "503d70331a18ac191004",
+  "heard": "The same words work for a light of your own. Light at takes a pin and gives you a light on it. Wire the LED from the pin through a resistor to ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-light/5": {
+  "mark": "94befca04c68456f6b45",
+  "heard": "And here they are at work. Each press toggles the lamp and the sketch prints which way it is now.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-light/6": {
+  "mark": "8d1fdb235b721cbf1449",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/0": {
+  "mark": "4e3d94bd67085fe94e2e",
+  "heard": "A button looks simple and is not. Its contacts bounce for a few thousandths of a second, so one press can look like five. The button of the libraries has that dealt with.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/1": {
+  "mark": "c5ebabe93a7d77a31bef",
+  "heard": "is pressed says whether it is held down at this moment. Here it sets the light, on for as long as you hold the button.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/2": {
+  "mark": "c6e98fe28ac5b3d1e6f8",
+  "heard": "was pressed is true once for each press, however long the button is held. That is the one to count with. Ask it often, every few thousandths of a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/3": {
+  "mark": "a110ed5158645db82963",
+  "heard": "There is a third word, wait for press. It stops the program until the button has gone down and come up again. It suits a program that does one thing for each press.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/4": {
+  "mark": "bf5ff2caf4484610956e",
+  "heard": "For a button of your own, there is button-at with a pin. Wire the button between that pin and ground. No resistor is needed. The pin is held high from inside the chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/5": {
+  "mark": "7f0c55453c679a2b2a17",
+  "heard": "You can try a button without having one. The simulator has a switch for the button of the board. Step through this sketch, flip the switch, and watch the count go up.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-button/6": {
+  "mark": "8d1fdb235b721cbf1449",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "analog-input/0": {
+  "mark": "d5fbd8f4bb6b880c8e17",
+  "heard": "A pin that is an input says high or low. An analog pin says how much. It measures the voltage on it. Only some pins of a chip can do that, and the name N-A-L-O-G is one that can on your board.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "analog-input/1": {
+  "mark": "528abc0e096f68fd50d8",
+  "heard": "millivolts gives the voltage in thousandths of a volt. A chip that runs on 3.3 volts measures from not up to about that.",
+  "by": "small.en",
+  "alike": 0.955
+ },
+ "analog-input/2": {
+  "mark": "bc905c7c28b70678d8e0",
+  "heard": "per mil gives the same reading as a share of full scale from not to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "analog-input/3": {
+  "mark": "5ec9bde9021233a4ac6a",
+  "heard": "Here the share sets how long the light waits. The knob is the speed.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "analog-input/4": {
+  "mark": "0e88a4072b82b3831fb6",
+  "heard": "To take a number from one range to another, there is scale. Scale of the share, from 0 to 1,000 to 0 to 180, turns a knob into the angle of a servo.",
+  "by": "small.en",
+  "alike": 0.838
+ },
+ "analog-input/5": {
+  "mark": "268e97b19aaacbd5ba2a",
+  "heard": "An analog pin with nothing wired to it reads whatever it picks up from the air. That is not a fault. Wire the middle leg of the knob to the pin and its outer legs to 3 volts 3 and to ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "analog-input/6": {
+  "mark": "302400237f9ea76ff368",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "time-and-printing/0": {
+  "mark": "e45bb1a8494676a910da",
+  "heard": "Four words tell time. Wait M S waits so many thousandths of a second, and wait U S so many millionths. Millers and micros say how long the board has been running.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "time-and-printing/1": {
+  "mark": "16d47864ef3c1658b6a5",
+  "heard": "Print line writes a line to the serial monitor. Each pair of braces is filled with the next value. Print, without line, stays on the same line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "time-and-printing/2": {
+  "mark": "dfc7f15414254e59c0af",
+  "heard": "While a sketch waits, it does nothing else. For a blink, that is fine. When a program must watch a button while it waits, compare Millie's with the time you wrote down and do not wait at all.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "time-and-printing/3": {
+  "mark": "288c8ac761a8d87969ef",
+  "heard": "Chips count in whole numbers quickly and in fractions slowly. So the libraries give a temperature in tenths. Twenty-three point four is kept as two hundred and thirty-four and prints as twenty-three point four.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "time-and-printing/4": {
+  "mark": "3753003eb9dc3bd7e301",
+  "heard": "And there is random for games. Random of six gives a number from not to five. It is good for a dice and not for a secret.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "time-and-printing/5": {
+  "mark": "8d1fdb235b721cbf1449",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/0": {
+  "mark": "b5fb4875f6e5ef98d5b8",
+  "heard": "16 of the libraries are censors, and they all read the same way. Learn one, and you can read the others off their cards.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "the-sensors/1": {
+  "mark": "2c4b6d759319c31eeda5",
+  "heard": "First make it the name of the part and the pin or the bus it is on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/2": {
+  "mark": "bd9f4582fb3f3b08d654",
+  "heard": "Then read it. A reading can fail. A wire is loose, or the sensor is busy. So read gives either some, with the reading in it, or none. Match makes you say what to do in both cases, and a sketch written so never prints a number that was not measured.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/3": {
+  "mark": "0986b21ff1c7426e17e9",
+  "heard": "The card of a part says what it needs for wiring and has these same lines ready to copy.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/4": {
+  "mark": "b51a71354ca9172a922c",
+  "heard": "Some sensors need one pin, as this one. Some need two, as the one that measures distance by sound. And many share the two wires of a bus, which has a lesson of its own on the shelf.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "the-sensors/5": {
+  "mark": "cf2ae14bbf8492139c31",
+  "heard": "When a sensor says nothing, do not change the program first. Check the wiring against the card. For a part on the bus, run the example that lists which parts answer.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/6": {
+  "mark": "302400237f9ea76ff368",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/0": {
+  "mark": "bcaa4da52cddb39c4ad1",
+  "heard": "Nine of the libraries make something happen. Screens that show, a buzzer that sounds, motors that turn. They follow one pattern too. Make it from its pins, then tell it what to do.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/1": {
+  "mark": "6aaae038fef6fa4c8bb2",
+  "heard": "A servo is made from one pin, the one its signal wire is on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/2": {
+  "mark": "e2df29093f15c3ddbef3",
+  "heard": "Turn to takes an angle in degrees, and how long to hold it there, in thousandths of a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/3": {
+  "mark": "bca08e4be3c4ada0c062",
+  "heard": "A screen is written to with words you know from the serial monitor, print, and go to for the place. The OLED holds 8 rows of 21 letters, the LCD 2 rows of 16.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/4": {
+  "mark": "00baff40ef1cbb50b8a3",
+  "heard": "The buzzer plays a tone of a pitch for a time, and the notes have names from C4 to C6.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/5": {
+  "mark": "e89ec90c39186952e60c",
+  "heard": "A stepper turns by degrees and stays where it is put, and a relay is simply a pin. High switches it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/6": {
+  "mark": "cb3f82bb5fef7f6bbdfa",
+  "heard": "One rule for all of them. A motor never takes its power from a pin. A pin gives a signal. The power comes from the five volt pin or from a supply of its own with the grounds joined.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "displays-sound-and-motion/7": {
+  "mark": "302400237f9ea76ff368",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-part-of-your-own/0": {
+  "mark": "9fe021d347442495e71f",
+  "heard": "Every Liab library is made the same way and you can make one like them. This sketch has a part of its own, a traffic light.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-part-of-your-own/1": {
+  "mark": "f20c5ca45ee65cd0cb7e",
+  "heard": "A struct holds what the part is made of. Here that is three lights.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-part-of-your-own/2": {
+  "mark": "d267d1a2b6441821fa9e",
+  "heard": "Nu takes the pins and gives back the part, ready to use. That is the first half of every library, make it from its pins.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "a-part-of-your-own/3": {
+  "mark": "5acc24774b5d3771c48a",
+  "heard": "And a method says what the part can do, in a word that means something to whoever reads the sketch. Ampersand mute self says, this changes the part.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-part-of-your-own/4": {
+  "mark": "61dfbb4b0f391e7c0277",
+  "heard": "Now Maine reads like a sentence. That is the whole point of a library. The sketch says what happens, and the part knows how.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "a-part-of-your-own/5": {
+  "mark": "4e36316c4eb53cbde157",
+  "heard": "The censors and the screens of Liab are written in this manner, in the folder called Liab beside your sketch. Reading one of them is the best lesson in writing your own.",
+  "by": "small.en",
+  "alike": 0.993
+ },
+ "a-part-of-your-own/6": {
+  "mark": "9b84f5b7ad513aa7cecb",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/0": {
+  "mark": "d070a8db4e5d2a2e7253",
+  "heard": "Every course on microcontrollers begins with the same program, a light that blinks. It proves that the whole chain works, your code, the compiler, the cable, and the chip. Read it once before I take it apart.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/1": {
+  "mark": "30b4bc896326fb5831ee",
+  "heard": "Two lines at the top say what kind of program this is. No standard library means there is no operating system under it, so the big library of a PC is left out. No main means nothing calls main for us. The chip jumps into our program by itself when it gets power.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/2": {
+  "mark": "50fba9c43a9b32aab3ea",
+  "heard": "One line brings the Liab libraries in. Together they are called the kit. The star means everything a sketch usually wants, the board, the weights, printing, and the parts you can wire to it.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "first-light/3": {
+  "mark": "a4c4bb3875a7c9adeadc",
+  "heard": "This word marks where the program starts. The arrow and the exclamation mark say that Maine never returns. A chip has nothing to return to. When its program ends, there is nobody left to run. So Maine always ends in a loop.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "first-light/4": {
+  "mark": "97a90c8018434659a6f7",
+  "heard": "Board start wakes the chip and hands you the board. Call it once, first thing. The word mute says the board will change. We are about to switch its light.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/5": {
+  "mark": "5f84aef874b5222501aa",
+  "heard": "The board has a light and the light can toggle. You do not have to know which pin it is on or whether it lights when the pin is high or when it is low. The kit knows that for your board.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "first-light/6": {
+  "mark": "ab38d792594ade49f319",
+  "heard": "This line waits. The number is in milliseconds, thousandths of a second, so 500 is half a second.",
+  "by": "small.en",
+  "alike": 0.943
+ },
+ "first-light/7": {
+  "mark": "b658868bff3731e25c77",
+  "heard": "Press verify. If this is the first build for this board, it will take a few minutes. You can watch the crates go by at the bottom. I will tell you when it is done.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/8": {
+  "mark": "f0b136a74a29af749c18",
+  "heard": "It builds, now change one thing, make the 500 into 100 and verify again. Changing one thing in a program that works and seeing what happens is how this is learned.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "first-light/9": {
+  "mark": "24e6575ee58d1c46a891",
+  "heard": "With a board plugged in and its port chosen at the top, upload would put this on the chip, and its light would blink five times a second. Without a board, you have still done what matters today. You changed a program, and Rust accepted it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/0": {
+  "mark": "48c6dd16f76a75f71adc",
+  "heard": "This is the mark of Liab. A click on it plays the opening again. Beside it is the bar you will use most, so let me take it from left to right.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/1": {
+  "mark": "4a440a7c48bd23f08067",
+  "heard": "Verify builds the sketch in the editor and tells you whether Rust accepts it. Nothing is sent to a board. While it builds, the same button stops the build.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/2": {
+  "mark": "d0d5ff7ecc324ace7f66",
+  "heard": "Upload builds the sketch 2 and then puts it on the board. It lights up once the sketch is built and there is a board to send it to.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "the-bar-at-the-top/3": {
+  "mark": "74b811acbead8fca9d3e",
+  "heard": "Debug steps through the sketch in a simulator, a line at a time, with no board at all. It has two lessons of its own on the shelf.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "the-bar-at-the-top/4": {
+  "mark": "eaa82e59495c2ad92657",
+  "heard": "Here you say which board you have. The lists and the examples follow it. Choose another board and the pins in an example change with it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/5": {
+  "mark": "673f7657bc33740de264",
+  "heard": "And here is the port the board is on. I name each port by what is plugged into it, so you do not have to guess between numbers. A board that takes its program as a file needs no port at all.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/6": {
+  "mark": "4f83a5c0d8ad4c582278",
+  "heard": "Focus puts the lists in me away so that the editor has the whole window. The same button brings us back.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "the-bar-at-the-top/7": {
+  "mark": "88481c4e37df0110f89b",
+  "heard": "This switches my voice off and on. My words stay on the screen either way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-bar-at-the-top/8": {
+  "mark": "e924a8e2fb1b8887defb",
+  "heard": "Liab fills the whole screen, so it has three buttons of its own. Put the window away, step down into a window, and close. The key F11 goes between the whole screen and a window.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/0": {
+  "mark": "63e6839df6b3806655e9",
+  "heard": "At the left is a rail of six lists. A click opens one. A second click on the same one closes it again, which gives the editor more room.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/1": {
+  "mark": "6b3f14cefb440a4435a6",
+  "heard": "Lessons is where you are now. The shelves are in the order of a course, each lesson says how long it takes, and a tick marks the ones you have finished.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/2": {
+  "mark": "91243a04110b12b57f74",
+  "heard": "Every list has a search box. Type a few letters of what you are looking for and only what matches stays.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/3": {
+  "mark": "e594bfabb47c58df7084",
+  "heard": "Examples are sketches that already work in groups. A click puts one in the editor. Change it and save, and it becomes a sketch of your own. The example stays as it was.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/4": {
+  "mark": "c089c328a6d7d8aacbb0",
+  "heard": "Libraries holds the Liab libraries, each with the few lines that use it, and the crates other people have published. There is a lesson about this list further down.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/5": {
+  "mark": "c1fa0a6b901af62cf536",
+  "heard": "Sketches are your own programs. They are kept in a folder called Liab and Your Documents, one file each.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "the-lists/6": {
+  "mark": "3c371b3d759e8a9a2883",
+  "heard": "Boards lists every board I know. The ones I can build for, the ones that are planned, and the ones Rust cannot program yet with the reason.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/7": {
+  "mark": "b227b2c7489ac4611cb4",
+  "heard": "Tools looks at what is installed on this computer and says what a board still needs, with the command that gets it. The settings are there, too.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/8": {
+  "mark": "3765273527c515a0f1af",
+  "heard": "Now you the tools list is open open the examples yourself. It is the second picture from the top",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/0": {
+  "mark": "d55dd1b9905b1ccdb709",
+  "heard": "This is the editor where a sketch is written. The numbers at the left count the lines. When I talk about a line, I light it as I do now.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/1": {
+  "mark": "9e618a29a77e8a0ba1b1",
+  "heard": "At the top is the name of what you are looking at and what it is, an example, the program of a lesson, or a sketch of your own.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/2": {
+  "mark": "65efea6a65e2e2a1cf71",
+  "heard": "The colors are there to help you read. Words of the language, names, numbers, text, and comments each have their own. A comment is a note for people. The compiler skips it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/3": {
+  "mark": "1176d6ab8ce73c35bba8",
+  "heard": "These make the text smaller and larger, from 60 to 300 percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, not, and 9 do the same from the keyboard.",
+  "by": "small.en",
+  "alike": 0.961
+ },
+ "the-editor/4": {
+  "mark": "afcb5a27c31f379c102a",
+  "heard": "Save keeps a sketch. For an example or the program of a lesson, the button says Save Copy. The copy becomes a sketch of yours, and the original stays as it was.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/5": {
+  "mark": "6af46d44cb0c2568be7c",
+  "heard": "The borders between the editor, the list, my panel, and the drawer at the bottom can be dragged. A double click on a border puts it back where it was.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-editor/6": {
+  "mark": "a370b132d457318619a1",
+  "heard": "The editor does not check as you type. Verify does. So write a little verify and read what comes back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/0": {
+  "mark": "c77e65b0eea223af1ef4",
+  "heard": "A build tells you three things, what it is doing, what went wrong, and how large the program is. Let us make one go wrong on purpose. Press verify.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/1": {
+  "mark": "c367667377f447d7a2e4",
+  "heard": "Output is the compiler's own account, line by line. While a build runs, you can watch its work go by here. When it fails, the error is here in the compiler's words.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/2": {
+  "mark": "3199b5bc2d45c5a7fb75",
+  "heard": "Problems is the same errors as a list, each with its line. A click on one takes the editor there. Read the first one first. The ones after it are often only its echo.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/3": {
+  "mark": "ce6b5bf70e8b1af3958b",
+  "heard": "And I say in plain words what the first error means and what to try. I know 44 of the compiler's error numbers. For the others, I show you its own words.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/4": {
+  "mark": "55fc8e439ade9b6428db",
+  "heard": "Mend this one. On line 10, put mute after let so that it reads let mute board and verify again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/5": {
+  "mark": "713567354bd8abe9f6f8",
+  "heard": "It builds, at the right of the tabs is how much of the chip's flash memory the program takes. A blink is small. A program with the radio in it is not.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/6": {
+  "mark": "445acc5332f9fe832fe8",
+  "heard": "The bar at the bottom always says in one line where things stand, what to do next or what just happened.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "what-a-build-says/7": {
+  "mark": "7033459677657c634865",
+  "heard": "And this arrow folds the whole drawer away and brings it back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/0": {
+  "mark": "8865b40054c2bd580737",
+  "heard": "A board has no screen, so it writes to the computer. This is where its words arrive, the serial monitor.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/1": {
+  "mark": "2a0fa3d901db3707a64a",
+  "heard": "With a board plugged in, open the monitor starts listening on the port chosen at the top. Only one program can listen to a port at a time. While the monitor is open, nothing else can use that port.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/2": {
+  "mark": "0dff331625374547df93",
+  "heard": "I will let you hear a board without having one. These lines are what the Hello example prints, one after another.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/3": {
+  "mark": "85f7e0a453f76f8ac7c6",
+  "heard": "When a line is nothing but readings, a name, an equal sign and a number, the monitor draws them. Here a board sends a temperature and a humidity, again and again.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "the-serial-monitor/4": {
+  "mark": "418b6f41d7b18664722d",
+  "heard": "A sentence with a number in, it is not drawn. Only whole lines of readings are. So print your measurements on a line of their own, and you get a graph for nothing.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/5": {
+  "mark": "fc4f78021f7c59c1e53a",
+  "heard": "While the monitor is open, there is a box to type a line into. The line is sent to the board for a program that listens.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-serial-monitor/6": {
+  "mark": "8d1278455672ebd2cb3d",
+  "heard": "What a board prints is the first tool for finding out what a program really does. The lesson, called The Chip, talks back shows how to print.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/0": {
+  "mark": "bd6181c904d682fa35c4",
+  "heard": "Reading a program tells you what it says. Stepping through, it shows you what it does. This sketch blinks faster and faster. Before we run it, guess how long is the first wait and how long is the last?",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/1": {
+  "mark": "53c423f4d9fab25d03c2",
+  "heard": "Debug opens the simulator. It runs your sketch on this computer, one operation at a time. No board is needed, and nothing is uploaded.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/2": {
+  "mark": "fae48eb80a04f756e772",
+  "heard": "Each press of step does one operation, and the line it belongs to is lit in the editor. The panel says in words what happened. Here a name was given a value, weight is 400.",
+  "by": "small.en",
+  "alike": 0.951
+ },
+ "step-through/3": {
+  "mark": "197e7e564e120f490786",
+  "heard": "Three steps on, the light has gone on, and the program has waited. Under the words are the facts of this moment. How much time has passed on the chip's own clock, whether the light is on, and every value by its name?",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/4": {
+  "mark": "01a878d1bf4d6d3f87d1",
+  "heard": "and here the program has taken a hundred away. A value that has just changed is shown in green. You saw the line that changed it and what it was before.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/5": {
+  "mark": "ae8757046a28e63d91e9",
+  "heard": "Now you, press step, or the key F10, and go on until the light goes off. On the way, watch the lit line go back to the top of the loop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/6": {
+  "mark": "a1d6ddec80ebf90b209a",
+  "heard": "The row of small tiles is the run so far, one tile for each operation, with the number of its line. The same line comes back every time the loop goes round. A click on a tile takes you to that moment.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/7": {
+  "mark": "8749fc9c29ed29e470b6",
+  "heard": "Step back goes one operation back. Play runs on by itself until you pause it. F5 plays and pauses, F10 steps on, and shift with F10 steps back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/8": {
+  "mark": "dcda07682ca7e6644f57",
+  "heard": "A click in the margin beside a line number sets a breakpoint, a place where play stops by itself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "finding-a-mistake/0": {
+  "mark": "f18c3f5d0af6f75b20db",
+  "heard": "This sketch is meant to blink three times quickly and then pause for a second. It builds. On a board, the light never pauses. The compiler cannot find this kind of mistake. The program is good rust. It just does not do what was meant.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "finding-a-mistake/1": {
+  "mark": "efa993c7014b33b00261",
+  "heard": "Do not stare at it, choose the one value the pause depends on, and watch it. Hear that as blinks.",
+  "by": "small.en",
+  "alike": 0.972
+ },
+ "finding-a-mistake/2": {
+  "mark": "06109e2a6830184dd092",
+  "heard": "Step through the first blink. The light has gone on and off and now comes the test. Is Blinks 3? Look at blinks in the panel. It is not, so the pause is skipped.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "finding-a-mistake/3": {
+  "mark": "3b4ad62455dfc6a34b32",
+  "heard": "A second blink and a third. Blinks is still not. The test asks whether it is three and it never will be.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "finding-a-mistake/4": {
+  "mark": "21a2fd6e29ecfdc6090a",
+  "heard": "So now you know where to look, not at the test, which is right, but for the line that should count. There is none. Nothing in the loop ever adds one to blinks.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "finding-a-mistake/5": {
+  "mark": "b47b2525a76c6939e740",
+  "heard": "Mend it. After the second weight, on a line of its own, write blinks plus equals one with a semicolon, then verify.",
+  "by": "small.en",
+  "alike": 0.977
+ },
+ "finding-a-mistake/6": {
+  "mark": "7dedcdc1631bcbd21da1",
+  "heard": "Step through it once more, if you like, and watch Blinks climb to 3. That is the whole method. Decide which value matters, say what you expect it to be, and look. Where it is not what you expected, you have found the place.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/0": {
+  "mark": "40c8a3cab9fddd17b57f",
+  "heard": "This is me, at my workbench. I look at what you do. When you type, I look at the editor, and when a build fails, I am there with you. The small button in the corner of my picture brings me closer, and back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/1": {
+  "mark": "bcb6230ab5007b48fdfb",
+  "heard": "Under my picture are my words. A long explanation comes in pages with arrows to turn them. The round button says a step allowed once more.",
+  "by": "small.en",
+  "alike": 0.982
+ },
+ "lia-and-ask/2": {
+  "mark": "8d790d4e82c7d984aa0f",
+  "heard": "Explain Code walks through the sketch that is in the editor and says in order what it does.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/3": {
+  "mark": "71b6a528b1625ef0379e",
+  "heard": "Step through opens the simulator, the same as debug at the top.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/4": {
+  "mark": "90cd49e480a467d8dfbe",
+  "heard": "Ask is where you put a question in your own words. I answer from notes that are kept on this computer, and from what is in the window, your sketch, your board, the last error. Nothing is sent anywhere.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/5": {
+  "mark": "510209e86fc9b77c6176",
+  "heard": "I have asked one for you, which pin is the light on? The answer names the pin of your board and marks the line of your sketch that uses it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/6": {
+  "mark": "162272962537c8dc2084",
+  "heard": "Now ask me something yourself. Click in the box under Ask, Type Servo, and press Enter. I answer with its wiring, its lines, and its words.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/7": {
+  "mark": "92ca16bf318f53478208",
+  "heard": "I am not a person, and I am not a large language model. I know what is in my notes—the lessons, the Liab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-tab/0": {
+  "mark": "acdd2e1e44e05c500af0",
+  "heard": "The board tab is about the board chosen at the top, which chip it has, how a program gets onto it, and what to be careful with.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-tab/1": {
+  "mark": "91d4d4bdabad2115b60e",
+  "heard": "For a board whose pins I am sure of, there is a pin map, each pin with its number and what it can do, colored by kind. Pins that are not free to use are marked.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "the-board-tab/2": {
+  "mark": "8808d189b9a52da7ad2c",
+  "heard": "The board's list has all of them. Builds means every example and every lesson was built for that board. Planned means it is on the way. And for some chips, there is no Rust compiler at all. The list says why.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-tab/3": {
+  "mark": "158607ab32d9703766aa",
+  "heard": "Choose a board at the top, and three things follow it—the pins in the examples, the lessons you can take, and the way upload works.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-board-tab/4": {
+  "mark": "183966e3fd57372f6dea",
+  "heard": "That is what I know of a board. I will put things back as they were.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/0": {
+  "mark": "0acfdc4f0171e1d2d1f6",
+  "heard": "A library is code somebody wrote so that you do not have to. This list has two kinds. The Liab libraries come with Liab. Crates are published by other people and are fetched from the internet the first time you build with one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/1": {
+  "mark": "fdfdb87c51f422706032",
+  "heard": "The first tab is the Liab libraries, seven for the board itself, and 25 for parts you can wire to it. One line at the top of a sketch brings all of them in, and the button copies that line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/2": {
+  "mark": "918d7f9639c23b3d4a50",
+  "heard": "A click on a library opens its card. What it needs for wiring, the few lines that use it, a button that copies them, and its example.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/3": {
+  "mark": "0a44d9e10e16572667b6",
+  "heard": "Under that, the card lists every word of the library with a sentence on what it does. The sentences are read from the source of the library itself, so the card cannot fall behind the code.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/4": {
+  "mark": "b1011de1738d8ea293a9",
+  "heard": "The search finds a library by its name, by what the part does, or by the number printed on it, as HCSR04 for the distance sensor.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/5": {
+  "mark": "5bafa4c4db1e815c143b",
+  "heard": "The second tab is the crates. Adding one writes its line at the top of your sketch, marked as added by Liab. Taking it out removes only that line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/6": {
+  "mark": "42bc755eec2b4e169478",
+  "heard": "The third tab shows what the sketch in the editor uses now, each with a tick.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-libraries-list/7": {
+  "mark": "6672a8de3e626a7ebc77",
+  "heard": "The shelf after this one is about the Liab libraries themselves, one at a time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/0": {
+  "mark": "9036ca30792ac723ac72",
+  "heard": "A sketch is one file of rust. Yours are kept in a folder called liab in your documents. They are ordinary files. You can copy them and send them.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/1": {
+  "mark": "e50c004d964091c75ff6",
+  "heard": "An example, or the program of a lesson, becomes yours the moment you save a copy of it. Until then, whatever you change in it is only tried, and the example stays as it was.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/2": {
+  "mark": "c947c0d3c419ad208700",
+  "heard": "Behind every sketch I write a whole project of the kind Russ' own tools expect, you never have to look at it. When you want to, Tools has a button that opens its folder.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "your-sketches/3": {
+  "mark": "c435bb2d024d0dff920e",
+  "heard": "A sketch that uses the Liab libraries gets them written beside it in that project as a folder called Liab. Every line of them is there to read.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/4": {
+  "mark": "b4dd2f392f985896fabc",
+  "heard": "When you start Liab again, the sketch you had opened comes back.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "tools-and-keys/0": {
+  "mark": "ecfc94ec07327bbc6bbf",
+  "heard": "Tools is where Liab says what it found on this computer, rust itself, and for the board chosen at the top, the pieces that board needs.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/1": {
+  "mark": "962095acc006c80ef007",
+  "heard": "When something is missing, it says what, and the command that installs it. I install nothing by myself. After you have installed something, a button there looks again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/2": {
+  "mark": "fb585ab216fbd0956f4c",
+  "heard": "Two settings are here as well. Reduce motion stills the things that move, my pointer among them. Skip intro starts Liab without its opening.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/3": {
+  "mark": "7718de0e45b22d74cee6",
+  "heard": "Now the keys, control and R verifies, control and U uploads, control and S saves.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/4": {
+  "mark": "cd22d5ed11ebccdb26ac",
+  "heard": "Control with plus and minus change the size of the text. Control and not puts it back, and control and nine fits it to the editor.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "tools-and-keys/5": {
+  "mark": "b0288a4717416d360c4c",
+  "heard": "In the simulator, F5 plays and pauses, F10 steps on, and shift with F10 steps back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/6": {
+  "mark": "3a2f35ce44b67013c389",
+  "heard": "F11 is the whole screen, shift with F11 is the editor alone, and control and J folds the drawer at the bottom.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/7": {
+  "mark": "38ec558c56622dbecbb2",
+  "heard": "That is every key there is. I will put the lessons back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/0": {
+  "mark": "9322ec1a053461ea36ea",
+  "heard": "Upload does two things, it builds the sketch and then it sends it. How it is sent depends on the kind of board, and I do that part for you.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/1": {
+  "mark": "6e0c824d7aed0fbb28c4",
+  "heard": "A board of the ESP32 family is sent to over a port. Plug it in, see that its port is chosen, and press upload. If the chip does not answer, hold its button-marked boot while you press upload once more.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/2": {
+  "mark": "fc7f5d4ebf46272695ec",
+  "heard": "Beside every port in that list is a small padlock. Lock a port, and I never open it, never send a program to it, and never choose it by myself. That is for a board that is busy with other work and must not be disturbed.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/3": {
+  "mark": "5bc70ae38829fb832551",
+  "heard": "A board of the Raspberry Pi kind, as the Pico and the RP2040-0, takes its program as a file. It shows up as a small drive. I make the file and copy it over, and the board restarts and runs it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/4": {
+  "mark": "48626f33c433987321ee",
+  "heard": "You do not have to press its button every time. If the board is running a program made with the Liab libraries or MicroPython, I ask it to become a drive by itself. Only a board that answers to nothing needs boot held while it is plugged in.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/5": {
+  "mark": "8e79825877e59c8f2ea1",
+  "heard": "Putting a program on a board replaces what was on it. A board that came with MicroPython no longer has MicroPython afterwards. It can be put back the same way by copying its file onto the drive.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/6": {
+  "mark": "0453fb0b201394e27b72",
+  "heard": "For an STM32, as the blue pill and the black pill, I build the program and leave two files beside it. Sending them needs a programmer called an ST-Link, which I do not drive yet.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/7": {
+  "mark": "60566334836e264763db",
+  "heard": "To see whether a new board is alive, open the example called First Light. It shows red, green, and blue in turn, and names each one in the serial monitor.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "getting-a-program-onto-a-board/8": {
+  "mark": "caae5af9a24b167f209f",
+  "heard": "After an upload, I tell you how it went. If it failed, the reason is in the output tab in the words of the tool that tried.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-lists/9": {
+  "mark": "5b5970782f0039f8729e",
+  "heard": "That is all six. I will put the lessons back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "step-through/9": {
+  "mark": "a742db29c405f13d7d4e",
+  "heard": "Remember what this is, a simulator of your sketch, not the chip itself. It knows the light, the button, the weights, and printing. It does not check your types. Verify does that.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "lia-and-ask/8": {
+  "mark": "c63a3c615bf8e8399832",
+  "heard": "A lesson always speaks from the first tab, so I will go back to it.",
+  "by": "small.en",
   "alike": 1.0
  }
 }

@@ -4,7 +4,7 @@ use miniz_oxide::deflate::compress_to_vec;
 use std::env;
 use std::fs::{self, File};
 use std::io::BufReader;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// Every sheet has twelve tiles a row, in the order the frames are played.
 const COLUMNS: usize = 12;
@@ -83,7 +83,26 @@ fn dress_the_program_file() {
     }
 }
 
+/// Lia's recordings are one large file, `assets/lia.bank`, which is made by
+/// `tools/make_lia.py` and is not in the repository. When it is there it is built into
+/// the program, so that Liyab is one file to start. When it is not, Liyab is built with
+/// an empty bank, and looks for `lia.bank` beside the program when it runs.
+fn hand_over_the_voice() {
+    let bank = Path::new("../../assets/lia.bank");
+    println!("cargo:rerun-if-changed=../../assets/lia.bank");
+    let given = if bank.is_file() {
+        std::path::absolute(bank).unwrap()
+    } else {
+        let empty = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("no-lia.bank");
+        fs::write(&empty, [0u8; 4]).unwrap();
+        println!("cargo:warning=assets/lia.bank is not there: this Liyab is built without Lia's voice, and looks for lia.bank beside the program when it runs");
+        empty
+    };
+    println!("cargo:rustc-env=LIA_BANK={}", given.display());
+}
+
 fn main() {
+    hand_over_the_voice();
     // The two approved takes: every angle of her, and her face.
     pack("body", 240, 360);
     pack("close", 272, 240);

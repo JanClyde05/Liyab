@@ -9,7 +9,7 @@ step 2
 verify
 wait-build
 wait 1.0
-expect bar One error, on line 25.
+expect bar One error, on line 12.
 shot scratch\shots\sizes\2-error-explained.png
 rail boards
 side board

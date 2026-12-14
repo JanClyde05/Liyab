@@ -4,7 +4,7 @@ step 2
 verify
 wait-build
 wait 1.0
-expect bar One error, on line 25. Lia explains it on the right.
+expect bar One error, on line 12. Lia explains it on the right.
 shot scratch\shots\07-error-explained.png
 tab output
 wait 0.4
@@ -16,7 +16,7 @@ step 3
 wait 0.6
 shot scratch\shots\08-error-step-3.png
 step 5
-replace let led = => let mut led =
+replace let board = => let mut board =
 verify
 wait-build
 wait 0.8
@@ -33,5 +33,5 @@ shot scratch\shots\11-question-right.png
 # Opened again, the lesson starts from its own program, not from the mended one.
 lesson when-it-goes-red
 step 2
-expect editor let led = Output::new
+expect editor let board = Board::start();
 quit

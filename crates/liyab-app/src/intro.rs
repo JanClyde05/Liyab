@@ -1,6 +1,7 @@
 //! The opening. Lia writes a program in front of you. She waves, takes out her laptop,
-//! and the editor comes out of it: what she types goes across to the caret, a blink a
-//! line at a time. She stops, has the idea for the rest, and types it faster. It is
+//! and the editor comes out of it: what she types goes across to the caret, the blink
+//! of the Liyab libraries a line at a time, beginning with the one line that brings
+//! them in. She stops, has the idea for the rest, and types it faster. It is
 //! verified, and she sends it over with a bolt from her hand. What was typed goes into
 //! the caret, the editor closes down to a tile, and the caret is left standing in it
 //! among three dots, which is the mark: L in Morse code with its dash stood up. Then
@@ -8,20 +9,34 @@
 //! cheers, and shows the name. The mark goes to its place at the top of the window,
 //! which is already there underneath.
 //!
+//! A camera goes through it. It begins close on Lia, draws back as the editor opens,
+//! goes in on the code as she types the rest, draws back for the bolt and is jolted by
+//! it, goes in on the mark as it comes whole, and draws back to the name. The scene is
+//! on layers at three depths: the board of pads far behind moves little, a few sparks in
+//! front move most. By the time the window comes up underneath the camera is still
+//! again, so that the mark flies to its true place.
+//!
+//! And it is heard: her keys, the air of the editor opening, the two notes of the
+//! compiler's yes, the bolt, the thud of the mark, the tick of its light, and five notes
+//! for the name (`sound.rs`).
+//!
 //! All of it is drawn from the time since it started and nothing else, so it can
 //! be skipped or photographed at any moment and leaves nothing behind.
 
 use crate::app::App;
 use crate::icons;
 use crate::motion::{Camera, Shot};
+use crate::sound::{Cue, Sound};
 use crate::theme;
-use egui::emath::GuiRounding;
+use egui::emath::{GuiRounding, TSTransform};
 use egui::{pos2, vec2, Align2, Color32, Painter, Pos2, Rect, Stroke, Vec2};
 use liyab_mascot::Pose;
+use std::sync::OnceLock;
 
 /// Who made Liyab. The name is the one the package carries.
 const CREATOR: &str = env!("CARGO_PKG_AUTHORS");
-const LINE: &str = "EMBEDDED RUST, TAUGHT BY LIA";
+/// The line that goes with the name, in capitals: the owner chose it on 13 December 2026.
+const LINE: &str = "EMBEDDED RUST, MADE SIMPLE";
 /// The room between the name and the kind of thing it is, where the two are drawn large.
 pub(crate) const KIND_GAP: f32 = 20.0;
 
@@ -57,7 +72,7 @@ const NODS: f32 = 4.45;
 const CREDIT: f32 = 3.75;
 /// When the window comes up underneath, and when the opening is over.
 const LEAVES: f32 = 5.0;
-const LENGTH: f32 = 5.45;
+pub(crate) const LENGTH: f32 = 5.45;
 /// Over a window that is already open, it comes in this fast.
 const ARRIVES: f32 = 0.18;
 
@@ -90,9 +105,13 @@ impl Ink {
 
 type Row = &'static [(&'static str, Ink)];
 
-/// The program that is typed: the blink, which is the first one anybody writes.
-const PROGRAM: [Row; 8] = [
-    &[("#[main]", Ink::Mark)],
+/// The program that is typed: the blink of the Liyab libraries, which is the first example
+/// on the list and the sketch a new file begins with. One line at the top brings the
+/// libraries in, and the board is started in one word. A test holds every row of it to
+/// that example.
+const PROGRAM: [Row; 9] = [
+    &[("use", Ink::Key), (" liyab::prelude::*;", Ink::Plain)],
+    &[("#[entry]", Ink::Mark)],
     &[
         ("fn", Ink::Key),
         (" ", Ink::Plain),
@@ -102,25 +121,21 @@ const PROGRAM: [Row; 8] = [
     &[
         ("    ", Ink::Plain),
         ("let mut", Ink::Key),
-        (" led = ", Ink::Plain),
-        ("Output", Ink::Kind),
+        (" board = ", Ink::Plain),
+        ("Board", Ink::Kind),
         ("::", Ink::Sign),
-        ("new", Ink::Call),
-        ("(pin, ", Ink::Plain),
-        ("Level", Ink::Kind),
-        ("::", Ink::Sign),
-        ("Low", Ink::Number),
-        (");", Ink::Sign),
+        ("start", Ink::Call),
+        ("();", Ink::Sign),
     ],
     &[("    ", Ink::Plain), ("loop", Ink::Key), (" {", Ink::Sign)],
     &[
-        ("        led.", Ink::Plain),
+        ("        board.led.", Ink::Plain),
         ("toggle", Ink::Call),
         ("();", Ink::Sign),
     ],
     &[
-        ("        delay.", Ink::Plain),
-        ("delay_millis", Ink::Call),
+        ("        ", Ink::Plain),
+        ("wait_ms", Ink::Call),
         ("(", Ink::Sign),
         ("500", Ink::Number),
         (");", Ink::Sign),
@@ -130,7 +145,11 @@ const PROGRAM: [Row; 8] = [
 ];
 
 /// The line of it that the light of the mark is seen to obey once it runs.
-const RUNS: Row = &[("led.", Ink::Plain), ("toggle", Ink::Call), ("();", Ink::Sign)];
+const RUNS: Row = &[
+    ("board.led.", Ink::Plain),
+    ("toggle", Ink::Call),
+    ("();", Ink::Sign),
+];
 
 /// Where her laptop is in the picture of her typing, and her hand in the picture of her
 /// sending, as shares of the width and the height the picture is drawn in.
@@ -236,6 +255,235 @@ pub(crate) fn ease_in_out(t: f32) -> f32 {
 pub(crate) fn overshoot(t: f32) -> f32 {
     const BACK: f32 = 1.70158;
     1.0 + (BACK + 1.0) * (t - 1.0).powi(3) + BACK * (t - 1.0).powi(2)
+}
+
+/// Where the camera of a scene is at a moment.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct View {
+    /// How close it is. One shows the scene as it is laid out.
+    pub zoom: f32,
+    /// What it looks at, from the middle of the screen, in the points of a window that
+    /// is 1280 wide.
+    pub look: Vec2,
+    /// How far a jolt has thrown it, in the same points.
+    pub jolt: Vec2,
+}
+
+impl View {
+    /// The camera at rest: the scene is where it is drawn.
+    pub const STILL: View = View {
+        zoom: 1.0,
+        look: Vec2::ZERO,
+        jolt: Vec2::ZERO,
+    };
+
+    /// How a layer of the scene is moved to be seen through this camera. `depth` says
+    /// how near the layer is: one is where Lia and the editor are, less is behind them
+    /// and moves less, more is in front of them and moves more.
+    pub fn through(self, depth: f32, screen: Rect, s: f32) -> TSTransform {
+        let zoom = 1.0 + (self.zoom - 1.0) * depth;
+        let centre = screen.center().to_vec2();
+        let looks_at = centre + self.look * s * depth;
+        TSTransform::new(centre - looks_at * zoom + self.jolt * s * depth, zoom)
+    }
+}
+
+/// A camera's way through a scene: the moment, how close, and what it looks at. Between
+/// two of these it sets out gently and arrives gently, and before the first and after the
+/// last it stays.
+pub(crate) type Way = [(f32, f32, f32, f32)];
+
+/// Where a camera is on its way at a moment.
+pub(crate) fn along(way: &Way, t: f32) -> View {
+    let at = |index: usize| {
+        let (_, zoom, x, y) = way[index];
+        View {
+            zoom,
+            look: vec2(x, y),
+            jolt: Vec2::ZERO,
+        }
+    };
+    let Some(next) = way.iter().position(|stop| stop.0 > t) else {
+        return at(way.len() - 1);
+    };
+    if next == 0 {
+        return at(0);
+    }
+    let (from, to) = (at(next - 1), at(next));
+    let share = ease_in_out(ramp(t, way[next - 1].0, way[next].0));
+    View {
+        zoom: from.zoom + (to.zoom - from.zoom) * share,
+        look: from.look + (to.look - from.look) * share,
+        jolt: Vec2::ZERO,
+    }
+}
+
+/// How much is left of a knock that came at `at` and is over `lasts` seconds later.
+pub(crate) fn knock(t: f32, at: f32, lasts: f32) -> f32 {
+    if t < at || t >= at + lasts {
+        0.0
+    } else {
+        (1.0 - (t - at) / lasts).powi(2)
+    }
+}
+
+/// The way of the camera through the opening.
+const WAY: [(f32, f32, f32, f32); 13] = [
+    // Close on Lia as she comes and waves. Where the camera stays, it is an eighth or a
+    // quarter closer and no other amount: in a window of 1280 by 720 a square of her
+    // picture is eight points wide, and is then nine or ten, a whole number, and her
+    // squares stay even. At another size of window the scene is scaled by a part of a
+    // point before the camera looks at it, and these stops only keep from adding to that.
+    (0.0, 1.125, 250.0, -20.0),
+    (0.42, 1.125, 245.0, -14.0),
+    // Back, as the editor comes out of her laptop.
+    (0.9, 1.0, 0.0, 0.0),
+    // Towards the code while she types, and a little back to her while she thinks.
+    (STOPS, 1.0, -70.0, -8.0),
+    (RESUMES, 1.0, 30.0, -12.0),
+    // In on the code as she types the rest, and it stays for Verify.
+    (TYPED, 1.125, -160.0, -20.0),
+    (VERIFIED, 1.125, -160.0, -20.0),
+    // Back for the bolt, which crosses the whole scene.
+    (UPLOADS + 0.13, 1.0, 0.0, -5.0),
+    (CLOSES, 1.0, 0.0, -5.0),
+    // In on the editor as it closes down to the mark, and it stays while the light blinks.
+    (WHOLE, 1.25, -300.0, -34.0),
+    (WHOLE + 0.25, 1.25, -300.0, -34.0),
+    // Back to the mark and its name, and then it is still.
+    (4.2, 1.0, -30.0, -25.0),
+    (4.6, 1.0, 0.0, 0.0),
+];
+
+/// Where the camera of the opening is at a moment. From when the window comes up
+/// underneath it is still, whatever else.
+pub(crate) fn view(t: f32) -> View {
+    if t >= LEAVES {
+        return View::STILL;
+    }
+    let mut view = along(&WAY, t);
+    // It is nudged closer when the compiler says yes, when the mark is whole and at her nod.
+    view.zoom += 0.02 * knock(t, VERIFIED, 0.3) + 0.025 * knock(t, WHOLE, 0.35) + 0.012 * knock(t, NODS, 0.3);
+    // The bolt jolts it, and the mark coming whole jolts it harder.
+    let jolted = 5.0 * knock(t, UPLOADS + 0.05, 0.35) + 7.0 * knock(t, WHOLE, 0.4);
+    if jolted > 0.0 {
+        let beat = (t * 48.0) as u32;
+        view.jolt = vec2(noise(9100 + beat) - 0.5, noise(9300 + beat) - 0.5) * 2.0 * jolted;
+    }
+    view
+}
+
+/// How near the layers of a scene are. One is where the camera looks.
+const FAR: f32 = 0.4;
+const NEAR: f32 = 1.6;
+
+/// The layers a scene is drawn on, from the far one to the words that do not move.
+pub(crate) struct Layers {
+    /// The dark ground and the board of pads.
+    pub far: Painter,
+    /// Lia, the editor, the mark and the name.
+    pub main: Painter,
+    /// A few sparks in front of everything.
+    pub near: Painter,
+    /// Words that stay where they are whatever the camera does.
+    pub words: Painter,
+    behind: TSTransform,
+}
+
+impl Layers {
+    /// Where on the far layer the thing is that is seen behind a point of the scene.
+    pub fn behind(&self, point: Pos2) -> Pos2 {
+        self.behind * point
+    }
+}
+
+/// Sets the camera of a scene and gives the layers to draw it on. Each layer is above
+/// the window and all that is in it, and they lie over one another in a fixed order.
+pub(crate) fn layers(ctx: &egui::Context, name: &'static str, view: View, s: f32) -> Layers {
+    let screen = ctx.screen_rect();
+    // A layer that has moved still has to be drawn to its edges.
+    let wide = screen.expand(4000.0);
+    let id = |order: egui::Order, part: &str| egui::LayerId::new(order, egui::Id::new((name, part)));
+    let far = id(egui::Order::Foreground, "far");
+    let main = id(egui::Order::Tooltip, "main");
+    let near = id(egui::Order::Debug, "near");
+    let words = id(egui::Order::Debug, "words");
+    let (to_far, to_main, to_near) = (
+        view.through(FAR, screen, s),
+        view.through(1.0, screen, s),
+        view.through(NEAR, screen, s),
+    );
+    // A layer is moved by whole pixels. Moved by a part of one, the squares of a picture
+    // made of squares would be drawn uneven, and shimmer as the camera goes.
+    let per_point = ctx.pixels_per_point();
+    let whole = |move_by: TSTransform| {
+        TSTransform::new((move_by.translation * per_point).round() / per_point, move_by.scaling)
+    };
+    let (to_far, to_main, to_near) = (whole(to_far), whole(to_main), whole(to_near));
+    ctx.set_transform_layer(far, to_far);
+    ctx.set_transform_layer(main, to_main);
+    ctx.set_transform_layer(near, to_near);
+    let painter = |layer: egui::LayerId| {
+        let mut painter = ctx.layer_painter(layer);
+        painter.set_clip_rect(wide);
+        painter
+    };
+    Layers {
+        far: painter(far),
+        main: painter(main),
+        near: painter(near),
+        words: ctx.layer_painter(words),
+        behind: to_far.inverse() * to_main,
+    }
+}
+
+/// What is heard in the opening, and when.
+pub(crate) fn sounds() -> &'static [Cue] {
+    static CUES: OnceLock<Vec<Cue>> = OnceLock::new();
+    CUES.get_or_init(|| {
+        let mut cues: Vec<Cue> = vec![
+            (WAVES + 0.02, Sound::Wave, 0.9),
+            (OPENS - 0.03, Sound::Open, 0.9),
+            (STOPS + 0.1, Sound::Idea, 0.8),
+            (VERIFIES, Sound::Key(2), 1.2),
+            (VERIFIED, Sound::Verified, 1.0),
+            (UPLOADS, Sound::Key(0), 1.2),
+            (UPLOADS + 0.03, Sound::Bolt, 1.0),
+            (CLOSES, Sound::Close, 0.9),
+            (WHOLE, Sound::Whole, 1.0),
+            (WHOLE + 0.36, Sound::Name, 1.0),
+            (NODS, Sound::Nod, 0.9),
+            (LEAVES, Sound::Away, 0.8),
+        ];
+        // The light of the mark, as the program switches it: on, off, on, off, on.
+        for (index, at) in TOGGLES.iter().enumerate() {
+            let light = if index % 2 == 0 {
+                Sound::LightOn
+            } else {
+                Sound::LightOff
+            };
+            cues.push((WHOLE + at + 0.01, light, 1.0));
+        }
+        // Her keys: one for every few letters, and never closer together than an ear can
+        // part them. She types the second part faster.
+        let whole = PROGRAM.iter().map(|row| letters(row) + 1).sum::<usize>() as f32;
+        let (mut last_key, mut last_letters, mut key) = (-1.0f32, 0usize, 0u32);
+        let mut t = TYPES;
+        while t < TYPED {
+            let typed = (typed_share(t) * whole) as usize;
+            let apart = if t < STOPS { 0.05 } else { 0.038 };
+            if at_the_keys(t) && typed > last_letters && t - last_key >= apart {
+                // They are quiet: there are twenty of them in two seconds.
+                cues.push((t, Sound::Key((key % 4) as u8), 0.45 + 0.2 * noise(4000 + key)));
+                key += 1 + (noise(4100 + key) * 3.0) as u32;
+                last_key = t;
+                last_letters = typed;
+            }
+            t += 1.0 / 240.0;
+        }
+        cues.sort_by(|one, other| one.0.total_cmp(&other.0));
+        cues
+    })
 }
 
 /// A number from nought to one that is always the same for the same seed.
@@ -419,7 +667,17 @@ impl App {
         self.studio.intro_arrives = over_the_window;
         self.studio.intro_waits = 0;
         self.studio.intro_held = None;
+        self.studio.intro_sounded = -1.0;
         self.studio.intro_stage.wipe();
+        if self.sounds_on() {
+            self.studio.effects.warm();
+        }
+    }
+
+    /// Whether the opening and the closing are heard: not when the sound is off, and
+    /// not in a run that a script works.
+    pub fn sounds_on(&self) -> bool {
+        !self.settings.muted && !self.scripted
     }
 
     /// Shows the opening as it is at a moment, and holds it there for a picture. A
@@ -481,8 +739,12 @@ impl App {
             // canvas, and the opening starts counting when they are through.
             self.studio.intro_waits -= 1;
             self.studio.intro = Some(now);
-            let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("intro"));
-            ctx.layer_painter(layer)
+            self.studio.intro_sounded = -1.0;
+            if self.sounds_on() {
+                self.studio.effects.warm();
+            }
+            layers(ctx, "intro", View::STILL, 1.0)
+                .far
                 .rect_filled(ctx.screen_rect(), 0, theme::CANVAS);
             ctx.request_repaint();
             return true;
@@ -506,6 +768,17 @@ impl App {
             self.studio.intro = Some(now - LEAVES as f64);
             t = LEAVES;
         }
+        // What is heard. Held for a picture it is silent, and skipped it has one sound:
+        // the mark flying to its place.
+        if held.is_none() && self.sounds_on() {
+            if skipped {
+                self.studio.effects.play(Sound::Away, 0.8);
+            } else {
+                let before = self.studio.intro_sounded;
+                self.studio.effects.play_due(sounds(), before, t);
+            }
+        }
+        self.studio.intro_sounded = t;
 
         let screen = ctx.screen_rect();
         let s = (screen.width() / 1280.0)
@@ -517,13 +790,22 @@ impl App {
         } else {
             1.0
         };
-        let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new("intro"));
+        // The camera, and the layers it looks through: the ground and the board of pads
+        // far behind, the scene itself, a few sparks in front, and the words that stay.
+        let layers = layers(ctx, "intro", view(t), s);
         // The mark is drawn whole to the end. Everything else goes as the window
         // comes up.
-        let top = ctx.layer_painter(layer);
+        let top = layers.main.clone();
+        let fades = (1.0 - leaving) * arriving;
         let mut scene = top.clone();
-        scene.set_opacity((1.0 - leaving) * arriving);
-        scene.rect_filled(screen, 0, theme::CANVAS);
+        scene.set_opacity(fades);
+        let mut far = layers.far.clone();
+        far.set_opacity(fades);
+        let mut near = layers.near.clone();
+        near.set_opacity(fades);
+        let mut words = layers.words.clone();
+        words.set_opacity(fades);
+        far.rect_filled(screen.expand(4000.0), 0, theme::CANVAS);
 
         // Where the mark ends up, on a tile whose units are whole pixels, and the
         // editor that closes down to it.
@@ -565,25 +847,30 @@ impl App {
         let flash = |at: f32| (1.0 - ramp(t, at, at + 0.9)) * (t >= at) as u8 as f32;
         let hot = Color32::from_rgb(255, 226, 168);
 
-        // A light behind it all, a board of pads, and sparks behind everything.
+        // A light behind it all, a board of pads, and sparks behind everything. They are
+        // far behind: the camera moves them less than it moves the scene.
         glow(
-            &scene,
-            resting.center(),
+            &far,
+            layers.behind(resting.center()),
             (300.0 + 60.0 * flash(WHOLE).max(flash(nod))) * s,
             theme::with_alpha(theme::EMBER, 0.04 + 0.08 * built + 0.06 * flash(nod)),
         );
         let pitch = 32.0 * s;
         let seen = ramp(t, 0.0, 0.4);
+        // The board goes on past the edges of the window, for when the camera has moved.
+        let beyond = 8.0 * pitch;
         let first = pos2(
-            screen.center().x - (screen.width() / 2.0 / pitch).ceil() * pitch,
-            screen.center().y - (screen.height() / 2.0 / pitch).ceil() * pitch,
+            screen.center().x - (screen.width() / 2.0 / pitch).ceil() * pitch - beyond,
+            screen.center().y - (screen.height() / 2.0 / pitch).ceil() * pitch - beyond,
         );
+        // The rings of light go out from behind the mark, wherever the camera has put it.
+        let behind_mark = layers.behind(home.center());
         let mut y = first.y;
-        while y < screen.bottom() {
+        while y < screen.bottom() + beyond {
             let mut x = first.x;
-            while x < screen.right() {
+            while x < screen.right() + beyond {
                 // A ring of light crosses the board when the mark is whole, and at her nod.
-                let from_mark = pos2(x, y).distance(home.center());
+                let from_mark = pos2(x, y).distance(behind_mark);
                 let mut lit: f32 = 0.0;
                 for at in [WHOLE, WHOLE + AGAIN, nod] {
                     if t >= at {
@@ -593,7 +880,7 @@ impl App {
                     }
                 }
                 let colour = theme::mix(Color32::from_gray(66), theme::EMBER, lit);
-                scene.rect_filled(
+                far.rect_filled(
                     Rect::from_center_size(pos2(x, y).round(), vec2(2.0, 2.0)),
                     0,
                     theme::with_alpha(colour, (0.42 + 0.5 * lit.max(0.0)) * seen),
@@ -602,7 +889,7 @@ impl App {
             }
             y += pitch;
         }
-        embers(&scene, screen, t, s, 0.2 + 0.7 * built, 0);
+        embers(&far, screen, t, s, 0.2 + 0.7 * built, 0);
 
         // The editor: a tab, the two buttons of the top bar, and the program.
         let head = 34.0 * s;
@@ -1000,26 +1287,27 @@ impl App {
             glow(&scene, hand, 54.0 * s, theme::with_alpha(hot, 0.2 * sent));
             bolt(&scene, hand, caret.center(), t, s, sent, hot);
         }
-        embers(&scene, screen, t, s, 0.1 + 0.32 * built, 90_000);
+        // These few are in front of everything, and the camera moves them most.
+        embers(&near, screen, t, s, 0.1 + 0.32 * built, 90_000);
 
-        // Who made it.
+        // Who made it. These words stay where they are, whatever the camera does.
         let said = ramp(t, CREDIT, CREDIT + 0.45);
         if said > 0.0 {
             let rise = (1.0 - ease_out(said)) * 12.0 * s;
             let at = pos2(screen.center().x, screen.bottom() - 82.0 * s + rise);
             let label = spaced(
-                &scene,
+                &words,
                 "CREATED BY",
                 10.5 * s,
                 2.4 * s,
                 theme::with_alpha(theme::TEXT_FAINT, said),
             );
-            scene.galley(
+            words.galley(
                 at - vec2(label.size().x / 2.0, 0.0),
                 label,
                 theme::TEXT_FAINT,
             );
-            scene.text(
+            words.text(
                 at + vec2(0.0, 30.0 * s),
                 Align2::CENTER_CENTER,
                 CREATOR,
@@ -1027,7 +1315,7 @@ impl App {
                 theme::with_alpha(theme::TEXT, said),
             );
         }
-        scene.text(
+        words.text(
             screen.right_bottom() - vec2(22.0, 17.0),
             Align2::RIGHT_BOTTOM,
             "Click to skip",
@@ -1060,14 +1348,32 @@ mod tests {
             .iter()
             .map(|row| row.iter().map(|(words, _)| *words).collect())
             .collect();
-        assert_eq!(text[0], "#[main]");
-        assert_eq!(text[1], "fn main() -> ! {");
-        assert!(text.iter().any(|row| row.contains("led.toggle();")));
-        assert!(text.iter().any(|row| row.contains("delay.delay_millis(500);")));
-        assert_eq!(text[7], "}");
+        // It begins with the line that brings the Liyab libraries in, as every sketch does.
+        assert_eq!(text[0], "use liyab::prelude::*;");
+        assert_eq!(text[1], "#[entry]");
+        assert_eq!(text[2], "fn main() -> ! {");
+        assert!(text.iter().any(|row| row.contains("board.led.toggle();")));
+        assert!(text.iter().any(|row| row.contains("wait_ms(500);")));
+        assert_eq!(text[8], "}");
         for row in &text {
             assert!(row.is_ascii(), "it is typed a byte at a time: {row}");
             assert!(row.len() <= 48, "it has to fit the editor: {row}");
+        }
+        // The editor of the opening is 296 high: 50 above the first row, 21 for a row,
+        // and 24 kept at its foot for what the build says.
+        assert!(50.0 + PROGRAM.len() as f32 * 21.0 <= 296.0 - 24.0, "too many rows");
+        // What she types is the first example of the Liyab libraries, row for row and in
+        // its order. The example has a heading and two lines for the compiler above it.
+        let board = liyab_core::boards::find("esp32-c3-supermini").expect("the first board");
+        let example = liyab_core::examples::find(board.family, "kit-blink")
+            .expect("the blink of the Liyab libraries")
+            .for_board(board);
+        let mut lines = example.lines();
+        for row in &text {
+            assert!(
+                lines.any(|line| line == row.as_str()),
+                "the example has no line {row:?} after the ones before it"
+            );
         }
         // Braces that are opened are closed.
         let all = text.join("\n");
@@ -1130,6 +1436,104 @@ mod tests {
             let row: String = row.iter().map(|(words, _)| *words).collect();
             row.trim() == shown
         }));
+    }
+
+    #[test]
+    fn the_camera_goes_in_and_out_and_is_still_when_the_window_comes_up() {
+        // It begins close on Lia, who stands to the right of the middle.
+        let first = view(0.0);
+        assert!(first.zoom > 1.1 && first.look.x > 200.0, "{first:?}");
+        assert_eq!(first.zoom, 1.125);
+        // With the editor open it shows the whole scene.
+        assert_eq!(along(&WAY, 0.9), View::STILL);
+        // It is on the code when she has typed it, and on the mark when the mark is whole.
+        assert!(view(TYPED).zoom > 1.12 && view(TYPED).look.x < -150.0);
+        let whole = view(WHOLE + 0.2);
+        assert!(whole.zoom > 1.2 && (whole.look - vec2(-300.0, -34.0)).length() < 1.0, "{whole:?}");
+        // Where it stays, a square of her picture is a whole number of points wide, in a
+        // window of 1280 by 720.
+        for (_, zoom, _, _) in WAY {
+            assert_eq!((zoom * 8.0).fract(), 0.0, "{zoom} leaves her squares uneven");
+        }
+        // The bolt and the mark jolt it, and nothing else does.
+        assert!(view(UPLOADS + 0.1).jolt.length() > 0.5);
+        assert!(view(WHOLE + 0.05).jolt.length() > 0.5);
+        assert_eq!(view(1.0).jolt, Vec2::ZERO);
+        // From her nod on it comes to rest, and under the window it is at rest.
+        assert_eq!(view(NODS + 0.31), View::STILL);
+        for step in 0..=45 {
+            assert_eq!(view(LEAVES + step as f32 * 0.01), View::STILL);
+        }
+        // It never goes so far that the edge of the board would be seen, and between two
+        // pictures it moves by little, apart from a jolt.
+        let mut before = view(0.0);
+        for step in 1..=(LENGTH * 120.0) as usize {
+            let now = view(step as f32 / 120.0);
+            assert!((0.98..=1.3).contains(&now.zoom), "{now:?}");
+            assert!(now.look.x.abs() <= 310.0 && now.look.y.abs() <= 40.0, "{now:?}");
+            assert!((now.look - before.look).length() < 14.0, "{before:?} to {now:?}");
+            assert!((now.zoom - before.zoom).abs() < 0.03, "{before:?} to {now:?}");
+            before = now;
+        }
+    }
+
+    #[test]
+    fn a_layer_moves_more_the_nearer_it_is_and_not_at_all_when_the_camera_is_still() {
+        let screen = Rect::from_min_size(Pos2::ZERO, vec2(1280.0, 720.0));
+        let centre = screen.center();
+        for depth in [FAR, 1.0, NEAR] {
+            let still = View::STILL.through(depth, screen, 1.0);
+            assert_eq!(still * pos2(100.0, 50.0), pos2(100.0, 50.0));
+        }
+        // What the camera looks at is in the middle of the screen.
+        let looking = View {
+            zoom: 1.2,
+            look: vec2(-300.0, -34.0),
+            jolt: Vec2::ZERO,
+        };
+        let seen = looking.through(1.0, screen, 1.0) * (centre + vec2(-300.0, -34.0));
+        assert!((seen - centre).length() < 0.01, "{seen:?}");
+        // A point of the scene goes further across the screen than one far behind it,
+        // and one in front goes further still.
+        let moved = |depth: f32| (looking.through(depth, screen, 1.0) * centre - centre).length();
+        assert!(moved(FAR) < moved(1.0) && moved(1.0) < moved(NEAR));
+    }
+
+    #[test]
+    fn the_opening_is_heard_in_the_order_it_is_seen() {
+        let cues = sounds();
+        assert!(cues.windows(2).all(|pair| pair[0].0 <= pair[1].0), "out of order");
+        assert!(cues.iter().all(|(at, _, loud)| (0.0..=LENGTH).contains(at) && *loud > 0.0 && *loud <= 1.2));
+        let when = |sound: Sound| cues.iter().find(|cue| cue.1 == sound).map(|cue| cue.0).unwrap();
+        assert!(when(Sound::Wave) < when(Sound::Open));
+        assert!(when(Sound::Open) < when(Sound::Idea));
+        assert!((when(Sound::Verified) - VERIFIED).abs() < 0.001);
+        assert!((when(Sound::Bolt) - UPLOADS).abs() < 0.05);
+        assert!((when(Sound::Whole) - WHOLE).abs() < 0.001);
+        assert!(when(Sound::Whole) < when(Sound::Name) && when(Sound::Name) < when(Sound::Nod));
+        assert!((when(Sound::Away) - LEAVES).abs() < 0.001);
+        // Her keys are heard only while she types, several of them, and apart enough to
+        // be heard as keys.
+        let keys: Vec<f32> = cues
+            .iter()
+            .filter(|cue| matches!(cue.1, Sound::Key(_)) && cue.0 < TYPED)
+            .map(|cue| cue.0)
+            .collect();
+        assert!(keys.len() >= 14 && keys.len() <= 30, "{} keys", keys.len());
+        assert!(keys.iter().all(|at| at_the_keys(*at)));
+        assert!(keys.windows(2).all(|pair| pair[1] - pair[0] >= 0.037));
+        assert!(!keys.iter().any(|at| (STOPS..RESUMES).contains(at)), "a key while she thinks");
+        // The light of the mark ticks five times: on, off, on, off, on.
+        let light: Vec<Sound> = cues
+            .iter()
+            .filter(|cue| matches!(cue.1, Sound::LightOn | Sound::LightOff))
+            .map(|cue| cue.1)
+            .collect();
+        assert_eq!(light, [Sound::LightOn, Sound::LightOff, Sound::LightOn, Sound::LightOff, Sound::LightOn]);
+        // All of it together stays within what a device can give.
+        let whole = crate::sound::mix(cues, LENGTH + 1.5, 24_000);
+        let loudest = whole.iter().fold(0.0f32, |most, value| most.max(value.abs()));
+        assert!(loudest > 0.3 && loudest <= 1.0, "{loudest}");
     }
 
     #[test]

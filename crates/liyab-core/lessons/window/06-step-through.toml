@@ -1,0 +1,86 @@
+id = "step-through"
+title = "Step through: watch a program run"
+shelf = "window"
+minutes = 7
+about = "The simulator: a sketch run on this computer one operation at a time, with its light, its clock and its values in view."
+sources = ["Research on teaching debugging: predict, run, compare (docs/research/04-teaching-the-debugger.md)", "Ferrous Systems: Workbook for Embedded Workshops, Using GDB", "ENGS 28, Dartmouth: Debugging Embedded Programs"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Reading a program tells you what it says. Stepping through it shows you what it does. This sketch blinks faster and faster. Before we run it, guess: how long is the first wait, and how long is the last?"
+code = "faster"
+show = "editor"
+
+[[step]]
+say = "Debug opens the simulator. It runs your sketch on this computer, one operation at a time. No board is needed, and nothing is uploaded."
+show = "tab.debug"
+act = "debug"
+
+[[step]]
+say = "Each press of Step does one operation, and the line it belongs to is lit in the editor. The panel says in words what happened. Here a name was given a value: wait is four hundred."
+show = "sim.now"
+act = "debug\nadvance 2"
+key = "F10"
+
+[[step]]
+say = "Three steps on, the light has gone on and the program has waited. Under the words are the facts of this moment: how much time has passed on the chip's own clock, whether the light is on, and every value by its name."
+show = "sim.values"
+act = "debug\nadvance 5"
+
+[[step]]
+say = "And here the program has taken a hundred away. A value that has just changed is shown in green. You saw the line that changed it, and what it was before."
+show = "sim.values"
+act = "debug\nadvance 7"
+
+[[step]]
+say = "Now you. Press Step, or the key F ten, and go on until the light goes off. On the way, watch the lit line go back to the top of the loop."
+show = "sim.step"
+act = "debug\nadvance 7"
+key = "F10"
+check = "did:stepped 9"
+do = "Press Step (F10) until the light goes off."
+
+[[step]]
+say = "The row of small tiles is the run so far: one tile for each operation, with the number of its line. The same line comes back every time the loop goes round. A click on a tile takes you to that moment."
+show = "sim.tiles"
+
+[[step]]
+say = "Step back goes one operation back. Play runs on by itself until you pause it. F five plays and pauses, F ten steps on, and Shift with F ten steps back."
+show = "sim.controls"
+key = "F5   F10   Shift+F10"
+
+[[step]]
+say = "A click in the margin beside a line number sets a breakpoint: a place where Play stops by itself."
+show = "editor"
+
+[step.quiz]
+ask = "After many rounds, what is the shortest wait?"
+choices = ["Nought: it keeps taking a hundred away.", "A hundred: when wait is no longer above a hundred, nothing more is taken away.", "Four hundred: wait never changes."]
+right = 1
+why = "The line inside the if runs only while wait is above a hundred. At a hundred the test fails, and the wait stays."
+
+[[step]]
+say = "Remember what this is: a simulator of your sketch, not the chip itself. It knows the light, the button, the waits and printing. It does not check your types. Verify does that."
+
+[code.faster]
+kit = '''
+//! A light that blinks faster and faster, to step through.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let mut wait = 400;
+    loop {
+        board.led.toggle();
+        wait_ms(wait);
+        if wait > 100 {
+            wait -= 100;
+        }
+    }
+}
+'''

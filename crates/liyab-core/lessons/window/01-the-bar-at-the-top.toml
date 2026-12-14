@@ -1,0 +1,47 @@
+id = "the-bar-at-the-top"
+title = "The bar at the top"
+shelf = "window"
+minutes = 5
+about = "Verify, Upload, Debug, the board and its port, Focus, the voice and the window's own buttons: what each is for, from left to right."
+sources = ["Arduino IDE 2: the toolbar (docs.arduino.cc)", "Nielsen Norman Group: onboarding and contextual help", "docs/research/03-guided-tutorials-in-tools.md"]
+families = ["any"]
+
+[[step]]
+say = "This is the mark of Liyab. A click on it plays the opening again. Beside it is the bar you will use most, so let me take it from left to right."
+show = "logo"
+
+[[step]]
+say = "Verify builds the sketch in the editor and tells you whether Rust accepts it. Nothing is sent to a board. While it builds, the same button stops the build."
+show = "verify"
+key = "Ctrl+R"
+
+[[step]]
+say = "Upload builds the sketch too, and then puts it on the board. It lights up once the sketch is built and there is a board to send it to."
+show = "upload"
+key = "Ctrl+U"
+
+[[step]]
+say = "Debug steps through the sketch in a simulator, a line at a time, with no board at all. It has two lessons of its own on this shelf."
+show = "debug"
+
+[[step]]
+say = "Here you say which board you have. The lists and the examples follow it: choose another board, and the pins in an example change with it."
+show = "board"
+
+[[step]]
+say = "And here is the port the board is on. I name each port by what is plugged into it, so you do not have to guess between numbers. A board that takes its program as a file needs no port at all."
+show = "port"
+
+[[step]]
+say = "Focus puts the lists and me away, so that the editor has the whole window. The same button brings us back."
+show = "focus"
+key = "Shift+F11"
+
+[[step]]
+say = "This switches my voice off and on. My words stay on the screen either way."
+show = "sound"
+
+[[step]]
+say = "Liyab fills the whole screen, so it has three buttons of its own: put the window away, step down into a window, and close. The key F eleven goes between the whole screen and a window."
+show = "window"
+key = "F11"

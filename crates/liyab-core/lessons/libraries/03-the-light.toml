@@ -1,0 +1,51 @@
+id = "the-light"
+title = "The light"
+shelf = "libraries"
+minutes = 5
+about = "On, off, toggle, set and colour: the light of the board, and an LED of your own on any pin."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Worldsemi: WS2812B data sheet", "Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A light has five words: on, off, toggle, set, and is on. Toggle changes it to the other state. Set takes true or false, which is handy when something else decides."
+code = "colours"
+focus = [31, 31]
+
+[[step]]
+say = "Some boards have a light that shows colours. Colour takes three numbers from nought to two hundred and fifty five: how much red, how much green, how much blue. On a board with a plain light, anything but black simply switches it on."
+focus = [28, 28]
+
+[[step]]
+say = "Has colour says which kind your board has, so that one sketch does the right thing on both."
+focus = [25, 25]
+
+[[step]]
+say = "These are the colours it goes through. The numbers are small on purpose: a light of this kind at full strength is uncomfortably bright."
+focus = [12, 20]
+
+[[step]]
+say = "The same words work for a light of your own. Light at takes a pin, and gives you a light on it. Wire the LED from the pin, through a resistor, to ground."
+code = "own"
+focus = [15, 15]
+
+[[step]]
+say = "And here they are at work: each press toggles the lamp, and the sketch prints which way it is now."
+focus = [18, 21]
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[step.quiz]
+ask = "On a board with a plain light, what does colour of forty, nought, nought do?"
+choices = ["Nothing: the board has no colours.", "It switches the light on.", "It stops the program."]
+right = 1
+why = "Anything but black switches a plain light on, so a sketch written for a coloured light still shows something."
+
+[code.colours]
+kit = "@kit-colours"
+
+[code.own]
+kit = "@kit-own-led"

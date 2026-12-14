@@ -1,0 +1,47 @@
+id = "tools-and-keys"
+title = "Tools, settings and the keys"
+shelf = "window"
+minutes = 5
+about = "What Liyab found on this computer, the two settings, and every key that saves a reach for the mouse."
+sources = ["rustup: toolchains and targets", "Web Content Accessibility Guidelines: animation from interactions", "Arduino IDE 2: keyboard shortcuts"]
+families = ["any"]
+
+[[step]]
+say = "Tools is where Liyab says what it found on this computer: Rust itself, and for the board chosen at the top, the pieces that board needs."
+show = "list"
+act = "rail tools"
+
+[[step]]
+say = "When something is missing, it says what, and the command that installs it. I install nothing by myself. After you have installed something, a button there looks again."
+show = "list"
+act = "rail tools"
+
+[[step]]
+say = "Two settings are here as well. Reduce motion stills the things that move, my pointer among them. Skip intro starts Liyab without its opening."
+show = "list"
+act = "rail tools"
+
+[[step]]
+say = "Now the keys. Control and R verifies. Control and U uploads. Control and S saves."
+show = "verify"
+key = "Ctrl+R   Ctrl+U   Ctrl+S"
+
+[[step]]
+say = "Control with plus and minus change the size of the text. Control and nought puts it back, and Control and nine fits it to the editor."
+show = "zoom"
+key = "Ctrl +   Ctrl -   Ctrl 0   Ctrl 9"
+
+[[step]]
+say = "In the simulator, F five plays and pauses, F ten steps on, and Shift with F ten steps back."
+show = "debug"
+key = "F5   F10   Shift+F10"
+
+[[step]]
+say = "F eleven is the whole screen. Shift with F eleven is the editor alone. And Control and J folds the drawer at the bottom."
+show = "window"
+key = "F11   Shift+F11   Ctrl+J"
+
+[[step]]
+say = "That is every key there is. I will put the lessons back."
+show = "rail.lessons"
+act = "rail lessons"

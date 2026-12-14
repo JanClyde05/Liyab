@@ -1,6 +1,6 @@
 [package]
 name = "liyab-app"
-description = "Liyab IDE: Rust-Based IDE. Write Rust for a microcontroller, build it and put it on the board, with Lia teaching beside the editor"
+description = "Liyab IDE: Embedded Rust, made simple. Write Rust for a microcontroller, build it and put it on the board, with Lia teaching beside the editor"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true

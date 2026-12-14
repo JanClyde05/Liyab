@@ -1,0 +1,46 @@
+id = "getting-a-program-onto-a-board"
+title = "Getting a program onto a board"
+shelf = "window"
+minutes = 6
+about = "What Upload does for each kind of board: a port for an ESP32, a drive for a Raspberry Pi Pico, two files for an STM32, and what to do when it will not go."
+sources = ["Espressif: boot mode selection, and espflash", "Raspberry Pi: the UF2 bootloader of the RP2040", "Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md", "docs/research/05-beginner-walls-arduino-esp32-rp2040.md"]
+families = ["any"]
+
+[[step]]
+say = "Upload does two things. It builds the sketch, and then it sends it. How it is sent depends on the kind of board, and I do that part for you."
+show = "upload"
+key = "Ctrl+U"
+
+[[step]]
+say = "A board of the E S P thirty two family is sent to over a port. Plug it in, see that its port is chosen, and press Upload. If the chip does not answer, hold its button marked BOOT while you press Upload once more."
+show = "port"
+
+[[step]]
+say = "Beside every port in that list is a small padlock. Lock a port, and I never open it, never send a program to it, and never choose it by myself. That is for a board that is busy with other work, and must not be disturbed."
+show = "port"
+
+[[step]]
+say = "A board of the Raspberry Pi kind, as the Pico and the R P twenty forty Zero, takes its program as a file. It shows up as a small drive. I make the file and copy it over, and the board restarts and runs it."
+show = "board"
+
+[[step]]
+say = "You do not have to press its button every time. If the board is running a program made with the Liyab libraries, or MicroPython, I ask it to become a drive by itself. Only a board that answers to nothing needs BOOT held while it is plugged in."
+show = "upload"
+
+[[step]]
+say = "Putting a program on a board replaces what was on it. A board that came with MicroPython no longer has MicroPython afterwards. It can be put back the same way, by copying its file onto the drive."
+show = "upload"
+
+[[step]]
+say = "For an S T M thirty two, as the Blue Pill and the Black Pill, I build the program and leave two files beside it. Sending them needs a programmer called an S T Link, which I do not drive yet."
+show = "board"
+
+[[step]]
+say = "To see whether a new board is alive, open the example called First light. It shows red, green and blue in turn, and names each one in the serial monitor."
+show = "list"
+act = "rail examples"
+
+[[step]]
+say = "After an upload I tell you how it went. If it failed, the reason is in the Output tab, in the words of the tool that tried."
+show = "tab.output"
+act = "rail lessons; tab output"

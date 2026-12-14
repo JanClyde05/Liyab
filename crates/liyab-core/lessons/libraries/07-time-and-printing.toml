@@ -1,0 +1,34 @@
+id = "time-and-printing"
+title = "Time and printing"
+shelf = "libraries"
+minutes = 5
+about = "Waiting, asking what time it is, writing lines to the serial monitor, tenths, and a number nobody can guess."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Arduino: BlinkWithoutDelay", "The Rust Programming Language: println! and its braces"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Four words tell time. Wait M S waits so many thousandths of a second, and wait U S so many millionths. Millis and micros say how long the board has been running."
+code = "hello"
+focus = [17, 17]
+
+[[step]]
+say = "Print line writes a line to the serial monitor. Each pair of braces is filled with the next value. Print, without line, stays on the same line."
+focus = [16, 16]
+
+[[step]]
+say = "While a sketch waits, it does nothing else. For a blink that is fine. When a program must watch a button while it waits, compare millis with a time you wrote down, and do not wait at all."
+
+[[step]]
+say = "Chips count in whole numbers quickly and in fractions slowly. So the libraries give a temperature in tenths: twenty three point four is kept as two hundred and thirty four, and prints as twenty three point four."
+
+[[step]]
+say = "And there is random, for games. Random of six gives a number from nought to five. It is good for a dice, and not for a secret."
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.hello]
+kit = "@kit-hello"

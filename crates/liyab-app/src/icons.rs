@@ -62,6 +62,10 @@ pub enum Icon {
     FullScreen,
     /// Two walls and an arrow between them: make the text fit the width.
     FitWidth,
+    /// A padlock that is shut: this port is never opened.
+    Lock,
+    /// A padlock that is open: this port may be used.
+    Unlock,
 }
 
 /// A point inside the square of an icon, from nought to one both ways.
@@ -245,6 +249,30 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
             &[(0.2, 0.22), (0.8, 0.22), (0.8, 0.78), (0.2, 0.78)],
             stroke,
         ),
+        Icon::Lock | Icon::Unlock => {
+            // The body, and the bow over it. The bow of an open one has let go on the right.
+            closed(
+                painter,
+                rect,
+                &[(0.22, 0.46), (0.78, 0.46), (0.78, 0.88), (0.22, 0.88)],
+                stroke,
+            );
+            let right_end = if matches!(icon, Icon::Lock) { 0.46 } else { 0.3 };
+            line(
+                painter,
+                rect,
+                &[
+                    (0.33, 0.46),
+                    (0.33, 0.28),
+                    (0.41, 0.16),
+                    (0.59, 0.16),
+                    (0.67, 0.28),
+                    (0.67, right_end),
+                ],
+                stroke,
+            );
+            line(painter, rect, &[(0.5, 0.6), (0.5, 0.74)], stroke);
+        }
         Icon::FitWidth => {
             line(painter, rect, &[(0.1, 0.2), (0.1, 0.8)], stroke);
             line(painter, rect, &[(0.9, 0.2), (0.9, 0.8)], stroke);

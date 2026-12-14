@@ -1,0 +1,39 @@
+id = "analog-input"
+title = "Analog input: how much, not only whether"
+shelf = "libraries"
+minutes = 5
+about = "A pin that measures a voltage: millivolts, a share of full scale, and a number taken from one range to another."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Espressif: ADC of the ESP32 family", "Raspberry Pi: RP2040 data sheet, the ADC"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A pin that is an input says high or low. An analog pin says how much: it measures the voltage on it. Only some pins of a chip can do that, and the name ANALOG is one that can on your board."
+code = "knob"
+focus = [13, 13]
+
+[[step]]
+say = "Millivolts gives the voltage in thousandths of a volt. A chip that runs on three point three volts measures from nought up to about that."
+focus = [15, 15]
+
+[[step]]
+say = "Per mille gives the same reading as a share of full scale, from nought to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned."
+focus = [17, 17]
+
+[[step]]
+say = "Here the share sets how long the light waits. The knob is the speed."
+focus = [20, 20]
+
+[[step]]
+say = "To take a number from one range to another there is scale. Scale of the share, from nought to a thousand, to nought to a hundred and eighty, turns a knob into the angle of a servo."
+
+[[step]]
+say = "An analog pin with nothing wired to it reads whatever it picks up from the air. That is not a fault. Wire the middle leg of the knob to the pin, and its outer legs to three volts three and to ground."
+
+[[step]]
+say = "Build it, and see that Rust accepts every word of it for your board."
+show = "verify"
+check = "builds"
+do = "Press Verify."
+
+[code.knob]
+kit = "@kit-knob"

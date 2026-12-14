@@ -2,7 +2,6 @@
 //! board that was chosen. This one is the board of the kit's own tests: it is no board.
 
 pub const NAME: &str = "board of the tests";
-pub const SKETCH: &str = "tests";
 pub const LED: u8 = 25;
 pub const HAS_LED: bool = true;
 pub const LED_LIT_WHEN_LOW: bool = false;

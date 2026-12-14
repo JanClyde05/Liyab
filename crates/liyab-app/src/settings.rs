@@ -15,6 +15,9 @@ pub struct Settings {
     /// The board that was chosen, by its id.
     pub board: String,
     pub port: String,
+    /// The devices that are locked: Liyab never opens their port, never sends a program
+    /// to them and never chooses them by itself. Each is kept as `Port::identity` has it.
+    pub locked_ports: Vec<String>,
     /// The lessons that were finished, by id.
     pub done: Vec<String>,
     /// The lesson that was open, and the step it was at.
@@ -42,6 +45,7 @@ impl Default for Settings {
         Settings {
             board: String::new(),
             port: String::new(),
+            locked_ports: Vec::new(),
             done: Vec::new(),
             lesson: None,
             sketch: None,

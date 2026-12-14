@@ -61,8 +61,6 @@ pub mod prelude {
 
 /// The name of the board this program was built for.
 pub const BOARD: &str = board::NAME;
-/// The name of the sketch, as Liyab knew it when it built the program.
-pub const SKETCH: &str = board::SKETCH;
 
 static STARTED: Mutex<Cell<bool>> = Mutex::new(Cell::new(false));
 static SEED: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
@@ -223,27 +221,34 @@ impl Pin {
         self.raw.open_drain();
     }
 
+    /// Drives the wire high: 3.3 V on these boards.
     pub fn high(&mut self) {
         self.set(true);
     }
 
+    /// Drives the wire low: 0 V.
     pub fn low(&mut self) {
         self.set(false);
     }
 
+    /// Drives the wire high for `true` and low for `false`.
     pub fn set(&mut self, high: bool) {
         self.level = high;
         self.raw.set(high);
     }
 
+    /// Changes the wire to the other level: high if it was driven low, low if it was driven
+    /// high.
     pub fn toggle(&mut self) {
         self.set(!self.level);
     }
 
+    /// Whether the wire is high at this moment.
     pub fn is_high(&self) -> bool {
         self.raw.get()
     }
 
+    /// Whether the wire is low at this moment.
     pub fn is_low(&self) -> bool {
         !self.raw.get()
     }
@@ -296,23 +301,28 @@ impl Light {
         }
     }
 
+    /// Switches the light on.
     pub fn on(&mut self) {
         self.set(true);
     }
 
+    /// Switches the light off.
     pub fn off(&mut self) {
         self.set(false);
     }
 
+    /// Switches the light on for `true` and off for `false`.
     pub fn set(&mut self, lit: bool) {
         self.lit = lit;
         self.show();
     }
 
+    /// Changes the light to the other state: on if it was off, off if it was on.
     pub fn toggle(&mut self) {
         self.set(!self.lit);
     }
 
+    /// Whether the light is on.
     pub fn is_on(&self) -> bool {
         self.lit
     }
@@ -398,7 +408,10 @@ impl Analog {
 
 /// The board: its light, its button, and its pins.
 pub struct Board {
+    /// The light on the board. Where a board has no light of its own, an LED you put on
+    /// the pin `LED`.
     pub led: Light,
+    /// The button on the board: the one marked BOOT on most.
     pub button: Button,
     taken: u64,
 }

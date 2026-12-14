@@ -48,7 +48,17 @@ pub enum Check {
     Built(String),
     /// A program was uploaded since the step was shown.
     Uploaded,
+    /// The student did a thing in the window that the application can see, in the words
+    /// of `DOINGS`: opened a list (`did:rail examples`), brought a tab forward
+    /// (`did:tab serial`, `did:side ask`), stepped the simulator as far as an operation
+    /// counted from nought (`did:stepped 9`), or asked Lia something (`did:asked`).
+    Did(String),
 }
+
+/// What a step can ask a student to do in the window itself, by its first word. Research
+/// on tutorials inside a tool finds that doing the thing teaches more than being shown it
+/// (`docs/RESEARCH.md`, section 14).
+pub const DOINGS: &[&str] = &["rail", "tab", "side", "stepped", "asked"];
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct Step {
@@ -64,13 +74,23 @@ pub struct Step {
     #[serde(default, rename = "do")]
     pub task: Option<String>,
     /// How the application sees that it was done: `builds`, `fails`, `uploaded`, `has:text`,
-    /// `built:text`.
+    /// `built:text`, or `did:` and a thing done in the window, as `did:rail examples`.
     #[serde(default)]
     pub check: Option<String>,
-    /// The part of the window to light: `editor`, `verify`, `upload`, `board`, `output`,
-    /// `serial`, `rail`, `lia`.
+    /// The part of the window the light goes to while Lia says the step: `verify`,
+    /// `tab.serial`, `rail.libraries`. The window has the list of the names, and a test
+    /// there holds every lesson to it.
     #[serde(default)]
     pub show: Option<String>,
+    /// What the step does itself, in the words of a script: `rail libraries; library
+    /// Servo`. The pointer goes to each control and presses it, and then the thing
+    /// happens. A step may open lists and tabs, step the simulator and let a board be
+    /// heard. It never builds, uploads or types.
+    #[serde(default)]
+    pub act: Option<String>,
+    /// The key that does what the step is about, shown as a key beside the part.
+    #[serde(default)]
+    pub key: Option<String>,
     #[serde(default)]
     pub quiz: Option<Quiz>,
 }
@@ -82,10 +102,22 @@ impl Step {
             "builds" => Check::Builds,
             "fails" => Check::Fails,
             "uploaded" => Check::Uploaded,
-            other => match other.strip_prefix("built:") {
-                Some(text) => Check::Built(text.to_string()),
-                None => Check::Has(other.strip_prefix("has:")?.to_string()),
-            },
+            other => {
+                if let Some(text) = other.strip_prefix("built:") {
+                    Check::Built(text.to_string())
+                } else if let Some(what) = other.strip_prefix("did:") {
+                    // Only what the window can see is a thing to ask for.
+                    let (doing, rest) = what.split_once(' ').unwrap_or((what, ""));
+                    let known = DOINGS.contains(&doing)
+                        && (doing != "stepped" || rest.parse::<usize>().is_ok());
+                    if !known {
+                        return None;
+                    }
+                    Check::Did(what.to_string())
+                } else {
+                    Check::Has(other.strip_prefix("has:")?.to_string())
+                }
+            }
         })
     }
 }
@@ -178,14 +210,36 @@ const SHELVES: &str = include_str!("../lessons/shelves.toml");
 /// Every lesson file. A new lesson is one more line here.
 const FILES: &[&str] = &[
     include_str!("../lessons/start/01-what-liyab-is.toml"),
-    include_str!("../lessons/start/02-your-first-light.toml"),
+    include_str!("../lessons/start/02-first-light.toml"),
     include_str!("../lessons/start/03-when-it-goes-red.toml"),
     include_str!("../lessons/start/04-the-chip-talks-back.toml"),
-    include_str!("../lessons/start/05-the-short-way.toml"),
-    include_str!("../lessons/start/06-pins-by-number.toml"),
-    include_str!("../lessons/start/07-what-the-kit-does-for-you.toml"),
-    include_str!("../lessons/start/08-a-sensor-in-three-lines.toml"),
-    include_str!("../lessons/start/09-many-parts-one-bus.toml"),
+    include_str!("../lessons/start/05-the-long-way.toml"),
+    include_str!("../lessons/window/01-the-bar-at-the-top.toml"),
+    include_str!("../lessons/window/02-the-lists.toml"),
+    include_str!("../lessons/window/03-the-editor.toml"),
+    include_str!("../lessons/window/04-what-a-build-says.toml"),
+    include_str!("../lessons/window/05-the-serial-monitor.toml"),
+    include_str!("../lessons/window/06-step-through.toml"),
+    include_str!("../lessons/window/07-finding-a-mistake.toml"),
+    include_str!("../lessons/window/08-lia-and-ask.toml"),
+    include_str!("../lessons/window/09-the-board-tab.toml"),
+    include_str!("../lessons/window/10-the-libraries-list.toml"),
+    include_str!("../lessons/window/11-your-sketches.toml"),
+    include_str!("../lessons/window/12-tools-and-keys.toml"),
+    include_str!("../lessons/window/13-getting-a-program-onto-a-board.toml"),
+    include_str!("../lessons/libraries/01-one-line-at-the-top.toml"),
+    include_str!("../lessons/libraries/02-the-board.toml"),
+    include_str!("../lessons/libraries/03-the-light.toml"),
+    include_str!("../lessons/libraries/04-the-button.toml"),
+    include_str!("../lessons/libraries/05-pins-by-number.toml"),
+    include_str!("../lessons/libraries/06-analog-input.toml"),
+    include_str!("../lessons/libraries/07-time-and-printing.toml"),
+    include_str!("../lessons/libraries/08-a-sensor-in-three-lines.toml"),
+    include_str!("../lessons/libraries/09-many-parts-one-bus.toml"),
+    include_str!("../lessons/libraries/10-the-sensors.toml"),
+    include_str!("../lessons/libraries/11-displays-sound-and-motion.toml"),
+    include_str!("../lessons/libraries/12-what-the-kit-does-for-you.toml"),
+    include_str!("../lessons/libraries/13-a-part-of-your-own.toml"),
     include_str!("../lessons/rust/01-names-for-values.toml"),
     include_str!("../lessons/rust/02-numbers-have-sizes.toml"),
     include_str!("../lessons/rust/03-functions.toml"),
@@ -498,7 +552,7 @@ mod tests {
     fn a_lesson_with_the_kit_is_the_same_program_on_every_family() {
         let small = crate::boards::find("esp32-c3-supermini").unwrap();
         let zero = crate::boards::find("rp2040-zero").unwrap();
-        let short = find("the-short-way").unwrap();
+        let short = find("first-light").unwrap();
         assert!(short.fits(small.family) && short.fits(zero.family));
         let on_esp = short.code_for("blink", small).unwrap();
         let on_rp = short.code_for("blink", zero).unwrap();
@@ -556,6 +610,8 @@ mod tests {
             task: None,
             check: Some(check.to_string()),
             show: None,
+            act: None,
+            key: None,
             quiz: None,
         };
         assert_eq!(asked("builds").checked_by(), Some(Check::Builds));
@@ -570,6 +626,36 @@ mod tests {
             Some(Check::Built("delay_millis(100)".to_string()))
         );
         assert_eq!(asked("something else").checked_by(), None);
+        // A thing done in the window: one of the doings the window can see.
+        assert_eq!(
+            asked("did:rail examples").checked_by(),
+            Some(Check::Did("rail examples".to_string()))
+        );
+        assert_eq!(asked("did:stepped 9").checked_by(), Some(Check::Did("stepped 9".to_string())));
+        assert_eq!(asked("did:asked").checked_by(), Some(Check::Did("asked".to_string())));
+        assert_eq!(asked("did:stepped far").checked_by(), None);
+        assert_eq!(asked("did:danced").checked_by(), None);
+    }
+
+    #[test]
+    fn the_lessons_on_the_window_ask_the_student_to_do_some_of_it() {
+        let mut asked = 0;
+        for lesson in on_shelf("window") {
+            for step in &lesson.steps {
+                if let Some(Check::Did(what)) = step.checked_by() {
+                    asked += 1;
+                    // A step that asks for a list to be opened does not open it itself.
+                    if let Some(list) = what.strip_prefix("rail ") {
+                        let opens_it = step
+                            .act
+                            .as_deref()
+                            .is_some_and(|act| act.contains(&format!("rail {list}")));
+                        assert!(!opens_it, "{}: the step does what it asks for", lesson.id);
+                    }
+                }
+            }
+        }
+        assert!(asked >= 3, "only {asked} steps of the window lessons ask for a thing to be done");
     }
 
     #[test]

@@ -462,6 +462,15 @@ const KIT_FILES: &[(&str, &str)] = &[
     ("host.rs", include_str!("../kit/src/host.rs")),
 ];
 
+/// The source of one file of the kit, by its name: `parts.rs`. The guide to the
+/// libraries is read from these.
+pub(crate) fn kit_source(name: &str) -> Option<&'static str> {
+    KIT_FILES
+        .iter()
+        .find(|(file, _)| *file == name)
+        .map(|(_, text)| *text)
+}
+
 const KIT_DEPENDENCY: &str = "liyab = { path = \"liyab\" }";
 
 /// Whether a sketch is written with the kit: `use liyab::prelude::*;`, or any other path
@@ -520,6 +529,12 @@ impl KitLibrary {
     pub fn used(&self, sketch: &str) -> bool {
         uses_kit(sketch)
             && (names(sketch, self.word) || self.signs.iter().any(|sign| says(sketch, sign)))
+    }
+
+    /// Whether it is sold or spoken of under this word, in lower case: `sg90` for the
+    /// servo.
+    pub fn known_as(&self, word: &str) -> bool {
+        self.also.split_whitespace().any(|other| other == word)
     }
 
     /// Whether a search finds it. The words searched for are in lower case already, and
@@ -636,6 +651,22 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         sample: concat!(
             "println!(\"up for {} ms\", millis());\n",
             "wait_ms(1000);",
+        ),
+    },
+    KitLibrary {
+        group: "The board",
+        name: "The bus",
+        word: "I2c",
+        signs: &[".i2c("],
+        blurb: "Two wires that many parts share.",
+        also: "i2c iic twi sda scl scan address wire",
+        wires: "SDA and SCL",
+        example: "kit-i2c-scan",
+        sample: concat!(
+            "let bus = board.i2c(SDA, SCL);\n",
+            "for address in bus.scan() {\n",
+            "    println!(\"a part answers at 0x{:02X}\", address);\n",
+            "}",
         ),
     },
     KitLibrary {
@@ -1126,7 +1157,11 @@ pub fn kit_pins(board: &Board) -> Vec<u8> {
 }
 
 /// `board.rs` of the kit: what differs from board to board, as constants.
-pub fn kit_board_rs(board: &Board, package: &str) -> Result<String, String> {
+///
+/// Nothing in it is of the sketch. The kit is compiled once for a board and every sketch
+/// for that board is linked to the same one, so a kit that held the name of a sketch
+/// would hold the name of whichever sketch was built first.
+pub fn kit_board_rs(board: &Board) -> Result<String, String> {
     let wires = board
         .wires()
         .ok_or_else(|| format!("The kit has no pins set for the {} yet.", board.name))?;
@@ -1137,7 +1172,6 @@ pub fn kit_board_rs(board: &Board, package: &str) -> Result<String, String> {
         "//! The board this copy of the kit is for. Liyab wrote this file for the board that was\n//! chosen. The rest of the kit is the same for every board.\n\n",
     );
     text += &format!("pub const NAME: &str = {:?};\n", board.name);
-    text += &format!("pub const SKETCH: &str = {package:?};\n");
     let (led, lit_when_low, pixel) = match board.led {
         Some(led) => (Some(number(led.pin)?), led.lit_when_low, led.pixel),
         None => (None, false, false),
@@ -1556,7 +1590,7 @@ pub fn write(
             return Err(format!("The Liyab kit is not written for the {} yet.", board.name));
         }
         files.push(("liyab/Cargo.toml".to_string(), kit_manifest(board)));
-        files.push(("liyab/src/board.rs".to_string(), kit_board_rs(board, &package)?));
+        files.push(("liyab/src/board.rs".to_string(), kit_board_rs(board)?));
         for (name, text) in KIT_FILES {
             files.push((format!("liyab/src/{name}"), text.to_string()));
         }
@@ -1569,7 +1603,9 @@ pub fn write(
             .map_err(|error| format!("Could not write {}: {error}", path.display()))?;
     }
 
-    let target_dir = paths.target_dir(&format!("{pack}-{}", board.chip_name));
+    // By the board and not by its chip: see `Paths::target_dir` for what went wrong when
+    // two boards of one chip shared a folder.
+    let target_dir = paths.target_dir(&format!("{pack}-{}", board.id));
     let mut path_first = Vec::new();
     if board.family == Family::EspXtensa {
         if let Some(bin) = &found.xtensa_bin {
@@ -1614,7 +1650,7 @@ mod tests {
         assert!(kit.contains("default = [\"stm\", \"stm-f4\"]"), "{kit}");
         assert!(kit.contains("\"stm32f411ce\""));
         // C13 is the thirteenth pin of the third letter: 2 times 16, and 13.
-        let board_rs = kit_board_rs(black, "blink").unwrap();
+        let board_rs = kit_board_rs(black).unwrap();
         assert!(board_rs.contains("pub const LED: u8 = 45;"), "{board_rs}");
         assert!(board_rs.contains("pub const BUTTON: u8 = 0;") && board_rs.contains("pub const SDA: u8 = 23;"));
         let blue = crate::boards::find("bluepill").unwrap();
@@ -1784,7 +1820,8 @@ mod tests {
             assert!(read("liyab/Cargo.toml").contains(&format!("default = [{platform}]")), "{id}");
             let board_rs = read("liyab/src/board.rs");
             assert!(board_rs.contains(light), "{id}: {board_rs}");
-            assert!(board_rs.contains("pub const SKETCH: &str = \"kit-blink\";"), "{id}");
+            // The kit is the same for every sketch of a board: it does not know this one.
+            assert!(!board_rs.contains("kit-blink") && !board_rs.contains("SKETCH"), "{id}");
             for file in ["lib.rs", "parts.rs", "soft_i2c.rs", "esp.rs", "rp.rs", "host.rs"] {
                 assert!(project.dir.join("liyab").join("src").join(file).is_file(), "{id} {file}");
             }
@@ -1841,7 +1878,52 @@ mod tests {
         let project = write(&Paths::at(&home), zero, "bare", "use embassy_rp as _;\n", &Found::default()).unwrap();
         assert!(project.dir.join("memory.x").is_file());
         assert!(project.elf.to_string_lossy().contains("thumbv6m-none-eabi"));
-        assert!(project.target_dir.to_string_lossy().contains("rp-2026-12-rp2040"));
+        assert!(project.target_dir.ends_with("rp-2026-12-rp2040-zero"), "{:?}", project.target_dir);
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn two_boards_never_share_what_the_compiler_keeps() {
+        // Cargo knows a crate by its name and its place in the project, which are the same
+        // for one sketch on two boards. In one folder it took the kit of the RP2040-Zero as
+        // good for the Pico. So every board has a folder of its own, and the boards that
+        // share a chip are the ones that matter.
+        let home = crate::test_folder("project-folders");
+        let paths = Paths::at(&home);
+        let mut folders = std::collections::HashMap::new();
+        for board in crate::boards::all().iter().filter(|board| board.can_build()) {
+            let project = write(&paths, board, "Kit Blink", KIT_BLINK, &Found::default()).unwrap();
+            assert!(project.elf.starts_with(&project.target_dir), "{}", board.id);
+            if let Some(other) = folders.insert(project.target_dir.clone(), board.id) {
+                panic!("{} and {} would share {:?}", other, board.id, project.target_dir);
+            }
+        }
+        assert_eq!(folders.len(), 10);
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn the_kit_beside_a_sketch_is_the_same_for_every_sketch_of_a_board() {
+        // Every sketch of a board is linked to one compiled kit. So the kit that is written
+        // beside one sketch must be, file for file, the kit beside another.
+        let home = crate::test_folder("project-one-kit");
+        let paths = Paths::at(&home);
+        for id in ["esp32-c3-supermini", "rp2040-zero", "bluepill"] {
+            let board = crate::boards::find(id).unwrap();
+            let one = write(&paths, board, "Kit Blink", KIT_BLINK, &Found::default()).unwrap();
+            let other = write(&paths, board, "Another Name", KIT_BLINK, &Found::default()).unwrap();
+            assert_ne!(one.dir, other.dir);
+            let kit = |project: &Project| -> Vec<(String, String)> {
+                project
+                    .files
+                    .iter()
+                    .filter(|(name, _)| name.starts_with("liyab/"))
+                    .cloned()
+                    .collect()
+            };
+            assert!(kit(&one).len() > 5, "{id}");
+            assert_eq!(kit(&one), kit(&other), "{id}");
+        }
         let _ = std::fs::remove_dir_all(&home);
     }
 
@@ -1871,7 +1953,7 @@ mod tests {
         listed.sort_unstable();
         assert_eq!(listed, in_the_kit);
         assert_eq!(listed.len(), 25);
-        assert_eq!(KIT_LIBRARIES.len(), 31);
+        assert_eq!(KIT_LIBRARIES.len(), 32);
         for (index, library) in KIT_LIBRARIES.iter().enumerate() {
             assert!(
                 KIT_LIBRARIES[..index].iter().all(|other| other.name != library.name),

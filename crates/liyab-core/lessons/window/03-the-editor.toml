@@ -1,0 +1,44 @@
+id = "the-editor"
+title = "The editor"
+shelf = "window"
+minutes = 5
+about = "Where a sketch is written: line numbers, colours, the size of the text, saving, and the borders you can drag."
+sources = ["Visual Studio Code: basic editing", "Arduino IDE 2: the editor (docs.arduino.cc)"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "This is the editor, where a sketch is written. The numbers at the left count the lines. When I talk about a line, I light it, as I do now."
+code = "blink"
+show = "editor"
+focus = [16, 16]
+
+[[step]]
+say = "At the top is the name of what you are looking at, and what it is: an example, the program of a lesson, or a sketch of your own."
+show = "editor.name"
+
+[[step]]
+say = "The colours are there to help you read. Words of the language, names, numbers, text and comments each have their own. A comment is a note for people: the compiler skips it."
+show = "editor"
+focus = [1, 5]
+
+[[step]]
+say = "These make the text smaller and larger, from sixty to three hundred percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, nought and nine do the same from the keyboard."
+show = "zoom"
+key = "Ctrl -   Ctrl +   Ctrl 0   Ctrl 9"
+
+[[step]]
+say = "Save keeps a sketch. For an example or the program of a lesson the button says Save copy: the copy becomes a sketch of yours, and the original stays as it was."
+show = "save-copy"
+key = "Ctrl+S"
+
+[[step]]
+say = "The borders between the editor, the list, my panel and the drawer at the bottom can be dragged. A double click on a border puts it back where it was."
+show = "editor"
+
+[[step]]
+say = "The editor does not check as you type. Verify does. So write a little, verify, and read what comes back."
+show = "verify"
+key = "Ctrl+R"
+
+[code.blink]
+kit = "@kit-blink"

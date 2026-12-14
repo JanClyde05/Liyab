@@ -50,6 +50,8 @@ pub struct Ultrasonic {
 }
 
 impl Ultrasonic {
+    /// The sensor on two pins: the one that starts a ping (Trig), and the one the echo
+    /// comes back on (Echo).
     pub fn new(mut trigger: Pin, mut echo: Pin) -> Ultrasonic {
         trigger.low();
         trigger.as_output();
@@ -72,6 +74,7 @@ impl Ultrasonic {
         Some(self.echo_us()? * 343 / 2000)
     }
 
+    /// The distance in whole centimetres. Nothing if no echo came back.
     pub fn distance_cm(&mut self) -> Option<u32> {
         Some(self.distance_mm()? / 10)
     }
@@ -87,16 +90,20 @@ pub struct Dht {
 }
 
 impl Dht {
+    /// A DHT22 on a pin: the white one, also sold as AM2302.
     pub fn dht22(mut pin: Pin) -> Dht {
         pin.as_open_drain();
         Dht { pin, eleven: false }
     }
 
+    /// A DHT11 on a pin: the blue one, which measures to a whole degree.
     pub fn dht11(mut pin: Pin) -> Dht {
         pin.as_open_drain();
         Dht { pin, eleven: true }
     }
 
+    /// Measures, and gives the temperature and the humidity. Nothing if the sensor did not
+    /// answer or what it sent did not add up: wait two seconds and ask again.
     pub fn read(&mut self) -> Option<Climate> {
         // Ask: hold the wire low for a moment, then let it go.
         self.pin.low();
@@ -179,6 +186,7 @@ pub struct Ds18b20 {
 }
 
 impl Ds18b20 {
+    /// The sensor, with its data leg on a pin.
     pub fn new(mut pin: Pin) -> Ds18b20 {
         pin.as_open_drain();
         Ds18b20 { pin }
@@ -284,6 +292,7 @@ pub struct Buzzer {
 }
 
 impl Buzzer {
+    /// The buzzer on a pin.
     pub fn new(mut pin: Pin) -> Buzzer {
         pin.low();
         pin.as_output();
@@ -302,6 +311,7 @@ impl Buzzer {
         }
     }
 
+    /// A short high beep: 2000 hertz for 80 milliseconds.
     pub fn beep(&mut self) {
         self.tone(2000, 80);
     }
@@ -318,6 +328,7 @@ pub struct Servo {
 }
 
 impl Servo {
+    /// The servo, with its signal wire on a pin.
     pub fn new(mut pin: Pin) -> Servo {
         pin.low();
         pin.as_output();
@@ -375,6 +386,7 @@ pub struct Tm1637 {
 }
 
 impl Tm1637 {
+    /// The display on two pins: clock (CLK) and data (DIO).
     pub fn new(mut clock: Pin, mut data: Pin) -> Tm1637 {
         clock.as_open_drain();
         data.as_open_drain();
@@ -456,6 +468,7 @@ impl Tm1637 {
         self.level = level.min(7);
     }
 
+    /// Switches every segment off.
     pub fn clear(&mut self) {
         self.show_segments([0; 4]);
     }
@@ -474,6 +487,7 @@ pub struct Hx711 {
 }
 
 impl Hx711 {
+    /// The amplifier on two pins: data (DT) and clock (SCK).
     pub fn new(mut data: Pin, mut clock: Pin) -> Hx711 {
         clock.low();
         clock.as_output();
@@ -538,6 +552,7 @@ pub struct ShiftRegister {
 }
 
 impl ShiftRegister {
+    /// The chip on three pins: data (SER), clock (SRCLK) and latch (RCLK).
     pub fn new(mut data: Pin, mut clock: Pin, mut latch: Pin) -> ShiftRegister {
         for pin in [&mut data, &mut clock, &mut latch] {
             pin.low();
@@ -587,6 +602,7 @@ impl Stepper {
     /// How many steps turn the shaft once round.
     pub const STEPS_PER_TURN: i32 = 4096;
 
+    /// The driver board on four pins: IN1 to IN4, in that order.
     pub fn new(mut coils: [Pin; 4]) -> Stepper {
         for coil in coils.iter_mut() {
             coil.low();
@@ -630,6 +646,7 @@ pub struct RotaryEncoder {
 }
 
 impl RotaryEncoder {
+    /// The knob on two pins: CLK and DT.
     pub fn new(mut clock: Pin, mut data: Pin) -> RotaryEncoder {
         clock.as_input_pullup();
         data.as_input_pullup();
@@ -667,6 +684,7 @@ pub struct Keypad {
 }
 
 impl Keypad {
+    /// The keypad on eight pins: its four rows, then its four columns.
     pub fn new(mut rows: [Pin; 4], mut columns: [Pin; 4]) -> Keypad {
         for row in rows.iter_mut() {
             row.as_open_drain();
@@ -717,6 +735,7 @@ pub struct Max7219 {
 }
 
 impl Max7219 {
+    /// The module on three pins: data (DIN), clock (CLK) and load (CS).
     pub fn new(mut data: Pin, mut clock: Pin, mut load: Pin) -> Max7219 {
         data.low();
         clock.low();
@@ -763,6 +782,7 @@ impl Max7219 {
         self.send(0x0A, level.min(15));
     }
 
+    /// Switches every light off.
     pub fn clear(&mut self) {
         self.show([0; 8]);
     }
@@ -771,7 +791,9 @@ impl Max7219 {
 /// What a remote control sent: which device it is for, and which button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct IrCode {
+    /// Which device the remote is for.
     pub address: u8,
+    /// Which button was pressed.
     pub command: u8,
 }
 
@@ -791,6 +813,7 @@ pub struct IrRemote {
 }
 
 impl IrRemote {
+    /// The receiver, with its output leg on a pin.
     pub fn new(mut pin: Pin) -> IrRemote {
         pin.as_input_pullup();
         IrRemote { pin }
@@ -843,6 +866,7 @@ impl<B: Bus> Bh1750<B> {
         Bh1750 { bus, address, started: false }
     }
 
+    /// Measures, and gives the brightness in lux. Nothing if the sensor did not answer.
     pub fn lux(&mut self) -> Option<u32> {
         if !self.started {
             // Measure all the time, at one lux a step.
@@ -888,10 +912,13 @@ impl<B: Bus> Sht31<B> {
         Sht31::at(bus, 0x44)
     }
 
+    /// At another address: 0x45 when the ADDR pin of the sensor is high.
     pub fn at(bus: B, address: u8) -> Sht31<B> {
         Sht31 { bus, address }
     }
 
+    /// Measures, and gives the temperature and the humidity. Nothing if the sensor did not
+    /// answer or a check did not hold.
     pub fn read(&mut self) -> Option<Climate> {
         // One measurement, at the best the sensor can do.
         self.bus.write(self.address, &[0x24, 0x00]).ok()?;
@@ -931,6 +958,8 @@ impl<B: Bus> Aht20<B> {
         Aht20 { bus, started: false }
     }
 
+    /// Measures, and gives the temperature and the humidity. Nothing if the sensor did not
+    /// answer.
     pub fn read(&mut self) -> Option<Climate> {
         if !self.started {
             wait_ms(40);
@@ -961,8 +990,11 @@ fn to_bcd(number: u8) -> u8 {
 /// A time of day.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Time {
+    /// From 0 to 23.
     pub hour: u8,
+    /// From 0 to 59.
     pub minute: u8,
+    /// From 0 to 59.
     pub second: u8,
 }
 
@@ -975,8 +1007,11 @@ impl fmt::Display for Time {
 /// A day.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Date {
+    /// The whole year, as 2026.
     pub year: u16,
+    /// From 1 to 12.
     pub month: u8,
+    /// From 1 to 31.
     pub day: u8,
 }
 
@@ -1007,6 +1042,7 @@ impl<B: Bus> Ds3231<B> {
         Ds3231 { bus }
     }
 
+    /// The time of day the clock has. Nothing if it did not answer.
     pub fn time(&mut self) -> Option<Time> {
         let mut raw = [0u8; 3];
         self.bus.write_read(0x68, &[0x00], &mut raw).ok()?;
@@ -1017,6 +1053,7 @@ impl<B: Bus> Ds3231<B> {
         })
     }
 
+    /// The day the clock has. Nothing if it did not answer.
     pub fn date(&mut self) -> Option<Date> {
         let mut raw = [0u8; 3];
         self.bus.write_read(0x68, &[0x04], &mut raw).ok()?;
@@ -1057,6 +1094,7 @@ pub struct Motion {
     pub pull: [i32; 3],
     /// How fast it turns round x, y and z, in degrees a second.
     pub turn: [i32; 3],
+    /// The temperature of the chip itself, in degrees Celsius.
     pub temperature: Tenths,
 }
 
@@ -1088,6 +1126,7 @@ impl<B: Bus> Mpu6050<B> {
         Mpu6050 { bus, address, awake: false }
     }
 
+    /// What the sensor feels at this moment. Nothing if it did not answer.
     pub fn read(&mut self) -> Option<Motion> {
         if !self.awake {
             // The chip starts asleep. This register wakes it.
@@ -1116,6 +1155,7 @@ impl<B: Bus> Lcd<B> {
         Lcd::at(bus, 0x27)
     }
 
+    /// At another address: 0x3F on some adapters. Nothing if no part answers there.
     pub fn at(bus: B, address: u8) -> Option<Lcd<B>> {
         let mut lcd = Lcd { bus, address, light: 0x08 };
         lcd.bus.write(address, &[lcd.light]).ok()?;
@@ -1150,6 +1190,7 @@ impl<B: Bus> Lcd<B> {
         self.half(value << 4, text)
     }
 
+    /// Wipes the screen and goes back to its first place.
     pub fn clear(&mut self) {
         let _ = self.byte(0x01, false);
         wait_ms(2);
@@ -1168,6 +1209,7 @@ impl<B: Bus> Lcd<B> {
         }
     }
 
+    /// Switches the light behind the letters on or off.
     pub fn backlight(&mut self, on: bool) {
         self.light = if on { 0x08 } else { 0x00 };
         let _ = self.bus.write(self.address, &[self.light]);
@@ -1227,6 +1269,7 @@ impl<B: Bus> Oled<B> {
         Oled::at(bus, 0x3C)
     }
 
+    /// At another address: 0x3D on some screens. Nothing if no screen answers there.
     pub fn at(bus: B, address: u8) -> Option<Oled<B>> {
         // What the chip is told once: how the glass is wired to it, and to switch on.
         const START: [u8; 26] = [
@@ -1244,6 +1287,7 @@ impl<B: Bus> Oled<B> {
         let _ = self.bus.write(self.address, &[0x00, 0x21, first, last, 0x22, first_row, last_row]);
     }
 
+    /// Wipes the screen and goes back to its first place.
     pub fn clear(&mut self) {
         self.window(0, 127, 0, 7);
         let mut dark = [0u8; 33];
@@ -1338,6 +1382,7 @@ fn bme_humidity(adc: i32, fine: i64, h: &[i64; 6]) -> u32 {
 /// What a BME280 measured.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Weather {
+    /// Degrees Celsius.
     pub temperature: Tenths,
     /// Percent of relative humidity. A BMP280 has no such sensor and gives 0.
     pub humidity: Tenths,
@@ -1361,6 +1406,7 @@ impl<B: Bus> Bme280<B> {
         Bme280::at(bus, 0x76)
     }
 
+    /// At another address: 0x77 on some boards. Nothing if no such sensor answers there.
     pub fn at(mut bus: B, address: u8) -> Option<Bme280<B>> {
         let mut id = [0u8];
         bus.write_read(address, &[0xD0], &mut id).ok()?;
@@ -1396,6 +1442,8 @@ impl<B: Bus> Bme280<B> {
         Some(Bme280 { bus, address, humid, t, p, h })
     }
 
+    /// Measures, and gives temperature, pressure and humidity. Nothing if the sensor did
+    /// not answer.
     pub fn read(&mut self) -> Option<Weather> {
         if self.humid {
             self.bus.write(self.address, &[0xF2, 0x01]).ok()?;
@@ -1435,6 +1483,7 @@ impl<B: Bus> Ads1115<B> {
         Ads1115::at(bus, 0x48)
     }
 
+    /// At another address: 0x49 to 0x4B, set by the ADDR pin of the chip.
     pub fn at(bus: B, address: u8) -> Ads1115<B> {
         Ads1115 { bus, address }
     }
@@ -1463,6 +1512,7 @@ impl<B: Bus> Ina219<B> {
         Ina219::at(bus, 0x40)
     }
 
+    /// At another address: 0x41, 0x44 or 0x45, set by the two address pads of the module.
     pub fn at(bus: B, address: u8) -> Ina219<B> {
         Ina219 { bus, address }
     }
@@ -1496,10 +1546,12 @@ impl<B: Bus> Lm75<B> {
         Lm75 { bus, address: 0x48 }
     }
 
+    /// At another address: 0x49 to 0x4F, set by the three address pins of the chip.
     pub fn at(bus: B, address: u8) -> Lm75<B> {
         Lm75 { bus, address }
     }
 
+    /// The temperature. Nothing if the sensor did not answer.
     pub fn read(&mut self) -> Option<Tenths> {
         let mut raw = [0u8; 2];
         self.bus.write_read(self.address, &[0x00], &mut raw).ok()?;
@@ -1519,6 +1571,8 @@ impl<B: Bus> Pcf8574<B> {
         Pcf8574 { bus, address: 0x20 }
     }
 
+    /// At another address: 0x21 to 0x27, set by the three address pins. A PCF8574A starts
+    /// at 0x38.
     pub fn at(bus: B, address: u8) -> Pcf8574<B> {
         Pcf8574 { bus, address }
     }

@@ -1,13 +1,13 @@
 id = "a-sensor-in-three-lines"
 title = "A sensor in three lines"
-shelf = "start"
+shelf = "libraries"
 minutes = 7
 about = "A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading."
 sources = ["Aosong DHT22 data sheet", "crates/liyab-core/kit/src/parts.rs"]
 families = ["esp", "rp", "stm32"]
 
 [[step]]
-say = "The lessons on parts read this sensor by timing forty pulses, one by one. That is worth doing once. After that, you want the temperature and not the pulses."
+say = "This sensor answers with forty pulses of two lengths on one wire. A lesson on the shelf of parts times them one by one, and that is worth doing once. Here you want the temperature, and not the pulses."
 show = "lia"
 
 [[step]]
