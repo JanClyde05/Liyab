@@ -193,6 +193,25 @@ the name and the password of a network, and to go on with the libraries.
 - The window of Windows was shown and answered by a tool, alone and from the real window:
   `tools/files-window.ps1`.
 
+### Build 13: the menus, words that are offered, and lines for an answer (15 December 2026, the early morning)
+
+Six messages after he had used the twelfth build. `CONTEXT.md` has them word for word.
+
+| He asked for | What was built |
+|---|---|
+| "Something like this tools section", "a proper tutorial for these" | The menus of the Arduino IDE: File, Edit, Sketch, Tools and Help. Tools has Auto format, Archive the sketch, Manage libraries, Serial monitor, Serial plotter, Board, Port, Get board info, and what is installed. A lesson on the menus, and one on Tools line by line |
+| "When you right click it, it will show these things, specially when you are in debug mode", "a proper tutorial on how to use debug mode" | The menu of the right button for one word, with the lines that work the simulator first while it shows. A line can be marked to stop at, Play stops there, and Ctrl+F10 runs to a line. A lesson on the right button, and one on debug mode from opening it to a mended mistake |
+| "An optimized version of these", of the Edit menu | Undo and redo, cut, copy, paste, Copy for a forum, Go to line, comment, indent, Auto format with rustfmt, find and replace, larger and smaller text. A lesson |
+| "A right click option here, to rename, delete", in the Sketches list | Open, Rename, Duplicate, Show in its folder, Delete to the Recycle Bin. The plus offers what a new sketch begins as: the frame, a blink, a sketch that prints |
+| "Style these", of the Boards and Examples lists, and "this applies to anything similar" | The lists at the left drawn anew: an entry with a picture, groups with their counts, marks for what a thing needs. The card of a library, the answers of Ask and the Tools list in the same manner |
+| "An option to exit these lessons" | A door beside Back and Next. What was in the editor before the lesson is put back |
+| "Code suggestions for syntax", "the colour(), I mistaken it as color()" | Words offered as they are typed, with their sentences. A word spelt another way is offered as the word that was meant. What the compiler proposes is put in with one press. A lesson |
+| "Teach Lia a lot about programming here, so I can ask anything" | 60 notes more, 281 in all. 42 are recipes: lines that do a thing, built for three families of chip, with a button that puts them into the sketch |
+| "Popups if we want to save our code" | A window that asks before changes are lost: Save, Do not save, Cancel |
+| "A basic placeholder at the start of the sketch like how Arduino IDE does it. No real code yet" | A new sketch is the bare frame |
+
+What of these messages is not built is in "Phase 1f", below.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
@@ -321,7 +340,8 @@ Left:
 2. **A sketch of more than one file.** A sketch is one file. A second file beside it, a
    module of the student's own, is not opened with it and not built with it.
 3. **Rename and delete, from the Sketches list.** Save as makes a second file and leaves
-   the first. File Explorer does the rest, and File opens it at the sketch.
+   the first. File Explorer does the rest, and File opens it at the sketch. *Done in build
+   13.*
 4. **The folders that fill up.** Every example that was changed and left is kept as a
    sketch, `blink-2`, `blink-3`. After a month of lessons the Sketches list is long.
    It wants a way to say which were only tries.
@@ -330,6 +350,38 @@ Left:
    in between: one reading an evening says more of the evening than of the program. It
    wants several readings, and the program before it measured beside it. Sixty frames a
    second leave 16.7 ms, so nothing is seen of it yet.
+
+### Phase 1f: what build 13 left open
+
+1. **A data folder for a sketch.** He asked for "an easy option to generate a data folder
+   for that specific project", for the pages a board serves. In Rust a file is put into the
+   program when it is built, with `include_str!`, so nothing has to be uploaded beside the
+   program. What it takes: a folder beside the sketch, a line of the Sketch menu that makes
+   it and a first file in it, the project writer copying it beside the sketch as `data`, and
+   the Sketches list, Archive, rename and delete carrying it along. Not begun.
+2. **The Wi-Fi lessons he named.** A portal that opens when a phone joins the board's own
+   network, lists the networks around and takes the password of the one that is chosen. A
+   web server whose page is kept in the program. WebSocket. They are titles on the shelf of
+   the ESP32. Each needs a board that is free and something that joins it, a phone or a
+   laptop, to be run before it counts. He will try Wi-Fi himself, so they can be written to
+   build, and be said to have been built and not run.
+3. **The PICkit 3 and a USB to serial adapter.** Neither was plugged in. Rust has no
+   compiler for the 8-bit PICs or for the PIC24 and dsPIC, so a PICkit 3 can serve Liyab
+   only for a PIC32, with the tools of Microchip, which are on this computer. An adapter
+   would serve the STM32 Blue Pill through the loader in its ROM, which Liyab does not
+   speak yet. His decision: PIC in C, as an honest exception, or the PIC32 in Rust.
+4. **The menus by a hand.** Scripts choose their lines by name, and lessons open them. No
+   pointer was moved down a menu, and no key was pressed on a keyboard for any of it.
+5. **Build 13 was put on a board once.** His own Liyab was open for most of the morning
+   and held both ports. At the end the real window uploaded to the RP2040-Zero. The other
+   seven scripts of the real window, and everything on the ESP32-C3, were last run with
+   the twelfth build.
+6. **The words that are offered know the libraries and the sketch, and no more.** The type
+   of a name is worked out for the board and its parts. For everything else there is
+   `rust-analyzer`, which is still in Phase 8.
+7. **Whether the frame is the right beginning.** The research had asked for a new sketch
+   that does something. He asked for one that does nothing yet. It is as he asked, and the
+   blink is one press away. Worth asking him again once students have used it.
 
 ### Phase 2: the ESP32 lessons
 
@@ -411,9 +463,11 @@ Step through reads the program as it is written. The next step is to run what th
 
 ### Phase 8: the editor
 
-- Completion and the type of a thing on hover, from `rust-analyzer`.
+- Completion and the type of a thing on hover, from `rust-analyzer`. Build 13 offers the
+  words of the Liyab libraries and the names of the sketch by itself.
 - An editor of our own that draws only the lines in view, when lessons reach long files.
-- Find and replace. Several sketches open at once. Rename and delete a sketch.
+- Several sketches open at once. Find and replace, and rename and delete a sketch, came
+  with build 13.
 
 ### Phase 9: handing it out
 

@@ -1,0 +1,18 @@
+The program of build 13, on 15 December 2026.
+
+It was built in a folder of its own, scratch\target-13 (CARGO_TARGET_DIR), because the owner's own Liyab,
+the program of build 12 in target\release, was open and Windows does not let a program that runs be written
+over. The scripts run a copy of the program, scratch\liyab-run.exe, so that it can be built again meanwhile.
+After the 116 runs the copy and the program were held against each other.
+
+scratch\target-13\release\liyab.exe        179,286,528 bytes, linked 07:32:33
+  sha256 a58b5483d340656ab85877f5db97f00e7f42765fb6b14eb3b6e30ff2c2332edd
+
+scratch\liyab-run.exe (the copy the scripts ran)   179,286,528 bytes
+  sha256 a58b5483d340656ab85877f5db97f00e7f42765fb6b14eb3b6e30ff2c2332edd
+
+scratch\target-13\release\liyab-check.exe  5,473,280 bytes, linked 06:09:42
+  sha256 9624efcffe5bae1f87e1c4a3680a97bb71ecde6ec8945bef8d89756ef5ddc529
+
+The two sums of the program are the same: the file that was run is the file that is handed over.
+tools\check.ps1 ran at 08:12 and built nothing anew: the program is of the code as it is committed.

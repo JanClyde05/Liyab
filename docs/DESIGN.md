@@ -717,8 +717,9 @@ says.
 - **Only Rust is opened.** A file that does not end in `.rs`, one that is gone, one of more
   than a million letters, one that is not text: each is refused with a sentence that says
   which it was. A name typed without `.rs` is saved with it.
-- **Nothing asks "save changes?".** That was so before and stays so: a sketch that was
-  changed is saved when another is opened, and a changed example becomes a sketch.
+- **Nothing asks "save changes?".** That was so before and stayed so in this build: a
+  sketch that was changed is saved when another is opened, and a changed example becomes a
+  sketch. Build 13 asks, because the owner wanted it asked: see below.
 - **How much the bar says in words follows the width of the window.** With one button
   more, the longest name of a board and "No port" no longer fitted at 1100 points. Under
   1240 File is its picture alone, under 1180 Focus is too, and under 1070 Debug and the
@@ -734,6 +735,151 @@ says.
 - **The lessons say it.** The lesson on the bar at the top has a step for File, which
   opens the menu itself while Lia names its lines. The lessons on sketches and on the keys
   have one each, and Ask answers "where is the file menu".
+
+## The menus (build 13)
+
+The owner had used the twelfth build, and sent three pictures of the Arduino IDE: its Tools
+menu, its Edit menu, and the menu of the right mouse button in its editor. "We need
+something like this tools section. But we need a proper tutorial for these." And of Edit:
+"so programmers still had the feeling of an arduino ide."
+
+- **Two rows at the top.** The first has the mark, the five words File, Edit, Sketch, Tools
+  and Help, and the three buttons of the window. The second has what is pressed all day:
+  Verify, Upload, Debug, the board, the port, Focus and the voice. File is a menu among
+  menus now, and no longer a button of its own.
+- **A line is a picture, a name and its keys.** The menus are drawn by Liyab itself
+  (`menus.rs`), so that a line can carry all three, be dim when it cannot be done, and say
+  what it does when the pointer rests on it. One table holds every line: its name for a
+  script, its place for a lesson, its picture, its words, its keys and its sentence.
+- **Every way to a line is one way.** A click, its keys, a script (`do format`) and the
+  menu of the right button all call `act` with the name of the line. So a lesson can ask
+  for a line to be chosen (`did:chose format`) and see that it was, whichever way the
+  student took. Keys pressed for a line that cannot be done say why in the bar at the
+  bottom: "Nothing is selected", "There is nothing to take back".
+- **Tools has what the Arduino IDE has there, in its order:** Auto format, Archive the
+  sketch, Manage libraries, Serial monitor, Serial plotter, Board, Port, Get board info.
+  Under them, what is Liyab's own: what is installed, and the three settings. A programmer
+  and a bootloader are not there, because Liyab has neither yet.
+- **Board and Port open a list beside the menu,** drawn with the same entries as the lists
+  at the left, so a board looks the same wherever it is chosen.
+- **Get board info opens no port.** It says what Windows read from the board when it was
+  plugged in: the numbers of its maker, its own number, and which board Liyab takes it for.
+  A port that is locked, or held by a monitor, can be asked about all the same.
+- **Archive the sketch writes a ZIP file with no crate for it.** The files are stored and
+  not pressed smaller (`edit::zip`): a sketch and its project are a few thousand bytes. The
+  file has the date in its name, and a second one of the same day gets a number.
+- **A menu is put away by the step after it.** A lesson opens a menu to show it. The next
+  step closes it unless it opens the same one, and then it stays and does not blink.
+
+## The text of a sketch (build 13)
+
+- **What a menu does to the text is done before the editor is drawn,** in one place
+  (`apply_edits`), and each thing is one step for Undo: a replace of forty places is taken
+  back by one Ctrl+Z.
+- **The bar that finds stands over the top right corner of the editor.** Every place is
+  marked behind the text, and the bar says which of how many is shown. Replace adds a line
+  to the same bar. Nothing is found while typing elsewhere: the bar is its own thing.
+- **Auto format is rustfmt, and only rustfmt.** The sketch is handed to it on a thread, and
+  what comes back is put in if the sketch was not changed meanwhile. A sketch rustfmt cannot
+  read is left as it was, with the first thing rustfmt said. Format the selection tidies the
+  whole sketch aside and takes over only the lines that were selected.
+- **Rename follows the name, and Change all occurrences the letters.** A name made in a
+  function is renamed inside that function only. A word of the libraries, or of Rust, is not
+  renamed, and the window says why. Change all occurrences changes the word wherever it
+  stands, in comments and between quotes too, and says so.
+- **Copy for a forum** puts the sketch, or what is selected, between two fences that say it
+  is Rust. It is what a student pastes when asking for help.
+
+## The right button, and stopping at a line (build 13)
+
+"And then this is what I want. When you right click it, it will show these things,
+specially when you are in debug mode."
+
+- **One menu for one word.** Where it is written, another name for it, the lines of Edit
+  that a hand on the mouse wants, and a question to Lia. The word stands at its top.
+- **While the simulator shows, its two lines come first:** Run to line N and Break at line
+  N, named by the number of the line that was pressed. Beside the name at the top stands
+  what the name holds at that step.
+- **A line can be marked at any time,** with a click beside its number or with F9, and not
+  only while the simulator shows: a student marks the line and then starts. A mark follows
+  its line when lines are typed above it, and stays when the text changes.
+- **With a line marked, Play hurries.** It takes a step every 0.09 seconds instead of every
+  0.48: Play is then on its way somewhere. Without a mark it is there to be watched.
+- **Run to this line leaves no mark.** It is for the stop that is wanted once.
+- **A low window leaves Undo and Redo to Edit.** At 540 points of height the menu would be
+  cut off at the bottom of the screen with them.
+
+## Words that are offered (build 13)
+
+The owner had typed `board.led.color(...)`, and the word is `colour`. "We should have
+options there too for code suggestions for syntax, as not all will know the syntax at the
+start."
+
+- **What is offered comes from where the cards and Ask have it:** the source of the Liyab
+  libraries, read once for a board (`suggest.rs`, `kit_guide.rs`). After a dot the list
+  holds what the part before the dot can do, and the part is worked out from the sketch:
+  `board.led` is a Light. Alone on a line it holds the names made above the cursor, the
+  functions and fixed values of the sketch, the words of the libraries that stand alone,
+  the parts, and a few shapes with their brackets.
+- **Every word has its sentence.** The list is a place to learn what a part can do, not
+  only a way to type less.
+- **A word that is near is offered as the word that was meant:** the same word spelt the
+  other way, `color` for `colour`, or one a slip of a key away. It is marked "did you mean
+  this?", and putting it in says so in the bar.
+- **Tab or Enter take the chosen word, and only while the list is open.** Otherwise Tab
+  moves the selected lines in, as before. Esc puts the list away, and it goes by itself
+  when the cursor is somewhere else.
+- **It is not a compiler.** It knows the libraries and the names of the sketch, not the
+  types of everything. What it cannot work out it does not offer.
+- **What the compiler proposes is put in with one press.** When rustc gives a replacement it
+  holds for likely, the card about the error says "Did you mean colour?" above what the
+  error means, with the button. The change is exactly the one the compiler named.
+
+## How a thing is done (build 13)
+
+"Lia's response on my code queries are sometimes not related, and does not help me on my
+task."
+
+- **A question about how is answered with lines.** 42 notes are recipes
+  (`answers/recipes.toml`): the lines that do the thing, written with the Liyab libraries,
+  and a few sentences she says. `liyab-check recipes` builds all of them in one sketch for a
+  board, so a recipe that does not build cannot be offered. They build for all ten.
+- **The lines are put where the student says.** "Put it in the sketch" puts them under the
+  line of the cursor, as far in as that line stands, and one step further in under a line
+  that opens a block. With no cursor placed it asks for a click first. It never guesses.
+- **A recipe comes before the card of a part only when the question is nearly its words.**
+  "How do I sweep a servo" gets the sweep, and "servo" still gets the servo.
+- **A number in a question says how much, and not what.** "Blink 3 times" asks about
+  blinking a number of times.
+- **A word that is nearly a word of the libraries is answered with that word,** in a line
+  she says: "That word is written another way in the Liyab libraries."
+- **An answer is laid out by what it is:** lines of a program in the colours of the editor
+  with their buttons, the words of a part in groups by what they are for, the steps of the
+  simulator as rows with their line numbers.
+
+## A new sketch, and changes that are asked about (build 13)
+
+"We should also have popups if we want to save our code. And also we need a basic
+placeholder at the start of the sketch like how Arduino IDE does it. No real code yet."
+
+- **A new sketch is the bare frame.** Until the twelfth build it was the blink: the research
+  had found that a beginner should see something work at once. The owner wants what the
+  Arduino IDE gives, and a person who starts a new sketch has most often come to write their
+  own. So the frame has the lines every program needs, the board started, and two comments:
+  what is written here runs once, what is written here runs again and again. The blink is
+  one press away, as the first example and as a kind of new sketch.
+- **Liyab asks before changes are lost.** Until the twelfth build it never asked: a changed
+  sketch was saved by itself, and a changed example became a sketch. Now a small window asks
+  when another program is about to take the editor or the window is closed: Save, Do not
+  save, Cancel. The program of a lesson is the lesson's, and is let go as before.
+- **A sketch can be renamed, copied and deleted from the list.** What is deleted goes to
+  the Recycle Bin of Windows, with no window of Windows in between: Liyab has asked already,
+  in its own words.
+- **The lists at the left are drawn alike:** an entry with a picture, a group with its
+  count, small marks for what a thing needs. The Tools list says "your user folder" where
+  the folder of the person begins: it is shorter, and no picture of it shows a name.
+- **A lesson can be left at any step,** by the door beside Back and Next. What was in the
+  editor before the lesson is put back.
 
 ## Keys
 
@@ -758,6 +904,22 @@ says.
 | Shift+F8 | To the end of the function the program is in |
 | Shift+F10 | One step back |
 | F5 | Play and pause the steps |
+| F9 | Mark the line of the cursor for the simulator to stop at, or take the mark off |
+| Ctrl+F10 | Run the simulator to the line of the cursor |
+| Ctrl+Z, Ctrl+Y | Undo and redo |
+| Ctrl+/ | Make a comment of the selected lines, or take it off |
+| Tab, Shift+Tab | Move the selected lines in and out. With the list of words open, Tab takes the chosen word |
+| Ctrl+L | Go to a line by its number |
+| Ctrl+F, F3, Shift+F3 | Find, the next place, the place before |
+| Ctrl+E | Find what is selected |
+| Ctrl+H | Replace |
+| Ctrl+T | Auto format: rustfmt tidies the sketch |
+| Ctrl+Shift+C | Copy for a forum |
+| F2, Ctrl+F2 | Rename the name under the cursor, and change a word in every place |
+| Ctrl+Space | The words that can be written at the cursor |
+| Ctrl+Shift+O | Go to a part of the sketch |
+| Ctrl+Shift+I | The libraries |
+| Ctrl+Shift+M | The serial monitor |
 | Esc, Space or a click | End the opening |
 
 ## Words

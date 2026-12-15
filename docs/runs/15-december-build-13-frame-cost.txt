@@ -1,0 +1,11 @@
+Script 06 alone, at 1280 by 720, at 08:11:18 on 15 December 2026, right after the four sizes, with the
+program of build 13 (07:32:33). One reading. Build 12 had read 0.45 and 1.56 ms for the short program, and
+2.63 and 3.85 ms for the long one, on another night.
+
+== the cost of a frame, alone, at  8:11:18.09
+06-cost exit=0 seconds=16
+a short program: 97 lines, drawing 0.67 ms a frame, the whole frame 2.32 ms, over 120 frames
+a short program, measured: 97 lines, drawing 0.67 ms a frame, the whole frame 2.59 ms, over 235 frames
+a long program, first frames: 2910 lines, drawing 2.96 ms a frame, the whole frame 4.03 ms, over 120 frames
+a long program, measured: 2910 lines, drawing 2.58 ms a frame, the whole frame 3.65 ms, over 238 frames
+== over at  8:11:34.57

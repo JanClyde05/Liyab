@@ -875,3 +875,74 @@ a sketch, opening one, and the rest. What that left behind:
   measure is a seventh above build 10. *Rule: a number that is to be held against an older
   one is taken more than once, and what it was held against is taken again beside it, or
   it is written down as one reading and nothing is concluded from it.*
+
+## From build 13: menus, words that are offered, and lines for an answer (15 December, the early morning)
+
+- **A lesson that pointed cut the wait of the script that was testing it short.** A script
+  waits with one clock, and what a lesson does itself, a pointer put on a word or a press
+  of a button, set that same clock a third of a second ahead. So `wait 13.5` ended ten
+  seconds in, and the picture that was to show the menu open was taken before the menu
+  opened. Three runs gave three different answers, and for a while the lesson looked
+  slower than it is. It was found by taking two pictures a known time apart and seeing
+  that the second showed less time gone than the script said. *What was done:* what a
+  lesson does itself no longer touches the clock of a script (`carry_out_for_a_lesson`),
+  and the waits of the scripts were worked out again from the length of her recordings.
+  *Rule: what a program does by itself while it is tested must not move the clock of the
+  test. A wait that is to be trusted is checked once against something that can only have
+  happened at that time.*
+- **"220 ohm" had become "ohm".** A number in a question says how much and not what, so
+  lone numbers were left out of what a question is about: "blink 3 times" then asks about
+  blinking. The same reading is given to the phrases of every note, and the note on an LED
+  and its resistor had "220 ohm" as one of its phrases. It answered "ohm" from then on, in
+  the place of Ohm's law. The test that finds every note by its first phrase said so
+  within minutes. *Rule: a change to how a question is read is a change to how all 281
+  notes are read. The two lists of questions are run after every such change, and a new
+  list is written for what was just added.*
+- **A phrase of three small words is no phrase.** "Did you mean" was the first phrase of a
+  note, and every word of it is one that every question has. Nothing was left to look for,
+  and the note could not be found by its own name. *Rule: the first phrase of a note holds
+  at least one word that says what the note is about.*
+- **What the student could act on stood last on the card.** The compiler had proposed the
+  right word, and the card showed it under what the error means and under three things to
+  try. In a lesson, with her words above the card and her notification under it, the
+  button was below the edge of the panel. It was seen in the first picture of the lesson
+  that teaches it. *What was done:* the proposal stands first on the card, under its title,
+  on a ground of its own. *Rule: a card is looked at in the smallest window, in the state
+  in which everything else that can show there is showing. What a person can do comes
+  before what they can read.*
+- **A note in the bar outlived what it was about.** "colour is in, on line 12. Press Verify"
+  was still there after Verify had run and passed, and "the example kit-blink is back in
+  the editor" after another example had been opened. A note is shown for seven seconds,
+  whatever happens in them. *What was done:* a build that starts, and a program that takes
+  the editor, put the note away. *Rule: a sentence on the screen belongs to a state of the
+  program. When the state goes, the sentence goes with it, and not when its time is up.*
+- **A step that was shown twice took its own mark off again.** The lesson on debug mode
+  marks a line for the simulator to stop at, and the word for that switched the mark on or
+  off. Back and Next showed the step a second time, and the line was unmarked while she
+  said that it was marked. A second step started the simulator afresh just after the
+  student had been told to press Play. *What was done:* a lesson marks a line with a word
+  that leaves a marked line as it is, and brings the simulator forward without starting it
+  again. *Rule: what a lesson does itself comes to the same thing done twice, and a step
+  that says "now you" does nothing that a hand is about to do.*
+- **A menu was 400 points high because nothing had said how high it may be.** The toolkit
+  gives a part that floats that height unless told otherwise, and remembers it. The Edit
+  menu has nineteen lines, and the last of them were cut off. A script that read the menu
+  read all nineteen, because it reads what the menu is drawn from: only the picture showed
+  it.
+  *Rule: the longest list is looked at in the lowest window, as a picture. What a script
+  reads is what the program meant to draw.*
+- **The folder with the owner's name is no longer on the screen in that form.** Build 12
+  had found it in a picture and had a tool paint it over. The Tools list was drawn anew in
+  this build, the path stood somewhere else in the picture, and the tool would have looked
+  in the old place. *What was done:* the list says "your user folder" where that folder
+  begins, which is also shorter to read, and the whole path is in the note of the pointer.
+  *Rule: where the screen loses nothing by it, what must not be in a picture is not put on
+  the screen in that form. A tool that mends pictures afterwards has to know where to
+  look, and the window changes.*
+- **For hours no board could be touched, and that is said, not worked round.** The owner's
+  own Liyab was open for most of the night and held both ports, and Windows does not let a
+  program that runs be written over. The build was made in a folder of its own, and what
+  needs a port waited. When his Liyab was closed, the one board he has said a script may
+  use was uploaded to once, and the other was left alone. What was not run is listed.
+  *Rule: a thing in use by its owner is not borrowed for a check. The check waits, and the
+  record says what waited and what never ran.*

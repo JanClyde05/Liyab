@@ -1,0 +1,23 @@
+The real window on the Waveshare RP2040-Zero with the program of build 13, on 15 December 2026 at 08:29,
+after the owner's own Liyab had been closed: tools\hardware\window.ps1 with rp2040-zero.script, an upload
+with the serial monitor open. Then tools\hardware\lesson-pico.ps1 -Back, which puts back the blink the owner
+had on the board. That blink prints nothing, so 0 lines are heard after it. The ESP32-C3 was not touched.
+
+== an upload to the RP2040-Zero with the program of build 13, at  8:29:00.83
+== the window on COM8, with tools\hardware\rp2040-zero.script, at 08:29:02
+== the window ended with 0 at 08:29:27
+== window.ps1 said 0
+== the blink its owner had on the RP2040-Zero is put back, at  8:29:27.10
+== putting back %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink, at 08:29:27
+Asked the board on COM8 to restart as a drive.
+Waiting for its drive.
+Found E:\ (Raspberry Pi RP2).
+Made %LOCALAPPDATA%\Liyab\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\example-kit-blink.uf2 (165 blocks, 41 kB of program).
+Copied onto E:\ (Raspberry Pi RP2). The board restarts by itself and runs it.
+== putting it back said 0
+Listening on COM8: a Raspberry Pi Pico running a program for 4 s, as the serial monitor does.
+0 lines in 4 s.
+== done at 08:29:41, 0 wrong
+== lesson-pico.ps1 said 0
+== over at  8:29:41.16
+ended with 0  

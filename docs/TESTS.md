@@ -1,12 +1,13 @@
 # What was run, and what was not
 
-This document has six parts. The first is of build 12, the program that was linked at
-00:43:39 on 15 December 2026. The second is of build 11, the program of 22:11:44 on the
-evening before. The third is of build 10, the program of 13:58:58 on 14 December, the
-fourth of build 9, the program of 11:42:07 that morning, and the fifth of build 8, the
-program of 22:29:57 on 13 December. The sixth, from "Build 7 and before" on, is the record
-of the morning of the 13th and of 12 December. All but the first are kept as they were
-written: their numbers are of those programs, not of this one.
+This document has seven parts. The first is of build 13, the program that was linked at
+07:32:33 on 15 December 2026. The second is of build 12, the program of 00:43:39 that
+night. The third is of build 11, the program of 22:11:44 on the evening before. The fourth
+is of build 10, the program of 13:58:58 on 14 December, the fifth of build 9, the program
+of 11:42:07 that morning, and the sixth of build 8, the program of 22:29:57 on 13 December.
+The seventh, from "Build 7 and before" on, is the record of the morning of the 13th and of
+12 December. All but the first are kept as they were written: their numbers are of those
+programs, not of this one.
 
 Build 9 was handed over twice. The program of 05:30:32 was written up and put on GitHub at
 08:09. Then the owner said that a board may be uploaded to, and plugged in a second one, and
@@ -15,6 +16,199 @@ the second, the program of 11:42:07, and where a check was made with the first i
 
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 13, in short
+
+Build 13 is the early morning of 15 December 2026, from about 02:45 to about 08:45. The
+owner had used the twelfth build and written six messages: the menus of the Arduino IDE
+with "a proper tutorial", the menu of the right button "specially when you are in debug
+mode", a menu on the sketches of the list, the lists styled, a way out of a lesson, "code
+suggestions for syntax" and a Lia who knows "how to do certain things", and "popups if we
+want to save our code" with "a basic placeholder at the start of the sketch". `CONTEXT.md`
+has them with the others.
+
+**His own Liyab was open for most of it, and held both ports.** So this build was made in a
+folder of its own, and for hours nothing that needs a port could be run. At the end his
+Liyab was closed, and the real window was worked on the RP2040-Zero once with this
+program. The ESP32-C3 was not touched: it holds a program of his own, and he has asked what
+copying it and putting it back means. What build 12 says of that board is of build 12.
+
+- Liyab builds with no warnings, and its 298 tests pass: 108 in `liyab-app`, 178 in
+  `liyab-core`, 12 in `liyab-mascot`. The 23 tests of the kit pass.
+- The window was worked by 29 scripts at 4 sizes: 116 runs, and every one ends with exit
+  code 0. The scripts hold 356 things the window must say, at each size, and save 201
+  pictures at each size, 804 in all.
+- Seven of the scripts are new. They work the menus by the names of their lines, type
+  into the editor and take the words that are offered, put the lines of an answer into a
+  sketch, rename and delete sketches, answer the window that asks about changes, and walk
+  the six new lessons, in which Lia opens the menus and presses the right button herself.
+- The 42 recipes of Ask were built in one sketch for each of the ten boards, with no
+  warning. So were the programs of the new lessons and the frame of a sketch.
+- The real window uploaded to the RP2040-Zero with this program, with the monitor open,
+  and the board was given back the blink its owner had.
+- Lia's voice has 2,082 recordings, 341 minutes. 128 are new: 67 steps of lessons and 61
+  lines of Ask. 10 were made again. A speech recogniser heard the 138: nothing is left to
+  look at. Nobody has listened to her.
+- A file was put in the Recycle Bin of Windows as deleting a sketch does, found there and
+  taken back out, by a tool.
+- The file that was run is the file that is handed over (see below).
+- What was not run is at the end of this part.
+
+## Build 13: Liyab itself
+
+`tools\check.ps1` with `CARGO_TARGET_DIR` set to `scratch\target-13`, at 08:12, after
+the last change to the code (`15-december-build-13-build-and-tests.log`).
+
+| | |
+|---|---|
+| Warnings | 0 |
+| Tests that pass | 298: 108 in `liyab-app`, 178 in `liyab-core`, 12 in `liyab-mascot` |
+| Tests of the kit, on the PC | 23 pass |
+| Tests that fail | 0 |
+| The application | `scratch\target-13\release\liyab.exe`, 179,286,528 bytes. 160,840,197 of them are Lia's voice |
+| `liyab-check` | `scratch\target-13\release\liyab-check.exe`, 5,473,280 bytes |
+
+33 tests are new. In `liyab-core`, 25:
+
+- `edit.rs`, 16: what of a sketch is code, a comment or text between quotes. A comment put
+  before lines and taken off again, lines moved in and out, every place a text stands,
+  with large and small letters told apart or not and whole words only or not, a name
+  replaced where it is a word of the program and left alone in a comment, the function a
+  place is in, the parts of a sketch, the sketch between two fences, a ZIP file that
+  another program reads, and rustfmt asked and answered.
+- `suggest.rs`, 5: after a dot the words of the part are offered, what is typed narrows
+  them and a word that is close is offered, a word alone is offered names, words of the
+  libraries and shapes, a shape is put in with its brackets as far in as its line, and
+  nothing is offered where words are only words, in a comment or between quotes.
+- `tutor.rs`, 1: 27 questions about how a thing is done are each answered with the recipe
+  that does it, and its lines can be put in.
+- `runner.rs`, 1: a change the compiler proposes can be put in.
+- `answers.rs` and `examples.rs`, one each: the recipes are lines of a program that can
+  be read, and an example says whether parts have to be wired.
+
+In `liyab-app`, 8. Of the menus: every line has one name and a place of its own, every
+line of every menu is a line there is, and the keys of two lines are never the same. A
+script's words for the menus and for what they do to the text. The bar that finds says
+where it is, what cannot be the name of a file says why, and a moment ago is said in the
+words a person uses. And what a lesson asks to be chosen is a line of a menu.
+
+Older tests that hold more: every note of Ask is found by the first way it is asked for,
+281 notes now. Every lesson lights parts that exist and does only what a lesson may, 167
+lessons now, with the menus and their lines among the parts. Every answer is spoken in
+words that were written beforehand, 581 lines now.
+
+## Build 13: the window
+
+`tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540`, from 07:33:52 to
+08:11:18, with the program of 07:32:33 (`15-december-build-13-scripts-four-sizes.log`).
+
+| Script | What it does | Things the window must say | Pictures |
+|---|---|---|---|
+| `01-start` to `22-file` | As in build 12, below. `16-guide` reads the File menu that the lesson on the bar opens, and `22-file` ends on a new sketch that is the frame | 190 | 155 |
+| `23-menus` | New. The five menus, each read line by line, the list of boards beside Tools, a line done by its name, About. The right button on a word, and again while the simulator shows, where its first lines are Run to line 16 and Break at line 16 | 26 | 9 |
+| `24-edit` | New. Find, the next place, replace one and all, undo both. A comment on two lines and off again. In by four spaces and out. A line by its number, and a number that is too large. The parts of the sketch. Another name for a name, and a name with a space refused. rustfmt tidies a line that was written carelessly. What is copied for a forum | 21 | 9 |
+| `25-sketches` | New. A new sketch is the frame. A name a file cannot have. Another name, a copy, the menu of a sketch. The window that asks about changes: Cancel, Do not save, Save, each seen to do what it says. Delete asks first. It deletes what it made | 21 | 6 |
+| `26-offer` | New, in the lesson that teaches it. After a dot the words of a light. Three letters narrow them to one. `color` is offered as `colour`. The line is finished and builds. Ctrl+Space on a line of its own. The sketch with the slip fails, the card proposes the word, the button puts it in, and it builds. The same card outside a lesson | 28 | 7 |
+| `27-ask-lines` | New. "How do I blink the led 3 times" is answered with lines, and they are put in under the line of the cursor. A part, a word spelt another way, three questions that had no answer the day before, and the sketch run in her head | 16 | 5 |
+| `28-debug-mode` | New, in its lesson. She marks line 27. Shown again, the step leaves the mark. Play stops at the mark, 54 steps on. A run to a line, and what a name holds there. The mark off and on. The mistake mended, and built | 16 | 3 |
+| `29-menu-lessons` | New. In the lessons on the menus, on Tools, on Edit and on the right button: she opens File and the list of boards, the student opens Tools, chooses Auto format, comments a line, replaces three places, and renames a name, and each step sees that it was done. Leaving puts the example back | 38 | 7 |
+
+116 runs, 0 that did not end well. The scripts never upload, never open a port, and never
+show a window of Windows.
+
+`28-debug-mode` and `29-menu-lessons` wait for what Lia does herself, so their waits are
+timed to her words. Until this build a lesson that pointed or pressed cut the wait of a
+script short, and three runs of one script gave three answers. `docs/LEARNED.md` has it.
+
+`tools\who-is-in-front.ps1` looked on from 07:48:08 for 1,700 seconds, through the last
+three of the four sizes, the reading of the cost of a frame, the tests and the tool of the
+Recycle Bin: it asked Windows which program has the window in front 5,879 times, and it
+was never a window of Liyab's. The owner was at the computer, in another program, the
+whole time.
+
+Script 06 alone, at 1280 by 720, at 08:11 (`15-december-build-13-frame-cost.txt`):
+with a program of 97 lines Liyab's own drawing takes 0.67 ms a frame and the whole frame
+2.59 ms. With one of 2,910 lines it is 2.58 ms and 3.65 ms. Build 12 had read 0.45 and 1.56
+for the short one, and 2.63 and 3.85 for the long one. So the long program costs what it
+did, and the short one a fifth of a millisecond more of drawing and a millisecond more of
+the whole frame: the top of the window has a second row now. It is one reading, of one
+morning, and build 12 was not read again beside it. Sixty frames a second leave 16.7 ms.
+
+## Build 13: Ask
+
+- **281 notes.** 60 are new: 42 recipes and the frame of a sketch in
+  `answers\recipes.toml`, 16 on the window, and one that shows the marks of Rust at a
+  glance.
+- **Two lists of questions are tests.** The 146 of before, each still answered by its
+  note, with one answer changed on purpose: "how do I write a function" is answered with
+  the recipe. And 27 new ones about how a thing is done.
+- **64 questions of the kind the owner asks were asked by hand** with `liyab-check ask`,
+  in two rounds. Eleven went to the wrong note or to none: "how do I add two numbers", "how
+  do I make a delay", "how to print hello world", "how do I set a pin high", "how do I
+  format my code", "how do I rename a variable", "how do I find a word in my code", "how do
+  I set a breakpoint" among them. Each has its note now, and `27-ask-lines` asks three of
+  them in the window.
+- **The recipes build.** `liyab-check recipes` puts all 42 into one sketch, each in a
+  function of its own, and builds it: for each of the ten boards, 0 warnings each
+  (`15-december-build-13-recipes-and-lessons.log`).
+
+## Build 13: the lessons and her voice
+
+Six lessons are new, all on the shelf of the window: the menus (10 steps), Tools line by
+line (11), the Edit menu (10), the right mouse button (9), debug mode (12), and the words
+that are offered (10). Five steps were put into three older lessons, and two were
+reworded: a new sketch no longer blinks, and File is a menu. 167 lessons, 1,461 steps.
+
+`liyab-check lessons` built the six programs of the new lessons for all ten boards, and
+`liyab-check examples` the frame of a sketch: 70 builds, 0 that should build did not. One
+of the six fails on purpose on every board, with the error its lesson is about, and Lia
+explains it (`15-december-build-13-recipes-and-lessons.log`).
+
+`tools\make_lia.py --record` recorded 135 lines in 42 minutes, and the bank was packed:
+2,082 recordings, 20,446 seconds. `tools\check_voice.py` heard the 138 that were new or
+made again: the least alike is 0.79, the mean 0.995, and none is left to look at
+(`15-december-build-13-voice-made-and-heard.log`).
+
+## Build 13: the Recycle Bin
+
+`tools\recycle-bin.ps1`, at 08:15 (`15-december-build-13-the-recycle-bin.log`). It wrote
+a file of its own into `scratch\recycle-bin` and had `liyab --recycle` put it in the bin,
+which is what deleting a sketch from the Sketches list does. The file was gone from its
+folder, the bin held a file of that name that came from that folder, and what was in it
+was what had been written. Then the tool took it back out. A file that is not there was
+tried as well: Liyab says that it is not there any more, and ends with 1. Ten things, and
+all ten as they should be. No window of Windows was shown.
+
+## Build 13: the window on a real board
+
+`tools\hardware\window.ps1 -Script tools\hardware\rp2040-zero.script`, at 08:29, with
+the program of build 13 (`15-december-build-13-the-window-on-the-rp2040-zero.log`). The
+window chose the port of the board, opened the monitor, built a sketch of the Liyab
+libraries, asked the board to become a drive, copied the program, and listened again: the
+board said its colours, and the port was still its own. Nine things the window must say,
+and it said them. Then `tools\hardware\lesson-pico.ps1 -Back` put back the blink the
+owner had on the board. No folder window was left on his screen: the one that was open
+afterwards is his own, of the folder he starts Liyab from.
+
+## Build 13: what was not run
+
+- **Nothing on the ESP32-C3,** and on the RP2040-Zero only the one script. Seven of the
+  eight scripts of the real window were not run with this program: the lines typed to a
+  board, a sketch with its placeholders, a port that is another board's, a port another
+  program holds, a chip that is another. Nor Get board info with a board that answers, nor
+  the lock on a real port.
+- **The window of Windows that chooses a file** (`tools\files-window.ps1`). It takes the
+  keyboard for a second or two each time, and the owner was at the computer. `files.rs`
+  gained `recycle` and lost nothing.
+- **The start in a home that holds nothing**, with its first build of minutes.
+- **Every example and every lesson for every board.** The new programs were built for all
+  ten, and the recipes for three. The rest were last built as build 11 and build 12 say.
+- **A hand.** No key was pressed on a keyboard and no pointer was moved down a menu. A
+  script types by putting letters where the cursor is, takes an offered word by its name,
+  and chooses a line of a menu by its name.
+- **rustfmt on a computer without it.** The line then says how to get it. That sentence
+  was read in the code, and not seen.
+- **An ear.** Her 138 new recordings were heard by a recogniser.
 
 ## Build 12, in short
 

@@ -1,0 +1,306 @@
+Lia's new lines, on 15 December 2026. First tools\make_lia.py MODEL --record, from 05:56 to 06:38: the 135
+lines that had no recording, while the program was being built beside it. Then tools\make_lia.py MODEL, which
+packs the bank (its first lines and its last are kept here, of 2,082), and tools\check_voice.py MODELS
+--model small.en, which has a speech recogniser write down each recording it has not heard: 138, from 06:41
+to 06:58. The number after a name is how alike what was heard is to what was meant, from nothing to one.
+
+== began at  5:56:20.53
+135 lines have no recording yet
+   1/135  the-board/4                        123836 bytes
+   2/135  analog-input/0                     84693 bytes
+   3/135  what-liyab-is/1                    86507 bytes
+   4/135  the-bar-at-the-top/1               108822 bytes
+   5/135  lia-and-ask/7                      107873 bytes
+   6/135  lia-and-ask/8                      94620 bytes
+   7/135  lia-and-ask/9                      28547 bytes
+   8/135  your-sketches/3                    112459 bytes
+   9/135  your-sketches/4                    115744 bytes
+  10/135  your-sketches/5                    120713 bytes
+  11/135  tools-and-keys/8                   117707 bytes
+  12/135  tools-and-keys/9                   71922 bytes
+  13/135  the-menus/0                        107460 bytes
+  14/135  the-menus/1                        98157 bytes
+  15/135  the-menus/2                        111398 bytes
+  16/135  the-menus/3                        117084 bytes
+  17/135  the-menus/4                        114451 bytes
+  18/135  the-menus/5                        114655 bytes
+  19/135  the-menus/6                        89922 bytes
+  20/135  the-menus/7                        97731 bytes
+  21/135  the-menus/8                        72518 bytes
+  22/135  the-menus/9                        97595 bytes
+  23/135  the-tools-menu/0                   89377 bytes
+  24/135  the-tools-menu/1                   113164 bytes
+  25/135  the-tools-menu/2                   70405 bytes
+  26/135  the-tools-menu/3                   105751 bytes
+  27/135  the-tools-menu/4                   93358 bytes
+  28/135  the-tools-menu/5                   87260 bytes
+  29/135  the-tools-menu/6                   120674 bytes
+  30/135  the-tools-menu/7                   99215 bytes
+  31/135  the-tools-menu/8                   108693 bytes
+  32/135  the-tools-menu/9                   93292 bytes
+  33/135  the-tools-menu/10                  100602 bytes
+  34/135  the-edit-menu/0                    68355 bytes
+  35/135  the-edit-menu/1                    88897 bytes
+  36/135  the-edit-menu/2                    121518 bytes
+  37/135  the-edit-menu/3                    108264 bytes
+  38/135  the-edit-menu/4                    116837 bytes
+  39/135  the-edit-menu/5                    68158 bytes
+  40/135  the-edit-menu/6                    85538 bytes
+  41/135  the-edit-menu/7                    100227 bytes
+  42/135  the-edit-menu/8                    110335 bytes
+  43/135  the-edit-menu/9                    107441 bytes
+  44/135  the-right-button/0                 81750 bytes
+  45/135  the-right-button/1                 104289 bytes
+  46/135  the-right-button/2                 107801 bytes
+  47/135  the-right-button/3                 110550 bytes
+  48/135  the-right-button/4                 93369 bytes
+  49/135  the-right-button/5                 107794 bytes
+  50/135  the-right-button/6                 98503 bytes
+  51/135  the-right-button/7                 74290 bytes
+  52/135  the-right-button/8                 89426 bytes
+  53/135  debug-mode/0                       112391 bytes
+  54/135  debug-mode/1                       92900 bytes
+  55/135  debug-mode/2                       103292 bytes
+  56/135  debug-mode/3                       91124 bytes
+  57/135  debug-mode/4                       121822 bytes
+  58/135  debug-mode/5                       64300 bytes
+  59/135  debug-mode/6                       112134 bytes
+  60/135  debug-mode/7                       77567 bytes
+  61/135  debug-mode/8                       113710 bytes
+  62/135  debug-mode/9                       111403 bytes
+  63/135  debug-mode/10                      90409 bytes
+  64/135  debug-mode/11                      116850 bytes
+  65/135  words-that-are-offered/0           89945 bytes
+  66/135  words-that-are-offered/1           101943 bytes
+  67/135  words-that-are-offered/2           80816 bytes
+  68/135  words-that-are-offered/3           90762 bytes
+  69/135  words-that-are-offered/4           107012 bytes
+  70/135  words-that-are-offered/5           96736 bytes
+  71/135  words-that-are-offered/6           60230 bytes
+  72/135  words-that-are-offered/7           81959 bytes
+  73/135  words-that-are-offered/8           103541 bytes
+  74/135  words-that-are-offered/9           101437 bytes
+  75/135  ask/a-near-word                    53139 bytes
+  76/135  ask/syntax                         128337 bytes
+  77/135  ask/menus                          169141 bytes
+  78/135  ask/edit-keys                      174287 bytes
+  79/135  ask/auto-format                    174340 bytes
+  80/135  ask/find-replace                   169721 bytes
+  81/135  ask/rename                         154063 bytes
+  82/135  ask/go-to-line                     118243 bytes
+  83/135  ask/comment-lines                  104700 bytes
+  84/135  ask/right-button                   142433 bytes
+  85/135  ask/breakpoints                    143791 bytes
+  86/135  ask/suggestions                    185164 bytes
+  87/135  ask/did-you-mean                   135190 bytes
+  88/135  ask/archive                        154404 bytes
+  89/135  ask/sketch-options                 130327 bytes
+  90/135  ask/new-sketch                     162637 bytes
+  91/135  ask/unsaved-changes                161609 bytes
+  92/135  ask/leave-lesson                   113871 bytes
+  93/135  ask/how-light-on                   111769 bytes
+  94/135  ask/how-blink-times                102997 bytes
+  95/135  ask/how-colour                     124855 bytes
+  96/135  ask/how-wait                       110660 bytes
+  97/135  ask/how-every                      101777 bytes
+  98/135  ask/how-count-presses              100242 bytes
+  99/135  ask/how-toggle-on-press            97638 bytes
+ 100/135  ask/how-held                       98777 bytes
+ 101/135  ask/how-long-press                 102384 bytes
+ 102/135  ask/how-print-value                105160 bytes
+ 103/135  ask/how-read-typed                 104733 bytes
+ 104/135  ask/how-own-led                    112252 bytes
+ 105/135  ask/how-own-button                 109395 bytes
+ 106/135  ask/how-read-knob                  127243 bytes
+ 107/135  ask/how-scale                      120909 bytes
+ 108/135  ask/how-limit                      117575 bytes
+ 109/135  ask/how-servo-sweep                115269 bytes
+ 110/135  ask/how-beep                       86076 bytes
+ 111/135  ask/how-measure-time               99759 bytes
+ 112/135  ask/how-function                   114944 bytes
+ 113/135  ask/how-function-returns           92789 bytes
+ 114/135  ask/how-choose                     94899 bytes
+ 115/135  ask/how-match-number               102309 bytes
+ 116/135  ask/how-list                       105817 bytes
+ 117/135  ask/how-modes                      97091 bytes
+ 118/135  ask/how-average                    100632 bytes
+ 119/135  ask/how-threshold                  103560 bytes
+ 120/135  ask/how-distance                   138190 bytes
+ 121/135  ask/how-temperature                112129 bytes
+ 122/135  ask/how-screen                     116734 bytes
+ 123/135  ask/how-random-blink               105094 bytes
+ 124/135  ask/how-fade                       131409 bytes
+ 125/135  ask/how-arithmetic                 132143 bytes
+ 126/135  ask/how-counter                    100456 bytes
+ 127/135  ask/how-rainbow                    97016 bytes
+ 128/135  ask/how-traffic-light              123619 bytes
+ 129/135  ask/how-button-light               93390 bytes
+ 130/135  ask/how-blink                      104680 bytes
+ 131/135  ask/how-once                       115501 bytes
+ 132/135  ask/how-hello                      95038 bytes
+ 133/135  ask/how-pin-high                   133802 bytes
+ 134/135  ask/how-pin-read                   120065 bytes
+ 135/135  ask/how-frame                      135973 bytes
+== python said 0, at  6:38:52.50
+ended with 0  
+
+
+(the bank being packed: its first lines)
+== began at  6:39:14.40
+   1  hello                               3.57 s
+   2  hello2                              2.66 s
+   3  hello3                              1.86 s
+   4  check1                              1.19 s
+   5  check2                              1.53 s
+
+
+(and its last lines, with the recogniser after them)
+2079  ask/crate-ssd1306                   2.52 s
+2080  ask/crate-bme280                    1.86 s
+2081  ask/crate-byteorder                 2.11 s
+2082  ask/crate-nb                        1.80 s
+2082 clips, 0 recorded now, 20445.9 seconds in 160840197 bytes
+== packed, python said 0, at  6:41:13.06
+2082 recordings in the bank, 138 to hear with the model small.en
+   1/138  the-board/4                        1.00
+   2/138  analog-input/0                     1.00
+   3/138  what-liyab-is/1                    1.00
+   4/138  the-bar-at-the-top/1               0.98
+   5/138  lia-and-ask/7                      1.00
+   6/138  lia-and-ask/8                      1.00
+   7/138  lia-and-ask/9                      1.00
+   8/138  your-sketches/3                    1.00
+   9/138  your-sketches/4                    1.00
+  10/138  your-sketches/5                    1.00
+  11/138  your-sketches/6                    1.00
+  12/138  your-sketches/7                    1.00
+  13/138  your-sketches/8                    0.98
+  14/138  tools-and-keys/8                   1.00
+  15/138  tools-and-keys/9                   1.00
+  16/138  the-menus/0                        1.00
+  17/138  the-menus/1                        0.96
+  18/138  the-menus/2                        1.00
+  19/138  the-menus/3                        0.98
+  20/138  the-menus/4                        1.00
+  21/138  the-menus/5                        1.00
+  22/138  the-menus/6                        1.00
+  23/138  the-menus/7                        1.00
+  24/138  the-menus/8                        1.00
+  25/138  the-menus/9                        1.00
+  26/138  the-tools-menu/0                   1.00
+  27/138  the-tools-menu/1                   1.00
+  28/138  the-tools-menu/2                   1.00
+  29/138  the-tools-menu/3                   1.00
+  30/138  the-tools-menu/4                   1.00
+  31/138  the-tools-menu/5                   0.99
+  32/138  the-tools-menu/6                   1.00
+  33/138  the-tools-menu/7                   1.00
+  34/138  the-tools-menu/8                   1.00
+  35/138  the-tools-menu/9                   1.00
+  36/138  the-tools-menu/10                  1.00
+  37/138  the-edit-menu/0                    1.00
+  38/138  the-edit-menu/1                    1.00
+  39/138  the-edit-menu/2                    0.99
+  40/138  the-edit-menu/3                    1.00
+  41/138  the-edit-menu/4                    1.00
+  42/138  the-edit-menu/5                    1.00
+  43/138  the-edit-menu/6                    0.99
+  44/138  the-edit-menu/7                    1.00
+  45/138  the-edit-menu/8                    1.00
+  46/138  the-edit-menu/9                    0.99
+  47/138  the-right-button/0                 1.00
+  48/138  the-right-button/1                 0.99
+  49/138  the-right-button/2                 1.00
+  50/138  the-right-button/3                 1.00
+  51/138  the-right-button/4                 0.98
+  52/138  the-right-button/5                 0.99
+  53/138  the-right-button/6                 1.00
+  54/138  the-right-button/7                 1.00
+  55/138  the-right-button/8                 1.00
+  56/138  debug-mode/0                       1.00
+  57/138  debug-mode/1                       1.00
+  58/138  debug-mode/2                       1.00
+  59/138  debug-mode/3                       1.00
+  60/138  debug-mode/4                       1.00
+  61/138  debug-mode/5                       1.00
+  62/138  debug-mode/6                       0.98
+  63/138  debug-mode/7                       0.98
+  64/138  debug-mode/8                       1.00
+  65/138  debug-mode/9                       1.00
+  66/138  debug-mode/10                      1.00
+  67/138  debug-mode/11                      0.99
+  68/138  words-that-are-offered/0           1.00
+  69/138  words-that-are-offered/1           1.00
+  70/138  words-that-are-offered/2           1.00
+  71/138  words-that-are-offered/3           1.00
+  72/138  words-that-are-offered/4           0.99
+  73/138  words-that-are-offered/5           1.00
+  74/138  words-that-are-offered/6           1.00
+  75/138  words-that-are-offered/7           1.00
+  76/138  words-that-are-offered/8           1.00
+  77/138  words-that-are-offered/9           1.00
+  78/138  ask/a-near-word                    1.00
+  79/138  ask/syntax                         1.00
+  80/138  ask/menus                          1.00
+  81/138  ask/edit-keys                      1.00
+  82/138  ask/auto-format                    1.00
+  83/138  ask/find-replace                   1.00
+  84/138  ask/rename                         1.00
+  85/138  ask/go-to-line                     1.00
+  86/138  ask/comment-lines                  1.00
+  87/138  ask/right-button                   1.00
+  88/138  ask/breakpoints                    1.00
+  89/138  ask/suggestions                    1.00
+  90/138  ask/did-you-mean                   1.00
+  91/138  ask/archive                        1.00
+  92/138  ask/sketch-options                 1.00
+  93/138  ask/new-sketch                     1.00
+  94/138  ask/unsaved-changes                0.99
+  95/138  ask/leave-lesson                   1.00
+  96/138  ask/how-light-on                   0.99
+  97/138  ask/how-blink-times                0.98
+  98/138  ask/how-colour                     1.00
+  99/138  ask/how-wait                       1.00
+ 100/138  ask/how-every                      1.00
+ 101/138  ask/how-count-presses              0.99
+ 102/138  ask/how-toggle-on-press            1.00
+ 103/138  ask/how-held                       1.00
+ 104/138  ask/how-long-press                 1.00
+ 105/138  ask/how-print-value                0.99
+ 106/138  ask/how-read-typed                 1.00
+ 107/138  ask/how-own-led                    1.00
+ 108/138  ask/how-own-button                 1.00
+ 109/138  ask/how-read-knob                  1.00
+ 110/138  ask/how-scale                      1.00
+ 111/138  ask/how-limit                      1.00
+ 112/138  ask/how-servo-sweep                0.98
+ 113/138  ask/how-beep                       1.00
+ 114/138  ask/how-measure-time               1.00
+ 115/138  ask/how-function                   1.00
+ 116/138  ask/how-function-returns           1.00
+ 117/138  ask/how-choose                     1.00
+ 118/138  ask/how-match-number               1.00
+ 119/138  ask/how-list                       0.99
+ 120/138  ask/how-modes                      1.00
+ 121/138  ask/how-average                    1.00
+ 122/138  ask/how-threshold                  1.00
+ 123/138  ask/how-distance                   0.99
+ 124/138  ask/how-temperature                1.00
+ 125/138  ask/how-screen                     1.00
+ 126/138  ask/how-random-blink               1.00
+ 127/138  ask/how-fade                       1.00
+ 128/138  ask/how-arithmetic                 1.00
+ 129/138  ask/how-counter                    1.00
+ 130/138  ask/how-rainbow                    0.99
+ 131/138  ask/how-traffic-light              0.99
+ 132/138  ask/how-button-light               0.99
+ 133/138  ask/how-blink                      0.99
+ 134/138  ask/how-once                       0.99
+ 135/138  ask/how-hello                      0.99
+ 136/138  ask/how-pin-high                   1.00
+ 137/138  ask/how-pin-read                   1.00
+ 138/138  ask/how-frame                      1.00
+2081 heard. Least alike 0.79, mean 0.995. 0 to look at.
+The names, heard as Tagalog: Leah, Leab.. As English: Leah, Leab..
+== heard, python said 0, at  6:58:55.30
+ended with 0  

@@ -1,0 +1,132 @@
+tools\run-all.ps1 -Sizes 1280x720,1366x705,1100x620,960x540, on 15 December 2026 from 07:33:52 to 08:11:18,
+with CARGO_TARGET_DIR set to scratch\target-13: the program of build 13, linked at 07:32:33
+(179,286,528 bytes). 29 scripts at 4 sizes, 116 runs. Each line is a script, how it ended and how long it took.
+The owner's own Liyab had been open until some time before this run. No script opens a port.
+
+== began at  7:33:52.20
+== 1280x720
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=13
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=10
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=66
+17-chip exit=0 seconds=14
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=3
+21-listen exit=0 seconds=24
+22-file exit=0 seconds=10
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=29
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=40
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=13
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=21
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=10
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=65
+17-chip exit=0 seconds=10
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=32
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=39
+29-menu-lessons exit=0 seconds=73
+   201 pictures of this run in scratch\shots\at-1366x705
+== 1100x620
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=12
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=21
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=66
+17-chip exit=0 seconds=10
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=3
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=40
+29-menu-lessons exit=0 seconds=73
+   201 pictures of this run in scratch\shots\at-1100x620
+== 960x540
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=13
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=10
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=65
+17-chip exit=0 seconds=11
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=3
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=20
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=40
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-960x540
+wrong=0
+== the window said 0, at  8:11:18.09

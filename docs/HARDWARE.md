@@ -425,6 +425,24 @@ copy, and it says nothing, as before. The RP2040-Zero got its blink back.
 window for a drive that lasts a second is not one thing, and each tool was written for the
 one it had seen. An upload from Liyab's own window in front makes no such window at all.
 
+## 15 December 2026, the morning: build 13 on the RP2040-Zero, once
+
+Build 13 was made while the owner's own Liyab, the program of build 12, was open and held
+both ports. Nothing was put on a board for hours. When his Liyab was closed, at some time
+before 08:08, the real window was worked on the RP2040-Zero once with the program of build
+13 (`docs/runs/15-december-build-13-the-window-on-the-rp2040-zero.log`).
+
+| | |
+|---|---|
+| `rp2040-zero.script`, at 08:29 | The port follows the board, the monitor listens, a sketch of the Liyab libraries is built, the board becomes a drive, the program is copied, and the monitor listens again: "on the Waveshare RP2040-Zero: red". Nine things the window must say, and it said them. 25 seconds |
+| The blink its owner had | Put back at 08:29 by `tools/hardware/lesson-pico.ps1 -Back`. It prints nothing, and 0 lines were heard in 4 seconds |
+| Folder windows afterwards | One, the owner's own: the folder he starts Liyab from. None of a drive |
+
+The ESP32-C3 was not touched. It holds a program its owner uploaded himself, and he has
+asked what copying it before a run and putting it back after means: until he has answered,
+no script uses that board. So seven of the eight scripts of the real window, the lock on a
+real port, and Get board info with a board that answers, were not run with build 13.
+
 ## The tools
 
 | File | What it does |

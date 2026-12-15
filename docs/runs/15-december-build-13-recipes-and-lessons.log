@@ -1,0 +1,237 @@
+What build 13 added that is a program, built for all ten boards on 15 December 2026 with
+scratch\target-13\release\liyab-check.exe, in the home of the checks (scratch\home), with the network off.
+First for the ESP32-C3 Super Mini, the RP2040-Zero and the STM32 Blue Pill, from 06:39 to 06:42, then for the
+other seven, from 08:13 to 08:28.
+
+For each board: `liyab-check recipes`, which puts the 42 recipes of Ask into one sketch and builds it,
+`liyab-check examples --only kit-empty`, the frame a new sketch begins as, and `liyab-check lessons --only`
+for the five new lessons that have a program. One of the six programs fails on purpose: its lesson is about
+the error, and the line says which error it is and that Lia explains it.
+
+== began at  6:39:31.60
+== recipes for esp32-c3-supermini
+ESP32-C3 Super Mini: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-empty         4 s     58 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-tools-menu / untidy                4 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-edit-menu / edit                   4 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-right-button / names               4 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    debug-mode / rounds                    1 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    words-that-are-offered / offer         1 s    60 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== recipes for rp2040-zero
+Waveshare RP2040-Zero: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-empty         5 s     43 kB  0 warnings
+== said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-tools-menu / untidy                5 s    43 kB  0 warnings
+== said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-edit-menu / edit                   5 s    43 kB  0 warnings
+== said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-right-button / names               5 s    43 kB  0 warnings
+== said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    debug-mode / rounds                    6 s    43 kB  0 warnings
+== said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    words-that-are-offered / offer         6 s    43 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== recipes for bluepill
+STM32 Blue Pill (STM32F103C8): 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-empty         4 s     14 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-tools-menu / untidy                4 s    14 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-edit-menu / edit                  11 s    14 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-right-button / names               4 s    15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    debug-mode / rounds                    5 s    14 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    words-that-are-offered / offer         6 s    14 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== over at  6:42:33.64
+ended with 0  
+
+== began at  8:13:52.17
+== esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-empty         3 s     58 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-tools-menu / untidy                3 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-edit-menu / edit                   3 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-right-button / names               3 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    debug-mode / rounds                    3 s    60 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    words-that-are-offered / offer         3 s    60 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-empty         4 s     63 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-tools-menu / untidy                3 s    64 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-edit-menu / edit                   3 s    64 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-right-button / names               3 s    64 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    debug-mode / rounds                    3 s    64 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    words-that-are-offered / offer         3 s    64 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-empty         4 s     78 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-tools-menu / untidy                4 s    79 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-edit-menu / edit                   4 s    79 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-right-button / names               4 s    79 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    debug-mode / rounds                    4 s    79 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    words-that-are-offered / offer         4 s    79 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-empty         4 s    161 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-tools-menu / untidy                4 s   162 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-edit-menu / edit                   5 s   162 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-right-button / names               4 s   162 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    debug-mode / rounds                    4 s   162 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    words-that-are-offered / offer         4 s   162 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== esp32-s2-mini
+ESP32-S2 Mini (Lolin): 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-empty         5 s     80 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-tools-menu / untidy                5 s    81 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-edit-menu / edit                   4 s    81 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-right-button / names               4 s    81 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    debug-mode / rounds                    4 s    81 kB  0 warnings
+== said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    words-that-are-offered / offer         5 s    81 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== pico
+Raspberry Pi Pico: 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-empty         4 s     34 kB  0 warnings
+== said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-tools-menu / untidy                6 s    35 kB  0 warnings
+== said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-edit-menu / edit                   4 s    35 kB  0 warnings
+== said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-right-button / names               6 s    35 kB  0 warnings
+== said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    debug-mode / rounds                    6 s    35 kB  0 warnings
+== said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    words-that-are-offered / offer         5 s    35 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== blackpill-f411
+STM32 Black Pill (STM32F411CE): 42 recipes, 0 warnings, ok=true
+== said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-empty         3 s     15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-tools-menu / untidy                3 s    15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-edit-menu / edit                   2 s    15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-right-button / names               3 s    15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    debug-mode / rounds                    3 s    15 kB  0 warnings
+== said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    words-that-are-offered / offer         3 s    15 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== said 0
+== over at  8:28:14.00
+ended with 0  

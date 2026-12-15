@@ -1,5 +1,29 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+15 December 2026, the early morning: build 13, the program that is handed over
+(179,286,528 bytes, linked at 07:32:33 in scratch\target-13\release, and copied to target\release at 08:31)
+
+The owner's own Liyab, the program of build 12, was open for most of that morning: build 13 was built in a
+folder of its own, and no script opened a port until his was closed. As before, the folder of his own
+Liyab is written %LOCALAPPDATA%. Nothing else was changed in the logs.
+
+  15-december-build-13-the-program-that-was-run.txt  its size, its time and its sha256, and that it is the file the
+                                                     scripts ran
+  15-december-build-13-build-and-tests.log           08:12: tools\check.ps1 after the last change: the 23 tests of the kit,
+                                                     the build, and the 298 tests
+  15-december-build-13-scripts-four-sizes.log        07:33 to 08:11: 29 scripts at 4 sizes of window, 116 runs, 201 pictures
+                                                     a size
+  15-december-build-13-frame-cost.txt                08:11: what script 06 measured at 1280 by 720, alone
+  15-december-build-13-recipes-and-lessons.log       06:39 and 08:13: the 42 recipes of Ask, the frame of a sketch and the
+                                                     six programs of the new lessons, built for all ten boards
+  15-december-build-13-voice-made-and-heard.log      05:56 to 06:58: the 135 lines recorded, the bank packed, and the 138
+                                                     recordings as the recogniser heard them
+  15-december-build-13-the-recycle-bin.log           08:15: a file put in the Recycle Bin of Windows as deleting a sketch
+                                                     does, found there, and taken back out
+  15-december-build-13-the-window-on-the-rp2040-zero.log
+                                                     08:29: the real window on the RP2040-Zero, an upload with the monitor
+                                                     open, and the board given back the blink its owner had
+
 15 December 2026, after midnight: build 12, the program that is handed over
 (target\release\liyab.exe, 164,609,024 bytes, linked at 00:43:39)
 
