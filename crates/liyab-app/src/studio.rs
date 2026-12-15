@@ -712,7 +712,7 @@ impl App {
         let radius = theme::radius(12);
         draw.rect_filled(rect, radius, Color32::from_rgb(38, 35, 53));
         // Small stars carry the violet of the city into the portrait. Keep
-        // negative space around the face, and never recolour the character.
+        // negative space around the face, and never recolor the character.
         for (x, y, phase) in [
             (0.09, 0.59, 0.0),
             (0.21, 0.27, 1.3),

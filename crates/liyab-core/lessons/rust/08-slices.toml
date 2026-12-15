@@ -15,7 +15,7 @@ say = "Ampersand, square brackets, u16: a slice of u16. It is a borrowed view. I
 focus = [13, 13]
 
 [[step]]
-say = "A slice can be empty, and the mean of nothing would be a division by nought. So that case is dealt with first."
+say = "A slice can be empty, and the mean of nothing would be a division by zero. So that case is dealt with first."
 focus = [14, 16]
 
 [[step]]

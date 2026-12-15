@@ -5,8 +5,11 @@
 //! shows what a light can be told and asked, each with the sentence its source has over
 //! it. A word begun alone is offered the names made in the sketch, the words of the
 //! libraries, the words of Rust and a few whole shapes, such as a loop with its brackets.
-//! A word that is nothing here but is close to one that is, as `color` is to `colour`, is
-//! offered that one: the owner typed `color()` on 15 December 2026, and nothing told him.
+//! A word that is nothing here but is close to one that is, or that means one, is offered
+//! that one: `togle` is offered `toggle`, and `millis`, the word of the Arduino IDE, is
+//! offered `milsec`. The owner typed `color()` on 15 December 2026, when the word was
+//! `colour`, and nothing told him. Since that afternoon the word is `color`, as he
+//! writes it, and it is whoever types `colour` that is offered the other.
 //!
 //! Nothing is guessed. What is offered is what the libraries and the sketch hold, read
 //! from their source (`peek`, `kit_guide`), and the shapes written out below.
@@ -43,7 +46,7 @@ pub enum Kind {
 pub struct Suggestion {
     pub kind: Kind,
     pub name: String,
-    /// As a sketch writes it: `light.colour(red: u8, green: u8, blue: u8)`.
+    /// As a sketch writes it: `light.color(red: u8, green: u8, blue: u8)`.
     pub written: String,
     /// What it does, in the first sentence its source has over it.
     pub says: String,
@@ -92,7 +95,7 @@ const WORDS: &[(&str, &str)] = &[
     ("u8", "A whole number from 0 to 255."),
     ("u16", "A whole number from 0 to 65535."),
     ("u32", "A whole number from 0 to about four thousand million."),
-    ("i32", "A whole number that can be below nought."),
+    ("i32", "A whole number that can be below zero."),
     ("f32", "A number with a fraction."),
     ("bool", "True or false."),
     ("usize", "A whole number as large as the chip counts in: for places in a list."),
@@ -112,20 +115,35 @@ const SHAPES: &[(&str, &str, &str, &str)] = &[
     ("println", "println!(\"...\")", "Writes a line to the serial monitor.", "println!(\"|\");"),
 ];
 
-/// Words that are written one way in one country and another way in another. The
-/// libraries are written the British way: `colour`.
-const SPELT: &[(&str, &str)] = &[
-    ("color", "colour"),
-    ("center", "centre"),
-    ("meter", "metre"),
-    ("gray", "grey"),
-    ("initialize", "initialise"),
-    ("neighbor", "neighbour"),
+/// Words a student brings from elsewhere, and what the libraries call the same thing:
+/// a word as Britain writes it, a word of the Arduino IDE, and the words the libraries
+/// had themselves before 15 December 2026, when the owner asked for ones that are easier
+/// to read. Those old words still build, and are offered no more.
+const ELSEWHERE: &[(&str, &str)] = &[
+    ("colour", "color"),
+    ("centre", "center"),
+    ("metre", "meter"),
+    ("grey", "gray"),
+    ("initialise", "initialize"),
+    ("neighbour", "neighbor"),
+    ("millis", "milsec"),
+    ("micros", "micsec"),
+    ("per_mille", "per_thousand"),
+    ("as_f32", "as_decimal"),
+    ("milliamperes", "milliamps"),
+    ("delay", "wait_ms"),
 ];
 
+/// Whether a word is what the same thing is called elsewhere, or was called here before:
+/// `colour`, `millis`, `delay`.
+pub fn from_elsewhere(typed: &str) -> bool {
+    ELSEWHERE.iter().any(|(elsewhere, _)| typed.eq_ignore_ascii_case(elsewhere))
+}
+
 /// The word of the libraries that was most likely meant by one that is not theirs: the
-/// same word spelt the other way, or one a slip of a key away. `color` gives `colour`,
-/// and `togle` gives `toggle`. A word that is theirs gives nothing: nothing else is meant.
+/// same thing as it is called elsewhere, or a word a slip of a key away. `colour` gives
+/// `color`, `millis` gives `milsec`, and `togle` gives `toggle`. A word that is theirs
+/// gives nothing: nothing else is meant.
 pub fn meant(typed: &str) -> Option<&'static str> {
     let lower = typed.to_ascii_lowercase();
     let names = || {
@@ -137,11 +155,11 @@ pub fn meant(typed: &str) -> Option<&'static str> {
     if lower.len() < 4 || names().any(|name| name.eq_ignore_ascii_case(typed)) {
         return None;
     }
-    let respelt = SPELT
+    let theirs = ELSEWHERE
         .iter()
-        .find(|(american, _)| lower.contains(american))
-        .map(|(american, british)| lower.replace(american, british));
-    if let Some(name) = respelt.and_then(|respelt| names().find(|name| name.eq_ignore_ascii_case(&respelt))) {
+        .find(|(elsewhere, _)| lower.contains(elsewhere))
+        .map(|(elsewhere, here)| lower.replace(elsewhere, here));
+    if let Some(name) = theirs.and_then(|theirs| names().find(|name| name.eq_ignore_ascii_case(&theirs))) {
         return Some(name);
     }
     let allowed = if lower.len() >= 7 { 2 } else { 1 };
@@ -418,17 +436,17 @@ pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
     let known = all.iter().any(|one| one.name == typed);
     if items.is_empty() && typed.len() >= 3 && !known {
         // Nothing begins so, and it is no word there is. A word that is close, or that
-        // is the same word spelt the other way, is what was meant.
-        let respelt = SPELT
+        // is what the same thing is called here, is what was meant.
+        let theirs = ELSEWHERE
             .iter()
-            .find(|(american, _)| lower.contains(american))
-            .map(|(american, british)| lower.replace(american, british));
+            .find(|(elsewhere, _)| lower.contains(elsewhere))
+            .map(|(elsewhere, here)| lower.replace(elsewhere, here));
         let mut near: Vec<(usize, Suggestion)> = all
             .iter()
             .filter(|one| !matches!(one.kind, Kind::Word | Kind::Shape))
             .filter_map(|one| {
                 let name = one.name.to_ascii_lowercase();
-                let far = if respelt.as_deref().is_some_and(|respelt| name.starts_with(respelt)) {
+                let far = if theirs.as_deref().is_some_and(|theirs| name.starts_with(theirs)) {
                     0
                 } else if name.contains(&lower) {
                     1
@@ -503,16 +521,20 @@ mod tests {
         let found = at(SKETCH, "        board.led.", false).unwrap();
         assert_eq!(found.of, "Light");
         let offered = names(&found);
-        for word in ["on", "off", "toggle", "colour", "is_on"] {
+        for word in ["on", "off", "toggle", "color", "is_on"] {
             assert!(offered.contains(&word), "{word} of {offered:?}");
         }
         // What makes a light is not asked of one that exists.
         assert!(!offered.contains(&"at"));
-        let colour = found.items.iter().find(|one| one.name == "colour").unwrap();
-        assert_eq!(colour.kind, Kind::Does);
-        assert!(colour.written.contains("red: u8") && colour.says.ends_with('.'));
+        // The words of before 15 December 2026 still build, and are not offered.
+        for word in ["colour", "has_colour"] {
+            assert!(!offered.contains(&word), "{word} of {offered:?}");
+        }
+        let color = found.items.iter().find(|one| one.name == "color").unwrap();
+        assert_eq!(color.kind, Kind::Does);
+        assert!(color.written.contains("red: u8") && color.says.ends_with('.'));
         // It is handed something: the cursor is left between its brackets.
-        assert_eq!((colour.put.as_str(), colour.cursor), ("colour()", 7));
+        assert_eq!((color.put.as_str(), color.cursor), ("color()", 6));
         let on = found.items.iter().find(|one| one.name == "on").unwrap();
         assert_eq!((on.put.as_str(), on.cursor), ("on()", 4));
         // The board holds its light: a value, with no brackets.
@@ -527,13 +549,14 @@ mod tests {
     fn what_is_typed_narrows_them_and_a_word_that_is_close_is_offered() {
         let text = SKETCH.replace("        board.led.\n", "        board.led.col\n");
         let found = at(&text, "board.led.col", false).unwrap();
-        assert_eq!(names(&found), ["colour"]);
+        assert_eq!(names(&found), ["color"]);
         assert!(!found.items[0].near);
         assert_eq!(&text[found.from..found.to], "col");
-        // The word the owner typed on 15 December 2026.
-        let text = SKETCH.replace("        board.led.\n", "        board.led.color\n");
-        let found = at(&text, "board.led.color", false).unwrap();
-        assert_eq!(found.items[0].name, "colour");
+        // The word as Britain writes it, which the libraries had until the owner said on
+        // 15 December 2026 that he writes color.
+        let text = SKETCH.replace("        board.led.\n", "        board.led.colour\n");
+        let found = at(&text, "board.led.colour", false).unwrap();
+        assert_eq!(found.items[0].name, "color");
         assert!(found.items[0].near);
         // A slip of a key.
         let text = SKETCH.replace("        board.led.\n", "        board.led.togle\n");
@@ -543,10 +566,18 @@ mod tests {
         let text = SKETCH.replace("        board.led.\n", "        board.led\n");
         assert!(at(&text, "        board.led", false).is_none());
         // The word that was meant, for whoever answers a question about it.
-        assert_eq!(meant("color"), Some("colour"));
+        assert_eq!(meant("colour"), Some("color"));
+        assert_eq!(meant("has_colour"), Some("has_color"));
         assert_eq!(meant("togle"), Some("toggle"));
         assert_eq!(meant("was_presed"), Some("was_pressed"));
-        assert_eq!(meant("colour"), None);
+        assert_eq!(meant("color"), None);
+        // The words of the Arduino IDE, and the ones the libraries had before.
+        assert_eq!(meant("millis"), Some("milsec"));
+        assert_eq!(meant("micros"), Some("micsec"));
+        assert_eq!(meant("delay"), Some("wait_ms"));
+        assert_eq!(meant("per_mille"), Some("per_thousand"));
+        assert_eq!(meant("milliamperes"), Some("milliamps"));
+        assert_eq!(meant("as_f32"), Some("as_decimal"));
         assert_eq!(meant("digitalWrite"), None);
         assert_eq!(meant("on"), None);
     }

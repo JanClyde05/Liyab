@@ -15,7 +15,7 @@ say = "println is the same word you would use on a PC. With the Liyab libraries 
 focus = [16, 16]
 
 [[step]]
-say = "count is a number that starts at nought and grows by one each time round. millis gives the thousandths of a second since the board started, so each line also says when it was written."
+say = "count is a number that starts at zero and grows by one each time round. milsec, short for milliseconds, gives the thousandths of a second since the board started, so each line also says when it was written."
 focus = [13, 16]
 
 [[step]]

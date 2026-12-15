@@ -149,13 +149,13 @@ see = ["arduino-words", "entry", "liyab-libraries"]
 id = "arduino-words"
 title = "Arduino words and their Liyab words"
 ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of"
-say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is millis. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
+say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is milsec, short for milliseconds. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
 more = '''
 let mut pin = board.output(PIN_A);  // pinMode(A, OUTPUT)
 pin.high();                         // digitalWrite(A, HIGH)
 let down = board.input_pullup(PIN_B).is_low();
 wait_ms(500);                       // delay(500)
-let now = millis();
+let now = milsec();
 let volts = board.analog(PIN_C).millivolts();
 println!("{}", volts);             // Serial.println(volts)
 '''
@@ -271,7 +271,7 @@ see = ["simulator", "debugging", "right-button"]
 id = "suggestions"
 title = "Words that are offered as you type"
 ask = "autocomplete|auto complete|code completion|suggestions|code suggestions|intellisense|suggest the syntax|what can i write here|words that are offered|list of words while typing"
-say = "As you type, a small list opens under the cursor with the words that fit. After a dot it holds what that part can do: after board dot led it has on, off, toggle and colour, each with a sentence. The arrow keys choose, Tab or Enter puts the word in with its brackets, and Escape puts the list away. Control and Space asks for the list at any time. A word that is nearly right is offered too: type color the American way, and colour is what I offer."
+say = "As you type, a small list opens under the cursor with the words that fit. After a dot it holds what that part can do: after board dot led it has on, off, toggle and color, each with a sentence. The arrow keys choose, Tab or Enter puts the word in with its brackets, and Escape puts the list away. Control and Space asks for the list at any time. A word that is nearly right is offered too: type millis, as the Arduino IDE has it, and I offer milsec."
 lesson = "words-that-are-offered"
 manner = "tool"
 see = ["did-you-mean", "liyab-libraries", "peek"]

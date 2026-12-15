@@ -10,7 +10,7 @@ use core::fmt;
 
 use embedded_hal::i2c::I2c as Bus;
 
-use crate::{micros, wait_ms, wait_us, Pin, Tenths};
+use crate::{micsec, wait_ms, wait_us, Pin, Tenths};
 
 /// Divides and rounds to the nearest whole number.
 fn round_div(number: i64, by: i64) -> i64 {
@@ -69,12 +69,12 @@ impl Ultrasonic {
         self.echo.pulse_us(true, 30_000)
     }
 
-    /// The distance in millimetres. Sound goes 0.343 mm in a microsecond, there and back.
+    /// The distance in millimeters. Sound goes 0.343 mm in a microsecond, there and back.
     pub fn distance_mm(&mut self) -> Option<u32> {
         Some(self.echo_us()? * 343 / 2000)
     }
 
-    /// The distance in whole centimetres. Nothing if no echo came back.
+    /// The distance in whole centimeters. Nothing if no echo came back.
     pub fn distance_cm(&mut self) -> Option<u32> {
         Some(self.distance_mm()? / 10)
     }
@@ -302,8 +302,8 @@ impl Buzzer {
     /// Sounds a pitch for so many milliseconds. Nothing else happens meanwhile.
     pub fn tone(&mut self, hertz: u32, milliseconds: u32) {
         let half = 500_000 / hertz.clamp(20, 20_000);
-        let until = micros() + u64::from(milliseconds) * 1000;
-        while micros() < until {
+        let until = micsec() + u64::from(milliseconds) * 1000;
+        while micsec() < until {
             self.pin.high();
             wait_us(half);
             self.pin.low();
@@ -1528,9 +1528,15 @@ impl<B: Bus> Ina219<B> {
         Some((i32::from(self.word(0x02)?) >> 3) * 4)
     }
 
-    /// The current, in milliamperes, with the 0.1 ohm resistor the modules carry.
-    pub fn milliamperes(&mut self) -> Option<i32> {
+    /// The current, in milliamps, with the 0.1 ohm resistor the modules carry.
+    pub fn milliamps(&mut self) -> Option<i32> {
         Some(i32::from(self.word(0x01)?) / 10)
+    }
+
+    /// As `milliamps`. The word was `milliamperes` before 15 December 2026.
+    #[doc(hidden)]
+    pub fn milliamperes(&mut self) -> Option<i32> {
+        self.milliamps()
     }
 }
 

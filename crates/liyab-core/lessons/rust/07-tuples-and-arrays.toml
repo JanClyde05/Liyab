@@ -11,7 +11,7 @@ say = "A reading seldom comes alone. It has a unit, or it is one in a row of rea
 code = "together"
 
 [[step]]
-say = "A tuple holds a few values, which may be of different kinds, in round brackets. This one is a number and a piece of text. The parts have no names. They are reached by their place: dot nought, dot one."
+say = "A tuple holds a few values, which may be of different kinds, in round brackets. This one is a number and a piece of text. The parts have no names. They are reached by their place: dot zero, dot one."
 focus = [18, 19]
 
 [[step]]
@@ -23,7 +23,7 @@ say = "An array holds a fixed number of values that are all of one kind. Its typ
 focus = [26, 26]
 
 [[step]]
-say = "A place in an array is reached with square brackets, counting from nought. The number in the brackets is a usize, the type Rust uses for places and sizes."
+say = "A place in an array is reached with square brackets, counting from zero. The number in the brackets is a usize, the type Rust uses for places and sizes."
 focus = [31, 31]
 
 [[step]]
@@ -57,7 +57,7 @@ say = "A tuple for a few things that differ, an array for many that are alike. B
 
 [step.quiz]
 ask = "A sketch asks for place 4 of an array of four values, with a number worked out while it runs. What happens?"
-choices = ["It gets nought", "The program stops with a panic", "It gets the first value"]
+choices = ["It gets zero", "The program stops with a panic", "It gets the first value"]
 right = 1
 why = "The places are 0 to 3. Rust checks every one, and a place outside the array stops the program instead of reading some other memory."
 

@@ -19,7 +19,7 @@ say = "The screen is described: which bus, how many dots, which way up. into_buf
 focus = [42, 47]
 
 [[step]]
-say = "Letters need a font and a colour. This font is six dots wide and ten high. On a screen with one colour, a dot is either On or Off."
+say = "Letters need a font and a color. This font is six dots wide and ten high. On a screen with one color, a dot is either On or Off."
 focus = [51, 51]
 
 [[step]]

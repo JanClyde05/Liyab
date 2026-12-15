@@ -35,7 +35,7 @@ see = ["program", "state-machine", "functions"]
 [[note]]
 id = "bug"
 title = "A bug"
-ask = "what is a bug|logic error|runtime error|syntax error|types of errors|wrong output|unexpected behaviour"
+ask = "what is a bug|logic error|runtime error|syntax error|types of errors|wrong output|unexpected behavior"
 say = "A bug is a program doing what you wrote and not what you meant. There are three kinds. A mistake in the writing, which the compiler refuses. A mistake that stops the program as it runs, which is a panic. And a mistake in the thinking, where it runs happily and does the wrong thing: for that one, print and look."
 lesson = "finding-a-mistake"
 manner = "fix"

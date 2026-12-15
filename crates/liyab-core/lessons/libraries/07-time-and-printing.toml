@@ -7,7 +7,7 @@ sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "A
 families = ["esp", "rp", "stm32"]
 
 [[step]]
-say = "Four words tell time. Wait M S waits so many thousandths of a second, and wait U S so many millionths. Millis and micros say how long the board has been running."
+say = "Four words tell time. Wait M S waits so many thousandths of a second, and wait U S so many millionths. Milsec and micsec say how long the board has been running: milsec in thousandths of a second, micsec in millionths."
 code = "hello"
 focus = [17, 17]
 
@@ -16,13 +16,13 @@ say = "Print line writes a line to the serial monitor. Each pair of braces is fi
 focus = [16, 16]
 
 [[step]]
-say = "While a sketch waits, it does nothing else. For a blink that is fine. When a program must watch a button while it waits, compare millis with a time you wrote down, and do not wait at all."
+say = "While a sketch waits, it does nothing else. For a blink that is fine. When a program must watch a button while it waits, compare milsec with a time you wrote down, and do not wait at all."
 
 [[step]]
 say = "Chips count in whole numbers quickly and in fractions slowly. So the libraries give a temperature in tenths: twenty three point four is kept as two hundred and thirty four, and prints as twenty three point four."
 
 [[step]]
-say = "And there is random, for games. Random of six gives a number from nought to five. It is good for a dice, and not for a secret."
+say = "And there is random, for games. Random of six gives a number from zero to five. It is good for a dice, and not for a secret."
 
 [[step]]
 say = "Build it, and see that Rust accepts every word of it for your board."

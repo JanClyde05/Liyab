@@ -11,7 +11,7 @@ say = "The kit is short words over a library. On this chip the library is called
 show = "lia"
 
 [[step]]
-say = "The light of this sketch is one of your own, on a spare pin, with its resistor. The coloured light of the Zero would need a page of its own."
+say = "The light of this sketch is one of your own, on a spare pin, with its resistor. The colored light of the Zero would need a page of its own."
 code = "blink"
 focus = [1, 3]
 show = "editor"

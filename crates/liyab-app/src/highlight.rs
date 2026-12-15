@@ -1,10 +1,10 @@
-//! Colouring Rust as it is typed.
+//! Coloring Rust as it is typed.
 //!
-//! The parts of a program are told apart by colour: a keyword, a type, a function, a
+//! The parts of a program are told apart by color: a keyword, a type, a function, a
 //! string, a comment. That is done here by reading the text a character at a time, with
 //! no outside library: a sketch is short, and the reading takes less time than drawing it.
 //!
-//! In a lesson the lines Lia is talking about keep their colours and the others are
+//! In a lesson the lines Lia is talking about keep their colors and the others are
 //! dimmed, so the eye goes where the words are about.
 
 use crate::theme;
@@ -75,7 +75,7 @@ fn in_a_name(letter: char) -> bool {
     letter.is_alphanumeric() || letter == '_'
 }
 
-/// Reads a program into its coloured runs. Every byte of the text is in exactly one run.
+/// Reads a program into its colored runs. Every byte of the text is in exactly one run.
 pub fn tokens(source: &str) -> Vec<Token> {
     let letters: Vec<(usize, char)> = source.char_indices().collect();
     let byte_at = |index: usize| {
@@ -273,7 +273,7 @@ fn string_from(letters: &[(usize, char)], at: usize) -> Option<usize> {
 /// enough.
 const OUT_OF_THE_LIGHT: f32 = 0.6;
 
-/// The program as coloured text for the editor. With `lit`, the first and last line a
+/// The program as colored text for the editor. With `lit`, the first and last line a
 /// lesson is about (counted from one), every other line is dimmed. `marks` are the words
 /// of the lit lines that the step is about, each from a byte to a byte: they stand on a
 /// ground of ember with a line under them, so that the eye goes to the very word.
@@ -298,7 +298,7 @@ pub fn job(source: &str, font: FontId, lit: Option<(usize, usize)>, marks: &[(us
     for token in tokens(source) {
         let colour = token.kind.colour();
         // A run that goes over several lines is cut at each line end, so that a line can
-        // be dimmed without its neighbours.
+        // be dimmed without its neighbors.
         let mut at = token.start;
         for piece in source[token.start..token.end].split_inclusive('\n') {
             let in_the_light = lit.is_none_or(|(first, last)| line >= first && line <= last);
@@ -331,7 +331,7 @@ pub fn job(source: &str, font: FontId, lit: Option<(usize, usize)>, marks: &[(us
     job
 }
 
-/// Keeps the coloured text of the last program that was asked for, so that a frame in
+/// Keeps the colored text of the last program that was asked for, so that a frame in
 /// which nothing was typed does not read the program again.
 #[derive(Default)]
 pub struct Highlighter {
@@ -504,7 +504,7 @@ mod tests {
             .collect();
         assert_eq!(on_a_ground, "Board::start()");
         assert_eq!(marked.text, source);
-        // The colouring kept for the next frame is made again when the marks change.
+        // The coloring kept for the next frame is made again when the marks change.
         let mut highlighter = Highlighter::default();
         highlighter.job_for(source, theme::mono(13.0), Some((1, 1)), &[]);
         let key = highlighter.key;

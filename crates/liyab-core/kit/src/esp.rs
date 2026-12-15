@@ -42,7 +42,7 @@ pub fn start() -> Option<Pixel> {
     None
 }
 
-pub fn micros() -> u64 {
+pub fn micsec() -> u64 {
     Instant::now().duration_since_epoch().as_micros()
 }
 
@@ -124,7 +124,7 @@ pub fn board_button() -> bool {
     false
 }
 
-/// A coloured light on the board. None of the ESP32 boards has one that the kit drives yet.
+/// A colored light on the board. None of the ESP32 boards has one that the kit drives yet.
 pub struct Pixel(());
 
 impl Pixel {

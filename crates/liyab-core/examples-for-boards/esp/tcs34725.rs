@@ -1,7 +1,7 @@
-//! A colour sensor (TCS34725): how much red, green and blue.
+//! A color sensor (TCS34725): how much red, green and blue.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. Hold something coloured
-//! a centimetre in front of it.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. Hold something colored
+//! a centimeter in front of it.
 
 #![no_std]
 #![no_main]
@@ -58,7 +58,7 @@ fn main() -> ! {
             println!("too dark to tell");
             continue;
         }
-        // Each colour as its share of all the light.
+        // Each color as its share of all the light.
         println!("red {} %  green {} %  blue {} %", red * 100 / all, green * 100 / all, blue * 100 / all);
     }
 }

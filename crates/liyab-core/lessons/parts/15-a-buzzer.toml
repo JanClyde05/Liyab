@@ -23,7 +23,7 @@ say = "The tune is an array of pairs: a note, and how long it lasts. An array ho
 focus = [28, 31]
 
 [[step]]
-say = "A rest is a note of frequency nought. The pin is left alone for that long."
+say = "A rest is a note of frequency zero. The pin is left alone for that long."
 focus = [35, 37]
 
 [[step]]

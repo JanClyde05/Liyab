@@ -1,4 +1,4 @@
-//! Colours: an RGB LED, three lights in one case.
+//! Colors: an RGB LED, three lights in one case.
 //!
 //! Wiring: the red leg on {{PIN_A}}, green on {{PIN_B}}, blue on {{PIN_C}}, each through a
 //! 220 ohm resistor, and the long leg (the common cathode) on GND.
@@ -21,8 +21,8 @@ use esp_hal::{
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-// Colours as how much red, green and blue, each from 0 to 100.
-const COLOURS: [(u8, u8, u8); 6] = [
+// Colors as how much red, green and blue, each from 0 to 100.
+const COLORS: [(u8, u8, u8); 6] = [
     (100, 0, 0),   // red
     (100, 40, 0),  // orange
     (100, 100, 0), // yellow
@@ -47,7 +47,7 @@ fn main() -> ! {
         })
         .unwrap();
 
-    // One timer, three channels: each colour has its own share of the time.
+    // One timer, three channels: each color has its own share of the time.
     let setting = || channel::config::Config {
         timer: &timer0,
         duty_pct: 0,
@@ -61,7 +61,7 @@ fn main() -> ! {
     blue.configure(setting()).unwrap();
 
     loop {
-        for (r, g, b) in COLOURS {
+        for (r, g, b) in COLORS {
             red.set_duty(r).unwrap();
             green.set_duty(g).unwrap();
             blue.set_duty(b).unwrap();

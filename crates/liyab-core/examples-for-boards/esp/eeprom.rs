@@ -38,7 +38,7 @@ fn main() -> ! {
     match i2c.write_read(MEMORY, &PLACE, &mut kept) {
         Ok(()) => {
             let mut starts = u32::from_le_bytes(kept);
-            // A memory never written holds all ones: begin from nought.
+            // A memory never written holds all ones: begin from zero.
             if starts == u32::MAX {
                 starts = 0;
             }

@@ -48,7 +48,7 @@ few lines over the chip's own library (esp-hal on an ESP32, embassy-rp on an RP2
 a program outgrows them, the libraries underneath are still there to use.
 
 And what you build with them is yours. The application may not be sold, but the libraries
-have a licence of their own, the MIT License, which is in that folder as `LICENSE`: a
+have a license of their own, the MIT License, which is in that folder as `LICENSE`: a
 program made with them, and the examples and the programs of the lessons with it, may be
 used, shared and sold.
 
@@ -160,7 +160,7 @@ The light on the board, or an LED.
 - Wiring: one pin.
 - Example: **An LED and a button of your own** (`kit-own-led`), in the Examples list.
 
-A light: the one on the board, or an LED of your own on a pin. On a board whose light is a coloured one, it can show colours.
+A light: the one on the board, or an LED of your own on a pin. On a board whose light is a colored one, it can show colors.
 
     let mut lamp = Light::at(board.pin(PIN_A));
     lamp.on();
@@ -173,8 +173,8 @@ A light: the one on the board, or an LED of your own on a pin. On a board whose 
 | `light.set(lit: bool)` | Switches the light on for `true` and off for `false`. |
 | `light.toggle()` | Changes the light to the other state: on if it was off, off if it was on. |
 | `light.is_on() -> bool` | Whether the light is on. |
-| `light.has_colour() -> bool` | Whether the light of this board can show colours. |
-| `light.colour(red: u8, green: u8, blue: u8)` | Shows a colour: how much red, green and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on. |
+| `light.has_color() -> bool` | Whether the light of this board can show colors. |
+| `light.color(red: u8, green: u8, blue: u8)` | Shows a color: how much red, green and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on. |
 
 #### Button (`Button`)
 
@@ -212,7 +212,7 @@ A pin that measures a voltage.
 | Written | What it does |
 |---|---|
 | `analog.millivolts() -> u32` | The voltage at the pin, in millivolts. |
-| `analog.per_mille() -> u32` | The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure. |
+| `analog.per_thousand() -> u32` | The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure. |
 
 #### Time and printing (`println!`)
 
@@ -221,15 +221,15 @@ Waiting, the time, lines of text.
 - Wiring: nothing to wire.
 - Example: **Hello, the short way** (`kit-hello`), in the Examples list.
 
-    println!("up for {} ms", millis());
+    println!("up for {} ms", milsec());
     wait_ms(1000);
 
 | Written | What it does |
 |---|---|
 | `random(below: u32) -> u32` | A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret. |
 | `scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32` | Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a knob's share of full scale an angle for a servo. A number outside the first range is taken as its nearest end. |
-| `micros() -> u64` | Microseconds since the board started. |
-| `millis() -> u64` | Milliseconds since the board started. |
+| `micsec() -> u64` | Microseconds since the board started. |
+| `milsec() -> u64` | Milliseconds since the board started. |
 | `wait_us(microseconds: u32)` | Waits so many microseconds. A millionth of a second each. |
 | `wait_ms(milliseconds: u32)` | Waits so many milliseconds. A thousandth of a second each. |
 | `print!("words and {}", value)` | Writes to the serial monitor, with no new line at the end. |
@@ -329,8 +329,8 @@ The echo pin of the sensor gives 5 V. A pin of these boards takes 3.3 V: put two
 |---|---|
 | `Ultrasonic::new(trigger: Pin, echo: Pin) -> Ultrasonic` | The sensor on two pins: the one that starts a ping (Trig), and the one the echo comes back on (Echo). |
 | `ultrasonic.echo_us() -> Option<u32>` | How long the ping took to come back, in microseconds. Nothing if none came back. |
-| `ultrasonic.distance_mm() -> Option<u32>` | The distance in millimetres. Sound goes 0.343 mm in a microsecond, there and back. |
-| `ultrasonic.distance_cm() -> Option<u32>` | The distance in whole centimetres. Nothing if no echo came back. |
+| `ultrasonic.distance_mm() -> Option<u32>` | The distance in millimeters. Sound goes 0.343 mm in a microsecond, there and back. |
+| `ultrasonic.distance_cm() -> Option<u32>` | The distance in whole centimeters. Nothing if no echo came back. |
 
 #### Dht (`Dht`)
 
@@ -662,8 +662,8 @@ An INA219: the voltage of a supply and the current that flows from it.
 
     let bus = board.i2c(SDA, SCL);
     let mut meter = Ina219::new(&bus);
-    if let Some(milliamperes) = meter.milliamperes() {
-        println!("{} mA", milliamperes);
+    if let Some(milliamps) = meter.milliamps() {
+        println!("{} mA", milliamps);
     }
 
 | Written | What it does |
@@ -671,7 +671,7 @@ An INA219: the voltage of a supply and the current that flows from it.
 | `Ina219::new(bus: &I2c) -> Ina219` | At the usual address, 0x40. |
 | `Ina219::at(bus: &I2c, address: u8) -> Ina219` | At another address: 0x41, 0x44 or 0x45, set by the two address pads of the module. |
 | `ina219.millivolts() -> Option<i32>` | The voltage of the supply, in millivolts. |
-| `ina219.milliamperes() -> Option<i32>` | The current, in milliamperes, with the 0.1 ohm resistor the modules carry. |
+| `ina219.milliamps() -> Option<i32>` | The current, in milliamps, with the 0.1 ohm resistor the modules carry. |
 
 ### Displays, sound and motion
 
@@ -878,7 +878,7 @@ It can be printed as it is, with `{}`.
 | Written | What it does |
 |---|---|
 | `value.whole() -> i32` | The part before the point. |
-| `value.as_f32() -> f32` | The number as a fraction, for arithmetic that wants one. |
+| `value.as_decimal() -> f32` | The number as a fraction, for arithmetic that wants one. |
 
 #### `I2cError`
 
@@ -1037,7 +1037,7 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 |---|---|---|
 | One line at the top | 5 | What the Liyab libraries are, the one line that brings them into a sketch, and where to find every one of them. |
 | The board: start it once | 5 | Board::start, what it hands over, why it is called once, and the names of the pins that are the same on every board. |
-| The light | 5 | On, off, toggle, set and colour: the light of the board, and an LED of your own on any pin. |
+| The light | 5 | On, off, toggle, set and color: the light of the board, and an LED of your own on any pin. |
 | The button | 5 | Is it pressed now, was it pressed since I last asked, and wait for a press: three words, with the bouncing of the contacts already dealt with. |
 | Pins by their numbers | 7 | A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once. |
 | Analog input: how much, not only whether | 5 | A pin that measures a voltage: millivolts, a share of full scale, and a number taken from one range to another. |

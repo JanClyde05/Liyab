@@ -690,7 +690,7 @@ pub fn why_not_tidied(said: &str) -> String {
     }
 }
 
-/// The lines two texts have in common, as pairs of line numbers counted from nought: the
+/// The lines two texts have in common, as pairs of line numbers counted from zero: the
 /// longest run of them there is.
 fn common_lines(old: &[&str], new: &[&str]) -> Vec<(usize, usize)> {
     let (n, m) = (old.len(), new.len());

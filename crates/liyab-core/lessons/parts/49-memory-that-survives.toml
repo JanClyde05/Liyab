@@ -19,7 +19,7 @@ say = "Four bytes make a u32. from_le_bytes puts them together, and to_le_bytes 
 focus = [40, 40]
 
 [[step]]
-say = "A chip that was never written holds all ones in every byte. Read as a number, that is the largest u32 there is. The sketch takes that to mean: nothing here yet, begin at nought."
+say = "A chip that was never written holds all ones in every byte. Read as a number, that is the largest u32 there is. The sketch takes that to mean: nothing here yet, begin at zero."
 focus = [42, 44]
 
 [[step]]

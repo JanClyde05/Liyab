@@ -25,7 +25,7 @@ focus = [35, 39]
 mark = ["number_after", "pause"]
 
 [[step]]
-say = "number reads the whole line as a number. Type 3 and the light flashes three times. clamp keeps it between nought and twenty, so that a slip of the finger does not keep the light flashing for an hour."
+say = "number reads the whole line as a number. Type 3 and the light flashes three times. clamp keeps it between zero and twenty, so that a slip of the finger does not keep the light flashing for an hour."
 focus = [40, 47]
 mark = ["line.number()", "clamp"]
 

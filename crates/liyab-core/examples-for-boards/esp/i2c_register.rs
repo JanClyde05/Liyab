@@ -43,7 +43,7 @@ fn main() -> ! {
             Err(error) => println!("no answer: {:?}", error),
         }
 
-        // Writing: the number of the register, then what goes in it. Nought here wakes the
+        // Writing: the number of the register, then what goes in it. Zero here wakes the
         // sensor, which sleeps after power on.
         if i2c.write(SENSOR, &[POWER, 0x00]).is_ok() {
             let _ = i2c.write_read(SENSOR, &[POWER], &mut answer);

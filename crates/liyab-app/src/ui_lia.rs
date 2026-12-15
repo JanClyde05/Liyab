@@ -517,7 +517,7 @@ impl App {
         }
         let index = self.studio.page.min(pages.len() - 1);
         // In a step of a lesson, the words of the program that are marked in the editor
-        // are in ember here too, where she says them: the same word, the same colour.
+        // are in ember here too, where she says them: the same word, the same color.
         let lesson_key = self
             .lesson
             .as_ref()
@@ -859,7 +859,7 @@ impl App {
     }
 
     /// What stands under an answer and is not said. Lines of a program stand in the
-    /// colours the editor gives them, with a button that puts them into the sketch where
+    /// colors the editor gives them, with a button that puts them into the sketch where
     /// they are whole, and one that copies them. The words of a part of the libraries
     /// are a row each, and so are the steps the simulator took.
     fn answer_lines(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) {
@@ -1717,7 +1717,7 @@ impl App {
                 theme::TEXT,
             );
             let pin = match current.led {
-                // A coloured light is told its colour in data, so its pin has no level to name.
+                // A colored light is told its color in data, so its pin has no level to name.
                 Some(on) if led.pixel => {
                     format!("{} {}", led.pin, if on { "lit" } else { "dark" })
                 }
@@ -1818,7 +1818,7 @@ impl App {
                 theme::TEXT_DIM,
             );
             let note = if led.pixel {
-                "This light takes its colour as data, not as a level."
+                "This light takes its color as data, not as a level."
             } else if led.lit_when_low {
                 "LOW turns this LED on."
             } else {
@@ -1960,7 +1960,7 @@ impl App {
                 "which you wire yourself"
             };
             let lit = if led.pixel {
-                "a coloured light that is told its colour in data"
+                "a colored light that is told its color in data"
             } else if led.lit_when_low {
                 "lit when the pin is low"
             } else {
@@ -1998,7 +1998,7 @@ impl App {
         }
     }
 
-    /// The board from above: its two rows of pins, each named and coloured by what it is.
+    /// The board from above: its two rows of pins, each named and colored by what it is.
     fn pin_map(&self, ui: &mut Ui) {
         let board = self.board;
         let rows = board.left.len().max(board.right.len());

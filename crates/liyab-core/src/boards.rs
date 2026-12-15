@@ -166,7 +166,7 @@ pub struct Led {
     pub lit_when_low: bool,
     /// Whether it is on the board. If not, an LED and a resistor go on this pin.
     pub on_board: bool,
-    /// Whether it is a coloured light that wants data (a WS2812) and not just a level.
+    /// Whether it is a colored light that wants data (a WS2812) and not just a level.
     pub pixel: bool,
 }
 
@@ -517,7 +517,7 @@ impl Board {
     /// The pin a program can drive by writing to those rows itself, once the libraries
     /// have started the board: its name, its number, and whether it is the pin of the
     /// light. It is the light where the light is a plain one, which the libraries make
-    /// an output as they start. Where the light wants data, as a coloured one does, it
+    /// an output as they start. Where the light wants data, as a colored one does, it
     /// is pin A, which the sketch asks the libraries to make an output.
     pub fn raw_pin(&self) -> Option<(&'static str, u8, bool)> {
         self.pin_rows()?;
@@ -684,7 +684,7 @@ const S3_DEVKITC_RIGHT: &[Pin] = &[
     pin(
         "GPIO38",
         PinKind::Careful,
-        "The colour light of a board marked v1.1 is on this pin.",
+        "The color light of a board marked v1.1 is on this pin.",
     ),
     pin(
         "GPIO37",
@@ -710,7 +710,7 @@ const S3_DEVKITC_RIGHT: &[Pin] = &[
     pin(
         "GPIO48",
         PinKind::Careful,
-        "The colour light of a board marked v1.0 is on this pin.",
+        "The color light of a board marked v1.0 is on this pin.",
     ),
     io("GPIO47"),
     io("GPIO21"),
@@ -732,7 +732,7 @@ const C6_DEVKITC_LEFT: &[Pin] = &[
     pin(
         "GPIO8",
         PinKind::Careful,
-        "The colour light is on this pin. It also decides how the chip starts.",
+        "The color light is on this pin. It also decides how the chip starts.",
     ),
     io("GPIO10"),
     io("GPIO11"),
@@ -899,7 +899,7 @@ static BOARDS: &[Board] = &[
         chip_name: "esp32c3",
         target: "riscv32imc-unknown-none-elf",
         channel: "stable",
-        about: "Espressif's own board for the ESP32-C3. Its light is a colour LED that wants data, not just a level, so a first blink uses an LED of your own.",
+        about: "Espressif's own board for the ESP32-C3. Its light is a color LED that wants data, not just a level, so a first blink uses an LED of your own.",
         upload: Upload::Espflash,
         led: Some(Led { pin: "GPIO4", lit_when_low: false, on_board: false, pixel: false }),
         button: Some("GPIO9"),
@@ -990,7 +990,7 @@ static BOARDS: &[Board] = &[
             "GPIO0, 3, 45 and 46 decide how the chip starts.",
             "GPIO19 and GPIO20 are the USB lines.",
             "On modules with 8 MB of PSRAM, GPIO35, 36 and 37 belong to the memory.",
-            "The light on the board is a colour LED that wants data, on GPIO48 or GPIO38 by the board's version. A first blink uses an LED of your own.",
+            "The light on the board is a color LED that wants data, on GPIO48 or GPIO38 by the board's version. A first blink uses an LED of your own.",
         ],
         lacks: "",
         ran: "",
@@ -1041,7 +1041,7 @@ static BOARDS: &[Board] = &[
         chip_name: "rp2040",
         target: "thumbv6m-none-eabi",
         channel: "stable",
-        about: "The chip of the Raspberry Pi Pico on a board the size of a thumbnail, with a coloured light. Hold BOOT while plugging it in and it is a drive.",
+        about: "The chip of the Raspberry Pi Pico on a board the size of a thumbnail, with a colored light. Hold BOOT while plugging it in and it is a drive.",
         upload: Upload::Uf2,
         led: Some(Led { pin: "GP16", lit_when_low: false, on_board: true, pixel: true }),
         button: None,
@@ -1051,7 +1051,7 @@ static BOARDS: &[Board] = &[
         right: NO_PINS,
         cautions: &[
             "Its pins work at 3.3 V. 5 V on a pin harms the chip.",
-            "Its light is a coloured one on GP16. It wants data and not just a level: the Liyab kit drives it, as `board.led`.",
+            "Its light is a colored one on GP16. It wants data and not just a level: the Liyab kit drives it, as `board.led`.",
             "GP0 to GP15 and GP26 to GP29 are on the edges of the board. GP17 to GP25 are small pads underneath.",
             "The BOOT button is not on a pin. A program can still read it, slowly, as `board.button`.",
             "Upload asks a board that runs a program of the Liyab libraries, or MicroPython, to restart as a drive by itself. Any other: hold BOOT, press and let go of RESET, then let go of BOOT, and it shows up as a drive.",

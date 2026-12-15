@@ -22,9 +22,9 @@ fn main() -> ! {
             continue;
         }
         board.led.on();
-        let from = millis();
+        let from = milsec();
         while !board.button.is_pressed() {}
-        let took = millis() - from;
+        let took = milsec() - from;
         best = best.min(took);
         println!("{} ms. The best so far is {} ms.", took, best);
         board.button.wait_for_press();

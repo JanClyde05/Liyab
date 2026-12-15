@@ -12,7 +12,7 @@
 //! here: two small lights run round the box, the pointer sets out from her picture and
 //! draws a tail, and the key that does the same thing is shown beside the part.
 //!
-//! Research on learning from words and pictures calls this signalling: what matters is
+//! Research on learning from words and pictures calls this signaling: what matters is
 //! marked at the moment it is spoken of (`docs/RESEARCH.md`, section 14).
 
 use crate::script::Command;

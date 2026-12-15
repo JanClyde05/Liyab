@@ -38,7 +38,7 @@ say = "The driver knows nothing of your chip. It asks only for something that ca
 ask = "Air pressure falls as you climb. What could a BME280 be used for besides weather?"
 choices = ["Measuring height", "Measuring light", "Measuring sound"]
 right = 0
-why = "Pressure drops by about 12 pascals for each metre near the ground, so a change in pressure is a change in height."
+why = "Pressure drops by about 12 pascals for each meter near the ground, so a change in pressure is a change in height."
 
 [code.air]
 esp = "@bme280"

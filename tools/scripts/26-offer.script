@@ -15,7 +15,7 @@ type-here board.led.
 wait 0.5
 expect offer of Light:
 expect offer > on
-expect offer colour
+expect offer color
 shot scratch\shots\26-words-after-a-dot.png
 expect bar Step 2 of 10. Read what Lia says, then press Next.
 next
@@ -24,24 +24,24 @@ expect bar Type col, then press Tab.
 # Three letters narrow the list to one word, and it is put in with its brackets.
 type-here col
 wait 0.4
-expect offer > colour
+expect offer > color
 shot scratch\shots\26-the-list-narrows.png
 offer-take
 wait 0.4
-expect editor board.led.colour()
+expect editor board.led.color()
 expect offer nothing is offered
 expect bar Step 3 of 10. Read what Lia says, then press Next.
-# A word spelt the other way: the one that was meant is offered, and said to be.
+# The word as Britain writes it: the one the libraries have is offered, and said to be.
 do undo
 wait 0.3
-type-here or
+type-here our
 wait 0.4
-expect offer > colour (near)
+expect offer > color (near)
 shot scratch\shots\26-the-word-that-was-meant.png
 offer-take
 wait 0.4
-expect editor board.led.colour()
-expect bar colour is what the libraries call it
+expect editor board.led.color()
+expect bar color is what the libraries call it
 # The line is finished, and built.
 next
 wait 0.4
@@ -51,7 +51,7 @@ select end 13
 wait 0.2
 type-here ;
 wait 0.3
-expect editor         board.led.colour(255, 0, 0);
+expect editor         board.led.color(255, 0, 0);
 verify
 wait-build
 wait 0.6
@@ -68,12 +68,12 @@ select none
 # The program with the slip: it fails, and the card proposes the word.
 step 7
 wait 0.6
-expect editor board.led.color(0, 255, 0);
+expect editor board.led.togle();
 verify
 wait-build
 wait 0.8
 expect card This type has no method of that name
-expect card colour
+expect card toggle
 shot scratch\shots\26-did-you-mean.png
 expect bar One error, on line 12. Lia explains it on the right.
 next
@@ -81,8 +81,8 @@ wait 0.5
 shot scratch\shots\26-did-you-mean-in-the-next-step.png
 do fix
 wait 0.5
-expect editor board.led.colour(0, 255, 0);
-expect bar colour is in, on line 12.
+expect editor board.led.toggle();
+expect bar toggle is in, on line 12.
 verify
 wait-build
 wait 0.6
@@ -93,15 +93,15 @@ wait 0.4
 # The same card outside a lesson, where it has the room to show all of itself.
 example kit-blink
 wait 0.4
-replace board.led.toggle(); => board.led.color(0, 255, 0);
+replace board.led.toggle(); => board.led.togle();
 wait 0.3
 verify
 wait-build
 wait 4.5
 expect card This type has no method of that name
-expect card colour
+expect card toggle
 shot scratch\shots\26-the-card-proposes-the-word.png
 do fix
 wait 0.5
-expect editor board.led.colour(0, 255, 0);
+expect editor board.led.toggle();
 quit

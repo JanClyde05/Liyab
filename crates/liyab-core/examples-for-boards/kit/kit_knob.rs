@@ -14,7 +14,7 @@ fn main() -> ! {
     loop {
         let millivolts = knob.millivolts();
         // The same reading as a share of full scale, from 0 to 1000.
-        let share = knob.per_mille();
+        let share = knob.per_thousand();
         println!("{} mV, {} of 1000", millivolts, share);
         board.led.toggle();
         wait_ms(50 + share);

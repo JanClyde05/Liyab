@@ -378,7 +378,7 @@ bench = false
 [dependencies]
 {deps}
 
-# A chip has little room and no time to waste, so even the first build is optimised for
+# A chip has little room and no time to waste, so even the first build is optimized for
 # size. Linking is kept quick: a student presses Verify many times an hour.
 [profile.release]
 opt-level = "s"
@@ -659,13 +659,13 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         group: "The board",
         name: "Time and printing",
         word: "println!",
-        signs: &["wait_ms(", "millis("],
+        signs: &["wait_ms(", "milsec(", "micsec(", "millis("],
         blurb: "Waiting, the time, lines of text.",
-        also: "delay wait millis micros print serial random",
+        also: "delay wait milsec micsec milliseconds microseconds millis micros print serial random",
         wires: "nothing to wire",
         example: "kit-hello",
         sample: concat!(
-            "println!(\"up for {} ms\", millis());\n",
+            "println!(\"up for {} ms\", milsec());\n",
             "wait_ms(1000);",
         ),
     },
@@ -675,7 +675,7 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         word: "Every",
         signs: &[],
         blurb: "Two jobs at once, with no waiting.",
-        also: "millis timer interval multitask non-blocking without delay rhythm two things at once",
+        also: "milsec millis timer interval multitask non-blocking without delay rhythm two things at once",
         wires: "nothing to wire",
         example: "kit-two-things",
         sample: concat!(
@@ -973,14 +973,14 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         word: "Ina219",
         signs: &[],
         blurb: "Voltage and current of a circuit.",
-        also: "power meter amperes",
+        also: "power meter amperes milliamps current",
         wires: "SDA and SCL",
         example: "kit-ina219",
         sample: concat!(
             "let bus = board.i2c(SDA, SCL);\n",
             "let mut meter = Ina219::new(&bus);\n",
-            "if let Some(milliamperes) = meter.milliamperes() {\n",
-            "    println!(\"{} mA\", milliamperes);\n",
+            "if let Some(milliamps) = meter.milliamps() {\n",
+            "    println!(\"{} mA\", milliamps);\n",
             "}",
         ),
     },
@@ -1228,7 +1228,7 @@ pub fn kit_board_rs(board: &Board) -> Result<String, String> {
     text += &format!("pub const LED_LIT_WHEN_LOW: bool = {lit_when_low};\n");
     text += &format!("pub const LED_IS_PIXEL: bool = {pixel};\n");
     if board.family == Family::Rp {
-        text += "/// Whether the coloured light takes red before green. Most take green first.\n";
+        text += "/// Whether the colored light takes red before green. Most take green first.\n";
         text += "pub const PIXEL_RED_FIRST: bool = false;\n";
         text += &format!(
             "pub type PixelPin = embassy_rp::peripherals::PIN_{};\n",
@@ -1399,7 +1399,7 @@ bench = false
 [dependencies]
 {deps}
 
-# A chip has little room and no time to waste, so even the first build is optimised for
+# A chip has little room and no time to waste, so even the first build is optimized for
 # size. Linking is kept quick: a student presses Verify many times an hour.
 [profile.release]
 opt-level = "s"
@@ -1530,7 +1530,7 @@ bench = false
 [dependencies]
 {deps}
 
-# A chip has little room and no time to waste, so even the first build is optimised for
+# A chip has little room and no time to waste, so even the first build is optimized for
 # size. Linking is kept quick: a student presses Verify many times an hour.
 [profile.release]
 opt-level = "s"
@@ -1924,7 +1924,7 @@ mod tests {
         // The light on GPIO8 and the button on GPIO9 are pins too. The USB lines are not.
         assert_eq!(small, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 21]);
         let zero = kit_pins(crate::boards::find("rp2040-zero").unwrap());
-        assert!(!zero.contains(&16), "the pin of the coloured light is the board's own");
+        assert!(!zero.contains(&16), "the pin of the colored light is the board's own");
         assert!(zero.contains(&29) && zero.contains(&0));
         let pico = kit_pins(crate::boards::find("pico").unwrap());
         assert!(pico.contains(&22) && pico.contains(&28) && !pico.contains(&25) && !pico.contains(&23));

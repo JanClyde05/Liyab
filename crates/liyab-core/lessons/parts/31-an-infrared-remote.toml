@@ -40,7 +40,7 @@ say = "Once you know the number of each key, an old remote becomes a keyboard fo
 
 [step.quiz]
 ask = "How does the NEC code tell a 0 from a 1?"
-choices = ["By the length of the dark after each flash", "By the colour of the light", "By the brightness of the flash"]
+choices = ["By the length of the dark after each flash", "By the color of the light", "By the brightness of the flash"]
 right = 0
 why = "Every bit begins with the same short flash. The pause after it is short for a 0 and long for a 1."
 

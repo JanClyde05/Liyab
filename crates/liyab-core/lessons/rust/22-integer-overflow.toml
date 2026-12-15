@@ -2,7 +2,7 @@ id = "integer-overflow"
 title = "Integer overflow: checked, wrapping, saturating"
 shelf = "rust"
 minutes = 9
-about = "What happens when a number does not fit any more, and how to say which behaviour you mean."
+about = "What happens when a number does not fit any more, and how to say which behavior you mean."
 sources = ["The Rust Programming Language, 3.2: Integer Overflow", "Rust std documentation: u8, wrapping_add, saturating_add, checked_add"]
 families = ["esp"]
 
@@ -27,7 +27,7 @@ say = "And a trick worth knowing. To measure time with a counter that goes round
 focus = [35, 36]
 
 [[step]]
-say = "And a plain plus? Rust can check every sum and stop the program when one overflows, and in a test build it does. The fast build that goes onto a chip does not check, and the number quietly goes round. So where an edge can be reached, do not leave it to chance. Say which behaviour you mean."
+say = "And a plain plus? Rust can check every sum and stop the program when one overflows, and in a test build it does. The fast build that goes onto a chip does not check, and the number quietly goes round. So where an edge can be reached, do not leave it to chance. Say which behavior you mean."
 
 [[step]]
 say = "Verify it. The counter would go round past zero, while the level climbs to 255 and stays."

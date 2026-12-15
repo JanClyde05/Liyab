@@ -15,7 +15,7 @@ say = "After power on the sensor is set up once. Then, for each reading, it gets
 focus = [43, 47]
 
 [[step]]
-say = "Six bytes come back. The first is a status. Its top bit says the sensor is still busy. The ampersand keeps only that one bit, and the result is compared with nought."
+say = "Six bytes come back. The first is a status. Its top bit says the sensor is still busy. The ampersand keeps only that one bit, and the result is compared with zero."
 focus = [48, 48]
 
 [[step]]
@@ -39,7 +39,7 @@ do = "Press Verify."
 ask = "What does raw[3] & 0x0F give?"
 choices = ["The lower four bits of the byte", "The upper four bits of the byte", "The byte divided by 15"]
 right = 0
-why = "0x0F is 00001111. Anding with it keeps the lower four bits and sets the upper four to nought."
+why = "0x0F is 00001111. Anding with it keeps the lower four bits and sets the upper four to zero."
 
 [code.aht]
 esp = "@aht20"

@@ -25,13 +25,13 @@ board.led.off();
 put = true
 lesson = "the-light"
 manner = "code"
-see = ["how-blink-times", "how-colour", "active-low"]
+see = ["how-blink-times", "how-color", "active-low"]
 
 [[note]]
 id = "how-blink-times"
 title = "Blinking a number of times"
 ask = "blink three times|blink the led 3 times|blink the led three times|blink n times|blink a number of times|blink several times|blink twice|flash the led five times|blink the led ten times|blink times|flash a few times"
-say = "To do a thing a number of times, write a for with a range: nought, two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside."
+say = "To do a thing a number of times, write a for with a range: zero, two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside."
 more = '''
 for _ in 0..3 {
     board.led.on();
@@ -46,16 +46,16 @@ manner = "code"
 see = ["for", "how-light-on", "how-function"]
 
 [[note]]
-id = "how-colour"
-title = "Giving the light a colour"
-ask = "change the color of the led|set the colour of the light|led color|make the led red|rgb color of the led|color of the light|change color|set color|red green blue led|led.color|colour of the led|coloured light"
-say = "A light that can show colours takes three numbers, each from 0 to 255: how much red, how much green and how much blue. The word is colour, spelt the British way. On a board with a plain light any colour simply lights it, and has_colour says which kind of light the board has."
+id = "how-color"
+title = "Giving the light a color"
+ask = "change the color of the led|set the color of the light|led color|make the led red|rgb color of the led|color of the light|change color|set color|red green blue led|led.color|color of the led|colored light"
+say = "A light that can show colors takes three numbers, each from 0 to 255: how much red, how much green and how much blue. The word is color. On a board with a plain light any color simply lights it, and has_color says which kind of light the board has."
 more = '''
-board.led.colour(255, 0, 0); // red
+board.led.color(255, 0, 0); // red
 wait_ms(500);
-board.led.colour(0, 0, 255); // blue
+board.led.color(0, 0, 255); // blue
 wait_ms(500);
-board.led.colour(255, 120, 0); // orange
+board.led.color(255, 120, 0); // orange
 '''
 put = true
 lesson = "the-light"
@@ -99,7 +99,7 @@ see = ["millis-pattern", "how-wait", "blocking"]
 id = "how-count-presses"
 title = "Counting the presses of the button"
 ask = "count button presses|count the presses|how many times was the button pressed|counter with a button|increase a number when pressed|press counter|add one each press"
-say = "was_pressed answers yes once for each press, however long the button is held, so adding one each time it says yes counts the presses. The number has to be made with let mut before the loop, or it would begin again at nought every time round."
+say = "was_pressed answers yes once for each press, however long the button is held, so adding one each time it says yes counts the presses. The number has to be made with let mut before the loop, or it would begin again at zero every time round."
 more = '''
 let mut presses = 0;
 loop {
@@ -153,15 +153,15 @@ see = ["how-toggle-on-press", "button", "how-long-press"]
 id = "how-long-press"
 title = "Telling a long press from a short one"
 ask = "long press|detect a long press|how long was the button held|short press and long press|hold for two seconds|measure the length of a press|press duration"
-say = "Note the time when the button goes down, wait until it is let go, and take the one time from the other. millis gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is."
+say = "Note the time when the button goes down, wait until it is let go, and take the one time from the other. milsec gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is."
 more = '''
 loop {
     if board.button.is_pressed() {
-        let began = millis();
+        let began = milsec();
         while board.button.is_pressed() {
             wait_ms(10);
         }
-        let held = millis() - began;
+        let held = milsec() - began;
         if held > 1000 {
             println!("a long press: {} ms", held);
         } else {
@@ -261,7 +261,7 @@ more = '''
 let mut knob = board.analog(ANALOG);
 loop {
     let millivolts = knob.millivolts();
-    let share = knob.per_mille();
+    let share = knob.per_thousand();
     println!("{} mV, {} of 1000", millivolts, share);
     wait_ms(200);
 }
@@ -344,11 +344,11 @@ see = ["pwm", "tuples", "for"]
 id = "how-measure-time"
 title = "Measuring how long something takes"
 ask = "measure how long it takes|stopwatch|seconds since the board started|time a piece of code|stopwatch code|how many milliseconds passed|elapsed time since|time between two events|how long since the start"
-say = "millis gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. micros does the same in millionths of a second, for what is over in a blink."
+say = "milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. micsec does the same in millionths of a second, for what is over in a blink."
 more = '''
-let began = millis();
+let began = milsec();
 wait_ms(250); // the thing that is timed
-let took = millis() - began;
+let took = milsec() - began;
 println!("it took {} ms", took);
 '''
 put = true
@@ -515,7 +515,7 @@ say = "A light that goes on above a level and off below the same level flickers 
 more = '''
 let mut sensor = board.analog(ANALOG);
 loop {
-    let dark = sensor.per_mille();
+    let dark = sensor.per_thousand();
     if dark > 600 {
         board.led.on();
     } else if dark < 500 {
@@ -532,13 +532,13 @@ see = ["how-read-knob", "analog-sensors", "how-choose"]
 [[note]]
 id = "how-distance"
 title = "Measuring a distance"
-ask = "ultrasonic sensor code|hc-sr04 code|code to measure a distance|how far is something|distance in centimetres|parking sensor code|read the sonar"
-say = "Make an Ultrasonic with its trigger pin and its echo pin, and ask it for the distance. It gives a number of centimetres, or nothing when no echo came back, which is why the answer is taken out with if let. An HC-SR04 runs on 5 volts, and its echo wants a divider down to 3.3."
+ask = "ultrasonic sensor code|hc-sr04 code|code to measure a distance|how far is something|distance in centimeters|parking sensor code|read the sonar"
+say = "Make an Ultrasonic with its trigger pin and its echo pin, and ask it for the distance. It gives a number of centimeters, or nothing when no echo came back, which is why the answer is taken out with if let. An HC-SR04 runs on 5 volts, and its echo wants a divider down to 3.3."
 more = '''
 let mut sonar = Ultrasonic::new(board.pin(PIN_A), board.pin(PIN_B));
 loop {
-    if let Some(centimetres) = sonar.distance_cm() {
-        println!("{} cm", centimetres);
+    if let Some(centimeters) = sonar.distance_cm() {
+        println!("{} cm", centimeters);
     } else {
         println!("nothing in range");
     }
@@ -673,14 +673,14 @@ see = ["variables", "mutability", "how-print-value"]
 
 [[note]]
 id = "how-rainbow"
-title = "Going through the colours"
-ask = "rainbow|cycle through colours|rainbow on the neopixel|change colour every second|colour wheel|loop through colours|one colour after another|make the neopixel rainbow"
-say = "Keep the colours in a row, each as three numbers for red, green and blue, and go through the row with a for. Each turn hands the three numbers to colour, and waits. On a board with a plain light, the light simply stays on."
+title = "Going through the colors"
+ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow"
+say = "Keep the colors in a row, each as three numbers for red, green and blue, and go through the row with a for. Each turn hands the three numbers to color, and waits. On a board with a plain light, the light simply stays on."
 more = '''
-let colours = [(255, 0, 0), (255, 120, 0), (255, 255, 0), (0, 255, 0), (0, 0, 255), (150, 0, 255)];
+let colors = [(255, 0, 0), (255, 120, 0), (255, 255, 0), (0, 255, 0), (0, 0, 255), (150, 0, 255)];
 loop {
-    for (red, green, blue) in colours {
-        board.led.colour(red, green, blue);
+    for (red, green, blue) in colors {
+        board.led.color(red, green, blue);
         wait_ms(400);
     }
 }
@@ -688,7 +688,7 @@ loop {
 put = true
 lesson = "the-light"
 manner = "code"
-see = ["how-colour", "arrays", "tuples"]
+see = ["how-color", "arrays", "tuples"]
 
 [[note]]
 id = "how-traffic-light"
@@ -784,7 +784,7 @@ say = "println writes a line of text to the computer, and the Serial tab under t
 more = '''
 println!("Hello from the board!");
 loop {
-    println!("still here, {} ms after starting", millis());
+    println!("still here, {} ms after starting", milsec());
     wait_ms(1000);
 }
 '''

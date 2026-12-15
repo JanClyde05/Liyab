@@ -48,7 +48,7 @@ fn main() -> ! {
 
     loop {
         match echo_time(&mut trig, &echo, &delay) {
-            // Sound goes 343 metres a second, and it went there and back.
+            // Sound goes 343 meters a second, and it went there and back.
             Some(micros) => println!("{} mm", micros * 343 / 2000),
             None => println!("no echo"),
         }

@@ -639,7 +639,7 @@ see = ["ownership", "derive"]
 [[note]]
 id = "traits"
 title = "Traits: what a type can do"
-ask = "trait|traits|interface|implement a trait|impl for|trait bound|the trait is not implemented|E0277|shared behaviour"
+ask = "trait|traits|interface|implement a trait|impl for|trait bound|the trait is not implemented|E0277|shared behavior"
 say = "A trait is a list of things a type can do, such as be written to or be printed. A type gains them with an impl of that trait. A function can then ask for anything that has the trait, which is how one driver for a sensor works on every chip: it asks only for something that speaks I2C."
 more = '''
 trait Sensor {

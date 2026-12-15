@@ -54,9 +54,11 @@ pub mod prelude {
     #[cfg(not(feature = "host"))]
     pub use crate::entry;
     pub use crate::{
-        heard, micros, millis, print, println, random, scale, wait_ms, wait_us, Analog, Board,
+        heard, micsec, milsec, print, println, random, scale, wait_ms, wait_us, Analog, Board,
         Button, Every, I2c, I2cError, Light, Line, Pin, Tenths,
     };
+    #[doc(hidden)]
+    pub use crate::{micros, millis};
 }
 
 /// The name of the board this program was built for.
@@ -78,8 +80,14 @@ impl Tenths {
     }
 
     /// The number as a fraction, for arithmetic that wants one.
-    pub fn as_f32(self) -> f32 {
+    pub fn as_decimal(self) -> f32 {
         self.0 as f32 / 10.0
+    }
+
+    /// As `as_decimal`. The word was `as_f32` before 15 December 2026.
+    #[doc(hidden)]
+    pub fn as_f32(self) -> f32 {
+        self.as_decimal()
     }
 }
 
@@ -101,7 +109,7 @@ pub fn random(below: u32) -> u32 {
         let mut x = seed.get();
         if x == 0 {
             // The first time, the moment it is asked is what nobody could predict.
-            x = (micros() as u32) | 1;
+            x = (micsec() as u32) | 1;
         }
         x ^= x << 13;
         x ^= x >> 17;
@@ -125,13 +133,27 @@ pub fn scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32 {
 }
 
 /// Microseconds since the board started.
-pub fn micros() -> u64 {
-    sys::micros()
+pub fn micsec() -> u64 {
+    sys::micsec()
 }
 
 /// Milliseconds since the board started.
+pub fn milsec() -> u64 {
+    sys::micsec() / 1000
+}
+
+/// As `micsec`. The word was `micros` before 15 December 2026, and a sketch written then
+/// still builds.
+#[doc(hidden)]
+pub fn micros() -> u64 {
+    micsec()
+}
+
+/// As `milsec`. The word was `millis` before 15 December 2026, and a sketch written then
+/// still builds.
+#[doc(hidden)]
 pub fn millis() -> u64 {
-    sys::micros() / 1000
+    milsec()
 }
 
 /// Waits so many microseconds. A millionth of a second each.
@@ -141,9 +163,9 @@ pub fn wait_us(microseconds: u32) {
 
 /// Waits so many milliseconds. A thousandth of a second each.
 pub fn wait_ms(milliseconds: u32) {
-    let until = micros() + u64::from(milliseconds) * 1000;
-    while micros() < until {
-        let left = until - micros();
+    let until = micsec() + u64::from(milliseconds) * 1000;
+    while micsec() < until {
+        let left = until - micsec();
         sys::wait_us(left.min(10_000) as u32);
     }
 }
@@ -256,13 +278,13 @@ impl Pin {
     /// Waits until the pin reads high (or low), but no longer than so many microseconds.
     /// Gives how long it took, or nothing if the time ran out.
     pub fn wait_for(&self, high: bool, at_most_us: u32) -> Option<u32> {
-        let from = micros();
+        let from = micsec();
         while self.raw.get() != high {
-            if micros() - from > u64::from(at_most_us) {
+            if micsec() - from > u64::from(at_most_us) {
                 return None;
             }
         }
-        Some((micros() - from) as u32)
+        Some((micsec() - from) as u32)
     }
 
     /// Measures one pulse: waits for the pin to go to the level, then times how long it
@@ -274,13 +296,13 @@ impl Pin {
 }
 
 /// A light: the one on the board, or an LED of your own on a pin. On a board whose
-/// light is a coloured one, it can show colours.
+/// light is a colored one, it can show colors.
 pub struct Light {
     plain: Option<Pin>,
     low_is_on: bool,
     pixel: Option<sys::Pixel>,
     lit: bool,
-    colour: (u8, u8, u8),
+    color: (u8, u8, u8),
 }
 
 impl Light {
@@ -288,7 +310,7 @@ impl Light {
     pub fn at(mut pin: Pin) -> Light {
         pin.low();
         pin.as_output();
-        Light { plain: Some(pin), low_is_on: false, pixel: None, lit: false, colour: (40, 12, 0) }
+        Light { plain: Some(pin), low_is_on: false, pixel: None, lit: false, color: (40, 12, 0) }
     }
 
     fn show(&mut self) {
@@ -296,7 +318,7 @@ impl Light {
             pin.set(self.lit != self.low_is_on);
         }
         if let Some(pixel) = &mut self.pixel {
-            let (red, green, blue) = if self.lit { self.colour } else { (0, 0, 0) };
+            let (red, green, blue) = if self.lit { self.color } else { (0, 0, 0) };
             pixel.show(red, green, blue);
         }
     }
@@ -327,17 +349,30 @@ impl Light {
         self.lit
     }
 
-    /// Whether the light of this board can show colours.
-    pub fn has_colour(&self) -> bool {
+    /// Whether the light of this board can show colors.
+    pub fn has_color(&self) -> bool {
         self.pixel.is_some()
     }
 
-    /// Shows a colour: how much red, green and blue, each from 0 to 255. On a board with a
+    /// Shows a color: how much red, green and blue, each from 0 to 255. On a board with a
     /// plain light, anything but black switches it on.
-    pub fn colour(&mut self, red: u8, green: u8, blue: u8) {
-        self.colour = (red, green, blue);
+    pub fn color(&mut self, red: u8, green: u8, blue: u8) {
+        self.color = (red, green, blue);
         self.lit = (red, green, blue) != (0, 0, 0);
         self.show();
+    }
+
+    /// As `color`. The word was `colour` before 15 December 2026, and a sketch written
+    /// then still builds.
+    #[doc(hidden)]
+    pub fn colour(&mut self, red: u8, green: u8, blue: u8) {
+        self.color(red, green, blue);
+    }
+
+    /// As `has_color`. The word was `has_colour` before 15 December 2026.
+    #[doc(hidden)]
+    pub fn has_colour(&self) -> bool {
+        self.has_color()
     }
 }
 
@@ -404,14 +439,14 @@ impl Every {
     /// Due every so many milliseconds, the first time that long from now.
     pub fn ms(milliseconds: u32) -> Every {
         let each_us = u64::from(milliseconds.max(1)) * 1000;
-        Every { each_us, next: micros() + each_us }
+        Every { each_us, next: micsec() + each_us }
     }
 
     /// Whether its time has come round again. It says yes once each time, so ask it every
     /// time round the loop. It keeps its rhythm, and a loop that was held up for longer
     /// than that does not make it hurry afterwards.
     pub fn is_due(&mut self) -> bool {
-        let now = micros();
+        let now = micsec();
         if now < self.next {
             return false;
         }
@@ -425,7 +460,7 @@ impl Every {
     /// Changes how often it is due. The new rhythm counts from now.
     pub fn set_ms(&mut self, milliseconds: u32) {
         self.each_us = u64::from(milliseconds.max(1)) * 1000;
-        self.next = micros() + self.each_us;
+        self.next = micsec() + self.each_us;
     }
 }
 
@@ -533,8 +568,14 @@ impl Analog {
     }
 
     /// The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure.
-    pub fn per_mille(&mut self) -> u32 {
+    pub fn per_thousand(&mut self) -> u32 {
         (self.raw.millivolts() * 1000 / sys::ANALOG_FULL_MV).min(1000)
+    }
+
+    /// As `per_thousand`. The word was `per_mille` before 15 December 2026.
+    #[doc(hidden)]
+    pub fn per_mille(&mut self) -> u32 {
+        self.per_thousand()
     }
 }
 
@@ -563,7 +604,7 @@ impl Board {
                 low_is_on: board::LED_LIT_WHEN_LOW,
                 pixel: None,
                 lit: false,
-                colour: (40, 12, 0),
+                color: (40, 12, 0),
             },
             button: Button { pin: None, was_down: false },
             taken: 0,
@@ -704,10 +745,10 @@ mod tests {
         // and 100 ms. A computer that was busy with something else for a moment can make
         // it miss a turn, and never gain one: this test failed with six on a busy laptop
         // on 14 December 2026, when the clock was read after.
-        let began = micros();
+        let began = micsec();
         let mut every = Every::ms(20);
         let (mut times, mut before) = (0, false);
-        while micros() - began < 110_000 {
+        while micsec() - began < 110_000 {
             let due = every.is_due();
             assert!(!(due && before), "due twice running");
             before = due;
@@ -800,5 +841,24 @@ mod tests {
         let mut clock = Ds3231::new(&bus);
         assert_eq!(light.lux(), None);
         assert_eq!(clock.time(), None);
+    }
+
+    #[test]
+    fn the_words_of_before_15_december_2026_still_do_the_same() {
+        // `colour`, `has_colour`, `millis`, `micros` and `as_f32` were the words until the
+        // owner asked for ones that read more easily. A sketch written with them builds.
+        let mut light = Light::at(Pin::take(61));
+        light.colour(0, 255, 0);
+        assert!(light.is_on());
+        light.color(0, 0, 0);
+        assert!(!light.is_on());
+        light.colour(1, 0, 0);
+        assert!(light.is_on());
+        assert_eq!(light.has_colour(), light.has_color());
+        assert_eq!(Tenths(234).as_f32(), Tenths(234).as_decimal());
+        let before = millis();
+        assert!(milsec() >= before);
+        let before = micros();
+        assert!(micsec() >= before);
     }
 }

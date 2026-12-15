@@ -11,7 +11,7 @@ say = "The MPU-6050 feels two things. Its accelerometer feels pushes, and the st
 code = "motion"
 
 [[step]]
-say = "After power on it sleeps. Writing nought to its power register wakes it."
+say = "After power on it sleeps. Writing zero to its power register wakes it."
 focus = [36, 36]
 
 [[step]]

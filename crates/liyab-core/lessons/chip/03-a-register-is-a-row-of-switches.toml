@@ -19,7 +19,7 @@ say = "The libraries start the chip and make pin A an output, as you know them t
 focus = [16, 17]
 
 [[step]]
-say = "Now the pin is driven high, in the words of the libraries. Then the row is read, and printed as thirty-two ones and noughts. Each figure is one switch, and each switch is one pin: pin nought at the right end, and the higher pins to the left of it."
+say = "Now the pin is driven high, in the words of the libraries. Then the row is read, and printed as thirty-two ones and noughts. Each figure is one switch, and each switch is one pin: pin zero at the right end, and the higher pins to the left of it."
 focus = [19, 21]
 
 [[step]]
@@ -27,7 +27,7 @@ say = "Reading a place by its address is something Rust cannot check for you: th
 focus = [20, 20]
 
 [[step]]
-say = "Then the pin is driven low and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with nought: it is at the place of pin A."
+say = "Then the pin is driven low and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with zero: it is at the place of pin A."
 focus = [23, 25]
 
 [[step]]
@@ -43,10 +43,10 @@ do = "Press Verify."
 say = "A register is a row of switches at an address. Each switch has its place, counted from the right, and each means one thing."
 
 [step.quiz]
-ask = "In the row for the pins, which figure belongs to pin nought?"
+ask = "In the row for the pins, which figure belongs to pin zero?"
 choices = ["The one at the right end.", "The one at the left end.", "None. Counting begins at one."]
 right = 0
-why = "Bits are counted from the right, beginning with nought. The figure at place five is the sixth from the right."
+why = "Bits are counted from the right, beginning with zero. The figure at place five is the sixth from the right."
 
 [code.row]
 kit = '''

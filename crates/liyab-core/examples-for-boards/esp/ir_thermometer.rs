@@ -1,7 +1,7 @@
 //! A thermometer that does not touch (MLX90614).
 //!
 //! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. Point its window at
-//! what you want to measure, from a few centimetres.
+//! what you want to measure, from a few centimeters.
 
 #![no_std]
 #![no_main]

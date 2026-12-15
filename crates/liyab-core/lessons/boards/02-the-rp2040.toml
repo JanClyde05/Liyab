@@ -2,7 +2,7 @@ id = "the-rp2040"
 title = "The RP2040: the Pico and the RP2040-Zero"
 shelf = "boards"
 minutes = 6
-about = "The chip of the Raspberry Pi Pico, what is special about it, and the coloured light of the RP2040-Zero."
+about = "The chip of the Raspberry Pi Pico, what is special about it, and the colored light of the RP2040-Zero."
 sources = ["Raspberry Pi: RP2040 datasheet", "Waveshare: RP2040-Zero", "The embassy-rp documentation"]
 families = ["rp"]
 
@@ -11,19 +11,19 @@ say = "The R P twenty forty is the chip that Raspberry Pi made for the Pico. It 
 show = "lia"
 
 [[step]]
-say = "The Pico and the R P twenty forty Zero carry the same chip. The Zero is the size of a thumbnail and has a coloured light. The Pico is longer, with a plain green light and more pins."
+say = "The Pico and the R P twenty forty Zero carry the same chip. The Zero is the size of a thumbnail and has a colored light. The Pico is longer, with a plain green light and more pins."
 show = "board"
 
 [[step]]
 say = "This chip talks to the computer over its own U S B, with no second chip in between. So a line to the serial monitor needs a small task that keeps the U S B answered. The kit starts that task for you."
 
 [[step]]
-say = "The light of the Zero does not want a level. It wants its colour as a train of exact pulses, each shorter than a millionth of a second."
-code = "colours"
+say = "The light of the Zero does not want a level. It wants its color as a train of exact pulses, each shorter than a millionth of a second."
+code = "colors"
 show = "editor"
 
 [[step]]
-say = "With the kit it is one line: how much red, green and blue, each from nought to two hundred and fifty five. On the Pico, with its plain light, any colour but black switches the light on."
+say = "With the kit it is one line: how much red, green and blue, each from zero to two hundred and fifty five. On the Pico, with its plain light, any color but black switches the light on."
 focus = [28, 28]
 
 [[step]]
@@ -43,9 +43,9 @@ say = "A small chip with a good library is a fine place to learn, and this is on
 
 [step.quiz]
 ask = "Why does the light of the Zero need more than a pin that is high or low?"
-choices = ["It is told its colour by a train of timed pulses.", "It needs a higher voltage.", "It is on a radio chip."]
+choices = ["It is told its color by a train of timed pulses.", "It needs a higher voltage.", "It is on a radio chip."]
 right = 0
 why = "A light of this kind takes twenty four bits, one after the other, each a pulse of an exact length."
 
-[code.colours]
-rp = "@kit-colours"
+[code.colors]
+rp = "@kit-colors"

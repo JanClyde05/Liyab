@@ -1,7 +1,7 @@
 //! Looking inside a word of the sketch, where the word stands.
 //!
 //! The cursor on a word and Alt+F12, or Ctrl and a click, opens a panel under the line:
-//! the place the word is written, with its own line numbers and colours, whether that is
+//! the place the word is written, with its own line numbers and colors, whether that is
 //! in the sketch or in the Liyab libraries beside it. F12 goes there, when there is in
 //! the sketch, and Alt and the left arrow comes back. A word inside the panel can be
 //! looked into in turn. The pointer resting on a word says in a line what it is.

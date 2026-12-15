@@ -11,7 +11,7 @@ say = "A stepper motor does not spin freely. It has coils around its rotor. Each
 code = "steps"
 
 [[step]]
-say = "This is the order for the small 28BYJ-48: eight patterns, called half steps. First one coil, then that coil and its neighbour, then the neighbour alone, and so on round."
+say = "This is the order for the small 28BYJ-48: eight patterns, called half steps. First one coil, then that coil and its neighbor, then the neighbor alone, and so on round."
 focus = [19, 19]
 
 [[step]]
@@ -19,7 +19,7 @@ say = "The four pins are kept in an array, so that the program can go through th
 focus = [36, 41]
 
 [[step]]
-say = "at is where in the pattern the motor stands. Forwards adds one. Backwards adds seven, which after the remainder of eight is the same as taking one away, without ever going below nought."
+say = "at is where in the pattern the motor stands. Forwards adds one. Backwards adds seven, which after the remainder of eight is the same as taking one away, without ever going below zero."
 focus = [48, 48]
 
 [[step]]
@@ -44,7 +44,7 @@ say = "No sensor tells the program where the shaft is. It knows because it count
 
 [step.quiz]
 ask = "Why does the sketch go backwards with (at + 7) % 8, and not with at - 1?"
-choices = ["at cannot go below nought, and 0 minus 1 would be an error", "Because 7 is a lucky number", "Because it is faster"]
+choices = ["at cannot go below zero, and 0 minus 1 would be an error", "Because 7 is a lucky number", "Because it is faster"]
 right = 0
 why = "at is a usize, which has no negative values. Adding 7 and taking the remainder of 8 lands one place back."
 

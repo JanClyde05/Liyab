@@ -14,13 +14,13 @@ pub fn start() -> Option<Pixel> {
     None
 }
 
-pub fn micros() -> u64 {
+pub fn micsec() -> u64 {
     START.get_or_init(Instant::now).elapsed().as_micros() as u64
 }
 
 pub fn wait_us(microseconds: u32) {
-    let until = micros() + u64::from(microseconds);
-    while micros() < until {
+    let until = micsec() + u64::from(microseconds);
+    while micsec() < until {
         std::hint::spin_loop();
     }
 }

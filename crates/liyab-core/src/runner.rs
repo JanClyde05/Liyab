@@ -57,7 +57,7 @@ pub struct Diagnostic {
     /// The whole message as the compiler prints it.
     pub rendered: String,
     pub in_sketch: bool,
-    /// A change the compiler itself proposes to the sketch: `colour` where `color` was
+    /// A change the compiler itself proposes to the sketch: `toggle` where `togle` was
     /// written. It can be put in with one press.
     pub fix: Option<Fix>,
 }
@@ -72,7 +72,7 @@ pub struct Fix {
     pub end_column: usize,
     /// What is written there in its place.
     pub put: String,
-    /// What the compiler says of it: "there is a method `colour` with a similar name".
+    /// What the compiler says of it: "there is a method `toggle` with a similar name".
     pub says: String,
 }
 
@@ -483,8 +483,8 @@ mod tests {
         assert!(found.help.iter().any(|line| line.contains("`&mut led`")));
     }
 
-    /// What the compiler says when `color` is written where the libraries say `colour`.
-    const MISSPELT: &str = r#"{"reason":"compiler-message","message":{"rendered":"error[E0599]: no method named `color` found for struct `Light` in the current scope\n","children":[{"children":[],"code":null,"level":"help","message":"there is a method `colour` with a similar name","rendered":null,"spans":[{"file_name":"src\\main.rs","line_start":3,"line_end":3,"column_start":15,"column_end":20,"is_primary":true,"label":null,"suggested_replacement":"colour","suggestion_applicability":"MaybeIncorrect"}]}],"level":"error","message":"no method named `color` found for struct `Light` in the current scope","spans":[{"column_end":20,"column_start":15,"file_name":"src\\main.rs","is_primary":true,"label":"method not found in `Light`","line_end":3,"line_start":3,"suggested_replacement":null,"suggestion_applicability":null}],"code":{"code":"E0599","explanation":"..."}}}"#;
+    /// What the compiler says when `togle` is written where the libraries say `toggle`.
+    const MISSPELT: &str = r#"{"reason":"compiler-message","message":{"rendered":"error[E0599]: no method named `togle` found for struct `Light` in the current scope\n","children":[{"children":[],"code":null,"level":"help","message":"there is a method `toggle` with a similar name","rendered":null,"spans":[{"file_name":"src\\main.rs","line_start":3,"line_end":3,"column_start":15,"column_end":20,"is_primary":true,"label":null,"suggested_replacement":"toggle","suggestion_applicability":"MaybeIncorrect"}]}],"level":"error","message":"no method named `togle` found for struct `Light` in the current scope","spans":[{"column_end":20,"column_start":15,"file_name":"src\\main.rs","is_primary":true,"label":"method not found in `Light`","line_end":3,"line_start":3,"suggested_replacement":null,"suggestion_applicability":null}],"code":{"code":"E0599","explanation":"..."}}}"#;
 
     #[test]
     fn a_change_the_compiler_proposes_can_be_put_in() {
@@ -493,12 +493,12 @@ mod tests {
         };
         let fix = found.fix.expect("the compiler proposed a word");
         assert_eq!((fix.line, fix.column, fix.end_column), (3, 15, 20));
-        assert_eq!(fix.put, "colour");
+        assert_eq!(fix.put, "toggle");
         assert!(fix.says.contains("similar name"));
-        let sketch = "fn main() {\n    loop {\n    board.led.color(255, 0, 0);\n    }\n}\n";
+        let sketch = "fn main() {\n    loop {\n    board.led.togle();\n    }\n}\n";
         let (mended, cursor) = fix.applied(sketch).unwrap();
-        assert_eq!(mended, sketch.replace("color", "colour"));
-        assert_eq!(&mended[..cursor], "fn main() {\n    loop {\n    board.led.colour");
+        assert_eq!(mended, sketch.replace("togle", "toggle"));
+        assert_eq!(&mended[..cursor], "fn main() {\n    loop {\n    board.led.toggle");
         // A sketch that has fewer lines by now has no such place.
         assert_eq!(fix.applied("fn main() {}\n"), None);
         // What the compiler only talks about, without writing it out, is no change.

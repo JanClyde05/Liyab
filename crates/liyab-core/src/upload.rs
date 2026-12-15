@@ -75,7 +75,7 @@ pub fn command(
 ///
 /// espflash writes `[2026-12-14T01:15:38Z INFO ] Connecting...`. The date and the word INFO
 /// say nothing to somebody who pressed Upload, so only `Connecting...` is kept. A warning
-/// begins with `warning:`, so that the window gives it the colour of one.
+/// begins with `warning:`, so that the window gives it the color of one.
 pub fn tidy(line: &str) -> Option<String> {
     let text = line.trim_end();
     let Some((head, said)) = text
@@ -184,7 +184,7 @@ pub fn the_chip_is_another(said: &str, board: &Board) -> Option<String> {
 /// A line with no date on it, without the signs espflash draws around an error: a cross
 /// before what went wrong, a bent arrow before its cause, and a bar before a line that
 /// goes on from the one above. An error begins with `error:`, so that the window gives it
-/// the colour of one.
+/// the color of one.
 fn plain(text: &str) -> String {
     let indent = text.len() - text.trim_start().len();
     let said = text.trim_start();

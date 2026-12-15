@@ -13,7 +13,7 @@ fn main() -> ! {
     let mut count = 0;
     loop {
         count += 1;
-        println!("Hello number {} from the {}, {} ms after the start", count, liyab::BOARD, millis());
+        println!("Hello number {} from the {}, {} ms after the start", count, liyab::BOARD, milsec());
         wait_ms(1000);
     }
 }

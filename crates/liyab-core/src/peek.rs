@@ -1026,7 +1026,7 @@ mod tests {
     use super::*;
     use crate::boards;
 
-    const SKETCH_TEXT: &str = "#![no_std]\n#![no_main]\nuse liyab::prelude::*;\n\nconst PAUSE: u32 = 500;\n\n/// Changes the light and waits.\n///\n/// It is lent the light, and gives it back.\nfn blink(lamp: &mut Light) {\n    lamp.toggle();\n    wait_ms(PAUSE);\n}\n\n#[entry]\nfn main() -> ! {\n    let mut board = Board::start();\n    let mut servo = Servo::new(board.pin(PIN_A));\n    let mut pin = board.output(PIN_B);\n    loop {\n        board.led.toggle();\n        pin.toggle();\n        blink(&mut board.led);\n        servo.turn_to(90, 500);\n        if let Some(reading) = Dht::dht22(board.pin(PIN_C)).read() {\n            println!(\"{}\", reading.temperature);\n        }\n        println!(\"{}\", millis());\n    }\n}\n";
+    const SKETCH_TEXT: &str = "#![no_std]\n#![no_main]\nuse liyab::prelude::*;\n\nconst PAUSE: u32 = 500;\n\n/// Changes the light and waits.\n///\n/// It is lent the light, and gives it back.\nfn blink(lamp: &mut Light) {\n    lamp.toggle();\n    wait_ms(PAUSE);\n}\n\n#[entry]\nfn main() -> ! {\n    let mut board = Board::start();\n    let mut servo = Servo::new(board.pin(PIN_A));\n    let mut pin = board.output(PIN_B);\n    loop {\n        board.led.toggle();\n        pin.toggle();\n        blink(&mut board.led);\n        servo.turn_to(90, 500);\n        if let Some(reading) = Dht::dht22(board.pin(PIN_C)).read() {\n            println!(\"{}\", reading.temperature);\n        }\n        println!(\"{}\", milsec());\n    }\n}\n";
 
     fn index() -> Index {
         Index::of(SKETCH_TEXT, boards::find("esp32-c3-supermini").unwrap())
@@ -1119,7 +1119,7 @@ mod tests {
         assert_eq!((one(&pin).kind, one(&pin).file.as_str()), (Kind::Constant, "board.rs"));
         assert!(one(&pin).head.starts_with("pub const PIN_A: u8 = "), "{}", one(&pin).head);
         // A macro, by its mark.
-        let print = at(&index, "println!(\"{}\", millis())", "println");
+        let print = at(&index, "println!(\"{}\", milsec())", "println");
         assert_eq!((one(&print).kind, one(&print).file.as_str()), (Kind::Macro, "lib.rs"));
     }
 
@@ -1157,9 +1157,9 @@ mod tests {
         // In lib.rs, wait_ms is written with the word of the chip underneath it.
         let lib = index.text("lib.rs");
         let wait = lib.find("pub fn wait_ms").expect("the library has wait_ms");
-        let inside = lib[wait..].find("micros()").expect("wait_ms reads the clock") + wait;
+        let inside = lib[wait..].find("micsec()").expect("wait_ms reads the clock") + wait;
         let found = find(&index, "lib.rs", inside).unwrap();
-        assert_eq!(found.word, "micros");
+        assert_eq!(found.word, "micsec");
         assert_eq!(found.definitions.len(), 1);
         assert_eq!(found.definitions[0].file, "lib.rs", "its own file is looked in first");
         // And what lib.rs asks of the chip is found in the file for this chip.

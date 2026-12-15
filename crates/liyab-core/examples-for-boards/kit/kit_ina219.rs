@@ -14,9 +14,9 @@ fn main() -> ! {
     let bus = board.i2c(SDA, SCL);
     let mut meter = Ina219::new(&bus);
     loop {
-        match (meter.millivolts(), meter.milliamperes()) {
-            (Some(millivolts), Some(milliamperes)) => {
-                println!("{} mV, {} mA, {} mW", millivolts, milliamperes, millivolts * milliamperes / 1000);
+        match (meter.millivolts(), meter.milliamps()) {
+            (Some(millivolts), Some(milliamps)) => {
+                println!("{} mV, {} mA, {} mW", millivolts, milliamps, millivolts * milliamps / 1000);
             }
             _ => println!("the INA219 does not answer"),
         }

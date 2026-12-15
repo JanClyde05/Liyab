@@ -36,10 +36,10 @@ wait 0.6
 expect ask Servo · a Liyab library
 shot scratch\shots\27-a-part-and-its-words.png
 # A word spelt the American way is answered with the word that was meant.
-ask board.led.color(255, 0, 0) does not work
+ask board.led.colour(255, 0, 0) does not work
 wait 0.6
-expect ask color is written colour
-expect ask light.colour(red: u8, green: u8, blue: u8)
+expect ask colour is written color
+expect ask light.color(red: u8, green: u8, blue: u8)
 shot scratch\shots\27-the-word-that-was-meant.png
 # What her notes had no answer for on 15 December 2026.
 ask how do I add two numbers

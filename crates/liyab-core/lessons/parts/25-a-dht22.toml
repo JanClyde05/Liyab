@@ -35,7 +35,7 @@ say = "The fifth byte is the sum of the other four. If the sums differ, a pulse 
 focus = [55, 60]
 
 [[step]]
-say = "The first two bytes are the humidity in tenths of a percent, the next two the temperature in tenths of a degree. The top bit of the temperature marks a value below nought."
+say = "The first two bytes are the humidity in tenths of a percent, the next two the temperature in tenths of a degree. The top bit of the temperature marks a value below zero."
 focus = [62, 67]
 
 [[step]]

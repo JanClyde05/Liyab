@@ -27,7 +27,7 @@ say = "position gives the place of the first item that passes a test, again as a
 focus = [30, 32]
 
 [[step]]
-say = "A for loop is built on iterators too. windows hands out every pair of neighbours, and enumerate adds the place of each. Here they find where the readings fell."
+say = "A for loop is built on iterators too. windows hands out every pair of neighbors, and enumerate adds the place of each. Here they find where the readings fell."
 focus = [34, 38]
 
 [[step]]

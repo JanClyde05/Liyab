@@ -1,4 +1,4 @@
-//! Dust in the air (PMS5003): fine particles, in micrograms a cubic metre.
+//! Dust in the air (PMS5003): fine particles, in micrograms a cubic meter.
 //!
 //! Wiring: VCC on 5V (its fan needs it), GND on GND, TX of the sensor on {{RX}}. Its TX is a
 //! 3.3 V signal, so it may go straight to the pin.

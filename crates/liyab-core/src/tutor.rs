@@ -398,7 +398,7 @@ struct Fit {
     intent: Intent,
     score: f32,
     /// How much of what the question asks about the thing shares with it, by the weight
-    /// of the words: from nought to one.
+    /// of the words: from zero to one.
     covers: f32,
 }
 
@@ -803,9 +803,9 @@ fn led_words(board: &Board) -> Option<String> {
     let led = board.led?;
     let level = if led.lit_when_low { "low" } else { "high" };
     Some(if led.on_board && led.pixel {
-        // A coloured light is sent its colour, and a level does nothing to it.
+        // A colored light is sent its color, and a level does nothing to it.
         format!(
-            "The light of the {} is a coloured one, on {}. It takes its colour as data on that pin, so a plain high or low does not light it. With the Liyab libraries, the word on lights it and the word colour gives it a colour.",
+            "The light of the {} is a colored one, on {}. It takes its color as data on that pin, so a plain high or low does not light it. With the Liyab libraries, the word on lights it and the word color gives it a color.",
             board.name, led.pin
         )
     } else if led.on_board {
@@ -1080,7 +1080,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         };
         let mut words = kit_guide::named(name);
         // Not a word of theirs as it is written: the one that was meant, where one is
-        // near. `board.led.color(255, 0, 0)` was meant as colour.
+        // near. `board.led.colour(255, 0, 0)` was meant as color.
         let mut written_as = None;
         if words.is_empty() {
             if let Some(meant) = suggest::meant(name) {
@@ -1121,6 +1121,10 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         let words = kit_guide::named(word);
         if !words.is_empty() {
             return Some(word_answer(&words));
+        }
+        // A word of the Arduino IDE, or one the libraries had before: the one they have now.
+        if let Some(meant) = suggest::meant(word).filter(|_| suggest::from_elsewhere(word)) {
+            return Some(near_word_answer(word, &kit_guide::named(meant)));
         }
     }
     // A question about why a part misbehaves is for a note: "why does my servo jitter"
@@ -1249,12 +1253,9 @@ fn near_word_answer(typed: &str, words: &[&'static kit_guide::Word]) -> Answer {
     let rest = std::mem::take(&mut answer.also);
     answer.title = format!("{typed} is written {}", first.name);
     answer.text = said("a-near-word").to_string();
-    answer.also = format!(
-        "{typed} is not a word of the Liyab libraries. {} is. {does} {rest}",
-        first.name
-    )
-    .trim()
-    .to_string();
+    answer.also = format!("The Liyab libraries write it {}. {does} {rest}", first.name)
+        .trim()
+        .to_string();
     answer.voice = Some("ask/a-near-word".to_string());
     answer
 }
@@ -1623,9 +1624,9 @@ mod tests {
             ("how to turn the light off", "how-light-on"),
             ("how do I blink the led 3 times", "how-blink-times"),
             ("blink five times then stop", "how-blink-times"),
-            ("how do I change the color of the led", "how-colour"),
-            ("make the led red", "how-colour"),
-            ("what is the syntax for the led color", "how-colour"),
+            ("how do I change the color of the led", "how-color"),
+            ("make the led red", "how-color"),
+            ("what is the syntax for the led color", "how-color"),
             ("how do I wait 2 seconds", "how-wait"),
             ("how do I do something every second without stopping", "how-every"),
             ("how do I count button presses", "how-count-presses"),
@@ -1785,15 +1786,20 @@ mod tests {
         assert_eq!(question("what does pin.toggle do").title, "toggle · a word of Pin");
         // And a word of theirs asked for by itself is answered for every part that has it.
         assert_eq!(question("toggle").title, "toggle · a word of 2 parts");
-        assert_eq!(question("millis").title, "millis · a word of the Liyab libraries");
+        assert_eq!(question("milsec").title, "milsec · a word of the Liyab libraries");
 
-        // A word spelt the other way is put right: the owner wrote color on 15 December
-        // 2026, and she answered with something else.
-        let near = question("board.led.color(255, 0, 0) does not work");
-        assert_eq!(near.title, "color is written colour");
-        assert!(near.more.starts_with("light.colour("), "{}", near.more);
-        assert!(near.also.starts_with("color is not a word of the Liyab libraries. colour is."), "{}", near.also);
+        // A word written another way is put right. The owner wrote color on 15 December
+        // 2026, when the word was colour, and she answered with something else. Since
+        // that afternoon the word is color, as he writes it, and colour is put right.
+        let near = question("board.led.colour(255, 0, 0) does not work");
+        assert_eq!(near.title, "colour is written color");
+        assert!(near.more.starts_with("light.color("), "{}", near.more);
+        assert!(near.also.starts_with("The Liyab libraries write it color."), "{}", near.also);
         assert_eq!(near.voice.as_deref(), Some("ask/a-near-word"));
+        assert_eq!(question("board.led.color(255, 0, 0)").title, "color · a word of Light");
+        // A word of the Arduino IDE, and one the libraries had before, asked alone.
+        assert_eq!(question("millis").title, "millis is written milsec");
+        assert_eq!(question("micros").title, "micros is written micsec");
         assert_eq!(question("why is board.led.togle() an error").title, "togle is written toggle");
 
         // What is asked of the sketch and the board keeps its own answer.

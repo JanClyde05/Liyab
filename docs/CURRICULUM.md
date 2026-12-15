@@ -45,7 +45,7 @@ A lesson for every part of Liyab: what it is for, where it is, and the key that 
 
 - **The bar at the top** (5 min, written). The menus, Verify, Upload, Debug, the board and its port, Focus, the voice and the window's own buttons: what each is for, from left to right. *Draws on: Arduino IDE 2: the toolbar (docs.arduino.cc); Nielsen Norman Group: onboarding and contextual help; docs/research/03-guided-tutorials-in-tools.md.*
 - **The six lists at the left** (5 min, written). Lessons, examples, libraries, sketches, boards and tools: what is in each list, and how to find something in it. *Draws on: Arduino IDE 2: sketchbook, boards manager and library manager (docs.arduino.cc); docs/research/09-know-your-tool-courses.md.*
-- **The editor** (5 min, written). Where a sketch is written: line numbers, colours, the size of the text, saving, and the borders you can drag. *Draws on: Visual Studio Code: basic editing; Arduino IDE 2: the editor (docs.arduino.cc).*
+- **The editor** (5 min, written). Where a sketch is written: line numbers, colors, the size of the text, saving, and the borders you can drag. *Draws on: Visual Studio Code: basic editing; Arduino IDE 2: the editor (docs.arduino.cc).*
 - **What a build says: Output and Problems** (6 min, written). The drawer under the editor: the compiler's own account, the list of problems, how much of the chip a program takes, and the bar that says where things stand. *Draws on: Arduino IDE 2: verify, output and error messages (docs.arduino.cc); rustc: how diagnostics are laid out; docs/research/05-beginner-walls-arduino-esp32-rp2040.md.*
 - **The serial monitor: the board talks** (6 min, written). Where the words of a board arrive, how numbers in them become a graph, and why only one program can listen to a port. *Draws on: Arduino IDE 2: the Serial Monitor and the Serial Plotter (docs.arduino.cc); Discovery: the serial port; docs/LEARNED.md, entry 9: the plot drew a sentence.*
 - **Step through: watch a program run** (7 min, written). The simulator: a sketch run on this computer one operation at a time, with its light, its clock and its values in view. *Draws on: Research on teaching debugging: predict, run, compare (docs/research/04-teaching-the-debugger.md); Ferrous Systems: Workbook for Embedded Workshops, Using GDB; ENGS 28, Dartmouth: Debugging Embedded Programs.*
@@ -62,7 +62,7 @@ A lesson for every part of Liyab: what it is for, where it is, and the key that 
 - **Edit: working on the text of a sketch** (8 min, written). The Edit menu and its keys: undo and redo, copying for a forum, comments, moving lines in and out, going to a line, finding and replacing, and tidying. *Draws on: Arduino IDE 2: the Edit menu and its shortcuts (docs.arduino.cc); Visual Studio Code: basic editing, find and replace; CommonMark: fenced code blocks; docs/research/03-guided-tutorials-in-tools.md.*
 - **The right mouse button: a menu for one word** (7 min, written). What the right mouse button opens on a word of a sketch: where the word is written, another name for it in every place, tidying a selection, asking Lia, and in debug mode the lines that stop the program where you point. *Draws on: Arduino IDE 2: the context menu of the editor (docs.arduino.cc); Visual Studio Code: Go to Definition, Peek, Rename Symbol and Change All Occurrences; rust-analyzer manual: Rename, and why a rename follows the name and not the letters; docs/research/04-teaching-the-debugger.md.*
 - **Debug mode: stop where you choose** (9 min, written). Debug mode from opening it to a mended mistake: the controls, the values, a breakpoint and Play, Run to this line, what a name holds at a step, and how to leave. *Draws on: Arduino IDE 2: debugging fundamentals, breakpoints and stepping (docs.arduino.cc); Visual Studio Code: debugging, breakpoints and Run to Cursor; Agans: Debugging, the nine rules (quit thinking and look); docs/research/04-teaching-the-debugger.md.*
-- **Words that are offered, and slips that are mended** (8 min, written). The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is spelt another way, the change the compiler proposes, and lines of a program from Ask. *Draws on: Visual Studio Code: IntelliSense, how completion lists are shown and taken; rust-analyzer manual: completion, and postfix snippets; rustc: suggestions that can be applied by a tool (rustc-dev-guide, diagnostics); Research on novices and compiler messages (docs/RESEARCH.md, section 9).*
+- **Words that are offered, and slips that are mended** (8 min, written). The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is written another way, the change the compiler proposes, and lines of a program from Ask. *Draws on: Visual Studio Code: IntelliSense, how completion lists are shown and taken; rust-analyzer manual: completion, and postfix snippets; rustc: suggestions that can be applied by a tool (rustc-dev-guide, diagnostics); Research on novices and compiler messages (docs/RESEARCH.md, section 9).*
 - Liyab on a second screen, and at other sizes of text
 
 ## The Liyab libraries
@@ -71,7 +71,7 @@ The short words that come with Liyab, one library at a time: the board, the ligh
 
 - **One line at the top** (5 min, written). What the Liyab libraries are, the one line that brings them into a sketch, and where to find every one of them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: bringing paths into scope with use.*
 - **The board: start it once** (5 min, written). Board::start, what it hands over, why it is called once, and the names of the pins that are the same on every board. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Embedded Rust Book: singletons.*
-- **The light** (5 min, written). On, off, toggle, set and colour: the light of the board, and an LED of your own on any pin. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Worldsemi: WS2812B data sheet; Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md.*
+- **The light** (5 min, written). On, off, toggle, set and color: the light of the board, and an LED of your own on any pin. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Worldsemi: WS2812B data sheet; Run on an RP2040-Zero on 13 December 2026: docs/HARDWARE.md.*
 - **The button** (5 min, written). Is it pressed now, was it pressed since I last asked, and wait for a press: three words, with the bouncing of the contacts already dealt with. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Ganssle: A Guide to Debouncing.*
 - **Pins by their numbers** (7 min, written). A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once. *Draws on: The Arduino core: pinMode, digitalWrite and digitalRead; crates/liyab-core/kit/src/lib.rs.*
 - **Analog input: how much, not only whether** (5 min, written). A pin that measures a voltage: millivolts, a share of full scale, and a number taken from one range to another. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Espressif: ADC of the ESP32 family; Raspberry Pi: RP2040 data sheet, the ADC.*
@@ -113,7 +113,7 @@ The language, in the order of The Rust Programming Language, but every idea is s
 - **Iterators: going through things without counting** (10 min, written). map, filter, sum and their relatives: going through a list with no counter to get wrong, and at no cost in speed. *Draws on: The Rust Programming Language, 13.2: Processing a Series of Items with Iterators; Rust by Example: Iterators.*
 - **const and static: values that live for the whole program** (10 min, written). A const is a value with a name. A static is one place in memory. And a static that changes needs a guard. *Draws on: The Rust Programming Language, 3.1: Constants; The Rust Programming Language, 20.1: Accessing or Modifying a Mutable Static Variable; The Embedded Rust Book, 2.4: Concurrency.*
 - **Bits: and, or, shifting, and masks** (11 min, written). Setting, clearing, toggling and testing one bit, and putting bytes together and taking them apart. *Draws on: The Rust Reference: Arithmetic and Logical Binary Operators; The Embedded Rust Book, 2.2: Memory Mapped Registers.*
-- **Integer overflow: checked, wrapping, saturating** (9 min, written). What happens when a number does not fit any more, and how to say which behaviour you mean. *Draws on: The Rust Programming Language, 3.2: Integer Overflow; Rust std documentation: u8, wrapping_add, saturating_add, checked_add.*
+- **Integer overflow: checked, wrapping, saturating** (9 min, written). What happens when a number does not fit any more, and how to say which behavior you mean. *Draws on: The Rust Programming Language, 3.2: Integer Overflow; Rust std documentation: u8, wrapping_add, saturating_add, checked_add.*
 - **Converting between types: From, Into, TryFrom, as** (10 min, written). Three ways to turn one number type into another: one that cannot fail, one that says when it fails, and one that never says anything. *Draws on: The Rust Programming Language, 3.2: Data Types; Rust by Example: Conversion (From, Into, TryFrom); The Rust Reference: Type cast expressions.*
 - **Fixed-size collections: heapless Vec and String** (9 min, written). A list and a piece of text that can grow, up to a size that is fixed when the program is built. *Draws on: heapless 0.9 documentation: Vec, String; The Embedded Rust Book, 3.9: Collections.*
 - **Shadowing, blocks, and scope** (8 min, written). A name can be declared again, and a name lives only as long as the braces round it. *Draws on: The Rust Programming Language, 3.1: Shadowing; Rust by Example: Scope and Shadowing.*
@@ -172,7 +172,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - **A voltage divider, and reading a battery** (8 min, written). Two resistors bring a voltage that is too high down to what a pin may see, and a calibrated reading says how full the battery is. *Draws on: Practical Electronics for Inventors: voltage dividers; esp-hal 1.2.3: analog::adc; Espressif: ESP-IDF programming guide, ADC calibration.*
 - **A light sensor (LDR)** (7 min, written). A resistor that changes with light, in a divider, and two limits that stop a light from flickering at dusk. *Draws on: impl Rust for ESP32: LDR; esp-hal 1.2.3: analog::adc.*
 - **A thermistor: from resistance to temperature** (9 min, written). A resistor that changes with heat, the two sums that turn a voltage into degrees, and a library for the logarithm. *Draws on: impl Rust for ESP32: thermistor; Vishay: NTC thermistors, the B parameter equation; docs.rs: micromath 2.1.0.*
-- **A joystick** (6 min, written). Two potentiometers and a button under one stick: two readings, a middle at nought, and numbers that can be negative. *Draws on: impl Rust for ESP32: joystick; esp-hal 1.2.3: analog::adc.*
+- **A joystick** (6 min, written). Two potentiometers and a button under one stick: two readings, a middle at zero, and numbers that can be negative. *Draws on: impl Rust for ESP32: joystick; esp-hal 1.2.3: analog::adc.*
 - **Soil moisture: a reading you calibrate yourself** (7 min, written). A sensor that only makes sense once you have measured dry and wet with it yourself, and a number kept inside its range. *Draws on: DFRobot: capacitive soil moisture sensor, product wiki; esp-hal 1.2.3: analog::adc; The Rust Programming Language, 3.2: Data Types.*
 - **A gas sensor (MQ-2): warming up, and a threshold** (8 min, written). A sensor with a heater in it: why it must warm up, why clean air is measured and not assumed, and what such a part cannot tell you. *Draws on: Hanwei: MQ-2 datasheet; esp-hal 1.2.3: analog::adc; Random Nerd Tutorials: MQ-2 gas sensor.*
 - **An LED of your own: the resistor, worked out** (7 min, written). An LED on the breadboard, the sum for its resistor, and why its direction and its wiring decide what the code says. *Draws on: Practical Electronics for Inventors: LEDs; impl Rust for ESP32: external LED; esp-hal 1.2.3: gpio.*
@@ -180,7 +180,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - **A button by interrupt** (10 min, written). The chip tells the program that the button went down, instead of the program asking again and again. *Draws on: esp-hal 1.2 examples: gpio interrupt; The Embedded Rust Book, 2.4: Concurrency; impl Rust for ESP32: interrupts.*
 - **PWM: a pin that is on part of the time** (7 min, written). How a pin that is only ever on or off dims a light and slows a motor: rounds, and the share of each that is on. *Draws on: impl Rust for ESP32: PWM; Discovery: PWM; esp-hal 1.2.3: gpio.*
 - **Fading an LED** (8 min, written). The hardware of the chip that makes PWM by itself: a timer, a channel, a duty, and a light that breathes. *Draws on: impl Rust for ESP32: LEDC; esp-hal 1.2.3: ledc; Espressif: ESP-IDF programming guide, LED control.*
-- **Colours: an RGB LED** (7 min, written). Three LEDs in one case and three channels of PWM: any colour as three numbers. *Draws on: impl Rust for ESP32: RGB LED; esp-hal 1.2.3: ledc.*
+- **Colors: an RGB LED** (7 min, written). Three LEDs in one case and three channels of PWM: any color as three numbers. *Draws on: impl Rust for ESP32: RGB LED; esp-hal 1.2.3: ledc.*
 - **A buzzer, notes and a tune** (8 min, written). Sound as a pin switched at the right speed: frequency, the length of a wave, and a tune kept in an array. *Draws on: impl Rust for ESP32: buzzer; Discovery: the speaker; esp-hal 1.2.3: gpio.*
 - **A servo: position from pulse width** (9 min, written). A motor that goes to an angle and holds it, told by the width of a pulse fifty times a second. *Draws on: impl Rust for ESP32: servo; esp-hal 1.2.3: ledc; Tower Pro: SG90 datasheet.*
 - **A DC motor through an H-bridge** (8 min, written). Four switches around a motor: both directions from two pins, speed from a third, and a supply of its own. *Draws on: impl Rust for ESP32: DC motor; STMicroelectronics: L298 datasheet; esp-hal 1.2.3: ledc.*
@@ -188,7 +188,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - **A relay, and the diode across its coil** (7 min, written). A switch worked by a magnet: what stands between a pin and a coil, and a level that means on. *Draws on: Practical Electronics for Inventors: relays; impl Rust for ESP32: relay; esp-hal 1.2.3: gpio.*
 - **A PIR motion sensor** (6 min, written). A sensor that notices warm things moving: one wire to read, and acting on the change and not on the level. *Draws on: impl Rust for ESP32: PIR sensor; Adafruit: PIR motion sensor guide; esp-hal 1.2.3: gpio.*
 - **An ultrasonic distance sensor (HC-SR04)** (9 min, written). Distance from the time of an echo: a clock, waits that give up, a result that may be missing, and one sum. *Draws on: impl Rust for ESP32: ultrasonic sensor; Elecfreaks: HC-SR04 datasheet; esp-hal 1.2.3: time::Instant.*
-- **A rotary encoder** (7 min, written). A knob with no end: two switches that close one after the other, and a count that can go below nought. *Draws on: impl Rust for ESP32: rotary encoder; esp-hal 1.2.3: gpio.*
+- **A rotary encoder** (7 min, written). A knob with no end: two switches that close one after the other, and a count that can go below zero. *Draws on: impl Rust for ESP32: rotary encoder; esp-hal 1.2.3: gpio.*
 - **Switches of other kinds: reed, tilt, hall and touch** (7 min, written). Sensors that are only switches which something other than a finger closes, and the pull that each one needs. *Draws on: SparkFun: reed switch hookup guide; Tontek: TTP223 datasheet; esp-hal 1.2.3: gpio.*
 - **Modules with a threshold: flame, obstacle, line, sound and rain** (8 min, written). The family of cheap sensor boards with a blue screw: what the comparator on them does, and timing how long they see something. *Draws on: Texas Instruments: LM393 datasheet; Random Nerd Tutorials: guides for the KY sensor modules; esp-hal 1.2.3: time::Instant.*
 - **A DHT22, and why its timing is hard** (11 min, written). Temperature and humidity over one wire with no clock: a pin that only pulls low, pulses measured in microseconds, and a sum that catches a misread bit. *Draws on: Aosong: DHT22 (AM2302) datasheet; Rust Embedded Drivers book: a driver for the DHT22; esp-hal 1.2.3: gpio::Flex.*
@@ -212,7 +212,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - **Current and power (INA219)** (7 min, written). How much a circuit draws: a tiny resistor in its supply, the voltage across it, and the law that joins them. *Draws on: Texas Instruments: INA219 datasheet; Adafruit: INA219 current sensor breakout; esp-hal 1.2.3: i2c::master.*
 - **A sixteen-bit converter (ADS1115)** (8 min, written). Four voltages measured sixteen times more finely than the chip can: settings packed into bits, and a range of its own. *Draws on: Texas Instruments: ADS1115 datasheet; Adafruit: ADS1115 16-bit ADC breakout; esp-hal 1.2.3: i2c::master.*
 - **More pins over I2C (PCF8574)** (7 min, written). Eight more pins for two wires: one byte for all of them, and bits that are outputs and inputs at once. *Draws on: NXP: PCF8574 datasheet; impl Rust for ESP32: I/O expander; esp-hal 1.2.3: i2c::master.*
-- **A colour sensor (TCS34725)** (7 min, written). Four light sensors behind coloured filters: a bit that marks a command, and colour as shares of the whole. *Draws on: ams: TCS3472 datasheet; Adafruit: TCS34725 RGB color sensor; esp-hal 1.2.3: i2c::master.*
+- **A color sensor (TCS34725)** (7 min, written). Four light sensors behind colored filters: a bit that marks a command, and color as shares of the whole. *Draws on: ams: TCS3472 datasheet; Adafruit: TCS34725 RGB color sensor; esp-hal 1.2.3: i2c::master.*
 - **A compass (QMC5883L)** (7 min, written). The magnetic field of the earth on two axes, and the angle between them: where north is. *Draws on: QST: QMC5883L datasheet; docs.rs: micromath 2.1.0; esp-hal 1.2.3: i2c::master.*
 - **A thermometer that does not touch (MLX90614)** (7 min, written). Temperature from the heat glow of a thing: a function that may have no answer, and two answers looked at together. *Draws on: Melexis: MLX90614 datasheet; The Rust Programming Language, 9.2: Recoverable Errors with Result; esp-hal 1.2.3: i2c::master.*
 - **Memory that survives: an EEPROM** (7 min, written). A number that is still there after the power was off: reading, writing, waiting, and wearing out. *Draws on: Microchip: AT24C32 datasheet; The Embedded Rust Book: memory; esp-hal 1.2.3: i2c::master.*
@@ -227,7 +227,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - **Dust in the air (PMS5003)** (8 min, written). A sensor that reports in frames of bytes and not in text: finding where a frame starts, and checking it before believing it. *Draws on: Plantower: PMS5003 data manual; World Health Organization: global air quality guidelines 2021; esp-hal 1.2.3: uart.*
 - **A question and an answer over serial (MH-Z19)** (7 min, written). A sensor that speaks only when asked: nine bytes out, nine bytes back, and a check byte on both. *Draws on: Winsen: MH-Z19B user manual; esp-hal 1.2.3: uart.*
 - An SD card: reading and writing files
-- A colour display (ST7789) with mipidsi
+- A color display (ST7789) with mipidsi
 - RFID: MIFARE memory and access
 - Addressable LEDs (WS2812)
 - An infrared remote: receiving and sending
@@ -237,7 +237,7 @@ Each peripheral and each common module: how it works, the wiring, the sums, and 
 - USB: the board as a keyboard
 - DMA: moving data without the processor
 - An e-paper display
-- LoRa with an SX1278 (Ra-02): two boards, kilometres apart
+- LoRa with an SX1278 (Ra-02): two boards, kilometers apart
 
 ## The ESP32 and the internet of things
 
@@ -364,7 +364,7 @@ How one small processor does many things: futures, executors, tasks, and the way
 The same first steps on each family, and what is special about it: the Uno and ATtiny85, the Pico, the STM32 pills, the micro:bit, and the PIC32. Each shelf opens when Liyab can build for the board.
 
 - **Which chips Rust can program** (7 min, written). Where each family of microcontrollers stands with Rust, which ones it cannot reach, and why a library alone would not change that. *Draws on: docs/CHIPS.md; The Rust platform support list; awesome-embedded-rust.*
-- **The RP2040: the Pico and the RP2040-Zero** (6 min, written). The chip of the Raspberry Pi Pico, what is special about it, and the coloured light of the RP2040-Zero. *Draws on: Raspberry Pi: RP2040 datasheet; Waveshare: RP2040-Zero; The embassy-rp documentation.*
+- **The RP2040: the Pico and the RP2040-Zero** (6 min, written). The chip of the Raspberry Pi Pico, what is special about it, and the colored light of the RP2040-Zero. *Draws on: Raspberry Pi: RP2040 datasheet; Waveshare: RP2040-Zero; The embassy-rp documentation.*
 - **Uploading to a board that is a drive** (5 min, written). How a Pico takes a program: the BOOT button, the drive that appears, the UF2 file, and what to do when no drive shows up. *Draws on: Raspberry Pi: getting started with Pico; Microsoft: the UF2 file format.*
 - **One sketch, two boards** (5 min, written). The same sketch built for an ESP32 and for a Pico, and the rule that makes it possible. *Draws on: crates/liyab-core/kit/src/lib.rs; The embedded-hal documentation.*
 - **The RP2040 without the kit** (7 min, written). A blink and two tasks with embassy-rp itself: what is under the kit on this chip, and what await gives you. *Draws on: The embassy book; The embassy-rp documentation.*
@@ -372,7 +372,7 @@ The same first steps on each family, and what is special about it: the Uno and A
 - Arduino Uno in Rust: what is different from a sketch in C
 - Uno: blink and serial
 - Uno: analog in, PWM out
-- Uno: timers, and writing millis yourself
+- Uno: timers, and counting milliseconds yourself
 - Uno: interrupts
 - Uno: EEPROM
 - Uno: I2C and SPI
@@ -471,7 +471,7 @@ What the people who write the HALs know: the Embedonomicon, start-up code, bootl
 - A bootloader
 - Firmware updates that cannot brick a device
 - A file system on flash
-- Wear levelling
+- Wear leveling
 - Power: from milliamps to microamps
 - Real time: latency, jitter, and proving a deadline
 - Priority inversion

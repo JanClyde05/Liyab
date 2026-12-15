@@ -23,7 +23,7 @@ say = "map does the same thing to every item of an array and gives a new array. 
 focus = [58, 58]
 
 [[step]]
-say = "The colon, a nought and a 2 in the braces mean: two places, with a nought in front where needed. So five past nine is printed as 09:05, and not as 9:5."
+say = "The colon, a zero and a 2 in the braces mean: two places, with a zero in front where needed. So five past nine is printed as 09:05, and not as 9:5."
 focus = [59, 59]
 
 [[step]]

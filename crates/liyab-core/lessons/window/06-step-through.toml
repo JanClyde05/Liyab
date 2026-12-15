@@ -55,7 +55,7 @@ show = "editor"
 
 [step.quiz]
 ask = "After many rounds, what is the shortest wait?"
-choices = ["Nought: it keeps taking a hundred away.", "A hundred: when wait is no longer above a hundred, nothing more is taken away.", "Four hundred: wait never changes."]
+choices = ["Zero: it keeps taking a hundred away.", "A hundred: when wait is no longer above a hundred, nothing more is taken away.", "Four hundred: wait never changes."]
 right = 1
 why = "The line inside the if runs only while wait is above a hundred. At a hundred the test fails, and the wait stays."
 

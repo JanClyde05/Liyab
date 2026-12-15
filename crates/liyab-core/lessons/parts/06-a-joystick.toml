@@ -2,7 +2,7 @@ id = "a-joystick"
 title = "A joystick"
 shelf = "parts"
 minutes = 6
-about = "Two potentiometers and a button under one stick: two readings, a middle at nought, and numbers that can be negative."
+about = "Two potentiometers and a button under one stick: two readings, a middle at zero, and numbers that can be negative."
 sources = ["impl Rust for ESP32: joystick", "esp-hal 1.2.3: analog::adc"]
 families = ["esp"]
 
@@ -15,7 +15,7 @@ say = "The converter can watch several pins. Each is set up once, and they are t
 focus = [33, 34]
 
 [[step]]
-say = "At rest the stick is in the middle, so both readings are about half of full. This function moves the middle to nought. It gives a place from minus 100 to plus 100. Its type is i32, a number that can be negative."
+say = "At rest the stick is in the middle, so both readings are about half of full. This function moves the middle to zero. It gives a place from minus 100 to plus 100. Its type is i32, a number that can be negative."
 focus = [21, 23]
 
 [[step]]
@@ -38,7 +38,7 @@ say = "Two readings and a button are enough to steer a robot, move a cursor or p
 ask = "At rest the sketch prints x 3 and y -2, and not exactly 0. Why?"
 choices = ["The joystick is broken", "No stick rests exactly in the middle, and readings jitter", "The wires are swapped"]
 right = 1
-why = "Parts are never exact. A program that uses a joystick treats small values near the middle as nought, which is called a dead zone."
+why = "Parts are never exact. A program that uses a joystick treats small values near the middle as zero, which is called a dead zone."
 
 [code.stick]
 esp = "@joystick"

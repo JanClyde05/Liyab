@@ -1,7 +1,7 @@
-//! How Liyab looks: its colours, its two typefaces and the shape of its controls.
+//! How Liyab looks: its colors, its two typefaces and the shape of its controls.
 //!
 //! The surfaces are the dark zinc of RAMS and Kislap, so that the three are seen to be of
-//! one family. Each has one colour of its own: RAMS emerald, Kislap amber, Liyab ember.
+//! one family. Each has one color of its own: RAMS emerald, Kislap amber, Liyab ember.
 //! The ember is kept for what matters now: the button to press next, the lines a lesson
 //! is about, the dash in the mark. A screen where everything is orange says nothing.
 
@@ -22,7 +22,7 @@ pub const BORDER: Color32 = Color32::from_rgb(43, 45, 53);
 pub const TEXT: Color32 = Color32::from_rgb(237, 237, 239);
 pub const TEXT_DIM: Color32 = Color32::from_rgb(171, 175, 190);
 pub const TEXT_FAINT: Color32 = Color32::from_rgb(126, 132, 149);
-/// Liyab's own colour: a live coal.
+/// Liyab's own color: a live coal.
 pub const EMBER: Color32 = Color32::from_rgb(255, 107, 44);
 pub const GREEN: Color32 = Color32::from_rgb(16, 185, 129);
 pub const RED: Color32 = Color32::from_rgb(239, 68, 68);
@@ -59,7 +59,7 @@ pub fn mono_medium(size: f32) -> FontId {
     FontId::new(size, FontFamily::Name(MONO_MEDIUM.into()))
 }
 
-/// A colour let through by `alpha`, from nought to one.
+/// A color let through by `alpha`, from nought to one.
 pub fn with_alpha(color: Color32, alpha: f32) -> Color32 {
     let alpha = alpha.clamp(0.0, 1.0);
     let part = |value: u8| (value as f32 * alpha).round() as u8;
@@ -71,7 +71,7 @@ pub fn with_alpha(color: Color32, alpha: f32) -> Color32 {
     )
 }
 
-/// Between two colours: nought is the first, one the second.
+/// Between two colors: nought is the first, one the second.
 pub fn mix(a: Color32, b: Color32, amount: f32) -> Color32 {
     let amount = amount.clamp(0.0, 1.0);
     let part = |from: u8, to: u8| (from as f32 + (to as f32 - from as f32) * amount).round() as u8;
@@ -249,7 +249,7 @@ mod tests {
         assert_eq!(mix(CANVAS, TEXT, 1.0), TEXT);
     }
 
-    /// The share of light a colour gives, as the rule for readable text counts it.
+    /// The share of light a color gives, as the rule for readable text counts it.
     fn light(color: Color32) -> f32 {
         let part = |value: u8| {
             let value = value as f32 / 255.0;

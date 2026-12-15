@@ -11,7 +11,7 @@ say = "Four red digits, as on a clock radio. Each digit is seven strokes and a d
 code = "digits"
 
 [[step]]
-say = "A figure is a pattern of strokes, one bit for each. 0x3F lights six of them, all but the middle one: a nought. The table holds the patterns for the ten figures."
+say = "A figure is a pattern of strokes, one bit for each. 0x3F lights six of them, all but the middle one: a zero. The table holds the patterns for the ten figures."
 focus = [18, 18]
 
 [[step]]
@@ -42,7 +42,7 @@ say = "A table that turns a number into a pattern is one of the oldest tricks th
 ask = "Which pattern shows the figure 1, two strokes on the right?"
 choices = ["0x06", "0x3F", "0x7F"]
 right = 0
-why = "0x06 has two bits set, for the two strokes on the right. 0x3F is a nought and 0x7F an eight."
+why = "0x06 has two bits set, for the two strokes on the right. 0x3F is a zero and 0x7F an eight."
 
 [code.digits]
 esp = "@tm1637"

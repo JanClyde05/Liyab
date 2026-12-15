@@ -17,7 +17,7 @@ use esp_println::println;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-/// A reading as a place from -100 to 100, with the middle at nought.
+/// A reading as a place from -100 to 100, with the middle at zero.
 fn place(raw: u16) -> i32 {
     let middle = {{ADC_MAX}} / 2;
     (raw as i32 - middle) * 100 / middle

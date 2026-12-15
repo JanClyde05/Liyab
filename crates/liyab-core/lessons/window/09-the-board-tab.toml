@@ -12,7 +12,7 @@ show = "side.board"
 act = "side board"
 
 [[step]]
-say = "For a board whose pins I am sure of, there is a pin map: each pin with its number and what it can do, coloured by kind. Pins that are not free to use are marked."
+say = "For a board whose pins I am sure of, there is a pin map: each pin with its number and what it can do, colored by kind. Pins that are not free to use are marked."
 show = "lia"
 act = "side board"
 

@@ -17,9 +17,9 @@ fn main() -> ! {
         wait_ms(150);
     }
     loop {
-        let seconds = (millis() / 1000) as u32;
+        let seconds = (milsec() / 1000) as u32;
         // Minutes and seconds, with the colon lit every other half second.
-        let colon = millis() % 1000 < 500;
+        let colon = milsec() % 1000 < 500;
         display.show_time((seconds / 60 % 100) as u8, (seconds % 60) as u8, colon);
         wait_ms(100);
     }

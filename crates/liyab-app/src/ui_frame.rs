@@ -67,7 +67,7 @@ pub fn standing_colour(standing: Standing) -> Color32 {
 }
 
 /// A word of the libraries as a sketch calls it, without the kinds of what it is handed
-/// and of what it gives back: `light.colour(red, green, blue)`. It is what is copied.
+/// and of what it gives back: `light.color(red, green, blue)`. It is what is copied.
 pub fn call_form(written: &str) -> String {
     let Some(open) = written.find('(') else {
         return written.split(" -> ").next().unwrap_or(written).trim().to_string();
@@ -128,7 +128,7 @@ pub(crate) fn word_groups(ui: &mut Ui, title: &str, words: &[liyab_core::kit_gui
     pressed
 }
 
-/// The colour a family of boards is drawn in, in the lists.
+/// The color a family of boards is drawn in, in the lists.
 pub fn family_colour(family: boards::Family) -> Color32 {
     use boards::Family;
     match family {
@@ -141,7 +141,7 @@ pub fn family_colour(family: boards::Family) -> Color32 {
     }
 }
 
-/// A board in a list: its picture in the colour of its family, its name, its chip, and
+/// A board in a list: its picture in the color of its family, its name, its chip, and
 /// a mark where a real one has run a program Liyab built. `lit` is how bright the light
 /// of the picture is, and `raised` whether the list is a menu.
 pub fn board_entry(ui: &mut Ui, board: &boards::Board, chosen: bool, lit: f32, raised: bool, calm: bool) -> egui::Response {
@@ -171,7 +171,7 @@ pub fn board_entry(ui: &mut Ui, board: &boards::Board, chosen: bool, lit: f32, r
     widgets::entry(ui, entry).on_hover_text(board.about)
 }
 
-/// The picture and the colour of a group of examples, from what its name is about.
+/// The picture and the color of a group of examples, from what its name is about.
 pub fn group_look(group: &str) -> (Icon, Color32) {
     let name = group.to_lowercase();
     let about = |words: &[&str]| words.iter().any(|word| name.contains(word));
@@ -201,7 +201,7 @@ pub fn group_look(group: &str) -> (Icon, Color32) {
         (Icon::Ruler, theme::GREEN)
     } else if about(&["weight"]) {
         (Icon::Scale, theme::AMBER)
-    } else if about(&["light and colour"]) {
+    } else if about(&["light and color"]) {
         (Icon::Sun, theme::AMBER)
     } else if about(&["i2c", "spi"]) {
         (Icon::Link, theme::VIOLET)
@@ -1564,7 +1564,7 @@ impl App {
                         widgets::mark(ui, Some(Icon::Pin), library.wires, theme::BLUE);
                     });
                     ui.add_space(3.0);
-                    // The lines that use it, in the colours the editor gives them.
+                    // The lines that use it, in the colors the editor gives them.
                     widgets::code_box(ui, library.sample);
                     ui.add_space(5.0);
                     ui.horizontal_wrapped(|ui| {

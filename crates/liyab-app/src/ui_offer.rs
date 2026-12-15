@@ -52,7 +52,7 @@ impl Offering {
     }
 }
 
-/// The picture and the colour of a word that is offered, by what it is.
+/// The picture and the color of a word that is offered, by what it is.
 fn look_of(kind: Kind) -> (Icon, Color32, &'static str) {
     match kind {
         Kind::Does => (Icon::Play, theme::EMBER, "does"),

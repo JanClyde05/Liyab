@@ -33,7 +33,7 @@ expect editor const PINS_CLEAR: *mut u32 = 0x6000_400C as *mut u32;
 expect editor // The switch of GPIO8, the pin of the light: a 1 at its place.
 shot scratch\shots\17-three-rows-by-their-addresses.png
 # The same lesson for a board of another chip: other addresses, and pin A, because the
-# light of that board is a coloured one that wants data.
+# light of that board is a colored one that wants data.
 leave
 board rp2040-zero
 lesson blink-with-no-hal

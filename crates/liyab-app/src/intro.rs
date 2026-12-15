@@ -139,7 +139,7 @@ pub(crate) fn moment(seconds: f32) -> f32 {
     LENGTH + left / PACE[PACE.len() - 1].1
 }
 
-/// What a word of the program is, for its colour.
+/// What a word of the program is, for its color.
 #[derive(Clone, Copy)]
 enum Ink {
     Plain,
@@ -152,7 +152,7 @@ enum Ink {
 }
 
 impl Ink {
-    /// The colours the editor gives the same words.
+    /// The colors the editor gives the same words.
     fn colour(self) -> Color32 {
         match self {
             Ink::Plain => theme::TEXT,
@@ -224,7 +224,7 @@ fn letters(row: Row) -> usize {
     row.iter().map(|(text, _)| text.len()).sum()
 }
 
-/// The first `shown` characters of a row, in the editor's colours.
+/// The first `shown` characters of a row, in the editor's colors.
 fn written(painter: &Painter, row: Row, shown: usize, size: f32, alpha: f32) -> std::sync::Arc<egui::Galley> {
     let mut job = egui::text::LayoutJob::default();
     let mut left = shown;

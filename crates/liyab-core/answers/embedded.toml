@@ -332,11 +332,11 @@ see = ["interrupts", "async", "millis-pattern"]
 id = "timers"
 title = "Timers"
 ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|timer interrupt|measure time|stopwatch"
-say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. millis and micros in the Liyab libraries read one that has run since the board started."
+say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. milsec and micsec in the Liyab libraries read one that has run since the board started."
 more = '''
-let started = millis();
+let started = milsec();
 // ...
-let took = millis() - started;
+let took = milsec() - started;
 '''
 lesson = "time-and-printing"
 manner = "time"
@@ -345,7 +345,7 @@ see = ["millis-pattern", "pwm", "clock"]
 [[note]]
 id = "millis-pattern"
 title = "Doing two things without waiting"
-ask = "millis|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
+ask = "millis|milsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
 say = "A wait stops everything. To blink a light and still watch a button, do not wait: note the time, and each time round the loop ask whether enough has passed. The Liyab libraries have a word that keeps the time for you, Every. Past two or three jobs, async tasks say the same thing more plainly."
 more = '''
 let mut blink = Every::ms(500);
@@ -492,7 +492,7 @@ see = ["i2c", "uart", "shift-register"]
 id = "one-wire"
 title = "1-Wire"
 ask = "1-wire|one wire|onewire|ds18b20|dallas|single wire sensor|4.7k resistor"
-say = "1-Wire carries data and can even carry power on a single wire, with a 4.7 kilohm pull-up on it. Each part has a number of its own burnt in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with."
+say = "1-Wire carries data and can even carry power on a single wire, with a 4.7 kilohm pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with."
 more = '''
 let mut thermometer = Ds18b20::new(board.pin(PIN_A));
 if let Some(reading) = thermometer.read() {
@@ -643,7 +643,7 @@ ask = "ldr|photoresistor|thermistor|potentiometer|soil moisture|gas sensor|mq2|a
 say = "Many simple sensors are a resistor that changes: with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply, and a little arithmetic or a table turns it into the thing measured."
 more = '''
 let knob = board.analog(PIN_A);
-let share = knob.per_mille(); // 0 to 1000
+let share = knob.per_thousand(); // 0 to 1000
 '''
 lesson = "a-knob"
 manner = "wire"
@@ -653,7 +653,7 @@ see = ["adc", "voltage-divider", "noise"]
 id = "distance"
 title = "Measuring distance by sound"
 ask = "ultrasonic|hc-sr04|distance sensor|measure distance|echo|trigger|sonar|range finder"
-say = "An ultrasonic sensor sends a click too high to hear and times the echo. Sound covers about a third of a millimetre in a microsecond, there and back, so the time gives the distance. The HC-SR04 answers at 5 volts: its echo line needs a divider before a 3.3 volt pin."
+say = "An ultrasonic sensor sends a click too high to hear and times the echo. Sound covers about a third of a millimeter in a microsecond, there and back, so the time gives the distance. The HC-SR04 answers at 5 volts: its echo line needs a divider before a 3.3 volt pin."
 more = '''
 let mut sonar = Ultrasonic::new(board.pin(PIN_A), board.pin(PIN_B));
 if let Some(distance) = sonar.distance_cm() {
@@ -666,11 +666,11 @@ see = ["how-distance", "levels", "voltage-divider"]
 
 [[note]]
 id = "neopixel"
-title = "Coloured lights on one wire"
-ask = "neopixel|ws2812|rgb led strip|addressable led|led strip|pixel|colour led on board|sk6812"
-say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its colour as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light: there, the Liyab libraries let you give it a colour."
+title = "Colored lights on one wire"
+ask = "neopixel|ws2812|rgb led strip|addressable led|led strip|pixel|color led on board|sk6812"
+say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light: there, the Liyab libraries let you give it a color."
 more = '''
-board.led.colour(255, 60, 0);
+board.led.color(255, 60, 0);
 '''
 lesson = "the-light"
 manner = "wire"
@@ -690,9 +690,9 @@ manner = "count"
 see = ["floats", "division", "overflow"]
 
 [[note]]
-id = "optimisation"
+id = "optimization"
 title = "The size and speed of a build"
-ask = "optimize|optimisation|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster"
+ask = "optimize|optimization|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster"
 say = "The compiler can build for speed, for size, or for easy debugging. Liyab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in: formatting floats and large tables are the usual weight."
 lesson = "what-a-build-says"
 manner = "tool"
@@ -710,7 +710,7 @@ see = ["upload", "crates"]
 [[note]]
 id = "ports"
 title = "Ports"
-ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognised|not recognized|computer does not see the board|no board shows"
+ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognized|not recognized|computer does not see the board|no board shows"
 say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it. No port at all usually means the cable."
 lesson = "the-bar-at-the-top"
 manner = "tool"

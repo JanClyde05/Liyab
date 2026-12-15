@@ -88,7 +88,7 @@ title = "Pins, buses and parts, one by one"
 about = "Each peripheral and each common module: how it works, the wiring, the sums, and a program that is built before it is shown. The order of impl Rust for ESP32 and of Discovery."
 planned = [
   "An SD card: reading and writing files",
-  "A colour display (ST7789) with mipidsi",
+  "A color display (ST7789) with mipidsi",
   "RFID: MIFARE memory and access",
   "Addressable LEDs (WS2812)",
   "An infrared remote: receiving and sending",
@@ -98,7 +98,7 @@ planned = [
   "USB: the board as a keyboard",
   "DMA: moving data without the processor",
   "An e-paper display",
-  "LoRa with an SX1278 (Ra-02): two boards, kilometres apart",
+  "LoRa with an SX1278 (Ra-02): two boards, kilometers apart",
 ]
 
 [[shelf]]
@@ -203,7 +203,7 @@ planned = [
   "Arduino Uno in Rust: what is different from a sketch in C",
   "Uno: blink and serial",
   "Uno: analog in, PWM out",
-  "Uno: timers, and writing millis yourself",
+  "Uno: timers, and counting milliseconds yourself",
   "Uno: interrupts",
   "Uno: EEPROM",
   "Uno: I2C and SPI",
@@ -308,7 +308,7 @@ planned = [
   "A bootloader",
   "Firmware updates that cannot brick a device",
   "A file system on flash",
-  "Wear levelling",
+  "Wear leveling",
   "Power: from milliamps to microamps",
   "Real time: latency, jitter, and proving a deadline",
   "Priority inversion",

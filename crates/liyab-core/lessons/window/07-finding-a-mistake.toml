@@ -16,12 +16,12 @@ say = "Do not stare at it. Choose the one value the pause depends on, and watch 
 focus = [17, 17]
 
 [[step]]
-say = "Step through the first blink. The light has gone on and off, and now comes the test: is blinks three? Look at blinks in the panel. It is nought, so the pause is skipped."
+say = "Step through the first blink. The light has gone on and off, and now comes the test: is blinks three? Look at blinks in the panel. It is zero, so the pause is skipped."
 show = "sim.values"
 act = "debug\nadvance 8"
 
 [[step]]
-say = "A second blink, and a third. blinks is still nought. The test asks whether it is three, and it never will be."
+say = "A second blink, and a third. blinks is still zero. The test asks whether it is three, and it never will be."
 show = "sim.values"
 act = "debug\nadvance 20"
 

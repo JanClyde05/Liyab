@@ -582,10 +582,10 @@
   "alike": 0.997
  },
  "the-chip-talks-back/2": {
-  "mark": "6dc98611afd886e60b86",
-  "heard": "Count is a number that starts at 0 and grows by 1 each time round. Millie's gives the thousandths of a second since the board started, so each line also says when it was written.",
+  "mark": "3bdb00ed2428929fe441",
+  "heard": "COUNT is a number that starts at zero and grows by one each time round. MILSEC, short for milliseconds, gives the thousandths of a second since the board started, so each line also says when it was written.",
   "by": "small.en",
-  "alike": 0.972
+  "alike": 1.0
  },
  "the-chip-talks-back/3": {
   "mark": "f3f8dba2af2369b3a563",
@@ -1154,9 +1154,10 @@
   "alike": 1.0
  },
  "the-rp2040/1": {
-  "mark": "9dd0d2fc0199a3cccdc0",
-  "heard": "The Pico and the RP2040 Zero carry the same chip. The Zero is the size of a thumbnail and has a colored light. The Pico is longer, with a plain green light and more pins.",
-  "alike": 0.996
+  "mark": "34743ba06d5910b7ed54",
+  "heard": "The Pico and the RP2040 Zero carry the same chip. The Zero is the size of a thumbnail and has a colored light. The Pico is longer with a plain green light and more pins.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "the-rp2040/2": {
   "mark": "e2d4bfb992fe002d8059",
@@ -1164,14 +1165,16 @@
   "alike": 1.0
  },
  "the-rp2040/3": {
-  "mark": "e2925eca8697a3fd88a9",
-  "heard": "The light of the zero does not want a level. It wants its color as a train of exact pulses, each shorter than a millionth of a second.",
-  "alike": 1.0
+  "mark": "8e6a7f54f3f95d5120f5",
+  "heard": "The light of the zero does not want to level. It wants its color as a train of exact pulses, each shorter than a millionth of a second.",
+  "by": "small.en",
+  "alike": 0.985
  },
  "the-rp2040/4": {
-  "mark": "bc1da08e91e1c807090c",
-  "heard": "With the kit it is one line, how much red, green and blue each from not to 255. On the Pico, with its plain light, any color but black switches the light on.",
-  "alike": 0.947
+  "mark": "8babf101bf29b7622e5d",
+  "heard": "With the kit it is one line, how much red, green, and blue, each from 0 to 255. On the Pico, with its plain light, any color but black switches the light on.",
+  "by": "small.en",
+  "alike": 0.958
  },
  "the-rp2040/5": {
   "mark": "6968502c9515a5fcfa9d",
@@ -1284,9 +1287,10 @@
   "alike": 1.0
  },
  "the-rp2040-without-the-kit/1": {
-  "mark": "f7ef4378469b98f43a74",
-  "heard": "The light of this sketch is one of your own on a spare pin with its resistor. The colored light of the zero would need a page of its own.",
-  "alike": 0.995
+  "mark": "3b9e4b64555543fcabf1",
+  "heard": "The light of this sketch is one of your own, on a spare pin, with its resistor. The colored light of the zero would need a page of its own.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "the-rp2040-without-the-kit/2": {
   "mark": "1a6917ff6a7d91b3cfde",
@@ -2419,9 +2423,10 @@
   "alike": 1.0
  },
  "a-joystick/2": {
-  "mark": "520164fc4eec15b0095c",
-  "heard": "At rest, the stick is in the middle, so both readings are about half a full. This function moves the middle to not. It gives a place from minus 100 to plus 100. Its type is I32, a number that can be negative.",
-  "alike": 0.981
+  "mark": "5502c100df33da538a76",
+  "heard": "At rest, the stick is in the middle, so both readings are about half a full. This function moves the middle to zero. It gives a place from minus 100 to plus 100. Its type is I32, a number that can be negative.",
+  "by": "small.en",
+  "alike": 0.99
  },
  "a-joystick/3": {
   "mark": "7ea190df214684f80efa",
@@ -2459,9 +2464,10 @@
   "alike": 1.0
  },
  "soil-moisture/3": {
-  "mark": "3bbeb5daf0a14c7c2403",
-  "heard": "The readings are taken as I32, a type that can go below naught. With unsigned numbers, taking a larger value from a smaller one does not give a small negative number. It gives nonsense.",
-  "alike": 0.993
+  "mark": "4f3ab2bbf6bddc718bdb",
+  "heard": "The readings are taken as I32, a type that can go below zero. With unsigned numbers, taking a larger value from a smaller one does not give a small negative number. It gives nonsense.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "soil-moisture/4": {
   "mark": "fe3e75505905ab04dce4",
@@ -2554,9 +2560,10 @@
   "alike": 1.0
  },
  "debouncing/2": {
-  "mark": "e850bb1bdc1859e09796",
-  "heard": "While the pin agrees with what is believed, the count stays at naught. A bounce makes the pin disagree for a millisecond or two and then agree again, and the count starts over.",
-  "alike": 0.993
+  "mark": "6d5e8ed57a0d411a20d8",
+  "heard": "While the pin agrees with what is believed, the count stays at zero. A bounce makes the pin disagree for a millisecond or two, and then agree again, and the count starts over.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "debouncing/3": {
   "mark": "c1bf3cc2e8c224f4902b",
@@ -2714,18 +2721,21 @@
   "alike": 1.0
  },
  "an-rgb-led/0": {
-  "mark": "5c5e90779af4ab1199a2",
+  "mark": "bad8053fb6d0977ca2f4",
   "heard": "An RGB LED is 3 LEDs in one case, red, green, and blue. The eye mixes them. Red and green together look yellow, all three look white, and by dimming each of them, any color can be made.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-rgb-led/1": {
-  "mark": "07b7104b814d283be436",
-  "heard": "Each color in this list is three shares. How much red, green, and blue each from zero to 100?",
+  "mark": "e618924be9adb760ab71",
+  "heard": "Each color in this list is three shares. How much red, green, and blue, each from 0 to 100.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-rgb-led/2": {
-  "mark": "c15114d3cfa7d44bdeb7",
-  "heard": "One timer, three channels. Each color gets a pin of its own and a duty of its own.",
+  "mark": "56a27663ec3910d3e6c2",
+  "heard": "One-timer, three channels. Each color gets a pin of its own and a duty of its own.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-rgb-led/3": {
@@ -2734,18 +2744,21 @@
   "alike": 1.0
  },
  "an-rgb-led/4": {
-  "mark": "f0e82c4e6a6b7ee6a506",
+  "mark": "02f5c0b99421a9fb06e9",
   "heard": "The kind used here has a common cathode. Its longest leg goes to ground, and each color has its own resistor. With a common anode, the long leg goes to 3.3 volts, and everything is turned over. Zero is full, and 100 is off.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-rgb-led/5": {
-  "mark": "a1497db30ccb2af39644",
-  "heard": "Verify it on a board the LED steps through six colors.",
+  "mark": "f9f232722aef81fdf8e1",
+  "heard": "Verify it, on a board the LED steps through six colors.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-rgb-led/6": {
-  "mark": "4f28a6761dbf62f1169d",
+  "mark": "b1cae310aefe49af2290",
   "heard": "A screen works the same way. Every dot is three small lights, and every color is three numbers.",
+  "by": "small.en",
   "alike": 1.0
  },
  "a-buzzer/0": {
@@ -2769,9 +2782,10 @@
   "alike": 1.0
  },
  "a-buzzer/4": {
-  "mark": "0e34eca6e36b16daacf6",
-  "heard": "A rest is a note of frequency knot. The pin is left alone for that long.",
-  "alike": 0.964
+  "mark": "fec2df744597fdfca032",
+  "heard": "A rest is a note of frequency zero. The pin is left alone for that long.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "a-buzzer/5": {
   "mark": "c027ed0130c575ace82a",
@@ -2875,9 +2889,10 @@
   "alike": 1.0
  },
  "a-stepper-motor/1": {
-  "mark": "32b2b460c90dea9d41b5",
-  "heard": "This is the order for the small 28BYJ48, eight patterns called half steps. First one coil, then that coil and its neighbor, then the neighbor alone and so on round.",
-  "alike": 0.992
+  "mark": "6a4372f03bf290839c2d",
+  "heard": "This is the order for the small 28BYJ48, eight patterns called half steps. First one coil, then that coil and its neighbor, then the neighbor alone, and so on round.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "a-stepper-motor/2": {
   "mark": "d6606aa5e93892a35bbc",
@@ -2885,9 +2900,10 @@
   "alike": 1.0
  },
  "a-stepper-motor/3": {
-  "mark": "b5a8478d7c131be24c84",
-  "heard": "Add is where in the pattern the motor stands. Forward's adds one. Backward's adds seven, which after the remainder of eight is the same as taking one away without ever going below naught.",
-  "alike": 0.982
+  "mark": "ae3c4ebf149140ebb258",
+  "heard": "Add is where in the pattern the motor stands. Forwards adds one. Backwards adds seven, which after the remainder of eight is the same as taking one away without ever going below zero.",
+  "by": "small.en",
+  "alike": 0.989
  },
  "a-stepper-motor/4": {
   "mark": "c7ae0a5efd730432cb47",
@@ -3010,8 +3026,9 @@
   "alike": 1.0
  },
  "distance-by-sound/5": {
-  "mark": "fd6a3e4a1f2b21cf6d5f",
-  "heard": "Sound travels 343 meters a second in air, which is 0.343 millimeters each microsecond. It went there and back, so the distance is half of that. The time, times 343, divided by 2,000.",
+  "mark": "23d6f7b619eff87b3490",
+  "heard": "Sound travels 343 meters a second in air, which is 0.343 millimeters each microsecond. It went there and back, so the distance is half of that. The time, times 343, divided by 2000.",
+  "by": "small.en",
   "alike": 1.0
  },
  "distance-by-sound/6": {
@@ -3020,9 +3037,10 @@
   "alike": 1.0
  },
  "distance-by-sound/7": {
-  "mark": "f17c395b637190c05b7b",
-  "heard": "Verify it. On a board, the serial monitor would show the distance to your hand in millimeters five times a second.",
-  "alike": 1.0
+  "mark": "9b47f711fcbf366e8115",
+  "heard": "Verify it. On a board, the serial monitor would show the distance to your hand in millimeters,",
+  "by": "small.en",
+  "alike": 0.92
  },
  "distance-by-sound/8": {
   "mark": "9662f05f8f73c4420fd2",
@@ -3050,14 +3068,16 @@
   "alike": 1.0
  },
  "a-rotary-encoder/4": {
-  "mark": "2c43fea92ab3543ee6b4",
-  "heard": "Place keeps the count. It is an I-32 because it goes below knot when the knob is turned back.",
-  "alike": 0.973
+  "mark": "8e9398b178b41e1fa92e",
+  "heard": "Place keeps the count. It is an I-32 because it goes below zero when the knob is turned back.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "a-rotary-encoder/5": {
-  "mark": "57b379d01d2f5255a2ab",
-  "heard": "Pressing the knob down closes a third switch. Read like any button. Here it sets the count back to naught.",
-  "alike": 0.988
+  "mark": "11a1e927e8f93795998f",
+  "heard": "Pressing the knob down closes a third switch, read like any button. Here it sets the count back to zero.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "a-rotary-encoder/6": {
   "mark": "61be9d8ba7ed3846dbd5",
@@ -3180,8 +3200,9 @@
   "alike": 1.0
  },
  "a-dht22/7": {
-  "mark": "f96889c20bac005ecc5f",
-  "heard": "The first two bytes are the humidity in tenths of a percent, the next two the temperature in tenths of a degree. The top bit of the temperature marks a value below naught.",
+  "mark": "d4eb8397e6a0d766102c",
+  "heard": "The first two bytes are the humidity intents of a percent, the next two the temperature intents of a degree. The top bit of the temperature marks a value below zero.",
+  "by": "small.en",
   "alike": 0.992
  },
  "a-dht22/8": {
@@ -3200,9 +3221,10 @@
   "alike": 1.0
  },
  "a-four-digit-display/1": {
-  "mark": "2dad044e2e42148c17f1",
-  "heard": "A figure is a pattern of strokes, one bit for each. Hex 3F lights six of them, all but the middle one, a knot. The table holds the patterns for the ten figures.",
-  "alike": 0.983
+  "mark": "b246a112f33645f9ee26",
+  "heard": "A figure is a pattern of strokes, one bit for each. Hex 3F lights six of them, all but the middle one, a zero. The table holds the patterns for the ten figures.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "a-four-digit-display/2": {
   "mark": "3963929aa87b6e78f307",
@@ -3550,9 +3572,10 @@
   "alike": 1.0
  },
  "reading-a-register/4": {
-  "mark": "ecb0b555141507466d87",
-  "heard": "to write a register, send its number, and then what should go into it. This part sleeps after power on, a knot in its power register wakes it.",
-  "alike": 0.982
+  "mark": "34c2d75f9d6e2230d6f6",
+  "heard": "To write a register, send its number, and then what should go into it. This part sleeps after power on. A zero in its power register wakes it.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "reading-a-register/5": {
   "mark": "d51ca26915f5783037bc",
@@ -3615,9 +3638,10 @@
   "alike": 1.0
  },
  "aht20/2": {
-  "mark": "65df4b553b186714737c",
-  "heard": "Six bytes come back. The first is a status. Its top bit says the sensor is still busy. The ampersand keeps only that one bit, and the result is compared with not.",
-  "alike": 0.988
+  "mark": "7034dd871e030cdec991",
+  "heard": "Six bytes come back. The first is a status. Its top bit says the sensor is still busy. The ampersand keeps only that one bit, and the result is compared with zero.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "aht20/3": {
   "mark": "1de7fdde8185ac888be5",
@@ -3645,9 +3669,10 @@
   "alike": 1.0
  },
  "mpu6050/1": {
-  "mark": "6d0435ec6d290c60db97",
-  "heard": "After power on it sleeps, riding not to its power register wakes it.",
-  "alike": 0.946
+  "mark": "00f287bdfc18b4efa071",
+  "heard": "After power on it sleeps, riding zero to its power register wakes it.",
+  "by": "small.en",
+  "alike": 0.971
  },
  "mpu6050/2": {
   "mark": "d081b2668e2c0368d89b",
@@ -3700,9 +3725,10 @@
   "alike": 0.991
  },
  "a-real-time-clock/4": {
-  "mark": "d6de4dc8dffb263abe3a",
-  "heard": "The colon, a knot and a two in the braces mean two places with a knot in front were needed. So five past nine is printed as zero nine colon zero five and not as nine colon five.",
-  "alike": 0.96
+  "mark": "7adfb2ae395c78dc12e7",
+  "heard": "The colon is zero and a two in the braces mean, two places with a zero in front where needed. So five past nine is printed as zero nine, colon, zero five, and not as nine, colon, five.",
+  "by": "small.en",
+  "alike": 0.986
  },
  "a-real-time-clock/5": {
   "mark": "4fbf3713352c9264509e",
@@ -3735,8 +3761,9 @@
   "alike": 0.996
  },
  "an-oled-display/3": {
-  "mark": "9a579de08b7897cb21c5",
+  "mark": "255ad3c1e66b97b3b352",
   "heard": "Letters need a font and a color. This font is six dots wide and ten high. On a screen with one color, a dot is either on or off.",
+  "by": "small.en",
   "alike": 1.0
  },
  "an-oled-display/4": {
@@ -4004,41 +4031,6 @@
   "heard": "Verify it. On a board, each of the four buttons lights the LED beside it.",
   "alike": 1.0
  },
- "a-colour-sensor/0": {
-  "mark": "997ace3a90a3f030fb72",
-  "heard": "This sensor has four small light sensors side by side. One sees all light. The others look through a red, a green, and a blue filter. From the four readings, a program can say what color the thing in front of it has.",
-  "alike": 1.0
- },
- "a-colour-sensor/1": {
-  "mark": "24f633cea572a5717350",
-  "heard": "This part wants a mark on every register number, the top bit set, to say that this byte is a command. So the constant command is joined to each number with the bar.",
-  "alike": 1.0
- },
- "a-colour-sensor/2": {
-  "mark": "2c524dbc076e2f0982ba",
-  "heard": "It is switched on in two steps with a short weight between, first its power, then its measuring. Then it is told for how long to gather light and how sensitive to be.",
-  "alike": 0.984
- },
- "a-colour-sensor/3": {
-  "mark": "ae4d539d0ddaf9ff2f9a",
-  "heard": "The four readings are eight bytes in a row. A second mark in the command tells the sensor to move on by itself from one register to the next, so one read fetches them all.",
-  "alike": 1.0
- },
- "a-colour-sensor/4": {
-  "mark": "1a503f40286b71418de0",
-  "heard": "This part sends the low byte first, the other way round from most of the sensors before. From LE bytes puts them together, lives for little end first. The datasheet says which way apart does it.",
-  "alike": 0.99
- },
- "a-colour-sensor/5": {
-  "mark": "18a719b46cb1888e2c70",
-  "heard": "A raw number depends on how bright the lamp is. A share does not, so each color is given as a percentage of all the light. A red apple gives a large share of red, whether the room is bright or dim.",
-  "alike": 1.0
- },
- "a-colour-sensor/6": {
-  "mark": "c7817d2edce926febed9",
-  "heard": "Verify it. On a board, hold colored paper in front of the sensor and watch the three shares change.",
-  "alike": 0.993
- },
  "a-compass/0": {
   "mark": "341c8f2be9db421d8a06",
   "heard": "The earth is a weak magnet, and this sensor can feel it. It measures the field along three axes. Lying flat, two of them are enough to say which way the board points. Accompass with no needle.",
@@ -4125,9 +4117,10 @@
   "alike": 1.0
  },
  "memory-that-survives/3": {
-  "mark": "daa74d0ca87141ecf1b4",
-  "heard": "A chip that was never written holds all ones in every byte. Read as a number, that is the largest U32 there is. The sketch takes that to mean, nothing here yet, begin at naught.",
-  "alike": 0.993
+  "mark": "6ab1e8a792993f947d57",
+  "heard": "A chip that was never written holds all ones in every byte. Read as a number, that is the largest U32 there is. The sketch takes that to mean, nothing here yet begin at zero.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "memory-that-survives/4": {
   "mark": "278db48a94d20f5b3a2a",
@@ -4490,9 +4483,10 @@
   "alike": 0.996
  },
  "dust-in-the-air/5": {
-  "mark": "1b71fb050077b3d8695e",
-  "heard": "then the numbers are picked out by their place in the frame. PM 2.5 counts the particles smaller than 2 1⁄2 of a millimeter in micrograms in a cubic meter of air.",
-  "alike": 0.916
+  "mark": "1f0a1b85c9ec80b22be2",
+  "heard": "then the numbers are picked out by their place in the frame. PM2.5 counts the particles smaller than 2.5 thousandths of a millimeter in micrograms in a cubic meter of air.",
+  "by": "small.en",
+  "alike": 0.965
  },
  "dust-in-the-air/6": {
   "mark": "8ae5d957f7beb9494e0e",
@@ -4550,19 +4544,22 @@
   "alike": 1.0
  },
  "choosing-and-repeating/2": {
-  "mark": "eecc477c044eeb47d1ab",
-  "heard": "If chooses, the percent sign gives the remainder of a division, so the remainder of round divided by 2 is not for even rounds. The two equal signs ask whether two things are the same, and the answer is true or false.",
-  "alike": 0.988
+  "mark": "c3d9fa3df917b3f675b4",
+  "heard": "If chooses, the percent sign gives the remainder of a division, so the remainder of round divided by two is zero for even rounds. The two equal signs ask whether two things are the same, and the answer is true or false.",
+  "by": "small.en",
+  "alike": 0.997
  },
  "choosing-and-repeating/3": {
-  "mark": "a3c2e680033df2c0e7d3",
-  "heard": "for repeats once for each item of something. Not two dots, three is a range, zero, one, and two. It stops before the three. That surprises everybody once.",
-  "alike": 0.986
+  "mark": "d476b8a88c392e40699b",
+  "heard": "for repeats once for each item of something. Zero, two dots, three is a range, zero, one, and two. It stops before the three. That surprises everybody once.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "choosing-and-repeating/4": {
-  "mark": "15ab98cbe3793bb90095",
-  "heard": "while repeats for as long as its question stays true. Here it counts left down to not. If the question is false at the start, the body does not run at all.",
-  "alike": 0.988
+  "mark": "88569f7f9e532bd52687",
+  "heard": "while repeats for as long as its question stays true. Here it counts left down to zero. If the question is false at the start, the body does not run at all.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "choosing-and-repeating/5": {
   "mark": "3bda7674283f4164e656",
@@ -4570,14 +4567,16 @@
   "alike": 1.0
  },
  "choosing-and-repeating/6": {
-  "mark": "c9bc62b110467e457727",
-  "heard": "In some languages, a number can stand in for yes and no, not as no, anything else is yes. I have taken the comparison out of the if. Verify and see what Rust thinks of that.",
-  "alike": 0.981
+  "mark": "f2c6c3941863167b6709",
+  "heard": "In some languages, a number can stand in for yes and no. Zero is no, anything else is yes. I have taken the comparison out of the if. Verify and see what Rust thinks of that.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "choosing-and-repeating/7": {
-  "mark": "36fa8c9c832196708e89",
-  "heard": "Rust wants a real, true, or false after if. It will not guess what you mean by a bare number, because that guess is behind many old bugs. Put the comparison back, the two equals signs and a not after the two, then verify.",
-  "alike": 0.991
+  "mark": "f692ff5f9d5600fdf3f8",
+  "heard": "Rust wants a real, true, or false after-if. It will not guess what you mean by a bare number, because that guess is behind many old bugs. Put the comparison back, the two equal signs and a zero after the two. Then verify.",
+  "by": "small.en",
+  "alike": 0.997
  },
  "choosing-and-repeating/8": {
   "mark": "cf5d1bce2e29833b44a8",
@@ -4590,9 +4589,10 @@
   "alike": 1.0
  },
  "tuples-and-arrays/1": {
-  "mark": "e5a118bb6076d5e2187f",
-  "heard": "A tuple holds a few values which may be of different kinds in round brackets. This one is a number and a piece of text. The parts have no names, they are reached by their place dot-not dot-one.",
-  "alike": 0.99
+  "mark": "626459caa81bd8b2e138",
+  "heard": "A tuple holds a few values, which may be of different kinds, in round brackets. This one is a number and a piece of text. The parts have no names, they are reached by their place, .0, .1.",
+  "by": "small.en",
+  "alike": 0.979
  },
  "tuples-and-arrays/2": {
   "mark": "0788111508f7adf5ee27",
@@ -4605,9 +4605,10 @@
   "alike": 0.981
  },
  "tuples-and-arrays/4": {
-  "mark": "73bcb9cec56826ad6cf5",
-  "heard": "A place in an array is reached with square brackets, counting from not. The number in the brackets is a U size, the type rust uses for places and sizes.",
-  "alike": 0.988
+  "mark": "d57fef6d1d9db0b0714d",
+  "heard": "A place in an array is reached with square brackets, counting from zero. The number in the brackets is a U size. The type Rust uses for places and sizes.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "tuples-and-arrays/5": {
   "mark": "3bbe9258d0edd28011bd",
@@ -4650,9 +4651,10 @@
   "alike": 1.0
  },
  "slices/2": {
-  "mark": "04431844240ae3956980",
-  "heard": "A slice can be empty and the mean of nothing would be a division by not, so that case is dealt with first.",
-  "alike": 0.982
+  "mark": "7abffb23f26dc089bef8",
+  "heard": "A slice can be empty, and the mean of nothing would be a division by zero. So that case is dealt with first.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "slices/3": {
   "mark": "f6aa52788739239fa078",
@@ -5240,9 +5242,10 @@
   "alike": 1.0
  },
  "iterators/5": {
-  "mark": "0f2b3a5cc4085dc63614",
-  "heard": "A for loop is built on iterators too. Windows hands out every pair of neighbors and enumerate ads the place of each. Here they find where the readings fell.",
-  "alike": 0.992
+  "mark": "68bfa8a2cd3af04b47dd",
+  "heard": "A for loop is built on iterators, too. Windows hands out every pair of neighbors and enumerate ads the place of each. Here they find where the readings fell.",
+  "by": "small.en",
+  "alike": 0.996
  },
  "iterators/6": {
   "mark": "65852ed0f03612410a6d",
@@ -5410,9 +5413,10 @@
   "alike": 1.0
  },
  "integer-overflow/5": {
-  "mark": "19c02dd6f6382859034d",
-  "heard": "And a plain plus, Rust can check every sum and stop the program when one overflows and in a test build it does. The fast build that goes onto a chip does not check and the number quietly goes round. So where an edge can be reached, do not leave it to chance. Say which behavior you mean.",
-  "alike": 0.983
+  "mark": "063529530dd7ba2c3469",
+  "heard": "and a plain plus, Rust can check every sum and stop the program when one overflows and in a test build it does. The fast build that goes onto a chip does not check and the number quietly goes round. So where an edge can be reached, do not leave it to chance. Say which behavior you mean.",
+  "by": "small.en",
+  "alike": 1.0
  },
  "integer-overflow/6": {
   "mark": "4a87dfc060f4ca716d26",
@@ -6002,19 +6006,19 @@
   "alike": 1.0
  },
  "the-light/1": {
-  "mark": "42cf404673f471b2e760",
+  "mark": "4a2dced2ed5f971be003",
   "heard": "Some boards have a light that shows colors. Color takes three numbers from 0 to 255. How much red, how much green, how much blue. On a board with a plain light, anything but black simply switches it on.",
   "by": "small.en",
-  "alike": 0.947
+  "alike": 0.968
  },
  "the-light/2": {
-  "mark": "5b2b9b72ac38b74e116c",
+  "mark": "dd25e8c0b54a4031c3a9",
   "heard": "His color says which kind your board has, so that one's sketch does the right thing on both.",
   "by": "small.en",
   "alike": 0.95
  },
  "the-light/3": {
-  "mark": "8b2024b0721d8b7db451",
+  "mark": "fb1854efcb2bb523e5a1",
   "heard": "These are the colors it goes through. The numbers are small on purpose. A light of this kind at full strength is uncomfortably bright.",
   "by": "small.en",
   "alike": 1.0
@@ -6086,16 +6090,16 @@
   "alike": 1.0
  },
  "analog-input/1": {
-  "mark": "528abc0e096f68fd50d8",
-  "heard": "millivolts gives the voltage in thousandths of a volt. A chip that runs on 3.3 volts measures from not up to about that.",
+  "mark": "ebbc189f238800f3719e",
+  "heard": "millivolts gives the voltage in thousandths of a volt. A chip that runs on 3.3 volts measures from zero up to about that.",
   "by": "small.en",
-  "alike": 0.955
+  "alike": 0.969
  },
  "analog-input/2": {
-  "mark": "bc905c7c28b70678d8e0",
-  "heard": "per mil gives the same reading as a share of full scale from not to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned.",
+  "mark": "6073c6b973e9e5822acd",
+  "heard": "Per thousand gives the same reading as a share of full scale, from zero to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned.",
   "by": "small.en",
-  "alike": 0.982
+  "alike": 1.0
  },
  "analog-input/3": {
   "mark": "5ec9bde9021233a4ac6a",
@@ -6104,10 +6108,10 @@
   "alike": 1.0
  },
  "analog-input/4": {
-  "mark": "0e88a4072b82b3831fb6",
+  "mark": "1f2713021bd40c9a066c",
   "heard": "To take a number from one range to another, there is scale. Scale of the share, from 0 to 1,000 to 0 to 180, turns a knob into the angle of a servo.",
   "by": "small.en",
-  "alike": 0.838
+  "alike": 0.892
  },
  "analog-input/5": {
   "mark": "268e97b19aaacbd5ba2a",
@@ -6122,10 +6126,10 @@
   "alike": 1.0
  },
  "time-and-printing/0": {
-  "mark": "e45bb1a8494676a910da",
-  "heard": "Four words tell time. Wait M S waits so many thousandths of a second, and wait U S so many millionths. Millers and micros say how long the board has been running.",
+  "mark": "06c49789ad9113f57b87",
+  "heard": "Four words tell time. Wait MS waits so many thousandths of a second, and wait US so many millionths. Milsec and Mixec say how long the board has been running. Milsec in thousandths of a second, Mixec in millionths.",
   "by": "small.en",
-  "alike": 0.988
+  "alike": 0.982
  },
  "time-and-printing/1": {
   "mark": "16d47864ef3c1658b6a5",
@@ -6134,10 +6138,10 @@
   "alike": 1.0
  },
  "time-and-printing/2": {
-  "mark": "dfc7f15414254e59c0af",
-  "heard": "While a sketch waits, it does nothing else. For a blink, that is fine. When a program must watch a button while it waits, compare Millie's with the time you wrote down and do not wait at all.",
+  "mark": "3da5a7dbdba913a48eb7",
+  "heard": "While a sketch waits, it does nothing else. For a blink, that is fine. When a program must watch a button while it waits, compare Milsec with the time you wrote down and do not wait at all.",
   "by": "small.en",
-  "alike": 0.983
+  "alike": 0.986
  },
  "time-and-printing/3": {
   "mark": "288c8ac761a8d87969ef",
@@ -6146,10 +6150,10 @@
   "alike": 1.0
  },
  "time-and-printing/4": {
-  "mark": "3753003eb9dc3bd7e301",
-  "heard": "And there is random for games. Random of six gives a number from not to five. It is good for a dice and not for a secret.",
+  "mark": "3e5ee32aefaab2838b76",
+  "heard": "And there is random for games. Random of six gives a number from zero to five. It is good for a dice and not for a secret.",
   "by": "small.en",
-  "alike": 0.983
+  "alike": 1.0
  },
  "time-and-printing/5": {
   "mark": "8d1fdb235b721cbf1449",
@@ -6470,16 +6474,16 @@
   "alike": 1.0
  },
  "the-editor/2": {
-  "mark": "65efea6a65e2e2a1cf71",
+  "mark": "70b5f5e92cb37f57f066",
   "heard": "The colors are there to help you read. Words of the language, names, numbers, text, and comments each have their own. A comment is a note for people. The compiler skips it.",
   "by": "small.en",
   "alike": 1.0
  },
  "the-editor/3": {
-  "mark": "1176d6ab8ce73c35bba8",
-  "heard": "These make the text smaller and larger, from 60 to 300 percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, not, and 9 do the same from the keyboard.",
+  "mark": "4920e3449c48d6eaa9ec",
+  "heard": "These make the text smaller and larger, from 60 to 300 percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, zero and nine do the same from the keyboard.",
   "by": "small.en",
-  "alike": 0.961
+  "alike": 0.97
  },
  "the-editor/4": {
   "mark": "afcb5a27c31f379c102a",
@@ -6656,16 +6660,16 @@
   "alike": 0.972
  },
  "finding-a-mistake/2": {
-  "mark": "06109e2a6830184dd092",
-  "heard": "Step through the first blink. The light has gone on and off and now comes the test. Is Blinks 3? Look at blinks in the panel. It is not, so the pause is skipped.",
+  "mark": "c792d1386f34b323a418",
+  "heard": "Step through the first blink. The light has gone on and off and now comes the test. Is blinks three? Look at blinks in the panel. It is zero, so the pause is skipped.",
   "by": "small.en",
-  "alike": 0.988
+  "alike": 1.0
  },
  "finding-a-mistake/3": {
-  "mark": "3b4ad62455dfc6a34b32",
-  "heard": "A second blink and a third. Blinks is still not. The test asks whether it is three and it never will be.",
+  "mark": "e8b70f32157ee80f7a3c",
+  "heard": "A second blink and a third. Blinks is still zero. The test asks whether it is three and it never will be.",
   "by": "small.en",
-  "alike": 0.981
+  "alike": 1.0
  },
  "finding-a-mistake/4": {
   "mark": "21a2fd6e29ecfdc6090a",
@@ -6740,10 +6744,10 @@
   "alike": 1.0
  },
  "the-board-tab/1": {
-  "mark": "91d4d4bdabad2115b60e",
+  "mark": "320342200ebbe4f5a37d",
   "heard": "For a board whose pins I am sure of, there is a pin map, each pin with its number and what it can do, colored by kind. Pins that are not free to use are marked.",
   "by": "small.en",
-  "alike": 0.996
+  "alike": 1.0
  },
  "the-board-tab/2": {
   "mark": "8808d189b9a52da7ad2c",
@@ -6872,10 +6876,10 @@
   "alike": 1.0
  },
  "tools-and-keys/5": {
-  "mark": "94794bdf5825b35ab642",
-  "heard": "Control with plus and minus change the size of the text. Control and not puts it back, and control and nine fits it to the editor.",
+  "mark": "005fb3396a0421ff4d1f",
+  "heard": "Control with plus and minus change the size of the text. Control and zero puts it back, and control and nine fits it to the editor.",
   "by": "small.en",
-  "alike": 0.98
+  "alike": 1.0
  },
  "tools-and-keys/6": {
   "mark": "ded93085f46141d647cf",
@@ -7112,10 +7116,10 @@
   "alike": 0.98
  },
  "a-register-is-a-row-of-switches/3": {
-  "mark": "e2b96325d90fb23762f0",
-  "heard": "Now the pin is driven high, in the words of the libraries. Then the row is read and printed as 32 ones and knots. Each figure is one switch, and each switch is one pin, pin knot at the right end, and the higher pins to the left of it.",
+  "mark": "da7e525b11236360e24a",
+  "heard": "Now the pin is driven high, in the words of the libraries. Then the row is read, and printed as 32 ones and knots. Each figure is one switch, and each switch is one pin, pin zero at the right end, and the higher pins to the left of it.",
   "by": "small.en",
-  "alike": 0.974
+  "alike": 0.988
  },
  "a-register-is-a-row-of-switches/4": {
   "mark": "7ef158e052b490bb71bd",
@@ -7124,10 +7128,10 @@
   "alike": 1.0
  },
  "a-register-is-a-row-of-switches/5": {
-  "mark": "13e9beb022a3649fad74",
-  "heard": "Then the pin is driven low, and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with not. It is at the place of pin A.",
+  "mark": "84434f82b7b5457306f2",
+  "heard": "Then the pin is driven low, and the row is read again. One figure has changed between the two lines, and only one. Count from the right, beginning with zero. It is at the place of pin A.",
   "by": "small.en",
-  "alike": 0.985
+  "alike": 1.0
  },
  "a-register-is-a-row-of-switches/6": {
   "mark": "b77d6fe6b71529b90919",
@@ -7154,10 +7158,10 @@
   "alike": 1.0
  },
  "one-bit-at-a-time/1": {
-  "mark": "9c1824c7781c35927ccb",
-  "heard": "The row begins with two switches on, bit six and bit not. Bits are counted from the right, beginning with not.",
+  "mark": "2afbac64c98788aa6bec",
+  "heard": "The row begins with two switches on, bit six and bit zero. Bits are counted from the right, beginning with zero.",
   "by": "small.en",
-  "alike": 0.95
+  "alike": 1.0
  },
  "one-bit-at-a-time/2": {
   "mark": "d64f4b47bf791e78d627",
@@ -7166,16 +7170,16 @@
   "alike": 0.984
  },
  "one-bit-at-a-time/3": {
-  "mark": "e36d29b4e38daed2138a",
-  "heard": "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called, and it keeps a switch on only where both sides have a one. The number that was turned over has a knot at one place only, so only that switch goes off.",
+  "mark": "41375e33c3848de63725",
+  "heard": "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called, and it keeps a switch on only where both sides have a one. The number that was turned over has a zero at one place only, so only that switch goes off.",
   "by": "small.en",
-  "alike": 0.99
+  "alike": 1.0
  },
  "one-bit-at-a-time/4": {
-  "mark": "5c39d6c66ef0bf825d16",
-  "heard": "To flip a bit, use the little roof, which is called XOR, short for exclusive or… It changes a switch where the other side has a 1, and leaves it alone where the other side has a not.",
+  "mark": "295dbe116d82d32f079e",
+  "heard": "To flip a bit, use the little roof, which is called XOR, short for exclusive or… It changes a switch where the other side has a 1 and leaves it alone where the other side has a 0.",
   "by": "small.en",
-  "alike": 0.986
+  "alike": 1.0
  },
  "one-bit-at-a-time/5": {
   "mark": "0987a00e76f778bfc97e",
@@ -7208,16 +7212,16 @@
   "alike": 0.988
  },
  "blink-with-no-hal/1": {
-  "mark": "3144d473a04602bdd028",
-  "heard": "Three rows at three addresses that Liab wrote in for your chip. The first you know, what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A knot in either of them changes nothing, so one right changes one pin and no other.",
+  "mark": "3411ed5d751bc0ff9eb9",
+  "heard": "Three rows at three addresses that Liab wrote in for your chip. The first you know, what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A zero in either of them changes nothing, so one write changes one pin and no other.",
   "by": "small.en",
-  "alike": 0.966
+  "alike": 1.0
  },
  "blink-with-no-hal/2": {
-  "mark": "3386c49cea71e49542dc",
+  "mark": "582c9cdc421d45e89b62",
   "heard": "This is the switch we want, a one pushed left to the place of the pin. The line above it says which pin that is on your board. Where the board has a plain light, it is the pin of the light. Where the light is a colored one that wants data, it is pin A.",
   "by": "small.en",
-  "alike": 0.997
+  "alike": 1.0
  },
  "blink-with-no-hal/3": {
   "mark": "f1a7d2ad9bb6274c73bc",
@@ -7244,10 +7248,10 @@
   "alike": 1.0
  },
  "blink-with-no-hal/7": {
-  "mark": "7c3e204578dc891d12b1",
-  "heard": "On a real ESP32C3 supermini, the two lines differ at place 8, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a knot there. Whether the light of a board is lit by high or by low is in the board tab.",
+  "mark": "ce77d1d4c117a7b92238",
+  "heard": "On a real ESP32C3 supermini, the two lines differ at place 8, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a zero there. Whether the light of a board is lit by high or by low is in the board tab.",
   "by": "small.en",
-  "alike": 0.986
+  "alike": 1.0
  },
  "blink-with-no-hal/8": {
   "mark": "701d881433fd4ba24009",
@@ -7328,8 +7332,8 @@
   "alike": 0.975
  },
  "the-board-listens/4": {
-  "mark": "fc5e8da09f107085b345",
-  "heard": "Number reads the whole line as a number. Type 3 and the light flashes three times. Clamp keeps it between 0 and 20 so that a slip of the finger does not keep the light flashing for an hour.",
+  "mark": "f335b917969f2dccb382",
+  "heard": "Number reads the whole line as a number. Type three and the light flashes three times. Clamp keeps it between zero and 20 so that a slip of the finger does not keep the light flashing for an hour.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8156,8 +8160,8 @@
   "alike": 1.0
  },
  "ask/timers": {
-  "mark": "9640d28d4db941cf98cc",
-  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. Millis and micros in the Lyabbe libraries read one that has run since the board started.",
+  "mark": "3793be4d69052ea64b74",
+  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. MILSEC and MIXEC in the Liab libraries read one that has run since the board started.",
   "by": "small.en",
   "alike": 0.993
  },
@@ -8240,8 +8244,8 @@
   "alike": 0.998
  },
  "ask/one-wire": {
-  "mark": "90290a8c43d1c5311611",
-  "heard": "One wire carries data and can even carry power on a single wire, with a 4.7-kylone pull-up on it. Each part has a number of its own burnt in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with.",
+  "mark": "ec7973fff209a47970d5",
+  "heard": "One wire carries data and can even carry power on a single wire, with a 4.7-kylone pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with.",
   "by": "small.en",
   "alike": 0.983
  },
@@ -8336,10 +8340,10 @@
   "alike": 1.0
  },
  "ask/distance": {
-  "mark": "bd2d05ff63c4eae354ed",
+  "mark": "89fc1c97c8d753ed9f92",
   "heard": "An ultrasonic sensor sends a click too high to hear and times the echo. Sound covers about a third of a millimeter in a microsecond, there and back, so the time gives the distance. The HC-SR04 answers at 5 volts. Its echo line needs a divider before a 3.3 volt pin.",
   "by": "small.en",
-  "alike": 0.99
+  "alike": 1.0
  },
  "ask/neopixel": {
   "mark": "f3d116d73a53ce27c168",
@@ -8350,12 +8354,6 @@
  "ask/fixed-point": {
   "mark": "cca64a7c2c299a84bfba",
   "heard": "Keep a fraction as a whole number of a smaller unit, tenths of a degree, millivolts, thousandths. Multiply before you divide so nothing is lost, and use a wider type for the middle of the sum so it cannot overflow. It is exact, fast, and needs no float hardware.",
-  "by": "small.en",
-  "alike": 1.0
- },
- "ask/optimisation": {
-  "mark": "bba65d20308a9f2ac1cf",
-  "heard": "The compiler can build for speed, for size, or for easy debugging. Liab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in. Formatting floats and large tables are the usual weight.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8492,16 +8490,16 @@
   "alike": 1.0
  },
  "ask/lora": {
-  "mark": "fa8288d2b6c65976aebc",
+  "mark": "663340410407c62648ba",
   "heard": "Wi-Fi reaches some tens of meters. LoRa is a radio that trades speed for distance. A few bytes, sent slowly, heard kilometers away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams.",
   "by": "small.en",
-  "alike": 0.99
+  "alike": 1.0
  },
  "ask/rssi": {
-  "mark": "cddff9740880db50be66",
-  "heard": "Signal strength is given in dBm, a negative number. Nearer to not is stronger. Minus 50 is excellent, minus 70 is fair, and past minus 85, a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all.",
+  "mark": "d012e3dc5e786be6376a",
+  "heard": "Signal strength is given in dBm, a negative number. Nearer to zero is stronger. Minus 50 is excellent, minus 70 is fair. And past minus 85, a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all.",
   "by": "small.en",
-  "alike": 0.991
+  "alike": 1.0
  },
  "ask/wifi-power": {
   "mark": "cab2d5d0cb03b34834eb",
@@ -8618,10 +8616,10 @@
   "alike": 0.992
  },
  "ask/arduino-words": {
-  "mark": "1cbf6f7b5c689605a642",
-  "heard": "Pin mode and digital write become one pin taken from the board and told high or low. Digital read is is high. Delay is weight MS and millies is millies. Analog read is an analog pin asked for its millivolts. Serial, print line is print line with no begin and no baud rate to set.",
+  "mark": "b43ef8584b5f8dd19186",
+  "heard": "Pin mode and digital write become one pin taken from the board and told high or low. Digital read is is high. Delay is weight MS, and millis is milsec, short for milliseconds. Analog read is an analog pin asked for its millivolts. Serial, print line is print line, with no begin and no baud rate to set.",
   "by": "small.en",
-  "alike": 0.883
+  "alike": 0.979
  },
  "ask/arduino-types": {
   "mark": "f4af5f6d150381d11759",
@@ -9032,7 +9030,7 @@
   "alike": 1.0
  },
  "ask/board-esp32-c3-devkitm-1": {
-  "mark": "08e06f64e4c669046437",
+  "mark": "c89c4d10705750ecd191",
   "heard": "The ESP32C3DevKit M1 has the ESP32C3 chip, Espressif's own board for the ESP32C3. Its light is a color LED that wants data, not just a level. So a first blink uses an LED of your own.",
   "by": "small.en",
   "alike": 1.0
@@ -9122,10 +9120,10 @@
   "alike": 1.0
  },
  "ask/board-rp2040-zero": {
-  "mark": "a9ca7049d3073fdee4a5",
+  "mark": "a788106e299aac393946",
   "heard": "The WaveShare RP2040-0 has the RP2040 chip. The chip of the Raspberry Pi pico on a board the size of a thumbnail with a colored light. Hold boot while plugging it in and it is a drive.",
   "by": "small.en",
-  "alike": 0.997
+  "alike": 1.0
  },
  "ask/led-rp2040-zero": {
   "mark": "163c6a8a057908b752ad",
@@ -9385,18 +9383,6 @@
   "by": "small.en",
   "alike": 0.982
  },
- "ask/word-alone-micros": {
-  "mark": "caf79e9a90c37dd3cf93",
-  "heard": "microseconds since the board started.",
-  "by": "small.en",
-  "alike": 1.0
- },
- "ask/word-alone-millis": {
-  "mark": "3b02ca2394f295411358",
-  "heard": "milliseconds since the board started.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "ask/word-alone-waitus": {
   "mark": "2ea9832dace2d2feb0ec",
   "heard": "Wait so many microseconds, a millionth of a second each.",
@@ -9426,12 +9412,6 @@
   "heard": "the part before the point.",
   "by": "small.en",
   "alike": 1.0
- },
- "ask/word-tenths-asf32": {
-  "mark": "ab9fbc2e39c20ef38f92",
-  "heard": "the number as a fraction, for a arithmetic that wants one.",
-  "by": "small.en",
-  "alike": 0.989
  },
  "ask/word-pin-number": {
   "mark": "1627499425f056b3ec58",
@@ -9553,18 +9533,6 @@
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-light-hascolour": {
-  "mark": "6673067dc9edb802240f",
-  "heard": "whether the light of this board can show colors.",
-  "by": "small.en",
-  "alike": 1.0
- },
- "ask/word-light-colour": {
-  "mark": "a962c0ed4a1d5db86a91",
-  "heard": "shows a color, how much red, green, and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "ask/word-button-at": {
   "mark": "16d85a1b6dbe02c61f93",
   "heard": "a button of your own from the pin to ground. The pin is held high from inside the chip, so it reads low while the button is down and no resistor is needed.",
@@ -9640,12 +9608,6 @@
  "ask/word-analog-millivolts": {
   "mark": "703c61f5ca5da08b9bf3",
   "heard": "The voltage at the pin in millivolts.",
-  "by": "small.en",
-  "alike": 1.0
- },
- "ask/word-analog-permille": {
-  "mark": "02ded283e0ae7b9f985b",
-  "heard": "The voltage as a share of full scale. Zero for nothing, 1000 for all the pin can measure.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -9794,13 +9756,13 @@
   "alike": 1.0
  },
  "ask/word-ultrasonic-distancemm": {
-  "mark": "bc502982d48e20c00def",
+  "mark": "bd3515d089c53786a115",
   "heard": "The distance in millimeters. Sound goes 0.343 millimeters in a microsecond, there and back.",
   "by": "small.en",
   "alike": 1.0
  },
  "ask/word-ultrasonic-distancecm": {
-  "mark": "c66c9009db97ce9413dc",
+  "mark": "e849868d7dc7037b3b81",
   "heard": "The distance in whole centimeters, nothing if no echo came back.",
   "by": "small.en",
   "alike": 1.0
@@ -10363,12 +10325,6 @@
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-ina219-milliamperes": {
-  "mark": "e2cefae8f3a0a6688a89",
-  "heard": "The current in milliamperes, with the 0.1 ohm resistor the modules carry.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "ask/word-lm75-new": {
   "mark": "4569ec9e5182be3f0025",
   "heard": "at the usual address, hex 4 8.",
@@ -10862,13 +10818,13 @@
   "alike": 1.0
  },
  "debug-mode/6": {
-  "mark": "149d7e03a67e6e9cac5c",
-  "heard": "It stopped on line 27 and the values tell the story. Round was four and this line has just made it not. So the next round calls blink with not and the light does not blink at all. That is the missed round. The line should set round back to one.",
+  "mark": "8cdeb68fb5f91dac0f71",
+  "heard": "It stopped on line 27 and the values tell the story. Round was four and this line has just made it zero. So the next round calls blink with zero and the light does not blink at all. That is the missed round. The line should set round back to one.",
   "by": "small.en",
-  "alike": 0.978
+  "alike": 1.0
  },
  "debug-mode/7": {
-  "mark": "34dc6855b9cdcecb0a35",
+  "mark": "6b190cb918ca88fadc71",
   "heard": "Mend it. On line 27, right round equals 1 instead of 0 and verify. You found the place by looking and not by guessing. That is what debug mode is for.",
   "by": "small.en",
   "alike": 0.983
@@ -10904,22 +10860,22 @@
   "alike": 1.0
  },
  "words-that-are-offered/1": {
-  "mark": "49667732440eae8e5e0d",
+  "mark": "06305012be2c505fc51b",
   "heard": "Now you. Click on the empty line and type board, a dot, L-E-D, and one more dot. A list opens under the cursor with every word a light has, on, off, toggle, color, and more, each with a sentence that says what it does.",
   "by": "small.en",
   "alike": 1.0
  },
  "words-that-are-offered/2": {
-  "mark": "0a3c0c2a47978a110056",
+  "mark": "30d8dd72be572fa43158",
   "heard": "Go on typing, C-O-L. The list narrows to color. Press tab or enter and the word is put in with its brackets and the cursor is left between them, ready for what goes in.",
   "by": "small.en",
   "alike": 1.0
  },
  "words-that-are-offered/3": {
-  "mark": "382c15e2204a6d5921d9",
+  "mark": "7cb35865d80e737fa821",
   "heard": "Type 255, 0, 0 between the brackets and a semicolon after them. On a board with a colored light that is red, and on any other board the light simply goes on. Then verify.",
   "by": "small.en",
-  "alike": 0.996
+  "alike": 1.0
  },
  "words-that-are-offered/4": {
   "mark": "63521396516cde511065",
@@ -10928,20 +10884,20 @@
   "alike": 0.989
  },
  "words-that-are-offered/5": {
-  "mark": "e5d7f405bdf5a747bf08",
-  "heard": "A word that is nearly right is offered, too. The libraries are written the British way, so the word is color, with a U. Type color, the American way, and color is still what I offer, marked as the word you most likely meant.",
+  "mark": "5aaef8b28c98c1ca5c12",
+  "heard": "A word that is nearly right is offered, too. Type color with a U, as Britain writes it, or toggle with one G, and the word of the libraries is what I offer, marked as the one you most likely meant. A word of the Arduino IDE is known, too. Type milliz, and I offer milsec.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.995
  },
  "words-that-are-offered/6": {
-  "mark": "f1e918a03beb2bdebf7e",
-  "heard": "And when a slip gets as far as verify, the compiler often knows what was meant. This sketch says color. Press verify and let it fail.",
+  "mark": "c6d4cf5b9a58cd939047",
+  "heard": "And when a slip gets as far as verify, the compiler often knows what was meant. This sketch says toggle with 1G press verify and let it fail.",
   "by": "small.en",
   "alike": 1.0
  },
  "words-that-are-offered/7": {
-  "mark": "e206aa3e1333c41da910",
-  "heard": "The card says in plain words what went wrong, and under that, did you mean color? The button beside it puts that one change into your sketch at the place of the error. Press it and verify again.",
+  "mark": "7e4176d1d993ef51c646",
+  "heard": "The card says in plain words what went wrong and under that, did you mean toggle? The button beside it puts that one change into your sketch at the place of the error. Press it and verify again.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -11024,10 +10980,10 @@
   "alike": 1.0
  },
  "ask/suggestions": {
-  "mark": "4d15377b51979c96a4f9",
-  "heard": "As you type, a small list opens under the cursor with the words that fit. After a dot, it holds what that part can do. Afterboard.led it has on, off, toggle and color, each with a sentence. The arrow keys choose, tab or enter puts the word in with its brackets and escape puts the list away. Control and space asks for the list at any time. A word that is nearly right is offered too. Type color the American way and color is what I offer.",
+  "mark": "c82ec44f51516b3b6c66",
+  "heard": "As you type, a small list opens under the cursor with the words that fit. After a dot, it holds what that part can do. Afterboard.led it has on, off, toggle, and color, each with a sentence. The arrow keys choose, tab, or enter puts the word in with its brackets, and escape puts the list away. Control and space asks for the list at any time. A word that is nearly right is offered to. Type mill is, as the Arduino IDE has it, and I offer milsec.",
   "by": "small.en",
-  "alike": 0.996
+  "alike": 0.994
  },
  "ask/did-you-mean": {
   "mark": "2043d0cca35e6d73289b",
@@ -11072,14 +11028,8 @@
   "alike": 0.992
  },
  "ask/how-blink-times": {
-  "mark": "b51644d725969ec5984d",
-  "heard": "To do a thing a number of times, write a fur with a range, not two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside.",
-  "by": "small.en",
-  "alike": 0.983
- },
- "ask/how-colour": {
-  "mark": "736de9c36ee9fd8721b2",
-  "heard": "A light that can show colors takes three numbers, each from zero to 255. How much red, how much green, and how much blue. The word is color, spelt the British way. On a board with a plain light, any color simply lights it, and has color says which kind of light the board has.",
+  "mark": "1a76a7463f3381738aa9",
+  "heard": "to do a thing a number of times, write a for with a range, 0, 2 dots, and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -11096,10 +11046,10 @@
   "alike": 0.997
  },
  "ask/how-count-presses": {
-  "mark": "5c0145b6c1ef4883358e",
-  "heard": "was pressed answers yes once for each press, however long the button is held. So adding one each time it says yes counts the presses. The number has to be made with let mute before the loop or it would begin again at not every time round.",
+  "mark": "7ec8328f8a7a91b5099b",
+  "heard": "was pressed answers yes once for each press, however long the button is held. So adding one each time it says yes counts the presses. The number has to be made with let mute before the loop, or it would begin again at zero every time round.",
   "by": "small.en",
-  "alike": 0.989
+  "alike": 1.0
  },
  "ask/how-toggle-on-press": {
   "mark": "fa7f9b295eceb8ffac4d",
@@ -11114,10 +11064,10 @@
   "alike": 1.0
  },
  "ask/how-long-press": {
-  "mark": "2626d1ac94129aa6e151",
-  "heard": "Note the time when the button goes down, wait until it is let go, and take the one time from the other. Millie's gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is.",
+  "mark": "d07abb34cebe985f1d95",
+  "heard": "Note the time when the button goes down, wait until it is let go, and take the one time from the other. Milsec gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is.",
   "by": "small.en",
-  "alike": 0.997
+  "alike": 1.0
  },
  "ask/how-print-value": {
   "mark": "3cc5122b8168e5f78b8a",
@@ -11174,10 +11124,10 @@
   "alike": 0.997
  },
  "ask/how-measure-time": {
-  "mark": "c3dd973d7e6a761b0438",
-  "heard": "Millie's gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. Micros does the same in millionths of a second for what is over in a blink.",
+  "mark": "c5964e2e66008178e4ba",
+  "heard": "Milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. MixSec does the same in millionths of a second for what is over in a blink.",
   "by": "small.en",
-  "alike": 0.997
+  "alike": 0.995
  },
  "ask/how-function": {
   "mark": "217af4e772fd90a5055c",
@@ -11228,7 +11178,7 @@
   "alike": 1.0
  },
  "ask/how-distance": {
-  "mark": "55c9f51d6103666f4d13",
+  "mark": "c3b499044d95a6e83dcf",
   "heard": "make an ultrasonic with its trigger pin and its echo pin, and ask it for the distance. It gives a number of centimeters, or nothing when no echo came back, which is why the answer is taken out with a flat. An HCSR04 runs on five volts, and its echo wants a divider down to 3.3.",
   "by": "small.en",
   "alike": 0.991
@@ -11270,7 +11220,7 @@
   "alike": 1.0
  },
  "ask/how-rainbow": {
-  "mark": "cf0fd65ca37a0e192c1d",
+  "mark": "fc2ac320bc009e45f10b",
   "heard": "Keep the colors in a row, each as three numbers for red, green, and blue, and go through the row with a four. Each turn hands the three numbers to color, and waits. On a board with a plain light, the light simply stays on.",
   "by": "small.en",
   "alike": 0.987
@@ -11320,6 +11270,102 @@
  "ask/how-frame": {
   "mark": "3e1d248c5fb7c44d0baf",
   "heard": "Every sketch has the same frame. Two lines at the top say that there is no operating system. One line brings the Liab libraries in. Main is where the chip starts. What stands before its loop runs once, as setup does in the Arduino IDE, and what stands inside the loop runs again and again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-color-sensor/0": {
+  "mark": "249df2df2b1b22187a4d",
+  "heard": "This sensor has four small light sensors side by side. One sees all light. The others look through a red, a green, and a blue filter. From the four readings, a program can say what color the thing in front of it has.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-color-sensor/1": {
+  "mark": "aa7a5e9bb779cd88d1c6",
+  "heard": "This part wants a mark on every register number, the top bit set, to say that this byte is a command, so the constant command is joined to each number with the bar.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-color-sensor/2": {
+  "mark": "1dcfe99b63f348abd93c",
+  "heard": "It is switched on in two steps, with a short weight between, first its power, then its measuring. Then it is told for how long to gather light, and how sensitive to be.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "a-color-sensor/3": {
+  "mark": "7a00545d540ab3bea229",
+  "heard": "The four readings are eight bytes in a row. A second mark in the command tells the sensor to move on by itself from one register to the next, so one read fetches them all.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-color-sensor/4": {
+  "mark": "23e613e55f5c81541229",
+  "heard": "This part sends the low byte first, the other way round from most of the sensors before. From L, e-bytes puts them together, lives for little end first. The datasheet says which way apart does it.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "a-color-sensor/5": {
+  "mark": "1966e00dd6ee11b87b32",
+  "heard": "A raw number depends on how bright the lamp is. A share does not, so each color is given as a percentage of all the light. A red apple gives a large share of red, whether the room is bright or dim.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "a-color-sensor/6": {
+  "mark": "c7f8e98fe5206f04b59e",
+  "heard": "Verify it. On a board, hold colored paper in front of the sensor and watch the three shares change.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/optimization": {
+  "mark": "fbeea911aa353f04393a",
+  "heard": "The compiler can build for speed, for size, or for easy debugging. Liab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in. Formatting floats and large tables are the usual weight.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-color": {
+  "mark": "d8cea67d90432ccb57f8",
+  "heard": "A light that can show colors takes three numbers, each from zero to 255. How much red? How much green? And how much blue? The word is color. On a board with a plain light, any color simply lights it, and has color says which kind of light the board has.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-micsec": {
+  "mark": "1c5424dfc597a1c0e20e",
+  "heard": "microseconds since the board started.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-milsec": {
+  "mark": "75c8223ba6301668d509",
+  "heard": "Milliseconds since the board started.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tenths-asdecimal": {
+  "mark": "ab9fbc2e39c20ef38f92",
+  "heard": "the number as a fraction, for a arithmetic that wants one.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/word-light-hascolor": {
+  "mark": "a4b28029813e7eb03be0",
+  "heard": "whether the light of this board can show colors.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-light-color": {
+  "mark": "4ba49adf0dcdb2354f7c",
+  "heard": "shows a color, how much red, green, and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-perthousand": {
+  "mark": "2a8f5ceaac8e033e3663",
+  "heard": "The voltage as a share of full scale. Zero for nothing, 1000 for all the pin can measure.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-milliamps": {
+  "mark": "55c747a5f932f41f6911",
+  "heard": "The current in milliamps with the 0.1 ohm resistor the modules carry.",
   "by": "small.en",
   "alike": 1.0
  }

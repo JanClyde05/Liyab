@@ -32,7 +32,7 @@ fn main() -> ! {
     .with_sda(peripherals.{{SDA}})
     .with_scl(peripherals.{{SCL}});
 
-    // It sleeps after power on. Nought in its power register wakes it.
+    // It sleeps after power on. Zero in its power register wakes it.
     let _ = i2c.write(SENSOR, &[POWER, 0x00]);
     delay.delay_millis(100);
 

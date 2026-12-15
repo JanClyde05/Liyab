@@ -11,11 +11,11 @@ say = "Until now a library switched the pin for you. This sketch does it with it
 code = "blink"
 
 [[step]]
-say = "Three rows, at three addresses that Liyab wrote in for your chip. The first you know: what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A nought in either of them changes nothing, so one write changes one pin and no other."
+say = "Three rows, at three addresses that Liyab wrote in for your chip. The first you know: what each pin is driven to. In the second, writing a one drives that pin high. In the third, writing a one drives it low. A zero in either of them changes nothing, so one write changes one pin and no other."
 focus = [10, 16]
 
 [[step]]
-say = "This is the switch we want: a one, pushed left to the place of the pin. The line above it says which pin that is on your board. Where the board has a plain light, it is the pin of the light. Where the light is a coloured one that wants data, it is pin A."
+say = "This is the switch we want: a one, pushed left to the place of the pin. The line above it says which pin that is on your board. Where the board has a plain light, it is the pin of the light. Where the light is a colored one that wants data, it is pin A."
 focus = [17, 18]
 
 [[step]]
@@ -35,7 +35,7 @@ say = "Then the same number goes into the row that clears. The pin goes low, and
 focus = [29, 30]
 
 [[step]]
-say = "On a real ESP32-C3 Super Mini the two lines differ at place eight, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a nought there. Whether the light of a board is lit by high or by low is in the Board tab."
+say = "On a real ESP32-C3 Super Mini the two lines differ at place eight, the pin of its light. That light is lit when its pin is low, so it is on while the row shows a zero there. Whether the light of a board is lit by high or by low is in the Board tab."
 show = "side.board"
 
 [[step]]
@@ -49,7 +49,7 @@ say = "A blink is two writes: a one into the row that sets, and a one into the r
 
 [step.quiz]
 ask = "The sketch writes a one at the place of its pin into the row that clears. What happens to the other pins?"
-choices = ["Nothing. A nought in that row changes nothing.", "They all go low.", "They all go high."]
+choices = ["Nothing. A zero in that row changes nothing.", "They all go low.", "They all go high."]
 right = 0
 why = "That is what the two rows are for: one write changes the pins that have a one in it, and leaves every other pin as it was."
 

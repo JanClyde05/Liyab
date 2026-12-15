@@ -649,7 +649,12 @@ impl<'a> Machine<'a> {
                         self.mark(line, format!("Wait {n} {unit}"))?;
                         Ok(Unit)
                     }
-                    "millis" => Ok(Int(i64::try_from(self.ms).map_err(|_| "Clock overflow.")?, 0)),
+                    // `millis` and `micros` were the words before 15 December 2026.
+                    "milsec" | "millis" => Ok(Int(i64::try_from(self.ms).map_err(|_| "Clock overflow.")?, 0)),
+                    "micsec" | "micros" => {
+                        let us = self.ms.checked_mul(1000).ok_or("Clock overflow.")?;
+                        Ok(Int(i64::try_from(us).map_err(|_| "Clock overflow.")?, 0))
+                    }
                     "Output::new" | "Input::new" => {
                         let Some(Expr::Field(f)) = c.args.first() else {
                             return Err("Use a GPIO field from peripherals.".into());
@@ -713,7 +718,7 @@ impl<'a> Machine<'a> {
                         self.mark(line, format!("The light goes {}", if lit { "on" } else { "off" }))?;
                         Ok(Unit)
                     }
-                    (KitLight, "colour") => {
+                    (KitLight, "color" | "colour") => {
                         let led = self.board.led.ok_or("This board has no light to simulate.")?;
                         let mut shares = [0_i64; 3];
                         for (share, value) in shares.iter_mut().zip(&args) {
@@ -732,7 +737,7 @@ impl<'a> Machine<'a> {
                         )?;
                         Ok(Unit)
                     }
-                    (KitLight, "has_colour") => Ok(Bool(self.board.led.is_some_and(|led| led.pixel))),
+                    (KitLight, "has_color" | "has_colour") => Ok(Bool(self.board.led.is_some_and(|led| led.pixel))),
                     (KitLight, "is_on") => {
                         let led = self.board.led.ok_or("This board has no light to simulate.")?;
                         Ok(Bool(self.level.is_some_and(|level| level != led.lit_when_low)))
@@ -1004,7 +1009,26 @@ mod tests {
     }
 
     #[test]
-    fn the_coloured_light_of_a_board_is_named_as_it_is_set() {
+    fn the_words_of_before_15_december_2026_are_stepped_as_the_new_ones() {
+        // `millis`, `micros` and `colour` were the words until the owner asked for ones
+        // that read more easily. A sketch written with them is stepped through alike.
+        let board = boards::find("rp2040-zero").unwrap();
+        let sketch = |clock: &str, micro: &str, color: &str| {
+            format!(
+                "use liyab::prelude::*;\n#[entry]\nfn main() -> ! {{\n    let mut board = Board::start();\n    wait_ms(250);\n    let now = {clock}();\n    let fine = {micro}();\n    board.led.{color}(0, 9, 0);\n    loop {{\n        wait_ms(10);\n    }}\n}}\n"
+            )
+        };
+        let new = trace(&sketch("milsec", "micsec", "color"), board, &[]).unwrap();
+        let old = trace(&sketch("millis", "micros", "colour"), board, &[]).unwrap();
+        let said = |t: &Trace| t.frames.iter().take(8).map(|f| f.effect.clone()).collect::<Vec<_>>();
+        assert_eq!(said(&new), said(&old));
+        assert!(said(&new).contains(&"now = 250".to_string()), "{:?}", said(&new));
+        assert!(said(&new).contains(&"fine = 250000".to_string()), "{:?}", said(&new));
+        assert!(said(&new).contains(&"The light shows red 0, green 9, blue 0".to_string()), "{:?}", said(&new));
+    }
+
+    #[test]
+    fn the_colored_light_of_a_board_is_named_as_it_is_set() {
         let board = boards::find("rp2040-zero").unwrap();
         let source = examples::find(board.family, "kit-first-light").unwrap().for_board(board);
         let t = trace(&source, board, &[]).unwrap();

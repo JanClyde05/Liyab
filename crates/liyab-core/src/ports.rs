@@ -165,7 +165,7 @@ pub const START_UP_NOTE: &str = "(the chip, while starting) ";
 ///
 /// A monitor that is open while the chip restarts, as it is after every upload from the
 /// window, hears some thirty of these before the first line of the program: seen on a real
-/// ESP32-C3 on 14 December 2026. The window shows them, in a quieter colour, and none of
+/// ESP32-C3 on 14 December 2026. The window shows them, in a quieter color, and none of
 /// their numbers is taken for a reading.
 pub fn is_start_up_note(line: &str) -> bool {
     if line.starts_with(START_UP_NOTE) {
@@ -482,7 +482,7 @@ pub struct Reading {
 
 /// One piece of a line a board sent.
 enum Piece {
-    /// A name, or what a number is counted in: which of the two, its neighbours say.
+    /// A name, or what a number is counted in: which of the two, its neighbors say.
     Word(String),
     /// The "=" or ":" between a name and its number.
     Is,

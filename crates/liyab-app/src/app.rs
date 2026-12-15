@@ -224,7 +224,7 @@ impl Buffer {
     }
 }
 
-/// How a line under the editor is coloured.
+/// How a line under the editor is colored.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Tone {
     Plain,
@@ -2642,7 +2642,7 @@ impl App {
         self.board.can_upload() && !placeholders::find(&self.buffer.text).is_empty()
     }
 
-    /// The one thing to do next, for the bar at the bottom, and how it is coloured.
+    /// The one thing to do next, for the bar at the bottom, and how it is colored.
     pub fn hint(&self) -> (String, Tone) {
         if let Some((text, at)) = &self.notice {
             if self.now() - at < 7.0 {

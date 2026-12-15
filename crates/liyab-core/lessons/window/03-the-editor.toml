@@ -2,7 +2,7 @@ id = "the-editor"
 title = "The editor"
 shelf = "window"
 minutes = 5
-about = "Where a sketch is written: line numbers, colours, the size of the text, saving, and the borders you can drag."
+about = "Where a sketch is written: line numbers, colors, the size of the text, saving, and the borders you can drag."
 sources = ["Visual Studio Code: basic editing", "Arduino IDE 2: the editor (docs.arduino.cc)"]
 families = ["esp", "rp", "stm32"]
 
@@ -17,12 +17,12 @@ say = "At the top is the name of what you are looking at, and what it is: an exa
 show = "editor.name"
 
 [[step]]
-say = "The colours are there to help you read. Words of the language, names, numbers, text and comments each have their own. A comment is a note for people: the compiler skips it."
+say = "The colors are there to help you read. Words of the language, names, numbers, text and comments each have their own. A comment is a note for people: the compiler skips it."
 show = "editor"
 focus = [1, 5]
 
 [[step]]
-say = "These make the text smaller and larger, from sixty to three hundred percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, nought and nine do the same from the keyboard."
+say = "These make the text smaller and larger, from sixty to three hundred percent, and the last one fits the longest line to the width of the editor. Control with minus, plus, zero and nine do the same from the keyboard."
 show = "zoom"
 key = "Ctrl -   Ctrl +   Ctrl 0   Ctrl 9"
 

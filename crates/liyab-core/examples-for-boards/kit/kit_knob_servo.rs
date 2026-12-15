@@ -15,7 +15,7 @@ fn main() -> ! {
     let mut servo = Servo::new(board.pin(PIN_A));
     loop {
         // A share of full scale, from 0 to 1000, becomes an angle from 0 to 180.
-        let angle = scale(knob.per_mille() as i32, (0, 1000), (0, 180));
+        let angle = scale(knob.per_thousand() as i32, (0, 1000), (0, 180));
         servo.turn_to(angle as u32, 40);
     }
 }

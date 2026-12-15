@@ -29,7 +29,7 @@ use std::sync::OnceLock;
 pub struct Quiz {
     pub ask: String,
     pub choices: Vec<String>,
-    /// Which choice is right, counted from nought.
+    /// Which choice is right, counted from zero.
     pub right: usize,
     /// Said once it is answered.
     pub why: String,
@@ -51,7 +51,7 @@ pub enum Check {
     /// The student did a thing in the window that the application can see, in the words
     /// of `DOINGS`: opened a list (`did:rail examples`), brought a tab forward
     /// (`did:tab serial`, `did:side ask`), stepped the simulator as far as an operation
-    /// counted from nought (`did:stepped 9`), asked Lia something (`did:asked`), looked
+    /// counted from zero (`did:stepped 9`), asked Lia something (`did:asked`), looked
     /// inside a word (`did:peeked`) or went to where one is written (`did:went`), opened
     /// a menu at the top (`did:menu tools`), did a line of a menu by its name
     /// (`did:chose comment`), or marked a line for the simulator to stop at
@@ -301,7 +301,7 @@ pub struct Lesson {
 }
 
 impl Lesson {
-    /// The name of the program that belongs in the editor at a step, counted from nought:
+    /// The name of the program that belongs in the editor at a step, counted from zero:
     /// the one that step names, or the last one named before it. None when the lesson
     /// has not named a program yet.
     pub fn program_at(&self, step: usize) -> Option<&str> {
@@ -484,7 +484,7 @@ const FILES: &[&str] = &[
     include_str!("../lessons/parts/43-current-and-power.toml"),
     include_str!("../lessons/parts/44-a-finer-converter.toml"),
     include_str!("../lessons/parts/45-more-pins.toml"),
-    include_str!("../lessons/parts/46-a-colour-sensor.toml"),
+    include_str!("../lessons/parts/46-a-color-sensor.toml"),
     include_str!("../lessons/parts/47-a-compass.toml"),
     include_str!("../lessons/parts/48-a-thermometer-that-does-not-touch.toml"),
     include_str!("../lessons/parts/49-memory-that-survives.toml"),

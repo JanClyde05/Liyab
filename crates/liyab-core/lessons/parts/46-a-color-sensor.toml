@@ -1,14 +1,14 @@
-id = "a-colour-sensor"
-title = "A colour sensor (TCS34725)"
+id = "a-color-sensor"
+title = "A color sensor (TCS34725)"
 shelf = "parts"
 minutes = 7
-about = "Four light sensors behind coloured filters: a bit that marks a command, and colour as shares of the whole."
+about = "Four light sensors behind colored filters: a bit that marks a command, and color as shares of the whole."
 sources = ["ams: TCS3472 datasheet", "Adafruit: TCS34725 RGB color sensor", "esp-hal 1.2.3: i2c::master"]
 families = ["esp"]
 
 [[step]]
-say = "This sensor has four small light sensors side by side. One sees all light. The others look through a red, a green and a blue filter. From the four readings, a program can say what colour the thing in front of it has."
-code = "colour"
+say = "This sensor has four small light sensors side by side. One sees all light. The others look through a red, a green and a blue filter. From the four readings, a program can say what color the thing in front of it has."
+code = "color"
 
 [[step]]
 say = "This part wants a mark on every register number: the top bit set, to say that this byte is a command. So the constant COMMAND is joined to each number with the bar."
@@ -27,11 +27,11 @@ say = "This part sends the low byte first, the other way round from most of the 
 focus = [55, 55]
 
 [[step]]
-say = "A raw number depends on how bright the lamp is. A share does not. So each colour is given as a percentage of all the light. A red apple gives a large share of red, whether the room is bright or dim."
+say = "A raw number depends on how bright the lamp is. A share does not. So each color is given as a percentage of all the light. A red apple gives a large share of red, whether the room is bright or dim."
 focus = [57, 62]
 
 [[step]]
-say = "Verify it. On a board, hold coloured paper in front of the sensor and watch the three shares change."
+say = "Verify it. On a board, hold colored paper in front of the sensor and watch the three shares change."
 check = "builds"
 do = "Press Verify."
 
@@ -41,5 +41,5 @@ choices = ["Shares stay the same when the light gets brighter or dimmer", "Raw n
 right = 0
 why = "Twice the light doubles all four readings, and the shares stay where they were."
 
-[code.colour]
+[code.color]
 esp = "@tcs34725"

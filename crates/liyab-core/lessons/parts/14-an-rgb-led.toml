@@ -1,21 +1,21 @@
 id = "an-rgb-led"
-title = "Colours: an RGB LED"
+title = "Colors: an RGB LED"
 shelf = "parts"
 minutes = 7
-about = "Three LEDs in one case and three channels of PWM: any colour as three numbers."
+about = "Three LEDs in one case and three channels of PWM: any color as three numbers."
 sources = ["impl Rust for ESP32: RGB LED", "esp-hal 1.2.3: ledc"]
 families = ["esp"]
 
 [[step]]
-say = "An RGB LED is three LEDs in one case: red, green and blue. The eye mixes them. Red and green together look yellow, all three look white, and by dimming each of them any colour can be made."
-code = "colours"
+say = "An RGB LED is three LEDs in one case: red, green and blue. The eye mixes them. Red and green together look yellow, all three look white, and by dimming each of them any color can be made."
+code = "colors"
 
 [[step]]
-say = "Each colour in this list is three shares: how much red, green and blue, each from 0 to 100."
+say = "Each color in this list is three shares: how much red, green and blue, each from 0 to 100."
 focus = [25, 32]
 
 [[step]]
-say = "One timer, three channels. Each colour gets a pin of its own and a duty of its own."
+say = "One timer, three channels. Each color gets a pin of its own and a duty of its own."
 focus = [56, 58]
 
 [[step]]
@@ -23,16 +23,16 @@ say = "The three channels are set up in the same way. To write that only once, t
 focus = [51, 61]
 
 [[step]]
-say = "The kind used here has a common cathode: its longest leg goes to ground, and each colour has its own resistor. With a common anode the long leg goes to 3.3 volts, and everything is turned over: 0 is full and 100 is off."
+say = "The kind used here has a common cathode: its longest leg goes to ground, and each color has its own resistor. With a common anode the long leg goes to 3.3 volts, and everything is turned over: 0 is full and 100 is off."
 focus = [3, 4]
 
 [[step]]
-say = "Verify it. On a board, the LED steps through six colours."
+say = "Verify it. On a board, the LED steps through six colors."
 check = "builds"
 do = "Press Verify."
 
 [[step]]
-say = "A screen works the same way: every dot is three small lights, and every colour is three numbers."
+say = "A screen works the same way: every dot is three small lights, and every color is three numbers."
 
 [step.quiz]
 ask = "Which shares make yellow?"
@@ -40,5 +40,5 @@ choices = ["Red 100, green 100, blue 0", "Red 0, green 100, blue 100", "Red 100,
 right = 0
 why = "Red and green light together are seen as yellow. Red and blue make magenta, and green and blue make cyan."
 
-[code.colours]
+[code.colors]
 esp = "@rgb-led"

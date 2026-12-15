@@ -19,7 +19,7 @@ say = "With those two, any reading becomes a place between dry and wet, from 0 t
 focus = [35, 35]
 
 [[step]]
-say = "The readings are taken as i32, a type that can go below nought. With unsigned numbers, taking a larger value from a smaller one does not give a small negative number. It gives nonsense."
+say = "The readings are taken as i32, a type that can go below zero. With unsigned numbers, taking a larger value from a smaller one does not give a small negative number. It gives nonsense."
 focus = [33, 33]
 
 [[step]]

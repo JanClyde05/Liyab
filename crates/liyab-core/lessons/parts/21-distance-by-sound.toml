@@ -27,7 +27,7 @@ say = "The function hands back an Option: Some with the time, or None when no ec
 focus = [50, 53]
 
 [[step]]
-say = "Sound travels 343 metres a second in air, which is 0.343 millimetres each microsecond. It went there and back, so the distance is half of that: the time, times 343, divided by 2000."
+say = "Sound travels 343 meters a second in air, which is 0.343 millimeters each microsecond. It went there and back, so the distance is half of that: the time, times 343, divided by 2000."
 focus = [52, 52]
 
 [[step]]
@@ -35,7 +35,7 @@ say = "One warning about the wiring. This sensor works on 5 volts and answers wi
 focus = [3, 4]
 
 [[step]]
-say = "Verify it. On a board, the serial monitor would show the distance to your hand in millimetres, five times a second."
+say = "Verify it. On a board, the serial monitor would show the distance to your hand in millimeters, five times a second."
 check = "builds"
 do = "Press Verify."
 
@@ -44,9 +44,9 @@ say = "Time into distance: radar, sonar and the parking sensor of a car all do t
 
 [step.quiz]
 ask = "The echo takes 5800 microseconds. How far away is the wall?"
-choices = ["About 1 metre", "About 2 metres", "About 58 centimetres"]
+choices = ["About 1 meter", "About 2 meters", "About 58 centimeters"]
 right = 0
-why = "5800 times 343 divided by 2000 is about 995 millimetres. The sound travelled two metres, there and back."
+why = "5800 times 343 divided by 2000 is about 995 millimeters. The sound traveled two meters, there and back."
 
 [code.echo]
 esp = "@ultrasonic"

@@ -268,13 +268,13 @@ pub enum Picture {
 /// An entry of a list at the left with a picture before it: an example, a board, a sketch.
 pub struct Entry<'a> {
     pub picture: Picture,
-    /// The colour of its picture and of the tile it stands on.
+    /// The color of its picture and of the tile it stands on.
     pub tint: Color32,
     pub title: &'a str,
     pub under: &'a str,
     /// How many lines of `under` are shown at most. What does not fit ends in three dots.
     pub under_rows: usize,
-    /// Small marks under the words: a word, its colour, and a picture before it.
+    /// Small marks under the words: a word, its color, and a picture before it.
     pub marks: &'a [(&'a str, Color32, Option<Icon>)],
     pub selected: bool,
     pub enabled: bool,
@@ -368,7 +368,7 @@ pub fn entry(ui: &mut Ui, entry: Entry<'_>) -> Response {
         if hot > 0.0 && !entry.selected {
             painter.rect_filled(rect, theme::radius(9), theme::with_alpha(ground, 0.75 * hot));
         }
-        // The picture, on a tile of its own colour. It comes a little toward the words
+        // The picture, on a tile of its own color. It comes a little toward the words
         // under the pointer.
         let tile = Rect::from_min_size(
             pos2(rect.left() + 6.0 + 1.5 * hot, rect.top() + 7.0),
@@ -544,7 +544,7 @@ pub fn mark(ui: &mut Ui, icon: Option<Icon>, text: &str, color: Color32) -> Resp
     response
 }
 
-/// Lines of a program on a dark ground of their own, in the colours the editor gives
+/// Lines of a program on a dark ground of their own, in the colors the editor gives
 /// them. A line that is too long for the room goes on to the next, where it has a space.
 pub fn code_box(ui: &mut Ui, code: &str) -> Response {
     let width = ui.available_width();
@@ -568,7 +568,7 @@ pub fn code_box(ui: &mut Ui, code: &str) -> Response {
 
 /// A word of the libraries as a row of its own: its name bright, what it is handed and
 /// what it gives back dimmer beside it, and under them the sentence that says what it
-/// does. A bar in the colour of its kind stands at its left, and comes up under the
+/// does. A bar in the color of its kind stands at its left, and comes up under the
 /// pointer.
 pub fn word_row(ui: &mut Ui, written: &str, name: &str, says: &str, tint: Color32, calm: bool) -> Response {
     let width = ui.available_width();
@@ -731,9 +731,9 @@ pub fn button_that_wraps(ui: &mut Ui, icon: Option<Icon>, text: &str) -> Respons
     response.on_hover_cursor(CursorIcon::PointingHand)
 }
 
-/// Words that wrap inside the width there is, with some of them in another colour: the
+/// Words that wrap inside the width there is, with some of them in another color: the
 /// words of a program that are marked in the editor, where Lia says them. A word is
-/// coloured where it stands as a word of its own, and `on` is not coloured in `button`.
+/// colored where it stands as a word of its own, and `on` is not colored in `button`.
 pub fn words_marked(ui: &mut Ui, text: &str, font: FontId, color: Color32, marked: &[&str], ink: Color32) -> Response {
     if marked.is_empty() {
         return words(ui, text, font, color);
@@ -901,7 +901,7 @@ pub fn card<R>(ui: &mut Ui, tint: Option<Color32>, add: impl FnOnce(&mut Ui) -> 
         .inner
 }
 
-/// An even row of actions. Labels stay centred and every icon has a caption.
+/// An even row of actions. Labels stay centered and every icon has a caption.
 pub fn action_row(ui: &mut Ui, items: &[(Icon, &str)], enabled: bool) -> Option<usize> {
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
     let span = (row.width() + 6.0) / items.len() as f32;

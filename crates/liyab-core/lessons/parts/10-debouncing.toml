@@ -15,7 +15,7 @@ say = "This sketch looks at the button every millisecond, and does not believe a
 focus = [28, 29]
 
 [[step]]
-say = "While the pin agrees with what is believed, the count stays at nought. A bounce makes the pin disagree for a millisecond or two and then agree again, and the count starts over."
+say = "While the pin agrees with what is believed, the count stays at zero. A bounce makes the pin disagree for a millisecond or two and then agree again, and the count starts over."
 focus = [34, 37]
 
 [[step]]

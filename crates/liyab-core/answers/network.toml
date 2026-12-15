@@ -187,8 +187,8 @@ see = ["esp-now", "wifi"]
 [[note]]
 id = "lora"
 title = "LoRa: far and slow"
-ask = "lora|lorawan|long range|kilometres|sx1276|rfm95|far away sensor|range of wifi"
-say = "Wi-Fi reaches some tens of metres. LoRa is a radio that trades speed for distance: a few bytes, sent slowly, heard kilometres away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams."
+ask = "lora|lorawan|long range|kilometers|sx1276|rfm95|far away sensor|range of wifi"
+say = "Wi-Fi reaches some tens of meters. LoRa is a radio that trades speed for distance: a few bytes, sent slowly, heard kilometers away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams."
 manner = "radio"
 see = ["spi", "esp-now", "sleep"]
 
@@ -196,7 +196,7 @@ see = ["spi", "esp-now", "sleep"]
 id = "rssi"
 title = "Signal strength"
 ask = "rssi|signal strength|dbm|weak signal|range|how strong is the wifi|antenna|bars"
-say = "Signal strength is given in dBm, a negative number: nearer to nought is stronger. Minus 50 is excellent, minus 70 is fair, and past minus 85 a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all."
+say = "Signal strength is given in dBm, a negative number: nearer to zero is stronger. Minus 50 is excellent, minus 70 is fair, and past minus 85 a connection keeps dropping. A scan lists every network the board hears with its strength, which tells you whether the board is in reach at all."
 lesson = "scanning-for-networks"
 manner = "radio"
 see = ["wifi-fails", "wifi"]

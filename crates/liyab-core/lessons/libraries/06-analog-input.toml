@@ -12,11 +12,11 @@ code = "knob"
 focus = [13, 13]
 
 [[step]]
-say = "Millivolts gives the voltage in thousandths of a volt. A chip that runs on three point three volts measures from nought up to about that."
+say = "Millivolts gives the voltage in thousandths of a volt. A chip that runs on three point three volts measures from zero up to about that."
 focus = [15, 15]
 
 [[step]]
-say = "Per mille gives the same reading as a share of full scale, from nought to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned."
+say = "Per thousand gives the same reading as a share of full scale, from zero to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned."
 focus = [17, 17]
 
 [[step]]
@@ -24,7 +24,7 @@ say = "Here the share sets how long the light waits. The knob is the speed."
 focus = [20, 20]
 
 [[step]]
-say = "To take a number from one range to another there is scale. Scale of the share, from nought to a thousand, to nought to a hundred and eighty, turns a knob into the angle of a servo."
+say = "To take a number from one range to another there is scale. Scale of the share, from zero to a thousand, to zero to a hundred and eighty, turns a knob into the angle of a servo."
 
 [[step]]
 say = "An analog pin with nothing wired to it reads whatever it picks up from the air. That is not a fault. Wire the middle leg of the knob to the pin, and its outer legs to three volts three and to ground."

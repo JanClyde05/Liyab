@@ -81,14 +81,14 @@ pub fn start() -> Option<Pixel> {
     None
 }
 
-/// This board has no coloured light. The kind is here so that the kit is one for all boards.
+/// This board has no colored light. The kind is here so that the kit is one for all boards.
 pub struct Pixel(());
 
 impl Pixel {
     pub fn show(&mut self, _red: u8, _green: u8, _blue: u8) {}
 }
 
-pub fn micros() -> u64 {
+pub fn micsec() -> u64 {
     Instant::now().as_micros()
 }
 

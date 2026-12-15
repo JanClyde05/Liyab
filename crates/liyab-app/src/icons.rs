@@ -1,7 +1,7 @@
 //! The mark of Liyab and its small pictures, drawn in code.
 //!
 //! There are no picture files: each icon is a few strokes inside a square, so it is sharp
-//! at every size and takes the colour of whatever it sits on.
+//! at every size and takes the color of whatever it sits on.
 //!
 //! The mark is L in Morse code with its dash stood up: the caret of an editor, lit.
 //! The last row is the ember.
@@ -1184,7 +1184,7 @@ pub fn board(painter: &Painter, rect: Rect, family: liyab_core::boards::Family, 
 /// RAMS writes its whole name, a letter to a row. Kislap writes K in one row. Liyab
 /// writes L in one row and stands its dash up, so that the mark is also what is on
 /// the screen while a program is being written: a caret among what has been typed.
-/// The caret is the ember, and the only coloured thing in the mark.
+/// The caret is the ember, and the only colored thing in the mark.
 pub const CODE: [bool; 4] = [false, true, false, false];
 
 /// The side of the tile the mark sits on, in units. A dot is one unit square and the
@@ -1280,7 +1280,7 @@ pub fn logo(painter: &Painter, rect: Rect) {
     }
 }
 
-/// The colour of the icon at a point, in pixels, of an icon `size` pixels a side.
+/// The color of the icon at a point, in pixels, of an icon `size` pixels a side.
 fn icon_rgb(p: Pos2, size: f32) -> [u8; 4] {
     let whole = Rect::from_min_size(Pos2::ZERO, vec2(size, size));
     // How far inside a rectangle with round corners a point is: below nought is outside.

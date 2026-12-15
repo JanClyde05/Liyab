@@ -32,7 +32,7 @@ show = "menu.file"
 key = "Ctrl+N   Ctrl+O   Ctrl+Shift+S"
 
 [[step]]
-say = "Control with plus and minus change the size of the text. Control and nought puts it back, and Control and nine fits it to the editor."
+say = "Control with plus and minus change the size of the text. Control and zero puts it back, and Control and nine fits it to the editor."
 show = "zoom"
 key = "Ctrl +   Ctrl -   Ctrl 0   Ctrl 9"
 

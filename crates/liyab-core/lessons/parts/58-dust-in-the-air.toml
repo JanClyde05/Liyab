@@ -27,7 +27,7 @@ say = "When thirty-two bytes are in, the frame is checked. The sensor has added 
 focus = [52, 55]
 
 [[step]]
-say = "Then the numbers are picked out by their place in the frame. PM2.5 counts the particles smaller than two and a half thousandths of a millimetre, in micrograms in a cubic metre of air."
+say = "Then the numbers are picked out by their place in the frame. PM2.5 counts the particles smaller than two and a half thousandths of a millimeter, in micrograms in a cubic meter of air."
 focus = [57, 59]
 
 [[step]]

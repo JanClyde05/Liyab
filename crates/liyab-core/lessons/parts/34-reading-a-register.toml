@@ -23,7 +23,7 @@ say = "The register called WHO_AM_I always holds the same value: 0x68 for this p
 focus = [42, 42]
 
 [[step]]
-say = "To write a register, send its number, and then what should go into it. This part sleeps after power on. A nought in its power register wakes it."
+say = "To write a register, send its number, and then what should go into it. This part sleeps after power on. A zero in its power register wakes it."
 focus = [48, 48]
 
 [[step]]

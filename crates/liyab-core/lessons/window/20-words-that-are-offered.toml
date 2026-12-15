@@ -2,7 +2,7 @@ id = "words-that-are-offered"
 title = "Words that are offered, and slips that are mended"
 shelf = "window"
 minutes = 8
-about = "The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is spelt another way, the change the compiler proposes, and lines of a program from Ask."
+about = "The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is written another way, the change the compiler proposes, and lines of a program from Ask."
 sources = ["Visual Studio Code: IntelliSense, how completion lists are shown and taken", "rust-analyzer manual: completion, and postfix snippets", "rustc: suggestions that can be applied by a tool (rustc-dev-guide, diagnostics)", "Research on novices and compiler messages (docs/RESEARCH.md, section 9)"]
 families = ["esp", "rp", "stm32"]
 
@@ -12,23 +12,23 @@ code = "offer"
 focus = [13, 13]
 
 [[step]]
-say = "Now you. Click on the empty line, and type board, a dot, led, and one more dot. A list opens under the cursor with every word a light has: on, off, toggle, colour and more, each with a sentence that says what it does."
+say = "Now you. Click on the empty line, and type board, a dot, led, and one more dot. A list opens under the cursor with every word a light has: on, off, toggle, color and more, each with a sentence that says what it does."
 focus = [13, 13]
 check = "has:loop { board.led."
 do = "On line 13, type board.led. with the dot at its end."
 
 [[step]]
-say = "Go on typing: c, o, l. The list narrows to colour. Press Tab, or Enter, and the word is put in with its brackets, and the cursor is left between them, ready for what goes in."
+say = "Go on typing: c, o, l. The list narrows to color. Press Tab, or Enter, and the word is put in with its brackets, and the cursor is left between them, ready for what goes in."
 focus = [13, 13]
 key = "Tab"
-check = "has:loop { board.led.colour("
+check = "has:loop { board.led.color("
 do = "Type col, then press Tab."
 
 [[step]]
-say = "Type 255, 0, 0 between the brackets, and a semicolon after them. On a board with a coloured light that is red, and on any other board the light simply goes on. Then verify."
+say = "Type 255, 0, 0 between the brackets, and a semicolon after them. On a board with a colored light that is red, and on any other board the light simply goes on. Then verify."
 focus = [13, 13]
-check = "built:board.led.colour(255, 0, 0);"
-do = "Complete the line: board.led.colour(255, 0, 0); and verify."
+check = "built:board.led.color(255, 0, 0);"
+do = "Complete the line: board.led.color(255, 0, 0); and verify."
 
 [[step]]
 say = "Control and Space asks for the list at any time, on an empty line too. There it holds the names you made yourself, the words of the libraries that stand alone, such as wait_ms, and whole shapes: a loop, an if or a for, put in with their brackets."
@@ -36,18 +36,18 @@ show = "editor"
 key = "Ctrl+Space"
 
 [[step]]
-say = "A word that is nearly right is offered too. The libraries are written the British way, so the word is colour, with a u. Type color, the American way, and colour is still what I offer, marked as the word you most likely meant."
+say = "A word that is nearly right is offered too. Type colour with a u, as Britain writes it, or toggle with one g, and the word of the libraries is what I offer, marked as the one you most likely meant. A word of the Arduino IDE is known too: type millis, and I offer milsec."
 show = "editor"
 
 [[step]]
-say = "And when a slip gets as far as Verify, the compiler often knows what was meant. This sketch says color. Press Verify, and let it fail."
+say = "And when a slip gets as far as Verify, the compiler often knows what was meant. This sketch says toggle with one g. Press Verify, and let it fail."
 code = "slip"
 show = "verify"
 check = "fails"
 do = "Press Verify, and let it fail."
 
 [[step]]
-say = "The card says in plain words what went wrong, and under that: did you mean colour? The button beside it puts that one change into your sketch, at the place of the error. Press it, and verify again."
+say = "The card says in plain words what went wrong, and under that: did you mean toggle? The button beside it puts that one change into your sketch, at the place of the error. Press it, and verify again."
 show = "lia"
 check = "builds"
 do = "Press Put it in on the card, then verify."
@@ -91,7 +91,7 @@ fn main() -> ! {
 
 [code.slip]
 kit = '''
-//! A light that should be green, with one word spelt another way.
+//! A light that should blink, with one letter missing from a word.
 
 #![no_std]
 #![no_main]
@@ -102,9 +102,7 @@ use liyab::prelude::*;
 fn main() -> ! {
     let mut board = Board::start();
     loop {
-        board.led.color(0, 255, 0);
-        wait_ms(500);
-        board.led.off();
+        board.led.togle();
         wait_ms(500);
     }
 }

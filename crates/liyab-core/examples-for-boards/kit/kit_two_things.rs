@@ -27,7 +27,7 @@ fn main() -> ! {
             blink.set_ms(if presses % 2 == 1 { 120 } else { 500 });
         }
         if report.is_due() {
-            println!("up for {} s", millis() / 1000);
+            println!("up for {} s", milsec() / 1000);
         }
     }
 }

@@ -41,12 +41,12 @@ check = "did:stepped 54"
 do = "Press Play (F5), and wait until it stops at line 27."
 
 [[step]]
-say = "It stopped on line 27, and the values tell the story. round was four, and this line has just made it nought. So the next round calls blink with nought, and the light does not blink at all. That is the missed round. The line should set round back to one."
+say = "It stopped on line 27, and the values tell the story. round was four, and this line has just made it zero. So the next round calls blink with zero, and the light does not blink at all. That is the missed round. The line should set round back to one."
 show = "sim.values"
 act = "debug\nbreak-at 27\nrun-to 27"
 
 [[step]]
-say = "Mend it. On line 27, write round equals one instead of nought, and verify. You found the place by looking, and not by guessing: that is what debug mode is for."
+say = "Mend it. On line 27, write round equals one instead of zero, and verify. You found the place by looking, and not by guessing: that is what debug mode is for."
 focus = [26, 28]
 mark = ["round = "]
 check = "built:if round > 3 { round = 1; }"

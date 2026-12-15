@@ -2,7 +2,7 @@ id = "a-rotary-encoder"
 title = "A rotary encoder"
 shelf = "parts"
 minutes = 7
-about = "A knob with no end: two switches that close one after the other, and a count that can go below nought."
+about = "A knob with no end: two switches that close one after the other, and a count that can go below zero."
 sources = ["impl Rust for ESP32: rotary encoder", "esp-hal 1.2.3: gpio"]
 families = ["esp"]
 
@@ -23,11 +23,11 @@ say = "At that moment it looks at DT. If DT is still high, the knob was turned o
 focus = [35, 38]
 
 [[step]]
-say = "place keeps the count. It is an i32, because it goes below nought when the knob is turned back."
+say = "place keeps the count. It is an i32, because it goes below zero when the knob is turned back."
 focus = [27, 27]
 
 [[step]]
-say = "Pressing the knob down closes a third switch, read like any button. Here it sets the count back to nought."
+say = "Pressing the knob down closes a third switch, read like any button. Here it sets the count back to zero."
 focus = [44, 49]
 
 [[step]]

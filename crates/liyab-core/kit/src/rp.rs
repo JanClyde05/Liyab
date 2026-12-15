@@ -4,7 +4,7 @@
 //! One thing is more than a few lines. This chip has no serial port to the computer but
 //! its own USB, and USB wants answering all the time. So a small task runs beside the
 //! sketch, on an interrupt. It hands what `println!` wrote to the computer, and keeps what
-//! was typed there for `heard`. The coloured light of a board that has one is driven by a
+//! was typed there for `heard`. The colored light of a board that has one is driven by a
 //! second small task.
 
 use core::fmt::Write;
@@ -56,8 +56,8 @@ static NOBODY_LISTENS: AtomicBool = AtomicBool::new(false);
 static FROM_COMPUTER: Pipe<CriticalSectionRawMutex, 256> = Pipe::new();
 /// The longest line that is dropped whole when the newest text needs its room.
 const LONGEST_LINE: usize = 160;
-/// The colour the light should show next.
-static COLOUR: Signal<CriticalSectionRawMutex, (u8, u8, u8)> = Signal::new();
+/// The color the light should show next.
+static COLOR: Signal<CriticalSectionRawMutex, (u8, u8, u8)> = Signal::new();
 
 pub fn start() -> Option<Pixel> {
     let _ = embassy_rp::init(Default::default());
@@ -158,7 +158,7 @@ async fn usb_task() {
     join3(device.run(), hand_over, listen).await;
 }
 
-/// The coloured light: a WS2812, which wants its colour as a train of exact pulses. One of
+/// The colored light: a WS2812, which wants its color as a train of exact pulses. One of
 /// the small machines of this chip (PIO) makes them.
 #[embassy_executor::task]
 async fn pixel_task() {
@@ -173,14 +173,14 @@ async fn pixel_task() {
         &program,
     );
     loop {
-        let (red, green, blue) = COLOUR.wait().await;
+        let (red, green, blue) = COLOR.wait().await;
         // Some of these lights take red first and some green first. The board file says.
-        let colour = if board::PIXEL_RED_FIRST {
+        let color = if board::PIXEL_RED_FIRST {
             RGB8::new(green, red, blue)
         } else {
             RGB8::new(red, green, blue)
         };
-        light.write(&[colour]).await;
+        light.write(&[color]).await;
     }
 }
 
@@ -188,11 +188,11 @@ pub struct Pixel(());
 
 impl Pixel {
     pub fn show(&mut self, red: u8, green: u8, blue: u8) {
-        COLOUR.signal((red, green, blue));
+        COLOR.signal((red, green, blue));
     }
 }
 
-pub fn micros() -> u64 {
+pub fn micsec() -> u64 {
     Instant::now().as_micros()
 }
 
@@ -215,8 +215,8 @@ impl Write for ToComputer {
                     // The pipe is full. A monitor that is open takes the text within a
                     // moment, so it is waited for, once.
                     if !NOBODY_LISTENS.load(Ordering::Relaxed) {
-                        let from = micros();
-                        while TO_COMPUTER.is_full() && micros() - from < 50_000 {}
+                        let from = micsec();
+                        while TO_COMPUTER.is_full() && micsec() - from < 50_000 {}
                         if TO_COMPUTER.is_full() {
                             NOBODY_LISTENS.store(true, Ordering::Relaxed);
                         }

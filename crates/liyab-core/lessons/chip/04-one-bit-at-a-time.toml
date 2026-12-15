@@ -11,7 +11,7 @@ say = "A register holds many switches, and you nearly always want to change one 
 code = "bits"
 
 [[step]]
-say = "The row begins with two switches on: bit six and bit nought. Bits are counted from the right, beginning with nought."
+say = "The row begins with two switches on: bit six and bit zero. Bits are counted from the right, beginning with zero."
 focus = [14, 15]
 
 [[step]]
@@ -19,11 +19,11 @@ say = "To set a bit, make a number with a one at that place and noughts everywhe
 focus = [16, 17]
 
 [[step]]
-say = "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called AND. It keeps a switch on only where both sides have a one. The number that was turned over has a nought at one place only, so only that switch goes off."
+say = "To clear a bit, make the same kind of number and turn every figure of it over with the exclamation mark. Then join it to the row with the ampersand, which is called AND. It keeps a switch on only where both sides have a one. The number that was turned over has a zero at one place only, so only that switch goes off."
 focus = [18, 19]
 
 [[step]]
-say = "To flip a bit, use the little roof, which is called XOR, short for exclusive or. It changes a switch where the other side has a one, and leaves it alone where the other side has a nought."
+say = "To flip a bit, use the little roof, which is called XOR, short for exclusive or. It changes a switch where the other side has a one, and leaves it alone where the other side has a zero."
 focus = [20, 21]
 
 [[step]]
@@ -46,7 +46,7 @@ say = "Four moves. The bar sets a bit. The ampersand with a number turned over c
 ask = "Which line clears bit 4 of row and leaves the other bits alone?"
 choices = ["row &= !(1 << 4);", "row = 0;", "row |= 1 << 4;"]
 right = 0
-why = "The number that is turned over has a nought at place four and ones everywhere else, and AND keeps a switch only where both sides have a one. The second line clears every bit, and the third sets bit four."
+why = "The number that is turned over has a zero at place four and ones everywhere else, and AND keeps a switch only where both sides have a one. The second line clears every bit, and the third sets bit four."
 
 [code.bits]
 kit = '''
