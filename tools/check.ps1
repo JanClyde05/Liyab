@@ -1,4 +1,6 @@
-# Runs the checks of Liyab by name, each with its own log, and says at the end what passed.
+# Individual developer checks. For the full offline release gate with a live report,
+# run Verify Liyab.cmd or python tools/verify.py --profile full from the project folder.
+# This smaller entry point still works on a checkout without the local voice bank.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\check.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\check.ps1 -Window -Boards

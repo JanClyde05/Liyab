@@ -36,7 +36,9 @@
 //!                                        lines it lights, a line a step
 //! ```
 //!
-//! `--only NAME` keeps to one example or one lesson. `LIYAB_HOME` says where it builds.
+//! `inventory` checks the Rust syntax, manifests and targets and lists the complete test matrix as JSON.
+//! `--only NAME` keeps to one example or one lesson, or a comma-separated batch of IDs.
+//! `LIYAB_HOME` says where it builds.
 //!
 //! `upload` and `listen` are the only two that touch a board. Each wants its port named: a
 //! port is never chosen for them. Neither opens a port that is locked in Liyab.
@@ -194,6 +196,149 @@ fn doctor(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(needs.iter().all(|need| need.met))
 }
 
+// Errors that a lesson deliberately asks the student to make. This is a reviewed
+// expectation, never updated from the compiler output of the run being graded.
+const EXPECTED_ERRORS: &[(&str, &str, usize)] = &[
+    ("when-it-goes-red/broken", "E0596", 12),
+    ("what-a-build-says/broken", "E0596", 12),
+    ("words-that-are-offered/slip", "E0599", 12),
+    ("names-for-values/twice", "E0384", 25),
+    ("numbers-have-sizes/mixed", "E0308", 21),
+    ("functions/two", "E0061", 25),
+    ("who-owns-the-pin/twice", "E0382", 22),
+    ("lending-the-light/moved", "E0382", 32),
+    ("choosing-and-repeating/number", "E0308", 23),
+    ("tuples-and-arrays/five", "E0308", 26),
+    ("text-on-a-chip/string", "E0425", 18),
+    ("structs/half", "E0308", 30),
+    ("methods/fixed", "E0596", 50),
+    ("match/missing", "E0004", 30),
+    ("option/plus", "E0369", 39),
+    ("result/ignored", "E0277", 54),
+    ("traits/half", "E0046", 47),
+    ("generics/anything", "E0369", 16),
+    ("closures/fixed", "E0596", 31),
+    ("iterators/sum", "E0277", 20),
+    ("const-and-static/changed", "E0070", 43),
+    ("bits/nine", "arithmetic_overflow", 25),
+    ("integer-overflow/big", "overflowing_literals", 18),
+    ("converting/into", "E0277", 22),
+    ("shadowing-and-scope/outside", "E0425", 28),
+    ("panic/known", "unconditional_panic", 29),
+    ("fractions/mixed", "E0308", 21),
+];
+
+fn matches_lesson_error(program: &str, code: Option<&str>, line: usize) -> bool {
+    EXPECTED_ERRORS.iter().any(|&(name, wanted, at)| {
+        name == program && Some(wanted) == code && at == line
+    })
+}
+
+/// The actual programs and IDs the desktop offers, rather than a hand-maintained
+/// board list. Syntax and manifest checks here are not substitutes for a target build.
+fn inventory() -> Result<serde_json::Value, String> {
+    use serde_json::json;
+    use std::collections::{BTreeMap, BTreeSet};
+
+    fn audit(board: &Board, name: &str, source: &str) -> Result<(), String> {
+        let at = || format!("{}: {name}", board.id);
+        let parsed = syn::parse_file(source).map_err(|e| format!("{}: {e}", at()))?;
+        if parsed.items.is_empty() {
+            return Err(format!("{}: empty program", at()));
+        }
+        let manifest = match board.family {
+            boards::Family::EspRiscv | boards::Family::EspXtensa => {
+                project::esp_manifest("verification", board.chip_name, source)
+            }
+            boards::Family::Rp => project::rp_manifest("verification", source),
+            boards::Family::Stm32 => project::stm_manifest("verification", board.chip_name, source),
+            _ => return Err(format!("{}: missing target audit", at())),
+        };
+        let cargo: toml::Value = toml::from_str(&manifest).map_err(|e| format!("{}: {e}", at()))?;
+        let has_kit = cargo.get("dependencies").and_then(|deps| deps.get("liyab")).is_some();
+        if has_kit != project::uses_kit(source) {
+            return Err(format!("{}: the kit import and dependency disagree", at()));
+        }
+        Ok(())
+    }
+
+    let mut profiles = BTreeMap::new();
+    let mut examples = BTreeSet::new();
+    let (recipes, recipe_count) = liyab_core::answers::recipes_sketch();
+    let samples = project::kit_samples_sketch();
+    for board in boards::all().iter().filter(|board| board.can_build()) {
+        let mut offered = BTreeSet::new();
+        let mut programs = BTreeMap::new();
+        let mut covered = BTreeSet::new();
+        let mut lit = 0;
+        let mut marked = 0;
+        for example in examples::for_family(board.family) {
+            if !offered.insert(example.id) {
+                return Err(format!("{}: duplicate example {}", board.id, example.id));
+            }
+            examples.insert(example.id);
+            audit(board, example.id, &example.for_board(board))?;
+        }
+        for lesson in lessons::all().iter().filter(|item| item.fits(board.family)) {
+            let negative = lesson.meant_to_fail();
+            covered.insert(&lesson.id);
+            for name in lesson.code.keys() {
+                let Some(source) = lesson.code_for(name, board) else { continue };
+                let key = format!("{}/{name}", lesson.id);
+                audit(board, &key, &source)?;
+                programs.insert(key, negative.contains(&name.as_str()));
+            }
+            for (index, step) in lesson.steps.iter().enumerate() {
+                if step.focus.is_none() {
+                    continue;
+                }
+                let Some(code) = lesson.program_at(index).and_then(|n| lesson.code_for(n, board)) else {
+                    return Err(format!("{}: {} step {} has no code", board.id, lesson.id, index + 1));
+                };
+                lit += 1;
+                if !step.marks(&code).is_empty() {
+                    marked += 1;
+                }
+            }
+        }
+        audit(board, "recipe collection", &recipes)?;
+        audit(board, "library samples", &samples)?;
+        let pack = match board.family {
+            boards::Family::EspRiscv | boards::Family::EspXtensa => project::ESP_PACK,
+            boards::Family::Rp => project::RP_PACK,
+            boards::Family::Stm32 => project::STM_PACK,
+            _ => return Err(format!("{}: missing target pack", board.id)),
+        };
+        let config = match board.family {
+            boards::Family::EspRiscv | boards::Family::EspXtensa => project::esp_config(board),
+            boards::Family::Rp => project::rp_config(board),
+            boards::Family::Stm32 => project::stm_config(board),
+            _ => return Err(format!("{}: missing target configuration", board.id)),
+        };
+        let settings: toml::Value = toml::from_str(&config).map_err(|e| e.to_string())?;
+        if settings.get("build").and_then(|v| v.get("target")).and_then(|v| v.as_str())
+            != Some(board.target)
+        {
+            return Err(format!("{}: target differs from board", board.id));
+        }
+        let profile = json!({
+            "name": board.name, "family": board.family.key(), "target": board.target,
+            "channel": board.channel, "pack": pack, "examples": offered, "programs": programs,
+            "lessons": covered, "focused": lit, "marked": marked,
+            "extra_libraries": if board.family.key() == "esp" { project::LIBRARIES.len() } else { 0 },
+        });
+        profiles.insert(board.id, profile);
+    }
+    Ok(json!({
+        "schema": 1, "profiles": profiles, "listed_boards": boards::all().len(),
+        "expected_errors": EXPECTED_ERRORS,
+        "examples": examples.len(), "lessons": lessons::all().len(),
+        "steps": lessons::all().iter().map(|item| item.steps.len()).sum::<usize>(),
+        "libraries": project::KIT_LIBRARIES.len(), "recipes": recipe_count,
+        "notes": liyab_core::answers::all().len(),
+    }))
+}
+
 fn list_boards() {
     for board in boards::all() {
         println!(
@@ -228,23 +373,53 @@ fn list_ports() {
     }
 }
 
+/// Small batches keep a long offline run resumable. Reject missing names, including
+/// one misspelling in a batch that otherwise produced valid programs.
+fn wanted_names(args: &[String]) -> Result<std::collections::BTreeSet<String>, String> {
+    let mut wanted = std::collections::BTreeSet::new();
+    if args.iter().any(|arg| arg == "--only") {
+        let value = argument(args, "--only").ok_or("--only needs one or more names")?;
+        for id in value.split(',') {
+            if id.is_empty() || id.starts_with('-') || !wanted.insert(id.to_string()) {
+                return Err(format!("Missing or repeated test name: {id}"));
+            }
+        }
+    }
+    Ok(wanted)
+}
+
+fn require_selection(
+    wanted: &std::collections::BTreeSet<String>,
+    selected: &std::collections::BTreeSet<String>,
+) -> Result<(), String> {
+    if let Some(name) = wanted.difference(selected).next() {
+        return Err(format!("Nothing was built for {name}."));
+    }
+    if selected.is_empty() {
+        return Err("There were no matching programs.".to_string());
+    }
+    Ok(())
+}
+
 fn check_examples(args: &[String], paths: &Paths) -> Result<bool, String> {
     let board = board_named(args)?;
     let found = toolchain::look(paths);
-    let only = argument(args, "--only");
+    let wanted = wanted_names(args)?;
     let loud = args.iter().any(|word| word == "--loud");
     let mut all_well = true;
+    let mut selected = std::collections::BTreeSet::new();
     println!("Examples for the {} ({}):", board.name, board.chip);
     // `--kit` builds only what came with the kit and the boards beside the ESP32: the
     // examples that are the same program for every board.
     let kit_only = args.iter().any(|word| word == "--kit");
     for example in examples::for_family(board.family) {
-        if only.as_deref().is_some_and(|only| only != example.id) {
+        if !wanted.is_empty() && !wanted.contains(example.id) {
             continue;
         }
         if kit_only && !(example.id.starts_with("kit-") || example.id.starts_with("rp-")) {
             continue;
         }
+        selected.insert(example.id.to_string());
         let built = build(
             paths,
             board,
@@ -253,6 +428,7 @@ fn check_examples(args: &[String], paths: &Paths) -> Result<bool, String> {
             &example.for_board(board),
             loud,
         )?;
+        all_well &= built.warnings == 0;
         if built.outcome.ok {
             println!(
                 "  ok    {:<12} {:>6.0} s  {:>8}  {} warnings",
@@ -277,6 +453,7 @@ fn check_examples(args: &[String], paths: &Paths) -> Result<bool, String> {
             }
         }
     }
+    require_selection(&wanted, &selected)?;
     Ok(all_well)
 }
 
@@ -336,7 +513,7 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
                 board.name, built.warnings, built.outcome.ok
             );
             say_what_went_wrong(&built);
-            all_well &= built.outcome.ok;
+            all_well &= built.outcome.ok && built.warnings == 0;
         }
     }
     if !checked {
@@ -361,9 +538,10 @@ fn say_what_went_wrong(built: &Built) {
 fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
     let board = board_named(args)?;
     let found = toolchain::look(paths);
-    let only = argument(args, "--only");
+    let wanted = wanted_names(args)?;
     let loud = args.iter().any(|word| word == "--loud");
     let mut all_well = true;
+    let mut selected = std::collections::BTreeSet::new();
     println!(
         "Programs of the lessons, for the {} ({}):",
         board.name, board.chip
@@ -372,7 +550,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
         .iter()
         .filter(|lesson| lesson.fits(board.family))
     {
-        if only.as_deref().is_some_and(|only| only != lesson.id) {
+        if !wanted.is_empty() && !wanted.contains(lesson.id.as_str()) {
             continue;
         }
         let meant_to_fail = lesson.meant_to_fail();
@@ -381,6 +559,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                 continue;
             };
             let wrong_on_purpose = meant_to_fail.contains(&name.as_str());
+            selected.insert(lesson.id.to_string());
             let built = build(
                 paths,
                 board,
@@ -390,6 +569,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                 loud,
             )?;
             let label = format!("{} / {name}", lesson.id);
+            all_well &= built.warnings == 0;
             match (built.outcome.ok, wrong_on_purpose) {
                 (true, false) => println!(
                     "  ok    {label:<34} {:>5.0} s  {:>7}  {} warnings",
@@ -400,7 +580,11 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                 (false, true) => {
                     let explained = built.errors.first().and_then(explain::of);
                     match (&built.errors.first(), explained) {
-                        (Some(error), Some(help)) => {
+                        (Some(error), Some(help))
+                            if built.errors.len() == 1 && matches_lesson_error(
+                                &format!("{}/{name}", lesson.id), error.code.as_deref(), error.line,
+                            ) =>
+                        {
                             println!(
                                 "  ok    {label:<34} fails as it should: [{}] line {}: {}",
                                 error.code.as_deref().unwrap_or("-"),
@@ -411,7 +595,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                         _ => {
                             all_well = false;
                             println!(
-                                "  WRONG {label:<34} fails, but Lia cannot explain the error:"
+                                "  WRONG {label:<34} does not give the one expected, explainable error and line:"
                             );
                             for error in &built.errors {
                                 say_error(error);
@@ -419,6 +603,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                         }
                     }
                     if built.errors.len() != 1 {
+                        all_well = false;
                         println!(
                             "        (it gives {} errors; a lesson should give one)",
                             built.errors.len()
@@ -444,6 +629,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
             }
         }
     }
+    require_selection(&wanted, &selected)?;
     Ok(all_well)
 }
 
@@ -847,6 +1033,10 @@ fn main() -> ExitCode {
     let paths = Paths::find();
     let result = match args.first().map(String::as_str) {
         Some("doctor") => doctor(&args, &paths),
+        Some("inventory") => inventory().map(|catalog| {
+            println!("{catalog}");
+            true
+        }),
         Some("boards") => {
             list_boards();
             Ok(true)
@@ -896,7 +1086,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };
@@ -906,6 +1096,63 @@ fn main() -> ExitCode {
         Err(error) => {
             eprintln!("{error}");
             ExitCode::from(2)
+        }
+    }
+}
+
+#[cfg(test)]
+mod verification_tests {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn an_empty_or_partial_batch_is_never_green() {
+        let args = ["--only".to_string(), "one,two".to_string()];
+        let wanted = wanted_names(&args).unwrap();
+        let mut selected = BTreeSet::new();
+        assert!(require_selection(&wanted, &selected).is_err());
+        selected.insert("one".to_string());
+        assert!(require_selection(&wanted, &selected).is_err());
+        selected.insert("two".to_string());
+        assert!(require_selection(&wanted, &selected).is_ok());
+        assert!(wanted_names(&args[..1]).is_err());
+        assert!(wanted_names(&["--only".to_string(), "one,one".to_string()]).is_err());
+    }
+
+    #[test]
+    fn the_wrong_failure_is_not_a_pass() {
+        let program = "words-that-are-offered/slip";
+        assert!(matches_lesson_error(program, Some("E0599"), 12));
+        assert!(!matches_lesson_error(program, Some("E0599"), 11));
+        assert!(!matches_lesson_error(program, Some("E0596"), 12));
+        assert!(!matches_lesson_error(program, None, 12));
+        assert!(!matches_lesson_error("unreviewed/broken", Some("E0599"), 12));
+    }
+
+    #[test]
+    fn every_deliberate_error_has_one_reviewed_location() {
+        let mut programs = BTreeSet::new();
+        for lesson in lessons::all() {
+            for name in lesson.meant_to_fail() {
+                programs.insert(format!("{}/{name}", lesson.id));
+            }
+        }
+        let table: BTreeSet<_> = EXPECTED_ERRORS.iter().map(|row| row.0.to_string()).collect();
+        assert_eq!(table.len(), EXPECTED_ERRORS.len());
+        assert_eq!(table, programs);
+    }
+
+    #[test]
+    fn every_supported_profile_has_real_test_inputs() {
+        let cases = inventory().unwrap();
+        let profiles = cases["profiles"].as_object().unwrap();
+        assert!(profiles.len() >= 10);
+        assert_eq!(profiles.len(), boards::all().iter().filter(|b| b.can_build()).count());
+        for profile in profiles.values() {
+            assert!(!profile["examples"].as_array().unwrap().is_empty());
+            let programs = profile["programs"].as_object().unwrap();
+            assert!(programs.values().any(|bad| bad.as_bool() == Some(true)));
+            assert!(programs.values().any(|bad| bad.as_bool() == Some(false)));
         }
     }
 }
