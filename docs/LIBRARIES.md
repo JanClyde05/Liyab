@@ -1071,3 +1071,6 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 | A part of your own | 6 | A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. |
 | Two things at once: Every | 6 | A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. |
 | The board listens: heard | 6 | What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. |
+| The sound of a buzzer: notes, tunes and silence | 5 | A passive buzzer needs a changing signal. Frequency sets the pitch and duration sets how long it lasts. An active buzzer already has an oscillator. |
+| Numbers on a display: four digits and a square of lights | 5 | A segmented digit selects strokes. A matrix selects dots. The same byte can mean a number, a pattern of strokes, or one row of an image. |
+| Weight, current and the finer converter | 5 | A load cell needs a zero and a reference mass. A current sensor needs the shunt value. A voltage converter needs its selected range. |

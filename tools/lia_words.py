@@ -188,6 +188,10 @@ def lines():
             raise ValueError(f'{path}: expected one single-line TOML string per step')
         for n, raw in enumerate(steps):
             yield f'{name}/{n}', json.loads(raw)
+    workshops = json.loads((LESSONS / 'workshops.json').read_text(encoding='utf8'))
+    for lesson in workshops:
+        for index, step in enumerate(lesson['step']):
+            yield f"{lesson['id']}/{index}", step['say']
     # Her answers in Ask, in the order the program lists them.
     yield from json.loads(ASK.read_text(encoding='utf8')).items()
 

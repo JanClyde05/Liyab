@@ -13,7 +13,12 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
-15 December 2026, version 0.1.0, the fifteenth build.
+15 December 2026, version 0.1.0, course and coaching preview (based on build 15).
+
+[Course, research and improvement procedure](docs/COURSE-AND-LIA.md). The course now
+covers the 401 planned topics. A workshop is a short worked case, quiz and exercise,
+not a claim that an unsupported chip can be flashed. The voice icon means a recording
+is present. Read means the step is available as text. The full voice release is separate.
 
 | | |
 |---|---|
@@ -21,7 +26,7 @@ driver. Created by Jan Clyde T. Talosig.
 | Can put a program on | The 6 ESP32 boards, with espflash, and the two RP2040 boards, as a UF2 file copied to the drive the board shows. For the two STM32 boards it leaves a `.elf` and a `.bin` file for an ST-Link |
 | Knows of, and says what each still needs | 10 more boards: Arduino Uno, Nano and Mega, ATtiny85, Digispark, Pico W, Pico 2, micro:bit v2, nRF52840 DK, PIC32MX |
 | Says Rust cannot program | 4: three 8-bit PICs and the ESP8266 |
-| Lessons written | 167, with 1,466 steps, and Lia speaks each one. 234 more are planned and named |
+| Course | 401 topics, 2,402 steps, 384 quizzes. Includes 234 workshops and 62 new executable Rust models. |
 | Examples | 138: 86 for the ESP32, 49 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
 | The Liyab libraries | 34, on the Libraries list: 9 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
 | What Lia answers in Ask | 283 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board and numbered error. 44 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. She speaks each answer, and says so when she has none |
@@ -627,22 +632,22 @@ needs is in `docs/RESEARCH.md` and `docs/CHIPS.md`, and the order they come in i
 
 ## The lessons
 
-167 are written, with 1,466 steps. `docs/CURRICULUM.md` has all 401 titles, shelf by shelf.
+401 are written, with 2,402 steps. `docs/CURRICULUM.md` distinguishes lessons, workshops and Rust models.
 
-| Shelf | Written | Steps | Planned |
-|---|---|---|---|
-| Start here | 5 | 41 | 5 |
-| The window, part by part | 14 | 112 | 1 |
-| The Liyab libraries | 15 | 118 | 3 |
-| Rust from nothing, on a chip | 27 | 275 | 8 |
-| How a microcontroller works | 5 | 45 | 25 |
-| Pins, buses and parts, one by one | 59 | 462 | 12 |
-| The ESP32 and the internet of things | 21 | 200 | 64 |
-| Async and Embassy | 9 | 81 | 16 |
-| Board by board | 6 | 57 | 37 |
-| Tools, and finding what is wrong | 0 | 0 | 22 |
-| Writing drivers and libraries | 0 | 0 | 15 |
-| Mastery | 0 | 0 | 26 |
+| Shelf | Topics | Steps | Quizzes |
+|---|---:|---:|---:|
+| Start here | 10 | 61 | 10 |
+| The window, part by part | 21 | 186 | 9 |
+| The Liyab libraries | 18 | 135 | 13 |
+| Rust from nothing, on a chip | 35 | 307 | 35 |
+| How a microcontroller works | 30 | 145 | 30 |
+| Pins, buses and parts, one by one | 71 | 510 | 71 |
+| The ESP32 and the internet of things | 85 | 456 | 85 |
+| Async and Embassy | 25 | 145 | 25 |
+| Board by board | 43 | 205 | 43 |
+| Tools, and finding what is wrong | 22 | 88 | 22 |
+| Writing drivers and libraries | 15 | 60 | 15 |
+| Mastery | 26 | 104 | 26 |
 
 The course begins with the Liyab libraries: a blink in six lines, the error made on purpose,
 the chip talking back. The same light written the long way, against the library of the chip,
@@ -679,14 +684,12 @@ four, so her picture is 40 pixels wide and 64 high.
 
 ![Her 62 poses, as her crate draws them](docs/pictures/lia-poses.png)
 
-She speaks. Every step of every lesson is recorded, and so are her greeting and the things she
-says when a build or an upload starts, goes well or does not. Since the eleventh build so is
-every answer she gives in Ask. 2,097 recordings, 343 minutes in all. They were made on this
-PC by `tools/make_lia.py` with Kokoro, the voice `af_heart` raised in pitch, and are kept
-in `assets/lia.bank`, 161 MB (160,840,197 bytes). Her two
-names are given to the voice as sounds, so that Lia is said LEE-ya and Liyab li-YAB, as in
-Tagalog. She says hello when the opening ends and reads each step as it comes, unless the
-speaker button is off. She needs no internet and sends nothing anywhere.
+The original steps and coaching clips are recorded locally with Kokoro. The 936 new
+workshop captions are rendered progressively. A full pack contains 3,043 clips,
+including 601 Ask lines and 40 short reactions. Text remains readable even where a
+recording is not yet available. `tools/make_lia.py` produces the bank and
+`tools/check_voice.py` checks recording-specific evidence. No speaker playback is
+required for the automated checks.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recognizer and compares what
@@ -822,7 +825,7 @@ that evening, all with the network off. `docs/TESTS.md` says what each of them b
 what changed after the last: one test of the libraries.
 
 The scripts work the window by calling what a click would call. Since the eleventh build a
-script can also put the pointer of the mouse on a word and click there. The 29 scripts of
+script can also put the pointer of the mouse on a word and click there. The 30 scripts of
 `tools/scripts` never upload and never open a port: a script can do either only when whoever
 starts the run names the port for it, and only `tools/hardware/window.ps1` does. Nor do
 they show the window of Windows that chooses a file: a script names its files itself.
@@ -870,9 +873,9 @@ the history of the repository.
   the camera goes from one to the next, and whether the opening is now slow enough, is for
   a person to see.
 - Liyab cannot upload to an STM32. AVR, the Pico W, the Pico 2, nRF and PIC32 are planned.
-- 167 lessons of 401. The shelf on how a microcontroller works has its first 5 of 30. The
-  shelves on tools, on writing drivers and on mastery have titles so far.
-- The lessons on the window mostly show. 21 of their 182 steps ask the student to do the
+- All original course titles are authored. Workshops focus on concepts; a taught subject
+  does not imply that hardware has been tested or that its own driver is included.
+- The lessons on the window mostly show. 21 of their original 182 steps ask the student to do the
   thing and see that it was done, 13 of them in the six lessons of the thirteenth build.
 - No part was wired. The drivers of the kit follow the data sheets.
 - Almost nothing was pressed with a mouse or typed on a keyboard: the owner pressed Upload

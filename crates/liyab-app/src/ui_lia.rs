@@ -167,7 +167,9 @@ impl App {
         let whole = ui.available_rect_before_wrap();
         // Lia is who the student looks at when something happens. A long step, or the
         // answer to her question, must not push her out of the picture.
-        let pinned = self.side != Side::Board && whole.height() >= STAGE_PINNED_FROM;
+        let compact_quiz = self.side == Side::Lia && whole.height() < 512.0
+            && self.lesson.as_ref().is_some_and(|run| run.current().quiz.is_some());
+        let pinned = !compact_quiz && self.side != Side::Board && whole.height() >= STAGE_PINNED_FROM;
         let mut top = whole.top();
         let mut head_pinned = false;
         if pinned {
@@ -230,7 +232,9 @@ impl App {
             .id_salt(("right", self.side as usize, page))
             .auto_shrink([false, false])
             .show(&mut inner, |ui| {
-                if self.side != Side::Board && !pinned {
+                // Keep the question and all short choices together on a small monitor.
+                // The studio returns on the next regular step. Captions and audio stay.
+                if self.side != Side::Board && !pinned && !compact_quiz {
                     if self.side == Side::Ask {
                         self.ask_portrait(ui);
                     } else {
@@ -350,10 +354,21 @@ impl App {
     fn lia(&mut self, ui: &mut Ui, head_pinned: bool) {
         if let Some(run) = &self.lesson {
             let id = format!("{}/{}", run.lesson.id, run.step);
-            let text = run.current().say.clone();
+            let text = crate::voice::words(&id).unwrap_or(&run.current().say).to_owned();
+            let phase = run.lesson.is_workshop().then_some(match run.step {
+                0 if !run.lesson.code.is_empty() => "Model · calculation only",
+                0 => "Workshop · concept",
+                1 => "Worked example",
+                2 => "Predict the result",
+                _ => "Try it yourself",
+            });
             if !head_pinned {
                 self.lesson_head(ui);
                 ui.add_space(4.0);
+            }
+            if let Some(phase) = phase {
+                widgets::words(ui, phase, theme::medium(11.5), theme::EMBER);
+                ui.add_space(2.0);
             }
             self.caption(ui, &text, &id);
             ui.add_space(4.0);
@@ -431,6 +446,16 @@ impl App {
                 theme::mono(11.0),
                 theme::TEXT_DIM,
             );
+        }
+        if crate::voice::seconds(key).is_none() {
+            ui.painter().text(
+                bar.right_center() - vec2(6.0, 0.0),
+                Align2::RIGHT_CENTER,
+                "Read",
+                theme::medium(11.0),
+                theme::AMBER,
+            );
+            return;
         }
         let btn = Rect::from_center_size(bar.right_center() - vec2(15.0, 0.0), vec2(28.0, 28.0));
         let listen = ui.interact(btn, egui::Id::new(("voice", key)), Sense::click());
@@ -1071,7 +1096,9 @@ impl App {
 
         let mut answered: Option<usize> = None;
         if let Some(quiz) = &step.quiz {
-            widgets::words(ui, &quiz.ask, theme::medium(13.0), theme::TEXT);
+            if quiz.ask != step.say {
+                widgets::words(ui, &quiz.ask, theme::medium(13.0), theme::TEXT);
+            }
             ui.add_space(2.0);
             for (index, choice) in quiz.choices.iter().enumerate() {
                 let chosen = picked == Some(index);

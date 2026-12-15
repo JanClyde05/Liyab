@@ -1,0 +1,152 @@
+# label<TAB>reviewed wording. No answers, secrets, user code or eval cases.
+blink	blink the light twelve times
+blink	flash LED twice with 80 ms high 30 ms low
+blink	pulse the led 4 times
+blink	make three flashes
+blink	blink exactly 8 times on and off
+blink	turn the light on for 30 ms then off for 80 ms
+blink	flashing a board led 12 times
+blink	repeat the LED sequence 6 times
+blink	blink 10 times then finish
+blink	make the onboard light blink every 100 ms six times
+blink	flash five times then stop
+blink	LED burst 9 times 5ms on 2ms off
+blink	repeat seven blinks
+blink	blink once for 2 seconds
+pixel	make a dim green pixel
+pixel	show low brightness blue on the RGB LED
+pixel	light a neopixel in red
+pixel	make my onboard ws2812 purple
+pixel	set an RGB light to orange
+pixel	show cyan on my board
+pixel	turn the pixel bright white
+pixel	yellow on the neopixel
+pixel	neopixel brightness and color
+pixel	choose a dim blue LED
+pixel	set my built in pixel to red
+pixel	purple led at low brightness
+pixel	make the colored light pink
+pixel	set the smart LED to blue
+base	write 149 as an uppercase hex number
+base	display 19 in binary
+base	print number 12 in base 16
+base	show hexadecimal for 30
+base	format 70 in octal
+base	convert 25 to hexadecimal and print
+base	show a value in decimal
+base	use calculator keys with 19
+base	convert 19 into binary digits
+base	uppercase hex serial monitor output
+base	display decimal 24 in octal notation
+base	print 45 in hex with the kit
+base	write octal digits for 10
+base	print a value in four bases
+amps	compare milliamps with microamps
+amps	why is the current zero in mA
+amps	how many microamps make a milliamp
+amps	choose milamps or microamps on the meter
+amps	convert uA into mA
+amps	why does a small current disappear
+amps	I read zero milliamps but 600 microamps
+amps	current sensor rounding down
+amps	INA219 milamps compared to microamps
+amps	difference between these current units
+amps	does milAmps give the same precision as microAmps
+amps	which meter function keeps small readings
+amps	900 uA shows 0 mA
+amps	meter reading loses the decimal part
+decimal	difference between a decimal print and a decimal reading
+decimal	compare dec and tenths dec
+decimal	dec on a temperature versus the calculator
+decimal	which dec is for math
+decimal	dec function and dec method
+decimal	printing dec or converting a sensor reading
+decimal	two meanings of dec
+decimal	why is there dec twice
+decimal	dec with a dot versus dec with parentheses
+decimal	temperature.dec vs dec
+decimal	is the dec method a decimal formatter
+decimal	using dec on Tenths for arithmetic
+timer	blink every 500 ms while reading the button
+timer	handle a button during blinking
+timer	toggle every 300 ms with no blocking wait
+timer	keep my button responsive while LED blinks
+timer	non blocking light and input
+timer	a periodic task that still checks a switch
+timer	use Every to blink without a delay
+timer	keep polling a button and flash the LED
+timer	nonblocking blinker with a switch
+timer	service the pushbutton during a timer
+timer	check the switch between flashes
+timer	asynchronous button with a 150 ms light
+timer	an led timer and button press logic
+timer	blink without waiting
+station	sample the analog knob and blink independently
+station	read analog and toggle a light using two timers
+station	take an ADC sample every 60 ms and flash every 400 ms
+station	log an analog input while blinking
+station	read a potentiometer with an independent heartbeat
+station	separate timers for an analog sensor and LED
+station	sample a knob while checking the button and blinking
+station	two different rates for adc and led
+station	print a voltage every 250 ms and blink the LED every 500 ms
+station	two timers for analog and heartbeat
+station	monitor analog and flash with a pushbutton
+station	a button to pause analog samples while an led toggles
+stream	stream sensor measurements using websocket
+stream	push temperature over a WebSocket periodically
+stream	use a websocket to send samples to a graph
+stream	a browser connection for live values from ESP32
+stream	send WebSocket telemetry every second
+stream	write readings as websocket messages
+stream	websocket client sending analog measurements
+stream	send one sample four times a second via a web socket
+stream	stream adc readings to the browser over websockets
+stream	publish sensor values to a websocket
+stream	continuous web socket sensor messages
+stream	transmit a reading through the websocket every 0.1 seconds
+other	what is ownership
+other	why is my input floating
+other	how do i set a breakpoint
+other	servo wiring
+other	why does my loop not compile
+other	what is a string
+other	what is a websocket
+other	what pin is the led on
+other	what does microsec return
+other	read an error message
+other	explain my sketch
+other	how do I add two numbers
+other	why does my board reset
+other	read two sensors
+other	how to write a driver
+other	what is borrowing
+other	how do I change font size
+other	why is my button bouncing
+other	what is a binary number
+other	tell me about a capacitor
+other	what type is a millivolt reading
+other	where to buy hardware
+other	ESP now vs BLE
+other	how do i stop debugging
+# Round 2: rate versus duration and incorrect bus assumptions.
+frequency	a 2 hz LED for 10 seconds
+frequency	pulse a red light at 4 hz for 3 seconds
+frequency	a pixel pattern specified in hertz
+frequency	make an LED oscillate at 5 hertz
+frequency	cycle the light for 20 seconds at 10 hz
+frequency	run a green pixel at one hertz for 6s
+frequency	how many led cycles at 8 hz for 2 seconds
+frequency	show a blue flash at fixed frequency
+frequency	green light at 25Hz duration 2 seconds
+frequency	onboard light frequency in Hz
+dht	can I use SPI on a DHT22
+dht	does dht11 need i2c
+dht	is DHT22 an SPI peripheral
+dht	what bus is needed for the dht11
+dht	does the DHT22 have a bus address
+dht	DHT22 connection to data pin
+dht	where is the chip select on a DHT sensor
+dht	DHT11 over SPI or i2c
+dht	wire dht22 on a serial bus
+dht	i2c address of DHT22

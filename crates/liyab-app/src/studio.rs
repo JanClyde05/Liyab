@@ -685,7 +685,9 @@ impl App {
             .map(|run| format!("{}/{}", run.lesson.id, run.step));
         match step {
             // One line fades out under the next: no gap of silence, and no click.
-            Some(key) if !self.settings.muted && !self.scripted => self.studio.voice.play(&key),
+            Some(key) if !self.settings.muted && !self.scripted && crate::voice::seconds(&key).is_some() => {
+                self.studio.voice.play(&key);
+            }
             _ => self.studio.voice.stop(),
         }
     }
@@ -695,6 +697,8 @@ impl App {
         let expanded = self.studio.portrait_expanded;
         let height = if expanded {
             (width * 0.88).min(240.0)
+        } else if self.studio.reply.as_ref().is_some_and(|answer| answer.more.lines().count() > 3) {
+            88.0
         } else if ui.available_height() < 490.0 {
             112.0
         } else {

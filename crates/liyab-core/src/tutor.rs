@@ -16,6 +16,8 @@
 //! Every answer has words she speaks. They are written here and in the notes, and her
 //! voice is recorded from them, so what is on the screen is what is heard.
 
+mod coach;
+
 use crate::answers::{self, Manner, Note};
 use crate::project::{KIT_BOARD_GROUP, KIT_LIBRARIES, LIBRARIES};
 use crate::{
@@ -92,6 +94,16 @@ impl Answer {
 /// lesson that is open. What she worked out is shown under it: it holds line numbers and
 /// values, and a recording cannot hold those. Each is recorded under `ask/` and its name.
 pub const SAID: &[(&str, &str)] = &[
+    ("coach-blink", "Here is the loop with your count and timing. Put it before the main loop if you want the sequence to run only once."),
+    ("coach-color", "This is the kit call for your selected color. The three numbers are red, green and blue, in that order."),
+    ("coach-format", "Here is the same value in the base you asked for. The print helper changes the digits you see, not the stored number."),
+    ("coach-current", "Whole milliamps discard the fractional part. Read microamps directly to keep the smaller steps. A missing reading is different from zero."),
+    ("coach-decimal", "The free function changes how a value prints. The method on a reading in tenths gives a decimal number you can calculate with."),
+    ("coach-timer", "Use a timer instead of stopping the whole loop. Check the button on every pass and change the light only when the timer is due."),
+    ("coach-station", "Give each job its own timer. This loop samples the sensor, updates the light and checks the button without a blocking delay."),
+    ("coach-socket", "This example schedules sensor readings for an open WebSocket. The network connection and message transport are separate from the sampling code."),
+    ("coach-profile", "This depends on the selected board. Check its hardware before using a code example for a different board."),
+    ("coach-clarify", "I need one more detail before I can match that request. I have put the question below rather than filling in a value for you."),
     ("the-sketch", "I ran your sketch in my head. Here is what it does first. Press Debug to step through it yourself."),
     ("a-line", "Here is what happens from that line on, as I ran it."),
     ("not-reached", "That line was not reached when I ran the sketch. It may be in a branch that was not taken, or it may not be a line that does something."),
@@ -425,6 +437,9 @@ impl Model {
         for lesson in lessons::all() {
             samples.push((terms(&lesson.title), Intent::Step(lesson, 0), 0.9));
             for (i, step) in lesson.steps.iter().enumerate() {
+                if lesson.is_workshop() && step.quiz.is_some() {
+                    continue;
+                }
                 samples.push((terms(&step.say), Intent::Step(lesson, i), 0.8));
             }
         }
@@ -886,6 +901,10 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
         .find(|note| note.title.trim_end_matches('?').eq_ignore_ascii_case(plainly))
     {
         return note_answer(note);
+    }
+    // Preserve requested quantities and comparisons before reducing a question to a keyword.
+    if let Some(answer) = coach::compose(question, &cx) {
+        return answer;
     }
     // The Liyab libraries come first: a part or a word of theirs is answered from their
     // own source.
@@ -1652,7 +1671,7 @@ mod tests {
             ("how do I turn on the led", "how-light-on"),
             ("how to turn the light off", "how-light-on"),
             ("how do I blink the led 3 times", "how-blink-times"),
-            ("blink five times then stop", "how-blink-times"),
+            ("blink five times then stop", "coach-blink"),
             ("how do I change the color of the led", "how-color"),
             ("make the led red", "how-color"),
             ("what is the syntax for the led color", "how-color"),

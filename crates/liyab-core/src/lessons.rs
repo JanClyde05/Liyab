@@ -301,6 +301,12 @@ pub struct Lesson {
 }
 
 impl Lesson {
+    /// A guided concept workshop, with a worked example and a prediction quiz.
+    /// These are study material, not a claim of hardware or uploader support.
+    pub fn is_workshop(&self) -> bool {
+        self.id.starts_with("lab-")
+    }
+
     /// The name of the program that belongs in the editor at a step, counted from zero:
     /// the one that step names, or the last one named before it. None when the lesson
     /// has not named a program yet.
@@ -548,7 +554,7 @@ pub fn shelves() -> &'static [Shelf] {
 pub fn all() -> &'static [Lesson] {
     static PARSED: OnceLock<Vec<Lesson>> = OnceLock::new();
     PARSED.get_or_init(|| {
-        FILES
+        let mut course: Vec<Lesson> = FILES
             .iter()
             .enumerate()
             .map(|(index, text)| {
@@ -556,7 +562,14 @@ pub fn all() -> &'static [Lesson] {
                     panic!("lesson file {} does not read: {error}", index + 1)
                 })
             })
-            .collect()
+            .collect();
+        let workshops: Vec<Lesson> = serde_json::from_str(include_str!("../lessons/workshops.json"))
+            .expect("lessons/workshops.json must contain valid lessons");
+        course.extend(workshops);
+        // Stable ordering keeps the original sequence and adds the new work at the end
+        // of each shelf. Next must not jump from the last shelf back to the first.
+        course.sort_by_key(|item| shelves().iter().position(|s| s.id == item.shelf));
+        course
     })
 }
 
@@ -589,7 +602,7 @@ pub fn as_document() -> String {
     out.push_str("Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change\n");
     out.push_str("`shelves.toml` or a lesson file and run the tool again.\n\n");
     out.push_str(&format!(
-        "**{written} lessons are written. {total} are planned in all.** A lesson counts as written when its file is\nthere, every program in it builds, and the tests of the lessons pass. The others are titles: they say what\nwill be taught, in the order it will be taught, so that nothing is forgotten.\n\n"
+        "**{written} lessons are written. {total} are planned in all.** Written means authored, not hardware-tested or fully narrated.\nA workshop includes a worked case, quiz, feedback and practice. Its optional model is a small calculation,\nnot an implementation of a peripheral. See the verification report for separate build and audio evidence.\n\n"
     ));
     out.push_str(
         "Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.\n\n",
@@ -607,9 +620,10 @@ pub fn as_document() -> String {
         out.push_str(&format!("\n## {}\n\n{}\n\n", shelf.title, shelf.about));
         for lesson in on_shelf(&shelf.id) {
             out.push_str(&format!(
-                "- **{}** ({} min, written). {} *Draws on: {}.*\n",
+                "- **{}** ({} min, {}). {} *Draws on: {}.*\n",
                 lesson.title,
                 lesson.minutes,
+                if !lesson.is_workshop() { "lesson" } else if lesson.code.is_empty() { "workshop" } else { "workshop with Rust model" },
                 lesson.about,
                 lesson.sources.join("; ")
             ));
@@ -935,10 +949,20 @@ mod tests {
     }
 
     #[test]
-    fn the_course_is_larger_than_what_is_written_and_says_so() {
+    fn the_course_keeps_all_the_original_and_workshop_topics() {
         let (written, total) = count();
-        assert_eq!(written, FILES.len());
-        assert!(total > 250, "the plan has shrunk to {total}");
+        let workshops: Vec<_> = all().iter().filter(|l| l.is_workshop()).collect();
+        assert_eq!(written, FILES.len() + workshops.len());
+        assert!(workshops.len() >= 234 && written >= 401 && total >= written);
+        let mut questions = std::collections::BTreeSet::new();
+        for lesson in workshops {
+            let quiz = lesson.steps.iter().find_map(|s| s.quiz.as_ref()).expect("missing retrieval exercise");
+            assert!(questions.insert(&quiz.ask), "repeated question: {}", quiz.ask);
+            assert!(lesson.steps.iter().all(|s| s.say.len() >= 40));
+        }
+        for shelf in shelves() {
+            assert!(on_shelf(&shelf.id).next().is_some(), "empty shelf: {}", shelf.id);
+        }
         let document = as_document();
         assert!(document.contains(&format!("{written} lessons are written")));
         for shelf in shelves() {

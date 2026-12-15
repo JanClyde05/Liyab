@@ -993,3 +993,29 @@ a sketch, opening one, and the rest. What that left behind:
   and script hash. Treat cold builds, physical devices and human checks as distinct work.
 - Use the active Cargo target directory for the checker, including the older batch entry
   point. Otherwise the application can be tested against a checker from a different build.
+
+## Course and coaching preview, 15 December
+
+- A syllabus title is not a lesson, a written lesson is not a recording, and a calculation
+  model is not a device driver. Track all three separately. A quiz with a working result is
+  more useful than an unsupported board masquerading as a working upload profile.
+- The earlier 24 Ask checks passed, but a new question asking for seven flashes at two
+  specific durations still returned the fixed three-flash example. Preserve counts, units,
+  order and board constraints before matching ordinary notes. Check the actual trace and
+  the final light state, not only an answer title.
+- In the first training pass all 27 held-out intent labels matched. An older test still
+  insisted on the recording for three flashes when the request said five. Replace that
+  expectation with the generated response and an explicit five-iteration behavioral check.
+- The first host compile of coach snippets reported E0659 because the fixture imported
+  both the standard and kit print macros. Mirror the real no_std sketch environment. The
+  suggestions themselves did not need rewriting to satisfy an artificial host prelude.
+- A second round added rate-and-duration questions and wrong-bus assumptions. One raw
+  classifier guess for a debugger question pointed at a DHT sensor. The hardware evidence
+  guard prevented a sensor answer and the ordinary tutor returned the step-through guide.
+  Keep the raw routing miss in the log, even when the final answer is useful.
+- A small-window screenshot showed only one quiz choice without scrolling although the
+  script exited normally. Reserve room for the question and controls in a short window
+  and check the feedback screen too. Counts alone are not a substitute for visual review.
+- A WebSocket sampling adapter is not a network stack. A TCP read is not one frame. Check
+  standards against primary text, not a summary: clients mask outgoing WebSocket frames;
+  servers do not. Test synthetic payloads separately from live connectivity.

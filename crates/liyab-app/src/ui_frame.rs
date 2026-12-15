@@ -1375,12 +1375,23 @@ impl App {
                     theme::body(11.0),
                     theme::TEXT_DIM,
                 );
-                icons::paint(
-                    painter,
-                    Rect::from_center_size(rect.left_top() + vec2(98.0, 33.0), vec2(11.5, 11.5)),
-                    Icon::Voice,
-                    theme::TEXT_DIM,
-                );
+                let has_audio = lesson.steps.iter().enumerate().all(|(i, _)| {
+                    crate::voice::seconds(&format!("{}/{i}", lesson.id)).is_some()
+                });
+                if has_audio {
+                    icons::paint(
+                        painter,
+                        Rect::from_center_size(rect.left_top() + vec2(98.0, 33.0), vec2(11.5, 11.5)),
+                        Icon::Voice,
+                        theme::TEXT_DIM,
+                    );
+                }
+                if lesson.is_workshop() {
+                    let kind = if !lesson.code.is_empty() { "Rust model" }
+                        else if has_audio { "Workshop" } else { "Read" };
+                    widgets::paint_line(ui, rect.left_top() + vec2(111.0, 33.0), kind,
+                        theme::medium(11.0), theme::AMBER, (rect.width() - 114.0).max(0.0));
+                }
                 if response
                     .on_hover_text(&lesson.about)
                     .on_hover_cursor(CursorIcon::PointingHand)

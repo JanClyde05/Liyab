@@ -11,6 +11,60 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Curriculum and coaching preview, 15 December 2026
+
+The original verification run continues against its own source. These results refer to
+an independent feature checkout. Its preview executable, checked in the scripted window,
+has SHA256 `3ed07537c89eba012e0ef6dc03af9d2e919a1e02b4c52b46a3b6b34c4be9bc5b`.
+
+![Workshop quiz and feedback on a 960 by 540 window](pictures/workshop-feedback.png)
+
+| Area | Evidence | What is not implied |
+|---|---|---|
+| Curriculum | 401 authored topics, 2,402 steps, 384 quizzes. 234 new workshops, each with a distinct question. 104 distinct workshop references. | Not a claim that every device is supported or every topic has a firmware driver. |
+| Release tests | 108 application, 187 core, 4 checker, 12 mascot, 29 kit. All 340 passed. Also 15 verifier failure fixtures. | The full firmware and speech release gates are separate. |
+| Arithmetic and state | All 62 new Rust model bodies compiled and produced the expected host output. One aggregate sketch containing the 62 scoped bodies built with zero warnings for RP2040-Zero, Blue Pill and ESP32-C3 Super Mini. Reported image sizes: 70, 46 and 86 kB. | Not 62 separately linked binaries per target. No hardware was flashed or measured. |
+| Inventory | Native checker parsed 2,886 board-specific programs and manifests across 10 build profiles. The generated references and course matched. | Parsing is not a real link. |
+| Previous regressions | The 24 earlier answer and ten debugger-profile checks still passed. All ten difficult questions below passed new constraints. The WebSocket response explicitly asks for the missing transport and role. | A partial WebSocket adapter is not a live network session. |
+| Training | Round 1: 130 reviewed prompts in nine classes, 27/27 held-out labels. Round 2: 150 in eleven classes, 32/33 held-out labels. The new holdout includes the original 27. | This is not an estimate of correctness on arbitrary programming questions. |
+| Code generation | 43 generated examples compiled against the kit. The simulator checked blink counts and times. Bounded host mocks checked independent 100 and 650 ms schedules, 1,301 button polls, the 250 ms binary stream and a send failure. | The code was not executed on a physical sensor. |
+| UI | Script 30 passed all 17 expectations at four sizes, 68 assertions and 20 checked PNGs. After a cramped quiz was noticed, the short window was revised, rerun and reviewed with all three choices and the feedback visible. | Only this new interaction script was rerun at all sizes in the preview. |
+| Audio | 2,320 clips in this preview: 1,466 original lesson captions, 213 workshop captions, 601 Ask recordings and 40 short lines. The remaining 723 workshop steps display text in this binary. | Full pack target: 3,043 clips. Rendering and recognition are separate operations. No audible playback. |
+
+The second classifier pass gave a low-scoring sensor label for the debugger-location
+question. The explicit sensor guard rejected that guess and the existing tutor gave the
+step-through guide. Keep both observations. See [course and coaching](COURSE-AND-LIA.md)
+for the repeatable checks. Compiler and training results are local; only synthetic
+questions, the reviewed screenshot and aggregate counts are included here.
+
+## Specific programming questions, 15 December 2026
+
+A second, deliberately difficult set of questions asked of the installed offline checker.
+The original 24 Ask checks test known answers and signatures. These ten ask for new
+wordings, exact values, comparisons and combinations. This small set is not a general
+accuracy estimate. No sketch was uploaded. These observations are not automatic passes.
+
+| Board | Question as typed | Review | What happened |
+|---|---|---|---|
+| `rp2040-zero` | How do I blink the LED exactly 7 times with 125 ms on and 375 ms off? | Mismatch | Used three blinks and 200 ms for both phases instead of the requested count and durations. |
+| `rp2040-zero` | How do I set the onboard NeoPixel to dim blue on the RP2040-Zero? | No answer | Suggested nearby topics without a board-specific dim blue example. |
+| `rp2040-zero` | How do I print 42 as uppercase hexadecimal in Liyab? | No answer | Suggested nearby topics without the requested hexadecimal output. |
+| `esp32-c3-supermini` | What is the difference between meter.milAmps() and meter.microAmps()? | Partial | Returned only the milAmps card, not a comparison of the two calls. |
+| `esp32-c3-supermini` | Why does my INA219 show zero milliamps when I measure 700 microamps? | Partial | Gave the resolution but did not explain the zero whole-milliamp result. |
+| `esp32-c3-supermini` | How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3? | No answer | Listed nearby topics without a timed WebSocket example. |
+| `esp32-c3-supermini` | How do I blink an LED every 250 ms without blocking the button? | No answer | Did not supply a nonblocking timer and button example. |
+| `rp2040-zero` | What does microsec() return? | Direct | Gave the correct return type and microsecond clock origin. |
+| `rp2040-zero` | What is the difference between dec(42) and temperature.dec()? | Partial | Explained the print helper, not the method on a Tenths reading. |
+| `rp2040-zero` | What is wrong with board.led.colour(255, 0, 0)? | Direct | Offered the preferred color spelling, signature and behavior. The old alias still compiles. |
+
+Before promoting these to passing regression checks, check the actual code, units,
+selected board and requested behavior. A matching headline is insufficient. A response
+that needs additional information should ask for it rather than change the request.
+
+The installed voice bank also matched all 1,466 authored lesson step captions and all
+591 Ask lines. This proves recording coverage, not the correctness of each answer or
+a separate visual review of every lesson. The 234 remaining course titles are planned.
+
 ## First automated desktop gate, 15 December 2026
 
 **Desktop passed.** The firmware sweep is tracked separately. The application hash was

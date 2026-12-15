@@ -109,6 +109,16 @@ pub fn words(key: &str) -> Option<&'static str> {
         .get(key)
         .map(|entry| entry.3.as_str())
         .or_else(|| written().get(key).map(String::as_str))
+        // A workshop can be studied while narration is being produced. This fallback
+        // supplies a caption, never a playback duration or a synthetic audio pass.
+        .or_else(|| {
+            let (id, n) = key.split_once('/')?;
+            let lesson = liyab_core::lessons::find(id)?;
+            if !lesson.is_workshop() {
+                return None;
+            }
+            Some(lesson.steps.get(n.parse::<usize>().ok()?)?.say.as_str())
+        })
 }
 
 /// How long a recording lasts, in seconds, when there is one.

@@ -1,0 +1,57 @@
+# Exercises only, no upload, audio output or external connection.
+board rp2040-zero
+wait 0.5
+example kit-blink
+rail none
+side ask
+think 0
+ask How do I blink the LED exactly 7 times with 125 ms on and 375 ms off?
+wait 0.9
+expect ask for _ in 0..7 {
+expect ask wait_ms(125);
+expect ask wait_ms(375);
+expect ask 3500 ms
+shot scratch\shots\30-blink.png
+ask How do I set the onboard NeoPixel to dim blue on the RP2040-Zero?
+wait 0.6
+expect ask board.led.color(0, 0, 16);
+expect ask GP16
+ask What is the difference between dec(42) and temperature.dec()?
+wait 0.6
+expect ask temperature.dec()
+expect ask f32
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+side ask
+ask Sample analog every 100 ms and toggle the LED every 650 ms while checking a button
+wait 0.7
+expect ask let mut sample = Every::ms(100);
+expect ask let mut light = Every::ms(650);
+expect ask button.was_pressed()
+shot scratch\shots\30-two-jobs.png
+ask How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?
+wait 0.7
+expect ask not a complete
+expect ask Every::ms(250)
+side lia
+lesson lab-ws-graph
+wait 0.8
+step 2
+wait 0.8
+expect editor let interval_ms = 250;
+shot scratch\shots\30-graph.png
+step 3
+wait 0.8
+expect lia How many points
+shot scratch\shots\30-quiz.png
+answer 3
+wait 0.5
+shot scratch\shots\30-feedback.png
+next
+wait 0.5
+expect lia buffer
+lesson lab-factory-release
+wait 0.7
+expect lia prototype
+quit

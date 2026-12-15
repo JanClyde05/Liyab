@@ -1,0 +1,165 @@
+# Liyab IDE: course and coaching preview
+
+Created by Jan Clyde T. Talosig
+
+## What a student gets
+
+All 401 titles in the original plan now have teaching content. The original 167 lessons
+are joined by 234 short workshops. They are not 234 new hardware drivers. Each workshop
+has an explanation, a worked example, a prediction with three choices and feedback, and
+a transfer exercise. 62 include a runnable calculation or state model, explicitly labeled
+as such. These measure no physical signals. The remaining workshops use diagrams, reading,
+reasoning, design or bench-planning exercises. In total: 2,402 steps and 384 quizzes.
+
+| Shelf | Original | Workshops | New Rust models | Quizzes in all |
+|---|---:|---:|---:|---:|
+| Start here | 5 | 5 | 1 | 10 |
+| The window, part by part | 20 | 1 | 0 | 9 |
+| The Liyab libraries | 15 | 3 | 3 | 13 |
+| Rust from nothing, on a chip | 27 | 8 | 5 | 35 |
+| How a microcontroller works | 5 | 25 | 10 | 30 |
+| Pins, buses and parts, one by one | 59 | 12 | 4 | 71 |
+| The ESP32 and the internet of things | 21 | 64 | 22 | 85 |
+| Async and Embassy | 9 | 16 | 0 | 25 |
+| Board by board | 6 | 37 | 9 | 43 |
+| Tools, and finding what is wrong | 0 | 22 | 1 | 22 |
+| Writing drivers and libraries | 0 | 15 | 4 | 15 |
+| Mastery | 0 | 26 | 3 | 26 |
+
+### A route from zero to an independent project
+
+1. **Start and navigate.** Use a known board profile. Trace Verify versus Upload, read a
+   pin map, identify ground and a suitable resistor. Demonstrate saving a copy and stopping
+   in the learning debugger. A physical board is not needed for the desktop exercises.
+2. **Use the kit.** Read a knob, distinguish a missing measurement from zero and model a
+   light without blocking a button. Compare whole and smaller units. Explain two or more
+   independent schedules before adding a network service.
+3. **Read Rust and the chip.** Explain ownership, error paths, integer ranges, startup,
+   peripherals and interrupt handling. Annotate one generated manifest and one memory map.
+4. **Choose hardware.** Use the selected board's pin map and actual chip manual. Study
+   unsupported boards on paper. A lesson about a particular chip does not change its
+   toolchain, wiring, target support or upload status.
+5. **Build an IoT pipeline.** Separate link, address, transport, message, data validation
+   and presentation. First run the sample-rate calculation in the WebSocket graph workshop.
+   Then draw connection, disconnect, backpressure and recovery states. The end-to-end
+   application needs a transport implementation and authorized network testing.
+6. **Design and verify.** Write a portable conversion, exercise a mock bus and a timing
+   model, identify the failure modes, and justify the selected memory and recovery policy.
+   A capstone should include a test matrix with evidence, not only a successful compile.
+
+### What is voiced
+
+The course can be read offline. A workshop with a missing recording displays Read on that
+step. Playback is offered only for a real clip. A presentation badge is not evidence of
+speech. Existing clips retain their original keys. Ten new coaching lines explain the
+methods; the exact numbers and generated code stay on screen. Each newly written workshop
+has four captions awaiting its corresponding voice files. The preview pack is a snapshot,
+not a claim that all 936 workshop recordings have passed. The complete release gate still
+compares every key, caption, audio signal and transcription with its evidence. Do not
+waive a mismatch just to turn a report green.
+
+## What Lia learns
+
+There are two cooperating systems. The original tutor retrieves notes, compiler explanations,
+lesson steps and library signatures. The new Rust coach fits an offline classifier from
+reviewed labeled questions, using weighted words and neighboring word pairs. It computes
+class centroids once per process. It has no network API, GPU dependency or background upload.
+The model proposes an intent; validated slots and task-specific Rust builders control the
+code. Some unambiguous forms are parsed directly. This is not a general language model and
+a classifier result is not a correctness guarantee.
+
+Try these on a compatible board profile:
+
+- Blink exactly 7 times with 125 ms on and 375 ms off.
+- Set my onboard NeoPixel to dim blue on the RP2040-Zero.
+- Make the LED green at 1 Hz for 8 seconds.
+- Print 42 as uppercase hexadecimal.
+- Compare meter.milAmps() and meter.microAmps().
+- Explain dec(42) versus temperature.dec().
+- Sample analog every 100 ms and toggle the LED every 650 ms while checking a button.
+- Send a sensor reading every 250 ms over a WebSocket from an ESP32-C3.
+
+The WebSocket answer is the sampling and binary payload stage for an existing connection.
+The transport callback must be supplied by the application. It is not a Wi-Fi setup, browser
+handshake, complete WebSocket implementation or a tested network deployment. Lia asks for
+missing details. A whole-loop answer is not silently inserted inside an existing loop.
+Use the editor's Verify action before deploying any code. Timing in these examples is
+nominal. Real I/O, pin selection, USB logging, clock drift and scheduling can affect it.
+
+## Improvement loop
+
+1. Reproduce an issue with a synthetic question, selected board and no private data. Keep
+   student sketches, SSIDs, passwords, addresses and device identifiers out of the corpus.
+2. Decide whether the failure is in intent selection, slot extraction, board compatibility,
+   generated code, response delivery or course facts. A new synonym cannot implement an API.
+3. Add reviewed examples to the tab-separated training corpus. Add distinct paraphrases and
+   a behavioral counterexample to the coach tests. Keep the evaluation questions out of
+   training, and never learn silently from unreviewed student input.
+4. Rebuild. The embedded classifier fits the revised corpus at first use. Run the tests and
+   inspect the misses and any old-question regressions. Expand a generator only with
+   explicit preconditions, bounds and a refusal or clarification case.
+5. Check the output, not just the title. Compile against the real kit, run controlled
+   simulation inputs and compare actual timestamps and values. Check a target build and
+   complete a separate bench test before claiming a new hardware capability.
+
+Reproducible local commands from this feature checkout:
+
+```powershell
+cargo build --release --workspace --frozen -j 2
+cargo test --release --frozen -p liyab-core tutor::coach -- --nocapture
+python tools/check_models.py
+cargo test --release --workspace --frozen -j 2 --no-fail-fast
+```
+
+The generated practice cases are controlled teaching fixtures only. Do not use the host
+harness to run arbitrary student submissions. The runner compiles all 62 model bodies and
+checks their exact output. It also compiles parameterized examples against the host kit and
+runs selected bounded scheduler tests with mock time, sensors and a mock binary-message sink.
+Only the fixture clock, loop bound and isolated I/O are substituted for those schedule runs.
+No physical board is flashed. The local practice receipt includes a training-set hash.
+
+## Sources and research decisions
+
+The compiled course index lists the primary reference for each lesson. The new workshops
+use 104 distinct references, including the local kit and IDE manuals. The references inform
+original examples; the book chapters and data sheets are not redistributed. Recheck vendor
+revisions and Rust crate features before treating example names as stable APIs.
+
+- **Teaching:** [Raspberry Pi Foundation on worked examples](https://static.raspberrypi.org/files/curriculum/quickreads/2-Pedagogy_Summary_Worked_Examples_V6_2023.pdf)
+  and [review of worked examples in programming](https://dl.acm.org/doi/fullHtml/10.1145/3560266).
+  Each new topic goes from a worked case to a question, corrective feedback and a different application.
+- **Rust:** [Rust Book](https://doc.rust-lang.org/book/), [Embedded Rust Book](https://docs.rust-embedded.org/book/),
+  [Discovery](https://docs.rust-embedded.org/discovery/), [Embedonomicon](https://docs.rust-embedded.org/embedonomicon/),
+  [Nomicon](https://doc.rust-lang.org/nomicon/) and [embedded-hal](https://github.com/rust-embedded/embedded-hal).
+  Volatile access is not a lock; a pinned DMA buffer is not by itself a lifetime or cancellation proof.
+- **Boards:** [Pico family](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html),
+  [Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), [micro:bit board details](https://tech.microbit.org/hardware/)
+  and the STM32 AN2606 tables. Distinguish the ordinary Pico light from the Zero pixel,
+  target support from a programmer, and silicon capabilities from board routing.
+- **Concurrency:** [Embassy](https://embassy.dev/book/), [RTIC](https://rtic.rs/dev/book/en/),
+  [Rust on ESP](https://docs.espressif.com/projects/rust/book/) and [esp-hal support](https://docs.espressif.com/projects/rust/esp-hal/main/index.html).
+  Do not assume all chips have a second core or the same radio and peripheral set.
+- **Web:** [RFC 6455 section 5.1](https://www.rfc-editor.org/rfc/rfc6455#section-5.1),
+  [MDN WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API),
+  [MQTT](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html).
+  One search summary reversed masking. The standard governs: client frames are masked;
+  server frames are not. A TCP read is not a message. Radio delivery is not application acknowledgment.
+- **Assessment:** [functional evaluation of generated code](https://arxiv.org/abs/2107.03374)
+  and [avoiding training leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
+  Separate intent scores from actual code behavior. Passing a finite test set does not mean
+  that open-ended code is correct. Keep unmet capabilities visible.
+## Measured progress in this preview
+
+- First training pass: 130 reviewed examples and nine classes. All 27 separate routing
+  probes matched. The second added frequency and sensor-interface requests. It used 150
+  examples in eleven classes and matched 32 of 33 probes. One debugger question was routed
+  poorly by the classifier, but did not satisfy the hardware guard and was correctly handled
+  by the main tutor. This is a small diagnostic set, not a general accuracy percentage.
+- 43 parameterized cases compiled against the actual kit. The code-generation check keeps
+  its corpus hash and results under `scratch/host-models`. Every invocation records the
+  run summary in a local history. Generated answers do not retrain the model by themselves.
+- [Test record and screenshot](TESTS.md). [Every topic and its sources](CURRICULUM.md).
+- New voice material is cached locally. If recording was interrupted, run the project's
+  existing recording procedure in this checkout. Reuse the cache. The complete pack must
+  pass one-to-one caption checks, actual decoding and recognition review before release.
+  The preview is a separate binary and is not silently overwritten.

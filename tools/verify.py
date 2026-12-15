@@ -257,6 +257,10 @@ def host(run: Path, release: Path, env: dict) -> dict:
     check(code == 0 and number and int(number[1]) >= 15, 'verifier self-test failed; see guardrails.log')
     counts['guardrails'] = int(number[1])
     counts['contrast'] = palette_contrast()
+    code, model_log = execute([sys.executable, TOOLS / 'check_models.py'], ROOT, env,
+                              run / 'models.log', 300)
+    check(code == 0 and 'host models passed' in model_log, 'model outputs failed; see models.log')
+    counts['model_outputs'] = int(model_log.split()[0])
     for name, args, floor in (
         ('kit', ['test', '--manifest-path', CORE / 'kit' / 'Cargo.toml',
                  '--target-dir', SCRATCH / 'kit-target'], 29),
@@ -291,7 +295,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     check(inventory['schema'] == 1, 'unrecognized inventory')
     write_json(run / 'inventory.json', inventory)
     profiles = inventory['profiles']
-    minimums = dict(lessons=167, steps=1466, examples=138, notes=283, recipes=44, libraries=34)
+    minimums = dict(lessons=401, steps=2402, examples=138, notes=283, recipes=44, libraries=34)
     for name, minimum in minimums.items():
         check(inventory[name] >= minimum, f'{name} dropped below {minimum}')
     check(len(profiles) >= 10, 'missing build profiles')
@@ -307,6 +311,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     check(len(examples) == inventory['examples'], 'unreachable example')
     lessons = [tomllib.loads(path.read_text(encoding='utf-8'))
                for path in sorted((CORE / 'lessons').glob('*/*.toml'))]
+    lessons.extend(read_json(CORE / 'lessons' / 'workshops.json'))
     ids = {lesson['id'] for lesson in lessons}
     check(len(ids) == len(lessons) == inventory['lessons'], 'duplicate or missing lesson file')
     steps = [step for lesson in lessons for step in lesson['step']]
@@ -316,7 +321,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
         choices = quiz['choices']
         check(len(set(choices)) == len(choices) >= 2 and 0 <= quiz['right'] < len(choices)
               and quiz['why'].strip() and quiz['ask'].strip(), 'invalid quiz: ' + quiz['ask'])
-    check(len(quizzes) >= 150, 'missing quizzes')
+    check(len(quizzes) >= 384, 'missing quizzes')
     for command, path in (
         ('curriculum', ROOT / 'docs' / 'CURRICULUM.md'),
         ('library-guide', ROOT / 'docs' / 'LIBRARIES.md'),
@@ -739,7 +744,7 @@ def source_id() -> str:
     for directory, globs in [
         (ROOT / '.cargo', ('*.toml',)),
         (ROOT / 'crates', ('*/Cargo.toml', '*/build.rs', '*/src/**/*.rs')),
-        (CORE, ('kit/Cargo.*', 'kit/src/*.rs', 'lessons/**/*.toml', 'answers/*.toml',
+        (CORE, ('kit/Cargo.*', 'kit/src/*.rs', 'lessons/**/*.toml', 'lessons/*.json', 'answers/*.toml', 'training/*.tsv',
                 'examples-for-boards/**/*.rs')),
         (TOOLS, ('*.py', 'scripts/*.script')),
         (ROOT / 'assets', ('*.json', '*.ico', 'lia/*.png', 'fonts/*.ttf')),
