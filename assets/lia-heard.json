@@ -17134,5 +17134,77 @@
   "heard": "I need one more detail before I can match that request. I have put the question below rather than filling in a value for you.",
   "by": "small.en",
   "alike": 1.0
+ },
+ "ask/coach-window": {
+  "mark": "5b877742a250fa4baf0d",
+  "heard": "Keep the newest readings in a circle. Replace the oldest one each time, while the buffer fills, divide by the number of readings you actually have.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-low": {
+  "mark": "f053f295cf41a16c0681",
+  "heard": "This light warns you when the reading drops. It turns on below the lower limit and turns off above the higher limit. Between those limits, it keeps its state.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-press": {
+  "mark": "699cf93dff421a6a2b31",
+  "heard": "Watch the raw button level without waiting. Start the clock again whenever it changes. Count one press only after the level has stayed steady.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-phase": {
+  "mark": "857735d9cd7d309c69e6",
+  "heard": "Start with the light on. At each deadline, change phase. Count the flashes as the light turns off and leave it off after the last one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-convert": {
+  "mark": "d8b442cc7c97807b6e98",
+  "heard": "This calculation maps a raw count to millivolts. Check the range before multiplying. Use a wider integer so the product fits, then round once.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-retime": {
+  "mark": "edb2b33092f6442aeee3",
+  "heard": "I changed when the readings are taken. Keep in mind that the same number of samples now covers a different amount of time.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-reprint": {
+  "mark": "10a310f9ffa6b9db2d40",
+  "heard": "I changed the reporting timer. The sensor still takes readings at the same rate. A report shows the latest available value.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-resize": {
+  "mark": "aefe99ae86c69fbf7874",
+  "heard": "I changed the number of readings in the average. A longer window smooths more noise but responds more slowly to a sudden change.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-relight": {
+  "mark": "7b095431bb7452eb77c5",
+  "heard": "I changed the light timer. One toggle changes the light once. Two toggles make one complete cycle.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coach-reband": {
+  "mark": "4e7f83acd3e508fc75b0",
+  "heard": "I change the switching limits. Check which side turns the light on. Right at either limit, the last state stays in effect.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/coach-restable": {
+  "mark": "c02ea11a10726733be80",
+  "heard": "I change the time a press must stay steady. A longer time filters more contact bounce, but a quick tap may be missed.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/coach-retry": {
+  "mark": "f4288fcd55d2c969664f",
+  "heard": "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage.",
+  "by": "small.en",
+  "alike": 1.0
  }
 }

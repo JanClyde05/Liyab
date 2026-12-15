@@ -249,19 +249,36 @@ def palette_contrast() -> dict:
     return dict(primary_min=round(min(primary.values()), 2), review=review)
 
 
+def coach_proof(log: str, checker: str, corpus: str) -> dict:
+    """Do not let a partial model run or yesterday's receipts pass as the current kit."""
+    outputs = re.findall(r'^(\d+) host models passed\. All output lines matched\.$', log, re.M)
+    rows = [line.removeprefix('coach-proof ') for line in log.splitlines() if line.startswith('coach-proof ')]
+    check(len(outputs) == 1 and int(outputs[0]) >= 62 and len(rows) == 1,
+          'missing or repeated model or coach results')
+    row = json.loads(rows[0])
+    check(isinstance(row, dict) and row.get('checker') == checker and row.get('corpus') == corpus,
+          'checker or training corpus does not match the coach run')
+    minimum = {'generated': 80, 'sketches': 79, 'revisions': 8, 'verified_schedules': 9}
+    for name, floor in minimum.items():
+        check(type(row.get(name)) is int and row[name] >= floor, f'not enough {name} checks')
+    check(row['generated'] == row['sketches'] + 1 and row['sketches'] >= row['revisions'],
+          'all cases except the partial WebSocket adapter must have a checked starter')
+    return dict(model_outputs=int(outputs[0]), corpus=corpus, **{k: row[k] for k in minimum})
+
+
 def host(run: Path, release: Path, env: dict) -> dict:
     counts = {}
     code, log = execute([sys.executable, TOOLS / 'test_verify.py', '-v'], ROOT, env,
                         run / 'guardrails.log', 120)
     number = re.search(r'Ran (\d+) tests?', log)
-    check(code == 0 and number and int(number[1]) >= 15, 'verifier self-test failed; see guardrails.log')
+    check(code == 0 and number and int(number[1]) >= 17, 'verifier self-test failed; see guardrails.log')
     counts['guardrails'] = int(number[1])
     counts['contrast'] = palette_contrast()
     for name, args, floor in (
         ('kit', ['test', '--manifest-path', CORE / 'kit' / 'Cargo.toml',
                  '--target-dir', SCRATCH / 'kit-target'], 29),
         ('build', ['build', '--release', '--workspace', '-j', '3'], 0),
-        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 317),
+        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 322),
     ):
         code, log = execute(['cargo', *args, '--frozen'], ROOT, env, run / (name + '.log'), 3600)
         check(code == 0, f'{name} failed, see {name}.log')
@@ -273,10 +290,13 @@ def host(run: Path, release: Path, env: dict) -> dict:
     # before a clean checkout builds this exact binary, or against a stale executable.
     code, model_log = execute([sys.executable, TOOLS / 'check_models.py'], ROOT, env,
                               run / 'models.log', 300)
-    check(code == 0 and 'host models passed' in model_log, 'model outputs failed; see models.log')
-    counts['model_outputs'] = int(model_log.split()[0])
+    check(code == 0, 'model outputs failed; see models.log')
     for item in ('liyab.exe', 'liyab-check.exe'):
         counts[item] = sha(release / item)
+    corpus = hashlib.sha256()
+    for filename in ('intents.tsv', 'timing.tsv', 'revisions.tsv'):
+        corpus.update((CORE / 'training' / filename).read_bytes())
+    counts.update(coach_proof(model_log, counts['liyab-check.exe'], corpus.hexdigest()))
     return counts
 
 
@@ -667,8 +687,12 @@ MANUAL = [
 
 def summary(name: str, data: dict) -> str:
     if name == 'host':
+        coach = ''
+        if 'generated' in data:
+            coach = (f"{data['generated']} snippets, {data['sketches']} starters, "
+                     f"{data['revisions']} revisions, {data['verified_schedules']} simulated schedules. ")
         return (f"{data['workspace']} workspace, {data['kit']} kit and {data['guardrails']} verifier tests. "
-                f"Primary contrast {data['contrast']['primary_min']}:1")
+                f"{coach}Primary contrast {data['contrast']['primary_min']}:1")
     if name == 'course':
         return f"{data['lessons']} lessons, {data['quizzes']} quizzes, {data['sources']:,} programs parsed"
     if name == 'speech':

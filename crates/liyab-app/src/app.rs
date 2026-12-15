@@ -1282,9 +1282,6 @@ impl App {
         }
     }
 
-    /// A new sketch, as File, New sketch and Ctrl+N make it: the bare frame, with no
-    /// program in it yet. The owner asked for that on 15 December 2026, as the Arduino
-    /// IDE has it: the blink program had to be taken out before anything was written.
     /// Copy a complete generated exercise to a new file, never into an existing
     /// program's loop. Recheck the board and lesson even after a save prompt.
     pub(crate) fn open_coached_sketch(&mut self, draft: liyab_core::tutor::Practice) {
@@ -1311,7 +1308,13 @@ impl App {
         };
         match write_new() {
             Ok(()) => {
+                // Opening this exact proposal is the only file switch that can retain
+                // its context. Any other file or board resets Ask as usual.
+                let previous = self.studio.reply.take().filter(|answer| {
+                    answer.can_revise() && answer.practice.as_ref() == Some(&draft)
+                });
                 self.show_sketch(&path, draft.code);
+                self.studio.reply = previous;
                 self.note(format!("Created {}.rs. Read it and press Verify before using a board.", self.buffer.name));
                 let now = self.now();
                 self.studio.fidget(Pose::Paper, now, 2.2);
@@ -1320,6 +1323,9 @@ impl App {
         }
     }
 
+    /// A new sketch, as File, New sketch and Ctrl+N make it: the bare frame, with no
+    /// program in it yet. The owner asked for that on 15 December 2026, as the Arduino
+    /// IDE has it: the blink program had to be taken out before anything was written.
     pub fn new_sketch(&mut self) {
         self.new_sketch_as("frame");
     }
@@ -2491,6 +2497,13 @@ impl App {
 
     // ----- Lia -----
 
+    pub(crate) fn start_fresh(&mut self) {
+        self.studio.cancel();
+        self.studio.reply = None;
+        self.studio.asked.clear();
+        self.studio.reset_caption();
+    }
+
     /// Inspect the current buffer, without opening a port or changing its contents.
     pub fn ask_lia(&mut self, question: &str) {
         use liyab_core::tutor::{self, Context};
@@ -2521,7 +2534,7 @@ impl App {
             None
         };
         let reply = step_answer.unwrap_or_else(|| {
-            tutor::ask(
+            tutor::ask_next(
                 &self.studio.asked,
                 Context {
                     board: self.board,
@@ -2530,6 +2543,7 @@ impl App {
                     problem: current.and_then(|t| t.diagnostic.as_ref()),
                     lesson: self.lesson.as_ref().map(|run| (run.lesson, run.step)),
                 },
+                self.studio.reply.as_ref(),
             )
         });
         // What she had no note for is written down on this computer, and nowhere else,
@@ -3074,8 +3088,10 @@ impl App {
                         self.put_the_fix_in();
                         true
                     }
-                    // The button under an answer in Ask that puts its lines into the
-                    // sketch: only where the lines are whole.
+                    "answer-fresh" => {
+                        self.start_fresh();
+                        true
+                    }
                     "answer-sketch" => match self.studio.reply.as_ref().and_then(|r| r.practice.clone()) {
                         Some(draft) => {
                             self.open_coached_sketch(draft);
@@ -3447,12 +3463,13 @@ impl App {
                 .as_ref()
                 .map(|r| {
                     format!(
-                        "{} {} {} {}{}",
+                        "{} {} {} {}{}{}",
                         r.title,
                         r.text,
                         r.also,
                         r.more,
-                        if r.put { "\n(these lines can be put in)" } else { "" }
+                        if r.put { "\n(these lines can be put in)" } else { "" },
+                        r.change.as_ref().map_or(String::new(), |value| format!("\n{value}"))
                     )
                 })
                 .unwrap_or_default(),

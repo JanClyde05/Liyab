@@ -61,6 +61,48 @@ expect editor if raw != stable
 expect editor latest = Some(mv);
 expect file a sketch, kept in
 shot scratch\shots\30-monitor-sketch.png
+# The first proposal is now visible. Asking for a change must not edit it.
+expect editor let mut report = Every::ms(500);
+ask Now change only the report interval to 1 second.
+wait 0.7
+expect ask Revised monitor
+expect ask Report: 500 ms to 1000 ms.
+expect ask let mut report = Every::ms(1000);
+expect ask let mut sample = Every::ms(20);
+expect ask mv > 2400
+expect ask paused = !paused;
+expect editor let mut report = Every::ms(500);
+shot scratch\shots\30-report-change.png
+ask Now change it to 50 ms.
+wait 0.5
+expect ask Which setting?
+expect editor let mut report = Every::ms(500);
+ask Change the sampling rate to 40 Hz.
+wait 0.6
+expect ask let mut sample = Every::ms(25);
+expect ask let mut report = Every::ms(1000);
+ask Use an 8-sample window instead.
+wait 0.7
+expect ask Window: 4 to 8 samples.
+expect ask let mut report = Every::ms(1000);
+expect ask let mut sample = Every::ms(25);
+expect ask [0_u32; 8]
+expect ask mv < 1700
+expect editor [0_u32; 4]
+shot scratch\shots\30-window-change.png
+do answer-sketch
+wait 0.6
+expect editor let mut report = Every::ms(1000);
+expect editor let mut sample = Every::ms(25);
+expect editor [0_u32; 8]
+expect editor paused = !paused;
+expect editor mv > 2400
+do answer-fresh
+wait 0.5
+ask Now change only the report interval to 1 second.
+wait 0.5
+expect ask monitor first
+expect editor let mut report = Every::ms(1000);
 ask How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?
 wait 0.7
 expect ask not a complete

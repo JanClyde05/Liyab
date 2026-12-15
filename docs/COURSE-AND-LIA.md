@@ -49,8 +49,8 @@ reasoning, design or bench-planning exercises. In total: 2,402 steps and 384 qui
 
 ### What is voiced
 
-The course has 2,402 narrated steps, including 936 workshop steps. The 3,043 clips in the
-local bank also include 601 Ask lines and 40 short reactions. The UI still says Read if
+The course has 2,402 narrated steps, including 936 workshop steps. The 3,055 clips in the
+local bank also include 613 Ask lines and 40 short reactions. The UI still says Read if
 an installation lacks a recording. A rendering check includes decoding, matching the
 captions and checking the measured recognition records. That is not a human listening test.
 Generated numbers and code appear on screen. The corresponding recorded explanation
@@ -59,10 +59,10 @@ teaches the method; Lia does not invent audio for numbers she has not recorded.
 ## What Lia learns
 
 There are two cooperating systems. The original tutor retrieves notes, compiler explanations,
-lesson steps and library signatures. The new Rust coach fits an offline classifier from
+lesson steps and library signatures. The Rust coach fits three offline classifiers from
 reviewed labeled questions, using weighted words and neighboring word pairs. It computes
 class centroids once per process. It has no network API, GPU dependency or background upload.
-The model proposes an intent; validated slots and task-specific Rust builders control the
+The models propose an intent, timer role or edit. Checked values and Rust builders control the
 code. Some unambiguous forms are parsed directly. This is not a general language model and
 a classifier result is not a correctness guarantee.
 
@@ -144,6 +144,54 @@ Some require a clarification or board warning rather than runnable code. This is
 regression set, not an unbiased benchmark. The release harness also tests the actual
 code by compiling the emitted functions and running closed, synthetic I/O scenarios.
 
+## Round 4: revising a sensor plan
+
+Use the high-voltage example above. You can open it using **New sketch** or keep the
+proposal in Ask. When **Sensor plan** appears, try these as separate messages:
+
+1. **Now change only the report interval to 1 second.** Compare the highlighted change
+   with the old program. The editor still has its 500 ms timer. The proposed file uses
+   1000 ms. Sampling at 20 ms and the two alarm levels are unchanged.
+2. **Now change it to 50 ms.** Both the sample and the report have a timer. Lia should
+   ask which setting you mean, not silently retime both. No sketch is offered here.
+3. **Change the sampling rate to 40 Hz.** Check the new 25 ms sample period and the
+   unchanged 1000 ms report. The rejected turn did not erase the proposal.
+4. **Use an 8-sample window instead.** The sketch now has eight buffer slots. The
+   pause button, both limits, the sample period and the reporting interval stay intact.
+
+![The proposed timer change alongside the unchanged editor](pictures/lia-practice.png)
+
+**New sketch** creates a separate file. A proposal is not the student's current source:
+manual edits to the open file are not merged. Keep those edits before switching files.
+**Start fresh** clears the proposal, not the editor. A new question on an unrelated topic,
+a switch to another file or a change of board also ends the plan. There is no saved chat
+history used to train this feature. The earlier local list of unanswered questions is
+separate and is never included automatically in the training data.
+
+The follow-up feature supports one setting per turn: sample period, report period,
+window size, debounce, heartbeat timing or a pair of alarm limits. For a heartbeat,
+2 Hz means a light transition every 250 ms. A 2 Hz *toggle* means one change every
+500 ms. Try an alarm **on below 800 mV and off above 1.4 V** to reverse the polarity.
+Use absolute settings. This is not an editor for arbitrary programs. It does not
+substitute an Internet connection or new sensor driver for an unsupported request.
+
+The third offline classifier fits 120 additional reviewed utterances in eight classes
+from `crates/liyab-core/training/revisions.tsv`. Six are settings, two are ambiguous
+requests and fresh topics. It matched 29 of 32 held-out labels. The classifier proposes a
+field; the code checks explicit names, units, device, range and conflicting jobs. Only
+validated numeric values and choices for the previous proposal are carried into this
+calculation. No generated chat text is compiled as a new instruction. See the [test
+record](TESTS.md) for misses and the actual traces.
+
+To repeat a conversation from the terminal after a default local release build:
+
+```powershell
+.\target\release\liyab-check.exe ask "Sample analog every 20 ms and report every 500 ms" --board esp32-c3-supermini --then "Change only the report interval to 1 second."
+```
+
+Repeat `--then` to chain revisions. Add `--practice` to print a complete starter. This
+option reports an error for clarifications and incomplete fragments. It never uploads.
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep
@@ -153,7 +201,7 @@ code by compiling the emitted functions and running closed, synthetic I/O scenar
 3. Add reviewed examples to the tab-separated training corpus. Add distinct paraphrases and
    a behavioral counterexample to the coach tests. Keep the evaluation questions out of
    training, and never learn silently from unreviewed student input.
-4. Rebuild. The embedded classifier fits the revised corpus at first use. Run the tests and
+4. Rebuild. The classifiers fit the revised corpora at first use. Run the tests and
    inspect the misses and any old-question regressions. Expand a generator only with
    explicit preconditions, bounds and a refusal or clarification case.
 5. Check the output, not just the title. Compile against the real kit, run controlled
@@ -174,7 +222,7 @@ harness to run arbitrary student submissions. The runner compiles all 62 model b
 checks their exact output. It also compiles parameterized examples against the host kit and
 runs selected bounded scheduler tests with mock time, sensors and a mock binary-message sink.
 Only the fixture clock, loop bound and isolated I/O are substituted for those schedule runs.
-No physical board is flashed. The local practice receipt includes a training-set hash.
+No physical board is flashed. The local practice receipt identifies the checker and all three training sets by hash.
 
 ## Sources and research decisions
 
@@ -206,6 +254,7 @@ revisions and Rust crate features before treating example names as stable APIs.
   and [avoiding training leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
   Separate intent scores from actual code behavior. Passing a finite test set does not mean
   that open-ended code is correct. Keep unmet capabilities visible.
+
 ## Measured progress in this preview
 
 - First training pass: 130 reviewed examples and nine classes. All 27 separate routing
@@ -213,9 +262,11 @@ revisions and Rust crate features before treating example names as stable APIs.
   examples in eleven classes and matched 32 of 33 probes. One debugger question was routed
   poorly by the classifier, but did not satisfy the hardware guard and was correctly handled
   by the main tutor. This is a small diagnostic set, not a general accuracy percentage.
-- 43 parameterized cases compiled against the actual kit. The code-generation check keeps
-  its corpus hash and results under `scratch/host-models`. Every invocation records the
-  run summary in a local history. Generated answers do not retrain the model by themselves.
+- Compiled examples grew from 43 in round 2 to 72 in round 3 and 80 in round 4.
+  The final set includes eight revised programs. The host kit compiled all 79 complete
+  starter bodies. The remaining example is the deliberately partial socket adapter.
+  Nine bounded schedules passed. The harness retains hashes and a local history under
+  `scratch/host-models`. Generated answers do not retrain the models by themselves.
 - [Test record and screenshot](TESTS.md). [Every topic and its sources](CURRICULUM.md).
 - New voice material is cached locally. If recording was interrupted, run the project's
   existing recording procedure in this checkout. Reuse the cache. The complete pack must

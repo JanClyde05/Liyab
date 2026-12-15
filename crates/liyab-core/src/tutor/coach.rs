@@ -3,6 +3,8 @@
 //! tokens, determine code. Never train on arbitrary student input.
 mod planner;
 
+pub(super) use planner::{revise, Monitor};
+
 use super::{begun, Answer, Context, Manner};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
@@ -612,7 +614,9 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
     match answer.voice.as_deref()? {
         "ask/coach-blink" | "ask/coach-timer" | "ask/coach-station" | "ask/coach-current"
         | "ask/coach-format" | "ask/coach-decimal" | "ask/coach-color" | "ask/how-every"
-        | "ask/how-threshold" | "ask/millis-pattern" | "ask/debounce" | "ask/how-scale" => {}
+        | "ask/how-threshold" | "ask/coach-press" | "ask/coach-phase" | "ask/coach-convert"
+        | "ask/coach-low" | "ask/coach-window" | "ask/coach-retime" | "ask/coach-reprint"
+        | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable" => {}
         _ => return None,
     }
     let body = &answer.more;

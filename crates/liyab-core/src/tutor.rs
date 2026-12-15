@@ -8,10 +8,9 @@
 //! A question is cut into its words, the words are brought to one form (plural and
 //! singular, `borrowing` and `borrow`, `&mut` and its name), and the thing whose ways of
 //! being asked share the most telling words with it is the answer. A word that few things
-//! share tells more than one that many do. No sketch, error or question is ever added to
-//! what she is matched against, and nothing she says is put together from guesses: an
-//! answer is a note somebody wrote, or a fact read from the board or the sketch. Where
-//! nothing fits she says that, and offers what is nearest.
+//! share tells more than one that many do. The coach also builds kit programs from
+//! validated parameters. Only reviewed corpora are used to fit the classifiers. The
+//! last monitor proposal may be revised in memory. It is never a training example.
 //!
 //! Every answer has words she speaks. They are written here and in the notes, and her
 //! voice is recorded from them, so what is on the screen is what is heard.
@@ -73,9 +72,18 @@ pub struct Answer {
     pub put: bool,
     /// A new file is offered only for a complete coach-generated program.
     pub practice: Option<Practice>,
+    /// One change for the student to compare with the preceding proposal.
+    pub change: Option<String>,
+    /// Numeric settings for the last sensor proposal. No source code or chat history.
+    monitor: Option<coach::Monitor>,
 }
 
 impl Answer {
+    /// True for a monitor proposal or a clarification that can still be corrected.
+    pub fn can_revise(&self) -> bool {
+        self.monitor.is_some()
+    }
+
     fn new(title: impl Into<String>, text: impl Into<String>) -> Self {
         Self {
             title: title.into(),
@@ -114,6 +122,18 @@ pub const SAID: &[(&str, &str)] = &[
     ("coach-socket", "This example schedules sensor readings for an open WebSocket. The network connection and message transport are separate from the sampling code."),
     ("coach-profile", "This depends on the selected board. Check its hardware before using a code example for a different board."),
     ("coach-clarify", "I need one more detail before I can match that request. I have put the question below rather than filling in a value for you."),
+    ("coach-window", "Keep the newest readings in a circle. Replace the oldest one each time. While the buffer fills, divide by the number of readings you actually have."),
+    ("coach-low", "This light warns you when the reading drops. It turns on below the lower limit and turns off above the higher limit. Between those limits it keeps its state."),
+    ("coach-press", "Watch the raw button level without waiting. Start the clock again whenever it changes. Count one press only after the level has stayed steady."),
+    ("coach-phase", "Start with the light on. At each deadline, change phase. Count the flashes as the light turns off, and leave it off after the last one."),
+    ("coach-convert", "This calculation maps a raw count to millivolts. Check the range before multiplying. Use a wider integer so the product fits, then round once."),
+    ("coach-retime", "I changed when the readings are taken. Keep in mind that the same number of samples now covers a different amount of time."),
+    ("coach-reprint", "I changed the reporting timer. The sensor still takes readings at the same rate. A report shows the latest available value."),
+    ("coach-resize", "I changed the number of readings in the average. A longer window smooths more noise, but responds more slowly to a sudden change."),
+    ("coach-relight", "I changed the light timer. One toggle changes the light once. Two toggles make one complete cycle."),
+    ("coach-reband", "I changed the switching limits. Check which side turns the light on. Right at either limit, the last state stays in effect."),
+    ("coach-restable", "I changed the time a press must stay steady. A longer time filters more contact bounce, but a quick tap may be missed."),
+    ("coach-retry", "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage."),
     ("the-sketch", "I ran your sketch in my head. Here is what it does first. Press Debug to step through it yourself."),
     ("a-line", "Here is what happens from that line on, as I ran it."),
     ("not-reached", "That line was not reached when I ran the sketch. It may be in a branch that was not taken, or it may not be a line that does something."),
@@ -853,6 +873,12 @@ fn board_words(board: &Board) -> (String, String) {
 }
 
 pub fn ask(question: &str, cx: Context<'_>) -> Answer {
+    ask_next(question, cx, None)
+}
+
+/// Each turn can see the previous typed plan, not an unbounded transcript.
+/// A fresh topic produces a normal answer and clears that plan.
+pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     let asked = terms(question);
     if let Some(code) = asked
         .iter()
@@ -913,7 +939,10 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
         return note_answer(note);
     }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
-    if let Some(mut answer) = coach::compose(question, &cx) {
+    let proposal = previous.and_then(|last| last.monitor);
+    if let Some(mut answer) = coach::revise(question, &cx, proposal)
+        .or_else(|| coach::compose(question, &cx))
+    {
         answer.practice = coach::practice(&answer, cx.board);
         return answer;
     }

@@ -4,6 +4,9 @@ use super::{board_note, clarify, count, number, reply, unsigned, Answer, Context
 use std::fmt::Write as _;
 use std::sync::OnceLock;
 
+mod revision;
+pub(in crate::tutor) use revision::revise;
+
 const TIMING: &str = include_str!("../../../training/timing.tsv");
 const INTERVAL: &str = "Use a positive interval in ms or seconds, or a rate with a whole-millisecond period. I won't round a requested rate.";
 const DUTIES: &str = "Which time belongs to each task? For example: sample analog every 25 ms, print every 500 ms, toggle LED every 1 s.";
@@ -363,7 +366,7 @@ fn sample_window(words: &[String]) -> Parsed<usize> {
     size.ok_or(WINDOW)
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Band {
     high: u32,
     low: u32,
@@ -446,7 +449,7 @@ fn analog_scale(words: &[String], fields: &[Quantity]) -> Parsed<Answer> {
         format!("{example} exceeds the largest code {top}. The function returns None.")
     };
     let code = format!("fn to_mv(raw: u32) -> Option<u32> {{\n    if raw > {top} {{ return None; }}\n    let scaled = u64::from(raw) * {mv};\n    Some(((scaled + {round}) / {top}) as u32)\n}}\nprintln!(\"{{:?}}\", to_mv({example}));",round=top/2);
-    Ok(voiced_note("how-scale", "Raw ADC count to millivolts",
+    Ok(voiced_note("coach-convert", "Raw ADC count to millivolts",
         format!("{result} Unsigned {n}-bit endpoint model: 0 to {top} maps to 0 to {mv} mV. Round to nearest. For a real pin use milVolts() directly. Check the input range and calibration."), code, "analog-input"))
 }
 
@@ -508,6 +511,9 @@ fn voiced_note(
     code: String,
     lesson: &'static str,
 ) -> Answer {
+    if id.starts_with("coach-") {
+        return reply(title, id, Manner::Time, details, code, lesson, false);
+    }
     let note = crate::answers::find(id).expect("reviewed teaching note");
     Answer {
         voice: Some(note.voice()),
@@ -556,7 +562,7 @@ fn tally(cx: &Context<'_>, words: &[String], times: &[Quantity]) -> Parsed<Answe
         switch.setup, switch.tick
     );
     Ok(voiced_note(
-        "debounce",
+        "coach-press",
         "Debounce without sleeping",
         format!(
             "{note}{} No delay in the button path. A held button counts once.",
@@ -658,31 +664,54 @@ loop {{
 }}"#,
         switch.setup, switch.tick
     );
-    Ok(voiced_note("millis-pattern", "A finite, nonblocking sequence",
+    Ok(voiced_note("coach-phase", "A finite, nonblocking sequence",
         format!("Start on. {times_to_blink} flashes, {on} {unit} on, {off} {unit} off. After the final falling edge the light stays off. The loop keeps running.{}", switch.advice),code,"every-so-often"))
 }
 
-struct Monitor {
+/// A bounded plan, never parsed back from editor text or an earlier answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(in crate::tutor) struct Monitor {
+    board_id: &'static str,
     sample: u32,
     window: usize,
     band: Option<Band>,
     light: Option<u32>,
     report: Option<u32>,
-    button: Switch,
+    debounce: Option<u32>,
     pause: bool,
 }
 
 impl Monitor {
     fn emit(&self, cx: &Context<'_>) -> Parsed<Answer> {
+        if self.board_id != cx.board.id || !cx.board.can_build() {
+            return Err("Select the original board or ask for a new monitor for this board.");
+        }
+        let mut reply = self.render(cx)?;
+        reply.monitor = Some(*self);
+        Ok(reply)
+    }
+
+    fn render(&self, cx: &Context<'_>) -> Parsed<Answer> {
         let Self {
             sample,
             window,
             light,
             report,
             band,
-            button,
+            debounce,
             pause,
+            ..
         } = self;
+        let button = button(
+            cx,
+            debounce.is_some(),
+            *debounce,
+            if *pause {
+                "paused = !paused;"
+            } else {
+                "println!(\"pressed\");"
+            },
+        )?;
         let input = cx
             .board
             .wires()
@@ -773,10 +802,18 @@ impl Monitor {
         body += "}";
         detail += " Replace the main loop. Check the pin limits. I/O time can delay a sample.";
         let code = setup + &body;
-        if band.is_some() {
+        if let Some(limit) = band {
             Ok(voiced_note(
-                "how-threshold",
-                "Two thresholds, one stable light",
+                if limit.above_on {
+                    "how-threshold"
+                } else {
+                    "coach-low"
+                },
+                if limit.above_on {
+                    "High voltage alert"
+                } else {
+                    "Low voltage alert"
+                },
                 detail,
                 code,
                 "analog-input",
@@ -798,7 +835,11 @@ impl Monitor {
                 "Independent sensor timers"
             };
             Ok(voiced_note(
-                "how-every",
+                if *window > 1 {
+                    "coach-window"
+                } else {
+                    "how-every"
+                },
                 title,
                 detail,
                 code,
@@ -879,16 +920,9 @@ fn monitor(
     if pause && !pressed || has(words, &["reset", "stop", "count", "alarm-off"]) {
         return Err("What should the button control? I can pause and resume measurements or report each press.");
     }
-    let switch = button(
-        cx,
-        pressed,
-        clocks.debounce,
-        if pause {
-            "paused = !paused;"
-        } else {
-            "println!(\"pressed\");"
-        },
-    )?;
+    if !pressed && clocks.debounce.is_some() {
+        return Err("Which button should use the debounce interval?");
+    }
     let window = sample_window(words)?;
     let sample = clocks.sample.ok_or("How often should I sample the analog pin? State a sampling interval, for example every 25 ms.")?;
     if heartbeat && clocks.light.is_none() {
@@ -900,12 +934,13 @@ fn monitor(
         return Err("Should the LED be a heartbeat or respond to two thresholds?");
     }
     Monitor {
+        board_id: cx.board.id,
         sample,
         window,
         band,
         light: clocks.light,
         report: clocks.report,
-        button: switch,
+        debounce: pressed.then_some(clocks.debounce.unwrap_or(20)),
         pause,
     }
     .emit(cx)
@@ -944,6 +979,9 @@ fn periodic_light(cx: &Context<'_>, words: &[String], times: &[Quantity]) -> Par
         "println!(\"pressed\");",
     )?;
     let body = format!("let mut light = Every::ms({ms});\n{}loop {{\n{}    if light.is_due() {{\n        board.led.toggle();\n    }}\n}}", switch.setup, switch.tick);
+    if switch.tick.is_empty() {
+        return Ok(voiced_note("how-every", "Blink without blocking", format!("Toggle every {ms} ms. A full cycle takes {} ms. Replace the main loop after Board::start().",2*u64::from(ms)),body,"every-so-often"));
+    }
     Ok(reply("Blink without blocking", "coach-timer", Manner::Time,
              format!("Toggle every {ms} ms. A full cycle takes {} ms.{} Replace the main loop after Board::start().",2*u64::from(ms),switch.advice),body,"every-so-often",false))
 }

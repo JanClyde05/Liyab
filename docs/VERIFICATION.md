@@ -22,8 +22,8 @@ python tools/verify.py --resume latest
 
 | Profile | Checks | When to use it |
 |---|---|---|
-| Quick | Verifier fixtures, kit tests, workspace release build and tests, course and manifest inventory, bank and transcripts, Ask and Debug | After an edit. No windows. |
-| Desktop | Quick, then all 29 scenarios at four sizes | After UI, lesson, animation or editor changes. Run on an otherwise idle Windows desktop. |
+| Quick | Verifier fixtures, kit tests, workspace release build and tests, generated sketches and timing checks, course and manifest inventory, bank and transcripts, Ask and Debug | After an edit. No windows. |
+| Desktop | Quick, then all 30 scenarios at four sizes | After UI, lesson, animation or editor changes. Run on an otherwise idle Windows desktop. |
 | Full | Desktop, then every supported board, library, recipe, example, lesson program and board-cache switch | Before handing out a release. Run overnight if necessary. |
 
 **Requirements.** Python 3.11 or newer, Cargo, the toolchains and cached crates for the targets
@@ -55,6 +55,8 @@ failure fixtures alone without starting Liyab, use `python tools/test_verify.py 
 | File safety | New skeleton, open, save, save as, extension handling, recent files, invalid names, duplicate, archive/delete, canceled save, discard and keep | Use scratch files. A real Windows dialog, permissions and external-file conflict still require a separate pass. |
 | Learning debugger | Breakpoints, step, over, out, run to line, variables, loops, supported expressions, rejected operations, microsecond timing and base displays | The calculator lesson must print `750 us` followed by `42 2A 101010 52` twice on every buildable profile. That is simulated time. |
 | Lia answers | Topic and recipe tests, sources, fallback, selected code, context, spelling, library names, Ask insertion and undo | Run the Rust tutor tests and 24 end-to-end CLI questions. This does not establish general intelligence or correctness of every possible answer. |
+| Generated Rust | Check the current checker and all three training hashes. Compile 80 parameterized examples, including eight revisions, and 79 starter bodies against the host kit. Run nine bounded schedules and 62 workshop models. | Do not accept missing, duplicated or stale summaries. The socket adapter is the one deliberately incomplete example. A host check is not a chip link. |
+| Follow-up conversations | Report, sampling, mean size, debounce, LED rate and direction of both thresholds. Compare unrequested settings and reject ambiguous edits. | No code on an invalid revision. Preserve the last valid settings for the next attempt. New sketch and Start fresh must leave unrelated source alone. |
 | Voice | Caption keys and text, lengths, offset continuity, Ogg data and offline decode, cached speech review by recording hash, name clip, silence, cutoffs, pause and resampling | Each clip is over 0.35 s and under 45 s at 24 kHz. Stored recognizer agreement must meet the project's 0.86 rule or have a recording-specific exception. No fresh microphone test or playback. |
 | Artwork, intro and outro | Pose transitions, full-frame decode, animation timing, scene audio envelopes, skip, closing, studio and window controls | Require valid render files. A multi-frame sequence cannot be entirely frozen. Still review motion and legibility by eye. |
 | Windows | 1280x720, 1366x705, 1100x620 and 960x540 at the scripted scale | Exactly one fresh run per script and size. Exit must be 0. Every expected screenshot must exist, match the dimensions and pass PNG, checksum, decompression and non-flat-image checks. This is not a pixel-perfect screenshot comparison. |
@@ -68,6 +70,8 @@ failure fixtures alone without starting Liyab, use `python tools/test_verify.py 
 ## How to read the results
 
 Under `scratch/verification/<run-id>/`, open `index.html` or read `report.json`.
+`models.log` records the structured coaching summary. The checker must be built first.
+The quick profile does not exercise the window or link sketches for physical targets.
 `inventory.json` lists actual inputs. `windows/matrix.json` lists each app scenario, its
 script hash, expectations, screenshot hashes and frame samples. `firmware.json` records
 compiler batches, coverage, loaded bytes, logs and checkpoints. The raw screenshots and

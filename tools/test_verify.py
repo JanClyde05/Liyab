@@ -1,6 +1,7 @@
 """Failure fixtures for the offline verifier. No compiler, editor or device is opened."""
 
 from pathlib import Path
+import json
 import struct
 import tempfile
 import unittest
@@ -34,6 +35,20 @@ class Guardrails(unittest.TestCase):
         self.assertNotIn('LIYAB_SCRIPT_MAY_SHOW', env)
         self.assertEqual(env['CARGO_NET_OFFLINE'], 'true')
         self.assertTrue(Path(env['LIYAB_HOME']).is_relative_to(v.SCRATCH))
+
+    def test_coach_needs_all_current_results(self):
+        row = dict(generated=80, sketches=79, revisions=8, verified_schedules=9,
+                   checker='new', corpus='reviewed')
+        header = '62 host models passed. All output lines matched.\n'
+        log = header + 'coach-proof ' + json.dumps(row)
+        self.assertEqual(v.coach_proof(log, 'new', 'reviewed')['revisions'], 8)
+        for mismatch in [dict(generated=79), dict(revisions=0), dict(verified_schedules=8),
+                         dict(sketches=80), dict(checker='old'), dict(corpus='old'), dict(sketches=True)]:
+            with self.assertRaises(ValueError):
+                v.coach_proof(header + 'coach-proof ' + json.dumps(row | mismatch), 'new', 'reviewed')
+        for incomplete in [header, log + '\n' + log, log.replace('62 host', '61 host')]:
+            with self.assertRaises(ValueError):
+                v.coach_proof(incomplete, 'new', 'reviewed')
 
     def test_skip_cannot_pass_as_a_test(self):
         normal = 'test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out'

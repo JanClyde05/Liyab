@@ -65,8 +65,14 @@ def coach_checks():
     examples = []
     records = []
 
-    def ask(question, board='rp2040-zero'):
-        output = subprocess.run([checker, 'ask', question, '--board', board], cwd=ROOT,
+    def request(question, board, turns):
+        command = [checker, 'ask', question, '--board', board]
+        for turn in turns:
+            command.extend(['--then', turn])
+        return command
+
+    def ask(question, board='rp2040-zero', turns=()):
+        output = subprocess.run(request(question, board, turns), cwd=ROOT,
                                 env=env, capture_output=True, text=True, encoding='utf-8',
                                 check=True, timeout=45).stdout
         lines = [line[5:] for line in output.splitlines() if line.startswith('  |  ')]
@@ -75,7 +81,7 @@ def coach_checks():
             raise ValueError(f'Not a generated exercise: {question}: {output[:150]}')
         if any(word in code for word in ('unsafe', 'extern ', 'include!', 'include_str!', 'include_bytes!', 'std::')):
             raise ValueError('Only the closed lesson subset belongs in the harness')
-        records.append({'question':question, 'board':board, 'body':code})
+        records.append({'question': question, 'board': board, 'turns': list(turns), 'body': code})
         examples.append(code)
         return code, output
 
@@ -144,6 +150,54 @@ def coach_checks():
     for index in [0,1,2,3,4,5,6,11,13,14,15,16]:
         require(not any(v in bodies[index] for v in ('wait_ms(', 'wait_us(', 'was_pressed()')),
                 f'unexpected blocking operation in case {index}')
+
+    # Re-ask via the CLI rather than writing a substitute plan here. A later turn
+    # must preserve the earlier settings, including after an ambiguous request.
+    report = 'Now change only the report interval to 1 second.'
+    sample = 'Change the sampling rate to 40 Hz.'
+    larger = 'Use an 8-sample window instead.'
+    light = 'Set the heartbeat to 2 Hz instead.'
+    uncertain = 'Now change it to 50 ms.'
+    c3 = 'esp32-c3-supermini'
+    zero = 'rp2040-zero'
+    turns_to_check = [
+        (2, c3, [report], 'reprint'),
+        (2, c3, [sample], 'retime'),
+        (2, c3, [report, uncertain, sample, larger], 'resize'),
+        (2, c3, ['Change only the debounce interval to 35 ms.'], 'restable'),
+        (2, c3, ['Change the thresholds: LED on below 800 mV and off above 1.4 V.'], 'reband'),
+        (5, zero, [light], 'relight'),
+        (5, zero, [light, 'Report every second'], 'reprint'),
+        (2, c3, ['Change the report interval to 100 ms.', sample, larger], 'resize'),
+    ]
+    revisions = []
+    for idx, board, turns, voice in turns_to_check:
+        body, output = ask(challenges[idx], board, turns)
+        require(f'voice: ask/coach-{voice} ' in output, f'wrong explanation for {turns}')
+        require('Other monitor settings.' in output, f'no change summary for {turns}')
+        revisions.append(body)
+    require(revisions[0] == bodies[2].replace('report = Every::ms(500)', 'report = Every::ms(1000)'),
+            'changing report affected other jobs')
+    require(revisions[1] == bodies[2].replace('sample = Every::ms(20)', 'sample = Every::ms(25)'),
+            'changing sample affected other jobs')
+    require(revisions[2] == revisions[1].replace('report = Every::ms(500)', 'report = Every::ms(1000)')
+                                       .replace('[0_u32; 4]', '[0_u32; 8]'), 'lost context on retry')
+    require(revisions[3] == bodies[2].replace('>= 20 {', '>= 35 {'), 'debounce changed another job')
+    require(revisions[4] == bodies[2].replace('mv > 2400', 'mv < 800').replace('mv < 1700', 'mv > 1400'),
+            'changing alarm direction affected other jobs')
+    require(revisions[5] == bodies[5].replace('light = Every::ms(900)', 'light = Every::ms(250)'),
+            'cycle rate is not a toggle rate')
+    for invalid in [uncertain, 'Change the report to 0 ms.', 'Change the LED heartbeat to 100 ms.',
+                    'Change the window to 256 samples.', 'Change sample to 1 ms and report to 2 s.']:
+        command = request(challenges[2], c3, [invalid])
+        refusal = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, check=True,
+                                 text=True, encoding='utf-8', timeout=35)
+        require('voice: ask/coach-retry' in refusal.stdout and '  |  ' not in refusal.stdout,
+                'invalid edit generated code')
+        attempted = subprocess.run(command + ['--practice'], cwd=ROOT, env=env, capture_output=True,
+                                   text=True, encoding='utf-8', timeout=35)
+        require(attempted.returncode != 0 and 'not a complete practice sketch' in attempted.stderr,
+                'clarification promoted to a sketch or unexpected CLI failure')
 
     # Compile the unedited suggestions against the exact Liyab host library.
     lib_target = out / 'kit'
@@ -217,7 +271,7 @@ fn main() {
     # Only the device entry attribute and global entry name are replaced in this host library.
     starters = ['#![no_std]', '#![allow(dead_code)]', 'use liyab::prelude::*;']
     for index, case in enumerate(records):
-        command = [checker, 'ask', case['question'], '--board', case['board'], '--practice']
+        command = request(case['question'], case['board'], case['turns']) + ['--practice']
         run = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=40,
                              text=True, encoding='utf-8')
         if 'WebSocket' in case['question']:
@@ -267,6 +321,10 @@ struct Output(Vec<(u64,bool)>);
 impl Output {
     fn on(&mut self) { self.0.push((microsec(),true)); }
     fn off(&mut self) { self.0.push((microsec(),false)); }
+    fn toggle(&mut self) {
+        let lit = self.0.last().is_some_and(|(_, state)| *state);
+        self.0.push((microsec(), !lit));
+    }
 }
 struct Button(fn(u64)->bool);
 impl Button { fn is_pressed(&mut self)->bool { (self.0)(milsec()) } }
@@ -295,6 +353,14 @@ fn main() {
     let mut board = Board::new(|_|0, |_|false);
 """ + steps(bodies[15],12_000,50) + r"""
     assert_eq!(board.led.0,[(0,true),(300,false),(2000,true),(2300,false),(4000,true),(4300,false)]);
+    // An eight-reading mean that starts high and must go below 1700 mV.
+    let mut board = Board::new(|ms| if ms <= 200 {2600} else {1000}, |_|false);
+""" + steps(revisions[7],400_000,1000) + r"""
+    assert_eq!(board.led.0,[(0,false),(25000,true),(325000,false)]);
+    // A 2 Hz indicator changes state four times per second. Reporting is separate.
+    let mut board = Board::new(|ms| ms as u32, |_|false);
+""" + steps(revisions[6],1_000_000,1000) + r"""
+    assert_eq!(board.led.0,[(250000,true),(500000,false),(750000,true),(1000000,false)]);
 """ + bodies[9] + r"""
     assert_eq!(to_mv(0),Some(0));
     assert_eq!(to_mv(512),Some(1652));
@@ -308,20 +374,26 @@ fn main() {
     observed = subprocess.run([harness_bin],cwd=out,env=env,capture_output=True,text=True,timeout=12)
     require(observed.returncode == 0, observed.stderr[:460])
     expected = [f'{mv} mV' for mv in [15,25,45,65,85,2200,2300,2200,2000,1800,1799,1800,2300,2250,1500]]
-    expected.extend(['presses: 1','presses: 1','presses: 2','presses: 2','Some(3300)','00101010','00FF'])
+    expected.extend(['presses: 1', 'presses: 1', 'presses: 2', 'presses: 2'])
+    expected.extend(['2600 mV', '2600 mV', '1800 mV', '1000 mV', '900 mV'])
+    expected.extend(['Some(3300)', '00101010', '00FF'])
     require(observed.stdout.splitlines() == expected, f'wrong behavior: {observed.stdout.splitlines()}')
-    print(f'{len(starters)-3} complete practice entries compiled; 5 additional timed simulations passed.')
+    print(f'{len(starters)-3} complete practice entries compiled; 7 additional timed simulations passed.')
 
     training = ROOT / 'crates' / 'liyab-core' / 'training'
-    digest = hashlib.sha256((training/'intents.tsv').read_bytes() + (training/'timing.tsv').read_bytes()).hexdigest()
+    corpus = hashlib.sha256()
+    for filename in ['intents.tsv', 'timing.tsv', 'revisions.tsv']:
+        corpus.update((training / filename).read_bytes())
     import datetime
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-    summary = dict(time=stamp, corpus=digest, generated=len(examples), sketches=len(starters)-3, verified_schedules=7)
+    summary = dict(time=stamp, corpus=corpus.hexdigest(), checker=hashlib.sha256(checker.read_bytes()).hexdigest(),
+                   generated=len(examples), sketches=len(starters)-3, revisions=len(revisions), verified_schedules=9)
     receipt = dict(summary, questions=records)
     (out / 'practice.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     with (out / 'practice-history.jsonl').open('a', encoding='utf-8') as history:
         history.write(json.dumps(summary) + '\n')
-    print(f'{len(examples)} generated examples compiled against the kit. Seven simulated schedules passed.')
+    print(f'{len(examples)} generated examples compiled against the kit. Nine simulated schedules passed.')
+    print('coach-proof ' + json.dumps(summary, sort_keys=True))
 
 
 if __name__ == '__main__':

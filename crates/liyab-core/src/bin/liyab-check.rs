@@ -989,22 +989,31 @@ fn ask(args: &[String]) -> Result<bool, String> {
         Some(file) => std::fs::read_to_string(&file).map_err(|error| format!("{file}: {error}"))?,
         None => examples::first(board).unwrap_or_default(),
     };
-    let answer = tutor::ask(
-        question,
-        Context {
-            board,
-            source: &source,
-            help: None,
-            problem: None,
-            lesson: None,
-        },
-    );
+    let context = || Context {
+        board,
+        source: &source,
+        help: None,
+        problem: None,
+        lesson: None,
+    };
+    let mut answer = tutor::ask(question, context());
+    for (index, arg) in args.iter().enumerate().skip(2) {
+        if arg == "--then" {
+            let next = args.get(index + 1)
+                .filter(|q| !q.starts_with("--") && !q.trim().is_empty())
+                .ok_or("--then needs a follow-up question")?;
+            answer = tutor::ask_next(next, context(), Some(&answer));
+        }
+    }
     if args.iter().skip(2).any(|word| word == "--practice") {
         let draft = answer.practice.ok_or("This answer is not a complete practice sketch.")?;
         print!("{}", draft.code);
         return Ok(true);
     }
     println!("{}", answer.title);
+    if let Some(change) = &answer.change {
+        println!("  kept:  Other monitor settings. {change}");
+    }
     println!("  says:  {}", answer.text);
     if !answer.also.is_empty() {
         println!("  also:  {}", answer.also);
@@ -1091,7 +1100,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

@@ -11,6 +11,37 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Training round 4, 16 December 2026
+
+The preview from quick run `20261216-021355` has SHA256
+`ac09d8bb80f3e3ecf4fa12e5cb5017ba242671bfcab200f5ff8687d8cfb9e50d`. The scripted application, release output and
+host report were checked for the same digest. The target builds and the window tests
+below are additional focused runs, not part of the quick profile.
+
+The prompt “Now change only the report interval to 1 second” used to return a lesson on
+array slices. Starting from the alarm example in the [guide](COURSE-AND-LIA.md#round-4-revising-a-sensor-plan),
+the report now changes from 500 ms to 1000 ms. Comparing every line confirms the rest
+of the program stays the same. A follow-up without a plan asks for one.
+
+![New report interval beside the original sketch](pictures/lia-practice.png)
+
+| Evidence | Verified outcome | Limit |
+|---|---|---|
+| Reviewed data | 497 labeled items across three local classifiers: 270 intent, 107 timing, 120 revision. Intent 63/65, timing 25/26 and revision 29/32 on separate wordings. | Labels are not successful programs. Keep all six raw misses. No student data was used. |
+| Build | 108 IDE, 198 core, 4 checker, 12 mascot and 29 kit tests passed. 17 verifier self-tests passed. | The quick runner also reports two subdued color pairs for review. |
+| Course and tutor | 401 topics, 2,402 steps, 384 quizzes, 2,886 parses, 24 prior Ask checks and 10 debugger profiles. All 17 targeted development probes still met their expected details. | Not every course topic has a hardware driver. |
+| Programs | 62 worked Rust models produced their expected output. 80 generated snippets and 79 starter bodies compiled against the host kit, including eight revisions. Five invalid follow-ups returned no code or starter. | Entry attributes and global names are adapted for host testing. The socket adapter is partial. |
+| Behavior | Nine synthetic schedules. The revised alarm crossed low at 325 ms after the moving mean fell below 1700 mV. The revised 2 Hz light changed four times in a second. Its independent report read 900 mV from the last five synthetic inputs. | Mock time and inputs, not measurements or real-time guarantees. |
+| Firmware | Seven individual links, zero warnings. Rebuilt the four round 3 cases. Revised versions: C3 Super Mini sample, report and window (65 kB); Zero heartbeat and report (44 kB); Blue Pill sampler and limits (16 kB). | Seven profiles/program pairs, not seven programs on every board. No ports or uploads. |
+| C3 lessons | Super Mini and DevKitM-1 each built the two correct programs with zero warnings, rejected the reassignment with E0384 at line 25, and rejected the mixed types with E0308 at line 21. | The older stopped full firmware sweep remains a failure, not a release pass. |
+| Window | Script 30: 56 expectations and nine fresh captures at each of four sizes. Scripts 18, 20, 21 and 27: 60 more expectations and 22 captures at 1280x720. All eight runs exited 0. All 58 PNGs passed structural checks. Reviewed the proposal at 1280x720 and the compact view at 960x540. | 284 assertions. Not a rerun of all 30 scripts at four sizes. The long answer scrolls. |
+| Audio | Twelve new recordings passed fresh automatic recognition. 3,055 captions and decoded clips: 2,402 steps, 613 Ask lines and 40 short reactions. Recognition checked 3,054 ordinary items, minimum 0.79, mean 0.996, no outstanding flags. The names clip is separate. | Some older clips have prior recording-specific exceptions. No speaker or human listening test. |
+
+**Misses kept out of training.** The revision classifier labeled “use another sampling
+period” as a window, “make it a 13-sample window” as ambiguous, and “instead use 89 ms”
+as debounce. Keep the intent and timing misses from round 3 below. Check both the raw
+classification and the guarded response. An unnamed duration must not change a clock.
+
 ## Training round 3, 16 December 2026
 
 The first fully voiced candidate in this round passed the quick release checks. After a

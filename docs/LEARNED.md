@@ -1039,3 +1039,26 @@ a sketch, opening one, and the rest. What that left behind:
 - The smallest test window showed the New sketch button but wrapped the safety caption.
   Keep the important action and its qualification together. Opening a draft and verifying
   it are separate steps. Never paste an entire loop into the student's active loop.
+
+## From the fourth training round, 16 December 2026
+
+- A good answer on the first turn does not make a good second turn. “Change only the
+  report interval” brought back a lesson about slices. Store the last validated sensor
+  settings with the reply, not a transcript or a copy of the editor as model input.
+  Rebuild a new program from those settings. Offer Start fresh and test it.
+- Changing one field is a strong oracle: compare all the other statements literally.
+  Reject a request with multiple competing values, a new board, a conflicting output or
+  a period that would be silently rounded. Test the next valid turn after a refusal.
+- A lower-limit alarm had the correct Rust comparisons and the wrong spoken explanation.
+  Give it its own recording. Changes to printing, acquisition, button stability, window,
+  hysteresis and blinking need different explanations. Keep numbers in the visible summary.
+- Do not infer an IDE feature from a command-line success. Ask again after opening a draft,
+  check that the old file still holds its earlier interval, and verify the second file
+  only appears after the explicit action. Check both short and wide layouts.
+- A model-only success message cannot prove the exercises ran. Require one complete
+  report bound to the current checker and all three corpora. Test partial results,
+  duplicates and hash drift. Preserve prior measurements instead of rewriting them.
+- Next: collect fresh, independently worded multi-turn cases, including changes of subject,
+  ambiguous references, relative units and non-English code switching. Keep those checks
+  out of fitting. Expand beyond monitor revisions only with a tested generator and a real
+  set of input and output constraints. Do not train automatically on student submissions.

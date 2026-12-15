@@ -659,6 +659,8 @@ impl App {
             });
         });
         ui.add_space(4.0);
+        let revisable = self.lesson.is_none() && self.studio.reply.as_ref().is_some_and(|r| r.can_revise());
+        let prompt = if revisable { "Try: report every second" } else { "Type your question here" };
         let mut submit = None;
         ui.horizontal(|ui| {
             let width = (ui.available_width() - 38.0).max(90.0);
@@ -669,7 +671,7 @@ impl App {
                 egui::TextEdit::singleline(&mut self.studio.question)
                     .char_limit(240)
                     .hint_text(
-                        egui::RichText::new("Type your question here")
+                        egui::RichText::new(prompt)
                             .font(theme::body(13.0))
                             .color(theme::TEXT_FAINT),
                     ),
@@ -705,7 +707,18 @@ impl App {
             (Icon::Debug, "Trace"),
             (Icon::Crate, "Crates"),
         ];
-        if let Some(index) = widgets::action_row(ui, &suggestions, true) {
+        if revisable {
+            ui.horizontal_wrapped(|ui| {
+                widgets::mark(ui, Some(Icon::Pulse), "Sensor plan", theme::GREEN)
+                    .on_hover_text("Change one setting in my last proposal. Your own edits are not part of the plan.");
+                if widgets::button(ui, Some(Icon::Reset), "Start fresh", Look::Bare, true)
+                    .on_hover_text("Forget the proposal, not the open sketch")
+                    .clicked()
+                {
+                    self.start_fresh();
+                }
+            });
+        } else if let Some(index) = widgets::action_row(ui, &suggestions, true) {
             submit = Some([context.2, "Explain this sketch", "Add a library"][index].to_owned());
         }
         if let Some(text) = submit {
@@ -753,12 +766,14 @@ impl App {
         };
         // The question stands over its answer, since the box no longer holds it.
         if !self.studio.asked.is_empty() {
-            widgets::words(
-                ui,
-                &format!("You asked: {}", self.studio.asked),
-                theme::body(12.0),
-                theme::TEXT_DIM,
-            );
+            let question = format!("You asked: {}", self.studio.asked);
+            if reply.can_revise() && ui.available_width() < 276.0 {
+                let (rect, full) = ui.allocate_exact_size(vec2(ui.available_width(), 17.0), Sense::hover());
+                widgets::paint_line(ui, rect.left_center(), &question, theme::body(12.0), theme::TEXT_DIM, rect.width());
+                full.on_hover_text(question);
+            } else {
+                widgets::words(ui, &question, theme::body(12.0), theme::TEXT_DIM);
+            }
             ui.add_space(3.0);
         }
         // What she says, with the button that says it again. The caption follows her
@@ -774,24 +789,34 @@ impl App {
                 ui.add_space(3.0);
             }
         }
+        if let Some(change) = &reply.change {
+            widgets::words(ui, change, theme::medium(13.0), theme::AMBER)
+                .on_hover_text("Compared with the preceding proposal. Other settings are unchanged.");
+            ui.add_space(4.0);
+        }
         if let Some(draft) = &reply.practice {
             let same_board = self.board.id == draft.board_id;
-            let available = same_board && self.lesson.is_none();
+            let opened = same_board && self.buffer.text == draft.code;
+            let available = same_board && self.lesson.is_none() && !opened;
             let caption = if !same_board {
                 "Board changed. Ask again."
             } else if self.lesson.is_some() {
                 "Leave the lesson to start a sketch."
             } else {
-                "Separate file. Not yet verified."
+                "Review, then Verify"
             };
             ui.horizontal_wrapped(|ui| {
-                let button = widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Primary, available)
-                    .on_hover_text("Create a complete kit program in a new file. No upload.");
-                self.places.insert("answer.sketch", button.rect);
-                if available && button.clicked() {
-                    self.open_coached_sketch(draft.clone());
+                if opened {
+                    widgets::mark(ui, Some(Icon::Code), "In editor", theme::BLUE);
+                } else {
+                    let button = widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Primary, available)
+                        .on_hover_text("Create a separate file from my proposal. No upload or edits to this sketch.");
+                    self.places.insert("answer.sketch", button.rect);
+                    if available && button.clicked() {
+                        self.open_coached_sketch(draft.clone());
+                    }
                 }
-                widgets::words(ui, caption, theme::body(11.0), theme::TEXT_DIM);
+                widgets::words(ui, caption, theme::body(11.5), theme::TEXT_DIM);
             });
             ui.add_space(4.0);
         }

@@ -1,0 +1,121 @@
+# Reviewed follow-up intents. Label, tab, request. No editor data or test prompts.
+sample	change how often the sensor is read
+sample	adjust my sampling interval
+sample	raise the acquisition rate to 25 Hz
+sample	instead take one reading each second
+sample	set the interval between analog conversions
+sample	use a different ADC period
+sample	now sample at 40 hertz
+sample	read the sensor more frequently
+sample	change the input polling period
+sample	collect a new measurement every 120 ms instead
+sample	same project but poll the knob at 8 Hz
+sample	change just the sample time
+sample	update the acquisition interval
+sample	capture the analog input every 0.2 seconds now
+sample	keep everything except the sampling frequency
+report	change when the readings are printed
+report	change the reporting rate to 5 Hz
+report	set a new serial logging interval
+report	adjust the time between reports
+report	write to the monitor once per second instead
+report	update the print period
+report	make it log the mean every 3 seconds
+report	use a 250 ms output interval
+report	change just how often it displays the result
+report	now send a serial update every second
+report	print every 2 s instead
+report	adjust the serial readout period
+report	same circuit now report at 4 Hz
+report	change the reporting interval only
+report	log a reading once every half second instead
+window	change the number of points in the average
+window	use the latest 16 readings instead
+window	increase the moving average size
+window	make the window 7 samples
+window	set a wider smoothing window
+window	change the filter length to 32
+window	average 3 values instead
+window	adjust how many samples go into the mean
+window	now smooth over the last ten samples
+window	use a smaller rolling window
+window	now compute the mean of 12 measurements
+window	change only the sample count
+window	adjust the averaging window
+window	use a 24-sample average
+window	keep just the most recent 5 readings
+light	update the lamp toggle interval
+light	change the heartbeat rate
+light	blink the status light every second instead
+light	use a slower LED timer
+light	now flash the LED at 5 hertz
+light	change the indicator period
+light	adjust only the heartbeat frequency
+light	make the lamp blink at 2 Hz
+light	toggle at a new rate instead
+light	set the LED toggle to 40 ms
+light	make the heartbeat faster
+light	now change the light interval
+light	adjust the LED blinking period
+light	set a new blink rate
+light	keep this but toggle the indicator every 100 ms
+band	change the voltage thresholds
+band	adjust the deadband levels
+band	replace both trip points
+band	set new on and off limits
+band	update the alarm levels
+band	change to on below 800 mV off above 1200 mV
+band	use a different hysteresis band
+band	now turn on above 1.3 V and off below 1 V
+band	set the two switching thresholds
+band	change only those voltage limits
+band	same monitor but switch off above 2.5 V and on below 1.9 V
+band	update the light thresholds
+band	adjust the LED trigger levels
+band	move the upper and lower limits
+band	now on above 3 V off below 2 V
+debounce	change the button debounce time
+debounce	adjust the stable time of the switch
+debounce	set the debounce interval to 18 ms
+debounce	use a longer settling time
+debounce	now debounce each press for 60 ms
+debounce	make the contact filter 10 ms
+debounce	change the anti bounce delay
+debounce	allow 35 ms for switch chatter instead
+debounce	change only the button stability interval
+debounce	change how long the contacts settle
+debounce	adjust the pushbutton settling interval
+debounce	increase the debounce period
+debounce	make the switch stable for 0.05 s
+debounce	use 40 ms debounce instead
+debounce	now require a stable input for 80 ms
+ambiguous	change it to 30
+ambiguous	same but quicker
+ambiguous	use more instead
+ambiguous	make it run slower
+ambiguous	change the rate
+ambiguous	use 75 ms now
+ambiguous	change both of them
+ambiguous	make it faster
+ambiguous	set just the other one
+ambiguous	switch to 1 Hz instead
+ambiguous	change that timer
+ambiguous	use a longer time
+ambiguous	now modify it
+ambiguous	halve the interval
+ambiguous	make those the same speed
+fresh	how do I edit my sketch
+fresh	can I change the current board
+fresh	why does Rust need mut
+fresh	do I need a resistor
+fresh	show the upload options
+fresh	what does error E0308 mean
+fresh	how does the ADC work
+fresh	what is the reporting timer
+fresh	explain how this program works
+fresh	show the blink example
+fresh	how can I change the font
+fresh	tell me what a moving average is
+fresh	give me a fresh example
+fresh	what is the pin number
+fresh	why should I debounce my button
