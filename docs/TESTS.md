@@ -17,6 +17,45 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Build 14, in short
+
+Build 14 is the afternoon of 15 December 2026, from about 13:30 to about 16:00. The owner wrote
+one message: "personally I like color instead of colour", `millis` might be `milsec`, and
+the words of the libraries should be plain English, "like python did on else if, the elif".
+`CONTEXT.md` has it with the others.
+
+- Liyab builds with no warnings, and its 299 tests pass: 108 in `liyab-app`, 179 in
+  `liyab-core`, 12 in `liyab-mascot`. The 24 tests of the kit pass.
+- Two tests are new. In the kit, `the_words_of_before_15_december_2026_still_do_the_same`:
+  `colour`, `has_colour`, `millis`, `micros` and `as_f32` do what the new words do. In
+  `debug.rs`, `the_words_of_before_15_december_2026_are_stepped_as_the_new_ones`: a sketch
+  in the old words and one in the new are stepped alike by the simulator. Eight tests were
+  changed to the new words: what is offered after `board.led.`, the word that was meant
+  (`colour` gives `color`, `millis` gives `milsec`, `delay` gives `wait_ms`), the answer
+  "millis is written milsec", the change the compiler proposes (now `togle` to `toggle`),
+  the old words hidden from the cards, and the reading of the clock inside `wait_ms`.
+- For each of the ten boards: the 42 recipes, the ten examples whose words changed, the
+  programs of eight lessons, and a sketch written in the old words, built with no warning.
+  The program of lesson 20 that has to fail fails as it should, with E0599 on line 12
+  (`15-december-build-14-the-ten-boards.log`).
+- The window was worked by 29 scripts at 4 sizes: 116 runs, and every one ends with
+  exit code 0. They hold 356 things the window must say, at each size, and save 201
+  pictures at each size. Scripts 26 and 27 were written again around the new words: the
+  list after `board.led.` offers `color` and `has_color` and not the old words, `colour`
+  typed is offered `color` as the word that was meant, the lesson's slip `togle` fails
+  with E0599 and the card proposes `toggle`, and Ask answers "colour is written color".
+  The cost of a frame, alone: 0.57 ms of drawing and 1.93 ms in all for a short program,
+  2.53 ms and 3.72 ms for one of 2,910 lines (`15-december-build-14-frame-cost.txt`).
+- 44 pictures of the documents were taken anew from this run. The four that show the change,
+  the Tools list, and the output of two builds were looked at.
+- Lia's voice has 2,082 recordings, 341 minutes. 105 were made again or are new: lines in
+  which colour, meter and their like, zero, or a word of the libraries changed, and lines
+  whose names changed (`a-color-sensor`, `ask/how-color`, the cards of the renamed words).
+  A speech recogniser heard all 105: 0.79 alike at the least over the whole bank, 0 left to
+  look at. Nobody has listened to her.
+- Not run: anything on a board. The RP2040-Zero runs its owner's blink and the ESP32-C3 his
+  own program, as they did; neither was touched. Nothing by a human hand.
+
 ## Build 13, in short
 
 Build 13 is the early morning of 15 December 2026, from about 02:45 to about 08:45. The

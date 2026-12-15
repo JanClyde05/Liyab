@@ -1,5 +1,24 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
+15 December 2026, the afternoon: build 14, the program that is handed over
+(179,433,984 bytes, linked at 14:42:53 in scratch\target-13\release, and copied to target\release at 15:52)
+
+The words of the Liyab libraries renamed to plainer ones (color, milsec, micsec, per_thousand, as_decimal,
+milliamps), the old ones kept so that they still build, and Lia written the American way. No board was
+touched.
+
+  15-december-build-14-the-program-that-was-run.txt  its size, its time and its sha256, and that it is the file the
+                                                     scripts ran
+  15-december-build-14-build-and-tests.log           15:00: tools\check.ps1 after the last change to the code: the 24
+                                                     tests of the kit, the build, and the 299 tests
+  15-december-build-14-scripts-four-sizes.log        15:05 to 15:46: 29 scripts at 4 sizes of window, 116 runs, 201
+                                                     pictures a size
+  15-december-build-14-frame-cost.txt                15:46: what script 06 measured at 1280 by 720, alone
+  15-december-build-14-the-ten-boards.log            14:10 to 14:59: the 42 recipes, the ten renamed examples, eight
+                                                     lessons and a sketch in the old words, for all ten boards
+  15-december-build-14-voice-made-and-heard.log      14:04 to 14:56: the lines recorded, the bank packed, and the
+                                                     105 new recordings as the recogniser heard them
+
 15 December 2026, the early morning: build 13, the program that is handed over
 (179,286,528 bytes, linked at 07:32:33 in scratch\target-13\release, and copied to target\release at 08:31)
 

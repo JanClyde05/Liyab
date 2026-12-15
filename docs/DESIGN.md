@@ -95,13 +95,13 @@ The least the window can be is 960 by 540 points (`main.rs`). It opens filling t
 | 10 | What a step asks for is seen to be done, not claimed. | MakeCode: the tutorial knows what the learner did. | `Check` in `lessons.rs`: a build that passed, a build that failed on purpose, a text now in the sketch, a text that was built, an upload. The tick sets itself. A test refuses a step that asks for a build and looks only at the text. |
 | 11 | Nobody is trapped: a step can be skipped. | Mu: "less is more"; a tool must not punish. | `Skip` beside `Next` in `ui_lia.rs`. |
 | 12 | Lia points at what she speaks of, or she is not on the screen for it. | Schroeder 2013, Castro-Alonso 2021: a character helps when it signals (0.39), not by being there. | A step can name a part of the window (`show = "verify"`), and a ring of light breathes around it (`widgets::ring`). While she speaks of the code she holds a hand out to the editor (`Studio::present`). While a build runs or the student types she watches the editor. When a build fails she shows where and is not glad. Tests in `studio.rs` hold each of these. |
-| 13 | She talks to "you", in short sentences, in simple words. | Mayer: personalisation (1.00). Denny 2021: simple words for those whose first language is not English. | Tests in `lessons.rs`: every step ends as a sentence, has no long dash, and none of the words on a list of jargon. A test in `explain.rs` holds the same for the explanations of errors. |
-| 14 | Nothing is called ready that was not built. | The owner's rule for his projects. | Each board has a `Standing`, and the word on the screen is that word: Builds, Planned, Rust cannot. "Builds" is given only after every example was built for that board (`docs/TESTS.md`). A board whose project is written and was not built yet would say "Not tried yet"; none stands there now. A lesson that is not written is shown in grey, by title. |
+| 13 | She talks to "you", in short sentences, in simple words. | Mayer: personalization (1.00). Denny 2021: simple words for those whose first language is not English. | Tests in `lessons.rs`: every step ends as a sentence, has no long dash, and none of the words on a list of jargon. A test in `explain.rs` holds the same for the explanations of errors. |
+| 14 | Nothing is called ready that was not built. | The owner's rule for his projects. | Each board has a `Standing`, and the word on the screen is that word: Builds, Planned, Rust cannot. "Builds" is given only after every example was built for that board (`docs/TESTS.md`). A board whose project is written and was not built yet would say "Not tried yet"; none stands there now. A lesson that is not written is shown in gray, by title. |
 | 15 | A pin map is drawn only where two sources agree on every pin. | A wrong pin on the screen is worse than none. | `boards.rs`: three boards have a map. The other three that build say that none is drawn, and why. For one of them two sources were looked up and did not agree. |
 | 16 | The board is never written to without being asked. | It replaces what the board runs. | Only the Upload button and Ctrl+U upload. A script can press Upload, or open the serial monitor, only in a run whose starter named the port for it (`LIYAB_SCRIPT_MAY_USE`): without that the run ends at once with exit code 3. No script of `tools/scripts` uses either word. Two tests hold that: `a_script_touches_a_board_only_when_its_port_was_named_for_it` and `no_script_that_comes_with_liyab_touches_a_board`. |
 | 17 | Liyab does not change the Rust a person has installed. | It is theirs. | Liyab builds with what it finds and writes only in its own home folder and the sketchbook. Installing a compiler for it is planned for a folder of its own (`docs/PLAN.md`). |
 | 18 | The project around a sketch is hidden, not secret. | Arduino hides it for good; mastery needs the step out. | Tools has "Show the project Liyab wrote": a normal Cargo project that builds without Liyab. Each file in it says in a comment what it is for. |
-| 19 | Text can be read: at least 4.5 to 1 against its ground. | WCAG 2.1, 1.4.3. | A test in `theme.rs` computes the contrast of the text colours and the ember on every surface. |
+| 19 | Text can be read: at least 4.5 to 1 against its ground. | WCAG 2.1, 1.4.3. | A test in `theme.rs` computes the contrast of the text colors and the ember on every surface. |
 | 20 | The ember is for what matters now. | Mayer: leave out what does not belong (0.86). | One filled ember button in the top bar and one in Lia's panel at a time; the lit lines; the caret in the mark. |
 | 21 | Text that does not fit says so: it ends in "…". | A word cut in half looks like a fault in the program. Seen in the first pictures of the window, in six places. | `widgets::one_line`, used by the two pickers at the top, the bar at the bottom, the lists and the Problems tab. Liyab's own lines under the editor are broken at their spaces instead (`App::tell`). |
 | 22 | A fact that is not known is left out, not filled in. | The Board tab once said "Light: none" of an Arduino Uno, which has one. | `ui_lia::board_view` shows a row only when the board's record holds it. |
@@ -109,7 +109,7 @@ The least the window can be is 960 by 540 points (`main.rs`). It opens filling t
 | 24 | "Yet" is said only of what will come. | A chip Rust cannot program will not come. | The middle of the window says "No program for the Arduino Uno yet" and "Rust cannot program the PIC16F877A" (`ui_editor::nothing_to_edit`). |
 | 25 | Lia is the same in every picture of her. | The owner, 13 December: "go back for this for now. until we cant get the animation of this high pixel variant of Lia into a consistent character", and of generated film: "just trace and recreate it for more consistent". | `motion::DRAWN` is true: she is the sprite of `liyab-mascot`, drawn a pixel at a time in the code, so one frame cannot differ from the next. The films of the larger Lia stay in the code and out of the program file. |
 | 26 | She does not do the same thing twice running. | The owner: "so we dont get a loop if the same animation over and over again". | `studio::Bag` hands out her poses and her lines without putting one back until all were used, and never starts a round with the one just used. A test asks 36 times in a row, for each of five kinds of news. |
-| 27 | She is glad only about what happened. | Rule 14, for her. | `App::upload_is_over` asks for "Upload complete" only when the upload tool itself ended well, and `studio.rs` says in its first lines that the time an animation takes never decides a result. A script can show that reaction without an upload: it is then labelled "Animation preview", and only a script can ask for it. |
+| 27 | She is glad only about what happened. | Rule 14, for her. | `App::upload_is_over` asks for "Upload complete" only when the upload tool itself ended well, and `studio.rs` says in its first lines that the time an animation takes never decides a result. A script can show that reaction without an upload: it is then labeled "Animation preview", and only a script can ask for it. |
 | 28 | Long text comes in pieces. | The owner: "we can just cut them into sections so it wont over populate the whole screen and distract the users". | What Lia says is shown a page of at most 148 letters at a time (`ui_lia::caption_pages`, with a test that no word is lost). In a lesson the card that explains an error opens short, with "More". Rule 6 holds the steps. |
 | 29 | What she says aloud can also be read, and her voice can be turned off. | Mayer: a voice beside a picture (1.00). The owner asked for voiced lessons. | Every recording has its words (`voice::words`), and a test holds that the words of a step are the text of that step. The speaker at the top right mutes her (`settings.muted`). A run by script never makes a sound. |
 | 30 | Motion can be turned down. | Some people are made unwell by motion; a slow laptop is spared. | Tools has "Reduce motion": the opening is left out (`App::new`), Lia stands still and nothing in her room moves (`quiet` in `studio.rs`, `Shot::crisp`). "Skip intro" leaves out the opening alone. |
@@ -117,7 +117,7 @@ The least the window can be is 960 by 540 points (`main.rs`). It opens filling t
 | 32 | The mark is Liyab's own. | The owner: "why did you took RAMS' logo straight to Liyab". | `icons.rs` draws it, and four tests hold its shape. See "The mark" below. |
 | 33 | A program goes only to a port that can be its board. | With two boards on the desk the port once went to the other board by itself: seen on real boards, 14 December. | `ports::likely_for` takes a port by itself only when it is the one free port that can be the board that is chosen. `App::upload_now` refuses a port that is known to be another board, and says which board it is. See "The port follows the board" below. |
 | 34 | A failure is explained by what failed. | Lia's card answered a refusal of Liyab's own with "what the compiler says", and her voice sent the student to an empty Problems tab after an upload. | `Trouble::words`: the plain explanation when there is one, Liyab's own sentence when it was Liyab that refused, and otherwise whose words the Output tab holds. An upload that fails has lines and poses of its own (`Cue::Lost`). |
-| 35 | What is not the student's is made to look like it is not. | An ESP32 writes thirty lines of its own before the first line of the program. | `ports::is_start_up_note`: such lines are shown in a quieter colour in the serial monitor, and their numbers are not plotted. |
+| 35 | What is not the student's is made to look like it is not. | An ESP32 writes thirty lines of its own before the first line of the program. | `ports::is_start_up_note`: such lines are shown in a quieter color in the serial monitor, and their numbers are not plotted. |
 
 ## The kit: short words, the same on every chip
 
@@ -136,6 +136,8 @@ these are the choices in it.
 | The kit lies beside the sketch as a crate that can be read | It is not magic, and a student can open it |
 | A sketch gets the kit only when it names it | A sketch that does not use it builds as before |
 | `print!` never stops a program | Text is dropped when nobody listens |
+| A word is plain English, made short only where the short form can still be read: `milsec`, `micsec`, `per_thousand`, `color` | The owner, 15 December 2026: "just use plain english an just have some readable and understandable shortcut for the name? like python did on else if, the elif". `millis` was a word he could not remember how to write |
+| A word that is renamed keeps its old name, hidden | A sketch written before still builds. The old word is on no card and in no list; typed, it is offered the new one, and Lia says what it is called now |
 
 Where the kit ends: it has no radio, no tasks and no interrupts. For those a sketch uses the
 library of the chip, and the lessons teach it. The kit and that library can be used in one sketch.
@@ -158,9 +160,9 @@ can be walked through with no board.
 
 ## The look
 
-Dark charcoal surfaces and one warm colour, ember `#FF6B2C`, with the two typefaces of RAMS and
+Dark charcoal surfaces and one warm color, ember `#FF6B2C`, with the two typefaces of RAMS and
 Kislap, Plus Jakarta Sans and JetBrains Mono, so that the three are seen to be one family. Each
-has a colour of its own: RAMS emerald, Kislap amber, Liyab ember. The owner kept the colours
+has a color of its own: RAMS emerald, Kislap amber, Liyab ember. The owner kept the colors
 ("you got the great color scheme here") and asked for more to look at.
 
 ### The mark
@@ -202,7 +204,7 @@ What the owner asked of her look, and where it is kept:
 |---|---|
 | "cute", "loved by many" | Large eyes for her size, a small mouth, a blush. This is his to judge. |
 | "a hint of Rust Crab Hairclip" | A red crab on her fringe, five pixels wide, with two claws up and two eyes. A test holds that it is there, has its eyes, and does not touch hers. |
-| "slightly more lighter skin than Kisla, and just slightly darker than Rami" | Her skin is `#FBD0B2`. Kisla's is `#E2AC80` and Rami's `#FFD8BD`. A test holds the colour. |
+| "slightly more lighter skin than Kisla, and just slightly darker than Rami" | Her skin is `#FBD0B2`. Kisla's is `#E2AC80` and Rami's `#FFD8BD`. A test holds the color. |
 | "the same age features as Rami", with a younger voice | She stands on Rami's frame, as tall and as wide. A test holds both numbers. |
 | "short hair style on shoulder level" | Her hair ends at her shoulders, with a darker shade behind her neck. |
 | "japan's sailor uniform", "the black one" | A black sailor top with an ivory collar and an ember bow, a pleated skirt with an ivory stripe. |
@@ -300,7 +302,7 @@ seconds, and a click, Esc or Space ends it sooner.
 |---|---|
 | 0.15 s | Lia comes in and waves. |
 | 0.5 s | Her laptop is out, and the editor comes out of it, with a light from the laptop to its edge. |
-| 0.62 to 1.12 s | She types the first three lines of the blink of the Liyab libraries: `use liyab::prelude::*;`, which brings them in, `#[entry]` and `fn main`. They are in the colours the editor gives the same words. What she types goes across from the laptop to the caret, as squares on a bow. |
+| 0.62 to 1.12 s | She types the first three lines of the blink of the Liyab libraries: `use liyab::prelude::*;`, which brings them in, `#[entry]` and `fn main`. They are in the colors the editor gives the same words. What she types goes across from the laptop to the caret, as squares on a bow. |
 | 1.12 to 1.5 s | She stops, and has the idea for the rest. The caret blinks. |
 | 1.5 to 1.95 s | She types the other six lines, faster: the board is started, and the loop toggles its light and waits. It is the first example on the list, row for row, and a test holds it to that. |
 | 2.02 to 2.3 s | Verify is pressed and the compiler answers. Her laptop answers in green. |
@@ -421,7 +423,7 @@ A port can be open in one program at a time, and Upload and the serial monitor b
   the port is tried twice a second for eight seconds. The bar says "The serial monitor opens
   again by itself" while that goes on, and "is listening to it again" when it is true.
 - An ESP32 says some thirty lines of its own while it starts. They are shown in a quieter
-  colour. The first 64 letters it could not send while nobody listened come glued to the
+  color. The first 64 letters it could not send while nobody listened come glued to the
   first line of the program: that piece gets a line of its own, marked "(the chip, while
   starting)". Nothing the board sent is left out.
 
@@ -546,7 +548,7 @@ around it, and it builds for every board the libraries build for.
   by a write to those rows, other registers have to say that it is an output. That is a
   later lesson. Here the libraries do it: where the board has a plain light, starting the
   board makes the pin of the light an output, and the lesson writes to that one, so the
-  light really blinks. Where the light is a coloured one that wants data, the sketch asks
+  light really blinks. Where the light is a colored one that wants data, the sketch asks
   for pin A as an output and writes to that (`Board::raw_pin`).
 - **The same lines on every board.** The lines that start the board are three on every
   board, whichever of the two it is (`{{RAW_SETUP}}`), so a step lights the same lines
@@ -595,7 +597,7 @@ inside here, dont give a pretyped one. it is a pain to remove."
   hundred questions. It is on the student's own computer and goes nowhere.
 - **Her voice is recorded.** Every line she speaks in Ask is written out by the program
   (`liyab-check ask-lines`), recorded by the tool that records the lessons, and heard by a
-  recogniser. So she can only say what was written before. A number that is read off the
+  recognizer. So she can only say what was written before. A number that is read off the
   open sketch, a pin, a wait of so many milliseconds, is shown under what she says and
   not spoken.
 
@@ -823,16 +825,17 @@ start."
   the parts, and a few shapes with their brackets.
 - **Every word has its sentence.** The list is a place to learn what a part can do, not
   only a way to type less.
-- **A word that is near is offered as the word that was meant:** the same word spelt the
-  other way, `color` for `colour`, or one a slip of a key away. It is marked "did you mean
-  this?", and putting it in says so in the bar.
+- **A word that is near is offered as the word that was meant:** what the same thing is
+  called elsewhere, `color` for `colour` or `milsec` for the Arduino's `millis`, or one a
+  slip of a key away. It is marked "did you mean this?", and putting it in says so in the
+  bar. (Until build 14 the libraries said `colour`, and it was `color` that was put right.)
 - **Tab or Enter take the chosen word, and only while the list is open.** Otherwise Tab
   moves the selected lines in, as before. Esc puts the list away, and it goes by itself
   when the cursor is somewhere else.
 - **It is not a compiler.** It knows the libraries and the names of the sketch, not the
   types of everything. What it cannot work out it does not offer.
 - **What the compiler proposes is put in with one press.** When rustc gives a replacement it
-  holds for likely, the card about the error says "Did you mean colour?" above what the
+  holds for likely, the card about the error says "Did you mean toggle?" above what the
   error means, with the button. The change is exactly the one the compiler named.
 
 ## How a thing is done (build 13)
@@ -853,7 +856,7 @@ task."
   blinking a number of times.
 - **A word that is nearly a word of the libraries is answered with that word,** in a line
   she says: "That word is written another way in the Liyab libraries."
-- **An answer is laid out by what it is:** lines of a program in the colours of the editor
+- **An answer is laid out by what it is:** lines of a program in the colors of the editor
   with their buttons, the words of a part in groups by what they are for, the steps of the
   simulator as rows with their line numbers.
 
@@ -926,4 +929,6 @@ placeholder at the start of the sketch like how Arduino IDE does it. No real cod
 
 Sentence case. No long dashes. A thing is said by what it does for the person ("Builds the
 program and puts it on the board") and not by what it is called inside. Numbers have units. The
-same thing has the same name everywhere: a sketch, a board, a port, Verify, Upload.
+same thing has the same name everywhere: a sketch, a board, a port, Verify, Upload. Spelling
+is American, as the owner writes and as English is taught in the Philippines: color, meter,
+center. A number is zero, not nought (build 14).

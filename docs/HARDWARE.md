@@ -156,9 +156,9 @@ that holds it.
 | 5 | A held port was explained as "The chip did not answer" | The tool says both things in one breath, and the second was asked first | "Failed to open serial port" is asked first, and means "Another program is holding the port" |
 | 6 | "COM8 could not be opened: Access is denied", from Liyab's own monitor | The monitor was only told to stop, and let go of the port up to 40 ms later. The upload began at once. Two runs before it had been lucky | Closing the monitor now waits until the port is free, and it is closed before the tool is started. A port that is there and does not open is tried four times |
 | 7 | The tool's lines began with a date and a level, warned about "Monitor options" whatever was given, and announced a newer version of itself | Noise of espflash 4.4.0 | `upload::tidy` takes the stamps off and leaves the two lines out. What is left is what happened |
-| 8 | The first line of the program came glued to `I (100) esp_image: segment 3: paddr=... size` | The chip keeps the first 64 letters it could not send while nobody listened, and hands them over first | That piece gets a line of its own, marked "(the chip, while starting)". Every line the chip writes while it starts is shown in a quieter colour, and its numbers are not plotted |
+| 8 | The first line of the program came glued to `I (100) esp_image: segment 3: paddr=... size` | The chip keeps the first 64 letters it could not send while nobody listened, and hands them over first | That piece gets a line of its own, marked "(the chip, while starting)". Every line the chip writes while it starts is shown in a quieter color, and its numbers are not plotted |
 | 9 | A refusal by Liyab itself was answered on Lia's card with "I have no plain words for this one yet. What the compiler says..." | The card knew only the tools' words, and blamed the compiler for an upload | Liyab's own sentence is the words of the card. A script can now read the card: `expect card` |
-| 10 | After a failed upload Lia said "We have a clue. Take a look at Problems." | Her lines for a failed build were used. The Problems tab was empty: the program had built | Five lines of her own for an upload that fails, recorded and heard by the recogniser, with their own poses. None speaks of an error in the program |
+| 10 | After a failed upload Lia said "We have a clue. Take a look at Problems." | Her lines for a failed build were used. The Problems tab was empty: the program had built | Five lines of her own for an upload that fails, recorded and heard by the recognizer, with their own poses. None speaks of an error in the program |
 | 11 | A card with a long lesson title ran out past the edge of the window | A button is as wide as its words | A button that wraps, for the title of a lesson |
 | 12 | Three windows of File Explorer were left on the owner's screen after a morning of uploads to the RP2040-Zero | Windows opens the drive a board becomes, as it opens a memory stick (AutoPlay, set to open folders on this computer) | Liyab's window now answers the question Windows asks the window in front before it does that, with yes while a program is copied onto such a board. The three windows were closed. `tools/hardware/window.ps1` closes what a run by a script leaves |
 | 13 | A port remembered from the last run was taken at the start even when it had become another board's | The name of a port can go to another device between two runs | Not taken when it is known to be another board |
@@ -171,11 +171,11 @@ The numbers go on from the three faults of the days before.
 - A program of the Liyab libraries built for the RP2040-Zero and for the ESP32-C3 Super Mini
   starts, and runs for as long as it was watched. On the ESP32-C3 so does a sketch written
   the long way.
-- `println!` arrives over USB with no adapter on both. `wait_ms` and `millis` agree with
+- `println!` arrives over USB with no adapter on both. `wait_ms` and `millis` (called `milsec` since build 14) agree with
   each other to a thousandth on both: a round of four waits of 1,500 ms, with four lines
   written and the light set four times between them, takes 6,001 ms on the RP2040-Zero and
   6,006 ms on the ESP32-C3 by the board's own clock.
-- The light of the RP2040-Zero shows the colours the program names. The owner looked.
+- The light of the RP2040-Zero shows the colors the program names. The owner looked.
 - Upload with no finger on a button: from MicroPython and from a Liyab program on the
   RP2040-Zero, and on the ESP32-C3 through its own USB.
 - From the window: the port follows the board, Upload builds and sends, the monitor that was

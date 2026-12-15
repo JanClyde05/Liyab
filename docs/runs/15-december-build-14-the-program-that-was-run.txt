@@ -1,0 +1,13 @@
+The program of build 14, 15 December 2026
+
+scratch\target-13\release\liyab.exe      179,433,984 bytes, linked at 14:42:53
+  sha256 9eef13421a44dd0f84d2ed959e78b6a3a70cb4b22524b8b42ab5222a5ee4318c
+target\release\liyab.exe                 the same file, copied at 15:52: same size, same sha256
+scratch\target-13\release\liyab-check.exe 5,486,080 bytes, linked at 15:01:01
+  sha256 e3c0465d0cd5c977e28fc3d0122afc497c8ae69f386a0ca836440e2765cf8a1e
+target\release\liyab-check.exe           the same file, copied at 15:52
+
+The scripts of 15:05 to 15:46 ran scratch\target-13\release\liyab.exe (CARGO_TARGET_DIR was set, and
+tools\run-scripts.ps1 takes the program from there). tools\check.ps1 at 15:00 built the workspace
+again and did not link liyab.exe anew: its time is still the one above. Lia's voice in it is
+assets\lia.bank of 14:37, 160,973,847 bytes, 2,082 recordings.

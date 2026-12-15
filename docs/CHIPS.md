@@ -125,7 +125,7 @@ That sketch builds, as it stands, for all ten boards of section 2. What the kit 
 | For | Words |
 |---|---|
 | The board | `Board::start()`, `board.led`, `board.button`, `board.pin(n)`, `board.analog(n)`, `board.i2c(sda, scl)` |
-| Time and text | `wait_ms`, `wait_us`, `millis`, `micros`, `print!`, `println!`, `random`, `scale` |
+| Time and text | `wait_ms`, `wait_us`, `milsec`, `micsec`, `print!`, `println!`, `random`, `scale` |
 | A pin | `Light::at(pin)`, `Button::at(pin)`, `Pin` as an output or an input, `Analog` in millivolts |
 | Parts on a pin | `Ultrasonic`, `Dht`, `Ds18b20`, `Buzzer`, `Servo`, `Tm1637`, `Hx711`, `ShiftRegister`, `Stepper`, `RotaryEncoder`, `Keypad`, `Max7219`, `IrRemote` |
 | Parts on the I2C bus | `Bh1750`, `Sht31`, `Aht20`, `Ds3231`, `Mpu6050`, `Lcd`, `Oled`, `Bme280`, `Ads1115`, `Ina219`, `Lm75`, `Pcf8574` |
@@ -142,12 +142,12 @@ Under the kit each family has one file that gives the same few things:
 | It gives | Meaning |
 |---|---|
 | `start()` | Start the chip and its clock, and the way text gets out |
-| `micros()`, `wait_us()` | Time |
+| `micsec()`, `wait_us()` | Time |
 | `print()` | A line to the serial monitor |
 | `typed()` | A letter that was typed at the computer and sent, if one has come: `heard()` makes lines of them |
 | `RawPin`: `take`, `output`, `input`, `open_drain`, `set`, `get` | A pin by its number |
 | `RawAnalog`: `take`, `millivolts` | A voltage on a pin |
-| `board_button()`, `Pixel` | A button that is not on a pin, and a coloured light, where a board has them |
+| `board_button()`, `Pixel` | A button that is not on a pin, and a colored light, where a board has them |
 
 | Family | File | Lines | Text gets out by | What is typed comes in by |
 |---|---|---|---|---|
@@ -168,8 +168,8 @@ costs where the compiler exists.
   written from the reference manuals of the two chips.
 - A Blue Pill often carries a copy of the STM32F103. Most copies behave the same. This was not
   tried.
-- The order of the coloured light of the RP2040-Zero (green before red) was taken from
-  documents. On 14 December 2026 its owner looked at the board: it shows the colours a
+- The order of the colored light of the RP2040-Zero (green before red) was taken from
+  documents. On 14 December 2026 its owner looked at the board: it shows the colors a
   program names.
 - The tables of sections 3 and 4 are from the search of 12 December 2026 recorded in
   `docs/RESEARCH.md`. This field moves: check before buying a class set of anything.

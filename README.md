@@ -13,7 +13,7 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
-15 December 2026, version 0.1.0, the thirteenth build.
+15 December 2026, version 0.1.0, the fourteenth build.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ driver. Created by Jan Clyde T. Talosig.
 | What Lia answers in Ask | 281 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board and numbered error. 42 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. She speaks each answer, and says so when she has none |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
-| Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colours the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
+| Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colors the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
 | What you build with it | Is yours, to use, to share and to sell: the Liyab libraries, the examples and the programs of the lessons are under the MIT License. The application itself is free and may not be sold |
 
 Two boards have run what Liyab builds: `docs/HARDWARE.md` is the record, with the fourteen
@@ -63,6 +63,15 @@ frame, with no program in it. Changes are asked about before another program tak
 editor. The lists at the left were drawn anew, a lesson can be left at any step, and six
 lessons teach all of it. The owner's own Liyab was open for most of that morning and held
 both ports, so this build was put on a board only once, at its end: the RP2040-Zero.
+
+The fourteenth build is of the afternoon of 15 December, after the owner said that he writes
+color and not colour, and that `millis` was a word he could not remember. The words of the
+libraries are plain English now, made short only where the short form can still be read, as
+Python made `elif` of else if: `color`, `milsec` for the milliseconds since the board started,
+`micsec` for the microseconds, `per_thousand`, `as_decimal` and `milliamps`. A sketch written
+with the old words still builds; the editor and Lia offer the new ones in their place, and the
+words of the Arduino IDE too: type `millis` or `delay`, and `milsec` or `wait_ms` is offered.
+Lia and the lessons write the American way, and say zero where they said nought.
 
 ## What it does
 
@@ -171,6 +180,20 @@ the libraries themselves, so that none can fall behind the code: the shelf of 15
 called "The Liyab libraries", the card of each library, which lists its every word, and
 `docs/LIBRARIES.md`, a guide of a thousand lines with the pins of every board.
 
+**The words are plain English.** A word is made short only where the short form can still be
+read, as `elif` can in Python. Where a word of the libraries was hard to read, it was given a
+plainer one on 15 December 2026, and the old one still builds:
+
+| Now | Before | What it is |
+|---|---|---|
+| `board.led.color(r, g, b)` | `colour` | the color of the light |
+| `board.led.has_color()` | `has_colour` | whether the light can show colors |
+| `milsec()` | `millis()` | milliseconds since the board started |
+| `micsec()` | `micros()` | microseconds since the board started |
+| `knob.per_thousand()` | `per_mille` | a reading from 0 to 1000 of full scale |
+| `temperature.as_decimal()` | `as_f32` | a number kept in tenths, as a number with a point |
+| `meter.milliamps()` | `milliamperes` | the current an INA219 measures |
+
 **Two things at once, and a board that listens.** `Every` gives each thing a sketch does a
 rhythm of its own: the loop asks whether it is time yet and waits nowhere, so a light can
 blink while a button is watched. And `heard()` gives a sketch what is typed in the Send box
@@ -235,10 +258,10 @@ whoever writes her notes next.
 **How a thing is done is answered with lines of a program.** "How do I blink the led 3
 times", "how do I read a knob", "how do I make a traffic light": 42 of her notes are
 recipes, written with the Liyab libraries, and every one was built for each of the ten
-boards before she was given it. The lines stand in the colours of the editor, and a
+boards before she was given it. The lines stand in the colors of the editor, and a
 button puts them into the sketch under the line of the cursor, as far in as that line
-stands. A word spelt another way is put right in the answer: ask about
-`board.led.color(255, 0, 0)`, and she says that the word is `colour`. And the window has
+stands. A word written another way is put right in the answer: ask about
+`board.led.colour(255, 0, 0)` or `millis`, and she says that the word is `color` or `milsec`. And the window has
 notes of its own now: how to find and replace, rename, set a breakpoint, tidy a sketch.
 
 ![Ask: the lines of an answer, put into the sketch under the line of the cursor](docs/pictures/ask-lines.png)
@@ -304,7 +327,7 @@ RP2040-Zero.
 Mini. Upload builds the program and sends it, in a second or two. A serial monitor that was
 open is closed for the upload and opens again by itself when the board is back, so the first
 thing the new program says is on the screen. What the chip says of itself while it starts is
-shown in a quieter colour, so that the lines of the program stand out.
+shown in a quieter color, so that the lines of the program stand out.
 
 ![The real window after an upload to a real ESP32-C3 Super Mini](docs/pictures/real-c3-uploaded.png)
 
@@ -405,12 +428,13 @@ of the menu stands what the name holds at that step.
 
 **Words are offered as they are typed.** After a dot the list holds what the part before it
 can do, each with the sentence its source has over it: after `board.led.` it has on, off,
-toggle, colour and the rest. On a line of its own it holds the names of the sketch, the
+toggle, color and the rest. On a line of its own it holds the names of the sketch, the
 words of the libraries, and whole shapes: a loop or an if with its brackets. Tab or Enter
 puts the chosen word in, and Ctrl+Space asks for the list. A word that is nearly right is
-offered too: type `color`, and `colour` is offered as the word that was meant. And when a
-slip gets as far as Verify and the compiler knows what was meant, the card about the error
-asks "Did you mean colour?", with a button that puts it in.
+offered too: type `colour`, as Britain writes it, or `millis`, as the Arduino IDE has it, and
+`color` or `milsec` is offered as the word that was meant. And when a slip gets as far as
+Verify and the compiler knows what was meant, the card about the error asks "Did you mean
+toggle?", with a button that puts it in.
 
 ![The words a light has, offered after a dot](docs/pictures/words-offered.png)
 
@@ -645,11 +669,11 @@ Tagalog. She says hello when the opening ends and reads each step as it comes, u
 speaker button is off. She needs no internet and sends nothing anywhere.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
-`tools/check_voice.py` listens to every recording with a speech recogniser and compares what
+`tools/check_voice.py` listens to every recording with a speech recognizer and compares what
 it hears with what was to be said: of 1,953 recordings the likeness is 0.995
 on average, from nothing to one, and the least is 0.79. That one is a sentence of numbers, which
-the recogniser wrote as figures where the text spells them out: every word of it was heard. Set
-to Tagalog, the recogniser wrote her two names as Leah and Leab. The 194 recordings of the
+the recognizer wrote as figures where the text spells them out: every word of it was heard. Set
+to Tagalog, the recognizer wrote her two names as Leah and Leab. The 194 recordings of the
 ninth build, the 45 of the tenth, the 550 of the eleventh and the 20 of the twelfth were
 heard by the model for English alone, because the one for all languages was not found on
 the PC on those days:
@@ -739,7 +763,7 @@ rules for anything that touches a board.
 
 | | Last result |
 |---|---|
-| Build, and 298 tests | 0 warnings. 108 in `liyab-app`, 178 in `liyab-core`, 12 in `liyab-mascot`. The kit has 23 more of its own |
+| Build, and 299 tests | 0 warnings. 108 in `liyab-app`, 179 in `liyab-core`, 12 in `liyab-mascot`. The kit has 24 more of its own |
 | The window, worked by 29 scripts at 4 sizes | 116 runs, 0 that did not end well. They hold 356 things the window must say, and save 201 pictures at each size |
 | The window of Windows that chooses a file | Shown and answered with no hand on it, by `tools\files-window.ps1`: a file opened, the window closed with nothing chosen, a sketch saved under a name typed without `.rs`, a save over a file that is there, which Windows asks about first, and then File, Open and File, Save as from the real window. 0 wrong |
 | The real window on two real boards, worked by 8 scripts | With the program of the twelfth build, all eight, after midnight on 15 December, as with the eleventh the evening before: an upload with the monitor open on each board, five lines typed through the Send box of the monitor, a sketch with its placeholders that is not sent, a port that is another board's, a port another program holds on each board, a chip that is another. Each ended as it should. They hold 61 things the window must say. Six of the eight ran many times over with the ninth and tenth builds: `docs/TESTS.md`. With the thirteenth build only the first of the eight was run, an upload to the RP2040-Zero with the monitor open: the owner's own Liyab held both ports until the end of that morning, and his ESP32-C3 was left alone |
@@ -747,8 +771,9 @@ rules for anything that touches a board.
 | The lines of the 34 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well. Built for all ten with the eleventh build, which has two libraries more |
 | Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the five new lessons for all ten boards. With the eleventh: the three new lessons for all ten boards, 30 programs, and every program of every lesson again for the two boards that are here, 145 and 26 for the ESP32-C3 Super Mini, 33 and 2 for the RP2040-Zero. With the thirteenth: the six programs of the new lessons on the window, for all ten boards |
 | The examples | With the eleventh build: all 134 for the ESP32-C3 Super Mini and all 50 for the RP2040-Zero, the two new ones for all ten boards, and the eight that join a network, with their placeholders, for the six ESP32 boards. For the eight boards that are not here the others were last built for the eighth and ninth builds. What changed since in how they are built went through the lines of the libraries, for all ten. With the thirteenth build: the frame a new sketch begins as, for all ten |
-| Lia's voice, heard by a speech recogniser | 2,081 recordings heard: 0.995 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
-| The lines Lia offers to put into a sketch | All 42 recipes in one sketch, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`) |
+| Lia's voice, heard by a speech recognizer | 2,081 recordings heard: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
+| The lines Lia offers to put into a sketch | All 42 recipes in one sketch, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). Built again with the fourteenth build, with the new words |
+| The words of before the fourteenth build | A sketch written with `colour`, `has_colour`, `millis`, `micros`, `per_mille`, `as_f32` and `milliamperes` builds for each of the ten boards, with 0 warnings, and so do the ten examples whose words were renamed |
 | The Recycle Bin of Windows | A file was put in it as deleting a sketch does, found there, and taken back out, by `tools\recycle-bin.ps1` |
 | On real boards | Two, the Waveshare RP2040-Zero and the ESP32-C3 Super Mini: uploaded to with no finger on a button and heard over USB, from a terminal and from the window, from 13 to 15 December. The programs of the five lessons on the chip itself ran on both as the lessons give them, and what the lessons say each chip prints is what it printed. Both did what was typed to them in the serial monitor. `docs/HARDWARE.md` |
 
@@ -846,7 +871,7 @@ the history of the repository.
   the side.
 - The drawn Lia has no back and no side view. Pulled sideways she looks and reaches that way.
   She does not turn round.
-- Lia's voice was checked by a speech recogniser, not by an ear. That holds for every answer
+- Lia's voice was checked by a speech recognizer, not by an ear. That holds for every answer
   of Ask too: nobody has listened to her.
 - Step through is a teaching simulator, not the chip. It follows a small program that does one
   thing after another: pins, delays, loops, simple functions. It does not run the radio or

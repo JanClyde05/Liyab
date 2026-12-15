@@ -946,3 +946,24 @@ a sketch, opening one, and the rest. What that left behind:
   use was uploaded to once, and the other was left alone. What was not run is listed.
   *Rule: a thing in use by its owner is not borrowed for a check. The check waits, and the
   record says what waited and what never ran.*
+
+## From build 14: plain words in the libraries (15 December, the afternoon)
+
+- **A slip that a lesson is built on can become the right word.** Lesson 20 and its script
+  taught the editor's help with `color`, the word the owner typed, which the libraries
+  spelled `colour`. When he asked for `color`, the slip became the word, and the story of
+  the lesson, its program that must fail and two of its recordings had to be written again,
+  around `togle`. *Rule: a lesson about mistakes is built on a mistake that can never be
+  right, such as a missing letter, and not on a matter of taste.*
+- **Respelling the comments by a table turned history into nonsense.** "The owner typed
+  `color()` when the word was `colour`" became "when the word was `color`" in five places,
+  because the table changed every colour it saw. Reading the whole difference found them.
+  *Rule: a change made by a table is read line by line before it is kept, and a line that
+  is about the word itself is never put through the table.*
+- **The checking program could not be built while it was building for the boards.** Windows
+  does not let a program that runs be written over, so cargo failed, quietly, and the old
+  program then wrote the lines of Ask from the notes as they had been. A test caught it:
+  the notes in the tests and the file of lines no longer agreed. *What was done:* a second
+  checking program was built in a folder of its own while the first was busy. *Rule: a
+  program that a long run is using is copied, or built elsewhere; a step after a failed
+  build does not run as though it had succeeded.*

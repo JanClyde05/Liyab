@@ -205,12 +205,24 @@ Six messages after he had used the twelfth build. `CONTEXT.md` has them word for
 | "A right click option here, to rename, delete", in the Sketches list | Open, Rename, Duplicate, Show in its folder, Delete to the Recycle Bin. The plus offers what a new sketch begins as: the frame, a blink, a sketch that prints |
 | "Style these", of the Boards and Examples lists, and "this applies to anything similar" | The lists at the left drawn anew: an entry with a picture, groups with their counts, marks for what a thing needs. The card of a library, the answers of Ask and the Tools list in the same manner |
 | "An option to exit these lessons" | A door beside Back and Next. What was in the editor before the lesson is put back |
-| "Code suggestions for syntax", "the colour(), I mistaken it as color()" | Words offered as they are typed, with their sentences. A word spelt another way is offered as the word that was meant. What the compiler proposes is put in with one press. A lesson |
+| "Code suggestions for syntax", "the colour(), I mistaken it as color()" | Words offered as they are typed, with their sentences. A word written another way is offered as the word that was meant. What the compiler proposes is put in with one press. A lesson |
 | "Teach Lia a lot about programming here, so I can ask anything" | 60 notes more, 281 in all. 42 are recipes: lines that do a thing, built for three families of chip, with a button that puts them into the sketch |
 | "Popups if we want to save our code" | A window that asks before changes are lost: Save, Do not save, Cancel |
 | "A basic placeholder at the start of the sketch like how Arduino IDE does it. No real code yet" | A new sketch is the bare frame |
 
 What of these messages is not built is in "Phase 1f", below.
+
+### Build 14: plain words in the libraries (15 December 2026, the afternoon)
+
+One message after he had read about the thirteenth build.
+
+| He asked for | What was built |
+|---|---|
+| "I like color instead of colour" | `color` and `has_color` are the words of the light. Lia, the lessons, the notes and the window write the American way: color, meter, center, behavior |
+| "That millilis... cant we change it to maybe milsec for milliseconds?" | `milsec()` and `micsec()`. A step of the simulator knows them, and the old and the new are stepped alike |
+| "Plain english and just have some readable and understandable shortcut for the name, like python did on else if, the elif" | `per_thousand` for `per_mille`, `as_decimal` for `as_f32`, `milliamps` for `milliamperes`, and zero where Lia said nought. Every old word still builds, hidden from the cards and the lists. Typed, it is offered the new one, and so are `millis`, `micros` and `delay` of the Arduino IDE |
+
+What of it is left is in "Phase 1g", below.
 
 ## What comes next
 
@@ -382,6 +394,15 @@ Left:
 7. **Whether the frame is the right beginning.** The research had asked for a new sketch
    that does something. He asked for one that does nothing yet. It is as he asked, and the
    blink is one press away. Worth asking him again once students have used it.
+
+### Phase 1g: what build 14 left open
+
+1. **The other words.** `color`, `milsec`, `micsec`, `per_thousand`, `as_decimal` and
+   `milliamps` were renamed. Proposed to him and not done until he says: `wait_us` and
+   `pulse_us`, `echo_us` with `_us` for microseconds, and `Every::ms`. A rename teaches
+   every lesson a new word, so each is his to choose.
+2. **Build 14 was not put on a board.** It was built for all ten boards; the RP2040-Zero
+   runs his blink as before.
 
 ### Phase 2: the ESP32 lessons
 

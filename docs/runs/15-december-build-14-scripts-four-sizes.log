@@ -1,0 +1,138 @@
+15 December 2026, 15:05 to 15:46: the 29 scripts of tools\scripts at four sizes of window, worked by
+the program of build 14 (scratch\target-13\release\liyab.exe), and script 06 alone at the end.
+
+== began at 15:05:45.99
+== 1280x720
+01-start exit=0 seconds=8
+02-lesson exit=0 seconds=38
+03-error exit=0 seconds=25
+04-boards exit=0 seconds=9
+05-serial exit=0 seconds=25
+06-cost exit=0 seconds=16
+07-sizes exit=0 seconds=10
+08-studio exit=0 seconds=18
+09-intro exit=0 seconds=24
+10-lia exit=0 seconds=41
+11-window exit=0 seconds=12
+12-poses exit=0 seconds=23
+13-boards exit=0 seconds=54
+14-workbench exit=0 seconds=20
+15-libraries exit=0 seconds=32
+16-guide exit=0 seconds=68
+17-chip exit=0 seconds=25
+18-ask exit=0 seconds=12
+19-peek exit=0 seconds=33
+20-placeholder exit=0 seconds=5
+21-listen exit=0 seconds=23
+22-file exit=0 seconds=12
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=20
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=31
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=43
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-1280x720
+== 1366x705
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=13
+03-error exit=0 seconds=15
+04-boards exit=0 seconds=7
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=32
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=14
+16-guide exit=0 seconds=66
+17-chip exit=0 seconds=12
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=16
+22-file exit=0 seconds=10
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=10
+28-debug-mode exit=0 seconds=39
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-1366x705
+== 1100x620
+01-start exit=0 seconds=5
+02-lesson exit=0 seconds=12
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=33
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=21
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=18
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=66
+17-chip exit=0 seconds=11
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=21
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=39
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-1100x620
+== 960x540
+01-start exit=0 seconds=6
+02-lesson exit=0 seconds=12
+03-error exit=0 seconds=14
+04-boards exit=0 seconds=6
+05-serial exit=0 seconds=3
+06-cost exit=0 seconds=13
+07-sizes exit=0 seconds=7
+08-studio exit=0 seconds=16
+09-intro exit=0 seconds=22
+10-lia exit=0 seconds=34
+11-window exit=0 seconds=11
+12-poses exit=0 seconds=22
+13-boards exit=0 seconds=12
+14-workbench exit=0 seconds=19
+15-libraries exit=0 seconds=13
+16-guide exit=0 seconds=65
+17-chip exit=0 seconds=10
+18-ask exit=0 seconds=10
+19-peek exit=0 seconds=31
+20-placeholder exit=0 seconds=4
+21-listen exit=0 seconds=15
+22-file exit=0 seconds=9
+23-menus exit=0 seconds=15
+24-edit exit=0 seconds=21
+25-sketches exit=0 seconds=22
+26-offer exit=0 seconds=26
+27-ask-lines exit=0 seconds=9
+28-debug-mode exit=0 seconds=40
+29-menu-lessons exit=0 seconds=74
+   201 pictures of this run in scratch\shots\at-960x540
+wrong=0
+== the window said 0, at 15:46:19.46
+== the cost of a frame, alone, at 15:46:19.46
+06-cost exit=0 seconds=16
+a short program: 97 lines, drawing 0.76 ms a frame, the whole frame 2.53 ms, over 118 frames
+a short program, measured: 97 lines, drawing 0.57 ms a frame, the whole frame 1.93 ms, over 237 frames
+a long program, first frames: 2910 lines, drawing 2.39 ms a frame, the whole frame 3.45 ms, over 118 frames
+a long program, measured: 2910 lines, drawing 2.53 ms a frame, the whole frame 3.72 ms, over 239 frames
+== over at 15:46:35.78
+ended with 0  

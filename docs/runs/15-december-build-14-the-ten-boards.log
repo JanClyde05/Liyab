@@ -1,0 +1,654 @@
+15 December 2026, 14:10 to 14:59: for each of the ten boards, the 42 recipes of Ask in one sketch, the ten
+examples of the Liyab libraries whose words were renamed, the programs of eight lessons, and
+scratch\build-14\old-words.rs, a sketch written in the words of before (colour, has_colour, millis,
+micros, per_mille, as_f32, milliamperes), which has to build. liyab-check of 14:08, LIYAB_HOME=scratch\home.
+
+== began at 14:09:39.64
+== esp32-c3-supermini
+ESP32-C3 Super Mini: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-colors        6 s     60 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-first-light      8 s     61 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-hello         5 s     60 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-ina219        5 s     62 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-knob          5 s     64 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-knob-servo      5 s     65 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-night-light      5 s     65 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-reaction      6 s     61 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-tm1637        4 s     61 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    kit-two-things      6 s     61 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    what-is-inside-the-chip / inside       8 s    60 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-light / colors                     7 s    60 kB  0 warnings
+  ok    the-light / own                        4 s    60 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    an-rgb-led / colors                    7 s    64 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    a-color-sensor / color                 5 s    74 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    words-that-are-offered / offer         6 s    60 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    time-and-printing / hello              5 s    60 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32-C3 Super Mini (ESP32-C3):
+  ok    the-chip-talks-back / hello            5 s    60 kB  0 warnings
+== the-chip-talks-back said 0
+        Blocking waiting for file lock on package cache
+        Blocking waiting for file lock on package cache
+         Locking 143 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c3-supermini\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c3-supermini\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 8.69s
+Built in 9 s, 87 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-supermini\riscv32imc-unknown-none-elf\release\old-words
+== old words said 0
+== rp2040-zero
+Waveshare RP2040-Zero: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-colors       23 s     43 kB  0 warnings
+== kit-colors said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-first-light     10 s     45 kB  0 warnings
+== kit-first-light said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-hello         7 s     44 kB  0 warnings
+== kit-hello said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-ina219        7 s     46 kB  0 warnings
+== kit-ina219 said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-knob         28 s     44 kB  0 warnings
+== kit-knob said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-knob-servo     20 s     45 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-night-light     18 s     45 kB  0 warnings
+== kit-night-light said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-reaction     28 s     44 kB  0 warnings
+== kit-reaction said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-tm1637       12 s     45 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the Waveshare RP2040-Zero (RP2040):
+  ok    kit-two-things     16 s     45 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-rp2040 / colors                   28 s    43 kB  0 warnings
+== the-rp2040 said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    what-is-inside-the-chip / inside      14 s    43 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-light / colors                    11 s    43 kB  0 warnings
+  ok    the-light / own                        8 s    45 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+== an-rgb-led said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+== a-color-sensor said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    words-that-are-offered / offer         9 s    43 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    time-and-printing / hello             13 s    44 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the Waveshare RP2040-Zero (RP2040):
+  ok    the-chip-talks-back / hello            9 s    44 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 161 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\rp2040-zero\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 8.50s
+Built in 9 s, 69 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-rp2040-zero\thumbv6m-none-eabi\release\old-words
+== old words said 0
+== bluepill
+STM32 Blue Pill (STM32F103C8): 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-colors        7 s     15 kB  0 warnings
+== kit-colors said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-first-light     13 s     16 kB  0 warnings
+== kit-first-light said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-hello         5 s     16 kB  0 warnings
+== kit-hello said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-ina219        7 s     16 kB  0 warnings
+== kit-ina219 said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-knob          8 s     15 kB  0 warnings
+== kit-knob said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-knob-servo      7 s     16 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-night-light      6 s     16 kB  0 warnings
+== kit-night-light said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-reaction      8 s     16 kB  0 warnings
+== kit-reaction said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-tm1637        8 s     16 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    kit-two-things      7 s     16 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+== the-rp2040 said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    what-is-inside-the-chip / inside       6 s    15 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-light / colors                     5 s    15 kB  0 warnings
+  ok    the-light / own                        5 s    15 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+== an-rgb-led said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+== a-color-sensor said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    words-that-are-offered / offer         5 s    14 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    time-and-printing / hello              5 s    16 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the STM32 Blue Pill (STM32F103C8) (STM32F103C8):
+  ok    the-chip-talks-back / hello            5 s    16 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 77 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\bluepill\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\bluepill\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 5.60s
+Built in 6 s, 43 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\stm-2026-12-bluepill\thumbv7m-none-eabi\release\old-words
+== old words said 0
+== esp32-c3-devkitm-1
+ESP32-C3-DevKitM-1: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-colors        6 s     60 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-first-light     83 s     61 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-hello        14 s     60 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-ina219       17 s     62 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-knob         15 s     64 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-knob-servo     14 s     65 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-night-light     22 s     65 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-reaction     10 s     61 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-tm1637       12 s     61 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    kit-two-things     13 s     61 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    what-is-inside-the-chip / inside      14 s    60 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-light / colors                    12 s    60 kB  0 warnings
+  ok    the-light / own                        9 s    60 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    an-rgb-led / colors                    8 s    64 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    a-color-sensor / color                 9 s    74 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    words-that-are-offered / offer        10 s    60 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    time-and-printing / hello             10 s    60 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32-C3-DevKitM-1 (ESP32-C3):
+  ok    the-chip-talks-back / hello            6 s    60 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 143 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c3-devkitm-1\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c3-devkitm-1\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 8.50s
+Built in 9 s, 87 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c3-devkitm-1\riscv32imc-unknown-none-elf\release\old-words
+== old words said 0
+== esp32-c6-devkitc-1
+ESP32-C6-DevKitC-1: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-colors        7 s     64 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-first-light     11 s     65 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-hello         7 s     64 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-ina219        7 s     66 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-knob         10 s     70 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-knob-servo      6 s     70 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-night-light      7 s     71 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-reaction      7 s     65 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-tm1637        7 s     66 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    kit-two-things     10 s     65 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    what-is-inside-the-chip / inside       8 s    64 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-light / colors                     9 s    64 kB  0 warnings
+  ok    the-light / own                        7 s    65 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    an-rgb-led / colors                    8 s    70 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    a-color-sensor / color                 6 s    80 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    words-that-are-offered / offer         9 s    64 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    time-and-printing / hello              5 s    64 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32-C6-DevKitC-1 (ESP32-C6):
+  ok    the-chip-talks-back / hello            5 s    64 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 144 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c6-devkitc-1\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-c6-devkitc-1\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 6.42s
+Built in 7 s, 93 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-c6-devkitc-1\riscv32imac-unknown-none-elf\release\old-words
+== old words said 0
+== esp32-devkit-v1
+ESP32 DevKit V1 (WROOM-32): 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-colors       11 s     79 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-first-light    101 s     80 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-hello        11 s     79 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-ina219        8 s     81 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-knob          8 s     84 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-knob-servo      8 s     84 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-night-light      8 s     84 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-reaction      8 s     80 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-tm1637        8 s     80 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    kit-two-things     11 s     80 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    what-is-inside-the-chip / inside       9 s    79 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-light / colors                    11 s    79 kB  0 warnings
+  ok    the-light / own                        8 s    79 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    an-rgb-led / colors                   11 s    86 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    a-color-sensor / color                 8 s    96 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    words-that-are-offered / offer        11 s    79 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    time-and-printing / hello             10 s    79 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32 DevKit V1 (WROOM-32) (ESP32):
+  ok    the-chip-talks-back / hello            9 s    79 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 150 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-devkit-v1\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-devkit-v1\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 11.62s
+Built in 12 s, 102 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-devkit-v1\xtensa-esp32-none-elf\release\old-words
+== old words said 0
+== esp32-s3-devkitc-1
+ESP32-S3-DevKitC-1: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-colors       13 s    162 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-first-light    188 s    163 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-hello        10 s    162 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-ina219       11 s    164 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-knob         10 s    169 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-knob-servo      9 s    169 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-night-light      9 s    169 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-reaction      9 s    163 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-tm1637        8 s    163 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    kit-two-things     18 s    163 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    what-is-inside-the-chip / inside      11 s   162 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-light / colors                    10 s   162 kB  0 warnings
+  ok    the-light / own                        8 s   162 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    an-rgb-led / colors                    8 s   168 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    a-color-sensor / color                 9 s   181 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    words-that-are-offered / offer        10 s   162 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    time-and-printing / hello             10 s   162 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32-S3-DevKitC-1 (ESP32-S3):
+  ok    the-chip-talks-back / hello           11 s   162 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 153 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-s3-devkitc-1\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-s3-devkitc-1\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 9.89s
+Built in 10 s, 186 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-s3-devkitc-1\xtensa-esp32s3-none-elf\release\old-words
+== old words said 0
+== esp32-s2-mini
+ESP32-S2 Mini (Lolin): 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-colors       12 s     81 kB  0 warnings
+== kit-colors said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-first-light     98 s     82 kB  0 warnings
+== kit-first-light said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-hello         9 s     81 kB  0 warnings
+== kit-hello said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-ina219        9 s     83 kB  0 warnings
+== kit-ina219 said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-knob          8 s     89 kB  0 warnings
+== kit-knob said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-knob-servo      8 s     89 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-night-light      9 s     89 kB  0 warnings
+== kit-night-light said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-reaction      9 s     82 kB  0 warnings
+== kit-reaction said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-tm1637        8 s     82 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    kit-two-things      9 s     82 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+== the-rp2040 said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    what-is-inside-the-chip / inside       9 s    81 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-light / colors                    10 s    81 kB  0 warnings
+  ok    the-light / own                       10 s    81 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    an-rgb-led / colors                    8 s    86 kB  0 warnings
+== an-rgb-led said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    a-color-sensor / color                 9 s    96 kB  0 warnings
+== a-color-sensor said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    words-that-are-offered / offer        10 s    81 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    time-and-printing / hello              8 s    81 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the ESP32-S2 Mini (Lolin) (ESP32-S2):
+  ok    the-chip-talks-back / hello            7 s    81 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 149 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-s2-mini\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\esp32-s2-mini\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 9.27s
+Built in 10 s, 106 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\esp-2026-11-esp32-s2-mini\xtensa-esp32s2-none-elf\release\old-words
+== old words said 0
+== pico
+Raspberry Pi Pico: 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-colors        9 s     35 kB  0 warnings
+== kit-colors said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-first-light     32 s     36 kB  0 warnings
+== kit-first-light said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-hello         8 s     35 kB  0 warnings
+== kit-hello said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-ina219        8 s     37 kB  0 warnings
+== kit-ina219 said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-knob          8 s     35 kB  0 warnings
+== kit-knob said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-knob-servo      8 s     36 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-night-light      8 s     36 kB  0 warnings
+== kit-night-light said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-reaction      7 s     36 kB  0 warnings
+== kit-reaction said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-tm1637        8 s     36 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the Raspberry Pi Pico (RP2040):
+  ok    kit-two-things      9 s     36 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-rp2040 / colors                   10 s    35 kB  0 warnings
+== the-rp2040 said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    what-is-inside-the-chip / inside       8 s    35 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-light / colors                     9 s    35 kB  0 warnings
+  ok    the-light / own                        8 s    36 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+== an-rgb-led said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+== a-color-sensor said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    words-that-are-offered / offer         8 s    35 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    time-and-printing / hello              8 s    35 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the Raspberry Pi Pico (RP2040):
+  ok    the-chip-talks-back / hello            7 s    35 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 161 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\pico\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\pico\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 8.90s
+Built in 9 s, 61 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\rp-2026-12-pico\thumbv6m-none-eabi\release\old-words
+== old words said 0
+== blackpill-f411
+STM32 Black Pill (STM32F411CE): 42 recipes, 0 warnings, ok=true
+== recipes said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-colors        5 s     15 kB  0 warnings
+== kit-colors said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-first-light      7 s     17 kB  0 warnings
+== kit-first-light said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-hello         5 s     17 kB  0 warnings
+== kit-hello said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-ina219        4 s     17 kB  0 warnings
+== kit-ina219 said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-knob          6 s     16 kB  0 warnings
+== kit-knob said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-knob-servo      4 s     17 kB  0 warnings
+== kit-knob-servo said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-night-light      4 s     16 kB  0 warnings
+== kit-night-light said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-reaction      6 s     17 kB  0 warnings
+== kit-reaction said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-tm1637        5 s     17 kB  0 warnings
+== kit-tm1637 said 0
+Examples for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    kit-two-things      7 s     17 kB  0 warnings
+== kit-two-things said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+== the-rp2040 said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    what-is-inside-the-chip / inside       6 s    16 kB  0 warnings
+== what-is-inside-the-chip said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-light / colors                     6 s    15 kB  0 warnings
+  ok    the-light / own                        6 s    16 kB  0 warnings
+== the-light said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+== an-rgb-led said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+== a-color-sensor said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    words-that-are-offered / offer         7 s    15 kB  0 warnings
+  ok    words-that-are-offered / slip      fails as it should: [E0599] line 12: This type has no method of that name
+== words-that-are-offered said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    time-and-printing / hello              6 s    17 kB  0 warnings
+== time-and-printing said 0
+Programs of the lessons, for the STM32 Black Pill (STM32F411CE) (STM32F411CE):
+  ok    the-chip-talks-back / hello            6 s    17 kB  0 warnings
+== the-chip-talks-back said 0
+         Locking 77 packages to latest Rust 1.95 compatible versions
+       Compiling old-words v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\blackpill-f411\old-words)
+       Compiling liyab v0.1.0 (D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\build\blackpill-f411\old-words\liyab)
+        Finished `release` profile [optimized + debuginfo] target(s) in 5.95s
+Built in 6 s, 44 kB, 0 warnings.
+The program: D:\Antigravity\Projects\JIECEP Server\liyab\scratch\home\target\stm-2026-12-blackpill-f411\thumbv7em-none-eabihf\release\old-words
+== old words said 0
+== over at 14:59:43.34
+ended with 0  

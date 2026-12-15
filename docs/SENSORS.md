@@ -75,12 +75,12 @@ sample at all.
 | INA219 | current, voltage and power of a load | I2C | 0x40 |  | `ina219` | `kit-ina219` | `Ina219` | `current-and-power` |
 | ADS1115 | four voltages, sixteen bits | I2C | 0x48 | What it measures must stay between 0 V and 3.3 V. | `ads1115` | `kit-ads1115` | `Ads1115` | `a-finer-converter` |
 
-## 6. Light and colour
+## 6. Light and color
 
 | Part | It tells or does | Wiring | Address or setting | Take care | Example | With the kit | Kit word | Lesson |
 |---|---|---|---|---|---|---|---|---|
 | BH1750 | light, in lux | I2C | 0x23, or 0x5C |  | `bh1750` | `kit-bh1750` | `Bh1750` | `i2c` |
-| TCS34725 | colour: red, green, blue, clear | I2C | 0x29 |  | `tcs34725` |  |  | `a-colour-sensor` |
+| TCS34725 | color: red, green, blue, clear | I2C | 0x29 |  | `tcs34725` |  |  | `a-color-sensor` |
 
 ## 7. Displays
 
@@ -91,14 +91,14 @@ sample at all.
 | Four-digit display TM1637 | four digits and a colon | a clock pin and a data pin |  |  | `tm1637` | `kit-tm1637` | `Tm1637` | `a-four-digit-display` |
 | LED matrix 8 by 8 with MAX7219 | 64 lights | data, clock, load |  | Supply 5 V. | `led-matrix` | `kit-matrix` | `Max7219` | `an-led-matrix` |
 | Shift register 74HC595 | eight more outputs | data, clock, latch |  |  | `shift-register` | `kit-shift-register` | `ShiftRegister` | `a-shift-register` |
-| Coloured light WS2812 (on the RP2040-Zero) | any colour | one data pin | 24 timed bits |  |  | `kit-colours` | `Light` | `the-rp2040` |
+| Colored light WS2812 (on the RP2040-Zero) | any color | one data pin | 24 timed bits |  |  | `kit-colors` | `Light` | `the-rp2040` |
 
 ## 8. Lights, sound and motion
 
 | Part | It tells or does | Wiring | Address or setting | Take care | Example | With the kit | Kit word | Lesson |
 |---|---|---|---|---|---|---|---|---|
 | LED with a resistor | on, off, and dimmed | a pin, 220 Ω, the LED, ground |  |  | `led-resistor`, `pwm-fade`, `pwm-by-hand` | `kit-own-led`, `kit-traffic-light` | `Light` | `an-led-of-your-own`, `pwm`, `fading-an-led`, `pins-by-number` |
-| RGB LED | mixed colours | three pins, each with a resistor |  |  | `rgb-led` |  |  | `an-rgb-led` |
+| RGB LED | mixed colors | three pins, each with a resistor |  |  | `rgb-led` |  |  | `an-rgb-led` |
 | Passive buzzer | notes and tunes | one pin |  |  | `buzzer` | `kit-buzzer` | `Buzzer` | `a-buzzer` |
 | Servo SG90 | an angle, 0 to 180 degrees | one pin | a pulse every 20 ms | Feed it from 5 V of its own, not from the 3.3 V pin. | `servo` | `kit-servo`, `kit-knob-servo` | `Servo` | `a-servo` |
 | DC motor with a driver (L298N, TB6612) | speed and direction | two pins and a PWM pin |  | Never a motor straight on a pin. | `dc-motor` |  |  | `a-dc-motor` |
@@ -194,7 +194,7 @@ the next samples are chosen from here and nothing is forgotten.
 | Current and power | INA226, ACS712, PZEM-004T (mains: only with a teacher) |
 | Time and memory | DS1307, a micro SD card, W25Q flash, FRAM |
 | More pins and outputs | MCP23017, PCA9685 (sixteen servos), MCP4725 (a voltage out), a digital potentiometer |
-| Displays | ST7735 and ILI9341 colour screens, an e-paper screen, a strip of WS2812 lights on a pin of your own |
+| Displays | ST7735 and ILI9341 color screens, an e-paper screen, a strip of WS2812 lights on a pin of your own |
 | Radio | NRF24L01, LoRa (SX1276, RFM95), HC-05 and HC-06 Bluetooth, SIM800L, PN532 (NFC) |
 | Sound | a microphone on I2S (INMP441), an amplifier on I2S (MAX98357), a DFPlayer Mini |
 

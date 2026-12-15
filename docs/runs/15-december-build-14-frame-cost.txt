@@ -1,0 +1,4 @@
+15 December 2026, 15:46: script 06 at 1280 by 720, alone, with the program of build 14.
+
+a short program, measured: 97 lines, drawing 0.57 ms a frame, the whole frame 1.93 ms, over 237 frames
+a long program, measured: 2910 lines, drawing 2.53 ms a frame, the whole frame 3.72 ms, over 239 frames
