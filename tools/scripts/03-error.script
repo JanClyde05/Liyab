@@ -5,6 +5,7 @@ verify
 wait-build
 wait 1.0
 expect bar One error, on line 12. Lia explains it on the right.
+expect scene standing, Borrow,
 shot scratch\shots\07-error-explained.png
 tab output
 wait 0.4
@@ -21,6 +22,7 @@ verify
 wait-build
 wait 0.8
 expect output It builds, in
+expect scene standing, Bravo,
 shot scratch\shots\09-mended.png
 wait 3.0
 step 6

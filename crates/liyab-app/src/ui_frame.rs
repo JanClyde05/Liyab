@@ -40,6 +40,13 @@ enum Border {
     Output,
 }
 
+fn course_fill(width: f32, done: usize, total: usize) -> f32 {
+    if total == 0 || done == 0 {
+        return 0.0;
+    }
+    (width * done.min(total) as f32 / total as f32).max(1.0).min(width)
+}
+
 fn panel(fill: Color32, x: i8, y: i8) -> egui::Frame {
     egui::Frame::new()
         .fill(fill)
@@ -697,6 +704,7 @@ impl App {
             Icon::ChevronDown,
             theme::TEXT_DIM,
         );
+        crate::studio::touched(&response, symbol);
         response.on_hover_cursor(CursorIcon::PointingHand)
     }
 
@@ -980,12 +988,22 @@ impl App {
                 theme::TEXT_DIM
             };
             let painter = ui.painter();
-            if selected {
+            let amount = if self.settings.reduced_motion {
+                f32::from(u8::from(selected))
+            } else {
+                ui.ctx().animate_bool_with_time(response.id.with("rail-active"), selected, 0.14)
+            };
+            if amount > 0.0 {
                 let tile = rect.shrink2(vec2(5.0, 2.0));
                 painter.rect_filled(
                     tile,
                     theme::radius(12),
-                    theme::mix(theme::PANEL, theme::EMBER, 0.12),
+                    theme::mix(theme::RAIL, theme::EMBER, 0.14 * amount),
+                );
+                painter.rect_filled(
+                    Rect::from_center_size(rect.left_center() + vec2(1.5, 0.), vec2(3., 25. * amount)),
+                    2,
+                    theme::EMBER,
                 );
             } else if response.hovered() {
                 painter.rect_filled(
@@ -1004,9 +1022,12 @@ impl App {
             };
             icons::paint(
                 painter,
-                Rect::from_center_size(pos2(rect.center().x, rect.top() + 20.0), vec2(18.0, 18.0)),
+                Rect::from_center_size(
+                    pos2(rect.center().x, rect.top() + 20.0 - amount),
+                    vec2(18.0, 18.0) * (1.0 + 0.09 * amount),
+                ),
                 icon,
-                if selected { theme::EMBER } else { ink },
+                theme::mix(ink, theme::EMBER, amount),
             );
             painter.text(
                 pos2(rect.center().x, rect.bottom() - 12.0),
@@ -1015,6 +1036,7 @@ impl App {
                 theme::medium(10.5),
                 ink,
             );
+            crate::studio::touched(&response, icon);
             if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
                 self.workspace.focus = false;
                 self.rail = if selected { None } else { Some(rail) };
@@ -1214,20 +1236,19 @@ impl App {
                 theme::mono_medium(11.),
                 theme::TEXT,
             );
-            let step = progress.width() / written.max(1) as f32;
-            for i in 0..written {
-                let segment = Rect::from_min_size(
-                    progress.left_top() + vec2(1. + i as f32 * step, 24.),
-                    vec2(step - 3., 4.),
-                );
+            // One segment per lesson went negative as soon as the course
+            // grew wider than the shelf. Keep a single, truthful progress bar.
+            let track = Rect::from_min_size(
+                progress.left_top() + vec2(1., 23.),
+                vec2((progress.width() - 2.).max(0.), 5.),
+            );
+            painter.rect_filled(track, 3, theme::PANEL_HOVER);
+            let earned = course_fill(track.width(), done, written);
+            if earned > 0.0 {
                 painter.rect_filled(
-                    segment,
-                    2,
-                    if i < done {
-                        theme::GREEN
-                    } else {
-                        theme::PANEL_HOVER
-                    },
+                    Rect::from_min_size(track.min, vec2(earned, track.height())),
+                    3,
+                    theme::GREEN,
                 );
             }
         }
@@ -1263,11 +1284,21 @@ impl App {
                 "start" => (Icon::Lessons, "Start here", theme::EMBER),
                 "rust" => (Icon::Code, "Rust basics", theme::VIOLET),
                 "chip" => (Icon::Boards, "Inside the chip", theme::GREEN),
-                "esp" => (Icon::Radio, "ESP32 & IoT", theme::BLUE),
-                _ => (Icon::ChevronRight, shelf.title.as_str(), theme::TEXT_DIM),
+                "esp" => (Icon::Wifi, "ESP32 & IoT", theme::BLUE),
+                "window" => (Icon::Windowed, "Explore the IDE", theme::BLUE),
+                "libraries" => (Icon::Crate, "Liyab libraries", theme::AMBER),
+                "parts" => (Icon::Breadboard, "Pins, buses & parts", theme::AMBER),
+                "async" => (Icon::Tasks, "Async & Embassy", theme::VIOLET),
+                "boards" => (Icon::Boards, "Board guides", theme::GREEN),
+                "tools" => (Icon::Debug, "Tools & debugging", theme::EMBER),
+                "drivers" => (Icon::Tools, "Driver design", theme::BLUE),
+                "mastery" => (Icon::Target, "Mastery", theme::VIOLET),
+                _ => (Icon::Lessons, shelf.title.as_str(), theme::TEXT_DIM),
             };
-            if response.hovered() {
-                painter.rect_filled(rect, theme::radius(8), theme::PANEL_RAISED);
+            if response.hovered() || expanded {
+                let fill = if response.hovered() { theme::PANEL_RAISED }
+                    else { theme::mix(theme::PANEL, ink, 0.055) };
+                painter.rect_filled(rect, theme::radius(8), fill);
             }
             icons::paint(
                 painter,
@@ -1300,6 +1331,7 @@ impl App {
                 },
                 theme::TEXT_DIM,
             );
+            crate::studio::touched(&response, symbol);
             if response
                 .on_hover_text(&shelf.about)
                 .on_hover_cursor(CursorIcon::PointingHand)
@@ -1312,6 +1344,7 @@ impl App {
             if !expanded {
                 continue;
             }
+            let ready_count = ready.len();
             for (i, lesson) in ready {
                 let fits = lesson.fits(self.board.family);
                 let selected = active == Some(&lesson.id);
@@ -1330,6 +1363,16 @@ impl App {
                     painter.rect_filled(rect, theme::radius(9), fill);
                 }
                 let center = rect.left_center() + vec2(16.0, 0.0);
+                if query.is_empty() {
+                    for (show, sign) in [(i > 0, -1.0_f32), (i + 1 < ready_count, 1.0)] {
+                        if show {
+                            painter.line_segment(
+                                [center + vec2(0., 13. * sign), center + vec2(0., 28. * sign)],
+                                egui::Stroke::new(1.0, if completed { theme::GREEN } else { theme::BORDER }),
+                            );
+                        }
+                    }
+                }
                 let tint = if completed {
                     theme::GREEN
                 } else if selected {
@@ -2106,14 +2149,14 @@ impl App {
                 "delete" => self.ask(Asking::SketchDelete { path }),
                 "duplicate" => {
                     if let Err(error) = self.sketch_duplicate(&path) {
-                        self.note(error);
+                        self.warn(error);
                     }
                 }
                 "folder" => {
                     if self.scripted {
                         self.note("A script does not open File Explorer.");
                     } else if let Err(error) = crate::files::show_in_its_folder(&path) {
-                        self.note(error);
+                        self.warn(error);
                     }
                 }
                 _ => self.open_sketch_asked(&path),
@@ -2377,6 +2420,23 @@ impl App {
                 theme::body(11.0),
                 theme::TEXT_FAINT,
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod course_tests {
+    use super::course_fill;
+
+    #[test]
+    fn even_a_course_with_more_steps_than_pixels_keeps_a_visible_first_step() {
+        for width in [160.,180.,210.,436.] {
+            assert_eq!(course_fill(width,0,0),0.);
+            assert_eq!(course_fill(width,0,401),0.);
+            assert!(course_fill(width,1,401)>=1.0);
+            assert_eq!(course_fill(width,200,400),width*0.5);
+            assert_eq!(course_fill(width,401,401),width);
+            assert_eq!(course_fill(width,500,401),width);
         }
     }
 }

@@ -66,6 +66,8 @@ impl App {
             .insert("lia", ui.max_rect().expand2(vec2(8.0, 6.0)));
         let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 35.0), Sense::hover());
         let in_lesson = self.lesson.is_some() && self.side == Side::Lia;
+        let compact_quiz = in_lesson && ui.available_height() - 4.0 < 512.0
+            && self.lesson.as_ref().is_some_and(|run| run.current().quiz.is_some());
         let track = Rect::from_min_max(
             bar.min,
             bar.max - vec2(if in_lesson { 34.0 } else { 0.0 }, 0.0),
@@ -122,15 +124,18 @@ impl App {
             };
             let font = theme::medium(12.0);
             let width = widgets::text_width(ui, title, font.clone());
-            icons::paint(
-                draw,
-                Rect::from_center_size(
-                    rect.center() - vec2(width * 0.5 + 3.0, 0.0),
-                    vec2(15.0, 15.0),
-                ),
-                icon,
-                if selected { theme::EMBER } else { ink },
-            );
+            let symbol = rect.center() - vec2(width * 0.5 + 3.0, 0.0);
+            if tab == Side::Lia && (self.side == Side::Board || compact_quiz) {
+                let face = Rect::from_center_size(symbol - vec2(2., 0.), vec2(23., 23.));
+                self.small_lia(draw, face);
+            } else {
+                icons::paint(
+                    draw,
+                    Rect::from_center_size(symbol, vec2(15.0, 15.0)),
+                    icon,
+                    if selected { theme::EMBER } else { ink },
+                );
+            }
             draw.text(
                 rect.center() + vec2(10.0, 0.0),
                 Align2::CENTER_CENTER,
@@ -138,6 +143,7 @@ impl App {
                 font,
                 ink,
             );
+            studio::touched(&response, icon);
             if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
                 self.side = tab;
             }
@@ -167,8 +173,6 @@ impl App {
         let whole = ui.available_rect_before_wrap();
         // Lia is who the student looks at when something happens. A long step, or the
         // answer to her question, must not push her out of the picture.
-        let compact_quiz = self.side == Side::Lia && whole.height() < 512.0
-            && self.lesson.as_ref().is_some_and(|run| run.current().quiz.is_some());
         let pinned = !compact_quiz && self.side != Side::Board && whole.height() >= STAGE_PINNED_FROM;
         let mut top = whole.top();
         let mut head_pinned = false;
@@ -413,7 +417,7 @@ impl App {
                         _ => {}
                     }
                 }
-                ui.add_space(12.0);
+                ui.add_space(if ui.ctx().screen_rect().height() < 620.0 { 1.0 } else { 8.0 });
                 self.next_card(ui);
             }
         }
@@ -477,6 +481,7 @@ impl App {
             Icon::Play
         };
         icons::paint(ui.painter(), btn.shrink(6.5), icon, ink);
+        studio::touched(&listen, icon);
         if listen
             .on_hover_cursor(CursorIcon::PointingHand)
             .on_hover_text(if playing && !paused {
@@ -736,7 +741,7 @@ impl App {
                 theme::body(13.0),
                 theme::TEXT_DIM,
             );
-            let clock = self.now() as f32;
+            let clock = if self.settings.reduced_motion { 0.0 } else { self.now() as f32 };
             for dot in 0..3 {
                 let lift = ((clock * 7.0 - dot as f32 * 0.9).sin().max(0.0)) * 4.0;
                 painter.circle_filled(
@@ -745,23 +750,34 @@ impl App {
                     theme::EMBER,
                 );
             }
-            ui.ctx().request_repaint();
+            if !self.settings.reduced_motion { ui.ctx().request_repaint(); }
             return;
         }
         let Some(reply) = self.studio.reply.clone() else {
-            widgets::words(
-                ui,
-                "Try “How can I blink faster?” or “What does E0382 mean?”",
-                theme::body(13.0),
-                theme::TEXT_DIM,
-            );
-            ui.add_space(7.0);
-            widgets::words(
-                ui,
-                "Your sketch and questions stay on this computer.",
-                theme::body(12.0),
-                theme::TEXT_FAINT,
-            );
+            // The questions are actions, not text put into the student's field.
+            widgets::words(ui, "Try a question", theme::medium(11.5), theme::TEXT_DIM);
+            for (icon, question) in [
+                (Icon::Clock, "How can I blink faster?"),
+                (Icon::Code, "What is borrowing?"),
+                (Icon::Debug, "What does E0382 mean?"),
+            ] {
+                let (bar, hit) = ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::click());
+                if icon == Icon::Code && ui.clip_rect().contains(bar.center()) {
+                    self.places.insert("lia.borrow", bar);
+                }
+                let ink = if hit.hovered() { theme::EMBER } else { theme::TEXT_DIM };
+                let draw = ui.painter();
+                draw.rect_filled(bar, 8, if hit.hovered() { theme::PANEL_HOVER } else { theme::PANEL_RAISED });
+                icons::paint(draw, Rect::from_center_size(bar.left_center() + vec2(16., 0.), vec2(14., 14.)), icon, ink);
+                widgets::paint_line(ui, bar.left_center() + vec2(31., 0.), question, theme::body(12.), theme::TEXT, bar.width() - 55.);
+                icons::paint(draw, Rect::from_center_size(bar.right_center() - vec2(15., 0.), vec2(12., 12.)), Icon::ChevronRight, ink);
+                if hit.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    self.ask_lia(question);
+                    break;
+                }
+            }
+            ui.add_space(4.0);
+            widgets::words(ui, "Your sketch and questions stay on this computer.", theme::body(11.5), theme::TEXT_FAINT);
             return;
         };
         // The question stands over its answer, since the box no longer holds it.
@@ -1625,8 +1641,9 @@ impl App {
         };
         let fits = lesson.fits(self.board.family);
         let enabled = fits && !self.building();
+        let compact = ui.ctx().screen_rect().height() < 620.;
         let (bar, hit) = ui.allocate_exact_size(
-            vec2(ui.available_width(), 82.0),
+            vec2(ui.available_width(), if compact { 58. } else { 92. }),
             if enabled {
                 Sense::click()
             } else {
@@ -1635,78 +1652,47 @@ impl App {
         );
         let draw = ui.painter();
         let hot = enabled && hit.hovered();
-        draw.rect_filled(
-            bar,
-            12,
-            theme::mix(
-                theme::PANEL_RAISED,
-                theme::EMBER,
-                if hot { 0.12 } else { 0.035 },
-            ),
-        );
-        let origin = bar.min + vec2(13.0, 18.0);
-        let title = if self.settings.done.is_empty() {
-            "Start learning"
-        } else {
-            "Next lesson"
-        };
-        draw.text(
-            origin,
-            Align2::LEFT_CENTER,
-            title,
-            theme::medium(11.5),
-            theme::TEXT_DIM,
-        );
-        let room = bar.width() - 70.0;
-        widgets::paint_line(
-            ui,
-            origin + vec2(0.0, 21.0),
-            &lesson.title,
-            theme::heading(14.0),
-            theme::TEXT,
-            room,
-        );
-        icons::paint(
-            draw,
-            Rect::from_center_size(origin + vec2(6.0, 44.0), vec2(12.0, 12.0)),
-            Icon::Clock,
-            theme::TEXT_DIM,
-        );
+        let hover = if self.settings.reduced_motion { f32::from(u8::from(hot)) }
+            else { ui.ctx().animate_bool_with_time(hit.id, hot, 0.14) };
+        let scale = if compact { 0.8 } else { 1.0 };
+        let tint = if enabled { theme::EMBER } else { theme::TEXT_FAINT };
+        draw.rect_filled(bar, 12, theme::mix(theme::PANEL_RAISED, tint, 0.045 + hover * 0.07));
+        draw.rect_stroke(bar, 12, Stroke::new(1.0, theme::with_alpha(tint, 0.18 + hover * 0.28)),
+            egui::StrokeKind::Inside);
+        let origin = bar.min + vec2(13.0, if compact { 16.0 } else { 19.0 });
+        let title = if self.settings.done.is_empty() { "Start learning" } else { "Next lesson" };
+        let small = theme::medium(11.5);
+        let bright = theme::mix(tint, theme::TEXT, 0.30);
+        icons::paint(draw, Rect::from_center_size(origin + vec2(7., 0.), vec2(14., 14.)),
+            Icon::Lessons, bright);
+        draw.text(origin + vec2(20., 0.), Align2::LEFT_CENTER, title, small.clone(), bright);
+        let room = bar.width() - 75.;
+        widgets::paint_line(ui, origin + vec2(0., if compact { 20. } else { 23. }),
+            &lesson.title, theme::heading(14.), theme::TEXT, room);
         let duration = format!("{} min", lesson.minutes);
-        draw.text(
-            origin + vec2(17.0, 44.0),
-            Align2::LEFT_CENTER,
-            &duration,
-            theme::medium(11.5),
-            theme::TEXT_DIM,
-        );
-        let speaker = origin
-            + vec2(
-                widgets::text_width(ui, &duration, theme::medium(11.5)) + 34.0,
-                44.0,
-            );
-        icons::paint(
-            draw,
-            Rect::from_center_size(speaker, vec2(13.0, 13.0)),
-            Icon::Voice,
-            theme::TEXT_DIM,
-        );
-        let play = bar.right_center() - vec2(31.0, 0.0);
-        draw.circle_filled(
-            play,
-            if hot { 18.0 } else { 17.0 },
-            if enabled {
-                theme::EMBER
-            } else {
-                theme::PANEL_HOVER
-            },
-        );
-        icons::paint(
-            draw,
-            Rect::from_center_size(play + vec2(1.0, 0.0), vec2(17.0, 17.0)),
-            Icon::Play,
-            theme::CANVAS,
-        );
+        if compact {
+            draw.text(bar.right_top() + vec2(-60., 16.), Align2::RIGHT_CENTER, &duration,
+                small, theme::TEXT_DIM);
+        } else {
+            let mut x = origin.x;
+            let steps = format!("{} steps", lesson.steps.len());
+            let mut details = vec![(Icon::Clock, duration.as_str()), (Icon::Tasks, steps.as_str())];
+            if bar.width() >= 275. && crate::voice::seconds(&format!("{}/0", lesson.id)).is_some() {
+                details.push((Icon::Voice, "Voice"));
+            }
+            for (icon, label) in details {
+                let center = pos2(x + 6., origin.y + 49.);
+                icons::paint(draw, Rect::from_center_size(center, vec2(12., 12.)), icon, theme::TEXT_DIM);
+                draw.text(center + vec2(10., 0.), Align2::LEFT_CENTER, label, small.clone(), theme::TEXT_DIM);
+                x += 28. + widgets::text_width(ui, label, small.clone());
+            }
+        }
+        let play = bar.right_center() - vec2(31., 0.);
+        let r = scale * (17.0 + 1.6 * hover);
+        draw.circle_stroke(play, r + 4., Stroke::new(1., theme::with_alpha(tint, 0.25)));
+        draw.circle_filled(play, r, if enabled { tint } else { theme::PANEL_HOVER });
+        icons::paint(draw, Rect::from_center_size(play + vec2(1., 0.), vec2(17., 17.) * scale),
+            Icon::Play, theme::CANVAS);
         if enabled
             && hit
                 .on_hover_text(format!("Start lesson: {}", lesson.title))

@@ -113,17 +113,33 @@ and a window.
 
 ![The closing](docs/pictures/closing.png)
 
-**Lia is in the window the whole time.** She is drawn in pixels, in the code itself. She watches
-the editor while you type, cheers when a build passes, and points at the line an error is on.
-She has 62 poses, and each thing that happens has poses of its own, with several things to say.
-She does not take the same one twice in a row.
+**Lia codes beside you.** Keep typing in the editor with the **Lia** tab open. She walks
+left, sits at her keyboard and starts typing. Slow down and she looks up. Stop for a few
+seconds and she walks back. The colored lines on her monitor follow editing activity, not
+the contents of your sketch.
 
-![Lia at work: watching the typing, glad of a build, holding a trophy](docs/pictures/lia.png)
+- **Pick a window.** Click a colored dot below the workbench, or click the view name to cycle
+  through Ember bay, Cherry hill, Jellyfish cove, Rainy pines, Snow lanterns and Moon station.
+  Ask and the close camera share the view. Liyab remembers your choice.
+- **Play a story.** Look for the sparkle at the top right when Lia is free. The crab brings a
+  letter, a flower grows, bubbles rise, or Lia nods off for a nap. She draws from 12 little
+  stories without repeating one until she has used them all. You can also wait for one.
+  The stories stay out of lessons, debugging and error explanations.
+- **Explore the bench.** Click Lia for a gesture, drag sideways to turn her, or try catching
+  the crab. The bottom left button switches cameras. The monitor starts the simulator.
+  The breadboard switches a virtual light, or advances the trace when it controls that light.
+  None of these clicks writes to a board.
+- **Look for feedback.** A lock means to look at borrowing or mutability. Mismatched shapes,
+  a magnifier and brackets point to different problems. Read the compiler message for the
+  actual fix. Ordinary clicks cannot turn a failed build into a celebration.
+- **Prefer a still view?** Select **Tools > Reduce motion**. The changing light in a trace
+  still reports what the simulated program does.
 
-**Her room answers to the mouse.** A click on her gets a gesture. A click on her monitor starts
-Step through, and one on the breadboard switches its light. The corner of the room brings her
-close. Pulled sideways, she looks that way and holds an arm out. No mouse was used to try this:
-a script did what a script can reach of it, and the pictures were looked at.
+![Lia sits down to code, helps fix a build and plays with the crab in six views](docs/pictures/lia-workshop.gif)
+
+The animation above is a silent preview drawn by the Rust renderer. The app draws each frame
+itself, not from this recording. In **Ask**, try a starter question or type your own. Nothing
+is prefilled. Short quiz layouts keep Lia in the tab to leave room for all the choices.
 
 ![Lia in the close view](docs/pictures/lia-close-view.png)
 
@@ -693,6 +709,13 @@ four, so her picture is 40 pixels wide and 64 high.
 
 ![Her 62 poses, as her crate draws them](docs/pictures/lia-poses.png)
 
+The room is a 156 by 80 pixel scene. `crates/liyab-mascot/src/atelier.rs` draws the sky,
+desk, chair, crab, seated movement and props around her existing sprite. In the IDE,
+`crates/liyab-app/src/studio/life.rs` chooses the response, the camera backdrop and the
+route to the chair. It reuses one nearest-neighbor room texture. Scene time advances at
+12 ticks per second, independent of editor repaint speed. Related controls share gestures:
+a save and a copy need different signals, not a new video for every menu entry.
+
 The original steps and coaching clips are recorded locally with Kokoro. The 936 new
 workshop captions have been rendered. A full pack contains 3,055 clips,
 including 613 Ask lines and 40 short reactions. Text remains readable even where a
@@ -811,7 +834,8 @@ rules for anything that touches a board.
 
 | | Last result |
 |---|---|
-| Build, and 302 tests | 0 warnings. 108 in `liyab-app`, 182 in `liyab-core`, 12 in `liyab-mascot`. The kit has 29 more of its own |
+| Course preview | 336 workspace tests passed, plus 29 library tests and 17 verifier self-checks. [Latest checks and limits](docs/TESTS.md) |
+| Course preview, desktop | 31 scenarios at four sizes. All 124 runs passed. 1,756 assertions and 888 checked images. No physical uploads. |
 | Calculator and units, build 15 | 80 cross-builds, 0 warnings. The Ask and Debug script checked 26 expectations at each of four window sizes. No device was programmed. [Test record](docs/runs/15-december-build-15.log) |
 | The window, 29 scripts at 4 sizes in build 14 | 116 runs, 0 that did not end well. Those scripts checked 356 things the window had to say and saved 201 pictures at each size |
 | The window of Windows that chooses a file | Shown and answered with no hand on it, by `tools\files-window.ps1`: a file opened, the window closed with nothing chosen, a sketch saved under a name typed without `.rs`, a save over a file that is there, which Windows asks about first, and then File, Open and File, Save as from the real window. 0 wrong |
@@ -820,7 +844,7 @@ rules for anything that touches a board.
 | The lines of the 34 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well. Built for all ten with the eleventh build, which has two libraries more |
 | Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the five new lessons for all ten boards. With the eleventh: the three new lessons for all ten boards, 30 programs, and every program of every lesson again for the two boards that are here, 145 and 26 for the ESP32-C3 Super Mini, 33 and 2 for the RP2040-Zero. With the thirteenth: the six programs of the new lessons on the window, for all ten boards |
 | The examples | With the eleventh build: all 134 for the ESP32-C3 Super Mini and all 50 for the RP2040-Zero, the two new ones for all ten boards, and the eight that join a network, with their placeholders, for the six ESP32 boards. For the eight boards that are not here the others were last built for the eighth and ninth builds. What changed since in how they are built went through the lines of the libraries, for all ten. With the thirteenth build: the frame a new sketch begins as, for all ten |
-| Lia's voice, heard by a speech recognizer | 2,096 lines checked: 0.996 alike on average, 0 left to look at. Her names were heard as Leah and Leab |
+| Voice pack | 3,055 clips checked for decoding, matching captions and stored recognition evidence. No speaker playback in automated checks. |
 | The lines Lia offers to put into a sketch | All 44 recipes in one sketch, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). Build 15 adds calculator keys and small currents |
 | Older sketches | A sketch mixing earlier names, including `micsec`, `per_thousand`, `as_decimal`, `milliamps` and `millivolts`, with the current names builds for all ten profiles with 0 warnings |
 | The Recycle Bin of Windows | A file was put in it as deleting a sketch does, found there, and taken back out, by `tools\recycle-bin.ps1` |
@@ -834,7 +858,7 @@ that evening, all with the network off. `docs/TESTS.md` says what each of them b
 what changed after the last: one test of the libraries.
 
 The scripts work the window by calling what a click would call. Since the eleventh build a
-script can also put the pointer of the mouse on a word and click there. The 30 scripts of
+script can also send an in-app click to a word or a visible control. The 31 scripts of
 `tools/scripts` never upload and never open a port: a script can do either only when whoever
 starts the run names the port for it, and only `tools/hardware/window.ps1` does. Nor do
 they show the window of Windows that chooses a file: a script names its files itself.

@@ -1062,3 +1062,34 @@ a sketch, opening one, and the rest. What that left behind:
   ambiguous references, relative units and non-English code switching. Keep those checks
   out of fitting. Expand beyond monitor revisions only with a tested generator and a real
   set of input and output constraints. Do not train automatically on student submissions.
+
+## From Lia's workbench, 16 December 2026
+
+- The desk is a destination, not a new character. Keep the original face, clip and posture
+  in the same coordinate system. Move the whole actor first. Only draw new elbows, legs
+  and contact shadows once she reaches her chair. Compare every opaque standing pixel in
+  every pose and beat. Use the same function to draw the crab and locate it for a click.
+- A single key should not send her to the chair. A short pause should not make her get up.
+  Test a session, a pause, a restart and an interruption during the walk at different frame
+  rates. Use elapsed time for travel and only a wrapping count for decorative code lines.
+  Never feed the sketch itself into the artwork.
+- A verify click is not a successful build. Protect the actual result from generic button
+  gestures and the unfinished performance of an earlier answer. One useful compiler clue
+  is enough: use the first diagnostic. A missing device is different from a Rust mistake.
+- Initially a green glow around the build indicator changed the inactive program LED too.
+  The independent light test failed. Shrinking the radius from nine pixels to seven fixed
+  it. Keep the on and off center pixels in the assertions, even for a purely visual change.
+- At 401 lessons, gaps between segments took more space than the whole progress bar. Use a
+  single track with a visible first step and an exact count. At 960 by 540 the first lesson
+  card was clipped, so shorten the card instead of shrinking its title. During a short quiz,
+  move Lia into the tab and give the choices and feedback their space back.
+- The first scripted run could not read the new scene check. Adding a state reader alone
+  was insufficient: its name also had to be in the script parser's accepted list. Passing
+  a state check still cannot prove a user can press the button. Exercise actual app pointer
+  events on the name, sparkle, lamp, camera and question in addition to direct setup.
+- Keep free play optional. Sample each story once per shuffled group. Hold stories during
+  a lesson or a problem and respect Reduce motion. Check an off light and a changing light
+  in that mode: reducing decorative movement must not hide a program's output.
+- Next human review: watch the walk and the idle frequency over a long editing session,
+  check the views at different Windows display scales, and try navigating without a mouse.
+  A scripted screenshot or a mean frame cost cannot measure distraction or comfort.

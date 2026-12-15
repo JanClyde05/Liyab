@@ -10,7 +10,7 @@ use crate::theme;
 use egui::emath::GuiRounding;
 use egui::{pos2, vec2, Color32, Painter, Pos2, Rect, Shape, Stroke};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Icon {
     /// A tick: check the program.
     Verify,

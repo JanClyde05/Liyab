@@ -489,6 +489,10 @@ impl Shot {
     }
 
     /// The same shot, never dissolved into: for when motion is to be reduced.
+    pub(crate) fn turning(&self) -> bool {
+        self.turn.is_some()
+    }
+
     pub fn crisp(mut self) -> Self {
         self.crisp = true;
         self

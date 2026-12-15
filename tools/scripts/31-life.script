@@ -1,0 +1,79 @@
+# The ordinary app, rendered off to the side. No sound, physical ports or uploads.
+side lia
+view ember
+wait 1.0
+expect scene Ember bay: standing
+shot scratch\shots\31-window.png
+board esp32-c3-supermini
+example kit-blink
+rail lessons
+wait 3.9
+# Click the view label and the story control, as the student can.
+point-lia view
+click
+expect scene Cherry hill:
+point-lia spark
+click
+expect scene story, lamp off
+point-lia lamp
+click
+expect scene lamp on
+point-lia lamp
+click
+expect scene lamp off
+point away
+story garden
+wait 1.8
+expect scene Cherry hill: standing, Garden
+shot scratch\shots\31-garden.png
+# Even if a story is playing, sustained editing should immediately win.
+view tide
+type // The light on my board keeps time while I write my first embedded Rust sketch.
+wait 3.5
+expect scene Jellyfish cove: coding
+shot scratch\shots\31-desk.png
+wait 9.5
+expect scene Jellyfish cove: standing
+view rain
+story tea
+wait 1.2
+expect scene Rainy pines: standing, Tea
+shot scratch\shots\31-tea.png
+view snow
+story nap
+wait 1.5
+expect scene Snow lanterns: standing, Nap
+shot scratch\shots\31-nap.png
+view orbit
+story wish
+wait 1.5
+expect scene Moon station: standing, Wish
+shot scratch\shots\31-wish.png
+point-lia camera
+click
+point away
+wait 0.4
+expect scene Moon station: portrait
+shot scratch\shots\31-close.png
+point-lia camera
+click
+point away
+side ask
+wait 0.45
+shot scratch\shots\31-questions.png
+point-lia borrow
+click
+point away
+expect ask.box box: empty; asked: What is borrowing?
+wait 1.1
+expect scene Moon station: portrait
+shot scratch\shots\31-ask.png
+side lia
+view rain
+do motion
+story chase
+wait 0.5
+expect scene Rainy pines: standing, None, Rest, tick 0
+shot scratch\shots\31-quiet.png
+do motion
+quit

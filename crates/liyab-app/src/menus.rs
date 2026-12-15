@@ -298,6 +298,13 @@ impl App {
             self.menus.words[menu as usize] = Some(rect);
             all = Some(all.map_or(rect, |all| all.union(rect)));
             let response = response.on_hover_cursor(CursorIcon::PointingHand);
+            crate::studio::touched(&response, match menu {
+                Menu::File => Icon::Folder,
+                Menu::Edit => Icon::Rename,
+                Menu::Sketch => Icon::Code,
+                Menu::Tools => Icon::Tools,
+                Menu::Help => Icon::Help,
+            });
             if response.clicked() {
                 if open {
                     self.menus.close();
@@ -664,16 +671,15 @@ impl App {
     /// Does what a line of a menu does, by its name: for a click, for its keys and for a
     /// script. False when there is no such line.
     pub fn act(&mut self, ctx: &egui::Context, key: &str) -> bool {
-        if line_named(key).is_none() {
-            return false;
-        }
+        let Some(line) = line_named(key) else { return false; };
         if !self.can(ctx, key) {
             // Its keys were pressed, or a script named it, when it cannot be done.
             if let Some(why) = self.why_not(key) {
-                self.note(why);
+                self.warn(why);
             }
             return true;
         }
+        self.studio.touch(line.icon, self.now());
         match key {
             "new" => self.new_sketch(),
             "open" => self.file_wanted = Some(FileWanted::Open),
@@ -848,7 +854,7 @@ impl App {
         }
         if let Some(program) = self.program_built() {
             if let Err(error) = crate::files::show_in_its_folder(&program) {
-                self.note(error);
+                self.warn(error);
             }
         }
     }
@@ -861,7 +867,7 @@ impl App {
         }
         let project = self.paths.build_dir(self.board.id, &self.buffer.project_name());
         if let Err(error) = crate::files::open_folder(&project) {
-            self.note(error);
+            self.warn(error);
         }
     }
 
@@ -916,7 +922,7 @@ impl App {
         };
         let written = std::fs::create_dir_all(&folder).and_then(|_| std::fs::write(&path, packed));
         if let Err(error) = written {
-            self.note(format!("The archive could not be written: {}: {error}", path.display()));
+            self.warn(format!("The archive could not be written: {}: {error}", path.display()));
             return;
         }
         let file = path

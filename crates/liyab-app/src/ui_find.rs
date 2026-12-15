@@ -558,7 +558,7 @@ impl App {
         let tidied = match made {
             Ok(tidied) => tidied,
             Err(why) => {
-                self.note(why);
+                self.warn(why);
                 self.studio.fidget(liyab_mascot::Pose::Concern, now, 1.8);
                 return;
             }
@@ -1528,7 +1528,7 @@ impl App {
                 if (does || entered) && why.is_none() {
                     let (path, typed) = (path.clone(), typed.trim().to_string());
                     if let Err(error) = self.sketch_rename(&path, &typed) {
-                        self.note(error);
+                        self.warn(error);
                     }
                     return false;
                 }
@@ -1552,7 +1552,7 @@ impl App {
                 if does || entered {
                     let path = path.clone();
                     if let Err(error) = self.sketch_delete(&path) {
-                        self.note(error);
+                        self.warn(error);
                     }
                     return false;
                 }
@@ -1761,7 +1761,7 @@ impl App {
             "delete" => self.ask(Asking::SketchDelete { path }),
             "duplicate" => {
                 if let Err(error) = self.sketch_duplicate(&path) {
-                    self.note(error);
+                    self.warn(error);
                 }
             }
             // The menu itself: the right button, pressed on its row.

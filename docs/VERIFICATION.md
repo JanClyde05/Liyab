@@ -23,7 +23,7 @@ python tools/verify.py --resume latest
 | Profile | Checks | When to use it |
 |---|---|---|
 | Quick | Verifier fixtures, kit tests, workspace release build and tests, generated sketches and timing checks, course and manifest inventory, bank and transcripts, Ask and Debug | After an edit. No windows. |
-| Desktop | Quick, then all 30 scenarios at four sizes | After UI, lesson, animation or editor changes. Run on an otherwise idle Windows desktop. |
+| Desktop | Quick, then all 31 scenarios at four sizes | After UI, lesson, animation or editor changes. Run on an otherwise idle Windows desktop. |
 | Full | Desktop, then every supported board, library, recipe, example, lesson program and board-cache switch | Before handing out a release. Run overnight if necessary. |
 
 **Requirements.** Python 3.11 or newer, Cargo, the toolchains and cached crates for the targets
@@ -66,6 +66,24 @@ failure fixtures alone without starting Liyab, use `python tools/test_verify.py 
 | Firmware | Normal release path per board, every compatible example and lesson, library shelf, third-party samples where applicable, recipe collection and supported compiler diagnostics | Match actual IDs to the catalog. No warning, missing result, duplicate or unreviewed failure. Verify architecture and loadable bytes on each successful ELF. |
 | Board isolation | RP2040-Zero vs Pico, ESP32-C3 Super Mini vs C3 DevKitM, alternating four times per pair | The same sketch must contain its own board name and not its sibling's name. This catches a shared-target-cache regression. |
 | Transfer formats | Unit tests for UF2 pages and drive detection using test files, flat images, flash limits, target mismatches, placeholders and error explanations | Do not run the live uploader or open a programming port. Real boards need the separate checks below. |
+
+### Repeating the workbench checks
+
+`tools/scripts/31-life.script` opens the bench, changes views, clicks the sparkle and the
+sandbox lamp, then interrupts a story with sustained editing. It verifies the writing and
+standing states, changes cameras, uses an Ask starter and checks the still frame in Reduce
+motion. `point-lia` accepts only named targets from the last layout. A missing target is a
+failure, never a click on the desktop. `view` and `story` set up repeatable pictures;
+`expect scene` inspects the frame supplied to the renderer. The actual button checks use
+pointer movement, press and release inside the app.
+
+`tools/scripts/03-error.script` also checks that the first diagnostic in the broken sketch
+gets the borrowing cue and the corrected sketch gets a celebration. This builds the code;
+it does not upload it. The Rust tests check interruption, disabled controls, per-icon choices,
+each frame of the twelve stories in all six views, the original standing actor pixels and
+independent status lights. Inspect the desk, small quiz and Ask captures at the narrowest
+size as well. Image integrity alone does not establish that a button can be reached or that
+a transition looks good.
 
 ## How to read the results
 

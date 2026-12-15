@@ -27,6 +27,9 @@
 //!                         number of hundredths such as 150
 //! drag WHICH POINTS       the border of list | lia | output dragged to that size. Nought
 //!                         puts it back where Liyab lays it out
+//! view NAME               change the studio window by its short name
+//! story NAME              play one of the twelve idle stories
+//! expect scene TEXT       read the current room, motion, pose and tick
 //! pose NAME               Lia does one of her poses, by its name: Bye, Trophy, Hush
 //! filter TEXT             search the lesson list; use an empty filter to clear
 //! ask QUESTION            ask Lia, as the box of Ask does
@@ -39,6 +42,7 @@
 //!                         Alt+F12 does, and put the panel away again
 //! definition WORD         go to where a word is written, as F12 does
 //! go-back                 back to where the cursor was before that, as Alt+Left does
+//! point-lia ITEM          move to view, spark, camera, lamp or borrow in the Lia panel
 //! point WORD | point away the pointer of the mouse put on a word of the sketch, where it
 //!                         first stands from the line of the cursor on, and taken away.
 //!                         The window takes it as it takes the mouse itself
@@ -194,6 +198,7 @@ pub enum Command {
     GoBack,
     /// Puts the pointer of the mouse on a word of the sketch, or takes it away.
     Point(String),
+    PointLia(&'static str),
     /// A click where the pointer is: plain, with Ctrl held, or with the right button.
     Click(String),
     /// Presses Play in the simulator, or pauses it, as F5 does.
@@ -211,6 +216,8 @@ pub enum Command {
     LandingPreview,
     Gesture,
     Camera,
+    View(liyab_mascot::atelier::Place),
+    Story(liyab_mascot::atelier::Moment),
     Turn(usize),
     Verify,
     WaitBuild,
@@ -299,7 +306,7 @@ pub enum Command {
 pub const PLACES: &[&str] = &[
     "bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom",
     "window", "light", "port", "serial", "file", "menu", "find", "box", "selection", "copied", "stops",
-    "sketches", "archive", "offer", "lesson",
+    "sketches", "archive", "offer", "lesson", "scene",
 ];
 
 /// Whether a script may open a port or send a program to it: only when whoever started
@@ -380,6 +387,14 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         },
         "definition" => Command::Definition(needs("a word of the sketch")?),
         "go-back" => Command::GoBack,
+        "point-lia" => Command::PointLia(match rest {
+            "view" => "lia.view",
+            "spark" => "lia.spark",
+            "camera" => "lia.camera",
+            "lamp" => "lia.lamp",
+            "borrow" => "lia.borrow",
+            _ => return Err("point-lia expects view, spark, camera, lamp or borrow".into()),
+        }),
         "point" => Command::Point(needs("a word of the sketch, or `away`")?),
         "click" => match rest {
             "" | "ctrl" | "right" => Command::Click(rest.to_string()),
@@ -405,6 +420,12 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         ),
         "gesture" => Command::Gesture,
         "camera" => Command::Camera,
+        "view" => Command::View(liyab_mascot::atelier::Place::ALL.into_iter()
+            .find(|place| format!("{place:?}").eq_ignore_ascii_case(rest))
+            .ok_or_else(|| format!("Unknown view: {rest}"))?),
+        "story" => Command::Story(liyab_mascot::atelier::Moment::STORIES.into_iter()
+            .find(|story| format!("{story:?}").eq_ignore_ascii_case(rest))
+            .ok_or_else(|| format!("Unknown story: {rest}"))?),
         "turn" => Command::Turn(number("turn stop, 0 to 24")?),
         "landing-preview" => Command::LandingPreview,
         "verify" => Command::Verify,

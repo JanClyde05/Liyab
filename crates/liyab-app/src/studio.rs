@@ -1,13 +1,16 @@
 //! Lia's little workbench, reactions, stinger and spoken controls. No screen
 //! event here opens a port. In particular, a celebration only follows the job's
 //! completion; animation time never decides the result of an upload.
+mod life;
+pub(crate) use life::touched;
+
 use crate::app::{App, Tab};
 use crate::icons::{self, Icon};
 use crate::motion::{Camera, Gaze, Screen, Shot, Turntable, Want};
 use crate::theme;
 use crate::voice::{self, Player};
 use egui::{
-    pos2, vec2, Align2, Color32, CursorIcon, Painter, Pos2, Rect, Sense, Stroke, TextureHandle, Ui,
+    pos2, vec2, Align2, Color32, CursorIcon, Pos2, Rect, Sense, Stroke, Ui,
 };
 use liyab_core::answers::Manner;
 use liyab_core::{debug::Trace, runner::Kind};
@@ -83,6 +86,7 @@ impl Cue {
 #[derive(Clone)]
 struct Reaction {
     cue: Cue,
+    moment: liyab_mascot::atelier::Moment,
     pose: Pose,
     key: String,
     since: f64,
@@ -274,12 +278,13 @@ pub struct Studio {
     notification: Screen,
     pub close_camera: bool,
     portrait_expanded: bool,
-    room: Option<TextureHandle>,
-    pet: Option<TextureHandle>,
+    life: life::Life,
     action: Option<Reaction>,
     poses: HashMap<Cue, Bag>,
     lines: HashMap<Cue, Bag>,
     idles: Bag,
+    /// Activities such as quizzes and diagnosis get the attention, not a side story.
+    pub free_time: bool,
     /// The answer she is giving in Ask, while she gives it.
     answering: Option<Answering>,
     answers: HashMap<Manner, Bag>,
@@ -330,12 +335,12 @@ impl Studio {
             notification: Screen::default(),
             close_camera: false,
             portrait_expanded: false,
-            room: None,
-            pet: None,
+            life: life::Life::default(),
             action: None,
             poses: HashMap::new(),
             lines: HashMap::new(),
             idles: Bag::default(),
+            free_time: true,
             answering: None,
             answers: HashMap::new(),
             portrait_back: 0.0,
@@ -373,9 +378,13 @@ impl Studio {
         let ways = voice::variants(prefix).max(1);
         let variant = self.lines.entry(cue).or_default().draw(ways, &mut self.random) + 1;
         let key = format!("{prefix}{variant}");
+        // A result replaces the performance, not the answer text or its voice.
+        // An old answer's cheerful closing move must never mask a build failure.
+        self.answering = None;
         self.turn = Turntable::default();
         self.action = Some(Reaction {
             cue,
+            moment: cue.moment(),
             pose: poses[pick],
             key,
             since: now,
@@ -386,6 +395,7 @@ impl Studio {
         // face camera alone.
         let aside = matches!(cue, Cue::Check | Cue::Problem);
         self.perform(poses[pick], now, 2.85, aside);
+        self.life.start(cue.moment(), now, 2.85);
         if cue == Cue::Problem {
             self.present(now + 5.0, false);
         } else {
@@ -394,12 +404,15 @@ impl Studio {
     }
     pub fn clear(&mut self) {
         self.cancel();
+        self.typed = -100.0;
+        self.typing_from = -100.0;
         self.debug = Debugger::default();
         self.reply = None;
         self.page = 0;
         self.expanded = false;
     }
     pub fn cancel(&mut self) {
+        self.life.reset();
         self.action = None;
         self.act = None;
         self.answering = None;
@@ -416,6 +429,7 @@ impl Studio {
         for slot in &mut moves {
             *slot = ways[bag.draw(ways.len(), &mut self.random)];
         }
+        self.life.start(liyab_mascot::atelier::Moment::Question, now, thinks_for);
         let begins = now + thinks_for;
         self.act = None;
         self.presenting_until = 0.0;
@@ -484,6 +498,7 @@ impl Studio {
         self.page = 0;
     }
     fn perform(&mut self, pose: Pose, now: f64, seconds: f64, aside: bool) {
+        self.life.start(life::accent(pose), now, seconds);
         self.act = Some(Act {
             pose,
             asked: now,
@@ -527,6 +542,8 @@ impl Studio {
             self.typing_from = now;
         }
         self.typed = now;
+        self.life.typed();
+        self.next_idle = now + 7.0;
     }
     /// Whether the student is in the middle of typing: more than a key or two,
     /// and not long ago. She watches, and looks up when they stop.
@@ -601,7 +618,11 @@ impl Studio {
             } else {
                 !Shot::stirs_the_bench(pose) && roll != 0
             };
-            if looks && crate::motion::DRAWN {
+            if self.free_time && !looks && matches!(mood, Mood::Calm | Mood::Glad) && !speaking
+                && self.want == Want::Front && camera == Camera::Bench && !self.typing(now)
+            {
+                self.next_story(now);
+            } else if looks && crate::motion::DRAWN {
                 // Both cameras show her eyes on the editor, not the pose it replaced.
                 self.fidget(Pose::Watch, now, until - now);
             } else {
@@ -650,13 +671,6 @@ impl Studio {
 fn unit() -> Rect {
     Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0))
 }
-fn texture(painter: &Painter, name: &str, size: [usize; 2], data: Vec<[u8; 4]>) -> TextureHandle {
-    let bytes: Vec<u8> = data.into_iter().flatten().collect();
-    let image = egui::ColorImage::from_rgba_unmultiplied(size, &bytes);
-    painter
-        .ctx()
-        .load_texture(name, image, egui::TextureOptions::NEAREST)
-}
 impl App {
     pub fn react(&mut self, cue: Cue) {
         self.studio.trigger(cue, self.now(), false);
@@ -697,6 +711,8 @@ impl App {
         let expanded = self.studio.portrait_expanded;
         let height = if expanded {
             (width * 0.88).min(240.0)
+        } else if self.studio.reply.is_none() && ui.available_height() < 490.0 {
+            78.0
         } else if self.studio.reply.as_ref().is_some_and(|answer| answer.more.lines().count() > 3) {
             88.0
         } else if ui.available_height() < 490.0 {
@@ -711,32 +727,7 @@ impl App {
         }
         let quiet = self.settings.reduced_motion;
         let now = self.now();
-        let clock = if quiet { 0.0 } else { now as f32 };
         let draw = ui.painter().with_clip_rect(ui.clip_rect().intersect(rect));
-        let radius = theme::radius(12);
-        draw.rect_filled(rect, radius, Color32::from_rgb(38, 35, 53));
-        // Small stars carry the violet of the city into the portrait. Keep
-        // negative space around the face, and never recolor the character.
-        for (x, y, phase) in [
-            (0.09, 0.59, 0.0),
-            (0.21, 0.27, 1.3),
-            (0.79, 0.78, 2.6),
-            (0.9, 0.42, 3.1),
-            (0.7, 0.16, 1.7),
-        ] {
-            let p = rect.min + vec2(width * x, height * y);
-            let t = (clock * 1.9 + phase).sin() * 0.5 + 0.5;
-            let l = 4.0 + (t * 4.0).round();
-            for dim in [vec2(1.6, l), vec2(l, 1.6)] {
-                draw.rect_filled(
-                    Rect::from_center_size(p, dim),
-                    1,
-                    theme::with_alpha(theme::AMBER, 0.36 + 0.54 * t),
-                );
-            }
-        }
-        // While she answers, the camera draws back so that her hands and what is in the
-        // air beside her are in the picture, and it comes close again when she is done.
         let wanted = if self.studio.drawn_back(now) && !quiet { 1.0 } else { 0.0 };
         let step = ui.input(|input| input.stable_dt).min(0.1) / 0.34;
         let back = self.studio.portrait_back;
@@ -760,7 +751,10 @@ impl App {
         let mouths = self.studio.mouths(now);
         let shot = self.studio.shot(now, self.mood(), speaking, quiet, Camera::Face);
         let shot = if speaking { shot.voiced(level) } else { shot.talking(mouths) };
+        self.room_frame(&draw, rect, shot, true, false, speaking);
         self.studio.stage.paint(&draw, rect, Camera::Face, shot);
+        draw.rect_stroke(rect.expand(2.0), theme::radius(12), Stroke::new(2.5, theme::PANEL), egui::StrokeKind::Inside);
+        draw.rect_filled(Rect::from_center_size(rect.right_top() + vec2(-18.0, 18.0), vec2(24.0, 24.0)), 7, Color32::from_black_alpha(145));
         icons::paint(
             &draw,
             Rect::from_center_size(rect.right_top() + vec2(-18.0, 18.0), vec2(13.0, 13.0)),
@@ -784,6 +778,18 @@ impl App {
             });
     }
 
+    /// Keep a tiny responsive portrait in the Lia tab when a quiz or a
+    /// board map needs the room. It never floats over the student’s code.
+    pub fn small_lia(&mut self, painter: &egui::Painter, face: Rect) {
+        let now = self.now();
+        let quiet = self.settings.reduced_motion;
+        let speaking = self.studio.voice.active() && !self.studio.voice.paused();
+        let shot = self.studio.shot(now, self.mood(), speaking, quiet, Camera::Face);
+        let shot = if speaking { shot.voiced(self.studio.voice.level()) } else { shot };
+        self.studio.stage.back = 0.0;
+        self.studio.stage.paint(painter, face, Camera::Face, shot);
+    }
+
     pub fn workbench(&mut self, ui: &mut Ui) {
         let width = ui.available_width();
         let height = (width * 80.0 / 156.0).round();
@@ -796,7 +802,6 @@ impl App {
         let draw = ui.painter().with_clip_rect(ui.clip_rect().intersect(rect));
         let now = self.now();
         let quiet = self.settings.reduced_motion;
-        let clock = if quiet { 0.0 } else { now as f32 };
         let scale = width / 156.0;
         let point = |x: f32, y: f32| {
             pos2(
@@ -804,43 +809,7 @@ impl App {
                 (rect.top() + y * scale).round(),
             )
         };
-        let bg = self.studio.room.get_or_insert_with(|| {
-            texture(&draw, "bench", liyab_mascot::ROOM, liyab_mascot::room())
-        });
         let zoomed = self.studio.close_camera;
-        draw.image(bg.id(), rect, unit(), Color32::WHITE);
-        draw.rect_filled(
-            rect,
-            0,
-            Color32::from_black_alpha(if zoomed { 103 } else { 32 }),
-        );
-        // Light from the code monitor, a sweep dot, and two LEDs on a breadboard.
-        for (x, y) in [
-            (14.0, 5.0),
-            (33.0, 9.0),
-            (56.0, 6.0),
-            (85.0, 8.0),
-            (127.0, 10.0),
-            (151.0, 8.0),
-        ] {
-            let glow = 0.045 + 0.035 * (clock * 1.8 + x).sin();
-            draw.circle_filled(
-                point(x, y),
-                scale * 6.0,
-                theme::with_alpha(theme::AMBER, glow),
-            );
-        }
-        let sweep = (clock * 8.0) % 25.0;
-        let y = if (4.0..8.0).contains(&sweep) || (13.0..17.0).contains(&sweep) || sweep >= 21.0 {
-            32.5
-        } else {
-            36.5
-        };
-        draw.circle_filled(
-            point(12.0 + sweep, y),
-            1.12 * scale,
-            Color32::from_rgb(151, 255, 218),
-        );
         let led = self
             .studio
             .debug
@@ -850,49 +819,50 @@ impl App {
             .and_then(|f| f.led)
             .filter(|_| self.tab == Tab::Debug && self.workspace.dock_open);
         let light = led.unwrap_or(self.studio.sandbox_light);
-        if light {
-            draw.circle_filled(
-                point(132.5, 37.0),
-                scale * 9.0,
-                theme::with_alpha(theme::EMBER, 0.23),
-            );
-            draw.circle_filled(point(132.5, 37.0), scale * 3.0, theme::AMBER);
-            draw.circle_filled(point(132.5, 37.0), scale * 1.7, Color32::WHITE);
-        }
-        if self.building() && (quiet || clock % 0.55 < 0.3) {
-            draw.circle_filled(point(138.5, 37.0), scale * 3.0, theme::GREEN);
-        }
-        // A crab shuffles along the floor; only a direct tap makes it dash.
-        let elapsed = now - self.studio.pet_dash;
-        let pet_x = if quiet {
-            112.0
-        } else if elapsed < 1.5 {
-            40.0 + 76.0 * (elapsed as f32 / 1.5)
+        let talking = if self.studio.voice.active() {
+            self.studio.voice.level() > 10
         } else {
-            115.0 + 13.0 * (clock * 0.7).sin()
+            self.talking()
         };
-        let pet_y = 72.0
-            - if quiet {
-                0.0
-            } else {
-                (clock * 6.0).sin().max(0.0).round()
-            };
-        let pet = Rect::from_center_size(point(pet_x, pet_y), vec2(14.0, 8.0) * scale);
-        let crab = self
-            .studio
-            .pet
-            .get_or_insert_with(|| texture(&draw, "crab", [14, 8], liyab_mascot::crab()));
-        if !zoomed {
-            draw.image(crab.id(), pet, unit(), Color32::WHITE);
+        let mood = self.mood();
+        let lens = if zoomed { Camera::Face } else { Camera::Bench };
+        let shot = self.studio.shot(now, mood, talking, quiet, lens).talking(talking);
+        let scene = self.room_frame(&draw, rect, shot, zoomed, light, talking);
+        if zoomed {
+            self.studio.stage.back = 0.0;
+            self.studio.stage.paint(&draw, rect, lens, shot);
         }
+        let [x, y] = scene.crab_at();
+        let pet = Rect::from_center_size(point(x as f32, y as f32), vec2(14.0, 8.0) * scale);
+        let trick = Rect::from_min_size(rect.right_top() + vec2(-30.0, 6.0), vec2(24.0, 24.0));
+        let play = self.studio.free_time && !quiet && !zoomed && !self.building() && !talking
+            && mood != Mood::Worried && self.studio.want == Want::Front
+            && self.popup_shown() == 0.0;
         let camera = Rect::from_min_size(rect.left_bottom() + vec2(6.0, -30.0), vec2(24.0, 24.0));
+        if ui.clip_rect().contains(camera.center()) {
+            self.places.insert("lia.camera", camera);
+        }
+        if play && ui.clip_rect().contains(trick.center()) {
+            self.places.insert("lia.spark", trick);
+        }
+        let lamp = Rect::from_center_size(point(132.0, 35.0), vec2(12., 12.));
+        if !zoomed && ui.clip_rect().contains(lamp.center()) {
+            self.places.insert("lia.lamp", lamp);
+        }
         let pointer = response.hover_pos();
         let zone = pointer
             .map(|at| {
-                if camera.contains(at) {
+                if play && trick.contains(at) {
+                    5
+                } else if camera.contains(at) {
                     4
                 } else if !zoomed && pet.expand(6.0).contains(at) {
                     3
+                } else if scene.desk.progress > 0 && at.x >= point(39.0, 0.0).x
+                    && at.x < point(69.0, 0.0).x {
+                    // Lia sits partly over the desk. Tapping her sleeve should
+                    // never open the simulator.
+                    0
                 } else if at.x < point(if zoomed { 34.0 } else { 50.0 }, 0.0).x {
                     1
                 } else if at.x > point(if zoomed { 123.0 } else { 108.0 }, 0.0).x {
@@ -902,7 +872,9 @@ impl App {
                 }
             })
             .unwrap_or(0);
-        if response.clicked() {
+        if response.clicked() && zone == 5 {
+            self.studio.next_story(now);
+        } else if response.clicked() {
             // Whether she turns to the student for it. Stepping the simulator she
             // watches the editor, which is where the step is shown.
             let (pose, to_the_student) = match zone {
@@ -912,7 +884,11 @@ impl App {
                 }
                 1 => {
                     self.start_debug();
-                    (Pose::Inspect, false)
+                    if self.studio.debug.trace.frames.is_empty() {
+                        (Pose::Concern, false)
+                    } else {
+                        (Pose::Inspect, false)
+                    }
                 }
                 2 => {
                     if led.is_none() {
@@ -948,39 +924,17 @@ impl App {
             3 => "Catch the little crab!",
             4 if zoomed => "Show the whole workbench",
             4 => "Switch to the close camera",
+            5 => "Play one of Lia's little stories",
             _ => "Click for a gesture. Drag sideways and she looks that way.",
         };
         response
             .on_hover_cursor(CursorIcon::PointingHand)
             .on_hover_text(tip);
-        let talking = if self.studio.voice.active() {
-            self.studio.voice.level() > 10
-        } else {
-            self.talking()
-        };
-        let mood = self.mood();
-        let (area, lens) = if zoomed {
-            (rect, Camera::Face)
-        } else {
-            draw.add(egui::Shape::ellipse_filled(
-                point(78.0, 74.0),
-                vec2(18.0, 2.5) * scale,
-                Color32::from_black_alpha(140),
-            ));
-            (
-                if crate::motion::DRAWN {
-                    // The sprite is forty pixels of the room wide and sixty-four high.
-                    Rect::from_min_max(point(58.0, 12.0), point(98.0, 76.0))
-                } else {
-                    Rect::from_min_max(point(51.0, 0.0), point(105.0, 76.0))
-                },
-                Camera::Bench,
-            )
-        };
-        let shot = self.studio.shot(now, mood, talking, quiet, lens).talking(talking);
-        // The close view of the workbench is her face: only in Ask does it draw back.
-        self.studio.stage.back = 0.0;
-        self.studio.stage.paint(&draw, area, lens, shot);
+        if play {
+            draw.rect_filled(trick, 7, Color32::from_black_alpha(165));
+            icons::paint(&draw, trick.shrink(4.0), Icon::Spark,
+                if zone == 5 { theme::TEXT } else { theme::AMBER });
+        }
         draw.rect_filled(camera, 7, Color32::from_black_alpha(165));
         icons::paint(
             &draw,
@@ -992,7 +946,7 @@ impl App {
             let area = if zone == 1 {
                 Rect::from_min_max(point(8.0, 25.0), point(41.0, 43.0))
             } else {
-                Rect::from_min_max(point(124.0, 31.0), point(148.0, 46.0))
+                Rect::from_min_max(point(120.0, 32.0), point(149.0, 48.0))
             };
             draw.rect_stroke(
                 area,
@@ -1014,6 +968,9 @@ impl App {
             Stroke::new(1.0, theme::with_alpha(theme::TEXT, 0.07)),
             egui::StrokeKind::Inside,
         );
+        if self.lesson.is_none() && self.trouble.is_none() && !self.debug_visible() {
+            self.view_strip(ui, scene.desk);
+        }
     }
 
     /// How much of itself Lia's notification shows now, from nought to one. Nought is

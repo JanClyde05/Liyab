@@ -773,14 +773,14 @@ impl App {
         match self.buffer.origin.clone() {
             Origin::Sketch(_) => {
                 if let Err(error) = self.save() {
-                    self.note(error);
+                    self.warn(error);
                 }
             }
             Origin::Example(id) if !id.is_empty() => match self.save_as_new(&id) {
                 Ok(name) => self.note(format!(
                     "Your changes to {id} were kept as the sketch {name}."
                 )),
-                Err(error) => self.note(error),
+                Err(error) => self.warn(error),
             },
             _ => {}
         }
@@ -907,7 +907,7 @@ impl App {
         if save {
             if let Err(error) = self.save() {
                 // Nothing is done while the changes could not be kept.
-                self.note(format!("It could not be saved, so nothing else was done: {error}"));
+                self.warn(format!("It could not be saved, so nothing else was done: {error}"));
                 return;
             }
         } else {
@@ -919,7 +919,7 @@ impl App {
             Pending::Example(id) => self.show_example(&id),
             Pending::Sketch(path) => {
                 if let Err(error) = self.open_sketch(&path) {
-                    self.note(error);
+                    self.warn(error);
                 }
             }
             Pending::File(path) => self.open_from(&path),
@@ -945,7 +945,7 @@ impl App {
             return;
         }
         if let Err(error) = self.open_sketch(path) {
-            self.note(error);
+            self.warn(error);
         }
     }
 
@@ -1042,7 +1042,7 @@ impl App {
                 return;
             }
             Err(error) => {
-                self.note(format!("{name} could not be read: {error}. Nothing was opened."));
+                self.warn(format!("{name} could not be read: {error}. Nothing was opened."));
                 return;
             }
         };
@@ -1181,7 +1181,7 @@ impl App {
             Ok(()) if was_a_sketch => self.note(format!("Saved {}.rs.", self.buffer.name)),
             // What became a sketch just now has said so itself.
             Ok(()) => {}
-            Err(error) => self.note(error),
+            Err(error) => self.warn(error),
         }
     }
 
@@ -1246,7 +1246,7 @@ impl App {
                 let name = format!("{}.rs", self.buffer.name);
                 if let Some(path) = crate::files::choose_to_save(&folder, &name) {
                     if let Err(error) = self.save_as(&path) {
-                        self.note(error);
+                        self.warn(error);
                     }
                 }
             }
@@ -1278,7 +1278,7 @@ impl App {
             }
         };
         if let Err(error) = shown {
-            self.note(error);
+            self.warn(error);
         }
     }
 
@@ -1363,7 +1363,7 @@ impl App {
                 let now = self.now();
                 self.studio.fidget(Pose::Note, now, 2.2);
             }
-            Err(error) => self.note(error),
+            Err(error) => self.warn(error),
         }
     }
 
@@ -1418,6 +1418,9 @@ impl App {
     // ----- building and uploading -----
 
     pub fn push(&mut self, tone: Tone, text: impl Into<String>) {
+        if tone == Tone::Bad && !self.building() {
+            self.studio.caution(self.now());
+        }
         self.output.push(OutLine {
             tone,
             text: text.into(),
@@ -1487,6 +1490,7 @@ impl App {
         self.workspace.reveal_dock();
         self.studio.debug.playing = false;
         if let Some(blocked) = self.blocked(then_upload) {
+            self.studio.caution(self.now());
             self.workspace.focus = false;
             // Nothing the student did is wrong, so this is said in amber and not in red.
             for sentence in &blocked.whole {
@@ -1511,7 +1515,7 @@ impl App {
         }
         if matches!(self.buffer.origin, Origin::Sketch(_)) && self.buffer.changed() {
             if let Err(error) = self.save() {
-                self.note(error);
+                self.warn(error);
             }
         }
         let project = match project::write(
@@ -1554,6 +1558,7 @@ impl App {
     /// Says that the sketch still holds placeholders, where they are and what goes
     /// there, and shows the first of them. Nothing failed, so nothing is red.
     fn fill_in_first(&mut self, yours: &[placeholders::Placeholder]) {
+        self.studio.caution(self.now());
         let words = placeholders::refusal(yours);
         self.workspace.focus = false;
         self.tell(Tone::Warn, words.clone());
@@ -1573,6 +1578,7 @@ impl App {
         if let Some(job) = self.job.take() {
             job.stop();
             self.studio.cancel();
+            self.studio.touch(crate::icons::Icon::Stop, self.now());
             self.push(Tone::Warn, "Stopped.");
             self.doing.clear();
             self.last = Last::Nothing;
@@ -1764,6 +1770,7 @@ impl App {
                 },
             );
             if let Some(error) = &first {
+                self.studio.explain_failure(error.code.as_deref(), &error.message);
                 if error.in_sketch && error.line > 0 {
                     self.jump_to = Some(error.line);
                 }
@@ -2053,7 +2060,7 @@ impl App {
                 let now = self.now();
                 self.studio.fidget(Pose::Headset, now, 2.6);
             }
-            Err(error) => self.note(error),
+            Err(error) => self.warn(error),
         }
     }
 
@@ -2632,6 +2639,11 @@ impl App {
         self.notice = Some((text.into(), self.now()));
     }
 
+    pub fn warn(&mut self, text: impl Into<String>) {
+        self.studio.caution(self.now());
+        self.note(text);
+    }
+
     /// How Lia feels now.
     pub fn mood(&self) -> Mood {
         if self.building() {
@@ -2966,6 +2978,21 @@ impl App {
             }
             // The pointer of the mouse, worked by a script. The editor finds where the
             // word is when it is next drawn, and the pointer is there the frame after.
+            Command::PointLia(place) => {
+                // Use the last drawn control. A missing/hidden target must fail
+                // closed, never click the previous position or a desktop window.
+                self.pointer_at = None;
+                if let Some(at) = self.places.get(place).filter(|_| self.scripted) {
+                    self.pointer_at = Some(at.center());
+                    self.pointer_frames.push_back((vec![egui::Event::PointerMoved(at.center())], false));
+                    self.waiting_until = self.now() + 0.3;
+                } else if self.scripted {
+                    println!("script: {place} is not visible");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+            }
             Command::Point(word) => {
                 if word == "away" {
                     self.pointer_at = None;
@@ -3017,6 +3044,8 @@ impl App {
             Command::Opening(at) => self.hold_intro(at),
             Command::LandingPreview => self.preview_landing(),
             Command::Camera => self.studio.close_camera = !self.studio.close_camera,
+            Command::View(place) => self.choose_view(place),
+            Command::Story(story) => self.studio.start_story(story, self.now()),
             Command::Turn(stop) => self.studio.turn.set(stop.min(24) as f32 / 24.0, self.now()),
             Command::Gesture => {
                 self.studio.gesture(Pose::Heart, self.now(), 2.0);
@@ -3196,7 +3225,7 @@ impl App {
             Command::Save => self.save_and_say(),
             Command::SaveAs(path) => {
                 if let Err(error) = self.save_as(&path) {
-                    self.note(error);
+                    self.warn(error);
                 }
             }
             // The one word that shows a window of Windows. It does nothing unless
@@ -3324,6 +3353,7 @@ impl App {
     /// the debugger. It is read from what the window is drawn from, not from the picture.
     fn says(&self, place: &str) -> String {
         match place {
+            "scene" => self.studio.scene_status(),
             "light" => self.guide.says(&self.places, self.now()),
             "bar" => self.hint().0,
             "zoom" => format!("{} %", self.settings.zoom_percent()),
@@ -3878,6 +3908,8 @@ impl eframe::App for App {
             // The student did what the step asked: a nod, if her hand is out to it.
             self.studio.nod();
         }
+        self.studio.free_time = self.lesson.is_none() && self.trouble.is_none()
+            && !self.debug_visible() && self.side == Side::Lia && !self.workspace.focus;
         self.studio.want = self.attention();
         self.run_script(ctx);
         if self.fill_first {
@@ -3923,8 +3955,10 @@ impl eframe::App for App {
         }
         self.places.clear();
         let before = Instant::now();
+        let before_click = self.studio.serial();
         self.draw(ctx);
         self.asking_window(ctx);
+        self.studio.after_click(ctx, before_click, self.now());
         self.popup(ctx);
         self.tuck_frame(ctx);
         self.cost.0 += before.elapsed().as_secs_f64();

@@ -11,6 +11,52 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Lia's living workbench, 16 December 2026
+
+Desktop run `20261216-040535` passed. The script runner, release output and verification
+report identify the same executable by SHA256:
+`e10d815ad9e627b96f23559d3c128f2fa35faee55355d147a0b22ae08266365b`.
+Reproduce with `python tools/verify.py --profile desktop` and a local, checked voice bank.
+[Profile and limits](VERIFICATION.md). [Development failures and fixes](LEARNED.md#from-lias-workbench-16-december-2026).
+
+- **Rust and test runner:** 117 app, 198 core, 4 checker, 17 mascot, 29 kit and 17 verifier
+  tests passed. No warnings in the release checks. No new voice or training data.
+- **Live window:** 31 scenarios at four sizes, 124 successful exits, 1,756 assertions,
+  888 validated PNGs. These were scripted in-app actions in isolated folders. Captures
+  were checked for integrity automatically. Only selected frames were inspected visually.
+- **New workbench:** `31-life` has 15 assertions and 10 captures per size. In-app pointer
+  clicks cycle a view, start an idle story, toggle a virtual light twice, change cameras and
+  ask about borrowing without prefilling the box. Typing interrupts play, the monitor
+  changes, and Lia leaves her chair during a longer pause. Reduce motion holds the room still.
+- **Compiler feedback:** `03-error` verifies the broken lesson and observes the ownership
+  cue. It adds `mut`, verifies again and checks for a build result and a celebration. Other
+  Rust error categories and transfer events were supplied directly in tests, not via USB.
+- **Rendering:** 3,456 story frames cover the 12 stories in all six views. Compare every
+  opaque standing sprite pixel for all 62 poses on eight beats. Other checks cover motion
+  interruption, per-icon variations, disabled buttons, the first progress increment and
+  two independent lights. [Silent renderer sample](pictures/lia-workshop.gif) is a scripted
+  selection of frames, not a screen recording or an asset used by the application.
+- **Regression coverage:** 401 topics, 2,402 steps, 384 quizzes and 2,886 program parses.
+  3,055 clips checked by caption, decoding and stored evidence. 24 Ask questions and ten
+  simulated profiles. 62 model outputs, 80 snippets, 79 host starter bodies, eight revisions
+  and nine simulated schedules. These are not exhaustive checks of all possible questions.
+
+Mean whole-frame cost in `06-cost`, measured sequentially on this computer:
+
+| Window | 97 lines | 2,910 lines |
+|---|---|---|
+| 1280x720 | 2.57 ms (241 frames) | 4.09 ms (241 frames) |
+| 1366x705 | 1.59 ms (240 frames) | 3.44 ms (241 frames) |
+| 1100x620 | 3.06 ms (239 frames) | 4.05 ms (239 frames) |
+| 960x540 | 2.90 ms (240 frames) | 4.13 ms (241 frames) |
+
+The highest observed mean was 4.13 ms. This is not a measurement of worst-case lag or a
+refresh-rate guarantee. Primary text cleared the automated contrast check. Two subdued
+pairs remain for review: `TEXT_FAINT` over `PANEL_RAISED` (4.35:1) and `PANEL_HOVER`
+(3.72:1). The desktop profile is not the full firmware matrix. No device was programmed,
+no serial port opened, and no sound was played. Physical display scaling, personal comfort
+and speaker quality still require a human pass.
+
 ## Training round 4, 16 December 2026
 
 The preview from quick run `20261216-021355` has SHA256

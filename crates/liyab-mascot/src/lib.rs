@@ -6,6 +6,8 @@
 //! twenty-six rows tall and twelve wide, with eyes of two pixels by two. Her room is
 //! drawn finer than she is, so each pixel of hers is handed to the window as four.
 
+pub mod atelier;
+
 pub const WIDTH: usize = 40;
 pub const HEIGHT: usize = 64;
 pub const ROOM: [usize; 2] = [156, 80];

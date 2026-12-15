@@ -30,6 +30,8 @@ pub struct Settings {
     pub recent: Vec<String>,
     pub muted: bool,
     pub reduced_motion: bool,
+    /// Window view shared by the workshop and Ask. Old settings use Ember bay.
+    pub landscape: u8,
     pub skip_intro: bool,
     /// Whether the window fills the whole screen when a person opens Liyab.
     pub full_screen: bool,
@@ -56,6 +58,7 @@ impl Default for Settings {
             recent: Vec::new(),
             muted: false,
             reduced_motion: false,
+            landscape: 0,
             skip_intro: false,
             full_screen: true,
             zoom: 1.0,
@@ -130,6 +133,7 @@ mod tests {
         let mut settings = Settings {
             board: "esp32-c3-supermini".into(),
             port: "COM6".into(),
+            landscape: 4,
             ..Default::default()
         };
         settings.mark_done("your-first-light");

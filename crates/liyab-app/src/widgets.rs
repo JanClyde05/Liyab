@@ -108,7 +108,14 @@ pub fn button(ui: &mut Ui, icon: Option<Icon>, text: &str, look: Look, enabled: 
             ),
         };
         let painter = ui.painter();
+        let down = enabled && response.is_pointer_button_down_on();
+        let fill = if down { theme::mix(fill, theme::EMBER, 0.13) } else { fill };
         painter.rect_filled(rect, theme::radius(8), fill);
+        if hot || response.has_focus() {
+            let outline = if down || response.has_focus() { theme::EMBER } else { theme::TEXT_DIM };
+            painter.rect_stroke(rect, theme::radius(8), Stroke::new(1., theme::with_alpha(outline, 0.48)),
+                egui::StrokeKind::Inside);
+        }
         let mut x = rect.left() + padding;
         if let Some(icon) = icon {
             icons::paint(
@@ -128,6 +135,7 @@ pub fn button(ui: &mut Ui, icon: Option<Icon>, text: &str, look: Look, enabled: 
         );
     }
     if enabled {
+        crate::studio::touched(&response, icon.unwrap_or(Icon::Button));
         response.on_hover_cursor(CursorIcon::PointingHand)
     } else {
         response
@@ -428,6 +436,11 @@ pub fn entry(ui: &mut Ui, entry: Entry<'_>) -> Response {
         }
     }
     if entry.enabled {
+        let icon = match entry.picture {
+            Picture::Icon(icon) => icon,
+            Picture::Board(_, _) => Icon::Boards,
+        };
+        crate::studio::touched(&response, icon);
         response.on_hover_cursor(CursorIcon::PointingHand)
     } else {
         response
@@ -455,6 +468,7 @@ pub fn group_head(ui: &mut Ui, head: GroupHead<'_>) -> Response {
         },
     );
     if ui.is_rect_visible(rect) {
+        crate::studio::touched(&response, head.icon);
         let hot = head.open.is_some() && response.hovered();
         if hot {
             ui.painter()
@@ -944,7 +958,12 @@ pub fn action_row(ui: &mut Ui, items: &[(Icon, &str)], enabled: bool) -> Option<
                 draw,
                 Rect::from_center_size(at, vec2(15.0, 15.0)),
                 icon,
-                if enabled { theme::EMBER } else { tint },
+                if !enabled { tint } else { match icon {
+                    Icon::Code | Icon::Crate => theme::VIOLET,
+                    Icon::Pin | Icon::Boards => theme::BLUE,
+                    Icon::Debug | Icon::Step => theme::EMBER,
+                    _ => theme::mix(theme::EMBER, theme::TEXT, 0.2),
+                } },
             );
         }
         draw.text(
@@ -954,6 +973,7 @@ pub fn action_row(ui: &mut Ui, items: &[(Icon, &str)], enabled: bool) -> Option<
             font.clone(),
             tint,
         );
+        crate::studio::touched(&hit, icon);
         if enabled && hit.on_hover_cursor(CursorIcon::PointingHand).clicked() {
             choice = Some(index);
         }

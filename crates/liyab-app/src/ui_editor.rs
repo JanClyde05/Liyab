@@ -342,6 +342,22 @@ impl App {
                         if active_line == Some(line) && wrong.is_none() {
                             behind.push(Shape::rect_filled(band, 0, theme::STRIP));
                         }
+                        // Trace nested blocks on visible rows only. Anchor each
+                        // guide to the actual glyph so zoom and scroll agree.
+                        if starts_a_line && rect.bottom() >= view.top() && rect.top() <= view.bottom() {
+                            let mut leading = row.glyphs.iter().take_while(|g| g.chr == ' ');
+                            while let Some(fourth) = leading.nth(3) {
+                                let x = origin.x + fourth.pos.x - 3.0 * fourth.advance_width;
+                                if x > view.left() + gutter - 6.0 && x < view.right() {
+                                    let ink = if in_the_light { theme::with_alpha(theme::EMBER, 0.35) }
+                                        else { theme::with_alpha(theme::TEXT_DIM, 0.14) };
+                                    behind.push(Shape::line_segment(
+                                        [pos2(x, rect.top()), pos2(x, rect.bottom())],
+                                        Stroke::new(1.0, ink),
+                                    ));
+                                }
+                            }
+                        }
                         if in_the_light {
                             // Twice as strong as it was: a band that had to be looked
                             // for did not say where to look.
@@ -691,6 +707,8 @@ impl App {
             ),
         );
         painter.rect_filled(tab, 0, theme::CANVAS);
+        let accent = if changed { theme::AMBER } else { theme::EMBER };
+        painter.rect_filled(Rect::from_min_size(tab.min, vec2(tab.width(), 2.)), 1, accent);
         self.places.insert("editor.name", tab);
 
         icons::paint(
@@ -726,7 +744,11 @@ impl App {
                 ui,
                 tab.right_center() + vec2(kind_width + 10., 0.),
                 kind,
-                theme::TEXT_DIM,
+                match self.buffer.origin {
+                    crate::app::Origin::Example(_) => theme::BLUE,
+                    crate::app::Origin::Lesson { .. } => theme::VIOLET,
+                    _ => theme::TEXT_DIM,
+                },
             );
         }
         let mut child = ui.new_child(egui::UiBuilder::new().max_rect(place));
@@ -850,6 +872,15 @@ impl App {
 
     pub fn open_tab(&mut self, tab: Tab) {
         self.workspace.reveal_dock();
+        if self.lesson.is_none() {
+            let icon = match tab {
+                Tab::Debug => Icon::Debug,
+                Tab::Output => Icon::Display,
+                Tab::Serial => Icon::Terminal,
+                Tab::Problems => Icon::Warning,
+            };
+            self.studio.touch(icon, self.now());
+        }
         if tab == Tab::Debug && self.studio.debug.trace.frames.is_empty() {
             self.start_debug();
         } else {
@@ -919,6 +950,7 @@ impl App {
                 rect,
             );
             let r = ui.interact(rect, egui::Id::new(("tab", label.as_str())), Sense::click());
+            crate::studio::touched(&r, icon);
             let ink = if tab == Tab::Problems && errors > 0 {
                 theme::RED
             } else if selected || r.hovered() {
@@ -929,6 +961,13 @@ impl App {
             if selected || r.hovered() {
                 ui.painter()
                     .rect_filled(rect, theme::radius(7), theme::PANEL_RAISED);
+            }
+            if selected {
+                let tint = if tab == Tab::Problems && errors > 0 { theme::RED } else { theme::EMBER };
+                ui.painter().rect_filled(
+                    Rect::from_center_size(rect.center_bottom(), vec2(rect.width()-16., 2.)),
+                    1, tint,
+                );
             }
             let center = rect.left_center() + vec2(15.0, 0.0);
             icons::paint(
@@ -1045,11 +1084,12 @@ impl App {
     pub fn toggle_stop(&mut self, line: usize) {
         let lines = self.buffer.text.lines().count().max(1);
         if line == 0 || line > lines {
-            self.note(format!("There is no line {line}: the sketch has {lines}."));
+            self.warn(format!("There is no line {line}: the sketch has {lines}."));
             return;
         }
         *self.chosen.entry("breakpoint".to_string()).or_default() += 1;
         if self.studio.debug.stops.remove(&line) {
+            self.studio.touch(Icon::Breakpoint, self.now());
             self.note(format!("The breakpoint is off line {line}."));
             return;
         }
@@ -1117,7 +1157,11 @@ impl App {
         let now = self.now();
         self.studio.debug.stepped = now;
         // She points at the bug that is being looked for.
-        self.studio.fidget(liyab_mascot::Pose::Bug, now, 2.0);
+        if self.studio.debug.trace.frames.is_empty() {
+            self.studio.caution(now);
+        } else {
+            self.studio.fidget(liyab_mascot::Pose::Bug, now, 2.0);
+        }
     }
 
     fn load_trace(&mut self) {
@@ -1175,6 +1219,7 @@ impl App {
             dbg.playing = false;
             dbg.index = index;
             self.jump_to = dbg.line();
+            self.studio.touch(Icon::Step, now);
         }
     }
 
@@ -1186,6 +1231,7 @@ impl App {
         dbg.events.retain(|(i, _)| *i <= dbg.index);
         dbg.events.push((dbg.index + 1, held));
         self.load_trace();
+        self.studio.touch(Icon::Button, now);
     }
 
     fn debug_panel(&mut self, ui: &mut Ui) {
