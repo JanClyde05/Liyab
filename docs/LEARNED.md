@@ -982,3 +982,14 @@ a sketch, opening one, and the rest. What that left behind:
 - The first voice pass read the hex digits `2A` as two amps, and `101010` as a number in
   base ten. Read nondecimal output digit by digit before interpreting electrical units.
   Keep `2 A` as two amps everywhere else.
+
+## From verification work, 15 December
+
+- An empty compiler selection once exited successfully. Require a nonempty result, account
+  for every requested name and test an unknown name. An expected failure must match the
+  reviewed Rust diagnostic, primary line and explanation, not just any compilation error.
+- A shell loop can report zero failures after running no windows. Enumerate the matrix
+  before starting, capture each case in a fresh directory and check every exit, screenshot
+  and script hash. Treat cold builds, physical devices and human checks as distinct work.
+- Use the active Cargo target directory for the checker, including the older batch entry
+  point. Otherwise the application can be tested against a checker from a different build.

@@ -11,6 +11,39 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## First automated desktop gate, 15 December 2026
+
+**Desktop passed.** The firmware sweep is tracked separately. The application hash was
+`c3503b6e546da853db1ff665b0c429f8f933ad953064e550918ab451a55a1f49`, the same executable
+as the installed build 15. The checker gained a catalog and stricter selection and diagnostic
+tests. [Verification protocol, decisions and references](VERIFICATION.md).
+
+![Measured desktop verification totals and frame costs](pictures/desktop-verification.png)
+
+| Check | Observed |
+|---|---|
+| Release and kit | 108 application, 182 core, 4 checker, 12 mascot, 29 kit tests. 0 failed. |
+| Failure fixtures for the runner | 15 passed, including invalid pictures, wrong ELF architecture, wrong diagnostic, incomplete case lists and altered checkpoint logs. Both an unknown lesson and an unknown example returned exit 2 in the real CLI. |
+| Four window sizes | 29 scenarios, 366 expectations and 203 new captures per size. 116 runs. No failing runs. PNGs checked for shape and integrity; selected frames also inspected by eye. |
+| Mean full-frame cost, 97 and 2,910 lines | 1280x720: 2.76 and 6.59 ms. 1366x705: 2.55 and 5.10 ms. 1100x620: 1.59 and 4.58 ms. 960x540: 4.53 and 7.62 ms. No claim about worst-frame latency. |
+| Course | 167 lessons, 1,466 steps and 150 quizzes. 138 examples, 34 kit libraries, 283 notes and 44 recipes. The generated guide, curriculum and spoken answers matched the checked-in versions. |
+| Debug and Ask | The four calculator keys and a 750 microsecond wait ran as expected on all 10 simulated profiles. All 24 focused questions returned their expected text. |
+| Voice | 2,097 clips. Bank and caption consistency, decode and previously recorded recognition checked by hash. No fresh playback, recognition pass or listener rating. |
+| Firmware inputs | Parsed 2,266 board-specific sources and their manifests. The full compiler plan covers 1,012 example cases, 1,234 lesson programs including 174 required failures, 36 recipe and library groups and eight repeated board-isolation turns. Syntax is not a firmware build. |
+
+**Open reviews.** The selected primary color pairs have at least 5.72:1 contrast. Subdued
+text measures 4.35:1 on the raised panel and 3.72:1 on the hover color. Confirm where those
+combinations carry necessary information. At 960x540 the bottom of the Debug lesson card is
+tight against the footer; check scrolling and keyboard access at increased DPI. Some lit
+steps highlight whole lines but no individual word. That can be intentional. The ESP32
+profiles marked 479 of 729 lit steps, STM32 69 of 95, the Pico 80 of 116 and the Zero 81 of
+116. Review these with learners rather than counting every unmarked line as a defect.
+
+**Not a bench result.** No serial device was opened for transfer, no program was put on
+hardware, no sound was played and no real network was joined. The long firmware run is not
+counted as passed in this snapshot. Read its local report for status. Local run ID:
+`20261215-172442`. Hardware, DPI, listening and cold-install checks are separate.
+
 ## Build 15, in short
 
 15 December 2026. The executable in the release folder is the one run in the scripted

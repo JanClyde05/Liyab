@@ -722,6 +722,22 @@ ESP32 `esp-hal` 1.2.3, `esp-rtos` 0.4.0 and `esp-radio` 1.0.0-beta.1, for the RP
 
 ## Check it
 
+**One command for a release.** On a prepared Windows machine, double-click
+[Verify Liyab.cmd](Verify%20Liyab.cmd). It runs offline, does not program a board, and
+prints the location of a local HTML report and machine-readable evidence. The firmware
+matrix can take several hours. Use Python 3.11 or newer and a local copy of the voice bank.
+See [Verification](docs/VERIFICATION.md) for prerequisites, parameters, limits, sources,
+pausing and resuming. A desktop pass is not a hardware pass.
+
+```powershell
+python tools/verify.py --profile quick
+python tools/verify.py --profile desktop
+python tools/verify.py --profile full
+python tools/verify.py --status
+```
+
+**Individual developer checks**, including when the optional voice bank is missing:
+
 From this folder. Each of these sets `LIYAB_HOME` to `scratch\home`, so nothing lands in your
 own Liyab.
 
