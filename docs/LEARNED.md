@@ -1019,3 +1019,23 @@ a sketch, opening one, and the rest. What that left behind:
 - A WebSocket sampling adapter is not a network stack. A TCP read is not one frame. Check
   standards against primary text, not a summary: clients mask outgoing WebSocket frames;
   servers do not. Test synthetic payloads separately from live connectivity.
+
+## From the third training round, 16 December 2026
+
+- A sample frequency and an LED period were going to one timer. Binding numbers to actions
+  first preserves the 20 Hz input and the 900 ms light separately. Reversing the clauses
+  must produce the same values. Do not make an alarm and a heartbeat write the same light.
+- A button helper can wait, even if the generated source has no explicit delay. Observe
+  raw transitions, accept a steady level after a deadline and test bouncing and held inputs.
+  Rust also caught a missing mutable binding in the first harness. Compile against the kit.
+- Compare values over time. A rolling mean initially divides by the number read, not the
+  capacity. A pause preserves the history. Equality at either limit is not a crossing.
+- The older voice supervisor failed after successful packing and recognition because the
+  test harness tried to ask a checker that did not exist in the clean target. Build the
+  checker before testing generated answers. Do not use yesterday's executable as a fallback.
+- Recognize status fields, not stray words in compiler help. Still reject an actual extra
+  warning on an intentional error. Read the first `pause` before the incorrect reassignment,
+  keeping the highlighted line and the intended repair. Preserve the failed receipt.
+- The smallest test window showed the New sketch button but wrapped the safety caption.
+  Keep the important action and its qualification together. Opening a draft and verifying
+  it are separate steps. Never paste an entire loop into the student's active loop.

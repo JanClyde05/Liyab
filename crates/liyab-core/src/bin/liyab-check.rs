@@ -999,6 +999,11 @@ fn ask(args: &[String]) -> Result<bool, String> {
             lesson: None,
         },
     );
+    if args.iter().skip(2).any(|word| word == "--practice") {
+        let draft = answer.practice.ok_or("This answer is not a complete practice sketch.")?;
+        print!("{}", draft.code);
+        return Ok(true);
+    }
     println!("{}", answer.title);
     println!("  says:  {}", answer.text);
     if !answer.also.is_empty() {
@@ -1086,7 +1091,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

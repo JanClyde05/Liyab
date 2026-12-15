@@ -1,6 +1,8 @@
 //! A small supervised router for parameterized, local coding problems.
 //! The model chooses an intent. Checked slots and Rust builders, not predicted
 //! tokens, determine code. Never train on arbitrary student input.
+mod planner;
+
 use super::{begun, Answer, Context, Manner};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
@@ -11,6 +13,8 @@ fn tokens(text: &str) -> Vec<String> {
     text.to_lowercase()
         .replace("web socket", "websocket")
         .replace("non-blocking", "nonblocking")
+        .replace('%', " percent ")
+        .replace("non blocking", "nonblocking")
         .replace(['µ', 'μ'], "u")
         .split(|c: char| !c.is_ascii_alphanumeric() && c != '.' && c != '-')
         .map(|s| s.trim_end_matches('.'))
@@ -35,7 +39,18 @@ fn features(text: &str) -> BTreeSet<String> {
             "hexadecimal" => "hex",
             "meter.milamps" | "milliamps" | "ma" => "milamps",
             "meter.microamps" | "ua" => "microamps",
-            "light" => "led",
+            "light" | "lamp" => "led",
+            "toggling" | "toggles" => "toggle",
+            "logging" => "log",
+            "printing" | "printed" => "print",
+            "sampling" | "measurements" | "samples" | "measure" => "sample",
+            "mean" | "averaging" | "smoothed" | "smoothing" => "average",
+            "keys" | "key" => "key",
+            "reading" | "readings" => "read",
+            "bouncing" | "chatter" | "debouncing" | "debounced" => "debounce",
+            "clicked" | "click" | "clicks" | "presses" | "taps" => "press",
+            "reporting" | "reports" => "report",
+            "millivolt" | "millivolts" => "mv",
             n if n.starts_with(|c: char| c.is_ascii_digit()) => "#",
             word => word,
         };
@@ -336,13 +351,33 @@ fn paint(words: &[String], cx: &Context<'_>) -> Answer {
     let [choice] = choices.as_slice() else {
         return clarify("Choose one color, for example dim blue. For a sequence, specify the color order and interval.");
     };
-    if words.iter().any(|w| unsigned(w).is_some()) {
-        return clarify("Is the number a brightness, a pin or a duration? Specify a color and either dim or bright for this onboard example.");
-    }
+    let percents: Vec<_> = words.windows(2).filter(|p| p[1] == "percent").collect();
     let dim = words
         .iter()
         .any(|w| matches!(w.as_str(), "dim" | "faint" | "low" | "soft"));
-    let peak = if dim { 16 } else { 255 };
+    let quantities = words
+        .iter()
+        .filter(|w| w.starts_with(|c: char| c == '-' || c.is_ascii_digit()))
+        .count();
+    let peak =
+        match percents.as_slice() {
+            [p] if quantities == 1 && !dim => {
+                let Some(percent) = unsigned(&p[0]).filter(|n| *n <= 100) else {
+                    return clarify("Choose a whole brightness percentage between 0 and 100.");
+                };
+                (255 * percent + 50) / 100
+            }
+            [] if quantities == 0 => {
+                if dim {
+                    16
+                } else {
+                    255
+                }
+            }
+            _ => return clarify(
+                "Give one color and a brightness from 0 to 100 percent. Is this the onboard pixel?",
+            ),
+        };
     let [r, g, b] = choice.1.map(|value| (value * peak + 127) / 255);
     reply("Set the onboard pixel", "coach-color", Manner::Chip,
           format!("{} uses {}. I chose {peak} of 255 for the strongest channel. The kit handles the wire order.",
@@ -352,43 +387,120 @@ fn paint(words: &[String], cx: &Context<'_>) -> Answer {
 
 fn format_number(words: &[String]) -> Answer {
     let has = |term: &str| words.iter().any(|word| word == term);
-    let requested = [
-        (
-            "hex",
-            has("hexadecimal") || has("hex") || words.windows(2).any(|p| p == ["base", "16"]),
-        ),
-        ("bin", has("binary") || has("bin")),
-        ("oct", has("octal") || has("oct")),
-        ("dec", has("decimal") || has("dec")),
-    ];
-    let values: Vec<_> = words
-        .iter()
-        .enumerate()
-        .filter(|(at, _)| *at == 0 || words[*at - 1] != "base")
-        .filter_map(|(_, w)| unsigned(w))
-        .collect();
-    let [n] = values[..] else {
-        return clarify("Give one nonnegative whole number, such as 42, and the base to print.");
+    let mut width = None;
+    let mut value = None;
+    let mut bases = BTreeSet::new();
+    for (i, word) in words.iter().enumerate() {
+        let next = words.get(i + 1).map(String::as_str);
+        let before = i.checked_sub(1).map(|j| words[j].as_str());
+        if before == Some("base") {
+            match word.as_str() {
+                "16" => bases.insert("hex"),
+                "8" => bases.insert("oct"),
+                "2" => bases.insert("bin"),
+                "10" => bases.insert("dec"),
+                _ => return clarify("Choose base 2, 8, 10 or 16 for this example."),
+            };
+            continue;
+        }
+        match word.as_str() {
+            "hexadecimal" | "hex" => {
+                bases.insert("hex");
+            }
+            "octal" | "oct" => {
+                bases.insert("oct");
+            }
+            "binary" | "bin" => {
+                bases.insert("bin");
+            }
+            "decimal" | "dec" => {
+                bases.insert("dec");
+            }
+            _ => {}
+        }
+        if !word.starts_with(|c: char| c.is_ascii_digit() || c == '-') {
+            continue;
+        }
+        let suffix = ["-bit", "-digit"].iter().find_map(|s| word.strip_suffix(s));
+        if suffix.is_some()
+            || matches!(next, Some("digits" | "bits" | "places" | "characters"))
+            || before == Some("width")
+        {
+            let Some(size) = unsigned(suffix.unwrap_or(word)).filter(|n| (1..=32).contains(n))
+            else {
+                return clarify("Use a minimum width of 1 to 32 digits.");
+            };
+            if width.replace(size).is_some() {
+                return clarify("Give a single minimum width.");
+            }
+            continue;
+        }
+        if i > 0 && words[i - 1] == "of" && word == "0" && has("padded") {
+            continue;
+        }
+        let (digits, radix) = if let Some(n) = word.strip_prefix("0x") {
+            (n, 16)
+        } else if let Some(n) = word.strip_prefix("0b") {
+            (n, 2)
+        } else if let Some(n) = word.strip_prefix("0o") {
+            (n, 8)
+        } else {
+            (word.as_str(), 10)
+        };
+        let Ok(number) = u32::from_str_radix(digits, radix) else {
+            return clarify("Give one unsigned 32-bit integer, for example 42, 0x2A or 0b101010.");
+        };
+        if value.replace(number).is_some() {
+            return clarify(
+                "Which number is the value? Name a width separately, for example 8 digits.",
+            );
+        }
+    }
+    let Some(n) = value else {
+        return clarify("Which integer should I print?");
     };
-    let active: Vec<_> = requested
-        .into_iter()
-        .filter(|(_, on)| *on)
-        .map(|(base, _)| base)
-        .collect();
-    let (code, printed) = match active.as_slice() {
-        ["hex"] if has("lowercase") => (format!("println!(\"{{:x}}\", {n}_u32);"), format!("{n:x}")),
-        ["hex"] => (format!("println!(\"{{}}\", hex({n}_u32));"), format!("{n:X}")),
-        ["bin"] => (format!("println!(\"{{}}\", bin({n}_u32));"), format!("{n:b}")),
-        ["oct"] => (format!("println!(\"{{}}\", oct({n}_u32));"), format!("{n:o}")),
-        ["dec"] => (format!("println!(\"{{}}\", dec({n}_u32));"), n.to_string()),
-        _ => (format!("let n = {n}_u32;\nprintln!(\"{{}} {{}} {{}} {{}}\", dec(n), hex(n), bin(n), oct(n));"),
-              format!("{n} {n:X} {n:b} {n:o}")),
+    if width.is_none() && (has("padded") || has("padding") || has("width")) {
+        return clarify("How many digits should the padded result have?");
+    }
+    if has("signed") || has("bytes") || has("truncate") {
+        return clarify("I can format an unsigned number without truncating it. Do you need a particular signed width or byte order?");
+    }
+    let width = width.unwrap_or(0) as usize;
+    let (code, output) = if bases.len() == 1 {
+        let base = *bases.iter().next().unwrap();
+        let (format, output) = match base {
+            "hex" if has("lowercase") => ("x", format!("{n:0width$x}")),
+            "hex" => ("X", format!("{n:0width$X}")),
+            "bin" => ("b", format!("{n:0width$b}")),
+            "oct" => ("o", format!("{n:0width$o}")),
+            _ => ("", format!("{n:0width$}")),
+        };
+        let code = if width > 0 {
+            format!("println!(\"{{:0{width}{format}}}\", {n}_u32);")
+        } else if format == "x" {
+            format!("println!(\"{{:x}}\", {n}_u32);")
+        } else {
+            format!("println!(\"{{}}\", {base}({n}_u32));")
+        };
+        (code, output)
+    } else if width == 0 && (bases.len() == 4 || has("bases")) {
+        (format!("let n = {n}_u32;\nprintln!(\"{{}} {{}} {{}} {{}}\", dec(n), hex(n), bin(n), oct(n));"),
+            format!("{n} {n:X} {n:b} {n:o}"))
+    } else {
+        return clarify("Choose one output base, or request all four without a width.");
     };
     reply(
         "Format the number",
         "coach-format",
         Manner::Count,
-        format!("Serial output: {printed}"),
+        format!(
+            "Serial output: {output}{}",
+            if width > 0 {
+                ". Width pads with zeros, it never drops digits."
+            } else {
+                ""
+            }
+        ),
         code,
         "time-and-printing",
         true,
@@ -459,70 +571,6 @@ fn current(words: &[String]) -> Answer {
           "lab-small-readings", false)
 }
 
-fn schedule(cx: &Context<'_>, words: &[String], timers: &[Interval], station: bool) -> Answer {
-    if !cx.board.can_build() || cx.board.led.is_none() {
-        return board_note(
-            cx,
-            "Use a buildable kit profile with an LED before adding a timer.",
-        );
-    }
-    let button = words
-        .iter()
-        .any(|w| matches!(w.as_str(), "switch" | "button" | "pushbutton"));
-    let mut extra = String::new();
-    if button && cx.board.button.is_none() {
-        extra.push_str(" Check the kit pin map for the external BUTTON input. Do not use a boot strap as an ordinary switch.");
-    }
-    let button_code = if button {
-        "    if board.button.was_pressed() {\n        println!(\"pressed\");\n    }\n"
-    } else {
-        ""
-    };
-    if station {
-        let [a, b] = timers else {
-            return clarify("Give two intervals. For example: sample the analog pin every 50 ms and toggle the LED every 400 ms.");
-        };
-        let sample_word = |word: &str| {
-            matches!(
-                word,
-                "sample" | "analog" | "adc" | "knob" | "potentiometer" | "voltage" | "read"
-            )
-        };
-        let lamp_word = |word: &str| {
-            matches!(
-                word,
-                "blink" | "flash" | "toggle" | "heartbeat" | "led" | "light"
-            )
-        };
-        let first_job = words[..a.at]
-            .iter()
-            .rev()
-            .find(|w| sample_word(w) || lamp_word(w));
-        let second_job = words[a.at + 1..b.at]
-            .iter()
-            .rev()
-            .find(|w| sample_word(w) || lamp_word(w));
-        let (sample, light) = match (first_job, second_job) {
-            (Some(x), Some(y)) if sample_word(x) && lamp_word(y) => (a.ms, b.ms),
-            (Some(x), Some(y)) if lamp_word(x) && sample_word(y) => (b.ms, a.ms),
-            _ => return clarify("Which interval belongs to sampling and which to the LED? Put each task before its interval."),
-        };
-        let code = format!("let mut input = board.analog(ANALOG);\nlet mut sample = Every::ms({sample});\nlet mut light = Every::ms({light});\nloop {{\n    if sample.is_due() {{\n        println!(\"{{}} mV\", input.milVolts());\n    }}\n    if light.is_due() {{\n        board.led.toggle();\n    }}\n{button_code}}}");
-        return reply("Two independent schedules", "coach-station", Manner::Time,
-                     format!("Replace the main loop after Board::start(). Use a valid signal on ANALOG. Sample every {sample} ms, toggle every {light} ms.{} Print and conversion time still count against each deadline.{extra}",
-                             if button { " Each new button press prints once." } else { "" }),
-                     code, "every-so-often", false);
-    }
-    let [timer] = timers else {
-        return clarify("Give one toggle interval in milliseconds or seconds. If you want a full on/off cycle, say which half is on.");
-    };
-    let interval = timer.ms;
-    let code = format!("let mut light = Every::ms({interval});\nloop {{\n    if light.is_due() {{\n        board.led.toggle();\n    }}\n{button_code}}}");
-    reply("Blink without blocking", "coach-timer", Manner::Time,
-          format!("Replace the main loop after Board::start(), not inside it. Toggle every {interval} ms. The full on/off cycle takes {} ms.{extra}", u64::from(interval)*2),
-          code, "every-so-often", false)
-}
-
 fn telemetry(cx: &Context<'_>, timers: &[Interval]) -> Answer {
     if cx.board.family.key() != "esp" || !cx.board.can_build() {
         return board_note(cx, "This version targets ESP with an established Wi-Fi stack. Which network interface and socket library do you have?");
@@ -553,6 +601,45 @@ let mut due = Every::ms({interval});
     reply("WebSocket telemetry: the sampling stage", "coach-socket", Manner::Radio,
           format!("{}: send one 4-byte, big-endian u32 sample every {interval} ms. In a browser use binaryType = 'arraybuffer' and new DataView(event.data).getUint32(0, false). This is an adapter, not a complete Wi-Fi client or server. The last line is illustrative. Use a bounded send queue and reconnect on errors. Which sensor, WebSocket library and client/server role are you using?", cx.board.name),
           code, "lab-ws-graph", false)
+}
+
+/// Form a fresh program only from trusted generator output, never from a note or
+/// the student's text. Syntax validation is not claimed as a target build.
+pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<super::Practice> {
+    if !board.can_build() || !crate::project::has_kit(board) || answer.more.trim().is_empty() {
+        return None;
+    }
+    match answer.voice.as_deref()? {
+        "ask/coach-blink" | "ask/coach-timer" | "ask/coach-station" | "ask/coach-current"
+        | "ask/coach-format" | "ask/coach-decimal" | "ask/coach-color" | "ask/how-every"
+        | "ask/how-threshold" | "ask/millis-pattern" | "ask/debounce" | "ask/how-scale" => {}
+        _ => return None,
+    }
+    let body = &answer.more;
+    let binding = if body.contains("board.") {
+        "mut board"
+    } else {
+        "_board"
+    };
+    let mut code = format!(
+        "//! Lia practice for {}. Check the wiring and press Verify.\n#![no_std]\n#![no_main]\n\nuse liyab::prelude::*;\n\n#[entry]\nfn main() -> ! {{\n    let {binding} = Board::start();\n",
+        board.name);
+    for line in body.lines() {
+        if !line.is_empty() {
+            code.push_str("    ");
+        }
+        code.push_str(line);
+        code.push('\n');
+    }
+    if !body.lines().any(|line| line == "loop {") {
+        code.push_str("    // Keep the result. Do not repeat the exercise.\n    loop {\n        wait_ms(1000);\n    }\n");
+    }
+    code.push_str("}\n");
+    syn::parse_file(&code).ok()?;
+    Some(super::Practice {
+        board_id: board.id,
+        code,
+    })
 }
 
 /// Require evidence for every supported task. A trained label is never permission
@@ -615,9 +702,6 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         "bases",
     ]);
     if display && radix && has_number && !any(&["i2c", "wire", "rgb", "neopixel"]) {
-        if any(&["padding", "padded", "signed", "width", "bytes"]) {
-            return Some(clarify("Give the integer's bit width, output base and required number of digits before formatting."));
-        }
         return Some(format_number(&words));
     }
     let pixel = any(&["rgb", "pixel", "neopixel", "ws2812"]);
@@ -631,7 +715,6 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         "heartbeat",
         "pulse",
     ]);
-    let button = any(&["switch", "button", "pushbutton"]);
     let analog = any(&["analog", "potentiometer", "adc", "knob", "voltage"]);
     let web = any(&["websocket", "websockets"])
         && any(&[
@@ -643,9 +726,6 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         .any(|w| w.ends_with("hz") || w.ends_with("hertz"))
         && (blink_word || pixel || any(&["led", "light"]))
         && !web;
-    if !rate && !web && !blink_word && !pixel && !(intent == "pixel" && any(&["dim", "bright"])) {
-        return None;
-    }
     if let Some(board) = crate::boards::all()
         .iter()
         .find(|b| b.id != cx.board.id && b.id.len() >= 6 && words.iter().any(|word| word == b.id))
@@ -664,13 +744,32 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
             "Select an ESP32-C3 profile to match the question.",
         ));
     }
+    if any(&["pico"]) && (blink_word || pixel || analog) {
+        if any(&["w", "2"]) && (normalized.contains("pico w") || normalized.contains("pico 2")) {
+            return Some(board_note(cx, "Pico W and Pico 2 need their own board support. Do not substitute an original Pico build."));
+        }
+        if cx.board.id != "pico" {
+            return Some(board_note(
+                cx,
+                "Your question names the Pico. Select its profile before generating code.",
+            ));
+        }
+    }
+    if let Some(answer) = planner::solve(&words, cx, intent) {
+        return Some(answer);
+    }
+    if !rate && !web && !blink_word && !pixel && !(intent == "pixel" && any(&["dim", "bright"])) {
+        return None;
+    }
     if rate {
         return Some(frequency(cx, &words));
     }
     if (pixel || intent == "pixel")
         && !blink_word
         && !web
-        && any(&["dim", "bright", "low", "neopixel", "pixel", "ws2812"])
+        && any(&[
+            "dim", "bright", "low", "neopixel", "pixel", "ws2812", "percent",
+        ])
         && !text.contains('(')
     {
         if any(&[
@@ -691,15 +790,6 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     };
     if web {
         return Some(telemetry(cx, &durations));
-    }
-    if blink_word
-        && (analog || button || any(&["nonblocking", "blocking", "without"]) || intent == "timer")
-        && !durations.is_empty()
-    {
-        if n.is_some() || any(&["pause", "stop", "toggle-button", "fade", "interrupt"]) {
-            return Some(clarify("Should the button stop, pause or just report a press? Specify the behavior before combining the tasks."));
-        }
-        return Some(schedule(cx, &words, &durations, analog));
     }
     if let Some(times) = n {
         if times == 3 && durations.is_empty() {
@@ -815,7 +905,7 @@ mod tests {
             (c3, "How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?",
              &["Every::ms(250)", "send_binary", "not a complete", "client/server role"]),
             (c3, "How do I blink an LED every 250 ms without blocking the button?",
-             &["Every::ms(250)", "board.button.was_pressed()", "500 ms"]),
+             &["Every::ms(250)", "board.button.is_pressed()", "500 ms"]),
             (rp, "What does microsec() return?", &["microsec() -> u64"]),
             (rp, "What is the difference between dec(42) and temperature.dec()?",
              &["dec(42)", "temperature.dec()", "f32"]),
@@ -884,7 +974,8 @@ mod tests {
             response
         );
         assert!(response.more.contains("light = Every::ms(650)"));
-        assert!(response.more.contains("was_pressed"));
+        assert!(response.more.contains("button.is_pressed()"));
+        assert!(!response.more.contains("was_pressed()"));
         assert!(!response.more.contains("wait_ms"));
         assert!(!response.put, "a second loop cannot be blindly inserted");
         let pixel = ask_for("show a dim blue neopixel on the RP2040-Zero", "pico");

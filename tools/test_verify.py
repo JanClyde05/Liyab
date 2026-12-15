@@ -92,6 +92,14 @@ class Guardrails(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.parse_build(wrong, cases)
 
+    def test_correct_diagnostics_can_explain_what_was_wrong(self):
+        cases = {'functions/two': (None, ('E0061', 25))}
+        expected = '  ok    functions / two   fails as it should: [E0061] line 25: This function is given the wrong number of things'
+        v.parse_build(expected, cases)
+        for prefix in ('  WRONG functions / two', '  FAILS functions / two'):
+            with self.assertRaises(ValueError):
+                v.parse_build(prefix + '\n' + expected, cases)
+
     def test_samples_must_cover_the_catalog_without_warnings(self):
         cases = {'recipes': ('recipes-check', 44)}
         row = 'test board: 44 recipes, 0 warnings, ok=true'

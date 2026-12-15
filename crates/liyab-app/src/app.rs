@@ -148,6 +148,8 @@ pub enum Pending {
     File(PathBuf),
     /// A new sketch, and what it starts as.
     New(String),
+    /// A new, separate practice sketch made by the offline coach.
+    Coached(liyab_core::tutor::Practice),
     /// A lesson to open, by its id.
     Lesson(String),
     /// Closing Liyab.
@@ -167,7 +169,7 @@ impl Pending {
             Pending::Sketch(path) | Pending::File(path) => {
                 format!("{} is about to take its place in the editor.", name(path))
             }
-            Pending::New(_) => "A new sketch is about to take its place in the editor.".to_string(),
+            Pending::New(_) | Pending::Coached(_) => "A new sketch is about to take its place in the editor.".to_string(),
             Pending::Lesson(_) => "A lesson is about to take the editor.".to_string(),
             Pending::Leave => "Liyab is about to close.".to_string(),
         }
@@ -922,6 +924,7 @@ impl App {
             }
             Pending::File(path) => self.open_from(&path),
             Pending::New(kind) => self.new_sketch_as(&kind),
+            Pending::Coached(draft) => self.open_coached_sketch(draft),
             Pending::Lesson(id) => self.open_lesson(&id),
             Pending::Leave => self.leave(ctx),
         }
@@ -1282,6 +1285,41 @@ impl App {
     /// A new sketch, as File, New sketch and Ctrl+N make it: the bare frame, with no
     /// program in it yet. The owner asked for that on 15 December 2026, as the Arduino
     /// IDE has it: the blink program had to be taken out before anything was written.
+    /// Copy a complete generated exercise to a new file, never into an existing
+    /// program's loop. Recheck the board and lesson even after a save prompt.
+    pub(crate) fn open_coached_sketch(&mut self, draft: liyab_core::tutor::Practice) {
+        if draft.board_id != self.board.id {
+            self.note("The board changed. Ask Lia again for this profile.".to_owned());
+            return;
+        }
+        if self.lesson.is_some() {
+            self.note("Leave the lesson before opening a practice sketch.".to_owned());
+            return;
+        }
+        if self.asks_first(Pending::Coached(draft.clone())) {
+            return;
+        }
+        let path = self.free_name("lia-practice");
+        let write_new = || -> std::io::Result<()> {
+            use std::io::Write;
+            if let Some(folder) = path.parent() {
+                std::fs::create_dir_all(folder)?;
+            }
+            let mut file = std::fs::File::create_new(&path)?;
+            file.write_all(draft.code.as_bytes())?;
+            file.sync_all()
+        };
+        match write_new() {
+            Ok(()) => {
+                self.show_sketch(&path, draft.code);
+                self.note(format!("Created {}.rs. Read it and press Verify before using a board.", self.buffer.name));
+                let now = self.now();
+                self.studio.fidget(Pose::Paper, now, 2.2);
+            }
+            Err(problem) => self.note(format!("Could not create a new practice sketch: {problem}")),
+        }
+    }
+
     pub fn new_sketch(&mut self) {
         self.new_sketch_as("frame");
     }
@@ -3038,6 +3076,13 @@ impl App {
                     }
                     // The button under an answer in Ask that puts its lines into the
                     // sketch: only where the lines are whole.
+                    "answer-sketch" => match self.studio.reply.as_ref().and_then(|r| r.practice.clone()) {
+                        Some(draft) => {
+                            self.open_coached_sketch(draft);
+                            true
+                        }
+                        None => false,
+                    },
                     "answer-put" => match self.studio.reply.clone() {
                         Some(reply) if reply.put && !reply.more.trim().is_empty() => {
                             self.put_lines_in(reply.more.trim_matches('\n'));

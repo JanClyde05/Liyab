@@ -150,3 +150,124 @@ dht	where is the chip select on a DHT sensor
 dht	DHT11 over SPI or i2c
 dht	wire dht22 on a serial bus
 dht	i2c address of DHT22
+# Round 3: bounded programs, measurements, numeric formatting and negative controls.
+smooth	rolling average of the last six ADC results
+smooth	smooth my noisy analog sensor over a sliding window
+smooth	track a moving mean from a potentiometer
+smooth	low pass my voltage using 12 readings
+smooth	maintain a circular buffer of analog samples
+smooth	average my knob in groups of 10
+smooth	show the running average in millivolts
+smooth	need a sliding mean of the adc pin every second
+smooth	average over the latest sixteen samples without waiting
+smooth	rolling mean for my analog meter
+smooth	how to smooth a stream of ADC readings
+smooth	filter a noisy potentiometer value with the last 32 readings
+smooth	sample the potentiometer then display the smoothed value
+smooth	compute a moving average with a ring buffer
+smooth	smooth the light sensor with a window of eight measurements
+smooth	periodic analog averaging without heap allocation
+hysteresis	analog hysteresis and a status light
+hysteresis	two voltage limits so the led does not flicker
+hysteresis	on above a high threshold and off below a low threshold
+hysteresis	switch when the knob crosses two boundaries
+hysteresis	a high and low trip level in millivolts
+hysteresis	prevent flickering around the analog threshold
+hysteresis	turn on past 1700 mv and release at 1400 mv
+hysteresis	alarm led with 2 voltage thresholds
+hysteresis	drive an indicator using a hysteresis gap
+hysteresis	keep the previous LED state between the limits
+hysteresis	a dead band between on and off for an ADC
+hysteresis	use 2.6 volts as the on level and 1.1 as the off level
+hysteresis	turn the warning lamp off below the lower limit
+hysteresis	debounce an analog threshold with hysteresis
+tally	keep a total of stable presses
+tally	count clicks and report them
+tally	tally how often a switch closes
+tally	button counter ignoring repeated edges
+tally	add one to the total per press
+tally	show a count of taps on serial
+tally	increment a counter on a pushbutton edge
+tally	how many presses were made
+tally	keep a running count of switch presses
+tally	periodically log the click count
+tally	show the counter every time I tap the button
+tally	record the number of button activations
+debounce	remove button chatter with no blocking calls
+debounce	debounce my pushbutton using a clock
+debounce	filter switch bounces
+debounce	button is noisy and a tap triggers twice
+debounce	stable press after 18 milliseconds
+debounce	wait for stable input without sleeping
+debounce	ignore short glitches on the key
+debounce	software debounce with no waits
+debounce	switch has multiple rising edges on one push
+debounce	fix contact bounce with elapsed time
+debounce	a bouncing tactile switch
+debounce	handle button noise without a delay loop
+debounce	respond when button has stayed pressed
+debounce	nonblocking debounce example
+adc-scale	raw 12 bit count to millivolts
+adc-scale	scale an eight bit analog value to mV
+adc-scale	get the voltage from a raw converter code
+adc-scale	convert counts to volts using the reference
+adc-scale	calculate millivolts for a raw ADC reading
+adc-scale	reference voltage and number of bits
+adc-scale	what is the reading from a 3 V 12 bit converter
+adc-scale	scale a ten bit count with integer math
+adc-scale	convert 16-bit ADC output to mv
+adc-scale	raw sample conversion code
+adc-scale	integer conversion of ADC steps to millivolts
+adc-scale	resolution of my unscaled analog readings
+burst	finite pulse sequence without blocking
+burst	three LED blinks using elapsed time not delays
+burst	flash five times but still check for button events
+burst	blink 11 times asynchronously
+burst	nonblocking burst of six pulses
+burst	timed LED pattern with unequal high and low phases
+burst	keep the program responsive during a finite blink sequence
+burst	repeat a blink with microsecond phases
+burst	a pulse train without waiting
+burst	pulse seven times while reading input
+burst	stop after four nonblocking flashes
+burst	ten LED pulses using a state machine
+station	average the ADC on a schedule and update the LED separately
+station	two rates for sampling and serial reporting
+station	periodically log my analog values with a pause button
+station	sample a potentiometer at one rate and print at another
+station	multi rate sensor station with a toggle button
+station	read analog independently of the heartbeat and publish the average
+station	hold measurements when the user presses the switch and continue on next press
+station	combine button handling with an ADC and a status lamp
+station	sample faster than the serial monitor reports
+station	perform measurement and logging on different clocks
+base	show hex 0xff as a binary byte
+base	format the number with leading zeros
+base	four digit uppercase hexadecimal output
+base	convert a binary literal to decimal
+base	convert an octal literal into hexadecimal
+base	print 0b1110 padded with zeros
+base	print binary using 16 bits
+base	print with zero padding and a minimum width
+pixel	a green neopixel at one quarter brightness
+pixel	onboard pixel with brightness of 30 percent
+pixel	color my built in RGB light at half power
+pixel	blue pixel at 40 percent intensity
+pixel	set RGB LED brightness to a percentage
+pixel	neopixel purple with low brightness
+other	where is the step through button
+other	where is the debug menu in Liyab
+other	finding a debugger in the editor
+other	can you explain the debugger
+other	where is the option to step into my function
+other	which button starts debugging
+other	which port should I choose
+other	why do two mutable references conflict
+other	what is no_std
+other	the compiler cannot match these types
+other	does this target have an adc pin
+other	how can I make a library
+other	where is my saved program
+other	help with the next step of my lesson
+other	explain E0308
+other	why did upload fail

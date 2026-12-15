@@ -257,15 +257,11 @@ def host(run: Path, release: Path, env: dict) -> dict:
     check(code == 0 and number and int(number[1]) >= 15, 'verifier self-test failed; see guardrails.log')
     counts['guardrails'] = int(number[1])
     counts['contrast'] = palette_contrast()
-    code, model_log = execute([sys.executable, TOOLS / 'check_models.py'], ROOT, env,
-                              run / 'models.log', 300)
-    check(code == 0 and 'host models passed' in model_log, 'model outputs failed; see models.log')
-    counts['model_outputs'] = int(model_log.split()[0])
     for name, args, floor in (
         ('kit', ['test', '--manifest-path', CORE / 'kit' / 'Cargo.toml',
                  '--target-dir', SCRATCH / 'kit-target'], 29),
         ('build', ['build', '--release', '--workspace', '-j', '3'], 0),
-        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 306),
+        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 317),
     ):
         code, log = execute(['cargo', *args, '--frozen'], ROOT, env, run / (name + '.log'), 3600)
         check(code == 0, f'{name} failed, see {name}.log')
@@ -273,6 +269,12 @@ def host(run: Path, release: Path, env: dict) -> dict:
             counts[name] = check_tests(log, floor)
         else:
             check(not re.search(r'^warning(?:\[.+?\])?:', log, re.M), 'build warnings in build.log')
+    # The practice harness asks the compiled checker for real answers. It cannot run
+    # before a clean checkout builds this exact binary, or against a stale executable.
+    code, model_log = execute([sys.executable, TOOLS / 'check_models.py'], ROOT, env,
+                              run / 'models.log', 300)
+    check(code == 0 and 'host models passed' in model_log, 'model outputs failed; see models.log')
+    counts['model_outputs'] = int(model_log.split()[0])
     for item in ('liyab.exe', 'liyab-check.exe'):
         counts[item] = sha(release / item)
     return counts
@@ -497,7 +499,7 @@ def expected_cases(catalog: dict, board: str, action: str, selectors: list[str])
 
 def parse_build(log: str, cases: dict) -> None:
     """Fail closed on missing or duplicate labels, unexpected warnings and unrelated errors."""
-    check(cases and not re.search(r'(?im)\b(?:WRONG|FAILS(?! as it should)|ok=false)\b|'
+    check(cases and not re.search(r'(?im)^\s*(?:WRONG|FAILS)\b|\bok=false\b|'
                                   r'\b[1-9]\d* warnings|^\s*warning:|^\s*error:|panicked at', log),
           'build failure, missing selection, or diagnostic drift')
     seen = []

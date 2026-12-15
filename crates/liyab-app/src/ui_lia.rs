@@ -774,6 +774,27 @@ impl App {
                 ui.add_space(3.0);
             }
         }
+        if let Some(draft) = &reply.practice {
+            let same_board = self.board.id == draft.board_id;
+            let available = same_board && self.lesson.is_none();
+            let caption = if !same_board {
+                "Board changed. Ask again."
+            } else if self.lesson.is_some() {
+                "Leave the lesson to start a sketch."
+            } else {
+                "Separate file. Not yet verified."
+            };
+            ui.horizontal_wrapped(|ui| {
+                let button = widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Primary, available)
+                    .on_hover_text("Create a complete kit program in a new file. No upload.");
+                self.places.insert("answer.sketch", button.rect);
+                if available && button.clicked() {
+                    self.open_coached_sketch(draft.clone());
+                }
+                widgets::words(ui, caption, theme::body(11.0), theme::TEXT_DIM);
+            });
+            ui.add_space(4.0);
+        }
         self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
         if !reply.also.is_empty() {
             ui.add_space(6.0);

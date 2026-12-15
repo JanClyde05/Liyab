@@ -68,7 +68,7 @@ fn main() -> ! {
 
     // A name for a value that stays what it is.
     let pause = 500;
-
+    println!("Starting pause: {} ms", pause);
     // A name for a value that changes: `mut` says so.
     let mut blinks = 0;
 
@@ -100,7 +100,7 @@ fn main() -> ! {
 
     // A name for a value that stays what it is.
     let pause = 500;
-
+    println!("Starting pause: {} ms", pause);
     // A name for a value that changes: `mut` says so.
     let mut blinks = 0;
 

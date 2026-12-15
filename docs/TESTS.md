@@ -11,6 +11,35 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Training round 3, 16 December 2026
+
+The first fully voiced candidate in this round passed the quick release checks. After a
+lesson correction, run `20261216-013017` produced SHA256 `c3b7cb99303c19a7bc6a4996c3350fa6ad0533dae29306aa42d72bb91a90c00e`.
+The test plan separates the compiler, numerical behavior, routing and the actual UI.
+
+| Area | Result | Boundary |
+|---|---|---|
+| Offline routing | 270 reviewed questions in 17 families and 107 phrases in six timing roles. Matched 33 of 33 older and 30 of 32 additional intent labels, plus 25 of 26 timing roles. | Small fixed holdouts, not general accuracy. The new families were not all available in round 2. |
+| Development probes | One of 17 met all expectations on the previous checker. All 17 did on this one, including three requests for clarification or a warning and a debugger answer. | Problem-finding set, not a blind benchmark. |
+| Release checks | 317 workspace tests, 29 kit tests, 16 verifier tests. 401 lessons, 384 quizzes, 2,886 program and manifest parses. 24 Ask checks and 10 debugger profiles. | Parsing is not linking or physical verification. |
+| Host compilation | 62 model outputs, 72 generated snippets, 71 complete starter bodies. Seven bounded schedules and the conversion examples matched their oracles. | The binary WebSocket callback needs a transport. It did not get a New sketch action. Entry names and the device attribute were adapted for the host. |
+| Target builds | C3 Super Mini: paused rolling average with alarm (65 kB), nonblocking finite blink (59 kB). Zero: 20 Hz and a separate light timer (44 kB). Blue Pill: debounced count (15 kB). Each linked with zero warnings. | Rechecked each submitted body against this checker. No USB, real measurements, network or uploads. |
+| Window | Script 30 passed at 1280x720, 1366x705, 1100x620 and 960x540. 124 checks, 28 fresh decoded captures. Cancel kept an unsaved edit. A second attempt made a new file. | Tested this flow only. The smallest window requires scrolling for a long answer. |
+| Voice | All 2,402 steps, 601 Ask lines and 40 short lines packed. Matched 3,043 captions and decoded clips. The 946 new recognition entries completed. 3,042 ordinary clips had mean similarity 0.996, lowest 0.79, none flagged. The names are checked separately. | Recorded method, not a recording of every numeric variant. No loudspeaker playback or human review. |
+
+**Retained misses.** “Let the switch stabilize without blocking” was scored as a timer,
+not debounce. “A burst of 12 flashes while staying responsive” scored as an ordinary blink.
+“Log those samples” chose sampling over reporting. Do not add these test sentences to training.
+
+The older main-branch firmware job stopped after 1,848 of 2,280 cases were processed. Six
+batches tripped on the word “wrong” in a correct error explanation. Re-parsing those six
+saved outputs passed after checking status words at the start of the row instead. Two C3
+batches had a real extra unused-assignment warning. On this feature branch the initial pause
+is printed before the loop. The local C3 Super Mini rerun built both correct examples with
+zero warnings and found E0384 at line 25 and E0308 at line 21 on the two intended errors.
+The student repair with `let mut` was also checked separately. That is not a rerun of the
+full matrix. The old job's failure and receipts are unchanged.
+
 ## Curriculum and coaching preview, 15 December 2026
 
 The original verification run continues against its own source. These results refer to

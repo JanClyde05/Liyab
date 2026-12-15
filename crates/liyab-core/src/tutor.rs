@@ -37,6 +37,14 @@ pub struct Context<'a> {
     pub lesson: Option<(&'static lessons::Lesson, usize)>,
 }
 
+/// An entire, self-contained kit program. This is separate from `more`, which
+/// can also be an excerpt, an explainer or an unfinished transport adapter.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Practice {
+    pub board_id: &'static str,
+    pub code: String,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Answer {
     pub title: String,
@@ -63,6 +71,8 @@ pub struct Answer {
     /// Whether the lines of `more` are whole, and can be put into the sketch as they
     /// stand.
     pub put: bool,
+    /// A new file is offered only for a complete coach-generated program.
+    pub practice: Option<Practice>,
 }
 
 impl Answer {
@@ -903,7 +913,8 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
         return note_answer(note);
     }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
-    if let Some(answer) = coach::compose(question, &cx) {
+    if let Some(mut answer) = coach::compose(question, &cx) {
+        answer.practice = coach::practice(&answer, cx.board);
         return answer;
     }
     // The Liyab libraries come first: a part or a word of theirs is answered from their

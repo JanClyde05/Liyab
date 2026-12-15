@@ -28,8 +28,39 @@ ask Sample analog every 100 ms and toggle the LED every 650 ms while checking a 
 wait 0.7
 expect ask let mut sample = Every::ms(100);
 expect ask let mut light = Every::ms(650);
-expect ask button.was_pressed()
+expect ask button.is_pressed()
 shot scratch\shots\30-two-jobs.png
+# Check a complete practice sketch with a real pending-save decision.
+ask-to-save
+select end 1
+type-here  Keep this change.
+wait 0.4
+expect editor Keep this change.
+ask Average 4 analog samples every 20 ms. Switch the LED on above 2.4 V and off below 1.7 V. Report the average every 500 ms. Use the button to pause and resume.
+wait 0.7
+expect ask [0_u32; 4]
+expect ask mv > 2400
+expect ask mv < 1700
+expect ask let mut report = Every::ms(500);
+expect ask paused = !paused;
+shot scratch\shots\30-monitor-ask.png
+do answer-sketch
+wait 0.4
+expect box Save your changes?
+box-close
+wait 0.4
+expect editor Keep this change.
+do answer-sketch
+wait 0.4
+box-other
+wait 0.5
+expect editor use liyab::prelude::*;
+expect editor let mut input = board.analog(ANALOG);
+expect editor let mut sample = Every::ms(20);
+expect editor if raw != stable
+expect editor latest = Some(mv);
+expect file a sketch, kept in
+shot scratch\shots\30-monitor-sketch.png
 ask How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?
 wait 0.7
 expect ask not a complete

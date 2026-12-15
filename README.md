@@ -18,7 +18,13 @@ driver. Created by Jan Clyde T. Talosig.
 [Course, research and improvement procedure](docs/COURSE-AND-LIA.md). The course now
 covers the 401 planned topics. A workshop is a short worked case, quiz and exercise,
 not a claim that an unsupported chip can be flashed. The voice icon means a recording
-is present. Read means the step is available as text. The full voice release is separate.
+is present. Read means the step is available as text. The local training preview now has
+all 3,043 recordings. The bank is not committed to Git.
+
+**Ask Lia, then start a separate sketch.** Try “Read the knob at 20 Hz, smooth it using a
+5 sample moving average and blink the LED every 900 ms.” Lia separates the two clocks and
+can open her proposed program in a fresh file. Check it and press Verify before using hardware.
+[See the new training and behavioral tests](docs/COURSE-AND-LIA.md#round-3-building-a-complete-sketch).
 
 | | |
 |---|---|
@@ -254,8 +260,9 @@ have such an explanation.
 
 ![An error, explained](docs/pictures/error-explained.png)
 
-**Ask answers without the internet, and aloud.** It is not a language model and it makes
-nothing up. The box is empty until you type in it. Lia thinks for a moment, and then she
+**Ask answers without the internet, and aloud.** Two small supervised classifiers,
+reviewed notes and bounded Rust generators are used instead of a general language model.
+The box is empty until you type in it. Lia thinks for a moment, and then she
 says the answer: the picture of her draws back to show her hands, her mouth follows her
 voice, and she holds herself by what the answer is about, counting on her fingers, pointing
 at code, warning. What only a screen can carry, a few lines of a program, is shown under
@@ -685,7 +692,7 @@ four, so her picture is 40 pixels wide and 64 high.
 ![Her 62 poses, as her crate draws them](docs/pictures/lia-poses.png)
 
 The original steps and coaching clips are recorded locally with Kokoro. The 936 new
-workshop captions are rendered progressively. A full pack contains 3,043 clips,
+workshop captions have been rendered. A full pack contains 3,043 clips,
 including 601 Ask lines and 40 short reactions. Text remains readable even where a
 recording is not yet available. `tools/make_lia.py` produces the bank and
 `tools/check_voice.py` checks recording-specific evidence. No speaker playback is

@@ -1,0 +1,109 @@
+# Action attached to a duration. No numeric values or held-out probes.
+sample	sample the ADC
+sample	sample analog
+sample	read the knob
+sample	read voltage
+sample	take a measurement
+sample	measure the signal
+sample	poll the potentiometer
+sample	sample sensor data
+sample	collect an ADC reading
+sample	conversion rate
+sample	capture analog input
+sample	acquire samples
+sample	sample the analog pin
+sample	poll this voltage
+sample	read ANALOG pin
+sample	sample period
+sample	get a new measurement
+sample	average readings
+sample	sample the photosensor
+sample	analog sampling rate
+sample	read input
+report	print results
+report	display the average
+report	report the value
+report	print the total
+report	send to serial
+report	log the mean
+report	output data
+report	write a status line
+report	report how many
+report	show the reading
+report	log to the monitor
+report	report interval
+report	log ADC values
+report	print average millivolts
+report	print the count
+report	serial output
+report	send a report
+report	report the filtered voltage
+report	print samples
+report	print to USB
+light	toggle the led
+light	blink the light
+light	heartbeat indicator
+light	toggle board led
+light	flash a status light
+light	blink once
+light	status led change
+light	heartbeat period
+light	pulse a light
+light	alternate the LED state
+light	LED toggle interval
+light	heartbeat LED
+light	blink status indicator
+light	flash the LED
+light	toggle light output
+light	blink a lamp
+debounce	debounce interval
+debounce	filter bouncing contacts
+debounce	keep button stable
+debounce	stable input
+debounce	debounce the switch
+debounce	button debounce period
+debounce	ignore chatter
+debounce	contact bounce
+debounce	debounce for
+debounce	after stable button
+debounce	require stability
+debounce	bounce filter
+debounce	settling time
+debounce	stable for
+debounce	debounced press
+debounce	filter taps
+on	on
+on	on time
+on	stay on
+on	led on
+on	keep light on
+on	lit
+on	high pulse
+on	active phase
+on	high
+off	off
+off	off time
+off	stay off
+off	led off
+off	keep light off
+off	dark
+off	low phase
+off	inactive phase
+off	low
+# Second pass: filter objects, signal labels and stability.
+report	print the filtered signal
+report	emit the reading
+report	write the current average
+report	report on changes
+report	print the moving mean
+report	show current sensor results
+report	log the current voltage
+report	print a filtered sample
+light	toggling the LED
+light	changing a heartbeat
+light	heartbeat toggle
+light	lighting the indicator
+debounce	debounce button input
+debounce	press stabilization period
+debounce	settle the input
+debounce	debounce delay

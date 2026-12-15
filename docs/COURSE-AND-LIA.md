@@ -49,14 +49,12 @@ reasoning, design or bench-planning exercises. In total: 2,402 steps and 384 qui
 
 ### What is voiced
 
-The course can be read offline. A workshop with a missing recording displays Read on that
-step. Playback is offered only for a real clip. A presentation badge is not evidence of
-speech. Existing clips retain their original keys. Ten new coaching lines explain the
-methods; the exact numbers and generated code stay on screen. Each newly written workshop
-has four captions awaiting its corresponding voice files. The preview pack is a snapshot,
-not a claim that all 936 workshop recordings have passed. The complete release gate still
-compares every key, caption, audio signal and transcription with its evidence. Do not
-waive a mismatch just to turn a report green.
+The course has 2,402 narrated steps, including 936 workshop steps. The 3,043 clips in the
+local bank also include 601 Ask lines and 40 short reactions. The UI still says Read if
+an installation lacks a recording. A rendering check includes decoding, matching the
+captions and checking the measured recognition records. That is not a human listening test.
+Generated numbers and code appear on screen. The corresponding recorded explanation
+teaches the method; Lia does not invent audio for numbers she has not recorded.
 
 ## What Lia learns
 
@@ -85,6 +83,66 @@ handshake, complete WebSocket implementation or a tested network deployment. Lia
 missing details. A whole-loop answer is not silently inserted inside an existing loop.
 Use the editor's Verify action before deploying any code. Timing in these examples is
 nominal. Real I/O, pin selection, USB logging, clock drift and scheduling can affect it.
+
+## Round 3: building a complete sketch
+
+Choose the **ESP32-C3 Super Mini** profile and ask:
+
+> Average 4 analog samples every 20 ms. Switch the LED on above 2.4 V and off below
+> 1.7 V. Report the average every 500 ms. Use the button to pause and resume.
+
+The answer has a **New sketch** button above the code. It uses an exclusive new file
+in the sketchbook. It respects unsaved changes and the selected board. A lesson has to
+be closed first. Opening the proposal neither builds it nor writes to a device. Inspect
+it, check the wiring and press Verify. A fragment such as the WebSocket callback does
+not qualify for that button. It needs a real transport and a connection policy.
+
+What to look for in this example:
+
+1. The sampler and reporter use different clocks. A 20 Hz sensor is sampled every 50 ms,
+   not used as the LED frequency. Times that cannot be represented without rounding
+   are rejected or require a different timing layer.
+2. A bounded ring holds the most recent readings. The sum uses a wider integer. While the
+   ring fills, division is by the number of actual readings, not by a zero-padded window.
+3. The LED changes state only when it crosses the specified high or low limit. Equality
+   and the space between the limits keep the current state. A heartbeat and an alarm
+   cannot independently control the same light.
+4. Raw button readings and the time of the last transition produce one stable press.
+   The ordinary kit method `was_pressed()` waits while contacts settle. The concurrent
+   code uses `is_pressed()` instead so the timing loop does not sleep on an edge.
+5. A pause freezes sampling and reporting without clearing the history or the LED state.
+   A held button does not toggle repeatedly. Serial output, ADC conversion, GPIO writes
+   and a physical switch still need bench timing checks.
+
+Other probes: ask for a six-flash burst with 80 ms on, 220 ms off and the button still
+responsive; `0x2A` printed as eight binary digits; or a 10-bit raw ADC code converted
+against a 3300 mV reference. The latter is an endpoint model, not a claim about a real
+pin's calibration. The stamped board name is a reminder to check the profile again.
+
+### How training is separated from evaluation
+
+The 270 labeled prompts in `crates/liyab-core/training/intents.tsv` cover 17 intent
+families. A second set of 107 labeled phrases in `crates/liyab-core/training/timing.tsv`
+teaches six roles: sampling, reporting, lamp, debounce, on and off. Rust fits separate
+weighted centroids once per process. A trained time role proposes which action owns a
+quantity. Units, the governing verb, board support, required input slots, contradictory
+outputs and arithmetic limits are checked before code is emitted. The operation builders
+are bounded Rust logic, not free-form token generation. The program wrapper takes only
+reviewed generator outputs. No student source is spliced into a new file.
+
+The held-out intent checks compared the same phrasing on the previous and new routers.
+The original 33 queries moved from 32 to 33 matching labels. On 32 additional queries the
+previous router matched 6 and the new router matched 30. Several new labels did not exist
+before, so the latter comparison measures coverage as well as selection. The timing
+classifier matched 25 of 26 independent phrases. Do not turn these small results into a
+claim about general programming accuracy. The three misses are retained in the test set,
+not copied into training.
+
+The separate development challenge of 17 requests was used to find and correct defects.
+Only one met all its checks before the changes. All 17 met the revised checks afterward.
+Some require a clarification or board warning rather than runnable code. This is a
+regression set, not an unbiased benchmark. The release harness also tests the actual
+code by compiling the emitted functions and running closed, synthetic I/O scenarios.
 
 ## Improvement loop
 
