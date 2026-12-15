@@ -1,13 +1,7 @@
 # What was run, and what was not
 
-This document has seven parts. The first is of build 13, the program that was linked at
-07:32:33 on 15 December 2026. The second is of build 12, the program of 00:43:39 that
-night. The third is of build 11, the program of 22:11:44 on the evening before. The fourth
-is of build 10, the program of 13:58:58 on 14 December, the fifth of build 9, the program
-of 11:42:07 that morning, and the sixth of build 8, the program of 22:29:57 on 13 December.
-The seventh, from "Build 7 and before" on, is the record of the morning of the 13th and of
-12 December. All but the first are kept as they were written: their numbers are of those
-programs, not of this one.
+The newest checks come first. Each earlier section is a record of that build, not a
+claim that every earlier check was repeated on the current program.
 
 Build 9 was handed over twice. The program of 05:30:32 was written up and put on GitHub at
 08:09. Then the owner said that a board may be uploaded to, and plugged in a second one, and
@@ -16,6 +10,31 @@ the second, the program of 11:42:07, and where a check was made with the first i
 
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
+
+## Build 15, in short
+
+15 December 2026. The executable in the release folder is the one run in the scripted
+window, checked by SHA256. [Run log](runs/15-december-build-15.log).
+
+- The workspace passed 302 tests: 108 app, 182 core and 12 mascot. The kit passed 29 more.
+  No compiler warnings. Known register bytes tested current in both directions, small
+  readings, a missing meter, the unsigned bus voltage and the ADS1115 step size.
+- 80 cross-builds with no warnings. Each of ten profiles built one mixed-generation sketch,
+  all 44 recipes together, all 34 library samples together, and both programs in **Time
+  and printing**. The ESP32-C3 Super Mini, RP2040-Zero and STM32 Blue Pill also built all
+  seven changed examples and the three programs from **Analog input** and **The sensors**.
+- The lesson trace gave `750 us` and `42 2A 101010 52` in each of the ten debugger profiles.
+  The small-wait test also checks that two sub-millisecond waits can cross a millisecond.
+- The new and revised material is part of 167 lessons, 1,466 steps, 283 notes and 44
+  insertable recipes. 19 focused questions returned the expected answer or signature.
+- 29 fresh recordings. All 31 changed or new entries were checked with a speech recognizer.
+  The entire bank has 2,097 entries. The 2,096 regular entries average 0.996 similarity;
+  the separate names clip is counted separately. None were flagged for review.
+- Script 27 ran at 1280x720, 1366x705, 1100x620 and 960x540. Each run passed 26 checks.
+  The Debug screenshot at each size was reviewed for the four keys and the printed result.
+  This was a focused check, not a rerun of the other 28 scripts.
+- No upload, physical sensor measurement, serial session or audible playback. The register
+  tests use a simulated I2C bus. Step size is not a claim about sensor accuracy.
 
 ## Build 14, in short
 

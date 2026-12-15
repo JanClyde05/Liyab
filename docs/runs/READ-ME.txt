@@ -1,6 +1,13 @@
 The logs of the runs, as they were written. docs\TESTS.md says what each one shows.
 
-15 December 2026, the afternoon: build 14, the program that is handed over
+15 December 2026: build 15, calculator keys and sensor units
+
+  15-december-build-15.log                           application hashes, tests, 80 cross-builds,
+                                                    compatibility source, lesson marks and trace,
+                                                    19 questions, voice checks and four windows.
+                                                    No physical board or audio output.
+
+15 December 2026, the afternoon: build 14
 (179,433,984 bytes, linked at 14:42:53 in scratch\target-13\release, and copied to target\release at 15:52)
 
 The words of the Liyab libraries renamed to plainer ones (color, milsec, micsec, per_thousand, as_decimal,

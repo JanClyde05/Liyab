@@ -967,3 +967,18 @@ a sketch, opening one, and the rest. What that left behind:
   checking program was built in a folder of its own while the first was busy. *Rule: a
   program that a long run is using is copied, or built elsewhere; a step after a failed
   build does not run as though it had succeeded.*
+
+## From build 15: readings and their names (15 December)
+
+- A new unit is useful only if the conversion keeps the bits the sensor measured. Seven
+  steps of an INA219 with a 0.1 ohm shunt give 700 microamps but zero whole milliamps.
+  Read the signed shunt register before rounding. The bus register is unsigned: treating it
+  as signed made a 24 volt reading negative. Check both using known register bytes.
+- Debug counted only whole milliseconds from each wait. A wait of 750 microseconds and a
+  wait of 375 microseconds both vanished. Count microseconds and round only for the
+  millisecond display. Verify the actual lesson as well as the small test program.
+- A word can have two uses. `dec(n)` changes the printed base. `value.dec()` returns a
+  decimal number. Lia needs the dot, and the part before it, to choose the right card.
+- The first voice pass read the hex digits `2A` as two amps, and `101010` as a number in
+  base ten. Read nondecimal output digit by digit before interpreting electrical units.
+  Keep `2 A` as two amps everywhere else.

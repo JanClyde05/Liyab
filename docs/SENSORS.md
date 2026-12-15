@@ -72,8 +72,8 @@ sample at all.
 | Part | It tells or does | Wiring | Address or setting | Take care | Example | With the kit | Kit word | Lesson |
 |---|---|---|---|---|---|---|---|---|
 | Load cell with HX711 | weight | a clock pin and a data pin |  |  | `hx711` | `kit-hx711` | `Hx711` | `a-load-cell` |
-| INA219 | current, voltage and power of a load | I2C | 0x40 |  | `ina219` | `kit-ina219` | `Ina219` | `current-and-power` |
-| ADS1115 | four voltages, sixteen bits | I2C | 0x48 | What it measures must stay between 0 V and 3.3 V. | `ads1115` | `kit-ads1115` | `Ads1115` | `a-finer-converter` |
+| INA219 | current, voltage and power of a load | I2C | 0x40 | `milAmps()` or `microAmps()` with a 0.1 ohm shunt. | `ina219` | `kit-ina219` | `Ina219` | `current-and-power` |
+| ADS1115 | four voltages, sixteen bits | I2C | 0x48 | `milVolts(input)` or `microVolts(input)`. Keep inputs between 0 V and 3.3 V on a 3.3 V supply. | `ads1115` | `kit-ads1115` | `Ads1115` | `a-finer-converter` |
 
 ## 6. Light and color
 
@@ -213,3 +213,18 @@ Every word of the kit has an example written with it.
   bench decides.
 - The cautions about voltage are the ones in the head of each example. Read the head of an
   example before wiring it.
+
+## Choosing a unit without losing a small reading
+
+- **INA219.** With a 0.1 ohm shunt, one count of the signed shunt register corresponds to
+  100 microamps. `meter.microAmps()` reads that count directly, not a rounded milliamp value.
+  `meter.milAmps()` rounds toward zero. The bus voltage register is unsigned: discard its
+  three low bits. Its step is four millivolts. Changing to `microVolts()` does not shrink that
+  step. A failed read gives `None`, not zero. [TI INA219 data sheet, registers 01 and 02](https://www.ti.com/lit/ds/symlink/ina219.pdf).
+- **ADS1115.** The kit selects a range of plus or minus 4.096 V. At that setting one count
+  is 125 microvolts. `converter.microVolts(0)` keeps the steps that would be lost in whole
+  millivolts. The range setting is not permission to exceed the supply rails.
+  [TI ADS1115 data sheet, full scale range and LSB size](https://www.ti.com/lit/ds/symlink/ads1115.pdf).
+- **Analog pin.** The board driver gives whole millivolts. `knob.microVolts()` expresses
+  those readings in another unit, not with more precision. Use `knob.kilo()` when only
+  the position matters: zero at one end, 500 halfway, 1000 at the other end.

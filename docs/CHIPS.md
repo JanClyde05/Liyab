@@ -125,8 +125,8 @@ That sketch builds, as it stands, for all ten boards of section 2. What the kit 
 | For | Words |
 |---|---|
 | The board | `Board::start()`, `board.led`, `board.button`, `board.pin(n)`, `board.analog(n)`, `board.i2c(sda, scl)` |
-| Time and text | `wait_ms`, `wait_us`, `milsec`, `micsec`, `print!`, `println!`, `random`, `scale` |
-| A pin | `Light::at(pin)`, `Button::at(pin)`, `Pin` as an output or an input, `Analog` in millivolts |
+| Time and text | `wait_ms`, `wait_us`, `milsec`, `microsec`, `print!`, `println!`, `random`, `scale`, `dec`, `hex`, `bin`, `oct` |
+| A pin | `Light::at(pin)`, `Button::at(pin)`, `Pin` as an output or an input, `Analog` with `milVolts()`, `microVolts()` and `kilo()` |
 | Parts on a pin | `Ultrasonic`, `Dht`, `Ds18b20`, `Buzzer`, `Servo`, `Tm1637`, `Hx711`, `ShiftRegister`, `Stepper`, `RotaryEncoder`, `Keypad`, `Max7219`, `IrRemote` |
 | Parts on the I2C bus | `Bh1750`, `Sht31`, `Aht20`, `Ds3231`, `Mpu6050`, `Lcd`, `Oled`, `Bme280`, `Ads1115`, `Ina219`, `Lm75`, `Pcf8574` |
 
@@ -142,7 +142,7 @@ Under the kit each family has one file that gives the same few things:
 | It gives | Meaning |
 |---|---|
 | `start()` | Start the chip and its clock, and the way text gets out |
-| `micsec()`, `wait_us()` | Time |
+| `microsec()`, `wait_us()` | Time |
 | `print()` | A line to the serial monitor |
 | `typed()` | A letter that was typed at the computer and sent, if one has come: `heard()` makes lines of them |
 | `RawPin`: `take`, `output`, `input`, `open_drain`, `set`, `get` | A pin by its number |

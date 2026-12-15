@@ -224,6 +224,19 @@ One message after he had read about the thirteenth build.
 
 What of it is left is in "Phase 1g", below.
 
+### Build 15: calculator keys and sensor units (15 December 2026)
+
+| In a sketch | What it means |
+|---|---|
+| `microsec()` | Microseconds since the board started. The simulator keeps short waits too. |
+| `knob.kilo()` | The pin on a scale of 0 to 1000, not a voltage. |
+| `dec(n)`, `hex(n)`, `bin(n)`, `oct(n)` | Show a number in the four bases, with no heap. The same lines run in Debug. |
+| `value.dec()` | A reading kept in tenths as a decimal number for math. |
+| `meter.milAmps()`, `meter.microAmps()` | Read the signed current in either unit. Keep small readings before rounding. |
+| `milVolts`, `microVolts` | The voltage on a pin, an INA219 or an ADS1115. |
+
+Old spellings remain valid. The cards, suggestions, Ask and the lessons use the new ones.
+
 ## What comes next
 
 ### Phase 1: the ESP32 on a real board
@@ -395,14 +408,12 @@ Left:
    that does something. He asked for one that does nothing yet. It is as he asked, and the
    blink is one press away. Worth asking him again once students have used it.
 
-### Phase 1g: what build 14 left open
+### Phase 1g: what build 15 left open
 
-1. **The other words.** `color`, `milsec`, `micsec`, `per_thousand`, `as_decimal` and
-   `milliamps` were renamed. Proposed to him and not done until he says: `wait_us` and
-   `pulse_us`, `echo_us` with `_us` for microseconds, and `Every::ms`. A rename teaches
-   every lesson a new word, so each is his to choose.
-2. **Build 14 was not put on a board.** It was built for all ten boards; the RP2040-Zero
-   runs his blink as before.
+1. Keep `wait_ms`, `wait_us`, `pulse_us`, `echo_us` and `Every::ms` as they are for now.
+   Changing all of them affects many lessons and was not requested with the clock change.
+2. Check the new readings against physical meters when the owner has the parts. Compiling for
+   a board is not a bench test of an INA219 or an ADS1115.
 
 ### Phase 2: the ESP32 lessons
 

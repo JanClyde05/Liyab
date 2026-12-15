@@ -136,7 +136,9 @@ these are the choices in it.
 | The kit lies beside the sketch as a crate that can be read | It is not magic, and a student can open it |
 | A sketch gets the kit only when it names it | A sketch that does not use it builds as before |
 | `print!` never stops a program | Text is dropped when nobody listens |
-| A word is plain English, made short only where the short form can still be read: `milsec`, `micsec`, `per_thousand`, `color` | The owner, 15 December 2026: "just use plain english an just have some readable and understandable shortcut for the name? like python did on else if, the elif". `millis` was a word he could not remember how to write |
+| A word is plain English, made short only where the short form can still be read: `milsec`, `microsec`, `kilo`, `color` | The owner, 15 December 2026: "just use plain english an just have some readable and understandable shortcut for the name? like python did on else if, the elif". `millis` was a word he could not remember how to write |
+| Unit names use `milAmps`, `microAmps`, `milVolts` and `microVolts` | Keep the capital that separates the unit. Only those methods opt out of Rust's snake case lint. The compiler still checks every student sketch as usual. |
+| `dec`, `hex`, `bin` and `oct` change how a value prints | Wrap the formatters already in Rust's `core` without allocating strings. `temperature.dec()` instead returns an `f32` for arithmetic. |
 | A word that is renamed keeps its old name, hidden | A sketch written before still builds. The old word is on no card and in no list; typed, it is offered the new one, and Lia says what it is called now |
 
 Where the kit ends: it has no radio, no tasks and no interrupts. For those a sketch uses the

@@ -1,0 +1,260 @@
+Liyab IDE, build 15. 15 December 2026.
+Local release. Cross-compilation and scripted windows only. No hardware or audio output.
+Application: 180,422,656 bytes, linked 16:38:27, SHA256 c3503b6e546da853db1ff665b0c429f8f933ad953064e550918ab451a55a1f49
+Workspace checker SHA256 5ba613d9a4f1f216132898dadcc5266c4e23e7a1b73918d9b177d45ede864aba
+Standalone checker used for board builds SHA256 de9edc0dd77321915722889f9417e3f69c2d8db3d49f6d1fbbf4c8f2da02b0f5
+The checkers were built from the same source. Both gave the same 19 answers and lesson output.
+The generated library guide, course list and Ask lines agree with the release checker.
+
+Workspace and kit, tools/check.ps1:
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 108 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.60s
+test result: ok. 182 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Cross-builds. One mixed-generation program, 44 recipes, 34 samples and the two clock programs per board.
+The three representative targets also built seven changed examples and three sensor lesson programs each.
+
+esp32-c3-supermini
+  Built in 7 s, 89 kB, 0 warnings.
+  ESP32-C3 Super Mini: 44 recipes, 0 warnings, ok=true
+  ESP32-C3 Super Mini: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              3 s    60 kB  0 warnings
+  ok    time-and-printing / hello              3 s    60 kB  0 warnings
+  ok    kit-ads1115      48 s     62 kB  0 warnings
+  ok    kit-ina219        7 s     63 kB  0 warnings
+  ok    kit-knob         10 s     64 kB  0 warnings
+  ok    kit-knob-servo      6 s     65 kB  0 warnings
+  ok    kit-night-light      8 s     65 kB  0 warnings
+  ok    kit-plant-watcher      7 s     65 kB  0 warnings
+  ok    kit-soil          6 s     65 kB  0 warnings
+  ok    analog-input / knob                    6 s    64 kB  0 warnings
+  ok    the-sensors / dht                      6 s    61 kB  0 warnings
+  ok    the-sensors / meter                   14 s    63 kB  0 warnings
+
+rp2040-zero
+  Built in 7 s, 70 kB, 0 warnings.
+  Waveshare RP2040-Zero: 44 recipes, 0 warnings, ok=true
+  Waveshare RP2040-Zero: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              8 s    44 kB  0 warnings
+  ok    time-and-printing / hello              7 s    44 kB  0 warnings
+  ok    kit-ads1115      30 s     46 kB  0 warnings
+  ok    kit-ina219       15 s     46 kB  0 warnings
+  ok    kit-knob         10 s     44 kB  0 warnings
+  ok    kit-knob-servo     11 s     45 kB  0 warnings
+  ok    kit-night-light      8 s     45 kB  0 warnings
+  ok    kit-plant-watcher      6 s     45 kB  0 warnings
+  ok    kit-soil          7 s     44 kB  0 warnings
+  ok    analog-input / knob                    6 s    44 kB  0 warnings
+  ok    the-sensors / dht                      7 s    45 kB  0 warnings
+  ok    the-sensors / meter                   10 s    46 kB  0 warnings
+
+bluepill
+  Built in 15 s, 45 kB, 0 warnings.
+  STM32 Blue Pill (STM32F103C8): 44 recipes, 0 warnings, ok=true
+  STM32 Blue Pill (STM32F103C8): 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              6 s    16 kB  0 warnings
+  ok    time-and-printing / hello              5 s    16 kB  0 warnings
+  ok    kit-ads1115      17 s     16 kB  0 warnings
+  ok    kit-ina219        4 s     18 kB  0 warnings
+  ok    kit-knob          4 s     15 kB  0 warnings
+  ok    kit-knob-servo      7 s     16 kB  0 warnings
+  ok    kit-night-light      4 s     16 kB  0 warnings
+  ok    kit-plant-watcher      5 s     17 kB  0 warnings
+  ok    kit-soil          5 s     17 kB  0 warnings
+  ok    analog-input / knob                    5 s    15 kB  0 warnings
+  ok    the-sensors / dht                      5 s    15 kB  0 warnings
+  ok    the-sensors / meter                    6 s    18 kB  0 warnings
+
+esp32-c3-devkitm-1
+  Built in 30 s, 89 kB, 0 warnings.
+  ESP32-C3-DevKitM-1: 44 recipes, 0 warnings, ok=true
+  ESP32-C3-DevKitM-1: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              6 s    60 kB  0 warnings
+  ok    time-and-printing / hello              7 s    60 kB  0 warnings
+
+esp32-c6-devkitc-1
+  Built in 40 s, 95 kB, 0 warnings.
+  ESP32-C6-DevKitC-1: 44 recipes, 0 warnings, ok=true
+  ESP32-C6-DevKitC-1: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases             29 s    65 kB  0 warnings
+  ok    time-and-printing / hello             12 s    64 kB  0 warnings
+
+esp32-devkit-v1
+  Built in 67 s, 103 kB, 0 warnings.
+  ESP32 DevKit V1 (WROOM-32): 44 recipes, 0 warnings, ok=true
+  ESP32 DevKit V1 (WROOM-32): 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              8 s    80 kB  0 warnings
+  ok    time-and-printing / hello              9 s    79 kB  0 warnings
+
+esp32-s3-devkitc-1
+  Built in 54 s, 188 kB, 0 warnings.
+  ESP32-S3-DevKitC-1: 44 recipes, 0 warnings, ok=true
+  ESP32-S3-DevKitC-1: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases             12 s   163 kB  0 warnings
+  ok    time-and-printing / hello             10 s   162 kB  0 warnings
+
+esp32-s2-mini
+  Built in 79 s, 108 kB, 0 warnings.
+  ESP32-S2 Mini (Lolin): 44 recipes, 0 warnings, ok=true
+  ESP32-S2 Mini (Lolin): 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases             12 s    82 kB  0 warnings
+  ok    time-and-printing / hello             14 s    81 kB  0 warnings
+
+pico
+  Built in 79 s, 62 kB, 0 warnings.
+  Raspberry Pi Pico: 44 recipes, 0 warnings, ok=true
+  Raspberry Pi Pico: 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases             19 s    35 kB  0 warnings
+  ok    time-and-printing / hello             11 s    35 kB  0 warnings
+
+blackpill-f411
+  Built in 38 s, 45 kB, 0 warnings.
+  STM32 Black Pill (STM32F411CE): 44 recipes, 0 warnings, ok=true
+  STM32 Black Pill (STM32F411CE): 34 Liyab library samples, 0 warnings, ok=true
+  ok    time-and-printing / bases              7 s    17 kB  0 warnings
+  ok    time-and-printing / hello              7 s    17 kB  0 warnings
+
+Compatibility source, compiled only:
+//! Compile only. Check the Liyab kit spellings of three generations together.
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let mut knob = board.analog(ANALOG);
+    let bus = board.i2c(SDA, SCL);
+    let mut meter = Ina219::new(&bus);
+    let mut adc = Ads1115::new(&bus);
+    loop {
+        if board.led.has_colour() {
+            board.led.colour(0, 40, 0);
+        }
+        println!("{} {} {} {} {}", millis(), milsec(), micros(), micsec(), microsec());
+        println!("{} {} {}", knob.per_mille(), knob.per_thousand(), knob.kilo());
+        println!("{} {} {}", knob.millivolts(), knob.milVolts(), knob.microVolts());
+        let t = Tenths(234);
+        println!("{} {} {}", t.as_f32(), t.as_decimal(), t.dec());
+        println!("{:?} {:?}", meter.milliamperes(), meter.milliamps());
+        println!("{:?} {:?}", meter.milAmps(), meter.microAmps());
+        println!("{:?} {:?} {:?}", meter.millivolts(), meter.milVolts(), meter.microVolts());
+        println!("{:?} {:?} {:?}", adc.millivolts(0), adc.milVolts(0), adc.microVolts(0));
+        let n = 42_u8;
+        println!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n));
+        wait_ms(500);
+    }
+}
+
+Learning debugger, the first loop of the calculator lesson:
+0  line   7  depth 1  main begins
+  1  line   8  depth 1  The board starts, with its light off
+  2  line   9  depth 1  The loop begins
+  3  line  10  depth 1  start = 0
+  4  line  11  depth 1  Wait 750 us
+  5  line  12  depth 1  elapsed = 750
+  6  line  13  depth 1  Print: 750 us
+  7  line  15  depth 1  n = 42
+  8  line  17  depth 1  Print: 42 2A 101010 52
+  9  line  18  depth 1  Wait 1000 ms
+ 10  line   9  depth 1  Back to the top of the loop
+Both of the first two displayed results matched on all ten board profiles.
+
+Ask, questions with the expected text in their answers:
+micsec: micsec is written microsec
+micros(): micros is written microsec
+what is microsec?: microsec() -> u64
+knob.per_thousand(): per_thousand is written kilo
+how do I use kilo?: knob.kilo() -> u32
+meter.milliamps(): milliamps is written milAmps
+meter.milAmps(): meter.milAmps() -> Option<i32>
+meter.microAmps(): meter.microAmps() -> Option<i32>
+converter.microVolts(0): converter.microVolts(input: u8) -> Option<i32>
+knob.milVolts(): knob.milVolts() -> u32
+meter.milVolts(): meter.milVolts() -> Option<i32>
+temperature.as_decimal(): as_decimal is written dec
+temperature.dec(): value.dec() -> f32
+dec(42): base ten
+hex(42): prints as 2A
+bin(42): prints as 101010
+oct(42): prints as 52
+how do I print all four bases?: dec(n), hex(n), bin(n), oct(n)
+milAmps vs microAmps: match meter.microAmps()
+
+Highlighted steps in the three lessons:
+analog-input/1 board  analog  ANALOG
+analog-input/2 (named) milVolts
+analog-input/3 (named) kilo
+analog-input/4 share
+4 steps light lines for the ESP32-C3 Super Mini; 4 of them mark words, 2 by name
+time-and-printing/1 (named) wait_ms
+time-and-printing/2 (named) println!  milsec
+time-and-printing/6 (named) microsec  wait_us  - start
+time-and-printing/7 (named) dec(n)  hex(n)  bin(n)  oct(n)
+time-and-printing/8 (named) 42_u8  2A  101010  52
+5 steps light lines for the ESP32-C3 Super Mini; 5 of them mark words, 5 by name
+the-sensors/2 pin
+the-sensors/3 sensor  None
+the-sensors/7 (named) milVolts  microAmps  Some
+the-sensors/8 (named) milAmps
+4 steps light lines for the ESP32-C3 Super Mini; 4 of them mark words, 2 by name
+
+Voice. No playback. The two ampere tests and the three base tests:
+In hexadecimal, base sixteen, 42 prints as two A.
+In binary, base two, 42 prints as one zero one zero one zero.
+In octal, base eight, 42 prints as five two.
+The motor draws 2 amps.
+The meter reads 2 amps.
+2097 clips, 29 recorded now, 20586.8 seconds in 161948842 bytes
+2097 recordings in the bank, 31 to hear with the model small.en
+   1/31  analog-input/1                     0.99
+   2/31  analog-input/2                     0.91
+   3/31  time-and-printing/0                0.97
+   4/31  time-and-printing/3                0.93
+   5/31  time-and-printing/5                0.96
+   6/31  time-and-printing/6                1.00
+   7/31  time-and-printing/7                0.99
+   8/31  time-and-printing/8                1.00
+   9/31  the-sensors/6                      1.00
+  10/31  the-sensors/7                      1.00
+  11/31  the-sensors/8                      1.00
+  12/31  ask/timers                         1.00
+  13/31  ask/how-read-knob                  0.93
+  14/31  ask/how-measure-time               1.00
+  15/31  ask/how-four-bases                 1.00
+  16/31  ask/how-measure-current            1.00
+  17/31  ask/word-alone-dec                 1.00
+  18/31  ask/word-alone-hex                 1.00
+  19/31  ask/word-alone-bin                 1.00
+  20/31  ask/word-alone-oct                 0.98
+  21/31  ask/word-alone-microsec            1.00
+  22/31  ask/word-tenths-dec                1.00
+  23/31  ask/word-analog-milvolts           1.00
+  24/31  ask/word-analog-microvolts         1.00
+  25/31  ask/word-analog-kilo               1.00
+  26/31  ask/word-ads1115-milvolts          0.97
+  27/31  ask/word-ads1115-microvolts        0.97
+  28/31  ask/word-ina219-milvolts           1.00
+  29/31  ask/word-ina219-microvolts         1.00
+  30/31  ask/word-ina219-milamps            1.00
+  31/31  ask/word-ina219-microamps          1.00
+2096 heard. Least alike 0.79, mean 0.996. 0 to look at.
+
+Script 27: 26 expectations a size. Each window ran with --aside and --script.
+== 1280x720
+27-ask-lines exit=0 seconds=21
+wrong=0
+== 1366x705
+27-ask-lines exit=0 seconds=18
+== 1100x620
+27-ask-lines exit=0 seconds=19
+== 960x540
+27-ask-lines exit=0 seconds=18
+wrong=0
+1280x720 Debug screenshot SHA256 30e73c251ce226be45e82bf24905d863e52045b43566af5605af79b0d21f7220
