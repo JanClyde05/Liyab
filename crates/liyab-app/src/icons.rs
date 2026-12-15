@@ -68,6 +68,81 @@ pub enum Icon {
     Unlock,
     /// A folder: the File menu, and opening a sketch from anywhere.
     Folder,
+    /// An arrow that turns back: take the last change away.
+    Undo,
+    /// An arrow that turns forward: put it back.
+    Redo,
+    /// Scissors.
+    Cut,
+    /// Two sheets, one over the other.
+    Copy,
+    /// A board with a clip: what was copied, put in.
+    Paste,
+    /// A frame with its inside filled: all of it.
+    SelectAll,
+    /// An arrow to one of several lines.
+    GoToLine,
+    /// The two strokes a comment begins with.
+    Comment,
+    /// Lines with an arrow that pushes them in, and one that pulls them out.
+    IndentMore,
+    IndentLess,
+    /// A wand with a spark: tidy the program.
+    Format,
+    /// Two arrows, one each way: one text for another.
+    Replace,
+    /// A pencil: another name.
+    Rename,
+    /// A bin.
+    Trash,
+    /// A box with a lid: the sketch packed into one file.
+    Archive,
+    /// A ring with an i in it.
+    Info,
+    /// A ring with a question mark in it.
+    Help,
+    /// A door and an arrow out of it: leave.
+    Door,
+    /// Three dots: more to choose from.
+    More,
+    /// A filled dot: the program stops here.
+    Breakpoint,
+    /// An arrow up to a bar: run as far as this line.
+    RunTo,
+    /// Three dots each with a line: the parts of a sketch, listed.
+    Symbols,
+    /// A lamp.
+    Bulb,
+    /// A push button with an arrow on it.
+    Button,
+    /// A knob with its pointer.
+    Dial,
+    /// A thermometer.
+    Thermometer,
+    /// A screen on its foot.
+    Display,
+    /// A wheel with teeth.
+    Motor,
+    /// A ruler.
+    Ruler,
+    /// The three arcs of a radio signal over a dot.
+    Wifi,
+    /// Two arrows side by side: two things at once.
+    Tasks,
+    /// A crescent: sleep.
+    Moon,
+    /// A board of holes to put parts in.
+    Breadboard,
+    /// A keyboard.
+    Keys,
+    /// An eye: look inside.
+    Eye,
+    /// An arrow to a dot: go to where it is written.
+    Target,
+    /// A pan on a foot: weight, and what else is weighed out.
+    Scale,
+    /// A sun.
+    Sun,
 }
 
 /// A point inside the square of an icon, from nought to one both ways.
@@ -648,7 +723,460 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
                 stroke,
             );
         }
+        Icon::Undo | Icon::Redo => {
+            // The arrow of undo turns back to the left. Redo is the same, seen in a mirror.
+            let side = |x: f32| if matches!(icon, Icon::Undo) { x } else { 1.0 - x };
+            line(
+                painter,
+                rect,
+                &[(side(0.4), 0.2), (side(0.2), 0.4), (side(0.4), 0.6)],
+                stroke,
+            );
+            line(
+                painter,
+                rect,
+                &[
+                    (side(0.2), 0.4),
+                    (side(0.6), 0.4),
+                    (side(0.76), 0.48),
+                    (side(0.82), 0.62),
+                    (side(0.76), 0.76),
+                    (side(0.6), 0.82),
+                    (side(0.38), 0.82),
+                ],
+                stroke,
+            );
+        }
+        Icon::Cut => {
+            painter.circle_stroke(at(rect, 0.28, 0.76), rect.width() * 0.12, stroke);
+            painter.circle_stroke(at(rect, 0.72, 0.76), rect.width() * 0.12, stroke);
+            line(painter, rect, &[(0.36, 0.67), (0.76, 0.14)], stroke);
+            line(painter, rect, &[(0.64, 0.67), (0.24, 0.14)], stroke);
+        }
+        Icon::Copy => {
+            closed(
+                painter,
+                rect,
+                &[(0.36, 0.34), (0.86, 0.34), (0.86, 0.88), (0.36, 0.88)],
+                stroke,
+            );
+            line(
+                painter,
+                rect,
+                &[(0.64, 0.34), (0.64, 0.12), (0.14, 0.12), (0.14, 0.66), (0.36, 0.66)],
+                stroke,
+            );
+        }
+        Icon::Paste => {
+            closed(
+                painter,
+                rect,
+                &[(0.2, 0.22), (0.8, 0.22), (0.8, 0.9), (0.2, 0.9)],
+                stroke,
+            );
+            closed(
+                painter,
+                rect,
+                &[(0.38, 0.12), (0.62, 0.12), (0.62, 0.3), (0.38, 0.3)],
+                stroke,
+            );
+            line(painter, rect, &[(0.36, 0.54), (0.64, 0.54)], stroke);
+            line(painter, rect, &[(0.36, 0.72), (0.56, 0.72)], stroke);
+        }
+        Icon::SelectAll => {
+            closed(
+                painter,
+                rect,
+                &[(0.14, 0.14), (0.86, 0.14), (0.86, 0.86), (0.14, 0.86)],
+                stroke,
+            );
+            painter.rect_filled(
+                Rect::from_min_max(at(rect, 0.32, 0.32), at(rect, 0.68, 0.68)),
+                theme::radius(1),
+                color,
+            );
+        }
+        Icon::GoToLine => {
+            for y in [0.26, 0.5, 0.74] {
+                line(painter, rect, &[(0.48, y), (0.88, y)], stroke);
+            }
+            line(painter, rect, &[(0.1, 0.5), (0.34, 0.5)], stroke);
+            line(painter, rect, &[(0.24, 0.38), (0.36, 0.5), (0.24, 0.62)], stroke);
+        }
+        Icon::Comment => {
+            line(painter, rect, &[(0.18, 0.84), (0.44, 0.16)], stroke);
+            line(painter, rect, &[(0.52, 0.84), (0.78, 0.16)], stroke);
+        }
+        Icon::IndentMore | Icon::IndentLess => {
+            line(painter, rect, &[(0.12, 0.18), (0.88, 0.18)], stroke);
+            line(painter, rect, &[(0.48, 0.4), (0.88, 0.4)], stroke);
+            line(painter, rect, &[(0.48, 0.62), (0.88, 0.62)], stroke);
+            line(painter, rect, &[(0.12, 0.84), (0.88, 0.84)], stroke);
+            if matches!(icon, Icon::IndentMore) {
+                line(painter, rect, &[(0.14, 0.38), (0.3, 0.51), (0.14, 0.64)], stroke);
+            } else {
+                line(painter, rect, &[(0.3, 0.38), (0.14, 0.51), (0.3, 0.64)], stroke);
+            }
+        }
+        Icon::Format => {
+            line(painter, rect, &[(0.14, 0.88), (0.6, 0.42)], stroke);
+            line(painter, rect, &[(0.72, 0.1), (0.72, 0.36)], stroke);
+            line(painter, rect, &[(0.59, 0.23), (0.85, 0.23)], stroke);
+            line(painter, rect, &[(0.86, 0.52), (0.86, 0.68)], stroke);
+            line(painter, rect, &[(0.78, 0.6), (0.94, 0.6)], stroke);
+        }
+        Icon::Replace => {
+            line(painter, rect, &[(0.14, 0.34), (0.86, 0.34)], stroke);
+            line(painter, rect, &[(0.7, 0.18), (0.86, 0.34), (0.7, 0.5)], stroke);
+            line(painter, rect, &[(0.86, 0.68), (0.14, 0.68)], stroke);
+            line(painter, rect, &[(0.3, 0.52), (0.14, 0.68), (0.3, 0.84)], stroke);
+        }
+        Icon::Rename => {
+            closed(
+                painter,
+                rect,
+                &[(0.14, 0.86), (0.2, 0.64), (0.66, 0.18), (0.82, 0.34), (0.36, 0.8)],
+                stroke,
+            );
+            line(painter, rect, &[(0.55, 0.29), (0.71, 0.45)], stroke);
+        }
+        Icon::Trash => {
+            line(painter, rect, &[(0.14, 0.28), (0.86, 0.28)], stroke);
+            line(
+                painter,
+                rect,
+                &[(0.38, 0.28), (0.38, 0.14), (0.62, 0.14), (0.62, 0.28)],
+                stroke,
+            );
+            line(
+                painter,
+                rect,
+                &[(0.24, 0.28), (0.3, 0.9), (0.7, 0.9), (0.76, 0.28)],
+                stroke,
+            );
+            line(painter, rect, &[(0.42, 0.44), (0.43, 0.74)], stroke);
+            line(painter, rect, &[(0.58, 0.44), (0.57, 0.74)], stroke);
+        }
+        Icon::Archive => {
+            closed(
+                painter,
+                rect,
+                &[(0.12, 0.18), (0.88, 0.18), (0.88, 0.38), (0.12, 0.38)],
+                stroke,
+            );
+            line(
+                painter,
+                rect,
+                &[(0.2, 0.38), (0.2, 0.86), (0.8, 0.86), (0.8, 0.38)],
+                stroke,
+            );
+            line(painter, rect, &[(0.4, 0.56), (0.6, 0.56)], stroke);
+        }
+        Icon::Info | Icon::Help => {
+            painter.circle_stroke(at(rect, 0.5, 0.5), rect.width() * 0.4, stroke);
+            if matches!(icon, Icon::Info) {
+                line(painter, rect, &[(0.5, 0.46), (0.5, 0.72)], stroke);
+                painter.circle_filled(at(rect, 0.5, 0.31), width * 0.6, color);
+            } else {
+                line(
+                    painter,
+                    rect,
+                    &[(0.38, 0.4), (0.41, 0.31), (0.5, 0.27), (0.59, 0.31), (0.62, 0.4), (0.5, 0.52), (0.5, 0.6)],
+                    stroke,
+                );
+                painter.circle_filled(at(rect, 0.5, 0.73), width * 0.6, color);
+            }
+        }
+        Icon::Door => {
+            line(
+                painter,
+                rect,
+                &[(0.52, 0.14), (0.18, 0.14), (0.18, 0.86), (0.52, 0.86)],
+                stroke,
+            );
+            line(painter, rect, &[(0.4, 0.5), (0.88, 0.5)], stroke);
+            line(painter, rect, &[(0.72, 0.34), (0.88, 0.5), (0.72, 0.66)], stroke);
+        }
+        Icon::More => {
+            for x in [0.2, 0.5, 0.8] {
+                painter.circle_filled(at(rect, x, 0.5), rect.width() * 0.085, color);
+            }
+        }
+        Icon::Breakpoint => {
+            painter.circle_filled(at(rect, 0.5, 0.5), rect.width() * 0.3, color);
+        }
+        Icon::RunTo => {
+            line(painter, rect, &[(0.1, 0.5), (0.62, 0.5)], stroke);
+            line(painter, rect, &[(0.46, 0.32), (0.64, 0.5), (0.46, 0.68)], stroke);
+            line(painter, rect, &[(0.84, 0.16), (0.84, 0.84)], stroke);
+        }
+        Icon::Symbols => {
+            for y in [0.24, 0.5, 0.76] {
+                painter.circle_filled(at(rect, 0.18, y), rect.width() * 0.07, color);
+                line(painter, rect, &[(0.38, y), (0.88, y)], stroke);
+            }
+        }
+        Icon::Bulb => {
+            painter.circle_stroke(at(rect, 0.5, 0.4), rect.width() * 0.28, stroke);
+            line(painter, rect, &[(0.4, 0.66), (0.4, 0.76), (0.6, 0.76), (0.6, 0.66)], stroke);
+            line(painter, rect, &[(0.43, 0.9), (0.57, 0.9)], stroke);
+        }
+        Icon::Button => {
+            closed(
+                painter,
+                rect,
+                &[(0.14, 0.62), (0.86, 0.62), (0.86, 0.86), (0.14, 0.86)],
+                stroke,
+            );
+            line(
+                painter,
+                rect,
+                &[(0.32, 0.62), (0.32, 0.44), (0.68, 0.44), (0.68, 0.62)],
+                stroke,
+            );
+            line(painter, rect, &[(0.5, 0.1), (0.5, 0.3)], stroke);
+            line(painter, rect, &[(0.4, 0.21), (0.5, 0.31), (0.6, 0.21)], stroke);
+        }
+        Icon::Dial => {
+            painter.circle_stroke(at(rect, 0.5, 0.52), rect.width() * 0.36, stroke);
+            line(painter, rect, &[(0.5, 0.52), (0.68, 0.3)], stroke);
+            painter.circle_filled(at(rect, 0.5, 0.52), width * 0.7, color);
+        }
+        Icon::Thermometer => {
+            line(
+                painter,
+                rect,
+                &[(0.41, 0.6), (0.41, 0.16), (0.5, 0.1), (0.59, 0.16), (0.59, 0.6)],
+                stroke,
+            );
+            painter.circle_stroke(at(rect, 0.5, 0.73), rect.width() * 0.17, stroke);
+            line(painter, rect, &[(0.5, 0.38), (0.5, 0.7)], stroke);
+            painter.circle_filled(at(rect, 0.5, 0.73), rect.width() * 0.07, color);
+        }
+        Icon::Display => {
+            closed(
+                painter,
+                rect,
+                &[(0.1, 0.18), (0.9, 0.18), (0.9, 0.7), (0.1, 0.7)],
+                stroke,
+            );
+            line(painter, rect, &[(0.5, 0.7), (0.5, 0.86)], stroke);
+            line(painter, rect, &[(0.32, 0.87), (0.68, 0.87)], stroke);
+            line(painter, rect, &[(0.24, 0.36), (0.58, 0.36)], stroke);
+            line(painter, rect, &[(0.24, 0.52), (0.44, 0.52)], stroke);
+        }
+        Icon::Motor => {
+            painter.circle_stroke(at(rect, 0.5, 0.5), rect.width() * 0.24, stroke);
+            painter.circle_filled(at(rect, 0.5, 0.5), width * 0.7, color);
+            for tooth in 0..8 {
+                let turn = tooth as f32 * std::f32::consts::TAU / 8.0;
+                let (sin, cos) = turn.sin_cos();
+                line(
+                    painter,
+                    rect,
+                    &[(0.5 + cos * 0.29, 0.5 + sin * 0.29), (0.5 + cos * 0.42, 0.5 + sin * 0.42)],
+                    stroke,
+                );
+            }
+        }
+        Icon::Ruler => {
+            closed(
+                painter,
+                rect,
+                &[(0.08, 0.34), (0.92, 0.34), (0.92, 0.66), (0.08, 0.66)],
+                stroke,
+            );
+            for (x, deep) in [(0.25, 0.48), (0.42, 0.54), (0.58, 0.48), (0.75, 0.54)] {
+                line(painter, rect, &[(x, 0.34), (x, deep)], stroke);
+            }
+        }
+        Icon::Wifi => {
+            for reach in [0.2f32, 0.4, 0.6] {
+                let points: Vec<(f32, f32)> = (0..=6)
+                    .map(|step| {
+                        let turn = (225.0 + 15.0 * step as f32).to_radians();
+                        (0.5 + reach * turn.cos(), 0.82 + reach * turn.sin())
+                    })
+                    .collect();
+                line(painter, rect, &points, stroke);
+            }
+            painter.circle_filled(at(rect, 0.5, 0.82), width * 0.75, color);
+        }
+        Icon::Tasks => {
+            for y in [0.32, 0.68] {
+                line(painter, rect, &[(0.12, y), (0.86, y)], stroke);
+                line(painter, rect, &[(0.72, y - 0.13), (0.86, y), (0.72, y + 0.13)], stroke);
+            }
+        }
+        Icon::Moon => {
+            line(
+                painter,
+                rect,
+                &[
+                    (0.62, 0.12),
+                    (0.44, 0.2),
+                    (0.34, 0.36),
+                    (0.34, 0.56),
+                    (0.44, 0.74),
+                    (0.62, 0.84),
+                    (0.82, 0.8),
+                    (0.66, 0.68),
+                    (0.58, 0.5),
+                    (0.6, 0.3),
+                    (0.7, 0.16),
+                    (0.62, 0.12),
+                ],
+                stroke,
+            );
+        }
+        Icon::Breadboard => {
+            closed(
+                painter,
+                rect,
+                &[(0.08, 0.22), (0.92, 0.22), (0.92, 0.78), (0.08, 0.78)],
+                stroke,
+            );
+            for x in [0.26, 0.42, 0.58, 0.74] {
+                for y in [0.4, 0.6] {
+                    painter.circle_filled(at(rect, x, y), width * 0.55, color);
+                }
+            }
+        }
+        Icon::Keys => {
+            closed(
+                painter,
+                rect,
+                &[(0.06, 0.26), (0.94, 0.26), (0.94, 0.76), (0.06, 0.76)],
+                stroke,
+            );
+            for x in [0.24, 0.41, 0.59, 0.76] {
+                painter.circle_filled(at(rect, x, 0.42), width * 0.55, color);
+            }
+            line(painter, rect, &[(0.3, 0.6), (0.7, 0.6)], stroke);
+        }
+        Icon::Eye => {
+            closed(
+                painter,
+                rect,
+                &[
+                    (0.06, 0.5),
+                    (0.26, 0.3),
+                    (0.5, 0.22),
+                    (0.74, 0.3),
+                    (0.94, 0.5),
+                    (0.74, 0.7),
+                    (0.5, 0.78),
+                    (0.26, 0.7),
+                ],
+                stroke,
+            );
+            painter.circle_filled(at(rect, 0.5, 0.5), rect.width() * 0.11, color);
+        }
+        Icon::Target => {
+            line(painter, rect, &[(0.08, 0.5), (0.56, 0.5)], stroke);
+            line(painter, rect, &[(0.42, 0.34), (0.58, 0.5), (0.42, 0.66)], stroke);
+            painter.circle_stroke(at(rect, 0.8, 0.5), rect.width() * 0.12, stroke);
+        }
+        Icon::Scale => {
+            line(painter, rect, &[(0.5, 0.2), (0.5, 0.82)], stroke);
+            line(painter, rect, &[(0.3, 0.84), (0.7, 0.84)], stroke);
+            line(painter, rect, &[(0.14, 0.26), (0.86, 0.26)], stroke);
+            line(painter, rect, &[(0.06, 0.52), (0.14, 0.28), (0.3, 0.52), (0.06, 0.52)], stroke);
+            line(painter, rect, &[(0.7, 0.52), (0.86, 0.28), (0.94, 0.52), (0.7, 0.52)], stroke);
+        }
+        Icon::Sun => {
+            painter.circle_stroke(at(rect, 0.5, 0.5), rect.width() * 0.19, stroke);
+            for ray in 0..8 {
+                let turn = ray as f32 * std::f32::consts::TAU / 8.0;
+                let (sin, cos) = turn.sin_cos();
+                line(
+                    painter,
+                    rect,
+                    &[(0.5 + cos * 0.31, 0.5 + sin * 0.31), (0.5 + cos * 0.43, 0.5 + sin * 0.43)],
+                    stroke,
+                );
+            }
+        }
     }
+}
+
+/// A small picture of a board, upright, its USB socket at the top: the outline, the
+/// socket, a row of pins down each side, the chip, and its light. What tells one family
+/// from another is the chip and what stands at the foot: the aerial of an ESP32, the
+/// chip of an RP2040 set on its corner, the two jumpers of an STM32 pill, the legs of a
+/// chip that stands alone. `lit` is how bright its light is, from nought to one.
+pub fn board(painter: &Painter, rect: Rect, family: liyab_core::boards::Family, ink: Color32, light: Color32, lit: f32) {
+    use liyab_core::boards::Family;
+    let width = (rect.width() / 16.0).clamp(1.0, 1.6);
+    let stroke = Stroke::new(width, ink);
+    let alone = matches!(family, Family::Avr | Family::Pic32 | Family::NoRust | Family::Other);
+    if alone {
+        // A chip in a case of its own, eight legs to it.
+        let body = Rect::from_min_max(at(rect, 0.28, 0.16), at(rect, 0.72, 0.84));
+        painter.rect_filled(body, theme::radius(2), theme::with_alpha(ink, 0.16));
+        painter.rect_stroke(body, theme::radius(2), stroke, egui::StrokeKind::Inside);
+        for y in [0.28, 0.42, 0.58, 0.72] {
+            line(painter, rect, &[(0.12, y), (0.28, y)], stroke);
+            line(painter, rect, &[(0.72, y), (0.88, y)], stroke);
+        }
+        painter.circle_filled(at(rect, 0.4, 0.27), width * 0.9, theme::with_alpha(light, 0.35 + 0.65 * lit));
+        return;
+    }
+    let body = Rect::from_min_max(at(rect, 0.2, 0.1), at(rect, 0.8, 0.94));
+    painter.rect_filled(body, theme::radius(3), theme::with_alpha(ink, 0.12));
+    painter.rect_stroke(body, theme::radius(3), stroke, egui::StrokeKind::Inside);
+    // The socket of the cable, over the top edge.
+    painter.rect_filled(
+        Rect::from_min_max(at(rect, 0.39, 0.04), at(rect, 0.61, 0.18)),
+        theme::radius(1),
+        ink,
+    );
+    for row in 0..5 {
+        let y = 0.3 + 0.13 * row as f32;
+        painter.circle_filled(at(rect, 0.29, y), width * 0.62, ink);
+        painter.circle_filled(at(rect, 0.71, y), width * 0.62, ink);
+    }
+    match family {
+        Family::Rp => {
+            closed(
+                painter,
+                rect,
+                &[(0.5, 0.4), (0.62, 0.54), (0.5, 0.68), (0.38, 0.54)],
+                stroke,
+            );
+        }
+        Family::Stm32 => {
+            closed(
+                painter,
+                rect,
+                &[(0.4, 0.46), (0.6, 0.46), (0.6, 0.7), (0.4, 0.7)],
+                stroke,
+            );
+            line(painter, rect, &[(0.4, 0.3), (0.46, 0.3)], stroke);
+            line(painter, rect, &[(0.54, 0.3), (0.6, 0.3)], stroke);
+        }
+        _ => {
+            closed(
+                painter,
+                rect,
+                &[(0.39, 0.36), (0.61, 0.36), (0.61, 0.6), (0.39, 0.6)],
+                stroke,
+            );
+            // The aerial, drawn on the board as a line that turns back on itself.
+            line(
+                painter,
+                rect,
+                &[(0.38, 0.86), (0.38, 0.76), (0.46, 0.76), (0.46, 0.86), (0.54, 0.86), (0.54, 0.76), (0.62, 0.76), (0.62, 0.86)],
+                stroke,
+            );
+        }
+    }
+    // Its light: a glow that is never quite out, so the picture reads as a board.
+    let lamp = at(rect, 0.5, 0.25);
+    if lit > 0.02 {
+        painter.circle_filled(lamp, width * (1.6 + 1.4 * lit), theme::with_alpha(light, 0.18 * lit));
+    }
+    painter.circle_filled(lamp, width * 0.95, theme::with_alpha(light, 0.4 + 0.6 * lit));
 }
 
 /// L in Morse code: a dot, a dash, two dots. `true` is the dash.

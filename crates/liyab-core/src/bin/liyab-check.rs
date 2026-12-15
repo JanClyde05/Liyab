@@ -12,6 +12,9 @@
 //! liyab-check lessons --board ID         builds every program of every lesson for the board
 //! liyab-check libraries --board ID       builds the lines of every Liyab library, and the
 //!                                        imports and snippets of the crates, each together
+//! liyab-check recipes --board ID [--to FILE]
+//!                                        builds every recipe of Lia's notes for the board:
+//!                                        the lines she offers to put into a sketch
 //! liyab-check build FILE --board ID      builds one file, and explains what goes wrong
 //! liyab-check upload FILE --board ID --port PORT
 //!                                        builds one file and puts it on the board on PORT,
@@ -743,15 +746,46 @@ fn show_trace(args: &[String]) -> Result<bool, String> {
     let file = args
         .get(1)
         .filter(|word| !word.starts_with("--"))
-        .ok_or("trace wants a file: liyab-check trace sketch.rs --board ID")?;
+        .ok_or("trace wants a file: liyab-check trace sketch.rs --board ID [--values]")?;
     let board = board_named(args)?;
     let source = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
     let trace = liyab_core::debug::trace(&source, board, &[])?;
+    // With `--values`, what every name holds after the operation is said beside it.
+    let values = args.iter().any(|word| word == "--values");
     for (index, frame) in trace.frames.iter().enumerate() {
-        println!("{index:3}  line {:3}  depth {}  {}", frame.line, frame.depth(), frame.effect);
+        let held: Vec<String> = frame.locals.iter().map(|(name, value)| format!("{name}={value}")).collect();
+        println!(
+            "{index:3}  line {:3}  depth {}  {}{}",
+            frame.line,
+            frame.depth(),
+            frame.effect,
+            if values { format!("   [{}] in {}", held.join(", "), frame.stack) } else { String::new() }
+        );
     }
     println!("{}", trace.end);
     Ok(true)
+}
+
+/// Builds every recipe of Lia's notes for a board, in one sketch: the lines she offers
+/// to put into a sketch have to be lines that build.
+fn check_recipes(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let board = board_named(args)?;
+    let loud = args.iter().any(|s| s == "--loud");
+    let found = toolchain::look(paths);
+    let (source, count) = liyab_core::answers::recipes_sketch();
+    if let Some(file) = argument(args, "--to") {
+        std::fs::write(&file, &source).map_err(|error| format!("{file}: {error}"))?;
+    }
+    let built = build(paths, board, &found, "recipes-check", &source, loud)?;
+    println!(
+        "{}: {count} recipes, {} warnings, ok={}",
+        board.name, built.warnings, built.outcome.ok
+    );
+    say_what_went_wrong(&built);
+    for warning in &built.warned {
+        say_error(warning);
+    }
+    Ok(built.outcome.ok && built.warnings == 0)
 }
 
 /// What Lia answers to a question, printed as the window lays it out.
@@ -848,6 +882,7 @@ fn main() -> ExitCode {
             }
         },
         Some("ask") => ask(&args),
+        Some("recipes") => check_recipes(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
         // Every line she speaks in Ask, for the tool that records her.
@@ -861,7 +896,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] | ask-lines [FILE]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--sketch FILE] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

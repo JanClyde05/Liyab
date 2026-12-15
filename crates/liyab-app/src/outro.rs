@@ -142,6 +142,10 @@ impl App {
             );
             return;
         }
+        // What was changed and not saved is asked about first.
+        if self.asks_first(crate::app::Pending::Leave) {
+            return;
+        }
         if self.building() {
             self.stop();
         }
@@ -258,7 +262,7 @@ impl App {
             .places
             .get("logo")
             .copied()
-            .unwrap_or(Rect::from_min_size(pos2(12.0, 12.0), vec2(32.0, 32.0)));
+            .unwrap_or(Rect::from_min_size(pos2(12.0, 17.0), vec2(32.0, 32.0)));
         let came = ease_in_out(ramp(t, 0.0, ARRIVED));
         let tile = between(slot, home, came);
         // How much of the mark's light is left as its dots go out.

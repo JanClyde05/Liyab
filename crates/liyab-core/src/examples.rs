@@ -24,6 +24,16 @@ impl Example {
     pub fn for_board(&self, board: &Board) -> String {
         board.fill(self.source)
     }
+
+    /// Whether parts have to be wired to the board before it does anything: what is
+    /// written over the program then says where each wire goes, after the word `Wiring`.
+    /// An example without it runs on the board alone.
+    pub fn wiring(&self) -> bool {
+        self.source
+            .lines()
+            .take_while(|line| line.starts_with("//!"))
+            .any(|line| line.contains("Wiring"))
+    }
 }
 
 /// One line of the list: the heading, the name, the title, what it shows, whether it needs
@@ -106,6 +116,9 @@ static KIT: &[Example] = &[
     kit_example!("First steps", "kit-dice", "A dice",
         "Press the button and the light blinks a number from one to six.",
         "kit_dice"),
+    kit_example!("First steps", "kit-empty", "The frame of a sketch",
+        "What a new sketch begins as: a place for what runs once, a place for what runs again and again, and no program yet.",
+        "kit_empty"),
     kit_example!("Sensors", "kit-ultrasonic", "Distance with an HC-SR04",
         "A ping of sound and its echo give the distance to what is in front.",
         "kit_ultrasonic"),
@@ -584,6 +597,30 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn an_example_says_whether_parts_have_to_be_wired() {
+        let esp = Family::EspRiscv;
+        for (id, wired) in [
+            ("kit-blink", false),
+            ("kit-dice", false),
+            ("hello", false),
+            ("wifi-scan", false),
+            ("kit-dht22", true),
+            ("dc-motor", true),
+            ("keypad", true),
+            ("comparator-modules", true),
+            ("millivolts", true),
+        ] {
+            assert_eq!(find(esp, id).unwrap().wiring(), wired, "{id}");
+        }
+        // More than half of them want parts, and the first steps want none: the list
+        // marks the ones that do, so that nobody opens one without the parts for it.
+        let all = for_family(esp);
+        let wired = all.iter().filter(|example| example.wiring()).count();
+        assert!(wired * 2 > all.len() && wired < all.len(), "{wired} of {}", all.len());
+        assert!(all.iter().take(7).all(|example| !example.wiring()));
     }
 
     #[test]

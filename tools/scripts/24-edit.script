@@ -1,0 +1,104 @@
+# The Edit menu worked by its names: finding and replacing, comments, moving lines in
+# and out, going to a line, the parts of a sketch, another name for a name, and rustfmt.
+# Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.4
+rail none
+wait 0.3
+# Finding: every place is counted, and the next one is gone to.
+find board
+wait 0.4
+expect find `board`: 1 of
+shot scratch\shots\24-find.png
+do find-next
+wait 0.3
+expect find `board`: 2 of
+# Replacing one place, then all, and taking both back.
+replace-with kit
+wait 0.3
+shot scratch\shots\24-replace.png
+do replace-one
+wait 0.4
+do replace-all
+wait 0.4
+expect find `board` is not in the sketch
+shot scratch\shots\24-replaced.png
+do undo
+wait 0.3
+do undo
+wait 0.3
+expect editor let mut board = Board::start();
+do find-close
+wait 0.2
+expect find put away
+# A comment of two lines, and off again.
+select lines 16 17
+wait 0.3
+expect selection board.led.toggle();
+do comment
+wait 0.3
+expect editor // board.led.toggle();
+expect editor // wait_ms(500);
+shot scratch\shots\24-commented.png
+do comment
+wait 0.3
+expect editor         board.led.toggle();
+# In by four spaces, and out again.
+do indent
+wait 0.3
+expect editor             board.led.toggle();
+do outdent
+wait 0.3
+expect editor         board.led.toggle();
+# To a line by its number: a number that is too large is said to be.
+do go-to-line
+wait 0.3
+box 999
+wait 0.3
+expect box There is no line 999: the sketch has 19.
+box 13
+wait 0.3
+shot scratch\shots\24-go-to-line.png
+box-enter
+wait 0.3
+expect caret line 13
+# The parts of the sketch, to go to one.
+do symbols
+wait 0.4
+expect box fn main (line 13)
+shot scratch\shots\24-parts-of-the-sketch.png
+box-close
+# Another name for a name: a name with a space in it is refused in words.
+select board
+wait 0.3
+do rename
+wait 0.4
+box my board
+wait 0.3
+expect box no spaces
+shot scratch\shots\24-a-name-that-cannot-be.png
+box my_board
+wait 0.3
+box-enter
+wait 0.4
+expect editor my_board.led.toggle();
+expect bar board is my_board now
+shot scratch\shots\24-renamed.png
+# rustfmt writes a line that was written carelessly the usual way.
+replace let mut my_board = Board::start(); => let   mut my_board=Board::start( );
+wait 0.2
+do format
+wait 3.0
+expect editor     let mut my_board = Board::start();
+expect bar tidied by rustfmt
+shot scratch\shots\24-tidied.png
+# What is copied for a forum stands between two fences.
+select lines 16 17
+wait 0.3
+do copy-markdown
+wait 0.3
+expect copied ```rust
+expect copied my_board.led.toggle();
+quit

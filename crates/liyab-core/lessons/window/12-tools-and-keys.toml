@@ -28,7 +28,7 @@ key = "Ctrl+R   Ctrl+U   Ctrl+S"
 
 [[step]]
 say = "For the sketch itself: Control and N starts a new one, Control and O opens one from anywhere, and Control with Shift and S saves it under another name."
-show = "file"
+show = "menu.file"
 key = "Ctrl+N   Ctrl+O   Ctrl+Shift+S"
 
 [[step]]
@@ -45,6 +45,11 @@ key = "F5   F10   Shift+F10"
 say = "F eleven is the whole screen. Shift with F eleven is the editor alone. And Control and J folds the drawer at the bottom."
 show = "window"
 key = "F11   Shift+F11   Ctrl+J"
+
+[[step]]
+say = "The text of a sketch has keys of its own. Control and slash makes a comment of a line, Control and F finds, Control and H replaces, Control and T tidies the whole sketch, and F two gives a name another name. The lesson on the Edit menu goes through them."
+show = "menu.edit"
+key = "Ctrl+/   Ctrl+F   Ctrl+H   Ctrl+T   F2"
 
 [[step]]
 say = "Those are the keys of the whole window. Looking inside a word and stepping over a function have keys of their own, and their lessons name them. I will put the lessons back."

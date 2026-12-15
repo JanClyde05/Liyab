@@ -124,7 +124,7 @@ see = ["led", "gpio"]
 [[note]]
 id = "led"
 title = "An LED and its resistor"
-ask = "led|resistor for led|which resistor|led burns|220 ohm|330 ohm|long leg|anode|cathode|led not lighting"
+ask = "led|resistor for led|which resistor|led burns|220 ohm resistor|330 ohm resistor|long leg|anode|cathode|led not lighting"
 say = "An LED lets current through one way only, from its long leg to its short one, and takes far too much if nothing limits it. Put a resistor in series: 220 to 330 ohms suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps."
 lesson = "an-led-of-your-own"
 manner = "wire"
@@ -246,11 +246,11 @@ see = ["pwm", "adc"]
 [[note]]
 id = "pwm"
 title = "PWM"
-ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|motor speed|analogWrite pwm|frequency|analogwrite|analog write|fade an led"
+ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|motor speed|analogWrite pwm|frequency|analogwrite|analog write"
 say = "PWM switches a pin on and off faster than the eye or a motor can follow. The share of each round that it is on is the duty: at a quarter an LED looks dim, at full it is bright. The rounds per second are the frequency. A servo reads the length of the on time instead."
 lesson = "pwm"
 manner = "time"
-see = ["dac", "servo", "motor"]
+see = ["how-fade", "servo", "motor"]
 
 [[note]]
 id = "servo"
@@ -662,7 +662,7 @@ if let Some(distance) = sonar.distance_cm() {
 '''
 lesson = "distance-by-sound"
 manner = "wire"
-see = ["levels", "voltage-divider", "option"]
+see = ["how-distance", "levels", "voltage-divider"]
 
 [[note]]
 id = "neopixel"

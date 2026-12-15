@@ -1,0 +1,116 @@
+# The lessons on the menus, on Tools, on Edit and on the right button, each worked a
+# few steps: what Lia opens herself, and what a student is asked to do and is seen to
+# have done. The waits are timed to her words, so this script runs alone. Nothing here
+# builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+# The menus: she opens each, and the list beside a line.
+lesson the-menus
+wait 1.4
+expect light menus, on the screen
+next
+wait 6.2
+expect menu File
+expect light menu.panel, on the screen
+shot scratch\shots\29-she-opens-the-file-menu.png
+step 7
+wait 5.8
+expect menu Tools > board
+expect light menu.beside, on the screen
+shot scratch\shots\29-the-list-beside-a-line.png
+# Now the student: the step is done when Tools is open.
+step 9
+wait 0.6
+expect menu closed
+expect bar Click Tools at the top.
+expect lesson the-menus, step 9 of 10; what it asks is not done yet
+menu tools
+wait 0.5
+expect lesson the-menus, step 9 of 10; what it asks is done
+next
+wait 5.0
+expect menu closed
+expect bar Answer Lia's question to go on.
+answer 2
+wait 0.3
+expect bar Step 10 of 10.
+# Tools: Auto format is chosen by the student, and the plotter is heard.
+lesson the-tools-menu
+wait 0.8
+expect editor       let pause=250;
+step 3
+wait 0.6
+expect bar Choose Tools, Auto format, or press Ctrl+T.
+do format
+wait 3.0
+expect editor     let pause = 250;
+expect bar The sketch was tidied by rustfmt
+expect lesson the-tools-menu, step 3 of 11; what it asks is done
+shot scratch\shots\29-tidied-in-its-lesson.png
+step 7
+wait 14.0
+expect serial t=24.7 h=61
+shot scratch\shots\29-the-plotter-in-its-lesson.png
+# Edit: a comment, the bar that finds, and a replace of every place.
+lesson the-edit-menu
+wait 0.8
+step 4
+wait 0.6
+expect bar Click on line 16, then press Ctrl+/.
+select line 16
+wait 0.2
+do comment
+wait 0.4
+expect editor         // board.led.on();
+expect lesson the-edit-menu, step 4 of 10; what it asks is done
+step 7
+wait 5.6
+expect find open; `wait_ms`:
+expect find of 4
+expect light find, on the screen
+shot scratch\shots\29-she-finds-a-word.png
+step 9
+wait 0.6
+expect find closed
+find 250
+replace-with 120
+wait 0.3
+do replace-all
+wait 0.5
+expect editor wait_ms(120);
+expect lesson the-edit-menu, step 9 of 10; what it asks is done
+# The right button: she presses it on a word, and in debug mode on a name.
+lesson the-right-button
+wait 0.8
+next
+wait 7.6
+expect menu the right button
+expect menu wait_ms
+expect menu Go to definition [F12]
+expect light m.definition, on the screen
+shot scratch\shots\29-she-presses-the-right-button.png
+step 7
+wait 9.8
+expect menu rounds: 1 at this step
+shot scratch\shots\29-what-a-name-holds-in-its-lesson.png
+# Another name for a name, by the student.
+step 8
+wait 0.8
+expect menu closed
+select rest
+wait 0.3
+do rename
+wait 0.4
+expect box Rename rest
+box gap
+wait 0.2
+box-enter
+wait 0.5
+expect editor wait_ms(gap);
+expect lesson the-right-button, step 8 of 9; what it asks is done
+# Leaving a lesson puts back what was in the editor before it.
+leave
+wait 0.4
+expect lia You left The right mouse button: a menu for one word at step 8 of 9.
+expect file kit-blink.rs: an example
+quit

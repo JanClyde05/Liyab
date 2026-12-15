@@ -320,6 +320,14 @@ pub fn look(paths: &Paths) -> Found {
             });
         }
     }
+    // The program that tidies a sketch: Edit, Auto format asks it.
+    if let Some(path) = in_cargo("rustfmt").or_else(|| on_path("rustfmt")) {
+        found.tools.push(Tool {
+            name: "rustfmt".to_string(),
+            path,
+            from: "comes with Rust",
+        });
+    }
     for (name, arduino) in [
         ("avr-gcc", "avr-gcc"),
         ("avrdude", "avrdude"),

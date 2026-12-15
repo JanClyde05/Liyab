@@ -1,0 +1,62 @@
+# Debug mode in its lesson: a line marked to stop at, Play that stops there, a run to
+# a line, what a name holds at a step, and the mistake mended. Play is timed, so this
+# script runs alone. It builds once, and opens no port.
+board esp32-c3-supermini
+wait 0.5
+lesson debug-mode
+wait 0.8
+expect editor round = 0;
+# The step that marks line 27: her pointer does it, once she has said so.
+step 5
+wait 9.0
+expect stops line 27
+expect light lines, on the screen
+shot scratch\shots\28-a-line-marked-to-stop-at.png
+# Shown again, the step does not take its own mark off.
+back
+wait 0.3
+next
+wait 9.0
+expect stops line 27
+# Play runs on quickly, and stops by itself at the mark.
+next
+wait 5.5
+expect bar Press Play (F5), and wait until it stops at line 27.
+play
+wait 8.0
+expect debug Step 55, line 27: round = 0
+expect bar Step 6 of 12. Read what Lia says, then press Next.
+shot scratch\shots\28-play-stopped-at-the-mark.png
+# A run to a line leaves no mark, and the menu of a name says what it holds.
+run-to 25
+wait 0.4
+expect debug line 25: round = 1
+expect stops line 27
+point round
+click right
+wait 0.5
+expect menu round: 1 at this step
+expect menu Run to line 25 [Ctrl+F10]
+shot scratch\shots\28-what-a-name-holds.png
+menu none
+wait 0.3
+# The mark comes off as it went on.
+break 27
+wait 0.2
+expect stops none
+break 27
+# Mended, and built: the step that asked for it is done.
+step 8
+wait 0.5
+replace round = 0; => round = 1;
+wait 0.3
+expect stops line 27
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+expect bar Step 8 of 12. Read what Lia says, then press Next.
+leave
+wait 0.3
+expect lia You left Debug mode: stop where you choose at step 8 of 12.
+quit

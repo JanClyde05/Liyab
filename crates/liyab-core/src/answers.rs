@@ -3,8 +3,9 @@
 //! A note is a few sentences on one thing a student asks about: what `mut` is, why an LED
 //! wants a resistor, what a broker does. The notes are files of words and no code of the
 //! application, as the lessons are: `answers/*.toml`. There is one file for the language,
-//! one for the chip and what is wired to it, one for networks, one for Liyab itself and
-//! one for programming in general.
+//! one for the chip and what is wired to it, one for networks, one for Liyab itself, one
+//! for programming in general, and one of recipes: how a thing is done, with lines that
+//! can be put into a sketch as they stand.
 //!
 //! Each note is written to be said aloud, because she says it: her voice is recorded from
 //! these words (`tools/make_lia.py`), so a note holds sentences and nothing that cannot be
@@ -93,6 +94,10 @@ pub struct Note {
     /// The notes beside this one, by their ids.
     #[serde(default)]
     pub see: Vec<String>,
+    /// Whether the lines under it are whole: they can be put into a sketch as they
+    /// stand, inside main after the board is started. A check builds every such note.
+    #[serde(default)]
+    pub put: bool,
 }
 
 impl Note {
@@ -114,6 +119,7 @@ const FILES: &[&str] = &[
     include_str!("../answers/network.toml"),
     include_str!("../answers/liyab.toml"),
     include_str!("../answers/programming.toml"),
+    include_str!("../answers/recipes.toml"),
 ];
 
 /// Every note, in the order of the files.
@@ -137,6 +143,31 @@ pub fn all() -> &'static [Note] {
 
 pub fn find(id: &str) -> Option<&'static Note> {
     all().iter().find(|note| note.id == id)
+}
+
+/// Every recipe as one sketch: the lines of each note that says they can be put in, in a
+/// function of their own that is handed the board, as main would have it. The compiler
+/// then reads every one of them for a board: `liyab-check recipes` builds it. Gives the
+/// sketch, and how many recipes are in it.
+pub fn recipes_sketch() -> (String, usize) {
+    let mut sketch = String::from(
+        "//! Every recipe of Lia's notes, each in a function of its own, to be built and not run.\n\n#![no_std]\n#![no_main]\n#![allow(unused, unreachable_code)]\n\nuse liyab::prelude::*;\n\n",
+    );
+    let mut count = 0;
+    for note in all().iter().filter(|note| note.put) {
+        sketch.push_str(&format!("// {}: {}\nfn recipe_{count}(mut board: Board) {{\n", note.id, note.title));
+        for line in note.more.lines() {
+            if !line.trim().is_empty() {
+                sketch.push_str("    ");
+                sketch.push_str(line);
+            }
+            sketch.push('\n');
+        }
+        sketch.push_str("}\n\n");
+        count += 1;
+    }
+    sketch.push_str("#[entry]\nfn main() -> ! {\n    let _board = Board::start();\n    loop {}\n}\n");
+    (sketch, count)
 }
 
 #[cfg(test)]
@@ -183,6 +214,23 @@ mod tests {
             }
             assert!(!note.ask.trim().is_empty() && !note.ask.contains("||"), "{which}: how it is asked");
             assert!(note.ask.split('|').count() >= 4, "{which}: it is asked in more ways than that");
+        }
+    }
+
+    #[test]
+    fn the_recipes_are_lines_of_a_program_that_can_be_read() {
+        let (sketch, count) = recipes_sketch();
+        assert!(count >= 30, "only {count} recipes");
+        // Each is a piece of Rust as it is written: the whole of them reads as a file.
+        let read = syn::parse_file(&sketch).unwrap_or_else(|problem| panic!("the recipes do not read as Rust: {problem}"));
+        let functions = read.items.iter().filter(|item| matches!(item, syn::Item::Fn(_))).count();
+        assert_eq!(functions, count + 1, "each recipe is a function, and main is one more");
+        for note in all().iter().filter(|note| note.put) {
+            assert!(!note.more.trim().is_empty(), "{} has no lines to put in", note.id);
+            // A recipe is found by a question that says what is wanted, not by a word.
+            assert!(note.id.starts_with("how-"), "{}", note.id);
+            // What is put into main does not bring its own main, or the lines at the top.
+            assert!(!note.more.contains("fn main") && !note.more.contains("#![no_std]"), "{}", note.id);
         }
     }
 

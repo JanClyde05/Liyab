@@ -74,6 +74,11 @@ pub struct Looking {
 }
 
 impl Looking {
+    /// Whether the menu of the right button is open in the editor.
+    pub fn menu_is_open(&self) -> bool {
+        self.menu_open
+    }
+
     /// The same with nothing looked into and nowhere to go back to: another program is
     /// in the editor. How often words were looked into is kept.
     pub fn afresh(&self) -> Looking {
@@ -121,7 +126,7 @@ fn start_of(text: &str, line: usize) -> usize {
 impl App {
     /// The sketch and the libraries, read. They are read once for a sketch as it stands
     /// and a board, and kept until either changes.
-    fn take_index(&mut self) -> Index {
+    pub(crate) fn take_index(&mut self) -> Index {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
         self.buffer.text.hash(&mut hasher);
         self.board.id.hash(&mut hasher);
@@ -132,7 +137,7 @@ impl App {
         }
     }
 
-    fn keep_index(&mut self, index: Index) {
+    pub(crate) fn keep_index(&mut self, index: Index) {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
         self.buffer.text.hash(&mut hasher);
         self.board.id.hash(&mut hasher);
@@ -140,7 +145,7 @@ impl App {
     }
 
     /// The byte of the sketch the cursor is at.
-    fn byte_at_the_cursor(&self) -> Option<usize> {
+    pub(crate) fn byte_at_the_cursor(&self) -> Option<usize> {
         let (line, column) = self.workspace.caret?;
         let start = start_of(&self.buffer.text, line);
         let in_line = self.buffer.text[start..].lines().next().unwrap_or("");
@@ -311,6 +316,21 @@ impl App {
         editor.view.contains(point).then_some(point)
     }
 
+    /// What a name holds at the step the simulator is at, when the simulator shows and
+    /// the name is one it knows there.
+    pub(crate) fn value_now(&self, name: &str) -> Option<String> {
+        if !self.debug_visible() {
+            return None;
+        }
+        let dbg = &self.studio.debug;
+        let frame = dbg.trace.frames.get(dbg.index)?;
+        frame
+            .locals
+            .iter()
+            .find(|(known, _)| known == name)
+            .map(|(_, value)| value.clone())
+    }
+
     /// What is told of the word at a byte of the sketch when the pointer rests on it.
     fn told_of(&mut self, byte: usize) -> Option<String> {
         let index = self.take_index();
@@ -329,6 +349,10 @@ impl App {
             told += &format!("\n\n{}", first.first_sentence());
         } else if !first.gives.is_empty() && first.kind == peek::Kind::Variable {
             told += &format!("\n\nIt is a {}.", first.gives);
+        }
+        // While the simulator shows, a name says what it holds at the step it is at.
+        if let Some(value) = self.value_now(&found.word) {
+            told += &format!("\n\nAt this step of the simulator it holds {value}.");
         }
         Some(told + "\n\nAlt+F12 looks inside. F12 goes there.")
     }
@@ -376,6 +400,14 @@ impl App {
                 None => self.note(format!("{word} is not a word in view in the editor.")),
             }
         }
+        // The word the pointer of a script or a lesson is on is a part of the window
+        // like any other: the light of a lesson goes to it.
+        if let Some(point) = self.pointer_at.filter(|point| editor.view.contains(*point)) {
+            self.places.insert(
+                "word",
+                Rect::from_center_size(point, vec2(64.0, editor.row_height + 4.0)),
+            );
+        }
         self.looking.menu_open = ui.ctx().is_context_menu_open();
         let pointer = ui.input(|input| input.pointer.hover_pos());
         let held = ui.input(|input| input.modifiers.command || input.modifiers.ctrl);
@@ -391,46 +423,89 @@ impl App {
                 ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
             }
         }
-        // The menu of a word: the same things, for a hand on the mouse.
+        // The menu of the right button: what the Arduino IDE has there, and, while the
+        // simulator shows, the lines that work it from where the pointer is.
         if editor.response.secondary_clicked() {
             self.looking.menu_at = pointer.and_then(|point| self.byte_under(editor, point));
+            // The line under the pointer, whether a word stands there or not.
+            let line = pointer
+                .filter(|point| editor.view.contains(*point))
+                .map(|point| editor.galley.cursor_from_pos(point - editor.origin).pcursor.paragraph + 1);
+            self.menus.target = line.map(|line| (self.looking.menu_at, line));
         }
         let menu_at = self.looking.menu_at;
-        let mut chosen: Option<(usize, u8)> = None;
+        let ctx = ui.ctx().clone();
+        let mut chosen: Option<&'static str> = None;
         editor.response.context_menu(|ui| {
+            ui.set_width(292.0);
+            ui.spacing_mut().item_spacing.y = 1.0;
+            // What this menu says is kept as what a menu at the top says is: a script
+            // reads it.
+            self.menus.lines.clear();
             let word = menu_at.and_then(|byte| peek::word_at(&self.buffer.text, byte));
-            match (menu_at, word) {
-                (Some(byte), Some((from, to))) => {
-                    let name = self.buffer.text[from..to].to_string();
+            let name = word.map(|(from, to)| self.buffer.text[from..to].to_string());
+            let stepping = self.debug_visible();
+            let mut groups: Vec<Vec<&'static str>> = Vec::new();
+            if stepping {
+                // First, while the simulator shows: this is what the hand is there for.
+                groups.push(vec!["run-to-line", "breakpoint"]);
+            }
+            if name.is_some() {
+                groups.push(vec!["definition", "peek", "symbols"]);
+                groups.push(vec!["rename", "change-all"]);
+            } else {
+                groups.push(vec!["symbols"]);
+            }
+            groups.push(vec!["format", "format-selection", "comment"]);
+            // A low window has not the height for every line: Undo and Redo are then
+            // left to the Edit menu and to their keys, and no line is cut off.
+            if ui.ctx().screen_rect().height() >= 600.0 {
+                groups.push(vec!["undo", "redo"]);
+            }
+            groups.push(vec!["cut", "copy", "paste"]);
+            if !stepping {
+                groups.push(vec!["breakpoint", "step-through"]);
+            }
+            if name.is_some() {
+                groups.push(vec!["ask-word"]);
+            }
+            // The word the menu is about, and what it holds at this step of the simulator.
+            if let Some(name) = &name {
+                let holds = self.value_now(name);
+                // A script reads the word the menu is about, and what it holds, as a
+                // line of the menu.
+                self.menus.lines.push(match &holds {
+                    Some(value) => format!("{name}: {value} at this step"),
+                    None => name.clone(),
+                });
+                ui.horizontal(|ui| {
+                    ui.add_space(6.0);
                     ui.label(
-                        egui::RichText::new(&name)
+                        egui::RichText::new(name)
                             .font(theme::mono_medium(12.0))
                             .color(theme::EMBER),
                     );
-                    ui.separator();
-                    if ui.button("Look inside it        Alt+F12").clicked() {
-                        chosen = Some((byte, 0));
-                        ui.close_menu();
+                    if let Some(value) = &holds {
+                        widgets::tag(ui, &format!("{value} at this step"), theme::GREEN);
                     }
-                    if ui.button("Go to where it is written        F12").clicked() {
-                        chosen = Some((byte, 1));
-                        ui.close_menu();
-                    }
-                    if ui.button("Ask Lia about it").clicked() {
-                        chosen = Some((byte, 2));
+                });
+                widgets::menu_gap(ui);
+            }
+            let groups_count = groups.len();
+            for (index, group) in groups.into_iter().enumerate() {
+                for key in group {
+                    if self.line(ui, key) {
+                        chosen = Some(key);
                         ui.close_menu();
                     }
                 }
-                _ => {
-                    ui.label("Click with the right button on a word to look inside it.");
+                if index + 1 < groups_count {
+                    widgets::menu_gap(ui);
                 }
             }
         });
-        match chosen {
-            Some((byte, 0)) => self.look_into(byte, false),
-            Some((byte, 1)) => self.look_into(byte, true),
-            Some((byte, _)) => self.ask_about(byte),
-            None => {}
+        if let Some(key) = chosen {
+            self.act(&ctx, key);
         }
         // What the pointer rests on is told what it is, after a moment.
         let now = self.now();
@@ -480,7 +555,7 @@ impl App {
     }
 
     /// Asks Lia about the word at a byte of the sketch, in the way she knows it by.
-    fn ask_about(&mut self, byte: usize) {
+    pub(crate) fn ask_about(&mut self, byte: usize) {
         let index = self.take_index();
         let found = peek::find(&index, peek::SKETCH, byte);
         self.keep_index(index);

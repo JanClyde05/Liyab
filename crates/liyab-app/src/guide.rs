@@ -42,6 +42,86 @@ pub const PARTS: &[&str] = &[
     // The bar at the top.
     "logo",
     "file",
+    // The menus at the top: their row, each word, the menu that is open, the list
+    // beside it, and every line of every menu by its name (`menus.rs`).
+    "menus",
+    "menu.file",
+    "menu.edit",
+    "menu.sketch",
+    "menu.tools",
+    "menu.help",
+    "menu.panel",
+    "menu.beside",
+    "m.new",
+    "m.open",
+    "m.sketchbook",
+    "m.examples",
+    "m.save",
+    "m.save-as",
+    "m.folder",
+    "m.close",
+    "m.undo",
+    "m.redo",
+    "m.cut",
+    "m.copy",
+    "m.copy-markdown",
+    "m.paste",
+    "m.select-all",
+    "m.go-to-line",
+    "m.comment",
+    "m.indent",
+    "m.outdent",
+    "m.format",
+    "m.find",
+    "m.find-next",
+    "m.find-previous",
+    "m.find-selection",
+    "m.replace",
+    "m.larger",
+    "m.smaller",
+    "m.verify",
+    "m.upload",
+    "m.step-through",
+    "m.symbols",
+    "m.libraries",
+    "m.program",
+    "m.project",
+    "m.archive",
+    "m.manage-libraries",
+    "m.monitor",
+    "m.plotter",
+    "m.board",
+    "m.port",
+    "m.board-info",
+    "m.installed",
+    "m.motion",
+    "m.opening",
+    "m.voice",
+    "m.first-lesson",
+    "m.window-lessons",
+    "m.menus-lesson",
+    "m.keys-lesson",
+    "m.ask",
+    "m.intro",
+    "m.about",
+    "m.definition",
+    "m.peek",
+    "m.rename",
+    "m.change-all",
+    "m.format-selection",
+    "m.ask-word",
+    "m.run-to-line",
+    "m.breakpoint",
+    // The bar that finds, the small window that asks for one thing, and the way out of
+    // a lesson.
+    "find",
+    "box",
+    "offer",
+    "lesson.leave",
+    // Under an answer in Ask: its lines of a program, and the button that puts them
+    // into the sketch.
+    "answer.code",
+    "answer.put",
     "verify",
     "upload",
     "debug",
@@ -60,9 +140,11 @@ pub const PARTS: &[&str] = &[
     "rail.tools",
     "list",
     "list.search",
-    // The editor, in it the lines a step is about, and the panel that looks inside a word.
+    // The editor, in it the lines a step is about, the word a script or a lesson has put
+    // the pointer on, and the panel that looks inside a word.
     "editor",
     "lines",
+    "word",
     "peek",
     "editor.name",
     "zoom",
@@ -116,6 +198,18 @@ pub fn place_of(command: &Command) -> Option<String> {
         Command::Filter(_) => "list.search".to_string(),
         Command::Debug => "debug".to_string(),
         Command::FileMenu => "file".to_string(),
+        // A menu is pressed at its word. Putting them all away presses nothing of one.
+        Command::Menu(name) => match crate::menus::Menu::named(name.split(' ').next().unwrap_or("")) {
+            Some(menu) => menu.place().to_string(),
+            None if name == "none" => "menus".to_string(),
+            None => return None,
+        },
+        Command::Break(_) | Command::BreakAt(_) | Command::RunTo(_) | Command::Find(_) => "editor".to_string(),
+        // The pointer of a lesson finds a word of the sketch, and then presses a button
+        // of the mouse on it: the right one opens its menu.
+        Command::Point(_) => "editor".to_string(),
+        Command::Click(_) => "word".to_string(),
+        Command::Group(_) => "list".to_string(),
         Command::Advance(_) => "sim.step".to_string(),
         Command::Boot => "sim.boot".to_string(),
         Command::Focus => "focus".to_string(),
@@ -515,9 +609,14 @@ impl Guide {
             // Lines of the program have more lines under them, which are to be read: the
             // key stands past their end.
             let past_the_lines = name == "lines" && light.right() + 12.0 + size.x < screen.right() - 6.0;
+            // A line of a menu has the next line right under it, which is to be read
+            // too: the key stands beside the menu, on the side that has the room.
+            let a_line_of_a_menu = name.starts_with("m.");
             let mut at = if in_the_row {
                 pos2(light.center().x - size.x / 2.0, light.top() - 10.0 - size.y)
-            } else if beside || past_the_lines {
+            } else if a_line_of_a_menu && light.right() + 12.0 + size.x >= screen.right() - 6.0 {
+                pos2(light.left() - 12.0 - size.x, light.center().y - size.y / 2.0)
+            } else if beside || past_the_lines || a_line_of_a_menu {
                 pos2(light.right() + 12.0, light.center().y - size.y / 2.0)
             } else {
                 pos2(light.center().x - size.x / 2.0, light.bottom() + 10.0)
@@ -662,13 +761,45 @@ mod tests {
             "peek close",
             "over",
             "out",
+            "file",
+            "menu tools",
+            "menu tools board",
+            "menu file sketchbook",
+            "menu none",
+            "break 12",
+            "break-at 12",
+            "run-to 12",
+            "find loop",
+            "group Sensors",
+            "point toggle",
+            "click right",
         ] {
             let command = script::parse_line(line).unwrap().unwrap();
             let part = place_of(&command).unwrap_or_else(|| panic!("`{line}` presses nothing"));
             assert!(PARTS.contains(&part.as_str()), "`{line}` presses {part}, which is no part");
         }
-        // What a lesson must never do by itself has no part to press.
-        for line in ["verify", "quit", "type x", "replace a => b", "example blink", "lesson x", "intro"] {
+        // What a lesson must never do by itself has no part to press: it does not
+        // build, type, rename, delete, or do a line of a menu for the student.
+        for line in [
+            "verify",
+            "quit",
+            "type x",
+            "replace a => b",
+            "example blink",
+            "lesson x",
+            "intro",
+            "do format",
+            "do close",
+            "menu view",
+            "box 12",
+            "box-enter",
+            "select all",
+            "replace-with x",
+            "sketch delete blink",
+            "new-sketch blink",
+            "box-other",
+            "ask-to-save",
+        ] {
             let command = script::parse_line(line).unwrap().unwrap();
             assert_eq!(place_of(&command), None, "{line}");
         }
@@ -727,6 +858,32 @@ mod tests {
         }
         assert!(lit >= 50, "only {lit} steps light a part of the window");
         let _ = done;
+    }
+
+    #[test]
+    fn what_a_lesson_asks_to_be_chosen_is_a_line_of_a_menu() {
+        let mut asked = 0;
+        for lesson in lessons::all() {
+            for (index, step) in lesson.steps.iter().enumerate() {
+                let Some(lessons::Check::Did(what)) = step.checked_by() else {
+                    continue;
+                };
+                let which = format!("{}, step {}", lesson.id, index + 1);
+                let (doing, rest) = what.split_once(' ').unwrap_or((what.as_str(), ""));
+                match doing {
+                    "chose" => {
+                        assert!(crate::menus::line_named(rest).is_some(), "{which} asks for `{rest}`, which is no line of a menu");
+                        asked += 1;
+                    }
+                    "menu" => {
+                        assert!(crate::menus::Menu::named(rest).is_some(), "{which} asks for the menu `{rest}`, and there is none");
+                        asked += 1;
+                    }
+                    _ => {}
+                }
+            }
+        }
+        assert!(asked >= 3, "only {asked} steps ask for a menu or a line of one");
     }
 
     #[test]

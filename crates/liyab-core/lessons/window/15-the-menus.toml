@@ -1,0 +1,65 @@
+id = "the-menus"
+title = "The menus at the top"
+shelf = "window"
+minutes = 6
+about = "File, Edit, Sketch, Tools and Help: what each menu holds, how a line of a menu is read, and where the things of the Arduino IDE are found here."
+sources = ["Arduino IDE 2: the menus File, Edit, Sketch, Tools and Help (docs.arduino.cc)", "Nielsen Norman Group: menu design, and shortcuts shown beside commands", "docs/research/03-guided-tutorials-in-tools.md"]
+families = ["any"]
+
+[[step]]
+say = "Above the bar with Verify and Upload stand five words: File, Edit, Sketch, Tools and Help. Each opens a menu. If you have used the Arduino IDE, you will find most things in the place they have there. Let me open them one by one."
+show = "menus"
+
+[[step]]
+say = "File is for the sketch as a file. A new sketch, one you open from anywhere on this computer, the sketches you have kept, and the examples. Then saving, under the same name or under another. And at the bottom, closing Liyab."
+show = "menu.panel"
+act = "menu file"
+
+[[step]]
+say = "Every line has a small picture, its name, and at the right the keys that do the same without the mouse. Rest the pointer on a line, and a note says what it does. A line that is dim cannot be done just now: there is nothing to save before something was changed."
+show = "m.save"
+act = "menu file"
+key = "Ctrl+S"
+
+[[step]]
+say = "Edit is for the text of the sketch. Undo and redo, cut, copy and paste. Then going to a line, comments, and moving lines in and out. Then finding and replacing, and at the bottom the size of the text. It has a lesson of its own, two after this one."
+show = "menu.panel"
+act = "menu edit"
+
+[[step]]
+say = "Sketch holds what the three large buttons do: verify, upload, and step through. Under them, go to a part of the sketch by its name, and add a library. The last two lines open the folder of the built program, and of the project Liyab writes around your sketch."
+show = "menu.panel"
+act = "menu sketch"
+
+[[step]]
+say = "Tools is the workbench. Auto format, archiving the sketch, the libraries, the serial monitor and the serial plotter. Then the board, its port, and what Windows knows of the board. Then what is installed on this computer, and three settings. Its lesson comes next."
+show = "menu.panel"
+act = "menu tools"
+
+[[step]]
+say = "A line with a small arrow at its right opens a list beside the menu. This is Board: every board Liyab builds for, each with its chip, and the one you have chosen marked. Port has such a list as well."
+show = "menu.beside"
+act = "menu tools board"
+
+[[step]]
+say = "Help has the lessons: the first one, the ones about this window, this one, and the one about the keys. Ask Lia opens the panel where you put a question to me in your own words. And About says which version this is, and who made it."
+show = "menu.panel"
+act = "menu help"
+
+[[step]]
+say = "Now you. Open Tools yourself, with a click on its word at the top. With one menu open, moving the pointer to another word opens that one instead: try that too."
+show = "menu.tools"
+check = "did:menu tools"
+do = "Click Tools at the top."
+
+[[step]]
+say = "A menu goes away when you choose a line, click anywhere else, or press Escape. That is all there is to the menus themselves. The next lessons take Tools and Edit line by line, and then the menu of the right mouse button."
+show = "menus"
+act = "menu none"
+key = "Esc"
+
+[step.quiz]
+ask = "A line of a menu is dim. What does that mean?"
+choices = ["That line was taken out of Liyab.", "It cannot be done just now: Copy, for one, needs something to be selected first.", "It can only be done with its keys."]
+right = 1
+why = "A dim line is waiting for something: a selection, a change to take back, a built program. Press its keys all the same, and the bar at the bottom says what it is waiting for."

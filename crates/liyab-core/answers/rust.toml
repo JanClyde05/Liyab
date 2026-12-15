@@ -7,6 +7,32 @@
 # how she holds herself while she says it, and `see` names the notes beside this one.
 
 [[note]]
+id = "syntax"
+title = "Rust at a glance"
+ask = "rust syntax|basic syntax|syntax cheat sheet|cheat sheet|syntax of rust|all the syntax|show me the syntax|the marks of rust|how is rust written"
+say = "Here are the marks you will meet most. let makes a name for a value, and let mut one that may change. A semicolon ends a statement, and curly brackets hold a block. Two slashes begin a comment. if chooses, for and loop repeat, and fn makes a function. Ask me about any one of them, and I will show more."
+more = '''
+let pause = 500;            // a name for a value
+let mut count = 0;          // one that may change
+count += 1;
+if count > 3 {              // choosing
+    count = 0;
+} else {
+    println!("{}", count);  // printing a value
+}
+for step in 0..5 {          // five times: 0, 1, 2, 3, 4
+    wait_ms(pause + step);
+}
+loop {                      // for ever
+    board.led.toggle();
+    wait_ms(pause);
+}
+'''
+lesson = "names-for-values"
+manner = "code"
+see = ["variables", "if", "for", "functions"]
+
+[[note]]
 id = "variables"
 title = "A name for a value"
 ask = "variable|variables|let|declare a variable|make a variable|what is let|binding|store a value|create a variable"
@@ -217,7 +243,7 @@ see = ["loop", "for"]
 [[note]]
 id = "for"
 title = "for: once for each"
-ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times"
+ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times|loop that runs ten times|loop a number of times"
 say = "for goes through a row of things one at a time. A range is written with two dots between its ends: from 0 to 10 it counts 0 to 9, and an equals sign after the dots includes the 10. Over an array or a slice it gives each item in turn, with no index to get wrong."
 more = '''
 for count in 0..3 {
@@ -261,7 +287,7 @@ fn millivolts(raw: u32) -> u32 {
 '''
 lesson = "functions"
 manner = "code"
-see = ["semicolon", "return"]
+see = ["how-function", "semicolon", "return"]
 
 [[note]]
 id = "return"

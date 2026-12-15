@@ -423,33 +423,13 @@ impl Index {
     /// nothing in them, since it names nothing of theirs.
     pub fn of(sketch: &str, board: &Board) -> Index {
         let mut files = vec![(SKETCH.to_string(), sketch.to_string())];
-        let family = match board.family {
-            Family::EspRiscv | Family::EspXtensa => Some("esp.rs"),
-            Family::Rp => Some("rp.rs"),
-            Family::Stm32 => Some("stm.rs"),
-            _ => None,
+        let mut all = match read(SKETCH, sketch) {
+            Some(found) => found,
+            None => read_roughly(sketch),
         };
-        if project::has_kit(board) {
-            for name in ["lib.rs", "parts.rs", "soft_i2c.rs"] {
-                if let Some(text) = project::kit_source(name) {
-                    files.push((name.to_string(), text.to_string()));
-                }
-            }
-            if let Ok(text) = project::kit_board_rs(board) {
-                files.push(("board.rs".to_string(), text));
-            }
-            if let Some(text) = family.and_then(project::kit_source) {
-                files.push((family.unwrap_or_default().to_string(), text.to_string()));
-            }
-        }
-        let mut all = Vec::new();
-        for (name, text) in &files {
-            match read(name, text) {
-                Some(found) => all.extend(found),
-                None if name == SKETCH => all.extend(read_roughly(text)),
-                None => {}
-            }
-        }
+        let libraries = libraries_for(board);
+        files.extend(libraries.0.iter().cloned());
+        all.extend(libraries.1.iter().cloned());
         Index { files, all }
     }
 
@@ -482,6 +462,142 @@ impl Index {
             definition.name == name && definition.kind.is_of_a_part() && definition.owner == owner
         })
     }
+}
+
+/// The files of the Liyab libraries as they are for a board, and everything in them
+/// that has a name.
+type Libraries = (Vec<(String, String)>, Vec<Definition>);
+
+/// The libraries for a board, read. They are read once for each board and kept: they do
+/// not change while Liyab runs, and the editor asks for them at every key that is typed.
+fn libraries_for(board: &Board) -> std::sync::Arc<Libraries> {
+    use std::collections::HashMap;
+    use std::sync::{Arc, Mutex, OnceLock};
+    static READ: OnceLock<Mutex<HashMap<&'static str, Arc<Libraries>>>> = OnceLock::new();
+    let kept = READ.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Some(found) = kept.lock().ok().and_then(|kept| kept.get(board.id).cloned()) {
+        return found;
+    }
+    let mut files = Vec::new();
+    let family = match board.family {
+        Family::EspRiscv | Family::EspXtensa => Some("esp.rs"),
+        Family::Rp => Some("rp.rs"),
+        Family::Stm32 => Some("stm.rs"),
+        _ => None,
+    };
+    if project::has_kit(board) {
+        for name in ["lib.rs", "parts.rs", "soft_i2c.rs"] {
+            if let Some(text) = project::kit_source(name) {
+                files.push((name.to_string(), text.to_string()));
+            }
+        }
+        if let Ok(text) = project::kit_board_rs(board) {
+            files.push(("board.rs".to_string(), text));
+        }
+        if let Some(text) = family.and_then(project::kit_source) {
+            files.push((family.unwrap_or_default().to_string(), text.to_string()));
+        }
+    }
+    let mut all = Vec::new();
+    for (name, text) in &files {
+        if let Some(found) = read(name, text) {
+            all.extend(found);
+        }
+    }
+    let read = Arc::new((files, all));
+    if let Ok(mut kept) = kept.lock() {
+        kept.insert(board.id, read.clone());
+    }
+    read
+}
+
+/// Where a word is being typed, by what stands before it: which words can be meant.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Place {
+    /// After a dot: the part the dot is asked of, `Light` for `board.led.`. Empty when
+    /// it could not be worked out which part that is.
+    Of(String),
+    /// After `Owner::`, and the owner.
+    Under(String),
+    /// It stands alone.
+    Alone,
+}
+
+impl Index {
+    /// Where the word that begins at a byte of the sketch is being typed.
+    pub fn place(&self, from: usize) -> Place {
+        let finder = Finder {
+            index: self,
+            source: self.text(SKETCH),
+            file: SKETCH,
+        };
+        match before(finder.source, from) {
+            Before::Dot(chain) if chain == "self" => Place::Of(finder.part_around(from)),
+            Before::Dot(chain) => Place::Of(finder.part_of_chain(&chain, from, DEEP)),
+            Before::Path(owner) => Place::Under(owner),
+            Before::Nothing => Place::Alone,
+        }
+    }
+
+    /// Everything a part has under its name: its functions, its values, what it can be.
+    pub fn of_the_part<'a>(&'a self, owner: &'a str) -> impl Iterator<Item = &'a Definition> + 'a {
+        self.all
+            .iter()
+            .filter(move |definition| definition.kind.is_of_a_part() && definition.owner == owner)
+    }
+
+    /// Everything that has a name and belongs to no part: functions, fixed values, parts.
+    pub fn standing_alone(&self) -> impl Iterator<Item = &Definition> + '_ {
+        self.all.iter().filter(|definition| !definition.kind.is_of_a_part())
+    }
+}
+
+/// The names made in a sketch above a place, in the function the place is in: with
+/// `let`, handed to the function, or the turn of a `for`. The nearest first.
+pub fn names_above(source: &str, byte: usize) -> Vec<String> {
+    let above = &source[..byte.min(source.len())];
+    let mut found: Vec<String> = Vec::new();
+    let name_at = |text: &str| -> String {
+        let text = text.trim_start();
+        let text = text.strip_prefix("mut ").unwrap_or(text).trim_start();
+        text.chars()
+            .take_while(|letter| letter.is_ascii_alphanumeric() || *letter == '_')
+            .collect()
+    };
+    let add = |name: String, found: &mut Vec<String>| {
+        if !name.is_empty() && name != "_" && !found.contains(&name) {
+            found.push(name);
+        }
+    };
+    for text in above.lines().rev() {
+        let code = text.split("//").next().unwrap_or("");
+        for (at, _) in code.match_indices("let ") {
+            add(name_at(&code[at + 4..]), &mut found);
+        }
+        if let Some(at) = code.find("for ") {
+            if code.contains(" in ") {
+                add(name_at(&code[at + 4..]), &mut found);
+            }
+        }
+        if code.contains("fn ") {
+            // What it is handed: each name before a colon between its brackets.
+            if let (Some(open), Some(close)) = (code.find('('), code.rfind(')')) {
+                if open < close {
+                    for handed in code[open + 1..close].split(',') {
+                        if let Some((name, _)) = handed.split_once(':') {
+                            add(name_at(name.trim_start_matches('&')), &mut found);
+                        }
+                    }
+                }
+            }
+            let begins = code.trim_start();
+            if begins.starts_with("fn ") || begins.starts_with("pub fn ") || begins.starts_with("async fn ") {
+                // The function the place is in begins here: nothing above is in reach.
+                break;
+            }
+        }
+    }
+    found
 }
 
 /// What stands before a word, and says how it is to be looked for.

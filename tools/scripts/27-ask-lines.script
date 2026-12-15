@@ -1,0 +1,60 @@
+# Questions about how a thing is done: Lia answers with lines of a program, and the
+# lines are put into the sketch. A part, a word, a word spelt another way, and the
+# sketch run in her head. Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+rail none
+think 0
+side ask
+ask how do I blink the led 3 times
+wait 0.6
+expect ask Blinking a number of times
+expect ask for _ in 0..3 {
+expect ask (these lines can be put in)
+shot scratch\shots\27-lines-for-an-answer.png
+# Put in under the line of the cursor, as far in as that line stands.
+goto 14
+wait 0.3
+do answer-put
+wait 0.5
+expect editor     for _ in 0..3 {
+expect editor         board.led.on();
+expect bar 6 lines were put in under line 14.
+expect ask Blinking a number of times
+shot scratch\shots\27-the-lines-in-the-sketch.png
+do undo
+wait 0.3
+# What only explains is shown, and not put in.
+ask what is borrowing
+wait 0.5
+expect ask Borrowing: & and &mut
+# A part of the libraries: its lines, and its words by what they are for.
+ask servo
+wait 0.6
+expect ask Servo · a Liyab library
+shot scratch\shots\27-a-part-and-its-words.png
+# A word spelt the American way is answered with the word that was meant.
+ask board.led.color(255, 0, 0) does not work
+wait 0.6
+expect ask color is written colour
+expect ask light.colour(red: u8, green: u8, blue: u8)
+shot scratch\shots\27-the-word-that-was-meant.png
+# What her notes had no answer for on 15 December 2026.
+ask how do I add two numbers
+wait 0.5
+expect ask Adding, taking away, multiplying, dividing
+ask how do I find a word in my code
+wait 0.5
+expect ask Finding and replacing
+ask how do I set a breakpoint
+wait 0.5
+expect ask Stopping at a line: breakpoints
+# The sketch run in her head: a row for each step, with its line.
+ask Explain my sketch
+wait 0.6
+expect ask Your sketch · simulation
+expect ask Line 16: The light goes on
+shot scratch\shots\27-the-sketch-step-by-step.png
+quit

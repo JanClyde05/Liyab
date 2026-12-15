@@ -10,13 +10,16 @@ use crate::app::{App, Last, Origin, Rail, Tab, Tone};
 use crate::icons::{self, Icon};
 use crate::studio::Shelf;
 use crate::theme;
-use crate::widgets::{self, Look, Row};
+use crate::ui_find::Asking;
+use crate::widgets::{self, Entry, GroupHead, Look, MenuLine, Picture, Row};
 use egui::{pos2, vec2, Align2, Color32, CursorIcon, Rect, Sense, Ui};
 use liyab_core::boards::{self, Standing};
 use liyab_core::{examples, lessons, toolchain};
 use std::path::PathBuf;
 
-const TOP: f32 = 56.0;
+/// The bar at the top: the row of the menus, and under it the row of the buttons.
+const TOP: f32 = 66.0;
+const MENUS: f32 = 28.0;
 const HINT: f32 = 28.0;
 const RAIL: f32 = 64.0;
 const LIST: f32 = 236.0;
@@ -54,22 +57,208 @@ pub fn tone_colour(tone: Tone) -> Color32 {
     }
 }
 
-/// What stands under the name of a board in a list: its chip, and, where a real one has
-/// run a program Liyab built, that it has.
-fn under_a_board(board: &boards::Board) -> String {
-    if board.has_run() {
-        format!("{} \u{b7} ran on a real board", board.chip)
-    } else {
-        board.chip.to_string()
-    }
-}
-
 pub fn standing_colour(standing: Standing) -> Color32 {
     match standing {
         Standing::Builds => theme::GREEN,
         Standing::Written => theme::BLUE,
         Standing::Listed => theme::TEXT_DIM,
         Standing::NoRust => theme::RED,
+    }
+}
+
+/// A word of the libraries as a sketch calls it, without the kinds of what it is handed
+/// and of what it gives back: `light.colour(red, green, blue)`. It is what is copied.
+pub fn call_form(written: &str) -> String {
+    let Some(open) = written.find('(') else {
+        return written.split(" -> ").next().unwrap_or(written).trim().to_string();
+    };
+    let close = written.rfind(')').unwrap_or(written.len());
+    let handed: Vec<&str> = written[open + 1..close]
+        .split(',')
+        .map(|one| one.split(':').next().unwrap_or("").trim())
+        .filter(|name| !name.is_empty())
+        .collect();
+    format!("{}({})", &written[..open], handed.join(", "))
+}
+
+/// The words of a part of the libraries, in groups by what they are for, each a row
+/// with a picture. Gives the word that was pressed, as a sketch calls it.
+pub(crate) fn word_groups(ui: &mut Ui, title: &str, words: &[liyab_core::kit_guide::Word], calm: bool) -> Option<String> {
+    use liyab_core::kit_guide::Kind;
+    if words.is_empty() {
+        return None;
+    }
+    let mut pressed = None;
+    if !title.is_empty() {
+        ui.add_space(8.0);
+        widgets::words(ui, title, theme::heading(11.5), theme::TEXT);
+    }
+    let gives = |word: &liyab_core::kit_guide::Word| word.written.contains(" -> ");
+    let groups: [(&str, Icon, Color32, &dyn Fn(&liyab_core::kit_guide::Word) -> bool); 6] = [
+        ("Make one", Icon::Plus, theme::GREEN, &|word| word.kind == Kind::Makes),
+        ("Tell it to", Icon::Play, theme::EMBER, &|word| word.kind == Kind::Does && !gives(word)),
+        ("Ask it", Icon::Help, theme::BLUE, &|word| word.kind == Kind::Does && gives(word)),
+        ("It holds", Icon::Pin, theme::VIOLET, &|word| word.kind == Kind::Holds),
+        ("It can be", Icon::Symbols, theme::AMBER, &|word| word.kind == Kind::OneOf),
+        ("Words that stand alone", Icon::Spark, theme::EMBER, &|word| word.kind == Kind::Alone),
+    ];
+    for (name, icon, tint, belongs) in groups {
+        let of_this: Vec<&liyab_core::kit_guide::Word> = words.iter().filter(|word| belongs(word)).collect();
+        if of_this.is_empty() {
+            continue;
+        }
+        ui.add_space(7.0);
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 5.0;
+            let (dot, _) = ui.allocate_exact_size(vec2(14.0, 14.0), Sense::hover());
+            icons::paint(ui.painter(), dot.shrink(1.5), icon, tint);
+            widgets::words(ui, name, theme::medium(11.0), tint);
+            widgets::words(ui, &of_this.len().to_string(), theme::mono(10.5), theme::TEXT_FAINT);
+        });
+        for word in of_this {
+            let says = word.says.replace("\n\n", " ");
+            if widgets::word_row(ui, &word.written, &word.name, &says, tint, calm)
+                .on_hover_text(format!("{says}\n\nA click copies it as a sketch writes it."))
+                .clicked()
+            {
+                pressed = Some(call_form(&word.written));
+            }
+        }
+    }
+    pressed
+}
+
+/// The colour a family of boards is drawn in, in the lists.
+pub fn family_colour(family: boards::Family) -> Color32 {
+    use boards::Family;
+    match family {
+        Family::EspRiscv | Family::EspXtensa => theme::BLUE,
+        Family::Rp => theme::GREEN,
+        Family::Stm32 => theme::VIOLET,
+        Family::Avr | Family::Pic32 => theme::AMBER,
+        Family::Nrf => theme::mix(theme::BLUE, theme::GREEN, 0.5),
+        Family::Other | Family::NoRust => theme::TEXT_DIM,
+    }
+}
+
+/// A board in a list: its picture in the colour of its family, its name, its chip, and
+/// a mark where a real one has run a program Liyab built. `lit` is how bright the light
+/// of the picture is, and `raised` whether the list is a menu.
+pub fn board_entry(ui: &mut Ui, board: &boards::Board, chosen: bool, lit: f32, raised: bool, calm: bool) -> egui::Response {
+    let colour = family_colour(board.family);
+    let marks: Vec<(&str, Color32, Option<Icon>)> = if board.has_run() {
+        vec![("ran on a real board", theme::GREEN, Some(Icon::Tick))]
+    } else {
+        Vec::new()
+    };
+    let entry = Entry {
+        picture: Picture::Board(board.family, lit),
+        tint: if board.can_build() {
+            colour
+        } else {
+            theme::mix(colour, theme::TEXT_FAINT, 0.6)
+        },
+        title: board.name,
+        under: board.chip,
+        under_rows: 1,
+        marks: &marks,
+        selected: chosen,
+        enabled: true,
+        raised,
+        right_room: 0.0,
+        calm,
+    };
+    widgets::entry(ui, entry).on_hover_text(board.about)
+}
+
+/// The picture and the colour of a group of examples, from what its name is about.
+pub fn group_look(group: &str) -> (Icon, Color32) {
+    let name = group.to_lowercase();
+    let about = |words: &[&str]| words.iter().any(|word| name.contains(word));
+    if about(&["first steps"]) {
+        (Icon::Spark, theme::EMBER)
+    } else if about(&["without"]) {
+        (Icon::Code, theme::VIOLET)
+    } else if about(&["internet"]) {
+        (Icon::Wifi, theme::BLUE)
+    } else if about(&["esp-now"]) {
+        (Icon::Radio, theme::BLUE)
+    } else if about(&["async"]) {
+        (Icon::Tasks, theme::VIOLET)
+    } else if about(&["display"]) {
+        (Icon::Display, theme::BLUE)
+    } else if about(&["motor"]) {
+        (Icon::Motor, theme::AMBER)
+    } else if about(&["lights and sound"]) {
+        (Icon::Bulb, theme::AMBER)
+    } else if about(&["button"]) {
+        (Icon::Button, theme::GREEN)
+    } else if about(&["analog"]) {
+        (Icon::Dial, theme::GREEN)
+    } else if about(&["temperature"]) {
+        (Icon::Thermometer, theme::EMBER)
+    } else if about(&["distance"]) {
+        (Icon::Ruler, theme::GREEN)
+    } else if about(&["weight"]) {
+        (Icon::Scale, theme::AMBER)
+    } else if about(&["light and colour"]) {
+        (Icon::Sun, theme::AMBER)
+    } else if about(&["i2c", "spi"]) {
+        (Icon::Link, theme::VIOLET)
+    } else if about(&["serial"]) {
+        (Icon::Terminal, theme::VIOLET)
+    } else if about(&["time"]) {
+        (Icon::Clock, theme::BLUE)
+    } else if about(&["power"]) {
+        (Icon::Moon, theme::VIOLET)
+    } else if about(&["project"]) {
+        (Icon::Crate, theme::EMBER)
+    } else if about(&["sensor"]) {
+        (Icon::Pulse, theme::GREEN)
+    } else {
+        (Icon::Examples, theme::TEXT_DIM)
+    }
+}
+
+/// The picture of an example, from what its name says it is about.
+pub fn example_icon(id: &str) -> Icon {
+    let about = |words: &[&str]| words.iter().any(|word| id.contains(word));
+    if about(&["empty"]) {
+        Icon::Sketch
+    } else if about(&["esp-now"]) {
+        Icon::Radio
+    } else if about(&["wifi", "http", "web", "mqtt", "udp", "sntp"]) {
+        Icon::Wifi
+    } else if about(&["sleep"]) {
+        Icon::Moon
+    } else if about(&["oled", "lcd", "tm1637", "matrix", "thermometer", "weather-station"]) {
+        Icon::Display
+    } else if about(&["servo", "motor", "stepper", "relay"]) {
+        Icon::Motor
+    } else if about(&["buzzer"]) {
+        Icon::Voice
+    } else if about(&["dht", "ds18", "sht", "aht", "bme", "lm75", "thermi", "thermo", "co2", "dust", "gas"]) {
+        Icon::Thermometer
+    } else if about(&["ultrasonic", "parking", "mpu", "compass", "gps", "pir"]) {
+        Icon::Ruler
+    } else if about(&["hx711", "ina219"]) {
+        Icon::Scale
+    } else if about(&["bh1750", "tcs", "night-light", "ldr"]) {
+        Icon::Sun
+    } else if about(&["knob", "potentiometer", "adc", "millivolt", "joystick", "soil", "ads1115", "plant"]) {
+        Icon::Dial
+    } else if about(&["clock", "ds3231", "ticker", "timeout"]) {
+        Icon::Clock
+    } else if about(&["i2c", "spi", "pcf", "shift", "rfid", "eeprom", "comparator"]) {
+        Icon::Link
+    } else if about(&["hello", "uart", "listen"]) {
+        Icon::Terminal
+    } else if about(&["button", "debounce", "keypad", "dice", "reaction", "switch", "ir-", "encoder"]) {
+        Icon::Button
+    } else if about(&["async", "task", "two-things"]) {
+        Icon::Tasks
+    } else {
+        Icon::Bulb
     }
 }
 
@@ -182,7 +371,7 @@ impl App {
         // and then: the pointer presses, and then it happens.
         let now = self.now();
         for command in self.guide.due(&self.places, now) {
-            self.carry_out(ctx, command);
+            self.carry_out_for_a_lesson(ctx, command);
         }
         let calm = self.settings.reduced_motion;
         self.guide.draw(ctx, &self.places, now, calm);
@@ -275,15 +464,11 @@ impl App {
             self.minimise(&ctx);
         }
         self.places.insert("window", all);
-        ui.add_space(5.0);
-        let (separator, _) = ui.allocate_exact_size(vec2(1.0, 24.0), Sense::hover());
-        ui.painter().rect_filled(separator, 0, theme::BORDER);
-        ui.add_space(5.0);
         ui.spacing_mut().item_spacing.x = spacing;
     }
 
     fn window_button(ui: &mut Ui, icon: Icon, hint: &str, closes: bool) -> egui::Response {
-        let (rect, response) = ui.allocate_exact_size(vec2(32.0, 28.0), Sense::click());
+        let (rect, response) = ui.allocate_exact_size(vec2(30.0, 22.0), Sense::click());
         if ui.is_rect_visible(rect) {
             let hot = response.hovered();
             let fill = match (hot, closes) {
@@ -305,341 +490,156 @@ impl App {
     }
 
     fn top_bar(&mut self, ui: &mut Ui) {
-        // How much the bar says in words depends on how wide the window is. Under 1070
-        // points the name is short and Debug is its picture alone, under 1180 Focus is
-        // too, and under 1240 so is File. Those are the widths at which the longest name
-        // of a board, "No port" and "Exit focus" still leave every button its room.
+        // Two rows, as in the Arduino IDE: the menus over the buttons. The mark stands at
+        // the left of both. How much the buttons say in words depends on how wide the
+        // window is: under 1000 points Focus is its picture alone, and the name of a
+        // board ends in three dots sooner.
         let wide = ui.ctx().screen_rect().width();
-        let compact = wide < 1070.0;
-        let focus_in_words = wide >= 1180.0;
-        let file_in_words = wide >= 1240.0;
-        ui.horizontal_centered(|ui| {
-            ui.spacing_mut().item_spacing.x = 8.0;
-            let (mark, identity) = ui.allocate_exact_size(vec2(32.0, 32.0), Sense::click());
-            // The opening ends with its mark coming to rest here, and is this one after.
-            // The closing takes it from here.
-            if self.studio.intro.is_none() && self.leaving.is_none() {
-                icons::logo(ui.painter(), mark);
-            }
-            self.places.insert("logo", mark);
-            let identity = identity
-                .on_hover_cursor(CursorIcon::PointingHand)
-                .on_hover_text("Liyab IDE, by Jan Clyde T. Talosig. Click to play the opening again.");
-            if identity.clicked() {
-                self.open_intro(true);
-            }
-            let mut name = egui::text::LayoutJob::default();
-            name.append(
-                liyab_core::NAME,
-                0.0,
-                egui::TextFormat {
-                    font_id: theme::bold(17.0),
-                    color: theme::TEXT,
-                    ..Default::default()
-                },
-            );
-            if !compact {
-                // The rest of the name, lighter, where the bar has the room for it.
-                name.append(
-                    liyab_core::KIND,
-                    5.0,
-                    egui::TextFormat {
-                        font_id: theme::body(17.0),
-                        color: theme::TEXT_DIM,
-                        ..Default::default()
-                    },
-                );
-            }
-            ui.label(name);
-            ui.add_space(if compact { 3.0 } else { 9.0 });
-            let (separator, _) = ui.allocate_exact_size(vec2(1.0, 24.0), Sense::hover());
-            ui.painter().rect_filled(separator, 0, theme::BORDER);
-            ui.add_space(if compact { 0.0 } else { 5.0 });
-            self.file_menu(ui, file_in_words);
-            let building = self.building();
-            let built = matches!(self.last, Last::Built { .. } | Last::Uploaded { .. })
-                && !self.buffer_changed_since_build();
-            let can_upload = built
-                && self.board.can_upload()
-                && (!self.port.is_empty() || self.takes_a_file());
-            let verify = self
-                .job_button(ui, false, !can_upload && !building)
-                .on_hover_text(if building {
-                    "Stop verification"
-                } else {
-                    "Check the sketch without writing to the board. Ctrl+R"
-                });
-            self.places.insert("verify", verify.rect);
-            if verify.clicked() {
-                if building {
-                    self.stop();
-                } else {
-                    self.verify(false);
-                }
-            }
-            let upload = self
-                .job_button(ui, true, can_upload && !building)
-                .on_hover_text("Build, then replace the program on the board. Ctrl+U");
-            self.places.insert("upload", upload.rect);
-            if upload.clicked() {
-                self.verify(true);
-            }
-            let debug = widgets::button(
-                ui,
-                Some(Icon::Debug),
-                if compact { "" } else { "Debug" },
-                Look::Quiet,
-                !self.buffer.is_nothing(),
-            )
-            .on_hover_text("Step through this sketch in the simulator. Never touches a board.");
-            self.places.insert("debug", debug.rect);
-            if debug.clicked() {
-                self.start_debug();
-            }
-            ui.add_space(if compact { 0.0 } else { 5.0 });
-            let (separator, _) = ui.allocate_exact_size(vec2(1.0, 24.0), Sense::hover());
-            ui.painter().rect_filled(separator, 0, theme::BORDER);
-            ui.add_space(if compact { 0.0 } else { 5.0 });
-            self.board_picker(ui);
-            self.port_picker(ui);
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                self.window_buttons(ui);
-                let sound = widgets::button(
-                    ui,
-                    Some(if self.settings.muted {
-                        Icon::Silent
-                    } else {
-                        Icon::Voice
-                    }),
-                    "",
-                    Look::Quiet,
-                    true,
-                )
-                .on_hover_text(if self.settings.muted {
-                    "Turn Lia's voice on"
-                } else {
-                    "Mute Lia"
-                });
-                self.places.insert("sound", sound.rect);
-                if sound.clicked() {
-                    self.settings.muted = !self.settings.muted;
-                    let now = self.now();
-                    if self.settings.muted {
-                        self.studio.voice.stop();
-                        // A finger to her lips.
-                        self.studio.gesture(liyab_mascot::Pose::Hush, now, 1.8);
-                    } else {
-                        self.studio.gesture(liyab_mascot::Pose::Sing, now, 1.8);
-                        if self.lesson.is_some() {
-                            self.narrate();
-                        } else if !self.scripted {
-                            let key = self.greeting();
-                            self.studio.voice.play(key);
-                        }
-                    }
-                }
-                let focus = self.workspace.focus;
-                let icon = if focus { Icon::Restore } else { Icon::Expand };
-                let label = match (focus_in_words, focus) {
-                    (false, _) => "",
-                    (_, true) => "Exit focus",
-                    _ => "Focus",
-                };
-                let alone = widgets::button(
-                    ui,
-                    Some(icon),
-                    label,
-                    if focus { Look::Primary } else { Look::Quiet },
-                    true,
-                )
-                .on_hover_text("Show the editor alone, or bring the lists and Lia back. Shift+F11");
-                self.places.insert("focus", alone.rect);
-                if alone.clicked() {
-                    self.toggle_focus();
-                }
-            });
-        });
-    }
+        let focus_in_words = wide >= 1000.0;
+        let whole = ui.max_rect();
+        let ctx = ui.ctx().clone();
+        let mark = Rect::from_min_size(pos2(whole.left(), whole.center().y - 16.0), vec2(32.0, 32.0));
+        let identity = ui.interact(mark, egui::Id::new("the-mark"), Sense::click());
+        // The opening ends with its mark coming to rest here, and is this one after.
+        // The closing takes it from here.
+        if self.studio.intro.is_none() && self.leaving.is_none() {
+            icons::logo(ui.painter(), mark);
+        }
+        self.places.insert("logo", mark);
+        let identity = identity
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text("Liyab IDE, by Jan Clyde T. Talosig. Click to play the opening again.");
+        if identity.clicked() {
+            self.open_intro(true);
+        }
+        let left = mark.right() + 10.0;
+        let menus = Rect::from_min_max(pos2(left, whole.top() + 4.0), pos2(whole.right(), whole.top() + MENUS));
+        let buttons = Rect::from_min_max(pos2(left, whole.top() + MENUS), pos2(whole.right(), whole.bottom() - 3.0));
 
-    /// The File button and its menu: a new sketch, one opened from anywhere on the
-    /// computer, save and save as, the files of last time, and where the sketch is kept.
-    /// What the Arduino IDE has under File, for the one file a sketch is.
-    fn file_menu(&mut self, ui: &mut Ui, in_words: bool) {
-        let response = if in_words {
-            let font = theme::medium(12.5);
-            let width = widgets::text_width(ui, "File", font.clone()) + 61.0;
-            let (rect, response) = ui.allocate_exact_size(vec2(width, 32.0), Sense::click());
-            let fill = if response.hovered() {
-                theme::PANEL_HOVER
-            } else {
-                theme::PANEL_RAISED
-            };
-            ui.painter().rect_filled(rect, theme::radius(8), fill);
-            icons::paint(
-                ui.painter(),
-                Rect::from_center_size(rect.left_center() + vec2(17., 0.), vec2(15., 15.)),
-                Icon::Folder,
-                theme::EMBER,
-            );
-            ui.painter().text(
-                rect.left_center() + vec2(31., 0.),
-                egui::Align2::LEFT_CENTER,
-                "File",
-                font,
-                theme::TEXT,
-            );
-            icons::paint(
-                ui.painter(),
-                Rect::from_center_size(rect.right_center() - vec2(15., 0.), vec2(11., 11.)),
-                Icon::ChevronDown,
-                theme::TEXT_DIM,
-            );
-            response.on_hover_cursor(CursorIcon::PointingHand)
-        } else {
-            // Where the bar is short of room, the folder alone, in the same colour.
-            let (rect, response) = ui.allocate_exact_size(vec2(32.0, 30.0), Sense::click());
-            let fill = if response.hovered() {
-                theme::PANEL_HOVER
-            } else {
-                theme::PANEL_RAISED
-            };
-            ui.painter().rect_filled(rect, theme::radius(8), fill);
-            icons::paint(
-                ui.painter(),
-                Rect::from_center_size(rect.center(), vec2(15., 15.)),
-                Icon::Folder,
-                theme::EMBER,
-            );
-            response.on_hover_cursor(CursorIcon::PointingHand)
-        };
-        let response = response
-            .on_hover_text("File: a new sketch, open one from anywhere, save it, save it under another name");
-        self.places.insert("file", response.rect);
-        let popup = ui.make_persistent_id("file-menu");
-        if response.clicked() {
-            ui.memory_mut(|memory| memory.toggle_popup(popup));
-        }
-        // A lesson that opened the menu to show it puts it away when it goes on.
-        if std::mem::take(&mut self.close_file_menu) && ui.memory(|memory| memory.is_popup_open(popup)) {
-            ui.memory_mut(|memory| memory.close_popup());
-        }
-        // A script and a step of a lesson press File as a click does: once opens the
-        // menu, and once more puts it away.
-        if std::mem::take(&mut self.open_file_menu) {
-            ui.memory_mut(|memory| memory.toggle_popup(popup));
-        }
-        /// What a line of the menu does.
-        enum Chosen {
-            New,
-            Open,
-            Save,
-            SaveAs,
-            Recent(PathBuf),
-            Folder,
-        }
-        let mut chosen = None;
-        egui::popup_below_widget(
-            ui,
-            popup,
-            &response,
-            egui::PopupCloseBehavior::CloseOnClickOutside,
-            |ui| {
-                ui.set_min_width(310.0);
-                ui.spacing_mut().item_spacing.y = 1.0;
-                let something = !self.buffer.is_nothing();
-                let is_sketch = matches!(self.buffer.origin, Origin::Sketch(_));
-                if widgets::menu_row(ui, Some(Icon::Plus), "New sketch", "Ctrl+N", true)
-                    .on_hover_text("A sketch of your own in the sketchbook. It starts as the blink program.")
-                    .clicked()
-                {
-                    chosen = Some(Chosen::New);
-                }
-                if widgets::menu_row(ui, Some(Icon::Folder), "Open\u{2026}", "Ctrl+O", true)
-                    .on_hover_text("A sketch from anywhere on this computer: a memory stick, a folder of your class, your downloads.")
-                    .clicked()
-                {
-                    chosen = Some(Chosen::Open);
-                }
-                // A sketch that was not changed has nothing to save. What came with
-                // Liyab becomes a sketch of the student's the first time it is saved.
-                let (save, hint) = if is_sketch {
-                    ("Save", "Writes what you changed into the file of this sketch.")
-                } else {
-                    ("Save copy", "Keeps this program in your sketchbook, as a sketch of your own.")
-                };
-                if widgets::menu_row(
-                    ui,
-                    Some(Icon::Save),
-                    save,
-                    "Ctrl+S",
-                    something && (!is_sketch || self.buffer.changed()),
-                )
-                .on_hover_text(hint)
-                .clicked()
-                {
-                    chosen = Some(Chosen::Save);
-                }
-                if widgets::menu_row(ui, Some(Icon::Save), "Save as\u{2026}", "Ctrl+Shift+S", something)
-                    .on_hover_text("Saves it under a name and in a folder you choose. From then on you work on that file.")
-                    .clicked()
-                {
-                    chosen = Some(Chosen::SaveAs);
-                }
-                // The files of last time, newest first. One that is gone says so when it
-                // is asked for, and leaves the list.
-                let recent: Vec<PathBuf> = self
-                    .settings
-                    .recent
-                    .iter()
-                    .take(crate::files::SHOWN)
-                    .map(PathBuf::from)
-                    .collect();
-                if !recent.is_empty() {
-                    ui.add_space(4.0);
-                    ui.separator();
-                    widgets::section(ui, "Recent");
-                    for path in recent {
-                        let name = path
-                            .file_name()
-                            .map(|name| name.to_string_lossy().to_string())
-                            .unwrap_or_default();
-                        let folder = crate::files::short_folder(&path);
-                        if widgets::menu_row(ui, Some(Icon::Sketch), &name, &folder, true)
-                            .on_hover_text(path.display().to_string())
-                            .clicked()
-                        {
-                            chosen = Some(Chosen::Recent(path));
-                        }
-                    }
-                }
-                ui.add_space(4.0);
-                ui.separator();
-                let (label, hint) = if is_sketch {
-                    ("Show it in its folder", "Opens the folder of this sketch in File Explorer, with the sketch marked.")
-                } else {
-                    ("Open the sketchbook folder", "Opens the folder your own sketches are kept in, in File Explorer.")
-                };
-                if widgets::menu_row(ui, Some(Icon::Search), label, "", true)
-                    .on_hover_text(hint)
-                    .clicked()
-                {
-                    chosen = Some(Chosen::Folder);
-                }
+        // The first row: the name, the menus, and at the right the window's own buttons.
+        let mut row = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(menus)
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        row.spacing_mut().item_spacing.x = 2.0;
+        let mut name = egui::text::LayoutJob::default();
+        name.append(
+            liyab_core::NAME,
+            0.0,
+            egui::TextFormat {
+                font_id: theme::bold(13.5),
+                color: theme::TEXT,
+                ..Default::default()
             },
         );
-        let Some(chosen) = chosen else {
-            return;
-        };
-        ui.memory_mut(|memory| memory.close_popup());
-        match chosen {
-            Chosen::New => self.new_sketch(),
-            // The window of Windows is shown before the next frame: see `App::update`.
-            Chosen::Open => self.file_wanted = Some(crate::app::FileWanted::Open),
-            Chosen::Save => self.save_and_say(),
-            Chosen::SaveAs => self.file_wanted = Some(crate::app::FileWanted::SaveAs),
-            Chosen::Recent(path) => self.open_from(&path),
-            Chosen::Folder => self.show_where_it_is_kept(),
+        name.append(
+            liyab_core::KIND,
+            4.0,
+            egui::TextFormat {
+                font_id: theme::body(13.5),
+                color: theme::TEXT_DIM,
+                ..Default::default()
+            },
+        );
+        row.add(egui::Label::new(name).selectable(false));
+        row.add_space(10.0);
+        self.menu_words(&mut row);
+        row.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            self.window_buttons(ui);
+        });
+
+        // The second row: what is pressed most, the board and its port.
+        let mut row = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(buttons)
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        row.spacing_mut().item_spacing.x = 8.0;
+        let ui = &mut row;
+        let building = self.building();
+        let built = matches!(self.last, Last::Built { .. } | Last::Uploaded { .. })
+            && !self.buffer_changed_since_build();
+        let can_upload = built
+            && self.board.can_upload()
+            && (!self.port.is_empty() || self.takes_a_file());
+        let verify = self
+            .job_button(ui, false, !can_upload && !building)
+            .on_hover_text(if building {
+                "Stop verification"
+            } else {
+                "Check the sketch without writing to the board. Ctrl+R"
+            });
+        self.places.insert("verify", verify.rect);
+        if verify.clicked() {
+            if building {
+                self.stop();
+            } else {
+                self.verify(false);
+            }
         }
+        let upload = self
+            .job_button(ui, true, can_upload && !building)
+            .on_hover_text("Build, then replace the program on the board. Ctrl+U");
+        self.places.insert("upload", upload.rect);
+        if upload.clicked() {
+            self.verify(true);
+        }
+        let debug = widgets::button(ui, Some(Icon::Debug), "Debug", Look::Quiet, !self.buffer.is_nothing())
+            .on_hover_text("Step through this sketch in the simulator. Never touches a board. F10");
+        self.places.insert("debug", debug.rect);
+        if debug.clicked() {
+            self.start_debug();
+        }
+        ui.add_space(4.0);
+        let (separator, _) = ui.allocate_exact_size(vec2(1.0, 22.0), Sense::hover());
+        ui.painter().rect_filled(separator, 0, theme::BORDER);
+        ui.add_space(4.0);
+        self.board_picker(ui);
+        self.port_picker(ui);
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let sound = widgets::button(
+                ui,
+                Some(if self.settings.muted {
+                    Icon::Silent
+                } else {
+                    Icon::Voice
+                }),
+                "",
+                Look::Quiet,
+                true,
+            )
+            .on_hover_text(if self.settings.muted {
+                "Turn Lia's voice on"
+            } else {
+                "Mute Lia"
+            });
+            self.places.insert("sound", sound.rect);
+            if sound.clicked() {
+                self.toggle_voice();
+            }
+            let focus = self.workspace.focus;
+            let icon = if focus { Icon::Restore } else { Icon::Expand };
+            let label = match (focus_in_words, focus) {
+                (false, _) => "",
+                (_, true) => "Exit focus",
+                _ => "Focus",
+            };
+            let alone = widgets::button(
+                ui,
+                Some(icon),
+                label,
+                if focus { Look::Primary } else { Look::Quiet },
+                true,
+            )
+            .on_hover_text("Show the editor alone, or bring the lists and Lia back. Shift+F11");
+            self.places.insert("focus", alone.rect);
+            if alone.clicked() {
+                self.toggle_focus();
+            }
+        });
+        // The menu that is open hangs under its word, over everything else.
+        self.menu_panels(&ctx);
     }
 
     /// Whether the editor was changed after the program was last built.
@@ -708,8 +708,7 @@ impl App {
             theme::TEXT,
             // A long name ends in three dots where the bar is short of room: see `top_bar`.
             match ui.ctx().screen_rect().width() {
-                width if width < 1070.0 => 150.0,
-                width if width < 1100.0 => 160.0,
+                width if width < 1000.0 => 186.0,
                 _ => 215.0,
             },
         );
@@ -747,16 +746,8 @@ impl App {
                             }
                             widgets::section(ui, standing.word());
                             for board in of_this {
-                                let under = under_a_board(board);
-                                let row = Row {
-                                    title: board.name,
-                                    under: &under,
-                                    selected: std::ptr::eq(board, self.board),
-                                    enabled: true,
-                                    mark: None,
-                                    raised: true,
-                                };
-                                if widgets::row(ui, row).clicked() {
+                                let current = std::ptr::eq(board, self.board);
+                                if board_entry(ui, board, current, 0.0, true, self.settings.reduced_motion).clicked() {
                                     chosen = Some(board);
                                 }
                             }
@@ -1101,6 +1092,8 @@ impl App {
         );
         if rail == Rail::Lessons {
             Self::search_box(ui, &mut self.workspace.lesson_filter, "Find a lesson");
+        } else if rail == Rail::Examples {
+            Self::search_box(ui, &mut self.example_filter, "Find an example");
         } else if rail == Rail::Libraries {
             use liyab_core::project::{KIT_LIBRARIES, LIBRARIES};
             Self::search_box(ui, &mut self.studio.search, "Find a library or a part");
@@ -1473,6 +1466,7 @@ impl App {
         let with_line = project::uses_kit(&self.buffer.text);
         let has_kit = project::has_kit(self.board);
         let idle = !self.building();
+        let calm = self.settings.reduced_motion;
         if query.is_empty() && !only_used {
             // What they are, and the one line they need, said once at the top.
             widgets::card(ui, Some(theme::EMBER), |ui| {
@@ -1560,19 +1554,24 @@ impl App {
             }
             if open {
                 let example = examples::find(self.board.family, library.example);
+                let mut put_in = false;
+                let mut copied: Option<String> = None;
                 widgets::card(ui, None, |ui| {
-                    // Two small words that go under one another where the list is narrow.
+                    // What it is and what it needs, as two marks with a picture each.
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
-                        widgets::tag(ui, "comes with Liyab", theme::EMBER);
-                        widgets::tag(ui, library.wires, theme::BLUE);
+                        widgets::mark(ui, Some(Icon::Spark), "comes with Liyab", theme::EMBER);
+                        widgets::mark(ui, Some(Icon::Pin), library.wires, theme::BLUE);
                     });
-                    widgets::words(ui, library.sample, theme::mono(10.5), theme::TEXT);
+                    ui.add_space(3.0);
+                    // The lines that use it, in the colours the editor gives them.
+                    widgets::code_box(ui, library.sample);
                     ui.add_space(5.0);
                     ui.horizontal_wrapped(|ui| {
+                        ui.spacing_mut().item_spacing = vec2(5.0, 5.0);
                         if widgets::button(
                             ui,
-                            None,
+                            Some(Icon::Examples),
                             "Open example",
                             Look::Primary,
                             example.is_some() && idle,
@@ -1582,62 +1581,72 @@ impl App {
                         {
                             wanted_example = Some(library.example);
                         }
-                        if widgets::button(ui, None, "Copy", Look::Quiet, true)
+                        if widgets::button(ui, Some(Icon::IndentMore), "Put in", Look::Quiet, has_kit)
+                            .on_hover_text("Puts these lines into your sketch, under the line the cursor is on. Click in the sketch first, inside main.")
+                            .clicked()
+                        {
+                            put_in = true;
+                        }
+                        if widgets::button(ui, Some(Icon::Copy), "", Look::Quiet, true)
                             .on_hover_text("Copy these lines, for inside main")
                             .clicked()
                         {
-                            ui.ctx().copy_text(library.sample.to_owned());
-                            self.note("The lines are copied. They go inside main.");
+                            copied = Some(library.sample.to_owned());
                         }
                     });
-                    widgets::words(
-                        ui,
-                        if !has_kit {
-                            "For a board with an ESP32, an RP2040 or an STM32."
+                    ui.horizontal(|ui| {
+                        let (dot, _) = ui.allocate_exact_size(vec2(14.0, 16.0), Sense::hover());
+                        let (icon, tint) = if !has_kit {
+                            (Icon::Warning, theme::AMBER)
                         } else if with_line {
-                            "This sketch has the line at the top. These lines go inside main."
+                            (Icon::Tick, theme::GREEN)
                         } else {
-                            "These lines need the line at the top of the sketch. The example has it."
-                        },
-                        theme::body(11.0),
-                        theme::TEXT_DIM,
-                    );
-                    // Every word of the library, with the sentence its source has over it.
-                    let words = liyab_core::kit_guide::words_of(library);
-                    if !words.is_empty() {
-                        ui.add_space(6.0);
-                        widgets::words(ui, "Its words", theme::heading(11.5), theme::TEXT);
-                        for word in words {
-                            ui.add_space(2.0);
-                            widgets::words(ui, &word.written, theme::mono(10.5), theme::TEXT);
-                            widgets::words(
-                                ui,
-                                &word.says.replace("\n\n", " "),
-                                theme::body(11.0),
-                                theme::TEXT_DIM,
-                            );
-                        }
-                    }
-                    for given in liyab_core::kit_guide::given_by(library) {
-                        ui.add_space(6.0);
+                            (Icon::Info, theme::BLUE)
+                        };
+                        icons::paint(ui.painter(), Rect::from_center_size(dot.center(), vec2(11.0, 11.0)), icon, tint);
                         widgets::words(
                             ui,
-                            &format!("What a {} holds", given.name),
-                            theme::heading(11.5),
-                            theme::TEXT,
+                            if !has_kit {
+                                "For a board with an ESP32, an RP2040 or an STM32."
+                            } else if with_line {
+                                "This sketch has the line at the top. These lines go inside main."
+                            } else {
+                                "These lines need the line at the top of the sketch. The example has it."
+                            },
+                            theme::body(11.0),
+                            theme::TEXT_DIM,
                         );
-                        for word in &given.words {
-                            ui.add_space(2.0);
-                            widgets::words(ui, &word.written, theme::mono(10.5), theme::TEXT);
-                            widgets::words(
-                                ui,
-                                &word.says.replace("\n\n", " "),
-                                theme::body(11.0),
-                                theme::TEXT_DIM,
-                            );
+                    });
+                    // Every word of the library, with the sentence its source has over
+                    // it: the ones that make the part, the ones that tell it to do
+                    // something, and the ones that ask it something, each kind together.
+                    let words = liyab_core::kit_guide::words_of(library);
+                    if let Some(call) = word_groups(ui, "", words, calm) {
+                        copied = Some(call);
+                    }
+                    for given in liyab_core::kit_guide::given_by(library) {
+                        let title = format!("What a {} holds", given.name);
+                        if let Some(call) = word_groups(ui, &title, &given.words, calm) {
+                            copied = Some(call);
                         }
                     }
                 });
+                if put_in {
+                    self.put_lines_in(library.sample);
+                }
+                if let Some(lines) = copied {
+                    let one_line = !lines.contains('\n');
+                    if self.scripted {
+                        self.copied = Some(lines.clone());
+                    } else {
+                        ui.ctx().copy_text(lines.clone());
+                    }
+                    self.note(if one_line {
+                        format!("Copied {lines}. Paste it into your sketch, and give it its values.")
+                    } else {
+                        "The lines are copied. They go inside main.".to_string()
+                    });
+                }
             }
         }
         if let Some(id) = wanted_example {
@@ -1801,40 +1810,157 @@ impl App {
             Origin::Example(id) => Some(id.clone()),
             _ => None,
         };
+        let query = self.example_filter.trim().to_lowercase();
+        let calm = self.settings.reduced_motion;
         let mut to_open = None;
+        let mut shown = 0;
         for (group, members) in examples::groups(self.board.family) {
-            widgets::section(ui, group);
+            let of_the_group = group.to_lowercase().contains(&query);
+            let members: Vec<_> = members
+                .into_iter()
+                .filter(|example| {
+                    query.is_empty()
+                        || of_the_group
+                        || example.title.to_lowercase().contains(&query)
+                        || example.about.to_lowercase().contains(&query)
+                        || example.id.contains(&query)
+                })
+                .collect();
+            if members.is_empty() {
+                continue;
+            }
+            shown += members.len();
+            // A search opens every group that has something in it.
+            let open = !query.is_empty() || self.open_groups.contains(group);
+            let (icon, tint) = group_look(group);
+            let head = widgets::group_head(
+                ui,
+                GroupHead {
+                    icon,
+                    tint,
+                    title: group,
+                    count: members.len(),
+                    open: Some(open),
+                },
+            );
+            if head.clicked() && query.is_empty() && !self.open_groups.remove(group) {
+                self.open_groups.insert(group.to_string());
+            }
+            if !open {
+                continue;
+            }
             for example in members {
-                let row = Row {
+                // What an example needs besides the board is marked: nobody should open
+                // one and find out at the upload that parts are missing.
+                let mut marks: Vec<(&str, Color32, Option<Icon>)> = Vec::new();
+                if example.wiring() {
+                    marks.push(("parts to wire", theme::AMBER, Some(Icon::Breadboard)));
+                }
+                if example.radio {
+                    marks.push(("radio", theme::BLUE, Some(Icon::Wifi)));
+                }
+                let entry = Entry {
+                    picture: Picture::Icon(example_icon(example.id)),
+                    tint,
                     title: example.title,
                     under: example.about,
+                    under_rows: 3,
+                    marks: &marks,
                     selected: current.as_deref() == Some(example.id),
                     enabled: true,
-                    mark: None,
                     raised: false,
+                    right_room: 0.0,
+                    calm,
                 };
-                if widgets::row(ui, row).clicked() {
+                let needs = match (example.wiring(), example.radio) {
+                    (true, true) => " It wants parts wired to the board, and the radio of the chip.",
+                    (true, false) => " It wants parts wired to the board: what is written over the program says where each wire goes.",
+                    (false, true) => " It uses the radio of the chip, and no parts.",
+                    (false, false) => " It runs on the board alone.",
+                };
+                if widgets::entry(ui, entry)
+                    .on_hover_text(format!("{}{needs}", example.about))
+                    .clicked()
+                {
                     to_open = Some(example.id);
                 }
             }
+            ui.add_space(4.0);
+        }
+        if shown == 0 {
             ui.add_space(6.0);
+            widgets::words(
+                ui,
+                "No example has that in its name or in what it does. Try the name of a part, such as servo or OLED.",
+                theme::body(12.0),
+                theme::TEXT_DIM,
+            );
         }
         if let Some(id) = to_open {
             self.show_example(id);
         }
     }
 
+    /// The lines of the menu of a sketch in the Sketches list. Gives the one that was
+    /// pressed, by its name.
+    fn sketch_menu(&mut self, ui: &mut Ui) -> Option<&'static str> {
+        ui.set_width(236.0);
+        ui.spacing_mut().item_spacing.y = 1.0;
+        self.menus.lines.clear();
+        let mut chosen = None;
+        for (key, icon, text, hint) in [
+            ("open", Icon::Sketch, "Open", "Puts this sketch in the editor."),
+            ("rename", Icon::Rename, "Rename\u{2026}", "Gives the sketch and its file another name."),
+            ("duplicate", Icon::Copy, "Duplicate", "Makes a copy of it beside it, to try something in without losing this one."),
+            ("folder", Icon::Search, "Show in its folder", "Opens the sketchbook in File Explorer, with this sketch marked."),
+            ("", Icon::Minus, "", ""),
+            ("delete", Icon::Trash, "Delete\u{2026}", "Puts it in the Recycle Bin of Windows, after asking. It can be taken back from there."),
+        ] {
+            if key.is_empty() {
+                widgets::menu_gap(ui);
+                continue;
+            }
+            self.menus.lines.push(text.to_string());
+            let line = MenuLine {
+                danger: key == "delete",
+                ..MenuLine::new(Some(icon), text, "", true)
+            };
+            if widgets::menu_line(ui, line).on_hover_text(hint).clicked() {
+                chosen = Some(key);
+            }
+        }
+        chosen
+    }
+
     fn sketch_list(&mut self, ui: &mut Ui) {
         // The two ways a sketch comes to be here: a new one, and one from anywhere on
         // the computer. Side by side where the list is wide enough for both.
+        let mut starts_as = None;
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
-            if widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Quiet, true)
-                .on_hover_text("A sketch of your own. It starts as the blink program. Ctrl+N")
-                .clicked()
-            {
-                self.new_sketch();
+            let new = widgets::button(ui, Some(Icon::Plus), "New sketch", Look::Quiet, true)
+                .on_hover_text("A sketch of your own, and what it begins as. Ctrl+N begins one as the bare frame.");
+            let kinds = ui.make_persistent_id("new-sketch-kinds");
+            if new.clicked() {
+                ui.memory_mut(|memory| memory.toggle_popup(kinds));
             }
+            egui::popup_below_widget(ui, kinds, &new, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
+                ui.set_min_width(286.0);
+                ui.spacing_mut().item_spacing.y = 1.0;
+                widgets::section(ui, "A new sketch begins as");
+                for (kind, icon, text, hint) in [
+                    ("frame", Icon::Sketch, "The bare frame: no program yet", "A place for what runs once, and a place for what runs again and again. Nothing else. Ctrl+N"),
+                    ("blink", Icon::Bulb, "Blink: the light of the board", "The light goes on and off. A program to change into your own."),
+                    ("hello", Icon::Terminal, "Hello: a line to the serial monitor", "The board writes a line to this computer every second."),
+                ] {
+                    if widgets::menu_line(ui, MenuLine::new(Some(icon), text, "", true))
+                        .on_hover_text(hint)
+                        .clicked()
+                    {
+                        starts_as = Some(kind);
+                    }
+                }
+            });
             if widgets::button(ui, Some(Icon::Folder), "Open\u{2026}", Look::Quiet, true)
                 .on_hover_text("A sketch from anywhere on this computer. Ctrl+O")
                 .clicked()
@@ -1842,9 +1968,13 @@ impl App {
                 self.file_wanted = Some(crate::app::FileWanted::Open);
             }
         });
+        if let Some(kind) = starts_as {
+            ui.memory_mut(|memory| memory.close_popup());
+            self.new_sketch_as(kind);
+        }
         ui.add_space(8.0);
-        let sketches = self.sketches();
-        if sketches.is_empty() {
+        let rows = self.sketch_rows();
+        if rows.is_empty() {
             widgets::words(
                 ui,
                 "You have no sketches yet. Start a new one, or open an example, change it and press Ctrl+S: it is then kept here as yours.",
@@ -1858,7 +1988,7 @@ impl App {
         };
         // A sketch that was opened from somewhere else is not on this list: it says
         // where it is, so that nobody looks for it here.
-        if let Some(path) = current.as_ref().filter(|path| !sketches.contains(*path)) {
+        if let Some(path) = current.as_ref().filter(|path| !rows.iter().any(|row| row.path == **path)) {
             widgets::words(
                 ui,
                 &format!(
@@ -1875,27 +2005,107 @@ impl App {
             );
             ui.add_space(8.0);
         }
-        let mut to_open = None;
-        for path in &sketches {
-            let name = path
-                .file_stem()
-                .map(|stem| stem.to_string_lossy().to_string())
+        let calm = self.settings.reduced_motion;
+        let today = std::time::SystemTime::now();
+        // What was chosen for which sketch: opening it, or a line of its menu.
+        let mut wanted: Option<(&'static str, PathBuf)> = None;
+        self.sketch_places.clear();
+        for row in &rows {
+            let name = crate::ui_find::sketch_name(&row.path);
+            let open = current.as_ref() == Some(&row.path);
+            let saved = row
+                .saved
+                .and_then(|saved| today.duration_since(saved).ok())
+                .map(|since| format!(" \u{b7} saved {}", crate::ui_find::ago(since.as_secs())))
                 .unwrap_or_default();
-            let row = Row {
-                title: &name,
-                under: "",
-                selected: current.as_ref() == Some(path),
-                enabled: true,
-                mark: None,
-                raised: false,
+            let under = format!(
+                "{}{saved}",
+                if row.lines == 1 { "1 line".to_string() } else { format!("{} lines", row.lines) }
+            );
+            let marks: Vec<(&str, Color32, Option<Icon>)> = if open && self.buffer.changed() {
+                vec![("changed, not saved yet", theme::EMBER, None)]
+            } else {
+                Vec::new()
             };
-            if widgets::row(ui, row).clicked() {
-                to_open = Some(path.clone());
+            let entry = Entry {
+                picture: Picture::Icon(Icon::Sketch),
+                tint: if open { theme::EMBER } else { theme::BLUE },
+                title: &name,
+                under: &under,
+                under_rows: 1,
+                marks: &marks,
+                selected: open,
+                enabled: true,
+                raised: false,
+                right_room: 28.0,
+                calm,
+            };
+            let response = widgets::entry(ui, entry);
+            self.sketch_places.push((row.path.clone(), response.rect));
+            // Three dots at its right end open the same menu as the right button.
+            let more = Rect::from_center_size(
+                pos2(response.rect.right() - 16.0, response.rect.center().y),
+                vec2(24.0, 24.0),
+            );
+            let dots = ui.interact(more, ui.id().with(("sketch-more", name.as_str())), Sense::click());
+            let menu = ui.make_persistent_id(("sketch-menu", name.as_str()));
+            let menu_open = ui.memory(|memory| memory.is_popup_open(menu));
+            if response.hovered() || dots.hovered() || open || menu_open {
+                if dots.hovered() || menu_open {
+                    ui.painter().rect_filled(more, theme::radius(6), theme::PANEL_HOVER);
+                }
+                icons::paint(
+                    ui.painter(),
+                    more.shrink(5.0),
+                    Icon::More,
+                    if dots.hovered() || menu_open { theme::TEXT } else { theme::TEXT_DIM },
+                );
+            }
+            let dots = dots
+                .on_hover_cursor(CursorIcon::PointingHand)
+                .on_hover_text("Rename, duplicate, delete: what can be done with this sketch. The right button opens the same menu.");
+            if dots.clicked() {
+                ui.memory_mut(|memory| memory.toggle_popup(menu));
+            }
+            let mut picked = None;
+            egui::popup_below_widget(ui, menu, &dots, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
+                picked = self.sketch_menu(ui);
+            });
+            if picked.is_some() {
+                ui.memory_mut(|memory| memory.close_popup());
+            }
+            response.context_menu(|ui| {
+                if let Some(key) = self.sketch_menu(ui) {
+                    picked = Some(key);
+                    ui.close_menu();
+                }
+            });
+            if let Some(key) = picked {
+                wanted = Some((key, row.path.clone()));
+            } else if response.clicked() {
+                wanted = Some(("open", row.path.clone()));
             }
         }
-        if let Some(path) = to_open {
-            if let Err(error) = self.open_sketch(&path) {
-                self.note(error);
+        if let Some((key, path)) = wanted {
+            match key {
+                "rename" => self.ask(Asking::SketchName {
+                    typed: crate::ui_find::sketch_name(&path),
+                    path,
+                }),
+                "delete" => self.ask(Asking::SketchDelete { path }),
+                "duplicate" => {
+                    if let Err(error) = self.sketch_duplicate(&path) {
+                        self.note(error);
+                    }
+                }
+                "folder" => {
+                    if self.scripted {
+                        self.note("A script does not open File Explorer.");
+                    } else if let Err(error) = crate::files::show_in_its_folder(&path) {
+                        self.note(error);
+                    }
+                }
+                _ => self.open_sketch_asked(&path),
             }
         }
         ui.add_space(10.0);
@@ -1909,6 +2119,15 @@ impl App {
 
     fn board_list(&mut self, ui: &mut Ui) {
         let mut chosen = None;
+        let calm = self.settings.reduced_motion;
+        // The light of the board that is chosen glows and fades, slowly, as a board
+        // that is alive does.
+        let glow = if calm {
+            1.0
+        } else {
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(90));
+            (0.5 + 0.5 * (self.now() * 2.2).sin()) as f32
+        };
         for standing in [
             Standing::Builds,
             Standing::Written,
@@ -1922,23 +2141,27 @@ impl App {
             if of_this.is_empty() {
                 continue;
             }
-            ui.horizontal(|ui| {
-                ui.add_space(6.0);
-                widgets::tag(ui, standing.word(), standing_colour(standing))
-                    .on_hover_text(standing.of_the_group());
-            });
-            ui.add_space(2.0);
+            let (icon, tint) = match standing {
+                Standing::Builds => (Icon::Tick, theme::GREEN),
+                Standing::Written => (Icon::Clock, theme::BLUE),
+                Standing::Listed => (Icon::Clock, theme::TEXT_DIM),
+                Standing::NoRust => (Icon::Cross, theme::RED),
+            };
+            widgets::group_head(
+                ui,
+                GroupHead {
+                    icon,
+                    tint,
+                    title: standing.word(),
+                    count: of_this.len(),
+                    open: None,
+                },
+            )
+            .on_hover_text(standing.of_the_group());
             for board in of_this {
-                let under = under_a_board(board);
-                let row = Row {
-                    title: board.name,
-                    under: &under,
-                    selected: std::ptr::eq(board, self.board),
-                    enabled: true,
-                    mark: None,
-                    raised: false,
-                };
-                if widgets::row(ui, row).clicked() {
+                let current = std::ptr::eq(board, self.board);
+                let lit = if current { 0.3 + 0.7 * glow } else { 0.0 };
+                if board_entry(ui, board, current, lit, false, calm).clicked() {
                     chosen = Some(board);
                 }
             }
@@ -1951,8 +2174,21 @@ impl App {
     }
 
     fn tool_list(&mut self, ui: &mut Ui) {
-        widgets::section(ui, &format!("For the {}", self.board.name));
+        let calm = self.settings.reduced_motion;
         let needs = toolchain::needs(self.board, &self.found);
+        let missing = needs.iter().filter(|need| !need.met).count();
+        // What the board that is chosen needs, each thing with a mark that says whether
+        // it is here, and the command that gets it when it is not.
+        widgets::group_head(
+            ui,
+            GroupHead {
+                icon: Icon::Boards,
+                tint: family_colour(self.board.family),
+                title: &format!("For the {}", self.board.name),
+                count: needs.len(),
+                open: None,
+            },
+        );
         if !self.board.can_build() {
             widgets::words(
                 ui,
@@ -1961,43 +2197,85 @@ impl App {
                 theme::TEXT_DIM,
             );
         }
-        for need in &needs {
-            ui.horizontal_top(|ui| {
-                let (rect, _) = ui.allocate_exact_size(vec2(16.0, 18.0), Sense::hover());
-                let (icon, colour) = if need.met {
-                    (Icon::Tick, theme::GREEN)
+        if !needs.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
+                if missing == 0 {
+                    widgets::mark(ui, Some(Icon::Tick), "everything it needs is here", theme::GREEN);
                 } else {
-                    (Icon::Cross, theme::RED)
-                };
-                icons::paint(
-                    ui.painter(),
-                    Rect::from_center_size(rect.center(), vec2(12.0, 12.0)),
-                    icon,
-                    colour,
-                );
-                ui.vertical(|ui| {
-                    ui.label(
-                        egui::RichText::new(&need.what)
-                            .font(theme::medium(12.5))
-                            .color(theme::TEXT),
-                    );
-                    widgets::words(ui, &need.detail, theme::body(11.5), theme::TEXT_DIM);
-                    if let Some(mend) = &need.mend {
-                        ui.add(
-                            egui::Label::new(
-                                egui::RichText::new(mend)
-                                    .font(theme::mono(11.0))
-                                    .color(theme::AMBER),
-                            )
-                            .wrap(),
-                        );
-                    }
-                });
+                    let words = if missing == 1 { "1 thing is missing".to_string() } else { format!("{missing} things are missing") };
+                    widgets::mark(ui, Some(Icon::Warning), &words, theme::AMBER);
+                }
             });
-            ui.add_space(5.0);
+            ui.add_space(3.0);
+        }
+        // The folder of whoever uses this computer carries their name, and is long. What
+        // was found inside it is said from there on, as "your user folder": shorter to
+        // read, and a picture of this list then shows nobody's name. The whole of it is
+        // in the note of the pointer.
+        let home = std::env::var("USERPROFILE").unwrap_or_default();
+        let from_home = |words: &str| -> String {
+            if home.len() > 3 {
+                words.replace(&format!("{home}\\"), "your user folder\\")
+            } else {
+                words.to_string()
+            }
+        };
+        let mut copied: Option<String> = None;
+        for need in &needs {
+            let detail = from_home(&need.detail);
+            let marks: [(&str, Color32, Option<Icon>); 1] = if need.met {
+                [("here", theme::GREEN, Some(Icon::Tick))]
+            } else {
+                [("missing", theme::RED, Some(Icon::Cross))]
+            };
+            widgets::entry(
+                ui,
+                Entry {
+                    picture: Picture::Icon(if need.met { Icon::Tick } else { Icon::Warning }),
+                    tint: if need.met { theme::GREEN } else { theme::RED },
+                    title: &need.what,
+                    under: &detail,
+                    under_rows: 3,
+                    marks: &marks,
+                    selected: false,
+                    enabled: true,
+                    raised: false,
+                    right_room: 0.0,
+                    calm,
+                },
+            )
+            .on_hover_text(&need.detail);
+            if let Some(mend) = &need.mend {
+                // The command that gets it, as it is typed into a terminal, and a
+                // button that copies it.
+                widgets::code_box(ui, mend);
+                ui.add_space(3.0);
+                if widgets::button(ui, Some(Icon::Copy), "Copy the command", Look::Quiet, true)
+                    .on_hover_text("Paste it into a terminal, as PowerShell is, and press Enter. Then press Look again here.")
+                    .clicked()
+                {
+                    copied = Some(mend.clone());
+                }
+                ui.add_space(4.0);
+            }
+        }
+        if let Some(command) = copied {
+            ui.ctx().copy_text(command);
+            self.note("The command is copied. Paste it into a terminal, and press Look again when it is done.");
         }
 
-        widgets::section(ui, "Rust on this computer");
+        ui.add_space(6.0);
+        widgets::group_head(
+            ui,
+            GroupHead {
+                icon: Icon::Code,
+                tint: theme::EMBER,
+                title: "Rust on this computer",
+                count: self.found.toolchains.len(),
+                open: None,
+            },
+        );
         if self.found.toolchains.is_empty() {
             widgets::words(
                 ui,
@@ -2008,46 +2286,60 @@ impl App {
         }
         for toolchain in &self.found.toolchains {
             let used = toolchain.channel() == self.board.channel && self.board.can_build();
-            ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = 6.0;
-                ui.label(
-                    egui::RichText::new(toolchain.channel())
-                        .font(theme::mono_medium(11.5))
-                        .color(theme::TEXT),
-                )
-                .on_hover_text(format!("{}\n{}", toolchain.name, toolchain.version));
-                ui.label(
-                    egui::RichText::new(format!("Rust {}", toolchain.rust()))
-                        .font(theme::body(11.5))
-                        .color(theme::TEXT_DIM),
-                );
-                if used {
-                    widgets::tag(ui, "used for this board", theme::GREEN);
-                }
-            });
-            widgets::words(
+            let marks: Vec<(&str, Color32, Option<Icon>)> = if used {
+                vec![("used for this board", theme::GREEN, Some(Icon::Tick))]
+            } else {
+                Vec::new()
+            };
+            let title = format!("{} \u{b7} Rust {}", toolchain.channel(), toolchain.rust());
+            widgets::entry(
                 ui,
-                &toolchain.builds_for(),
-                theme::body(11.0),
-                theme::TEXT_FAINT,
-            );
-            ui.add_space(3.0);
+                Entry {
+                    picture: Picture::Icon(Icon::Code),
+                    tint: if used { theme::EMBER } else { theme::TEXT_DIM },
+                    title: &title,
+                    under: &toolchain.builds_for(),
+                    under_rows: 2,
+                    marks: &marks,
+                    selected: false,
+                    enabled: true,
+                    raised: false,
+                    right_room: 0.0,
+                    calm,
+                },
+            )
+            .on_hover_text(format!("{}\n{}", toolchain.name, toolchain.version));
         }
 
-        widgets::section(ui, "Tools");
+        ui.add_space(6.0);
+        widgets::group_head(
+            ui,
+            GroupHead {
+                icon: Icon::Tools,
+                tint: theme::BLUE,
+                title: "Tools",
+                count: self.found.tools.len(),
+                open: None,
+            },
+        );
         for tool in &self.found.tools {
-            ui.label(
-                egui::RichText::new(&tool.name)
-                    .font(theme::mono(11.5))
-                    .color(theme::TEXT),
+            widgets::entry(
+                ui,
+                Entry {
+                    picture: Picture::Icon(Icon::Tools),
+                    tint: theme::BLUE,
+                    title: &tool.name,
+                    under: tool.from,
+                    under_rows: 2,
+                    marks: &[],
+                    selected: false,
+                    enabled: true,
+                    raised: false,
+                    right_room: 0.0,
+                    calm,
+                },
             )
             .on_hover_text(tool.path.display().to_string());
-            ui.label(
-                egui::RichText::new(tool.from)
-                    .font(theme::body(11.0))
-                    .color(theme::TEXT_FAINT),
-            );
-            ui.add_space(3.0);
         }
         ui.add_space(10.0);
         if widgets::button(ui, None, "Look again", Look::Quiet, true)

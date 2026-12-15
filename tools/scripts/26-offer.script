@@ -1,0 +1,107 @@
+# The words the editor offers at the cursor, the word that was meant when one is spelt
+# another way, and the change the compiler proposes, in the lesson that teaches them.
+# It builds twice, and opens no port.
+board esp32-c3-supermini
+wait 0.5
+lesson words-that-are-offered
+wait 0.8
+next
+wait 0.5
+expect bar On line 13, type board.led. with the dot at its end.
+# After a dot: what a light can be told and asked.
+select end 13
+wait 0.2
+type-here board.led.
+wait 0.5
+expect offer of Light:
+expect offer > on
+expect offer colour
+shot scratch\shots\26-words-after-a-dot.png
+expect bar Step 2 of 10. Read what Lia says, then press Next.
+next
+wait 0.4
+expect bar Type col, then press Tab.
+# Three letters narrow the list to one word, and it is put in with its brackets.
+type-here col
+wait 0.4
+expect offer > colour
+shot scratch\shots\26-the-list-narrows.png
+offer-take
+wait 0.4
+expect editor board.led.colour()
+expect offer nothing is offered
+expect bar Step 3 of 10. Read what Lia says, then press Next.
+# A word spelt the other way: the one that was meant is offered, and said to be.
+do undo
+wait 0.3
+type-here or
+wait 0.4
+expect offer > colour (near)
+shot scratch\shots\26-the-word-that-was-meant.png
+offer-take
+wait 0.4
+expect editor board.led.colour()
+expect bar colour is what the libraries call it
+# The line is finished, and built.
+next
+wait 0.4
+type-here 255, 0, 0
+wait 0.2
+select end 13
+wait 0.2
+type-here ;
+wait 0.3
+expect editor         board.led.colour(255, 0, 0);
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+expect bar Step 4 of 10. Read what Lia says, then press Next.
+# Asked for with Ctrl+Space on a line of its own: names, words that stand alone, shapes.
+select end 14
+wait 0.2
+offer
+wait 0.4
+expect offer wait_ms
+shot scratch\shots\26-asked-for-on-a-line.png
+select none
+# The program with the slip: it fails, and the card proposes the word.
+step 7
+wait 0.6
+expect editor board.led.color(0, 255, 0);
+verify
+wait-build
+wait 0.8
+expect card This type has no method of that name
+expect card colour
+shot scratch\shots\26-did-you-mean.png
+expect bar One error, on line 12. Lia explains it on the right.
+next
+wait 0.5
+shot scratch\shots\26-did-you-mean-in-the-next-step.png
+do fix
+wait 0.5
+expect editor board.led.colour(0, 255, 0);
+expect bar colour is in, on line 12.
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+expect bar Step 8 of 10. Read what Lia says, then press Next.
+leave
+wait 0.4
+# The same card outside a lesson, where it has the room to show all of itself.
+example kit-blink
+wait 0.4
+replace board.led.toggle(); => board.led.color(0, 255, 0);
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card This type has no method of that name
+expect card colour
+shot scratch\shots\26-the-card-proposes-the-word.png
+do fix
+wait 0.5
+expect editor board.led.colour(0, 255, 0);
+quit

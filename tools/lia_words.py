@@ -105,7 +105,7 @@ SAID = [
     ('esp_hal', 'E S P hal'), ('esp_println', 'E S P print line'),
     ('esp_backtrace', 'E S P back trace'), ('esp_radio', 'E S P radio'),
     ('esp_rtos', 'E S P R toss'), ('esp_alloc', 'E S P alloc'),
-    ('println!', 'print line'), ('print!', 'print'), ('panic!', 'panic'),
+    ('println!', 'print line'), ('print!', 'print'), ('panic!', 'panic'), ('rustfmt', 'rust F M T'),
     ('delay_millis', 'delay millis'), ('delay_micros', 'delay micros'),
     ('no_std', 'no standard library'), ('no_main', 'no main'),
     ("Output<'_>", 'Output, with a lifetime'), ("'_", 'tick underscore'),
@@ -124,7 +124,7 @@ AS_WORDS = {'RAM', 'ROM', 'LED', 'NOT', 'AND', 'OR', 'ON', 'OFF', 'HIGH', 'LOW',
             'ERROR', 'READY', 'START', 'STOP', 'DATA', 'TIME', 'ZONE', 'HOURS', 'OTHER', 'SENSOR', 'TOPIC',
             'BROKER', 'CLIENT', 'HOST', 'PORT', 'SERVER', 'LIGHT', 'NEWEST', 'EVENTS', 'ROUNDS', 'TABLE',
             'SAMPLES', 'LIMIT', 'GREETING', 'WAKES', 'TOP', 'BOTTOM', 'MOSFET', 'YOUR', 'NAME',
-            'PASSWORD'}
+            'PASSWORD', 'ANALOG'}
 UNITS = [
     ('ms', 'milliseconds'), ('mA', 'milliamps'), ('mV', 'millivolts'), ('mm', 'millimetres'),
     ('cm', 'centimetres'), ('Hz', 'hertz'), ('V', 'volts'), ('s', 'seconds'), ('m', 'metres'),

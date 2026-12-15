@@ -20,7 +20,7 @@ use liyab_core::runner::Level;
 const NAV_HEIGHT: f32 = 46.0;
 /// From this height of panel up, Lia stands above what scrolls and is never scrolled
 /// out of sight. A lower panel needs the room, and she scrolls with the rest.
-const STAGE_PINNED_FROM: f32 = 470.0;
+const STAGE_PINNED_FROM: f32 = 460.0;
 
 fn pin_colour(kind: PinKind) -> Color32 {
     match kind {
@@ -151,7 +151,7 @@ impl App {
             }
             icons::paint(draw, close.shrink(7.0), Icon::Cross, theme::TEXT_DIM);
             if hit
-                .on_hover_text("Leave the lesson")
+                .on_hover_text("Leave this lesson. What was in the editor before it is put back.")
                 .on_hover_cursor(CursorIcon::PointingHand)
                 .clicked()
             {
@@ -757,22 +757,7 @@ impl App {
         if !reply.more.is_empty() {
             // Lines of a program, or the words of a part: shown, and never spoken.
             ui.add_space(6.0);
-            egui::Frame::new()
-                .fill(theme::CANVAS)
-                .stroke(Stroke::new(1.0, theme::STRIP))
-                .corner_radius(theme::radius(8))
-                .inner_margin(egui::Margin::symmetric(10, 8))
-                .show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.add(
-                        egui::Label::new(
-                            egui::RichText::new(&reply.more)
-                                .font(theme::mono(11.0))
-                                .color(theme::TEXT_DIM),
-                        )
-                        .wrap(),
-                    );
-                });
+            self.answer_lines(ui, &reply);
         }
         ui.add_space(6.0);
         ui.horizontal_wrapped(|ui| {
@@ -870,6 +855,164 @@ impl App {
             if let Some(asks) = next {
                 self.ask_lia(&asks);
             }
+        }
+    }
+
+    /// What stands under an answer and is not said. Lines of a program stand in the
+    /// colours the editor gives them, with a button that puts them into the sketch where
+    /// they are whole, and one that copies them. The words of a part of the libraries
+    /// are a row each, and so are the steps the simulator took.
+    fn answer_lines(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) {
+        use liyab_core::project::{self, KIT_LIBRARIES};
+        let calm = self.settings.reduced_motion;
+        let has_kit = project::has_kit(self.board);
+        let mut put: Option<String> = None;
+        let mut copy: Option<String> = None;
+        let part = reply.kit.filter(|_| reply.title.ends_with("a Liyab library"));
+        if reply.simulate {
+            // What the simulator did, a row for each step: its line, and what happened
+            // there. A press goes to the line.
+            for row in reply.more.lines() {
+                let Some((number, effect)) = row.strip_prefix("Line ").and_then(|rest| rest.split_once(": ")) else {
+                    widgets::words(ui, row, theme::body(12.0), theme::TEXT_DIM);
+                    continue;
+                };
+                let pressed = ui
+                    .horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 7.0;
+                        let chip = widgets::mark(ui, Some(Icon::Link), number, theme::EMBER)
+                            .on_hover_text(format!("Go to line {number}"))
+                            .on_hover_cursor(CursorIcon::PointingHand);
+                        ui.add(
+                            egui::Label::new(
+                                egui::RichText::new(effect).font(theme::body(12.0)).color(theme::TEXT),
+                            )
+                            .wrap(),
+                        );
+                        chip.interact(Sense::click()).clicked()
+                    })
+                    .inner;
+                if pressed {
+                    self.jump_to = number.parse().ok();
+                }
+                ui.add_space(2.0);
+            }
+            return;
+        }
+        if let Some(index) = part {
+            // A part of the libraries: the lines that use it, and its words by what
+            // they are for, as its card in the Libraries list has them.
+            let library = &KIT_LIBRARIES[index];
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
+                widgets::mark(ui, Some(Icon::Spark), "comes with Liyab", theme::EMBER);
+                widgets::mark(ui, Some(Icon::Pin), library.wires, theme::BLUE);
+            });
+            ui.add_space(3.0);
+            let shown = widgets::code_box(ui, library.sample);
+            self.places.insert("answer.code", shown.rect);
+            ui.add_space(5.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = vec2(5.0, 5.0);
+                let button = widgets::button(ui, Some(Icon::IndentMore), "Put it in the sketch", Look::Primary, has_kit)
+                    .on_hover_text("Puts these lines into your sketch, under the line the cursor is on. Click in the sketch first, inside main.");
+                self.places.insert("answer.put", button.rect);
+                if button.clicked() {
+                    put = Some(library.sample.to_owned());
+                }
+                if widgets::button(ui, Some(Icon::Copy), "Copy", Look::Quiet, true)
+                    .on_hover_text("Copy these lines, for inside main")
+                    .clicked()
+                {
+                    copy = Some(library.sample.to_owned());
+                }
+            });
+            let words = liyab_core::kit_guide::words_of(library);
+            if let Some(call) = crate::ui_frame::word_groups(ui, "Its words", words, calm) {
+                copy = Some(call);
+            }
+        } else if reply.title.contains(" · a word of ") {
+            // A word of the libraries: how it is written, and under it every other part
+            // that has a word of the same name.
+            let mut pieces = reply.more.split("\n\n");
+            let written = pieces.next().unwrap_or("");
+            let shown = widgets::code_box(ui, written);
+            self.places.insert("answer.code", shown.rect);
+            ui.add_space(5.0);
+            if widgets::button(ui, Some(Icon::Copy), "Copy it as a sketch writes it", Look::Quiet, true)
+                .on_hover_text(crate::ui_frame::call_form(written))
+                .clicked()
+            {
+                copy = Some(crate::ui_frame::call_form(written));
+            }
+            for other in pieces {
+                let (written, says) = other.split_once('\n').unwrap_or((other, ""));
+                let name = written
+                    .split('(')
+                    .next()
+                    .unwrap_or(written)
+                    .rsplit(['.', ':'])
+                    .next()
+                    .unwrap_or(written);
+                if widgets::word_row(ui, written, name, says, theme::EMBER, calm)
+                    .on_hover_text("A click copies it as a sketch writes it.")
+                    .clicked()
+                {
+                    copy = Some(crate::ui_frame::call_form(written));
+                }
+            }
+        } else {
+            let lines = reply.more.trim_matches('\n');
+            let shown = widgets::code_box(ui, lines);
+            self.places.insert("answer.code", shown.rect);
+            ui.add_space(5.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = vec2(5.0, 5.0);
+                if reply.put {
+                    // Lines that are whole: they stand in a sketch as they are.
+                    let button = widgets::button(ui, Some(Icon::IndentMore), "Put it in the sketch", Look::Primary, has_kit)
+                        .on_hover_text("Puts these lines into your sketch, under the line the cursor is on. Click in the sketch first, inside main.");
+                    self.places.insert("answer.put", button.rect);
+                    if button.clicked() {
+                        put = Some(lines.to_owned());
+                    }
+                }
+                if widgets::button(ui, Some(Icon::Copy), "Copy", Look::Quiet, true)
+                    .on_hover_text("Copy these lines")
+                    .clicked()
+                {
+                    copy = Some(lines.to_owned());
+                }
+            });
+            if reply.put && has_kit && !project::uses_kit(&self.buffer.text) {
+                ui.add_space(2.0);
+                ui.horizontal(|ui| {
+                    let (dot, _) = ui.allocate_exact_size(vec2(14.0, 16.0), Sense::hover());
+                    icons::paint(ui.painter(), Rect::from_center_size(dot.center(), vec2(11.0, 11.0)), Icon::Info, theme::BLUE);
+                    widgets::words(
+                        ui,
+                        "These lines need the line of the Liyab libraries at the top of the sketch. A new sketch has it.",
+                        theme::body(11.0),
+                        theme::TEXT_DIM,
+                    );
+                });
+            }
+        }
+        if let Some(lines) = put {
+            self.put_lines_in(&lines);
+        }
+        if let Some(lines) = copy {
+            let one_line = !lines.contains('\n');
+            if self.scripted {
+                self.copied = Some(lines.clone());
+            } else {
+                ui.ctx().copy_text(lines.clone());
+            }
+            self.note(if one_line {
+                format!("Copied {lines}. Paste it into your sketch.")
+            } else {
+                "The lines are copied. Paste them into your sketch, inside main.".to_string()
+            });
         }
     }
 
@@ -1041,6 +1184,27 @@ impl App {
                 .layout(egui::Layout::left_to_right(egui::Align::Center)),
         );
         foot.set_height(row.height());
+        foot.spacing_mut().item_spacing.x = 4.0;
+        // The way out of a lesson stands with the way on through it, and says what it
+        // is: in words where the panel has the room, and as a door where it has not.
+        let label = if last { "Finish the lesson" } else { "Next" };
+        let font = theme::medium(12.5);
+        let needed = widgets::text_width(&foot, label, font.clone())
+            + widgets::text_width(&foot, "Back", font.clone())
+            + widgets::text_width(&foot, "Leave", font.clone())
+            + if may { 0.0 } else { widgets::text_width(&foot, "Skip", font) + 28.0 }
+            + 116.0;
+        let in_words = row.width() >= needed;
+        let leave = widgets::button(
+            &mut foot,
+            Some(Icon::Door),
+            if in_words { "Leave" } else { "" },
+            Look::Bare,
+            true,
+        )
+        .on_hover_text("Leave this lesson. What was in the editor before it is put back, and the lesson stays in the list for another time.");
+        self.places.insert("lesson.leave", leave.rect);
+        let leaves = leave.clicked();
         if widgets::button(&mut foot, None, "Back", Look::Bare, !first).clicked() {
             go = Some(-1);
         }
@@ -1060,6 +1224,10 @@ impl App {
                 go = Some(1);
             }
         });
+        if leaves {
+            self.close_lesson();
+            return;
+        }
         match go {
             Some(1) => self.next_step(),
             Some(_) => self.back_step(),
@@ -1081,6 +1249,7 @@ impl App {
         let mut go_to: Option<usize> = None;
         let mut open: Option<String> = None;
         let mut close = false;
+        let mut mend = false;
         let current_lesson = self.lesson.as_ref().map(|run| run.lesson.id.clone());
         // In a lesson the card says what it means and no more, until more is asked for:
         // the step and the way on stay in view. The lesson itself goes on to say what to
@@ -1160,10 +1329,59 @@ impl App {
                 });
             });
             ui.add_space(2.0);
+            // A change the compiler itself proposes is offered with one press: the word
+            // that was meant, where another was written. It stands first, right under
+            // what the error means: it is the first thing to try.
+            let proposed = trouble.diagnostic.as_ref().and_then(|error| error.fix.clone());
+            let proposed_there = proposed.is_some();
+            let mut offer_the_fix = |ui: &mut Ui| {
+                let Some(proposed) = &proposed else {
+                    return;
+                };
+                ui.add_space(7.0);
+                egui::Frame::new()
+                    .fill(theme::with_alpha(theme::GREEN, 0.09))
+                    .stroke(Stroke::new(1.0, theme::with_alpha(theme::GREEN, 0.4)))
+                    .corner_radius(theme::radius(9))
+                    .inner_margin(egui::Margin::symmetric(10, 8))
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        ui.horizontal(|ui| {
+                            ui.spacing_mut().item_spacing.x = 6.0;
+                            let (dot, _) = ui.allocate_exact_size(vec2(15.0, 17.0), Sense::hover());
+                            icons::paint(ui.painter(), Rect::from_center_size(dot.center(), vec2(13.0, 13.0)), Icon::Spark, theme::GREEN);
+                            widgets::words(
+                                ui,
+                                &if proposed.put.is_empty() {
+                                    "The compiler proposes to take something out here.".to_string()
+                                } else {
+                                    format!("Did you mean {}?", proposed.put)
+                                },
+                                theme::heading(12.5),
+                                theme::GREEN,
+                            );
+                        });
+                        widgets::words(
+                            ui,
+                            &format!("The compiler says: {}.", proposed.says.trim_end_matches('.')),
+                            theme::body(11.5),
+                            theme::TEXT_DIM,
+                        );
+                        ui.add_space(5.0);
+                        let button = widgets::button(ui, Some(Icon::Tick), "Put it in", Look::Primary, true)
+                            .on_hover_text("Writes what the compiler proposes into the sketch, where the error is. Ctrl+Z takes it back. Then verify again.");
+                        if button.clicked() {
+                            mend = true;
+                        }
+                    });
+            };
             match &trouble.help {
                 Some(help) => {
                     widgets::words(ui, help.title, theme::heading(13.5), theme::TEXT);
-                    ui.add_space(2.0);
+                    // What the compiler proposes comes before what the error means: it
+                    // is short, and most often it is the whole answer.
+                    offer_the_fix(ui);
+                    ui.add_space(if proposed_there { 6.0 } else { 2.0 });
                     // What it means, or the sentence about this one failure.
                     let (_, under) = trouble.words(after_upload);
                     widgets::words(ui, under, theme::body(12.5), theme::TEXT);
@@ -1205,6 +1423,7 @@ impl App {
                 None => {
                     let (_, words) = trouble.words(after_upload);
                     widgets::words(ui, words, theme::body(12.5), theme::TEXT);
+                    offer_the_fix(ui);
                 }
             }
             if let Some(line) = before {
@@ -1276,8 +1495,44 @@ impl App {
         if close {
             self.trouble = None;
         }
+        if mend {
+            self.put_the_fix_in();
+        }
         if let Some(id) = open {
             self.open_lesson(&id);
+        }
+    }
+
+    /// Writes what the compiler proposed into the sketch, where the error is.
+    pub(crate) fn put_the_fix_in(&mut self) {
+        let Some(fix) = self
+            .trouble
+            .as_ref()
+            .and_then(|trouble| trouble.diagnostic.as_ref())
+            .and_then(|error| error.fix.clone())
+        else {
+            self.note("The compiler proposed no change for this error.");
+            return;
+        };
+        match fix.applied(&self.buffer.text) {
+            Some((text, cursor)) => {
+                let say = if fix.put.is_empty() {
+                    format!("What the compiler proposed is done on line {}. Press Verify to see whether it builds now.", fix.line)
+                } else {
+                    format!("{} is in, on line {}. Press Verify to see whether it builds now.", fix.put, fix.line)
+                };
+                self.edits.push(crate::ui_find::Edit::Put { text, select: (cursor, cursor), say });
+                // The mark of the error that was mended goes with it: the line is no
+                // longer wrong in that way. Whether the sketch builds now, Verify says.
+                if let Some(mended) = self.trouble.as_ref().and_then(|trouble| trouble.diagnostic.clone()) {
+                    self.problems
+                        .retain(|problem| !(problem.line == mended.line && problem.message == mended.message));
+                }
+                self.trouble = None;
+                let now = self.now();
+                self.studio.fidget(liyab_mascot::Pose::Thumb, now, 1.8);
+            }
+            None => self.note("The sketch was changed since the error was found, so the place is no longer there. Verify again."),
         }
     }
 

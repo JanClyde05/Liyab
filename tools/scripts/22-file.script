@@ -68,10 +68,12 @@ wait 0.3
 expect bar gone.rs is not in
 expect bar any more. Nothing was opened.
 expect file first-light.rs: a sketch
-# A new sketch, as File, New sketch makes it: in the sketchbook, beginning as the blink.
+# A new sketch, as File, New sketch makes it: in the sketchbook, beginning as the bare
+# frame, with a place for what runs once and one for what runs again and again.
 new-sketch
 wait 0.4
 expect bar A new sketch, sketch
-expect editor board.led.toggle();
+expect bar It is the bare frame
+expect editor // What you write here runs again and again.
 expect file a sketch, kept in
 quit

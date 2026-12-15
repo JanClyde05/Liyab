@@ -139,6 +139,11 @@ impl App {
             return;
         }
         self.editor_header(ui);
+        // What a menu asked to have done to the text is done before the text is shown.
+        self.apply_edits(ui.ctx());
+        if self.find.open || !self.find.query.is_empty() {
+            self.find_refresh();
+        }
         let area = ui.available_rect_before_wrap();
         self.places.insert("editor", area);
         // The size of its text. Ctrl and the wheel over the editor changes it, as in the
@@ -229,8 +234,9 @@ impl App {
                     // What was typed is tidied: a tab becomes four spaces, and a new line
                     // starts under the one before it.
                     if output.response.changed() {
-                        self.studio.reply = None;
-                        self.studio.debug = Default::default();
+                        self.forget_an_answer_about_the_sketch();
+                        self.forget_the_trace();
+                        self.stops_follow_their_lines();
                         // Lia watches the editor while it is typed in.
                         let now = self.now();
                         self.studio.typed(now);
@@ -268,10 +274,48 @@ impl App {
                         }
                     }
 
+                    // What was typed is offered its words: after a dot, and after two
+                    // letters of a word. Ctrl+Space, or a script, asks for them anywhere.
+                    let typed = output.response.changed();
+                    let wanted = self.offer_wanted.take();
+                    if typed || wanted.is_some() {
+                        let cursor = output
+                            .cursor_range
+                            .filter(|range| range.is_empty())
+                            .map(|range| byte_of(&self.buffer.text, range.primary.ccursor.index));
+                        match cursor {
+                            Some(byte) => self.offer_at(byte, wanted == Some(true)),
+                            None => self.offering = None,
+                        }
+                    }
                     if let Some(range) = output.cursor_range {
                         let cursor = range.primary.pcursor;
                         self.workspace.caret = Some((cursor.paragraph + 1, cursor.offset + 1));
+                        // What is selected, in bytes: the menus and a script read it.
+                        let (one, other) = (range.primary.ccursor.index, range.secondary.ccursor.index);
+                        let from = byte_of(&self.buffer.text, one.min(other));
+                        let to = if one == other {
+                            from
+                        } else {
+                            let between: usize = self.buffer.text[from..]
+                                .chars()
+                                .take(one.max(other) - one.min(other))
+                                .map(char::len_utf8)
+                                .sum();
+                            from + between
+                        };
+                        self.workspace.selection = (from, to);
                     }
+                    // A mark on a line follows its line when lines are put in above it:
+                    // how many lines there were, and where the cursor was, is kept for that.
+                    self.lines_before = if self.studio.debug.stops.is_empty() {
+                        (0, 0)
+                    } else {
+                        (
+                            self.buffer.text.lines().count(),
+                            self.workspace.caret.map_or(0, |(line, _)| line),
+                        )
+                    };
                     let active_line = if output.response.has_focus() && lit.is_none() {
                         self.workspace.caret.map(|(line, _)| line)
                     } else {
@@ -336,6 +380,33 @@ impl App {
                         starts_a_line = row.ends_with_newline;
                         if row.ends_with_newline {
                             line += 1;
+                        }
+                    }
+                    // Every place the bar that finds has found stands on a ground of its own,
+                    // and the one that is shown on a brighter one with an edge.
+                    if self.find.open && !self.find.in_letters.is_empty() {
+                        let top_line = row_of_line.partition_point(|row| row.bottom() < view.top()) + 1;
+                        let bottom_line = row_of_line.partition_point(|row| row.top() <= view.bottom());
+                        for (index, (from, to, on_line)) in self.find.in_letters.iter().enumerate() {
+                            if *on_line < top_line || *on_line > bottom_line {
+                                continue;
+                            }
+                            let begins = galley.pos_from_ccursor(CCursor::new(*from));
+                            let ends = galley.pos_from_ccursor(CCursor::new(*to));
+                            let place = Rect::from_min_max(begins.left_top(), ends.right_bottom())
+                                .translate(origin.to_vec2())
+                                .expand2(vec2(1.0, 0.0));
+                            if index == self.find.at {
+                                behind.push(Shape::rect_filled(place, 3, theme::with_alpha(theme::EMBER, 0.42)));
+                                behind.push(Shape::rect_stroke(
+                                    place,
+                                    3,
+                                    Stroke::new(1.0, theme::EMBER),
+                                    egui::StrokeKind::Outside,
+                                ));
+                            } else {
+                                behind.push(Shape::rect_filled(place, 3, theme::with_alpha(theme::AMBER, 0.22)));
+                            }
                         }
                     }
                     ui.painter().set(under_text, Shape::Vec(behind));
@@ -413,8 +484,26 @@ impl App {
                     }
                     // Where the light of the lesson goes for a step about lines: round the
                     // lit lines as far as their longest reaches, and what of them is in view.
-                    if let (true, Some(first), Some(last)) = (lit_by_the_lesson, lit_rows.first(), lit_rows.last()) {
-                        let reach = lit_rows.iter().map(|row| row.right()).fold(f32::MIN, f32::max);
+                    // While the simulator shows, the line that is lit is the one that
+                    // runs. A step that is about other lines has its light go to those
+                    // all the same: the line a breakpoint was put on, for one.
+                    let lesson_rows: Vec<Rect> = if lit_by_the_lesson {
+                        lit_rows.clone()
+                    } else if self.debug_visible() {
+                        match self.step_in_its_program().and_then(|step| step.focus) {
+                            Some([first, last]) => row_of_line
+                                .iter()
+                                .skip(first.saturating_sub(1))
+                                .take((last + 1).saturating_sub(first))
+                                .copied()
+                                .collect(),
+                            None => Vec::new(),
+                        }
+                    } else {
+                        Vec::new()
+                    };
+                    if let (Some(first), Some(last)) = (lesson_rows.first(), lesson_rows.last()) {
+                        let reach = lesson_rows.iter().map(|row| row.right()).fold(f32::MIN, f32::max);
                         let left = view.left() + gutter - 6.0;
                         let right = (reach + 18.0).clamp(left + 240.0, (view.right() - 6.0).max(left + 240.0));
                         let top = first.top().max(view.top() + 2.0);
@@ -431,23 +520,37 @@ impl App {
                             self.places.insert("lines.tip", Rect::from_center_size(rest, vec2(2.0, 2.0)));
                         }
                     }
+                    let stepping = self.debug_visible();
                     for (y, number, ink) in numbers {
-                        if self.debug_visible() {
+                        // A click beside the number of a line marks it: the simulator
+                        // stops there. The mark can be set at any time, as in the
+                        // debuggers students go on to, and is kept while the sketch is
+                        // written on.
+                        {
                             let at = pos2(view.left() + 9.0, y);
                             let area = Rect::from_center_size(at, vec2(16.0, row_height));
                             let tap = ui.interact(area, id.with(("stop", number)), Sense::click());
-                            if tap.clicked() && !self.studio.debug.stops.remove(&number) {
-                                self.studio.debug.stops.insert(number);
+                            if tap.clicked() {
+                                self.toggle_stop(number);
                             }
-                            if self.studio.debug.stops.contains(&number) {
+                            let marked = self.studio.debug.stops.contains(&number);
+                            let runs_here = stepping && self.studio.debug.line() == Some(number);
+                            if marked {
                                 painter.circle_filled(at, 4.3, theme::RED);
-                            } else if self.studio.debug.line() == Some(number) {
+                                if runs_here {
+                                    // The program stands on a line that is marked.
+                                    painter.circle_stroke(at, 6.4, Stroke::new(1.2, theme::EMBER));
+                                }
+                            } else if runs_here {
                                 icons::paint(&painter, area.shrink(1.5), Icon::Play, theme::EMBER);
                             } else if tap.hovered() {
                                 painter.circle_stroke(at, 4.3, Stroke::new(1.0, theme::RED));
                             }
-                            tap.on_hover_cursor(CursorIcon::PointingHand)
-                                .on_hover_text("Toggle a breakpoint here");
+                            tap.on_hover_cursor(CursorIcon::PointingHand).on_hover_text(if marked {
+                                "Take the breakpoint off this line. F9"
+                            } else {
+                                "Break here: the simulator stops when the program comes to this line. F9"
+                            });
                         }
                         painter.text(
                             pos2(view.left() + gutter - 18.0, y),
@@ -503,6 +606,21 @@ impl App {
                         // What was typed moved the lines the panel hangs under.
                         self.looking.peek = None;
                     }
+                    // What a menu selected or changed is brought into view, no further
+                    // than it has to be.
+                    if let Some(letter) = self.reveal.take() {
+                        let at = galley
+                            .pos_from_ccursor(CCursor::new(letter))
+                            .translate(origin.to_vec2());
+                        let wanted = at.expand2(vec2(60.0, 2.5 * row_height));
+                        let hidden = wanted.top() < view.top()
+                            || wanted.bottom() > view.bottom()
+                            || at.left() < view.left() + gutter
+                            || at.right() > view.right() - 20.0;
+                        if hidden {
+                            ui.scroll_to_rect(wanted, None);
+                        }
+                    }
                     let seen = crate::ui_peek::EditorView {
                         galley: &galley,
                         origin,
@@ -514,8 +632,14 @@ impl App {
                         response: &output.response,
                     };
                     self.peek_frame(ui, &seen);
+                    // The words that can be written at the cursor, under what is typed.
+                    if !output.response.has_focus() && !self.scripted {
+                        self.offering = None;
+                    }
+                    self.offering_list(ui, &galley, origin, view, row_height);
                 });
             });
+        self.find_bar(ui, area);
     }
 
     fn editor_header(&mut self, ui: &mut Ui) {
@@ -880,6 +1004,105 @@ impl App {
 
     pub fn debug_visible(&self) -> bool {
         self.workspace.dock_open && self.tab == Tab::Debug
+    }
+
+    /// The text of the sketch is another now: what the simulator worked out belonged to
+    /// the text as it was. The lines that are marked for it to stop at are kept.
+    pub(crate) fn forget_the_trace(&mut self) {
+        let stops = std::mem::take(&mut self.studio.debug.stops);
+        self.studio.debug = Default::default();
+        self.studio.debug.stops = stops;
+    }
+
+    /// Lines were put in or taken out by typing: the marks below the cursor move with
+    /// their lines.
+    fn stops_follow_their_lines(&mut self) {
+        let (before, caret) = self.lines_before;
+        if self.studio.debug.stops.is_empty() || before == 0 {
+            return;
+        }
+        let now = self.buffer.text.lines().count();
+        if now == before {
+            return;
+        }
+        let moved = now as isize - before as isize;
+        self.studio.debug.stops = self
+            .studio
+            .debug
+            .stops
+            .iter()
+            .map(|line| {
+                if *line > caret {
+                    (*line as isize + moved).max(1) as usize
+                } else {
+                    *line
+                }
+            })
+            .collect();
+    }
+
+    /// Marks a line for the simulator to stop at, or takes the mark off.
+    pub fn toggle_stop(&mut self, line: usize) {
+        let lines = self.buffer.text.lines().count().max(1);
+        if line == 0 || line > lines {
+            self.note(format!("There is no line {line}: the sketch has {lines}."));
+            return;
+        }
+        *self.chosen.entry("breakpoint".to_string()).or_default() += 1;
+        if self.studio.debug.stops.remove(&line) {
+            self.note(format!("The breakpoint is off line {line}."));
+            return;
+        }
+        self.studio.debug.stops.insert(line);
+        // The line that was marked is brought into view, when a key, a menu or a
+        // lesson marked it and it is not on the screen.
+        let start = liyab_core::edit::line_start(&self.buffer.text, line).min(self.buffer.text.len());
+        self.reveal = Some(self.buffer.text[..start].chars().count());
+        self.note(if self.debug_visible() {
+            format!("Line {line} is marked. Play, F5, runs until the program comes to it.")
+        } else {
+            format!("Line {line} is marked. Step through it, F10, and Play, F5, runs until the program comes to it.")
+        });
+        // A foot tapping: here it waits.
+        let now = self.now();
+        self.studio.fidget(liyab_mascot::Pose::Tap, now, 1.6);
+    }
+
+    /// Runs the simulator on from where it is until the program comes to a line, and
+    /// stops there. The simulator is started first when it is not running.
+    pub fn debug_run_to(&mut self, line: usize) {
+        if !self.debug_visible() || self.studio.debug.trace.frames.is_empty() {
+            self.start_debug();
+        }
+        let dbg = &self.studio.debug;
+        if dbg.trace.frames.is_empty() {
+            // Why it has no steps is said in the Debug tab.
+            return;
+        }
+        let from = dbg.index;
+        let ahead = dbg.trace.frames[from + 1..]
+            .iter()
+            .position(|frame| frame.line == line)
+            .map(|more| from + 1 + more);
+        match ahead {
+            Some(index) => {
+                self.debug_seek(index);
+                self.note(format!(
+                    "Ran {} to line {line}. Step {} of {}.",
+                    if index - from == 1 { "1 step".to_string() } else { format!("{} steps", index - from) },
+                    index + 1,
+                    self.studio.debug.trace.frames.len()
+                ));
+                let now = self.now();
+                self.studio.fidget(liyab_mascot::Pose::Walk, now, 1.2);
+            }
+            None if self.studio.debug.line() == Some(line) => {
+                self.note(format!("The program stands on line {line} already, and does not come to it again in the steps the simulator has."));
+            }
+            None => self.note(format!(
+                "From here the program does not come to line {line} in the steps the simulator has. A line that only names something, or one that is never reached, is not a step."
+            )),
+        }
     }
 
     /// Show the simulator rather than hiding the current line behind the drawer.
@@ -1473,8 +1696,13 @@ impl App {
         });
         ui.add_space(4.0);
         let whole = ui.available_rect_before_wrap();
-        let has_numbers = self.plotted.len() >= 2;
-        let plot_width = if has_numbers {
+        // Tools, Serial plotter gives the plot the wide part of the tab, and shows its
+        // frame before any number has come, so that it is seen where they will be drawn.
+        let wide = self.workspace.plot_wide;
+        let has_numbers = self.plotted.len() >= 2 || wide;
+        let plot_width = if wide {
+            (whole.width() * 0.66).max(160.0)
+        } else if has_numbers {
             (whole.width() * 0.42).min(360.0)
         } else {
             0.0
@@ -1535,6 +1763,29 @@ impl App {
     fn plot(&self, ui: &Ui, rect: Rect) {
         let painter = ui.painter().with_clip_rect(rect);
         painter.rect_filled(rect, theme::radius(8), theme::CANVAS);
+        if self.plotted.len() < 2 {
+            // The plotter was asked for before any number came: it says what it draws.
+            icons::paint(
+                &painter,
+                Rect::from_center_size(rect.center() - vec2(0.0, 26.0), vec2(22.0, 22.0)),
+                Icon::Pulse,
+                theme::TEXT_FAINT,
+            );
+            let words = ui.fonts(|fonts| {
+                fonts.layout(
+                    "The plotter draws the numbers the board writes, as lines over time. A line such as t=24.5 h=61 gives two lines, named t and h.".to_owned(),
+                    theme::body(11.5),
+                    theme::TEXT_DIM,
+                    (rect.width() - 40.0).clamp(80.0, 380.0),
+                )
+            });
+            painter.galley(
+                pos2(rect.center().x - words.size().x / 2.0, rect.center().y - 8.0),
+                words,
+                theme::TEXT_DIM,
+            );
+            return;
+        }
         let all: Vec<f64> = self.plotted.iter().flatten().copied().collect();
         let low = all.iter().copied().fold(f64::INFINITY, f64::min);
         let high = all.iter().copied().fold(f64::NEG_INFINITY, f64::max);

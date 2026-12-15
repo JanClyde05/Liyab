@@ -57,6 +57,48 @@ pub struct Diagnostic {
     /// The whole message as the compiler prints it.
     pub rendered: String,
     pub in_sketch: bool,
+    /// A change the compiler itself proposes to the sketch: `colour` where `color` was
+    /// written. It can be put in with one press.
+    pub fix: Option<Fix>,
+}
+
+/// A change the compiler proposes at a place of the sketch: what stands from a line and
+/// a column to a line and a column, counted from one, written anew.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Fix {
+    pub line: usize,
+    pub column: usize,
+    pub end_line: usize,
+    pub end_column: usize,
+    /// What is written there in its place.
+    pub put: String,
+    /// What the compiler says of it: "there is a method `colour` with a similar name".
+    pub says: String,
+}
+
+impl Fix {
+    /// The sketch with the change made, and the byte the change ends at. Nothing when
+    /// the place is not in the sketch as it stands now: it was changed since.
+    pub fn applied(&self, source: &str) -> Option<(String, usize)> {
+        let byte_at = |line: usize, column: usize| -> Option<usize> {
+            let start: usize = source.split_inclusive('\n').take(line.checked_sub(1)?).map(str::len).sum();
+            let text = source[start..].lines().next().unwrap_or("");
+            let within = text
+                .char_indices()
+                .nth(column.checked_sub(1)?)
+                .map_or(text.len(), |(byte, _)| byte);
+            (line <= source.lines().count().max(1)).then_some(start + within)
+        };
+        let from = byte_at(self.line, self.column)?;
+        let to = byte_at(self.end_line, self.end_column)?;
+        if to < from {
+            return None;
+        }
+        Some((
+            format!("{}{}{}", &source[..from], self.put, &source[to..]),
+            from + self.put.len(),
+        ))
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -340,6 +382,31 @@ pub fn read_message(line: &str) -> Message {
         .and_then(|span| span["file_name"].as_str())
         .unwrap_or_default()
         .replace('\\', "/");
+    // A change the compiler proposes to the sketch itself, when it is sure enough of it
+    // to write it out: the first such, in the order it gives them.
+    let mut fix = None;
+    for child in message["children"].as_array().into_iter().flatten() {
+        for span in child["spans"].as_array().into_iter().flatten() {
+            let Some(put) = span["suggested_replacement"].as_str() else {
+                continue;
+            };
+            let sure = matches!(
+                span["suggestion_applicability"].as_str(),
+                Some("MachineApplicable" | "MaybeIncorrect")
+            );
+            let in_the_sketch = span["file_name"].as_str().unwrap_or_default().replace('\\', "/") == "src/main.rs";
+            if fix.is_none() && sure && in_the_sketch && !put.contains('\n') {
+                fix = Some(Fix {
+                    line: number(span, "line_start"),
+                    column: number(span, "column_start"),
+                    end_line: number(span, "line_end"),
+                    end_column: number(span, "column_end"),
+                    put: put.to_string(),
+                    says: child["message"].as_str().unwrap_or_default().to_string(),
+                });
+            }
+        }
+    }
     Message::Diagnostic(Diagnostic {
         level,
         code: message["code"]["code"].as_str().map(str::to_string),
@@ -361,6 +428,7 @@ pub fn read_message(line: &str) -> Message {
             .trim_end()
             .to_string(),
         in_sketch: file == "src/main.rs",
+        fix,
     })
 }
 
@@ -413,6 +481,31 @@ mod tests {
         assert_eq!(found.label, "value used here after move");
         assert!(found.in_sketch);
         assert!(found.help.iter().any(|line| line.contains("`&mut led`")));
+    }
+
+    /// What the compiler says when `color` is written where the libraries say `colour`.
+    const MISSPELT: &str = r#"{"reason":"compiler-message","message":{"rendered":"error[E0599]: no method named `color` found for struct `Light` in the current scope\n","children":[{"children":[],"code":null,"level":"help","message":"there is a method `colour` with a similar name","rendered":null,"spans":[{"file_name":"src\\main.rs","line_start":3,"line_end":3,"column_start":15,"column_end":20,"is_primary":true,"label":null,"suggested_replacement":"colour","suggestion_applicability":"MaybeIncorrect"}]}],"level":"error","message":"no method named `color` found for struct `Light` in the current scope","spans":[{"column_end":20,"column_start":15,"file_name":"src\\main.rs","is_primary":true,"label":"method not found in `Light`","line_end":3,"line_start":3,"suggested_replacement":null,"suggestion_applicability":null}],"code":{"code":"E0599","explanation":"..."}}}"#;
+
+    #[test]
+    fn a_change_the_compiler_proposes_can_be_put_in() {
+        let Message::Diagnostic(found) = read_message(MISSPELT) else {
+            panic!("not read as an error");
+        };
+        let fix = found.fix.expect("the compiler proposed a word");
+        assert_eq!((fix.line, fix.column, fix.end_column), (3, 15, 20));
+        assert_eq!(fix.put, "colour");
+        assert!(fix.says.contains("similar name"));
+        let sketch = "fn main() {\n    loop {\n    board.led.color(255, 0, 0);\n    }\n}\n";
+        let (mended, cursor) = fix.applied(sketch).unwrap();
+        assert_eq!(mended, sketch.replace("color", "colour"));
+        assert_eq!(&mended[..cursor], "fn main() {\n    loop {\n    board.led.colour");
+        // A sketch that has fewer lines by now has no such place.
+        assert_eq!(fix.applied("fn main() {}\n"), None);
+        // What the compiler only talks about, without writing it out, is no change.
+        let Message::Diagnostic(moved) = read_message(MOVED) else {
+            panic!("not read as an error");
+        };
+        assert_eq!(moved.fix, None);
     }
 
     #[test]

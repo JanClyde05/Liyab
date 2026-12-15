@@ -2,7 +2,7 @@ id = "your-sketches"
 title = "Your sketches, and the project behind them"
 shelf = "window"
 minutes = 4
-about = "Where your work is kept, how an example becomes yours, a sketch from anywhere on the computer, and the whole Cargo project Liyab writes round a sketch."
+about = "Where your work is kept, how an example becomes yours, a sketch from anywhere on the computer, what a new sketch begins as, renaming and deleting, the question before changes are lost, and the Cargo project Liyab writes round a sketch."
 sources = ["Arduino IDE 2: the sketchbook (docs.arduino.cc)", "The Cargo Book: the layout of a package", "docs/DESIGN.md: the project around a sketch is hidden, not secret"]
 families = ["any"]
 
@@ -18,8 +18,22 @@ key = "Ctrl+S"
 
 [[step]]
 say = "A sketch does not have to live in that folder. File, at the top, opens one from anywhere: a memory stick, the folder of your class. And save as keeps the one in the editor wherever you say, under the name you give it."
-show = "file"
-act = "file"
+show = "menu.panel"
+act = "menu file"
+
+[[step]]
+say = "The plus at the top of the Sketches list starts a new sketch, and asks what it should begin as: the bare frame, a blink, or a sketch that prints. New sketch in the File menu always gives the frame: the lines every program needs, and nothing that does anything yet."
+show = "list"
+act = "rail sketches"
+
+[[step]]
+say = "The right mouse button on a sketch, or the three dots at the end of its row, opens what can be done with it: open it, rename it, make a copy, show it in its folder, or delete it. A deleted sketch goes to the Recycle Bin of Windows, and can be brought back from there."
+show = "list"
+act = "rail sketches"
+
+[[step]]
+say = "A dot beside the name over the editor says that the sketch has changes that are not saved. When something else is about to take the editor, or Liyab is closed, a small window asks first: Save, Do not save, or Cancel. So nothing you wrote is lost by a wrong click."
+show = "editor.name"
 
 [[step]]
 say = "Behind every sketch I write a whole project, of the kind Rust's own tools expect. You never have to look at it. When you want to, Tools has a button that opens its folder."

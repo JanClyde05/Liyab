@@ -11,7 +11,7 @@ say = "Hello. I am Lia. Liyab is where you write programs for the small computer
 show = "lia"
 
 [[step]]
-say = "This is the editor. A program for a board is called a sketch, and it is one file of Rust. A new sketch is never empty: it already blinks the light of your board."
+say = "This is the editor. A program for a board is called a sketch, and it is one file of Rust. A new sketch is never quite empty: it holds the few lines every program needs, ready for yours."
 show = "editor"
 
 [[step]]

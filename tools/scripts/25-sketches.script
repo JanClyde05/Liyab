@@ -1,0 +1,108 @@
+# The sketches of the sketchbook: what a new one begins as, another name, a copy and
+# deleting, and the window that asks before changes are lost. The sketches it makes
+# are deleted again at its end. Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+# From here on this run is asked what becomes of changes, as a person is.
+ask-to-save
+# A new sketch is the bare frame: a place for what runs once, and one for what runs
+# again and again. No program is in it yet.
+new-sketch
+wait 0.5
+expect editor // What you write here runs again and again.
+expect bar It is the bare frame
+expect file a sketch, kept in
+shot scratch\shots\25-a-new-sketch-is-the-frame.png
+# Another name for it. A name that cannot be the name of a file is refused in words.
+sketch rename .
+wait 0.3
+box light/one
+wait 0.3
+expect box `/`
+shot scratch\shots\25-a-name-a-file-cannot-have.png
+box b13-first
+wait 0.2
+box-enter
+wait 0.4
+expect sketches b13-first
+expect file b13-first.rs: a sketch
+# A copy of it stands beside it.
+sketch duplicate b13-first
+wait 0.4
+expect sketches b13-first-2
+rail sketches
+wait 0.5
+shot scratch\shots\25-the-sketches-list.png
+sketch menu b13-first
+wait 0.6
+shot scratch\shots\25-the-menu-of-a-sketch.png
+menu none
+wait 0.3
+# A change that is not saved, and an example that wants the editor: it asks first.
+sketch open b13-first
+wait 0.4
+select end 1
+wait 0.2
+type-here  Mine.
+wait 0.3
+expect file changed since
+example kit-blink
+wait 0.5
+expect box Save your changes?
+expect box The example kit-blink is about to take its place
+shot scratch\shots\25-save-your-changes.png
+# Cancel: everything is as it was.
+box-close
+wait 0.3
+expect file b13-first.rs: a sketch
+expect file changed since
+# Do not save: the example takes the editor, and the file keeps what it had.
+example kit-blink
+wait 0.4
+box-other
+wait 0.5
+expect file kit-blink.rs: an example
+sketch open b13-first
+wait 0.4
+expect file as it was saved
+# Save: the change goes into the file before the new sketch takes the editor.
+select end 1
+wait 0.2
+type-here  Kept.
+wait 0.3
+new-sketch hello
+wait 0.5
+expect box Save your changes?
+box-enter
+wait 0.6
+expect bar A new sketch
+expect editor Hello number
+sketch rename .
+wait 0.3
+box b13-hello
+wait 0.2
+box-enter
+wait 0.4
+sketch open b13-first
+wait 0.4
+expect editor Kept.
+# Deleting asks first, by the name of the sketch.
+sketch delete b13-first-2
+wait 0.4
+expect box Delete the sketch b13-first-2?
+shot scratch\shots\25-delete-asks-first.png
+box-enter
+wait 0.5
+expect bar b13-first-2 was deleted
+sketch delete b13-hello
+wait 0.3
+box-enter
+wait 0.5
+sketch delete b13-first
+wait 0.3
+box-enter
+wait 0.5
+expect bar b13-first was deleted
+quit

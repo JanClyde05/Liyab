@@ -59,6 +59,16 @@ pub fn open_folder(folder: &Path) -> Result<(), String> {
     os::show(folder, false)
 }
 
+/// Puts a file in the Recycle Bin of Windows, from where it can be taken back. Nothing
+/// is asked by Windows: Liyab has asked already, in its own words.
+pub fn recycle(file: &Path) -> Result<(), String> {
+    let whole = std::path::absolute(file).unwrap_or_else(|_| file.to_path_buf());
+    if !whole.is_file() {
+        return Err(format!("{} is not there any more.", whole.display()));
+    }
+    os::recycle(OWNER.load(Ordering::Relaxed), &whole)
+}
+
 /// Whether a file can be a sketch, by its name: Liyab builds Rust, and a file of Rust ends
 /// in `.rs`, in small letters or large.
 pub fn is_rust(path: &Path) -> bool {
@@ -245,9 +255,71 @@ mod os {
             .map_err(|error| format!("File Explorer could not be opened: {error}"))
     }
 
+    /// What Windows is handed to move, copy or delete files as File Explorer does:
+    /// `SHFILEOPSTRUCTW`, field for field. On a PC of 64 bits it is 56 bytes.
+    #[repr(C)]
+    #[allow(dead_code)]
+    pub struct Moved {
+        owner: isize,
+        what: u32,
+        from: *const u16,
+        to: *const u16,
+        flags: u16,
+        any_stopped: i32,
+        names: *mut core::ffi::c_void,
+        title: *const u16,
+    }
+
+    /// Delete.
+    const FO_DELETE: u32 = 3;
+    /// Show no window while it works.
+    const FOF_SILENT: u16 = 0x0004;
+    /// Do not ask "are you sure".
+    const FOF_NOCONFIRMATION: u16 = 0x0010;
+    /// Into the Recycle Bin, not away for good.
+    const FOF_ALLOWUNDO: u16 = 0x0040;
+    /// Show no window when it goes wrong: the number it gives back says so.
+    const FOF_NOERRORUI: u16 = 0x0400;
+
+    #[link(name = "shell32")]
+    extern "system" {
+        fn SHFileOperationW(moved: *mut Moved) -> i32;
+    }
+
+    pub fn recycle(owner: isize, file: &Path) -> Result<(), String> {
+        // The list of files to delete: each ended by a nought, and the list by one more.
+        let mut from: Vec<u16> = file.as_os_str().encode_wide().collect();
+        from.extend([0, 0]);
+        let mut moved = Moved {
+            owner,
+            what: FO_DELETE,
+            from: from.as_ptr(),
+            to: std::ptr::null(),
+            flags: FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI,
+            any_stopped: 0,
+            names: std::ptr::null_mut(),
+            title: std::ptr::null(),
+        };
+        // Windows reads the list, which lives until it is back, and writes only into
+        // what it was handed.
+        let said = unsafe { SHFileOperationW(&mut moved) };
+        if said != 0 || moved.any_stopped != 0 || file.exists() {
+            return Err(format!(
+                "{} could not be put in the Recycle Bin (Windows said {said}). It is still where it was.",
+                file.display()
+            ));
+        }
+        Ok(())
+    }
+
     #[cfg(test)]
     pub fn size_of_what_windows_is_handed() -> usize {
         std::mem::size_of::<Asked>()
+    }
+
+    #[cfg(test)]
+    pub fn size_of_what_is_handed_to_delete() -> usize {
+        std::mem::size_of::<Moved>()
     }
 }
 
@@ -261,6 +333,10 @@ mod os {
 
     pub fn show(_path: &Path, _marked: bool) -> Result<(), String> {
         Err("Liyab opens folders on Windows only, so far.".to_string())
+    }
+
+    pub fn recycle(_owner: isize, _file: &Path) -> Result<(), String> {
+        Err("Liyab knows the Recycle Bin of Windows only, so far.".to_string())
     }
 }
 
@@ -316,5 +392,9 @@ mod tests {
         // `OPENFILENAMEW` is 152 bytes on a PC of 64 bits. Windows reads the size first
         // and shows nothing when it is another.
         assert_eq!(os::size_of_what_windows_is_handed(), 152);
+        // `SHFILEOPSTRUCTW` is 56 bytes there: Windows finds each field by its place.
+        assert_eq!(os::size_of_what_is_handed_to_delete(), 56);
+        // A file that is not there is not looked for in the bin.
+        assert!(recycle(Path::new("scratch\\no-such-file-anywhere.rs")).unwrap_err().contains("not there any more"));
     }
 }

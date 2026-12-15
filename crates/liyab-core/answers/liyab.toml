@@ -48,7 +48,7 @@ see = ["liyab-libraries", "simulator"]
 [[note]]
 id = "simulator"
 title = "Step through: a board in the window"
-ask = "step through|simulator|debugger|breakpoint|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board"
+ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board"
 say = "Step through runs a sketch a line at a time inside the window, with no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
 lesson = "step-through"
 manner = "tool"
@@ -75,7 +75,7 @@ see = ["boards-supported", "ports"]
 [[note]]
 id = "save-sketch"
 title = "Where sketches are kept"
-ask = "save|save sketch|where are my files|open sketch|new sketch|sketch folder|file location|rename sketch|ctrl s|file menu|file button|open a file|open file|save as|save my code|open my code|load sketch|import sketch|recent files"
+ask = "save|save sketch|where are my files|open sketch|sketch folder|file location|ctrl s|file menu|file button|open a file|open file|save as|save my code|open my code|load sketch|import sketch|recent files"
 say = "A sketch is one file. File, at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liyab folder inside your documents, and listed under Sketches at the left. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
 lesson = "your-sketches"
 manner = "tool"
@@ -148,7 +148,7 @@ see = ["arduino-words", "entry", "liyab-libraries"]
 [[note]]
 id = "arduino-words"
 title = "Arduino words and their Liyab words"
-ask = "digitalWrite|digitalRead|pinMode|delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of"
+ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of"
 say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is millis. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
 more = '''
 let mut pin = board.output(PIN_A);  // pinMode(A, OUTPUT)
@@ -185,6 +185,150 @@ say = "Rust finds at build time the mistakes that in C show up on the bench at m
 lesson = "what-liyab-is"
 manner = "idea"
 see = ["ownership", "borrowing", "errors"]
+
+[[note]]
+id = "menus"
+title = "The menus at the top"
+ask = "menu bar|menus|the menu|tools menu|edit menu|sketch menu|help menu|where is tools|where is edit|what is in the menus"
+say = "Five menus stand at the top of the window. File is for the sketch as a file. Edit is for its text: undo, copy and paste, find and replace, comments and tidying. Sketch verifies, uploads and steps through it. Tools has the serial monitor and the plotter, the board and its port, and what is installed. Help has the lessons, and me. Rest the pointer on any line of a menu, and a note says what it does."
+lesson = "the-menus"
+manner = "tool"
+see = ["shortcuts", "edit-keys", "right-button"]
+
+[[note]]
+id = "edit-keys"
+title = "Keys for editing"
+ask = "keys for editing|edit shortcuts|ctrl slash|ctrl t|ctrl f|ctrl h|ctrl l|ctrl space|f2 key|f9 key|keys of the edit menu"
+say = "Control and slash switches the selected lines off as comments, and on again. Tab and Shift with Tab move them in and out. Control and T tidies the whole sketch. Control and F finds, Control and H replaces, and Control and L goes to a line by its number. F2 renames the word under the cursor everywhere, Control and Space offers the words that fit, and F9 marks a line for the simulator to stop at."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["shortcuts", "find-replace", "auto-format"]
+
+[[note]]
+id = "auto-format"
+title = "Tidying a sketch: Auto format"
+ask = "auto format|format my code|tidy my code|rustfmt|fix the indentation|clean up my code|format document|format the selection|indent my code properly|make my code neat"
+say = "Auto format, in Edit and in Tools, has the tool called rustfmt write your sketch the way most Rust is written: its spaces, its line breaks, and how far in each line stands. What the sketch does is not changed. Control and T does it for the whole sketch, and the right mouse button offers it for only the lines that are selected. A sketch with a bracket missing cannot be tidied, and I say what stands in the way."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["edit-keys", "comment-lines", "naming"]
+
+[[note]]
+id = "find-replace"
+title = "Finding and replacing"
+ask = "find a word in my code|search in my sketch|find and replace|replace a word|search for a text|find next|replace all|look for a word|where is a word used"
+say = "Control and F opens a bar over the editor. Type what you look for, and every place it stands is marked, with a count of them. Enter and F3 go on to the next, and Shift with F3 goes back. Control and H adds a second box: what to write instead, in one place or in all of them at once. Two small buttons make it match large and small letters exactly, or whole words only. Escape puts the bar away."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["rename", "edit-keys", "go-to-line"]
+
+[[note]]
+id = "rename"
+title = "Renaming a name everywhere"
+ask = "rename a variable|rename a function|change a name everywhere|rename|rename symbol|change all occurrences|give a variable another name"
+say = "Put the cursor on a name and press F2, or use the right mouse button and choose Rename. Type the new name and press Enter. It is changed in every place it stands as a word of the program, and comments and text in quotes are left alone. Change all occurrences, with Control and F2, changes those as well. Control and Z takes either back in one step."
+lesson = "the-right-button"
+manner = "tool"
+see = ["find-replace", "right-button", "naming"]
+
+[[note]]
+id = "go-to-line"
+title = "Going to a line by its number"
+ask = "go to line|jump to a line|go to a line number|where is line 20|find a line by its number"
+say = "Control and L asks for the number of a line and puts the cursor on it. The compiler names its errors by their lines, and so do I. Go to a part of the sketch, in the Sketch menu, lists the functions and the fixed values of the sketch instead, to go to one by its name."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["find-replace", "edit-keys"]
+
+[[note]]
+id = "comment-lines"
+title = "Switching lines off and on"
+ask = "comment out a line|uncomment a line|switch a line off|disable a line|comment several lines|comment out code"
+say = "Select the lines, or put the cursor on one, and press Control and slash. Two slashes are put before each, and Rust skips them. The same again takes the slashes off. It is a quick way to switch a line off, and see what the program does without it."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["comments", "edit-keys"]
+
+[[note]]
+id = "right-button"
+title = "The right mouse button in the editor"
+ask = "right click|right mouse button|context menu|right click menu|what does right click do|menu on a word"
+say = "The right mouse button on a word of your sketch opens a menu for that word. Go to definition and Peek show where it is written. Rename and Change all occurrences give it another name. Under them are cut, copy and paste, Format the selection, and Ask Lia about it. While the simulator is open, two lines come first: Run to this line, and Break here."
+lesson = "the-right-button"
+manner = "tool"
+see = ["peek", "rename", "breakpoints"]
+
+[[note]]
+id = "breakpoints"
+title = "Stopping at a line: breakpoints"
+ask = "breakpoint|set a breakpoint|stop at a line|run to a line|pause at a line|red dot|run to cursor|break here|debug mode"
+say = "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line."
+lesson = "debug-mode"
+manner = "tool"
+see = ["simulator", "debugging", "right-button"]
+
+[[note]]
+id = "suggestions"
+title = "Words that are offered as you type"
+ask = "autocomplete|auto complete|code completion|suggestions|code suggestions|intellisense|suggest the syntax|what can i write here|words that are offered|list of words while typing"
+say = "As you type, a small list opens under the cursor with the words that fit. After a dot it holds what that part can do: after board dot led it has on, off, toggle and colour, each with a sentence. The arrow keys choose, Tab or Enter puts the word in with its brackets, and Escape puts the list away. Control and Space asks for the list at any time. A word that is nearly right is offered too: type color the American way, and colour is what I offer."
+lesson = "words-that-are-offered"
+manner = "tool"
+see = ["did-you-mean", "liyab-libraries", "peek"]
+
+[[note]]
+id = "did-you-mean"
+title = "Did you mean: a change the compiler proposes"
+ask = "quick fix|fix my error for me|apply the fix|put it in button|the compiler suggests a word|correct it automatically|did you mean another word"
+say = "When a build fails and the compiler knows what you most likely meant, the card about the error shows it: did you mean this word? The button beside it puts that change into your sketch, at the place of the error, and nothing else is touched. Verify again afterwards. Control and Z takes it back, like anything else you change."
+lesson = "words-that-are-offered"
+manner = "fix"
+see = ["suggestions", "errors", "edit-keys"]
+
+[[note]]
+id = "archive"
+title = "Packing a sketch into one file"
+ask = "archive the sketch|zip my sketch|send my sketch|hand in my sketch|export the project|share my code|pack the sketch"
+say = "Archive the sketch, in Tools, packs the sketch and the project Liyab writes around it into one zip file beside the sketch, with the date in its name. It is the thing to hand in or to send: whoever opens it has the sketch, and a project that Cargo builds without Liyab. To paste code into a chat or a forum instead, use Copy for a forum, in Edit."
+lesson = "the-tools-menu"
+manner = "tool"
+see = ["save-sketch", "sketch-options", "menus"]
+
+[[note]]
+id = "sketch-options"
+title = "Renaming, copying and deleting a sketch"
+ask = "rename a sketch|delete a sketch|duplicate a sketch|copy a sketch|remove a sketch|rename my file|right click a sketch"
+say = "In the Sketches list at the left, the right mouse button on a sketch, or the three dots at the end of its row, opens what can be done with it: open it, give it another name, make a copy of it, show it in its folder, or delete it. A deleted sketch goes to the Recycle Bin of Windows, so it can be brought back from there."
+lesson = "your-sketches"
+manner = "tool"
+see = ["save-sketch", "new-sketch", "archive"]
+
+[[note]]
+id = "new-sketch"
+title = "A new sketch"
+ask = "new sketch|start a new program|blank sketch|new file|start from scratch|create a sketch|what kind of sketch"
+say = "File, New sketch, or Control and N, starts a sketch that holds only the frame every program needs: the lines at the top, a place for what runs once when the board starts, and a loop for what runs again and again. Nothing in it does anything yet, like the empty setup and loop of the Arduino IDE. The plus in the Sketches list offers two more beginnings: a blink, and a sketch that prints."
+lesson = "your-sketches"
+manner = "tool"
+see = ["how-frame", "save-sketch", "examples-list"]
+
+[[note]]
+id = "unsaved-changes"
+title = "Changes that are not saved"
+ask = "unsaved changes|do you want to save|save popup|lose my changes|i did not save|close without saving|ask before closing|is my work saved"
+say = "A dot beside the name of the sketch says that it has changes that are not saved. When something else is about to take the editor, another sketch, an example, a new sketch, or closing Liyab, a small window asks first: Save, Do not save, or Cancel. Cancel leaves everything as it is. Control and S saves at any time, and Verify and Upload save a sketch before they build it."
+lesson = "your-sketches"
+manner = "tool"
+see = ["save-sketch", "new-sketch"]
+
+[[note]]
+id = "leave-lesson"
+title = "Leaving a lesson"
+ask = "leave the lesson|exit the lesson|close the lesson|stop the lesson|get out of a lesson|quit the lesson|go back to my own sketch"
+say = "Under my words, beside Back and Next, is a small door: Leave. It closes the lesson at once, wherever you are in it, and puts back the sketch you had in the editor before the lesson began. The lesson stays in the Lessons list, and begins again whenever you open it."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["learn", "save-sketch"]
 
 [[note]]
 id = "pins-by-name"

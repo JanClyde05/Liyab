@@ -134,69 +134,518 @@ pub fn button(ui: &mut Ui, icon: Option<Icon>, text: &str, look: Look, enabled: 
     }
 }
 
-/// A line of a menu: what it does at the left, and at the right the keys that do the same,
-/// or a word about it, such as the folder a file lies in.
-pub fn menu_row(ui: &mut Ui, icon: Option<Icon>, text: &str, beside: &str, enabled: bool) -> Response {
+/// A line of a menu at the top, or of the menu of the right button: a picture, what the
+/// line does, and at the right the keys that do the same.
+pub struct MenuLine<'a> {
+    pub icon: Option<Icon>,
+    pub text: &'a str,
+    pub beside: &'a str,
+    pub enabled: bool,
+    /// An arrow at the right: the line opens a list of its own.
+    pub more: bool,
+    /// The list it opens is open now: the line stays lit.
+    pub open: bool,
+    /// A line that takes something away for good is written in red.
+    pub danger: bool,
+}
+
+impl<'a> MenuLine<'a> {
+    pub fn new(icon: Option<Icon>, text: &'a str, beside: &'a str, enabled: bool) -> MenuLine<'a> {
+        MenuLine {
+            icon,
+            text,
+            beside,
+            enabled,
+            more: false,
+            open: false,
+            danger: false,
+        }
+    }
+}
+
+/// How high a line of a menu is.
+pub const MENU_LINE: f32 = 27.0;
+
+pub fn menu_line(ui: &mut Ui, line: MenuLine<'_>) -> Response {
     let (rect, response) = ui.allocate_exact_size(
-        vec2(ui.available_width(), 30.0),
-        if enabled {
+        vec2(ui.available_width(), MENU_LINE),
+        if line.enabled {
             Sense::click()
         } else {
             Sense::hover()
         },
     );
     if ui.is_rect_visible(rect) {
-        if enabled && response.hovered() {
-            ui.painter()
-                .rect_filled(rect, theme::radius(6), theme::PANEL_HOVER);
+        // The ground comes up under the pointer and goes again, quickly.
+        let hot = ui.ctx().animate_bool_with_time(
+            response.id.with("hot"),
+            line.enabled && (response.hovered() || line.open),
+            0.07,
+        );
+        if hot > 0.0 {
+            ui.painter().rect_filled(
+                rect,
+                theme::radius(6),
+                theme::with_alpha(theme::PANEL_HOVER, hot),
+            );
         }
-        let (ink, dim) = if enabled {
-            (theme::TEXT, theme::TEXT_DIM)
-        } else {
-            (theme::TEXT_FAINT, theme::TEXT_FAINT)
+        let (ink, dim) = match (line.enabled, line.danger) {
+            (false, _) => (theme::TEXT_FAINT, theme::TEXT_FAINT),
+            (true, true) => (theme::RED, theme::RED),
+            (true, false) => (theme::TEXT, theme::mix(theme::TEXT_DIM, theme::EMBER, hot * 0.85)),
         };
-        if let Some(icon) = icon {
+        if let Some(icon) = line.icon {
             icons::paint(
                 ui.painter(),
-                Rect::from_center_size(pos2(rect.left() + 17.0, rect.center().y), vec2(14.0, 14.0)),
+                Rect::from_center_size(pos2(rect.left() + 16.0, rect.center().y), vec2(14.0, 14.0)),
                 icon,
                 dim,
             );
         }
-        // What stands at the right keeps its room, up to half the line: a long name
-        // at the left ends in three dots before it reaches it.
         let beside_font = theme::body(11.5);
         let beside_room = (rect.width() / 2.0 - 12.0).max(8.0);
-        let beside_width = if beside.is_empty() {
+        let beside_width = if line.more {
+            14.0
+        } else if line.beside.is_empty() {
             0.0
         } else {
-            text_width(ui, beside, beside_font.clone()).min(beside_room)
+            text_width(ui, line.beside, beside_font.clone()).min(beside_room)
         };
-        let room = rect.width() - 34.0 - beside_width - 24.0;
+        let room = rect.width() - 33.0 - beside_width - 24.0;
         paint_line(
             ui,
-            pos2(rect.left() + 34.0, rect.center().y),
-            text,
+            pos2(rect.left() + 33.0, rect.center().y),
+            line.text,
             theme::medium(12.5),
             ink,
             room,
         );
-        if !beside.is_empty() {
+        if line.more {
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(pos2(rect.right() - 13.0, rect.center().y), vec2(11.0, 11.0)),
+                Icon::ChevronRight,
+                if line.enabled { theme::TEXT_DIM } else { theme::TEXT_FAINT },
+            );
+        } else if !line.beside.is_empty() {
             paint_line(
                 ui,
-                pos2(rect.right() - 12.0 - beside_width, rect.center().y),
-                beside,
+                pos2(rect.right() - 11.0 - beside_width, rect.center().y),
+                line.beside,
                 beside_font,
                 theme::TEXT_FAINT,
                 beside_width + 1.0,
             );
         }
     }
-    if enabled {
+    if line.enabled {
         response.on_hover_cursor(CursorIcon::PointingHand)
     } else {
         response
     }
+}
+
+/// A thin line between two groups of a menu.
+pub fn menu_gap(ui: &mut Ui) {
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 9.0), Sense::hover());
+    ui.painter().line_segment(
+        [
+            pos2(rect.left() + 6.0, rect.center().y),
+            pos2(rect.right() - 6.0, rect.center().y),
+        ],
+        Stroke::new(1.0, theme::BORDER),
+    );
+}
+
+/// The picture at the left of an entry of a list.
+#[derive(Clone, Copy)]
+pub enum Picture {
+    Icon(Icon),
+    /// A small picture of a board of a family, and how bright its light is: nought to one.
+    Board(liyab_core::boards::Family, f32),
+}
+
+/// An entry of a list at the left with a picture before it: an example, a board, a sketch.
+pub struct Entry<'a> {
+    pub picture: Picture,
+    /// The colour of its picture and of the tile it stands on.
+    pub tint: Color32,
+    pub title: &'a str,
+    pub under: &'a str,
+    /// How many lines of `under` are shown at most. What does not fit ends in three dots.
+    pub under_rows: usize,
+    /// Small marks under the words: a word, its colour, and a picture before it.
+    pub marks: &'a [(&'a str, Color32, Option<Icon>)],
+    pub selected: bool,
+    pub enabled: bool,
+    /// Whether the list is on a raised ground, as in a menu.
+    pub raised: bool,
+    /// Room kept free at the right, for a button the caller draws there.
+    pub right_room: f32,
+    /// Nothing moves: the setting that reduces motion.
+    pub calm: bool,
+}
+
+/// Lays out a few lines of words that end in three dots where there are more.
+fn few_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32, rows: usize) -> std::sync::Arc<egui::Galley> {
+    let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, width.max(24.0));
+    job.wrap.max_rows = rows.max(1);
+    job.wrap.overflow_character = Some('…');
+    ui.fonts(|fonts| fonts.layout_job(job))
+}
+
+pub fn entry(ui: &mut Ui, entry: Entry<'_>) -> Response {
+    const TILE: f32 = 30.0;
+    let width = ui.available_width();
+    let left = 6.0 + TILE + 10.0;
+    let wrap = (width - left - 8.0 - entry.right_room).max(40.0);
+    let ink = if entry.enabled {
+        theme::TEXT
+    } else {
+        theme::TEXT_FAINT
+    };
+    let title = few_lines(ui, entry.title, theme::medium(12.5), ink, wrap, 2);
+    let under = (!entry.under.is_empty()).then(|| {
+        few_lines(
+            ui,
+            entry.under,
+            theme::body(11.5),
+            if entry.enabled {
+                theme::TEXT_DIM
+            } else {
+                theme::TEXT_FAINT
+            },
+            wrap,
+            entry.under_rows,
+        )
+    });
+    let marks_height = if entry.marks.is_empty() { 0.0 } else { 21.0 };
+    let words = title.size().y + under.as_ref().map_or(0.0, |galley| galley.size().y + 1.0) + marks_height;
+    let height = (words + 16.0).max(TILE + 14.0);
+    let (rect, response) = ui.allocate_exact_size(
+        vec2(width, height),
+        if entry.enabled {
+            Sense::click()
+        } else {
+            Sense::hover()
+        },
+    );
+    if ui.is_rect_visible(rect) {
+        let hovered = entry.enabled && response.hovered();
+        let hot = if entry.calm {
+            f32::from(u8::from(hovered))
+        } else {
+            ui.ctx().animate_bool_with_time(response.id.with("hot"), hovered, 0.12)
+        };
+        let chosen = if entry.calm {
+            f32::from(u8::from(entry.selected))
+        } else {
+            ui.ctx().animate_bool_with_time(response.id.with("chosen"), entry.selected, 0.18)
+        };
+        let painter = ui.painter();
+        let ground = if entry.raised {
+            theme::PANEL_HOVER
+        } else {
+            theme::PANEL_RAISED
+        };
+        if chosen > 0.0 {
+            painter.rect_filled(
+                rect,
+                theme::radius(9),
+                theme::with_alpha(theme::mix(ground, theme::EMBER, 0.09), chosen),
+            );
+            // A bar of ember down its left edge, that grows from the middle when it is chosen.
+            let half = (rect.height() / 2.0 - 8.0) * chosen;
+            painter.rect_filled(
+                Rect::from_min_max(
+                    pos2(rect.left(), rect.center().y - half),
+                    pos2(rect.left() + 3.0, rect.center().y + half),
+                ),
+                theme::radius(2),
+                theme::EMBER,
+            );
+        }
+        if hot > 0.0 && !entry.selected {
+            painter.rect_filled(rect, theme::radius(9), theme::with_alpha(ground, 0.75 * hot));
+        }
+        // The picture, on a tile of its own colour. It comes a little toward the words
+        // under the pointer.
+        let tile = Rect::from_min_size(
+            pos2(rect.left() + 6.0 + 1.5 * hot, rect.top() + 7.0),
+            vec2(TILE, TILE),
+        );
+        let lit = if entry.enabled { 0.55 + 0.45 * hot.max(chosen) } else { 0.35 };
+        let colour = theme::mix(theme::TEXT_FAINT, entry.tint, lit);
+        painter.rect_filled(
+            tile,
+            theme::radius(8),
+            theme::with_alpha(entry.tint, if entry.enabled { 0.09 + 0.07 * hot + 0.05 * chosen } else { 0.05 }),
+        );
+        match entry.picture {
+            Picture::Icon(icon) => icons::paint(painter, tile.shrink(7.5), icon, colour),
+            Picture::Board(family, glow) => {
+                icons::board(painter, tile.shrink(1.5), family, colour, theme::EMBER, glow)
+            }
+        }
+        let mut y = rect.top() + ((height - words) / 2.0).min(8.0);
+        let x = rect.left() + left;
+        let title_height = title.size().y;
+        painter.galley(pos2(x, y), title, ink);
+        y += title_height + 1.0;
+        if let Some(under) = under {
+            let under_height = under.size().y;
+            painter.galley(pos2(x, y), under, theme::TEXT_DIM);
+            y += under_height + 1.0;
+        }
+        if !entry.marks.is_empty() {
+            let mut at = x;
+            let font = theme::medium(10.0);
+            for (word, color, icon) in entry.marks {
+                let icon_room = if icon.is_some() { 13.0 } else { 0.0 };
+                let mark_width = text_width(ui, word, font.clone()) + 12.0 + icon_room;
+                if at + mark_width > rect.right() - 4.0 - entry.right_room {
+                    break;
+                }
+                let mark = Rect::from_min_size(pos2(at, y + 3.0), vec2(mark_width, 16.0));
+                painter.rect_filled(mark, theme::radius(5), theme::with_alpha(*color, 0.14));
+                if let Some(icon) = icon {
+                    icons::paint(
+                        painter,
+                        Rect::from_center_size(pos2(mark.left() + 10.0, mark.center().y), vec2(10.0, 10.0)),
+                        *icon,
+                        *color,
+                    );
+                }
+                painter.text(
+                    pos2(mark.left() + 6.0 + icon_room, mark.center().y),
+                    Align2::LEFT_CENTER,
+                    *word,
+                    font.clone(),
+                    *color,
+                );
+                at += mark_width + 4.0;
+            }
+        }
+    }
+    if entry.enabled {
+        response.on_hover_cursor(CursorIcon::PointingHand)
+    } else {
+        response
+    }
+}
+
+/// The heading of a group in a list: a picture, its name, how many it holds, and, where
+/// the group opens and shuts, an arrow that says which it is.
+pub struct GroupHead<'a> {
+    pub icon: Icon,
+    pub tint: Color32,
+    pub title: &'a str,
+    pub count: usize,
+    /// Whether it is open, for a group that opens and shuts. None for one that is always open.
+    pub open: Option<bool>,
+}
+
+pub fn group_head(ui: &mut Ui, head: GroupHead<'_>) -> Response {
+    let (rect, response) = ui.allocate_exact_size(
+        vec2(ui.available_width(), 32.0),
+        if head.open.is_some() {
+            Sense::click()
+        } else {
+            Sense::hover()
+        },
+    );
+    if ui.is_rect_visible(rect) {
+        let hot = head.open.is_some() && response.hovered();
+        if hot {
+            ui.painter()
+                .rect_filled(rect, theme::radius(8), theme::PANEL_RAISED);
+        }
+        icons::paint(
+            ui.painter(),
+            Rect::from_center_size(pos2(rect.left() + 14.0, rect.center().y), vec2(15.0, 15.0)),
+            head.icon,
+            head.tint,
+        );
+        let count = head.count.to_string();
+        let count_font = theme::mono_medium(10.5);
+        let count_width = text_width(ui, &count, count_font.clone()) + 12.0;
+        let arrow_room = if head.open.is_some() { 20.0 } else { 2.0 };
+        paint_line(
+            ui,
+            pos2(rect.left() + 30.0, rect.center().y),
+            head.title,
+            theme::heading(12.5),
+            theme::TEXT,
+            rect.width() - 30.0 - count_width - arrow_room - 8.0,
+        );
+        let pill = Rect::from_min_size(
+            pos2(rect.right() - arrow_room - count_width - 2.0, rect.center().y - 8.5),
+            vec2(count_width, 17.0),
+        );
+        ui.painter()
+            .rect_filled(pill, theme::radius(8), theme::with_alpha(head.tint, 0.13));
+        ui.painter().text(
+            pill.center(),
+            Align2::CENTER_CENTER,
+            count,
+            count_font,
+            theme::mix(theme::TEXT_DIM, head.tint, 0.6),
+        );
+        if let Some(open) = head.open {
+            // The arrow turns as the group opens.
+            let turned = ui
+                .ctx()
+                .animate_bool_with_time(response.id.with("turned"), open, 0.12);
+            let centre = pos2(rect.right() - 11.0, rect.center().y);
+            let spin = egui::emath::Rot2::from_angle(turned * std::f32::consts::FRAC_PI_2);
+            let points: Vec<egui::Pos2> = [(-2.2, -4.2), (2.2, 0.0), (-2.2, 4.2)]
+                .into_iter()
+                .map(|(x, y)| centre + spin * vec2(x, y))
+                .collect();
+            ui.painter().add(egui::Shape::line(
+                points,
+                Stroke::new(1.4, if hot { theme::TEXT } else { theme::TEXT_DIM }),
+            ));
+        }
+    }
+    if head.open.is_some() {
+        response.on_hover_cursor(CursorIcon::PointingHand)
+    } else {
+        response
+    }
+}
+
+/// A small word on a tinted ground with a picture before it: what a thing is, what it
+/// needs. Wider than a `tag`, and read first.
+pub fn mark(ui: &mut Ui, icon: Option<Icon>, text: &str, color: Color32) -> Response {
+    let font = theme::medium(10.5);
+    let icon_room = if icon.is_some() { 14.0 } else { 0.0 };
+    let width = text_width(ui, text, font.clone()) + 14.0 + icon_room;
+    let (rect, response) = ui.allocate_exact_size(vec2(width, 20.0), Sense::hover());
+    if ui.is_rect_visible(rect) {
+        ui.painter()
+            .rect_filled(rect, theme::radius(6), theme::with_alpha(color, 0.15));
+        if let Some(icon) = icon {
+            icons::paint(
+                ui.painter(),
+                Rect::from_center_size(pos2(rect.left() + 12.0, rect.center().y), vec2(11.0, 11.0)),
+                icon,
+                color,
+            );
+        }
+        ui.painter().text(
+            pos2(rect.left() + 7.0 + icon_room, rect.center().y),
+            Align2::LEFT_CENTER,
+            text,
+            font,
+            color,
+        );
+    }
+    response
+}
+
+/// Lines of a program on a dark ground of their own, in the colours the editor gives
+/// them. A line that is too long for the room goes on to the next, where it has a space.
+pub fn code_box(ui: &mut Ui, code: &str) -> Response {
+    let width = ui.available_width();
+    let mut job = crate::highlight::job(code, theme::mono(11.0), None, &[]);
+    job.wrap.max_width = (width - 18.0).max(60.0);
+    let galley = ui.fonts(|fonts| fonts.layout_job(job));
+    let (rect, response) = ui.allocate_exact_size(vec2(width, galley.size().y + 14.0), Sense::hover());
+    if ui.is_rect_visible(rect) {
+        ui.painter().rect_filled(rect, theme::radius(8), theme::CANVAS);
+        // A thin bar of ember down its left edge: this is a piece of a program.
+        ui.painter().rect_filled(
+            Rect::from_min_max(pos2(rect.left(), rect.top() + 6.0), pos2(rect.left() + 2.0, rect.bottom() - 6.0)),
+            theme::radius(1),
+            theme::with_alpha(theme::EMBER, 0.75),
+        );
+        ui.painter()
+            .galley(pos2(rect.left() + 10.0, rect.top() + 7.0), galley, theme::TEXT);
+    }
+    response
+}
+
+/// A word of the libraries as a row of its own: its name bright, what it is handed and
+/// what it gives back dimmer beside it, and under them the sentence that says what it
+/// does. A bar in the colour of its kind stands at its left, and comes up under the
+/// pointer.
+pub fn word_row(ui: &mut Ui, written: &str, name: &str, says: &str, tint: Color32, calm: bool) -> Response {
+    let width = ui.available_width();
+    let font = theme::mono(10.5);
+    let dim = egui::text::TextFormat {
+        font_id: font.clone(),
+        color: theme::TEXT_DIM,
+        ..Default::default()
+    };
+    let bright = egui::text::TextFormat {
+        font_id: theme::mono_medium(11.0),
+        color: theme::TEXT,
+        ..Default::default()
+    };
+    let kind = egui::text::TextFormat {
+        font_id: font,
+        color: theme::mix(theme::BLUE, theme::TEXT, 0.25),
+        ..Default::default()
+    };
+    // The name where it stands as the word that is called: before a bracket, or last.
+    let at = written
+        .match_indices(name)
+        .map(|(at, _)| at)
+        .find(|at| {
+            let after = &written[at + name.len()..];
+            after.is_empty() || after.starts_with('(') || after.starts_with(' ')
+        });
+    let mut job = egui::text::LayoutJob::default();
+    match at {
+        Some(at) if !name.is_empty() => {
+            let rest = &written[at + name.len()..];
+            let (handed, gives) = match rest.split_once(" -> ") {
+                Some((handed, gives)) => (handed, Some(gives)),
+                None => (rest, None),
+            };
+            job.append(&written[..at], 0.0, dim.clone());
+            job.append(name, 0.0, bright);
+            job.append(handed, 0.0, dim.clone());
+            if let Some(gives) = gives {
+                job.append(" \u{2192} ", 0.0, dim);
+                job.append(gives, 0.0, kind);
+            }
+        }
+        _ => job.append(written, 0.0, bright),
+    }
+    job.wrap.max_width = (width - 16.0).max(60.0);
+    let head = ui.fonts(|fonts| fonts.layout_job(job));
+    let under = ui.fonts(|fonts| {
+        fonts.layout(says.to_owned(), theme::body(11.0), theme::TEXT_DIM, (width - 16.0).max(60.0))
+    });
+    let height = head.size().y + under.size().y + 11.0;
+    let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::click());
+    if ui.is_rect_visible(rect) {
+        let hovered = response.hovered();
+        let hot = if calm {
+            f32::from(u8::from(hovered))
+        } else {
+            ui.ctx().animate_bool_with_time(response.id.with("hot"), hovered, 0.1)
+        };
+        let painter = ui.painter();
+        if hot > 0.0 {
+            painter.rect_filled(rect, theme::radius(6), theme::with_alpha(theme::PANEL_HOVER, 0.8 * hot));
+        }
+        painter.rect_filled(
+            Rect::from_min_max(pos2(rect.left() + 2.0, rect.top() + 5.0), pos2(rect.left() + 4.0, rect.bottom() - 5.0)),
+            theme::radius(1),
+            theme::with_alpha(tint, 0.35 + 0.65 * hot),
+        );
+        let head_height = head.size().y;
+        painter.galley(pos2(rect.left() + 11.0, rect.top() + 4.0), head, theme::TEXT);
+        painter.galley(
+            pos2(rect.left() + 11.0, rect.top() + 5.0 + head_height),
+            under,
+            theme::TEXT_DIM,
+        );
+    }
+    response.on_hover_cursor(CursorIcon::PointingHand)
 }
 
 /// A small word on a tinted ground: the state of a board, the kind of a file.

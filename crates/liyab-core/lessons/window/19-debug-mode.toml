@@ -1,0 +1,114 @@
+id = "debug-mode"
+title = "Debug mode: stop where you choose"
+shelf = "window"
+minutes = 9
+about = "Debug mode from opening it to a mended mistake: the controls, the values, a breakpoint and Play, Run to this line, what a name holds at a step, and how to leave."
+sources = ["Arduino IDE 2: debugging fundamentals, breakpoints and stepping (docs.arduino.cc)", "Visual Studio Code: debugging, breakpoints and Run to Cursor", "Agans: Debugging, the nine rules (quit thinking and look)", "docs/research/04-teaching-the-debugger.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Debug mode runs your sketch on this computer, a step at a time, with every value in view. This sketch should blink once, then twice, then three times, and begin again. On a board, something is wrong: now and then the light misses a whole round. Let us find out why."
+code = "rounds"
+show = "editor"
+
+[[step]]
+say = "Debug, at the top, opens debug mode. The line the program is on is lit in the editor, and the Debug tab under it says in words what that line did. No board is needed, and nothing is sent to one."
+show = "tab.debug"
+act = "debug"
+
+[[step]]
+say = "These are its controls. Step does one operation. Over runs a whole function as a single step, and Out runs to the end of the function the program is in. Step back goes one operation back, and Play runs on by itself."
+show = "sim.controls"
+act = "debug\nadvance 3"
+key = "F10   F8   Shift+F8   F5"
+
+[[step]]
+say = "Under the words are the values: every name the program has made, and what it holds at this moment. round holds one, and the next line calls blink with it. A value that has just changed is shown in green."
+show = "sim.values"
+act = "debug\nadvance 3"
+
+[[step]]
+say = "The trouble comes after the third round, and stepping there by hand takes more than fifty presses. So tell the simulator where to stop. A click in the margin, left of the number of a line, marks the line with a red dot: a breakpoint. I have marked line 27, where round is set back."
+focus = [27, 27]
+act = "debug\nbreak-at 27"
+
+[[step]]
+say = "Now you. Press Play, or the key F five. The program runs by itself, quickly now that a line is marked, and stops when it comes to the red dot."
+show = "sim.play"
+act = "tab debug\nbreak-at 27"
+key = "F5"
+check = "did:stepped 54"
+do = "Press Play (F5), and wait until it stops at line 27."
+
+[[step]]
+say = "It stopped on line 27, and the values tell the story. round was four, and this line has just made it nought. So the next round calls blink with nought, and the light does not blink at all. That is the missed round. The line should set round back to one."
+show = "sim.values"
+act = "debug\nbreak-at 27\nrun-to 27"
+
+[[step]]
+say = "Mend it. On line 27, write round equals one instead of nought, and verify. You found the place by looking, and not by guessing: that is what debug mode is for."
+focus = [26, 28]
+mark = ["round = "]
+check = "built:if round > 3 { round = 1; }"
+do = "Change line 27 to round = 1; and verify."
+
+[[step]]
+say = "A breakpoint stays until you take it off, with a click on its dot, or F nine on its line. For a stop that is wanted only once there is Run to this line: the right mouse button on a line, or Control and F ten. Here I ran to line 13, inside blink."
+focus = [13, 13]
+act = "debug\nrun-to 13"
+key = "Ctrl+F10   F9"
+
+[[step]]
+say = "Inside a function the values are its own: here lamp and times, which blink was handed. The small marks over them say where the program is, how much time has passed on the chip's own clock, and whether the light is on. Out runs on to where blink gives back."
+show = "sim.values"
+act = "debug\nrun-to 13"
+key = "Shift+F8"
+
+[[step]]
+say = "The right mouse button on a name shows what the name holds at this step, at the top of its menu. Here the program has run to line 25, and round holds two. Resting the pointer on the name says the same."
+show = "word"
+act = "debug\nrun-to 25\npoint round\nclick right"
+
+[[step]]
+say = "To leave debug mode, open another tab under the editor, or fold the drawer. The red dots stay for the next time. And remember what this is: a simulator of your sketch. It knows the light, the button, the waits and printing. Whether the types are right, Verify says."
+show = "tabs"
+
+[step.quiz]
+ask = "What is the difference between a breakpoint and Run to this line?"
+choices = ["There is none: they are two names for one thing.", "A breakpoint stays, and stops the program every time it comes there. Run to this line stops there once.", "A breakpoint only works on a real board."]
+right = 1
+why = "A breakpoint is a mark on a line that stays until you take it off. Run to this line leaves no mark behind."
+
+[code.rounds]
+kit = '''
+//! One blink, then two, then three, and again. Or is it?
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+/// Blinks the light a number of times.
+fn blink(lamp: &mut Light, times: u32) {
+    for _ in 0..times {
+        lamp.on();
+        wait_ms(100);
+        lamp.off();
+        wait_ms(100);
+    }
+}
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let mut round = 1;
+    loop {
+        blink(&mut board.led, round);
+        wait_ms(600);
+        round += 1;
+        if round > 3 {
+            round = 0;
+        }
+    }
+}
+'''

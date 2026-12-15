@@ -442,8 +442,9 @@
   "alike": 0.996
  },
  "what-liyab-is/1": {
-  "mark": "b71f54c0c201d5e2d91f",
-  "heard": "This is the editor. A program for a board is called a sketch and it is one file of rust. A new sketch is never empty. It already blinks the light of your board.",
+  "mark": "7c0ab23c0900b9454334",
+  "heard": "This is the editor. A program for a board is called a sketch, and it is one file of rust. A new sketch is never quite empty. It holds the few lines every program needs, ready for yours.",
+  "by": "small.en",
   "alike": 1.0
  },
  "what-liyab-is/2": {
@@ -5983,10 +5984,10 @@
   "alike": 1.0
  },
  "the-board/4": {
-  "mark": "0088b2ad67c8e988c5ce",
-  "heard": "The pins of the examples have names. Pin A, pin B, pin C, and pin D, a N, a L, O, G, an S, D, an S, C, L for the bus. They stand for different numbers on different boards, so an example is the same sketch on every board. The board tab says which pins they are on yours.",
+  "mark": "69dde4ca16a33faa9e50",
+  "heard": "The pins of the examples have names. Pin A, pin B, pin C, and pin D, analog, and SD and SCL for the bus. They stand for different numbers on different boards, so an example is the same sketch on every board. The board tab says which pins they are on yours.",
   "by": "small.en",
-  "alike": 0.992
+  "alike": 0.997
  },
  "the-board/5": {
   "mark": "8609ea88e0356d9d8a07",
@@ -6079,10 +6080,10 @@
   "alike": 1.0
  },
  "analog-input/0": {
-  "mark": "d5fbd8f4bb6b880c8e17",
-  "heard": "A pin that is an input says high or low. An analog pin says how much. It measures the voltage on it. Only some pins of a chip can do that, and the name N-A-L-O-G is one that can on your board.",
+  "mark": "17d497922fa478a9e74b",
+  "heard": "A pin that is an input says high or low. An analog pin says how much. It measures the voltage on it. Only some pins of a chip can do that, and the name analog is one that can on your board.",
   "by": "small.en",
-  "alike": 0.996
+  "alike": 1.0
  },
  "analog-input/1": {
   "mark": "528abc0e096f68fd50d8",
@@ -6355,10 +6356,10 @@
   "alike": 1.0
  },
  "the-bar-at-the-top/1": {
-  "mark": "361d30f051100bff1d69",
-  "heard": "File is for the sketch itself. A new sketch, when you open from anywhere on this computer, save and save as, which keeps it under another name or in another folder. Under them are the sketches you had opened last.",
+  "mark": "fc09f440823586b29c51",
+  "heard": "Over the bar stand the five menus. File, Edit, Sketch, Tools, and Help. File is for the sketch itself. A new one, when you open from anywhere on this computer, Save and Save As. The menus have lessons of their own further down the shelf.",
   "by": "small.en",
-  "alike": 0.979
+  "alike": 0.977
  },
  "the-bar-at-the-top/2": {
   "mark": "8fabbca46178796c7e62",
@@ -6727,8 +6728,8 @@
   "alike": 1.0
  },
  "lia-and-ask/7": {
-  "mark": "92ca16bf318f53478208",
-  "heard": "I am not a person, and I am not a large language model. I know what is in my notes—the lessons, the Liab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up.",
+  "mark": "314a809bbbfe58fd3c38",
+  "heard": "A question that begins with how gets lines of a program for an answer. How do I blink three times? How do I read a knob? Under the lines are two buttons. One puts them into your sketch. Under the line the cursor is on, and the other copies them.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -6829,14 +6830,14 @@
   "alike": 1.0
  },
  "your-sketches/3": {
-  "mark": "50b6239352438fc1533a",
-  "heard": "Behind every sketch I write a whole project of the kind Russ's own tools expect, you never have to look at it. When you want to, Tools has a button that opens its folder.",
+  "mark": "72c87a8616ccd3a5c803",
+  "heard": "The plus at the top of the sketches list starts a new sketch and asks what it should begin as, the bare frame, a blink, or a sketch that prints. New sketch in the file menu always gives the frame, the lines every program needs, and nothing that does anything yet.",
   "by": "small.en",
-  "alike": 0.992
+  "alike": 1.0
  },
  "your-sketches/4": {
-  "mark": "9fcb378eb32a5dac5ce0",
-  "heard": "A sketch that uses the Liab libraries gets them written beside it in that project as a folder called Liab. Every line of them is there to read.",
+  "mark": "8afd11b83929708b9f1d",
+  "heard": "The right mouse button on a sketch, or the three dots at the end of its row, opens what can be done with it. Open it, rename it, make a copy, show it in its folder, or delete it. A deleted sketch goes to the recycle bin of windows, and can be brought back from there.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -6955,8 +6956,8 @@
   "alike": 0.985
  },
  "lia-and-ask/8": {
-  "mark": "c63a3c615bf8e8399832",
-  "heard": "A lesson always speaks from the first tab, so I will go back to it.",
+  "mark": "22a25669ddfa38aa70bc",
+  "heard": "I am not a person, and I am not a large language model. I know what is in my notes. The lessons, the Liab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -10543,14 +10544,782 @@
   "alike": 1.0
  },
  "your-sketches/5": {
-  "mark": "a0d096c3a17f1f776a0a",
+  "mark": "edb9a85c109f578c5f38",
+  "heard": "A dot beside the name over the editor says that the sketch has changes that are not saved. When something else is about to take the editor, or Liab is closed, a small window asks first. Save, do not save, or cancel. So nothing you wrote is lost by a wrong click.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "tools-and-keys/8": {
+  "mark": "3ff29bb4cdfc2849e01c",
+  "heard": "The text of a sketch has keys of its own. Control and slash makes a comment of a line, control and F finds, control and H replaces, control and T tidies the whole sketch, and F2 gives a name another name. The lesson on the edit menu goes through them.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "lia-and-ask/9": {
+  "mark": "e8b9dfcba57bb0ed81b7",
+  "heard": "A lesson always speaks from the first tab, so I will go back to it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/6": {
+  "mark": "c947c0d3c419ad208700",
+  "heard": "Behind every sketch I write a whole project of the kind Russ' own tools expect, you never have to look at it. When you want to, Tools has a button that opens its folder.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "your-sketches/7": {
+  "mark": "c435bb2d024d0dff920e",
+  "heard": "A sketch that uses the Liab libraries gets them written beside it in that project as a folder called Liab. Every line of them is there to read.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "your-sketches/8": {
+  "mark": "b4dd2f392f985896fabc",
   "heard": "When you start Liab again, the sketch you had opened comes back.",
   "by": "small.en",
   "alike": 0.98
  },
- "tools-and-keys/8": {
-  "mark": "4a5be321c59796fd36df",
+ "tools-and-keys/9": {
+  "mark": "3c9753a3593e61cd8be9",
   "heard": "Those are the keys of the whole window. Looking inside a word and stepping over a function have keys of their own and their lessons name them. I will put the lessons back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/0": {
+  "mark": "75a46d6bf7c36ca70ab2",
+  "heard": "Above the bar with Verify and Upload stand 5 words. File, Edit, Sketch, Tools, and Help. Each opens a menu. If you have used the Arduino IDE, you will find most things in the place they have there. Let me open them one by one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/1": {
+  "mark": "388eac65a9cf82c8964e",
+  "heard": "File is for the sketch as a file. A new sketch, when you open from anywhere on this computer, the sketches you have kept, and the examples, then saving under the same name or under another, and at the bottom, closing the app.",
+  "by": "small.en",
+  "alike": 0.96
+ },
+ "the-menus/2": {
+  "mark": "bb5987af9d32fdb8b141",
+  "heard": "Every line has a small picture, its name, and at the right the keys that do the same without the mouse. Rest the pointer on a line, and a note says what it does. A line that is dim cannot be done just now. There is nothing to save before something was changed.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/3": {
+  "mark": "d8232fd990ce9edc5322",
+  "heard": "Edit is for the text of the sketch. Undo and redo, cut, copy, and paste. Then going to align, comments, and moving lines in and out. Then finding and replacing, and at the bottom, the size of the text. It has a lesson of its own, too after this one.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "the-menus/4": {
+  "mark": "9baf499166ffe42f4594",
+  "heard": "Sketch holds what the three large buttons do. Verify, upload, and step through. Under them, go to a part of the sketch by its name and add a library. The last two lines open the folder of the built program and of the project Liab writes around your sketch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/5": {
+  "mark": "4f5f9b9e045765721268",
+  "heard": "Tools is the workbench. Auto format, archiving the sketch, the libraries, the serial monitor, and the serial plotter. Then the board, its port, and what Windows knows of the board. Then what is installed on this computer, and three settings. Its lesson comes next.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/6": {
+  "mark": "0b062396a6f253b2f35d",
+  "heard": "A line with a small arrow at its right opens a list beside the menu. This is board. Every board Liab builds for, each with its chip, and the one you have chosen marked. Port has such a list as well.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/7": {
+  "mark": "23b040ad99e6c4dca77d",
+  "heard": "Help has the lessons, the first one, the ones about this window, this one, and the one about the keys. Ask Lea opens the panel where you put a question to me in your own words, and about says which version this is, and who made it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/8": {
+  "mark": "e8c9bf48de45b3d09257",
+  "heard": "Now you, open Tools yourself, with a click on its word at the top. With one menu open, moving the pointer to another word opens that one instead. Try that too.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-menus/9": {
+  "mark": "edef46febdc8733da90d",
+  "heard": "A menu goes away when you choose a line, click anywhere else, or press Escape. That is all there is to the menus themselves. The next lessons take Tools and Edit Line by Line, and then the menu of the right mouse button.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/0": {
+  "mark": "8742c69c9e64692f277c",
+  "heard": "Tools is the workbench of Liab, and this lesson goes through it from its top line to its bottom one. To have something to work on, here is a sketch that blinks and is written carelessly. Look how its lines stand.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/1": {
+  "mark": "ec72e3999247742c0771",
+  "heard": "Auto format is the first line. It hands the sketch to Rust FMT, the tool that writes Rust the way most Rust is written, where the spaces go, where a line breaks, and how far in each line stands. What the sketch does stays exactly the same.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/2": {
+  "mark": "346785236b9b6af286d9",
+  "heard": "Now you, choose Auto Format in Tools or press Control and T and watch the line straighten. Control and Z takes it back, if you liked your own way better.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "the-tools-menu/3": {
+  "mark": "8e33ffab46f221b214c6",
+  "heard": "Archive the sketch packs what is in the editor, and the project liab writes around it into one zip file with the date in its name. The file is put beside your sketch in the sketchbook. It is the thing to hand in or to send to a friend.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/4": {
+  "mark": "967c55bfd73492d62463",
+  "heard": "Manage Libraries opens the Libraries list at the left. There are the Liab Libraries with a card for every part and the crates of other people that Liab knows a version of. That list has a lesson of its own.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/5": {
+  "mark": "d7c34754a158e89cc95a",
+  "heard": "Serial Monitor opens the Serial tab under the editor and listens to the board. What your program writes with Printland arrives there, line by line, and a box under it sends a line back to the board.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "the-tools-menu/6": {
+  "mark": "c575ffb4ce760556887e",
+  "heard": "Serial plotter is for numbers. When a board writes its readings as a name, an equal sign and a number, the serial tab draws them as lines over time. Here a board sends a temperature and a humidity. Serial plotter makes that drawing wide and choosing it again makes it narrow.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "the-tools-menu/7": {
+  "mark": "53eece15dc4070028205",
+  "heard": "Board is the board the sketch is built for, and port is where that board is plugged in. They are the same two choices as in the bar under the menus. Each opens a list beside the menu, and I name every port by what is plugged into it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/8": {
+  "mark": "705b6dd31ffea5268bce",
+  "heard": "Get Board Info asks Windows what it knows of the board on the chosen port, who made its chip, the number that is its own, and which board I take it for. The port itself is not opened, and nothing is sent. Use it when you are not sure which port is which.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/9": {
+  "mark": "5b3be9d5ca21d65c498d",
+  "heard": "What is installed opens the tools list at the left, which rust is on this computer and the tools that each family of boards needs. When something is missing, the list says what and the command that installs it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-tools-menu/10": {
+  "mark": "4e9cb34b503a665fcf95",
+  "heard": "The last three are settings, each with a tick while it is on. Reduce motion stills what moves in the window. Skip the opening starts Liab without it, and Lia's voice is whether I speak. My words stay on the screen either way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/0": {
+  "mark": "354b56323931048f2eed",
+  "heard": "The Edit menu works on the text of your sketch, and most of its lines have keys that are worth learning. Here is a sketch to try them on, two short blinks, and a rest.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/1": {
+  "mark": "108c344661c99fc53193",
+  "heard": "At the top are the two you will use most. Undo takes back the last change and the one before it as far back as you like. Redo puts back what Undo took away, so nothing you do in the editor is final.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/2": {
+  "mark": "e78b72e0c845e56560d9",
+  "heard": "Cut, copy, and paste work as they do everywhere. Copy for a forum is special. It copies what is selected or the whole sketch between two fences that say it is rust. Paste it into a chat, a forum, or a readme file. The lines and their spaces stay as they are.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "the-edit-menu/3": {
+  "mark": "56ec0894acdcd0f968ed",
+  "heard": "Comment or Uncomment puts two slashes before a line so that rust skips it and takes them off again. It is the quick way to switch a line off and see what the program does without it. Now you, click on Line 16 and press Control and Slash.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/4": {
+  "mark": "1f324f23fe39cb17c56b",
+  "heard": "The line is a comment now, and the light would blink only once before its rest. Press Control and Slash again, and the line is back. Indent more and indent less move the selected lines four spaces in or out. Tab does the first, and Shift with Tab the second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/5": {
+  "mark": "d9a161ad69019ef10a51",
+  "heard": "GoToLine asks for the number of a line and puts the cursor on it. The compiler names its errors by their lines, so in a long sketch this saves a search.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/6": {
+  "mark": "99fc11bb015e930b6fcf",
+  "heard": "Find opens a bar over the editor. Type what you look for and every place it stands is marked with a count beside the box. Here I looked for weight MS and it stands in four places.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "the-edit-menu/7": {
+  "mark": "81db2ec4469da14f1c5c",
+  "heard": "Enter, or F3, goes on to the next place, and shift with F3 goes back. The two small buttons beside the count make it tell large and small letters apart, or look for whole words only. Escape puts the bar away.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/8": {
+  "mark": "630abb2e9025c2e1f6e6",
+  "heard": "Replace adds a second box. What to write instead. Replace changes the place you are at and all changes every place at once. Now you, press Control and H, look for 250, write 120 in the second box and press all.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-edit-menu/9": {
+  "mark": "8a7709ad2e7aa335b371",
+  "heard": "Three places changed in one go, and Ctrl and Z takes all three back in one step. Auto format, a little further up, tidies the whole sketch. The lesson on tools shows it. And the last two lines of the menu make the text larger and smaller.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "the-right-button/0": {
+  "mark": "e155ad4467dce79daeaa",
+  "heard": "The right mouse button on a word of your sketch opens a menu for that very word. What can be done with the word is all there, so you do not have to look for it at the top. Here is a sketch to try it on.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-right-button/1": {
+  "mark": "2f5709ed0728986c8241",
+  "heard": "I put the pointer on Wait MS and press the right button. At the top of the menu stands the word it is about. The first lines look at where the word is written. Go to definition takes the cursor there and peak opens that place under your own line.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "the-right-button/2": {
+  "mark": "3d5754f7351ba5f74f47",
+  "heard": "Rename gives a name another name, in every place it stands as a word of the program. What comments say, and what stands between quotes, is left as it is. Change all occurrences is the blunt one. It changes the word in those places too.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-right-button/3": {
+  "mark": "4c45a27b463704972d38",
+  "heard": "Under those are the lines of edit that a hand on the mouse wants most. Auto format, comment, undo and redo, cut, copy and paste. Format the selection tidies only the lines you have selected, and leaves the rest of the sketch as you wrote it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-right-button/4": {
+  "mark": "eb5e33609c07840a24ce",
+  "heard": "The last line is Ask Liab about it. It sends the word to me, and I answer and ask at the right. What the word is, what it is handed, and what it gives back. For a word of the Liab libraries, I show its own lines.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "the-right-button/5": {
+  "mark": "497c57a7347a650ca9b9",
+  "heard": "While debug mode is open, two more lines stand first, and they name the line by its number. Run to this line, runs the program on until it comes there and stops. Break at this line marks it with a red dot and place stops at the dot every time.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "the-right-button/6": {
+  "mark": "4a979c5df9485fab6316",
+  "heard": "And in debug mode, the menu of a name says what the name holds at this step, beside the name at its top. Here the program has run to line 25, and rounds holds 1. Resting the pointer on a name tells you the same.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-right-button/7": {
+  "mark": "6f33994ddd3245063d80",
+  "heard": "Now you, click on Rest in line 19 and press F2. A small window asks for the new name, type gap and press Enter. Watch line 24 change with it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-right-button/8": {
+  "mark": "0b732d7ab96fc9c1ce73",
+  "heard": "That is the menu of the right button. Where a word is written, another name for it, the lines of edit that the mouse wants, a question to me, and in debug mode, the two lines that stop the program where you point.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/0": {
+  "mark": "2156a3fc41de964995d7",
+  "heard": "Debug mode runs your sketch on this computer, a step at a time, with every value in view. This sketch should blink once, then twice, then three times, and begin again. On a board, something is wrong, now and then the light misses a whole round. Let us find out why.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/1": {
+  "mark": "ca2737da4f14caf9e4f4",
+  "heard": "Debug at the top opens debug mode. The line the program is on is lit in the editor, and the debug tab under it says in words what that line did. No board is needed, and nothing is sent to one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/2": {
+  "mark": "a2fa399f48460bf52ff0",
+  "heard": "These are its controls. Step does one operation, overruns a whole function as a single step, and outruns to the end of the function the program is in. Step back goes one operation back and play runs on by itself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/3": {
+  "mark": "b1483b10e1e59da67075",
+  "heard": "Under the words are the values, every name the program has made and what it holds at this moment. Round holds one and the next line calls blink with it. A value that has just changed is shown in green.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/4": {
+  "mark": "89f09ed3395277bd4063",
+  "heard": "The trouble comes after the third round and stepping there by hand takes more than 50 presses. So tell the simulator where to stop. A click in the margin, left of the number of a line, marks the line with a red dot, a breakpoint. I have marked line 27, where round is set back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/5": {
+  "mark": "73e3489f6b105222842c",
+  "heard": "Now you press play or the key F5. The program runs by itself, quickly now that a line is marked, and stops when it comes to the red dot.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/6": {
+  "mark": "149d7e03a67e6e9cac5c",
+  "heard": "It stopped on line 27 and the values tell the story. Round was four and this line has just made it not. So the next round calls blink with not and the light does not blink at all. That is the missed round. The line should set round back to one.",
+  "by": "small.en",
+  "alike": 0.978
+ },
+ "debug-mode/7": {
+  "mark": "34dc6855b9cdcecb0a35",
+  "heard": "Mend it. On line 27, right round equals 1 instead of 0 and verify. You found the place by looking and not by guessing. That is what debug mode is for.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "debug-mode/8": {
+  "mark": "7a317fc8fc632c41b780",
+  "heard": "A breakpoint stays until you take it off, with a click on its dot, or F9 on its line. For a stop that is wanted only once there is run to this line, the right mouse button on a line, or control, and F10. Here I ran to line 13, inside blink.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/9": {
+  "mark": "c1f2251e435bb8bd6c3d",
+  "heard": "Inside a function, the values are its own. Here, lamp and times, which blink was handed. The small marks over them say where the program is, how much time has passed on the chip's own clock, and whether the light is on. Out runs on to where blink gives back.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/10": {
+  "mark": "6b148d15b9df582e679c",
+  "heard": "The right mouse button on a name shows what the name holds at this step, at the top of its menu. Here, the program has run to line 25 and round holds 2, resting the pointer on the name says the same.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "debug-mode/11": {
+  "mark": "5e41609071a96ccf50f5",
+  "heard": "To leave debug mode, open another tab under the editor or fold the drawer. The red dots stay for the next time, and remember what this is—a simulator of your sketch. It knows the light, the button, the weights, and printing. Whether the types are right, verify says.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "words-that-are-offered/0": {
+  "mark": "08272c2be14f84c2e162",
+  "heard": "Nobody knows every word by heart, and nobody has to. As you type, Liab offers the words that fit at the place of the cursor. Here is a sketch with an empty line in its loop, line 13 in the light.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/1": {
+  "mark": "49667732440eae8e5e0d",
+  "heard": "Now you. Click on the empty line and type board, a dot, L-E-D, and one more dot. A list opens under the cursor with every word a light has, on, off, toggle, color, and more, each with a sentence that says what it does.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/2": {
+  "mark": "0a3c0c2a47978a110056",
+  "heard": "Go on typing, C-O-L. The list narrows to color. Press tab or enter and the word is put in with its brackets and the cursor is left between them, ready for what goes in.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/3": {
+  "mark": "382c15e2204a6d5921d9",
+  "heard": "Type 255, 0, 0 between the brackets and a semicolon after them. On a board with a colored light that is red, and on any other board the light simply goes on. Then verify.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "words-that-are-offered/4": {
+  "mark": "63521396516cde511065",
+  "heard": "Control and space asks for the list at any time, on an empty line too. There it holds the names you made yourself. The words of the libraries that stand alone, such as weight MS and whole shapes. A loop, an if or a for, put in with their brackets.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "words-that-are-offered/5": {
+  "mark": "e5d7f405bdf5a747bf08",
+  "heard": "A word that is nearly right is offered, too. The libraries are written the British way, so the word is color, with a U. Type color, the American way, and color is still what I offer, marked as the word you most likely meant.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/6": {
+  "mark": "f1e918a03beb2bdebf7e",
+  "heard": "And when a slip gets as far as verify, the compiler often knows what was meant. This sketch says color. Press verify and let it fail.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/7": {
+  "mark": "e206aa3e1333c41da910",
+  "heard": "The card says in plain words what went wrong, and under that, did you mean color? The button beside it puts that one change into your sketch at the place of the error. Press it and verify again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/8": {
+  "mark": "2b5ce6419a5ed0ca68b4",
+  "heard": "You can also ask me. In Ask, a question that begins with how is answered with lines of a program. Where those lines are whole, a button puts them into your sketch under the line the cursor is on. Try it. Ask me how to blink three times.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "words-that-are-offered/9": {
+  "mark": "d061e97ea0c59293aa73",
+  "heard": "So there are three helpers. The list offers words while you type. The card mends what the compiler can name, and Ask gives you lines for a thing you want done. None of them writes the program for you, they spell the words, and you say what they are for.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/a-near-word": {
+  "mark": "0411d2e8e9cbe7a72b3a",
+  "heard": "That word is written another way in the Liab libraries. Here is the one I think you meant, how it is written, and what it does.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/syntax": {
+  "mark": "9ea0c039608c7fdf820c",
+  "heard": "Here are the marks you will meet most. Let makes a name for a value, and let mute one that may change. A semicolon ends a statement, and curly brackets hold a block. Two slashes begin a comment. If chooses, for and loop repeat, and FN makes a function. Ask me about any one of them, and I will show more.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/menus": {
+  "mark": "cd9eb9f56f380081616e",
+  "heard": "Five menus stand at the top of the window. File is for the sketch as a file. Edit is for its text. Undo, copy and paste, find and replace, comments and tidying. Sketch verifies, uploads and steps through it. Tools has the serial monitor and the plotter, the board and its port and what is installed. Help has the lessons and me. Rest the pointer on any line of a menu and a note says what it does.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/edit-keys": {
+  "mark": "678e850129032582361f",
+  "heard": "Control and slash switches the selected lines off as comments, and on again. Tab and shift with tab move them in and out. Control and T tidies the whole sketch. Control and F finds, control and H replaces, and control and L goes to a line by its number. F2 renames the word under the cursor everywhere. Control and space offers the words that fit, and F9 marks a line for the simulator to stop at.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/auto-format": {
+  "mark": "68b61d74b1f3eff93cdf",
+  "heard": "Auto format, in Edit and in Tools, has the tool called Rust FMT, write your sketch the way most rust is written. It spaces, its line breaks, and how far in each line stands. What the sketch does is not changed. Control and T does it for the whole sketch, and the right mouse button offers it for only the lines that are selected. A sketch with a bracket missing cannot be tidied, and I say what stands in the way.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/find-replace": {
+  "mark": "9339a13a086dd457488a",
+  "heard": "Control and F opens a bar over the editor. Type what you look for and every place it stands is marked with a count of them. Enter and F3 go onto the next and shift with F3 goes back. Control and H adds a second box. What to write instead in one place or in all of them at once. Two small buttons make it match large and small letters exactly or whole words only. Escape puts the bar away.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/rename": {
+  "mark": "4b0fe7ce9359812f1034",
+  "heard": "Put the cursor on a name and press F2, or use the right mouse button and choose Rename. Type the new name and press Enter. It is changed in every place it stands as a word of the program, and comments and text in quotes are left alone. Change all occurrences with Control and F2 changes those as well. Control and Z takes either back in one step.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/go-to-line": {
+  "mark": "8895a236305f083a34b4",
+  "heard": "Control and L asks for the number of a line and puts the cursor on it. The compiler names its errors by their lines, and so do I. Go to a part of the sketch in the sketch menu, lists the functions and the fixed values of the sketch instead to go to one by its name.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/comment-lines": {
+  "mark": "1b0dc7b2da987e0bd82c",
+  "heard": "Select the lines, or put the cursor on one, and press Control and Slash. Two slashes are put before each, and Rust skips them. The same again takes the slashes off. It is a quick way to switch a line off and see what the program does without it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/right-button": {
+  "mark": "2e7f921089b1b43f644c",
+  "heard": "The right mouse button on a word of your sketch opens a menu for that word. Go to definition and peak show where it is written. Rename and change all occurrences, give it another name. Under them are cut, copy and paste, format the selection and ask Leah about it. While the simulator is open, two lines come first. Run to this line and break here.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/breakpoints": {
+  "mark": "e8b408a9e0ded9cf4847",
+  "heard": "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/suggestions": {
+  "mark": "4d15377b51979c96a4f9",
+  "heard": "As you type, a small list opens under the cursor with the words that fit. After a dot, it holds what that part can do. Afterboard.led it has on, off, toggle and color, each with a sentence. The arrow keys choose, tab or enter puts the word in with its brackets and escape puts the list away. Control and space asks for the list at any time. A word that is nearly right is offered too. Type color the American way and color is what I offer.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/did-you-mean": {
+  "mark": "2043d0cca35e6d73289b",
+  "heard": "When a build fails and the compiler knows what you most likely meant, the card about the error shows it. Did you mean this word? The button beside it puts that change into your sketch at the place of the error and nothing else is touched. Verify again afterwards. Control and Z takes it back like anything else you change.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/archive": {
+  "mark": "e1bec1ea9c3038cc5364",
+  "heard": "Archive the sketch in tools, packs the sketch, and the project Liab writes around it into one zip file beside the sketch, with the date in its name. It is the thing to hand in or to send, whoever opens it has the sketch, and a project that cargo builds without Liab. To paste code into a chat or a forum instead, use copy for a forum in edit.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/sketch-options": {
+  "mark": "353117aa7af19d266904",
+  "heard": "In the sketches list at the left, the right mouse button on a sketch, or the three dots at the end of its row, opens what can be done with it. Open it, give it another name, make a copy of it, show it in its folder, or delete it. A deleted sketch goes to the recycle bin of windows, so it can be brought back from there.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/new-sketch": {
+  "mark": "537d16f2a5bf7c54118f",
+  "heard": "File, New Sketch, or Control and N, starts a sketch that holds only the frame every program needs. The lines at the top, a place for what runs once when the board starts, and a loop for what runs again and again. Nothing in it does anything yet, like the empty setup and loop of the Arduino IDE. The plus in the sketches list offers two more beginnings, a blink, and a sketch that prints.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/unsaved-changes": {
+  "mark": "a14117beabfd6b46d24e",
+  "heard": "A dot beside the name of the sketch says that it has changes that are not saved. When something else is about to take the editor, another sketch, an example, a new sketch or closing the yab, a small window asks first. Save, do not save, or cancel. Cancel leaves everything as it is. Control and S saves at any time, and verify and upload save a sketch before they build it.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/leave-lesson": {
+  "mark": "791f261fb1fd4db1612d",
+  "heard": "Under my words, beside back and next, is a small door. Leave. It closes the lesson at once, wherever you are in it, and puts back the sketch you had in the editor before the lesson began. The lesson stays in the lessons list and begins again whenever you open it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-light-on": {
+  "mark": "d50d076e6d873077bed2",
+  "heard": "The light on the board is board.led. Tell it on to light it, off to put it out, and toggle to change it to the other of the two. It is the same on every board. Whichever pin the light is on and whichever level lights it, the libraries know both.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/how-blink-times": {
+  "mark": "b51644d725969ec5984d",
+  "heard": "To do a thing a number of times, write a fur with a range, not two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside.",
+  "by": "small.en",
+  "alike": 0.983
+ },
+ "ask/how-colour": {
+  "mark": "736de9c36ee9fd8721b2",
+  "heard": "A light that can show colors takes three numbers, each from zero to 255. How much red, how much green, and how much blue. The word is color, spelt the British way. On a board with a plain light, any color simply lights it, and has color says which kind of light the board has.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-wait": {
+  "mark": "51a4c06235f39f4af170",
+  "heard": "WaitMS stops the program for a number of milliseconds, and a thousand of them are one second. Nothing else happens meanwhile, a button is not looked at while the program waits. For a light that blinks while a button is watched, ask how to do something every second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-every": {
+  "mark": "beee6d8c3f55788cb03f",
+  "heard": "Every keeps a rhythm without stopping the program. Make one with the number of milliseconds and ask it each time around the loop whether it is due. It answers yes once for every stretch of time that has passed and the rest of the loop goes on freely.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-count-presses": {
+  "mark": "5c0145b6c1ef4883358e",
+  "heard": "was pressed answers yes once for each press, however long the button is held. So adding one each time it says yes counts the presses. The number has to be made with let mute before the loop or it would begin again at not every time round.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/how-toggle-on-press": {
+  "mark": "fa7f9b295eceb8ffac4d",
+  "heard": "Ask the button whether it was pressed, and when it says yes, tell the light to toggle. One press lights it and the next puts it out. Is pressed would be wrong here. It says yes for as long as the button is held and the light would flicker.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-held": {
+  "mark": "27538a981e82452b4e45",
+  "heard": "is pressed says whether the button is down at this moment. Handing its answer to set makes the light follow the button, lit while it is held, dark when it is let go. Round a loop, this is read again and again, many times a second.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-long-press": {
+  "mark": "2626d1ac94129aa6e151",
+  "heard": "Note the time when the button goes down, wait until it is let go, and take the one time from the other. Millie's gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-print-value": {
+  "mark": "3cc5122b8168e5f78b8a",
+  "heard": "Prentland writes a line to the serial monitor. Each pair of braces in its text is a place for a value, and the values follow the text in the same order, with commas between them. Open the serial tab after the upload to read what the board writes.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/how-read-typed": {
+  "mark": "23c4dd008d9c766159da",
+  "heard": "Heard hands over a whole line that was typed in the serial monitor and sent, or nothing when none has come. Ask the line whether it is a word, or take the number after a word. Most times around the loop there is nothing, and the loop simply goes on.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-own-led": {
+  "mark": "7975ba455eda048a0c44",
+  "heard": "Take a pin from the board and make a light at it. It is then told on, off and toggle like the light of the board. Wire the long leg of the LED to the pin through a resistor of 220 to 330 ohms and its short leg to ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-own-button": {
+  "mark": "6f469dc1cdc46a9a61fc",
+  "heard": "Take a pin from the board and make a button at it. Wire the button between that pin and ground with nothing else. The resistor that holds the pin up is inside the chip, and the library turns it on. It is then asked, was pressed like the button of the board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-read-knob": {
+  "mark": "1c6e75d9ef9f769df054",
+  "heard": "Ask the board for an analog pin, and ask that for its millivolts, or for its share of full scale from 0 to 1000. Only some pins can measure. Analog names one that can on your board. The middle leg of the knob goes to that pin, and its outer legs to 3V3 and ground.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-scale": {
+  "mark": "0097cc33eb8bdf949d3d",
+  "heard": "Scale takes a value, the range it comes from, and the range it should go to, and gives the value at the same place in the new range. Halfway along the first is halfway along the second. It is what the Arduino IDE calls map, with each range written as a pair in brackets.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-limit": {
+  "mark": "4d8d2607235c9f599ce7",
+  "heard": "Clamp keeps a number between a least and a most. Below the least it gives the least, above the most it gives the most, and between them the number itself. Min and max take the smaller or the larger of two numbers. The Arduino IDE calls the first of these constrain.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-servo-sweep": {
+  "mark": "517ca71d4bacbd0e6c5e",
+  "heard": "Make a servo at a pin, until it turned to with an angle from 0 to 180 and how long to hold it there, in milliseconds. For over a row of angles moves it step by step. Power the servo from 5 volts and join its ground to the ground of the board.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/how-beep": {
+  "mark": "2ad830d04b629b0083ae",
+  "heard": "make a buzzer at a pin. Beep gives one short note, and tone takes a pitch in hertz and a length in milliseconds. A row of pairs, each a pitch and a length, is a tune, and a foreplays it note by note.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-measure-time": {
+  "mark": "c3dd973d7e6a761b0438",
+  "heard": "Millie's gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. Micros does the same in millionths of a second for what is over in a blink.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-function": {
+  "mark": "217af4e772fd90a5055c",
+  "heard": "A function is written once and called by its name, wherever it is needed. What it is handed stands in its brackets, each with its kind after a colon. To let it change the light, it borrows it with an ampersand and mute, and the call hands the light over the same way.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-function-returns": {
+  "mark": "9ba96d94200d6d67c3e9",
+  "heard": "After the brackets of a function, an arrow says what kind of value it gives back. The last line, written without a semicolon, is that value. The call can stand anywhere a value can, to the right of let for one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-choose": {
+  "mark": "1be05bbc157386cc3442",
+  "heard": "For more than two cases, an else can carry another if, as often as needed. They are asked from the top down and the first that is true wins, so put the narrowest case first. The last else catches everything that is left.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-match-number": {
+  "mark": "79f600c272e8e68ac911",
+  "heard": "Match takes a value and has one arm for each case, the case, a fat arrow, and what to do. An underscore is the arm for everything else, and Rust wants it there unless every case is named. It is what other languages call Switch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-list": {
+  "mark": "8f1337e456197fed45da",
+  "heard": "Write the values in square brackets with commas between them, and if her hands them out one at a time, in order. Here each is a pause, so the light keeps the rhythm the row spells. Changing the row changes the rhythm, and the loop stays as it is.",
+  "by": "small.en",
+  "alike": 0.987
+ },
+ "ask/how-modes": {
+  "mark": "311cf906368bb2e4637c",
+  "heard": "An enum names the modes, and a variable holds the one that is on now. Each press gives it the next, with a match that says which follows which. After that, the sketch does what the mode asks for. This is a small state machine.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/how-average": {
+  "mark": "d109bbf37cb997bfe842",
+  "heard": "One reading of a pin jumps about. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mute because it grows.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-threshold": {
+  "mark": "96b59a433857c132f578",
+  "heard": "A light that goes on above a level and off below the same level flickers when the reading sits right at it. Use two levels, on above the higher, off below the lower, and between them leave things as they are. That gap is called hysteresis.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-distance": {
+  "mark": "55c9f51d6103666f4d13",
+  "heard": "make an ultrasonic with its trigger pin and its echo pin, and ask it for the distance. It gives a number of centimeters, or nothing when no echo came back, which is why the answer is taken out with a flat. An HCSR04 runs on five volts, and its echo wants a divider down to 3.3.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/how-temperature": {
+  "mark": "f7c4e5c4cdfb3e95ddeb",
+  "heard": "Make a DHT at a pin for a DHT22 or a DHT11 and ask it to read. It gives a reading with a temperature and a humidity or nothing when the sensor did not answer. Leave two seconds between readings. The sensor needs them.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-screen": {
+  "mark": "e1a1cfd1685d8604999a",
+  "heard": "A small OLED screen is on the bus of two wires. Make the bus from the board, make the screen from the bus, and print to it. Making the screen gives nothing when no screen answers, so the sketch says so and stops there. Go to Moves to a column and a row.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-random-blink": {
+  "mark": "dd35eec9c14ae5a52bb7",
+  "heard": "Random gives a whole number below the one you name. Add a least to it, and you have a number between two bounds. Here, a pause of 200 to 999 milliseconds. Each time round the loop, it is another, so the light never keeps a rhythm.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-fade": {
+  "mark": "3ca2479aa9144e6f94d2",
+  "heard": "A light looks dim when it is switched on and off faster than the eye follows, and is on for only a share of each round. Here each round is 10 milliseconds, and the share that it is on grows and then shrinks. The chip has a part that does this by itself, called PWM, which the lessons on the chip use.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-arithmetic": {
+  "mark": "816917d1d36c9a52400a",
+  "heard": "The marks are those of a calculator, plus, minus, a star to multiply, a slash to divide, and a percent sign for what is left over after dividing. Two whole numbers divide into a whole number, so 7 by 2 is 3. Plus with an equal sign adds to a value that was made with mute.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/how-counter": {
+  "mark": "5c217becf4432d04a1c2",
+  "heard": "Make a value with mute before the loop so that it may change. Inside the loop, print it, add one to it, and wait. Open the serial monitor, and the count goes up once a second. A value made inside the loop would begin again every time round.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-rainbow": {
+  "mark": "cf0fd65ca37a0e192c1d",
+  "heard": "Keep the colors in a row, each as three numbers for red, green, and blue, and go through the row with a four. Each turn hands the three numbers to color, and waits. On a board with a plain light, the light simply stays on.",
+  "by": "small.en",
+  "alike": 0.987
+ },
+ "ask/how-traffic-light": {
+  "mark": "4acebf0cbfa4e2277793",
+  "heard": "Make a light at each pin and say and order what each does and for how long. This is a traffic light, red, then green, then yellow for a short while. Each LED needs a resistor of its own of 220 to 330 ohms and all their short legs go to ground.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/how-button-light": {
+  "mark": "8a6fe2043af14982ba45",
+  "heard": "Make a light at one pin and a button at another. Each time round the loop, ask the button whether it is pressed and tell the light on or off to match. The short weight keeps the loop from spinning faster than a finger needs.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "ask/how-blink": {
+  "mark": "6e007180caef420b1d83",
+  "heard": "A blink is a loop with two things in it. Change the light and weight. Toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds. A smaller number, a faster blink.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/how-once": {
+  "mark": "c7b24e5ffa50e0bd8bc9",
+  "heard": "A program on a chip has nowhere to go back to, so main never ends. What should happen once is written before the loop. What should happen a few times goes in a four, or in a loop that is left with break. After it, a last loop does nothing but wait. That is how a program stops.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/how-hello": {
+  "mark": "248b79ee1b31d117afd2",
+  "heard": "Prentlin writes a line of text to the computer, and the serial tab under the editor shows it. The text stands in double quotes. Here the board says hello once when it starts, and then says every second how long it has been running.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/how-pin-high": {
+  "mark": "c5a569c09f240d3ec65d",
+  "heard": "Ask the board for a pin as an output, and tell it high or low. High is the supply voltage of the chip, 3.3 volts on these boards, and low is ground. It is what Digital Write does in the Arduino IDE. Pin a name's a free pin on every board, and a number may stand in its place.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-pin-read": {
+  "mark": "0e05db740720142795d3",
+  "heard": "Ask the board for a pin as an input with its pull-up, and ask the pin whether it is low. The pull-up holds the pin high while nothing is joined to it, so a switch between the pin and ground reads is low when it is closed. It is what digital read does in the Arduino IDE.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/how-frame": {
+  "mark": "3e1d248c5fb7c44d0baf",
+  "heard": "Every sketch has the same frame. Two lines at the top say that there is no operating system. One line brings the Liab libraries in. Main is where the chip starts. What stands before its loop runs once, as setup does in the Arduino IDE, and what stands inside the loop runs again and again.",
   "by": "small.en",
   "alike": 1.0
  }

@@ -67,6 +67,15 @@ PLAN = {
     'typed-lines.png': '21-library-typed-lines.png',
     'placeholders.png': '20-placeholders-in-the-sketch.png',
     'file-menu.png': '22-file-menu.png',
+    'menu-tools.png': '23-menu-tools-board.png',
+    'right-button.png': '23-right-button-in-debug-mode.png',
+    'find-replace.png': '24-replace.png',
+    'new-sketch.png': '25-a-new-sketch-is-the-frame.png',
+    'save-your-changes.png': '25-save-your-changes.png',
+    'words-offered.png': '26-words-after-a-dot.png',
+    'did-you-mean.png': '26-the-card-proposes-the-word.png',
+    'ask-lines.png': '27-the-lines-in-the-sketch.png',
+    'debug-stop.png': '28-play-stopped-at-the-mark.png',
 }
 # The window on real boards. These are taken by the scripts of tools\hardware, which need the
 # boards plugged in, so they are of the last time that was done and not of the last run.
@@ -423,11 +432,11 @@ def main(arguments):
             # which is painted too.
             with Image.open(taken) as picture:
                 shown, lines = without_the_folder_of_the_owner(picture)
-            if not lines:
-                print(f'{taken} should show where the tools of this PC are, and the folder was not found in it.')
-                print(f'docs\\pictures\\{name} was left as it is. Look at both before anything is committed.')
-                return 1
-            folders.append(name)
+            # Since the thirteenth build the list says "your user folder" where that
+            # folder begins, and the picture shows nobody's name. Should a picture show
+            # the folder all the same, it is painted over as before, and said to be.
+            if lines:
+                folders.append(name)
             keep(shown, name, changed, window=True)
         elif not same(taken, PICTURES / name):
             changed.append(name)

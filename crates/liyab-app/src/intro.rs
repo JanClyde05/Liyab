@@ -1176,7 +1176,7 @@ impl App {
             .places
             .get("logo")
             .copied()
-            .unwrap_or(Rect::from_min_size(pos2(12.0, 12.0), vec2(32.0, 32.0)));
+            .unwrap_or(Rect::from_min_size(pos2(12.0, 17.0), vec2(32.0, 32.0)));
         let beat = 1.0 + 0.045 * flash(WHOLE).powi(3) + 0.03 * flash(nod).powi(3);
         let tile = Rect::from_center_size(
             home.center().lerp(slot.center(), leaving),

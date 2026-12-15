@@ -2,7 +2,7 @@ id = "lia-and-ask"
 title = "Lia, and asking her"
 shelf = "window"
 minutes = 5
-about = "Lia's side of the window: her words, Explain code, Step through, and the Ask tab, with what she knows and what she does not."
+about = "Lia's side of the window: her words, Explain code, Step through, and the Ask tab, with what she knows, the lines of a program she answers with, and what she does not know."
 sources = ["Mayer: the modality and segmenting principles (docs/research/03-guided-tutorials-in-tools.md)", "JetBrains IDE Features Trainer: learn inside the tool"]
 families = ["esp", "rp", "stm32"]
 
@@ -38,6 +38,11 @@ show = "side.ask"
 act = "side ask"
 check = "did:asked"
 do = "Type a question in the box under Ask, and press Enter."
+
+[[step]]
+say = "A question that begins with how gets lines of a program for an answer: how do I blink three times, how do I read a knob. Under the lines are two buttons. One puts them into your sketch, under the line the cursor is on, and the other copies them."
+show = "lia"
+act = "side ask\nask How do I blink three times?"
 
 [[step]]
 say = "I am not a person, and I am not a large language model. I know what is in my notes: the lessons, the Liyab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up."

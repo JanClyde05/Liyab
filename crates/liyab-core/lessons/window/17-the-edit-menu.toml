@@ -1,0 +1,99 @@
+id = "the-edit-menu"
+title = "Edit: working on the text of a sketch"
+shelf = "window"
+minutes = 8
+about = "The Edit menu and its keys: undo and redo, copying for a forum, comments, moving lines in and out, going to a line, finding and replacing, and tidying."
+sources = ["Arduino IDE 2: the Edit menu and its shortcuts (docs.arduino.cc)", "Visual Studio Code: basic editing, find and replace", "CommonMark: fenced code blocks", "docs/research/03-guided-tutorials-in-tools.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The Edit menu works on the text of your sketch, and most of its lines have keys that are worth learning. Here is a sketch to try them on: two short blinks, and a rest."
+code = "edit"
+show = "editor"
+
+[[step]]
+say = "At the top are the two you will use most. Undo takes back the last change, and the one before it, as far back as you like. Redo puts back what Undo took away. So nothing you do in the editor is final."
+show = "m.undo"
+act = "menu edit"
+key = "Ctrl+Z   Ctrl+Y"
+
+[[step]]
+say = "Cut, copy and paste work as they do everywhere. Copy for a forum is special: it copies what is selected, or the whole sketch, between two fences that say it is Rust. Pasted into a chat, a forum or a readme file, the lines and their spaces stay as they are."
+show = "m.copy-markdown"
+act = "menu edit"
+key = "Ctrl+Shift+C"
+
+[[step]]
+say = "Comment or uncomment puts two slashes before a line, so that Rust skips it, and takes them off again. It is the quick way to switch a line off, and see what the program does without it. Now you: click on line 16, and press Control and slash."
+focus = [16, 16]
+key = "Ctrl+/"
+check = "did:chose comment"
+do = "Click on line 16, then press Ctrl+/."
+
+[[step]]
+say = "The line is a comment now, and the light would blink only once before its rest. Press Control and slash again, and the line is back. Indent more and Indent less move the selected lines four spaces in or out: Tab does the first, and Shift with Tab the second."
+show = "m.indent"
+act = "menu edit"
+key = "Tab   Shift+Tab"
+
+[[step]]
+say = "Go to line asks for the number of a line, and puts the cursor on it. The compiler names its errors by their lines, so in a long sketch this saves a search."
+show = "m.go-to-line"
+act = "menu edit"
+key = "Ctrl+L"
+
+[[step]]
+say = "Find opens a bar over the editor. Type what you look for, and every place it stands is marked, with a count beside the box. Here I looked for wait_ms, and it stands in four places."
+show = "find"
+act = "find wait_ms"
+key = "Ctrl+F"
+
+[[step]]
+say = "Enter, or F three, goes on to the next place, and Shift with F three goes back. The two small buttons beside the count make it tell large and small letters apart, or look for whole words only. Escape puts the bar away."
+show = "find"
+act = "find wait_ms"
+key = "F3   Shift+F3   Esc"
+
+[[step]]
+say = "Replace adds a second box: what to write instead. Replace changes the place you are at, and All changes every place at once. Now you: press Control and H, look for 250, write 120 in the second box, and press All."
+show = "editor"
+key = "Ctrl+H"
+check = "has:wait_ms(120)"
+do = "Press Ctrl+H, find 250, and replace all with 120."
+
+[[step]]
+say = "Three places changed in one go, and Control and Z takes all three back in one step. Auto format, a little further up, tidies the whole sketch: the lesson on Tools shows it. And the last two lines of the menu make the text larger and smaller."
+show = "m.format"
+act = "menu edit"
+key = "Ctrl+T"
+
+[step.quiz]
+ask = "You replaced a word in forty places with All, and it was a mistake. What now?"
+choices = ["Type it back in forty places.", "Press Ctrl+Z once: it takes all of them back in one step.", "Close Liyab without saving."]
+right = 1
+why = "What All changes is one change to the editor, so one Undo takes the whole of it back."
+
+[code.edit]
+kit = '''
+//! Two short blinks and a rest, to try the Edit menu on.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    loop {
+        board.led.on();
+        wait_ms(250);
+        board.led.off();
+        wait_ms(250);
+        board.led.on();
+        wait_ms(250);
+        board.led.off();
+        wait_ms(900);
+    }
+}
+'''

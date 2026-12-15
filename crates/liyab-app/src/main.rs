@@ -36,6 +36,11 @@
 //!                           chosen in it into the file ANSWER, and end.
 //!                           `tools\files-window.ps1` answers that window without a
 //!                           hand, to see that Windows is asked rightly
+//!       [--recycle FILE ANSWER]
+//!                           put a file in the Recycle Bin of Windows, as deleting a
+//!                           sketch from the Sketches list does, write into the file
+//!                           ANSWER how that went, and end. `tools\recycle-bin.ps1`
+//!                           looks in the bin for it and takes it back
 //!       [--version]         say the version, and end
 //! ```
 //!
@@ -52,6 +57,7 @@ mod guide;
 mod highlight;
 mod icons;
 mod intro;
+mod menus;
 mod motion;
 mod outro;
 mod script;
@@ -60,8 +66,10 @@ mod sound;
 mod studio;
 mod theme;
 mod ui_editor;
+mod ui_find;
 mod ui_frame;
 mod ui_lia;
+mod ui_offer;
 mod ui_peek;
 mod voice;
 mod widgets;
@@ -230,6 +238,16 @@ fn parse_args() -> (Args, Window) {
             "--choose" => {
                 let rest: Vec<String> = words.by_ref().collect();
                 std::process::exit(choose_alone(&rest));
+            }
+            "--recycle" => {
+                let file = words.next().unwrap_or_else(|| stop("--recycle needs the file to put in the bin".to_string()));
+                let answer = words.next().unwrap_or_else(|| stop("--recycle needs a file to write the answer into".to_string()));
+                let (said, code) = match files::recycle(std::path::Path::new(&file)) {
+                    Ok(()) => ("in the Recycle Bin\n".to_string(), 0),
+                    Err(why) => (format!("{why}\n"), 1),
+                };
+                std::fs::write(&answer, said).unwrap_or_else(|error| stop(format!("{answer}: {error}")));
+                std::process::exit(code);
             }
             "--icon" => {
                 let file = words.next().unwrap_or_else(|| stop("--icon needs the name of a file".to_string()));

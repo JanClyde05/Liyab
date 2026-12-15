@@ -1,0 +1,95 @@
+id = "the-right-button"
+title = "The right mouse button: a menu for one word"
+shelf = "window"
+minutes = 7
+about = "What the right mouse button opens on a word of a sketch: where the word is written, another name for it in every place, tidying a selection, asking Lia, and in debug mode the lines that stop the program where you point."
+sources = ["Arduino IDE 2: the context menu of the editor (docs.arduino.cc)", "Visual Studio Code: Go to Definition, Peek, Rename Symbol and Change All Occurrences", "rust-analyzer manual: Rename, and why a rename follows the name and not the letters", "docs/research/04-teaching-the-debugger.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "The right mouse button on a word of your sketch opens a menu for that very word. What can be done with the word is all there, so you do not have to look for it at the top. Here is a sketch to try it on."
+code = "names"
+show = "editor"
+
+[[step]]
+say = "I put the pointer on wait_ms, and press the right button. At the top of the menu stands the word it is about. The first lines look at where the word is written: Go to definition takes the cursor there, and Peek opens that place under your own line."
+show = "m.definition"
+act = "point wait_ms\nclick right"
+key = "F12   Alt+F12"
+
+[[step]]
+say = "Rename gives a name another name, in every place it stands as a word of the program. What comments say, and what stands between quotes, is left as it is. Change all occurrences is the blunt one: it changes the word in those places too."
+show = "m.rename"
+act = "point rest\nclick right"
+key = "F2   Ctrl+F2"
+
+[[step]]
+say = "Under those are the lines of Edit that a hand on the mouse wants most: Auto format, comment, undo and redo, cut, copy and paste. Format the selection tidies only the lines you have selected, and leaves the rest of the sketch as you wrote it."
+show = "m.format-selection"
+act = "point wait_ms\nclick right"
+
+[[step]]
+say = "The last line is Ask Lia about it. It sends the word to me, and I answer in Ask at the right: what the word is, what it is handed, and what it gives back. For a word of the Liyab libraries I show its own lines."
+show = "m.ask-word"
+act = "point wait_ms\nclick right"
+
+[[step]]
+say = "While debug mode is open, two more lines stand first, and they name the line by its number. Run to this line runs the program on until it comes there, and stops. Break at this line marks it with a red dot, and Play stops at the dot every time."
+show = "m.run-to-line"
+act = "debug\npoint Board\nclick right"
+key = "Ctrl+F10   F9"
+
+[[step]]
+say = "And in debug mode the menu of a name says what the name holds at this step, beside the name at its top. Here the program has run to line 25, and rounds holds one. Resting the pointer on a name tells you the same."
+show = "word"
+act = "debug\nrun-to 25\npoint rounds\nclick right"
+
+[[step]]
+say = "Now you. Click on rest in line 19, and press F two. A small window asks for the new name: type gap, and press Enter. Watch line 24 change with it."
+focus = [19, 24]
+mark = ["rest"]
+key = "F2"
+check = "has:wait_ms(gap)"
+do = "Click on rest in line 19, press F2, type gap, and press Enter."
+
+[[step]]
+say = "That is the menu of the right button: where a word is written, another name for it, the lines of Edit that the mouse wants, a question to me, and in debug mode the two lines that stop the program where you point."
+show = "editor"
+
+[step.quiz]
+ask = "You rename a name with F2. What happens to the same word inside a comment?"
+choices = ["It is renamed too.", "It is left as it is: Rename changes the name only where it is a word of the program.", "The comment is deleted."]
+right = 1
+why = "Rename follows the name through the program. Change all occurrences is the one that changes the word everywhere, in comments and in text between quotes too."
+
+[code.names]
+kit = '''
+//! Two flashes and a long gap, counted: to try the right mouse button on.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+/// Turns the light on and off once.
+fn blink(lamp: &mut Light, pause: u32) {
+    lamp.on();
+    wait_ms(pause);
+    lamp.off();
+    wait_ms(pause);
+}
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    let rest = 700;
+    let mut rounds = 0;
+    loop {
+        blink(&mut board.led, 150);
+        blink(&mut board.led, 150);
+        wait_ms(rest);
+        rounds += 1;
+        println!("round {}", rounds);
+    }
+}
+'''

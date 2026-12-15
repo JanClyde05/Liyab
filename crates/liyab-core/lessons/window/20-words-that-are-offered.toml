@@ -1,0 +1,111 @@
+id = "words-that-are-offered"
+title = "Words that are offered, and slips that are mended"
+shelf = "window"
+minutes = 8
+about = "The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is spelt another way, the change the compiler proposes, and lines of a program from Ask."
+sources = ["Visual Studio Code: IntelliSense, how completion lists are shown and taken", "rust-analyzer manual: completion, and postfix snippets", "rustc: suggestions that can be applied by a tool (rustc-dev-guide, diagnostics)", "Research on novices and compiler messages (docs/RESEARCH.md, section 9)"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Nobody knows every word by heart, and nobody has to. As you type, Liyab offers the words that fit at the place of the cursor. Here is a sketch with an empty line in its loop: line 13, in the light."
+code = "offer"
+focus = [13, 13]
+
+[[step]]
+say = "Now you. Click on the empty line, and type board, a dot, led, and one more dot. A list opens under the cursor with every word a light has: on, off, toggle, colour and more, each with a sentence that says what it does."
+focus = [13, 13]
+check = "has:loop { board.led."
+do = "On line 13, type board.led. with the dot at its end."
+
+[[step]]
+say = "Go on typing: c, o, l. The list narrows to colour. Press Tab, or Enter, and the word is put in with its brackets, and the cursor is left between them, ready for what goes in."
+focus = [13, 13]
+key = "Tab"
+check = "has:loop { board.led.colour("
+do = "Type col, then press Tab."
+
+[[step]]
+say = "Type 255, 0, 0 between the brackets, and a semicolon after them. On a board with a coloured light that is red, and on any other board the light simply goes on. Then verify."
+focus = [13, 13]
+check = "built:board.led.colour(255, 0, 0);"
+do = "Complete the line: board.led.colour(255, 0, 0); and verify."
+
+[[step]]
+say = "Control and Space asks for the list at any time, on an empty line too. There it holds the names you made yourself, the words of the libraries that stand alone, such as wait_ms, and whole shapes: a loop, an if or a for, put in with their brackets."
+show = "editor"
+key = "Ctrl+Space"
+
+[[step]]
+say = "A word that is nearly right is offered too. The libraries are written the British way, so the word is colour, with a u. Type color, the American way, and colour is still what I offer, marked as the word you most likely meant."
+show = "editor"
+
+[[step]]
+say = "And when a slip gets as far as Verify, the compiler often knows what was meant. This sketch says color. Press Verify, and let it fail."
+code = "slip"
+show = "verify"
+check = "fails"
+do = "Press Verify, and let it fail."
+
+[[step]]
+say = "The card says in plain words what went wrong, and under that: did you mean colour? The button beside it puts that one change into your sketch, at the place of the error. Press it, and verify again."
+show = "lia"
+check = "builds"
+do = "Press Put it in on the card, then verify."
+
+[[step]]
+say = "You can also ask me. In Ask, a question that begins with how is answered with lines of a program. Where those lines are whole, a button puts them into your sketch, under the line the cursor is on. Try it: ask me how to blink three times."
+show = "side.ask"
+act = "side ask"
+check = "did:asked"
+do = "Open Ask, and ask: how do I blink three times"
+
+[[step]]
+say = "So there are three helpers. The list offers words while you type. The card mends what the compiler can name. And Ask gives you lines for a thing you want done. None of them writes the program for you: they spell the words, and you say what they are for."
+show = "editor"
+
+[step.quiz]
+ask = "You typed board.led. and the list shows toggle as the chosen word. What does Tab do?"
+choices = ["It moves the cursor four spaces to the right.", "It puts toggle() in at the cursor.", "It closes the list."]
+right = 1
+why = "While the list is open, Tab and Enter take the chosen word. Without a list, Tab moves the selected lines in."
+
+[code.offer]
+kit = '''
+//! A sketch with an empty line in its loop, to type into.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    board.led.off();
+    loop {
+        
+        wait_ms(500);
+    }
+}
+'''
+
+[code.slip]
+kit = '''
+//! A light that should be green, with one word spelt another way.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    loop {
+        board.led.color(0, 255, 0);
+        wait_ms(500);
+        board.led.off();
+        wait_ms(500);
+    }
+}
+'''

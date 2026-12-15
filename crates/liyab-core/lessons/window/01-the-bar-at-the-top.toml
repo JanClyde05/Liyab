@@ -2,7 +2,7 @@ id = "the-bar-at-the-top"
 title = "The bar at the top"
 shelf = "window"
 minutes = 5
-about = "File, Verify, Upload, Debug, the board and its port, Focus, the voice and the window's own buttons: what each is for, from left to right."
+about = "The menus, Verify, Upload, Debug, the board and its port, Focus, the voice and the window's own buttons: what each is for, from left to right."
 sources = ["Arduino IDE 2: the toolbar (docs.arduino.cc)", "Nielsen Norman Group: onboarding and contextual help", "docs/research/03-guided-tutorials-in-tools.md"]
 families = ["any"]
 
@@ -11,9 +11,9 @@ say = "This is the mark of Liyab. A click on it plays the opening again. Beside 
 show = "logo"
 
 [[step]]
-say = "File is for the sketch itself. A new sketch, one you open from anywhere on this computer, save, and save as, which keeps it under another name or in another folder. Under them are the sketches you had open last."
-show = "file"
-act = "file"
+say = "Over the bar stand the five menus: File, Edit, Sketch, Tools and Help. File is for the sketch itself: a new one, one you open from anywhere on this computer, save, and save as. The menus have lessons of their own, further down this shelf."
+show = "menus"
+act = "menu file"
 
 [[step]]
 say = "Verify builds the sketch in the editor and tells you whether Rust accepts it. Nothing is sent to a board. While it builds, the same button stops the build."

@@ -52,14 +52,20 @@ pub enum Check {
     /// of `DOINGS`: opened a list (`did:rail examples`), brought a tab forward
     /// (`did:tab serial`, `did:side ask`), stepped the simulator as far as an operation
     /// counted from nought (`did:stepped 9`), asked Lia something (`did:asked`), looked
-    /// inside a word (`did:peeked`) or went to where one is written (`did:went`).
+    /// inside a word (`did:peeked`) or went to where one is written (`did:went`), opened
+    /// a menu at the top (`did:menu tools`), did a line of a menu by its name
+    /// (`did:chose comment`), or marked a line for the simulator to stop at
+    /// (`did:stops`, or `did:stops 14` for that very line).
     Did(String),
 }
 
 /// What a step can ask a student to do in the window itself, by its first word. Research
 /// on tutorials inside a tool finds that doing the thing teaches more than being shown it
 /// (`docs/RESEARCH.md`, section 14).
-pub const DOINGS: &[&str] = &["rail", "tab", "side", "stepped", "asked", "peeked", "went"];
+pub const DOINGS: &[&str] = &["rail", "tab", "side", "stepped", "asked", "peeked", "went", "menu", "chose", "stops"];
+
+/// The menus at the top of the window, as a step names them in `did:menu`.
+pub const MENUS: &[&str] = &["file", "edit", "sketch", "tools", "help"];
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct Step {
@@ -253,7 +259,15 @@ impl Step {
                     // Only what the window can see is a thing to ask for.
                     let (doing, rest) = what.split_once(' ').unwrap_or((what, ""));
                     let known = DOINGS.contains(&doing)
-                        && (doing != "stepped" || rest.parse::<usize>().is_ok());
+                        && match doing {
+                            "stepped" => rest.parse::<usize>().is_ok(),
+                            "menu" => MENUS.contains(&rest),
+                            // The application knows its own lines: a test there holds
+                            // every lesson to them.
+                            "chose" => !rest.is_empty(),
+                            "stops" => rest.is_empty() || rest.parse::<usize>().is_ok(),
+                            _ => true,
+                        };
                     if !known {
                         return None;
                     }
@@ -372,6 +386,12 @@ const FILES: &[&str] = &[
     include_str!("../lessons/window/12-tools-and-keys.toml"),
     include_str!("../lessons/window/13-getting-a-program-onto-a-board.toml"),
     include_str!("../lessons/window/14-looking-inside-a-word.toml"),
+    include_str!("../lessons/window/15-the-menus.toml"),
+    include_str!("../lessons/window/16-the-tools-menu.toml"),
+    include_str!("../lessons/window/17-the-edit-menu.toml"),
+    include_str!("../lessons/window/18-the-right-button.toml"),
+    include_str!("../lessons/window/19-debug-mode.toml"),
+    include_str!("../lessons/window/20-words-that-are-offered.toml"),
     include_str!("../lessons/libraries/01-one-line-at-the-top.toml"),
     include_str!("../lessons/libraries/02-the-board.toml"),
     include_str!("../lessons/libraries/03-the-light.toml"),
@@ -856,6 +876,14 @@ mod tests {
         assert_eq!(asked("did:asked").checked_by(), Some(Check::Did("asked".to_string())));
         assert_eq!(asked("did:stepped far").checked_by(), None);
         assert_eq!(asked("did:danced").checked_by(), None);
+        // A menu by its name, a line of a menu, a line to stop at.
+        assert_eq!(asked("did:menu tools").checked_by(), Some(Check::Did("menu tools".to_string())));
+        assert_eq!(asked("did:menu window").checked_by(), None);
+        assert_eq!(asked("did:chose comment").checked_by(), Some(Check::Did("chose comment".to_string())));
+        assert_eq!(asked("did:chose").checked_by(), None);
+        assert_eq!(asked("did:stops").checked_by(), Some(Check::Did("stops".to_string())));
+        assert_eq!(asked("did:stops 14").checked_by(), Some(Check::Did("stops 14".to_string())));
+        assert_eq!(asked("did:stops here").checked_by(), None);
     }
 
     #[test]

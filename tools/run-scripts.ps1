@@ -7,12 +7,18 @@
 # A copy of the application is run, so that it can be built again while a script is working.
 # With -Size the window is that many points wide and high, and what a script saves in
 # scratch\shots\sizes is moved to scratch\shots\sizes-<size> when it ends.
+#
+# The program that is run is the one cargo built: in target\release, or, when
+# CARGO_TARGET_DIR names another folder to build in, in the release folder of that one.
+# That is how a new program is tried while the one in target\release is open and in use.
 param([string[]]$Names, [string]$Size = "")
 $liyab = Split-Path -Parent $PSScriptRoot
 Set-Location $liyab
 if (-not $env:LIYAB_HOME) { $env:LIYAB_HOME = Join-Path $liyab "scratch\home" }
 New-Item -ItemType Directory -Force -Path "scratch\shots" | Out-Null
-Copy-Item "target\release\liyab.exe" "scratch\liyab-run.exe" -Force
+$built = "target\release"
+if ($env:CARGO_TARGET_DIR) { $built = Join-Path $env:CARGO_TARGET_DIR "release" }
+Copy-Item (Join-Path $built "liyab.exe") "scratch\liyab-run.exe" -Force
 $window = ""
 if ($Size) { $window = "--size $Size" }
 # -File hands a list like a,b over as one string, so it is split here.

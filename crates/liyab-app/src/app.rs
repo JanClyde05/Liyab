@@ -136,6 +136,44 @@ pub enum FileWanted {
     SaveAs,
 }
 
+/// What was asked for while the editor held changes that were not saved. It waits until
+/// the student has said what becomes of them, and is done then.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Pending {
+    /// An example to open, by its id.
+    Example(String),
+    /// A sketch of the sketchbook to open.
+    Sketch(PathBuf),
+    /// A file from anywhere to open.
+    File(PathBuf),
+    /// A new sketch, and what it starts as.
+    New(String),
+    /// A lesson to open, by its id.
+    Lesson(String),
+    /// Closing Liyab.
+    Leave,
+}
+
+impl Pending {
+    /// What is about to happen, in a sentence for the window that asks.
+    pub fn words(&self) -> String {
+        let name = |path: &PathBuf| {
+            path.file_name()
+                .map(|name| name.to_string_lossy().to_string())
+                .unwrap_or_default()
+        };
+        match self {
+            Pending::Example(id) => format!("The example {id} is about to take its place in the editor."),
+            Pending::Sketch(path) | Pending::File(path) => {
+                format!("{} is about to take its place in the editor.", name(path))
+            }
+            Pending::New(_) => "A new sketch is about to take its place in the editor.".to_string(),
+            Pending::Lesson(_) => "A lesson is about to take the editor.".to_string(),
+            Pending::Leave => "Liyab is about to close.".to_string(),
+        }
+    }
+}
+
 /// Where the program in the editor came from.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Origin {
@@ -234,6 +272,11 @@ pub struct LessonRun {
     /// The programs of the lesson that were put in the editor since it was opened. A
     /// program is put there as the lesson has it once. After that it is the student's.
     pub loaded: Vec<String>,
+    /// What was in the editor when the lesson was opened, when that was a sketch or an
+    /// example: leaving the lesson puts it back.
+    pub came_from: Option<Origin>,
+    /// How often each line of a menu had been done when the step was shown.
+    pub chosen_before: HashMap<String, u32>,
 }
 
 impl LessonRun {
@@ -295,6 +338,16 @@ impl Trouble {
     }
 }
 
+/// A sketch of the sketchbook, as the list at the left shows it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SketchRow {
+    pub path: PathBuf,
+    /// When its file was last written.
+    pub saved: Option<std::time::SystemTime>,
+    /// How many lines it has.
+    pub lines: usize,
+}
+
 /// Transient view state, independent of the selected sketch and the serial connection.
 #[derive(Default)]
 pub struct Workspace {
@@ -302,6 +355,9 @@ pub struct Workspace {
     pub dock_open: bool,
     pub lesson_filter: String,
     pub caret: Option<(usize, usize)>,
+    /// What is selected in the editor, from a byte of the sketch to a byte, as the
+    /// editor last drew it. The two are the same where there is only the cursor.
+    pub selection: (usize, usize),
     /// The lines of a step that were last brought into view, and how high the editor
     /// was then: they are brought into view again when either changes.
     pub lit_seen: Option<(usize, usize, i32)>,
@@ -313,6 +369,8 @@ pub struct Workspace {
     /// The size of the editor's text is to be made to fit the longest line, the next
     /// time the editor is drawn and its width is known.
     pub fit_zoom: bool,
+    /// The plotter has the wide part of the Serial tab: Tools, Serial plotter.
+    pub plot_wide: bool,
 }
 
 impl Workspace {
@@ -397,12 +455,58 @@ pub struct App {
     pub asks: u32,
     /// A script asked for the list of ports to be opened, for a picture of it.
     pub open_port_list: bool,
-    /// File is to be pressed, which opens its menu or puts it away: a script asked for
-    /// it, or a step of a lesson.
-    pub open_file_menu: bool,
-    /// The File menu is to be put away, if it is open: the lesson that opened it has
-    /// gone on to its next step, and nothing was clicked to close it.
-    pub close_file_menu: bool,
+    /// The menus at the top: which is open, and what a script or a lesson asked of them.
+    pub menus: crate::menus::Menus,
+    /// How often each line of a menu was done since Liyab was opened, by its name: a
+    /// step of a lesson that asks for one sees that it was done.
+    pub chosen: HashMap<String, u32>,
+    /// Finding a text in the sketch, and writing another in its place.
+    pub find: crate::ui_find::Find,
+    /// The small window that asks for one thing: a line to go to, another name.
+    pub asking: Option<crate::ui_find::Asking>,
+    /// Its box is to be given the keys when it is next drawn.
+    pub asking_focus: bool,
+    /// The menu of the right button is to be put away at the next frame: a step of a
+    /// lesson went on, a script said `menu none`, or a small window took its place.
+    pub close_menus_soon: bool,
+    /// Enter is to be pressed in it: a script asked for that.
+    pub asking_enter: bool,
+    /// Its second button is to be pressed: a script asked for that.
+    pub asking_other: bool,
+    /// Whether a run worked by a script is asked what becomes of changes that are not
+    /// saved, as a person always is. The scripts written before the question existed
+    /// change programs and go on: for them Liyab keeps the changes without asking, as
+    /// it did then. `ask-to-save` turns the question on for the rest of a run.
+    pub asks_to_save: bool,
+    /// The words the editor offers at the cursor, while their list is open.
+    pub offering: Option<crate::ui_offer::Offering>,
+    /// The list is to be opened where the cursor is: Ctrl+Space, or a script. With
+    /// `true` it was asked for, and opens also where nothing was typed yet.
+    pub offer_wanted: Option<bool>,
+    /// What is to be done to the text of the editor when it is next drawn.
+    pub edits: Vec<crate::ui_find::Edit>,
+    /// A place in the text to bring into view, in letters from its start.
+    pub reveal: Option<usize>,
+    /// What a run worked by a script cut or copied. It never touches the clipboard of
+    /// the computer, which belongs to whoever sits at it.
+    pub copied: Option<String>,
+    /// rustfmt at work beside the window, until it hands back what it made.
+    pub(crate) tidying: Option<crate::ui_find::Tidying>,
+    /// The file the sketch was last archived into.
+    pub archived: Option<PathBuf>,
+    /// The sketches of the sketchbook as they were last read, and when: the folder is
+    /// not read again for every frame.
+    sketch_rows: std::cell::RefCell<Option<(f64, Vec<SketchRow>)>>,
+    /// Where each row of the Sketches list is on the screen, for a script that opens
+    /// the menu of one.
+    pub sketch_places: Vec<(PathBuf, egui::Rect)>,
+    /// The groups of the Examples list that are open, by their names.
+    pub open_groups: HashSet<String>,
+    /// What is typed in the box that searches the examples.
+    pub example_filter: String,
+    /// How many lines the sketch had when the editor was last drawn, and the line the
+    /// cursor was on: a breakpoint follows its line when lines are put in above it.
+    pub(crate) lines_before: (usize, usize),
     /// The window of Windows that chooses a file is to be shown, before the next frame
     /// is drawn: File, Open or File, Save as was pressed.
     pub file_wanted: Option<FileWanted>,
@@ -550,8 +654,27 @@ impl App {
             monitor_tried: 0.0,
             monitor_was_open: false,
             open_port_list: false,
-            open_file_menu: false,
-            close_file_menu: false,
+            menus: Default::default(),
+            chosen: HashMap::new(),
+            find: Default::default(),
+            asking: None,
+            asking_focus: false,
+            close_menus_soon: false,
+            asking_enter: false,
+            asking_other: false,
+            asks_to_save: false,
+            offering: None,
+            offer_wanted: None,
+            edits: Vec::new(),
+            reveal: None,
+            copied: None,
+            tidying: None,
+            archived: None,
+            sketch_rows: std::cell::RefCell::new(None),
+            sketch_places: Vec::new(),
+            open_groups: HashSet::new(),
+            example_filter: String::new(),
+            lines_before: (0, 0),
             file_wanted: None,
             guide: Guide::default(),
             script: args.commands.into(),
@@ -576,6 +699,10 @@ impl App {
             tuck: None,
         };
         app.open_first_program();
+        // The first group of the examples is open when their list is first looked at.
+        if let Some((group, _)) = examples::groups(app.board.family).first() {
+            app.open_groups.insert(group.to_string());
+        }
         // Opening the first program made her speak of it. She greets first, with a wave.
         app.said = HELLO.to_string();
         app.studio.gesture(Pose::Wave, 0.0, 2.6);
@@ -658,6 +785,8 @@ impl App {
     }
 
     fn set_buffer(&mut self, name: String, origin: Origin, text: String) {
+        // What the bar was saying was about the program that is leaving.
+        self.notice = None;
         self.keep_changes();
         // A build that is running is of the program that is leaving.
         self.stop_a_build();
@@ -710,6 +839,8 @@ impl App {
             Origin::Example(example.id.to_string()),
             example.for_board(self.board),
         );
+        // Its group stands open in the list, so that it is seen where it came from.
+        self.open_groups.insert(example.group.to_string());
         if self.lesson.is_none() {
             self.say(format!("{}. {}", example.title, example.about));
             // She holds the sheet it is written on.
@@ -748,8 +879,78 @@ impl App {
         }
     }
 
+    /// Whether what was asked for has to wait: the editor holds changes that are not
+    /// saved, to a sketch or to an example, and the student is asked what becomes of
+    /// them before anything takes their place. The program of a lesson is the lesson's:
+    /// it is let go as it always was.
+    pub(crate) fn asks_first(&mut self, pending: Pending) -> bool {
+        let asks = !self.scripted || self.asks_to_save;
+        let the_students = match &self.buffer.origin {
+            Origin::Sketch(_) => true,
+            Origin::Example(id) => !id.is_empty(),
+            Origin::Lesson { .. } => false,
+        };
+        if !asks || !the_students || !self.buffer.changed() {
+            return false;
+        }
+        self.ask(crate::ui_find::Asking::Keep { pending });
+        true
+    }
+
+    /// What becomes of the changes was said: they are saved, or let go, and then what
+    /// waited is done.
+    pub(crate) fn settle(&mut self, ctx: &egui::Context, pending: Pending, save: bool) {
+        let origin = self.buffer.origin.clone();
+        let saved_before = self.buffer.saved.clone();
+        if save {
+            if let Err(error) = self.save() {
+                // Nothing is done while the changes could not be kept.
+                self.note(format!("It could not be saved, so nothing else was done: {error}"));
+                return;
+            }
+        } else {
+            // Let go: the editor is taken to be as it was saved, and is then replaced.
+            self.buffer.saved = self.buffer.text.clone();
+        }
+        let origin_after_saving = self.buffer.origin.clone();
+        match pending {
+            Pending::Example(id) => self.show_example(&id),
+            Pending::Sketch(path) => {
+                if let Err(error) = self.open_sketch(&path) {
+                    self.note(error);
+                }
+            }
+            Pending::File(path) => self.open_from(&path),
+            Pending::New(kind) => self.new_sketch_as(&kind),
+            Pending::Lesson(id) => self.open_lesson(&id),
+            Pending::Leave => self.leave(ctx),
+        }
+        // What waited did not come about, and the changes were let go: they are still
+        // in the editor, and still not saved.
+        if !save && self.buffer.origin == origin && origin == origin_after_saving && !self.left && self.leaving.is_none() {
+            self.buffer.saved = saved_before;
+        }
+    }
+
+    /// Opens a sketch of the sketchbook because the student asked for it, and says so
+    /// when it cannot be opened.
+    pub fn open_sketch_asked(&mut self, path: &std::path::Path) {
+        if matches!(&self.buffer.origin, Origin::Sketch(open) if open == path) {
+            return;
+        }
+        if self.asks_first(Pending::Sketch(path.to_path_buf())) {
+            return;
+        }
+        if let Err(error) = self.open_sketch(path) {
+            self.note(error);
+        }
+    }
+
     /// Opens an example because the student asked for it, and Lia shows it.
     pub fn show_example(&mut self, id: &str) {
+        if self.asks_first(Pending::Example(id.to_string())) {
+            return;
+        }
         self.open_example(id);
         if self.lesson.is_none() {
             let until = self.now() + 3.4;
@@ -777,7 +978,8 @@ impl App {
     /// Remembers a sketch as the one that is open, for the next start and for the list
     /// of recent files. One of the sketchbook is kept by its name, as it always was, and
     /// one from anywhere else by its whole path.
-    fn remember_sketch(&mut self, path: &std::path::Path) {
+    pub(crate) fn remember_sketch(&mut self, path: &std::path::Path) {
+        self.sketches_changed();
         let whole = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
         let in_the_sketchbook = whole.parent() == Some(self.paths.sketchbook().as_path());
         self.settings.sketch = if in_the_sketchbook {
@@ -793,6 +995,9 @@ impl App {
     /// why nothing was.
     pub fn open_from(&mut self, path: &std::path::Path) {
         let path = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+        if self.asks_first(Pending::File(path.clone())) {
+            return;
+        }
         let name = path
             .file_name()
             .map(|name| name.to_string_lossy().to_string())
@@ -851,6 +1056,18 @@ impl App {
     /// The sketches in the sketchbook, in the order a person reads their names:
     /// `blink`, then `blink-2`, and `blink-10` after `blink-9`.
     pub fn sketches(&self) -> Vec<PathBuf> {
+        self.sketch_rows().into_iter().map(|row| row.path).collect()
+    }
+
+    /// The same, each with when it was last saved and how long it is. The folder is read
+    /// at most twice a second, and at once after Liyab itself changed something in it.
+    pub fn sketch_rows(&self) -> Vec<SketchRow> {
+        let now = self.now();
+        if let Some((read, rows)) = self.sketch_rows.borrow().as_ref() {
+            if now - read < 0.5 {
+                return rows.clone();
+            }
+        }
         let mut found: Vec<PathBuf> = std::fs::read_dir(self.paths.sketchbook())
             .into_iter()
             .flatten()
@@ -859,11 +1076,32 @@ impl App {
             .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
             .collect();
         found.sort_by_cached_key(|path| reading_order(path));
-        found
+        let rows: Vec<SketchRow> = found
+            .into_iter()
+            .map(|path| {
+                let saved = std::fs::metadata(&path).and_then(|about| about.modified()).ok();
+                let lines = std::fs::read(&path)
+                    .map(|bytes| bytes.iter().filter(|byte| **byte == b'\n').count())
+                    .unwrap_or(0);
+                SketchRow { path, saved, lines }
+            })
+            .collect();
+        *self.sketch_rows.borrow_mut() = Some((now, rows.clone()));
+        rows
+    }
+
+    /// Liyab changed something in the sketchbook: the folder is read again at once.
+    pub(crate) fn sketches_changed(&self) {
+        *self.sketch_rows.borrow_mut() = None;
+    }
+
+    /// The file the last build made, while what was built is still what is in the editor.
+    pub(crate) fn program_built(&self) -> Option<PathBuf> {
+        self.program.clone().filter(|program| program.is_file())
     }
 
     /// A file name in the sketchbook that is not taken: `blink.rs`, `blink-2.rs`.
-    fn free_name(&self, wanted: &str) -> PathBuf {
+    pub(crate) fn free_name(&self, wanted: &str) -> PathBuf {
         let base = file_name(wanted);
         let folder = self.paths.sketchbook();
         let mut number = 1;
@@ -881,7 +1119,7 @@ impl App {
         }
     }
 
-    fn write_sketch(path: &std::path::Path, text: &str) -> Result<(), String> {
+    pub(crate) fn write_sketch(path: &std::path::Path, text: &str) -> Result<(), String> {
         if let Some(folder) = path.parent() {
             std::fs::create_dir_all(folder)
                 .map_err(|error| format!("{}: {error}", folder.display()))?;
@@ -1041,15 +1279,43 @@ impl App {
         }
     }
 
+    /// A new sketch, as File, New sketch and Ctrl+N make it: the bare frame, with no
+    /// program in it yet. The owner asked for that on 15 December 2026, as the Arduino
+    /// IDE has it: the blink program had to be taken out before anything was written.
     pub fn new_sketch(&mut self) {
-        let text = examples::first(self.board).unwrap_or_else(|| "// A new sketch.\n".to_string());
+        self.new_sketch_as("frame");
+    }
+
+    /// A new sketch in the sketchbook, and what it starts as: `frame`, a place for what
+    /// runs once and a place for what runs again and again, with nothing in them yet,
+    /// `blink`, the light of the board going on and off, or `hello`, a line to the serial
+    /// monitor every second.
+    pub fn new_sketch_as(&mut self, kind: &str) {
+        if self.asks_first(Pending::New(kind.to_string())) {
+            return;
+        }
+        let board = self.board;
+        let from = |id: &str| examples::find(board.family, id).map(|example| example.for_board(board));
+        let (text, starts_as) = match kind {
+            "hello" => (from("kit-hello"), "It starts as the hello program."),
+            "blink" => (examples::first(board), "It starts as the blink program."),
+            _ => (
+                from("kit-empty"),
+                "It is the bare frame: a place for what runs once, and one for what runs again and again.",
+            ),
+        };
+        let (text, starts_as) = match text {
+            Some(text) => (text, starts_as),
+            // A board the libraries are not written for begins with its own blink.
+            None => (
+                examples::first(board).unwrap_or_else(|| "// A new sketch.\n".to_string()),
+                "It starts as the blink program.",
+            ),
+        };
         let path = self.free_name("sketch");
         match Self::write_sketch(&path, &text).and_then(|_| self.open_sketch(&path)) {
             Ok(()) => {
-                self.note(format!(
-                    "A new sketch, {}. It starts as the blink program.",
-                    self.buffer.name
-                ));
+                self.note(format!("A new sketch, {}. {starts_as}", self.buffer.name));
                 let now = self.now();
                 self.studio.fidget(Pose::Note, now, 2.2);
             }
@@ -1170,6 +1436,9 @@ impl App {
         self.output.clear();
         self.problems.clear();
         self.trouble = None;
+        // What the bar was saying was about the sketch before this build: the build
+        // has its own to say, from its first second on.
+        self.notice = None;
         self.tab = Tab::Output;
         self.workspace.reveal_dock();
         self.studio.debug.playing = false;
@@ -1557,7 +1826,7 @@ impl App {
     }
 
     /// What is said when something would have used a locked port.
-    fn locked_words(name: &str) -> String {
+    pub(crate) fn locked_words(name: &str) -> String {
         format!("{name} is locked, so Liyab does not open it or send anything to it. The lock is in the list of ports at the top: click the padlock to take it off.")
     }
 
@@ -1850,6 +2119,16 @@ impl App {
             ));
             return;
         }
+        if self.asks_first(Pending::Lesson(id.to_string())) {
+            return;
+        }
+        // What is in the editor now is kept in mind, and kept: leaving the lesson puts
+        // it back. A lesson that is opened from another keeps what that one came from.
+        let came_from = match (&self.lesson, &self.buffer.origin) {
+            (Some(run), _) => run.came_from.clone(),
+            (None, Origin::Example(id)) if id.is_empty() => None,
+            (None, origin) => Some(origin.clone()),
+        };
         self.lesson = Some(LessonRun {
             lesson,
             step: 0,
@@ -1861,19 +2140,53 @@ impl App {
             ticked: false,
             picked: None,
             loaded: Vec::new(),
+            came_from,
+            chosen_before: HashMap::new(),
         });
         self.open_shelves.insert(lesson.shelf.clone());
         self.side = Side::Lia;
         self.show_step(0);
     }
 
+    /// Leaves the lesson that is open. What was in the editor before it is put back: a
+    /// lesson borrows the editor, and gives it back.
     pub fn close_lesson(&mut self) {
+        let Some(run) = self.lesson.take() else {
+            return;
+        };
         self.studio.cancel();
         self.guide.end();
-        self.close_file_menu = true;
-        self.lesson = None;
+        self.menus.wanted = Some(None);
+        self.close_menus_soon = true;
         self.settings.lesson = None;
-        self.say(HELLO.to_string());
+        let at = format!(
+            "You left {} at step {} of {}.",
+            run.lesson.title,
+            run.step + 1,
+            run.lesson.steps.len()
+        );
+        // The program of the lesson is the lesson's: only when the editor still holds
+        // it is there something to put back.
+        let holds_the_lesson = matches!(&self.buffer.origin, Origin::Lesson { .. });
+        let back = match run.came_from.filter(|_| holds_the_lesson) {
+            Some(Origin::Sketch(path)) if path.is_file() => self.open_sketch(&path).ok().map(|_| {
+                format!("Your sketch {} is back in the editor.", self.buffer.name)
+            }),
+            Some(Origin::Example(id)) => {
+                self.open_example(&id);
+                Some(format!("The example {id} is back in the editor."))
+            }
+            _ => None,
+        };
+        let said = match back {
+            Some(back) => format!("{at} {back} The lesson is in the list whenever you want it again."),
+            None => format!("{at} It is in the list whenever you want it again."),
+        };
+        self.note(said.clone());
+        self.say(said);
+        // She waves the lesson off.
+        let now = self.now();
+        self.studio.gesture(Pose::Wave, now, 1.6);
     }
 
     /// Goes to a step of the open lesson, counted from nought.
@@ -1888,13 +2201,46 @@ impl App {
         run.uploads_before = self.uploads;
         run.asks_before = self.asks;
         run.looks_before = (self.looking.peeks, self.looking.goes);
+        run.chosen_before = self.chosen.clone();
         run.ticked = false;
         run.picked = None;
         let lesson = run.lesson;
         // What the bar was saying belongs to the step before: this one has its own to say.
         self.notice = None;
-        // So does a menu that the step before opened to show it.
-        self.close_file_menu = true;
+        // So does a menu that the step before opened to show it, unless this step
+        // opens the same one: then it stays as it is, and does not blink.
+        let opens = lesson.steps[step]
+            .act
+            .as_deref()
+            .and_then(|act| crate::script::parse(act).ok())
+            .unwrap_or_default()
+            .into_iter()
+            .find_map(|command| match command {
+                Command::Menu(name) => crate::menus::Menu::named(name.split(' ').next().unwrap_or("")),
+                Command::FileMenu => Some(crate::menus::Menu::File),
+                _ => None,
+            });
+        if self.menus.open.is_some() && self.menus.open != opens {
+            self.menus.wanted = Some(None);
+        }
+        // The menu of the right button, too, belongs to the step that opened it.
+        self.close_menus_soon = true;
+        // Nor does a small window, or the bar that finds, outlive the step that showed it.
+        self.asking = None;
+        let finds = lesson.steps[step]
+            .act
+            .as_deref()
+            .and_then(|act| crate::script::parse(act).ok())
+            .unwrap_or_default()
+            .iter()
+            .any(|command| matches!(command, Command::Find(_)));
+        if !finds {
+            self.find.open = false;
+            self.find.query.clear();
+            self.find.with.clear();
+            self.find.places.clear();
+            self.find.in_letters.clear();
+        }
         self.settings.lesson = Some((lesson.id.clone(), step));
         self.said_at = self.now();
         // The program of a step is the one it names, or the last one named before it, so
@@ -2016,6 +2362,23 @@ impl App {
             "asked" => self.asks > asks_before,
             "peeked" => self.looking.peeks > looks_before.0,
             "went" => self.looking.goes > looks_before.1,
+            // A menu at the top is open, by its name.
+            "menu" => self.menus.open.is_some() && self.menus.open == crate::menus::Menu::named(rest),
+            // A line of a menu was done since the step was shown, by its name: with a
+            // click, with its keys, or from the menu of the right button.
+            "chose" => {
+                let before = self
+                    .lesson
+                    .as_ref()
+                    .and_then(|run| run.chosen_before.get(rest).copied())
+                    .unwrap_or(0);
+                self.chosen.get(rest).copied().unwrap_or(0) > before
+            }
+            // A line is marked for the simulator to stop at: any line, or the one named.
+            "stops" => match rest.parse::<usize>() {
+                Ok(line) => self.studio.debug.stops.contains(&line),
+                Err(_) => !self.studio.debug.stops.is_empty(),
+            },
             _ => false,
         }
     }
@@ -2421,6 +2784,16 @@ impl App {
         ctx.request_repaint();
     }
 
+    /// Does a thing a step of a lesson does itself. It is not a line of a script: a
+    /// script that is waiting while it happens goes on waiting for as long as it meant
+    /// to. Before build 13 a lesson that pointed or pressed cut such a wait short, and
+    /// a picture was taken sooner than its script said.
+    pub(crate) fn carry_out_for_a_lesson(&mut self, ctx: &egui::Context, command: Command) {
+        let waiting = self.waiting_until;
+        self.carry_out(ctx, command);
+        self.waiting_until = self.waiting_until.max(waiting);
+    }
+
     /// Does one thing as a user would do it: what a script asks for, and what a step
     /// of a lesson does itself.
     pub fn carry_out(&mut self, ctx: &egui::Context, command: Command) {
@@ -2438,12 +2811,22 @@ impl App {
             Command::Answer(choice) => self.answer(choice.saturating_sub(1)),
             Command::Rail(name) => self.rail = Rail::named(&name),
             Command::Tab(name) => {
-                self.workspace.reveal_dock();
-                self.tab = match name.as_str() {
+                let tab = match name.as_str() {
                     "problems" => Tab::Problems,
                     "serial" => Tab::Serial,
                     "debug" => Tab::Debug,
                     _ => Tab::Output,
+                };
+                if tab == Tab::Debug {
+                    // The simulator is brought forward as it stands: started when it
+                    // has not run this sketch yet, and left alone while it is showing,
+                    // so that a step of a lesson does not stop what the student began.
+                    if !self.debug_visible() {
+                        self.open_tab(Tab::Debug);
+                    }
+                } else {
+                    self.workspace.reveal_dock();
+                    self.tab = tab;
                 }
             }
             Command::Focus => self.toggle_focus(),
@@ -2479,7 +2862,11 @@ impl App {
                 }
             }
             Command::Dock => self.toggle_dock(),
-            Command::Filter(filter) => self.workspace.lesson_filter = filter,
+            // The box of the list that is open: the lessons, or the examples.
+            Command::Filter(filter) => match self.rail {
+                Some(Rail::Examples) => self.example_filter = filter,
+                _ => self.workspace.lesson_filter = filter,
+            },
             Command::Side(name) => {
                 self.side = match name.as_str() {
                     "board" => Side::Board,
@@ -2564,6 +2951,14 @@ impl App {
                 self.go_back();
                 self.waiting_until = self.now() + 0.25;
             }
+            // Play runs on from where the simulator is, and the same again pauses it.
+            Command::Play => {
+                if self.debug_visible() {
+                    self.studio.debug.playing = !self.studio.debug.playing;
+                } else {
+                    self.note("The simulator is not open, so there is nothing to play.");
+                }
+            }
             Command::Over => self.debug_over(),
             Command::Out => self.debug_out(),
             Command::Intro => self.open_intro(true),
@@ -2587,7 +2982,154 @@ impl App {
             Command::Goto(line) => self.jump_to = Some(line),
             // The File menu. A script names its files itself, and never sees the window
             // of Windows that a person chooses them in.
-            Command::FileMenu => self.open_file_menu = true,
+            Command::FileMenu => {
+                use crate::menus::Menu;
+                self.menus.wanted = Some(if self.menus.open == Some(Menu::File) {
+                    None
+                } else {
+                    Some((Menu::File, None))
+                });
+            }
+            // A menu at the top, by its name, and the list beside one of its lines.
+            Command::Menu(name) => {
+                let mut words = name.split_whitespace();
+                let first = words.next().unwrap_or("none");
+                match crate::menus::Menu::named(first) {
+                    Some(menu) => {
+                        let beside = words
+                            .next()
+                            .and_then(|list| menu.cascades().iter().copied().find(|name| *name == list));
+                        self.menus.wanted = Some(Some((menu, beside)));
+                    }
+                    None if first == "none" => {
+                        self.menus.wanted = Some(None);
+                        self.close_menus_soon = true;
+                    }
+                    None => {
+                        println!("script: there is no menu called `{first}`. The menus are file, edit, sketch, tools and help.");
+                        SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                        self.script.clear();
+                        self.quitting = true;
+                    }
+                }
+                self.waiting_until = self.now() + 0.2;
+            }
+            // What a line of a menu does, by its name. The editor does what is done to
+            // its text when it is next drawn: what follows waits for that.
+            Command::Do(key) => {
+                let done = match key.as_str() {
+                    "replace-one" => {
+                        self.replace_one();
+                        true
+                    }
+                    "replace-all" => {
+                        self.replace_everywhere();
+                        true
+                    }
+                    "find-close" => {
+                        self.close_find(ctx);
+                        true
+                    }
+                    // The button of the card about an error that puts in what the
+                    // compiler proposed.
+                    "fix" => {
+                        self.put_the_fix_in();
+                        true
+                    }
+                    // The button under an answer in Ask that puts its lines into the
+                    // sketch: only where the lines are whole.
+                    "answer-put" => match self.studio.reply.clone() {
+                        Some(reply) if reply.put && !reply.more.trim().is_empty() => {
+                            self.put_lines_in(reply.more.trim_matches('\n'));
+                            true
+                        }
+                        Some(reply) => match reply.kit.filter(|_| reply.title.ends_with("a Liyab library")) {
+                            Some(index) => {
+                                self.put_lines_in(project::KIT_LIBRARIES[index].sample);
+                                true
+                            }
+                            None => false,
+                        },
+                        None => false,
+                    },
+                    // The same button on the card of a Liyab library that is open.
+                    "sample-put" => match self.studio.chosen_kit {
+                        Some(index) => {
+                            self.put_lines_in(project::KIT_LIBRARIES[index].sample);
+                            true
+                        }
+                        None => false,
+                    },
+                    key => self.act(ctx, key),
+                };
+                if !done {
+                    println!("script: no line of a menu is called `{key}`. `menus.rs` has their names.");
+                    SCRIPT_FAILED.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.script.clear();
+                    self.quitting = true;
+                }
+                self.waiting_until = self.now() + 0.2;
+            }
+            Command::Find(text) => {
+                self.find_text(&text);
+                self.waiting_until = self.now() + 0.2;
+            }
+            Command::FindHow(how) => {
+                self.find.match_case = how.contains("case");
+                self.find.whole_word = how.contains("word");
+                self.find_refresh();
+            }
+            Command::ReplaceWith(text) => {
+                self.find.with = text;
+                self.find.replacing = true;
+                self.find.open = true;
+            }
+            Command::Select(what) => {
+                self.select_by_name(&what);
+                self.waiting_until = self.now() + 0.2;
+            }
+            Command::Box(text) => self.asking_type(&text),
+            Command::BoxEnter => {
+                self.asking_enter = true;
+                self.waiting_until = self.now() + 0.2;
+            }
+            Command::BoxClose => self.asking = None,
+            Command::BoxOther => {
+                self.asking_other = true;
+                self.waiting_until = self.now() + 0.2;
+            }
+            Command::AskToSave => self.asks_to_save = true,
+            Command::TypeHere(text) => {
+                self.edits.push(crate::ui_find::Edit::Insert(text));
+                self.offer_wanted = Some(false);
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::Offer => {
+                self.offer_wanted = Some(true);
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::OfferTake(name) => {
+                self.take_offered(if name.is_empty() { None } else { Some(name.as_str()) });
+                self.waiting_until = self.now() + 0.25;
+            }
+            Command::Sketch(what, name) => {
+                self.sketch_by_name(&what, &name);
+                self.waiting_until = self.now() + 0.3;
+            }
+            Command::Break(line) => self.toggle_stop(line),
+            Command::BreakAt(line) => {
+                if !self.studio.debug.stops.contains(&line) {
+                    self.toggle_stop(line);
+                }
+            }
+            Command::RunTo(line) => self.debug_run_to(line),
+            Command::Group(name) => {
+                self.rail = Some(Rail::Examples);
+                if !self.open_groups.remove(&name) {
+                    self.open_groups.insert(name);
+                }
+            }
+            Command::NewAs(kind) => self.new_sketch_as(&kind),
             Command::NewSketch => self.new_sketch(),
             Command::OpenFile(path) => self.open_from(&path),
             Command::Save => self.save_and_say(),
@@ -2739,6 +3281,62 @@ impl App {
                 )
             }
             "window" => if self.full_screen { "full screen" } else { "window" }.to_string(),
+            // The menu that is open at the top, and every line of it. The menu of the
+            // right button in the editor is read the same way.
+            "menu" if self.menus.open.is_none() && self.looking.menu_is_open() => {
+                format!("the right button\n{}", self.menus.lines.join("\n"))
+            }
+            "menu" => self.menus.says(),
+            // The bar that finds: what is looked for, and which of how many places.
+            "find" => self.find.says(),
+            // The words the editor offers at the cursor.
+            "offer" => match &self.offering {
+                Some(offering) => offering.says(),
+                None => "nothing is offered".to_string(),
+            },
+            // The small window that asks for one thing.
+            "box" => self.asking_says(),
+            // What is selected in the editor.
+            "selection" => {
+                let (from, to) = self.workspace.selection;
+                match self.buffer.text.get(from..to) {
+                    Some(chosen) if !chosen.is_empty() => chosen.to_string(),
+                    _ => "nothing is selected".to_string(),
+                }
+            }
+            // What a script cut or copied: it has a clipboard of its own.
+            "copied" => self.copied.clone().unwrap_or_else(|| "nothing was copied".to_string()),
+            // The lines the simulator stops at.
+            "stops" => {
+                let mut lines: Vec<usize> = self.studio.debug.stops.iter().copied().collect();
+                lines.sort_unstable();
+                if lines.is_empty() {
+                    "none".to_string()
+                } else {
+                    format!(
+                        "line {}",
+                        lines.iter().map(usize::to_string).collect::<Vec<_>>().join(", line ")
+                    )
+                }
+            }
+            // The sketches of the sketchbook, by their names, in the order of the list.
+            "sketches" => {
+                let names: Vec<String> = self
+                    .sketches()
+                    .iter()
+                    .map(|path| crate::ui_find::sketch_name(path))
+                    .collect();
+                if names.is_empty() { "none".to_string() } else { names.join(", ") }
+            }
+            // The file the sketch was last packed into, and how large it is.
+            "archive" => match &self.archived {
+                Some(path) => format!(
+                    "{}, {} bytes",
+                    path.file_name().map(|name| name.to_string_lossy().to_string()).unwrap_or_default(),
+                    std::fs::metadata(path).map(|about| about.len()).unwrap_or(0)
+                ),
+                None => "nothing was archived".to_string(),
+            },
             // The file in the editor: its name, what it is and where it is kept, whether
             // it was changed since, and the files the File menu lists as recent.
             "file" => {
@@ -2781,12 +3379,37 @@ impl App {
                 },
                 self.heard.iter().map(String::as_str).collect::<Vec<_>>().join("\n")
             ),
+            // The lesson that is open: which, the step it is at, and whether what the
+            // step asks of the student has been done.
+            "lesson" => match &self.lesson {
+                Some(run) => format!(
+                    "{}, step {} of {}; {}",
+                    run.lesson.id,
+                    run.step + 1,
+                    run.lesson.steps.len(),
+                    match (&run.current().task, self.task_done()) {
+                        (None, _) => "nothing is asked",
+                        (Some(_), true) => "what it asks is done",
+                        (Some(_), false) => "what it asks is not done yet",
+                    }
+                ),
+                None => "no lesson is open".to_string(),
+            },
             // The answer in Ask: its title, what she says, and what is shown under that.
             "ask" => self
                 .studio
                 .reply
                 .as_ref()
-                .map(|r| format!("{} {} {} {}", r.title, r.text, r.also, r.more))
+                .map(|r| {
+                    format!(
+                        "{} {} {} {}{}",
+                        r.title,
+                        r.text,
+                        r.also,
+                        r.more,
+                        if r.put { "\n(these lines can be put in)" } else { "" }
+                    )
+                })
                 .unwrap_or_default(),
             // What stands in the box of Ask, where only the student types, and the
             // question the answer is to.
@@ -2817,7 +3440,13 @@ impl App {
                         .as_ref()
                         .map(|help| help.try_this.join("\n"))
                         .unwrap_or_default();
-                    format!("{}\n{means}\n{tries}", title.unwrap_or_default())
+                    let proposed = trouble
+                        .diagnostic
+                        .as_ref()
+                        .and_then(|error| error.fix.as_ref())
+                        .map(|fix| format!("\nDid you mean {}?", fix.put))
+                        .unwrap_or_default();
+                    format!("{}\n{means}\n{tries}{proposed}", title.unwrap_or_default())
                 }
                 None => String::new(),
             },
@@ -2927,8 +3556,22 @@ impl App {
         if pressed(Key::Num9) {
             self.workspace.fit_zoom = true;
         }
-        // Esc puts away what is on top first: the panel that looks inside a word, and
-        // then the editor's being alone.
+        // Esc puts away what is on top first: a menu, a small window that asks, the bar
+        // that finds, the panel that looks inside a word, and then the editor's being
+        // alone.
+        let on_top =
+            self.offering.is_some() || self.menus.open.is_some() || self.asking.is_some() || self.find.open;
+        if on_top && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            if self.offering.is_some() {
+                self.offering = None;
+            } else if self.menus.open.is_some() {
+                self.menus.close();
+            } else if self.asking.is_some() {
+                self.asking = None;
+            } else {
+                self.close_find(ctx);
+            }
+        }
         if self.looking.peek.is_some()
             && !ctx.memory(|m| m.any_popup_open())
             && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape))
@@ -2951,6 +3594,99 @@ impl App {
         }
         if ctx.input_mut(|i| i.consume_key(Modifiers::ALT, Key::ArrowLeft)) && !self.go_back() {
             self.note("There is nowhere to go back to: F12 on a word goes to where it is written.");
+        }
+        // The keys of the Edit menu and of the menu of the right button, as the Arduino
+        // IDE and the editors students go on to have them. A key with Shift is asked
+        // for before the same key without: Shift held as well is still Ctrl and the key.
+        let with_shift = |key: Key| {
+            ctx.input_mut(|input| {
+                input.consume_shortcut(&KeyboardShortcut::new(Modifiers::COMMAND | Modifiers::SHIFT, key))
+            })
+        };
+        // The cursor is where the keys work: a menu of the right button that was open
+        // has named its own place, and that is over.
+        if !ctx.is_context_menu_open() {
+            self.menus.target = None;
+        }
+        let mut wanted: Vec<&'static str> = Vec::new();
+        if with_shift(Key::O) {
+            wanted.push("symbols");
+        }
+        if with_shift(Key::I) {
+            wanted.push("libraries");
+        }
+        if with_shift(Key::M) {
+            wanted.push("monitor");
+        }
+        if with_shift(Key::G) {
+            wanted.push("find-previous");
+        } else if pressed(Key::G) {
+            wanted.push("find-next");
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::F3)) {
+            wanted.push("find-previous");
+        } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F3)) {
+            wanted.push("find-next");
+        }
+        // Ctrl+Shift+C comes from Windows as a copy, like Ctrl+C: with Shift held it is
+        // the copy for a forum.
+        let forum = ctx.input(|input| {
+            input.modifiers.shift && input.events.iter().any(|event| matches!(event, egui::Event::Copy))
+        });
+        if forum {
+            ctx.input_mut(|input| input.events.retain(|event| !matches!(event, egui::Event::Copy)));
+            wanted.push("copy-markdown");
+        }
+        if pressed(Key::T) || ctx.input_mut(|i| i.consume_key(Modifiers::ALT | Modifiers::SHIFT, Key::F)) {
+            wanted.push("format");
+        }
+        for (key, line) in [
+            (Key::Slash, "comment"),
+            (Key::L, "go-to-line"),
+            (Key::F, "find"),
+            (Key::H, "replace"),
+            (Key::E, "find-selection"),
+            (Key::CloseBracket, "indent"),
+            (Key::OpenBracket, "outdent"),
+        ] {
+            if pressed(key) {
+                wanted.push(line);
+            }
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::F2)) {
+            wanted.push("change-all");
+        } else if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F2)) {
+            wanted.push("rename");
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F9)) {
+            wanted.push("breakpoint");
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::F10)) {
+            wanted.push("run-to-line");
+        }
+        // The list of words at the cursor takes the arrows, Tab and Enter while it is
+        // open, before the editor sees them. Ctrl+Space asks for the list.
+        self.offering_keys(ctx);
+        if ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::Space)) {
+            self.offer_wanted = Some(true);
+        }
+        // Tab moves several lines in at once when several are selected, and Shift+Tab
+        // moves the lines of the cursor out, as in every editor of programs.
+        if ctx.memory(|memory| memory.has_focus(crate::ui_find::editor_id())) {
+            let (from, to) = self.workspace.selection;
+            let several = self
+                .buffer
+                .text
+                .get(from..to)
+                .is_some_and(|chosen| chosen.contains('\n'));
+            if ctx.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::Tab)) {
+                wanted.push("outdent");
+            } else if several && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
+                wanted.push("indent");
+            }
+        }
+        for line in wanted {
+            self.act(ctx, line);
         }
         // In the simulator: F8 steps over a function that is called, and Shift+F8 runs
         // to the end of the function the program is in. F10 goes on taking one step,
@@ -3003,6 +3739,7 @@ impl App {
         } else if pressed(Key::S) {
             self.save_and_say();
         }
+        // Ctrl+Shift+O, the parts of the sketch, was asked for above.
         if pressed(Key::O) {
             self.file_wanted = Some(FileWanted::Open);
         }
@@ -3111,13 +3848,21 @@ impl eframe::App for App {
             && self.studio.debug.playing
             && self.now() >= self.studio.debug.advance
         {
-            self.studio.debug.advance = self.now() + 0.48;
+            // With a line marked to stop at, Play is on its way somewhere, and goes
+            // there quickly. Without one it is there to be watched: two steps a second.
+            let pace = if self.studio.debug.stops.is_empty() { 0.48 } else { 0.09 };
+            self.studio.debug.advance = self.now() + pace;
             self.debug_step(1);
         }
 
+        self.tidying_tick(ctx);
+        if std::mem::take(&mut self.close_menus_soon) {
+            Self::close_right_button_menu(ctx);
+        }
         self.places.clear();
         let before = Instant::now();
         self.draw(ctx);
+        self.asking_window(ctx);
         self.popup(ctx);
         self.tuck_frame(ctx);
         self.cost.0 += before.elapsed().as_secs_f64();

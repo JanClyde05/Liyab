@@ -13,6 +13,7 @@
 pub mod answers;
 pub mod boards;
 pub mod debug;
+pub mod edit;
 pub mod examples;
 pub mod explain;
 pub mod flat;
@@ -24,6 +25,7 @@ pub mod placeholders;
 pub mod ports;
 pub mod project;
 pub mod runner;
+pub mod suggest;
 pub mod toolchain;
 pub mod tutor;
 pub mod uf2;

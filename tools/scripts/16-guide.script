@@ -8,12 +8,14 @@ lesson the-bar-at-the-top
 wait 1.4
 expect light logo, on the screen
 shot scratch\shots\16-light-on-the-mark.png
-# The second step is about File, and opens its menu itself once the pointer is there.
+# The second step is about the menus, and opens File itself once the pointer is there.
 next
 wait 0.4
 shot scratch\shots\16-pointer-on-its-way.png
 wait 2.4
-expect light file, on the screen
+expect light menu.file, on the screen
+wait 2.2
+expect menu New sketch [Ctrl+N]
 shot scratch\shots\16-the-file-menu-in-its-lesson.png
 # The step after it puts the menu away again: nothing was clicked to close it.
 next
@@ -96,7 +98,7 @@ expect bar Type a question in the box under Ask, and press Enter.
 shot scratch\shots\16-a-lesson-on-the-ask-tab.png
 ask what is wait_ms?
 wait 0.4
-expect bar Step 7 of 9. Read what Lia says, then press Next.
+expect bar Step 7 of 10. Read what Lia says, then press Next.
 leave
 # Ask answers from the source of the libraries: a word, and a part.
 ask what does turn_to do

@@ -1,0 +1,82 @@
+# The five menus at the top with the lists beside them, and the menu of the right button
+# in the editor, also while the simulator shows. Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.4
+expect menu closed
+menu file
+wait 0.5
+expect menu File
+expect menu New sketch [Ctrl+N]
+expect menu Close Liyab [Alt+F4]
+shot scratch\shots\23-menu-file.png
+menu edit
+wait 0.5
+expect menu Comment or uncomment [Ctrl+/]
+expect menu Auto format [Ctrl+T]
+expect menu Smaller text
+shot scratch\shots\23-menu-edit.png
+menu sketch
+wait 0.5
+expect menu Verify [Ctrl+R]
+shot scratch\shots\23-menu-sketch.png
+menu tools
+wait 0.5
+expect menu Auto format [Ctrl+T]
+expect menu Archive the sketch
+expect menu Serial plotter
+expect menu Get board info
+shot scratch\shots\23-menu-tools.png
+# The list beside a line: the boards, with the one that is chosen.
+menu tools board
+wait 0.5
+expect menu Tools > board
+shot scratch\shots\23-menu-tools-board.png
+menu help
+wait 0.5
+expect menu The menus, line by line
+expect menu About Liyab IDE
+shot scratch\shots\23-menu-help.png
+menu none
+wait 0.3
+expect menu closed
+# A line of a menu by its name: what is installed opens its list.
+do installed
+wait 0.4
+do about
+wait 0.4
+expect box Created by Jan Clyde T. Talosig
+shot scratch\shots\23-about.png
+box-close
+rail none
+wait 0.3
+# The right button on a word of the sketch.
+goto 16
+wait 0.3
+point toggle
+click right
+wait 0.5
+expect menu the right button
+expect menu Go to definition [F12]
+expect menu Rename
+expect menu Change all occurrences
+expect menu Break at line 16 [F9]
+expect menu Ask Lia about it
+expect pointer menu: toggle
+shot scratch\shots\23-right-button.png
+menu none
+wait 0.4
+expect menu closed
+# While the simulator shows, the lines that work it come first.
+debug
+advance 3
+wait 0.3
+point toggle
+click right
+wait 0.5
+expect menu Run to line 16 [Ctrl+F10]
+shot scratch\shots\23-right-button-in-debug-mode.png
+menu none
+wait 0.3
+quit

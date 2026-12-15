@@ -1,0 +1,93 @@
+id = "the-tools-menu"
+title = "Tools, line by line"
+shelf = "window"
+minutes = 7
+about = "Every line of the Tools menu from the top to the bottom: Auto format, archiving a sketch, the libraries, the serial monitor and plotter, the board and its port, what is installed, and the settings."
+sources = ["Arduino IDE 2: the Tools menu (docs.arduino.cc)", "rustfmt: the Rust style guide and how the tool applies it (rust-lang.github.io/rustfmt)", "Arduino IDE 2: the Serial Plotter (docs.arduino.cc)", "docs/research/03-guided-tutorials-in-tools.md"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Tools is the workbench of Liyab, and this lesson goes through it from its top line to its bottom one. To have something to work on, here is a sketch that blinks, and is written carelessly: look how its lines stand."
+code = "untidy"
+show = "editor"
+
+[[step]]
+say = "Auto format is the first line. It hands the sketch to rustfmt, the tool that writes Rust the way most Rust is written: where the spaces go, where a line breaks, and how far in each line stands. What the sketch does stays exactly the same."
+show = "m.format"
+act = "menu tools"
+key = "Ctrl+T"
+
+[[step]]
+say = "Now you. Choose Auto format in Tools, or press Control and T, and watch the lines straighten. Control and Z takes it back, if you liked your own way better."
+show = "menu.tools"
+check = "did:chose format"
+do = "Choose Tools, Auto format, or press Ctrl+T."
+
+[[step]]
+say = "Archive the sketch packs what is in the editor, and the project Liyab writes around it, into one zip file with the date in its name. The file is put beside your sketch, in the sketchbook. It is the thing to hand in, or to send to a friend."
+show = "m.archive"
+act = "menu tools"
+
+[[step]]
+say = "Manage libraries opens the Libraries list at the left. There are the Liyab libraries, with a card for every part, and the crates of other people that Liyab knows a version of. That list has a lesson of its own."
+show = "m.manage-libraries"
+act = "menu tools"
+key = "Ctrl+Shift+I"
+
+[[step]]
+say = "Serial monitor opens the Serial tab under the editor, and listens to the board. What your program writes with println arrives there, line by line, and a box under it sends a line back to the board."
+show = "m.monitor"
+act = "menu tools"
+key = "Ctrl+Shift+M"
+
+[[step]]
+say = "Serial plotter is for numbers. When a board writes its readings as a name, an equals sign and a number, the Serial tab draws them as lines over time. Here a board sends a temperature and a humidity. Serial plotter makes that drawing wide, and choosing it again makes it narrow."
+show = "serial"
+act = "tab serial\nhear t=24.5 h=61\nhear t=24.9 h=60\nhear t=25.4 h=58\nhear t=25.8 h=57\nhear t=25.3 h=59\nhear t=24.7 h=61"
+
+[[step]]
+say = "Board is the board the sketch is built for, and Port is where that board is plugged in. They are the same two choices as in the bar under the menus. Each opens a list beside the menu, and I name every port by what is plugged into it."
+show = "menu.beside"
+act = "menu tools port"
+
+[[step]]
+say = "Get board info asks Windows what it knows of the board on the chosen port: who made its chip, the number that is its own, and which board I take it for. The port itself is not opened, and nothing is sent. Use it when you are not sure which port is which."
+show = "m.board-info"
+act = "menu tools"
+
+[[step]]
+say = "What is installed opens the Tools list at the left: which Rust is on this computer, and the tools that each family of boards needs. When something is missing, the list says what, and the command that installs it."
+show = "m.installed"
+act = "menu tools"
+
+[[step]]
+say = "The last three are settings, each with a tick while it is on. Reduce motion stills what moves in the window. Skip the opening starts Liyab without it. And Lia's voice is whether I speak: my words stay on the screen either way."
+show = "m.voice"
+act = "menu tools"
+
+[step.quiz]
+ask = "You want to send your sketch to a classmate as one file. Which line of Tools does that?"
+choices = ["Auto format", "Archive the sketch", "Get board info"]
+right = 1
+why = "Archive the sketch packs the sketch and the project around it into one ZIP file, beside the sketch."
+
+[code.untidy]
+kit = '''
+//! A light that blinks, written carelessly, to tidy.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+let mut board = Board::start();
+      let pause=250;
+    loop {
+        board.led.on(); wait_ms(pause);
+            board.led.off();
+      wait_ms( pause );
+    }
+}
+'''

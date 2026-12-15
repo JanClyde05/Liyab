@@ -22,6 +22,7 @@ use crate::{
     boards::{self, Board},
     debug, explain, kit_guide, lessons,
     runner::Diagnostic,
+    suggest,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
@@ -57,6 +58,9 @@ pub struct Answer {
     pub manner: Manner,
     /// What could be asked next: what a button says, and the question it asks.
     pub related: Vec<(String, String)>,
+    /// Whether the lines of `more` are whole, and can be put into the sketch as they
+    /// stand.
+    pub put: bool,
 }
 
 impl Answer {
@@ -100,6 +104,7 @@ pub const SAID: &[(&str, &str)] = &[
     ("verify-first", "Press Verify first, then ask me about the first error. You can also give me the number of an error, such as E0382."),
     ("no-code", "I do not have that error number in my notes. Look at the first error in the Problems tab: the compiler says there what it found and where."),
     ("no-led", "I have no light written down for this board, so I cannot say which pin it is on. The Board tab shows what I know of its pins."),
+    ("a-near-word", "That word is written another way in the Liyab libraries. Here is the one I think you meant, how it is written, and what it does."),
     ("unknown", "I have no note on that yet, and I would rather say so than guess. Here is what I know that is nearest to it."),
     ("nothing-near", "I have no note on that yet, and I would rather say so than guess. Ask me about a word of Rust, a part, an error by its number, or your own sketch."),
 ];
@@ -199,7 +204,7 @@ const SMALL_WORDS: &[&str] = &[
     "used", "can", "could", "should", "would", "will", "and", "or", "about", "with", "be", "that",
     "at", "rust", "esp32", "lia", "explain", "make", "need", "want", "tell", "show", "give", "mean",
     "there", "have", "has", "get", "when", "which", "so", "am", "by", "as", "then", "than", "just",
-    "some", "any", "into", "from", "thing", "way", "work", "s", "t", "d", "m", "vs",
+    "some", "any", "into", "from", "thing", "way", "work", "s", "t", "d", "m", "vs", "syntax",
 ];
 
 /// Words that stand for the sketch and the board in front of the student. They are one
@@ -344,7 +349,19 @@ fn terms(text: &str) -> BTreeSet<String> {
     if kept.is_empty() {
         return words(ONLY_ASKING);
     }
-    kept
+    // A number on its own says how much and not what: "wait 2 seconds" asks about
+    // waiting, and "blink 3 times" about blinking. It is left out, unless it is all
+    // there is. A number that is part of a name, as in i2c or dht22, is not on its own.
+    let without_numbers: BTreeSet<String> = kept
+        .iter()
+        .filter(|word| !word.bytes().all(|byte| byte.is_ascii_digit()))
+        .cloned()
+        .collect();
+    if without_numbers.is_empty() {
+        kept
+    } else {
+        without_numbers
+    }
 }
 
 /// How many letters have to be changed, added or taken out to make one word of another.
@@ -512,6 +529,9 @@ const FITS: f32 = 0.32;
 const COVERS: f32 = 0.45;
 /// What scores this much is near enough to offer.
 const NEAR: f32 = 0.16;
+/// A recipe that fits this well and shares this much is what was asked for, even where
+/// the question names a part of the libraries as well.
+const RECIPE: f32 = 0.9;
 
 fn model() -> &'static Model {
     static MODEL: OnceLock<Model> = OnceLock::new();
@@ -759,6 +779,7 @@ fn note_answer(note: &'static Note) -> Answer {
         manner: note.manner,
         related: beside(note),
         voice: Some(note.voice()),
+        put: note.put,
         ..Answer::new(&note.title, &note.say)
     }
 }
@@ -832,7 +853,9 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
         };
     }
     if has(&asked, "line") {
-        let line = asked.iter().find_map(|s| s.parse::<usize>().ok());
+        let line = question
+            .split(|letter: char| !letter.is_ascii_digit())
+            .find_map(|number| number.parse::<usize>().ok());
         if line.is_some() {
             return sketch(&cx, line);
         }
@@ -869,7 +892,14 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
     let model = model();
     let mended = model.mended(&asked);
     let fits = model.fits(&mended);
-    if let Some(mut answer) = kit_answer(question) {
+    // A question that says what is to be done with a part, in nearly the words of a
+    // recipe, is answered with the lines that do it: "how do I sweep a servo" does not
+    // ask what a servo is.
+    let recipe = fits
+        .first()
+        .filter(|fit| fit.score >= RECIPE && fit.covers >= RECIPE && mended.len() >= 2)
+        .is_some_and(|fit| matches!(fit.intent, Intent::Note(note) if note.put));
+    if let Some(mut answer) = kit_answer(question, !recipe) {
         answer.related = nearest(&fits, None, 2);
         return answer;
     }
@@ -1003,7 +1033,7 @@ pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
 /// A question that names a part of the Liyab libraries, or one of their words, is
 /// answered from the source of the libraries: what the part needs, the lines that use it,
 /// and what each of its words does.
-fn kit_answer(question: &str) -> Option<Answer> {
+fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     let asked: Vec<String> = question
         .to_ascii_lowercase()
         .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '!'))
@@ -1030,6 +1060,57 @@ fn kit_answer(question: &str) -> Option<Answer> {
             }
         }
     }
+    // A piece of a program in the question, as `board.led.toggle()` is: the word that is
+    // called is its last, and the one before it says whose it is. The light and the
+    // button of the board are a Light and a Button.
+    for token in question.split_whitespace() {
+        let token = token.trim_matches(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '_' || letter == ')'));
+        let called = token.contains('(') || token.matches('.').count() >= 2 || token.contains("::");
+        if !called {
+            continue;
+        }
+        let bare = token.split('(').next().unwrap_or(token);
+        let pieces: Vec<&str> = bare
+            .split("::")
+            .flat_map(|piece| piece.split('.'))
+            .filter(|piece| !piece.is_empty())
+            .collect();
+        let Some(name) = pieces.last() else {
+            continue;
+        };
+        let mut words = kit_guide::named(name);
+        // Not a word of theirs as it is written: the one that was meant, where one is
+        // near. `board.led.color(255, 0, 0)` was meant as colour.
+        let mut written_as = None;
+        if words.is_empty() {
+            if let Some(meant) = suggest::meant(name) {
+                words = kit_guide::named(meant);
+                written_as = Some(*name);
+            }
+        }
+        if words.len() > 1 && pieces.len() >= 2 {
+            let before = pieces[pieces.len() - 2];
+            let owner = match before {
+                "led" => "Light",
+                "button" => "Button",
+                other => other,
+            };
+            let whose: Vec<&'static kit_guide::Word> = words
+                .iter()
+                .copied()
+                .filter(|word| word.owner.eq_ignore_ascii_case(owner))
+                .collect();
+            if !whose.is_empty() {
+                words = whose;
+            }
+        }
+        if !words.is_empty() {
+            return Some(match written_as {
+                Some(typed) => near_word_answer(typed, &words),
+                None => word_answer(&words),
+            });
+        }
+    }
     // A word with an underscore or an exclamation mark names itself beyond doubt, and so
     // does a question that is one word and nothing else, when it is a word of theirs.
     let alone = asked.len() == 1;
@@ -1049,6 +1130,10 @@ fn kit_answer(question: &str) -> Option<Answer> {
         return None;
     }
     // The name of a part, as its library has it or as it is sold: servo, oled, sg90.
+    // A question a recipe answers is not about the part as such.
+    if !parts {
+        return None;
+    }
     let joined = asked.join("");
     for (index, library) in KIT_LIBRARIES.iter().enumerate() {
         if library.group == KIT_BOARD_GROUP {
@@ -1153,6 +1238,25 @@ fn word_answer(words: &[&'static kit_guide::Word]) -> Answer {
         manner: Manner::Code,
         ..Answer::new(title, text).said_as(word_voice(first))
     }
+}
+
+/// A word that is nearly one of the libraries' words: she says that it is written
+/// another way, and the word that was meant is shown as it is written, with what it does.
+fn near_word_answer(typed: &str, words: &[&'static kit_guide::Word]) -> Answer {
+    let first = words[0];
+    let mut answer = word_answer(words);
+    let does = std::mem::take(&mut answer.text);
+    let rest = std::mem::take(&mut answer.also);
+    answer.title = format!("{typed} is written {}", first.name);
+    answer.text = said("a-near-word").to_string();
+    answer.also = format!(
+        "{typed} is not a word of the Liyab libraries. {} is. {does} {rest}",
+        first.name
+    )
+    .trim()
+    .to_string();
+    answer.voice = Some("ask/a-near-word".to_string());
+    answer
 }
 
 fn library_answer(index: usize, source: &str) -> Answer {
@@ -1362,7 +1466,7 @@ mod tests {
             ("how do I write an if statement", "if"),
             ("how do I repeat something ten times", "for"),
             ("how do I get out of a loop", "break"),
-            ("how do I write a function", "functions"),
+            ("how do I write a function", "how-function"),
             ("why is there no semicolon on the last line", "semicolon"),
             ("what does -> ! mean", "never"),
             ("how do I return two values", "tuples"),
@@ -1509,6 +1613,64 @@ mod tests {
         assert!(missed.is_empty(), "{} missed:\n{}", missed.len(), missed.join("\n"));
     }
 
+    /// What the owner asked for on 15 December 2026: a question about how a thing is
+    /// done is answered with the lines that do it, and those can be put into the sketch.
+    #[test]
+    fn how_a_thing_is_done_is_answered_with_lines_that_can_be_put_in() {
+        let mut missed = Vec::new();
+        for (query, id) in [
+            ("how do I turn on the led", "how-light-on"),
+            ("how to turn the light off", "how-light-on"),
+            ("how do I blink the led 3 times", "how-blink-times"),
+            ("blink five times then stop", "how-blink-times"),
+            ("how do I change the color of the led", "how-colour"),
+            ("make the led red", "how-colour"),
+            ("what is the syntax for the led color", "how-colour"),
+            ("how do I wait 2 seconds", "how-wait"),
+            ("how do I do something every second without stopping", "how-every"),
+            ("how do I count button presses", "how-count-presses"),
+            ("toggle the led when I press the button", "how-toggle-on-press"),
+            ("light on while the button is held", "how-held"),
+            ("how do I detect a long press", "how-long-press"),
+            ("how do I print a value with text", "how-print-value"),
+            ("how do I connect my own led to a pin", "how-own-led"),
+            ("how do I read a knob", "how-read-knob"),
+            ("how do I map a value to another range", "how-scale"),
+            ("how do I sweep a servo", "how-servo-sweep"),
+            ("how do I make a beep", "how-beep"),
+            ("how do I measure how long it takes", "how-measure-time"),
+            ("function that returns a value", "how-function-returns"),
+            ("how do I go through a list of values", "how-list"),
+            ("how do I average several readings", "how-average"),
+            ("ultrasonic sensor code", "how-distance"),
+            ("how do I read temperature and humidity", "how-temperature"),
+            ("how do I write text on a screen", "how-screen"),
+            ("how do I fade an led", "how-fade"),
+        ] {
+            let reply = question(query);
+            let found = reply.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).unwrap_or(&reply.title).to_string();
+            if found != id {
+                missed.push(format!("{query}: {found}, not {id}"));
+            } else if !reply.put || reply.more.trim().is_empty() {
+                missed.push(format!("{query}: nothing to put in"));
+            }
+        }
+        assert!(missed.is_empty(), "{} missed:\n{}", missed.len(), missed.join("\n"));
+        // What only explains is not put in: it is a piece, not lines that stand. The
+        // frame of a sketch is a whole sketch, and is not put inside one either.
+        assert!(!question("what is borrowing").put);
+        let frame = question("what does a sketch need");
+        assert_eq!((frame.voice.as_deref(), frame.put), (Some("ask/how-frame"), false));
+        // What a part is, is still answered from its library.
+        assert_eq!(question("How do I use the servo?").title, "Servo · a Liyab library");
+        assert_eq!(question("servo").title, "Servo · a Liyab library");
+        // Every recipe has lines, a lesson that teaches them, and words to say.
+        for note in answers::all().iter().filter(|note| note.put) {
+            assert!(note.id.starts_with("how-"), "{}", note.id);
+            assert!(!note.more.trim().is_empty() && note.lesson.is_some(), "{}", note.id);
+        }
+    }
+
     #[test]
     fn every_note_is_found_by_the_first_way_it_is_asked_for() {
         let mut missed = Vec::new();
@@ -1624,6 +1786,15 @@ mod tests {
         // And a word of theirs asked for by itself is answered for every part that has it.
         assert_eq!(question("toggle").title, "toggle · a word of 2 parts");
         assert_eq!(question("millis").title, "millis · a word of the Liyab libraries");
+
+        // A word spelt the other way is put right: the owner wrote color on 15 December
+        // 2026, and she answered with something else.
+        let near = question("board.led.color(255, 0, 0) does not work");
+        assert_eq!(near.title, "color is written colour");
+        assert!(near.more.starts_with("light.colour("), "{}", near.more);
+        assert!(near.also.starts_with("color is not a word of the Liyab libraries. colour is."), "{}", near.also);
+        assert_eq!(near.voice.as_deref(), Some("ask/a-near-word"));
+        assert_eq!(question("why is board.led.togle() an error").title, "togle is written toggle");
 
         // What is asked of the sketch and the board keeps its own answer.
         assert!(question("Why is the LED inverted?").kit.is_none());
