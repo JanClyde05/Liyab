@@ -35,7 +35,7 @@ ask servo
 wait 0.6
 expect ask Servo · a Liyab library
 shot scratch\shots\27-a-part-and-its-words.png
-# A word spelt the American way is answered with the word that was meant.
+# A British spelling is answered with the American spelling the kit uses.
 ask board.led.colour(255, 0, 0) does not work
 wait 0.6
 expect ask colour is written color
@@ -57,4 +57,39 @@ wait 0.6
 expect ask Your sketch · simulation
 expect ask Line 16: The light goes on
 shot scratch\shots\27-the-sketch-step-by-step.png
+# New clock and meter words. The old ones still work, but Lia teaches the new spelling.
+ask micsec
+wait 0.4
+expect ask micsec is written microsec
+ask meter.milliamps()
+wait 0.4
+expect ask milliamps is written milAmps
+ask meter.microAmps()
+wait 0.4
+expect ask meter.microAmps() -> Option<i32>
+ask how do I print all four bases?
+wait 0.6
+expect ask One number, four calculator keys
+expect ask dec(n), hex(n), bin(n), oct(n)
+expect ask (these lines can be put in)
+# The actual calculator lesson, and its execution in the learning debugger.
+side lia
+lesson time-and-printing
+wait 0.5
+step 6
+wait 0.5
+expect editor let start = microsec();
+step 7
+wait 1.0
+expect editor dec(n), hex(n), bin(n), oct(n)
+shot scratch\shots\27-calculator-keys.png
+debug
+wait 0.5
+run-to 13
+wait 0.3
+expect debug line 13: Print: 750 us
+run-to 17
+wait 0.3
+expect debug line 17: Print: 42 2A 101010 52
+shot scratch\shots\27-calculator-output.png
 quit

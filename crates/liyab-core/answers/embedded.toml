@@ -211,7 +211,7 @@ ask = "adc|analog|analog read|analogRead|analog input|measure voltage|potentiome
 say = "An ADC turns a voltage on a pin into a number. With twelve bits it counts from 0 to 4,095 across its range. Only some pins have one. The Liyab libraries give the answer in millivolts, or as a share of the range in thousandths, so the same sketch works on every chip."
 more = '''
 let knob = board.analog(PIN_A);
-println!("{} mV", knob.millivolts());
+println!("{} mV", knob.milVolts());
 '''
 lesson = "analog-input"
 manner = "chip"
@@ -225,7 +225,7 @@ say = "A measured value never stands quite still. Take several readings and use 
 more = '''
 let mut total = 0;
 for _ in 0..8 {
-    total += knob.millivolts();
+    total += knob.milVolts();
     wait_ms(2);
 }
 let calm = total / 8;
@@ -332,7 +332,7 @@ see = ["interrupts", "async", "millis-pattern"]
 id = "timers"
 title = "Timers"
 ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|timer interrupt|measure time|stopwatch"
-say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. milsec and micsec in the Liyab libraries read one that has run since the board started."
+say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. milsec and microsec in the Liyab libraries read one that has run since the board started."
 more = '''
 let started = milsec();
 // ...
@@ -345,7 +345,7 @@ see = ["millis-pattern", "pwm", "clock"]
 [[note]]
 id = "millis-pattern"
 title = "Doing two things without waiting"
-ask = "millis|milsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
+ask = "millis|milsec|microsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
 say = "A wait stops everything. To blink a light and still watch a button, do not wait: note the time, and each time round the loop ask whether enough has passed. The Liyab libraries have a word that keeps the time for you, Every. Past two or three jobs, async tasks say the same thing more plainly."
 more = '''
 let mut blink = Every::ms(500);
@@ -643,7 +643,7 @@ ask = "ldr|photoresistor|thermistor|potentiometer|soil moisture|gas sensor|mq2|a
 say = "Many simple sensors are a resistor that changes: with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply, and a little arithmetic or a table turns it into the thing measured."
 more = '''
 let knob = board.analog(PIN_A);
-let share = knob.per_thousand(); // 0 to 1000
+let share = knob.kilo(); // 0 to 1000
 '''
 lesson = "a-knob"
 manner = "wire"

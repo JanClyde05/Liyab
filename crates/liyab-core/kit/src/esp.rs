@@ -42,7 +42,7 @@ pub fn start() -> Option<Pixel> {
     None
 }
 
-pub fn micsec() -> u64 {
+pub fn microsec() -> u64 {
     Instant::now().duration_since_epoch().as_micros()
 }
 

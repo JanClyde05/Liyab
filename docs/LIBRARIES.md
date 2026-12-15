@@ -207,12 +207,15 @@ A voltage on a pin, in millivolts.
 A pin that measures a voltage.
 
     let mut knob = board.analog(ANALOG);
-    println!("{} mV", knob.millivolts());
+    println!("{} mV", knob.milVolts());
 
 | Written | What it does |
 |---|---|
-| `analog.millivolts() -> u32` | The voltage at the pin, in millivolts. |
-| `analog.per_thousand() -> u32` | The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure. |
+| `knob.milVolts() -> u32` | The voltage at the pin in millivolts. One volt is 1000 millivolts. |
+| `knob.microVolts() -> u32` | The pin voltage in microvolts. This changes the unit, not the precision of the pin. |
+| `knob.kilo() -> u32` | The reading on a scale of 0 to 1000. Half of the full range gives 500. |
+
+`knob.kilo()` is a scale, not a voltage. A reading of `500` is halfway. Use `knob.milVolts()` for the voltage itself. Each call takes a new reading.
 
 #### Time and printing (`println!`)
 
@@ -226,14 +229,27 @@ Waiting, the time, lines of text.
 
 | Written | What it does |
 |---|---|
+| `dec(number: impl Display) -> impl Display` | Show a number in decimal, base ten. For example, the answer for 42 is 42. |
+| `hex(number: impl UpperHex) -> impl Display` | Show an integer in hexadecimal, base sixteen. For example, 42 prints as 2A. |
+| `bin(number: impl Binary) -> impl Display` | Show an integer in binary, base two. For example, 42 prints as 101010. |
+| `oct(number: impl Octal) -> impl Display` | Show an integer in octal, base eight. For example, 42 prints as 52. |
 | `random(below: u32) -> u32` | A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret. |
 | `scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32` | Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a knob's share of full scale an angle for a servo. A number outside the first range is taken as its nearest end. |
-| `micsec() -> u64` | Microseconds since the board started. |
+| `microsec() -> u64` | Microseconds since the board started. |
 | `milsec() -> u64` | Milliseconds since the board started. |
 | `wait_us(microseconds: u32)` | Waits so many microseconds. A millionth of a second each. |
 | `wait_ms(milliseconds: u32)` | Waits so many milliseconds. A thousandth of a second each. |
 | `print!("words and {}", value)` | Writes to the serial monitor, with no new line at the end. |
 | `println!("words and {}", value)` | Writes a line to the serial monitor. |
+
+**Calculator keys.** Use the same `{}` for all four. Only the printed digits change.
+    let n = 42_u8;
+    println!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n));
+    // 42 2A 101010 52
+
+`dec(n)` is for printing. A reading in tenths has its own `reading.dec()` for math. For example, `Tenths(234).dec()` gives `23.4` as an `f32`.
+
+The helpers use Rust's number formats with no heap. For a signed negative number, hex, bin and oct show its bits: `hex(-1_i8)` prints `FF`.
 
 #### Every so often (`Every`)
 
@@ -641,7 +657,7 @@ An ADS1115: four more pins that measure a voltage, each to sixteen bits.
 
     let bus = board.i2c(SDA, SCL);
     let mut converter = Ads1115::new(&bus);
-    if let Some(millivolts) = converter.millivolts(0) {
+    if let Some(millivolts) = converter.milVolts(0) {
         println!("{} mV", millivolts);
     }
 
@@ -649,7 +665,8 @@ An ADS1115: four more pins that measure a voltage, each to sixteen bits.
 |---|---|
 | `Ads1115::new(bus: &I2c) -> Ads1115` | At the usual address, 0x48. |
 | `Ads1115::at(bus: &I2c, address: u8) -> Ads1115` | At another address: 0x49 to 0x4B, set by the ADDR pin of the chip. |
-| `ads1115.millivolts(input: u8) -> Option<i32>` | The voltage at one of the inputs A0 to A3, in millivolts, up to 4096. |
+| `converter.milVolts(input: u8) -> Option<i32>` | The voltage at input A0 to A3 in whole millivolts, rounded toward zero. |
+| `converter.microVolts(input: u8) -> Option<i32>` | The voltage at input A0 to A3 in microvolts. Each step is 125 microvolts. |
 
 #### Ina219 (`Ina219`)
 
@@ -662,7 +679,7 @@ An INA219: the voltage of a supply and the current that flows from it.
 
     let bus = board.i2c(SDA, SCL);
     let mut meter = Ina219::new(&bus);
-    if let Some(milliamps) = meter.milliamps() {
+    if let Some(milliamps) = meter.milAmps() {
         println!("{} mA", milliamps);
     }
 
@@ -670,8 +687,12 @@ An INA219: the voltage of a supply and the current that flows from it.
 |---|---|
 | `Ina219::new(bus: &I2c) -> Ina219` | At the usual address, 0x40. |
 | `Ina219::at(bus: &I2c, address: u8) -> Ina219` | At another address: 0x41, 0x44 or 0x45, set by the two address pads of the module. |
-| `ina219.millivolts() -> Option<i32>` | The voltage of the supply, in millivolts. |
-| `ina219.milliamps() -> Option<i32>` | The current, in milliamps, with the 0.1 ohm resistor the modules carry. |
+| `meter.milVolts() -> Option<i32>` | The supply voltage in millivolts. Each step is four millivolts. |
+| `meter.microVolts() -> Option<i32>` | The supply voltage in microvolts. The meter still measures in steps of 4000 microvolts. |
+| `meter.milAmps() -> Option<i32>` | Current in whole milliamps with a 0.1 ohm shunt. For small currents use microamps. |
+| `meter.microAmps() -> Option<i32>` | Current in microamps with a 0.1 ohm shunt. Each step is 100 microamps. A negative reading means that current flows the other way. |
+
+A reading of `700` microamps is `0` whole milliamps. To keep small currents, read `meter.microAmps()` directly. Do not multiply a rounded milliamp reading. With a 0.1 ohm shunt the step is 100 microamps, not one. `None` means no reading.
 
 ### Displays, sound and motion
 
@@ -878,7 +899,7 @@ It can be printed as it is, with `{}`.
 | Written | What it does |
 |---|---|
 | `value.whole() -> i32` | The part before the point. |
-| `value.as_decimal() -> f32` | The number as a fraction, for arithmetic that wants one. |
+| `value.dec() -> f32` | The reading as a decimal number for math. For example, 234 tenths gives 23.4. |
 
 #### `I2cError`
 
@@ -1041,10 +1062,10 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 | The button | 5 | Is it pressed now, was it pressed since I last asked, and wait for a press: three words, with the bouncing of the contacts already dealt with. |
 | Pins by their numbers | 7 | A lamp and a button of your own on two pins, asked for by number, and why the board hands each pin out only once. |
 | Analog input: how much, not only whether | 5 | A pin that measures a voltage: millivolts, a share of full scale, and a number taken from one range to another. |
-| Time and printing | 5 | Waiting, asking what time it is, writing lines to the serial monitor, tenths, and a number nobody can guess. |
+| Time and printing | 8 | Time a short wait, then print the same number in decimal, hex, binary and octal. |
 | A sensor in three lines | 7 | A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. |
 | Many parts on one bus | 7 | The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. |
-| The sensors: make it, read it, check it | 6 | The sixteen sensor libraries read the same way. One of them taken apart, and how to read the others off their cards. |
+| The sensors: make it, read it, check it | 8 | The sixteen sensor libraries read the same way. Read temperature and current, then check the other sensors on their cards. |
 | Displays, sound and motion | 6 | The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. |
 | What the kit does for you, and what it costs | 6 | The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. |
 | A part of your own | 6 | A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. |

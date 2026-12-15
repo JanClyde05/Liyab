@@ -117,8 +117,7 @@ const SHAPES: &[(&str, &str, &str, &str)] = &[
 
 /// Words a student brings from elsewhere, and what the libraries call the same thing:
 /// a word as Britain writes it, a word of the Arduino IDE, and the words the libraries
-/// had themselves before 15 December 2026, when the owner asked for ones that are easier
-/// to read. Those old words still build, and are offered no more.
+/// used in earlier builds. Old kit words still build but are not offered any more.
 const ELSEWHERE: &[(&str, &str)] = &[
     ("colour", "color"),
     ("centre", "center"),
@@ -127,10 +126,15 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("initialise", "initialize"),
     ("neighbour", "neighbor"),
     ("millis", "milsec"),
-    ("micros", "micsec"),
-    ("per_mille", "per_thousand"),
-    ("as_f32", "as_decimal"),
-    ("milliamperes", "milliamps"),
+    ("micros", "microsec"),
+    ("micsec", "microsec"),
+    ("per_mille", "kilo"),
+    ("per_thousand", "kilo"),
+    ("as_f32", "dec"),
+    ("as_decimal", "dec"),
+    ("milliamperes", "milAmps"),
+    ("milliamps", "milAmps"),
+    ("millivolts", "milVolts"),
     ("delay", "wait_ms"),
 ];
 
@@ -152,13 +156,17 @@ pub fn meant(typed: &str) -> Option<&'static str> {
             .flat_map(|part| part.words.iter())
             .map(|word| word.name.as_str())
     };
-    if lower.len() < 4 || names().any(|name| name.eq_ignore_ascii_case(typed)) {
+    if lower.len() < 4 || names().any(|name| name == typed) {
         return None;
+    }
+    // Rust cares about capitals, even in the middle of a unit such as milAmps.
+    if let Some(name) = names().find(|name| name.eq_ignore_ascii_case(typed)) {
+        return Some(name);
     }
     let theirs = ELSEWHERE
         .iter()
         .find(|(elsewhere, _)| lower.contains(elsewhere))
-        .map(|(elsewhere, here)| lower.replace(elsewhere, here));
+        .map(|(elsewhere, here)| lower.replace(elsewhere, &here.to_ascii_lowercase()));
     if let Some(name) = theirs.and_then(|theirs| names().find(|name| name.eq_ignore_ascii_case(&theirs))) {
         return Some(name);
     }
@@ -440,7 +448,7 @@ pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
         let theirs = ELSEWHERE
             .iter()
             .find(|(elsewhere, _)| lower.contains(elsewhere))
-            .map(|(elsewhere, here)| lower.replace(elsewhere, here));
+            .map(|(elsewhere, here)| lower.replace(elsewhere, &here.to_ascii_lowercase()));
         let mut near: Vec<(usize, Suggestion)> = all
             .iter()
             .filter(|one| !matches!(one.kind, Kind::Word | Kind::Shape))
@@ -546,6 +554,21 @@ mod tests {
     }
 
     #[test]
+    fn the_meter_offers_the_units_as_a_sketch_must_type_them() {
+        let body = "let bus = board.i2c(SDA, SCL);\n        let mut meter = Ina219::new(&bus);\n        meter.";
+        let sketch = SKETCH.replace("        board.led.\n", &format!("        {body}\n"));
+        let found = at(&sketch, "meter.", false).unwrap();
+        assert_eq!(found.of, "Ina219");
+        assert_eq!(names(&found), ["milVolts", "microVolts", "milAmps", "microAmps"]);
+        for (typed, wanted) in [("milliamperes", "milAmps"), ("millivolts", "milVolts"), ("microamps", "microAmps")] {
+            let after = format!("meter.{typed}");
+            let sketch = sketch.replace("meter.", &after);
+            let found = at(&sketch, &after, false).unwrap();
+            assert_eq!(found.items[0].put, format!("{wanted}()"));
+        }
+    }
+
+    #[test]
     fn what_is_typed_narrows_them_and_a_word_that_is_close_is_offered() {
         let text = SKETCH.replace("        board.led.\n", "        board.led.col\n");
         let found = at(&text, "board.led.col", false).unwrap();
@@ -573,11 +596,20 @@ mod tests {
         assert_eq!(meant("color"), None);
         // The words of the Arduino IDE, and the ones the libraries had before.
         assert_eq!(meant("millis"), Some("milsec"));
-        assert_eq!(meant("micros"), Some("micsec"));
+        assert_eq!(meant("micros"), Some("microsec"));
+        assert_eq!(meant("micsec"), Some("microsec"));
+        assert_eq!(meant("microsec"), None);
         assert_eq!(meant("delay"), Some("wait_ms"));
-        assert_eq!(meant("per_mille"), Some("per_thousand"));
-        assert_eq!(meant("milliamperes"), Some("milliamps"));
-        assert_eq!(meant("as_f32"), Some("as_decimal"));
+        assert_eq!(meant("per_mille"), Some("kilo"));
+        assert_eq!(meant("per_thousand"), Some("kilo"));
+        assert_eq!(meant("milliamperes"), Some("milAmps"));
+        assert_eq!(meant("milliamps"), Some("milAmps"));
+        assert_eq!(meant("milamps"), Some("milAmps"));
+        assert_eq!(meant("milAmps"), None);
+        assert_eq!(meant("microamps"), Some("microAmps"));
+        assert_eq!(meant("millivolts"), Some("milVolts"));
+        assert_eq!(meant("as_f32"), Some("dec"));
+        assert_eq!(meant("as_decimal"), Some("dec"));
         assert_eq!(meant("digitalWrite"), None);
         assert_eq!(meant("on"), None);
     }

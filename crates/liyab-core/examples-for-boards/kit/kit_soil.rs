@@ -18,7 +18,7 @@ fn main() -> ! {
     let mut board = Board::start();
     let mut probe = board.analog(ANALOG);
     loop {
-        let millivolts = probe.millivolts() as i32;
+        let millivolts = probe.milVolts() as i32;
         let percent = scale(millivolts, (DRY, WET), (0, 100));
         println!("{} mV, {} % wet", millivolts, percent);
         board.led.set(percent < 30);

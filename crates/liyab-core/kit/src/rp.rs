@@ -192,7 +192,7 @@ impl Pixel {
     }
 }
 
-pub fn micsec() -> u64 {
+pub fn microsec() -> u64 {
     Instant::now().as_micros()
 }
 
@@ -215,8 +215,8 @@ impl Write for ToComputer {
                     // The pipe is full. A monitor that is open takes the text within a
                     // moment, so it is waited for, once.
                     if !NOBODY_LISTENS.load(Ordering::Relaxed) {
-                        let from = micsec();
-                        while TO_COMPUTER.is_full() && micsec() - from < 50_000 {}
+                        let from = microsec();
+                        while TO_COMPUTER.is_full() && microsec() - from < 50_000 {}
                         if TO_COMPUTER.is_full() {
                             NOBODY_LISTENS.store(true, Ordering::Relaxed);
                         }

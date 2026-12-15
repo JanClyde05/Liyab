@@ -1,9 +1,9 @@
 id = "the-sensors"
 title = "The sensors: make it, read it, check it"
 shelf = "libraries"
-minutes = 6
-about = "The sixteen sensor libraries read the same way. One of them taken apart, and how to read the others off their cards."
-sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Aosong: DHT22 data sheet", "docs/SENSORS.md"]
+minutes = 8
+about = "The sixteen sensor libraries read the same way. Read temperature and current, then check the other sensors on their cards."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: the language reference", "docs/research/11-teaching-a-hardware-library.md", "Aosong: DHT22 data sheet", "Texas Instruments: INA219 data sheet, registers 01 and 02", "docs/SENSORS.md"]
 families = ["esp", "rp", "stm32"]
 
 [[step]]
@@ -35,6 +35,17 @@ show = "editor"
 act = "rail lessons"
 
 [[step]]
+say = "Now try a current meter. The first call reads millivolts. The second reads microamps. The capital V and A matter in Rust. A missing reading is not a zero."
+code = "meter"
+focus = [17, 18]
+mark = ["milVolts", "microAmps", "Some"]
+
+[[step]]
+say = "With a tenth of an ohm for the shunt, each step is a hundred microamps. Seven steps give seven hundred microamps. If we ask for whole milliamps instead, we get zero."
+focus = [19, 19]
+mark = ["milAmps"]
+
+[[step]]
 say = "Build it, and see that Rust accepts every word of it for your board."
 show = "verify"
 check = "builds"
@@ -42,3 +53,6 @@ do = "Press Verify."
 
 [code.dht]
 kit = "@kit-dht22"
+
+[code.meter]
+kit = "@kit-ina219"

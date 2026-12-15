@@ -10,7 +10,7 @@ use core::fmt;
 
 use embedded_hal::i2c::I2c as Bus;
 
-use crate::{micsec, wait_ms, wait_us, Pin, Tenths};
+use crate::{microsec, wait_ms, wait_us, Pin, Tenths};
 
 /// Divides and rounds to the nearest whole number.
 fn round_div(number: i64, by: i64) -> i64 {
@@ -302,8 +302,8 @@ impl Buzzer {
     /// Sounds a pitch for so many milliseconds. Nothing else happens meanwhile.
     pub fn tone(&mut self, hertz: u32, milliseconds: u32) {
         let half = 500_000 / hertz.clamp(20, 20_000);
-        let until = micsec() + u64::from(milliseconds) * 1000;
-        while micsec() < until {
+        let until = microsec() + u64::from(milliseconds) * 1000;
+        while microsec() < until {
             self.pin.high();
             wait_us(half);
             self.pin.low();
@@ -1488,15 +1488,28 @@ impl<B: Bus> Ads1115<B> {
         Ads1115 { bus, address }
     }
 
-    /// The voltage at one of the inputs A0 to A3, in millivolts, up to 4096.
-    pub fn millivolts(&mut self, input: u8) -> Option<i32> {
+    /// The voltage at input A0 to A3 in whole millivolts, rounded toward zero.
+    #[allow(non_snake_case)]
+    pub fn milVolts(&mut self, input: u8) -> Option<i32> {
+        Some(self.microVolts(input)? / 1000)
+    }
+
+    /// The voltage at input A0 to A3 in microvolts. Each step is 125 microvolts.
+    #[allow(non_snake_case)]
+    pub fn microVolts(&mut self, input: u8) -> Option<i32> {
         // Measure once: this input against ground, on the range of 4.096 V.
         let high = 0xC3 | ((input & 3) << 4);
         self.bus.write(self.address, &[0x01, high, 0x83]).ok()?;
         wait_ms(10);
         let mut raw = [0u8; 2];
         self.bus.write_read(self.address, &[0x00], &mut raw).ok()?;
-        Some(i32::from(i16::from_be_bytes(raw)) / 8)
+        Some(i32::from(i16::from_be_bytes(raw)) * 125)
+    }
+
+    /// As `milVolts`. The word was `millivolts` through build 14.
+    #[doc(hidden)]
+    pub fn millivolts(&mut self, input: u8) -> Option<i32> {
+        self.milVolts(input)
     }
 }
 
@@ -1517,26 +1530,56 @@ impl<B: Bus> Ina219<B> {
         Ina219 { bus, address }
     }
 
-    fn word(&mut self, register: u8) -> Option<i16> {
+    fn word(&mut self, register: u8) -> Option<u16> {
         let mut raw = [0u8; 2];
         self.bus.write_read(self.address, &[register], &mut raw).ok()?;
-        Some(i16::from_be_bytes(raw))
+        Some(u16::from_be_bytes(raw))
     }
 
-    /// The voltage of the supply, in millivolts.
+    /// The supply voltage in millivolts. Each step is four millivolts.
+    #[allow(non_snake_case)]
+    pub fn milVolts(&mut self) -> Option<i32> {
+        // Bits 15 to 3 of the bus register are an unsigned count, even above 16 volts.
+        Some(i32::from(self.word(0x02)? >> 3) * 4)
+    }
+
+    /// The supply voltage in microvolts. The meter still measures in steps of 4000 microvolts.
+    #[allow(non_snake_case)]
+    pub fn microVolts(&mut self) -> Option<i32> {
+        Some(self.milVolts()? * 1000)
+    }
+
+    /// Current in whole milliamps with a 0.1 ohm shunt. For small currents use microamps.
+    #[allow(non_snake_case)]
+    pub fn milAmps(&mut self) -> Option<i32> {
+        Some(self.microAmps()? / 1000)
+    }
+
+    /// Current in microamps with a 0.1 ohm shunt. Each step is 100 microamps. A negative
+    /// reading means that current flows the other way.
+    #[allow(non_snake_case)]
+    pub fn microAmps(&mut self) -> Option<i32> {
+        // Unlike the bus register, the shunt register is signed. Read before rounding:
+        // 10 microvolts across 0.1 ohm gives 100 microamps per count.
+        Some(i32::from(self.word(0x01)? as i16) * 100)
+    }
+
+    /// As `milVolts`. The word was `millivolts` through build 14.
+    #[doc(hidden)]
     pub fn millivolts(&mut self) -> Option<i32> {
-        Some((i32::from(self.word(0x02)?) >> 3) * 4)
+        self.milVolts()
     }
 
-    /// The current, in milliamps, with the 0.1 ohm resistor the modules carry.
+    /// As `milAmps`. The word was `milliamps` in build 14.
+    #[doc(hidden)]
     pub fn milliamps(&mut self) -> Option<i32> {
-        Some(i32::from(self.word(0x01)?) / 10)
+        self.milAmps()
     }
 
-    /// As `milliamps`. The word was `milliamperes` before 15 December 2026.
+    /// As `milAmps`. The word was `milliamperes` before 15 December 2026.
     #[doc(hidden)]
     pub fn milliamperes(&mut self) -> Option<i32> {
-        self.milliamps()
+        self.milAmps()
     }
 }
 
@@ -1603,6 +1646,74 @@ mod tests {
     use std::format;
 
     use super::*;
+
+    // A bus that answers one register. Check the addresses and the order of the bytes,
+    // not just the math that follows a read.
+    struct Register(u8, u8, u16);
+
+    impl embedded_hal::i2c::ErrorType for Register {
+        type Error = embedded_hal::i2c::ErrorKind;
+    }
+
+    impl Bus for Register {
+        fn transaction(
+            &mut self,
+            address: u8,
+            operations: &mut [embedded_hal::i2c::Operation<'_>],
+        ) -> Result<(), Self::Error> {
+            use embedded_hal::i2c::Operation::{Read, Write};
+            if address != self.0 {
+                return Err(embedded_hal::i2c::ErrorKind::Other);
+            }
+            match operations {
+                [Write(config)] => assert_eq!(*config, &[0x01, 0xE3, 0x83]), // ADS1115 input A2
+                [Write(index), Read(bytes)] => {
+                    assert_eq!(*index, &[self.1]);
+                    bytes.copy_from_slice(&self.2.to_be_bytes());
+                }
+                _ => panic!("unexpected bus operation"),
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn the_current_keeps_its_sign_and_its_tenths_of_a_milliamp() {
+        for (raw, microamps, milliamps) in [(0_i16, 0, 0), (7, 700, 0), (-17, -1700, -1), (123, 12300, 12)] {
+            let mut meter = Ina219::new(Register(0x40, 0x01, raw as u16));
+            assert_eq!(meter.microAmps(), Some(microamps));
+            assert_eq!(meter.milAmps(), Some(milliamps));
+            assert_eq!(meter.milliamps(), meter.milAmps());
+            assert_eq!(meter.milliamperes(), meter.milAmps());
+        }
+        let mut missing = Ina219::new(Register(0x41, 0x01, 0));
+        assert_eq!(missing.microAmps(), None);
+        assert_eq!(missing.milAmps(), None);
+        assert_eq!(missing.milVolts(), None);
+        assert_eq!(missing.microVolts(), None);
+    }
+
+    #[test]
+    fn supply_volts_are_unsigned_and_ignore_the_status_bits() {
+        let mut meter = Ina219::new(Register(0x40, 0x02, (6000 << 3) | 3));
+        assert_eq!(meter.milVolts(), Some(24_000));
+        assert_eq!(meter.microVolts(), Some(24_000_000));
+        assert_eq!(meter.millivolts(), meter.milVolts());
+    }
+
+    #[test]
+    fn the_converter_does_not_throw_away_fractions_of_a_millivolt() {
+        let mut adc = Ads1115::new(Register(0x48, 0x00, 11));
+        assert_eq!(adc.microVolts(2), Some(1375));
+        assert_eq!(adc.milVolts(2), Some(1));
+        assert_eq!(adc.millivolts(2), adc.milVolts(2));
+        let mut below_zero = Ads1115::new(Register(0x48, 0x00, (-3_i16) as u16));
+        assert_eq!(below_zero.microVolts(2), Some(-375));
+        assert_eq!(below_zero.milVolts(2), Some(0));
+        let mut missing = Ads1115::new(Register(0x49, 0x00, 0));
+        assert_eq!(missing.microVolts(2), None);
+        assert_eq!(missing.milVolts(2), None);
+    }
 
     #[test]
     fn a_dht22_is_read_as_its_data_sheet_reads_it() {

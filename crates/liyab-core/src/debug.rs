@@ -177,7 +177,7 @@ pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace>
         scopes: vec![],
         calls: vec![],
         trace: Trace::default(),
-        ms: 0,
+        elapsed_us: 0,
         level: None,
         output: None,
         was_down: false,
@@ -203,7 +203,7 @@ struct Machine<'a> {
     scopes: Vec<BTreeMap<String, Value>>,
     calls: Vec<(String, usize)>,
     trace: Trace,
-    ms: u64,
+    elapsed_us: u64,
     level: Option<bool>,
     output: Option<String>,
     /// Whether the button was down when the kit was last asked for a press.
@@ -279,6 +279,14 @@ fn not_known(what: &str) -> String {
 }
 
 impl<'a> Machine<'a> {
+    fn wait(&mut self, line: usize, n: u64, unit: &str) -> Sim<Value> {
+        let scale = if unit == "ms" { 1000 } else { 1 };
+        let us = n.checked_mul(scale).ok_or("Clock overflow.")?;
+        self.elapsed_us = self.elapsed_us.checked_add(us).ok_or("Clock overflow.")?;
+        self.mark(line, format!("Wait {n} {unit}"))?;
+        Ok(Unit)
+    }
+
     fn pressed(&self) -> bool {
         let now = self.trace.frames.len();
         self.input
@@ -334,7 +342,7 @@ impl<'a> Machine<'a> {
             effect,
             locals: locals.into_iter().collect(),
             stack,
-            ms: self.ms,
+            ms: self.elapsed_us / 1000,
             led,
         });
         Ok(())
@@ -644,16 +652,28 @@ impl<'a> Machine<'a> {
                     "wait_ms" | "wait_us" => {
                         let n = self.eval(c.args.first().ok_or("Missing time.")?)?.number()?;
                         let n = u64::try_from(n).map_err(|_| "Negative time.")?;
-                        let (unit, ms) = if name == "wait_ms" { ("ms", n) } else { ("us", n / 1000) };
-                        self.ms = self.ms.checked_add(ms).ok_or("Clock overflow.")?;
-                        self.mark(line, format!("Wait {n} {unit}"))?;
-                        Ok(Unit)
+                        self.wait(line, n, if name == "wait_ms" { "ms" } else { "us" })
                     }
-                    // `millis` and `micros` were the words before 15 December 2026.
-                    "milsec" | "millis" => Ok(Int(i64::try_from(self.ms).map_err(|_| "Clock overflow.")?, 0)),
-                    "micsec" | "micros" => {
-                        let us = self.ms.checked_mul(1000).ok_or("Clock overflow.")?;
-                        Ok(Int(i64::try_from(us).map_err(|_| "Clock overflow.")?, 0))
+                    // Only the display rounds down to milliseconds. Two short waits add up.
+                    "milsec" | "millis" => Ok(Int((self.elapsed_us / 1000) as i64, 0)),
+                    "microsec" | "micsec" | "micros" => {
+                        Ok(Int(i64::try_from(self.elapsed_us).map_err(|_| "Clock overflow.")?, 0))
+                    }
+                    "dec" | "hex" | "bin" | "oct" if !self.funcs.contains_key(&name) => {
+                        if c.args.len() != 1 {
+                            return Err(format!("{name} needs one number."));
+                        }
+                        let n = self.eval(&c.args[0])?.number()?;
+                        if n < 0 && name != "dec" {
+                            // The simulator does not track the width of signed integers.
+                            return Err("Use a nonnegative number for this base in Debug.".into());
+                        }
+                        Ok(Text(match name.as_str() {
+                            "hex" => format!("{n:X}"),
+                            "bin" => format!("{n:b}"),
+                            "oct" => format!("{n:o}"),
+                            _ => n.to_string(),
+                        }))
                     }
                     "Output::new" | "Input::new" => {
                         let Some(Expr::Field(f)) = c.args.first() else {
@@ -769,9 +789,7 @@ impl<'a> Machine<'a> {
                     (Delay, "delay_millis") => {
                         let n =
                             u64::try_from(arg(&args)?.number()?).map_err(|_| "Negative time.")?;
-                        self.ms = self.ms.checked_add(n).ok_or("Clock overflow.")?;
-                        self.mark(line, format!("Wait {n} ms"))?;
-                        Ok(Unit)
+                        self.wait(line, n, "ms")
                     }
                     (Int(n, bits), "wrapping_add") if *bits > 0 => {
                         let amount = arg(&args)?.number()?;
@@ -1009,6 +1027,29 @@ mod tests {
     }
 
     #[test]
+    fn small_waits_and_the_four_bases_are_visible_in_debug() {
+        let source = r#"use liyab::prelude::*;
+#[entry]
+fn main() -> ! {
+    let _board = Board::start();
+    wait_us(750);
+    println!("{} {}", milsec(), microsec());
+    wait_us(375);
+    println!("{} {} {} {}", milsec(), microsec(), micsec(), micros());
+    let n = 42_u8;
+    println!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n));
+    loop {
+        wait_ms(1000);
+    }
+}"#;
+        let t = trace(source, c3(), &[]).unwrap();
+        let output: Vec<_> = t.frames.iter()
+            .filter_map(|f| Some((f.ms, f.effect.strip_prefix("Print: ")?)))
+            .collect();
+        assert_eq!(output, [(0, "0 750"), (1, "1 1125 1125 1125"), (1, "42 2A 101010 52")]);
+    }
+
+    #[test]
     fn the_words_of_before_15_december_2026_are_stepped_as_the_new_ones() {
         // `millis`, `micros` and `colour` were the words until the owner asked for ones
         // that read more easily. A sketch written with them is stepped through alike.
@@ -1018,10 +1059,12 @@ mod tests {
                 "use liyab::prelude::*;\n#[entry]\nfn main() -> ! {{\n    let mut board = Board::start();\n    wait_ms(250);\n    let now = {clock}();\n    let fine = {micro}();\n    board.led.{color}(0, 9, 0);\n    loop {{\n        wait_ms(10);\n    }}\n}}\n"
             )
         };
-        let new = trace(&sketch("milsec", "micsec", "color"), board, &[]).unwrap();
+        let new = trace(&sketch("milsec", "microsec", "color"), board, &[]).unwrap();
+        let previous = trace(&sketch("milsec", "micsec", "color"), board, &[]).unwrap();
         let old = trace(&sketch("millis", "micros", "colour"), board, &[]).unwrap();
         let said = |t: &Trace| t.frames.iter().take(8).map(|f| f.effect.clone()).collect::<Vec<_>>();
         assert_eq!(said(&new), said(&old));
+        assert_eq!(said(&new), said(&previous));
         assert!(said(&new).contains(&"now = 250".to_string()), "{:?}", said(&new));
         assert!(said(&new).contains(&"fine = 250000".to_string()), "{:?}", said(&new));
         assert!(said(&new).contains(&"The light shows red 0, green 9, blue 0".to_string()), "{:?}", said(&new));

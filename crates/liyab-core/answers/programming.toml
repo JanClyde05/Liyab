@@ -47,6 +47,11 @@ title = "Binary and hexadecimal"
 ask = "binary|hexadecimal|hex|convert binary|convert hex|base 2|base 16|what is 0xFF|bits to number|decimal to binary"
 say = "Binary writes a number with two digits, each one bit: 1 0 1 0 is eight plus two, which is ten. Hexadecimal packs four bits into one digit, 0 to 9 and then A to F, so a byte is exactly two digits: FF is 255. Addresses and registers are given in hexadecimal because the bits can be read straight off."
 more = '''
+let n = 42_u8;
+println!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n));
+// 42 2A 101010 52. The value of n has not changed.
+
+// Ordinary Rust with padding:
 let value = 0xA5;          // 1010 0101, or 165
 println!("{:08b} {:02x} {}", value, value, value);
 '''

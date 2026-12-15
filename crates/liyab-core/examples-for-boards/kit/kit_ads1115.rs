@@ -15,8 +15,8 @@ fn main() -> ! {
     let mut converter = Ads1115::new(&bus);
     loop {
         for input in 0..4 {
-            match converter.millivolts(input) {
-                Some(millivolts) => print!("A{}: {} mV   ", input, millivolts),
+            match converter.microVolts(input) {
+                Some(microvolts) => print!("A{}: {} uV   ", input, microvolts),
                 None => print!("A{}: no answer   ", input),
             }
         }

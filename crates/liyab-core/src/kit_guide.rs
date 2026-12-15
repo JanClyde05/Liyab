@@ -123,6 +123,9 @@ pub fn handle(owner: &str) -> String {
     match owner {
         "I2c" => return "bus".to_string(),
         "Tenths" => return "value".to_string(),
+        "Analog" => return "knob".to_string(),
+        "Ads1115" => return "converter".to_string(),
+        "Ina219" => return "meter".to_string(),
         "Climate" | "Weather" | "Motion" => return "reading".to_string(),
         "IrCode" => return "code".to_string(),
         _ => {}
@@ -483,6 +486,30 @@ pub fn as_document() -> String {
         text += "\n";
         let words: Vec<&Word> = words_of(library).iter().collect();
         text += &table(&words);
+        match library.word {
+            "println!" => {
+                text += "\n**Calculator keys.** Use the same `{}` for all four. Only the printed digits change.\n";
+                text += &indented(concat!(
+                    "let n = 42_u8;\n",
+                    "println!(\"{} {} {} {}\", dec(n), hex(n), bin(n), oct(n));\n",
+                    "// 42 2A 101010 52",
+                ));
+                text += "\n`dec(n)` is for printing. A reading in tenths has its own `reading.dec()` for math. ";
+                text += "For example, `Tenths(234).dec()` gives `23.4` as an `f32`.\n";
+                text += "\nThe helpers use Rust's number formats with no heap. For a signed negative number, ";
+                text += "hex, bin and oct show its bits: `hex(-1_i8)` prints `FF`.\n";
+            }
+            "Analog" => {
+                text += "\n`knob.kilo()` is a scale, not a voltage. A reading of `500` is halfway. ";
+                text += "Use `knob.milVolts()` for the voltage itself. Each call takes a new reading.\n";
+            }
+            "Ina219" => {
+                text += "\nA reading of `700` microamps is `0` whole milliamps. To keep small currents, ";
+                text += "read `meter.microAmps()` directly. Do not multiply a rounded milliamp reading. ";
+                text += "With a 0.1 ohm shunt the step is 100 microamps, not one. `None` means no reading.\n";
+            }
+            _ => {}
+        }
         for given in given_by(library) {
             text += &format!("\nIt gives a `{}`: see section 4.\n", given.name);
         }
@@ -617,8 +644,23 @@ mod tests {
         assert_eq!(written("I2cError", "NoAnswer"), "I2cError::NoAnswer");
         assert_eq!(written("", "wait_ms"), "wait_ms(milliseconds: u32)");
         assert_eq!(written("", "milsec"), "milsec() -> u64");
-        // The words of before 15 December 2026 still build, and are not shown.
-        for (owner, word) in [("", "millis"), ("", "micros"), ("Light", "colour"), ("Light", "has_colour"), ("Analog", "per_mille")] {
+        assert_eq!(written("", "microsec"), "microsec() -> u64");
+        assert_eq!(written("Analog", "kilo"), "knob.kilo() -> u32");
+        assert_eq!(written("Tenths", "dec"), "value.dec() -> f32");
+        assert_eq!(written("Ina219", "microAmps"), "meter.microAmps() -> Option<i32>");
+        assert_eq!(written("Ads1115", "milVolts"), "converter.milVolts(input: u8) -> Option<i32>");
+        for word in ["dec", "hex", "bin", "oct"] {
+            assert!(written("", word).ends_with(" -> impl Display"));
+        }
+        // The old spellings still build, but do not clutter cards and suggestions.
+        for (owner, word) in [
+            ("", "millis"), ("", "micros"), ("", "micsec"),
+            ("Light", "colour"), ("Light", "has_colour"),
+            ("Analog", "per_mille"), ("Analog", "per_thousand"), ("Analog", "millivolts"),
+            ("Tenths", "as_decimal"), ("Tenths", "as_f32"),
+            ("Ina219", "milliamps"), ("Ina219", "milliamperes"),
+            ("Ina219", "millivolts"), ("Ads1115", "millivolts"),
+        ] {
             assert!(part(owner).unwrap().words.iter().all(|one| one.name != word), "{word}");
         }
         assert_eq!(written("", "println!"), "println!(\"words and {}\", value)");

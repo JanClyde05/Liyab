@@ -418,6 +418,7 @@ title = "Printing values: {} and {:?}"
 ask = "print|println|format|curly braces|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding"
 say = "println! puts each value where a pair of braces stands in the text. A colon and a question mark inside the braces print the form made for programmers, which every list and Option has. Other marks after the colon say how: pad with zeros, write in hexadecimal, or write in binary. The lines below show each."
 more = '''
+println!("{} {} {} {}", dec(42), hex(42), bin(42), oct(42));
 println!("t={} h={}", temperature, humidity);
 println!("{:?}", reading);
 println!("{:02}:{:02}", hour, minute);

@@ -18,7 +18,7 @@ fn main() -> ! {
     let mut probe = board.analog(ANALOG);
     let mut buzzer = Buzzer::new(board.pin(PIN_A));
     loop {
-        let percent = scale(probe.millivolts() as i32, (DRY, WET), (0, 100));
+        let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));
         println!("{} % wet", percent);
         if percent < 25 {
             // Two short beeps, and the light, until somebody waters it.

@@ -12,12 +12,14 @@ code = "knob"
 focus = [13, 13]
 
 [[step]]
-say = "Millivolts gives the voltage in thousandths of a volt. A chip that runs on three point three volts measures from zero up to about that."
+say = "Use milVolts to read the pin in thousandths of a volt. Use microVolts for millionths. Changing the unit does not make the pin more precise."
 focus = [15, 15]
+mark = ["milVolts"]
 
 [[step]]
-say = "Per thousand gives the same reading as a share of full scale, from zero to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned."
+say = "Kilo means a thousand. Here, kilo reads the knob on a scale from zero to a thousand. Halfway gives five hundred, not five hundred millivolts."
 focus = [17, 17]
+mark = ["kilo"]
 
 [[step]]
 say = "Here the share sets how long the light waits. The knob is the speed."

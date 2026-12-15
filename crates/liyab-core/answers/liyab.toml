@@ -156,7 +156,7 @@ pin.high();                         // digitalWrite(A, HIGH)
 let down = board.input_pullup(PIN_B).is_low();
 wait_ms(500);                       // delay(500)
 let now = milsec();
-let volts = board.analog(PIN_C).millivolts();
+let millivolts = board.analog(ANALOG).milVolts();
 println!("{}", volts);             // Serial.println(volts)
 '''
 lesson = "pins-by-number"

@@ -88,7 +88,7 @@ impl Pixel {
     pub fn show(&mut self, _red: u8, _green: u8, _blue: u8) {}
 }
 
-pub fn micsec() -> u64 {
+pub fn microsec() -> u64 {
     Instant::now().as_micros()
 }
 

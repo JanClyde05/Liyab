@@ -1157,9 +1157,9 @@ mod tests {
         // In lib.rs, wait_ms is written with the word of the chip underneath it.
         let lib = index.text("lib.rs");
         let wait = lib.find("pub fn wait_ms").expect("the library has wait_ms");
-        let inside = lib[wait..].find("micsec()").expect("wait_ms reads the clock") + wait;
+        let inside = lib[wait..].find("microsec()").expect("wait_ms reads the clock") + wait;
         let found = find(&index, "lib.rs", inside).unwrap();
-        assert_eq!(found.word, "micsec");
+        assert_eq!(found.word, "microsec");
         assert_eq!(found.definitions.len(), 1);
         assert_eq!(found.definitions[0].file, "lib.rs", "its own file is looked in first");
         // And what lib.rs asks of the chip is found in the file for this chip.

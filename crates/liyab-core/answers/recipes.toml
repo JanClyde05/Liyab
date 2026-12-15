@@ -256,12 +256,12 @@ see = ["button", "pull-up", "how-own-led"]
 id = "how-read-knob"
 title = "Reading a knob"
 ask = "read a knob|read a potentiometer|get the value of a pot|read an analog pin|how to read a voltage|knob value|analog value of a pin|read the adc"
-say = "Ask the board for an analog pin, and ask that for its millivolts, or for its share of full scale from 0 to 1000. Only some pins can measure: ANALOG names one that can on your board. The middle leg of the knob goes to that pin and its outer legs to 3V3 and ground."
+say = "Ask the board for an analog pin. Use milVolts for its voltage, or kilo for its position from zero to a thousand. Halfway is five hundred. Wire the middle leg of a knob to the analog pin and the outside legs to the supply and ground."
 more = '''
 let mut knob = board.analog(ANALOG);
 loop {
-    let millivolts = knob.millivolts();
-    let share = knob.per_thousand();
+    let millivolts = knob.milVolts();
+    let share = knob.kilo();
     println!("{} mV, {} of 1000", millivolts, share);
     wait_ms(200);
 }
@@ -343,8 +343,8 @@ see = ["pwm", "tuples", "for"]
 [[note]]
 id = "how-measure-time"
 title = "Measuring how long something takes"
-ask = "measure how long it takes|stopwatch|seconds since the board started|time a piece of code|stopwatch code|how many milliseconds passed|elapsed time since|time between two events|how long since the start"
-say = "milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. micsec does the same in millionths of a second, for what is over in a blink."
+ask = "measure how long it takes|stopwatch|seconds since the board started|time a piece of code|stopwatch code|how many milliseconds passed|elapsed time since|time between two events|how long since the start|time in microseconds|measure microseconds"
+say = "milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. microsec does the same in millionths of a second, for what is over in a blink."
 more = '''
 let began = milsec();
 wait_ms(250); // the thing that is timed
@@ -496,7 +496,7 @@ more = '''
 let mut knob = board.analog(ANALOG);
 let mut sum = 0;
 for _ in 0..8 {
-    sum += knob.millivolts();
+    sum += knob.milVolts();
     wait_ms(5);
 }
 let average = sum / 8;
@@ -515,7 +515,7 @@ say = "A light that goes on above a level and off below the same level flickers 
 more = '''
 let mut sensor = board.analog(ANALOG);
 loop {
-    let dark = sensor.per_thousand();
+    let dark = sensor.kilo();
     if dark > 600 {
         board.led.on();
     } else if dark < 500 {
@@ -854,3 +854,37 @@ fn main() -> ! {
 lesson = "your-first-light"
 manner = "code"
 see = ["entry", "no-std", "arduino-sketch"]
+
+[[note]]
+id = "how-four-bases"
+title = "One number, four calculator keys"
+ask = "calculator keys|number bases|four bases|print all bases|print decimal hex binary octal|dec hex bin oct|show a byte in four bases|calculator display"
+say = "These four words change how a number prints. They do not change the number. Try forty two, then change it to fifteen. In hexadecimal, fifteen takes just one digit, the letter F."
+more = '''
+let n = 42_u8;
+println!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n));
+// Decimal 42, hex 2A, binary 101010, octal 52.
+'''
+put = true
+lesson = "time-and-printing"
+manner = "count"
+see = ["hex-binary", "numbers-written", "format"]
+
+[[note]]
+id = "how-measure-current"
+title = "Measure small currents with an INA219"
+ask = "measure current|read current in microamps|read a current sensor|current meter code|how to measure milliamps|INA219 current code|why zero milliamps|read small currents|milAmps vs microAmps|milAmps different from microAmps"
+say = "With a tenth of an ohm across the meter inputs, each step is a hundred microamps. Use microAmps before rounding. Seven steps are seven hundred microamps, but zero whole milliamps. No answer from the meter is different from a zero reading."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let mut meter = Ina219::new(&bus);
+match meter.microAmps() {
+    Some(current) => println!("{} uA", current),
+    None => println!("Check the meter and the wires"),
+}
+// If you only want whole milliamps, use meter.milAmps().
+'''
+put = true
+lesson = "the-sensors"
+manner = "code"
+see = ["how-read-knob"]

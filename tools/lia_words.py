@@ -151,6 +151,15 @@ def speak_as(text):
     """A caption as it is given to the voice. The two names stay as they are written."""
     for written, spoken in SAID:
         text = text.replace(written, spoken)
+    # A calculator's 2A is two A, not two amps. Say each digit in a nondecimal
+    # result before the unit pass, without changing real measurements like 2 A.
+    if re.search(r'\b(?:hexadecimal|binary|octal), base ', text):
+        digits = 'zero one two three four five six seven eight nine'.split()
+
+        def read_digits(match):
+            return ' '.join(digits[int(ch)] if ch.isdigit() else ch for ch in match[0])
+
+        text = re.sub(r'(?<=prints as )[0-9A-F]+\b', read_digits, text)
     # 0x76 is said hex seven six: figure by figure, as an address is read out.
     text = re.sub(r'\b0x([0-9A-Fa-f]+)\b', lambda m: 'hex ' + ' '.join(m.group(1).upper()), text)
     for unit, name in UNITS:

@@ -20,7 +20,7 @@ fn main() -> ! {
     let mut sensor = board.analog(ANALOG);
     let mut lamp = Light::at(board.pin(PIN_A));
     loop {
-        let brightness = sensor.per_thousand();
+        let brightness = sensor.kilo();
         if brightness < DARK {
             lamp.on();
         } else if brightness > BRIGHT {

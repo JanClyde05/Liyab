@@ -6090,16 +6090,16 @@
   "alike": 1.0
  },
  "analog-input/1": {
-  "mark": "ebbc189f238800f3719e",
-  "heard": "millivolts gives the voltage in thousandths of a volt. A chip that runs on 3.3 volts measures from zero up to about that.",
+  "mark": "9403a028c4f95a105b83",
+  "heard": "Use millivolts to read the pin in thousandths of a volt. Use microvolts for millionths. Changing the unit does not make the pin more precise.",
   "by": "small.en",
-  "alike": 0.969
+  "alike": 0.991
  },
  "analog-input/2": {
-  "mark": "6073c6b973e9e5822acd",
-  "heard": "Per thousand gives the same reading as a share of full scale, from zero to a thousand. That is the one to use when you do not care about volts, only about how far the knob is turned.",
+  "mark": "517260875be7bc6c9165",
+  "heard": "Kilo means a thousand. Here, Kilo reads the knob on a scale from zero to a thousand. Halfway gives 500, not 500 millivolts.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.908
  },
  "analog-input/3": {
   "mark": "5ec9bde9021233a4ac6a",
@@ -6126,10 +6126,10 @@
   "alike": 1.0
  },
  "time-and-printing/0": {
-  "mark": "06c49789ad9113f57b87",
-  "heard": "Four words tell time. Wait MS waits so many thousandths of a second, and wait US so many millionths. Milsec and Mixec say how long the board has been running. Milsec in thousandths of a second, Mixec in millionths.",
+  "mark": "6e6e7dbe38f0e83159df",
+  "heard": "Weight MS waits in milliseconds. Weight US waits in microseconds. To read the clock without waiting, call MILSEC for milliseconds or microSEC for microseconds.",
   "by": "small.en",
-  "alike": 0.982
+  "alike": 0.969
  },
  "time-and-printing/1": {
   "mark": "16d47864ef3c1658b6a5",
@@ -6144,10 +6144,10 @@
   "alike": 0.986
  },
  "time-and-printing/3": {
-  "mark": "288c8ac761a8d87969ef",
-  "heard": "Chips count in whole numbers quickly and in fractions slowly. So the libraries give a temperature in tenths. Twenty-three point four is kept as two hundred and thirty-four and prints as twenty-three point four.",
+  "mark": "fdcb54417693abe2b3ec",
+  "heard": "A temperature kept in tenths prints with a decimal point. For math, call dec after the dot on that reading. For example, 234 tenths becomes 23.4.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.934
  },
  "time-and-printing/4": {
   "mark": "3e5ee32aefaab2838b76",
@@ -6156,10 +6156,10 @@
   "alike": 1.0
  },
  "time-and-printing/5": {
-  "mark": "8d1fdb235b721cbf1449",
-  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "mark": "023677b2b85eacc71609",
+  "heard": "Try a stopwatch. Read microsec, wait 750 microseconds, then read it again. Subtract the start time. On a real chip, the calls themselves can take a little time too.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.963
  },
  "the-sensors/0": {
   "mark": "b5fb4875f6e5ef98d5b8",
@@ -6198,8 +6198,8 @@
   "alike": 1.0
  },
  "the-sensors/6": {
-  "mark": "302400237f9ea76ff368",
-  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "mark": "4d039609b069afa8ce7d",
+  "heard": "Now try a current meter. The first call reads millivolts. The second reads microamps. The capital V and a matter in rust. A missing reading is not a zero.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8160,10 +8160,10 @@
   "alike": 1.0
  },
  "ask/timers": {
-  "mark": "3793be4d69052ea64b74",
-  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. MILSEC and MIXEC in the Liab libraries read one that has run since the board started.",
+  "mark": "ad37c775889204fef641",
+  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. Milsec and Microsec in the LIAB libraries read one that has run since the board started.",
   "by": "small.en",
-  "alike": 0.993
+  "alike": 1.0
  },
  "ask/millis-pattern": {
   "mark": "9be580aac201a81515a9",
@@ -9605,12 +9605,6 @@
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-analog-millivolts": {
-  "mark": "703c61f5ca5da08b9bf3",
-  "heard": "The voltage at the pin in millivolts.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "ask/word-board-led": {
   "mark": "42869e829bb7b4f7f3d1",
   "heard": "The light on the board, where a board has no light of its own, an LED you put on the pin LED.",
@@ -10301,12 +10295,6 @@
   "by": "small.en",
   "alike": 0.971
  },
- "ask/word-ads1115-millivolts": {
-  "mark": "f54360566a3c765760c6",
-  "heard": "The voltage at one of the inputs is 0 to a 3, in millivolts, up to 4096.",
-  "by": "small.en",
-  "alike": 0.97
- },
  "ask/word-ina219-new": {
   "mark": "6214a94ecb258713e8ef",
   "heard": "at the usual address, hex four zero.",
@@ -10318,12 +10306,6 @@
   "heard": "Add another address, hex four one, hex four four, or hex four five, set by the two address pads of the module.",
   "by": "small.en",
   "alike": 0.977
- },
- "ask/word-ina219-millivolts": {
-  "mark": "1b00f6dcbf89e24cb1a4",
-  "heard": "the voltage of the supply in millivolts.",
-  "by": "small.en",
-  "alike": 1.0
  },
  "ask/word-lm75-new": {
   "mark": "4569ec9e5182be3f0025",
@@ -11094,10 +11076,10 @@
   "alike": 1.0
  },
  "ask/how-read-knob": {
-  "mark": "1c6e75d9ef9f769df054",
-  "heard": "Ask the board for an analog pin, and ask that for its millivolts, or for its share of full scale from 0 to 1000. Only some pins can measure. Analog names one that can on your board. The middle leg of the knob goes to that pin, and its outer legs to 3V3 and ground.",
+  "mark": "822c5e710d000d4fd713",
+  "heard": "Ask the board for an analog pin. Use mill volts for its voltage or kilo for its position from zero to 1,000. Halfway is 500. Wire the middle leg of a knob to the analog pin and the outside legs to the supply and ground.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.933
  },
  "ask/how-scale": {
   "mark": "0097cc33eb8bdf949d3d",
@@ -11124,10 +11106,10 @@
   "alike": 0.997
  },
  "ask/how-measure-time": {
-  "mark": "c5964e2e66008178e4ba",
-  "heard": "Milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. MixSec does the same in millionths of a second for what is over in a blink.",
+  "mark": "7a31dee810f010a5a1c4",
+  "heard": "Milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. Microsec does the same in millionths of a second for what is over in a blink.",
   "by": "small.en",
-  "alike": 0.995
+  "alike": 1.0
  },
  "ask/how-function": {
   "mark": "217af4e772fd90a5055c",
@@ -11327,23 +11309,11 @@
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-alone-micsec": {
-  "mark": "1c5424dfc597a1c0e20e",
-  "heard": "microseconds since the board started.",
-  "by": "small.en",
-  "alike": 1.0
- },
  "ask/word-alone-milsec": {
   "mark": "75c8223ba6301668d509",
   "heard": "Milliseconds since the board started.",
   "by": "small.en",
   "alike": 1.0
- },
- "ask/word-tenths-asdecimal": {
-  "mark": "ab9fbc2e39c20ef38f92",
-  "heard": "the number as a fraction, for a arithmetic that wants one.",
-  "by": "small.en",
-  "alike": 0.989
  },
  "ask/word-light-hascolor": {
   "mark": "a4b28029813e7eb03be0",
@@ -11357,15 +11327,135 @@
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-analog-perthousand": {
-  "mark": "2a8f5ceaac8e033e3663",
-  "heard": "The voltage as a share of full scale. Zero for nothing, 1000 for all the pin can measure.",
+ "time-and-printing/6": {
+  "mark": "04cb56c2f50c04634225",
+  "heard": "Think of the four keys on a calculator. The first shows decimal, then hexadecimal, binary, and octal. It is the same number each time. The keys only change how it looks.",
   "by": "small.en",
   "alike": 1.0
  },
- "ask/word-ina219-milliamps": {
-  "mark": "55c747a5f932f41f6911",
-  "heard": "The current in milliamps with the 0.1 ohm resistor the modules carry.",
+ "time-and-printing/7": {
+  "mark": "d36be4bfaa99c45178f0",
+  "heard": "Read the four answers in the comment. 42 in decimal is 2n hex, 101010 in binary, and 52 in octal. Now try 15.",
+  "by": "small.en",
+  "alike": 0.988
+ },
+ "time-and-printing/8": {
+  "mark": "e3c5cd5e9fa541440291",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/7": {
+  "mark": "453dc781f2effe20d252",
+  "heard": "With a tenth of an ohm for the shunt, each step is a hundred microamps. Seven steps give seven hundred microamps. If we ask for whole milliamps instead, we get zero.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "the-sensors/8": {
+  "mark": "e3c5cd5e9fa541440291",
+  "heard": "Build it and see that rust accepts every word of it for your board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-four-bases": {
+  "mark": "dfc49bf7e722c0c63dcb",
+  "heard": "These four words change how a number prints. They do not change the number. Try 42, then change it to 15. In hexadecimal, 15 takes just one digit, the letter F.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-measure-current": {
+  "mark": "a569221351ec81951355",
+  "heard": "With a tenth of an ohm across the meter inputs, each step is a hundred microamps. Use microamps before rounding. Seven steps are seven hundred microamps, but zero whole milliamps. No answer from the meter is different from a zero reading.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-dec": {
+  "mark": "7a5e35de9f4f8e36ef55",
+  "heard": "Show a number in decimal, base 10. For example, the answer for 42 is 42.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-hex": {
+  "mark": "9639b5a53fdf2f21ac58",
+  "heard": "Show an integer in hexadecimal base 16. For example, 42 prints as 2a.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-bin": {
+  "mark": "e072051f436034ce38c6",
+  "heard": "Show an integer in binary, base 2. For example, 42 prints as 101010.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-alone-oct": {
+  "mark": "913c6be5b5c256cad24c",
+  "heard": "Show an integer in octal, base 8. For example, 42 prints is 5, 2.",
+  "by": "small.en",
+  "alike": 0.979
+ },
+ "ask/word-alone-microsec": {
+  "mark": "caf79e9a90c37dd3cf93",
+  "heard": "microseconds since the board started.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-tenths-dec": {
+  "mark": "7a3f88cdac984f9cf206",
+  "heard": "the reading as a decimal number for math. For example, 234 tenths gives 23.4.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-milvolts": {
+  "mark": "aa15f587bbfe90f05a67",
+  "heard": "The voltage at the pin in millivolts, one volt is 1,000 millivolts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-microvolts": {
+  "mark": "58bfd6a0518d6dbe6d11",
+  "heard": "the pin voltage in microvolts. This changes the unit, not the precision of the pin.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-analog-kilo": {
+  "mark": "58cd2984cfbfa1e2f61e",
+  "heard": "the reading on a scale of 0 to 1000. Half of the full range gives 500.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ads1115-milvolts": {
+  "mark": "35f0acab92ab9110ffe1",
+  "heard": "The voltage at input is 0 to a 3 in whole millivolts, rounded toward 0.",
+  "by": "small.en",
+  "alike": 0.972
+ },
+ "ask/word-ads1115-microvolts": {
+  "mark": "2b5b907b8e20423dcfbb",
+  "heard": "The voltage at input is 0 to a 3 in microvolts. Each step is 125 microvolts.",
+  "by": "small.en",
+  "alike": 0.974
+ },
+ "ask/word-ina219-milvolts": {
+  "mark": "3cc507e66da2d7cb1a72",
+  "heard": "The supply voltage in millivolts, each step is 4 millivolts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-microvolts": {
+  "mark": "a852dff9c871e7e4065e",
+  "heard": "The supply voltage in microvolts. The meter still measures in steps of 4,000 microvolts.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-milamps": {
+  "mark": "0b80c1aa4ac2f3341a03",
+  "heard": "Current in whole milliamps with a 0.1 ohm shunt. For small currents, use microamps.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/word-ina219-microamps": {
+  "mark": "f6521d6ddfc31a52e0db",
+  "heard": "Current in microamps with a 0.1 ohm shunt. Each step is 100 microamps. A negative reading means that current flows the other way.",
   "by": "small.en",
   "alike": 1.0
  }

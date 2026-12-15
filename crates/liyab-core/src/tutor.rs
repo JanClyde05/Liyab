@@ -1030,6 +1030,12 @@ pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
     (asked.into_iter().collect(), fits)
 }
 
+/// Match the type or the variable used in its library example, such as `meter`.
+fn belongs_to(word: &kit_guide::Word, owner: &str) -> bool {
+    word.owner.eq_ignore_ascii_case(owner)
+        || kit_guide::handle(&word.owner).eq_ignore_ascii_case(owner)
+}
+
 /// A question that names a part of the Liyab libraries, or one of their words, is
 /// answered from the source of the libraries: what the part needs, the lines that use it,
 /// and what each of its words does.
@@ -1053,7 +1059,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         if let [owner, name] = pieces[..] {
             let words: Vec<&'static kit_guide::Word> = kit_guide::named(name)
                 .into_iter()
-                .filter(|word| word.owner.eq_ignore_ascii_case(owner))
+                .filter(|word| belongs_to(word, owner))
                 .collect();
             if !words.is_empty() {
                 return Some(word_answer(&words));
@@ -1088,6 +1094,11 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
                 written_as = Some(*name);
             }
         }
+        // `dec(n)` changes how a number prints. `temperature.dec()` returns a float.
+        if words.len() > 1 && words.iter().any(|word| word.kind == kit_guide::Kind::Alone) {
+            let free = pieces.len() == 1 || bare.starts_with("liyab::");
+            words.retain(|word| (word.kind == kit_guide::Kind::Alone) == free);
+        }
         if words.len() > 1 && pieces.len() >= 2 {
             let before = pieces[pieces.len() - 2];
             let owner = match before {
@@ -1098,7 +1109,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
             let whose: Vec<&'static kit_guide::Word> = words
                 .iter()
                 .copied()
-                .filter(|word| word.owner.eq_ignore_ascii_case(owner))
+                .filter(|word| belongs_to(word, owner))
                 .collect();
             if !whose.is_empty() {
                 words = whose;
@@ -1114,17 +1125,35 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     // A word with an underscore or an exclamation mark names itself beyond doubt, and so
     // does a question that is one word and nothing else, when it is a word of theirs.
     let alone = asked.len() == 1;
+    let compares_amps = asked.iter().any(|word| word == "milamps")
+        && asked.iter().any(|word| word == "microamps");
     for word in asked
         .iter()
-        .filter(|word| word.contains('_') || word.ends_with('!') || alone)
+        .filter(|word| {
+            word.contains('_') || word.ends_with('!') || alone
+                || matches!(word.as_str(), "microsec" | "kilo" | "milvolts" | "microvolts")
+                || (!compares_amps && matches!(word.as_str(), "milamps" | "microamps"))
+        })
     {
-        let words = kit_guide::named(word);
+        // The question was folded to lower case. Recover the capitals in unit names.
+        let mut words = kit_guide::named(word);
+        if words.is_empty() {
+            if let Some(name) = suggest::meant(word).filter(|name| name.eq_ignore_ascii_case(word)) {
+                words = kit_guide::named(name);
+            }
+        }
         if !words.is_empty() {
             return Some(word_answer(&words));
         }
         // A word of the Arduino IDE, or one the libraries had before: the one they have now.
         if let Some(meant) = suggest::meant(word).filter(|_| suggest::from_elsewhere(word)) {
-            return Some(near_word_answer(word, &kit_guide::named(meant)));
+            let mut alternatives = kit_guide::named(meant);
+            if matches!(word.as_str(), "as_f32" | "as_decimal") {
+                alternatives.retain(|one| one.owner == "Tenths");
+            }
+            if !alternatives.is_empty() {
+                return Some(near_word_answer(word, &alternatives));
+            }
         }
     }
     // A question about why a part misbehaves is for a note: "why does my servo jitter"
@@ -1754,6 +1783,35 @@ mod tests {
     }
 
     #[test]
+    fn lia_knows_the_calculator_keys_and_the_units_of_the_part_in_the_question() {
+        for (asked, card) in [
+            ("what is microsec", "alone-microsec"),
+            ("knob.kilo()", "analog-kilo"),
+            ("how do I use kilo?", "analog-kilo"),
+            ("value.dec()", "tenths-dec"),
+            ("temperature.dec()", "tenths-dec"),
+            ("dec(42)", "alone-dec"),
+            ("hex(42)", "alone-hex"),
+            ("bin(42)", "alone-bin"),
+            ("oct(42)", "alone-oct"),
+            ("milAmps", "ina219-milamps"),
+            ("what does microAmps do", "ina219-microamps"),
+            ("meter.milVolts()", "ina219-milvolts"),
+            ("converter.microVolts(0)", "ads1115-microvolts"),
+            ("knob.microVolts()", "analog-microvolts"),
+        ] {
+            assert_eq!(question(asked).voice.unwrap(), format!("ask/word-{card}"), "{asked}");
+        }
+        assert_eq!(note_for("how do I print all four bases?"), "how-four-bases");
+        assert_eq!(note_for("milAmps vs microAmps"), "how-measure-current");
+        assert!(question("as_decimal").more.contains("value.dec() -> f32"));
+        assert_eq!(question("meter.milliamps()").title, "milliamps is written milAmps");
+        assert_eq!(question("meter.microamps()").title, "microamps is written microAmps");
+        assert_eq!(question("knob.per_thousand()").title, "per_thousand is written kilo");
+        assert_eq!(question("temperature.as_decimal()").title, "as_decimal is written dec");
+    }
+
+    #[test]
     fn a_part_or_a_word_of_the_liyab_libraries_is_answered_from_their_source() {
         let servo = question("How do I use the servo?");
         assert_eq!(servo.title, "Servo · a Liyab library");
@@ -1799,7 +1857,8 @@ mod tests {
         assert_eq!(question("board.led.color(255, 0, 0)").title, "color · a word of Light");
         // A word of the Arduino IDE, and one the libraries had before, asked alone.
         assert_eq!(question("millis").title, "millis is written milsec");
-        assert_eq!(question("micros").title, "micros is written micsec");
+        assert_eq!(question("micros").title, "micros is written microsec");
+        assert_eq!(question("micsec").title, "micsec is written microsec");
         assert_eq!(question("why is board.led.togle() an error").title, "togle is written toggle");
 
         // What is asked of the sketch and the board keeps its own answer.

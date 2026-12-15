@@ -28,6 +28,7 @@ mod sys;
 mod sys;
 
 use core::cell::Cell;
+use core::fmt::{self, Binary, Display, Octal, UpperHex};
 
 use critical_section::Mutex;
 
@@ -54,11 +55,11 @@ pub mod prelude {
     #[cfg(not(feature = "host"))]
     pub use crate::entry;
     pub use crate::{
-        heard, micsec, milsec, print, println, random, scale, wait_ms, wait_us, Analog, Board,
-        Button, Every, I2c, I2cError, Light, Line, Pin, Tenths,
+        bin, dec, heard, hex, microsec, milsec, oct, print, println, random, scale, wait_ms,
+        wait_us, Analog, Board, Button, Every, I2c, I2cError, Light, Line, Pin, Tenths,
     };
     #[doc(hidden)]
-    pub use crate::{micros, millis};
+    pub use crate::{micros, micsec, millis};
 }
 
 /// The name of the board this program was built for.
@@ -79,15 +80,21 @@ impl Tenths {
         self.0 / 10
     }
 
-    /// The number as a fraction, for arithmetic that wants one.
-    pub fn as_decimal(self) -> f32 {
+    /// The reading as a decimal number for math. For example, 234 tenths gives 23.4.
+    pub fn dec(self) -> f32 {
         self.0 as f32 / 10.0
     }
 
-    /// As `as_decimal`. The word was `as_f32` before 15 December 2026.
+    /// As `dec`. The word was `as_decimal` in build 14.
+    #[doc(hidden)]
+    pub fn as_decimal(self) -> f32 {
+        self.dec()
+    }
+
+    /// As `dec`. The word was `as_f32` before 15 December 2026.
     #[doc(hidden)]
     pub fn as_f32(self) -> f32 {
-        self.as_decimal()
+        self.dec()
     }
 }
 
@@ -97,6 +104,36 @@ impl core::fmt::Display for Tenths {
         let size = self.0.unsigned_abs();
         write!(f, "{}{}.{}", sign, size / 10, size % 10)
     }
+}
+
+// Adapt Rust's base formatters to the same {} students use for any other reading.
+// The number stays in its own type, with no heap or temporary string on the chip.
+struct Digits<T>(T, fn(&T, &mut fmt::Formatter<'_>) -> fmt::Result);
+
+impl<T> Display for Digits<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        (self.1)(&self.0, f)
+    }
+}
+
+/// Show a number in decimal, base ten. For example, the answer for 42 is 42.
+pub fn dec(number: impl Display) -> impl Display {
+    number
+}
+
+/// Show an integer in hexadecimal, base sixteen. For example, 42 prints as 2A.
+pub fn hex(number: impl UpperHex) -> impl Display {
+    Digits(number, UpperHex::fmt)
+}
+
+/// Show an integer in binary, base two. For example, 42 prints as 101010.
+pub fn bin(number: impl Binary) -> impl Display {
+    Digits(number, Binary::fmt)
+}
+
+/// Show an integer in octal, base eight. For example, 42 prints as 52.
+pub fn oct(number: impl Octal) -> impl Display {
+    Digits(number, Octal::fmt)
 }
 
 /// A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret.
@@ -109,7 +146,7 @@ pub fn random(below: u32) -> u32 {
         let mut x = seed.get();
         if x == 0 {
             // The first time, the moment it is asked is what nobody could predict.
-            x = (micsec() as u32) | 1;
+            x = (microsec() as u32) | 1;
         }
         x ^= x << 13;
         x ^= x >> 17;
@@ -133,20 +170,26 @@ pub fn scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32 {
 }
 
 /// Microseconds since the board started.
-pub fn micsec() -> u64 {
-    sys::micsec()
+pub fn microsec() -> u64 {
+    sys::microsec()
 }
 
 /// Milliseconds since the board started.
 pub fn milsec() -> u64 {
-    sys::micsec() / 1000
+    sys::microsec() / 1000
 }
 
-/// As `micsec`. The word was `micros` before 15 December 2026, and a sketch written then
+/// As `microsec`. The word was `micsec` in build 14.
+#[doc(hidden)]
+pub fn micsec() -> u64 {
+    microsec()
+}
+
+/// As `microsec`. The word was `micros` before 15 December 2026, and a sketch written then
 /// still builds.
 #[doc(hidden)]
 pub fn micros() -> u64 {
-    micsec()
+    microsec()
 }
 
 /// As `milsec`. The word was `millis` before 15 December 2026, and a sketch written then
@@ -163,9 +206,13 @@ pub fn wait_us(microseconds: u32) {
 
 /// Waits so many milliseconds. A thousandth of a second each.
 pub fn wait_ms(milliseconds: u32) {
-    let until = micsec() + u64::from(milliseconds) * 1000;
-    while micsec() < until {
-        let left = until - micsec();
+    let until = microsec() + u64::from(milliseconds) * 1000;
+    loop {
+        // Read the clock once. A second read could already be past the deadline.
+        let left = until.saturating_sub(microsec());
+        if left == 0 {
+            break;
+        }
         sys::wait_us(left.min(10_000) as u32);
     }
 }
@@ -278,13 +325,13 @@ impl Pin {
     /// Waits until the pin reads high (or low), but no longer than so many microseconds.
     /// Gives how long it took, or nothing if the time ran out.
     pub fn wait_for(&self, high: bool, at_most_us: u32) -> Option<u32> {
-        let from = micsec();
+        let from = microsec();
         while self.raw.get() != high {
-            if micsec() - from > u64::from(at_most_us) {
+            if microsec() - from > u64::from(at_most_us) {
                 return None;
             }
         }
-        Some((micsec() - from) as u32)
+        Some((microsec() - from) as u32)
     }
 
     /// Measures one pulse: waits for the pin to go to the level, then times how long it
@@ -439,14 +486,14 @@ impl Every {
     /// Due every so many milliseconds, the first time that long from now.
     pub fn ms(milliseconds: u32) -> Every {
         let each_us = u64::from(milliseconds.max(1)) * 1000;
-        Every { each_us, next: micsec() + each_us }
+        Every { each_us, next: microsec() + each_us }
     }
 
     /// Whether its time has come round again. It says yes once each time, so ask it every
     /// time round the loop. It keeps its rhythm, and a loop that was held up for longer
     /// than that does not make it hurry afterwards.
     pub fn is_due(&mut self) -> bool {
-        let now = micsec();
+        let now = microsec();
         if now < self.next {
             return false;
         }
@@ -460,7 +507,7 @@ impl Every {
     /// Changes how often it is due. The new rhythm counts from now.
     pub fn set_ms(&mut self, milliseconds: u32) {
         self.each_us = u64::from(milliseconds.max(1)) * 1000;
-        self.next = micsec() + self.each_us;
+        self.next = microsec() + self.each_us;
     }
 }
 
@@ -562,20 +609,39 @@ pub struct Analog {
 }
 
 impl Analog {
-    /// The voltage at the pin, in millivolts.
-    pub fn millivolts(&mut self) -> u32 {
+    /// The voltage at the pin in millivolts. One volt is 1000 millivolts.
+    #[allow(non_snake_case)]
+    pub fn milVolts(&mut self) -> u32 {
         self.raw.millivolts()
     }
 
-    /// The voltage as a share of full scale: 0 for nothing, 1000 for all the pin can measure.
-    pub fn per_thousand(&mut self) -> u32 {
-        (self.raw.millivolts() * 1000 / sys::ANALOG_FULL_MV).min(1000)
+    /// The pin voltage in microvolts. This changes the unit, not the precision of the pin.
+    #[allow(non_snake_case)]
+    pub fn microVolts(&mut self) -> u32 {
+        self.milVolts() * 1000
     }
 
-    /// As `per_thousand`. The word was `per_mille` before 15 December 2026.
+    /// The reading on a scale of 0 to 1000. Half of the full range gives 500.
+    pub fn kilo(&mut self) -> u32 {
+        (self.milVolts() * 1000 / sys::ANALOG_FULL_MV).min(1000)
+    }
+
+    /// As `milVolts`. The word was `millivolts` through build 14.
+    #[doc(hidden)]
+    pub fn millivolts(&mut self) -> u32 {
+        self.milVolts()
+    }
+
+    /// As `kilo`. The word was `per_thousand` in build 14.
+    #[doc(hidden)]
+    pub fn per_thousand(&mut self) -> u32 {
+        self.kilo()
+    }
+
+    /// As `kilo`. The word was `per_mille` before 15 December 2026.
     #[doc(hidden)]
     pub fn per_mille(&mut self) -> u32 {
-        self.per_thousand()
+        self.kilo()
     }
 }
 
@@ -745,10 +811,10 @@ mod tests {
         // and 100 ms. A computer that was busy with something else for a moment can make
         // it miss a turn, and never gain one: this test failed with six on a busy laptop
         // on 14 December 2026, when the clock was read after.
-        let began = micsec();
+        let began = microsec();
         let mut every = Every::ms(20);
         let (mut times, mut before) = (0, false);
-        while micsec() - began < 110_000 {
+        while microsec() - began < 110_000 {
             let due = every.is_due();
             assert!(!(due && before), "due twice running");
             before = due;
@@ -844,6 +910,30 @@ mod tests {
     }
 
     #[test]
+    fn the_four_bases_print_without_changing_the_number() {
+        let n = 42_u8;
+        assert_eq!(format!("{} {} {} {}", dec(n), hex(n), bin(n), oct(n)), "42 2A 101010 52");
+        assert_eq!(n, 42);
+        assert_eq!(format!("{} {} {} {}", dec(0), hex(0), bin(0), oct(0)), "0 0 0 0");
+        assert_eq!(format!("{}", hex(u64::MAX)), "FFFFFFFFFFFFFFFF");
+        assert_eq!(format!("{}", bin(-1_i8)), "11111111");
+        assert_eq!(format!("{:04}", hex(42_u16)), "002A");
+        assert_eq!(format!("{}", dec(Tenths(-15))), "-1.5");
+        assert_eq!(Tenths(-15).dec(), -1.5);
+    }
+
+    #[test]
+    fn half_scale_is_five_hundred_not_five_hundred_millivolts() {
+        let mut knob = Analog { raw: sys::RawAnalog::take(0).unwrap() };
+        assert_eq!(knob.kilo(), 500);
+        assert_eq!(knob.milVolts(), 1650);
+        assert_eq!(knob.microVolts(), 1_650_000);
+        assert_eq!(knob.millivolts(), knob.milVolts());
+        assert_eq!(knob.per_mille(), knob.kilo());
+        assert_eq!(knob.per_thousand(), knob.kilo());
+    }
+
+    #[test]
     fn the_words_of_before_15_december_2026_still_do_the_same() {
         // `colour`, `has_colour`, `millis`, `micros` and `as_f32` were the words until the
         // owner asked for ones that read more easily. A sketch written with them builds.
@@ -855,10 +945,13 @@ mod tests {
         light.colour(1, 0, 0);
         assert!(light.is_on());
         assert_eq!(light.has_colour(), light.has_color());
-        assert_eq!(Tenths(234).as_f32(), Tenths(234).as_decimal());
+        assert_eq!(Tenths(234).as_f32(), Tenths(234).dec());
+        assert_eq!(Tenths(234).as_decimal(), Tenths(234).dec());
+        let before = micsec();
+        assert!(microsec() >= before);
         let before = millis();
         assert!(milsec() >= before);
         let before = micros();
-        assert!(micsec() >= before);
+        assert!(microsec() >= before);
     }
 }
