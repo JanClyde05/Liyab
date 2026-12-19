@@ -1,0 +1,41 @@
+# Round 8 development only. ADC intent vs a distinct job. Adjacent rows form a pair.
+boundary	intent	adc-scale	How many millivolts does a count of 361 mean on a 10 bit input?
+boundary	intent	tally	How many times did the input button get tapped? Show the count.
+boundary	intent	base	Turn 68 into binary with a 9-bit display width
+boundary	intent	adc-scale	Turn 68 counts into volts with a 9-bit converter
+boundary	intent	adc-scale	Calculate the voltage for converter code 733 given a reference of 2.45 V
+boundary	intent	other	What does the Rust compiler mean by a shared reference?
+boundary	intent	frequency	I have a light. What rate gives me 12 LED cycles in 6 seconds?
+boundary	intent	adc-scale	I have a 12-bit converter. What voltage corresponds to 57?
+boundary	intent	adc-scale	Help me scale a digitized reading back into volts
+boundary	intent	amps	Help me scale the current reading from microamps into milliamps
+boundary	intent	smooth	Which moving average will smooth my last seven samples?
+boundary	intent	adc-scale	Which mV value matches my sample code 511?
+boundary	intent	adc-scale	Convert an unsigned ADC input to a voltage using Vref
+boundary	intent	other	Explain how unsigned subtraction behaves in Rust
+boundary	intent	base	Write the number three as a padded hexadecimal value
+boundary	intent	adc-scale	At a reference of three volts what is the count worth in mV?
+boundary	intent	adc-scale	I want the voltage from the ADC result not the bits
+boundary	intent	station	I want to sample the ADC alongside a blinking light
+boundary	intent	other	Map each byte in a Rust iterator to its bit count
+boundary	intent	adc-scale	Map code 73 into a voltage with 8 bits and a 2V reference
+boundary	intent	adc-scale	Determine the millivolts for an unsigned converter output
+boundary	intent	hysteresis	Use two millivolt thresholds to keep the output from flickering
+boundary	intent	other	How much memory does a 16 bit number take in Rust?
+boundary	intent	adc-scale	How much input voltage does the digital result 127 represent at 8 bits?
+boundary	intent	adc-scale	Translate a 10-bit analog count into its equivalent in mV
+boundary	intent	base	Translate a 10-bit integer into decimal and octal digits
+boundary	intent	stream	Send one analog reading to a WebSocket client every 500ms
+boundary	intent	adc-scale	Reading 831 on a 12-bit ADC: which voltage is that?
+boundary	intent	adc-scale	For a 2.048 V full scale compute the millivolts at code 800
+boundary	intent	amps	For a tiny load of 800 microamps compute the current in mA
+boundary	intent	tally	Count the number of raw button presses in a running total
+boundary	intent	adc-scale	Voltage of raw input 501, 11 bits, reference in millivolts
+boundary	intent	adc-scale	Is there a formula for getting volts from an ADC register?
+boundary	intent	decimal	Is there a difference between the dec helper and the decimal method on a temperature?
+boundary	intent	smooth	What number of samples go into a rolling mean?
+boundary	intent	adc-scale	What number of mV comes from a 14 bit sample with Vref 3000mV?
+boundary	intent	adc-scale	I need an integer conversion from counts to millivolts
+boundary	intent	other	I need a Rust conversion from a string to an integer
+boundary	intent	debounce	Remove phantom switch clicks caused by contact chatter
+boundary	intent	adc-scale	Find the voltage of code 7 on a three bit converter

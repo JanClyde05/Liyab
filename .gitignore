@@ -1,10 +1,13 @@
-# What cargo builds.
+# Cargo output from the IDE workspace and the standalone kit workspace.
 /target/
+/crates/liyab-core/kit/target/
 # Test homes, pictures, logs and copies of earlier builds. Not part of Liyab.
 /scratch/
 *.pdb
 # What Python keeps of a tool it has run.
 __pycache__/
+*.pyc
+*.pyo
 # The working notes of whoever builds Liyab with its owner: what he said, what waits for
 # him. They say more about him than about Liyab, and are kept beside the project.
 /CONTEXT.md
@@ -29,3 +32,7 @@ __pycache__/
 # What was fetched from other people's pages while researching. docs/RESEARCH.md says what
 # was learned from it, and names the sources.
 /docs/research/raw/
+# The lock files of the crate sets are part of Liyab: the core compiles them in, so a copy of
+# the repository without them does not build. Whatever rule is added above, keep them.
+!/crates/liyab-core/locks/
+!/crates/liyab-core/locks/*.lock

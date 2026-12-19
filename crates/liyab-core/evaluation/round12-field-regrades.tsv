@@ -1,0 +1,15 @@
+# Round 12 field answers that changed during Round 13 development, graded again by reading, one developer, with
+# the Round 11 rubric (stop? relevant? same subject? addresses the aspect asked? correct?), as
+# docs/research/round13-guide.md requires before verification. These questions are regression cases now, not
+# evidence. A grade belongs to the exact response whose fingerprint is given, and its key grade is recomputed from
+# the answer key. The first grade and the baseline stay as they were in round12-field-grades.tsv.
+# columns: half<TAB>site<TAB>id<TAB>fingerprint<TAB>key<TAB>grade<TAB>rubric<TAB>answer title
+final	stackoverflow	68919346	39c415c8e253c7d8ba0628a64a2b8651ad778276a3d728bde3324d6170a36094	outside	helpful	nyyyy	static in Rust
+final	stackoverflow	76382019	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	electronics	3105	6f9de00a1e208713aa36c22aa89d076eb8e6166429cb803e9c8d533ed6fc3ee5	outside	helpful	nyyyy	Measuring a negative voltage
+final	arduino	206	905effd055580f9ce34665e757528414026a16d40628f1b02ee5e608ed2e6afc	outside	helpful	nyyyy	Why an LED needs a resistor
+final	arduino	96852	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	43080	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	43707	a7d08a97d4be66006f590d7451771e09dd0d59b04d31646fd6dd32ea92682c05	outside	helpful	nyyyy	Several parts on one SPI bus
+final	electronics	9264	d151c72d5c4bb59c43398814cea758bf691e4ab5d1ce722bdebe63ef23a69b5b	outside	helpful	nyyyy	Serial speeds
+final	arduino	38197	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet

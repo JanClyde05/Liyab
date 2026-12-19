@@ -1408,9 +1408,99 @@ fn icon_bitmap(rgba: &[u8], size: usize) -> Vec<u8> {
     out
 }
 
+/// The mark in the middle of a clear picture, `side` points on each side.
+fn mark_on(width: usize, height: usize, side: usize) -> Vec<u8> {
+    let mark = window_icon(side);
+    let mut picture = vec![0u8; width * height * 4];
+    let left = (width - side) / 2;
+    let top = (height - side) / 2;
+    for y in 0..side {
+        let from = y * side * 4;
+        let to = ((top + y) * width + left) * 4;
+        picture[to..to + side * 4].copy_from_slice(&mark[from..from + side * 4]);
+    }
+    picture
+}
+
+fn png(width: usize, height: usize, rgba: Vec<u8>) -> Vec<u8> {
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbaImage::from_raw(width as u32, height as u32, rgba)
+        .expect("a picture of the size asked for")
+        .write_to(&mut png, image::ImageFormat::Png)
+        .expect("a PNG in memory");
+    png.into_inner()
+}
+
+/// The pictures a Microsoft Store package names in its manifest, each the mark as the code
+/// draws it: the icon of the Start list and the taskbar at every scale and size Windows
+/// asks for, the tiles with room around the mark, and the splash screen. `liyab --logos
+/// FOLDER` writes them for `packaging/make-msix.ps1`. Each is (file name, width, height,
+/// PNG).
+pub fn store_logos() -> Vec<(String, usize, usize, Vec<u8>)> {
+    let mut logos = Vec::new();
+    let mut add = |name: String, width: usize, height: usize, side: usize| {
+        let picture = png(width, height, mark_on(width, height, side));
+        logos.push((name, width, height, picture));
+    };
+    // The icon itself: the mark fills it.
+    for (scale, side) in [(100, 44), (125, 55), (150, 66), (200, 88), (400, 176)] {
+        add(format!("Square44x44Logo.scale-{scale}.png"), side, side, side);
+    }
+    for side in [16, 24, 32, 48, 256] {
+        add(format!("Square44x44Logo.targetsize-{side}.png"), side, side, side);
+        add(format!("Square44x44Logo.targetsize-{side}_altform-unplated.png"), side, side, side);
+    }
+    for (scale, side) in [(100, 50), (200, 100), (400, 200)] {
+        add(format!("StoreLogo.scale-{scale}.png"), side, side, side);
+    }
+    // Tiles: the mark with room around it, as Windows' own tiles have.
+    for (scale, side) in [(100, 71), (200, 142)] {
+        add(format!("Square71x71Logo.scale-{scale}.png"), side, side, side * 3 / 5);
+    }
+    for (scale, side) in [(100, 150), (200, 300), (400, 600)] {
+        add(format!("Square150x150Logo.scale-{scale}.png"), side, side, side * 3 / 5);
+    }
+    for (scale, side) in [(100, 310), (200, 620)] {
+        add(format!("Square310x310Logo.scale-{scale}.png"), side, side, side / 2);
+    }
+    for (scale, width, height) in [(100, 310, 150), (200, 620, 300)] {
+        add(format!("Wide310x150Logo.scale-{scale}.png"), width, height, height * 3 / 5);
+    }
+    for (scale, width, height) in [(100, 620, 300), (200, 1240, 600)] {
+        add(format!("SplashScreen.scale-{scale}.png"), width, height, height / 2);
+    }
+    logos
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_store_pictures_are_the_sizes_their_names_say() {
+        let logos = store_logos();
+        let names: Vec<&str> = logos.iter().map(|(name, ..)| name.as_str()).collect();
+        for wanted in [
+            "Square44x44Logo.scale-100.png",
+            "Square44x44Logo.targetsize-256_altform-unplated.png",
+            "Square150x150Logo.scale-200.png",
+            "Wide310x150Logo.scale-100.png",
+            "StoreLogo.scale-100.png",
+            "SplashScreen.scale-200.png",
+        ] {
+            assert!(names.contains(&wanted), "no {wanted}");
+        }
+        for (name, width, height, png) in &logos {
+            let picture = image::load_from_memory(png).expect("a PNG");
+            assert_eq!((picture.width() as usize, picture.height() as usize), (*width, *height), "{name}");
+            let rgba = picture.to_rgba8();
+            // The middle is the mark; a corner of a tile with room around it is clear.
+            assert!(rgba.get_pixel(*width as u32 / 2, *height as u32 / 2)[3] > 0, "{name}: no mark");
+            if name.starts_with("Square150") || name.starts_with("Wide") || name.starts_with("Splash") {
+                assert_eq!(rgba.get_pixel(0, 0)[3], 0, "{name}: a corner is not clear");
+            }
+        }
+    }
 
     #[test]
     fn the_icon_file_in_assets_is_the_mark_as_the_code_draws_it() {

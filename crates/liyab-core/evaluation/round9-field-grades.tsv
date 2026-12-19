@@ -1,0 +1,107 @@
+# Round 9 field grades. One developer, under docs/research/round9-guide.md. A grade belongs to the
+# exact frozen-candidate response whose fingerprint is given; the baseline grade is for comparison only.
+# columns: half<TAB>site<TAB>id<TAB>fingerprint<TAB>baseline<TAB>candidate<TAB>answer title
+dev	arduino	5291	d18761c271ca9c30e210d8f0f9426af3c230f60f2a2a5b67b4d1ca14f86a2934	stop	stop	Check the board
+dev	arduino	20425	b221cc661cedc9041a0259d717c22e81f4816f4d146b99cae0e647ac0f242c78	off-target	off-target	ATtiny85: blink and PWM · step 1
+dev	electronics	221894	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	44912	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	misleading	stop	I have no note on that yet
+dev	arduino	79793	71624f3c56d3affac0b1a25d8466868a9ce802fc424547f09a97e90aa0720622	off-target	off-target	How a servo is told its angle
+dev	arduino	12587	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	113	027122bd5fecb56392767a7eb7106ddfb0e85561ea02ad9bd7679989cd813809	off-target	off-target	Doing two things without waiting
+dev	arduino	80078	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	77574	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	539642	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	566205	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	64770	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	off-target	helpful	Debouncing
+dev	electronics	370885	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	33798	34a7ca0a20fe724a15b399c6d27cb84148696868cb54457572535779d9fc1ca9	helpful	helpful	A moving average
+dev	arduino	93519	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	93179	fc091e8033edc332f1bb99539fd6b4dce47b79294129a7af06b4b923064113a6	helpful	helpful	Switching at a level, without flicker
+dev	arduino	69456	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	12312	fc091e8033edc332f1bb99539fd6b4dce47b79294129a7af06b4b923064113a6	helpful	helpful	Switching at a level, without flicker
+dev	arduino	40041	5d222220dc20b4bc8dbdb2f02e7b67bd6dddb196f163aeb4da203b9e9aa63ed3	off-target	off-target	Reading a knob
+dev	electronics	447517	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	601497	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	21340	0de418e6a6aadf25c70e93632d0a3510eaa1ddfa2cedc83bb00020d8bdc1fc02	helpful	helpful	Printing values: {} and {:?}
+dev	arduino	35759	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	6543	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	18745	1669f43d9d2a70178252a178e19f6eb10a3244490e3ebf884843b47db0ec0d0f	off-target	off-target	Reading temperature and humidity
+dev	arduino	39229	d18761c271ca9c30e210d8f0f9426af3c230f60f2a2a5b67b4d1ca14f86a2934	stop	stop	Check the board
+dev	arduino	46602	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	48569	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	10357	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	17940	241cd5b96fef4480eca34236cfeacd52750e13f2c644c12b213aa984c3f97b48	off-target	off-target	Colored lights on one wire
+dev	arduino	17	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	arduino	296	63fbba0a80916cd8914329e7fe80eb13cf143c2acea37112d787a98cab53039d	off-target	off-target	UART: serial
+dev	arduino	179	fb2cfb210bcdf08f56ec294eb57b2c4058e80ae0a6e3f66f6ba66dd034892a3a	misleading	misleading	Does Liyab need the internet?
+dev	arduino	176	0de418e6a6aadf25c70e93632d0a3510eaa1ddfa2cedc83bb00020d8bdc1fc02	helpful	helpful	Printing values: {} and {:?}
+dev	electronics	3027	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	1069	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+dev	electronics	13079	2b32651c1b3dcce374f5469c5775d23769cdc995f899d17fb4e70bfe4fe53c5c	off-target	off-target	A transistor as a switch
+dev	electronics	3067	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	electronics	28091	4aac0cbb0b75c90ac630239853d03e21b56e7c70fb0c89411fc3e1a895475baf	helpful	helpful	Pull-up and pull-down
+final	arduino	1430	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	3734	674fa6a9587e9e5243fef994106c91c234289c40f71eb83a11dde4ccfdc7411e	off-target	off-target	The small capacitor by a chip
+final	electronics	364809	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	994	3296f0b7a77bbff514f20fd10550efaba518a247773d36c61642d3c637a6e813	helpful	helpful	Smoothing a reading by its average
+final	arduino	34819	027122bd5fecb56392767a7eb7106ddfb0e85561ea02ad9bd7679989cd813809	off-target	helpful	Doing two things without waiting
+final	electronics	484675	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	547697	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	22212	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	134192	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	24748	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	arduino	61496	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	9089	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	86702	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	490435	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	26289	8540fb30446b61db79c48ba4321b9149962aa296119b6b662fb4a0ce6f8c9c1f	helpful	helpful	A WebSocket client · step 1
+final	arduino	76897	2cbd7994b8082aa27277e861b7ab0fbac983c6c4166cfd4a440f4e81205df6c6	off-target	off-target	WebSocket
+final	arduino	53962	fd5bcee2a15f1d86cce7ace3e119ae429df6f4919c7c2946c4b801d19a25e4f0	off-target	off-target	Debounce without sleeping
+final	arduino	19535	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	helpful	helpful	Debouncing
+final	arduino	29920	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	helpful	helpful	Debouncing
+final	electronics	30370	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	429595	0ccc84f2f1c04fa3d6571013608012c53e2e71914bdd54a887cee14e74327727	off-target	off-target	Readings that jump about
+final	arduino	246	0ccc84f2f1c04fa3d6571013608012c53e2e71914bdd54a887cee14e74327727	helpful	helpful	Readings that jump about
+final	arduino	2927	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	224421	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	12686	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	9115	fc091e8033edc332f1bb99539fd6b4dce47b79294129a7af06b4b923064113a6	helpful	helpful	Switching at a level, without flicker
+final	electronics	177863	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	28805	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	55816	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	286949	2d89c00ea32de3ecaa6b5fe3cba6ed25c277e2c9dfa7bcd7b3d1ea76fdd66939	stop	stop	ADC conversion
+final	electronics	402411	4b316a2586c1354f52e0dfef38a86f8c537ad6c3ba17132a7c9bb79d10ef4e90	stop	stop	One detail first
+final	electronics	447940	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	80546	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	helpful	stop	I have no note on that yet
+final	electronics	178084	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	652705	0de418e6a6aadf25c70e93632d0a3510eaa1ddfa2cedc83bb00020d8bdc1fc02	off-target	off-target	Printing values: {} and {:?}
+final	arduino	38355	f20f4b4c7796ad97487090b372dc7a82b907643dee9d1a67f2b9bf5df634689c	off-target	off-target	Three lights in turn
+final	arduino	94375	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	170310	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	75988	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	17237	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	411383	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	146670	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	arduino	80290	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	39979	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	415559	1669f43d9d2a70178252a178e19f6eb10a3244490e3ebf884843b47db0ec0d0f	off-target	off-target	Reading temperature and humidity
+final	arduino	52047	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	177019	241cd5b96fef4480eca34236cfeacd52750e13f2c644c12b213aa984c3f97b48	off-target	off-target	Colored lights on one wire
+final	electronics	102050	9940ca9bde625a965c7d79b13fdfc0a6463e569cfb4c0f5972cd284381076408	misleading	misleading	No simulated step here
+final	arduino	84645	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	660535	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	391998	bed888bc8662a8da62a9f0f963e67ebb81f2035a5b87b659efaa1ac575104705	misleading	misleading	One detail first
+final	arduino	61	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	13292	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	816	592c6689b794b5065c93435d424aeff80dc0602f59de4b34bff6a2cfbf52fecb	off-target	off-target	From C to Rust
+final	arduino	40	13799f0e5fdd62a228ea8b45e594d6ca616721bad4e66d228007c2ccd1d8db61	off-target	off-target	Coming from Arduino: setup and loop
+final	arduino	348	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	286	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	misleading	misleading	Debouncing
+final	arduino	1013	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	16348	c0810fb6ece8f6159a275c5536d7ebb121c7738fcf8f7d41264ec0e338f6599a	helpful	helpful	SPI
+final	arduino	117	0761611f27060ccf9bf1e5995b6783f12ec7b5be061b30b29c2f22c053c2e2a1	helpful	helpful	More outputs from three pins
+final	arduino	682	592c6689b794b5065c93435d424aeff80dc0602f59de4b34bff6a2cfbf52fecb	off-target	off-target	From C to Rust
+final	arduino	4458	3d9a3400af5d9772e8c67c9b35faa7c9ba09ea002bb4e0db03ba8e3e49798b21	helpful	helpful	Power for the board
+final	electronics	1092	addce291780ac78fb3a560871b552d2921359bebf5c28a4d5b86332c491647a6	helpful	helpful	What a microcontroller is
+final	electronics	42784	addce291780ac78fb3a560871b552d2921359bebf5c28a4d5b86332c491647a6	off-target	off-target	What a microcontroller is
+final	electronics	3203	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet

@@ -1,0 +1,23 @@
+# Round 9 development specifications, written by the developer AFTER the three Round 8 misses were
+# inspected and the @9 cues were designed. Pairs: a case for a new cue, then a contrast that must
+# not move. These test the specification. They are not evidence of generalization.
+spec9	intent	debounce	my switch chatters every time I press it
+spec9	intent	tally	count every time I press my switch
+spec9	intent	debounce	the push button bounces on each press, how can I filter that
+spec9	intent	smooth	how can I filter a noisy analog reading with an average
+spec9	intent	debounce	the key chattered and one press was seen three times
+spec9	intent	tally	show how many times the key was pressed since reset
+spec9	intent	station	take 100 samples per second and print 4 times per second
+spec9	intent	stream	send 4 samples per second over a websocket
+spec9	intent	station	measure the potentiometer 20 times a second and log it once per second
+spec9	intent	frequency	blink the LED at 20 Hz for 5 seconds
+spec9	intent	station	read the analog pin every 10 ms but report only every 2 seconds
+spec9	intent	timer	toggle the LED every 300 ms and keep checking the button
+spec9	intent	blink	four quick LED flashes with a half second gap
+spec9	intent	burst	four quick LED flashes with a half second gap while checking the button
+spec9	intent	blink	show three LED pulses at power on with a 100 ms pause between them
+spec9	intent	burst	three LED pulses without blocking the loop
+spec9	intent	blink	a start-up pattern of five LED flashes
+spec9	intent	timer	a status LED that keeps flashing forever without blocking
+spec9	intent	blink	flash the lamp eight times with a 200 ms pause and stop
+spec9	intent	burst	flash the lamp eight times while polling the button and stop

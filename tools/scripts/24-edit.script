@@ -90,7 +90,7 @@ shot scratch\shots\24-renamed.png
 replace let mut my_board = Board::start(); => let   mut my_board=Board::start( );
 wait 0.2
 do format
-wait 3.0
+wait-format
 expect editor     let mut my_board = Board::start();
 expect bar tidied by rustfmt
 shot scratch\shots\24-tidied.png

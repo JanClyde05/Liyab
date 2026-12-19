@@ -25,6 +25,10 @@ pub struct Toolchain {
     pub dir: PathBuf,
     /// What `rustc -V` says, or nothing if it would not run.
     pub version: String,
+    /// The computer it runs on, as rustc names it: `x86_64-pc-windows-msvc`. The build
+    /// scripts and proc macros of a sketch are made for it, so it decides which linker a
+    /// build needs. Empty when rustc would not say.
+    pub host: String,
     pub targets: Vec<String>,
     /// Whether the sources of the standard library are there, which `build-std` needs.
     pub has_src: bool,
@@ -51,6 +55,18 @@ impl Toolchain {
             Some((have_major, have_minor)) => (have_major, have_minor) >= (major, minor),
             None => false,
         }
+    }
+
+    /// Whether its build scripts are linked by Microsoft's `link.exe`, which comes only
+    /// with Microsoft's C++ build tools.
+    pub fn links_with_microsoft(&self) -> bool {
+        self.host.ends_with("-windows-msvc")
+    }
+
+    /// Whether it links build scripts with the `rust-lld` it brings, needing nothing else
+    /// on the computer: the `gnullvm` host does, when told to (`project::write` tells it).
+    pub fn links_by_itself(&self) -> bool {
+        self.host.ends_with("-windows-gnullvm")
     }
 
     /// The number of the Rust it holds, alone: `1.95.0` of
@@ -98,10 +114,14 @@ pub struct Tool {
 pub struct Found {
     pub rustup: Option<PathBuf>,
     pub cargo: Option<PathBuf>,
+    /// Liyab's own cargo, in its home, once Get ready has installed Rust there.
+    pub own_cargo: Option<PathBuf>,
     pub toolchains: Vec<Toolchain>,
     pub tools: Vec<Tool>,
     /// The folder of the Xtensa C compiler, which links programs for the ESP32, S2 and S3.
     pub xtensa_bin: Option<PathBuf>,
+    /// Whether Microsoft's C++ build tools, with their linker, are installed.
+    pub microsoft_linker: bool,
 }
 
 impl Found {
@@ -113,6 +133,20 @@ impl Found {
         self.toolchains
             .iter()
             .find(|toolchain| toolchain.channel() == channel)
+    }
+
+    /// Whether some cargo is there to build with: the person's own or Liyab's.
+    pub fn has_cargo(&self) -> bool {
+        (self.rustup.is_some() && self.cargo.is_some()) || self.own_cargo.is_some()
+    }
+
+    /// The Rust that builds for the board. Liyab's own when Get ready installed it, since
+    /// it is the one every example was verified with; the person's own otherwise.
+    pub fn toolchain_for(&self, board: &Board) -> Option<&Toolchain> {
+        self.toolchains
+            .iter()
+            .find(|toolchain| toolchain.ours && crate::setup::serves(toolchain, board))
+            .or_else(|| self.toolchain(board.channel))
     }
 }
 
@@ -219,9 +253,18 @@ fn toolchains_in(rustup_home: &Path, ours: bool) -> Vec<Toolchain> {
             }
         }
         targets.sort();
+        // The first line is the version; the others name the host among other things.
+        let told = says(&rustc, &["-vV"]).unwrap_or_default();
+        let host = told
+            .lines()
+            .find_map(|line| line.strip_prefix("host: "))
+            .unwrap_or_default()
+            .trim()
+            .to_string();
         found.push(Toolchain {
             name: entry.file_name().to_string_lossy().to_string(),
-            version: says(&rustc, &["-V"]).unwrap_or_default(),
+            version: told.lines().next().unwrap_or_default().trim().to_string(),
+            host,
             has_src: rustlib
                 .join("src")
                 .join("rust")
@@ -277,6 +320,41 @@ fn arduino_tool(tool: &str, program: &str) -> Option<PathBuf> {
         .find(|candidate| candidate.is_file())
 }
 
+/// The folder of tools that come with Liyab: `tools` beside its program, in the package
+/// the Store installs. A build run from the sources has none.
+fn tools_beside_liyab() -> Option<PathBuf> {
+    let dir = std::env::current_exe().ok()?.parent()?.join("tools");
+    dir.is_dir().then_some(dir)
+}
+
+/// Whether Microsoft's C++ build tools, with their linker for this computer, are installed.
+/// Asks the Visual Studio Installer's own `vswhere`, which knows every edition and year.
+pub(crate) fn microsoft_linker_installed() -> bool {
+    let Some(programs) = std::env::var_os("ProgramFiles(x86)") else {
+        return false;
+    };
+    let vswhere = PathBuf::from(programs)
+        .join("Microsoft Visual Studio")
+        .join("Installer")
+        .join("vswhere.exe");
+    if !vswhere.is_file() {
+        return false;
+    }
+    says(
+        &vswhere,
+        &[
+            "-latest",
+            "-products",
+            "*",
+            "-requires",
+            "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+            "-property",
+            "installationPath",
+        ],
+    )
+    .is_some_and(|path| !path.is_empty())
+}
+
 /// Looks at what is installed. Takes a second or two: every toolchain is asked its version.
 pub fn look(paths: &Paths) -> Found {
     let mut found = Found::default();
@@ -290,14 +368,32 @@ pub fn look(paths: &Paths) -> Found {
 
     found.rustup = in_cargo("rustup").or_else(|| on_path("rustup"));
     found.cargo = in_cargo("cargo").or_else(|| on_path("cargo"));
+    found.own_cargo = Some(paths.cargo_home().join("bin").join(exe("cargo")))
+        .filter(|path| path.is_file());
 
     if let Some(home) = user_rustup_home() {
-        found.toolchains.extend(toolchains_in(&home, false));
+        // Someone who pointed RUSTUP_HOME at Liyab's own folder would see it twice.
+        if home != paths.rustup_home() {
+            found.toolchains.extend(toolchains_in(&home, false));
+        }
     }
     found
         .toolchains
         .extend(toolchains_in(&paths.rustup_home(), true));
 
+    // What comes with Liyab is what was tested with it, so it is taken first.
+    if let Some(dir) = tools_beside_liyab() {
+        for name in ["espflash"] {
+            let path = dir.join(exe(name));
+            if path.is_file() {
+                found.tools.push(Tool {
+                    name: name.to_string(),
+                    path,
+                    from: "comes with Liyab",
+                });
+            }
+        }
+    }
     for name in [
         "espflash",
         "espup",
@@ -306,6 +402,9 @@ pub fn look(paths: &Paths) -> Found {
         "elf2uf2-rs",
         "cargo-binstall",
     ] {
+        if found.tool(name).is_some() {
+            continue;
+        }
         if let Some(path) = in_cargo(name) {
             found.tools.push(Tool {
                 name: name.to_string(),
@@ -320,8 +419,22 @@ pub fn look(paths: &Paths) -> Found {
             });
         }
     }
-    // The program that tidies a sketch: Edit, Auto format asks it.
-    if let Some(path) = in_cargo("rustfmt").or_else(|| on_path("rustfmt")) {
+    // The program that tidies a sketch: Edit, Auto format asks it. Liyab's own Rust has
+    // one of its own, run as it is and not through rustup, which would look for the
+    // person's Rust instead.
+    let own_rustfmt = found
+        .toolchains
+        .iter()
+        .filter(|toolchain| toolchain.ours)
+        .map(|toolchain| toolchain.dir.join("bin").join(exe("rustfmt")))
+        .find(|path| path.is_file());
+    if let Some(path) = own_rustfmt {
+        found.tools.push(Tool {
+            name: "rustfmt".to_string(),
+            path,
+            from: "comes with Liyab's Rust",
+        });
+    } else if let Some(path) = in_cargo("rustfmt").or_else(|| on_path("rustfmt")) {
         found.tools.push(Tool {
             name: "rustfmt".to_string(),
             path,
@@ -353,6 +466,7 @@ pub fn look(paths: &Paths) -> Found {
         .iter()
         .find(|toolchain| toolchain.name == "esp")
         .and_then(|toolchain| xtensa_bin_under(&toolchain.dir, 4));
+    found.microsoft_linker = microsoft_linker_installed();
     found
 }
 
@@ -365,16 +479,17 @@ pub fn needs(board: &Board, found: &Found) -> Vec<Need> {
 
     list.push(need(
         "rustup, which installs Rust",
-        found.rustup.is_some() && found.cargo.is_some(),
-        match &found.cargo {
-            Some(path) => format!("Found at {}.", path.display()),
-            None => "Rust is not installed on this computer.".to_string(),
+        found.has_cargo(),
+        match (&found.cargo, &found.own_cargo) {
+            (Some(path), _) => format!("Found at {}.", path.display()),
+            (None, Some(_)) => "Liyab's own, in its folder.".to_string(),
+            (None, None) => "Rust is not installed on this computer.".to_string(),
         },
         Some("Get rustup from https://rustup.rs and run it."),
     ));
 
     let (major, minor) = ESP_NEEDS_RUST;
-    let toolchain = found.toolchain(board.channel);
+    let toolchain = found.toolchain_for(board);
     match board.family {
         // The chips that the Rust rustup hands out can build for, once it has their target.
         Family::EspRiscv | Family::Rp | Family::Stm32 => {
@@ -384,7 +499,11 @@ pub fn needs(board: &Board, found: &Found) -> Vec<Need> {
                 fits,
                 match toolchain {
                     Some(toolchain) if fits => {
-                        format!("Rust {} ({}).", toolchain.rust(), toolchain.channel())
+                        if toolchain.ours {
+                            format!("Rust {}, Liyab's own.", toolchain.rust())
+                        } else {
+                            format!("Rust {} ({}).", toolchain.rust(), toolchain.channel())
+                        }
                     }
                     Some(toolchain) => format!(
                         "Rust {} is older than the crates for this chip want.",
@@ -442,6 +561,23 @@ pub fn needs(board: &Board, found: &Found) -> Vec<Need> {
         _ => {}
     }
 
+    // A Rust made for Microsoft's linker cannot build without it. Said only when it is
+    // missing: on a computer that has it, there is nothing to say.
+    if let Some(toolchain) = toolchain {
+        if toolchain.links_with_microsoft() && !found.microsoft_linker {
+            list.push(need(
+                "Microsoft's C++ linker, which this Rust links with",
+                false,
+                if board.channel == "stable" {
+                    "The Rust on this computer was made to use Microsoft's linker, link.exe, and it is not installed. Get ready installs a Rust of Liyab's own that brings its own linker.".to_string()
+                } else {
+                    "Espressif's Rust for these chips links with Microsoft's linker, link.exe, and it is not installed. It comes with Microsoft's free C++ Build Tools.".to_string()
+                },
+                Some("https://visualstudio.microsoft.com/visual-cpp-build-tools/ (choose Desktop development with C++)"),
+            ));
+        }
+    }
+
     if board.upload == Upload::Espflash {
         let tool = found.tool("espflash");
         list.push(need(
@@ -496,6 +632,7 @@ mod tests {
             name: name.to_string(),
             dir: PathBuf::new(),
             version: "rustc 1.95.0 (x 2026-04-14)".to_string(),
+            host: String::new(),
             targets: Vec::new(),
             has_src: false,
             ours: false,
@@ -519,6 +656,7 @@ mod tests {
             name: name.to_string(),
             dir: PathBuf::new(),
             version: version.to_string(),
+            host: String::new(),
             targets: targets.iter().map(|target| target.to_string()).collect(),
             has_src: false,
             ours: false,
@@ -569,12 +707,13 @@ mod tests {
                 name: "stable-x86_64-pc-windows-msvc".to_string(),
                 dir: PathBuf::new(),
                 version: "rustc 1.95.0 (59807616e 2026-04-14)".to_string(),
+                host: String::new(),
                 targets: vec![board.target.to_string()],
                 has_src: false,
                 ours: false,
             }],
             tools: Vec::new(),
-            xtensa_bin: None,
+            ..Found::default()
         };
         assert!(
             first_missing(board, &found, false).is_none(),

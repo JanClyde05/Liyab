@@ -665,7 +665,15 @@ impl App {
         });
         ui.add_space(4.0);
         let revisable = self.lesson.is_none() && self.studio.reply.as_ref().is_some_and(|r| r.can_revise());
-        let prompt = if revisable { "Try: report every second" } else { "Type your question here" };
+        let hint = self.studio.reply.as_ref().and_then(|r| r.clarification_hint());
+        let has_question = self.lesson.is_none() && hint.is_some();
+        let prompt = if has_question {
+            hint.unwrap_or_default()
+        } else if revisable {
+            "Try: report every second"
+        } else {
+            "Type your question here"
+        };
         let mut submit = None;
         ui.horizontal(|ui| {
             let width = (ui.available_width() - 38.0).max(90.0);
@@ -805,6 +813,33 @@ impl App {
                 ui.add_space(3.0);
             }
         }
+        if reply.clarification_hint().is_some() {
+            // Make the missing slot and its choices visible before the generic
+            // recorded caption, even when the panel is short. Use normal Ask,
+            // never the editor, and never send a stale answer on another board.
+            widgets::words(ui, &reply.also, theme::medium(12.5), theme::TEXT);
+            ui.add_space(3.0);
+            let mut chosen = None;
+            ui.horizontal_wrapped(|ui| {
+                for (label, request) in &reply.related {
+                    let look = if label == "Cancel" { Look::Bare } else { Look::Quiet };
+                    let choice = widgets::button(ui, None, label, look, has_question && self.studio.question.is_empty());
+                    if label == "Report" && ui.clip_rect().contains(choice.rect.center()) {
+                        self.places.insert("lia.report", choice.rect);
+                    }
+                    if choice.clicked() {
+                        chosen = Some(request.as_str());
+                    }
+                }
+            });
+            if let Some(text) = chosen {
+                self.ask_lia(text);
+                return;
+            }
+            ui.add_space(6.0);
+            self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
+            return;
+        }
         if let Some(change) = &reply.change {
             widgets::words(ui, change, theme::medium(13.0), theme::AMBER)
                 .on_hover_text("Compared with the preceding proposal. Other settings are unchanged.");
@@ -918,6 +953,13 @@ impl App {
                     self.open_lesson(&lesson.id);
                 }
             }
+            // An answer can be wrong, or answer another question: the student can say so.
+            let report = widgets::button(ui, Some(Icon::Info), "Report", Look::Bare, true)
+                .on_hover_text("Is this answer wrong, or not what you asked? This opens a page in your browser to tell Liyab's maker, with your question and the answer filled in. Nothing is sent unless you send it there.");
+            self.places.insert("answer.report", report.rect);
+            if report.clicked() {
+                self.report_answer(&reply);
+            }
         });
         // What stands beside this answer: each is a question, asked by a press.
         if !reply.related.is_empty() {
@@ -943,6 +985,19 @@ impl App {
                 self.ask_lia(&asks);
             }
         }
+    }
+
+    /// Opens a page to report an answer, as an issue on GitHub, with the question, the
+    /// board and the answer filled in. Nothing is sent: the student reads it in the browser
+    /// and sends it there, or not.
+    fn report_answer(&mut self, reply: &liyab_core::tutor::Answer) {
+        let url = report_url(&self.studio.asked, self.board.name, reply);
+        if self.scripted {
+            self.copied = Some(url);
+        } else {
+            let _ = std::process::Command::new("explorer").arg(&url).spawn();
+        }
+        self.note("A page to report this answer is open in your browser. Nothing was sent: send it there if you wish.");
     }
 
     /// What stands under an answer and is not said. Lines of a program stand in the
@@ -2171,6 +2226,39 @@ impl App {
 
 /// Prefer complete thoughts to a fixed character cut. Each slice borrows from
 /// the original UTF-8 text so there is no second copy to keep in sync.
+/// The page that reports an answer: a new issue on GitHub, its title and text filled in.
+fn report_url(question: &str, board: &str, reply: &liyab_core::tutor::Answer) -> String {
+    let short: String = question.chars().take(80).collect();
+    let title = format!("Lia's answer to: {short}");
+    let mut answer = format!("{}\n\n{}", reply.title, reply.text);
+    if !reply.also.is_empty() {
+        answer.push_str("\n\n");
+        answer.push_str(&reply.also);
+    }
+    let answer: String = answer.chars().take(1500).collect();
+    let body = format!(
+        "Question: {question}\n\nBoard: {board}\n\nLia answered:\n\n{answer}\n\nWhat is wrong with it:\n\n\n(Liyab IDE {})",
+        env!("CARGO_PKG_VERSION")
+    );
+    format!(
+        "https://github.com/JanClyde05/Liyab/issues/new?title={}&body={}",
+        percent(&title),
+        percent(&body)
+    )
+}
+
+/// Text as a URL carries it: letters, digits and `-_.~` as they are, every other byte as %XX.
+fn percent(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() * 3);
+    for byte in text.bytes() {
+        match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => out.push(byte as char),
+            _ => out.push_str(&format!("%{byte:02X}")),
+        }
+    }
+    out
+}
+
 fn caption_pages(mut text: &str) -> Vec<&str> {
     let mut pieces = Vec::new();
     text = text.trim();
@@ -2198,6 +2286,18 @@ fn caption_pages(mut text: &str) -> Vec<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_report_carries_the_question_in_a_url_that_sends_nothing_by_itself() {
+        assert_eq!(percent("a b&c=d/é"), "a%20b%26c%3Dd%2F%C3%A9");
+        let mut reply = liyab_core::tutor::Answer::default();
+        reply.title = "Blink the light".to_string();
+        reply.text = "Toggle the light of the board, then wait.".to_string();
+        let url = report_url("how do i blink the led?", "Waveshare RP2040-Zero", &reply);
+        assert!(url.starts_with("https://github.com/JanClyde05/Liyab/issues/new?title=Lia%27s%20answer%20to%3A%20how%20do%20i%20blink"));
+        assert!(url.contains("Board%3A%20Waveshare%20RP2040-Zero"));
+        assert!(!url.contains(' ') && !url.contains('\n'));
+    }
+
     #[test]
     fn captions_keep_every_word_in_order() {
         for lesson in lessons::all() {

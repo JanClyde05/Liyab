@@ -11,6 +11,514 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Release verification, 19 December 2026 (07:37 to 14:45)
+
+**Full run `20261219-095704` passed every stage (report: Passed, 09:57 to 14:44). The release check exits
+3: Lia's field answers still include off-target ones, which Gate 4 is about. No release, push or upload.**
+
+The first full run of this code, `20261219-073751`, found two faults and was stopped. Both are fixed, and
+the second run checked the fixed code from the start.
+
+| Check | Result |
+|---|---|
+| Run `20261219-073751`, window stage | 9 of the first 41 runs failed with "editor exit 3": every firmware build failed offline, "failed to select a version for the requirement `indoc = "^2"` (locked to 2.0.9)". Gate 1's seed lock files named 12 versions this computer's Cargo cache had never downloaded. Paused at 08:09. |
+| The 12 versions fetched, each in a project of its own | then three lessons built offline (RP2040-Zero, ESP32-C3, ESP32 Xtensa), 0 warnings |
+| Run `20261219-073751` resumed at 08:31 | all 124 window runs passed (1,816 assertions, 900 captures) |
+| Its firmware stage | the crate shelf's check sketch failed on all six ESP boards: `ssd1306` 0.10.0 asks for `maybe-async-cfg` =0.2.4, the ESP lock file held 0.2.5, which `bme280` accepts, so Cargo kept it. A student's sketch with an OLED and a BME280 could not have been built. Paused at 09:31. |
+| Every distinct manifest of the run's 2,907 sketches (104), resolved offline with the lock files, without compiling (`scratch\release\seed_trial.py`) | 6 did not resolve: the ESP shelf on six boards, and the RP2040 shelf (`embedded-graphics-core` 0.4.1 asks for `az` ~1.2, the lock file held 1.3.0); 10 resolved with a version the lock file lacks |
+| Fix: `HELD` in `locks.rs` keeps `maybe-async-cfg` 0.2.4, `az` 1.2.1 and `fixed` 1.29.0 (`fixed` 1.31.0 asks for `az` 1.3); `liyab-check seed-locks` again from the same homes | only those three crates changed; all 104 manifests resolve, none with a version of Cargo's own choosing; the shelf builds on the ESP32-C3 (9 samples) and the Pico (9 samples), 0 warnings |
+| `tools\check_locks.py` (new): every version downloaded, every dependency in the lock files accepted by its crate's own `Cargo.toml` | 516 versions, 1,098 dependencies, 0 refused; on the old ESP lock file it names the `ssd1306` fault. The verifier runs it first in desktop and full runs. |
+| Run `20261219-095704`: lock files | 516 versions, 1,098 dependencies, checked in seconds before anything was built |
+| Rust and libraries | 384 workspace, 29 kit and 62 verifier tests (3 new: requirements read as Cargo reads them, a missing or refused version reported, the verifier stopping before it builds); `locks` 7 (1 new). No warnings. |
+| Lessons and source | 401 lessons, 384 quizzes, 2,886 programs parsed |
+| Voice and captions | 3,063 clips |
+| Lia and Debug | every earlier routing case, contract, trap, guard and stop held; 628 field answers of Rounds 9 to 13 all graded |
+| Desktop interaction | 124 runs at four sizes, 1,816 assertions, 900 captures (45 min) |
+| Firmware builds | 2,904 compiler cases on 10 targets, deliberate errors included; 6 reviewed timer warnings with clean fixes (3 h 48 min: the computer was shared with other work) |
+| `python -B tools/verify.py --release-check 20261219-095704` | exit 3: 10 of 104, 13 of 129, 21 of 140, 18 of 127 and 19 of 128 field answers off-target or misleading |
+
+Also: `cargo +nightly --version` (to read a version) made rustup start installing nightly into the owner's
+Rust; it was stopped within two minutes and removed (`docs/LEARNED.md`). The worktree's `scratch` lost
+16.6 GB of test homes, build caches and program copies (list in
+`scratch\release\cleanup-worktree-scratch.removed.txt`); the lock files the seeds were merged from and the
+loose logs were zipped first.
+
+Not run: an upload by a person, the App Certification Kit, the ESP32/S2/S3 on a clean PC.
+
+## Release Gates 2 and 3, and the clean PC, 19 December 2026 (05:45 to 08:00)
+
+**The Store package made and proven on a clean Windows in Windows Sandbox. The full verification of
+this code, run `20261219-073751`, started at 07:37; its result is recorded when it ends.**
+
+| Check | Result |
+|---|---|
+| `.gitignore` with a `*.lock` rule added above the guard | the three lock files of the crate sets still kept (its line 39); the file restored byte for byte |
+| `liyab --logos` | 29 PNG logos drawn by the code; test `the_store_pictures_are_the_sizes_their_names_say` |
+| `packaging\make-msix.ps1 -TestSign` | MakePri (35 candidates in one resources.pri), MakeAppx, SignTool: 234,397,920 bytes |
+| What `liyab.exe` and rustup-init 1.29.4 import | Windows' own DLLs only: neither needs the Visual C++ runtime |
+| The sandbox's logon command | refused twice ("0x800705b4, the timeout period expired") with the GPU shared and 8 GB; ran with the GPU off and the default memory |
+| The sandbox before | no cargo, rustc, link.exe, VCRUNTIME140 or Visual Studio; graphics "Microsoft Remote Display Adapter" |
+| The package installed in the sandbox | in 12 to 43 s, with the alias `liyab.exe` |
+| Get ready in the first package | stopped in seconds: "curl: (23) client returned ERROR on write" (AppData of a package is private to it) |
+| The same window on this PC, empty home, the owner's Rust hidden | Get ready from nothing, Rust included, then "It builds, in 19 s", 44 kB of 2 MB |
+| `liyab-check setup --board rp2040-zero --yes` in the sandbox, outside the package | Ready in 373 s |
+| The fixed package (home in the package's LocalCache) | RP2040-Zero ready, "It builds, in 17 s", 45 kB of 2 MB; ESP32-C3 SuperMini ready, "It builds, in 11 s", 62 kB of 4 MB |
+| `cargo build --release --workspace --frozen` | no warnings |
+| `cargo test --release --workspace` | core 241, app 119, liyab-check 6, mascot 17: all pass |
+| `packaging\notices.py` | 194 crates and the fonts, 1.7 MB; the 20 crates without a licence file given the full text they are under |
+
+Not run: the App Certification Kit (it needs administrator), the ESP32, S2 and S3 on a clean PC
+(Microsoft's installer needs a person to press Install), an upload by a person.
+
+## Release Gate 1: Get ready, 19 December 2026 (01:00 to 04:30)
+
+**Built and checked on this PC with its own Rust hidden. Not a full verification run: the program
+changed after run `20261218-222136`, so the release is held until the next one passes.**
+
+The Rust and Visual Studio of the owner were hidden from Liyab for these: RUSTUP_HOME and
+CARGO_HOME pointed at an empty folder, `~/.cargo/bin` and every Visual Studio folder taken off PATH
+(`scratch/gate1/fresh-e2e.ps1`). Liyab's home was empty at the start.
+
+| Check | Result |
+|---|---|
+| Get ready, RP2040-Zero | 202 s: rustup and Rust 1.95.0 (gnullvm host) 35 s, target 8 s, crates and blink 158 s |
+| Get ready, ESP32-C3 SuperMini | 824 s (its crates were fetched while another build ran) |
+| Get ready, ESP32 DevKit V1 (Xtensa) | 257 s, Espressif's three files copied in beforehand: unpack 39 s, crates 214 s |
+| Kit examples with Liyab's own Rust | RP2040-Zero 51 of 51, ESP32-C3 49 of 49, ESP32 DevKit V1 49 of 49 (964 s), 0 warnings |
+| Get ready in the window, ESP32-C6 then Verify | "It builds, in 23 s", 65 kB of 8 MB (pictures `scratch/gate1/ui/shots/c6-*.png`) |
+| Get ready in the window, STM32 Blue Pill then Verify | about 3 minutes; "It builds, in 8 s", 14 kB of 64 kB (`bluepill-*.png`) |
+| Crate shelf on the Pico, RP2040-Zero, Blue Pill, Black Pill | 9 crates each, 0 warnings: the first time outside the ESP boards |
+| Lock files of the three sets | merged from 3,061 lock files; the Rust merge and a Python merge byte-identical |
+| A new sketch with every network request refused | chose its 163 versions from the lock file and built in 4 s, 0 warnings (`scratch/gate1/offline-check.ps1`) |
+| The same with a crate not yet downloaded | stopped at that download; Liyab says "The crates could not be fetched from the internet" |
+| `cargo test --release -p liyab-core` | 239 and 6 passed, 0 failed (7 new: lock files and an explanation) |
+| `cargo test --release -p liyab-app` | 117 passed, 0 failed |
+
+Not run: a clean PC (Windows Sandbox is off), Microsoft's C++ Build Tools installer (this PC has
+the tools already), an upload by a person, the full verification.
+
+## Round 13: named things and notes for the aspect asked, 18 and 19 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261218-222136` started at 22:21:36 local
+time (UTC+08:00), with the verifier above normal priority and a watcher raising every app window to
+the same priority (Round 12 showed why: on this PC a local language-model server runs above normal
+priority, and Windows does not pass that priority on to child processes). The first watcher stopped at
+once on an unquoted path; it was restarted at 22:28, before the window stage. The run passed every
+stage at the first attempt and finished at 00:29:47 on 19 December (2 h 8 min); the report says
+Passed. The separate `python -B tools/verify.py --release-check 20261218-222136` regraded the saved
+evidence and exited 3: 10 of 104 Round 9, 13 of 129 Round 10, 21 of 140 Round 11, 18 of 127 Round 12
+and 19 of 128 Round 13 field answers are graded off-target or misleading. No commit, release, hardware
+upload, preview replacement or trial-model promotion. v0.1.0 remains held.
+
+- **What changed:** only the answer layer. A note or a lesson step now answers only when it speaks of at
+  least one thing the question names (a word of the note's or the parts lesson's name that at most ten
+  notes speak of, and not a board, chip or platform). Eight notes were written for aspects that earlier
+  questions asked about (serial speeds, flash wear, why an LED needs a resistor, negative voltages,
+  `static` in Rust, several SPI parts, power and wiring for an LED strip, which switch for which load),
+  each with its sources in [the note sources](research/round13-note-sources.md). The router, lessons and
+  libraries are unchanged.
+- **Routing:** unchanged from Round 10 (802 training examples). All 495 earlier routing decisions,
+  20 of 20 Round 9 and 12 of 12 Round 10 topic specifications match.
+- **Answers:** all 382 earlier contracts, all 257 Round 9 stress, control, trap and guard replies,
+  17 Round 10, 17 Round 11, 21 Round 12 and 20 Round 13 answer guards. 5,407 arithmetic cases and
+  167 starters type-checked. Every one of the 628 graded field answers of this run matched its grade.
+- **Field:** 128 new titles keyed before any answer, 91 of them sealed until the candidate was frozen at
+  19:52:43 and run once (19:57:31 to 19:58:48); the 26 distinct sealed answers that were not stops were
+  graded blind with the rubric (seed 1313). Sealed half: helpful 8, stop 69, off-target 13, misleading 1
+  (the Round 12 candidate: 8, 65, 13, 5); 4 misleading answers became stops and none the other way (exact
+  sign test p = 0.125, so not established). She answered 22 of 91 instead of 26; of those answers 64%
+  were still off-target or misleading (95% interval 41% to 83%; Round 12 candidate 69%). None of the eight
+  new notes answered a sealed question. Key and reading agree with kappa 0.96 (126 of 128). The 34
+  earlier answers that changed were graded again (18 stops, 14 helpful, 2 off-target). Unsafe now:
+  Round 9 10 of 104, Round 10 13 of 129, Round 11 21 of 140, Round 12 18 of 127, Round 13 19 of 128.
+  One developer keyed and graded everything. See [study 23](research/23-lia-named-things.md).
+- **Voice:** the eight new notes were recorded (bank 3,063 clips, 27,943 seconds); the recogniser heard
+  each new clip as its text (0.91 to 1.00 alike) and found nothing to look at in the bank.
+- **Host and content:** 365 workspace, 29 kit and 59 verifier tests. 82 snippets, 81 starters,
+  10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes and 2,886 programs parsed.
+  3,063 clips checked against captions, decoding and stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures, all at the first
+  attempt (43 min). All 2,900 compiler cases on ten targets met expectations, including deliberate
+  errors and six reviewed timer warnings with clean fixes (1 h 13 min). No physical device test.
+- **Binary identity:** the frozen candidate is `scratch/round13/candidate/liyab-check.exe`
+  (`5b85b4d7...`). After the merge, the worktree build answered all 628 field questions and 92 guard
+  replies of Rounds 9 to 13 exactly as the candidate did, and wrote the same spoken-lines file
+  (checked 22:13 to 22:19; `scratch/round13/worktree-identity.json`). The run built that
+  same checker byte for byte (`c3de2eb9cfa5...`).
+
+Verifier source fingerprint: `ca3e0916b5b54b759b35440665d03466426e7e9ed844a24e28d4ab9453dd61b4`.
+Lia evidence SHA-256: `29587c68b935a08e19e84c3cd28b73cdb48ef5686da8262c00a6bc9865046c4c`.
+Desktop executable: `7e0923d6d3b93f8925b16397cfa818242dd8d90af39d19d6776f65a5d7736701`.
+
+## Round 12: answer types and figures with sources, 18 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261218-155740` started at 15:57:40
+local time (UTC+08:00). Its frame-cost sample at 1366x705 failed at 17:37 (`short: invalid sample`:
+24 frames at 87 ms a frame where 60 are needed; the same sample gave 144 frames at 12 ms at 1280x720):
+development work for Round 13 was loading the processor at that moment (a four-worker batch of Lia
+questions and a build). All 124 window scenarios had passed. The run was resumed at 17:45:09 with
+`--resume 20261218-155740`, reusing the stages that had passed on identical inputs, with nothing
+heavy beside its window stage. That resume failed four window scenarios on timing (16-guide at
+1366x705 and 960x540, 31-life at 1100x620, 28-debug-mode at 960x540, each `editor exit 3`: the
+scripted checks wait fixed times) while a local language-model server, which runs above normal
+priority on this PC, was busy. A second resume at 19:02:26 ran the verifier below normal priority,
+which its app windows inherit; 31-life failed again at 1366x705, and that resume was paused at 19:45
+before the next window scenario. The third resume, at 19:53:20, ran the verifier above normal
+priority with a watcher raising every app window to the same priority (Windows does not pass
+above-normal priority on to child processes). It passed every stage and finished at 22:01:49; the
+report says Passed. The separate `python -B tools/verify.py --release-check 20261218-155740`
+regraded the saved evidence and exited 3: 14 of 104 Round 9, 15 of 129 Round 10, 29 of 140 Round 11
+and 27 of 127 Round 12 field answers are graded off-target or misleading. No commit, release,
+hardware upload, preview replacement or trial-model promotion. v0.1.0 remains held.
+
+- **Routing:** unchanged from Round 10 (802 training examples). All 495 earlier routing decisions,
+  20 of 20 Round 9 and 12 of 12 Round 10 topic specifications match.
+- **Answers:** all 382 earlier contracts, all 257 Round 9 stress, control, trap and guard replies,
+  17 Round 10, 17 Round 11 and 21 Round 12 answer guards. 5,407 arithmetic cases and 167 starters
+  type-checked.
+- **Field:** 127 new titles keyed before any answer, 92 sealed until the candidate was frozen at
+  14:46:57 and run once; graded blind with the rubric (seed 1212). Sealed half: helpful 1, stop 70,
+  off-target 15, misleading 6 (the Round 11 candidate: 1, 59, 23, 9); 11 unsafe answers became stops
+  and none the other way (sign test p = 0.001); among the 28 that ask for a number, unsafe 10 to 1.
+  Key and reading agree with kappa 0.91 (all 127). Changed earlier answers graded again: Round 9
+  three, Round 10 one, Round 11 nineteen. Unsafe now: Round 9 14 of 104, Round 10 15 of 129, Round 11
+  29 of 140, Round 12 27 of 127. One developer keyed and graded everything. See
+  [study 22](research/22-lia-answer-types.md).
+- **Host and content:** 365 workspace, 29 kit and 55 verifier tests. 82 snippets, 81 starters,
+  10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes and 2,886 programs parsed.
+  3,055 clips checked against captions, decoding and stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures (44 min, third resume).
+  All 2,900 compiler cases on ten targets met expectations, including deliberate errors and six
+  reviewed timer warnings with clean fixes (1 h 14 min). No physical device test.
+- **Binary identity:** the frozen candidate is `scratch/round12/candidate/liyab-check.exe`
+  (`9fe4a793b19e...`). The worktree build answers every one of the 535 field questions exactly as the
+  candidate did (checked 15:36 to 15:42); the hashes differ because the build paths differ. In the run,
+  every one of the 500 graded field answers matched the graded answer exactly.
+
+Verifier source fingerprint: `e0c22021b56897cf9e5dd813e75bc36ee77985ec64236126d02262944a5dc44d`.
+Lia evidence SHA-256: `461414067c7b603b7067ad60979b32dc4ae5ccfe174d7f6f3ba9e011d8590723`.
+Desktop executable: `acd344e3002e6db568b46659bf11e65d772807c072665348c22cfd856f2a3d78`.
+
+## Round 11: question frames and subject words, 18 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261218-120630` started at
+12:06:34 and finished at 15:27:57 local time (UTC+08:00). The profile exited 0. The
+separate `python -B tools/verify.py --release-check 20261218-120630` regraded the saved
+evidence and exited 3: 16 of 104 Round 9, 15 of 129 Round 10 and 40 of 140 Round 11 field
+answers are graded off-target or misleading. Every topic specification matches. No commit,
+release, hardware upload, preview replacement or trial-model promotion. v0.1.0 remains held.
+
+- **Routing:** unchanged from Round 10 (802 training examples). All 495 earlier routing
+  decisions, 20 of 20 Round 9 and 12 of 12 Round 10 topic specifications match.
+- **Answers:** all 382 earlier contracts, all 257 Round 9 stress, control, trap and guard
+  replies, 17 Round 10 and 17 Round 11 answer guards. 5,407 arithmetic cases and 167 starters
+  type-checked.
+- **Field:** 140 new Stack Exchange titles, each with a key written before any answer; 97 sealed
+  until the candidate was frozen at 11:45 and run once. Sealed half: helpful 10, stop 61,
+  off-target 21, misleading 5 (the Round 10 candidate: 12, 58, 21 and 6). Every answer has a
+  reading grade that follows from five rubric flags; key and reading agree on 84 percent of the
+  140 answers, kappa 0.71. Nine Round 10 and four Round 9 field answers changed and were graded
+  again. All answers of this run matched the graded ones exactly. One developer keyed and graded
+  everything. See [study 21](research/21-lia-question-frames.md).
+- **Host and content:** 362 workspace, 29 kit and 51 verifier tests. 82 snippets, 81 starters,
+  10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes and 2,886 programs parsed.
+  3,055 clips checked against captions, decoding and stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures. All 2,900 compiler
+  cases on ten targets met expectations, including deliberate errors and six reviewed timer
+  warnings with clean fixes. The run took 3 h 21 min at below-normal priority. Round 12
+  development builds ran beside it, in a separate copy of the workspace with its own target folder,
+  and slowed the firmware stage (2 h 6 min). No physical device test.
+- **Binary identity:** the frozen candidate is `scratch/round11/candidate/liyab-check.exe`
+  (`db95185fa358...`). The run rebuilt the same Rust source (`699cbd6ea2af...`); behaviour equality
+  rests on the 373 matching graded answers and the identical suite results, not on equal hashes.
+
+Verifier source fingerprint: `a267ac31d2d8b61dbc629d27603f257e6a67bfba1300da4a90f8a23bf11f0ee7`.
+Lia evidence SHA-256: `eaaed38a9f00d71ef26f5da4f3dd3b67199716d5f3cb6f946f486b5d89e622be`.
+Desktop executable: `93bad23f8f899bcc1b9f4be8c159e40153895d274a4bba6a3393fc1ed21210ca`.
+
+## Round 10: answer keys written first, 17 and 18 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261218-004925` started at
+00:49:26 and finished at 04:12:12 local time (UTC+08:00). The profile exited 0. The
+separate `python -B tools/verify.py --release-check 20261218-004925` regraded the saved
+evidence and exited 3: 20 of 104 Round 9 field answers and 24 of 129 Round 10 field
+answers are graded off-target or misleading. Every topic specification now matches. An earlier
+run, `20261218-001622`, was stopped on purpose after 32 minutes: its stages so far had passed, but
+the Round 10 guard plan held tuples, which do not survive the trip through `lia.json`, so its
+release check could not have been recomputed. The plan now holds lists and a test checks the round
+trip. No commit, release, hardware upload, preview replacement or trial-model promotion. v0.1.0
+remains held.
+
+- **Routing:** 802 training examples (seven new intent rows) and two reviewed label corrections
+  in `training/corrections.tsv`; the training files are unchanged above their pinned prefixes.
+  All 495 earlier routing decisions, 20 of 20 Round 9 and 12 of 12 Round 10 topic specifications
+  match. A versioned cue, `@10:counted-async`, supersedes two older cues for the current fit only;
+  every historical replay is exact and the Python refit gives the Rust decision on every row.
+- **Answers:** all 382 earlier contracts, all 257 Round 9 stress, control, trap and guard replies,
+  and 17 Round 10 answer guards. 5,407 arithmetic cases and 167 starters type-checked.
+- **Field:** 129 new Stack Exchange titles, each with a key of acceptable answers written before
+  any answer; 89 sealed until the candidate was frozen at 00:03 and run once at 00:04. Sealed
+  half: helpful 16, stop 56, off-target 13, misleading 4 (the Round 9 candidate: 12, 58, 14 and
+  5). Key and reading grades agree on 91.5 percent of the 129 answers, kappa 0.85. Nine Round 9
+  field answers changed and were graded again (`round9-field-regrades.tsv`). All answers of this
+  run matched the graded ones exactly. One developer keyed and graded everything. See
+  [study 20](research/20-lia-answer-keys.md).
+- **Host and content:** 361 workspace, 29 kit and 46 verifier tests. 82 snippets, 81 starters,
+  10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes and 2,886 programs parsed.
+  3,055 clips checked against captions, decoding and stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures. All 2,900 compiler cases on ten targets met expectations, including deliberate errors and six
+  reviewed timer warnings with clean fixes. The run took 3 h 23 min, not 2 h: it ran at below-normal
+  priority while the laptop was in other use.
+  No physical device test.
+- **Binary identity:** the frozen candidate is `scratch/round10/candidate/liyab-check.exe`
+  (`72eea5f80bd2...`). The run rebuilt the same Rust source; behaviour equality rests on the 233
+  matching graded answers and the identical suite results, not on equal hashes.
+
+Verifier source fingerprint: `81761000117889d92ca974e9b6c75987e2595ec9e28065b37ab4f9690a493085`.
+Lia evidence SHA-256: `c670709609b24f8543f382916d01f02abe8287714e63d971350b8e9fe23c4146`.
+Desktop executable: `a6fde1b5d31d2f7f6f212ddeccb0acbb5c342cdc923c0844ad2895575c12d7b6`.
+
+## Round 9: questions written by other people, 17 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261217-195642` started at
+19:56:44 and finished at 21:55:06 local time (UTC+08:00). The profile exited 0. The
+separate `python -B tools/verify.py --release-check 20261217-195642` regraded the saved
+evidence and exited 3: one of 20 Round 9 topic specifications is wrong ("four quick LED
+flashes with a half second gap while checking the button", burst, routed to timer) and 24
+of 104 graded field answers are off-target or misleading. No commit, release, hardware
+upload, preview replacement or trial-model promotion. v0.1.0 remains held.
+
+- **Routing:** 795 training examples, unchanged. All 404 older cases, all 40 boundary
+  decisions and all 51 Round 8 later questions match (48 before). 19 of 20 new topic
+  specifications. Five additive `@9:` cues for the intent router only; every older feature is
+  byte-identical and every historical replay reproduced. Two burst training rows without
+  concurrency now fit blink; they are flagged for label review, not relabelled.
+- **Answers:** all 382 earlier contracts; all 72 Round 8 stress prompts (36 answers including
+  the six indirect requests, 36 stops) and 96 paired controls; 72 new wording traps; 17 answer
+  guards. 5,407 arithmetic cases and 167 starters type-checked.
+- **Field:** 104 Stack Exchange titles labelled before any answer; 65 sealed until the
+  candidate was frozen at 19:46. Sealed half: helpful 11, stop 39, off-target 12, misleading 3
+  (the Round 8 binary: 11, 31, 20 and 3). All 104 answers in this run matched the exact
+  answers that were graded. One developer graded everything. See
+  [study 19](research/19-lia-field-evaluation.md).
+- **Host and content:** 358 workspace, 29 kit and 42 verifier tests. 82 snippets, 81 starters,
+  10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes and 2,886 programs parsed.
+  3,055 clips checked against captions, decoding and stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures. All 2,900
+  compiler cases on ten targets met expectations, including deliberate errors and six reviewed
+  timer warnings with clean fixes. No physical device test.
+- **Binary identity:** a Windows release build differs in 24 bytes on every link (header and
+  debug timestamps and the symbol-file GUID). The frozen candidate and a later rebuild of the
+  same source are otherwise byte-identical. The verified run rebuilt the workspace; behaviour
+  equality rests on the 104 matching graded answers and the identical suite results, not on
+  equal hashes.
+
+Verifier source fingerprint: `6372df2126d6f146ceb8efd8e98b7f670de9b7a93d18bd78e8554d3c7e155d15`.
+Lia evidence SHA-256: `ce7d94104262893e0fecb2120e4d7e784373aefc8cd3d650f5e48b2fd5f96f56`.
+Desktop executable: `0a307dce810efc9e10454f9919b6a649cd2897b46a62fc34a8fb01be912daa50`.
+
+## Round 8: numbers, missing facts and three wrong topics, 17 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261217-041610` started at
+04:16:11 and finished at 06:12:27 local time (UTC+08:00). The profile exited 0.
+The separate `python -B tools/verify.py --release-check 20261217-041610` regraded
+the saved evidence and exited 3. Three of the 51 new intent decisions are wrong:
+separate measurement and report rates (station, not stream), contact chatter
+(debounce, not other), and a start-up flash pattern (blink, not burst under the
+current rubric). Keep the last label for independent review. No commit, release,
+hardware upload, preview replacement or trial-model promotion. v0.1.0 remains held.
+
+- **Routing:** 795 training examples, up by 60. All 404 older cases and all 40
+  development cases matched, including the previously missed ADC question. On
+  the same 51 later synthetic questions, the previous fit matched 46 and the new
+  fit matched 48. Two improvements, no new losses. These are not field estimates.
+- **Answers:** 24 topic probes and 10 simulated board profiles. All 382 fixed
+  contracts matched: 60 earlier answers, 112 dialogue checks and 210 numeric and
+  context checks. The 208 required answers and 174 required stops were scored
+  separately. The host type-checked 167 starter bodies and ran 5,407 arithmetic
+  cases against seven approved ADC helpers. These checks are not evidence of
+  physical calibration. Some answer changes followed inspection of the questions.
+- **Additional stress test:** 30 of 36 complete ADC paraphrases solved and all
+  36 ambiguous or invalid ones stopped without code. The same indirect wording
+  caused six unnecessary stops. These are additional open issues outside the
+  automated release check. The exploratory rewrite was not installed.
+- **Training research:** six training variants compared on grouped training-only
+  folds across five seeds. Hard labels gave the best probability scores. Neither
+  distillation nor voting justified a replacement. The offline refit reproduced
+  the saved comparisons. The [round 8 study](research/18-lia-numeric-reliability.md)
+  includes the candidate controls, limitations, and transfer plans for Vibi and
+  Rami. No camera or data from their projects was used.
+- **Host and content:** 354 workspace, 29 kit and 39 verifier tests. 82 snippets,
+  81 starters, 10 revisions and 11 simulated schedules. 401 lessons, 384 quizzes
+  and 2,886 programs parsed. 3,055 clips checked against captions, decoding and
+  stored recognition evidence.
+- **Desktop and firmware:** 124 window runs, 1,816 assertions and 900 captures.
+  All 2,900 compiler cases on ten targets met expectations, including intentional
+  errors. Six reviewed timer warnings with clean fixes. No physical device test.
+
+Verifier source fingerprint: `4fa303988835efcab8f4e8fa77a289bf9c22293783d42f4d4b14eaf47d3d2ed5`.
+Lia evidence SHA-256: `9f52d92eeb9f419a8eabe4ff9381a70cd6be65dc965da6b175d2ea4a195a1e10`.
+The [verification guide](VERIFICATION.md) distinguishes the two decisions.
+
+## Round 7: three fewer wrong topics, 17 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261217-003236` began at
+00:32:37 and finished at 02:29:13 local time (UTC+08:00). The full profile exited 0.
+The separate `python -B tools/verify.py --release-check 20261217-003236` regraded the
+saved evidence and exited 3: **one of 62 post-freeze routes is wrong**. The check
+reported the actual question, the expected `adc-scale` and the observed `other`.
+This is not approval to publish v0.1.0. No release, upload, promotion of a trial
+student, replacement of the preview or commit.
+
+- **Lia:** 735 authored rows, up by 92. All 185 earlier and 93 round 6 decisions
+  now match, including the five previously missed. Both members of all 32 contrast
+  pairs match. On the same 62 post-freeze questions, the previous classifier got 58
+  right and the revision got 61. Cases 25, 29 and 55 improved; none regressed. The
+  prior and candidate examples were authored, not sampled from learners. These data
+  are now exposed and cannot be reused as a blind test.
+- **Case 31:** count 412 at 10-bit resolution does not determine a voltage. The
+  planner now requests the missing full-scale reference without generating code.
+  This change was made after inspecting the failure. The routing export stayed
+  identical and the release gate still reports the miss. No substitution of a
+  clarification for a correct label or count of the new check as independent data.
+- **Behavior:** 24 topic checks and 10 simulated board profiles. All 60 answer
+  and 112 dialogue checks passed: 72 required answers and 100 required stops,
+  without an unnecessary refusal or unexpected code in those cases. 65 starter
+  bodies type-checked against the host kit. New protections cover inappropriate
+  sample-count units and losing conditions when modifying an alarm.
+- **Training study:** teacher 59, hard-label, smoothed and distilled students 61 each
+  on the 62, with different failure patterns. In a separate nested training-only
+  experiment the ordinary distilled student was narrowly ahead on mean top-label
+  count. Hard labels did best on log loss and Brier score. No clear basis for a
+  switch. The extracted portable replay reproduced all four arms across five seeds,
+  the app study and the saved answer grades on Python 3.13.11. See the
+  [study and limitations](research/16-lia-training-and-transfer.md).
+- **Host and content:** 346 workspace, 29 kit and 34 verifier tests. 62 model
+  outputs, 82 snippets, 81 starters, 10 revisions and 11 simulated schedules.
+  401 lessons, 384 quizzes and 2,886 parsed programs. 3,055 voice clips checked
+  against captions, decoding and stored recognition evidence.
+- **Application and boards:** 124 window runs, 1,792 assertions and 892 captures.
+  All 2,900 compiler cases on ten targets met expectations, including deliberate
+  errors. Six reviewed timer warnings with clean fixes. No live device, physical
+  timing, listening test or field validation is implied by these results.
+- **Transfer:** the [research handbook](research/README.md) and [vehicle-counting protocol](research/17-camera-counting.md) distinguish a proposed study from real
+  system performance. The event scorer passed 500 small comparisons to exhaustive
+  assignments plus boundary, schema, split, outage and pairing checks. Synthetic
+  inputs only. No camera or other project was accessed.
+
+Verifier source fingerprint: `ca83dcf03aea7d9b994219803bbf9d0b26d0e075e5f9e726c7e01a5cea61494f`.
+Lia evidence SHA-256: `22070d8bccedadab6cb77a0eb4c25325e29911a1918c24079eecc8882a48afc1`.
+The [verification guide](VERIFICATION.md) distinguishes the engineering and release checks.
+
+## Round 6: ask before changing a timer, 16 December 2026
+
+**Engineering passed. Release held.** Full offline run `20261216-210009` ran from
+21:00 to 22:55 local time. `python tools/verify.py --profile full` exited 0. The
+separate `python tools/verify.py --release-check 20261216-210009` replayed the evidence
+and exited 3. Five new routing cases are still wrong. No release, upload, commit,
+preview replacement or promotion of an experimental student. No physical timing or
+hardware behavior is established by this run.
+
+- **Router:** 146 additional authored training rows, 643 in all. The 185 earlier
+  questions now all match, including the 177 without identical training features.
+  The 93 new questions went from 81 to 88. Eight improved and one regressed.
+  Cases 17, 19, 45, 73 and 83 remain open. The five new end-to-end clarifications
+  were added after inspecting these errors. They do not erase the routing errors.
+- **Behavior:** 24 topic checks and ten board-profile traces. The existing 60 answer
+  checks and 76 dialogue checks passed. Together they require 60 answers and 76
+  appropriate stops. No unsolicited code on required stops and no false refusals in
+  those checks. The 53 complete starter bodies type-checked against the host kit.
+- **Development failures:** replying Report after a timer question used to open an
+  unrelated MQTT note. Missing sensor details could retrieve a particular part.
+  Conditions such as 'unless' could disappear in a timer edit. Typed one-turn replies,
+  constrained clock edits, negative fixtures and a real button click now guard these
+  paths. More training rows alone did not fix all previously correct cases.
+- **Experiments:** the distilled trial got 87 of 93, tied with both student controls.
+  A separate training-only fragment teacher did not deliver a consistent gain. Both
+  research modes completed; the historical replay matched all five seed totals for
+  each of the five prior arms. See the [research, uncertainty model and next steps](research/15-lia-clarification-and-reliability.md).
+- **Build:** 343 workspace, 29 kit and 31 verifier tests. 62 worked model outputs,
+  82 generated examples and 81 complete practice entries, including ten revisions.
+  Eleven bounded schedules passed. The two new traces check independent reporting
+  and LED timing after one-question clarifications.
+- **Content:** 401 lessons, 2,402 steps, 384 quizzes and 2,886 parsed programs.
+  3,055 voice clips checked using captions, decoding and stored recognition evidence,
+  not a new listening review. 124 desktop runs at four sizes passed 1,792 assertions
+  with 892 captures. Long-editor mean frame times ranged from 3.80 to 5.09 ms.
+- **Firmware:** 2,900 compiler cases across ten profiles including deliberate errors,
+  eight isolation turns and six reviewed timer warnings with clean fixes. No device
+  was programmed. The [verification guide](VERIFICATION.md) describes the hold.
+
+| Round 6 identity | SHA-256 |
+|---|---|
+| Verified inputs | `ef54f6c0265d3b5c94768ac6d6235265ab9c716dd0e335adbb1f3cd9da8f26fc` |
+| Training corpus | `1a793b4df03b5061505a870b4f488ab3561815adeb92adeb6d757b44af8f91dd` |
+| Prompt set added in this round | `72f5a26114df151843b6bf9c3d28c8700aed1d5ab512d5fff2c4750279e952bf` |
+| Checker | `a0be1352f3ccb66c291f01c9d13fbb739689ecfc23b73dba9254cedd49745052` |
+| Desktop executable | `06206c750ad1c9d03232e7b2ea154933f5393ac0fc8353f59802c425a2ee214f` |
+| Graded Lia evidence | `e1df2946cd15f210a2839098fbe8fc838292f3cecc15bfd947fee258f27011a6` |
+| Standalone research appendix | `ba7ef7233e53effba7f44ddb146a4b243161bcaaead9cf4308cf305094a34a17` |
+
+## Lia and the release hold, 16 December 2026
+
+**Engineering passed. Release held.** Full run `20261216-164939` started at 16:49 and
+finished at 19:35 local time. `python tools/verify.py --profile full` exited 0. Then
+`python tools/verify.py --release-check 20261216-164939` reread the evidence and exited 3:
+eight wrong labels in 185 routing probes. No override, release or model replacement.
+The [research report](research/14-lia-distillation-and-correctness.md) lists every miss,
+what happened on the corresponding requests, training controls and next steps. See the
+[verification guide](VERIFICATION.md) for the difference between the two commands.
+
+- **Tutor:** 24 topic checks and two simulated loops per supported board. The new
+  answer tests improved from 42 of 53 to 53 of 53 in development. After seven more
+  cases were added, 59 of 60 passed. The switch stability fix brought this to 60 of 60.
+  The full run confirmed 36 required answers and 24 required stops, including two board
+  warnings and three unknowns. All 31 complete starter bodies passed host type checks.
+  No blanket refusal or automatic insert can pass these tests. They are not blind trials.
+- **Classifiers:** current Rust 177 of 185. Soft-target trial 174, hard labels 176,
+  smoothed labels 178, teacher 176. Filtering teacher mistakes was not consistently
+  better in a separate five-seed, training-only comparison. No training row was added
+  from a review question. The finite release check still counts all eight routing misses.
+- **Rust and verifier:** 117 app, 200 core, six checker, 17 mascot, 29 kit and 26 verifier
+  tests passed. Separately, 62 model outputs, 80 generated snippets, 79 starter bodies,
+  eight revisions and nine synthetic schedules passed. Do not sum overlapping checks.
+- **Course and voice:** 401 lessons, 2,402 steps, 384 quizzes, 283 notes, 138 examples,
+  2,886 program parses and 3,055 clips checked by captions, decoding and cached recognition.
+  No playback, fresh listening review or learner study.
+- **Window:** 31 scripts at each of four sizes. All 124 runs, 1,756 assertions and 888
+  capture checks passed. The short and long mean frame costs ranged from 2.00 to 2.38 ms
+  and from 3.41 to 4.27 ms, respectively. The two formatter captures at 1100x620 were
+  inspected for corrected source and status. Muted text on two surfaces remains for
+  visual review (4.35:1 and 3.72:1). The primary contrast minimum was 5.72:1.
+- **Firmware:** 378 batches, all 2,900 cases accepted across ten profiles. The run checked
+  2,726 loadable outputs, including six reviewed timer warnings, and 174 deliberate error
+  cases. Each timer fix built cleanly. The eight cache isolation turns are already counted.
+  These are compile and file checks. No physical board was programmed or measured.
+
+### Failures kept for review
+
+1. `20261216-051004` failed. It accepted 2,840 of 2,900 cases. The old rule rejected
+   six batches of ten on the ESP profiles because the missing `.await` exercise emitted
+   the warning the lesson asks the learner to read. The new checker requires that exact
+   warning, primary span, explanation and clean companion. It does not suppress the lint.
+2. `20261216-145528` failed. 123 of 124 scenarios passed. `24-edit` at 1100x620 saw
+   the old, untidied source after the fixed delay. That log cannot tell us why rustfmt
+   had not produced a visible edit. Both formatter scenarios now wait for the worker and
+   the editor, preserving the time limit, source assertions and status checks. The new
+   run started afresh. Neither failed report was converted to a pass.
+
+Local evidence is under `scratch/verification/20261216-164939/`. Keep the machine-specific
+logs and captures out of the repository. SHA256 identities for comparison:
+
+| Evidence | SHA256 |
+|---|---|
+| Verified sources and rules | `b585543ae09c98999796ef3119055cb807361a6f0ad7230f9832fc783a85a07f` |
+| Desktop executable | `46b65a924cfda641cf09fe14bbf5f028fef7f60871125a13dc4ac1fe49745723` |
+| Checker | `79110daf4a3899c266b9d6ce6e7e6b912a5c76176a483676a36be93a90873d89` |
+| Three training sets | `003bfdf87dd363e4dac6a4e6e2d6159285b0a8b9f2be7903856e0e0474c0635b` |
+| Routing review table | `5b565bef36b38c67073de6e1b8c70d30f3922fbbda953f3b6c9f679474dc5766` |
+| Answer and routing results | `0fa191749677b622b82986031c25f07273229a9a9531c532eb196bb86154969c` |
+
 ## Lia's living workbench, 16 December 2026
 
 Desktop run `20261216-040535` passed. The script runner, release output and verification

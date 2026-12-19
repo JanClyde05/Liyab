@@ -42,7 +42,7 @@
 //!                         Alt+F12 does, and put the panel away again
 //! definition WORD         go to where a word is written, as F12 does
 //! go-back                 back to where the cursor was before that, as Alt+Left does
-//! point-lia ITEM          move to view, spark, camera, lamp or borrow in the Lia panel
+//! point-lia ITEM          move to view, spark, camera, lamp, borrow or report in the Lia panel
 //! point WORD | point away the pointer of the mouse put on a word of the sketch, where it
 //!                         first stands from the line of the cursor on, and taken away.
 //!                         The window takes it as it takes the mouse itself
@@ -59,8 +59,12 @@
 //!                         looks left, from 15 she looks right, between them she faces front
 //! landing-preview         show a labeled animation, never start an upload
 //! verify                  press Verify
+//! get-ready               press Get ready in Tools: it installs what the board still
+//!                         needs into Liyab's home, from the internet
+//! wait-ready              wait until Get ready is over
 //! wait-build              wait until the build is over, and the upload after it if
 //!                         there is one
+//! wait-format             wait for rustfmt and the editor, then check the result with expect
 //! port NAME               choose a port, as a click on its row in the list does
 //! upload                  press Upload. Only in a run that may: see below
 //! monitor | monitor off   open the serial monitor on the chosen port, or close it.
@@ -221,6 +225,9 @@ pub enum Command {
     Turn(usize),
     Verify,
     WaitBuild,
+    GetReady,
+    WaitReady,
+    WaitFormat,
     Replace(String, String),
     Type(String),
     Goto(usize),
@@ -393,7 +400,8 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             "camera" => "lia.camera",
             "lamp" => "lia.lamp",
             "borrow" => "lia.borrow",
-            _ => return Err("point-lia expects view, spark, camera, lamp or borrow".into()),
+            "report" => "lia.report",
+            _ => return Err("point-lia expects view, spark, camera, lamp, borrow or report".into()),
         }),
         "point" => Command::Point(needs("a word of the sketch, or `away`")?),
         "click" => match rest {
@@ -430,6 +438,9 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
         "landing-preview" => Command::LandingPreview,
         "verify" => Command::Verify,
         "wait-build" => Command::WaitBuild,
+        "get-ready" => Command::GetReady,
+        "wait-ready" => Command::WaitReady,
+        "wait-format" => Command::WaitFormat,
         "replace" => {
             let (old, new) = rest
                 .split_once("=>")
@@ -626,13 +637,14 @@ mod tests {
 
     #[test]
     fn the_menus_and_what_they_do_to_the_text_can_be_worked() {
-        let script = "menu tools board\nmenu none\ndo format\nfind led; x\nfind-how case word\nreplace-with light\nreplace-with\nselect lines 3 5\nbox 12\nbox-enter; box-close\nbreak 14; run-to 14\ngroup Sensors\nnew-sketch blink\nnew-sketch\nsketch rename blink-2\nexpect menu Auto format [Ctrl+T]";
+        let script = "menu tools board\nmenu none\ndo format\nwait-format\nfind led; x\nfind-how case word\nreplace-with light\nreplace-with\nselect lines 3 5\nbox 12\nbox-enter; box-close\nbreak 14; run-to 14\ngroup Sensors\nnew-sketch blink\nnew-sketch\nsketch rename blink-2\nexpect menu Auto format [Ctrl+T]";
         assert_eq!(
             parse(script).unwrap(),
             vec![
                 Command::Menu("tools board".into()),
                 Command::Menu("none".into()),
                 Command::Do("format".into()),
+                Command::WaitFormat,
                 // What is looked for may hold a `;`: the line is not cut at it.
                 Command::Find("led; x".into()),
                 Command::FindHow("case word".into()),

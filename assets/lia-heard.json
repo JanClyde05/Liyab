@@ -17206,5 +17206,53 @@
   "heard": "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage.",
   "by": "small.en",
   "alike": 1.0
+ },
+ "ask/rust-static": {
+  "mark": "0691f9c3c92774ea96eb",
+  "heard": "A static is one value at a fixed place in memory for the whole run of the program, unlike a let which ends with its block, and a const, which is copied in wherever it is used. Reading a static is safe, but touching a static mute needs unsafe, share a changing value through an atomic or a mutex. An attribute can place a static in a named part of memory. A fixed address of the chip is reached through a raw pointer, not a static.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/led-why-resistor": {
+  "mark": "428d6074d8446078ed63",
+  "heard": "Once an LED lights, a little more voltage brings far more current, so without a resistor nothing but the pin or the supply limits it, and the LED or the pin can be damaged. The resistor sets the current. It works the same on either side of the LED, at the long leg or the short one, because one current flows through everything in the loop.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/baud-rates": {
+  "mark": "408a24c5d4fd2248d4b4",
+  "heard": "Both ends of a serial line must use the same speed, because there is no clock wire. Each side times the bits by its own clock, and the two may differ by only a few percent. The usual speeds are 9,600 and 115,200 bits a second, with 19,200, 38,400, and 57,600 between them, and faster ones need short wires. A byte takes 10 bits on the line, so 9600 carries under 1000 bytes a second.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "ask/spi-many": {
+  "mark": "e466ad56107148d7b6f0",
+  "heard": "Several parts can share one SPI bus. The clock and the two data wires go to all of them, and each part gets a select wire of its own. Pull one part select low at a time, and the others let go of the data line back to the board. To save pins, some parts can be chained instead, the data out of one into the next, all under one select.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/switch-choice": {
+  "mark": "51de886bbe220242e688",
+  "heard": "Pick the switch by the load. A small current up to a few hundred milliamps suits an NPN transistor with a resistor at its base. A larger direct current load, such as a motor, a pump, a fan, or an LED strip suits a logic-level MOSFET whose datasheet must give its resistance when on at 3.3 volts. Put a diode across a motor or a pump. A relay keeps the load apart from the board and can switch mains, but it is slow, clicks, and wears out.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/strip-wiring": {
+  "mark": "e59da312443e53994dfb",
+  "heard": "Each LED of a WS2812 strip can draw about 60 milliamps at full white, so a strip of 60 needs a supply of several amps of its own, never a pin. Put a large capacitor, around 1000 microfarads, across the strip's supply, and a resistor of 300 to 500 ohms in the data line near the first LED. Join the grounds, and join ground first. A 5 volt strip may need a level shifter for a 3.3 volt data line.",
+  "by": "small.en",
+  "alike": 0.979
+ },
+ "ask/flash-wear": {
+  "mark": "a5ae80992ec539ece61f",
+  "heard": "Each spot of flash or EEPROM takes only so many erases before it fails, from 10,000 to 100,000 on most chips. So keep a changing value in RAM, and write it only when it has changed, every few minutes, or when the power is going. Spread the writes over many spots, not one. The storage in ESP32 keeps settings and does that for you, as long as its space is not nearly full.",
+  "by": "small.en",
+  "alike": 0.908
+ },
+ "ask/negative-voltage": {
+  "mark": "3a40dbe30d2f22f74692",
+  "heard": "And a DC pin reads only from zero volts up to its range, and much below zero can damage it. To read a signal that swings below zero, shift it up first. One resistor from the signal and one from a steady 3.3 volts meet at the pin. With equal resistors, minus 3.3 to plus 3.3 volts lands between zero and 3.3, so pick values that keep it inside your chip's range. The program takes the shift back off.",
+  "by": "small.en",
+  "alike": 0.998
  }
 }

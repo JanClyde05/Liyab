@@ -1,0 +1,52 @@
+# After the topic fit was frozen. Three new synthetic intent prompts per label; not a representative sample.
+novel	intent	base	Format ADC code 17 in binary with eight places, no scaling
+novel	intent	other	Why is the serial monitor blank even though Verify succeeded?
+novel	intent	station	I want 50 measurements per second but only two reports per second
+novel	intent	adc-scale	My 12-bit result is 4096, is it a valid count for conversion into volts?
+novel	intent	dht	My temperature and humidity chip says DHT22; do I assign it a bus address?
+novel	intent	smooth	Replace each noisy reading by the average of it and the previous six values
+novel	intent	base	Represent counter value 202 as two hexadecimal characters
+novel	intent	timer	Leave the input switch responsive between changes in the lamp
+novel	intent	decimal	If I call temperature.dec does it return a printable wrapper or a float?
+novel	intent	frequency	What is the half period if a light must repeat at 20 Hz?
+novel	intent	tally	Increment my running total just once when a stable press starts
+novel	intent	other	How does a Result differ from an Option when a conversion fails?
+novel	intent	decimal	Is the return from dec on a Tenths sensor value suitable for multiplication?
+novel	intent	burst	Repeat a short high and low sequence seven times while looking for switch input
+novel	intent	amps	Why is there a difference between meter.microAmps and a reading of zero mA?
+novel	intent	burst	Without blocking, finish a set of 30 flashes and stop
+novel	intent	tally	How can I count button activations without counting the release?
+novel	intent	other	Counting set bits in a Rust integer without changing it
+novel	intent	decimal	Can the free dec helper convert tenths to degrees like the method does?
+novel	intent	hysteresis	Switch on over 2500 mV but do not switch back until the signal dips below 1.9 V
+novel	intent	base	Write the sequence number on serial as zero-padded octal
+novel	intent	tally	Report the cumulative number of key hits since reset
+novel	intent	stream	Can a WebSocket carry the latest analog measurement to a dashboard?
+novel	intent	debounce	The input chatters for a few milliseconds at each press, how do I filter it?
+novel	intent	smooth	How do I make a sliding mean over a window of nine ADC readings?
+novel	intent	stream	Forward my ADC result to a browser via a websocket
+novel	intent	hysteresis	How to prevent chatter around the analog threshold with a dead band?
+novel	intent	timer	Keep polling my key while an LED heartbeat runs in the background
+novel	intent	dht	Should a DHT11 go on SPI clock or on a regular GPIO?
+novel	intent	amps	What is 0.002 mA expressed in microamps?
+novel	intent	station	Serial log every 2 seconds, measure the analog level every 50 milliseconds
+novel	intent	pixel	How do I make the addressable RGB turn a pale yellow?
+novel	intent	pixel	Can I mix green and blue on the built in NeoPixel?
+novel	intent	blink	How do I get the light to come on twice and then stay dark?
+novel	intent	frequency	Make the indicator blink at a quarter hertz for exactly one minute
+novel	intent	pixel	Set the WS2812 red component to very low brightness
+novel	intent	blink	Give me a short power-on pattern of six LED flashes with a quarter second pause
+novel	intent	adc-scale	How do I relate unsigned digital samples to a full scale voltage?
+novel	intent	debounce	Ignore short-lived edges from my mechanical switch
+novel	intent	adc-scale	I get 803 from the converter on a 10 bit input with Vref 2.5 V. What did I measure in mV?
+novel	intent	hysteresis	Use a separate release point for the high voltage trigger
+novel	intent	timer	Can I run a blinker continuously without using a blocking wait?
+novel	intent	burst	Give me a train of nine pulses and poll a key between edges
+novel	intent	dht	Can I get new DHT22 readings ten times a second?
+novel	intent	smooth	Reduce analog fluctuations by averaging several conversions at a time
+novel	intent	stream	Transmit one sample every half second over web sockets
+novel	intent	blink	End after the on-board lamp has flashed four times
+novel	intent	debounce	Wait for my contact to stay in the new state before accepting a click
+novel	intent	amps	My current meter reports whole milliamps and hides the sign of a tiny negative load
+novel	intent	frequency	Run the onboard light at fifty cycles per second for 400 milliseconds
+novel	intent	station	At regular intervals collect potentiometer data while independently flashing a light

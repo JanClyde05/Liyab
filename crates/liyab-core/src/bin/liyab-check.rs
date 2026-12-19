@@ -6,6 +6,9 @@
 //!
 //! ```text
 //! liyab-check doctor [--board ID]        what is installed, and what the board still needs
+//! liyab-check setup --board ID [--yes]   what Get ready would install for the board, in
+//!                                        Liyab's own folder; with --yes it installs it, as
+//!                                        the Get ready button does
 //! liyab-check boards                     every board, and how far Liyab has come with it
 //! liyab-check ports                      what is plugged in
 //! liyab-check examples --board ID        builds every example for the board
@@ -34,6 +37,10 @@
 //!                                        lesson, for the tool that records her voice
 //! liyab-check marks [--board ID]         the words each step of each lesson marks in the
 //!                                        lines it lights, a line a step
+//! liyab-check seed-locks --from HOME [--from HOME]... [--to DIR]
+//!                                        merges the lock files of the sketches built in
+//!                                        HOME into the lock file of each set of crates,
+//!                                        `crates/liyab-core/locks/<set>.lock` unless DIR
 //! ```
 //!
 //! `inventory` checks the Rust syntax, manifests and targets and lists the complete test matrix as JSON.
@@ -143,6 +150,13 @@ fn doctor(args: &[String], paths: &Paths) -> Result<bool, String> {
             .map(|path| path.display().to_string())
             .unwrap_or_else(|| "not found".to_string())
     );
+    if let Some(cargo) = &found.own_cargo {
+        println!("Liyab's own Rust (Get ready): {}", cargo.display());
+    }
+    println!(
+        "Microsoft's C++ linker: {}",
+        if found.microsoft_linker { "installed" } else { "not found" }
+    );
     for toolchain in &found.toolchains {
         println!(
             "  {} [{}]{}{}",
@@ -228,6 +242,45 @@ const EXPECTED_ERRORS: &[(&str, &str, usize)] = &[
     ("fractions/mixed", "E0308", 21),
 ];
 
+// Unlike a broken example, this exercise must build twice. The only edit is
+// .await. Do not hide the lint or accept arbitrary warnings in this lesson.
+const FUTURE_LESSON: &str = "what-a-future-is";
+const FUTURE_SLIP: &str = "what-a-future-is/forgot";
+const FUTURE_FIXED: &str = "what-a-future-is/main";
+const FUTURE_LINT: &str = "unused_must_use";
+const FUTURE_LINE: usize = 45;
+const FUTURE_NOTE: &str = "futures do nothing unless you `.await` or poll them";
+const TIMER: &str = "        Timer::after(Duration::from_secs(2));";
+
+fn timer_pair(forgot: &str, main: &str) -> bool {
+    forgot.lines().nth(FUTURE_LINE - 1) == Some(TIMER)
+        && forgot.matches(TIMER).count() == 1
+        && forgot.replace(TIMER, &TIMER.replace(';', ".await;")) == main
+}
+
+fn check_timer_pair(lesson: &lessons::Lesson, board: &Board) -> Result<(), String> {
+    if lesson.id == FUTURE_LESSON {
+        let pair = lesson.code_for("forgot", board).zip(lesson.code_for("main", board));
+        if !pair.is_some_and(|(slip, fixed)| timer_pair(&slip, &fixed)) {
+            return Err(format!("{}: the timer exercise and its fix no longer match", board.id));
+        }
+    }
+    Ok(())
+}
+
+fn timer_warning(warnings: &[runner::Diagnostic]) -> bool {
+    let [d] = warnings else { return false };
+    d.level == Level::Warning
+        && d.code.as_deref() == Some(FUTURE_LINT)
+        && d.message == "unused `embassy_time::Timer` that must be used"
+        && d.in_sketch
+        && d.one_primary
+        && (d.line, d.column, d.end_line, d.end_column) == (FUTURE_LINE, 9, FUTURE_LINE, 45)
+        && d.help.iter().any(|note| note == FUTURE_NOTE)
+        && d.fix.as_ref().is_none_or(|fix| fix.put.trim() != "let _ =")
+        && explain::of(d).is_some_and(|h| h.lesson == Some(FUTURE_LESSON))
+}
+
 fn matches_lesson_error(program: &str, code: Option<&str>, line: usize) -> bool {
     EXPECTED_ERRORS.iter().any(|&(name, wanted, at)| {
         name == program && Some(wanted) == code && at == line
@@ -280,6 +333,7 @@ fn inventory() -> Result<serde_json::Value, String> {
             audit(board, example.id, &example.for_board(board))?;
         }
         for lesson in lessons::all().iter().filter(|item| item.fits(board.family)) {
+            check_timer_pair(lesson, board)?;
             let negative = lesson.meant_to_fail();
             covered.insert(&lesson.id);
             for name in lesson.code.keys() {
@@ -303,12 +357,7 @@ fn inventory() -> Result<serde_json::Value, String> {
         }
         audit(board, "recipe collection", &recipes)?;
         audit(board, "library samples", &samples)?;
-        let pack = match board.family {
-            boards::Family::EspRiscv | boards::Family::EspXtensa => project::ESP_PACK,
-            boards::Family::Rp => project::RP_PACK,
-            boards::Family::Stm32 => project::STM_PACK,
-            _ => return Err(format!("{}: missing target pack", board.id)),
-        };
+        let pack = project::pack_of(board).ok_or_else(|| format!("{}: missing target pack", board.id))?;
         let config = match board.family {
             boards::Family::EspRiscv | boards::Family::EspXtensa => project::esp_config(board),
             boards::Family::Rp => project::rp_config(board),
@@ -325,13 +374,14 @@ fn inventory() -> Result<serde_json::Value, String> {
             "name": board.name, "family": board.family.key(), "target": board.target,
             "channel": board.channel, "pack": pack, "examples": offered, "programs": programs,
             "lessons": covered, "focused": lit, "marked": marked,
-            "extra_libraries": if board.family.key() == "esp" { project::LIBRARIES.len() } else { 0 },
+            "extra_libraries": if shelf_blink(board).is_some() { project::LIBRARIES.len() } else { 0 },
         });
         profiles.insert(board.id, profile);
     }
     Ok(json!({
         "schema": 1, "profiles": profiles, "listed_boards": boards::all().len(),
         "expected_errors": EXPECTED_ERRORS,
+        "expected_warnings": [[FUTURE_SLIP, FUTURE_LINT, FUTURE_LINE, FUTURE_FIXED]],
         "examples": examples.len(), "lessons": lessons::all().len(),
         "steps": lessons::all().iter().map(|item| item.steps.len()).sum::<usize>(),
         "libraries": project::KIT_LIBRARIES.len(), "recipes": recipe_count,
@@ -486,10 +536,10 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
         all_well &= built.outcome.ok && built.warnings == 0;
     }
 
-    // The crates of the shelf: every import and every snippet, in the blink of the board.
-    // Only the ESP32 family has that blink, written with the crates of the chip itself.
-    if let Some(blink) = examples::find(board.family, "blink") {
-        let mut source = blink.for_board(board);
+    // The crates of the shelf: every import and every snippet, in the blink of the board
+    // written with the crates of the chip itself. The shelf is offered on every board that
+    // builds, so it is tried on each.
+    if let Some((mut source, anchor)) = shelf_blink(board) {
         let mut samples = String::new();
         let mut count = 0;
         for lib in project::LIBRARIES {
@@ -502,7 +552,6 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
         }
         if count > 0 {
             checked = true;
-            let anchor = "    let peripherals";
             if !source.contains(anchor) {
                 return Err("Blink no longer has the expected insertion point.".into());
             }
@@ -520,6 +569,18 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
         return Err("No matching library.".into());
     }
     Ok(all_well)
+}
+
+/// The blink the crates of the shelf are tried in, written with the crates of the chip
+/// itself, and the line their snippets go before.
+fn shelf_blink(board: &Board) -> Option<(String, &'static str)> {
+    let (id, anchor) = match board.family {
+        boards::Family::EspRiscv | boards::Family::EspXtensa => ("blink", "    let peripherals"),
+        boards::Family::Rp => ("rp-blink", "    let p = embassy_rp::init"),
+        boards::Family::Stm32 => ("stm-blink", "    let chip = embassy_stm32::init"),
+        _ => return None,
+    };
+    examples::find(board.family, id).map(|example| (example.for_board(board), anchor))
 }
 
 /// The end of what the compiler said, and each error in plain words, when a build failed.
@@ -553,6 +614,7 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
         if !wanted.is_empty() && !wanted.contains(lesson.id.as_str()) {
             continue;
         }
+        check_timer_pair(lesson, board)?;
         let meant_to_fail = lesson.meant_to_fail();
         for name in lesson.code.keys() {
             let Some(source) = lesson.code_for(name, board) else {
@@ -569,6 +631,27 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
                 loud,
             )?;
             let label = format!("{} / {name}", lesson.id);
+            if format!("{}/{name}", lesson.id) == FUTURE_SLIP {
+                if !wrong_on_purpose
+                    && built.outcome.ok
+                    && built.outcome.flash_bytes.is_some_and(|bytes| bytes > 0)
+                    && built.errors.is_empty()
+                    && timer_warning(&built.warned)
+                {
+                    println!(
+                        "  ok    {label:<34} {:>5.0} s  {:>7}  expected warning [{FUTURE_LINT}] line {FUTURE_LINE}: Timer without .await",
+                        built.outcome.seconds,
+                        size(built.outcome.flash_bytes)
+                    );
+                } else {
+                    all_well = false;
+                    println!("  WRONG {label}: expected one explained [{FUTURE_LINT}] on line {FUTURE_LINE} and a successful build");
+                    for item in built.errors.iter().chain(&built.warned) {
+                        say_error(item);
+                    }
+                }
+                continue;
+            }
             all_well &= built.warnings == 0;
             match (built.outcome.ok, wrong_on_purpose) {
                 (true, false) => println!(
@@ -974,6 +1057,76 @@ fn check_recipes(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(built.outcome.ok && built.warnings == 0)
 }
 
+/// Only built-in, reviewed examples. This command cannot read a sketch, user
+/// history or an externally supplied data set. Test labels never enter fit().
+fn routes() -> Result<bool, String> {
+    use liyab_core::tutor::inspect_route;
+    use serde_json::json;
+    let mut rows = Vec::new();
+    let sets = [
+        ("intent", include_str!("../../training/intents.tsv")),
+        ("timing", include_str!("../../training/timing.tsv")),
+        ("revision", include_str!("../../training/revisions.tsv")),
+        ("review", include_str!("../../evaluation/routing.tsv")),
+        ("review", include_str!("../../evaluation/round6.tsv")),
+        ("review", include_str!("../../evaluation/round7.tsv")),
+        ("review", include_str!("../../evaluation/round7-audit.tsv")),
+        ("review", include_str!("../../evaluation/round8.tsv")),
+        ("review", include_str!("../../evaluation/round8-audit.tsv")),
+        ("review", include_str!("../../evaluation/round9.tsv")),
+        ("review", include_str!("../../evaluation/round10.tsv")),
+    ];
+    for (source, table) in sets {
+        for row in table.lines().filter(|s| !s.starts_with('#') && !s.is_empty()) {
+            let fields: Vec<_> = row.split('\t').collect();
+            let (group, task, expected, query) = match fields.as_slice() {
+                [label, question] if source != "review" => ("train", source, *label, *question),
+                [set, kind, label, question] if source == "review" && *set != "train" => {
+                    (*set, *kind, *label, *question)
+                }
+                _ => return Err("Invalid routing data".into()),
+            };
+            let (prediction, similarity, features) = inspect_route(task, query)
+                .ok_or_else(|| format!("Unknown classifier: {task}"))?;
+            let mut row = json!({
+                "group": group, "task": task, "expected": expected, "query": query,
+                "prediction": prediction, "similarity": similarity, "features": features,
+            });
+            // Round 10: the label the current fit uses, when a reviewed correction applies.
+            if group == "train" {
+                if let Some(label) = liyab_core::tutor::corrected_label(task, expected, query) {
+                    row["corrected"] = json!(label);
+                }
+            }
+            rows.push(row);
+        }
+    }
+    println!("{}", json!({"schema": 1, "rows": rows}));
+    Ok(true)
+}
+
+/// The topic decision for one question typed on the command line, for offline
+/// research. Like `ask`, it reads no file, sketch or data set, and fits nothing.
+/// The similarity is a cosine score, not a probability.
+fn route(args: &[String]) -> Result<bool, String> {
+    use liyab_core::tutor::inspect_route;
+    let question = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("route wants a question: liyab-check route \"debounce my button\"")?;
+    let task = argument(args, "--task").unwrap_or_else(|| "intent".to_string());
+    let (prediction, similarity, features) = inspect_route(&task, question)
+        .ok_or_else(|| format!("Unknown classifier: {task}"))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "task": task, "query": question, "prediction": prediction,
+            "similarity": similarity, "features": features,
+        })
+    );
+    Ok(true)
+}
+
 /// What Lia answers to a question, printed as the window lays it out.
 fn ask(args: &[String]) -> Result<bool, String> {
     use liyab_core::tutor::{self, Context};
@@ -1004,6 +1157,18 @@ fn ask(args: &[String]) -> Result<bool, String> {
                 .ok_or("--then needs a follow-up question")?;
             answer = tutor::ask_next(next, context(), Some(&answer));
         }
+    }
+    if args.iter().skip(2).any(|word| word == "--json") {
+        let report = serde_json::json!({
+            "board": board.id, "title": answer.title, "text": answer.text,
+            "also": answer.also, "code": answer.more, "voice": answer.voice,
+            "change": answer.change, "can_revise": answer.can_revise(),
+            "practice": answer.practice.as_ref().map(|draft| &draft.code),
+            "target": answer.practice.as_ref().map(|draft| draft.board_id),
+            "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
+        });
+        println!("{report}");
+        return Ok(true);
     }
     if args.iter().skip(2).any(|word| word == "--practice") {
         let draft = answer.practice.ok_or("This answer is not a complete practice sketch.")?;
@@ -1038,6 +1203,11 @@ fn ask(args: &[String]) -> Result<bool, String> {
         for (name, score, covers) in fits {
             println!("  {score:5.2} fits, covers {covers:4.2}: {name}");
         }
+        for (note, words) in tutor::left_out(question, board) {
+            if !words.is_empty() {
+                println!("  note {note} never speaks of: {}", words.join(" "));
+            }
+        }
     }
     Ok(true)
 }
@@ -1047,6 +1217,9 @@ fn main() -> ExitCode {
     let paths = Paths::find();
     let result = match args.first().map(String::as_str) {
         Some("doctor") => doctor(&args, &paths),
+        Some("setup") => get_ready(&args, &paths),
+        Some("routes") => routes(),
+        Some("route") => route(&args),
         Some("inventory") => inventory().map(|catalog| {
             println!("{catalog}");
             true
@@ -1089,6 +1262,7 @@ fn main() -> ExitCode {
         Some("recipes") => check_recipes(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
+        Some("seed-locks") => seed_locks(&args),
         // Every line she speaks in Ask, for the tool that records her.
         Some("ask-lines") => match args.get(1) {
             Some(file) => std::fs::write(file, liyab_core::tutor::spoken_lines_as_json())
@@ -1100,7 +1274,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | inventory | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };
@@ -1112,6 +1286,129 @@ fn main() -> ExitCode {
             ExitCode::from(2)
         }
     }
+}
+
+/// Merges the lock files of every sketch built in the homes named with `--from` into one
+/// lock file for each set of crates: the versions a student's first build begins from
+/// (`liyab_core::locks`). Run it on the home of a verification run in which everything built.
+fn seed_locks(args: &[String]) -> Result<bool, String> {
+    let homes: Vec<std::path::PathBuf> = args
+        .windows(2)
+        .filter(|pair| pair[0] == "--from")
+        .map(|pair| std::path::PathBuf::from(&pair[1]))
+        .collect();
+    if homes.is_empty() {
+        return Err("Name the home of a run in which everything built: seed-locks --from HOME [--from HOME] [--to DIR]".to_string());
+    }
+    let to = argument(args, "--to").map_or_else(
+        || std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("locks"),
+        std::path::PathBuf::from,
+    );
+    let mut texts: std::collections::BTreeMap<&'static str, Vec<String>> = Default::default();
+    for home in &homes {
+        let build = home.join("build");
+        let entries = std::fs::read_dir(&build).map_err(|error| format!("{}: {error}", build.display()))?;
+        for board_dir in entries.flatten() {
+            let id = board_dir.file_name().to_string_lossy().to_string();
+            let Some(board) = boards::find(&id) else {
+                println!("  left out {}: no board has that name", board_dir.path().display());
+                continue;
+            };
+            let Some(pack) = project::pack_of(board) else {
+                continue;
+            };
+            let sketches = std::fs::read_dir(board_dir.path())
+                .map_err(|error| format!("{}: {error}", board_dir.path().display()))?;
+            for sketch in sketches.flatten() {
+                if let Ok(text) = std::fs::read_to_string(sketch.path().join("Cargo.lock")) {
+                    texts.entry(pack).or_default().push(text);
+                }
+            }
+        }
+    }
+    let pinned: Vec<(&str, &str)> = project::LIBRARIES
+        .iter()
+        .map(|library| (library.name, library.version))
+        .chain(liyab_core::locks::HELD.iter().copied())
+        .collect();
+    std::fs::create_dir_all(&to).map_err(|error| format!("{}: {error}", to.display()))?;
+    for (pack, list) in &texts {
+        let merged = liyab_core::locks::merge(list, &pinned).map_err(|error| format!("{pack}: {error}"))?;
+        let file = to.join(format!("{pack}.lock"));
+        std::fs::write(&file, &merged.text).map_err(|error| format!("{}: {error}", file.display()))?;
+        println!(
+            "{pack}: {} lock files, {} crates, {} bytes: {}",
+            list.len(),
+            merged.packages,
+            merged.text.len(),
+            file.display()
+        );
+        for (name, others, kept) in &merged.left_out {
+            println!("    {name} {kept}, not {}", others.join(", "));
+        }
+    }
+    Ok(true)
+}
+
+/// What Get ready would do for the board, and with `--yes`, doing it: the same plan and
+/// the same work as the button in Tools, line by line.
+fn get_ready(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let board = board_named(args)?;
+    let found = toolchain::look(paths);
+    let plan = liyab_core::setup::plan(board, &found, paths);
+    println!("Get ready for the {} ({}), in {}:", board.name, board.chip, paths.home.display());
+    for sentence in &plan.cannot {
+        println!("  cannot: {sentence}");
+    }
+    for (index, step) in plan.steps.iter().enumerate() {
+        println!(
+            "  {}. {} (about {} to fetch, {} on disk)\n     {}",
+            index + 1,
+            step.title,
+            liyab_core::setup::megabytes(step.download_mb),
+            liyab_core::setup::megabytes(step.disk_mb),
+            step.detail
+        );
+    }
+    if plan.steps.is_empty() {
+        if plan.cannot.is_empty() {
+            println!("  Nothing to do: everything this board needs is here.");
+        }
+        return Ok(plan.cannot.is_empty());
+    }
+    println!("  {}", plan.summary());
+    if !args.iter().any(|word| word == "--yes") {
+        println!("Nothing was installed. Add --yes to install it.");
+        return Ok(true);
+    }
+    let job = liyab_core::setup::start(&plan, paths, board);
+    let mut ok = false;
+    while let Some(event) = job.next() {
+        match event {
+            liyab_core::setup::Event::Started(index) => {
+                println!("[{:>4.0} s] step {}: {}", job.seconds(), index + 1, plan.steps[index].title);
+            }
+            liyab_core::setup::Event::Line(line) => {
+                // Progress bars redraw themselves many times a second. The window shows
+                // the last of them; a terminal is better without them.
+                if !liyab_core::setup::is_progress(&line) {
+                    println!("        {line}");
+                }
+            }
+            liyab_core::setup::Event::Done(index) => {
+                println!("[{:>4.0} s] done: {}", job.seconds(), plan.steps[index].title);
+            }
+            liyab_core::setup::Event::Failed(index, why) => {
+                println!("[{:>4.0} s] FAILED: {}: {why}", job.seconds(), plan.steps[index].title);
+            }
+            liyab_core::setup::Event::Finished(all) => {
+                ok = all;
+                println!("[{:>4.0} s] {}", job.seconds(), if all { "Ready." } else { "Not ready." });
+                break;
+            }
+        }
+    }
+    Ok(ok)
 }
 
 #[cfg(test)]
@@ -1141,6 +1438,58 @@ mod verification_tests {
         assert!(!matches_lesson_error(program, Some("E0596"), 12));
         assert!(!matches_lesson_error(program, None, 12));
         assert!(!matches_lesson_error("unreviewed/broken", Some("E0599"), 12));
+    }
+
+    #[test]
+    fn the_timer_exercise_requires_the_warning_and_only_that_warning() {
+        let mut message = serde_json::json!({
+            "reason": "compiler-message",
+            "message": {
+                "message": "unused `embassy_time::Timer` that must be used",
+                "level": "warning", "code": {"code": "unused_must_use"},
+                "children": [{"message": FUTURE_NOTE}, {
+                    "message": "ignore this value",
+                    "spans": [{"suggestion_applicability": "MaybeIncorrect",
+                               "file_name": "src/main.rs", "suggested_replacement": "let _ = "}]
+                }],
+                "rendered": format!("warning: timer\nnote: {FUTURE_NOTE}"),
+                "spans": [{"file_name": "src\\main.rs", "is_primary": true,
+                           "line_start": 45, "line_end": 45, "column_start": 9, "column_end": 45}]
+            }
+        });
+        let read = |m: &serde_json::Value| match runner::read_message(&m.to_string()) {
+            runner::Message::Diagnostic(d) => d,
+            _ => panic!("expected a diagnostic"),
+        };
+        let d = read(&message);
+        assert!(timer_warning(std::slice::from_ref(&d)));
+        assert!(d.fix.is_none());
+        assert!(d.help.iter().any(|s| s.contains("let _ =")));
+        assert!(!timer_warning(&[]));
+        assert!(!timer_warning(&[d.clone(), d.clone()]));
+        assert!(!timer_warning(&[runner::Diagnostic { line: 44, ..d.clone() }]));
+        assert!(!timer_warning(&[runner::Diagnostic { code: None, ..d.clone() }]));
+        assert!(!timer_warning(&[runner::Diagnostic { help: vec![], ..d.clone() }]));
+        assert!(!timer_warning(&[runner::Diagnostic { rendered: String::new(), ..d.clone() }]));
+        assert!(!timer_warning(&[runner::Diagnostic { level: Level::Error, ..d }]));
+        message["message"]["spans"][0]["file_name"] = "src/lib.rs".into();
+        assert!(!timer_warning(&[read(&message)]));
+        message["message"]["spans"][0]["file_name"] = "src/main.rs".into();
+        message["message"]["spans"][0]["is_primary"] = false.into();
+        assert!(!timer_warning(&[read(&message)]));
+    }
+
+    #[test]
+    fn the_companion_program_changes_only_await() {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        let lesson = lessons::find(FUTURE_LESSON).unwrap();
+        let slip = lesson.code_for("forgot", board).unwrap();
+        let fixed = lesson.code_for("main", board).unwrap();
+        assert!(timer_pair(&slip, &fixed));
+        assert!(!timer_pair(&slip, &slip));
+        assert!(!timer_pair(&slip, &fixed.replace(".await;", ";")));
+        assert!(!timer_pair(&slip, &format!("{fixed}// unrelated")));
+        assert!(!timer_pair(&format!("\n{slip}"), &format!("\n{fixed}")));
     }
 
     #[test]

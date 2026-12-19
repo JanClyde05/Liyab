@@ -1,0 +1,65 @@
+# Round 7 paired synthetic contrasts. Two consecutive rows per pair. Not training data.
+contrast	intent	timer	Keep the LED flashing while checking my pushbutton
+contrast	intent	station	Keep the LED flashing while checking my potentiometer
+contrast	intent	timer	Run a heartbeat in parallel with reading the key
+contrast	intent	station	Run a heartbeat in parallel with reading the ADC
+contrast	intent	debounce	Suppress duplicate taps of a single button
+contrast	intent	tally	Count distinct taps of a single button
+contrast	intent	tally	I need the total number of stable clicks
+contrast	intent	debounce	I need stable clicks instead of contact bounce
+contrast	intent	blink	Three flashes with a gap and then stop
+contrast	intent	burst	Three flashes with a gap and then stop without blocking
+contrast	intent	burst	Blink nine times and keep watching the button
+contrast	intent	timer	Blink forever and keep watching the button
+contrast	intent	frequency	Flash at 8 Hz for two seconds
+contrast	intent	blink	Flash eight times with a two second wait
+contrast	intent	smooth	Smooth the sensor with a rolling mean
+contrast	intent	hysteresis	Switch the sensor alarm with two thresholds
+contrast	intent	station	Log analog voltage less frequently than you measure it
+contrast	intent	stream	Log analog voltage over a web socket
+contrast	intent	adc-scale	Convert my ADC counts to millivolts
+contrast	intent	base	Convert my integer to binary digits
+contrast	intent	amps	Why is the current zero in milliamps but not microamps
+contrast	intent	decimal	Why is temperature.dec not a printable decimal
+contrast	intent	pixel	Set the RGB pixel to amber at low brightness
+contrast	intent	other	Set the code editor to a larger typeface
+contrast	intent	dht	Does my DHT22 sensor use I2C
+contrast	intent	other	Does my Rust variable need mut
+contrast	intent	other	What is the serial monitor used for
+contrast	intent	base	Print an integer in hex in the serial monitor
+contrast	intent	station	Read a knob fast but send reports slowly
+contrast	intent	smooth	Read a knob and average recent measurements
+contrast	intent	hysteresis	Keep my LED steady between upper and lower voltage cutoffs
+contrast	intent	timer	Keep my LED blinking while a button stays responsive
+contrast	timing	sample	take another sensor measurement
+contrast	timing	report	send another sensor measurement
+contrast	timing	report	publish the newest ADC value
+contrast	timing	sample	sample the newest ADC value
+contrast	timing	light	toggle the indicator repeatedly
+contrast	timing	on	keep the indicator lit
+contrast	timing	on	width of the high phase
+contrast	timing	off	width of the low phase
+contrast	timing	off	time the output stays dark
+contrast	timing	light	time between output toggles
+contrast	timing	debounce	wait for a steady pushbutton
+contrast	timing	sample	wait for a new ADC conversion
+contrast	timing	debounce	stable key contact duration
+contrast	timing	report	serial status print interval
+contrast	timing	report	log the captured signal
+contrast	timing	sample	capture the input signal
+contrast	revision	report	Change just the report timer to 360 ms
+contrast	revision	sample	Change just the sample timer to 360 ms
+contrast	revision	window	Increase the smoothing window to six measurements
+contrast	revision	debounce	Increase the switch settling time to six milliseconds
+contrast	revision	light	Adjust the indicator toggle period
+contrast	revision	ambiguous	Adjust that period
+contrast	revision	band	Modify the high and low trip levels
+contrast	revision	light	Modify the heartbeat interval
+contrast	revision	fresh	What does a button debounce filter do
+contrast	revision	debounce	Use a longer button debounce interval
+contrast	revision	sample	Make the ADC acquisition less frequent
+contrast	revision	report	Make the serial updates less frequent
+contrast	revision	band	Revise both alarm cutoffs
+contrast	revision	window	Revise the moving average length
+contrast	revision	ambiguous	Set the timer to a quarter second instead
+contrast	revision	fresh	How does a hardware timer work

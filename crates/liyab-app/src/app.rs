@@ -409,6 +409,8 @@ pub struct App {
     pub looking: crate::ui_peek::Looking,
 
     pub job: Option<Job>,
+    /// Get ready, once it was pressed: what it installs and how far it is.
+    pub ready: Option<crate::ui_ready::Ready>,
     upload_after: bool,
     /// The last line the compiler wrote about what it is doing.
     pub doing: String,
@@ -527,6 +529,8 @@ pub struct App {
     next_key: f64,
     waiting_until: f64,
     waiting_for_build: bool,
+    waiting_for_ready: bool,
+    waiting_for_format: bool,
     shots: VecDeque<PathBuf>,
     /// When a script last asked for a picture. See `picture_asked_for`.
     shot_asked: f64,
@@ -627,6 +631,7 @@ impl App {
             jump_to: None,
             looking: Default::default(),
             job: None,
+            ready: None,
             upload_after: false,
             doing: String::new(),
             output: Vec::new(),
@@ -686,6 +691,8 @@ impl App {
             next_key: 0.0,
             waiting_until: 0.0,
             waiting_for_build: false,
+            waiting_for_ready: false,
+            waiting_for_format: false,
             shots: VecDeque::new(),
             shot_asked: 0.0,
             cost: (0.0, 0),
@@ -1461,11 +1468,25 @@ impl App {
         if let Some(mend) = &need.mend {
             whole.push(format!("To get it: {mend}"));
         }
+        // What Get ready can install, it is asked to; the rest is said with its command.
+        let fetchable = !liyab_core::setup::plan(board, &self.found, &self.paths)
+            .steps
+            .is_empty();
+        if fetchable {
+            whole.push("Press Get ready in the Tools list on the left, and Liyab fetches it for you.".to_string());
+        }
         Some(Blocked {
-            short: format!(
-                "Missing: {}. The Tools list on the left says how to get it.",
-                need.what
-            ),
+            short: if fetchable {
+                format!(
+                    "Missing: {}. Press Get ready in the Tools list on the left, and Liyab fetches it for you.",
+                    need.what
+                )
+            } else {
+                format!(
+                    "Missing: {}. The Tools list on the left says how to get it.",
+                    need.what
+                )
+            },
             whole,
             is_the_board: false,
         })
@@ -2836,10 +2857,20 @@ impl App {
                     break;
                 }
             }
-            if self.now() < self.waiting_until || (self.waiting_for_build && self.building()) {
+            // The formatter runs on a worker. Its result is applied by the editor
+            // at draw time. Wait for both, not a guess at how long rustfmt will take.
+            // The normal 20 second timeout still applies. The next expect checks
+            // whether the command succeeded, including any message left on the bar.
+            if self.now() < self.waiting_until
+                || (self.waiting_for_build && self.building())
+                || (self.waiting_for_ready && self.getting_ready())
+                || (self.waiting_for_format && (self.tidying.is_some() || !self.edits.is_empty()))
+            {
                 break;
             }
             self.waiting_for_build = false;
+            self.waiting_for_ready = false;
+            self.waiting_for_format = false;
             let Some(command) = self.script.pop_front() else {
                 break;
             };
@@ -3052,6 +3083,9 @@ impl App {
             }
             Command::Verify => self.verify(false),
             Command::WaitBuild => self.waiting_for_build = true,
+            Command::GetReady => self.get_ready(),
+            Command::WaitReady => self.waiting_for_ready = true,
+            Command::WaitFormat => self.waiting_for_format = true,
             Command::Replace(old, new) => {
                 if self.buffer.text.contains(&old) {
                     self.buffer.text = self.buffer.text.replacen(&old, &new, 1);
@@ -3861,6 +3895,7 @@ impl eframe::App for App {
             self.choose_a_file(wanted);
         }
         self.hear_job();
+        self.hear_ready();
         self.hear_monitor();
         crate::aside::still_behind();
         // While a program is copied onto a board that shows up as a drive, Windows is
@@ -3972,7 +4007,7 @@ impl eframe::App for App {
         // Lia blinks and the build clock ticks without anybody moving the mouse.
         let soon = if self.studio.voice.active() || self.studio.debug.playing {
             55
-        } else if self.building() || self.talking() || self.monitor.is_some() {
+        } else if self.building() || self.talking() || self.monitor.is_some() || self.getting_ready() {
             80
         } else if !self.settings.reduced_motion && self.side != Side::Board {
             125

@@ -44,7 +44,7 @@ see = ["debugging", "errors", "panic"]
 [[note]]
 id = "hex-binary"
 title = "Binary and hexadecimal"
-ask = "binary|hexadecimal|hex|convert binary|convert hex|base 2|base 16|what is 0xFF|bits to number|decimal to binary"
+ask = "binary|hexadecimal|hex|convert binary|convert hex|base 2|base 16|what is 0xFF|bits to number|decimal to binary|hex values in an array|hexadecimal numbers|0x numbers|hex string"
 say = "Binary writes a number with two digits, each one bit: 1 0 1 0 is eight plus two, which is ten. Hexadecimal packs four bits into one digit, 0 to 9 and then A to F, so a byte is exactly two digits: FF is 255. Addresses and registers are given in hexadecimal because the bits can be read straight off."
 more = '''
 let n = 42_u8;
@@ -103,7 +103,8 @@ see = ["bits", "division"]
 [[note]]
 id = "random"
 title = "Random numbers"
-ask = "random|random number|dice|rng|random between|pick randomly|seed|unpredictable"
+ask = "random|random number|dice|rng|random between|pick at random|seed|unpredictable"
+subject = ["random", "rng", "dice", "seed", "shuffle", "chance", "unpredictable", "randomness"]
 say = "A processor only follows steps, so real chance has to come from outside: noise in the radio, or in an unconnected analog pin. The Liyab libraries have random, which gives a whole number below the one you name. It is fine for a game or a dice, and not for anything that guards a secret."
 more = '''
 let roll = random(6) + 1;
@@ -141,6 +142,7 @@ see = ["functions", "constants", "naming"]
 id = "c-vs-rust"
 title = "From C to Rust"
 ask = "c language|pointer|pointers|null pointer|segfault|header file|malloc free|c to rust|printf|struct in c"
+subject = ["rust", "c", "pointer", "segfault", "printf", "header"]
 say = "Much carries over from C: structs, functions, loops, bits. What changes is who checks. A pointer becomes a reference that the compiler proves is valid. There is no null: Option says when something may be missing. Memory is given back when its owner goes, with no free to forget. Headers become modules."
 lesson = "who-owns-the-pin"
 manner = "idea"

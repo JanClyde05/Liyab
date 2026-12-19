@@ -271,3 +271,181 @@ other	where is my saved program
 other	help with the next step of my lesson
 other	explain E0308
 other	why did upload fail
+# Round 6: contrastive, authored examples. Keep earlier rows in order for ablation.
+blink	blink the status lamp nine times with delays
+blink	drive the LED on and off a fixed number of times
+blink	a short flash followed by a long gap repeated twice
+blink	make the indicator blink 18 times with a wait after each
+blink	blink a fixed count and then idle
+timer	blink the status lamp while checking input forever
+timer	keep toggling the indicator without blocking my loop
+timer	make a repeating light timer while watching a key
+timer	continue flashing indefinitely without sleeps
+timer	nonblocking LED blink and polling in parallel
+burst	blink the status lamp nine times without delays
+burst	drive the LED a fixed number of times without blocking
+burst	make the indicator blink 18 times while polling a key
+burst	nonblocking flash sequence then leave the LED dark
+burst	flash a fixed count and still process input
+burst	blink a few times with no blocking wait
+burst	run a finite number of blinks without sleeps
+burst	blink 2 times then stop but keep the button responsive
+burst	nonblocking pulses with a limit on the count
+burst	non blocking LED flashes six times then off
+burst	output a bounded train of timed flashes
+debounce	stabilize a noisy pushbutton without sleeps
+debounce	wait until the switch input stays steady
+debounce	stabilise a button with a timer
+debounce	make one press register once despite contact noise
+debounce	non blocking button stabilization
+debounce	how to keep the switch stable without blocking other tasks
+debounce	get rid of spurious edges on a pushbutton
+debounce	accept the key only after the contacts settle
+tally	how many button presses since startup
+tally	count stable switch taps without counting repeats
+tally	increment a counter once per key press
+tally	accumulate all debounced clicks
+station	record the ADC readings while blinking the indicator
+station	blink the light and sample the voltage on independent timers
+station	poll a sensor and toggle periodically without sleeping
+station	two jobs in a loop reading analog and toggling the lamp
+smooth	smooth the sensor using a trailing mean
+smooth	average the latest batch of voltage samples
+smooth	rolling window filter for the noisy potentiometer
+smooth	average the analog readings while sampling
+hysteresis	different turn on and turn off voltages for my lamp
+hysteresis	use a dead band around the voltage threshold
+hysteresis	keep the state between upper and lower ADC limits
+adc-scale	calculate voltage in mV from a raw ADC code
+adc-scale	convert sensor counts using a reference voltage
+adc-scale	scale the full range of the ADC to volts
+pixel	light my addressable RGB a soft blue
+pixel	set the red and green channels on a pixel
+base	show the binary digits of a byte
+base	convert an integer between decimal and hex
+amps	which current unit gives a finer step microamps or milliamps
+amps	convert currents in mA to uA
+frequency	blink at a fixed frequency for a fixed duration
+frequency	run an LED at 20 Hz for half a second
+other	explain the difference between a timer and a delay
+other	why does my borrow last so long
+other	is there any way to change the code font
+other	how does a variable get its type
+
+# Round 7. Contrastive training: actions, objects and qualifiers.
+timer	watch a pushbutton during an endless blink
+timer	toggle regularly and check for keypresses at the same time
+timer	let me poll my switch with a blinking status LED
+timer	run a continuous indicator timer alongside button handling
+timer	keep the light changing state and listen for a switch
+timer	poll the key while my LED alternates indefinitely
+timer	periodic blinking that doesn't tie up my loop
+station	measure an input frequently but write to the terminal occasionally
+station	log one reading for every ten analog conversions
+station	print a summary at a slower rate than sensor sampling
+station	use two schedules for acquiring and sending ADC data
+station	report the voltage at a different cadence than the ADC
+station	refresh the display more slowly than I read the potentiometer
+station	keep an ADC task running with a repeating lamp task
+station	collect fast sensor data and output only once a second
+burst	only do ten blinks while I check my key
+burst	flash a set number of times while remaining responsive
+blink	loop for three pulses then finish
+debounce	a chattering key registers extra presses
+debounce	filter out repeated events when a mechanical switch settles
+debounce	get rid of ghost taps on the button
+debounce	reject false edges from a noisy contact
+debounce	avoid multiple press events caused by key bounce
+debounce	my button generates phantom transitions
+debounce	how can I reject duplicate button events
+tally	count each new switch activation but skip repeats
+tally	add one for every debounced button press
+tally	show how many times I tapped the key
+base	format a number as decimal and binary in one print
+base	print signed numbers with padded hex digits
+smooth	calculate a moving mean from the last sensor conversions
+hysteresis	switch the LED only when a pair of trip points is crossed
+hysteresis	two activation voltages for an LED to avoid flicker
+other	how do I clear old output in the terminal
+other	why does the borrow checker stop my loop
+other	where are the editor settings stored
+burst	repeat three LED pulses while still accepting button input
+burst	keep handling button presses during a finite sequence of flashes
+burst	give a bounded number of pulses without ignoring a key
+burst	while polling a switch do exactly six blinks
+burst	stop after four toggles but stay responsive to the user
+station	check a voltage while the indicator is flashing
+station	drive the light in parallel with sensor acquisition
+station	handle a blinking light and an ADC in the same loop
+station	watch the knob and run an independent blinker
+station	read a sensor while signaling with a status light
+other	how do I restore the default text size in the editor
+other	pick a different font for my source code
+# Round 8: numerical interpretation and neighboring but unrelated jobs.
+adc-scale	find the potential corresponding to this unsigned converter output
+adc-scale	given a reading of 731 counts how do I work out the voltage
+adc-scale	my sample is 105 and Vref is 1.8 V what input does that mean
+adc-scale	interpret the voltage from a digital code with known bit depth
+adc-scale	what analog level does 829 stand for when the resolution is 14 bits
+adc-scale	give me an integer function for going from an ADC value to volts
+adc-scale	how many mV would an eight bit count of 96 indicate
+adc-scale	find the millivolt reading of a digitized signal using full scale
+adc-scale	if the converter says 4051 how high is that in volts
+adc-scale	reference of 4.096 volts for a 12-bit raw result
+adc-scale	undo the ADC scaling and get a voltage back from the number
+adc-scale	take this unsigned sample and use vref to estimate the voltage
+adc-scale	how do I calculate input volts from a 15 bit digital value
+adc-scale	my ADC returns 302 how can I tell the number of millivolts
+adc-scale	10 bits of resolution and a maximum of 2000 mV what is half scale
+adc-scale	how do I handle an invalid code above full scale in the voltage formula
+adc-scale	I am missing the reference for a count to voltage calculation
+adc-scale	what does zero counts mean in terms of voltage
+adc-scale	calculate the voltage of an unsigned reading given the bit depth
+adc-scale	derive the millivolt value of this register using the ADC range
+adc-scale	bipolar converter output to volts with a signed code
+adc-scale	what is the step in mV per ADC count
+adc-scale	I have a digital reading and want to reconstruct the original volts
+adc-scale	how to use Vref to recover mV from a raw result on this board
+other	can you count the set bits in a Rust u16
+other	convert a string into a u32 with parse
+other	what does borrowing a reference to a byte array mean
+other	difference between signed and unsigned integers in Rust
+other	do Rust loops have a break value
+other	change the view resolution of the editor
+other	can I use Rust iterators to count matching items
+other	how many bytes are in an i32 value
+other	the type conversion to a string is failing at compile time
+other	how to convert a Result into an Option
+other	which iterator counts elements in a vector
+other	why did the compiler report a lifetime error
+other	is the result of a cast checked for overflow
+other	count the number of characters in a UTF8 string
+other	how do I fix a missing reference to my module
+other	what does an unwrap on a Result do
+other	how can I calculate how much stack my program uses
+other	what is a bit shift in Rust
+other	how do I write an integer literal with a type suffix
+other	is a type conversion with try_from checked
+base	show an ADC raw integer as binary without scaling
+base	display the register code in hexadecimal with leading zeros
+base	format the counter as octal rather than decimal
+base	print a byte in binary using the full eight places
+base	padded hex output for an unsigned input code
+base	write the digital value as hexadecimal on the terminal
+amps	is one microamp enough for the whole mA output
+amps	explain why a current in uA disappears in a milliamp display
+amps	how should I interpret a negative current in microamps
+amps	what current value in mA is the same as 2800 microamps
+hysteresis	hold the last lamp state between two voltage trip levels
+hysteresis	use separate voltage limits for turning on and turning off
+station	read the voltage on its own timer while the light flashes
+station	toggle the output and acquire ADC samples at independent periods
+smooth	get a rolling mean of ADC codes from the last five samples
+smooth	use a moving window over the last eight readings to smooth the signal
+burst	six short flashes with a quarter second gap while polling the key
+burst	blink four times with 300 ms between flashes and keep the button responsive
+burst	ten pulses with a 50 ms gap without stopping the switch check
+burst	drive the pin high and low a few times while still reading the switch
+blink	three slow flashes with a one second gap and then stop
+blink	nine blinks with 100 ms pauses and then stay dark
+blink	two long flashes with a short gap between them at startup

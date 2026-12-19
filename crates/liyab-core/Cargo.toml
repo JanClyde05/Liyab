@@ -17,3 +17,9 @@ serialport = { version = "4", default-features = false }
 # The learning debugger works on Rust syntax, not guesses made from line breaks.
 syn = { version = "2", features = ["full"] }
 proc-macro2 = { version = "1", features = ["span-locations"] }
+# Get ready checks what it fetched against the SHA-256 that was published for it.
+sha2 = "0.10"
+# Espressif ships the sources of its Rust's library as .tar.xz, which Windows' own tar
+# cannot read: these two read it, in Rust alone.
+lzma-rs = "0.3"
+tar = { version = "0.4", default-features = false }

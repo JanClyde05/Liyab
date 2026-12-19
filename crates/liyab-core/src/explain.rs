@@ -430,8 +430,8 @@ pub fn of_text(text: &str) -> Option<Help> {
     } else if has("futures do nothing unless") {
         help(
             "This job is described and never done",
-            "Not an error, and yet the program is wrong. Calling an async function only makes a future. Without `.await` after it, nothing happens at all.",
-            &["Add `.await` after the call."],
+            "Not an error, but this future was dropped without being polled. For example, making a timer sets a deadline. Throwing it away does not pause your task.",
+            &["To wait here inside an async function, put `.await` before the semicolon. Using `let _ =` only hides the warning."],
             Some("what-a-future-is"),
         )
     } else if has("unused variable") {
@@ -511,14 +511,14 @@ pub fn of_text(text: &str) -> Option<Help> {
         help(
             "The Rust for this chip is not installed",
             "Each kind of processor needs its own part of Rust.",
-            &["Open Tools at the left: it lists what this board needs, and the command that gets each thing that is missing."],
+            &["Press Get ready in the Tools list on the left. Liyab fetches what this board needs into its own folder and leaves any other Rust alone."],
             None,
         )
     } else if has("may not be installed") || has("can't find crate for") {
         help(
             "The part of Rust for this processor is not installed",
             "Rust is installed, but not the piece that makes code for this chip.",
-            &["Open Tools at the left: what is missing has a red cross, and the command that gets it is under it."],
+            &["Press Get ready in the Tools list on the left: Liyab adds the piece for this chip."],
             None,
         )
     } else if has("failed to download")
@@ -528,8 +528,8 @@ pub fn of_text(text: &str) -> Option<Help> {
     {
         help(
             "The crates could not be fetched from the internet",
-            "The first build for a board downloads the crates it needs. After that, building works without a network.",
-            &["Check the connection and press Verify again. What was fetched already is kept."],
+            "Each crate is downloaded once, the first time a sketch needs it, and kept. This sketch needs one that is not on this computer yet.",
+            &["Check the connection and press Verify again. Sketches that need nothing new build without the internet."],
             None,
         )
     } else if has("Blocking waiting for file lock") {
@@ -705,6 +705,16 @@ mod tests {
         assert!(help.title.contains("std"));
         let other = of_code("E0433", "failed to resolve: use of undeclared type `Foo`").unwrap();
         assert!(!other.title.contains("std"));
+    }
+
+    #[test]
+    fn a_crate_that_cannot_be_fetched_is_said_plainly() {
+        // What cargo wrote on 19 December 2026 for a sketch that needed a crate not yet on
+        // the computer, with every request it made refused, as when there is no network.
+        let help = of_text("     Downloading crates ...\n    error: failed to download from `https://static.crates.io/crates/byteorder/1.5.0/download`\n    Caused by:\n      [7] Could not connect to server (Failed to connect to 127.0.0.1 port 9 after 2070 ms: Could not connect to server)")
+            .unwrap();
+        assert_eq!(help.title, "The crates could not be fetched from the internet");
+        assert!(help.means.contains("not on this computer yet"), "{}", help.means);
     }
 
     #[test]

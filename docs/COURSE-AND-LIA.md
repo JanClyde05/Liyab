@@ -192,6 +192,154 @@ To repeat a conversation from the terminal after a default local release build:
 Repeat `--then` to chain revisions. Add `--practice` to print a complete starter. This
 option reports an error for clarifications and incomplete fragments. It never uploads.
 
+## Round 5: check the program Lia actually proposes
+
+Try **Blink 5 times with 38 ms off then 12 ms on**. The light should first be on for
+12 ms and then off for 38 ms, even though the question gave the off time first. Looking
+only at the total duration misses inverted phases. Try a request for GPIO12 or two
+conflicting on times as well. Lia should not silently give you a different program.
+
+The current tutor still fits the three supervised classifiers above. The new offline
+[distillation study](research/14-lia-distillation-and-correctness.md) compares them
+with a teacher and three candidate students using project examples only. The distilled
+student did worse and was not adopted. The 185 classification probes and 60 final-answer
+checks are different tests. All 60 answer checks passed in development. Eight raw routing
+mistakes remained in that round. [Verification](VERIFICATION.md) reports them separately and keeps
+v0.1.0 on hold. These are regression checks, not a promise about the next question.
+
+## Round 6: finishing a request together
+
+With **Sensor plan** active, ask **Change it to 50 ms.** Choose **Sample** or **Report**
+in the reply. Only timers in that plan appear. A monitor with a button can also offer
+**Debounce**. A monitor with a heartbeat can offer **LED toggle**. An alarm that uses the
+LED is not a heartbeat. These buttons answer the question, not the editor's Save button.
+
+Lia can also ask for just the time: **Change the reporting interval**, then **0.25 s**.
+Check that the proposed report is now 250 ms and the sample clock did not change.
+Only one missing timer detail carries over to the next message. **Cancel** drops it and
+keeps the previous plan. **Start fresh** forgets the plan. For a different board or a
+new feature, describe the full project again. Review and Verify any offered practice
+sketch. The prototype cannot answer every possible coding or hardware question.
+
+At round 6 the three offline classifiers used 643 authored training examples. The 185 earlier
+routing tests all matched. Five of the additional 93 did not. That build asked for the
+missing details on those five rather than proposing code, but the wrong labels were still
+release blockers. The separate 60 answer and 76 dialogue checks passed. The
+[research, mathematical model and remaining failures](research/15-lia-clarification-and-reliability.md)
+explain why sorting by a score is not enough. No trial student replaced the runtime.
+
+## Round 7: ask for the missing evidence
+
+If you ask for the voltage of a raw ADC count, the number of bits is not enough.
+Give the full-scale reference with units, the raw count and resolution together.
+Lia now asks for that reference instead of substituting a general ADC example in the
+checked cases. With a monitor proposal, a window needs a whole sample count, not
+another kind of unit. A conditional alarm change cannot become an unconditional
+one just because two voltage levels appear in the request.
+
+The round 7 runtime fitted 735 supervised rows. Both sides of 32 development pairs
+matched. On a separate set of 62 questions written after the router was fixed,
+61 matched instead of the previous 58. At that point case 31 still went to the wrong topic;
+the separate clarification test passes but cannot cancel that miss. v0.1.0 is held.
+No experimental student was adopted. See the [round 7 study](research/16-lia-training-and-transfer.md)
+and [transfer handbook](research/README.md) for the full comparison and limitations.
+
+## Round 8: what quantity does that number represent?
+
+For an unsigned ADC exercise, Ask can now retain a raw count, resolution and
+full-scale voltage across short replies on the same board. Ask “What is the voltage
+represented by count 412 at 10 bit resolution?” then “2.5 V”. Lia should ask for the
+reference before giving 1007 mV in this endpoint model. Cancel to drop the pending
+values. No real calibration, automatic sketch edit or upload is implied. A conversion
+of 450 uA to mA needs no new sketch. Asking to poll a key during a flash sequence
+must not silently produce a blocking delay.
+
+The task classifier, timer classifier and follow-up classifier now use 795 supervised
+rows altogether. The earlier 404 routes, including case 31, passed. The 20 new
+boundary pairs passed. Three of 51 later intents still missed. A separate phrasing
+study found six unnecessary stops. These are release blockers. The [round 8 record](research/18-lia-numeric-reliability.md)
+separates code checks from first-exposure outcomes and documents the experiments,
+including why the trial students and the phrasing rewrite are not in the runtime.
+
+## Round 9: answer what was asked
+
+Ask "My 7-bit ADC gave me 53 counts. Vref is 1.536 V. How many mV is that?" and Lia
+answers 641 mV in the same unsigned endpoint model. Add "isn't", "or 54", a missing unit
+or "and blink the LED" and she still stops without code. A question that names a part
+but asks something else of it ("smoothing hx711 readings", "is the dht22 more accurate
+than the bme280") no longer gets the part card, and a question about a circuit part
+("just a capacitor to debounce a button") gets the debounce note instead of a program.
+When a question names something her best note never mentions, she says she has no note
+and offers the nearest ones. The three Round 8 topic misses now match.
+
+For the first time Lia answered 104 question titles written by other people on Stack
+Exchange, labelled before she saw them. On the 65 kept sealed until the candidate was
+frozen, 11 answers were helpful, 39 were honest stops, 12 were off-target and 3 were
+misleading (previously 11, 31, 20 and 3). Her topic choice was right for about two
+thirds of real titles, against 100 percent on the developer's own questions. Every
+earlier check still passes; one new topic specification and 24 graded field answers
+still block release. The [round 9 study](research/19-lia-field-evaluation.md) lists
+every failure, its cause and the Round 10 plan.
+
+## Round 10: keys written first
+
+"Blink the onboard LED 3 times then stop" now gets blinking a number of times, not the pin
+of the light. "What is the purpose of a 330 ohm resistor on the data line" is no longer read
+as line 330 of the sketch, and "Running 10 LED strips from a 24V supply with buck converters"
+is no longer asked for two alarm limits. "de-bouncing" is read as "debouncing", "minimal" is
+not taken for the topic, and in a near tie between two notes the clear coaching topic wins.
+105 new ways to ask reach 31 existing notes, and the note on printing values shows `{:.2}`.
+"Four quick LED flashes with a half second gap while checking the button" is a burst at last:
+a newer cue supersedes two older ones for the current fit, while every older fit still
+replays. Two training labels were corrected in the open, with reasons, in
+`crates/liyab-core/training/corrections.tsv`.
+
+Lia answered 129 new titles from Stack Exchange, each with a key of acceptable answers
+written before she saw it. On the 89 kept sealed, 16 answers were helpful, 56 honest stops,
+13 off-target and 4 misleading (the Round 9 candidate: 12, 58, 14 and 5). The key and the
+reading grade agree on 91 percent of answers (kappa 0.85). Two of the remaining failures
+came from new phrasings that promised more than their notes say. Every earlier check still
+passes; 17 sealed answers and 20 Round 9 answers still block release. The
+[round 10 study](research/20-lia-answer-keys.md) lists them with their causes and the
+Round 11 plan.
+
+## Round 11: question frames and subject words
+
+"Relay vs transistor for a small motor" no longer gets the note on a transistor alone, and
+"12V vs 24V LED strip efficiency" is no longer asked for two alarm limits: a question that
+compares, asks for two things at once or asks for a recommendation is answered only by a note
+that speaks of the same frame. Eight general notes (relay, MAC address, Arduino words, offline
+use, C and Rust, decoupling, why Rust, boot mode) answer only questions that name their subject,
+so "AC current sensor for a fridge" no longer gets wiring for a relay. A note that stands in for
+a vetoed one must speak what the first was found by. Three phrasings that promised more than
+their notes say were removed.
+
+Lia answered 140 new titles, keyed before she saw them and graded with a written rubric. On the
+97 kept sealed, 10 answers were helpful, 61 honest stops, 21 off-target and 5 misleading (the
+Round 10 candidate: 12, 58, 21 and 6). Only three answers changed. Thirteen earlier unsafe field
+answers became honest stops and every earlier check still passes. A learned abstention check was
+tried and not kept. The main finding: in 7 of the 12 sealed answers from the right topic note,
+the note did not answer the specific thing asked. The
+[round 11 study](research/21-lia-question-frames.md) lists every case and the Round 12 plan.
+
+## Round 12: answer types and figures with sources
+
+"How much current can an ESP32-C3 pin source?" is now answered with the number, its unit and
+where it comes from: a figure for the chip in front of the student, read from its datasheet and
+shown under what she says. A question that asks for a number (how many, how much current, which
+resistor, what frequency) is answered only by a note that gives a number of that kind; otherwise
+she stops. Eighteen figures were added for the ESP32-C3, RP2040 and STM32F103 (pull-ups, pin
+current, ADC ranges and the ADC2 conflict with Wi-Fi, interrupt pins, I2C pull-ups, EEPROM and
+flash endurance, flyback diodes). "VS Code" is a name, not a comparison, and a recipe no longer
+answers a question that reports a fault, such as "Servo won't stop rotating".
+
+Lia answered 127 new titles, keyed before she saw them with a stricter key. On the 92 kept
+sealed, 1 answer was helpful, 70 honest stops, 15 off-target and 6 misleading (the Round 11
+candidate: 1, 59, 23 and 9). Eleven unsafe answers became honest stops and none went the other
+way; on the 28 questions that ask for a number, unsafe answers fell from 10 to 1. She is safer,
+not more helpful. The [round 12 study](research/22-lia-answer-types.md) lists the remaining 21
+and the Round 13 plan.
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

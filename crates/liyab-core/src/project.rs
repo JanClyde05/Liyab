@@ -34,14 +34,45 @@ pub struct Project {
     /// Where the finished program will be.
     pub elf: PathBuf,
     pub package: String,
-    /// The toolchain to build with, as rustup names the channel.
+    /// The toolchain to build with, as rustup names it: the board's channel (`stable`,
+    /// `esp`) for the person's own Rust, the full name for Liyab's own.
     pub channel: String,
     /// Folders that must be on the path while building.
     pub path_first: Vec<PathBuf>,
     /// The rustup home to use, when the toolchain is one Liyab keeps for itself.
     pub rustup_home: Option<PathBuf>,
+    /// Liyab's own cargo and the home it keeps its crates in, when the toolchain is
+    /// Liyab's own. Otherwise the person's cargo builds, with the person's crates.
+    pub cargo: Option<PathBuf>,
+    pub cargo_home: Option<PathBuf>,
+    /// More of the environment the build needs: the linker of a host that links by itself.
+    pub env: Vec<(String, String)>,
     /// The files as they were written, for whoever wants to see them.
     pub files: Vec<(String, String)>,
+}
+
+/// The variable cargo reads the linker of one target from: `CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER`.
+pub fn linker_variable(target: &str) -> String {
+    format!(
+        "CARGO_TARGET_{}_LINKER",
+        target.to_ascii_uppercase().replace(['-', '.'], "_")
+    )
+}
+
+/// The set of crates a board's sketches are built with.
+pub fn pack_of(board: &Board) -> Option<&'static str> {
+    match board.family {
+        Family::EspRiscv | Family::EspXtensa => Some(ESP_PACK),
+        Family::Rp => Some(RP_PACK),
+        Family::Stm32 => Some(STM_PACK),
+        _ => None,
+    }
+}
+
+/// Where the compiled crates of the board are kept, as `write` names the folder.
+pub fn target_dir_for(paths: &Paths, board: &Board) -> Option<PathBuf> {
+    let pack = pack_of(board)?;
+    Some(paths.target_dir(&format!("{pack}-{}", board.id)))
 }
 
 /// Whether the sketch names a crate: `esp_radio::wifi`, `use esp_radio`, not `my_esp_radio`.
@@ -1656,6 +1687,10 @@ pub fn write(
         write_if_changed(&path, text)
             .map_err(|error| format!("Could not write {}: {error}", path.display()))?;
     }
+    // The versions every example was built with, before Cargo chooses any of its own.
+    crate::locks::plant(&dir, pack).map_err(|error| {
+        format!("Could not write the lock file in {}: {error}", dir.display())
+    })?;
 
     // By the board and not by its chip: see `Paths::target_dir` for what went wrong when
     // two boards of one chip shared a folder.
@@ -1666,19 +1701,32 @@ pub fn write(
             path_first.push(bin.clone());
         }
     }
-    let rustup_home = found
-        .toolchain(board.channel)
-        .filter(|toolchain| toolchain.ours)
-        .map(|_| paths.rustup_home());
+    // Liyab's own Rust, when Get ready installed it, is built with through Liyab's own
+    // rustup and cargo, named in full; the person's own Rust as the board's channel.
+    let toolchain = found.toolchain_for(board);
+    let ours = toolchain.filter(|toolchain| toolchain.ours);
+    let rustup_home = ours.map(|_| paths.rustup_home());
+    let cargo = ours.and(found.own_cargo.clone());
+    let cargo_home = cargo.as_ref().map(|_| paths.cargo_home());
+    let channel = ours.map_or_else(|| board.channel.to_string(), |toolchain| toolchain.name.clone());
+    // A host that links by itself is told to: its build scripts and proc macros are then
+    // linked by the rust-lld that comes with rustc, and nothing else is needed.
+    let mut env = Vec::new();
+    if let Some(toolchain) = toolchain.filter(|toolchain| toolchain.links_by_itself()) {
+        env.push((linker_variable(&toolchain.host), "rust-lld".to_string()));
+    }
     Ok(Project {
         main_rs: dir.join("src").join("main.rs"),
         elf: target_dir.join(board.target).join("release").join(&package),
         dir,
         target_dir,
         package,
-        channel: board.channel.to_string(),
+        channel,
         path_first,
         rustup_home,
+        cargo,
+        cargo_home,
+        env,
         files,
     })
 }

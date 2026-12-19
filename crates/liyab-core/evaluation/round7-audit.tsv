@@ -1,0 +1,63 @@
+# Round 7. Synthetic post-freeze reading. Two utterances per class. Not learner data.
+audit	intent	blink	Pulse the status light exactly twice with a pause after each
+audit	intent	blink	Have the onboard LED flash 23 times and then rest
+audit	intent	pixel	Can I turn a single NeoPixel turquoise
+audit	intent	pixel	Give me a dim shade of pink on my RGB light
+audit	intent	base	Write zero padded hex for the number 123
+audit	intent	base	How can I show a signed byte in base 2
+audit	intent	amps	Which method will show a tiny current smaller than one milliamp
+audit	intent	amps	Reading in mA is 0 yet uA is 475
+audit	intent	decimal	Can I calculate with the result of a Tenths dec call
+audit	intent	decimal	Does dec(19) give me a floating point value like temperature.dec()
+audit	intent	timer	Make the heartbeat run indefinitely while still scanning the pushbutton
+audit	intent	timer	I need a light timer that lets me poll the switch at the same time
+audit	intent	station	Check analog voltage rapidly but only log a reading occasionally
+audit	intent	station	Two rates in one loop for the knob and the flashing light
+audit	intent	stream	How can I push live voltage updates through WebSockets
+audit	intent	stream	Forward sensor data every second to a web socket client
+audit	intent	other	Who owns a vector after I return it from a function
+audit	intent	other	Why can I not find my port in the upload menu
+audit	intent	frequency	At 4 Hz how long should one LED cycle last
+audit	intent	frequency	I need the indicator to blink at a tenth of a hertz
+audit	intent	dht	Is the DHT11 on an I2C address I can scan
+audit	intent	dht	Which SPI mode is used by DHT22
+audit	intent	smooth	Filter jitter in the potentiometer using a five point moving mean
+audit	intent	smooth	I want the average of the most recent 31 ADC conversions
+audit	intent	hysteresis	How do I stop an LED flickering near the boundary using two voltage levels
+audit	intent	hysteresis	Release my voltage alarm lower than its trigger point
+audit	intent	tally	Keep a running total of debounced key events
+audit	intent	tally	How many times has the user pressed the button since power up
+audit	intent	debounce	One physical tap generates several clicks on my noisy switch
+audit	intent	debounce	How can I ignore unstable edges until the contacts settle
+audit	intent	adc-scale	What is the voltage represented by count 412 at 10 bit resolution
+audit	intent	adc-scale	Scale 4094 from a 12-bit ADC to millivolts
+audit	intent	burst	Pulse an LED 15 times while still handling the pushbutton
+audit	intent	burst	A nonblocking train of eight flashes then turn off
+audit	timing	sample	obtain another reading of the analog input
+audit	timing	sample	measure voltage on the knob again
+audit	timing	report	log the most recent result on the console
+audit	timing	report	send the averaged readings to serial
+audit	timing	light	flip the state of the LED
+audit	timing	light	alternate the heartbeat output
+audit	timing	debounce	wait until the key has settled
+audit	timing	debounce	filter out noisy button edges
+audit	timing	on	amount of time spent lit
+audit	timing	on	how long the signal remains high
+audit	timing	off	how long the pin remains low
+audit	timing	off	length of time in the dark phase
+audit	revision	sample	Modify the interval between ADC measurements
+audit	revision	sample	Slow down the analog input polling to 10 Hz
+audit	revision	report	Only change how often we write to the terminal
+audit	revision	report	Set the refresh rate for my serial reports
+audit	revision	window	Now average the last sixteen readings
+audit	revision	window	Change to a 27-point rolling mean
+audit	revision	light	Adjust the lamp blink frequency instead
+audit	revision	light	Set the time between two successive toggles
+audit	revision	band	Now revise the two voltages for the LED alarm
+audit	revision	band	Modify where it turns off and on using different thresholds
+audit	revision	debounce	Wait for a steady switch for 27 ms instead
+audit	revision	debounce	Only change the contact bounce filter duration
+audit	revision	ambiguous	Actually make that once a second
+audit	revision	ambiguous	Please change its rate to 4 Hz
+audit	revision	fresh	Can you explain how ownership works
+audit	revision	fresh	Where do I choose the board for a new sketch

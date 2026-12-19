@@ -57,6 +57,8 @@ pub struct Diagnostic {
     /// The whole message as the compiler prints it.
     pub rendered: String,
     pub in_sketch: bool,
+    /// A fallback location is useful in the editor but not proof of a single primary span.
+    pub one_primary: bool,
     /// A change the compiler itself proposes to the sketch: `toggle` where `togle` was
     /// written. It can be put in with one press.
     pub fix: Option<Fix>,
@@ -189,7 +191,7 @@ impl Drop for Job {
 }
 
 /// Reads lines from a pipe, also ones that end in a carriage return, as progress bars do.
-fn lines_of(pipe: impl Read, mut each: impl FnMut(String)) {
+pub(crate) fn lines_of(pipe: impl Read, mut each: impl FnMut(String)) {
     let mut reader = BufReader::new(pipe);
     let mut bytes = Vec::new();
     loop {
@@ -284,9 +286,11 @@ pub fn polite_jobs() -> usize {
 
 /// Builds a project. The events say how it goes.
 pub fn build(project: &Project, found: &Found) -> Result<Job, String> {
-    let cargo = found
+    // Liyab's own cargo when the project is built with Liyab's own Rust.
+    let cargo = project
         .cargo
         .clone()
+        .or_else(|| found.cargo.clone())
         .ok_or("Rust is not installed on this computer, so there is nothing to build with.")?;
     let mut command = Command::new(cargo);
     command
@@ -308,6 +312,12 @@ pub fn build(project: &Project, found: &Found) -> Result<Job, String> {
     }
     if let Some(home) = &project.rustup_home {
         command.env("RUSTUP_HOME", home);
+    }
+    if let Some(home) = &project.cargo_home {
+        command.env("CARGO_HOME", home);
+    }
+    for (name, value) in &project.env {
+        command.env(name, value);
     }
     if !project.path_first.is_empty() {
         let mut dirs = project.path_first.clone();
@@ -384,12 +394,19 @@ pub fn read_message(line: &str) -> Message {
         .replace('\\', "/");
     // A change the compiler proposes to the sketch itself, when it is sure enough of it
     // to write it out: the first such, in the order it gives them.
+    // The compiler may offer to discard a future with `let _ =`.
+    // Preserve its full diagnostic, but never present ignoring it as a repair.
+    let dropped_future = message["code"]["code"] == "unused_must_use"
+        && help.iter().any(|s| s.contains("futures do nothing unless"));
     let mut fix = None;
     for child in message["children"].as_array().into_iter().flatten() {
         for span in child["spans"].as_array().into_iter().flatten() {
             let Some(put) = span["suggested_replacement"].as_str() else {
                 continue;
             };
+            if dropped_future && put.trim() == "let _ =" {
+                continue;
+            }
             let sure = matches!(
                 span["suggestion_applicability"].as_str(),
                 Some("MachineApplicable" | "MaybeIncorrect")
@@ -428,6 +445,7 @@ pub fn read_message(line: &str) -> Message {
             .trim_end()
             .to_string(),
         in_sketch: file == "src/main.rs",
+        one_primary: spans.iter().filter(|s| s["is_primary"] == true).count() == 1,
         fix,
     })
 }

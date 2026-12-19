@@ -77,6 +77,28 @@ ask Now change it to 50 ms.
 wait 0.5
 expect ask Which setting?
 expect editor let mut report = Every::ms(500);
+# Choose the missing clock, then supply a duration in the opposite order.
+# The old editor must stay at 500 even as the proposal goes to 50 and back.
+expect ask Use 50 ms for which timer?
+shot scratch\shots\30-which.png
+point-lia report
+click
+wait 0.7
+expect ask Report: 1000 ms to 50 ms.
+expect ask let mut report = Every::ms(50);
+expect ask let mut sample = Every::ms(20);
+expect editor let mut report = Every::ms(500);
+point away
+ask Change the reporting interval.
+wait 0.5
+expect ask How long for Report?
+ask 1 second
+wait 0.6
+expect ask Report: 50 ms to 1000 ms.
+expect editor let mut report = Every::ms(500);
+ask Now change it to 50 ms.
+wait 0.5
+expect ask Which setting?
 ask Change the sampling rate to 40 Hz.
 wait 0.6
 expect ask let mut sample = Every::ms(25);
@@ -102,6 +124,20 @@ wait 0.5
 ask Now change only the report interval to 1 second.
 wait 0.5
 expect ask monitor first
+expect editor let mut report = Every::ms(1000);
+ask What is the voltage represented by count 412 at 10 bit resolution
+wait 0.65
+expect ask reference voltage
+shot scratch\shots\30-reference.png
+ask 2.5 V
+wait 0.6
+expect ask 412 counts give 1007 mV.
+expect ask to_mv(412)
+expect editor let mut report = Every::ms(1000);
+shot scratch\shots\30-reference-filled.png
+ask Convert 450 uA to mA
+wait 0.6
+expect ask 450 uA = 0.45 mA.
 expect editor let mut report = Every::ms(1000);
 ask How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?
 wait 0.7

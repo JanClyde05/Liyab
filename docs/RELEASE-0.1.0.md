@@ -1,0 +1,208 @@
+# Releasing Liyab IDE 0.1.0 in the Microsoft Store
+
+**Status, 19 December 2026, 15:00: not ready.** What is done and proven: Get ready (Gate 1) and the Store
+package (Gate 2) on a clean Windows in Windows Sandbox, the listing, privacy policy and notices drafted
+(Gate 3), the owner's gate for Lia set (Gate 4: at least 90 to 95% of her answers right), and the full
+verification of this code: run `20261219-095704` passed every stage. The run before it found a fault a
+student would have met (an OLED and a BME280 in one sketch could not be built), now fixed in the lock
+files. Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia`. Still missing: Lia
+meeting her gate (Round 14, which needs a set of learners' questions, below), the App Certification Kit,
+and the owner's steps in Partner Center.
+
+Sources for the Store rules: [Microsoft Store Policies 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)
+and [MSI/EXE package requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements),
+both read on 19 December 2026.
+
+## Gate 1. From install to a blinking board, with no terminal (the largest gap)
+
+**Status, 19 December 2026, 08:00: built and proven, on this computer with the owner's Rust and
+Visual Studio hidden, and on a clean Windows in Windows Sandbox, from the Store package. Left: the
+ESP32, S2 and S3 on a clean PC (Microsoft's installer needs a person to press Install), a person's
+upload to the two owned boards, probe-rs for STM32 upload.**
+
+- **What a student sees.** Tools shows a card, "Get this computer ready for the <board>", whenever
+  something the board needs to build is missing (`crates/liyab-app/src/ui_ready.rs`). It lists each
+  step with what it is, where it comes from and about how much it fetches, then the total ("About
+  180 MB from the internet and 2.0 GB on this computer, in about 8 minutes"), and does nothing until
+  Get ready is pressed. While it works, each step shows its state and the last line its tool said;
+  Stop stops it, and Get ready again goes on from where it was. Verify, when something is missing,
+  says "Press Get ready in the Tools list on the left". `liyab-check setup --board ID [--yes]` does
+  the same work from a terminal (`crates/liyab-core/src/setup.rs`).
+- **What it installs, all inside Liyab's home, never the student's own Rust:**
+  - rustup 1.29.4 from rust-lang.org's archive, its SHA-256 in the source, and with it Rust 1.95.0,
+    the version every example was verified with, for the `x86_64-pc-windows-gnullvm` host.
+  - That host links build scripts and proc macros with the `rust-lld` rustc brings
+    (`CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=rust-lld`): no Visual Studio, no MinGW, no C
+    compiler, no administrator. Tried first and dropped: `-msvc` (needs Microsoft's linker) and
+    `-gnu` (its `dlltool` needs an assembler it does not bring; `windows-sys` 0.61 fails).
+  - The board's target, and its crates built once with a blink, so that the first Verify is quick
+    and later ones work offline.
+  - For the ESP32, S2 and S3 (Xtensa): Microsoft's C++ Build Tools through Microsoft's own installer
+    when they are missing (its window, its licence; checked by Microsoft's signature), then
+    Espressif's Rust 1.95.0.0, its library sources and the Xtensa GCC 15.2.0, unpacked by Liyab
+    from three pinned files with their SHA-256 (about 485 MB). espup is not used: on Windows it
+    writes the user's PATH and LIBCLANG_PATH.
+- **The same crates as the checked build.** A sketch's manifest pins the main crates, but the ones
+  under them were chosen by Cargo on the day of the first build: the runs of 16 and 19 December
+  chose different versions of twelve of them (`micromath` 2.1.0 and 2.2.0, `tracing` 0.1.44 and
+  0.1.45, and others).
+  Each set of crates now has a lock file, `crates/liyab-core/locks/<set>.lock` (ESP 243 crates,
+  RP2040 178, STM32 95), merged by `liyab-check seed-locks` from the 3,061 lock files of the runs
+  in which every example, lesson and recipe built. Liyab writes it into a project before its first
+  build (`crates/liyab-core/src/locks.rs`), and again when a new Liyab brings other versions. A
+  version a manifest pins wins over a newer one (`micromath` stays 2.1.0). The Rust merge and a
+  separate Python merge gave byte-identical files; six tests tie the files to the pinned versions.
+  The full verification of 19 December then found that the newest version of each line is not
+  always one every crate accepts: an OLED (`ssd1306`) and a BME280 in one sketch could not be
+  resolved on the ESP boards, nor on the RP2040 boards. `HELD` in `locks.rs` keeps
+  `maybe-async-cfg` 0.2.4, `az` 1.2.1 and `fixed` 1.29.0; all 104 different manifests of the
+  run's 2,907 sketches then resolved with the lock files, offline, with no version of Cargo's
+  own choosing. `tools/check_locks.py` checks every dependency in the lock files against what
+  its crate asks for (1,098) and that every version is downloaded; the verifier runs it first.
+- **Tools that come with Liyab.** espflash 4.7.0, built here with the C runtime linked in
+  (`packaging/bundled-tools.ps1`, 17.7 MB, SHA-256 `f083dbba...`): its own Windows release needs
+  `VCRUNTIME140.dll`, and building it on a student's computer needs a C compiler. Liyab looks for
+  tools in `tools` beside its program first.
+- **Proof (`scratch/gate1`).** Empty Liyab home, the owner's Rust hidden (RUSTUP_HOME and
+  CARGO_HOME pointed at an empty folder), `~/.cargo/bin` and every Visual Studio folder off PATH:
+  - Get ready: RP2040-Zero in 202 s (Rust 35 s, target 8 s, crates and blink 158 s); ESP32-C3
+    SuperMini in 824 s (its crates were fetched while another build ran); ESP32 DevKit V1 (Xtensa)
+    in 257 s, with Espressif's three files copied in beforehand (so without their download).
+  - Then every kit example with that Rust: RP2040-Zero 51 of 51, ESP32-C3 49 of 49, ESP32 DevKit V1
+    49 of 49 with Liyab's own Espressif Rust (964 s, the first 214 s while it compiles the chip's
+    core library), 0 warnings.
+  - In the window: Get ready for the ESP32-C6, then Verify: "It builds, in 23 s", 65 kB of 8 MB
+    (pictures `scratch/gate1/ui/shots/c6-offer.png`, `c6-working.png`, `c6-done.png`,
+    `c6-verified.png`). And for the STM32 Blue Pill, the third family: the card offered its target
+    and crates (about 60 MB), Get ready took about 3 minutes, and Verify said "It builds, in 8 s",
+    14 kB of 64 kB (`bluepill-offer.png`, `bluepill-working.png`, `bluepill-done.png`,
+    `bluepill-verified.png`). The finished card now wraps its last line inside the Tools list.
+  - Offline: with every request Cargo made sent to a closed port, a sketch never built before
+    chose its 163 crate versions from the lock file and built in 4 s, 0 warnings
+    (`scratch/gate1/offline-check.ps1`). A sketch that needs a crate not yet on the computer stops
+    with "The crates could not be fetched from the internet", which now says why.
+  - The crate shelf (heapless, micromath, bme280, ssd1306 and the rest) is offered on every board,
+    but was built only on the ESP boards. Now also on the Pico, RP2040-Zero, Blue Pill and Black
+    Pill: 9 crates each, 0 warnings.
+  - Tests: 239 unit tests of the core and 6 more pass, among them the plan, the choice of Rust, the
+    linker variable, the hash, the lock files and the explanations.
+- **On a clean PC (Windows Sandbox, 19 December).** No Rust, no Visual Studio, no Visual C++
+  runtime, no graphics driver (`packaging/sandbox-test.ps1`, results in `scratch/sandbox`):
+  - From a terminal: `liyab-check setup --board rp2040-zero --yes` ready in 373 s (Rust 32 s,
+    target 12 s, crates 328 s in the sandbox's smaller memory).
+  - The Store package, installed as a student gets it: the window, drawn by Windows' own software
+    renderer, offered Get ready, installed Rust, the target and the crates, and Verify said "It
+    builds, in 17 s", 45 kB of 2 MB for the RP2040-Zero, then "It builds, in 11 s", 62 kB of 4 MB
+    for the ESP32-C3 SuperMini.
+  - Found there and fixed: a packaged program's writes into AppData go to a private copy that the
+    programs it starts do not see, so curl could not write the first download ("curl: (23) client
+    returned ERROR on write"). A packaged Liyab now keeps its home in the package's own LocalCache
+    folder (`crates/liyab-core/src/paths.rs`). Also found: a stopped Get ready showed its reason
+    below the steps, off a small screen; it now shows it first, and every line of Get ready goes to
+    Output.
+- **Left for Gate 1.**
+  - The ESP32, S2 and S3 on a clean PC: Microsoft's installer opens its own window there, and
+    someone has to press Install in it, so this test needs the owner beside the sandbox.
+  - A person uploads to the RP2040-Zero and the ESP32-C3 SuperMini (never the thesis ESP32-S3).
+  - STM32 upload needs probe-rs, not bundled yet.
+  - The full verification run, to build every example, lesson and recipe with the lock files in
+    place (run `20261219-073751`, started 07:37).
+
+## Gate 2. A Store package
+
+**Status, 19 December 2026: made and proven in Windows Sandbox. Left: the App Certification Kit and
+the identity from Partner Center.**
+
+- **Choice: MSIX.** Microsoft signs MSIX packages and hosts them for free. An EXE or MSI installer would need a
+  paid code-signing certificate from a trusted authority, a versioned download URL on our own server and a
+  silent install (policy 10.2.9).
+- **`packaging/make-msix.ps1`** makes it with the Windows SDK's own tools (MakePri, MakeAppx, SignTool):
+  `liyab.exe` with Lia's voice, `tools\espflash.exe` with its MIT and Apache licences, `LICENSE.txt`,
+  `THIRD-PARTY-NOTICES.txt` (194 crates and the fonts, `packaging/notices.py`), 29 logos drawn by the code
+  (`liyab --logos`, one `resources.pri` with every scale), and the manifest `packaging/AppxManifest.xml`:
+  a full-trust desktop program for Windows 10 1809 and later, with the alias `liyab` for a terminal. 223.5 MB.
+- **Test signing.** `-TestSign` signs a copy with a certificate made in the current user's store, for test
+  computers only; the Store signs the real one.
+- **Proven:** installed in Windows Sandbox in 12 to 43 s, started by its alias, Get ready and Verify for two
+  boards (Gate 1 above). What Get ready installs is in the package's own folder, so uninstalling removes it.
+- **Left for Gate 2.**
+  - The Windows App Certification Kit on the package. It runs as administrator: the owner runs
+    `appcert.exe test -appxpackagepath <package> -reportoutputpath <report.xml>` once, or lets it be run.
+  - The identity: `-IdentityName` and `-Publisher` from Partner Center once the name is reserved; then
+    the package is made again, not test-signed, and uploaded.
+
+## Gate 3. Store listing and policies
+
+**Status, 19 December 2026: drafted.** `docs/STORE-LISTING.md` (description with the dependencies and their
+sizes first, features, requirements, what Lia is), `docs/PRIVACY.md` (Liyab collects nothing), the Report
+button under every answer of Lia (it opens a GitHub issue with the question and answer filled in, and sends
+nothing by itself), and the notices. Left for the owner: the privacy policy at a public address (it is one
+once `docs/PRIVACY.md` is on GitHub), the age rating questionnaire, choosing the pictures.
+
+
+| Rule | What Liyab needs |
+|---|---|
+| 10.5.1 privacy policy, always required for Win32 apps | A short policy: Liyab sends nothing about the student; it downloads tools only when asked; serial data stays on the PC. Drafted in the repository; the owner hosts it at a public URL. |
+| 10.2.4 dependencies first in the description | "Needs an internet connection and about N GB the first time, to set up the free Rust and Microsoft C++ build tools. Some boards need a USB driver." |
+| 10.1.1 accurate description, with limits | What Lia can and cannot do, which boards build and which upload. No claim beyond what was run. |
+| 10.1.2 fully functional | Gate 1. |
+| 10.4.1 tell the student when the PC cannot run it | A clear message at start on unsupported Windows or graphics. |
+| 11.11 age rating | The IARC questionnaire in Partner Center. |
+| 11.16 generative AI | Lia does not generate text: her answers are written notes and checked code builders. Say so in the listing, and add a "Report this answer" button anyway. |
+| Licence terms | PolyForm Noncommercial 1.0.0 (free, never sold), linked from the listing. |
+
+## Gate 4. Lia
+
+**The owner's gate, 19 December 2026: "at least 90%-95% is ok".** No finite test can show 100%
+(`docs/research/23-lia-named-things.md`), so it was set as a share of her answers. How it is measured, so
+that it cannot drift:
+
+1. A new set of learners' questions, written and sealed before Lia is changed for it, graded blind with the
+   rubric of Rounds 11 to 13 (helpful, misleading, unsafe, or an honest stop).
+2. **Correct share:** of the answers she gives (not counting honest stops, which say she does not know and
+   point to a lesson), at least 90% are helpful; 95% is the aim.
+3. At least 60 answers given in that set, so that the share means something; how many questions she
+   stopped on is reported beside it.
+
+Where she stands: in Round 13's sealed set, 8 of her 22 answers were helpful (36%). Round 14 (option A in
+`scratch/round14/groundwork.md`: notes that declare the questions they answer, and she answers only those)
+is the work toward the gate.
+
+**Round 14, first look (19 December, `scratch/round14/first-look.md`).** The guide was written and hashed
+before the sample, and 428 new public titles were collected (72 for development, 356 sealed and unread).
+On the 628 earlier titles a strict filter reaches 88 to 100% helpful, but only by answering 1 to 5% of
+them: only about 15% of public titles ask something one of her notes says at all, so even a perfect
+filter would give about 55 answers on 356 sealed titles, under the 60 the gate needs. The set the gate
+asks for, learners' questions, decides it. The owner chooses (`scratch/round14/learner-questions-plan.md`):
+classmates write about 300 questions from the course list (best), another AI writes them from the course
+list only (quick), or about 1,200 public titles are keyed by hand (slow).
+
+## Gate 5. Checks only a person can do
+
+- Watch the intro and the full-screen start on this PC and on one other.
+- Listen to a sample of Lia's voice through speakers.
+- Use the menus, pickers and editor with a real keyboard and mouse.
+- Upload to each owned board (RP2040-Zero, ESP32-C3 SuperMini).
+- An independent reviewer (a classmate or teacher) reads a sample of Lia's notes.
+
+## Gate 6. Code and the version
+
+Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` (19 December, after run
+`20261219-095704` passed). Next for this gate: build from a clean checkout of that commit.
+Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
+it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
+tag `v0.1.0`, make the package from the tag.
+
+## Only the owner can do
+
+- Partner Center account (free for individual developers) and reserving the name "Liyab IDE".
+- Putting the repository on GitHub (push), so that the privacy policy has its public address.
+- Running the App Certification Kit as administrator (Gate 2), or letting it be run.
+- The age rating questionnaire, and submitting the package.
+- Done on 19 December: Windows Sandbox turned on; the Lia gate set (at least 90 to 95%).
+
+## Order of work
+
+Gates 1 to 3 are done as far as this computer allows, verified and committed. Next: the owner chooses the
+learners' questions for Gate 4, then Round 14; the App Certification Kit and the Partner Center steps with
+the owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5; Gate 6 last.

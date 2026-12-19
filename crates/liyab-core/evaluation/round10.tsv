@@ -1,0 +1,15 @@
+# Round 10 development specifications, written by the developer AFTER the Round 10 cues and label
+# corrections were implemented. Pairs that differ in one factor. They test the specification under the
+# written guides (round9-guide.md, round10-guide.md). They are not evidence of generalization.
+spec10	intent	burst	send a short high and low pattern five times while watching the button
+spec10	intent	blink	send a short high and low pattern five times
+spec10	intent	burst	five LED flashes with a 200 ms gap while checking a switch
+spec10	intent	blink	five LED flashes with a 200 ms gap
+spec10	intent	burst	a timed LED pattern with unequal on and off phases while I read the button
+spec10	intent	blink	a timed LED pattern with unequal on and off phases
+spec10	intent	timer	keep the LED flashing with a 200 ms gap while checking a switch
+spec10	intent	burst	flash the LED eight times with a 200 ms gap while checking a switch
+spec10	intent	burst	pulse the output pin six times while polling a key
+spec10	intent	blink	pulse the output pin six times
+spec10	intent	debounce	my switch bounced three times on one press
+spec10	intent	tally	count three presses of my switch

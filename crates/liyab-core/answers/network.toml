@@ -85,7 +85,7 @@ see = ["tcp-udp", "ip-address"]
 [[note]]
 id = "http"
 title = "HTTP"
-ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client"
+ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client|send data to a server|post sensor data|http request from esp32"
 say = "HTTP is how a page is asked for: the client sends a few lines of text that name the page, and the server answers with a status, such as 200 for found or 404 for not found, some headers, and the page. GET asks for something and POST sends something. An API is the same exchange with data in place of a page."
 lesson = "http-by-hand"
 manner = "radio"
@@ -103,7 +103,7 @@ see = ["http", "security"]
 [[note]]
 id = "web-server"
 title = "A web server on the board"
-ask = "web server|webserver|serve a page|control from phone|control from browser|html page|web page on esp32|button on web page|local server"
+ask = "web server|webserver|serve a page|control from phone|control from browser|html page|web page on esp32|button on web page|local server|control an led from a web page|button on a web page|local web page"
 say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached."
 lesson = "a-web-server"
 manner = "radio"
@@ -130,7 +130,7 @@ see = ["http", "web-server", "mqtt"]
 [[note]]
 id = "mqtt"
 title = "MQTT"
-ask = "mqtt|broker|publish|subscribe|topic|mosquitto|iot protocol|qos|retain|send sensor data to cloud|home assistant"
+ask = "mqtt|broker|publish|subscribe|topic|mosquitto|iot protocol|qos|retain|send sensor data to cloud|home assistant|send data with mqtt|mqtt from esp32|aws iot|mqtt client|mqtt broker vs server|is a broker a server"
 say = "MQTT is a way for small devices to exchange short messages through a server called a broker. A device publishes a message under a topic, which is a name like home/desk/temperature, and every device that subscribed to that topic gets it. Neither needs to know the other. It is the common language of home automation."
 lesson = "mqtt"
 manner = "radio"
@@ -160,7 +160,7 @@ see = ["timers", "wifi"]
 [[note]]
 id = "esp-now"
 title = "ESP-NOW"
-ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network"
+ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link"
 say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel. It suits sensors that report to one hub."
 lesson = "boards-that-talk"
 manner = "radio"
@@ -170,6 +170,7 @@ see = ["mac-address", "wifi", "ble"]
 id = "mac-address"
 title = "A board's own address"
 ask = "mac|mac address|hardware address|unique id|board id|address of the radio|identify a board"
+subject = ["mac", "radio", "board", "wifi", "esp", "esp32", "espnow", "router", "hardware", "unique"]
 say = "Every radio is given a number of its own when it is made: six bytes, written in hexadecimal with colons. It is the MAC address. ESP-NOW sends to a board by it, and a router lists the devices on it by it. It is not the IP address, which the router hands out and may change."
 lesson = "esp-now-to-one-board"
 manner = "radio"
@@ -187,7 +188,7 @@ see = ["esp-now", "wifi"]
 [[note]]
 id = "lora"
 title = "LoRa: far and slow"
-ask = "lora|lorawan|long range|kilometers|sx1276|rfm95|far away sensor|range of wifi"
+ask = "lora|lorawan|long range|kilometers|sx1276|rfm95|far away sensor|range of wifi|long range wireless|send data over kilometers|long distance wireless"
 say = "Wi-Fi reaches some tens of meters. LoRa is a radio that trades speed for distance: a few bytes, sent slowly, heard kilometers away on little power. It needs a LoRa module on the SPI bus at both ends. It suits a sensor in a field far more than anything that streams."
 manner = "radio"
 see = ["spi", "esp-now", "sleep"]

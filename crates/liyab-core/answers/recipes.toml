@@ -15,7 +15,7 @@
 [[note]]
 id = "how-light-on"
 title = "Switching the light of the board"
-ask = "turn on the led|turn the led on|switch on the light|switch the led on|turn off the led|switch the light off|make the led light up|how to light the led|turn led on and off|turn the light off"
+ask = "turn on the led|turn the led on|switch on the light|switch the led on|turn off the led|switch the light off|make the led light up|how to light the led|turn led on and off|turn the light off|switch an led on and off|turn an led on and off with a microcontroller"
 say = "The light on the board is board dot led. Tell it on to light it, off to put it out, and toggle to change it to the other of the two. It is the same on every board, whichever pin the light is on and whichever level lights it: the libraries know both."
 more = '''
 board.led.on();
@@ -30,7 +30,7 @@ see = ["how-blink-times", "how-color", "active-low"]
 [[note]]
 id = "how-blink-times"
 title = "Blinking a number of times"
-ask = "blink three times|blink the led 3 times|blink the led three times|blink n times|blink a number of times|blink several times|blink twice|flash the led five times|blink the led ten times|blink times|flash a few times"
+ask = "blink three times|blink the led 3 times|blink the led three times|blink n times|blink a number of times|blink several times|blink twice|flash the led five times|blink the led ten times|blink times|flash a few times|pulse an led a number of times|blink n times then stop"
 say = "To do a thing a number of times, write a for with a range: zero, two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside."
 more = '''
 for _ in 0..3 {
@@ -98,7 +98,7 @@ see = ["millis-pattern", "how-wait", "blocking"]
 [[note]]
 id = "how-count-presses"
 title = "Counting the presses of the button"
-ask = "count button presses|count the presses|how many times was the button pressed|counter with a button|increase a number when pressed|press counter|add one each press"
+ask = "count button presses|count the presses|how many times was the button pressed|counter with a button|increase a number when pressed|press counter|add one each press|button counter|count up with a button|increment a counter with a button|count how many times a button is pressed"
 say = "was_pressed answers yes once for each press, however long the button is held, so adding one each time it says yes counts the presses. The number has to be made with let mut before the loop, or it would begin again at zero every time round."
 more = '''
 let mut presses = 0;
@@ -274,7 +274,8 @@ see = ["adc", "how-scale", "analog-sensors"]
 [[note]]
 id = "how-scale"
 title = "Turning one range into another"
-ask = "map a value|map one range to another|scale a reading|convert 0 to 1000 into 0 to 180|map function|arduino map|turn a reading into an angle|fit a range"
+ask = "map a value|map one range to another|scale a reading|convert 0 to 1000 into an angle of 0 to 180|map function|arduino map|turn a reading into an angle|fit a range"
+subject = ["map", "mapping", "scale", "scaling", "range", "ranges", "angle", "degrees", "percent", "percentage", "fit"]
 say = "scale takes a value, the range it comes from and the range it should go to, and gives the value at the same place in the new range. Half way along the first is half way along the second. It is what the Arduino IDE calls map, with each range written as a pair in brackets."
 more = '''
 let share = 500; // from 0 to 1000
@@ -490,7 +491,7 @@ see = ["state-machine", "enums", "match"]
 [[note]]
 id = "how-average"
 title = "Smoothing a reading by its average"
-ask = "average of several readings|smooth a noisy reading|take the mean|average an analog value|steady a jumping value|filter noise|add up readings"
+ask = "average of several readings|smooth a noisy reading|take the mean|average an analog value|steady a jumping value|filter noise|add up readings|running average|rolling average|discard outliers|average of the last readings"
 say = "One reading of a pin jumps about. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mut, because it grows."
 more = '''
 let mut knob = board.analog(ANALOG);
@@ -510,7 +511,7 @@ see = ["how-read-knob", "division", "floating"]
 [[note]]
 id = "how-threshold"
 title = "Switching at a level, without flicker"
-ask = "switch on at a level|turn on when dark|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below"
+ask = "switch on at a level|turn on when dark|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below|pump control with hysteresis|switch at two levels"
 say = "A light that goes on above a level and off below the same level flickers when the reading sits right at it. Use two levels: on above the higher, off below the lower, and between them leave things as they are. That gap is called hysteresis."
 more = '''
 let mut sensor = board.analog(ANALOG);
@@ -674,7 +675,7 @@ see = ["variables", "mutability", "how-print-value"]
 [[note]]
 id = "how-rainbow"
 title = "Going through the colors"
-ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow"
+ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow|rgb animation|color animation"
 say = "Keep the colors in a row, each as three numbers for red, green and blue, and go through the row with a for. Each turn hands the three numbers to color, and waits. On a board with a plain light, the light simply stays on."
 more = '''
 let colors = [(255, 0, 0), (255, 120, 0), (255, 255, 0), (0, 255, 0), (0, 0, 255), (150, 0, 255)];

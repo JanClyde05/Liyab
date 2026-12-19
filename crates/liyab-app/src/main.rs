@@ -14,6 +14,8 @@
 //!                           step down into a window (F11) and to close
 //!       [--size WIDTHxHEIGHT]   the size of the window, in points
 //!       [--icon FILE]       write the mark as a Windows icon file, and end
+//!       [--logos FOLDER]    write the pictures of the Microsoft Store package, each the
+//!                           mark as the code draws it, into a folder, and end
 //!       [--voice-check [N] [--as-before] [--hard]]
 //!                           open the sound device as Lia's voice does and play one line
 //!                           through it at no loudness, with N threads keeping the
@@ -71,6 +73,7 @@ mod ui_frame;
 mod ui_lia;
 mod ui_offer;
 mod ui_peek;
+mod ui_ready;
 mod voice;
 mod widgets;
 
@@ -252,6 +255,16 @@ fn parse_args() -> (Args, Window) {
             "--icon" => {
                 let file = words.next().unwrap_or_else(|| stop("--icon needs the name of a file".to_string()));
                 std::fs::write(&file, icons::ico()).unwrap_or_else(|error| stop(format!("{file}: {error}")));
+                std::process::exit(0);
+            }
+            "--logos" => {
+                let folder = words.next().unwrap_or_else(|| stop("--logos needs a folder".to_string()));
+                let folder = std::path::PathBuf::from(folder);
+                std::fs::create_dir_all(&folder).unwrap_or_else(|error| stop(format!("{}: {error}", folder.display())));
+                for (name, _, _, png) in icons::store_logos() {
+                    let file = folder.join(name);
+                    std::fs::write(&file, png).unwrap_or_else(|error| stop(format!("{}: {error}", file.display())));
+                }
                 std::process::exit(0);
             }
             "--voice-check" => {

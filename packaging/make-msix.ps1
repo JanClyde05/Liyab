@@ -1,0 +1,102 @@
+# Makes Liyab's Microsoft Store package (MSIX) from the release build, with the Windows SDK's
+# own tools (MakePri, MakeAppx, SignTool).
+#
+# What goes in: liyab.exe (with Lia's voice built in), tools\espflash.exe (built by
+# packaging\bundled-tools.ps1) with its two licences, Liyab's licence, the notices of everything
+# built into liyab.exe (packaging\notices.py), the logos drawn by `liyab --logos`, the manifest
+# (packaging\AppxManifest.xml) and the resource index.
+#
+# The Store signs the package it publishes. -TestSign signs a copy here with a test certificate
+# made for this (in the current user's certificate store, no administrator needed), so that it
+# can be installed on a test computer that trusts that certificate, as Windows Sandbox does in
+# packaging\sandbox-test.ps1.
+#
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\make-msix.ps1 [-TestSign]
+#        [-IdentityName NAME -Publisher "CN=..."]   (from Partner Center, for the Store)
+param(
+    [string]$Version = "0.1.0.0",
+    [string]$IdentityName = "JanClydeTTalosig.LiyabIDE.Test",
+    [string]$Publisher = "CN=Liyab Test Signing",
+    [string]$PublisherDisplayName = "Jan Clyde T. Talosig",
+    [string]$Out = (Join-Path $PSScriptRoot "..\scratch\msix"),
+    [string]$Sdk = "C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64",
+    [switch]$TestSign
+)
+$ErrorActionPreference = "Stop"
+$root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
+$Out = [System.IO.Path]::GetFullPath($Out)
+$layout = Join-Path $Out "layout"
+$exe = Join-Path $root "target\release\liyab.exe"
+$espflash = Join-Path $root "scratch\bundled\espflash-4.7.0\bin\espflash.exe"
+$espflashSha = "f083dbba924e2dbbb8692415929d12f8a22bfd462814df860c898ea4689fa8cb"
+$espflashSource = Join-Path $env:USERPROFILE ".cargo\registry\src\index.crates.io-1949cf8c6b5b557f\espflash-4.7.0"
+foreach ($tool in "makeappx.exe", "makepri.exe", "signtool.exe") {
+    if (-not (Test-Path (Join-Path $Sdk $tool))) { throw "The Windows SDK tool $tool is not in $Sdk" }
+}
+
+# What goes in, checked first.
+if (-not (Test-Path $exe)) { throw "No release build: $exe. Build it with cargo build --release." }
+$said = (& $exe --version | Out-String).Trim()
+"liyab.exe: {0:N1} MB, says: {1}" -f ((Get-Item $exe).Length / 1MB), $said
+if ($said -match "without") { throw "This liyab.exe was built without Lia's voice (assets\lia.bank)." }
+if (-not (Test-Path $espflash)) { throw "No $espflash. Make it with packaging\bundled-tools.ps1." }
+$sha = (Get-FileHash $espflash -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($sha -ne $espflashSha) { throw "espflash.exe is not the one that was checked: $sha" }
+foreach ($licence in "LICENSE-MIT", "LICENSE-APACHE") {
+    if (-not (Test-Path (Join-Path $espflashSource $licence))) { throw "espflash's $licence is not in $espflashSource" }
+}
+
+# The layout: the files as they will be on the student's computer.
+if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
+New-Item -ItemType Directory -Force -Path (Join-Path $layout "tools"), (Join-Path $layout "Assets") | Out-Null
+Copy-Item $exe (Join-Path $layout "liyab.exe")
+Copy-Item $espflash (Join-Path $layout "tools\espflash.exe")
+Copy-Item (Join-Path $espflashSource "LICENSE-MIT") (Join-Path $layout "tools\espflash-LICENSE-MIT.txt")
+Copy-Item (Join-Path $espflashSource "LICENSE-APACHE") (Join-Path $layout "tools\espflash-LICENSE-APACHE.txt")
+Copy-Item (Join-Path $root "LICENSE") (Join-Path $layout "LICENSE.txt")
+# The licences of everything built into liyab.exe, from Cargo's own list (packaging\notices.py).
+$python = @("C:\Python314\python.exe", "python") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+if (-not $python) { throw "Python is needed to write THIRD-PARTY-NOTICES.txt (packaging\notices.py)." }
+$notices = Join-Path $Out "THIRD-PARTY-NOTICES.txt"
+& $python -B (Join-Path $PSScriptRoot "notices.py") $notices
+if ($LASTEXITCODE -ne 0) { throw "packaging\notices.py failed" }
+Copy-Item $notices (Join-Path $layout "THIRD-PARTY-NOTICES.txt")
+# liyab.exe is a windowed program: PowerShell does not wait for it unless told to.
+$drawing = Start-Process -FilePath $exe -ArgumentList @("--logos", "`"$(Join-Path $layout 'Assets')`"") -Wait -PassThru
+if ($drawing.ExitCode -ne 0) { throw "liyab --logos failed" }
+"Logos: {0}" -f (Get-ChildItem (Join-Path $layout "Assets")).Count
+$manifest = Get-Content (Join-Path $PSScriptRoot "AppxManifest.xml") -Raw
+$manifest = $manifest.Replace("{IdentityName}", $IdentityName).Replace("{Publisher}", $Publisher)
+$manifest = $manifest.Replace("{Version}", $Version).Replace("{PublisherDisplayName}", $PublisherDisplayName)
+[System.IO.File]::WriteAllText((Join-Path $layout "AppxManifest.xml"), $manifest, (New-Object System.Text.UTF8Encoding($false)))
+
+# The resource index, so that Windows picks the logo of the right scale and size.
+$priConfig = Join-Path $Out "priconfig.xml"
+& (Join-Path $Sdk "makepri.exe") createconfig /cf $priConfig /dq en-US /pv 10.0.0 /o | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed" }
+# One package, not a bundle: every scale stays in the one resources.pri. Split into resource
+# packs, the logos of other scales would only be found in packages that are never installed.
+$config = Get-Content $priConfig -Raw
+$config = [regex]::Replace($config, "(?s)\s*<packaging>.*?</packaging>", "")
+[System.IO.File]::WriteAllText($priConfig, $config, (New-Object System.Text.UTF8Encoding($false)))
+& (Join-Path $Sdk "makepri.exe") new /pr $layout /cf $priConfig /mn (Join-Path $layout "AppxManifest.xml") /of (Join-Path $layout "resources.pri") /o
+if ($LASTEXITCODE -ne 0) { throw "makepri new failed" }
+
+$package = Join-Path $Out ("Liyab_{0}_x64.msix" -f $Version)
+& (Join-Path $Sdk "makeappx.exe") pack /d $layout /p $package /o /h SHA256
+if ($LASTEXITCODE -ne 0) { throw "makeappx pack failed" }
+
+if ($TestSign) {
+    $certificate = Get-ChildItem Cert:\CurrentUser\My | Where-Object { $_.Subject -eq $Publisher -and $_.NotAfter -gt (Get-Date) } | Select-Object -First 1
+    if (-not $certificate) {
+        $certificate = New-SelfSignedCertificate -Type Custom -Subject $Publisher -KeyUsage DigitalSignature `
+            -FriendlyName "Liyab test signing (not for the Store)" -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}") -NotAfter (Get-Date).AddYears(1)
+    }
+    Export-Certificate -Cert $certificate -FilePath (Join-Path $Out "LiyabTestSigning.cer") | Out-Null
+    & (Join-Path $Sdk "signtool.exe") sign /fd SHA256 /sha1 $certificate.Thumbprint /s My $package
+    if ($LASTEXITCODE -ne 0) { throw "signtool sign failed" }
+}
+
+$item = Get-Item $package
+"Package: {0} ({1:N1} MB), SHA-256 {2}" -f $item.FullName, ($item.Length / 1MB), (Get-FileHash $package -Algorithm SHA256).Hash.ToLowerInvariant()

@@ -7,6 +7,13 @@
 //!
 //! `LIYAB_HOME` names another home. The tests set it, so that nothing they do lands in a
 //! person's own folders.
+//!
+//! Installed from the Microsoft Store, Liyab runs from a package, and Windows keeps what a
+//! packaged program writes into AppData in a private copy that the programs Liyab starts
+//! (curl, rustup, cargo) do not see. In Windows Sandbox on 19 December, curl could not
+//! write the first file Get ready fetched: "curl: (23) client returned ERROR on write". So a
+//! packaged Liyab keeps its home in the package's own LocalCache folder: one real folder
+//! that every program sees, and that Windows removes with the package.
 
 use std::path::PathBuf;
 
@@ -15,6 +22,42 @@ pub struct Paths {
     pub home: PathBuf,
     /// Whether the home was named from outside. Then the sketches are kept inside it too.
     pub named: bool,
+}
+
+/// The LocalCache folder of the package Liyab runs from, when it runs from one:
+/// `%LOCALAPPDATA%\Packages\<package family name>\LocalCache`.
+#[cfg(windows)]
+pub fn package_cache() -> Option<PathBuf> {
+    #[link(name = "kernel32")]
+    extern "system" {
+        // Windows 8 and later. 15700 (APPMODEL_ERROR_NO_PACKAGE) for a program that is not
+        // in a package; 122 (ERROR_INSUFFICIENT_BUFFER) with the length needed when asked
+        // with no room.
+        fn GetCurrentPackageFamilyName(length: *mut u32, name: *mut u16) -> i32;
+    }
+    let mut length: u32 = 0;
+    // SAFETY: asked with no room, Windows only writes the length.
+    let first = unsafe { GetCurrentPackageFamilyName(&mut length, std::ptr::null_mut()) };
+    if first != 122 || length == 0 {
+        return None;
+    }
+    let mut name = vec![0u16; length as usize];
+    // SAFETY: `name` has room for `length` UTF-16 units, the terminating zero included.
+    let second = unsafe { GetCurrentPackageFamilyName(&mut length, name.as_mut_ptr()) };
+    if second != 0 {
+        return None;
+    }
+    let family = String::from_utf16_lossy(&name[..(length as usize).saturating_sub(1)]);
+    if family.is_empty() {
+        return None;
+    }
+    let local = std::env::var_os("LOCALAPPDATA")?;
+    Some(PathBuf::from(local).join("Packages").join(family).join("LocalCache"))
+}
+
+#[cfg(not(windows))]
+pub fn package_cache() -> Option<PathBuf> {
+    None
 }
 
 impl Paths {
@@ -26,6 +69,12 @@ impl Paths {
                     named: true,
                 };
             }
+        }
+        if let Some(cache) = package_cache() {
+            return Paths {
+                home: cache.join("Liyab"),
+                named: false,
+            };
         }
         let base = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
@@ -70,6 +119,17 @@ impl Paths {
         self.home.join("rustup")
     }
 
+    /// Where Liyab's own rustup keeps `cargo`, `rustc` and `rustup`, and where cargo keeps
+    /// the crates it fetched. Beside `rustup_home`, and as much Liyab's own.
+    pub fn cargo_home(&self) -> PathBuf {
+        self.home.join("cargo")
+    }
+
+    /// What Get ready fetched from the internet, kept until it is checked and used.
+    pub fn downloads(&self) -> PathBuf {
+        self.home.join("downloads")
+    }
+
     pub fn settings(&self) -> PathBuf {
         self.home.join("settings.json")
     }
@@ -108,6 +168,13 @@ pub fn file_name(name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_program_that_is_not_in_a_package_has_no_package_folder() {
+        // The tests run as a plain program; a packaged Liyab is checked in Windows Sandbox
+        // (packaging/sandbox-test.ps1).
+        assert_eq!(package_cache(), None);
+    }
 
     #[test]
     fn a_name_becomes_a_folder() {

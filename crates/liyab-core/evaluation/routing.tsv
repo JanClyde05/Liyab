@@ -1,0 +1,186 @@
+# Review only. Group, classifier, expected label, synthetic wording. Never use as training data.
+original	intent	blink	flash a lamp 14 times
+original	intent	blink	LED burst of 22 flashes
+original	intent	blink	repeat my blink pattern 16 times
+original	intent	pixel	make an RGB pixel dim white
+original	intent	pixel	please set the neopixel orange
+original	intent	pixel	I want a soft purple pixel
+original	intent	base	print hexadecimal 211 in the terminal
+original	intent	base	show the binary digits for 73
+original	intent	base	format 67 as upper case hex
+original	intent	amps	the sensor reads 800 microamps but displays zero milliamps
+original	intent	amps	how does milAmps compare with microAmps
+original	intent	amps	which current units on my INA219
+original	intent	decimal	difference of dec and the decimal method
+original	intent	decimal	why two dec functions for Tenths
+original	intent	decimal	does a temperature.dec value allow math
+original	intent	timer	nonblocking LED blink with a switch
+original	intent	timer	button input during blinking
+original	intent	timer	avoid blocking while polling a button
+original	intent	station	use the ADC and a heartbeat with independent timers
+original	intent	station	capture an analog value while toggling an LED
+original	intent	station	blink and log the knob voltage
+original	intent	stream	stream readings to the web socket
+original	intent	stream	my esp should publish websocket samples
+original	intent	stream	send periodic measurements through a websocket
+original	intent	other	why is this variable moved
+original	intent	other	what is a rust crate
+original	intent	frequency	run the LED for 12 seconds at 5 Hz
+original	intent	frequency	a yellow light at ten hertz
+original	intent	frequency	flicker an LED at 25 hz for 1 second
+original	intent	dht	is my DHT11 attached via SPI
+original	intent	dht	which I2C address for DHT22
+original	intent	dht	DHT22 bus and data line
+original	intent	other	where can I find the debugger
+extended	intent	smooth	Can you reduce noise with a running mean?
+extended	intent	smooth	Smooth the incoming analog stream with the last 7 values
+extended	intent	smooth	ADC rolling average from sixteen recent measurements
+extended	intent	smooth	mean of the latest sensor readings over a moving window
+extended	intent	hysteresis	avoid LED flicker by using a pair of trip levels
+extended	intent	hysteresis	Switch on and off at different voltage limits
+extended	intent	hysteresis	threshold indicator with a dead band
+extended	intent	hysteresis	control the status light via hysteresis
+extended	intent	tally	keep count of my button taps
+extended	intent	tally	cumulative number of clicks on serial
+extended	intent	tally	track presses with a switch counter
+extended	intent	tally	add up each distinct press
+extended	intent	debounce	bouncing button triggers several events
+extended	intent	debounce	handle noisy contacts on a key
+extended	intent	debounce	let the switch stabilize without blocking
+extended	intent	debounce	debounce a tactile input with elapsed time
+extended	intent	adc-scale	derive millivolts from a 12-bit code
+extended	intent	adc-scale	ADC count into voltage conversion
+extended	intent	adc-scale	convert a raw count using 2500 mV as reference
+extended	intent	adc-scale	scale my 14 bit readings from the converter
+extended	intent	burst	a burst of 12 flashes while staying responsive
+extended	intent	burst	state machine for a nonblocking pulse train
+extended	intent	burst	finite blink pattern without delay
+extended	intent	burst	short microsecond pulses while checking the button
+extended	intent	station	independent periods for sampling and logging a knob
+extended	intent	station	read my analog sensor fast and report on a slower timer
+extended	intent	station	periodic ADC reports and heartbeat led on separate schedules
+extended	intent	other	what does a compiler warning mean
+extended	intent	other	show me how to open the breakpoint menu
+extended	intent	other	where is my sketch saved on disk
+extended	intent	other	explain the type of a mutable borrow
+extended	intent	other	can I step out of a function
+roles	timing	sample	sample the knob
+roles	timing	sample	read analog voltage
+roles	timing	sample	poll my adc
+roles	timing	sample	take another measurement
+roles	timing	sample	measure potentiometer input
+roles	timing	report	print to the monitor
+roles	timing	report	report average
+roles	timing	report	log those samples
+roles	timing	report	show total
+roles	timing	report	display my voltage
+roles	timing	light	flash the lamp
+roles	timing	light	led heartbeat
+roles	timing	light	blink my light
+roles	timing	light	toggle status
+roles	timing	light	pulse my led
+roles	timing	debounce	debouncing the button
+roles	timing	debounce	debounce switch contact
+roles	timing	debounce	stable input time
+roles	timing	debounce	require a stable button
+roles	timing	debounce	settling interval
+roles	timing	on	stays on
+roles	timing	on	active high
+roles	timing	on	light stays lit
+roles	timing	off	stays off
+roles	timing	off	keep it dark
+roles	timing	off	low time
+edits	revision	sample	adjust how frequently the input is sampled
+edits	revision	sample	use another sampling period
+edits	revision	sample	update the sensor acquisition frequency
+edits	revision	sample	now take a measurement every 75 ms
+edits	revision	report	set the logging rate
+edits	revision	report	now change the serial report interval to 1 second
+edits	revision	report	print the result every 6 seconds instead
+edits	revision	report	send serial updates every 250 ms now
+edits	revision	window	use a rolling mean of 14 values instead
+edits	revision	window	make it a 13-sample window
+edits	revision	window	change the averaging length
+edits	revision	window	now average the last 20 readings
+edits	revision	band	change the two thresholds
+edits	revision	band	switch off below 750 mV and on above 1.2 V instead
+edits	revision	band	set my alarm limits
+edits	revision	band	replace the hysteresis levels
+edits	revision	light	adjust the status led frequency
+edits	revision	light	change how fast the heartbeat blinks
+edits	revision	light	make the lamp toggle every 160 ms
+edits	revision	light	change the blink time
+edits	revision	debounce	adjust the switch debounce
+edits	revision	debounce	now settle the button for 23 ms
+edits	revision	debounce	adjust the debounce for the pushbutton
+edits	revision	debounce	use a shorter button settling time
+edits	revision	ambiguous	make it quicker
+edits	revision	ambiguous	instead use 89 ms
+edits	revision	ambiguous	change both
+edits	revision	ambiguous	adjust that timer please
+edits	revision	fresh	why is my variable borrowed
+edits	revision	fresh	what does a breakpoint mean
+edits	revision	fresh	how do I upload code
+edits	revision	fresh	explain this compiler error
+challenge	intent	blink	show five blinks on my board
+challenge	intent	blink	light the LED twice then stop
+challenge	intent	pixel	I would like the RGB led to glow pink
+challenge	intent	pixel	WS2812 at low brightness in cyan
+challenge	intent	base	output 0x27 in octal with leading zeros
+challenge	intent	base	print 67 as eight binary digits
+challenge	intent	amps	my INA219 shows 0 mA but I expect 600 uA
+challenge	intent	amps	why do I lose microamps at the milliamp scale
+challenge	intent	decimal	does dec produce text or a floating point reading
+challenge	intent	decimal	is the Tenths decimal method for calculations
+challenge	intent	timer	react to a switch while the led blinks continually
+challenge	intent	timer	keep a heartbeat going without blocking on wait
+challenge	intent	station	get ADC readings alongside an LED heartbeat
+challenge	intent	station	measure the potentiometer and toggle the lamp at different rates
+challenge	intent	stream	publish sensor readings using web sockets
+challenge	intent	stream	send analog data over a websocket connection
+challenge	intent	other	what does a mutable reference let me do
+challenge	intent	other	can you explain the match keyword
+challenge	intent	frequency	I need a 4 Hz LED for 15 seconds
+challenge	intent	frequency	flash at 8 hertz for 3 seconds
+challenge	intent	dht	does a DHT22 use the SDA pin
+challenge	intent	dht	connect DHT11 using chip select or a data pin
+challenge	intent	smooth	average the last 19 readings to reduce noise
+challenge	intent	smooth	smooth the signal with a rolling mean
+challenge	intent	hysteresis	dual voltage limits for switching the LED
+challenge	intent	hysteresis	a high and low trip point to avoid flicker
+challenge	intent	tally	show the running total of button clicks
+challenge	intent	tally	count every distinct tap of the pushbutton
+challenge	intent	debounce	reject chatter on the front panel switch
+challenge	intent	debounce	filter bouncing contacts on a pushbutton
+challenge	intent	adc-scale	translate a raw 10 bit ADC code into mV
+challenge	intent	adc-scale	scale the digital count to the reference voltage
+challenge	intent	burst	a nonblocking sequence of 9 flashes then stop
+challenge	intent	burst	pulse six times while keeping the switch responsive
+challenge	timing	sample	acquire an analog reading
+challenge	timing	sample	measure my knob position
+challenge	timing	report	emit a serial log
+challenge	timing	report	display the running count
+challenge	timing	light	toggle my indicator
+challenge	timing	light	flash the status lamp
+challenge	timing	debounce	ignore switch chatter
+challenge	timing	debounce	contact stabilization time
+challenge	timing	on	time spent lit
+challenge	timing	on	keep the lamp on
+challenge	timing	off	stay dark between flashes
+challenge	timing	off	time spent off
+challenge	revision	sample	retime the analog acquisition
+challenge	revision	sample	change how often I sample the knob
+challenge	revision	report	now transmit the average every 75 ms
+challenge	revision	report	adjust how often the results print
+challenge	revision	window	reduce the rolling average to six samples
+challenge	revision	window	use the most recent 17 readings instead
+challenge	revision	light	retime just the LED heartbeat
+challenge	revision	light	now blink at a frequency of 4 Hz
+challenge	revision	band	adjust the two trip voltages
+challenge	revision	band	change the alarm to activate below 700 mV and clear above 900 mV
+challenge	revision	debounce	make the switch stable for 45 ms instead
+challenge	revision	debounce	retime the debounce filter
+challenge	revision	ambiguous	now make that slower
+challenge	revision	ambiguous	change the period to 700 ms please
+challenge	revision	fresh	what is an enum in Rust
+challenge	revision	fresh	how do I open the debugger

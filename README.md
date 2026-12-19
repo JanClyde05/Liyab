@@ -531,12 +531,12 @@ and of the output can be dragged, and a double click puts one back.
 
 You need Windows. Only Windows 10 was tried.
 
-If this folder already holds `target\release\liyab.exe`, start that. It is 165 MB
-(164,609,024 bytes). It opens filling the screen, plays the opening, and then Lia says hello
+If this folder already holds `target\release\liyab.exe`, start that. It is 241 MB
+(241,274,880 bytes on 19 December). It opens filling the screen, plays the opening, and then Lia says hello
 aloud. The speaker at the top right turns her voice and the sounds off. `liyab.exe --windowed`
 opens it as a window.
 
-Her recordings, 147 MB, are built into the program and are not in the repository. A program
+Her recordings, 221 MB, are built into the program and are not in the repository. A program
 built from the repository alone has everything but her voice, and `liyab --version` says so.
 With the file `lia.bank` beside it, she speaks.
 
@@ -552,8 +552,22 @@ A first build compiles 375 packages. It took 16 minutes on this laptop on 12 Dec
 when there were 330, and was not timed again. After it, a change builds in about four and a
 half minutes.
 
-To build for a board the PC needs a little more. The Tools list in the window says what it
-found and what is missing. Liyab installs nothing by itself yet.
+To build for a board the PC needs a little more, and Liyab fetches it. When something is
+missing, the Tools list in the window shows a card, Get ready, that says what it will fetch,
+from where and about how much, and does nothing until it is pressed. It puts rustup and Rust
+1.95.0, the chip's part of Rust and the board's crates into Liyab's own folder
+(`%LOCALAPPDATA%\Liyab`), and never changes a Rust you already have. For the ESP32, S2 and
+S3 it also unpacks Espressif's Rust and the Xtensa linker (about 485 MB), and when Microsoft's
+C++ Build Tools are missing it starts Microsoft's own installer for them. About 180 MB comes
+from the internet for a board of the stable channel, and 2 GB is used on the disk.
+`liyab-check setup --board ID --yes` does the same from a terminal.
+
+The crates come in the versions every example was built with: each set of crates has a lock
+file of its own in `crates/liyab-core/locks`, which Liyab puts into a project before its first
+build. Get ready fetches the crates a board's kit uses, so later sketches build without the
+internet; a sketch that names a crate not yet on the computer fetches it the first time.
+
+If you keep your own Rust, Liyab uses it when it has what the board needs:
 
 | For | What | How |
 |---|---|---|
@@ -566,7 +580,8 @@ found and what is missing. Liyab installs nothing by itself yet.
 | Upload, to an RP2040 | nothing | Liyab makes the UF2 file and copies it |
 | Upload, to an STM32 | an ST-Link, and STM32CubeProgrammer or probe-rs | Liyab does not drive them. It leaves the files they open |
 
-The first Verify for a board needs the internet once, for the crates.
+Get ready, and the first sketch that names a new crate, need the internet. The rest works
+without it.
 
 ## Use it
 
@@ -765,6 +780,7 @@ See [Verification](docs/VERIFICATION.md) for prerequisites, parameters, limits, 
 pausing and resuming. A desktop pass is not a hardware pass.
 
 ```powershell
+python tools/check_locks.py --fetch   # once, with the internet, after the lock files change
 python tools/verify.py --profile quick
 python tools/verify.py --profile desktop
 python tools/verify.py --profile full
@@ -953,8 +969,12 @@ the history of the repository.
   the window. It is not a chat and not a language model. Asked what it has no note for, it
   says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.
-- One PC, Windows 10. Not a PC without Rust.
-- There is no installer.
+- One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, the Store package's Get
+  ready and Verify worked for the RP2040-Zero and the ESP32-C3. The ESP32, S2 and S3 were not tried on
+  a clean PC: Microsoft's installer needs a person to press Install.
+- It is not in the Microsoft Store yet. Its package is made by `packaging\make-msix.ps1` and was
+  installed and used on a clean Windows in Windows Sandbox (`packaging\sandbox-test.ps1`); what is left
+  is in `docs/RELEASE-0.1.0.md`.
 
 ## Where things are written down
 

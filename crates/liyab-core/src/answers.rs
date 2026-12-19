@@ -98,6 +98,39 @@ pub struct Note {
     /// stand, inside main after the board is started. A check builds every such note.
     #[serde(default)]
     pub put: bool,
+    /// Round 11: for a note about one named thing (a relay, a MAC address), the words of
+    /// which a question must contain one before this note may answer it. A word met in
+    /// another sense ("AC" for a relay, "ID" for an address) is not the thing. Empty for
+    /// most notes.
+    #[serde(default)]
+    pub subject: Vec<String>,
+    /// Round 12: numbers from a datasheet or a standard, shown under what she says and not
+    /// said, since no recording has them. Each holds for one chip, or for none in particular,
+    /// and names where it comes from.
+    #[serde(default)]
+    pub figures: Vec<Figure>,
+}
+
+/// Round 12: a number for a note, with its source. "How much current can a pin give" is
+/// answered by the note on what a pin can drive together with what the datasheet of the
+/// chip in front of the student says, not by "a few milliamps" alone.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Figure {
+    /// The chip it holds for, as the boards name it or the start of that name
+    /// ("ESP32-C3", "RP2040", "STM32F103"), or empty for a fact of no chip in particular.
+    #[serde(default)]
+    pub chip: String,
+    /// A sentence or two, shown as it stands.
+    pub text: String,
+    /// Where the numbers come from, shown after them.
+    pub source: String,
+}
+
+impl Figure {
+    /// The figure as it is shown: its words and then where they come from.
+    pub fn shown(&self) -> String {
+        format!("{} Source: {}.", self.text, self.source)
+    }
 }
 
 impl Note {
@@ -254,5 +287,43 @@ mod tests {
             let worked_out = matches!(manner, Manner::Look | Manner::Unknown);
             assert!(used != worked_out, "{manner:?}");
         }
+    }
+
+    #[test]
+    fn round12_every_figure_is_a_number_with_its_source_for_a_chip_liyab_builds_for() {
+        let chips: Vec<&str> = crate::boards::all()
+            .iter()
+            .filter(|board| board.can_build())
+            .map(|board| board.chip)
+            .collect();
+        let mut count = 0;
+        for note in all() {
+            let which = &note.id;
+            for (index, figure) in note.figures.iter().enumerate() {
+                count += 1;
+                assert!(
+                    figure.chip.is_empty() || chips.iter().any(|chip| chip.starts_with(figure.chip.as_str())),
+                    "{which}: {} is not a chip Liyab builds for",
+                    figure.chip
+                );
+                // One figure for each chip, and one for no chip in particular.
+                assert!(
+                    !note.figures[..index].iter().any(|other| other.chip == figure.chip),
+                    "{which}: two figures for {:?}",
+                    figure.chip
+                );
+                assert!(figure.text.chars().any(|letter| letter.is_ascii_digit()), "{which}: a figure gives a number");
+                assert!(figure.text.ends_with('.') && !figure.text.contains('\n'), "{which}: one paragraph");
+                assert!((40..=320).contains(&figure.text.chars().count()), "{which}: {}", figure.text);
+                assert!(!figure.source.trim().is_empty() && !figure.source.ends_with('.'), "{which}: its source");
+                for text in [&figure.text, &figure.source] {
+                    assert!(!text.contains('\u{2014}') && !text.contains('\u{2013}'), "{which}: a long dash");
+                }
+                // A chip of its own is named in its words, so that what is shown says which
+                // chip it is about.
+                assert!(figure.chip.is_empty() || figure.text.contains(figure.chip.as_str()), "{which}: {}", figure.text);
+            }
+        }
+        assert!(count >= 12, "only {count} figures");
     }
 }

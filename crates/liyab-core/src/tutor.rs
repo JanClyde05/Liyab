@@ -17,6 +17,9 @@
 
 mod coach;
 
+#[doc(hidden)]
+pub use coach::{corrected_label, inspect_route};
+
 use crate::answers::{self, Manner, Note};
 use crate::project::{KIT_BOARD_GROUP, KIT_LIBRARIES, LIBRARIES};
 use crate::{
@@ -76,12 +79,27 @@ pub struct Answer {
     pub change: Option<String>,
     /// Numeric settings for the last sensor proposal. No source code or chat history.
     monitor: Option<coach::Monitor>,
+    /// At most one typed slot, valid only on the immediately following turn.
+    pending: Option<coach::Pending>,
+    /// An incomplete ADC conversion can carry only named numeric inputs.
+    adc: Option<coach::AdcQuestion>,
 }
 
 impl Answer {
     /// True for a monitor proposal or a clarification that can still be corrected.
     pub fn can_revise(&self) -> bool {
         self.monitor.is_some()
+    }
+
+    /// A cue for the input field, not a sample value to be silently accepted.
+    pub fn clarification_hint(&self) -> Option<&'static str> {
+        if let Some(input) = self.adc {
+            return Some(input.hint());
+        }
+        self.pending.map(|slot| match slot {
+            coach::Pending::Which(_) => "Choose a timer below",
+            coach::Pending::HowLong(_) => "Enter a time with units",
+        })
     }
 
     fn new(title: impl Into<String>, text: impl Into<String>) -> Self {
@@ -428,10 +446,14 @@ fn slips(one: &str, other: &str) -> usize {
 
 struct Model {
     weights: BTreeMap<String, f32>,
+    /// In how many of the ways of asking and answering she knows each word stands.
+    seen: BTreeMap<String, usize>,
     samples: Vec<(BTreeSet<String>, Intent, f32)>,
     /// What a word counts for that nothing she knows holds: as much as the rarest word
     /// she does know. It is the word that says the question is about something else.
     unknown: f32,
+    /// Round 13: the things she knows by name. See `THING_SPREAD`.
+    things: BTreeSet<String>,
 }
 
 /// A thing she could answer with, and how well the question fits it.
@@ -477,16 +499,19 @@ impl Model {
         // A rare word such as 'peripheral' carries more than a word that many lessons
         // share.
         let mut weights = BTreeMap::new();
+        let mut seen = BTreeMap::new();
         for (words, _, _) in &samples {
             for word in words {
                 *weights.entry(word.clone()).or_insert(0.0) += 1.0;
+                *seen.entry(word.clone()).or_insert(0) += 1;
             }
         }
         for count in weights.values_mut() {
             *count = (1.0 + (samples.len() as f32 / *count).ln()).powi(2);
         }
         let unknown = (1.0 + (samples.len() as f32).ln()).powi(2);
-        Self { weights, samples, unknown }
+        let things = things_named(&samples);
+        Self { weights, seen, samples, unknown, things }
     }
 
     /// The question with each word she does not know put right, where a word she does
@@ -503,6 +528,11 @@ impl Model {
                 self.weights
                     .keys()
                     .filter(|known| known.chars().count() >= 4)
+                    // Round 12: a word that holds a whole word she knows, with two letters or more
+                    // before or after it, is another word and not a slip of the keys: "IPAddress"
+                    // is not "address", and is kept as the word she has never met that it is. One
+                    // letter more is still the same part: an L298N is an L298.
+                    .filter(|known| !(word.contains(known.as_str()) && word.len() >= known.len() + 2))
                     .map(|known| (slips(word, known), known))
                     .filter(|(slips, _)| *slips <= allowed)
                     .min_by_key(|(slips, known)| (*slips, known.len().abs_diff(word.len())))
@@ -513,7 +543,7 @@ impl Model {
 
     /// Everything that shares a word with the question, the best fit first. A thing is
     /// given once, by the way of asking for it that fits best.
-    fn fits(&self, query: &BTreeSet<String>) -> Vec<Fit> {
+    fn fits(&self, query: &BTreeSet<String>, original: &BTreeSet<String>) -> Vec<Fit> {
         let weight = |words: &BTreeSet<String>| {
             words
                 .iter()
@@ -532,7 +562,10 @@ impl Model {
         let mut found: Vec<Fit> = Vec::new();
         for (sample, intent, bias) in &self.samples {
             let dot: f32 = sample.intersection(query).map(|word| self.weights[word]).sum();
-            if dot == 0.0 {
+            // Do not turn a longer, unrelated sentence into a recipe solely
+            // because one unknown word resembles a kit word (solar vs sonar).
+            // A short, explicit request can still be a simple spelling slip.
+            if dot == 0.0 || (original.len() >= 3 && sample.is_disjoint(original)) {
                 continue;
             }
             let score = dot * bias / (asked.sqrt() * weight(sample).sqrt());
@@ -550,7 +583,133 @@ impl Model {
         found.sort_by(|one, other| other.score.total_cmp(&one.score));
         found
     }
+
+    /// Round 9: whether the question names something the note never speaks of. A
+    /// word as rare as this in everything she knows says what is asked: "music" in
+    /// "flash an LED to music", "rollover" in "handle the millis rollover". When the
+    /// note has no such word anywhere, it does not answer the question, however well
+    /// its other words fit, and she says that she has no note.
+    fn leaves_out(&self, asked: &BTreeSet<String>, note: &Note) -> bool {
+        !self.telling_words_left_out(asked, note).is_empty()
+    }
+
+    /// The words the note is found by, as she learned them: each way it is asked,
+    /// its title and what she says, and the lines shown under it.
+    fn spoken(&self, note: &Note) -> BTreeSet<String> {
+        let mut spoken: BTreeSet<String> = self
+            .samples
+            .iter()
+            .filter(|(_, intent, _)| matches!(intent, Intent::Note(other) if other.id == note.id))
+            .flat_map(|(words, _, _)| words.iter().cloned())
+            .collect();
+        spoken.extend(terms(&note.more));
+        spoken
+    }
+
+    /// Round 13: the things a question names that a text never speaks of. "Multiple SPI
+    /// device" names SPI, and the note on debouncing never says it.
+    /// Round 13: the things a question names, when a text speaks of none of them. "Multiple SPI
+    /// device" names SPI, and the note on debouncing never says it. A text that speaks of one
+    /// of the things named is not set aside on this score: requiring every one of them lost
+    /// twice as many helpful answers (round13 development, all Round 9 to 12 field answers).
+    fn things_left_out(&self, asked: &BTreeSet<String>, spoken: &BTreeSet<String>) -> Vec<String> {
+        let named: Vec<&String> = asked.iter().filter(|word| self.things.contains(*word)).collect();
+        if named.iter().any(|word| spoken.contains(*word)) {
+            return Vec::new();
+        }
+        named.into_iter().cloned().collect()
+    }
+
+    fn telling_words_left_out(&self, asked: &BTreeSet<String>, note: &Note) -> Vec<String> {
+        let spoken = self.spoken(note);
+        asked
+            .iter()
+            .filter(|word| {
+                let rare = self.seen.get(*word).is_none_or(|&count| count <= TELLING);
+                !small_word(word) && rare && !spoken.contains(*word)
+            })
+            .cloned()
+            .collect()
+    }
 }
+
+/// Round 13: a word she names a note or a lesson on parts by, that at most this many notes
+/// speak of, names a thing: "spi" (two notes), "oled" (one), "static" (six), "mqtt" (six).
+/// A word that many notes speak of ("value", "pin", "time") names nothing in particular. A
+/// note, a lesson step or a coaching reply answers a question only if it speaks of every
+/// thing the question names, at least one of them: the head of what is asked (Huang, Thint and
+/// Qin 2008).
+const THING_SPREAD: usize = 10;
+
+
+/// Round 13: words of a name that only hold the name together or say what is done.
+const NAME_GLUE: &[&str] = &[
+    "how", "what", "who", "why", "is", "did", "you", "mean", "well", "own", "your", "first", "new",
+    "long", "way", "add", "save", "edit", "find", "replace", "leave", "choose", "right", "ask", "ideas",
+    "nothing", "fails", "outside", "list", "options", "changes", "keys", "lines", "written", "numbers",
+    "measuring", "reading", "drawing", "scanning", "kinds", "finer", "survives", "more", "other", "touch",
+    "air", "once", "held", "press", "presses", "returns", "modes", "frame", "bases", "hello", "learn",
+    "stuck", "project", "lesson", "question", "mark", "go", "line",
+];
+
+/// Round 13: where a question is asked, not what about.
+const PLATFORMS: &[&str] = &["arduino", "esp", "rust", "liyab", "lia", "embedded", "c", "cpp", "python"];
+
+/// Round 13: the things she knows by name, from the names of her notes and of her lessons on
+/// parts, each spoken of by few notes.
+fn things_named(samples: &[(BTreeSet<String>, Intent, f32)]) -> BTreeSet<String> {
+    let mut spoken: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
+    for (words, intent, _) in samples {
+        if let Intent::Note(note) = intent {
+            spoken.entry(note.id.as_str()).or_default().extend(words.iter().cloned());
+        }
+    }
+    for note in answers::all() {
+        spoken.entry(note.id.as_str()).or_default().extend(terms(&note.more));
+    }
+    let glue: BTreeSet<String> = NAME_GLUE.iter().chain(PLATFORMS).map(|word| stem(word)).collect();
+    let names = answers::all()
+        .iter()
+        .map(|note| note.id.as_str())
+        .chain(lessons::all().iter().filter(|lesson| lesson.shelf == "parts").map(|lesson| lesson.id.as_str()));
+    let mut things = BTreeSet::new();
+    for name in names {
+        for word in terms(&name.replace('-', " ")) {
+            if small_word(&word) || names_a_board(&word) || glue.contains(&word) {
+                continue;
+            }
+            if spoken.values().filter(|words| words.contains(&word)).count() <= THING_SPREAD {
+                things.insert(word);
+            }
+        }
+    }
+    things
+}
+
+/// Round 13: what a lesson step speaks of: its own words, and the title and name of its lesson.
+fn step_spoken(lesson: &lessons::Lesson, index: usize) -> BTreeSet<String> {
+    terms(&format!("{} {} {}", lesson.title, lesson.id.replace('-', " "), lesson.steps[index].say))
+}
+
+/// A word met in at most this many of the ways of asking and answering that she knows,
+/// or never met, names a thing rather than a way of asking: "music", "dsp", "bjt".
+const TELLING: usize = 2;
+
+/// A small word says how a question is asked, never what it is about. Round 10: neither does
+/// a generic qualifier ("minimal code", "actually unsafe").
+fn small_word(word: &str) -> bool {
+    SMALL_WORDS.iter().any(|small| stem(small) == word || *small == word)
+        || GENERIC.iter().any(|generic| stem(generic) == word)
+}
+
+/// Words that qualify how something is wanted, never what: they are not the topic.
+const GENERIC: &[&str] = &[
+    "minimal", "minimum", "simple", "simplest", "easy", "easiest", "best", "better", "proper", "properly",
+    "correct", "correctly", "good", "nice", "specific", "general", "certain", "typical", "common", "normal",
+    "actual", "actually", "really", "basically", "exactly", "possible", "possibly", "expected", "unexpected",
+    "weird", "strange", "strangely", "wrong", "right", "way", "ways", "problem", "problems", "issue",
+    "issues", "question", "help", "trying", "anyone", "somebody", "someone", "lot", "lots", "quite",
+];
 
 fn same_thing(one: Intent, other: Intent) -> bool {
     match (one, other) {
@@ -879,7 +1038,7 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
 /// Each turn can see the previous typed plan, not an unbounded transcript.
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
-    let asked = terms(question);
+    let asked = terms(&join_hyphens(question));
     if let Some(code) = asked
         .iter()
         .find(|s| s.len() == 5 && s.starts_with('e') && s[1..].bytes().all(|c| c.is_ascii_digit()))
@@ -904,9 +1063,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         };
     }
     if has(&asked, "line") {
-        let line = question
-            .split(|letter: char| !letter.is_ascii_digit())
-            .find_map(|number| number.parse::<usize>().ok());
+        let line = line_number(question);
         if line.is_some() {
             return sketch(&cx, line);
         }
@@ -936,11 +1093,13 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         .iter()
         .find(|note| note.title.trim_end_matches('?').eq_ignore_ascii_case(plainly))
     {
-        return note_answer(note);
+        let mut answer = note_answer(note);
+        answer.also = figures_shown(note, &words_of(question), cx.board);
+        return answer;
     }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
-    let proposal = previous.and_then(|last| last.monitor);
-    if let Some(mut answer) = coach::revise(question, &cx, proposal)
+    if let Some(mut answer) = coach::resume_adc(question, &cx, previous)
+        .or_else(|| coach::revise(question, &cx, previous))
         .or_else(|| coach::compose(question, &cx))
     {
         answer.practice = coach::practice(&answer, cx.board);
@@ -950,7 +1109,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     // own source.
     let model = model();
     let mended = model.mended(&asked);
-    let fits = model.fits(&mended);
+    let fits = model.fits(&mended, &asked);
     // A question that says what is to be done with a part, in nearly the words of a
     // recipe, is answered with the lines that do it: "how do I sweep a servo" does not
     // ask what a servo is.
@@ -967,11 +1126,101 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             return library_answer(index, cx.source);
         }
     }
-    let best = fits
-        .first()
-        .filter(|fit| fit.score > FITS && fit.covers >= COVERS)
-        .map(|fit| fit.intent);
+    // Round 10: when the best note leaves out what the question names, a later one that
+    // still fits and covers enough, and leaves nothing out, may answer instead.
+    let confident = fits.first().is_some_and(|fit| fit.score > FITS && fit.covers >= COVERS);
+    let passes = |fit: &&Fit| fit.score > FITS && fit.covers >= COVERS;
+    // Round 11: and it answers the frame the question is put in, and names the thing a note
+    // about one named thing is about.
+    let question_words = words_of(question);
+    // Round 12: and it gives a number of the kind asked for, in what she says or in the figure
+    // shown under it for the chip in question. A lesson step is held to the same. A recipe does
+    // not answer a question that tells of a fault, unless it is asked for against that fault.
+    let wanted = wanted_number(question);
+    let speaks = |intent: &Intent| match intent {
+        Intent::Note(note) => {
+            !model.leaves_out(&mended, note)
+                && model.things_left_out(&mended, &model.spoken(note)).is_empty()
+                && frames_answered(model, &mended, &question_words, note)
+                && names_subject(&question_words, note)
+                && recipe_answers_fault(&question_words, note)
+                && gives_wanted(
+                    wanted,
+                    &question_words,
+                    &note.id,
+                    &format!("{} {}", note.say, figures_shown(note, &question_words, cx.board)),
+                )
+        }
+        Intent::Step(lesson, index) => {
+            model.things_left_out(&mended, &step_spoken(lesson, *index)).is_empty()
+                && gives_wanted(wanted, &question_words, &lesson.id, &lesson.steps[*index].say)
+        }
+        _ => true,
+    };
+    // The best fit answers when it speaks of what is asked. Only a note can stand in for it:
+    // a lesson step or a card is never checked for what it leaves out.
+    // Round 11: a later note stands in for a best one that does not speak of the question only
+    // when it speaks of every word the best one was found by. "Blink an LED with just a
+    // capacitor" was found by the capacitor of the decoupling note, and the note on blinking
+    // says nothing of a capacitor.
+    let found_by: BTreeSet<String> = match fits.first().map(|fit| fit.intent) {
+        Some(Intent::Note(top)) => model
+            .spoken(top)
+            .intersection(&mended)
+            .filter(|word| !small_word(word))
+            .cloned()
+            .collect(),
+        _ => BTreeSet::new(),
+    };
+    let stands_in = |rank: usize, intent: &Intent| {
+        rank == 0
+            || matches!(intent, Intent::Note(note) if found_by.is_subset(&model.spoken(note)))
+    };
+    let mut best = fits
+        .iter()
+        .take_while(|fit| confident && fit.score > FITS)
+        .filter(passes)
+        .enumerate()
+        .find(|(rank, fit)| stands_in(*rank, &fit.intent) && speaks(&fit.intent))
+        .map(|(_, fit)| fit.intent);
+    // Round 10: a near tie between notes goes to the note of the confident coaching topic.
+    // Round 11: also when the best note was set aside and nothing stood in for it.
+    let topic = coach::topic_notes(question);
+    let set_aside = best.is_none() && confident;
+    if let Some(top) = fits.first() {
+        let other_note = matches!(best, Some(Intent::Note(chosen)) if !topic.contains(&chosen.id.as_str()));
+        if other_note || set_aside {
+            // The router's agreement is a second, independent signal: the topic's own note
+            // may cover a little less than the usual bar.
+            if let Some(fit) = fits.iter().find(|fit| {
+                fit.score > FITS
+                    && fit.score >= top.score - 0.03
+                    && fit.covers >= COVERS - 0.05
+                    && matches!(fit.intent, Intent::Note(note) if topic.contains(&note.id.as_str()))
+                    && speaks(&fit.intent)
+            }) {
+                best = Some(fit.intent);
+            }
+        }
+    }
     let board = cx.board;
+    // Round 10: a request in a confident coaching topic is not a question about where the
+    // board's light is or which board this is. "Blink the onboard LED 3 times then stop" asks
+    // for a count of flashes: the topic's own note answers it when it fits and speaks of what
+    // is asked, else the topic's own guide, and only then the pin of the light.
+    if matches!(best, Some(Intent::Led | Intent::Board)) && coach::confident_topic(question) {
+        let own = fits.iter().find(|fit| {
+            fit.score > FITS
+                && fit.covers >= COVERS - 0.05
+                && matches!(fit.intent, Intent::Note(note) if topic.contains(&note.id.as_str()))
+                && speaks(&fit.intent)
+        });
+        if let Some(fit) = own {
+            best = Some(fit.intent);
+        } else if let Some(answer) = coach::guide_topic(question) {
+            return answer;
+        }
+    }
     match best {
         Some(Intent::Crate(index)) => library_answer(index, cx.source),
         Some(Intent::Board) => {
@@ -1044,6 +1293,8 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         },
         Some(Intent::Note(note)) => {
             let mut answer = note_answer(note);
+            // Round 12: the numbers of the chip in question, under what she says.
+            answer.also = figures_shown(note, &question_words, board);
             if answer.related.is_empty() {
                 answer.related = nearest(&fits, Some(&note.id), 2);
             }
@@ -1056,6 +1307,9 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
                 .lesson(&lesson.id)
         },
         None => {
+            if let Some(hint) = coach::guide(question) {
+                return hint;
+            }
             let near = nearest(&fits, None, 3);
             let name = if near.is_empty() { "nothing-near" } else { "unknown" };
             Answer {
@@ -1066,14 +1320,574 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     }
 }
 
+/// Round 11: what a question asks of a thing beyond the thing itself: two things at once, a
+/// comparison, or a recommendation. A note answers a question put in one of these frames only
+/// when the note itself speaks of the same frame. "C++ vs. the Arduino language" does not get
+/// the note on moving from C to Rust, and "sleep mode and watchdog at the same time" does not
+/// get what a watchdog is.
+const FRAMES: &[&[&str]] = &[
+    &["at the same time", "simultaneously", "together", "both"],
+    &[
+        "vs", "versus", "difference", "differences", "compare", "compared", "comparison", "better than",
+        "tradeoff", "tradeoffs",
+    ],
+    &["alternative", "alternatives", "recommend", "recommended", "cheapest", "what makes a good"],
+];
+
+/// The words of a text in small letters, in order: what a frame or a subject is looked for in.
+fn words_of(text: &str) -> Vec<String> {
+    text.to_ascii_lowercase()
+        .split(|letter: char| !letter.is_ascii_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+/// Whether the words hold the phrase, word after word.
+fn says_phrase(words: &[String], phrase: &str) -> bool {
+    let wanted: Vec<&str> = phrase.split(' ').collect();
+    words
+        .windows(wanted.len())
+        .any(|window| window.iter().zip(&wanted).all(|(word, want)| word == want))
+}
+
+/// The words that only put a question as a comparison, not what is compared.
+const COMPARING: &[&str] = &[
+    "between", "difference", "differences", "compare", "compared", "comparison", "versus", "better",
+    "tradeoff", "tradeoffs",
+];
+
+/// Round 11: whether the note speaks of every frame the question is put in, in the ways it is
+/// asked for, its title or what she says. A comparison is answered also by a note that speaks
+/// of every thing compared: the note on flash and RAM answers "the difference between flash
+/// and RAM", while the note on a transistor does not answer "relay vs. transistor".
+fn frames_answered(model: &Model, asked: &BTreeSet<String>, question: &[String], note: &Note) -> bool {
+    // Round 12: "VS Code" is a name, not a comparison.
+    let question = without_names(question);
+    let own = words_of(&format!("{} . {} . {}", note.ask.replace('|', " . "), note.title, note.say));
+    let spoken = model.spoken(note);
+    let telling = |word: &&String| {
+        !small_word(word) && !COMPARING.iter().any(|glue| stem(glue) == **word || *glue == word.as_str())
+    };
+    // Round 12: the board or chip a question is about is not one of the things it asks of at
+    // once: "run two loops simultaneously on an Arduino Uno" asks of two loops.
+    let thing = |word: &&String| telling(word) && !names_a_board(word);
+    FRAMES.iter().enumerate().all(|(index, frame)| {
+        if !frame.iter().any(|phrase| says_phrase(&question, phrase)) {
+            return true;
+        }
+        // Round 12: a comparison is answered by a note that speaks of each thing compared, the
+        // board or platform named beside them aside. The note on const and static speaks of a
+        // difference, and not of &str and String.
+        let things = if index == 1 { compared(&question) } else { Vec::new() };
+        let speaks_things = things.iter().all(|thing| terms(thing).iter().all(|word| spoken.contains(word)));
+        if frame.iter().any(|phrase| says_phrase(&own, phrase)) {
+            // Round 12: two things at once is answered by a note that speaks of the frame and of
+            // the things, not of the frame alone: the note on threads says "at the same time"
+            // and nothing of sleep or of a watchdog.
+            return match index {
+                0 => asked.iter().filter(thing).all(|word| spoken.contains(word)),
+                1 => speaks_things,
+                _ => true,
+            };
+        }
+        if index != 1 {
+            return false;
+        }
+        // Otherwise the note has to compare them in its own words.
+        if things.is_empty() {
+            return asked.iter().filter(telling).all(|word| spoken.contains(word));
+        }
+        let compares = own.iter().any(|word| COMPARES.contains(&word.as_str()));
+        compares && speaks_things
+    })
+}
+
+/// Round 11: whether the question names the thing, for a note about one named thing.
+fn names_subject(question: &[String], note: &Note) -> bool {
+    note.subject.is_empty()
+        || note.subject.iter().any(|subject| {
+            question
+                .iter()
+                .any(|word| word == subject || word.strip_suffix('s') == Some(subject.as_str()))
+        })
+}
+
+/// Round 12: what in a question tells of something going wrong in what the student already
+/// has: a "not" in any of its spellings, or a word for a fault in any of its forms. "Servo
+/// won't stop rotating", "Digital Potentiometer not fading LED".
+fn faults(words: &[String]) -> BTreeSet<String> {
+    // "won't" and "doesn't" come apart at the apostrophe, into "won" and "t".
+    const CONTRACTED: &[&str] = &[
+        "don", "doesn", "didn", "won", "can", "isn", "aren", "wasn", "weren", "couldn", "wouldn", "shouldn",
+        "hasn", "haven",
+    ];
+    const NEGATIONS: &[&str] = &[
+        "not", "never", "cannot", "cant", "wont", "dont", "doesnt", "isnt", "didnt", "arent", "wasnt", "werent",
+        "couldnt", "wouldnt", "shouldnt", "hasnt", "havent",
+    ];
+    // Said of a thing that misbehaves, in any of their forms.
+    const FAULTS: &[&str] = &[
+        "fail", "failure", "broken", "stuck", "freeze", "frozen", "hang", "crash", "glitch", "glitchy", "wrong",
+        "weird", "strange", "erratic", "erratically", "unstable", "flicker", "problem", "issue", "trouble",
+        "error", "overheat", "fried", "burnt", "jitter", "twitch",
+    ];
+    // Only in these forms: to stop, to reset and to restart are also things to do.
+    const AS_SAID: &[&str] = &[
+        "stopped", "dies", "died", "resets", "resetting", "reboots", "rebooting", "restarts", "restarting",
+    ];
+    let mut found = BTreeSet::new();
+    for (index, word) in words.iter().enumerate() {
+        let contracted = word == "t" && index > 0 && CONTRACTED.contains(&words[index - 1].as_str());
+        if contracted || NEGATIONS.contains(&word.as_str()) {
+            found.insert("not".to_string());
+        } else if AS_SAID.contains(&word.as_str()) {
+            found.insert(word.clone());
+        } else if FAULTS.iter().any(|fault| stem(fault) == stem(word)) {
+            found.insert(stem(word));
+        }
+    }
+    found
+}
+
+/// Round 12: whether a note answers a question that tells of a fault, as far as being a recipe
+/// goes. A recipe shows how a thing is done from the start. It gives no cause for what went
+/// wrong in what the student already has, so it answers such a question only when it is itself
+/// asked for in the words of that fault, as the recipe for switching at a level is asked for
+/// against a flicker. The kind of answer a question asks for again: a cause and its cure, not
+/// a procedure.
+fn recipe_answers_fault(question: &[String], note: &Note) -> bool {
+    let told = faults(question);
+    if !note.put || told.is_empty() {
+        return true;
+    }
+    let asked_for = words_of(&format!("{} . {}", note.ask.replace('|', " . "), note.title));
+    told.is_subset(&faults(&asked_for))
+}
+
+/// Round 12: the kind of number a question asks for. "How many interrupt pins can an Uno
+/// handle", "what is the frequency of PWM" and "which resistor for a transistor base" each want
+/// a number, and a note that gives none of that kind about the thing asked does not answer
+/// them, however well its words fit: the answer type of a question (Li and Roth 2002) checked
+/// against the passage that would answer it (Murdock et al. 2012).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Wanted {
+    Count,
+    Current,
+    Resistance,
+    Capacitance,
+    Frequency,
+    Speed,
+    Duration,
+    Endurance,
+    Voltage,
+    Length,
+    Quantity,
+}
+
+/// The clauses of a question: a title often puts its question after a colon or a dash.
+fn clauses(question: &str) -> Vec<Vec<String>> {
+    question
+        .replace(" - ", ". ")
+        .split(['.', '?', '!', ':', '|', ',', ';'])
+        .map(words_of)
+        .filter(|words| !words.is_empty())
+        .collect()
+}
+
+/// Round 12: the number a question asks for, if it asks for one.
+fn wanted_number(question: &str) -> Option<Wanted> {
+    let all = words_of(question);
+    // "Why do some pins have a different PWM frequency" asks for a reason, not a number.
+    if all.first().is_some_and(|word| word == "why") {
+        return None;
+    }
+    let mentions = |words: &[String], part: &str| words.iter().any(|word| word.starts_with(part));
+    for clause in clauses(question) {
+        let word = |index: usize| clause.get(index).map(String::as_str).unwrap_or("");
+        let rest = &clause[clause.len().min(2)..];
+        match (word(0), word(1)) {
+            ("how", "many") => {
+                let writes = mentions(rest, "time")
+                    && ["upload", "write", "flash", "program", "erase"].iter().any(|verb| mentions(rest, verb));
+                return Some(if writes { Wanted::Endurance } else { Wanted::Count });
+            }
+            ("how", "much") if mentions(rest, "current") => return Some(Wanted::Current),
+            ("how", "much") if mentions(rest, "volt") => return Some(Wanted::Voltage),
+            ("how", "much") => return Some(Wanted::Quantity),
+            ("how", "fast") => return Some(Wanted::Speed),
+            ("how", "long") => return Some(Wanted::Duration),
+            ("how", "high") if ["baud", "frequency", "rate"].iter().any(|kind| mentions(rest, kind)) => {
+                return Some(Wanted::Frequency);
+            }
+            ("how", "far") => return Some(Wanted::Length),
+            ("how", "big" | "often" | "high" | "large" | "small") => return Some(Wanted::Quantity),
+            ("which" | "what", "resistor" | "resistance") => return Some(Wanted::Resistance),
+            ("which" | "what", "capacitor" | "capacitance") => return Some(Wanted::Capacitance),
+            ("which" | "what", "value" | "size") => {
+                return Some(if mentions(&all, "resist") || mentions(&all, "pull") {
+                    Wanted::Resistance
+                } else if mentions(&all, "capacit") {
+                    Wanted::Capacitance
+                } else {
+                    Wanted::Quantity
+                });
+            }
+            _ => {}
+        }
+        // "what is the frequency of", "what's the maximum current", "what are the limits"
+        if word(0) == "what" && matches!(word(1), "is" | "s" | "are") && word(2) == "the" {
+            for kind in clause.iter().skip(3).take(2) {
+                let wanted = match kind.as_str() {
+                    "frequency" | "rate" | "sampling" | "baud" => Some(Wanted::Frequency),
+                    "current" => Some(Wanted::Current),
+                    "voltage" => Some(Wanted::Voltage),
+                    "lifetime" => Some(Wanted::Endurance),
+                    "speed" => Some(Wanted::Speed),
+                    "number" => Some(Wanted::Count),
+                    "value" | "range" | "limit" | "size" | "resolution" => Some(Wanted::Quantity),
+                    _ => None,
+                };
+                if wanted.is_some() {
+                    return wanted;
+                }
+            }
+        }
+    }
+    // A maximum asked for anywhere in the question.
+    for pair in all.windows(2) {
+        match (pair[0].as_str(), pair[1].as_str()) {
+            ("maximum" | "max", "current") => return Some(Wanted::Current),
+            ("maximum" | "max", "voltage") => return Some(Wanted::Voltage),
+            ("maximum" | "max", "frequency" | "baud") => return Some(Wanted::Frequency),
+            ("maximum" | "max", "speed") => return Some(Wanted::Speed),
+            ("maximum" | "max", "length" | "distance") => return Some(Wanted::Length),
+            _ => {}
+        }
+    }
+    if says_phrase(&all, "limit on how much current") {
+        return Some(Wanted::Current);
+    }
+    // "the correct value", "the required resistance value", "choose the value"
+    let values = ["correct", "right", "required", "recommended", "typical", "best"];
+    let asks_value = all.windows(2).any(|pair| values.contains(&pair[0].as_str()) && pair[1] == "value")
+        || all.windows(3).any(|three| {
+            values.contains(&three[0].as_str())
+                && ["resistance", "resistor", "capacitor"].contains(&three[1].as_str())
+                && three[2] == "value"
+        })
+        || says_phrase(&all, "choose value")
+        || says_phrase(&all, "choose the value");
+    if asks_value {
+        return Some(if mentions(&all, "resist") || mentions(&all, "pull") {
+            Wanted::Resistance
+        } else if mentions(&all, "capacit") {
+            Wanted::Capacitance
+        } else {
+            Wanted::Quantity
+        });
+    }
+    None
+}
+
+/// The units a number of a kind is given in, as `words_of` leaves them.
+fn units(wanted: Wanted) -> &'static [&'static str] {
+    match wanted {
+        Wanted::Count => &[],
+        // Not "a" alone: "one at a time" is no current.
+        Wanted::Current => &["ma", "milliamp", "milliamps", "amp", "amps", "ampere", "amperes", "microamp", "microamps", "ua"],
+        Wanted::Resistance => &["ohm", "ohms", "kilohm", "kilohms", "k", "kohm", "kohms", "megohm", "megohms"],
+        Wanted::Capacitance => &[
+            "farad", "farads", "nanofarad", "nanofarads", "microfarad", "microfarads", "picofarad", "picofarads", "nf",
+            "uf", "pf",
+        ],
+        Wanted::Frequency => &["hz", "khz", "mhz", "hertz", "kilohertz", "megahertz", "baud", "bps", "kbps", "mbps"],
+        Wanted::Speed => &[
+            "rpm", "hz", "khz", "mhz", "hertz", "baud", "bps", "kbps", "mbps", "second", "seconds", "microsecond",
+            "microseconds", "nanosecond", "nanoseconds",
+        ],
+        Wanted::Duration => &[
+            "second", "seconds", "millisecond", "milliseconds", "microsecond", "microseconds", "minute", "minutes",
+            "hour", "hours", "day", "days", "week", "weeks", "year", "years", "ms",
+        ],
+        Wanted::Endurance => &["write", "writes", "erase", "erases", "cycle", "cycles", "times"],
+        Wanted::Voltage => &["volt", "volts", "v", "millivolt", "millivolts", "mv"],
+        Wanted::Length => &[
+            "meter", "meters", "metre", "metres", "m", "cm", "centimeter", "centimeters", "millimeter", "millimeters",
+            "mm", "feet", "foot", "ft", "inch", "inches",
+        ],
+        Wanted::Quantity => &[
+            "ohm", "ohms", "kilohm", "kilohms", "volt", "volts", "millivolt", "millivolts", "mv", "ma", "milliamp",
+            "milliamps", "hz", "khz", "mhz", "bit", "bits", "byte", "bytes", "kb", "kilobytes", "mb", "megabytes",
+            "percent", "second", "seconds", "millisecond", "milliseconds", "watt", "watts", "milliwatt", "milliwatts",
+            "mw", "mah",
+        ],
+    }
+}
+
+/// Numbers written as words.
+const CARDINALS: &[&str] = &[
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "sixteen", "twenty", "hundred", "thousand", "million",
+];
+
+/// Whether a word is a number: figures, or a number written as a word. "Many thousands" is no
+/// number.
+fn numeral(words: &[String], index: usize) -> bool {
+    let word = words[index].as_str();
+    word.chars().all(|letter| letter.is_ascii_digit())
+        || (CARDINALS.contains(&word) && !(index > 0 && words[index - 1] == "many"))
+}
+
+/// Whether the words hold a number followed, within three words, by one of the units, or a
+/// number written together with its unit ("20ma", "100nf", "4.7k").
+fn number_with_unit(words: &[String], units: &[&str]) -> bool {
+    (0..words.len()).any(|index| {
+        let word = words[index].as_str();
+        let glued = word.trim_start_matches(|letter: char| letter.is_ascii_digit());
+        let glued_unit = glued.len() < word.len() && !glued.is_empty() && units.contains(&glued);
+        glued_unit
+            || (numeral(words, index) && words.iter().skip(index + 1).take(3).any(|next| units.contains(&next.as_str())))
+    })
+}
+
+/// Round 12: whether a text gives a number of the wanted kind in a sentence about the thing
+/// asked: a sentence that shares a word with the question, or the text of a note the question
+/// names. "I2C" holds a 2 and is no number; the 330 ohms of the note on Ohm's law are ohms
+/// about a resistor and not about a pull-up (Rajpurkar et al. 2018: an answer of the right type
+/// about the wrong thing is still wrong).
+fn gives_number(question: &[String], wanted: Wanted, id: &str, text: &str) -> bool {
+    let asked: BTreeSet<String> =
+        question.iter().map(|word| stem(word)).filter(|word| !small_word(word)).collect();
+    let named = asked.contains(&stem(id));
+    // What a count counts: the words after "how many" that name something.
+    let counted: Vec<String> = question
+        .windows(2)
+        .position(|pair| pair[0] == "how" && pair[1] == "many")
+        .map(|at| question[at + 2..].iter().take(2).map(|word| stem(word)).filter(|word| !small_word(word)).collect())
+        .unwrap_or_default();
+    text.split(['.', '!', '?', ';', ':']).any(|sentence| {
+        let words = words_of(sentence);
+        let number = if wanted == Wanted::Count {
+            (0..words.len()).any(|index| {
+                numeral(&words, index) && words.iter().skip(index + 1).take(3).any(|next| counted.contains(&stem(next)))
+            })
+        } else if wanted == Wanted::Quantity {
+            // "How big can a u8 be" is answered by 255, which has no unit: a number of two
+            // figures or more will do for a quantity, never a lone figure ("2 wires").
+            number_with_unit(&words, units(wanted))
+                || words.iter().any(|word| word.len() >= 2 && word.chars().all(|letter| letter.is_ascii_digit()))
+        } else {
+            number_with_unit(&words, units(wanted))
+        };
+        number && (named || words.iter().map(|word| stem(word)).any(|word| !small_word(&word) && asked.contains(&word)))
+    })
+}
+
+/// Round 12: whether a text answers the number a question asks for, when it asks for one.
+fn gives_wanted(wanted: Option<Wanted>, question: &[String], id: &str, text: &str) -> bool {
+    wanted.is_none_or(|wanted| gives_number(question, wanted, id, text))
+}
+
+/// Round 12: what a question names of the chips. The figures of a note are for the chip in
+/// front of the student, unless the question names another.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Named {
+    Nothing,
+    /// A chip Liyab builds for, or the start of its name ("ESP32", "STM32").
+    Chip(&'static str),
+    /// A board or chip Liyab does not build for.
+    Other,
+}
+
+const OTHER_CHIPS: &[&str] = &[
+    "arduino", "uno", "nano", "mega", "leonardo", "atmega", "atmega328", "atmega328p", "atmega2560", "attiny",
+    "attiny85", "attiny84", "avr", "esp8266", "nodemcu", "esp01", "wemos", "pic", "pic16", "pic18", "pic32",
+    "teensy", "nrf52", "nrf52840", "microbit", "samd21", "8051", "msp430", "rp2350", "beaglebone",
+];
+
+/// Round 12: whether a word names a board or a chip, of Liyab's or another's, or is the plain
+/// word for one. Such a word says what the question is about, not what it asks of it.
+fn names_a_board(word: &str) -> bool {
+    const OURS: &[&str] = &[
+        "esp32", "esp32c3", "esp32s3", "esp32c6", "esp32s2", "c3", "s3", "c6", "s2", "rp2040", "pico", "stm32",
+        "stm32f103", "stm32f411", "bluepill", "blackpill", "pill", "board", "chip", "microcontroller", "mcu",
+        "devkit", "supermini", "wroom",
+    ];
+    OURS.contains(&word) || OTHER_CHIPS.contains(&word)
+}
+
+fn named_chip(question: &[String]) -> Named {
+    let mut other = false;
+    for (index, word) in question.iter().enumerate() {
+        let next = question.get(index + 1).map(String::as_str).unwrap_or("");
+        let chip = match (word.as_str(), next) {
+            ("esp32c3", _) | ("esp32", "c3") => Some("ESP32-C3"),
+            ("esp32s3", _) | ("esp32", "s3") => Some("ESP32-S3"),
+            ("esp32c6", _) | ("esp32", "c6") => Some("ESP32-C6"),
+            ("esp32s2", _) | ("esp32", "s2") => Some("ESP32-S2"),
+            ("esp32", _) => Some("ESP32"),
+            ("pico", "2") => None,
+            ("rp2040", _) | ("pico", _) => Some("RP2040"),
+            ("stm32f103", _) | ("stm32f103c8", _) | ("stm32f103c8t6", _) | ("bluepill", _) | ("blue", "pill") => {
+                Some("STM32F103")
+            }
+            ("stm32f411", _) | ("blackpill", _) | ("black", "pill") => Some("STM32F411"),
+            ("stm32", _) => Some("STM32"),
+            _ => None,
+        };
+        if let Some(chip) = chip {
+            return Named::Chip(chip);
+        }
+        other |= OTHER_CHIPS.contains(&word.as_str()) || (word == "pico" && next == "2");
+    }
+    if other { Named::Other } else { Named::Nothing }
+}
+
+/// Round 12: the figures shown under a note: those for the chip the question names, or for the
+/// chip of the board when it names none, the most particular first ("ESP32-C3", then "ESP32"),
+/// and the one for no chip in particular. A question about a board Liyab does not build for
+/// gets no figure of another chip.
+fn figures_shown(note: &Note, question: &[String], board: &Board) -> String {
+    let chip = match named_chip(question) {
+        Named::Other => None,
+        Named::Nothing => Some(board.chip),
+        Named::Chip(named) if board.chip.starts_with(named) => Some(board.chip),
+        Named::Chip(named) => Some(named),
+    };
+    let mut shown: Vec<&answers::Figure> = Vec::new();
+    if let Some(chip) = chip {
+        let mut own: Vec<&answers::Figure> = note
+            .figures
+            .iter()
+            .filter(|figure| !figure.chip.is_empty() && chip.starts_with(figure.chip.as_str()))
+            .collect();
+        if own.is_empty() {
+            // A family named ("STM32"): its figure, when exactly one chip of it has one.
+            let family: Vec<&answers::Figure> = note
+                .figures
+                .iter()
+                .filter(|figure| !figure.chip.is_empty() && figure.chip.starts_with(chip))
+                .collect();
+            if family.len() == 1 {
+                own = family;
+            }
+        }
+        own.sort_by_key(|figure| std::cmp::Reverse(figure.chip.len()));
+        shown.extend(own);
+    }
+    shown.extend(note.figures.iter().filter(|figure| figure.chip.is_empty()));
+    shown.iter().map(|figure| figure.shown()).collect::<Vec<_>>().join(" ")
+}
+
+/// Round 12: "VS Code" is a name and not a comparison: its "vs" is taken out before the frames
+/// of a question are looked for.
+fn without_names(question: &[String]) -> Vec<String> {
+    question
+        .iter()
+        .enumerate()
+        .filter(|(index, word)| !(*word == "vs" && question.get(index + 1).is_some_and(|next| next == "code")))
+        .map(|(_, word)| word.clone())
+        .collect()
+}
+
+/// Round 12: the things a comparison compares: the nearest word that names something on each
+/// side of "vs" or "versus", or after "between" and after its "and". "Arduino: USB power vs
+/// external power" compares the two powers, not the board.
+fn compared(question: &[String]) -> Vec<String> {
+    let names = |word: &&String| {
+        let stemmed = stem(word);
+        !small_word(&stemmed) && !COMPARING.contains(&word.as_str()) && word.as_str() != "and" && !terms(word).is_empty()
+    };
+    let mut things = Vec::new();
+    for (index, word) in question.iter().enumerate() {
+        if matches!(word.as_str(), "vs" | "versus") {
+            things.extend(question[..index].iter().rev().find(names).cloned());
+            things.extend(question[index + 1..].iter().find(names).cloned());
+        }
+        if word == "between" {
+            let rest = &question[index + 1..];
+            things.extend(rest.iter().find(names).cloned());
+            if let Some(and) = rest.iter().position(|other| other == "and") {
+                things.extend(rest[and + 1..].iter().find(names).cloned());
+            }
+        }
+    }
+    things
+}
+
+/// Round 12: the words with which a note itself compares.
+const COMPARES: &[&str] = &[
+    "than", "but", "while", "instead", "unlike", "whereas", "rather", "faster", "slower", "smaller", "larger",
+    "bigger", "cheaper", "simpler", "safer", "better", "worse", "differ", "differs", "different", "difference",
+];
+
+/// Round 10: "de-bouncing" is "debouncing". A hyphen is taken out only where she knows the
+/// joined word and not the part before the hyphen, so "pull-up" and "non-blocking", which her
+/// notes write apart, stay apart.
+fn join_hyphens(question: &str) -> String {
+    let model = model();
+    question
+        .split(' ')
+        .map(|token| {
+            let Some((first, second)) = token.split_once('-') else {
+                return token.to_string();
+            };
+            let letters = |part: &str| !part.is_empty() && part.chars().all(|c| c.is_ascii_alphabetic());
+            let tail = second.trim_end_matches(|c: char| !c.is_ascii_alphanumeric());
+            if !letters(first) || !letters(tail) {
+                return token.to_string();
+            }
+            let joined = stem(&format!("{first}{tail}").to_ascii_lowercase());
+            let known = |word: &str| model.weights.contains_key(word);
+            if known(&joined) && !known(&stem(&first.to_ascii_lowercase())) {
+                token.replacen('-', "", 1)
+            } else {
+                token.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// The line of the sketch a question points at: "line 12", "on line no. 12", "line #12".
+/// Round 10: any number anywhere used to count, and "a 300 ohm resistor on the data line"
+/// was answered as if it asked about line 300 of the sketch.
+fn line_number(question: &str) -> Option<usize> {
+    let lower = question.to_ascii_lowercase();
+    let words: Vec<&str> = lower
+        .split(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '#'))
+        .flat_map(|word| {
+            // "#12" is a number after a mark; keep the mark apart.
+            match word.strip_prefix('#') {
+                Some(rest) if !rest.is_empty() => vec!["#", rest],
+                _ => vec![word],
+            }
+        })
+        .filter(|word| !word.is_empty())
+        .collect();
+    words.iter().enumerate().find_map(|(at, word)| {
+        if !matches!(*word, "line" | "lines") {
+            return None;
+        }
+        let mut rest = words[at + 1..].iter();
+        let mut next = rest.next()?;
+        if matches!(*next, "no" | "number" | "#") {
+            next = rest.next()?;
+        }
+        next.parse::<usize>().ok()
+    })
+}
+
 /// How a question is matched, for whoever tunes her notes: its words as she takes them,
 /// and the best things she could answer with, each with how well it fits and how much of
 /// the question it covers.
 pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
     let model = model();
-    let asked = model.mended(&terms(question));
+    let original = terms(&join_hyphens(question));
+    let asked = model.mended(&original);
     let fits = model
-        .fits(&asked)
+        .fits(&asked, &original)
         .into_iter()
         .take(6)
         .map(|fit| {
@@ -1087,6 +1901,55 @@ pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
         })
         .collect();
     (asked.into_iter().collect(), fits)
+}
+
+/// For whoever tunes her notes: the telling words of a question that each of the
+/// best-fitting notes never speaks of. A note with any such word is not given.
+/// Round 12: and the number asked for, where a note gives none of that kind on this board.
+pub fn left_out(question: &str, board: &Board) -> Vec<(String, Vec<String>)> {
+    let model = model();
+    let original = terms(&join_hyphens(question));
+    let asked = model.mended(&original);
+    let wanted = wanted_number(question);
+    model
+        .fits(&asked, &original)
+        .into_iter()
+        .filter_map(|fit| match fit.intent {
+            Intent::Note(note) => Some(note),
+            _ => None,
+        })
+        .take(3)
+        .map(|note| {
+            let mut words: Vec<String> = model
+                .telling_words_left_out(&asked, note)
+                .into_iter()
+                .map(|word| {
+                    let count = model.seen.get(&word).copied().unwrap_or(0);
+                    format!("{word}:{count}")
+                })
+                .collect();
+            // Round 13: a thing the question names that the note never speaks of.
+            for thing in model.things_left_out(&asked, &model.spoken(note)) {
+                words.push(format!("(a thing it never names: {thing})"));
+            }
+            // Round 11: a frame the note does not answer, or the thing it is about, unnamed.
+            let question_words = words_of(question);
+            if !frames_answered(model, &asked, &question_words, note) {
+                words.push("(the frame of the question)".to_string());
+            }
+            if !names_subject(&question_words, note) {
+                words.push(format!("(its subject: {})", note.subject.join(" or ")));
+            }
+            if !recipe_answers_fault(&question_words, note) {
+                words.push("(a recipe, for a fault it is not asked for)".to_string());
+            }
+            let shown = format!("{} {}", note.say, figures_shown(note, &question_words, board));
+            if !gives_wanted(wanted, &question_words, &note.id, &shown) {
+                words.push(format!("(a number: {:?})", wanted.expect("only a wanted number is missing")));
+            }
+            (note.id.clone(), words)
+        })
+        .collect()
 }
 
 /// Match the type or the variable used in its library example, such as `meter`.
@@ -1174,7 +2037,20 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
                 words = whose;
             }
         }
-        if !words.is_empty() {
+        // Round 9: "How can I handle the millis() rollover?" asks about a rollover,
+        // not how millis is written. The word answers only what is asked of it.
+        let pieces_of_token: Vec<String> = token
+            .to_ascii_lowercase()
+            .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '!'))
+            .filter(|piece| !piece.is_empty())
+            .map(str::to_owned)
+            .collect();
+        let asks_more = asked.iter().any(|word| {
+            !pieces_of_token.contains(word)
+                && !word.bytes().all(|byte| byte.is_ascii_digit())
+                && !ABOUT_A_WORD.split_ascii_whitespace().any(|known| known == word)
+        });
+        if !words.is_empty() && !asks_more {
             return Some(match written_as {
                 Some(typed) => near_word_answer(typed, &words),
                 None => word_answer(&words),
@@ -1241,11 +2117,32 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
             word.len() >= 4 && word.bytes().any(|byte| byte.is_ascii_digit()) && library.known_as(word)
         });
         if by_name || by_number {
+            // Round 9: the card says what the part is, what it needs and the lines that
+            // use it. A question that asks something else of the part ("smoothing hx711
+            // readings", "choose between AM230x and DHT22", "leading zeros on a
+            // 74HC595") is not answered by the card: it goes on to the notes, which may
+            // say that there is no note.
+            let other = asked.iter().any(|token| {
+                !ABOUT_A_PART.split_ascii_whitespace().any(|known| known == token)
+                    && !token.bytes().all(|byte| byte.is_ascii_digit())
+                    && !word.contains(token.as_str())
+                    && !library.known_as(token)
+            });
+            if other {
+                return None;
+            }
             return Some(part_answer(index));
         }
     }
     None
 }
+
+/// What a question about a part as such is made of, besides the name of the part.
+const ABOUT_A_PART: &str = "what whats is are was does do did how to use using used wire wiring wired connect connecting connected hook up there an a the my mine i me we can could should would will need needs needed example examples code program sketch read reading readings get set make with for on in of and it its this that liyab library libraries part parts sensor sensors module modules board tell about show give work works working pin pins value values have has one start begin";
+
+/// What a question about one word of the libraries is made of, besides the word: what
+/// it is, what it does, why it is an error or is written another way.
+const ABOUT_A_WORD: &str = "what whats is are was does do did mean means meaning how to use using used the a an my i why error errors wrong work works working not dont doesnt isnt t it this that in code sketch call called calling return returns returned of for with and help explain me please word words function method can could should spell spelled spelling written write instead same thing don doesn isn didn t";
 
 /// What she says of one of the Liyab libraries: what it is and what joins it to the
 /// board, and what else its source says it needs. This is the text of its recording.
@@ -1938,6 +2835,9 @@ mod tests {
         assert!(moved.also.contains("&mut"), "{}", moved.also);
         assert_eq!(question("e9999").title, "Unknown diagnostic");
         // Nothing she knows is near: she says so, and offers nothing.
+        let weak = question("Can you draw me a map of the solar system?");
+        assert_eq!(weak.manner, Manner::Unknown);
+        assert!(!weak.put && weak.practice.is_none() && weak.more.is_empty());
         let weather = question("the weather in Tokyo?");
         assert_eq!(weather.title, "I have no note on that yet");
         assert_eq!(weather.manner, Manner::Unknown);
@@ -1950,6 +2850,190 @@ mod tests {
         for (label, asks) in &near.related {
             assert_eq!(&question(asks).title, label);
         }
+    }
+
+    /// Round 9: an answer must be about what was asked. A part card, a word of the
+    /// libraries, a program or a note that leaves out what the question names is not
+    /// given; she says that she has no note and offers the near ones.
+    #[test]
+    fn an_answer_is_about_what_was_asked() {
+        assert_eq!(question("How do I wire the hx711?").title, "Hx711 · a Liyab library");
+        assert_ne!(question("how do I average hx711 readings over ten samples").title, "Hx711 · a Liyab library");
+        assert_ne!(question("is the dht22 more accurate than the bme280").title, "Dht · a Liyab library");
+        assert_eq!(question("what is millis()").title, "millis is written milsec");
+        assert_ne!(question("why does millis() overflow after 49 days").title, "millis is written milsec");
+        let hardware = question("should I put a capacitor across my button to debounce it");
+        assert!(hardware.more.is_empty() && hardware.practice.is_none() && !hardware.put, "{hardware:?}");
+        assert_eq!(note_for("how do I blink an LED"), "how-blink");
+        let music = question("Flash an LED to music");
+        assert_eq!(music.manner, Manner::Unknown, "{music:?}");
+        assert!(!music.related.is_empty());
+    }
+
+    /// Round 10: the misleading mechanisms of the Round 9 field set, each beside the case
+    /// that must keep working.
+    #[test]
+    fn round10_a_word_is_read_where_it_stands() {
+        // A line of the sketch is "line 12", "line no. 12" or "line #12". A number elsewhere
+        // in the question is not a line: "a 300 ohm resistor on the data line" was answered
+        // as if it asked about line 300 of the sketch.
+        assert_eq!(line_number("what does line 12 do"), Some(12));
+        assert_eq!(line_number("explain line no. 7"), Some(7));
+        assert_eq!(line_number("why is line #3 red"), Some(3));
+        assert_eq!(line_number("look at lines 4 to 6"), Some(4));
+        assert_eq!(line_number("a 300 ohm resistor on the data line"), None);
+        assert_eq!(line_number("line up 5 LEDs"), None);
+        assert_eq!(line_number("the 2nd line"), None);
+        // "de-bouncing" is "debouncing". "pull-up", which her notes write apart, stays apart.
+        assert_eq!(join_hyphens("how do I do de-bouncing"), "how do I do debouncing");
+        assert_eq!(join_hyphens("a pull-up resistor"), "a pull-up resistor");
+        assert_eq!(note_for("how do I do de-bouncing of a button"), "debounce");
+        // A word that says how much is wanted is not the topic.
+        assert_eq!(note_for("minimal example of debouncing"), "debounce");
+        // In a near tie between notes, the confident topic decides.
+        assert_eq!(note_for("do I need a capacitor to debounce a button"), "debounce");
+        assert_eq!(note_for("what capacitor should I put next to the chip for decoupling"), "decoupling");
+        // A request to flash the light a number of times is not a question about its pin.
+        assert_eq!(note_for("blink the onboard led 3 times then stop"), "how-blink-times");
+        assert_eq!(note_for("how do I flash the on-board LED a few times at startup"), "how-blink-times");
+        let pin = question("which pin is the onboard led");
+        assert_eq!(pin.voice.as_deref(), Some("ask/led-esp32-c3-supermini"), "{pin:?}");
+        assert_eq!(question("Why is the LED inverted?").voice.as_deref(), Some("ask/led-esp32-c3-supermini"));
+    }
+
+    /// Round 11: a note answers the frame a question is put in, a note about one named thing
+    /// answers only questions that name it, and a later note stands in for a set-aside one only
+    /// when it speaks of what that one was found by.
+    #[test]
+    fn round11_frames_subjects_and_stand_ins() {
+        let words = words_of("C++ vs. the Arduino-language, at the same time");
+        assert_eq!(words[..4], ["c", "vs", "the", "arduino"]);
+        assert!(says_phrase(&words, "at the same time") && !says_phrase(&words, "same at"));
+        // A comparison is answered by a note that speaks of both things compared...
+        assert_eq!(note_for("what is the difference between flash and ram"), "flash-ram");
+        assert_eq!(note_for("difference between &str and String"), "strings");
+        // ...and not by a note on one side only.
+        assert_ne!(note_for("relay vs transistor for a small motor"), "transistor");
+        // A note about a named thing answers only a question that names it.
+        assert_ne!(note_for("AC current sensor for a fridge"), "relay");
+        assert_eq!(note_for("how do I switch a lamp with a relay"), "relay");
+        assert_ne!(note_for("humidity sensor with an ID"), "mac-address");
+        assert_eq!(note_for("what is the mac address of my board"), "mac-address");
+        assert_ne!(note_for("what is the equivalent temperature of this ADC value"), "arduino-words");
+        assert_eq!(note_for("what is the Rust equivalent of digitalWrite"), "arduino-words");
+        assert_ne!(note_for("how do I download a program from a board"), "offline");
+        assert_eq!(note_for("does Liyab work without internet"), "offline");
+        assert_eq!(note_for("what is a decoupling capacitor"), "decoupling");
+        // Nothing stands in that does not speak of the capacitor the question was found by.
+        let capacitor = note_for("blink an LED using only a capacitor");
+        assert!(capacitor != "how-blink" && capacitor != "decoupling", "{capacitor}");
+        // A near tie still goes to the confident topic when the best note was set aside.
+        assert_eq!(note_for("is it possible to use just a capacitor to debounce a button"), "debounce");
+        // Every subject is written as she reads a question: small letters and digits.
+        for note in answers::all() {
+            for subject in &note.subject {
+                assert!(
+                    !subject.is_empty() && subject.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit()),
+                    "{}: {subject}",
+                    note.id
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn round12_numbers_figures_and_frames() {
+        // The kind of number a question asks for.
+        assert_eq!(wanted_number("How many interrupt pins can an Uno handle?"), Some(Wanted::Count));
+        assert_eq!(wanted_number("What is the frequency of PWM output on Arduino"), Some(Wanted::Frequency));
+        assert_eq!(wanted_number("How much current can an ESP32 pin source?"), Some(Wanted::Current));
+        assert_eq!(wanted_number("Is there a correct resistance value for I2C pull-up resistors?"), Some(Wanted::Resistance));
+        assert_eq!(wanted_number("How many times can I upload a sketch?"), Some(Wanted::Endurance));
+        assert_eq!(wanted_number("Why do some pins have a different PWM frequency?"), None);
+        assert_eq!(wanted_number("How do I blink an LED"), None);
+        // A 2 in I2C is no number, and the 330 ohms of a resistor for an LED are no pull-up.
+        let asked = words_of("What value pull-up resistor for a button?");
+        assert!(!gives_number(&asked, Wanted::Resistance, "i2c", "I2C joins many parts to a board with two wires."));
+        assert!(!gives_number(&asked, Wanted::Resistance, "ohms-law", "So 3.3 volts across 330 ohms drives 10 milliamps."));
+        assert!(gives_number(&asked, Wanted::Resistance, "pull-up", "For a button, 10 kilohms is the usual pull-up."));
+        assert!(!number_with_unit(&words_of("one at a time"), units(Wanted::Current)));
+        assert!(number_with_unit(&words_of("about 4.7k on each line"), units(Wanted::Resistance)));
+        // The figure of the chip in front of the student, of a chip the question names, and
+        // none of another chip for a board Liyab does not build for.
+        let c3 = boards::find("esp32-c3-supermini").unwrap();
+        let bluepill = boards::find("bluepill").unwrap();
+        let pull_up = answers::find("pull-up").unwrap();
+        let shown = figures_shown(pull_up, &words_of("what value of pull-up"), c3);
+        assert!(shown.contains("ESP32-C3") && shown.contains("10 kilohms") && !shown.contains("RP2040"), "{shown}");
+        let shown = figures_shown(pull_up, &words_of("the internal pull-up of the RP2040"), c3);
+        assert!(shown.contains("RP2040") && !shown.contains("ESP32-C3"), "{shown}");
+        let shown = figures_shown(pull_up, &words_of("the internal pull-up of an Arduino Uno"), c3);
+        assert!(!shown.contains("ESP32-C3") && !shown.contains("RP2040") && shown.contains("10 kilohms"), "{shown}");
+        assert!(figures_shown(pull_up, &words_of("pull-up value"), bluepill).contains("STM32F103"));
+        // The chip's own figure comes first, then its family's: both hold for an ESP32-C3.
+        let adc = answers::find("adc").unwrap();
+        let shown = figures_shown(adc, &words_of("analog read not working while using wifi"), c3);
+        let (own, family) = (shown.find("2,500 mV"), shown.find("ADC1 pins"));
+        assert!(own.is_some() && family.is_some() && own < family, "{shown}");
+        assert!(!figures_shown(adc, &words_of("analog read"), bluepill).contains("ADC1 pins"));
+        assert_eq!(named_chip(&words_of("ESP32 open captive portal")), Named::Chip("ESP32"));
+        assert_eq!(named_chip(&words_of("Arduino IDE with an ESP32-C3")), Named::Chip("ESP32-C3"));
+        assert_eq!(named_chip(&words_of("Raspberry Pi Pico 2")), Named::Other);
+        // End to end: a figure answers a number, and a note that has none for it does not.
+        let current = question("How much current can an ESP32-C3 pin source?");
+        assert_eq!(current.title, "How much a pin can drive", "{current:?}");
+        assert!(current.also.contains("40 mA") && current.also.contains("Source: Espressif"), "{current:?}");
+        assert_ne!(question("How fast can I drive a stepper motor?").title, "A stepper motor");
+        assert_ne!(note_for("Is there a correct resistance value for I2C pull-up resistors?"), "ohms-law");
+        // A note whose words alone are the thing, not a generic word around it.
+        assert_ne!(note_for("Convert String to IPAddress"), "how-scale");
+        // A word that holds a word she knows is another word, not a slip: "IPAddress" is not
+        // "address", and the note on text does not answer it.
+        assert_ne!(note_for("Convert String to IPAddress"), "strings");
+        // One letter more is the same part: an L298N is an L298.
+        assert_eq!(question("INA219 with L298N POWER LOGGER").voice.as_deref(), Some("current-and-power/0"));
+        assert_eq!(note_for("map a reading of 0 to 4095 onto an angle"), "how-scale");
+        assert_ne!(note_for("Button state changing randomly"), "reset");
+        assert_ne!(note_for("Button state changing randomly"), "random");
+        assert_eq!(note_for("my board keeps restarting"), "reset");
+        // VS Code is a name, and a comparison needs a note that compares the things compared.
+        assert!(without_names(&words_of("Warning when verifying sketch with VS code")).iter().all(|word| word != "vs"));
+        assert_eq!(compared(&words_of("Arduino USB Power vs External Power Supply")), ["power", "external"]);
+        assert_eq!(note_for("Arduino USB Power vs External Power Supply"), "regulator");
+        assert_ne!(note_for("What is the difference between Flash memory and EEPROM?"), "eeprom");
+        // Two things at once needs a note that speaks of both things, not of the frame alone.
+        assert_ne!(note_for("can I sleep and keep the watchdog running at the same time"), "threads");
+        // The board the question is about is not one of the two things.
+        assert_eq!(note_for("How can I run two loops simultaneously on an Arduino Uno?"), "threads");
+        // A note that says what one thing is, in the other's name, answers "X vs Y" by its own
+        // way of being asked.
+        assert_eq!(note_for("MQTT Broker vs Server"), "mqtt");
+    }
+
+    #[test]
+    fn round12_a_recipe_answers_no_fault_it_is_not_asked_for() {
+        let told = |question: &str| faults(&words_of(question));
+        assert_eq!(told("Servo won't stop rotating"), BTreeSet::from(["not".to_string()]));
+        assert_eq!(told("Can\u{2019}t stop the 3 pin active buzzer"), BTreeSet::from(["not".to_string()]));
+        assert_eq!(told("my relay keeps flickering"), BTreeSet::from(["flicker".to_string()]));
+        assert!(!told("Why does making this change to my DHT11 code cause it not to work?").is_empty());
+        assert!(told("How can I filter out noise from ADC lines without delay?").is_empty());
+        assert!(told("Trying to pulse an LED a number of times outside of the main loop").is_empty());
+        assert!(told("how do I stop a loop and reset the counter").is_empty());
+        // Every recipe is still asked for in its own words.
+        for note in answers::all().iter().filter(|note| note.put) {
+            for asked in note.ask.split('|') {
+                assert!(recipe_answers_fault(&words_of(asked), note), "{}: {asked}", note.id);
+            }
+        }
+        // A fault is not answered by the recipe for the thing that fails...
+        assert_ne!(note_for("Servo won't stop rotating"), "how-servo-sweep");
+        assert_ne!(note_for("Digital Potentiometer not fading LED"), "how-fade");
+        assert_ne!(note_for("Can't stop the 3 pin active buzzer"), "how-beep");
+        // ...while the same things asked for as things to do are recipes still.
+        assert_eq!(note_for("how do I sweep a servo"), "how-servo-sweep");
+        assert_eq!(note_for("how do I fade an led"), "how-fade");
+        assert_eq!(note_for("how do I make a beep"), "how-beep");
     }
 
     #[test]

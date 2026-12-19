@@ -1,0 +1,6 @@
+# Reviewed label corrections (round 10). The training files are never edited: their prefixes
+# replay rounds 6 to 8. The current fit applies these; historical replays use the original labels.
+# Decision recorded in docs/research/round10-guide.md. One row per correction.
+# columns: task<TAB>original<TAB>corrected<TAB>query<TAB>reason
+intent	burst	blink	timed LED pattern with unequal high and low phases	One timed pattern with no concurrent work is a blink
+intent	burst	blink	output a bounded train of timed flashes	A finite sequence with no concurrent work is a blink

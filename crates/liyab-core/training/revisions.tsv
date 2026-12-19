@@ -119,3 +119,86 @@ fresh	tell me what a moving average is
 fresh	give me a fresh example
 fresh	what is the pin number
 fresh	why should I debounce my button
+# Round 6: contrastive, authored examples. Keep earlier rows in order for ablation.
+sample	alter the sampling period
+sample	choose a shorter sampling interval
+sample	now set the sampling rate to 25 Hz
+sample	adjust the time between measurements
+sample	use a different acquisition period
+sample	read the ADC every 0.8 seconds instead
+sample	change when the next sample is taken
+sample	set the sensor polling cadence
+report	alter the reporting period
+report	choose a shorter print interval
+report	log the samples twice per second now
+report	change when a sample goes to the console
+report	print the latest measurement less often
+report	output the readings every two seconds instead
+report	change the rate of serial messages
+window	choose a shorter averaging window
+window	now use a 10-point mean
+window	set a 6-sample window for the sensor
+window	use a moving window of 32
+window	smooth with the last seven measurements instead
+window	set the length of the averaging filter
+window	increase the window size to twelve
+window	change to a four sample average
+light	alter the toggle period
+light	set the LED timer to half a second
+light	adjust the time between lamp changes
+light	blink the indicator more frequently instead
+light	flip the light every 0.7 s now
+band	set the lower cutoff to 650 mV
+band	change the upper and lower voltage levels
+band	widen the hysteresis band
+band	set new turn off and turn on thresholds
+band	revise the voltage limits instead
+debounce	alter the debounce period
+debounce	choose a shorter contact settling time
+debounce	make the button stable longer
+debounce	set the switch filter to 12 milliseconds
+debounce	adjust the time required for a steady press
+ambiguous	alter the period
+ambiguous	set a different interval instead
+ambiguous	can we change it to 0.7 s
+ambiguous	try 25 milliseconds instead
+ambiguous	make the timer 2 seconds
+ambiguous	set the period to 3 ms now
+ambiguous	could we use 1 second
+ambiguous	change just that one to 111ms
+ambiguous	adjust the time between them
+ambiguous	set it at 60 Hz please
+fresh	explain the sampling period to me
+fresh	why is the lamp flashing
+fresh	how do I declare a new variable
+fresh	what does the serial console show
+fresh	where can I find the upload button
+
+# Round 7. Contrastive training: actions, objects and qualifiers.
+report	update the printout cadence to 250 ms
+report	change the frequency of the serial printouts
+report	adjust how often results are shown
+report	alter the output schedule
+report	set a new interval for logging voltage
+report	increase the gap between readouts
+report	make the printer output slower
+sample	please change the ADC capture rate
+sample	choose a new acquisition interval
+sample	set how often a measurement is taken
+window	change the size of the moving mean
+window	revise the number of recent readings in the filter
+band	change the pair of switching voltages
+band	adjust both voltage trip points
+band	set the two alarm levels instead
+band	modify the activation and release thresholds
+band	use new voltages for turning on and off
+band	set both limits in millivolts
+band	adjust the sensor cutoffs
+light	make my LED toggle more slowly
+light	retime the board heartbeat
+debounce	adjust the chatter filter on my button
+debounce	make the input settle for a longer time
+ambiguous	pick a different rate please
+ambiguous	change that one to 20 ms
+fresh	what are pullups used for
+fresh	explain why I need two voltage thresholds

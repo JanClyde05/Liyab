@@ -415,7 +415,7 @@ see = ["strings", "ascii"]
 [[note]]
 id = "format"
 title = "Printing values: {} and {:?}"
-ask = "print|println|format|curly braces|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding"
+ask = "print|println|format|curly braces|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding|decimal places|two decimal places|round when printing|print a float with 2 decimals|digits after the point|significant figures"
 say = "println! puts each value where a pair of braces stands in the text. A colon and a question mark inside the braces print the form made for programmers, which every list and Option has. Other marks after the colon say how: pad with zeros, write in hexadecimal, or write in binary. The lines below show each."
 more = '''
 println!("{} {} {} {}", dec(42), hex(42), bin(42), oct(42));
@@ -423,6 +423,7 @@ println!("t={} h={}", temperature, humidity);
 println!("{:?}", reading);
 println!("{:02}:{:02}", hour, minute);
 println!("0x{:02x} {:08b}", value, value);
+println!("{:.2} V", volts);       // two digits after the point: 3.30 V
 '''
 lesson = "the-chip-talks-back"
 manner = "code"
@@ -796,7 +797,7 @@ see = ["heapless", "heap", "entry"]
 [[note]]
 id = "heapless"
 title = "heapless: lists with a fixed room"
-ask = "heapless|heapless vec|vector|vec|Vec|growable list|push|dynamic array|list that grows|queue|buffer of values"
+ask = "heapless|heapless vec|vector|vec|Vec|growable list|push|dynamic array|list that grows|queue|buffer of values|format! in no_std|string formatting without std|write! to a buffer"
 say = "A Vec grows by asking for memory while the program runs, and a small chip has nobody to ask. heapless gives the same things with a room that is fixed in the type: a Vec of at most sixteen items, a String of at most sixty-four letters. Adding to a full one gives an error instead of crashing."
 more = '''
 let mut values: heapless::Vec<u16, 16> = heapless::Vec::new();
@@ -829,7 +830,7 @@ see = ["volatile", "static-mut", "registers"]
 [[note]]
 id = "static-mut"
 title = "Sharing a value with an interrupt"
-ask = "static mut|global mutable|share between interrupt and main|share data|critical section|atomic|AtomicBool|RefCell|shared variable|volatile variable"
+ask = "static mut|global mutable|share between interrupt and main|share data|critical section|atomic|AtomicBool|RefCell|shared variable|volatile variable|mutable static|static mut unsafe|share a variable between functions|value written once at startup"
 say = "A value that both the main loop and an interrupt touch must be guarded, or one may see it half changed. For a single number or flag, an atomic such as AtomicBool does it with no fuss. For anything larger, a Mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mut is the thing to avoid."
 more = '''
 use core::sync::atomic::{AtomicBool, Ordering};
@@ -1001,7 +1002,7 @@ see = ["channels", "static-mut", "i2c"]
 [[note]]
 id = "embedded-hal"
 title = "embedded-hal: one driver, every chip"
-ask = "embedded-hal|embedded hal|driver|portable driver|write a driver|sensor crate|generic driver|hardware abstraction"
+ask = "embedded-hal|embedded hal|driver|portable driver|write a driver|sensor crate|generic driver|hardware abstraction|generics with hal structs|hal traits"
 say = "embedded-hal is a set of traits that every chip's library implements: a pin that can be set, a bus that can be written to, a delay. A driver for a sensor is written against those traits alone, so the same driver crate works on an ESP32, an RP2040 and an STM32."
 lesson = "traits"
 manner = "crate"
@@ -1015,3 +1016,24 @@ say = "The libraries for these chips put the state of a pin into its type: a pin
 lesson = "pins-by-number"
 manner = "idea"
 see = ["traits", "gpio", "methods"]
+
+# Round 13: notes for the aspects that earlier field questions asked and no note answered.
+# Their sources are listed in docs/research/round13-note-sources.md.
+
+[[note]]
+id = "rust-static"
+title = "static in Rust"
+ask = "static in rust|declare a static variable|static item|static object in rust|global variable in rust|static or const|a static in a memory region|static that holds the address of another static"
+say = "A static is one value at a fixed place in memory for the whole run of the program, unlike a let, which ends with its block, and a const, which is copied in wherever it is used. Reading a static is safe, but touching a static mut needs unsafe: share a changing value through an atomic or a Mutex. An attribute can place a static in a named part of memory. A fixed address of the chip is reached through a raw pointer, not a static."
+more = '''
+use core::sync::atomic::AtomicU32;
+static TICKS: AtomicU32 = AtomicU32::new(0);
+static LIMIT: u32 = 100;
+static LIMIT_AT: &u32 = &LIMIT;   // a static may hold the address of another
+#[unsafe(link_section = ".data")]
+static TABLE: [u8; 4] = [1, 2, 3, 4];
+const STATUS: *mut u32 = 0x6000_4000 as *mut u32;   // a fixed address: a raw pointer
+'''
+lesson = "the-memory-map"
+manner = "code"
+see = ["static-mut", "constants", "static-lifetime"]

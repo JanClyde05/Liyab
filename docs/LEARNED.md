@@ -1093,3 +1093,282 @@ a sketch, opening one, and the rest. What that left behind:
 - Next human review: watch the walk and the idle frequency over a long editing session,
   check the views at different Windows display scales, and try navigating without a mouse.
   A scripted screenshot or a mean frame cost cannot measure distraction or comfort.
+
+## From the ninth training round, 17 December 2026
+
+- Normalizing "chatters" to "chatter" inside the existing word features fixed the miss and broke
+  the replay of round 6 ("cannot replay round 6 on audit"): every older fit is rebuilt from
+  today's exported features. Add a new feature with its round's prefix (`@9:`), never change an
+  older one in place, and keep the replay as the test that catches it.
+- A new cue that repeats an older one doubles its weight. The first `@9:repeat` turned "Blink
+  nine times and keep watching the button" from burst to blink. Give every new cue a contrast
+  pair, and check the concurrency words of the same sentence before calling a sequence finite.
+- "Debounced" names the remedy, not the problem. A noise cue on every debounce word moved a tally
+  training row ("add one for every debounced button press"). Keep symptom words apart from
+  technique words.
+- The first note guard used a weight cut-off and mistook "possible" and "multiple" for topics; it
+  hid good answers. Its first diagnostic also compared the question with a note vocabulary built
+  differently (`terms` drops small words from long texts), so it claimed the syntax note never
+  says "syntax". Build a note's vocabulary from the phrasings the model learned, and use a plain
+  count of how often a word is met.
+- A new trap reported four failures that were the checker reading the over-range sentence from
+  the wrong field. Read the raw reply before changing the system that produced it.
+- "debounce my button in software with 20 ms" failed a spec on both the old and the new binary:
+  the spec expected code, and both ask which time belongs to which task. Run a new spec on the
+  baseline too. When both fail, decide whether the spec or an older limitation is wrong, and
+  write down which.
+- A shell command printed two records back to back and they read as one wrong reference. Print one
+  record at a time before correcting anything in a bibliography.
+- In the agent's Python, `text` was assigned again and the next call lost the tool's own helper.
+  Use other names for strings.
+- Questions written by other people found three misleading mechanisms that no authored set had
+  touched: "data line" plus "300 ohm" read as line 300 of the sketch, a 24 V supply read as an
+  alarm threshold, and generic words that tie two notes. Authored tests measure the specification.
+  Sample outside questions, label them first, and keep a sealed half before claiming reliability.
+- A fault found on the sealed half waits for the next round. Fixing it at once would turn the
+  sealed half into development data and leave no fresh measurement of the change.
+- A Windows release binary changes 24 bytes on every link: the header and debug timestamps and
+  the symbol-file GUID. A hash names one build, not one program. To ask whether two builds are the
+  same program, compare them with those fields blanked, or compare their behaviour.
+- A test rebuild after the full run overwrote the verified checker in the shared build folder.
+  The release evidence keeps its own hashes, so nothing was lost, but after a verification run
+  build into a separate folder.
+
+## From the tenth training round, 17 and 18 December 2026
+
+- Writing more ways to ask is document expansion. Each phrasing changes how rare every word is
+  across all her notes, so a phrasing for one note moved the answers of others. Three phrasings
+  sent questions to notes that do not answer them: charging a battery while running it, two
+  power sources at once, and both cores of the RP2040. Add a phrasing only when the note's own
+  words answer it, and check the other notes' answers after each batch.
+- The note on printing decimals got the phrasing "two decimal places" before it had a line
+  that prints two decimal places. Read the note as the learner will before teaching her to
+  reach it.
+- Answering a question about the light first with the topic's guide broke a recipe: "how do I
+  flash the on-board LED a few times at startup" turned from blinking a number of times into the
+  pin of the light once "on-board" was joined to "onboard". Let the topic's own note answer
+  first, the guide second, and run the earlier probes after every change of order.
+- Stricter note guards traded help for safety one for one on the visible data, and one of them
+  handed answers to worse notes. A word-rarity rule cannot see which aspect a question asks.
+  Keep the record of a rejected experiment with its numbers.
+- A key written before the answers caught grading drift and its own limits: three keys were too
+  narrow, three keyed answers turned out not to answer, and one clarification counted as a safe
+  stop asked for the wrong thing. Grade stops by reading too.
+- A fix made of a word list fixes its words. The supply guard stopped the 24 V case and missed
+  "5V vs 12V addressable LED efficiency". Prefer a structural rule (two values compared are a
+  question, not limits) and test it on siblings with other words.
+- Correcting a training label in place would have broken the replay of rounds 6 to 8. A
+  correction file with the original, the new label and the reason keeps both: the current fit
+  uses it, the replays ignore it, and the verifier checks that every correction names a real row.
+- PowerShell's `>` writes UTF-16. A JSON file written that way failed to load in Python. Write
+  evidence files from Python, or with `Out-File -Encoding utf8`.
+- A guard plan written with a tuple passed the whole assistant stage and would have failed the
+  release check: the check compares the saved evidence with the plan after a trip through JSON,
+  where a tuple comes back as a list. It was caught by recomputing the release step from the
+  run's own `lia.json` while the run was still going; the run was stopped after 32 minutes and
+  started again. Keep plans to plain JSON values, test the round trip, and rehearse the release
+  computation on saved evidence before a two-hour run.
+
+## From the eleventh training round, 18 December 2026
+
+- Rules written from failures already seen fixed those failures and little else. Thirteen
+  earlier unsafe answers became honest stops; on 97 fresh sealed titles one did. Only the
+  sealed half says whether Lia got better. Never report a regression gain as progress.
+- A key that names a topic note overstates help. In 7 of the 12 sealed answers that met their
+  key, the note was right and the answer still missed the thing asked (a value, a count, a
+  choice). Key the aspect, not only the topic, and trust the reading grade.
+- A learned abstention check is only as good as its features. A calibrator on retrieval scores
+  ranked an unsafe answer above a helpful one only 62 percent of the time and failed its
+  two-to-one rule at every risk level. Right subject, wrong aspect looks like a good match.
+- A word list for a frame catches names too. "VS Code" was read as a comparison and a helpful
+  answer about warnings became a stop. Check product names before reading "vs".
+- A comparison rule that asks a note to speak every word of the question is too strict and too
+  lenient at once: a board name ("Arduino") failed a good answer, while notes that merely mention
+  both things passed without comparing them.
+- The "together" frame is met by any note that says "at the same time": the note on threads still
+  answers "sleep and keep the watchdog running at the same time". A frame needs the note to speak
+  of both things, not only of the frame.
+- The guide named a quantity frame that was never built. Say so in the report; it is the
+  strongest lead for the next round (every answered question that asked for a number was
+  off-target), and it must be tested on fresh data because it was found after the fact.
+- A written rubric of five yes or no questions was consistent with itself (kappa 0.89 on 60
+  answers graded twice) and stricter than reading as a whole. Store the flags with each grade,
+  so that a script can check that every grade follows from its flags.
+- A tool time limit cut off the first baseline run on the sealed half. Nothing had been saved or
+  read, and the baseline is deterministic, so it was run again and the interruption recorded. Run
+  long evaluations with a long limit, and save each half as soon as it finishes.
+- When a claim in a report is about why an answer changed, ask the checker (`liyab-check why`)
+  before writing it. Two first guesses in the Round 11 report were wrong and were corrected.
+
+## From the twelfth training round, 18 December 2026
+
+- Read the code before writing the design. The first plan put datasheet numbers in a note's
+  `more`, which is lines of a program that Put in pastes into the sketch. The numbers went into
+  `also` instead, as figures per chip with their source, shown and never spoken.
+- A number belongs to one chip. A figure for an ESP32-C3 shown to someone asking about an
+  Arduino Uno would be wrong in the most convincing way. Show the figure of the selected board,
+  or of the chip the question names, and none for a board Liyab does not build for.
+- Answer typing paid where the type is plain: 11 sealed answers became honest stops, all of
+  them questions for a value or a count. The eighteen figures reached none of the sealed
+  questions, so help did not rise. Safety and help are different numbers; report both.
+- A stricter key (a note counts only if its own words answer the thing asked) made the key and
+  reading grades agree at kappa 0.91, up from 0.74. Write keys at the level of the aspect.
+- Explain a gap before acting on it. The trained students beat the Rust router on fresh titles
+  only by saying "none of these" more often, on questions where the answer layer stopped anyway.
+  Retraining the router would have cost a day and changed nothing a student sees.
+- A recipe is the wrong kind of answer to a fault. "Servo won't stop rotating" got the sweep
+  recipe. A question with "not" or a fault word wants a cause and a cure; a recipe answers it
+  only when it is itself asked for against that fault (the recipe against a flicker).
+- Python's `write_text` on Windows writes CRLF. Pinned files are hashed byte for byte, so write
+  them with `write_bytes` and "\n", and check for "\r" before hashing.
+- A development copy of the workspace (its own target folder, below-normal priority) let
+  Round 12 be built and frozen while the Round 11 verification ran, without touching any file
+  the running verification had fingerprinted. Compare the copy with the worktree before
+  freezing, and confirm after merging that every graded answer is byte for byte the same.
+
+## From the thirteenth training round, 18 December 2026
+
+- The window scenarios wait fixed times, so any busy program can fail them. The owner's local
+  language-model server runs above normal priority. Windows passes Idle and BelowNormal priority
+  on to child processes but not AboveNormal, so running the verifier below normal made it worse.
+  What worked: the verifier above normal and a watcher that raises every app window to the same
+  priority (`scratch/round12/raise-liyab.ps1`). The lasting fix is a scripted check that waits for
+  a condition, not for a time.
+- A `PAUSE` file in the run folder stops a run cleanly before the next window scenario, and
+  `--resume` reuses every stage that passed on the same inputs.
+- Never list or search the whole worktree while a run is going: target folders, packages and
+  development copies hold more than 50,000 files, and one text search took 26 minutes. Search named
+  files or one small folder.
+- Copy a generated file from the tree that generated it. The spoken-lines list kept beside the
+  Round 13 candidate was an older copy. It did not change any answer (only a test reads it), but
+  the merge would have shipped a stale list.
+- A rule that removes wrong answers is not a note that adds right ones. Asking that an answer speak
+  of a thing the question names turned 4 misleading answers into stops; the eight notes written
+  from aspects earlier questions asked reached no new question. Measure safety and help apart.
+- "Right every time" is a statement about selective risk, the share of unsafe answers among the
+  answers she gives: 0.64 on the Round 13 sealed half. A bound on it needs answers nobody tuned on:
+  about 60 accepted clean answers with none unsafe to claim "at most 5%" with 95% confidence
+  (`scratch/round14/certificate-sizes.md`).
+- In a long-lived Python session, remove old tool modules before importing them again; a stale
+  module once reported a difference in regrades that did not exist.
+- A check that compares a thing with itself proves nothing. Two matches inside one line of the
+  handbook looked like a line written twice; reading the line ends showed it was one line.
+- `Start-Process -ArgumentList` joins its items with spaces and quotes none of them. The first
+  Round 13 watcher was given a script path with a space in it and stopped at once, unseen; it was
+  found six minutes later, before the window stage. Quote paths yourself, and check that a helper
+  process is still alive a few seconds after starting it.
+
+## From Gate 1 of the release, Get ready, 19 December 2026
+
+- Every firmware build of the verification ran on a computer with Microsoft's C++ build tools. A
+  sketch's build scripts and proc macros are programs for the computer, so they are linked for it:
+  a student's computer without those tools could not have built a single sketch. Test the path a
+  stranger takes, from nothing, before calling an install done.
+- The three Windows hosts of Rust, tried on a home with nothing of the owner's in sight:
+  `-msvc` needs Microsoft's linker. `-gnu` brings a `dlltool` that needs an assembler it does not
+  bring, and `windows-sys` 0.61 (through `windows-link`, which uses `raw-dylib`) cannot be built
+  without one: "dlltool could not create import library ... CreateProcess". `-gnullvm` with
+  `CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=rust-lld` links with what rustc brings and built
+  the blink of the RP2040-Zero and of the ESP32-C3 with no Microsoft tool and no MinGW.
+- Pin what the student gets to what was verified. Rust 1.95.0 by its full name
+  (`1.95.0-x86_64-pc-windows-gnullvm`), rustup 1.29.4 from rust-lang.org's archive with its
+  SHA-256 in the source. "stable" would have given 1.100.1, a compiler no lesson was built with.
+- A prebuilt tool can need a runtime a new Windows lacks: espflash 4.7.0's own Windows release
+  imports `VCRUNTIME140.dll`. Read a program's import table before shipping or fetching it.
+  Building it on the student's computer needs a C compiler (its `ring`). So it is built once here
+  with `+crt-static` and goes in Liyab's package (`packaging/bundled-tools.ps1`).
+- Espressif's Rust for the Xtensa chips exists for Windows only with Microsoft's linker
+  (`esp-rs/rust-build` dropped `-gnu` after 1.87). The ESP32, S2 and S3 need those tools whatever
+  Liyab does; say so before anything is installed.
+- PowerShell, five ways it bit today: `$Home` is a read-only automatic variable; a variable and a
+  `[switch]` parameter that differ only in case are the same variable; `Set-Content -Encoding UTF8`
+  on Windows PowerShell writes a byte-order mark and CRLF line ends into a source file; with
+  `$ErrorActionPreference = "Stop"`, `2>&1` turns a native tool's progress on stderr into a
+  terminating error; and `$env:...` inside a `-Command` string is expanded by the calling shell
+  before the new one sees it. Put such work in a script file and write sources with byte-exact tools.
+- Python's `Path.write_text` on Windows writes CRLF for every `\n`. Write sources as bytes, and keep
+  each file's own line ends (`script.rs` has CRLF, most others LF); compare with `git show HEAD:`.
+- Never stop processes by a pattern that appears in your own command line: a cleanup that matched
+  "exp1-build.ps1" also matched, and killed, the shell running it. Build the pattern at run time
+  and skip your own process id.
+- `rustup` and `curl` draw progress bars with carriage returns. Through a pipe they become thousands
+  of lines; the window shows the last one, and a terminal should skip them.
+- A lock file is a lock only while the manifest agrees with it. Cargo keeps every version in
+  `Cargo.lock` when the manifest's requirements match something in it. When one requirement matches
+  nothing (a sketch pinned `byteorder = "=1.5.0"`, the file had only 1.5.1), Cargo stops locking
+  and keeps the file only as a preference, and then chooses from its cached index without fetching:
+  a new shelf build picked `fixed` 1.29.0 although the file offered 1.31.0. Still a valid set, but
+  not the checked one. So the lock file of a set must hold every version a manifest pins, and a
+  test now checks exactly that against the pins of the generated manifests.
+- Within one line of versions, a version the manifests pin must win over a newer one that other
+  crates pull in (`micromath` 2.1.0 is pinned; `embedded-graphics` alone would take 2.2.0).
+- With a lock file in place and the crates on disk, Cargo chooses versions for a new sketch with
+  no network at all: a sketch never built before built in 4 s with every request refused. What
+  still needs the network is a crate that was never downloaded.
+- A shelf offered on every board was built on the ESP boards only, because the check looked for
+  an example called `blink` that only that family has. Check what the window offers, board by
+  board, not what one family's example happens to be called.
+- Two independent implementations of the same merge (Rust in Liyab, Python for the first seed)
+  gave byte-identical files from 3,061 inputs: a cheap way to trust a generated file.
+- PowerShell again: a `foreach ($name ...)` loop in a script with a `-Name` parameter overwrote the
+  parameter (names ignore case), and the sketch was copied as `CARGO_NET_OFFLINE.rs`.
+
+## From Gates 2 and 3 of the release, the Store package, 19 December 2026
+
+- Test the package on a clean computer, not the program on the computer it was made on. Installed from
+  its MSIX in Windows Sandbox, Liyab's Get ready failed at once: a packaged program's writes into AppData
+  go to a private copy, and the programs it starts (curl, rustup, cargo) do not see that copy. curl said
+  "(23) client returned ERROR on write". Unpackaged, on this PC, the same code worked. A packaged Liyab now
+  keeps its home in the package's own LocalCache folder: real, seen by every program, removed with Liyab.
+- A step that was only ever run from the terminal can hide a difference in the window: Get ready's Rust
+  step had run only through `liyab-check`. Run each step through the window once too.
+- Put the reason for a failure first. A stopped card showed it under its steps, off a small screen; on the
+  sandbox's 1076 x 525 screen the student would have seen only "stopped here".
+- Windows Sandbox can refuse its logon command with "0x800705b4, the timeout period expired". It worked
+  with the GPU not shared and the default memory, and with the host quiet while it starts. Keep a
+  START-HERE file in the shared folder for a person to double-click if it does not.
+- PowerShell does not wait for a windowed program (`liyab.exe`): use `Start-Process -Wait`, or the next
+  step runs before the program has done anything.
+- In a PowerShell string, `"$name:"` is read as a variable with a drive; write `${name}:`.
+- MakePri's default configuration splits resources by scale and language into resource packs, which only a
+  bundle installs; for one package, take the `<packaging>` part out so that every scale is in one
+  `resources.pri`.
+- A whole-desktop picture can catch someone's other windows. Photograph only the window that is needed,
+  and delete at once a picture that caught more.
+- The Recycle Bin takes a folder one file at a time: thousands of build files take longer than any limit.
+  Delete what can be made again; archive small logs first; keep the Recycle Bin for what was written by hand.
+- Crates that publish no licence file still need their licence in the notices: give the full text of the
+  licence they are under (the Apache License 2.0 for "MIT OR Apache-2.0"), from where the authors publish it.
+
+## From the release verification, 19 December 2026, morning
+
+- The verifier builds firmware offline against the Cargo cache it inherits, and offline Cargo only
+  chooses versions it has already downloaded. Gate 1's new seed lock files named 12 versions this
+  computer's cache had never downloaded (`indoc` 2.0.9, `tracing` 0.1.45 and others), so every firmware
+  build in the window stage failed, half an hour into the run: "failed to select a version for the
+  requirement `indoc = "^2"` (locked to 2.0.9) ... offline mode". The run was paused, the 12 versions
+  fetched, three lessons built offline, and the run resumed: all 124 window runs passed.
+- Then the firmware stage found a real fault, one a student would have met: a sketch with an OLED and a
+  BME280 could not be built on any ESP board. A lock file holds one version of each line, and Cargo keeps
+  a dependency on that version whenever it fits, without choosing again. The ESP set held
+  `maybe-async-cfg` 0.2.5, the newest any build used; `bme280` accepts it, so Cargo kept it, and
+  `ssd1306` 0.10.0 asks for exactly 0.2.4. The RP2040 set had the same fault with `az` (1.3.0 held,
+  `embedded-graphics-core` asks for ~1.2) and needed `fixed` 1.29.0 kept as well, because `fixed` 1.31.0
+  asks for `az` 1.3. Merging lock files by "the newest of each line" is not enough: every dependency in
+  the merged file must be a version its own crate accepts. `HELD` in `crates/liyab-core/src/locks.rs`
+  keeps the three older versions; all 104 different sketch manifests then resolved with the lock files,
+  offline, with no version of Cargo's own choosing.
+- Check a generated file against the rules of the program that reads it, not only against its inputs.
+  `tools/check_locks.py` reads what each crate asks for from its own downloaded `.crate` file and checks
+  all 1,098 dependencies of the three lock files, and that every version is downloaded. The verifier now
+  runs it before anything else in a desktop or full run: a fault takes seconds to show, not an hour.
+  `--fetch` downloads what is missing, each version in a project of its own (a merged lock file is the
+  union of many builds: one project cannot depend on all of it).
+- `cargo +nightly --version` installs nightly when it is not there: rustup installs whatever toolchain it
+  is asked for. On 19 December this started a nightly download into the owner's own Rust. It was stopped
+  within two minutes, removed with `rustup toolchain uninstall`, and its downloads deleted. To see the
+  versions, ask `rustup toolchain list`, then run each toolchain's own `bin\cargo.exe --version`.
+- A recursive search of `scratch` (13 GB of build caches) does not finish in two minutes. Name the
+  folders to look in.
+- Pause and resume did their job. A resumed run checks every stage again; only finished firmware batches
+  are kept. When a fix changes the source, the run is stale: start a new one.

@@ -1,0 +1,94 @@
+# Round 6 transfer probes. Frozen before training. Not learner data or a population sample.
+transfer	intent	blink	I just want four blinks before the loop ends
+transfer	intent	blink	flash the board LED exactly 17 times
+transfer	intent	blink	repeat the on and off pattern twice
+transfer	intent	pixel	show a dim orange on the smart light
+transfer	intent	pixel	set the NeoPixel brightness low and make it red
+transfer	intent	pixel	how can a single RGB LED show white
+transfer	intent	base	write 13 in base 2
+transfer	intent	base	format 0b10010 in uppercase hex
+transfer	intent	base	print the byte as octal with leading zeros
+transfer	intent	amps	my meter says 980 uA but zero mA
+transfer	intent	amps	does the current display throw away fractions of a milliamp
+transfer	intent	amps	which INA219 method shows tiny currents
+transfer	intent	decimal	is dec for display or computing with Tenths
+transfer	intent	decimal	can the numeric temperature.dec result be multiplied
+transfer	intent	decimal	explain dec on a reading compared with dec on a number
+transfer	intent	timer	a continuous blink that leaves the switch usable
+transfer	intent	timer	periodically toggle the lamp and poll a button
+transfer	intent	timer	keep blinking without a blocking delay
+transfer	intent	station	print ADC results much less often than I read them
+transfer	intent	station	keep the analog measurements separate from the heartbeat timer
+transfer	intent	station	periodically log knob readings and let a button pause the stream
+transfer	intent	stream	forward readings to the page through a WebSocket
+transfer	intent	stream	web socket updates to the browser at regular intervals
+transfer	intent	stream	publish analog measurements as WebSocket messages
+transfer	intent	other	how do I jump to the next compiler problem
+transfer	intent	other	what does a lifetime mean for a borrowed value
+transfer	intent	other	where do I save a copy of an example
+transfer	intent	frequency	pulse a pixel at 20 hertz for just one second
+transfer	intent	frequency	make my red light run at a frequency of 50 Hz
+transfer	intent	frequency	blink the lamp for 12 seconds at 10Hz
+transfer	intent	dht	what data connection does a DHT22 require
+transfer	intent	dht	DHT11 on my SPI bus is not working
+transfer	intent	dht	do I set an address for a DHT sensor
+transfer	intent	smooth	reduce noise with a mean of the newest sensor values
+transfer	intent	smooth	keep a sliding average of 31 analog readings
+transfer	intent	smooth	a ring of recent measurements for smoothing an ADC
+transfer	intent	hysteresis	separate turn on and turn off voltages for an indicator
+transfer	intent	hysteresis	a deadband to keep my LED from flickering
+transfer	intent	hysteresis	make a threshold alarm with hysteresis
+transfer	intent	tally	report a total for the number of button pushes
+transfer	intent	tally	make a tap counter for the switch
+transfer	intent	tally	count one press at a time
+transfer	intent	debounce	make my pushbutton ignore bouncing edges
+transfer	intent	debounce	recognize a press only once the contacts are steady
+transfer	intent	debounce	stop phantom clicks from a chattering switch
+transfer	intent	adc-scale	compute volts from a raw 9 bit measurement
+transfer	intent	adc-scale	map an ADC code to mV given its reference
+transfer	intent	adc-scale	scale readings from a fourteen bit converter
+transfer	intent	burst	five LED pulses without sleeping between transitions
+transfer	intent	burst	a finite nonblocking flash pattern that services a switch
+transfer	intent	burst	short pulses in microseconds with a limited repeat count
+transfer	timing	sample	acquire voltage from the input
+transfer	timing	sample	poll the analog channel
+transfer	timing	sample	get another ADC value
+transfer	timing	report	print the newest ADC measurements
+transfer	timing	report	write the smoothed reading to serial
+transfer	timing	report	log the sensor output
+transfer	timing	light	flash the board indicator
+transfer	timing	light	change the LED state
+transfer	timing	light	repeat the heartbeat signal
+transfer	timing	debounce	wait for steady contacts
+transfer	timing	debounce	switch stability time
+transfer	timing	debounce	debounce each push
+transfer	timing	on	time in the high state
+transfer	timing	on	keep the light lit
+transfer	timing	on	active on phase
+transfer	timing	off	keep the LED dark
+transfer	timing	off	duration at low level
+transfer	timing	off	time in the off phase
+transfer	revision	sample	let the sensor take a new reading every 62 ms now
+transfer	revision	sample	update the polling frequency
+transfer	revision	sample	change how often the converter captures a sample
+transfer	revision	report	adjust the printout interval
+transfer	revision	report	make serial output appear twice a second
+transfer	revision	report	log the measured values less often instead
+transfer	revision	window	make the rolling mean span 15 points
+transfer	revision	window	shorten the filter to the last 4 readings
+transfer	revision	window	now use a 6-sample smoothing buffer
+transfer	revision	light	retime the indicator flash
+transfer	revision	light	set a new LED pulse rate
+transfer	revision	light	switch the heartbeat to 4 Hz
+transfer	revision	band	use a tighter band for the alarm
+transfer	revision	band	change both activation voltages
+transfer	revision	band	revise the high and low thresholds for the indicator
+transfer	revision	debounce	set the stable time on my button to 7 milliseconds
+transfer	revision	debounce	adjust the delay for contact bounce
+transfer	revision	debounce	make the press settle over 90 ms
+transfer	revision	ambiguous	can we use 140 ms instead
+transfer	revision	ambiguous	give it a different interval
+transfer	revision	ambiguous	set that one to 2 Hz please
+transfer	revision	fresh	what is the syntax for a match expression
+transfer	revision	fresh	show me where to find my sketchbook
+transfer	revision	fresh	why is this borrow not allowed

@@ -2263,6 +2263,8 @@ impl App {
             });
             ui.add_space(3.0);
         }
+        // What is missing, Get ready can fetch: its card comes before the list.
+        self.get_ready_card(ui);
         // The folder of whoever uses this computer carries their name, and is long. What
         // was found inside it is said from there on, as "your user folder": shorter to
         // read, and a picture of this list then shows nobody's name. The whole of it is

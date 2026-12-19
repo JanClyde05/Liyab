@@ -4,8 +4,11 @@ use super::{board_note, clarify, count, number, reply, unsigned, Answer, Context
 use std::fmt::Write as _;
 use std::sync::OnceLock;
 
+mod adc;
 mod revision;
-pub(in crate::tutor) use revision::revise;
+pub(in crate::tutor) use adc::{AdcQuestion, resume_adc};
+pub(in crate::tutor) use revision::{revise, Pending};
+pub(super) use revision::predict as inspect_revision;
 
 const TIMING: &str = include_str!("../../../training/timing.tsv");
 const INTERVAL: &str = "Use a positive interval in ms or seconds, or a rate with a whole-millisecond period. I won't round a requested rate.";
@@ -130,7 +133,7 @@ fn quantities(words: &[String]) -> Vec<Quantity<'_>> {
     output
 }
 
-fn timing_role(phrase: &str) -> (&'static str, f64) {
+pub(super) fn timing_role(phrase: &str) -> (&'static str, f64) {
     static TIMING_MODEL: OnceLock<Router> = OnceLock::new();
     TIMING_MODEL
         .get_or_init(|| Router::fit(TIMING))
@@ -167,6 +170,12 @@ fn role_before(words: &[String]) -> Option<&'static str> {
                 | "toggling"
         )
     });
+    if has(clause, &["settle", "stabilize", "stabilizing"])
+        && has(clause, &["contacts", "button", "switch", "pushbutton"])
+        && verb.is_none()
+    {
+        return Some("debounce");
+    }
     let whole = timing_role(&clause.join(" "));
     let (name, score) = verb
         .map(|v| timing_role(v))
@@ -244,6 +253,9 @@ fn role_before(words: &[String]) -> Option<&'static str> {
                 "bounce",
                 "bouncing",
                 "chatter",
+                "settle",
+                "stabilize",
+                "stabilizing",
                 "stability",
                 "debounced",
                 "settling",
@@ -388,7 +400,7 @@ fn read_band(words: &[String], voltages: &[Quantity]) -> Parsed<Band> {
             .iter()
             .rposition(|w| matches!(w.as_str(), "above" | "below" | "over" | "under"));
         let (Some(on), Some(direction)) = (from, direction) else {
-            return Err(LIMITS);
+            return Err("I see two levels. Which action goes with each limit? Label them on above and off below, or the reverse, with units and a sampling interval.");
         };
         let value = q.mv()?;
         let turn_on = clause[on] == "on";
@@ -409,48 +421,6 @@ fn read_band(words: &[String], voltages: &[Quantity]) -> Parsed<Band> {
         low,
         above_on,
     })
-}
-
-fn analog_scale(words: &[String], fields: &[Quantity]) -> Parsed<Answer> {
-    let bits: Vec<_> = fields.iter().filter(|q| q.unit == Unit::Bits).collect();
-    let voltage: Vec<_> = fields
-        .iter()
-        .filter(|q| matches!(q.unit, Unit::V | Unit::Mv))
-        .collect();
-    let ([width], [reference]) = (&bits[..], &voltage[..]) else {
-        return Err("Give one ADC resolution and reference, such as 12-bit and 3.3 V. This calculation is for raw ADC counts, not milVolts().");
-    };
-    let n = unsigned(width.raw)
-        .filter(|n| (1..=24).contains(n))
-        .ok_or("Choose an unsigned resolution from 1 to 24 bits.")?;
-    let mv = reference.mv()?;
-    if mv == 0 || mv > 65_535 {
-        return Err("Give a positive reference in volts or millivolts.");
-    }
-    let top = (1u32 << n) - 1;
-    let mut raw = None;
-    for (index, token) in words.iter().enumerate() {
-        if fields.iter().any(|q| (q.start..q.end).contains(&index)) {
-            continue;
-        }
-        if token.starts_with(|c: char| c.is_ascii_digit() || c == '-') {
-            let number =
-                unsigned(token).ok_or("Use an unsigned raw count without a decimal point.")?;
-            if raw.replace(number).is_some() {
-                return Err("Give a single raw code to convert.");
-            }
-        }
-    }
-    let example = raw.unwrap_or(top);
-    let result = if example <= top {
-        let converted = (u64::from(example) * u64::from(mv) + u64::from(top / 2)) / u64::from(top);
-        format!("{example} counts give {converted} mV.")
-    } else {
-        format!("{example} exceeds the largest code {top}. The function returns None.")
-    };
-    let code = format!("fn to_mv(raw: u32) -> Option<u32> {{\n    if raw > {top} {{ return None; }}\n    let scaled = u64::from(raw) * {mv};\n    Some(((scaled + {round}) / {top}) as u32)\n}}\nprintln!(\"{{:?}}\", to_mv({example}));",round=top/2);
-    Ok(voiced_note("coach-convert", "Raw ADC count to millivolts",
-        format!("{result} Unsigned {n}-bit endpoint model: 0 to {top} maps to 0 to {mv} mV. Round to nearest. For a real pin use milVolts() directly. Check the input range and calibration."), code, "analog-input"))
 }
 
 // Reading the raw state matters here. Button::was_pressed() pauses for 20 ms
@@ -597,28 +567,22 @@ fn burst(
     {
         return Err("Give one count from 1 to 10000 for the board light, on and off durations, and whether to report button presses.");
     }
-    let button_requested = has(words, &["switch", "button", "pushbutton"]);
+    let button_requested = has(words, &["switch", "button", "pushbutton", "key"]);
     let mut high = None;
     let mut low = None;
     let mut debounce = None;
-    let mut previous = 0;
-    for &q in times {
+    let spans: Vec<_> = times.iter().map(|q| (q.start, q.end)).collect();
+    let labels = super::phase_labels(words, &spans).ok_or(super::NEED_PHASES)?;
+    for (&q, label) in times.iter().zip(labels) {
         if q.unit == Unit::Hz {
             return Err("For this burst give the on and off times instead of a frequency.");
         }
-        let next = words.get(q.end).map(String::as_str);
-        let label = match next {
-            Some("on" | "high" | "lit") => "on",
-            Some("off" | "low" | "dark") => "off",
-            Some("debounce") => "debounce",
-            _ => role_before(&words[previous..q.start]).unwrap_or("unknown"),
-        };
         let micro = q.micros(false)?;
         let old = match label {
             "on" => high.replace(micro),
             "off" => low.replace(micro),
             "debounce" if button_requested && micro % 1000 == 0 => debounce.replace(micro / 1000),
-            _ if times.len() == 1 && !button_requested => {
+            "both" if !button_requested => {
                 high = Some(micro);
                 low.replace(micro)
             }
@@ -627,7 +591,6 @@ fn burst(
         if old.is_some() {
             return Err("I found repeated phase labels. Give one on time and one off time.");
         }
-        previous = q.end;
     }
     let (Some(on), Some(off)) = (high, low) else {
         return Err("How long should the LED stay on and how long should it stay off?");
@@ -916,7 +879,7 @@ fn monitor(
     };
     let clocks = assign_clocks(words, times, true, heartbeat)?;
     let pause = has(words, &["pause", "resume", "pauses", "resumes"]);
-    let pressed = has(words, &["button", "pushbutton"]) || has(words, &["switch"]) && !alarm;
+    let pressed = has(words, &["button", "pushbutton", "key"]) || has(words, &["switch"]) && !alarm;
     if pause && !pressed || has(words, &["reset", "stop", "count", "alarm-off"]) {
         return Err("What should the button control? I can pause and resume measurements or report each press.");
     }
@@ -974,7 +937,7 @@ fn periodic_light(cx: &Context<'_>, words: &[String], times: &[Quantity]) -> Par
         .ok_or("Give one toggle interval, in milliseconds or seconds.")?;
     let switch = button(
         cx,
-        has(words, &["switch", "button", "pushbutton"]),
+        has(words, &["switch", "button", "pushbutton", "key"]),
         clocks.debounce,
         "println!(\"pressed\");",
     )?;
@@ -986,7 +949,7 @@ fn periodic_light(cx: &Context<'_>, words: &[String], times: &[Quantity]) -> Par
              format!("Toggle every {ms} ms. A full cycle takes {} ms.{} Replace the main loop after Board::start().",2*u64::from(ms),switch.advice),body,"every-so-often",false))
 }
 
-pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<Answer> {
+pub(super) fn solve(text: &str, words: &[String], cx: &Context<'_>, intent: &str) -> Option<Answer> {
     let fields = quantities(words);
     let times = fields
         .iter()
@@ -1015,7 +978,7 @@ pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<
     );
     let button = has(
         words,
-        &["button", "presses", "taps", "switch", "pushbutton"],
+        &["button", "presses", "taps", "switch", "pushbutton", "key"],
     );
     let concurrent = has(
         words,
@@ -1053,20 +1016,34 @@ pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<
                 "bouncing",
                 "chatter",
                 "debouncing",
+                "settle",
+                "stabilize",
+                "stabilizing",
             ],
         );
+    // Round 10: a supply is not a level to switch at. "20 WS2812 LED strips from a 24V power
+    // supply with buck converters" used to be asked for two alarm limits.
+    let supply = has(
+        words,
+        &[
+            "supply", "supplies", "psu", "adapter", "buck", "boost", "converter", "converters",
+            "regulator", "battery", "batteries", "charger", "powered", "power",
+        ],
+    );
+    // Round 11: two values compared are a question, not two limits. "5V vs 12V addressable
+    // LED efficiency" asks which is better, not when to switch a light.
+    let compare = has(
+        words,
+        &[
+            "vs", "versus", "compare", "compared", "comparison", "difference", "differences",
+        ],
+    );
     let alarm = !volts.is_empty()
-        && has(
+        && !compare
+        && (has(
             words,
-            &[
-                "above",
-                "below",
-                "threshold",
-                "thresholds",
-                "hysteresis",
-                "led",
-            ],
-        );
+            &["above", "below", "threshold", "thresholds", "hysteresis"],
+        ) || (has(words, &["led"]) && !supply));
     if has(words, &["dht22", "dht11", "dht"]) && !times.is_empty() {
         if has(words, &["dht22"])
             && times
@@ -1080,20 +1057,28 @@ pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<
     if has(words, &["websocket", "websockets"]) {
         return None;
     }
-    let as_voltage = analog
-        && fields.iter().any(|q| q.unit == Unit::Bits)
-        && has(
-            words,
-            &["reference", "convert", "converted", "scale", "raw"],
-        );
+    // Round 9: a question whose means is a part of the circuit ("just a capacitor",
+    // "Schmitt triggers in series") asks about hardware. A software program does not
+    // answer it; the teaching notes do, or she says that she has no note.
+    if has(
+        words,
+        &[
+            "capacitor", "capacitors", "schmitt", "resistor", "resistors", "rc", "hardware",
+            "circuit", "circuits", "transistor", "mosfet", "diode",
+        ],
+    ) {
+        return None;
+    }
+    if let Some(answer) = adc::solve(text, words, cx) {
+        return Some(answer);
+    }
     let numeric_gpio = words
         .iter()
         .any(|w| w.strip_prefix("gpio").and_then(unsigned).is_some());
     let monitor_request = (analog || alarm || (average && numeric_gpio))
         && (!times.is_empty()
             || alarm
-            || (average && has(words, &["samples", "readings", "sample", "window"])))
-        && !as_voltage;
+            || (average && has(words, &["samples", "readings", "sample", "window"])));
     let edge_counter = count_press
         && !blink
         && !monitor_request
@@ -1112,7 +1097,25 @@ pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<
     let n = count(words);
     let sequence = blink && n.is_some() && (concurrent || times.iter().any(|q| q.unit == Unit::Us));
     let periodic = blink && concurrent && !times.is_empty();
-    if !(monitor_request || as_voltage || edge_counter || sequence || periodic) {
+    // Missing actions and periods are not invitations to invent a program.
+    // Restrict these questions to task requests; explanatory notes still work.
+    let action = !has(words, &["explain", "what", "why", "lesson", "example", "meaning", "library"]);
+    if times.is_empty() && fields.is_empty() && action && n.is_none() {
+        if blink && button && has(words, &["poll", "check", "polling", "checking", "reading", "periodically"]) {
+            return Some(clarify("What toggle interval should the LED use? Should a button press be reported or control the light?"));
+        }
+        if analog && has(words, &["sample", "read", "measure", "measurements", "readings"])
+            && has(words, &["log", "print", "report", "publish", "output"])
+            && has(words, &["periodically", "often", "separately", "slower", "faster", "independently", "schedule"]) {
+            return Some(clarify("Which sample interval and which report interval? Give each in ms or seconds."));
+        }
+        if button && has(words, &["chattering", "chatter", "noisy", "phantom", "false", "glitches", "erratic"])
+            && has(words, &["stop", "avoid", "ignore", "prevent", "filter", "remove", "reduce"])
+            && !edge_counter {
+            return Some(clarify("How long should the button stay stable for debounce? What should happen once per press?"));
+        }
+    }
+    if !(monitor_request || edge_counter || sequence || periodic) {
         return None;
     }
     if !cx.board.can_build() {
@@ -1127,9 +1130,7 @@ pub(super) fn solve(words: &[String], cx: &Context<'_>, intent: &str) -> Option<
     if monitor_request && n.is_some() && blink {
         return Some(clarify("A finite burst and a continuous monitor need a stop policy. Which should keep running?"));
     }
-    let result = if as_voltage {
-        analog_scale(words, &fields)
-    } else if monitor_request {
+    let result = if monitor_request {
         monitor(cx, words, &times, &volts)
     } else if edge_counter {
         tally(cx, words, &times)
@@ -1146,139 +1147,14 @@ mod tests {
     use super::*;
     use crate::{boards, tutor};
 
-    fn exercise(model: &str, prompts: &[(&str, &str)], rate: bool) {
-        let mut correct = 0;
-        let training = if rate { TIMING } else { super::super::CORPUS };
-        let mut unique = std::collections::BTreeSet::new();
-        for &(wanted, phrase) in prompts {
-            assert!(unique.insert(phrase.to_lowercase()));
-            assert!(!training.lines().any(|line| line
-                .split_once('\t')
-                .is_some_and(|(_, s)| s.eq_ignore_ascii_case(phrase))));
-            let (label, score) = if rate {
-                timing_role(phrase)
-            } else {
-                super::super::route(phrase)
-            };
-            if label == wanted {
-                correct += 1;
-            } else {
-                println!("{model} miss {wanted} -> {label} at {score:.2}: {phrase}");
-            }
-        }
-        println!("{model} holdout: {correct}/{}", prompts.len());
-        assert!(
-            correct * 100 >= prompts.len() * 85,
-            "{model} accuracy below review threshold"
-        );
-    }
-
     #[test]
     fn new_intent_holdout() {
-        exercise(
-            "extended",
-            &[
-                ("smooth", "Can you reduce noise with a running mean?"),
-                (
-                    "smooth",
-                    "Smooth the incoming analog stream with the last 7 values",
-                ),
-                (
-                    "smooth",
-                    "ADC rolling average from sixteen recent measurements",
-                ),
-                (
-                    "smooth",
-                    "mean of the latest sensor readings over a moving window",
-                ),
-                (
-                    "hysteresis",
-                    "avoid LED flicker by using a pair of trip levels",
-                ),
-                (
-                    "hysteresis",
-                    "Switch on and off at different voltage limits",
-                ),
-                ("hysteresis", "threshold indicator with a dead band"),
-                ("hysteresis", "control the status light via hysteresis"),
-                ("tally", "keep count of my button taps"),
-                ("tally", "cumulative number of clicks on serial"),
-                ("tally", "track presses with a switch counter"),
-                ("tally", "add up each distinct press"),
-                ("debounce", "bouncing button triggers several events"),
-                ("debounce", "handle noisy contacts on a key"),
-                ("debounce", "let the switch stabilize without blocking"),
-                ("debounce", "debounce a tactile input with elapsed time"),
-                ("adc-scale", "derive millivolts from a 12-bit code"),
-                ("adc-scale", "ADC count into voltage conversion"),
-                (
-                    "adc-scale",
-                    "convert a raw count using 2500 mV as reference",
-                ),
-                ("adc-scale", "scale my 14 bit readings from the converter"),
-                ("burst", "a burst of 12 flashes while staying responsive"),
-                ("burst", "state machine for a nonblocking pulse train"),
-                ("burst", "finite blink pattern without delay"),
-                (
-                    "burst",
-                    "short microsecond pulses while checking the button",
-                ),
-                (
-                    "station",
-                    "independent periods for sampling and logging a knob",
-                ),
-                (
-                    "station",
-                    "read my analog sensor fast and report on a slower timer",
-                ),
-                (
-                    "station",
-                    "periodic ADC reports and heartbeat led on separate schedules",
-                ),
-                ("other", "what does a compiler warning mean"),
-                ("other", "show me how to open the breakpoint menu"),
-                ("other", "where is my sketch saved on disk"),
-                ("other", "explain the type of a mutable borrow"),
-                ("other", "can I step out of a function"),
-            ],
-            false,
-        );
+        super::super::review("extended", "intent", super::super::CORPUS, 32, 30);
     }
 
     #[test]
     fn timing_role_holdout() {
-        exercise(
-            "role",
-            &[
-                ("sample", "sample the knob"),
-                ("sample", "read analog voltage"),
-                ("sample", "poll my adc"),
-                ("sample", "take another measurement"),
-                ("sample", "measure potentiometer input"),
-                ("report", "print to the monitor"),
-                ("report", "report average"),
-                ("report", "log those samples"),
-                ("report", "show total"),
-                ("report", "display my voltage"),
-                ("light", "flash the lamp"),
-                ("light", "led heartbeat"),
-                ("light", "blink my light"),
-                ("light", "toggle status"),
-                ("light", "pulse my led"),
-                ("debounce", "debouncing the button"),
-                ("debounce", "debounce switch contact"),
-                ("debounce", "stable input time"),
-                ("debounce", "require a stable button"),
-                ("debounce", "settling interval"),
-                ("on", "stays on"),
-                ("on", "active high"),
-                ("on", "light stays lit"),
-                ("off", "stays off"),
-                ("off", "keep it dark"),
-                ("off", "low time"),
-            ],
-            true,
-        );
+        super::super::review("roles", "timing", TIMING, 26, 25);
     }
 
     fn ask(request: &str, board: &str) -> Answer {
@@ -1292,6 +1168,25 @@ mod tests {
                 lesson: None,
             },
         )
+    }
+
+    #[test]
+    fn resolution_is_not_a_voltage_reference() {
+        for board in ["esp32-c3-supermini", "rp2040-zero"] {
+            for request in [
+                "What voltage is ADC count 301 at 10 bits?",
+                "What is the voltage for raw count 345 with 12 bit resolution?",
+                "Convert ADC code 100 to millivolts",
+                "What is the voltage for count 510 at 11 bit resolution with a 2.5 V reference every 100 ms?",
+            ] {
+                let answer = ask(request, board);
+                assert!(answer.also.contains("reference") && answer.more.is_empty(), "{answer:?}");
+                assert!(answer.practice.is_none() && !answer.put);
+            }
+            let result = ask("What voltage is count 301 at 10 bit resolution with a 2.5 V reference?", board);
+            assert!(result.also.contains("301 counts give 736 mV."), "{result:?}");
+            assert!(result.also.contains("endpoint model") && !result.put);
+        }
     }
 
     #[test]
@@ -1313,6 +1208,14 @@ mod tests {
             assert!(!body.contains("wait_ms(") && !body.contains("was_pressed()"));
             assert!(!reply.put && reply.practice.is_some());
         }
+    }
+
+    #[test]
+    fn stabilizing_contacts_uses_the_requested_time_without_a_delay() {
+        let answer = ask("Let the button stabilize for 37 ms without blocking", "esp32-c3-supermini");
+        assert!(answer.more.contains("raw != stable"));
+        assert!(answer.more.contains("wrapping_sub(changed) >= 37"));
+        assert!(!answer.more.contains("wait_ms("));
     }
 
     #[test]
@@ -1377,5 +1280,37 @@ mod tests {
         assert!(pixel.more.contains("color(0, 0, 64)"));
         let wrong_board = ask("Set a NeoPixel to red at 25% brightness", "pico");
         assert!(wrong_board.practice.is_none() && wrong_board.show_board);
+    }
+
+    /// Round 10: a supply voltage is not a level to switch at. A voltage beside an LED asks
+    /// for two limits only when nothing says that it powers the circuit, or when a word
+    /// says that it is a level.
+    #[test]
+    fn a_supply_voltage_is_not_an_alarm_level() {
+        let c3 = "esp32-c3-supermini";
+        for request in [
+            "Running 10 LED strips from a 24V power supply with buck converters",
+            "power my LED strip from a 12 V adapter",
+        ] {
+            let reply = ask(request, c3);
+            assert_ne!(reply.title, "One detail first", "{request}: {reply:?}");
+            assert!(!reply.also.contains("two distinct limits"), "{request}: {reply:?}");
+        }
+        for request in [
+            "turn on the LED when the voltage goes above 3 V",
+            "light the LED when the battery voltage drops below 3.3 V",
+            "turn the LED on at 2 V",
+        ] {
+            let reply = ask(request, c3);
+            assert_eq!(reply.title, "One detail first", "{request}: {reply:?}");
+            assert!(reply.also.contains("two distinct limits"), "{request}: {reply:?}");
+            assert!(reply.practice.is_none() && !reply.put);
+        }
+        // Round 11: two values compared are a question, not two limits.
+        for request in ["12V vs 24V LED strip efficiency", "compare a 5 V and a 12 V LED strip"] {
+            let reply = ask(request, c3);
+            assert_ne!(reply.title, "One detail first", "{request}: {reply:?}");
+            assert!(reply.practice.is_none() && !reply.put, "{request}: {reply:?}");
+        }
     }
 }

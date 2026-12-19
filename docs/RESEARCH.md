@@ -5,6 +5,16 @@ into this, so we can not miss any information to teach", and to "log all of them
 that log, in the order the questions came up. `docs/CURRICULUM.md` has what it means for the
 lessons, `docs/PLAN.md` what it means for the work, `docs/DESIGN.md` what it means for the screen.
 
+**AI research, updated 17 December 2026.** The [portable training handbook](research/README.md)
+indexes Lia's distillation and verification experiments, including negative results,
+source references, a protocol for other assistants and a separate vehicle counting
+proposal. [Round 8](research/18-lia-numeric-reliability.md) records controlled
+knowledge distillation trials, paired errors, numerical oracles and a separate
+wording test. It builds on [round 7](research/16-lia-training-and-transfer.md).
+The [63-source bibliography](research/ai-references.bib) separates reading from
+project measurements. The [VIBE counter design](research/17-camera-counting.md) has only
+synthetic scoring tests, not camera results.
+
 ## 0. How this was checked
 
 Two kinds of source were used, and they are not worth the same.

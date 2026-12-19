@@ -42,7 +42,7 @@ step 3
 wait 0.6
 expect bar Choose Tools, Auto format, or press Ctrl+T.
 do format
-wait 3.0
+wait-format
 expect editor     let pause = 250;
 expect bar The sketch was tidied by rustfmt
 expect lesson the-tools-menu, step 3 of 11; what it asks is done

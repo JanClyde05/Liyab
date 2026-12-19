@@ -2,10 +2,11 @@
 //! The model chooses an intent. Checked slots and Rust builders, not predicted
 //! tokens, determine code. Never train on arbitrary student input.
 mod planner;
+mod units;
 
-pub(super) use planner::{revise, Monitor};
+pub(super) use planner::{AdcQuestion, Monitor, Pending, resume_adc, revise};
 
-use super::{begun, Answer, Context, Manner};
+use super::{Answer, Context, Manner, begun};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
@@ -25,54 +26,434 @@ fn tokens(text: &str) -> Vec<String> {
         .collect()
 }
 
-fn features(text: &str) -> BTreeSet<String> {
+/// Spellings that mean the same thing to the router. `Some(None)` drops a filler
+/// word. `None` means the word is not in this table.
+fn synonym(word: &str) -> Option<Option<&'static str>> {
+    Some(Some(match word {
+        "a" | "an" | "the" | "please" | "this" | "i" | "my" | "in" | "for" | "of" => return Some(None),
+        "blinks" | "blinking" | "flashing" | "flashes" | "flash" => "blink",
+        "pixel" | "neopixel" | "ws2812" | "rgb" => "pixel",
+        "milliseconds" | "millisecond" | "milsec" => "ms",
+        "websockets" => "websocket",
+        "knob" | "adc" | "potentiometer" => "analog",
+        "button" | "pushbutton" | "switch" => "button",
+        "hexadecimal" => "hex",
+        "meter.milamps" | "milliamps" | "ma" => "milamps",
+        "meter.microamps" | "ua" => "microamps",
+        "light" | "lamp" => "led",
+        "toggling" | "toggles" => "toggle",
+        "logging" => "log",
+        "printing" | "printed" => "print",
+        "sampling" | "measurements" | "samples" | "measure" => "sample",
+        "mean" | "averaging" | "smoothed" | "smoothing" => "average",
+        "keys" | "key" => "key",
+        "reading" | "readings" => "read",
+        "bouncing" | "chatter" | "debouncing" | "debounced" => "debounce",
+        "clicked" | "click" | "clicks" | "presses" | "taps" => "press",
+        "reporting" | "reports" => "report",
+        "millivolt" | "millivolts" => "mv",
+        _ => return None,
+    }))
+}
+
+/// What the table gives a regular inflection of one of its own words: "chatters"
+/// and "chattered" mean what "chatter" means, "reported" what "report" means. Only
+/// a stem that the table already knows, as a spelling or as a meaning, is taken.
+/// An unknown word is never cut down to a known one by accident: "pass" is not "pas".
+fn inflected(word: &str) -> Option<&'static str> {
+    const MEANINGS: &[&str] = &[
+        "blink", "pixel", "websocket", "analog", "button", "toggle", "log", "print", "sample",
+        "average", "key", "read", "debounce", "press", "report",
+    ];
+    if word.len() < 5 || !word.bytes().all(|b| b.is_ascii_lowercase()) {
+        return None;
+    }
+    let mut stems = Vec::new();
+    for (suffix, restore) in [("es", ""), ("s", ""), ("ing", ""), ("ing", "e"), ("ed", ""), ("ed", "e"), ("d", "")] {
+        if let Some(stem) = word.strip_suffix(suffix) {
+            if stem.len() >= 3 {
+                stems.push(format!("{stem}{restore}"));
+            }
+        }
+    }
+    stems.iter().find_map(|stem| match synonym(stem) {
+        Some(Some(meaning)) => Some(meaning),
+        Some(None) => None,
+        None => MEANINGS.iter().find(|m| **m == stem.as_str()).copied(),
+    })
+}
+
+fn features(text: &str, intent: bool) -> BTreeSet<String> {
     let words = tokens(text);
     let mut out = BTreeSet::new();
-    let mut last = "";
+    let mut last = String::new();
     for token in &words {
-        let word = match token.as_str() {
-            "a" | "an" | "the" | "please" | "this" | "i" | "my" | "in" | "for" | "of" => continue,
-            "blinks" | "blinking" | "flashing" | "flashes" | "flash" => "blink",
-            "pixel" | "neopixel" | "ws2812" | "rgb" => "pixel",
-            "milliseconds" | "millisecond" | "milsec" => "ms",
-            "websockets" => "websocket",
-            "knob" | "adc" | "potentiometer" => "analog",
-            "button" | "pushbutton" | "switch" => "button",
-            "hexadecimal" => "hex",
-            "meter.milamps" | "milliamps" | "ma" => "milamps",
-            "meter.microamps" | "ua" => "microamps",
-            "light" | "lamp" => "led",
-            "toggling" | "toggles" => "toggle",
-            "logging" => "log",
-            "printing" | "printed" => "print",
-            "sampling" | "measurements" | "samples" | "measure" => "sample",
-            "mean" | "averaging" | "smoothed" | "smoothing" => "average",
-            "keys" | "key" => "key",
-            "reading" | "readings" => "read",
-            "bouncing" | "chatter" | "debouncing" | "debounced" => "debounce",
-            "clicked" | "click" | "clicks" | "presses" | "taps" => "press",
-            "reporting" | "reports" => "report",
-            "millivolt" | "millivolts" => "mv",
-            n if n.starts_with(|c: char| c.is_ascii_digit()) => "#",
-            word => word,
+        let word = match synonym(token) {
+            Some(None) => continue,
+            Some(Some(meaning)) => meaning.to_owned(),
+            None if token.starts_with(|c: char| c.is_ascii_digit()) => "#".to_owned(),
+            None => token.clone(),
         };
-        out.insert(word.to_owned());
+        out.insert(word.clone());
         if !last.is_empty() {
             out.insert(format!("{last} {word}"));
         }
         last = word;
     }
+    add_cues(&words, &mut out, intent);
     out
+}
+
+const NUMBER_WORDS: &str = "one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty fifty hundred";
+
+fn is_amount(word: &str) -> bool {
+    word.starts_with(|c: char| c.is_ascii_digit())
+        || NUMBER_WORDS.split_ascii_whitespace().any(|n| n == word)
+}
+
+/// How many separate rates a request states: "50 measurements per second", "every
+/// 2 seconds", "at 4 Hz", "ten times a second". Two of them are two schedules.
+fn stated_rates(words: &[String]) -> usize {
+    const UNITS: &str = "second seconds sec secs minute minutes min hour hours ms millisecond milliseconds s";
+    let unit = |w: Option<&String>| w.is_some_and(|w| UNITS.split_ascii_whitespace().any(|u| u == w));
+    let mut rates = 0;
+    for (at, word) in words.iter().enumerate() {
+        let next = words.get(at + 1);
+        let rate = match word.as_str() {
+            "per" => unit(next),
+            "every" => true,
+            "hz" | "hertz" => at > 0 && is_amount(&words[at - 1]),
+            "times" => next.is_some_and(|w| w == "a") && unit(words.get(at + 2)),
+            w => w.ends_with("hz") && w.len() > 2 && w.starts_with(|c: char| c.is_ascii_digit()),
+        };
+        rates += usize::from(rate);
+    }
+    rates
+}
+
+/// A number that counts the flashes themselves: "six LED flashes", "4 short pulses".
+/// "for two seconds" counts seconds, not flashes, and does not make a sequence finite.
+fn counted_events(words: &[String]) -> bool {
+    const EVENTS: &str = "flashes flash blinks blink pulses pulse toggles blips";
+    words.iter().enumerate().any(|(at, word)| {
+        (is_amount(word) && word != "one")
+            && words[at + 1..]
+                .iter()
+                .take(3)
+                .any(|w| EVENTS.split_ascii_whitespace().any(|e| e == w))
+            && !words[at + 1..]
+                .iter()
+                .take_while(|w| !EVENTS.split_ascii_whitespace().any(|e| e == *w))
+                .take(3)
+                .any(|w| matches!(w.as_str(), "second" | "seconds" | "ms" | "minutes" | "hz" | "per" | "every"))
+    })
+}
+
+// Sparse interaction terms, not labels or commands. Fit their weights on the
+// same training split as the words. The checker can remove them for ablations.
+fn add_cues(words: &[String], out: &mut BTreeSet<String>, intent: bool) {
+    let terms: BTreeSet<_> = words.iter().chain(out.iter()).map(String::as_str).collect();
+    let has = |list: &str| list.split_ascii_whitespace().any(|s| terms.contains(s));
+    let light = has("led pulse pulses blink heartbeat toggle indicator blinker train");
+    let finite = has(
+        "burst finite bounded sequence pulses train times once twice thrice count repeat stop limit finish phases",
+    ) || (has("blink pulses pulse")
+        && has("two three four five six seven eight nine ten twelve")
+        && !has("seconds second ms duration hertz hz"));
+    let concurrent = has(
+        "while during still asynchronous asynchronously responsive nonblocking without no polling concurrently parallel elapsed microsecond microseconds",
+    ) || terms.contains("state machine");
+    let contact = has(
+        "steady debounce stability stabilization stable stabilize stabilise bounce bounces settling settle contact contacts chatter",
+    );
+    let limits = has(
+        "threshold thresholds boundaries hysteresis band cutoff cutoffs limits deadband trigger alarm trip",
+    ) || (has("above below") && has("mv voltage volts v"));
+    // In 'log sensor readings', readings are the object, not a second clock.
+    let output = has(
+        "report print output log display displays emit write publish console send serial show transmit readout",
+    ) && !has("pin high low")
+        && !(light && has("show") && !has("display log serial print report"));
+    let sample = has(
+        "sample sampled conversion conversions measurement analog poll polling acquisition acquire capture collect measure measuring sensor",
+    );
+    // The verb in 'what does ... mean?' isn't a moving average.
+    let definition = has("does do did would could will") && words.iter().any(|s| s == "mean");
+    let aggregate = !definition
+        && (has("window average averaging smooth smoothing mean rolling")
+            || words
+                .iter()
+                .any(|w| w.ends_with("-sample") || w.ends_with("-point")));
+    let generic = has("ms seconds s us second hz interval period time rate timer")
+        && !(light || contact || sample || output || aggregate || limits || has("button"));
+    // Object and action together distinguish a polling loop from two jobs.
+    // Keep these additions separable from the round 6 vector for replay.
+    let key = has("key keys button switch keypress keypresses pushbutton");
+    let analog = has("analog sensor voltage conversion conversions acquisition measurement");
+    let write =
+        output || has("printout printouts readouts shown printed logs logging console terminal");
+    let read =
+        has("read sample measure acquire conversion conversions collect measurement measurements");
+    let changing = has(
+        "both pair different rates another time clocks timers often slower slowly frequently less faster fast separate schedules meanwhile cadence",
+    );
+    let numbers = has("format binary hex octal digits width hexadecimal signed decimal padding");
+    let noise = has(
+        "noise noisy chattering ghost phantom false spurious duplicate extra bounce chatter bouncing debounce",
+    );
+    let pair = has("thresholds limits voltages boundaries cutoffs")
+        || (has("pair both two high low upper lower") && has("levels voltage points alarm trip"));
+    let checking = key
+        || has(
+            "input poll polling parallel check concurrently tasks responsive checking watching while during",
+        );
+    let acquire = has("acquisition sample poll capture read")
+        && has("timer interval ms rate hz period s cadence");
+    let bright = has("high on lit bright active");
+    let dark = has("low off dark unlit inactive");
+    // Resolution can describe an integer, a timer or an ADC. Learn the joint
+    // evidence for a physical scale separately from the programming vocabulary.
+    // Keep the original lexical and cue features unchanged for historical fits.
+    let resolution = has("bit bits resolution depth precision")
+        || words
+            .iter()
+            .any(|w| w.ends_with("-bit") || w.ends_with("-bits"));
+    let voltage = has("volt volts mv voltage millivolts potential vref full-scale")
+        || words.iter().any(|w| {
+            w.strip_suffix('v').is_some_and(|s| {
+                let value = s.strip_suffix('m').unwrap_or(s);
+                value.starts_with(|c: char| c.is_ascii_digit())
+            })
+        });
+    let count_word =
+        has("count counts code codes register digital reading raw digitized steps result");
+    let scale = has("reference vref full-scale scale converter adc conversion");
+    let types = has(
+        "rust compiler iterator iterators string parse type result byte bytes cast vector unwrap trait option array",
+    );
+    let flags = [
+        (
+            "@8:code-voltage",
+            intent && count_word && voltage && !limits,
+        ),
+        (
+            "@8:voltage-scale",
+            intent && voltage && (resolution || scale) && !limits,
+        ),
+        (
+            "@8:signal-width",
+            intent && resolution && (analog || has("adc converter vref")) && !numbers,
+        ),
+        (
+            "@8:types",
+            intent && types && !voltage && !has("format print hex binary octal digits"),
+        ),
+        (
+            "@8:radix",
+            intent
+                && numbers
+                && has("hex binary octal digits padding hexadecimal padded")
+                && !voltage,
+        ),
+        ("@7:key-loop", light && key && !analog && !finite),
+        ("@7:dispatch", analog && write && read && !numbers),
+        (
+            "@7:cadences",
+            write && (read || analog) && changing && !numbers,
+        ),
+        (
+            "@7:edge-noise",
+            noise
+                && (key || has("press contacts contact edges events taps"))
+                && !has("count tally increment total counter accumulate"),
+        ),
+        (
+            "@7:publish",
+            write && !numbers && !light && !has("high low pin waveform dark unlit off on"),
+        ),
+        ("@7:boundaries", pair),
+        (
+            "@7:sense-and-drive",
+            analog && light && !has("above below thresholds alarm hysteresis mv"),
+        ),
+        ("@7:limited-and-input", light && finite && checking),
+        ("@7:bounded-switch", light && finite && key),
+        (
+            "@7:ide",
+            has(
+                "appearance editor font shortcut debugger breakpoint compiler library lessons menu typeface",
+            ),
+        ),
+        ("@7:read-clock", acquire && !write && !aggregate && !limits),
+        ("@7:dark", dark && !bright),
+        ("@7:bright", bright && !dark),
+        (
+            "@7:concurrent-acquisition",
+            light
+                && analog
+                && (checking || has("independent independently alongside simultaneous")),
+        ),
+        ("@finite-async", light && finite && concurrent),
+        ("@periodic-async", light && !finite && concurrent),
+        ("@repeat", light && finite && !concurrent),
+        ("@light", light && !has("high low dark on off lit")),
+        ("@output", output),
+        ("@sample", sample && !output),
+        (
+            "@sensor-light",
+            light
+                && has("analog sensor voltage")
+                && (aggregate || has("read log print sample independently jobs polling")),
+        ),
+        ("@aggregate", aggregate),
+        ("@contacts", contact),
+        ("@limits", limits),
+        ("@generic-clock", generic),
+        (
+            "@question",
+            has("explain why who what which where does tutorial")
+                && !has("often many frequently long"),
+        ),
+        ("@current", has("current microamps milamps milliamp meter")),
+        (
+            "@cycles",
+            light && (has("frequency hertz hz") || words.iter().any(|w| w.ends_with("hz"))),
+        ),
+        (
+            "@decimal-method",
+            has("dec") || words.iter().any(|w| w.contains(".dec")),
+        ),
+        (
+            "@count-events",
+            has("key button press activations")
+                && has("count tally total visits accumulate counter number increment"),
+        ),
+        (
+            "@resolution",
+            has("analog converter counts raw")
+                && (has("bit bits resolution reference scale convert code")
+                    || words.iter().any(|w| w.ends_with("-bit"))),
+        ),
+        (
+            "@high",
+            !output && !limits && has("on high active bright lit"),
+        ),
+        ("@low", !output && !limits && has("off low inactive dark")),
+    ];
+    // Round 9. Added beside the earlier cues, never in place of them, so that every
+    // historical fit can still be replayed by removing the "@9:" terms.
+    let lemmas: BTreeSet<&str> = words.iter().filter_map(|w| inflected(w)).collect();
+    let lemma = |list: &str| list.split_ascii_whitespace().any(|s| lemmas.contains(s));
+    // A regular inflection means what its stem means: "chatters", "bounces".
+    let contacts = "steady debounce stability stabilization stable stabilize stabilise bounce bounces settling settle contact contacts chatter";
+    const SYMPTOMS: &str = "noise noisy chatter chattering ghost phantom false spurious duplicate extra bounce bouncing glitch flicker";
+    let symptom = words.iter().any(|word| {
+        let forms = [
+            Some(word.as_str()),
+            word.strip_suffix("es"),
+            word.strip_suffix('s'),
+            word.strip_suffix("ed"),
+            word.strip_suffix('d'),
+        ];
+        forms
+            .into_iter()
+            .flatten()
+            .any(|form| SYMPTOMS.split_ascii_whitespace().any(|s| s == form))
+    });
+    // Two stated rates with a measurement and a report are two schedules.
+    let rates = stated_rates(words);
+    let counted = light && counted_events(words);
+    let extra = [
+        ("@9:contacts", contact || lemma(contacts)),
+        // A symptom of the contacts, in any regular inflection. "Debounced" names the
+        // remedy, and a counter of debounced presses is still a counter.
+        (
+            "@9:edge-noise",
+            symptom
+                && (key || has("press contacts contact edges events taps"))
+                && !has("count tally increment total counter accumulate"),
+        ),
+        ("@9:cadences", write && (read || analog) && (changing || rates >= 2) && !numbers),
+        // A finite light sequence with no other work: no input is checked meanwhile.
+        ("@9:repeat", light && (finite || counted) && !concurrent && !checking),
+        // The same counted sequence while other work goes on.
+        ("@9:finite-async", light && (finite || counted) && concurrent),
+        // Round 10: the case the older finite rule missed. Supersedes two older cues.
+        ("@10:counted-async", counted && concurrent && !finite),
+        // Round 10: the defining property of a burst, a finite sequence while other work goes
+        // on, whether or not the request names an LED ("a short high and low sequence seven
+        // times while looking for switch input"). The light cues above all need a light word.
+        (
+            "@10:finite-concurrent",
+            finite
+                && (concurrent || checking)
+                && !analog
+                && !has("count tally increment total counter accumulate"),
+        ),
+    ];
+    for (term, present) in flags {
+        if present {
+            out.insert(term.into());
+        }
+    }
+    if intent {
+        for (term, present) in extra {
+            if present {
+                out.insert(term.into());
+            }
+        }
+    }
+}
+
+/// Round 10: versioned features. A newer cue may supersede older ones that state a wrong
+/// fact for the same sentence. The export keeps every term, so each historical fit still
+/// replays; only the current model leaves out what is superseded. Mirrored in
+/// tools/lia_study.py (SUPERSEDES), and the verifier checks that both agree.
+const SUPERSEDES: &[(&str, &[&str])] = &[
+    // A counted sequence beside a time unit, with concurrent work: the older cues assumed no
+    // count and called it a periodic light.
+    ("@10:counted-async", &["@periodic-async", "@7:key-loop"]),
+];
+
+fn effective(mut terms: BTreeSet<String>) -> BTreeSet<String> {
+    for (newer, older) in SUPERSEDES {
+        if terms.contains(*newer) {
+            for term in *older {
+                terms.remove(*term);
+            }
+        }
+    }
+    terms
+}
+
+/// Round 10: reviewed label corrections. The training files are never edited, because their
+/// prefixes replay rounds 6 to 8. The current fit uses the corrected label.
+const CORRECTIONS: &str = include_str!("../../training/corrections.tsv");
+
+/// The corrected label of a training row, when a reviewed correction applies to it.
+#[doc(hidden)]
+pub fn corrected_label(task: &str, original: &str, query: &str) -> Option<&'static str> {
+    CORRECTIONS
+        .lines()
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(|line| line.split('\t').collect::<Vec<_>>())
+        .find(|fields| fields.len() == 5 && fields[0] == task && fields[3] == query)
+        .map(|fields| {
+            assert_eq!(fields[1], original, "a correction names the wrong original label: {query}");
+            fields[2]
+        })
 }
 
 // A normalized class centroid in the space of words and adjacent word pairs.
 // Rare features carry more information than common words such as 'how'.
-struct Router {
+// Numeric job cues belong only to the task classifier. They must not
+// move the separate centroids for time roles or follow-up edits.
+struct Router<const INTENT: bool = false> {
     weights: BTreeMap<String, f64>,
     centers: BTreeMap<&'static str, BTreeMap<String, f64>>,
 }
 
-impl Router {
+impl<const INTENT: bool> Router<INTENT> {
     fn fit(training: &'static str) -> Self {
         let mut centers = BTreeMap::<&str, BTreeMap<String, f64>>::new();
         let mut weights = BTreeMap::<String, f64>::new();
@@ -82,9 +463,14 @@ impl Router {
             .filter(|s| !s.is_empty() && !s.starts_with('#'))
         {
             let (label, query) = line.split_once('\t').expect("intent and question");
+            let label = if INTENT {
+                corrected_label("intent", label, query).unwrap_or(label)
+            } else {
+                label
+            };
             let row = centers.entry(label).or_default();
             n += 1.0;
-            for term in features(query) {
+            for term in effective(features(query, INTENT)) {
                 *weights.entry(term.clone()).or_default() += 1.0;
                 *row.entry(term).or_default() += 1.0;
             }
@@ -105,7 +491,7 @@ impl Router {
     }
 
     fn predict(&self, text: &str) -> (&'static str, f64) {
-        let sample = features(text);
+        let sample = effective(features(text, INTENT));
         let length = sample
             .iter()
             .filter_map(|w| self.weights.get(w))
@@ -128,8 +514,61 @@ impl Router {
 }
 
 fn route(text: &str) -> (&'static str, f64) {
-    static MODEL: OnceLock<Router> = OnceLock::new();
+    static MODEL: OnceLock<Router<true>> = OnceLock::new();
     MODEL.get_or_init(|| Router::fit(CORPUS)).predict(text)
+}
+
+/// Inspection for the offline checker. Use the same fitted models and exact
+/// normalization as Ask. Scores are cosine similarities, not probabilities.
+#[doc(hidden)]
+pub fn inspect_route(task: &str, phrase: &str) -> Option<(&'static str, f64, BTreeSet<String>)> {
+    let (label, score) = match task {
+        "intent" => route(phrase),
+        "timing" => planner::timing_role(phrase),
+        "revision" => planner::inspect_revision(phrase),
+        _ => return None,
+    };
+    Some((label, score, features(phrase, task == "intent")))
+}
+
+/// Historical probes are regressions, not blind release evidence. Keep the
+/// original denominators and no fewer matches than before the review.
+#[cfg(test)]
+fn review(group: &str, task: &str, training: &str, size: usize, minimum: usize) {
+    let train: BTreeSet<_> = training
+        .lines()
+        .filter(|s| !s.is_empty() && !s.starts_with('#'))
+        .map(|s| s.split_once('\t').unwrap().1.to_lowercase())
+        .collect();
+    let mut seen = BTreeSet::new();
+    let mut hits = 0;
+    for line in include_str!("../../evaluation/routing.tsv").lines() {
+        if line.starts_with('#') {
+            continue;
+        }
+        let mut fields = line.split('\t');
+        if fields.next() != Some(group) {
+            continue;
+        }
+        assert_eq!(fields.next(), Some(task));
+        let wanted = fields.next().unwrap();
+        let phrase = fields.next().unwrap();
+        assert!(fields.next().is_none());
+        assert!(!train.contains(&phrase.to_lowercase()));
+        assert!(seen.insert(phrase.to_lowercase()));
+        let (label, score, _) = inspect_route(task, phrase).unwrap();
+        if wanted == label {
+            hits += 1;
+        } else {
+            println!("{group} miss {wanted} -> {label} at {score:.2}: {phrase}");
+        }
+    }
+    println!("{group}: {hits}/{}", seen.len());
+    assert_eq!(seen.len(), size);
+    assert!(
+        hits >= minimum,
+        "{group}: fewer matches than the historical baseline"
+    );
 }
 
 fn unsigned(word: &str) -> Option<u32> {
@@ -156,25 +595,70 @@ fn number(word: &str) -> Option<u32> {
     }
 }
 
+fn counts(words: &[String]) -> impl Iterator<Item = u32> + '_ {
+    words.iter().enumerate().filter_map(|(at, token)| {
+        let follows = words.get(at + 1).map(String::as_str);
+        if matches!(token.as_str(), "once" | "twice")
+            || matches!(follows, Some("times" | "blinks" | "flashes" | "pulses"))
+        {
+            number(token)
+        } else {
+            None
+        }
+    })
+}
+
 fn count(words: &[String]) -> Option<u32> {
-    words
-        .windows(2)
-        .find_map(|pair| {
-            matches!(pair[1].as_str(), "times" | "blinks" | "flashes" | "pulses")
-                .then(|| number(&pair[0]))
-                .flatten()
-        })
-        .or_else(|| {
-            words
-                .iter()
-                .find(|w| *w == "once" || *w == "twice")
-                .and_then(|w| number(w))
-        })
+    counts(words).next()
+}
+
+const NEED_PHASES: &str = "Label each phase once. For example: 80 ms on and 220 ms off.";
+
+/// Link labels and time spans in order. A label between two times must not
+/// be consumed twice. Both "on 10 ms off 40 ms" and "10 ms on 40 ms off"
+/// are valid. Do not infer a duration order from a count or an unrelated LED.
+fn phase_labels(words: &[String], spans: &[(usize, usize)]) -> Option<Vec<&'static str>> {
+    let adjacent = |i: usize, (start, end): (usize, usize)| {
+        i == end
+            || i + 1 == start
+            || (i + 2 == start && matches!(words[i + 1].as_str(), "for" | "of"))
+    };
+    let mut labels = Vec::new();
+    for (i, word) in words.iter().enumerate() {
+        let label = match word.as_str() {
+            "on" if matches!(
+                words.get(i + 1).map(String::as_str),
+                Some("the" | "my" | "a")
+            ) =>
+            {
+                continue;
+            }
+            "on" | "high" | "lit" => "on",
+            "off" | "low" | "dark" => "off",
+            "debounce" | "debouncing" => "debounce",
+            _ => continue,
+        };
+        if spans.iter().any(|&span| adjacent(i, span)) {
+            labels.push((i, label));
+        }
+    }
+    if labels.is_empty() && spans.len() == 1 {
+        return Some(vec!["both"]);
+    }
+    if labels.len() != spans.len() {
+        return None;
+    }
+    labels
+        .into_iter()
+        .zip(spans)
+        .map(|((i, label), &span)| adjacent(i, span).then_some(label))
+        .collect()
 }
 
 #[derive(Clone, Copy)]
 struct Interval {
-    at: usize,
+    start: usize,
+    end: usize,
     ms: u32,
 }
 
@@ -187,21 +671,16 @@ fn intervals(words: &[String]) -> Option<Vec<Interval>> {
         let (prefix, unit) = word.split_at(split);
         let seconds = match unit {
             "ms" | "milsec" | "millisecond" | "milliseconds" => false,
-            "s" | "sec" | "second" | "seconds" => true,
-            "us" | "microsec" | "microseconds" | "microsecond" | "minutes" | "minute" | "hz" => {
-                return None
-            }
+            "s" | "sec" | "secs" | "second" | "seconds" => true,
+            "us" | "microsec" | "microseconds" | "microsecond" | "minutes" | "minute" | "hours"
+            | "hour" | "hz" | "khz" => return None,
             _ => continue,
         };
         let value = if !prefix.is_empty() {
             prefix
         } else {
             let prev = words.get(at.checked_sub(1)?)?;
-            if prev == "every" {
-                "1"
-            } else {
-                prev
-            }
+            if prev == "every" { "1" } else { prev }
         };
         // Use decimal arithmetic. Never silently round a sub-millisecond request.
         let ms = if seconds {
@@ -221,7 +700,16 @@ fn intervals(words: &[String]) -> Option<Vec<Interval>> {
         if ms == 0 {
             return None;
         }
-        found.push(Interval { at, ms });
+        let start = if prefix.is_empty() {
+            at.checked_sub(1)?
+        } else {
+            at
+        };
+        found.push(Interval {
+            start,
+            end: at + 1,
+            ms,
+        });
     }
     Some(found)
 }
@@ -273,6 +761,18 @@ const COLORS: [(&str, [u32; 3]); 9] = [
 ];
 
 fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
+    // Do not silently ignore a second physical quantity or a second clock.
+    if words.iter().any(|word| {
+        let unit = word.trim_start_matches(|c: char| c.is_ascii_digit() || c == '.' || c == '-');
+        matches!(
+            unit,
+            "v" | "mv" | "volt" | "volts" | "millivolts" | "a" | "ma" | "ua" | "khz" | "mhz"
+        ) && (unit != "a" || unit != word)
+    }) {
+        return clarify(
+            "Please give just the LED rate in Hz and duration in seconds or ms. A voltage or current is a separate quantity.",
+        );
+    }
     let mut rates = vec![];
     for (i, token) in words.iter().enumerate() {
         if let Some(prefix) = token
@@ -306,12 +806,16 @@ fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
     };
     let hz = *hz;
     if hz == 0 || 500 % hz != 0 {
-        return clarify("This example uses equal whole-millisecond half periods. That rate needs finer timing. Would a hardware timer be suitable?");
+        return clarify(
+            "This example uses equal whole-millisecond half periods. That rate needs finer timing. Would a hardware timer be suitable?",
+        );
     }
     let half = 500 / hz;
     let n = length.ms / (2 * half);
     if n == 0 || n > 10_000 || length.ms % (2 * half) != 0 {
-        return clarify("Choose a duration containing a whole number of cycles, at most 10000 for this example.");
+        return clarify(
+            "Choose a duration containing a whole number of cycles, at most 10000 for this example.",
+        );
     }
     if !cx.board.can_build() || cx.board.led.is_none() {
         return board_note(cx, "Choose a supported board with a usable light.");
@@ -322,7 +826,9 @@ fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
             "duty" | "without" | "nonblocking" | "button" | "pin" | "dim"
         )
     }) {
-        return clarify("This rate example is a blocking 50 percent blink on the board light. Which other behavior do you need?");
+        return clarify(
+            "This rate example is a blocking 50 percent blink on the board light. Which other behavior do you need?",
+        );
     }
     let channels = COLORS
         .iter()
@@ -336,22 +842,38 @@ fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
         [_] => return board_note(cx, "A plain LED cannot reproduce a requested RGB color."),
         _ => return clarify("Choose one color and one cycle frequency for this blink."),
     };
-    let code = format!("for _ in 0..{n} {{\n    {lit}\n    wait_ms({half});\n    board.led.off();\n    wait_ms({half});\n}}");
-    reply("Rate and duration", "coach-blink", Manner::Time,
-          format!("Nominal {hz} Hz, {n} cycles in {} ms. Each half is {half} ms. GPIO and software add overhead. Use a peripheral timer for precision.",length.ms),
-          code, "lab-timer-wrap", true)
+    let code = format!(
+        "for _ in 0..{n} {{\n    {lit}\n    wait_ms({half});\n    board.led.off();\n    wait_ms({half});\n}}"
+    );
+    reply(
+        "Rate and duration",
+        "coach-blink",
+        Manner::Time,
+        format!(
+            "Nominal {hz} Hz, {n} cycles in {} ms. Each half is {half} ms. GPIO and software add overhead. Use a peripheral timer for precision.",
+            length.ms
+        ),
+        code,
+        "lab-timer-wrap",
+        true,
+    )
 }
 
 fn paint(words: &[String], cx: &Context<'_>) -> Answer {
     if !cx.board.led.is_some_and(|led| led.pixel && led.on_board) {
-        return board_note(cx, "This profile has no onboard RGB pixel. A plain LED cannot select a color. Are you using an external strip?");
+        return board_note(
+            cx,
+            "This profile has no onboard RGB pixel. A plain LED cannot select a color. Are you using an external strip?",
+        );
     }
     let choices: Vec<_> = COLORS
         .iter()
         .filter(|(name, _)| words.iter().any(|w| w == name))
         .collect();
     let [choice] = choices.as_slice() else {
-        return clarify("Choose one color, for example dim blue. For a sequence, specify the color order and interval.");
+        return clarify(
+            "Choose one color, for example dim blue. For a sequence, specify the color order and interval.",
+        );
     };
     let percents: Vec<_> = words.windows(2).filter(|p| p[1] == "percent").collect();
     let dim = words
@@ -361,30 +883,40 @@ fn paint(words: &[String], cx: &Context<'_>) -> Answer {
         .iter()
         .filter(|w| w.starts_with(|c: char| c == '-' || c.is_ascii_digit()))
         .count();
-    let peak =
-        match percents.as_slice() {
-            [p] if quantities == 1 && !dim => {
-                let Some(percent) = unsigned(&p[0]).filter(|n| *n <= 100) else {
-                    return clarify("Choose a whole brightness percentage between 0 and 100.");
-                };
-                (255 * percent + 50) / 100
+    let peak = match percents.as_slice() {
+        [p] if quantities == 1 && !dim => {
+            let Some(percent) = unsigned(&p[0]).filter(|n| *n <= 100) else {
+                return clarify("Choose a whole brightness percentage between 0 and 100.");
+            };
+            (255 * percent + 50) / 100
+        }
+        [] if quantities == 0 => {
+            if dim {
+                16
+            } else {
+                255
             }
-            [] if quantities == 0 => {
-                if dim {
-                    16
-                } else {
-                    255
-                }
-            }
-            _ => return clarify(
+        }
+        _ => {
+            return clarify(
                 "Give one color and a brightness from 0 to 100 percent. Is this the onboard pixel?",
-            ),
-        };
+            );
+        }
+    };
     let [r, g, b] = choice.1.map(|value| (value * peak + 127) / 255);
-    reply("Set the onboard pixel", "coach-color", Manner::Chip,
-          format!("{} uses {}. I chose {peak} of 255 for the strongest channel. The kit handles the wire order.",
-                  cx.board.name, cx.board.led.unwrap().pin),
-          format!("board.led.color({r}, {g}, {b});"), "lab-pico-pixel", true)
+    reply(
+        "Set the onboard pixel",
+        "coach-color",
+        Manner::Chip,
+        format!(
+            "{} uses {}. I chose {peak} of 255 for the strongest channel. The kit handles the wire order.",
+            cx.board.name,
+            cx.board.led.unwrap().pin
+        ),
+        format!("board.led.color({r}, {g}, {b});"),
+        "lab-pico-pixel",
+        true,
+    )
 }
 
 fn format_number(words: &[String]) -> Answer {
@@ -420,21 +952,24 @@ fn format_number(words: &[String]) -> Answer {
             }
             _ => {}
         }
-        if !word.starts_with(|c: char| c.is_ascii_digit() || c == '-') {
-            continue;
-        }
         let suffix = ["-bit", "-digit"].iter().find_map(|s| word.strip_suffix(s));
-        if suffix.is_some()
-            || matches!(next, Some("digits" | "bits" | "places" | "characters"))
-            || before == Some("width")
-        {
-            let Some(size) = unsigned(suffix.unwrap_or(word)).filter(|n| (1..=32).contains(n))
-            else {
+        let length =
+            |term: Option<&str>| matches!(term, Some("digits" | "bits" | "places" | "characters"));
+        let named_base = matches!(
+            next,
+            Some("binary" | "hexadecimal" | "hex" | "octal" | "decimal")
+        );
+        let minimum = length(next) || named_base && length(words.get(i + 2).map(String::as_str));
+        if suffix.is_some() || (minimum || before == Some("width")) && number(word).is_some() {
+            let Some(size) = number(suffix.unwrap_or(word)).filter(|n| (1..=32).contains(n)) else {
                 return clarify("Use a minimum width of 1 to 32 digits.");
             };
             if width.replace(size).is_some() {
                 return clarify("Give a single minimum width.");
             }
+            continue;
+        }
+        if !word.starts_with(|c: char| c.is_ascii_digit() || c == '-') {
             continue;
         }
         if i > 0 && words[i - 1] == "of" && word == "0" && has("padded") {
@@ -465,7 +1000,9 @@ fn format_number(words: &[String]) -> Answer {
         return clarify("How many digits should the padded result have?");
     }
     if has("signed") || has("bytes") || has("truncate") {
-        return clarify("I can format an unsigned number without truncating it. Do you need a particular signed width or byte order?");
+        return clarify(
+            "I can format an unsigned number without truncating it. Do you need a particular signed width or byte order?",
+        );
     }
     let width = width.unwrap_or(0) as usize;
     let (code, output) = if bases.len() == 1 {
@@ -486,8 +1023,12 @@ fn format_number(words: &[String]) -> Answer {
         };
         (code, output)
     } else if width == 0 && (bases.len() == 4 || has("bases")) {
-        (format!("let n = {n}_u32;\nprintln!(\"{{}} {{}} {{}} {{}}\", dec(n), hex(n), bin(n), oct(n));"),
-            format!("{n} {n:X} {n:b} {n:o}"))
+        (
+            format!(
+                "let n = {n}_u32;\nprintln!(\"{{}} {{}} {{}} {{}}\", dec(n), hex(n), bin(n), oct(n));"
+            ),
+            format!("{n} {n:X} {n:b} {n:o}"),
+        )
     } else {
         return clarify("Choose one output base, or request all four without a width.");
     };
@@ -521,26 +1062,38 @@ fn blink(words: &[String], durations: &[Interval], n: u32, cx: &Context<'_>) -> 
     }
     let (on, off, assumption) = match durations {
         [] => (200, 200, " Using 200 ms for each phase as an example."),
-        [a] => (a.ms, a.ms, " Using that interval for each phase."),
+        [a] => {
+            let labels = phase_labels(words, &[(a.start, a.end)]);
+            if labels.as_deref() != Some(&["both"]) {
+                return clarify(NEED_PHASES);
+            }
+            (a.ms, a.ms, " Using that interval for each phase.")
+        }
         [a, b] => {
-            let after = |i: usize| words.get(i + 1).map(String::as_str);
-            if after(a.at) == Some("off") || after(b.at) == Some("on") {
-                (b.ms, a.ms, "")
-            } else if words.iter().position(|w| w == "off") < words.iter().position(|w| w == "on")
-                && words.iter().any(|w| w == "off")
-            {
-                (b.ms, a.ms, "")
-            } else {
-                (a.ms, b.ms, "")
+            let labels = phase_labels(words, &[(a.start, a.end), (b.start, b.end)]);
+            match labels.as_deref() {
+                Some(["on", "off"]) => (a.ms, b.ms, ""),
+                Some(["off", "on"]) => (b.ms, a.ms, ""),
+                _ => return clarify(NEED_PHASES),
             }
         }
         _ => unreachable!(),
     };
-    let code = format!("for _ in 0..{n} {{\n    board.led.on();\n    wait_ms({on});\n    board.led.off();\n    wait_ms({off});\n}}");
+    let code = format!(
+        "for _ in 0..{n} {{\n    board.led.on();\n    wait_ms({on});\n    board.led.off();\n    wait_ms({off});\n}}"
+    );
     let elapsed = (u64::from(on) + u64::from(off)) * u64::from(n);
-    reply("Blinking a number of times", "coach-blink", Manner::Code,
-          format!("{n} flashes. On {on} ms, off {off} ms. Total programmed wait: {elapsed} ms.{assumption} This blocks during each wait."),
-          code, "choosing-and-repeating", true)
+    reply(
+        "Blinking a number of times",
+        "coach-blink",
+        Manner::Code,
+        format!(
+            "{n} flashes. On {on} ms, off {off} ms. Total programmed wait: {elapsed} ms.{assumption} This blocks during each wait."
+        ),
+        code,
+        "choosing-and-repeating",
+        true,
+    )
 }
 
 fn current(words: &[String]) -> Answer {
@@ -575,7 +1128,10 @@ fn current(words: &[String]) -> Answer {
 
 fn telemetry(cx: &Context<'_>, timers: &[Interval]) -> Answer {
     if cx.board.family.key() != "esp" || !cx.board.can_build() {
-        return board_note(cx, "This version targets ESP with an established Wi-Fi stack. Which network interface and socket library do you have?");
+        return board_note(
+            cx,
+            "This version targets ESP with an established Wi-Fi stack. Which network interface and socket library do you have?",
+        );
     }
     let [timer] = timers else {
         return clarify(
@@ -600,9 +1156,18 @@ let mut due = Every::ms({interval});
 // Inside a connection loop, for example:
 // poll_sample(&mut due, || input.milVolts(), |b| ws.send_binary(b))?;"#
     );
-    reply("WebSocket telemetry: the sampling stage", "coach-socket", Manner::Radio,
-          format!("{}: send one 4-byte, big-endian u32 sample every {interval} ms. In a browser use binaryType = 'arraybuffer' and new DataView(event.data).getUint32(0, false). This is an adapter, not a complete Wi-Fi client or server. The last line is illustrative. Use a bounded send queue and reconnect on errors. Which sensor, WebSocket library and client/server role are you using?", cx.board.name),
-          code, "lab-ws-graph", false)
+    reply(
+        "WebSocket telemetry: the sampling stage",
+        "coach-socket",
+        Manner::Radio,
+        format!(
+            "{}: send one 4-byte, big-endian u32 sample every {interval} ms. In a browser use binaryType = 'arraybuffer' and new DataView(event.data).getUint32(0, false). This is an adapter, not a complete Wi-Fi client or server. The last line is illustrative. Use a bounded send queue and reconnect on errors. Which sensor, WebSocket library and client/server role are you using?",
+            cx.board.name
+        ),
+        code,
+        "lab-ws-graph",
+        false,
+    )
 }
 
 /// Form a fresh program only from trusted generator output, never from a note or
@@ -627,7 +1192,8 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
     };
     let mut code = format!(
         "//! Lia practice for {}. Check the wiring and press Verify.\n#![no_std]\n#![no_main]\n\nuse liyab::prelude::*;\n\n#[entry]\nfn main() -> ! {{\n    let {binding} = Board::start();\n",
-        board.name);
+        board.name
+    );
     for line in body.lines() {
         if !line.is_empty() {
             code.push_str("    ");
@@ -646,11 +1212,351 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
     })
 }
 
+// Echo only quantities bound to a known role. This is explanatory: do not feed
+// approximate rephrasings, missing intervals or guessed labels to a builder.
+fn quantities_in_words(words: &[String]) -> Option<Answer> {
+    let has = |list: &str| {
+        list.split_ascii_whitespace()
+            .any(|t| words.iter().any(|w| w == t))
+    };
+    if has(
+        "not or nor instead except minus negative neither double triple twice percent per-minute",
+    ) {
+        return None;
+    }
+    let cardinal = |w: &str| match w {
+        "twenty" => Some(20),
+        "thirty" => Some(30),
+        "forty" => Some(40),
+        "fifty" => Some(50),
+        "sixty" => Some(60),
+        "seventy" => Some(70),
+        "eighty" => Some(80),
+        "ninety" => Some(90),
+        _ => number(w),
+    };
+    let explain = |title, body| Answer::new(title, body).in_the_manner(Manner::Look);
+    if has("mean average averaging") && has("current this it") && !has("excluding without omit") {
+        let mut history = words.windows(3).filter_map(|w| {
+            if matches!(w[0].as_str(), "previous" | "prior" | "preceding")
+                && matches!(w[2].as_str(), "samples" | "values" | "readings")
+            {
+                cardinal(&w[1]).filter(|n| *n > 0 && *n < 1000)
+            } else {
+                None
+            }
+        });
+        if let (Some(n), None) = (history.next(), history.next()) {
+            return Some(explain(
+                "A moving average",
+                format!(
+                    "Including the current reading and {n} earlier readings means a window of readings with {} samples. Add the newest, remove the oldest when full, and divide the sum by the number stored so far. Which sampling interval should I use?",
+                    n + 1
+                ),
+            ));
+        }
+    }
+    let mut per_second = Vec::new();
+    for (i, clause) in words.windows(4).enumerate() {
+        if clause[2] != "per" || clause[3] != "second" || i > 0 && cardinal(&words[i - 1]).is_some()
+        {
+            continue;
+        }
+        let role = match clause[1].as_str() {
+            "measurements" | "samples" | "readings" => "sample",
+            "reports" | "updates" | "prints" => "report",
+            "cycles" | "flashes" | "blinks" => "cycle",
+            _ => continue,
+        };
+        let rate = cardinal(&clause[0]).filter(|n| *n > 0)?;
+        per_second.push((role, rate));
+    }
+    if let [(a, x), (b, y)] = per_second.as_slice() {
+        if matches!((*a, *b), ("sample", "report") | ("report", "sample"))
+            && 1000 % x == 0
+            && 1000 % y == 0
+            && words.iter().filter(|w| *w == "per").count() == 2
+        {
+            return Some(explain(
+                "Two independent rates",
+                format!(
+                    "Keep separate timers: {a} every {} ms ({x} per second), {b} every {} ms ({y} per second). Check both on every loop pass. Should a report send the latest measurement or a buffer?",
+                    1000 / x,
+                    1000 / y
+                ),
+            ));
+        }
+    }
+    if let [("cycle", rate)] = per_second.as_slice() {
+        if has("light lamp led") && 500_000 % rate == 0 {
+            return Some(clarify(&format!(
+                "I read {rate} Hz, so an equal on/off split uses {} microseconds per phase. Is equal duty correct, and should the light stop off at the end of the requested duration?",
+                500_000 / rate
+            )));
+        }
+    }
+    for (i, part) in words.windows(2).enumerate() {
+        let (amount, ms) = match part[0].as_str() {
+            "half" => ("0.5", 500),
+            "quarter" => ("0.25", 250),
+            _ => continue,
+        };
+        if i > 0 && (cardinal(&words[i - 1]).is_some() || words[i - 1] == "and") {
+            continue;
+        }
+        if matches!(part[1].as_str(), "hz" | "hertz") && has("blink flashes light led") {
+            return Some(clarify(&format!(
+                "That is {amount} Hz. This helper takes a whole frequency in Hz. Would you like an explicit interval of {} ms per phase for equal on and off times?",
+                500_000 / ms
+            )));
+        }
+        if part[1] == "second" {
+            if has("pause gap delay") && has("pulses flashes blinks") {
+                return Some(clarify(&format!(
+                    "That pause is {ms} ms. How long should the on and off phases last, and is the pause the off time or a gap after the whole sequence?"
+                )));
+            }
+            if has("websocket websockets") && has("every interval") {
+                return Some(clarify(&format!(
+                    "The interval is {ms} ms ({ms} milliseconds). Which board, sensor and networking library should send the WebSocket message?"
+                )));
+            }
+        }
+    }
+    None
+}
+
+/// Last chance after a lesson, exact note, program and direct calculation
+/// have all declined. These are explanations or questions, never edits or
+/// implied hardware support. A topic label alone isn't enough evidence.
+/// Round 10: a confident coaching topic. Its own guide answer comes before general
+/// retrieval, which used to answer "end after the on-board lamp has flashed four times"
+/// with where the board's light is.
+pub(super) fn confident_topic(text: &str) -> bool {
+    let (topic, score) = route(text);
+    topic != "other" && score >= 0.3
+}
+
+/// Round 10: the notes that belong to each coaching topic. In a near tie between notes,
+/// a confident router's topic decides: "just a capacitor to debounce a button" is about
+/// debouncing, not about the capacitor beside a chip.
+pub(super) fn topic_notes(text: &str) -> &'static [&'static str] {
+    if !confident_topic(text) {
+        return &[];
+    }
+    match route(text).0 {
+        "debounce" => &["debounce"],
+        "tally" => &["how-count-presses"],
+        "smooth" => &["how-average", "noise"],
+        "hysteresis" => &["how-threshold"],
+        "timer" => &["millis-pattern", "how-every"],
+        "station" => &["how-every", "millis-pattern"],
+        "blink" => &["how-blink-times", "how-blink"],
+        "burst" => &["how-blink-times", "millis-pattern"],
+        "pixel" => &["neopixel", "how-color"],
+        "dht" => &["how-temperature"],
+        "amps" => &["how-measure-current"],
+        "base" => &["format", "hex-binary", "how-four-bases"],
+        "adc-scale" => &["adc", "how-read-knob"],
+        "stream" => &["websocket"],
+        _ => &[],
+    }
+}
+
+/// Only the answers that belong to the routed topic, without the general rules.
+pub(super) fn guide_topic(text: &str) -> Option<Answer> {
+    guide_with(text, true)
+}
+
+pub(super) fn guide(text: &str) -> Option<Answer> {
+    guide_with(text, false)
+}
+
+fn guide_with(text: &str, topical_only: bool) -> Option<Answer> {
+    let words = tokens(text);
+    let has = |terms: &str| {
+        terms
+            .split_ascii_whitespace()
+            .any(|term| words.iter().any(|w| w == term))
+    };
+    let (topic, _) = route(text);
+    let explain = |title: &str, body: &str| Answer::new(title, body).in_the_manner(Manner::Look);
+    let note = |key: &str| {
+        let mut answer = super::note_answer(crate::answers::find(key)?);
+        answer.more.clear();
+        answer.put = false;
+        Some(answer)
+    };
+    if topical_only {
+        return topical(topic, &has, &note, &explain);
+    }
+    if has("serial") && has("monitor console") && has("blank empty nothing silent") {
+        return Some(explain(
+            "Where to look for text",
+            "Verify builds a sketch but does not upload it. Check which sketch is running, that the monitor has the right port, and that the program actually prints. Try a repeated message in case the first went by before you opened the monitor.",
+        ));
+    }
+    if has("result") && has("option") && has("differ different difference compare vs versus") {
+        return Some(explain(
+            "Absence or an error?",
+            "Option<T> is Some(value) or None. Result<T, E> is Ok(value) or Err(error). Use Result if the caller needs the reason a conversion failed. Turning an error into None loses that reason.",
+        ));
+    }
+    if topic == "decimal"
+        && has("tenths temperature.dec dec")
+        && has("float wrapper multiplication method helper degrees calculation arithmetic")
+    {
+        let mut answer = begun("Print or calculate?", "coach-decimal").in_the_manner(Manner::Look);
+        answer.also = "The free dec helper formats a value for display. On a Tenths reading, the .dec() method returns f32 for arithmetic, in units rather than tenths.".into();
+        return Some(answer);
+    }
+    if has("websocket websockets") && has("measurement reading readings sample adc analog data") {
+        return Some(clarify(
+            "A WebSocket can carry readings, but the timer alone cannot open a connection. Which board and network library, which end is the client, and what message and interval do you need?",
+        ));
+    }
+    if has("samples measurements readings measure collect")
+        && has("reports report log publish independently")
+        && has("every per intervals independently")
+    {
+        let mut answer = note("how-every")?;
+        answer.also = "Keep separate timers for measuring and reporting or flashing. Each pass checks both. For events per second, divide 1000 by the rate to get milliseconds per event. Decide whether a report sends the latest value or a buffer of samples.".into();
+        return Some(answer);
+    }
+    topical(topic, &has, &note, &explain)
+}
+
+/// The answers that belong to one routed topic.
+fn topical(
+    topic: &str,
+    has: &dyn Fn(&str) -> bool,
+    note: &dyn Fn(&str) -> Option<Answer>,
+    explain: &dyn Fn(&str, &str) -> Answer,
+) -> Option<Answer> {
+    match topic {
+        "timer"
+            if has("blocking responsive polling background")
+                && has("lamp blinker switch button key led heartbeat") =>
+        {
+            note("how-every")
+        }
+        "debounce"
+            if has("switch contact buttons button contacts press")
+                && has("edges stable accepting bounce chatter") =>
+        {
+            note("debounce")
+        }
+        "tally"
+            if has("hits presses press activations button")
+                && has("count once cumulative total") =>
+        {
+            let mut answer = note("how-count-presses")?;
+            answer.also = "For a bouncing input, confirm a stable change first. Increment only on the change to pressed, never on release or on every poll while held.".into();
+            Some(answer)
+        }
+        "hysteresis"
+            if has("analog voltage threshold") && has("band release thresholds chatter") =>
+        {
+            note("how-threshold")
+        }
+        "smooth"
+            if has("reading readings analog conversions noisy")
+                && has("mean average averaging") =>
+        {
+            Some(explain(
+                "A moving average",
+                "Keep the latest window of readings. Add the new value to a wide sum and remove the value that leaves. Divide by the number actually stored, not by a full window during startup. Including the current sample takes one more slot than the number of previous readings. What sample interval should the program use?",
+            ))
+        }
+        "amps" if has("current meter") && has("milliamps milliamperes rounding") => Some(explain(
+            "Keep the sign before rounding",
+            "A small signed current can become zero when truncated to whole milliamps. Inspect the signed reading at higher resolution before rounding. Which sensor and shunt are you using?",
+        )),
+        "base" if has("hex hexadecimal binary octal") && has("padding zero-padded padded") => {
+            Some(clarify(
+                "Which unsigned integer should I print, and what minimum width in digits? Padding does not truncate a larger value.",
+            ))
+        }
+        "adc-scale"
+            if has("digital raw unsigned")
+                && has("volts voltage millivolts")
+                && has("scale reference") =>
+        {
+            Some(explain(
+                "An endpoint model",
+                "For unsigned endpoint arithmetic, divide the count by the largest code (two to the power of the bit width, minus one), then multiply by the reference voltage. This is not a calibration. What count, resolution and reference should I use?",
+            ))
+        }
+        "pixel" if has("rgb neopixel ws2812") && has("color yellow red blue green") => {
+            Some(clarify(
+                "Which addressable pixel and pin are connected, and what channel levels and brightness do you want? A single-color board LED cannot mix colors.",
+            ))
+        }
+        "frequency" if has("cycles hertz hz") && has("light led lamp") => Some(clarify(
+            "Give the numeric frequency in Hz and duration in seconds or milliseconds. Is the light on for half of each cycle?",
+        )),
+        "blink" | "burst"
+            if has("flashes flashed pulses sequence") && has("light led lamp high low pulses") =>
+        {
+            Some(clarify(
+                "How long should each on and off phase last, and should the light stop off after the last pulse? For concurrent input, which button action is needed?",
+            ))
+        }
+        _ => None,
+    }
+}
+
 /// Require evidence for every supported task. A trained label is never permission
 /// to invent a pin, network connection, requested sample rate or numeric value.
 pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     let words = tokens(text);
     let any = |set: &[&str]| words.iter().any(|w| set.contains(&w.as_str()));
+    if !text.contains(['/', '+', '='])
+        && !text
+            .as_bytes()
+            .windows(2)
+            .any(|w| matches!(w[0], b'-' | b',') && w[1].is_ascii_digit())
+    {
+        if let Some(explanation) = quantities_in_words(&words) {
+            return Some(explanation);
+        }
+    }
+    // Disambiguate non-electrical meanings before broad note retrieval.
+    // A camera lesson or an ADC recipe does not perform visual counting.
+    if any(&["camera", "cameras", "picture", "footage", "video"])
+        && any(&["cars", "vehicles", "trucks", "pedestrians", "traffic"])
+        && any(&["count", "counter", "counting", "detect", "track"])
+    {
+        return Some(clarify(
+            "I cannot inspect a camera or count vehicles here. Are you asking about camera capture or a separate tracking and counting program? Which hardware and input format?",
+        ));
+    }
+    if any(&["camera", "cameras", "image"])
+        && any(&["resolution", "pixels"])
+        && !any(&["adc", "analog", "led", "neopixel"])
+    {
+        return Some(clarify(
+            "Image resolution is width by height in pixels. Which camera, capture mode and driver are you using?",
+        ));
+    }
+    if any(&["map", "atlas"])
+        && any(&["scale", "full-scale"])
+        && !any(&[
+            "adc",
+            "voltage",
+            "analog",
+            "volts",
+            "count",
+            "code",
+            "reference",
+            "converter",
+            "raw",
+            "mv",
+            "vref",
+        ])
+    {
+        return Some(Answer::new("Scale of a map", "I can't determine a map scale from that question. I need the map and a known distance.").in_the_manner(Manner::Unknown));
+    }
     let normalized = text.to_lowercase();
     let comparison = any(&[
         "difference",
@@ -674,13 +1580,74 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         .iter()
         .any(|w| w.starts_with(|c: char| c.is_ascii_digit() || c == '-'));
     let (intent, score) = route(text);
-    if any(&["dht22", "dht11", "dht"]) && any(&["i2c", "spi", "address", "sda", "scl"]) {
+    if any(&["dht11"]) && any(&["i2c", "spi", "address", "sda", "scl"]) {
+        return Some(Answer::new("DHT11 data pin", "A bare DHT11 uses a timed digital signal on a GPIO. It has no I2C address or SPI clock. Use the DHT11 timing and data format, not a DHT22 example. Check the module if it has a bridge.").in_the_manner(Manner::Look));
+    }
+    if any(&["milliamps", "ma"])
+        && normalized.contains("microamps")
+        && any(&["zero", "round", "rounded"])
+        && !has_number
+    {
+        return Some(Answer::new("Keep the unrounded reading", "A nonzero reading below one milliamp in magnitude can truncate to zero whole milliamps. Compare signed microamps before division by 1000. A missing reading is different from zero.").in_the_manner(Manner::Look));
+    }
+    if any(&["count", "counting"])
+        && any(&["activations", "presses", "press"])
+        && any(&["button", "key"])
+        && any(&["without", "excluding", "exclude"])
+        && any(&["release", "releases"])
+        && !has_number
+        && !any(&["blink", "reset", "hold"])
+    {
+        return Some(Answer::new("Count a stable press", "After debounce, increment the total only on a transition from released to pressed. Keep the total outside the loop. A release enables the next press but never adds to the total.").in_the_manner(Manner::Look));
+    }
+    if any(&["dht22", "dht"]) && any(&["i2c", "spi", "address", "sda", "scl"]) {
         let mut answer = super::kit_answer("Dht", true)?;
         answer.title = "DHT: one data pin, not an SPI or I2C device".into();
         answer.also = "A bare DHT11 or DHT22 uses its own timed digital signal. It has no I2C address or SPI chip select. If your module includes a separate bridge, check the module model first.".into();
         answer.lesson = Some("lab-dht-driver");
         answer.put = false;
         return Some(answer);
+    }
+    if let Some(converted) = units::convert(text) {
+        return Some(converted);
+    }
+    if any(&["set"])
+        && any(&["bits"])
+        && any(&["count", "counting", "many"])
+        && any(&["u32", "unsigned", "integer", "rust"])
+        && !any(&["adc", "format"])
+    {
+        return Some(Answer::new("Count the one bits", "On a Rust integer, x.count_ones() returns the number of set bits as u32. It does not change x. For example, binary 1011 has three one bits.").in_the_manner(Manner::Look));
+    }
+    if any(&["dht22"])
+        && any(&["second", "seconds"])
+        && any(&["readings", "samples", "measurements"])
+        && any(&["per", "times"])
+    {
+        return Some(clarify(
+            "Allow at least two seconds between fresh DHT22 measurements. Faster reports can only repeat the last value. What sampling and reporting intervals do you need?",
+        ));
+    }
+    if any(&["half"])
+        && any(&["period", "cycle"])
+        && !any(&["for", "seconds", "ms", "duty", "percent"])
+    {
+        if let [value, unit] = words
+            .iter()
+            .filter(|w| {
+                w.starts_with(|c: char| c.is_ascii_digit() || c == '-')
+                    || matches!(w.as_str(), "hz" | "hertz")
+            })
+            .map(String::as_str)
+            .collect::<Vec<_>>()
+            .as_slice()
+        {
+            if matches!(*unit, "hz" | "hertz") && !text.contains(['/', '+', ',']) {
+                if let Some(rate) = unsigned(value).filter(|r| *r > 0 && 500_000 % r == 0) {
+                    return Some(Answer::new("Half a cycle", format!("At {rate} Hz, half a period is {} microseconds. Divide 500000 by the frequency in Hz. For equal on and off times use that interval for each phase.", 500_000 / rate)).in_the_manner(Manner::Look));
+                }
+            }
+        }
     }
     let current_terms =
         normalized.contains("microamp") || normalized.contains("µa") || normalized.contains("ua");
@@ -692,7 +1659,14 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         return Some(current(&words));
     }
     let display = any(&[
-        "print", "write", "show", "display", "convert", "format", "output",
+        "print",
+        "write",
+        "show",
+        "display",
+        "convert",
+        "format",
+        "output",
+        "represent",
     ]);
     let radix = any(&[
         "hex",
@@ -718,6 +1692,7 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         "toggle",
         "heartbeat",
         "pulse",
+        "pulses",
     ]);
     let analog = any(&["analog", "potentiometer", "adc", "knob", "voltage"]);
     let web = any(&["websocket", "websockets"])
@@ -750,7 +1725,10 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     }
     if any(&["pico"]) && (blink_word || pixel || analog) {
         if any(&["w", "2"]) && (normalized.contains("pico w") || normalized.contains("pico 2")) {
-            return Some(board_note(cx, "Pico W and Pico 2 need their own board support. Do not substitute an original Pico build."));
+            return Some(board_note(
+                cx,
+                "Pico W and Pico 2 need their own board support. Do not substitute an original Pico build.",
+            ));
         }
         if cx.board.id != "pico" {
             return Some(board_note(
@@ -759,7 +1737,85 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
             ));
         }
     }
-    if let Some(answer) = planner::solve(&words, cx, intent) {
+    if !blink_word
+        && n.is_some()
+        && any(&["lamp", "light", "led"])
+        && any(&["on", "off"])
+        && any(&["stay", "stop", "dark", "end"])
+    {
+        return Some(clarify(
+            "How long should the light stay on and off for each flash? I can leave it off at the end.",
+        ));
+    }
+    if blink_word && (n.is_some() || has_number || rate) {
+        let explicit_pin = words.iter().any(|word| {
+            ["gpio", "gp", "pin"].iter().any(|prefix| {
+                word.strip_prefix(prefix)
+                    .is_some_and(|suffix| unsigned(suffix).is_some())
+            })
+        });
+        if explicit_pin || any(&["gpio", "pin", "external"]) && !analog {
+            return Some(clarify(
+                "This blink uses the board light, not a custom pin. Which output and active level are wired?",
+            ));
+        }
+        if counts(&words).nth(1).is_some() || (n.is_some() && rate) {
+            return Some(clarify(
+                "Give a single flash count with phase times, or a frequency and duration. I won't discard a count.",
+            ));
+        }
+        if any(&["percent", "brightness", "dim", "duty", "pwm"]) {
+            return Some(clarify(
+                "Brightness and duty cycle are separate from the blink rate. What brightness and on/off times do you need?",
+            ));
+        }
+        if n.is_some() && (pixel || COLORS.iter().any(|(name, _)| any(&[*name]))) {
+            return Some(clarify(
+                "This counted blink uses the board light. Which color and pixel should it control?",
+            ));
+        }
+    }
+    // Generic sensor questions used to be sent to a particular current
+    // sensor solely because the reference note shares a few words.
+    if any(&["sensor", "sensors"])
+        && any(&["read", "measure", "connect", "wire", "sample"])
+        && words.iter().all(|w| {
+            matches!(
+                w.as_str(),
+                "a" | "an"
+                    | "the"
+                    | "my"
+                    | "i"
+                    | "do"
+                    | "can"
+                    | "how"
+                    | "please"
+                    | "to"
+                    | "you"
+                    | "read"
+                    | "measure"
+                    | "wire"
+                    | "sample"
+                    | "connect"
+                    | "sensor"
+                    | "sensors"
+                    | "this"
+                    | "board"
+            )
+        })
+    {
+        return Some(clarify(
+            "Which sensor model and interface are you using? For example, is it an analog signal or a digital bus?",
+        ));
+    }
+    if blink_word
+        && (any(&["keyboard", "keypad"]) || any(&["key"]) && any(&["serial", "usb", "type"]))
+    {
+        return Some(clarify(
+            "Which input do you mean: a board button, a keypad or a key sent from the computer?",
+        ));
+    }
+    if let Some(answer) = planner::solve(text, &words, cx, intent) {
         return Some(answer);
     }
     if !rate && !web && !blink_word && !pixel && !(intent == "pixel" && any(&["dim", "bright"])) {
@@ -790,7 +1846,11 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     }
     let durations = match intervals(&words) {
         Some(values) => values,
-        None => return Some(clarify("Use positive whole milliseconds or seconds to three decimal places. I will not round or change an unsupported interval.")),
+        None => {
+            return Some(clarify(
+                "Use positive whole milliseconds or seconds to three decimal places. I will not round or change an unsupported interval.",
+            ));
+        }
     };
     if web {
         return Some(telemetry(cx, &durations));
@@ -798,9 +1858,6 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     if let Some(times) = n {
         if times == 3 && durations.is_empty() {
             return None;
-        }
-        if pixel || any(&["red", "blue", "green", "pin"]) {
-            return Some(clarify("Do you want a specific color or GPIO? I will not substitute a basic LED for that request."));
         }
         return Some(blink(&words, &durations, times, cx));
     }
@@ -832,64 +1889,85 @@ mod tests {
 
     #[test]
     fn reviewed_intents_generalize_to_separate_wordings() {
-        let evaluation = [
-            ("blink", "flash a lamp 14 times"),
-            ("blink", "LED burst of 22 flashes"),
-            ("blink", "repeat my blink pattern 16 times"),
-            ("pixel", "make an RGB pixel dim white"),
-            ("pixel", "please set the neopixel orange"),
-            ("pixel", "I want a soft purple pixel"),
-            ("base", "print hexadecimal 211 in the terminal"),
-            ("base", "show the binary digits for 73"),
-            ("base", "format 67 as upper case hex"),
-            (
-                "amps",
-                "the sensor reads 800 microamps but displays zero milliamps",
-            ),
-            ("amps", "how does milAmps compare with microAmps"),
-            ("amps", "which current units on my INA219"),
-            ("decimal", "difference of dec and the decimal method"),
-            ("decimal", "why two dec functions for Tenths"),
-            ("decimal", "does a temperature.dec value allow math"),
-            ("timer", "nonblocking LED blink with a switch"),
-            ("timer", "button input during blinking"),
-            ("timer", "avoid blocking while polling a button"),
-            (
-                "station",
-                "use the ADC and a heartbeat with independent timers",
-            ),
-            ("station", "capture an analog value while toggling an LED"),
-            ("station", "blink and log the knob voltage"),
-            ("stream", "stream readings to the web socket"),
-            ("stream", "my esp should publish websocket samples"),
-            ("stream", "send periodic measurements through a websocket"),
-            ("other", "why is this variable moved"),
-            ("other", "what is a rust crate"),
-            ("frequency", "run the LED for 12 seconds at 5 Hz"),
-            ("frequency", "a yellow light at ten hertz"),
-            ("frequency", "flicker an LED at 25 hz for 1 second"),
-            ("dht", "is my DHT11 attached via SPI"),
-            ("dht", "which I2C address for DHT22"),
-            ("dht", "DHT22 bus and data line"),
-            ("other", "where can I find the debugger"),
-        ];
-        let mut hits = 0;
-        for (expected, query) in evaluation {
-            assert!(!CORPUS.lines().any(|s| s
-                .split_once('\t')
-                .is_some_and(|(_, q)| q.eq_ignore_ascii_case(query))));
-            let (found, score) = route(query);
-            if expected == found {
-                hits += 1;
-            } else {
-                println!("route miss {expected} -> {found} at {score:.2}: {query}");
-            }
+        review("original", "intent", CORPUS, 33, 33);
+    }
+
+    /// Round 9: the three Round 8 misses, now regression cases rather than evidence.
+    #[test]
+    fn round8_misses_route_by_the_written_definitions() {
+        for (query, wanted) in [
+            ("I want 50 measurements per second but only two reports per second", "station"),
+            ("The input chatters for a few milliseconds at each press, how do I filter it?", "debounce"),
+            ("Give me a short power-on pattern of six LED flashes with a quarter second pause", "blink"),
+        ] {
+            assert_eq!(route(query).0, wanted, "{query}");
         }
-        println!("intent holdout: {hits}/{}", evaluation.len());
-        assert!(
-            hits * 100 >= evaluation.len() * 85,
-            "intent routing fell below the review threshold"
+    }
+
+    /// Round 9 cues are added beside the earlier ones and only for the intent router,
+    /// so that the earlier fits can be replayed by removing every "@9:" term.
+    #[test]
+    fn round9_cues_are_additive_and_scoped_to_the_intent_router() {
+        let query = "my switch chatters every time I press it";
+        let with = features(query, true);
+        let without = features(query, false);
+        assert!(with.contains("@9:contacts") && with.contains("@9:edge-noise"));
+        assert!(without.iter().all(|term| !term.starts_with("@9:")));
+        // The remedy is not a symptom: a counter of debounced presses stays a counter.
+        assert!(!features("add one for every debounced button press", true).contains("@9:edge-noise"));
+        assert_eq!(stated_rates(&tokens("sample 100 times per second and print 4 times per second")), 2);
+        assert_eq!(stated_rates(&tokens("blink at 2 Hz for 10 seconds")), 1);
+        assert!(counted_events(&tokens("six LED flashes with a quarter second pause")));
+        assert!(!counted_events(&tokens("blink for two seconds")));
+        assert!(!counted_events(&tokens("two seconds of flashes")));
+        assert_eq!(inflected("chatters"), Some("debounce"));
+        assert_eq!(inflected("reported"), Some("report"));
+        assert_eq!(inflected("pass"), None);
+    }
+
+    /// Round 10: a newer cue may supersede older ones. Only the current fit leaves the older
+    /// terms out; the features keep every term, so each earlier fit still replays.
+    #[test]
+    fn round10_superseded_cues_and_reviewed_labels() {
+        let counted = "five LED flashes with a 200 ms gap while checking a switch";
+        let all = features(counted, true);
+        assert!(all.contains("@10:counted-async") && all.contains("@periodic-async"), "{all:?}");
+        let kept = effective(all.clone());
+        assert!(!kept.contains("@periodic-async") && !kept.contains("@7:key-loop"), "{kept:?}");
+        assert!(kept.is_subset(&all) && kept.contains("@10:counted-async"));
+        // Without the newer cue nothing is taken out.
+        let periodic = features("keep the LED flashing with a 200 ms gap while checking a switch", true);
+        assert!(!periodic.contains("@10:counted-async"));
+        assert_eq!(effective(periodic.clone()), periodic);
+        // The timing and revision routers never see a Round 10 term.
+        assert!(features(counted, false).iter().all(|term| !term.starts_with("@10:")));
+        // The one-factor pairs of the Round 10 specifications.
+        for (query, wanted) in [
+            ("send a short high and low pattern five times while watching the button", "burst"),
+            ("send a short high and low pattern five times", "blink"),
+            (counted, "burst"),
+            ("five LED flashes with a 200 ms gap", "blink"),
+            ("keep the LED flashing with a 200 ms gap while checking a switch", "timer"),
+            ("my switch bounced three times on one press", "debounce"),
+            ("count three presses of my switch", "tally"),
+        ] {
+            assert_eq!(route(query).0, wanted, "{query}");
+        }
+        // Reviewed corrections: two burst rows are blink, the microsecond one stays a burst.
+        assert_eq!(
+            corrected_label("intent", "burst", "timed LED pattern with unequal high and low phases"),
+            Some("blink")
         );
+        assert_eq!(corrected_label("intent", "burst", "output a bounded train of timed flashes"), Some("blink"));
+        assert_eq!(corrected_label("intent", "burst", "repeat a blink with microsecond phases"), None);
+        assert_eq!(corrected_label("timing", "burst", "output a bounded train of timed flashes"), None);
+        // Each correction names a row of the training file with its original label.
+        for line in CORRECTIONS.lines().filter(|line| !line.is_empty() && !line.starts_with('#')) {
+            let fields: Vec<_> = line.split('\t').collect();
+            assert_eq!(fields.len(), 5, "{line}");
+            let row = format!("{}\t{}", fields[1], fields[3]);
+            assert!(CORPUS.lines().any(|training| training == row), "{line}");
+        }
     }
 
     #[test]
@@ -897,23 +1975,57 @@ mod tests {
         let rp = "rp2040-zero";
         let c3 = "esp32-c3-supermini";
         let cases: &[(&str, &str, &[&str])] = &[
-            (rp, "How do I blink the LED exactly 7 times with 125 ms on and 375 ms off?",
-             &["0..7", "wait_ms(125)", "wait_ms(375)", "3500 ms"]),
-            (rp, "How do I set the onboard NeoPixel to dim blue on the RP2040-Zero?",
-             &["GP16", "board.led.color(0, 0, 16)"]),
-            (rp, "How do I print 42 as uppercase hexadecimal in Liyab?", &["hex(42_u32)", "2A"]),
-            (c3, "What is the difference between meter.milAmps() and meter.microAmps()?",
-             &["meter.milAmps()", "meter.microAmps()", "before rounding"]),
-            (c3, "Why does my INA219 show zero milliamps when I measure 700 microamps?",
-             &["700 uA", "0 whole mA", "100 uA"]),
-            (c3, "How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?",
-             &["Every::ms(250)", "send_binary", "not a complete", "client/server role"]),
-            (c3, "How do I blink an LED every 250 ms without blocking the button?",
-             &["Every::ms(250)", "board.button.is_pressed()", "500 ms"]),
+            (
+                rp,
+                "How do I blink the LED exactly 7 times with 125 ms on and 375 ms off?",
+                &["0..7", "wait_ms(125)", "wait_ms(375)", "3500 ms"],
+            ),
+            (
+                rp,
+                "How do I set the onboard NeoPixel to dim blue on the RP2040-Zero?",
+                &["GP16", "board.led.color(0, 0, 16)"],
+            ),
+            (
+                rp,
+                "How do I print 42 as uppercase hexadecimal in Liyab?",
+                &["hex(42_u32)", "2A"],
+            ),
+            (
+                c3,
+                "What is the difference between meter.milAmps() and meter.microAmps()?",
+                &["meter.milAmps()", "meter.microAmps()", "before rounding"],
+            ),
+            (
+                c3,
+                "Why does my INA219 show zero milliamps when I measure 700 microamps?",
+                &["700 uA", "0 whole mA", "100 uA"],
+            ),
+            (
+                c3,
+                "How do I send a sensor reading every 250 milliseconds over a WebSocket from an ESP32-C3?",
+                &[
+                    "Every::ms(250)",
+                    "send_binary",
+                    "not a complete",
+                    "client/server role",
+                ],
+            ),
+            (
+                c3,
+                "How do I blink an LED every 250 ms without blocking the button?",
+                &["Every::ms(250)", "board.button.is_pressed()", "500 ms"],
+            ),
             (rp, "What does microsec() return?", &["microsec() -> u64"]),
-            (rp, "What is the difference between dec(42) and temperature.dec()?",
-             &["dec(42)", "temperature.dec()", "f32"]),
-            (rp, "What is wrong with board.led.colour(255, 0, 0)?", &["colour is written color"]),
+            (
+                rp,
+                "What is the difference between dec(42) and temperature.dec()?",
+                &["dec(42)", "temperature.dec()", "f32"],
+            ),
+            (
+                rp,
+                "What is wrong with board.led.colour(255, 0, 0)?",
+                &["colour is written color"],
+            ),
         ];
         for &(board, question, must_include) in cases {
             let answer = ask_for(question, board);
@@ -931,13 +2043,60 @@ mod tests {
     }
 
     #[test]
+    fn every_phase_has_one_label_and_one_owner() {
+        for steps in [
+            "on 17ms off 53ms",
+            "on for 17 ms and off for 53 ms",
+            "53 ms dark, 17 ms lit",
+            "off 53ms then on 17ms",
+            "17ms high 53ms low",
+        ] {
+            let question = format!("Blink 4 times {steps}");
+            let direct = ask_for(&question, "rp2040-zero");
+            assert!(direct.more.contains("on();\n    wait_ms(17);"), "{steps}");
+            assert!(direct.more.contains("off();\n    wait_ms(53);"), "{steps}");
+            let responsive = ask_for(
+                &format!("{question} while checking a button"),
+                "esp32-c3-supermini",
+            );
+            assert!(
+                responsive.more.contains("if lit { 17 } else { 53 }"),
+                "{steps}"
+            );
+            assert!(!responsive.more.contains("wait_ms("));
+        }
+        for request in [
+            "Flash 8 times, on 40ms on 80ms",
+            "Blink twice 80us off 65us off",
+            "Blink twice 10 ms and 20 ms",
+            "Blink the light 7 times, 40ms on",
+            "Blink 6 times with 15 ms on and 30 ms off using GPIO15",
+            "Blink 7 times at 4 Hz for 1 second",
+            "Blink twice and then blink three times",
+            "Blink a purple light 2 times while checking the button",
+            "Blink at 1 Hz for 10 seconds with 80% brightness",
+        ] {
+            let answer = ask_for(request, "rp2040-zero");
+            assert_eq!(
+                answer.voice.as_deref(),
+                Some("ask/coach-clarify"),
+                "{request}"
+            );
+            assert!(!answer.put && answer.more.is_empty() && answer.practice.is_none());
+        }
+    }
+
+    #[test]
     fn generated_blink_really_runs_the_requested_times() {
         let rp = "rp2040-zero";
         for (repeat, on, off) in [(1, 17, 80), (2, 50, 120), (7, 125, 375), (11, 60, 80)] {
             let query = format!("blink {repeat} times with {on}ms on and {off}ms off");
             let answer = ask_for(&query, rp);
             assert!(answer.put, "{query}: {}", answer.title);
-            let program = format!("use liyab::prelude::*;\n#[entry]\nfn main() -> ! {{\nlet mut board = Board::start();\n{}\nprintln!(\"finished\");\nloop {{ wait_ms(1000); }}\n}}",answer.more);
+            let program = format!(
+                "use liyab::prelude::*;\n#[entry]\nfn main() -> ! {{\nlet mut board = Board::start();\n{}\nprintln!(\"finished\");\nloop {{ wait_ms(1000); }}\n}}",
+                answer.more
+            );
             let trace = debug::trace(&program, boards::find(rp).unwrap(), &[]).unwrap();
             let stop = trace
                 .frames
@@ -949,6 +2108,14 @@ mod tests {
                 .filter(|step| step.effect == "The light goes on")
                 .count();
             assert_eq!(toggles, repeat as usize);
+            // A reversed duty cycle would have the right total elapsed time.
+            let falling: Vec<_> = trace.frames[..stop]
+                .iter()
+                .filter(|step| step.effect == "The light goes off")
+                .map(|step| step.ms)
+                .collect();
+            let expected: Vec<_> = (0..repeat).map(|n| n * (on + off) + on).collect();
+            assert_eq!(falling, expected);
             assert_eq!(trace.frames[stop].ms, repeat * (on + off));
         }
     }
@@ -960,9 +2127,11 @@ mod tests {
         let rate = ask_for("Make the LED green at 1 Hz for 8 seconds", "rp2040-zero");
         assert!(rate.more.contains("0..8") && rate.more.contains("color(0, 255, 0)"));
         assert_eq!(rate.more.matches("wait_ms(500)").count(), 2);
-        assert!(ask_for("blink the LED at 3 Hz for 5s", "pico")
-            .more
-            .is_empty());
+        assert!(
+            ask_for("blink the LED at 3 Hz for 5s", "pico")
+                .more
+                .is_empty()
+        );
         let sensor = ask_for("How do I read a DHT22 on SPI?", "esp32-c3-supermini");
         assert!(sensor.also.contains("no I2C address or SPI chip select"));
         assert!(!sensor.put);

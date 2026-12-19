@@ -36,7 +36,7 @@ see = ["heap", "flash-ram", "recursion"]
 [[note]]
 id = "heap"
 title = "The heap"
-ask = "heap|dynamic allocation|malloc|allocator|heap size|fragmentation|esp_alloc heap|allocate memory"
+ask = "heap|dynamic allocation|malloc|allocator|heap size|fragmentation|esp_alloc heap|allocate memory|global allocator|allocator required|no global memory allocator|alloc in no_std"
 say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out or break into pieces too small to use, hours into a run. So small programs do without one. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
 lesson = "heapless"
 manner = "chip"
@@ -45,7 +45,7 @@ see = ["stack", "vec", "heapless"]
 [[note]]
 id = "registers"
 title = "Registers"
-ask = "register|registers|what is a register|memory mapped|peripheral register|row of switches|gpio register|control register"
+ask = "register|registers|what is a register|memory mapped|peripheral register|row of switches|gpio register|control register|access registers|esp32 registers|read a register"
 say = "A register is a row of switches at one address inside the chip: thirty-two of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers and the radio are all worked through registers. A sensor has registers of its own, reached over its bus."
 lesson = "a-register-is-a-row-of-switches"
 manner = "chip"
@@ -54,7 +54,7 @@ see = ["volatile", "bits", "hal-pac"]
 [[note]]
 id = "volatile"
 title = "Writing to an address"
-ask = "volatile|read_volatile|write_volatile|raw pointer|write to address|address directly|register by hand|without hal|no hal|pointer to register|write to an address without a library|why volatile"
+ask = "volatile|read_volatile|write_volatile|raw pointer|write to address|address directly|register by hand|without hal|no hal|pointer to register|write to an address without a library|why volatile|memory mapped address|write to an address in rust|hard coded address"
 say = "A register is reached by its address: a raw pointer, and write_volatile or read_volatile on it. Volatile means do it now, every time and exactly once: the compiler may not skip a write that nothing seems to read. It stands inside unsafe, because Rust cannot check that the address is right. The libraries do the same underneath."
 more = '''
 const GPIO_OUT: *mut u32 = 0x6000_4004 as *mut u32;
@@ -103,10 +103,29 @@ lesson = "the-button"
 manner = "wire"
 see = ["floating", "button", "debounce"]
 
+[[note.figures]]
+chip = "ESP32-C3"
+text = "The pull-up and the pull-down inside an ESP32-C3 are each about 45 kilohms."
+source = "Espressif, ESP32-C3 Series Datasheet, DC characteristics (RPU, RPD)"
+
+[[note.figures]]
+chip = "RP2040"
+text = "The pull-up and the pull-down inside an RP2040 are each 50 to 80 kilohms."
+source = "Raspberry Pi, RP2040 Datasheet, GPIO electrical characteristics"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "The pull-up and the pull-down inside an STM32F103 are each 30 to 50 kilohms, 40 kilohms typical."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, I/O static characteristics"
+
+[[note.figures]]
+text = "On the board, 10 kilohms is the usual value: 3.3 V across it lets 0.33 mA flow while the button is held. A lower value wastes more current, and a much higher one picks up noise more easily."
+source = "Arduino documentation, Digital Pins; Ohm's law"
+
 [[note]]
 id = "floating"
 title = "A floating pin"
-ask = "floating pin|floating input|random readings|input changes by itself|noisy input|unconnected pin|reads random"
+ask = "floating pin|floating input|random readings|input changes by itself|noisy input|unconnected pin|reads random|button state changing randomly|button changes state by itself|pin reads high and low randomly"
 say = "An input that is connected to nothing floats: it picks up whatever is near, even your hand, and reads high and low at random. Every input needs something that decides its level when the switch is open: a pull-up or a pull-down, inside the chip or on the board."
 lesson = "the-button"
 manner = "wire"
@@ -148,6 +167,21 @@ lesson = "a-dc-motor"
 manner = "warn"
 see = ["transistor", "relay", "motor"]
 
+[[note.figures]]
+chip = "ESP32-C3"
+text = "Espressif gives 40 mA as the most an ESP32-C3 pin can source at its strongest drive setting, and 28 mA as what it can sink. Most pins start at the 20 mA setting."
+source = "Espressif, ESP32-C3 Series Datasheet, DC characteristics and pin overview"
+
+[[note.figures]]
+chip = "RP2040"
+text = "Each RP2040 pin is set to drive 2, 4, 8 or 12 mA, 4 mA from reset, and all the pins together should stay under 50 mA."
+source = "Raspberry Pi, RP2040 Datasheet, pads and IO electrical characteristics"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103 pin gives 8 mA at normal levels, 20 mA with relaxed levels and 25 mA at the absolute most. PC13, PC14 and PC15 sink only 3 mA. The whole chip takes at most 150 mA."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, absolute maximum ratings and I/O port characteristics"
+
 [[note]]
 id = "transistor"
 title = "A transistor as a switch"
@@ -161,6 +195,7 @@ see = ["output-current", "relay", "flyback", "common-ground"]
 id = "relay"
 title = "A relay"
 ask = "relay|relay module|switch mains|ac load|switch a lamp|normally open|normally closed|opto|clicking"
+subject = ["relay", "mains", "lamp", "opto", "clicking", "normally", "switch", "load"]
 say = "A relay is a switch worked by a small coil, so a 3.3 volt pin can turn on something with a supply of its own. Use a relay module, which has the transistor and the diode on it. Many are active low. Mains voltage can kill: do not wire it unless someone trained checks your work."
 more = '''
 let mut relay = board.output(PIN_A);
@@ -178,6 +213,10 @@ say = "A coil pushes back when its current is cut: a motor or a relay throws a s
 lesson = "a-dc-motor"
 manner = "warn"
 see = ["relay", "motor", "transistor"]
+
+[[note.figures]]
+text = "Choose a diode rated above the coil's current and, in low-voltage circuits, at least two or three times its supply voltage: a 1N4007, rated 1 A and 1,000 V, covers a small relay. A diode across the coil makes the relay let go a little later."
+source = "Omron, general relay precautions; TE Connectivity, Relay Coil Suppression with DC Relays; 1N4007 datasheet"
 
 [[note]]
 id = "common-ground"
@@ -217,10 +256,30 @@ lesson = "analog-input"
 manner = "chip"
 see = ["voltage-divider", "noise", "dac"]
 
+[[note.figures]]
+chip = "ESP32-C3"
+text = "On an ESP32-C3 the Liyab libraries measure from 0 to about 2,500 mV, the widest of the chip's four ranges: 750, 1,050, 1,300 and 2,500 mV."
+source = "Espressif, ESP32-C3 Series Datasheet, ADC characteristics"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 measures with 12 bits on GPIO26 to GPIO29, from 0 V to its 3.3 V supply on most boards."
+source = "Raspberry Pi, RP2040 Datasheet, ADC"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103 measures with 12 bits on PA0 to PA7, PB0 and PB1, from 0 V to its 3.3 V supply."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, pin definitions and ADC characteristics"
+
+[[note.figures]]
+chip = "ESP32"
+text = "On an ESP32 the Wi-Fi radio uses ADC2, and on an ESP32-C3 ADC2 gives unstable readings, so the Liyab libraries read only ADC1 pins: GPIO32 to GPIO39 on an ESP32, GPIO0 to GPIO4 on an ESP32-C3. Those keep reading while Wi-Fi is on."
+source = "Espressif, ESP-IDF ADC oneshot driver documentation and ESP32-C3 errata; the Liyab libraries"
+
 [[note]]
 id = "noise"
 title = "Readings that jump about"
-ask = "noise|noisy|unstable reading|jumps|fluctuating|smoothing|average|filter|moving average|jitter in readings"
+ask = "noise|noisy|unstable reading|jumps|fluctuating|smoothing|average|filter|moving average|jitter in readings|noisy adc|adc noise|readings jump"
 say = "A measured value never stands quite still. Take several readings and use their mean, or let each new one move a running value a little way: both calm it at the price of answering later. Short wires, a common ground and a small capacitor at the sensor help at the source."
 more = '''
 let mut total = 0;
@@ -273,6 +332,7 @@ say = "A motor needs more current than a pin has, and it needs to turn both ways
 lesson = "a-dc-motor"
 manner = "wire"
 see = ["pwm", "output-current", "flyback", "stepper"]
+subject = ["motor", "motors"]
 
 [[note]]
 id = "stepper"
@@ -304,7 +364,7 @@ see = ["pull-up", "debounce", "interrupts"]
 [[note]]
 id = "debounce"
 title = "Debouncing"
-ask = "debounce|bounce|bouncing|button triggers twice|multiple presses|double press|contact bounce|chatter"
+ask = "debounce|bounce|bouncing|button triggers twice|multiple presses|double press|contact bounce|chatter|debouncing multiple buttons|switch bounce|button bounce|debounce several buttons|ignore bounces"
 say = "The contacts of a button bounce for a few thousandths of a second, and a fast chip sees each bounce as a press. Debouncing is taking a change only when it has stayed for a while: read, wait ten to twenty milliseconds, read again. A small capacitor across the button does it in hardware."
 lesson = "debouncing"
 manner = "time"
@@ -313,11 +373,26 @@ see = ["button", "noise", "interrupts"]
 [[note]]
 id = "interrupts"
 title = "Interrupts"
-ask = "interrupt|interrupts|isr|interrupt handler|attachInterrupt|external interrupt|rising edge|falling edge|react immediately|interrupt service routine"
+ask = "interrupt|interrupts|isr|interrupt handler|attachInterrupt|external interrupt|rising edge|falling edge|react immediately|interrupt service routine|trigger an interrupt from a pin|gpio interrupt|interrupt on a button press|pin change interrupt"
 say = "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. Keep the function tiny: set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded."
 lesson = "a-button-by-interrupt"
 manner = "chip"
 see = ["static-mut", "polling", "debounce"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "Every one of the 22 GPIOs of an ESP32-C3 can raise an interrupt: on a rising edge, a falling edge, either edge, or a level."
+source = "Espressif, ESP32-C3 Technical Reference Manual, GPIO interrupts"
+
+[[note.figures]]
+chip = "RP2040"
+text = "Every one of the 30 GPIOs of an RP2040 can raise an interrupt, on either edge or on a level."
+source = "Raspberry Pi, RP2040 Datasheet, GPIO interrupts"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "On an STM32F103 any pin can raise an interrupt, but pins with the same number share one of 16 lines: PA0 and PB0 cannot both have one."
+source = "STMicroelectronics, RM0008 reference manual, external interrupt line mapping"
 
 [[note]]
 id = "polling"
@@ -345,7 +420,7 @@ see = ["millis-pattern", "pwm", "clock"]
 [[note]]
 id = "millis-pattern"
 title = "Doing two things without waiting"
-ask = "millis|milsec|microsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every"
+ask = "millis|milsec|microsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every|without using delay|without the delay function|replace delay|avoid delay|countdown timer without delay|timer without blocking|run code every few seconds without stopping"
 say = "A wait stops everything. To blink a light and still watch a button, do not wait: note the time, and each time round the loop ask whether enough has passed. The Liyab libraries have a word that keeps the time for you, Every. Past two or three jobs, async tasks say the same thing more plainly."
 more = '''
 let mut blink = Every::ms(500);
@@ -412,7 +487,7 @@ see = ["sleep", "regulator", "voltage-divider"]
 [[note]]
 id = "regulator"
 title = "Power for the board"
-ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|brown out|brownout|board resets"
+ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|brown out|brownout|board resets|usb power vs external power|usb or external power"
 say = "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power: give the hungry part a supply of its own."
 manner = "wire"
 see = ["battery", "servo", "decoupling", "common-ground"]
@@ -420,7 +495,8 @@ see = ["battery", "servo", "decoupling", "common-ground"]
 [[note]]
 id = "decoupling"
 title = "The small capacitor by a chip"
-ask = "capacitor|decoupling|bypass capacitor|100nf|0.1uf|capacitor near chip|noise on power|electrolytic"
+ask = "decoupling|capacitor|bypass capacitor|100nf|0.1uf|capacitor near chip|noise on power|electrolytic"
+subject = ["decoupling", "bypass", "100nf", "1uf", "chip", "supply", "power", "noise", "electrolytic"]
 say = "A chip draws current in sudden gulps, and the wire to it cannot keep up. A small capacitor right at its supply pins, 100 nanofarads by custom, is a little store that fills the gulps. Modules have theirs on board. On a breadboard, a larger one across the supply rails steadies motors and radios."
 manner = "wire"
 see = ["regulator", "noise"]
@@ -428,7 +504,7 @@ see = ["regulator", "noise"]
 [[note]]
 id = "uart"
 title = "UART: serial"
-ask = "uart|serial|rx|tx|baud|baud rate|115200|9600|serial port|rs232|garbage characters|serial communication|usart"
+ask = "uart|serial|rx|tx|baud|baud rate|115200|9600|serial port|rs232|garbage characters|serial communication|usart|configure uart|set up a serial port|uart in rust|serial in rust"
 say = "A UART sends bytes one bit after another on one wire, with no clock wire: both ends agree on the speed beforehand, the baud rate. TX of one side goes to RX of the other, and the grounds are joined. Strange letters on the screen nearly always mean the two speeds differ."
 lesson = "uart"
 manner = "wire"
@@ -469,6 +545,10 @@ for address in bus.scan() {
 lesson = "i2c"
 manner = "wire"
 see = ["i2c-scan", "spi", "pull-up"]
+
+[[note.figures]]
+text = "At 3.3 V an I2C pull-up must be at least about 1 kilohm, so that a part can pull the line low with 3 mA. On a short bus of about 100 pF it may be at most about 11.8 kilohms at 100 kHz and 3.5 kilohms at 400 kHz: 4.7 kilohms and 2.2 kilohms are the usual choices."
+source = "NXP UM10204 I2C-bus specification, pull-up resistor sizing; TI application note SLVA689"
 
 [[note]]
 id = "i2c-scan"
@@ -564,6 +644,15 @@ lesson = "memory-that-survives"
 manner = "chip"
 see = ["flash-ram", "i2c"]
 
+[[note.figures]]
+text = "An AT24C256 EEPROM chip is rated for 1,000,000 writes, and the W25Q16JV flash chip of a Raspberry Pi Pico for 100,000 erases of each sector."
+source = "Microchip, AT24C256C datasheet; Winbond, W25Q16JV datasheet"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "The flash inside an STM32F103 is rated for 10,000 erases."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, flash memory characteristics"
+
 [[note]]
 id = "watchdog"
 title = "The watchdog"
@@ -576,6 +665,7 @@ see = ["reset", "panic"]
 id = "reset"
 title = "Why a board restarts"
 ask = "reset|restart|reboot|keeps restarting|boot loop|reset reason|resets randomly|board restarts"
+subject = ["reset", "resets", "restart", "restarts", "restarting", "reboot", "reboots", "rebooting", "boot", "brownout", "crash", "crashes", "watchdog"]
 say = "A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where."
 manner = "fix"
 see = ["watchdog", "regulator", "panic"]
@@ -584,6 +674,7 @@ see = ["watchdog", "regulator", "panic"]
 id = "boot-mode"
 title = "The BOOT button"
 ask = "boot|boot button|boot mode|download mode|hold boot|bootloader|bootsel|upload fails connecting|flash mode"
+subject = ["boot", "bootloader", "bootsel", "mode", "flash", "upload", "connecting"]
 say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. When a program has locked the board up, hold BOOT while you plug it in or press reset: the chip then waits for an upload and runs nothing of its own."
 lesson = "getting-a-program-onto-a-board"
 manner = "tool"
@@ -667,7 +758,7 @@ see = ["how-distance", "levels", "voltage-divider"]
 [[note]]
 id = "neopixel"
 title = "Colored lights on one wire"
-ask = "neopixel|ws2812|rgb led strip|addressable led|led strip|pixel|color led on board|sk6812"
+ask = "neopixel|ws2812|addressable led|led strip|pixel|color led on board|sk6812|how does an addressable led work"
 say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light: there, the Liyab libraries let you give it a color."
 more = '''
 board.led.color(255, 60, 0);
@@ -692,7 +783,7 @@ see = ["floats", "division", "overflow"]
 [[note]]
 id = "optimization"
 title = "The size and speed of a build"
-ask = "optimize|optimization|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster"
+ask = "optimize|optimization|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster|reduce flash size"
 say = "The compiler can build for speed, for size, or for easy debugging. Liyab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in: formatting floats and large tables are the usual weight."
 lesson = "what-a-build-says"
 manner = "tool"
@@ -735,7 +826,7 @@ see = ["serial", "option", "millis-pattern"]
 [[note]]
 id = "threads"
 title = "Threads and tasks"
-ask = "thread|threads|multithreading|multi threading|run in parallel|parallel|two loops|second loop|background task|run at the same time|concurrency|concurrent"
+ask = "thread|threads|multithreading|multi threading|run in parallel|parallel|two loops|second loop|background task|run at the same time|concurrency|concurrent|two loops simultaneously|run two loops at once|do two things simultaneously|multiple threads|create threads"
 say = "A thread is a line of work that runs beside another, with an operating system switching between them. A small chip has no operating system, so a sketch has one line of work: main and its loop. To do things side by side it asks an Every whether it is time yet, or it uses async tasks, which take turns each time one of them waits."
 lesson = "every-so-often"
 manner = "idea"
@@ -816,3 +907,72 @@ say = "espflash is the program that puts a build onto a chip of the ESP32 family
 lesson = "getting-a-program-onto-a-board"
 manner = "tool"
 see = ["upload", "boot-mode", "ports"]
+
+# Round 13: notes for the aspects that earlier field questions asked and no note answered.
+# Their sources are listed in docs/research/round13-note-sources.md.
+
+[[note]]
+id = "led-why-resistor"
+title = "Why an LED needs a resistor"
+ask = "why does an led need a resistor|led without a resistor|what happens without a resistor|resistor before or after the led|resistor on the anode or the cathode|which side of the led does the resistor go|does the resistor go on the positive side|led straight to a pin"
+say = "Once an LED lights, a little more voltage brings far more current, so without a resistor nothing but the pin or the supply limits it, and the LED or the pin can be damaged. The resistor sets the current. It works the same on either side of the LED, at the long leg or the short one, because one current flows through everything in the loop."
+lesson = "an-led-of-your-own"
+manner = "wire"
+see = ["led", "ohms-law", "output-current"]
+
+[[note]]
+id = "baud-rates"
+title = "Serial speeds"
+ask = "standard baud rates|which baud rate should i use|common baud rates|what baud rates are there|fastest baud rate|why is my serial so slow|both sides the same baud rate|how many bytes a second at 9600"
+say = "Both ends of a serial line must use the same speed, because there is no clock wire: each side times the bits by its own clock, and the two may differ by only a few percent. The usual speeds are 9,600 and 115,200 bits a second, with 19,200, 38,400 and 57,600 between them, and faster ones need short wires. A byte takes ten bits on the line, so 9,600 carries under a thousand bytes a second."
+lesson = "uart"
+manner = "wire"
+see = ["uart", "serial"]
+
+[[note]]
+id = "spi-many"
+title = "Several parts on one SPI bus"
+ask = "several spi devices on one bus|multiple spi devices|two spi devices|more than one spi device|share an spi bus|a chip select for each device|spi daisy chain|two displays on spi"
+say = "Several parts can share one SPI bus: the clock and the two data wires go to all of them, and each part gets a select wire of its own. Pull one part's select low at a time, and the others let go of the data line back to the board. To save pins, some parts can be chained instead, the data out of one into the next, all under one select."
+lesson = "spi"
+manner = "wire"
+see = ["spi", "i2c"]
+subject = ["device", "devices", "part", "parts", "chip", "chips", "slave", "slaves", "display", "displays", "sensor", "sensors", "card", "cards", "chain", "select"]
+
+[[note]]
+id = "switch-choice"
+title = "A transistor, a MOSFET or a relay"
+ask = "transistor mosfet or relay which one|when to use a relay|when to use a mosfet|bjt or mosfet|relay or transistor|mosfet or relay|which switch for my load|solid state or a relay"
+say = "Pick the switch by the load. A small current, up to a few hundred milliamps, suits an NPN transistor with a resistor at its base. A larger direct-current load, such as a motor, a pump, a fan or an LED strip, suits a logic-level MOSFET, whose datasheet must give its resistance when on at 3.3 volts. Put a diode across a motor or a pump. A relay keeps the load apart from the board and can switch mains, but it is slow, clicks and wears out."
+lesson = "a-relay"
+manner = "wire"
+see = ["transistor", "relay", "flyback"]
+
+[[note]]
+id = "strip-wiring"
+title = "Power and wiring for an LED strip"
+ask = "wiring an led strip|power for an led strip|how many amps for an led strip|capacitor for neopixels|resistor in the data line|ws2812 strip wiring|led strip flickers|5 volt strip from a 3.3 volt board"
+say = "Each LED of a WS2812 strip can draw about 60 milliamps at full white, so a strip of 60 needs a supply of several amps of its own, never a pin. Put a large capacitor, around a thousand microfarads, across the strip's supply, and a resistor of 300 to 500 ohms in the data line near the first LED. Join the grounds, and join ground first. A 5 volt strip may need a level shifter for a 3.3 volt data line."
+lesson = "the-light"
+manner = "wire"
+see = ["neopixel", "common-ground", "levels"]
+subject = ["strip", "strips", "ws2812", "ws2812b", "neopixel", "neopixels", "sk6812", "addressable"]
+
+[[note]]
+id = "flash-wear"
+title = "Making flash and EEPROM last"
+ask = "avoid wearing out flash|eeprom wear|how often can i write to eeprom|write a counter to flash without wearing it|wear leveling|save a value without wearing the memory|how long does flash last|write to flash every second"
+say = "Each spot of flash or EEPROM takes only so many erases before it fails, from ten thousand to a hundred thousand on most chips. So keep a changing value in RAM and write it only when it has changed, every few minutes, or when the power is going. Spread the writes over many spots, not one: the storage an ESP32 keeps settings in does that for you, as long as its space is not nearly full."
+lesson = "memory-that-survives"
+manner = "chip"
+see = ["eeprom", "flash-ram"]
+
+[[note]]
+id = "negative-voltage"
+title = "Measuring a negative voltage"
+ask = "measure a negative voltage|negative voltage on an adc|read a signal below zero|bipolar signal with an adc|ac signal on an analog pin|offset a signal for the adc|level shift for an adc|voltage below ground"
+say = "An ADC pin reads only from 0 volts up to its range, and much below 0 can damage it. To read a signal that swings below zero, shift it up first: one resistor from the signal and one from a steady 3.3 volts meet at the pin. With equal resistors, minus 3.3 to plus 3.3 volts lands between 0 and 3.3, so pick values that keep it inside your chip's range. The program takes the shift back off."
+lesson = "measuring-a-voltage"
+manner = "chip"
+see = ["adc", "voltage-divider"]
+subject = ["negative", "bipolar", "minus", "below"]

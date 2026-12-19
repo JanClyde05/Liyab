@@ -169,6 +169,8 @@ def coach_checks():
         (5, zero, [light], 'relight'),
         (5, zero, [light, 'Report every second'], 'reprint'),
         (2, c3, ['Change the report interval to 100 ms.', sample, larger], 'resize'),
+        (2, c3, ['Change it to 0.125 s.', 'Report'], 'reprint'),
+        (5, zero, ['Change only the toggle interval.', '200000 us'], 'relight'),
     ]
     revisions = []
     for idx, board, turns, voice in turns_to_check:
@@ -187,6 +189,10 @@ def coach_checks():
             'changing alarm direction affected other jobs')
     require(revisions[5] == bodies[5].replace('light = Every::ms(900)', 'light = Every::ms(250)'),
             'cycle rate is not a toggle rate')
+    require(revisions[8] == bodies[2].replace('report = Every::ms(500)', 'report = Every::ms(125)'),
+            'answering with a field changed another task')
+    require(revisions[9] == bodies[5].replace('light = Every::ms(900)', 'light = Every::ms(200)'),
+            'answering with a duration changed another task')
     for invalid in [uncertain, 'Change the report to 0 ms.', 'Change the LED heartbeat to 100 ms.',
                     'Change the window to 256 samples.', 'Change sample to 1 ms and report to 2 s.']:
         command = request(challenges[2], c3, [invalid])
@@ -361,6 +367,14 @@ fn main() {
     let mut board = Board::new(|ms| ms as u32, |_|false);
 """ + steps(revisions[6],1_000_000,1000) + r"""
     assert_eq!(board.led.0,[(250000,true),(500000,false),(750000,true),(1000000,false)]);
+    // A 125 ms clock reads the most recent four-sample mean, not future input.
+    let mut board = Board::new(|ms| ms as u32, |_|false);
+""" + steps(revisions[8], 500_000, 1000) + r"""
+    assert_eq!(board.led.0, [(0, false)]);
+    // Four toggles; averaging remains on its independent 50 ms sample clock.
+    let mut board = Board::new(|ms| ms as u32, |_|false);
+""" + steps(revisions[9], 800_000, 1000) + r"""
+    assert_eq!(board.led.0, [(200000,true),(400000,false),(600000,true),(800000,false)]);
 """ + bodies[9] + r"""
     assert_eq!(to_mv(0),Some(0));
     assert_eq!(to_mv(512),Some(1652));
@@ -376,9 +390,11 @@ fn main() {
     expected = [f'{mv} mV' for mv in [15,25,45,65,85,2200,2300,2200,2000,1800,1799,1800,2300,2250,1500]]
     expected.extend(['presses: 1', 'presses: 1', 'presses: 2', 'presses: 2'])
     expected.extend(['2600 mV', '2600 mV', '1800 mV', '1000 mV', '900 mV'])
+    expected.extend(['90 mV', '210 mV', '330 mV', '470 mV'])
+    expected.extend(f'{mv} mV' for mv in [50, 75, 100, 125, *range(150, 701, 50)])
     expected.extend(['Some(3300)', '00101010', '00FF'])
     require(observed.stdout.splitlines() == expected, f'wrong behavior: {observed.stdout.splitlines()}')
-    print(f'{len(starters)-3} complete practice entries compiled; 7 additional timed simulations passed.')
+    print(f'{len(starters)-3} complete practice entries compiled; 9 additional timed simulations passed.')
 
     training = ROOT / 'crates' / 'liyab-core' / 'training'
     corpus = hashlib.sha256()
@@ -387,12 +403,12 @@ fn main() {
     import datetime
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     summary = dict(time=stamp, corpus=corpus.hexdigest(), checker=hashlib.sha256(checker.read_bytes()).hexdigest(),
-                   generated=len(examples), sketches=len(starters)-3, revisions=len(revisions), verified_schedules=9)
+                   generated=len(examples), sketches=len(starters)-3, revisions=len(revisions), verified_schedules=11)
     receipt = dict(summary, questions=records)
     (out / 'practice.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     with (out / 'practice-history.jsonl').open('a', encoding='utf-8') as history:
         history.write(json.dumps(summary) + '\n')
-    print(f'{len(examples)} generated examples compiled against the kit. Nine simulated schedules passed.')
+    print(f'{len(examples)} generated examples compiled against the kit. Eleven simulated schedules passed.')
     print('coach-proof ' + json.dumps(summary, sort_keys=True))
 
 

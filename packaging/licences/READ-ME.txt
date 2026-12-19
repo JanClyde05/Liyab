@@ -1,0 +1,10 @@
+These are the licence texts of parts of liyab.exe whose crates do not carry them, fetched on
+19 December 2026 from where their authors publish them:
+
+- BSL-1.0.txt: https://www.boost.org/LICENSE_1_0.txt (the crate clipboard-win).
+- egui-fonts-UFL-1.0.txt, egui-fonts-Hack.txt, egui-fonts-emoji-icon-font-MIT.txt: the fonts that
+  come with egui 0.31.1, from https://github.com/emilk/egui/tree/0.31.1/crates/epaint_default_fonts/fonts.
+  Its Noto Emoji is under the SIL Open Font Licence 1.1: egui-fonts-OFL-1.1.txt, as egui ships it.
+
+packaging/notices.py puts them into THIRD-PARTY-NOTICES.txt, with the Apache License 2.0 taken from
+a crate that carries it.

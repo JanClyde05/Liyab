@@ -107,3 +107,57 @@ debounce	debounce button input
 debounce	press stabilization period
 debounce	settle the input
 debounce	debounce delay
+# Round 6: contrastive, authored examples. Keep earlier rows in order for ablation.
+sample	acquire the analog value
+sample	capture another ADC sample
+sample	read the sensor again
+sample	take a fresh measurement
+sample	poll the input voltage
+sample	update the sensor reading
+sample	sampling cadence for the ADC
+sample	collect another reading
+sample	take samples of the signal
+report	log collected samples
+report	log each measurement
+report	print the sensor readings
+report	send the analog values
+report	show last sample on serial
+report	output these samples
+report	publish the most recent reading
+report	report the ADC result
+report	write readings to the console
+report	display the sampled values
+report	log the average voltage
+light	flip the indicator state
+light	alternate the onboard LED
+light	toggle status light periodically
+light	invert the output pin
+debounce	let noisy contacts settle
+debounce	stable time for key presses
+debounce	button noise filter
+debounce	require the input to stay steady
+on	time with the lamp lit
+on	hold output high
+on	duration of the bright part
+off	time with the lamp dark
+off	hold output low
+off	duration of the dark part
+
+# Round 7. Contrastive training: actions, objects and qualifiers.
+sample	measure the input again
+sample	refresh the analog measurement
+sample	read the sensor voltage
+sample	capture a new value
+report	produce a serial printout
+report	publish the stored measurement
+report	refresh the output display
+report	time between printouts
+report	log the last conversion
+light	regular heartbeat toggle
+light	flip the indicator pin
+debounce	reject contact chatter
+debounce	delay to filter noise on a key
+on	keep the lamp bright
+on	hold the pin in its high state
+off	length of the low part
+off	time spent unlit

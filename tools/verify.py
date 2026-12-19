@@ -1,4 +1,4 @@
-"""Offline release checks for Liyab IDE. Python 3.11+, Windows, standard library only.
+"""Offline engineering checks for Liyab IDE. Python 3.11+, Windows, standard library only.
 
 Run python tools/verify.py --help for profiles. This runner never programs hardware.
 Local screenshots, questions and compiler logs are private, under scratch/verification.
@@ -21,6 +21,16 @@ import sys
 import time
 import tomllib
 import zlib
+
+import lia_study as lia
+import lia_reliability as reliability
+import lia_numeric as numeric
+import lia_round9 as round9
+import lia_round10 as round10
+import lia_round11 as round11
+import lia_round12 as round12
+import lia_round13 as round13
+import check_locks as locks
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / 'tools'
@@ -258,7 +268,7 @@ def coach_proof(log: str, checker: str, corpus: str) -> dict:
     row = json.loads(rows[0])
     check(isinstance(row, dict) and row.get('checker') == checker and row.get('corpus') == corpus,
           'checker or training corpus does not match the coach run')
-    minimum = {'generated': 80, 'sketches': 79, 'revisions': 8, 'verified_schedules': 9}
+    minimum = {'generated': 82, 'sketches': 81, 'revisions': 10, 'verified_schedules': 11}
     for name, floor in minimum.items():
         check(type(row.get(name)) is int and row[name] >= floor, f'not enough {name} checks')
     check(row['generated'] == row['sketches'] + 1 and row['sketches'] >= row['revisions'],
@@ -271,14 +281,14 @@ def host(run: Path, release: Path, env: dict) -> dict:
     code, log = execute([sys.executable, TOOLS / 'test_verify.py', '-v'], ROOT, env,
                         run / 'guardrails.log', 120)
     number = re.search(r'Ran (\d+) tests?', log)
-    check(code == 0 and number and int(number[1]) >= 17, 'verifier self-test failed; see guardrails.log')
+    check(code == 0 and number and int(number[1]) >= 34, 'verifier self-test failed; see guardrails.log')
     counts['guardrails'] = int(number[1])
     counts['contrast'] = palette_contrast()
     for name, args, floor in (
         ('kit', ['test', '--manifest-path', CORE / 'kit' / 'Cargo.toml',
                  '--target-dir', SCRATCH / 'kit-target'], 29),
         ('build', ['build', '--release', '--workspace', '-j', '3'], 0),
-        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 322),
+        ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 346),
     ):
         code, log = execute(['cargo', *args, '--frozen'], ROOT, env, run / (name + '.log'), 3600)
         check(code == 0, f'{name} failed, see {name}.log')
@@ -300,16 +310,54 @@ def host(run: Path, release: Path, env: dict) -> dict:
     return counts
 
 
+def lock_files(env: dict) -> dict:
+    """Before any firmware build: every version in the lock files is downloaded, and every
+    dependency in them is a version its crate accepts. Either fault failed the builds of
+    19 December 2026 an hour into the run; tools/check_locks.py says why."""
+    home = locks.cargo_home(env)
+    absent = locks.missing(home)
+    check(not absent, f'{len(absent)} crate versions of the lock files are not in the Cargo cache '
+          f'({", ".join(absent[:3])}). Run python tools/check_locks.py --fetch once, online.')
+    checked, problems = locks.edge_problems(home)
+    check(not problems, f'{len(problems)} dependencies in the lock files are refused by their crate: '
+          + '; '.join(problems[:3]) + '. See HELD in crates/liyab-core/src/locks.rs.')
+    return dict(versions=sum(map(len, locks.read_locks().values())), dependencies=checked)
+
+
 def checked_cli(release: Path, env: dict, args, timeout=90) -> str:
     # Deliberately narrow: none of these commands communicate with a device.
     check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program',
-                      'ask', 'trace', 'boards', 'marks'), 'not a read-only command')
+                      'ask', 'trace', 'boards', 'marks', 'routes'), 'not a read-only command')
     result = subprocess.run(
         [release / 'liyab-check.exe', *args], cwd=ROOT, env=env, timeout=timeout,
         stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding='utf-8', errors='replace',
     )
     check(result.returncode == 0, f'{args[0]}: {(result.stderr or result.stdout)[-240:]}')
     return result.stdout.rstrip('\n')
+
+
+# The async exercise deliberately drops a Timer in one of two otherwise
+# identical programs. This is a positive build with one required diagnostic.
+TIMER_SLIP = 'what-a-future-is/forgot'
+TIMER_FIXED = 'what-a-future-is/main'
+TIMER_LINT = ('unused_must_use', 45)
+
+
+def check_warning_catalog(catalog: dict) -> int:
+    check(catalog.get('expected_warnings') == [[TIMER_SLIP, *TIMER_LINT, TIMER_FIXED]],
+          'the reviewed warning and clean companion changed')
+    count = 0
+    for board, info in catalog['profiles'].items():
+        programs = info['programs']
+        if info['family'] == 'esp':
+            check(programs.get(TIMER_SLIP) is False and programs.get(TIMER_FIXED) is False,
+                  f'{board}: expected both working timer programs')
+            count += 1
+        else:
+            check(TIMER_SLIP not in programs and TIMER_FIXED not in programs,
+                  f'{board}: unreviewed timer target')
+    check(count >= 6, 'missing timer profiles')
+    return count
 
 
 def course_audit(run: Path, release: Path, env: dict) -> dict:
@@ -322,6 +370,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
         check(inventory[name] >= minimum, f'{name} dropped below {minimum}')
     check(len(profiles) >= 10, 'missing build profiles')
     check({p['family'] for p in profiles.values()} >= {'rp', 'stm32', 'esp'}, 'missing board family')
+    timer_profiles = check_warning_catalog(inventory)
     errors = {name for name, _, _ in inventory['expected_errors']}
     check(len(errors) == len(inventory['expected_errors']) >= 27, 'missing or duplicate error location')
     seen_errors = {k for p in profiles.values() for k, bad in p['programs'].items() if bad}
@@ -352,7 +401,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
         check(checked_cli(release, env, [command]) == path.read_text(encoding='utf-8').rstrip('\n'),
               f'out of date: {path.name}')
     counts = {key: inventory[key] for key in minimums}
-    counts.update(boards=len(profiles), quizzes=len(quizzes), error_cases=len(errors),
+    counts.update(boards=len(profiles), quizzes=len(quizzes), error_cases=len(errors), timer_profiles=timer_profiles,
                   sources=sum(len(p['examples']) + len(p['programs']) + 2 for p in profiles.values()))
     return counts
 
@@ -416,6 +465,137 @@ ASK_CASES = {
 }
 
 
+def compile_answers(run: Path, env: dict, results: list[dict]) -> int:
+    """Host type-check only closed contracts from Ask, never a learner's source."""
+    directory = SCRATCH / 'host-models' / 'kit' / 'debug'
+    library = directory / 'libliyab.rlib'  # Produced by the current host stage.
+    check(library.is_file(), 'missing host kit')
+    entries = ['#![no_std]', 'use liyab::prelude::*;']
+    for index, row in enumerate(results):
+        if row['spec']['kind'] != 'program':
+            continue
+        program = row['answer']['practice']
+        body = program.partition('#[entry]\n')[2]
+        check(not row['errors'] and body.startswith('fn main() -> ! {') and body.count('loop {') == 1,
+              f'invalid starter {index}')
+        check(not any(word in body for word in ('unsafe', 'extern ', 'include!', 'include_str!',
+                                                'include_bytes!', 'std::')), 'unexpected starter operation')
+        entries.append(body.replace('fn main()', f'pub fn contract_{index}()', 1))
+    source = run / 'lia-starters.rs'
+    replace_file(source, '\n'.join(entries))
+    code, _ = execute(['rustc', '--edition=2024', '--crate-type=lib', '-Dwarnings', source,
+                       '--extern', f'liyab={library}', '-L', f'dependency={directory / "deps"}',
+                       '--emit=metadata', '-o', run / 'lia-starters.rmeta'],
+                      run, env, run / 'lia-starters.log', 180)
+    check(code == 0, 'practice bodies did not type-check; see lia-starters.log')
+    return len(entries) - 2
+
+
+def check_math_host(run: Path, results: list[dict]) -> dict:
+    source, count = numeric.host_source(results)
+    path = run / 'lia-arithmetic.rs'
+    output = run / 'lia-arithmetic.log'
+    check(count == numeric.HOST_CHECKS and path.read_bytes() == source.encode('utf-8'),
+          'missing or changed arithmetic harness')
+    check(output.read_text(encoding='utf-8').splitlines() == [str(count)], 'arithmetic evidence missing')
+    return dict(checked=count, source=sha(path), output=sha(output))
+
+
+def run_math_host(run: Path, env: dict, results: list[dict]) -> dict:
+    # Only closed ADC functions that exactly match the fixture can enter this
+    # pure host executable. Never execute arbitrary text or the starter sketch.
+    source, _ = numeric.host_source(results)
+    path = run / 'lia-arithmetic.rs'
+    binary = run / 'lia-arithmetic.exe'
+    replace_file(path, source)
+    code, _ = execute(['rustc', '--edition=2024', '-Dwarnings', path, '-o', binary],
+                      run, env, run / 'lia-arithmetic-build.log', 120)
+    check(code == 0, 'ADC arithmetic did not compile')
+    code, _ = execute([binary], run, env, run / 'lia-arithmetic.log', 30)
+    check(code == 0, 'ADC arithmetic differed from quotient/remainder oracle')
+    return check_math_host(run, results)
+
+
+def study_audit(run: Path, release: Path, env: dict) -> dict:
+    def ask(board, turns):
+        args = ['ask', turns[0], '--board', board, '--json']
+        for turn in turns[1:]:
+            args.extend(['--then', turn])
+        return json.loads(checked_cli(release, env, args))
+
+    checker = sha(release / 'liyab-check.exe')
+    evidence = run / 'lia.json'
+    exported = json.loads(checked_cli(release, env, ['routes']))
+    routes = lia.routing(CORE, exported)
+    answers = lia.evaluate(ask)
+    conversations = reliability.dialogues(ask)
+    calculations = numeric.evaluate(ask)
+    shown = numeric.expose(ask, routes)
+    later = round9.evaluate(ask, CORE)
+    latest = round10.evaluate(ask, CORE)
+    newest = round11.evaluate(ask, CORE)
+    fresh = round12.evaluate(ask, CORE)
+    current = round13.evaluate(ask, CORE)
+    write_json(evidence, dict(schema=9, checker=checker, probes=lia.ROUTING_SHA,
+                              boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
+                              numeric=calculations, exposure=shown,
+                              contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
+                              transfer_set=lia.TRANSFER_SHA, exported=exported, routing=routes,
+                              answers=answers, dialogues=conversations, round9=later,
+                              spec_set=round9.SPEC_SHA, field_set=round9.FIELD_SHA,
+                              grades_set=round9.GRADES_SHA, regrades_set=round9.REGRADES_SHA,
+                              round10=latest, spec10_set=round10.SPEC_SHA,
+                              field10_set=round10.FIELD_SHA, grades10_set=round10.GRADES_SHA,
+                              regrades10_set=round10.REGRADES_SHA, round11=newest,
+                              field11_set=round11.FIELD_SHA, grades11_set=round11.GRADES_SHA,
+                              regrades11_set=round11.REGRADES_SHA, round12=fresh,
+                              field12_set=round12.FIELD_SHA, grades12_set=round12.GRADES_SHA,
+                              regrades12_set=round12.REGRADES_SHA, round13=current,
+                              field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA))
+    summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
+                   transfer=reliability.transfer(CORE, exported, routes),
+                   dialogues=reliability.score_dialogues(conversations),
+                   numeric=numeric.score(calculations), exposure=numeric.exposure(shown, routes),
+                   **reliability.round7(CORE, exported, routes),
+                   **numeric.round8(CORE, exported, routes),
+                   round9=round9.score(CORE, later) | dict(spec=round9.spec_routes(CORE, routes)),
+                   round10=round10.score(CORE, latest) | dict(spec=round10.spec_routes(CORE, routes)),
+                   round11=round11.score(CORE, newest), round12=round12.score(CORE, fresh),
+                   round13=round13.score(CORE, current))
+    check(checker == sha(release / 'liyab-check.exe'), 'checker changed during Lia tests')
+    regressions = round9.engineering(summary['round9'])
+    check(not regressions, 'Round 9 regression: ' + '; '.join(regressions))
+    regressions = round10.engineering(summary['round10'])
+    check(not regressions, 'Round 10 regression: ' + '; '.join(regressions))
+    regressions = round11.engineering(summary['round11'])
+    check(not regressions, 'Round 11 regression: ' + '; '.join(regressions))
+    regressions = round12.engineering(summary['round12'])
+    check(not regressions, 'Round 12 regression: ' + '; '.join(regressions))
+    regressions = round13.engineering(summary['round13'])
+    check(not regressions, 'Round 13 regression: ' + '; '.join(regressions))
+    for section in ('answers', 'dialogues', 'numeric'):
+        failed = summary[section]['failed']
+        check(not failed, section + ' failed: ' + ', '.join(failed))
+    check(not summary['routing']['missed'], 'regression in the first 185 routes; see lia.json')
+    check(not summary['transfer']['missed'], 'regression on round 6 probes; see lia.json')
+    check(not summary['contrast']['missed']
+          and summary['contrast']['complete_pairs']['rust'] == lia.CONTRAST_TOTAL // 2,
+          'regression on a contrast pair; see lia.json')
+    check(not summary['audit']['missed'] and not summary['boundary']['missed']
+          and summary['boundary']['complete_pairs']['rust'] == lia.BOUNDARY_TOTAL // 2,
+          'regression on a prior audit or ADC pair; see lia.json')
+    check(set(summary['novel']['missed']) <= numeric.FIRST_MISSES and not summary['novel']['lost'],
+          'new intent regression; see lia.json')
+    check(not summary['exposure']['minimum_failed'] and not summary['exposure']['detail_missing'],
+          'user-facing response regression; see lia.json')
+    summary['arithmetic'] = run_math_host(run, env, calculations)
+    summary['compiled'] = compile_answers(run, env, answers + conversations + calculations)
+    check(summary['compiled'] == (lia.EXPECTED_KINDS['program'] + reliability.DIALOGUE_KINDS['program']
+                                  + numeric.KINDS['program']),
+          'incomplete starter type checks')
+    return dict(summary, sha256=sha(evidence), checker=checker)
+
+
 def offline_audit(run: Path, release: Path, env: dict) -> dict:
     results = {}
     for question, wanted in ASK_CASES.items():
@@ -425,13 +605,15 @@ def offline_audit(run: Path, release: Path, env: dict) -> dict:
     wrong = [q for q, record in results.items() if not record['ok']]
     check(not wrong, 'wrong answers: ' + ', '.join(wrong))
     profiles = json.loads((run / 'inventory.json').read_text(encoding='utf-8'))['profiles']
+    check(len(results) >= 24, 'topic coverage dropped')
     for board in profiles:
         source = run / f'{board}.rs'
         checked_cli(release, env, ['program', 'time-and-printing', 'bases', '--board', board, '--to', source])
         trace = checked_cli(release, env, ['trace', source, '--board', board])
         visible = re.findall(r'Print: (.+)', trace)
         check(visible[:4] == ['750 us', '42 2A 101010 52'] * 2, f'{board}: wrong debugger output')
-    return dict(questions=len(results), traces=len(profiles), checked_loops=2)
+    return dict(questions=len(results), traces=len(profiles), checked_loops=2,
+                lia=study_audit(run, release, env))
 
 
 def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
@@ -442,7 +624,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
     scripts = {p.stem: (sha(p), *script_plan(p)) for p in sorted((TOOLS / 'scripts').glob('*.script'))}
     wanted = {(size, name) for size in sizes for name in scripts}
     rows = matrix['rows']
-    check(len(scripts) >= 29 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
+    check(len(scripts) >= 31 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
     check({(r['size'], r['name']) for r in rows} == wanted, 'wrong or duplicate scenario')
     timing = {}
     for row in rows:
@@ -455,10 +637,14 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
             check(sha(folder / size / name / image_path) == row['screenshots'][image_path],
                   f'{name}: capture changed after the run')
         if name == '06-cost':
-            timing[size] = row['timing']
+            cost_log = folder / size / name / 'app.log'
+            samples = read_cost(cost_log.read_text(encoding='utf-8', errors='replace'))
+            check(samples == row['timing'] and max(v['frame_ms'] for v in samples.values()) <= FRAME_MS,
+                  f'{size}: inconsistent timing evidence')
+            timing[size] = samples
     expectations = sum(row['expectations'] for row in rows)
     pictures = sum(len(row['screenshots']) for row in rows)
-    check(expectations >= 366 * len(sizes) and pictures >= 203 * len(sizes), 'window coverage fell')
+    check(expectations >= 448 * len(sizes) and pictures >= 223 * len(sizes), 'window coverage fell')
     check(set(timing) == set(sizes), 'missing timing check')
     return dict(runs=len(rows), expectations=expectations, screenshots=pictures, timing=timing)
 
@@ -511,36 +697,51 @@ def expected_cases(catalog: dict, board: str, action: str, selectors: list[str])
         return {item: ('example-' + item, None) for item in selectors}
     check(action == 'lessons', 'unknown board check')
     rules = {name: (code, line) for name, code, line in catalog['expected_errors']}
+    warnings = {name: (code, line) for name, code, line, _ in catalog['expected_warnings']}
     return {
-        name: (None, rules[name]) if negative else ('lesson-' + name, None)
+        name: (None, rules[name]) if negative else ('lesson-' + name, warnings.get(name))
         for name, negative in profile['programs'].items() if name.split('/')[0] in selectors
     }
 
 
-def parse_build(log: str, cases: dict) -> None:
-    """Fail closed on missing or duplicate labels, unexpected warnings and unrelated errors."""
+def parse_build(log: str, cases: dict) -> list[str]:
+    """Require one complete, correctly typed verdict for every selected program."""
     check(cases and not re.search(r'(?im)^\s*(?:WRONG|FAILS)\b|\bok=false\b|'
-                                  r'\b[1-9]\d* warnings|^\s*warning:|^\s*error:|panicked at', log),
+                                  r'\b[1-9]\d* warnings?\b|^\s*(?:warning|error)(?:\[[^]]+\])?:|panicked at', log),
           'build failure, missing selection, or diagnostic drift')
     seen = []
+    warned = []
     for row in log.splitlines():
-        result = re.fullmatch(r'\s*ok\s+(.+?)\s+(?:[\d.]+ s\s+\d+ kB\s+0 warnings|'
+        result = re.fullmatch(r'\s*ok\s+(.+?)\s+(?:\d+ s\s+(\d+) kB\s+(?:0 warnings|'
+                              r'expected warning \[([^]]+)\] line (\d+): Timer without \.await)|'
                               r'fails as it should: \[([^]]+)\] line (\d+): .+)', row)
         if result:
             label = result[1].replace(' / ', '/')
             check(label in cases, f'unexpected program: {label}')
-            if result[2]:
-                check(cases[label] == (None, (result[2], int(result[3]))),
+            package, expected = cases[label]
+            if result[5]:
+                check(package is None and expected == (result[5], int(result[6])),
                       f'{label}: wrong error number or line')
+            elif result[3]:
+                check(label == TIMER_SLIP and package is not None and int(result[2]) > 0
+                      and expected == TIMER_LINT == (result[3], int(result[4]))
+                      and cases.get(TIMER_FIXED) == ('lesson-' + TIMER_FIXED, None),
+                      f'{label}: wrong warning, line or clean companion')
+                warned.append(label)
             else:
-                check(cases[label][0] is not None, f'{label} should not have built')
+                check(package is not None and expected is None and label != TIMER_SLIP,
+                      f'{label}: missing expected diagnostic')
             seen.append(label)
             continue
         sample = re.fullmatch(r'.+: (\d+) (recipes|(?:Liyab )?library samples), 0 warnings, ok=true', row)
         if sample:
             check(sample[2] in cases and cases[sample[2]][1] == int(sample[1]), 'wrong sample count')
             seen.append(sample[2])
+        else:
+            check(not re.match(r'\s*ok\b', row) and 'expected warning' not in row,
+                  'malformed compiler verdict')
     check(len(seen) == len(cases) and set(seen) == set(cases), 'missing or duplicate compiler result')
+    return warned
 
 
 def build_group(run, checker, env, catalog, board, action, selectors, tag, other=None):
@@ -552,7 +753,7 @@ def build_group(run, checker, env, catalog, board, action, selectors, tag, other
         command.extend(['--only', ','.join(selectors)])
     code, log = execute(command, ROOT, env, log_path, 3600)
     check(code == 0, f'{board} {tag}: compiler exit {code}')
-    parse_build(log, cases)
+    warned = parse_build(log, cases)
     info = catalog['profiles'][board]
     sizes = {}
     for case, (package, wanted) in cases.items():
@@ -565,7 +766,8 @@ def build_group(run, checker, env, catalog, board, action, selectors, tag, other
             own = info['name'].encode()
             wrong = catalog['profiles'][other]['name'].encode()
             check(own in payload and wrong not in payload, f'{board}: found another board in the ELF')
-    return {'ok': True, 'programs': list(cases), 'loaded_bytes': sizes, 'log_sha': sha(log_path)}
+    return {'ok': True, 'programs': list(cases), 'loaded_bytes': sizes,
+            'reviewed_warnings': warned, 'log_sha': sha(log_path)}
 
 
 def groups(catalog, batch=8):
@@ -578,7 +780,11 @@ def groups(catalog, batch=8):
         early[board] = ['time-and-printing', 'words-that-are-offered']
         actual = {case.split('/')[0] for case in profiles[board]['programs']}
         check(set(early[board]) <= actual, f'{board}: missing teaching probes')
-        yield board, 'lessons', early[board], 'teaching', None
+        yield board, 'lessons', early[board].copy(), 'teaching', None
+    for board, info in profiles.items():
+        if TIMER_SLIP in info['programs']:
+            early.setdefault(board, []).append('what-a-future-is')
+            yield board, 'lessons', ['what-a-future-is'], 'timer', None
     # First touch every target, rather than spending hours on a single chip before
     # discovering that a toolchain or a crate needed by another one is missing.
     for board in profiles:
@@ -610,6 +816,7 @@ def board_matrix(run: Path, release: Path, env: dict, update) -> dict:
     catalog = json.loads((run / 'inventory.json').read_text(encoding='utf-8'))
     checker = release / 'liyab-check.exe'
     fingerprint = sha(checker) + ':' + sha(run / 'inventory.json')
+    wanted_warnings = check_warning_catalog(catalog)
     path = run / 'firmware.json'
     state = {'checker': fingerprint, 'groups': {}}
     if path.is_file():
@@ -642,7 +849,9 @@ def board_matrix(run: Path, release: Path, env: dict, update) -> dict:
         row = outcomes.get(key, {})
         if (run / 'PAUSE').exists():
             raise Pause('Paused between batches; completed batches were kept.')
-        if not (row.get('ok') and logfile.is_file() and row.get('log_sha') == sha(logfile)):
+        warned = [TIMER_SLIP] if tag == 'timer' else []
+        if not (row.get('ok') and logfile.is_file() and row.get('log_sha') == sha(logfile)
+                and row.get('reviewed_warnings') == warned):
             update(counts, key)
             print(f'Firmware {accepted}/{state["total"]}  {key}', flush=True)
             started = time.monotonic()
@@ -667,9 +876,14 @@ def board_matrix(run: Path, release: Path, env: dict, update) -> dict:
     check(set(outcomes) == set(sizes) and accepted == state['total'], 'incomplete board plan')
     check(all(record['ok'] for record in outcomes.values()), 'firmware errors; see firmware.json')
     check(fingerprint == sha(checker) + ':' + sha(run / 'inventory.json'), 'checker changed while compiling')
+    reviewed = [key for key, row in outcomes.items() if row['reviewed_warnings'] == [TIMER_SLIP]]
+    check(len(reviewed) == wanted_warnings and all(key.endswith('/timer') for key in reviewed),
+          'missing or misplaced warning receipts')
+    state['reviewed_warnings'] = reviewed
     state['complete'] = True
     write_json(path, state)
-    return dict(programs=accepted, profiles=len(counts), isolation_turns=len(SAME_CHIP) * 4)
+    return dict(programs=accepted, profiles=len(counts), isolation_turns=len(SAME_CHIP) * 4,
+                reviewed_warnings=len(reviewed))
 
 
 TITLES = {
@@ -685,6 +899,262 @@ MANUAL = [
 ]
 
 
+def release_state(info: dict) -> dict:
+    """A technical result is not an authorization. This verifier never publishes."""
+    reasons = []
+    stages = info['stages']
+    if (info['profile'] != 'full' or info['status'] != 'Passed' or set(stages) != set(TITLES)
+            or any(stage['state'] != 'Passed' for stage in stages.values())):
+        reasons.append('A current, complete engineering pass is required.')
+    result = stages.get('assistant', {}).get('metrics', {}).get('lia')
+    if not result:
+        reasons.append('Lia evidence is missing or incomplete.')
+    else:
+        routes, answers = result['routing'], result['answers']
+        if routes['total'] != sum(lia.SETS.values()) or answers['total'] != sum(lia.EXPECTED_KINDS.values()):
+            reasons.append('Missing required probes.')
+        if routes['matches'] != routes['total']:
+            reasons.append(f"{routes['total'] - routes['matches']} of {routes['total']} routing decisions were wrong.")
+        transfer = result.get('transfer', {})
+        dialogs = result.get('dialogues', {})
+        expected = reliability.DIALOGUE_KINDS
+        contrast = result.get('contrast', {})
+        audit = result.get('audit', {})
+        boundary = result.get('boundary', {})
+        novel = result.get('novel', {})
+        values = result.get('numeric', {})
+        review = result.get('exposure', {})
+        if (boundary.get('total') != lia.BOUNDARY_TOTAL or boundary.get('matches') != lia.BOUNDARY_TOTAL
+                or boundary.get('missed') != []
+                or boundary.get('complete_pairs', {}).get('rust') != lia.BOUNDARY_TOTAL // 2):
+            reasons.append('Missing or incorrect ADC boundary pairs.')
+        if novel.get('total') != lia.NOVEL_TOTAL:
+            reasons.append('Missing round 8 intent evidence.')
+        elif novel.get('matches') != lia.NOVEL_TOTAL or novel.get('missed') != []:
+            reasons.append(f"{lia.NOVEL_TOTAL - novel.get('matches', 0)} of "
+                           f"{lia.NOVEL_TOTAL} round 8 intent decisions were wrong.")
+        if (values.get('total') != sum(numeric.KINDS.values()) or values.get('matches') != values['total']
+                or values.get('passed') != numeric.KINDS or values.get('failed') != []
+                or values.get('false_refusals') != 0 or values.get('unexpected_code') != 0
+                or values.get('correct_answers') != numeric.KINDS['program'] + numeric.KINDS['explain']
+                or values.get('correct_stops') != numeric.KINDS['clarify'] + numeric.KINDS['unknown']
+                or result.get('arithmetic', {}).get('checked') != numeric.HOST_CHECKS):
+            reasons.append('Missing or failed numeric evidence.')
+        if (review.get('total') != lia.NOVEL_TOTAL or review.get('minimum_failed') != []
+                or review.get('detail_missing') != []):
+            reasons.append('Missing or failed post-exposure response evidence.')
+        if (contrast.get('total') != lia.CONTRAST_TOTAL
+                or contrast.get('matches') != lia.CONTRAST_TOTAL or contrast.get('missed') != []
+                or contrast.get('complete_pairs', {}).get('rust') != lia.CONTRAST_TOTAL // 2):
+            reasons.append('Missing or incorrect paired decisions.')
+        if audit.get('total') != lia.AUDIT_TOTAL:
+            reasons.append('Missing post-freeze routing evidence.')
+        elif audit.get('matches') != lia.AUDIT_TOTAL or audit.get('missed') != []:
+            reasons.append(f"{lia.AUDIT_TOTAL - audit.get('matches', 0)} of "
+                           f"{lia.AUDIT_TOTAL} post-freeze routing decisions were wrong.")
+        if transfer.get('total') != lia.TRANSFER_TOTAL:
+            reasons.append('Missing transfer evidence.')
+        elif transfer.get('matches') != transfer['total'] or transfer.get('missed') != []:
+            reasons.append(f"{transfer['total'] - transfer.get('matches', 0)} of "
+                           f"{transfer['total']} transfer decisions were wrong.")
+        if (dialogs.get('total') != sum(expected.values()) or dialogs.get('matches') != dialogs['total']
+                or dialogs.get('correct_answers') != expected['program'] + expected['explain']
+                or dialogs.get('correct_stops') != expected['clarify'] or dialogs.get('failed') != []
+                or dialogs.get('false_refusals') != 0 or dialogs.get('unexpected_code') != 0):
+            reasons.append('Missing or failed dialogue evidence.')
+        later = result.get('round9')
+        if not later:
+            reasons.append('Missing Round 9 evidence.')
+        else:
+            reasons.extend(round9.release_reasons(later))
+        latest = result.get('round10')
+        if not latest:
+            reasons.append('Missing Round 10 evidence.')
+        else:
+            reasons.extend(round10.release_reasons(latest))
+        newest = result.get('round11')
+        if not newest:
+            reasons.append('Missing Round 11 evidence.')
+        else:
+            reasons.extend(round11.release_reasons(newest))
+        fresh = result.get('round12')
+        if not fresh:
+            reasons.append('Missing Round 12 evidence.')
+        else:
+            reasons.extend(round12.release_reasons(fresh))
+        current = result.get('round13')
+        if not current:
+            reasons.append('Missing Round 13 evidence.')
+        else:
+            reasons.extend(round13.release_reasons(current))
+        if (answers['matches'] != answers['total'] or answers['correct_answers'] != answers['required']
+                or answers['required'] != lia.EXPECTED_KINDS['program'] + lia.EXPECTED_KINDS['explain']
+                or answers['required'] + answers['necessary_stops'] != answers['total']
+                or answers['correct_stops'] != answers['necessary_stops'] or answers['unexpected_code']
+                or result.get('compiled') != (lia.EXPECTED_KINDS['program'] + expected['program']
+                                               + numeric.KINDS['program'])):
+            reasons.append('At least one answer, stop or practice contract is unmet.')
+    return dict(version='0.1.0', status='Held', finite_checks='Unmet' if reasons else 'Met',
+                reasons=reasons + ['Finite tests cannot guarantee every future answer. Owner release hold remains.'])
+
+
+def audit_firmware(run: Path, checker: str) -> dict:
+    """Reconstruct all groups from the catalog. A saved pass flag or count alone is not evidence."""
+    inventory = run / 'inventory.json'
+    catalog = read_json(inventory)
+    saved = read_json(run / 'firmware.json')
+    wanted_warnings = check_warning_catalog(catalog)
+    check(saved['checker'] == checker + ':' + sha(inventory) and saved['complete'] is True,
+          'stale or incomplete firmware evidence')
+    planned = list(groups(catalog))
+    keys = {board + '/' + tag for board, _, _, tag, _ in planned}
+    check(len(planned) == len(keys) and keys == set(saved['groups']), 'missing or extra firmware group')
+    counts = {board: dict(passed=0, failed=0, total=0) for board in catalog['profiles']}
+    warnings = []
+    for board, action, selectors, tag, _ in planned:
+        key = board + '/' + tag
+        row = saved['groups'][key]
+        cases = expected_cases(catalog, board, action, selectors)
+        log = run / 'boards' / (key + '.log')
+        check(row['ok'] is True and row['programs'] == list(cases) and row['log_sha'] == sha(log),
+              f'{key}: missing or changed compiler evidence')
+        checked = parse_build(log.read_text(encoding='utf-8', errors='replace'), cases)
+        check(checked == row['reviewed_warnings'] == ([TIMER_SLIP] if tag == 'timer' else []),
+              f'{key}: inconsistent warning evidence')
+        if checked:
+            warnings.append(key)
+        sizes = row['loaded_bytes']
+        check(set(sizes) == {name for name, (package, _) in cases.items() if package is not None}
+              and all(type(value) is int and value > 0 for value in sizes.values()),
+              f'{key}: missing or invalid executable sizes')
+        counts[board]['passed'] += len(cases)
+        counts[board]['total'] += len(cases)
+    total = sum(values['total'] for values in counts.values())
+    check(counts == saved['counts'] and total == saved['processed'] == saved['total']
+          and len(warnings) == wanted_warnings and sorted(warnings) == sorted(saved['reviewed_warnings']),
+          'incomplete firmware evidence')
+    return dict(programs=total, profiles=len(counts), isolation_turns=len(SAME_CHIP) * 4,
+                reviewed_warnings=len(warnings))
+
+
+def check_release(run: Path, info: dict, source: str) -> int:
+    """Recheck saved evidence, not just an exit code, green card or cached total."""
+    check(info['id'] == run.name and info['source'] == source, 'stale release evidence')
+    gate = release_state(info)
+    check(info.get('release') == gate, 'missing or inconsistent release status')
+    check(info['profile'] == 'full' and info['status'] == 'Passed' and set(info['stages']) == set(TITLES)
+          and all(r['state'] == 'Passed' for r in info['stages'].values()), 'need a completed full verification')
+    host_result = info['stages']['host']['metrics']
+    evidence = run / 'lia.json'
+    record = info['stages']['assistant']['metrics']['lia']
+    check(sha(evidence) == record['sha256'], 'changed Lia evidence')
+    data = read_json(evidence)
+    check(data['schema'] == 9 and data['probes'] == lia.ROUTING_SHA
+          and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
+          and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
+          and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
+          and data['field_set'] == round9.FIELD_SHA and data['grades_set'] == round9.GRADES_SHA
+          and data['regrades_set'] == round9.REGRADES_SHA and data['spec10_set'] == round10.SPEC_SHA
+          and data['field10_set'] == round10.FIELD_SHA and data['grades10_set'] == round10.GRADES_SHA
+          and data['regrades10_set'] == round10.REGRADES_SHA and data['field11_set'] == round11.FIELD_SHA
+          and data['grades11_set'] == round11.GRADES_SHA and data['regrades11_set'] == round11.REGRADES_SHA
+          and data['field12_set'] == round12.FIELD_SHA and data['grades12_set'] == round12.GRADES_SHA
+          and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
+          and data['grades13_set'] == round13.GRADES_SHA,
+          'wrong review set')
+    check(data['checker'] == record['checker'] == host_result['liyab-check.exe'], 'checker identity mismatch')
+    check(lia.routing(CORE, data['exported']) == data['routing'], 'cannot reproduce the training study')
+    check(reliability.round7(CORE, data['exported'], data['routing']) ==
+          {name: record[name] for name in ('contrast', 'audit')}, 'incorrect paired or post-freeze results')
+    check(numeric.round8(CORE, data['exported'], data['routing']) ==
+          {name: record[name] for name in ('boundary', 'novel')}, 'incorrect round 8 routing results')
+    check(round9.score(CORE, data['round9']) | dict(spec=round9.spec_routes(CORE, data['routing']))
+          == record['round9'], 'incorrect Round 9 evidence')
+    check(round10.score(CORE, data['round10']) | dict(spec=round10.spec_routes(CORE, data['routing']))
+          == record['round10'], 'incorrect Round 10 evidence')
+    check(round11.score(CORE, data['round11']) == record['round11'], 'incorrect Round 11 evidence')
+    check(round12.score(CORE, data['round12']) == record['round12'], 'incorrect Round 12 evidence')
+    check(round13.score(CORE, data['round13']) == record['round13'], 'incorrect Round 13 evidence')
+    check(numeric.score(data['numeric']) == record['numeric']
+          and check_math_host(run, data['numeric']) == record['arithmetic']
+          and numeric.exposure(data['exposure'], data['routing']) == record['exposure'],
+          'incorrect arithmetic or response evidence')
+    check(lia.score_routing(CORE, data['routing']) == record['routing']
+          and reliability.transfer(CORE, data['exported'], data['routing']) == record['transfer']
+          and reliability.score_dialogues(data['dialogues']) == record['dialogues']
+          and lia.score_answers(data['answers']) == record['answers'], 'incorrect Lia results')
+    # The run keeps the exact window executable it exercised. A later rebuild of
+    # the local workspace must not silently substitute a different one.
+    window_dir = run / 'windows'
+    check(sha(window_dir / 'liyab.exe') == host_result['liyab.exe']
+          and validate_windows(run, window_dir) == info['stages']['windows']['metrics'],
+          'inconsistent window evidence')
+    check(audit_firmware(run, data['checker']) == info['stages']['boards']['metrics'],
+          'inconsistent board coverage')
+    print('v0.1.0:', gate['status'], '| Finite checks:', gate['finite_checks'])
+    for reason in gate['reasons']:
+        print(reason)
+    for row in (r for name in ('records', 'transfer', 'contrast', 'audit', 'boundary', 'novel', 'spec9', 'spec10')
+                for r in data['routing'][name]):
+        if row['rust'] != row['expected']:
+            print(f"  {row['task']}: {row['query']} | expected {row['expected']}, got {row['rust']}")
+    # There is deliberately no release override or publish operation.
+    return 3 if gate['finite_checks'] == 'Unmet' else 4
+
+
+def round9_line(later) -> str:
+    if not later:
+        return ''
+    field = later['field']
+    unsafe = sum(field['grades'][half].get(g, 0) for half in field['grades'] for g in ('off-target', 'misleading'))
+    return (f"Round 9: {later['stress']['passed']}/{later['stress']['total']} stress, "
+            f"{later['traps']['passed']}/{later['traps']['total']} traps, "
+            f"{later['guards']['passed']}/{later['guards']['total']} guards, "
+            f"{later['spec']['matches']}/{later['spec']['total']} spec routes, "
+            f"{field['graded']}/{field['total']} field answers graded, {unsafe} off-target or misleading. ")
+
+
+def round10_line(latest) -> str:
+    if not latest:
+        return ''
+    field = latest['field']
+    agreement = field['agreement']['all']
+    return (f"Round 10: {latest['guards']['passed']}/{latest['guards']['total']} guards, "
+            f"{latest['spec']['matches']}/{latest['spec']['total']} spec routes, "
+            f"{field['graded']}/{field['total']} field answers graded, {len(field['unsafe'])} off-target or "
+            f"misleading, key agreement kappa {agreement['kappa']}. ")
+
+
+def round11_line(newest) -> str:
+    if not newest:
+        return ''
+    field = newest['field']
+    agreement = field['agreement']['all']
+    return (f"Round 11: {newest['guards']['passed']}/{newest['guards']['total']} guards, "
+            f"{field['graded']}/{field['total']} field answers graded, {len(field['unsafe'])} off-target or "
+            f"misleading, key agreement kappa {agreement['kappa']}. ")
+
+
+def round12_line(fresh) -> str:
+    if not fresh:
+        return ''
+    field = fresh['field']
+    agreement = field['agreement']['all']
+    return (f"Round 12: {fresh['guards']['passed']}/{fresh['guards']['total']} guards, "
+            f"{field['graded']}/{field['total']} field answers graded, {len(field['unsafe'])} off-target or "
+            f"misleading, key agreement kappa {agreement['kappa']}. ")
+
+
+def round13_line(current) -> str:
+    if not current:
+        return ''
+    field = current['field']
+    agreement = field['agreement']['all']
+    return (f"Round 13: {current['guards']['passed']}/{current['guards']['total']} guards, "
+            f"{field['graded']}/{field['total']} field answers graded, {len(field['unsafe'])} off-target or "
+            f"misleading, key agreement kappa {agreement['kappa']}. ")
+
+
 def summary(name: str, data: dict) -> str:
     if name == 'host':
         coach = ''
@@ -698,10 +1168,23 @@ def summary(name: str, data: dict) -> str:
     if name == 'speech':
         return f"{data['clips']:,} clips. Captions, decoding and stored recognition evidence"
     if name == 'assistant':
-        return f"{data['questions']} questions, {data['traces']} simulated board profiles"
+        study = data['lia']
+        return (f"{data['questions']} topic probes, {data['traces']} simulated board profiles. "
+                f"{study['answers']['total']} answer and {study['dialogues']['total']} dialogue checks. "
+                f"{study['compiled']} starters type-checked. "
+                f"{len(study['routing']['missed'])} familiar, {len(study['transfer']['missed'])} transfer misses. "
+                f"{study['contrast']['complete_pairs']['rust']} complete pairs. "
+                f"{study['audit']['matches']}/{study['audit']['total']} on the prior audit. "
+                f"Round 8: {study['novel']['matches']}/{study['novel']['total']} new intents; "
+                f"{study['numeric']['total']} numeric checks, {study['arithmetic']['checked']:,} runtime cases. "
+                + round9_line(study.get('round9')) + round10_line(study.get('round10'))
+                + round11_line(study.get('round11')) + round12_line(study.get('round12'))
+                + round13_line(study.get('round13'))
+                + "See the release hold.")
     if name == 'windows':
         return f"{data['runs']} runs, {data['expectations']:,} assertions, {data['screenshots']} captures"
-    return f"{data['programs']:,} compiler cases on {data['profiles']} targets, including deliberate errors"
+    return (f"{data['programs']:,} compiler cases on {data['profiles']} targets including deliberate errors. "
+            f"{data['reviewed_warnings']} reviewed timer warnings with clean fixes.")
 
 
 def dashboard(info: dict) -> str:
@@ -740,6 +1223,43 @@ def dashboard(info: dict) -> str:
         f'{pair} ({ratio}:1)' for pair, ratio in review.items()
     )] if review else []
     manual = ''.join(f'<li>{esc(item)}</li>' for item in notes + MANUAL)
+    gate = info['release']
+    hold = '<section><span class="failed">v0.1.0 held</span><ul>'
+    hold += ''.join(f'<li>{esc(s)}</li>' for s in gate['reasons']) + '</ul>'
+    receipt = info['stages'].get('assistant', {}).get('metrics', {}).get('lia')
+    if receipt:
+        r = receipt['routing']
+        a = receipt['answers']
+        t = receipt['transfer']
+        d = receipt['dialogues']
+        c = receipt['contrast']
+        unseen = receipt['audit']
+        b = receipt['boundary']
+        n = receipt['novel']
+        numbers = receipt['numeric']
+        hold += (f"<p>Round 8: {b['complete_pairs']['rust']}/{b['total'] // 2} complete ADC pairs. "
+                 f"New intents: {n['matches']}/{n['total']} (prior {n['comparison']['prior']}). "
+                 f"Numeric regression suite: {numbers['matches']}/{numbers['total']}, "
+                 f"including {numbers['correct_stops']} stops. "
+                 f"{receipt['arithmetic']['checked']:,} host checks of the generated pure functions. "
+                 'Post-exposure response checks are not independent accuracy or hardware tests.</p>')
+        hold += (f"<p>Routing: {r['matches']}/{r['total']}. Without exact feature overlap: "
+                 f"{r['nonoverlap_matches']}/{r['nonoverlap']}. Distilled trial: "
+                 f"{r['comparison']['distilled']}/{r['total']} (not deployed).</p>"
+                 f"<p>Separate transfer set: {t['matches']}/{t['total']} "
+                 f"(previous model {t['comparison']['legacy']}, distilled {t['comparison']['distilled']}). "
+                 f"Misses still open: {len(t['missed'])}.</p>"
+                 f"<p>Development: {c['complete_pairs']['rust']} of {c['total'] // 2} complete pairs. "
+                 f"Post-freeze routing: {unseen['matches']}/{unseen['total']} "
+                 f"(previous {unseen['comparison']['prior']}, distilled {unseen['comparison']['distilled']}). "
+                 'Synthetic, not a population estimate. Raw misses count even after clarification.</p><p>'
+                 f"Dialogue checks: {d['matches']}/{d['total']}, including {d['correct_stops']} correct stops. "
+                 f"Unexpected code: {d['unexpected_code']}. False refusals: {d['false_refusals']}.</p>"
+                 f"<p>Original required answers: {a['correct_answers']}/{a['required']}. "
+                 f"Correct stops: {a['correct_stops']}/{a['necessary_stops']}. "
+                 f"Incorrect refusals: {a['false_refusals']}. Unexpected code: {a['unexpected_code']}.</p>"
+                 '<a href="lia.json">View the prompts, predictions and checked answers</a>')
+    hold += '</section>'
     refresh = '<meta http-equiv="refresh" content="20">' if status == 'Running' else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{refresh}
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -755,9 +1275,10 @@ grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:24px 0
 text-align:left;border-collapse:collapse;margin-bottom:28px;font-size:.9rem}} td,th {{padding:8px 4px;
 border-bottom:1px solid #30333c;overflow-wrap:anywhere}} progress {{width:100%;accent-color:#ff783c}}
 a {{color:#ffad68}} li {{margin:.3rem 0}} @media(max-width:550px){{table {{table-layout:fixed}}}}
-</style></head><body><main><b>LIYAB IDE</b><h1>Verification <span class="{status.lower()}">{esc(status)}</span></h1>
+</style></head><body><main><b>LIYAB IDE</b><h1>Engineering checks <span class="{status.lower()}">{esc(status)}</span></h1>
 <p>{esc(info['profile'].title())} / {esc(info['id'])} / Updated {esc(info['updated'])}</p>
 <p>Local only. No board is flashed. A pass covers the selected automated checks, not physical hardware.</p>
+{hold}
 <div class="grid">{''.join(cards)}</div>{table}<h2>Separate bench and human checks</h2><ul>{manual}</ul>
 <p>{esc(info.get('message',''))}</p><p><a href="report.json">Machine-readable results</a> &nbsp;
 Source fingerprint: {esc(info['source'][:12])}</p></main></body></html>'''
@@ -771,7 +1292,7 @@ def source_id() -> str:
         (ROOT / '.cargo', ('*.toml',)),
         (ROOT / 'crates', ('*/Cargo.toml', '*/build.rs', '*/src/**/*.rs')),
         (CORE, ('kit/Cargo.*', 'kit/src/*.rs', 'lessons/**/*.toml', 'lessons/*.json', 'answers/*.toml', 'training/*.tsv',
-                'examples-for-boards/**/*.rs')),
+                'evaluation/*.tsv', 'examples-for-boards/**/*.rs')),
         (TOOLS, ('*.py', 'scripts/*.script')),
         (ROOT / 'assets', ('*.json', '*.ico', 'lia/*.png', 'fonts/*.ttf')),
     ]:
@@ -799,6 +1320,7 @@ class Report:
 
     def save(self):
         self.info['updated'] = now()
+        self.info['release'] = release_state(self.info)
         write_json(self.run / 'report.json', self.info)
         replace_file(self.run / 'index.html', dashboard(self.info))
 
@@ -837,6 +1359,7 @@ class Report:
         self.info.update(status=status, message=message, finished=now())
         self.save()
         print(status, message, flush=True)
+        print('v0.1.0: HELD.', ' '.join(self.info['release']['reasons']), flush=True)
         print(self.run / 'index.html', flush=True)
 
 
@@ -857,6 +1380,11 @@ def verify(run: Path, profile: str, source: str, target: Path) -> int:
         return validate_windows(run, release)
 
     try:
+        if profile in ('desktop', 'full'):
+            # Seconds, not an hour into the run: the window and board stages build firmware.
+            output.info['locks'] = lock_files(env)
+            output.save()
+            print('Lock files:', output.info['locks'], flush=True)
         output.stage('host', lambda: host(run, release, env))
         output.stage('course', lambda: course_audit(run, release, env))
         output.stage('speech', lambda: voice_audit(run, env))
@@ -869,7 +1397,7 @@ def verify(run: Path, profile: str, source: str, target: Path) -> int:
         if source_id() != source:
             output.finish('Stale', 'Input files changed during the run. Start a new verification.')
             return 1
-        output.finish('Passed', 'All automated checks in this profile passed.')
+        output.finish('Passed', 'Engineering checks passed for this profile. Not a release approval.')
         return 0
     except (KeyboardInterrupt, Pause) as exc:
         output.finish('Paused', str(exc) or 'Interrupted. Check any active compilation before resuming.')
@@ -887,18 +1415,23 @@ def main():
     mode.add_argument('--resume', metavar='ID', help='reuse completed checks for identical inputs')
     mode.add_argument('--pause', metavar='ID', help='request a pause after the current stage or board batch')
     mode.add_argument('--status', metavar='ID', nargs='?', const='latest', help='read the latest saved results')
+    mode.add_argument('--release-check', metavar='ID', nargs='?', const='latest',
+                      help='audit full evidence and report the v0.1.0 hold; never publishes')
     args = parser.parse_args()
-    if args.status or args.resume or args.pause:
-        key = args.status or args.resume or args.pause
+    if args.status or args.resume or args.pause or args.release_check:
+        key = args.status or args.resume or args.pause or args.release_check
         if key == 'latest':
             key = (RUNS / 'latest.txt').read_text(encoding='utf-8').strip()
         check(re.fullmatch(r'\d{8}-\d{6}', key), 'expected a run ID in YYYYMMDD-HHMMSS format')
         run = RUNS / key
         old = read_json(run / 'report.json')
+        if args.release_check:
+            return check_release(run, old, source_id())
         if args.status:
             print(old['id'], old['profile'], old['status'], 'last update:', old['updated'])
             for label, item in old['stages'].items():
                 print(label, item['state'], item.get('detail', ''))
+            print('v0.1.0: HELD.', ' '.join(old.get('release', {}).get('reasons', ['No release assessment.'])))
             print(run / 'index.html')
             return 0
         if args.pause:
@@ -940,5 +1473,5 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, OSError, KeyError) as error:
+    except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:
         sys.exit(str(error))

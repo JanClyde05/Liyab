@@ -18,6 +18,7 @@ python tools/verify.py --profile full
 python tools/verify.py --status
 python tools/verify.py --pause latest
 python tools/verify.py --resume latest
+python tools/verify.py --release-check latest
 ```
 
 | Profile | Checks | When to use it |
@@ -35,6 +36,16 @@ without it can run the original `tools/check.ps1` developer checks but cannot pa
 release. The desktop may enumerate available port names; no hardware-test permissions are
 inherited. Do not run another test suite against the same scratch compiler cache at the same time.
 
+**Lock files first.** Firmware is built from the versions in `crates/liyab-core/locks`, offline.
+Before anything else, a desktop or full run checks them with `tools/check_locks.py`: every version
+must be in the Cargo cache, and every dependency in them must be a version its own crate accepts
+(read from the crate's downloaded `Cargo.toml`). Either fault stops the run in seconds, with the
+crates named. After the lock files change, run `python tools/check_locks.py --fetch` once with the
+internet, then the verifier. A refused dependency is fixed in the lock files, with `HELD` in
+`crates/liyab-core/src/locks.rs` and `liyab-check seed-locks`, never by fetching. On 19 December
+2026 both faults cost a run: 12 versions were not downloaded, and two dependencies (an OLED with a
+BME280 on the ESP boards, the same with the RP2040) could not be resolved at all.
+
 The project puts application data in `scratch/home`, separate from the student's sketchbook.
 Each window scenario gets a new working directory. It receives `--aside`, `--size` and a
 reviewed script, with no audio output and no permission to open a file picker or a device.
@@ -42,11 +53,69 @@ Tests are sequential. The launcher returns 0 for a complete pass, 1 for failure 
 inputs, 2 for a requested pause. `--status` only reads a saved result, not a pass signal. To run the verifier's
 failure fixtures alone without starting Liyab, use `python tools/test_verify.py -v`.
 
+## Engineering pass versus v0.1.0 release
+
+The report always shows the owner's **v0.1.0 hold**. `--profile` measures engineering
+regressions. It requires the original 60 answers, 112 dialogues and all 210 new
+numerical and context checks, all 404 prior routes (including the old case 31),
+all 40 ADC boundary decisions and both halves of each pair. The 51 Round 8
+questions may have no misses outside the three at first exposure (3, 24, 37)
+and no losses against the prior fit. Since Round 9 all 51 match. Round 9 adds,
+for engineering: all 72 ADC stress prompts and 96 paired controls from Round 8,
+72 indirect wording traps, 17 answer guards, no new miss among the 20 topic
+specifications beyond the known case 14, and a human grade for every one of
+the 104 field answers, bound to that exact answer. Round 10 adds, for engineering:
+all 12 Round 10 topic specifications, 17 more answer guards, and a reading grade for
+every one of the 129 Round 10 field answers, bound to that exact answer, with its
+key grade recomputed from the key written before any answer. Round 11 adds, for engineering:
+17 more answer guards and a reading grade for every one of the 140 Round 11 field answers,
+bound to that exact answer, that must follow from its five rubric flags. Round 12 adds, for
+engineering: 21 more answer guards and a rubric reading grade for every one of the 127 Round 12
+field answers, with changed Round 11 answers graded again in their own file.
+The strict check requires **all 495 routing decisions and 382 response contracts**,
+all 20 Round 9 and 12 Round 10 topic specifications, **no field answer graded
+off-target or misleading** in any of the four field sets, and agreement of the key and
+reading grades of at least kappa 0.60 in Rounds 10, 11 and 12, plus the separate user-facing and arithmetic
+evidence described below.
+A correct clarification does not erase an incorrect classification.
+Neither an engineering pass nor the workspace version is release approval.
+
+Run `python tools/verify.py --release-check latest` after a full run. Substitute the
+run ID for `latest` to check a particular result. This rereads the source fingerprint,
+run identity, checker identity, graded answers, routing decisions, saved desktop executable,
+script and capture hashes, frame measurements, catalog, compiler logs and recorded ELF
+sizes. It checks the receipts of the original run, not the hardware or fresh program
+binaries. Reports are local evidence, not cryptographic attestations. Do not change them.
+
+| Release check exit | Meaning |
+|---|---|
+| 1 | No complete current full run or inconsistent evidence. Do not release. |
+| 3 | Engineering passed, but at least one finite criterion failed. Even a previously known routing error blocks release. |
+| 4 | All finite criteria met. The owner's hold remains. Finite evidence cannot establish correctness for all future questions. |
+
+There is no success exit for this release check, no override and no publishing action.
+The check is an explicit decision aid, not a restriction on unrelated manual tools.
+
+## Clearing build caches safely
+
+An ignored folder is not necessarily disposable. `scratch` may hold another checkout,
+recordings, test evidence or a backup. `target` may hold a runnable preview. Do not use
+an unrestricted `git clean -xfd`, delete either directory wholesale or run a blanket
+`cargo clean` here. Start with `git worktree list` and `git status --short --branch`.
+
+When no build is using a profile, its Cargo-generated `incremental`, `.fingerprint`,
+`build` and `deps` subdirectories can be regenerated. Check the Cargo cache tag, paths
+and contents first. Skip links, unknown entries, active profiles and the verification
+cache. Keep the top-level executables, kit sources, both lockfiles, voice bank, local
+sketches and past reports. The next build of a cleared profile may take longer.
+The kit has its own build directory when tested directly inside its workspace.
+
 ## What gets checked
 
 | Area | Parameters and evidence | Decision |
 |---|---|---|
 | Build integrity | Toolchain, frozen lockfiles, eligible test counts, ignored tests, exit code, warnings, hashes of both release executables | A missing suite, compilation failure, unexpected warning or test failure blocks the run. |
+| Lock files of the boards (desktop and full, before anything else) | Every version of `crates/liyab-core/locks` in the Cargo cache; every dependency in them accepted by its crate's own `Cargo.toml` (1,098 on 19 December 2026) | One missing version or one refused dependency stops the run at once, with the crates named. `tools/check_locks.py --fetch` fills the cache; a refusal is fixed in the lock files (`HELD`). |
 | Test harness | Negative fixtures for empty runs, duplicates, damaged captures, invalid firmware, wrong diagnostic, stale evidence and unsafe commands | Test the tests before relying on them. No result can be inferred from silence. |
 | Catalog | Actual board IDs, target triples, toolchain channels, declared compatibility, program IDs, kit dependency selection, TOML and Rust syntax | Use the compiled catalog. Planned profiles remain informational. Missing sample families or uncovered deliberate errors block the run. |
 | Lessons | Lesson, step and quiz counts, correct choice index, distinct options, explanation, source binding, focus ranges, explicit marked words, action names and program coverage | Compare disk content and compiled content. Report focused and marked steps separately; a lit line is not proof a learner knows where to look. |
@@ -54,8 +123,8 @@ failure fixtures alone without starting Liyab, use `python tools/test_verify.py 
 | Editor | Typing, comments, search and replace, indentation, undo, rename, multiselection, completion, mistyped API names, zoom, fit, resizing, peek, go to and back | Check exact editor text, actions and selected rows. Review small-window clipping separately. |
 | File safety | New skeleton, open, save, save as, extension handling, recent files, invalid names, duplicate, archive/delete, canceled save, discard and keep | Use scratch files. A real Windows dialog, permissions and external-file conflict still require a separate pass. |
 | Learning debugger | Breakpoints, step, over, out, run to line, variables, loops, supported expressions, rejected operations, microsecond timing and base displays | The calculator lesson must print `750 us` followed by `42 2A 101010 52` twice on every buildable profile. That is simulated time. |
-| Lia answers | Topic and recipe tests, sources, fallback, selected code, context, spelling, library names, Ask insertion and undo | Run the Rust tutor tests and 24 end-to-end CLI questions. This does not establish general intelligence or correctness of every possible answer. |
-| Generated Rust | Check the current checker and all three training hashes. Compile 80 parameterized examples, including eight revisions, and 79 starter bodies against the host kit. Run nine bounded schedules and 62 workshop models. | Do not accept missing, duplicated or stale summaries. The socket adapter is the one deliberately incomplete example. A host check is not a chip link. |
+| Lia answers | Topic and recipe tests, sources, fallback, selected code, context, spelling, library names, Ask insertion and undo | Run the Rust tutor tests, 24 topic probes, 185 familiar, 93 round 6, 64 paired, 62 earlier audit, 40 ADC boundary and 51 new routing probes, 60 answer, 112 dialogue and 210 numeric/context checks. Keep raw model scores separate from the final answers. |
+| Generated Rust | Check the current checker and all three training hashes. Compile 82 examples, including ten revisions, and 81 starter bodies against the host kit. Run eleven bounded schedules and 62 workshop models. | Do not accept missing, duplicated or stale summaries. The socket adapter is the one deliberately incomplete example. A host check is not a chip link. |
 | Follow-up conversations | Report, sampling, mean size, debounce, LED rate and direction of both thresholds. Compare unrequested settings and reject ambiguous edits. | No code on an invalid revision. Preserve the last valid settings for the next attempt. New sketch and Start fresh must leave unrelated source alone. |
 | Voice | Caption keys and text, lengths, offset continuity, Ogg data and offline decode, cached speech review by recording hash, name clip, silence, cutoffs, pause and resampling | Each clip is over 0.35 s and under 45 s at 24 kHz. Stored recognizer agreement must meet the project's 0.86 rule or have a recording-specific exception. No fresh microphone test or playback. |
 | Artwork, intro and outro | Pose transitions, full-frame decode, animation timing, scene audio envelopes, skip, closing, studio and window controls | Require valid render files. A multi-frame sequence cannot be entirely frozen. Still review motion and legibility by eye. |
@@ -63,9 +132,182 @@ failure fixtures alone without starting Liyab, use `python tools/test_verify.py 
 | Performance | Short sample and a sketch at least ten times longer. Record lines, drawing time, whole frame mean and number of frames. | At least 60 frames per measured sample. Local 60 Hz target: whole-frame mean no higher than 16.67 ms. Recheck failures without competing workloads. Does not certify tail latency or monitor refresh. |
 | Contrast | Solid text, dim text and ember on three common backgrounds, plus the action button in the Rust theme tests | Primary pairs must reach 4.5:1. Report subdued text pairs below 4.5:1 for review. Real alpha blending, syntax highlighting, focus and icon boundaries need human checking. |
 | Serial and output | Simulated incoming data, plot, disconnect and port selection logic, build diagnostics and separation of successive builds | The test harness withholds device access. A USB connection or a successful transfer is not inferred from a simulated stream. |
-| Firmware | Normal release path per board, every compatible example and lesson, library shelf, third-party samples where applicable, recipe collection and supported compiler diagnostics | Match actual IDs to the catalog. No warning, missing result, duplicate or unreviewed failure. Verify architecture and loadable bytes on each successful ELF. |
+| Firmware | Normal release path per board, every compatible example and lesson, library shelf, third-party samples where applicable, recipe collection and supported compiler diagnostics | Match actual IDs to the catalog. No unexpected warning, missing result, duplicate or unreviewed failure. Require the timer warning and its clean pair. Verify architecture and loadable bytes on each successful ELF. |
 | Board isolation | RP2040-Zero vs Pico, ESP32-C3 Super Mini vs C3 DevKitM, alternating four times per pair | The same sketch must contain its own board name and not its sibling's name. This catches a shared-target-cache regression. |
 | Transfer formats | Unit tests for UF2 pages and drive detection using test files, flat images, flash limits, target mismatches, placeholders and error explanations | Do not run the live uploader or open a programming port. Real boards need the separate checks below. |
+
+### Lia: judge the answer and the route separately
+
+Each profile runs the [offline study](../tools/lia_study.py) and the
+[round 6 and 7 replay](../tools/lia_reliability.py) plus the [round 8 checks](../tools/lia_numeric.py).
+The current `lia.json` is schema 8. It contains the checker's exported features and
+decisions, eight routing suites, trial model decisions, 60 original answer checks,
+112 dialogue checks, 210 numeric/context records, 51 post-exposure replies, the
+Round 9 records (72 stress, 96 control, 72 trap and 17 guard replies and 104 field answers)
+the Round 10 records (17 guard replies and 129 field answers), the Round 11 records
+(17 guard replies and 140 field answers) and the Round 12 records (21 guard replies and 127
+field answers), with the hash of every pinned set, including the Round 9, 10 and 11 regrades. The verifier regrades the replies and refits the
+comparison on the saved features for the final release check. Trial students are not
+installed. The prompts are project fixtures, not the learner's conversations.
+
+- Preserve the [185 familiar cases](../crates/liyab-core/evaluation/routing.tsv) and
+  the [previous 93](../crates/liyab-core/evaluation/round6.tsv), the [development
+  pairs](../crates/liyab-core/evaluation/round7.tsv) and the [post-freeze
+  set](../crates/liyab-core/evaluation/round7-audit.tsv) separately. Pin the prompts,
+  label balance, old training prefix and minimum expanded training counts. Require
+  exact replay of the previous control's misses. A new **wrong** case blocks engineering
+  even when the total improves. A remaining wrong case blocks release. See the
+  [first-pass record and limitations](research/15-lia-clarification-and-reliability.md).
+- Require the right 36 original answers and 24 stops, plus 36 answers and 76 stops
+  in the dialogue suite. Reject missing evidence, missing context, a draft at a stop,
+  wrong click text, unnecessary refusal, or silent changes to another timer. Count a
+  new case only after specifying its required outcome, not by copying the current reply.
+- Check all 167 complete proposed bodies against the host kit with warnings denied.
+  These are 31 original, 34 dialogue and 102 new numeric/context proposals. The
+  count is per contract, not deduplicated source or target-chip compilations.
+  The separate program harness checks behavior with simulated inputs. In `30-coach`
+  exercise an actual Report click and a time-only answer. Verify the saved proposal and
+  editor remain distinct. A pass does not mean every line of free text was judged.
+- Record errors and admitted counts for the four diagnostic score gaps. A gap is not
+  a probability or a release criterion. The sample-size calculator is for planning a
+  future independent audit, not for interpreting the regression cases as random draws.
+- For [round 5](research/14-lia-distillation-and-correctness.md) run the original research
+  appendix without options. For the training-only word-fragment experiment run
+  `python -B docs/research/14-teacher-filter.py --round6` after verification. These
+  standalone research reruns do not change the application or approve release.
+- For [round 7](research/16-lia-training-and-transfer.md), track paired losses and
+  newly correct routes against the earlier fit. The 735 training examples and the
+  post-freeze set serve different purposes. Run the [four-way trial](research/distill_study.py)
+  with training-only features; it is a separate research experiment, not part of the
+  app fingerprint. The [research handbook](research/README.md) explains the handoff,
+  statistical assumptions, and why synthetic tests cannot guarantee all future answers.
+
+### Round 12: answer types and figures with sources
+
+- [Round 12 contracts](../tools/lia_round12.py) add 21 answer guards, one for each Round 12
+  mechanism beside the case that must keep working: a number asked for and answered by a note or a
+  figure of that kind, and refused by a note with none; the figure of the chip in front of the
+  student, of a chip the question names, and none of another chip for a board Liyab does not build
+  for; VS Code as a name; a comparison and two things at once; the subject words of the notes on
+  scaling, restarts and random numbers; and a recipe kept from a question that tells of a fault. A
+  guard may now require text in the figure shown (`also_has`) or forbid it (`also_lacks`).
+- The [field set](../crates/liyab-core/evaluation/round12-field.tsv) is the pre-registered labels
+  file byte for byte: 127 titles with a stricter answer key, a stratum (general or number) and the
+  aspect asked. Grades in [round12-field-grades.tsv](../crates/liyab-core/evaluation/round12-field-grades.tsv)
+  follow from their rubric flags, as in Round 11; the score reports each stratum and, for the sealed
+  half, each aspect. Kappa below 0.60 blocks release.
+- Round 11 field answers that changed are graded again in
+  [round11-field-regrades.tsv](../crates/liyab-core/evaluation/round11-field-regrades.tsv), whose
+  grades must also follow from their rubric flags; three more Round 9 and one more Round 10 answer
+  are in their regrade files. See [study 22](research/22-lia-answer-types.md).
+
+### Round 11: question frames and subject words
+
+- [Round 11 contracts](../tools/lia_round11.py) add 17 answer guards, one for each Round 11
+  mechanism beside the case that must keep working: a comparison answered by a note that speaks
+  of both things and refused by a note on one side, two values compared that are not alarm
+  limits, the subject words of six general notes (four in both directions), the stand-in rule, a confident
+  topic deciding when every candidate was set aside, and a recommendation with no note. They are
+  developer specifications, written after the changes. A guard may now list voices that must not
+  answer (`not_voices`) or require an honest stop (`unknown`).
+- The [field set](../crates/liyab-core/evaluation/round11-field.tsv) is the pre-registered labels
+  file byte for byte: 140 titles with an answer key each. Every answer has a mechanical key grade,
+  recomputed by the verifier, and a reading grade in
+  [the grades](../crates/liyab-core/evaluation/round11-field-grades.tsv) with the SHA-256 of the
+  exact answer and five rubric flags (stop, relevant question, same subject, the specific thing
+  asked, correct). The verifier rejects a grade that its flags do not give, for the candidate and
+  for the Round 10 baseline. Kappa below 0.60 blocks release.
+- Round 10 field answers that changed are graded again in
+  [round10-field-regrades.tsv](../crates/liyab-core/evaluation/round10-field-regrades.tsv), and
+  four more Round 9 answers in the Round 9 regrades. Each regrade keeps the half and the baseline
+  of the first grade and belongs to its own exact response; the scorer picks the grade whose
+  fingerprint matches the answer. See [study 21](research/21-lia-question-frames.md).
+
+### Round 10: answer keys written first
+
+- [Round 10 contracts](../tools/lia_round10.py) add 17 answer guards, one for each Round 10
+  mechanism beside the case that must keep working (a sketch line, a supply voltage, a joined
+  hyphen, a generic word, a near tie, a request about the light), and the
+  [12 topic specifications](../crates/liyab-core/evaluation/round10.tsv) in six one-factor pairs.
+  Both are developer specifications, written after the changes.
+- The [field set](../crates/liyab-core/evaluation/round10-field.tsv) is the pre-registered labels
+  file byte for byte: 129 titles with an answer key each, written before Lia answered. Every
+  answer gets a mechanical key grade (in the key, stop, outside), recomputed by the verifier,
+  and a reading grade stored in [the grades](../crates/liyab-core/evaluation/round10-field-grades.tsv)
+  with the SHA-256 of the exact answer, for the candidate and for the Round 9 baseline. The
+  verifier reports percent agreement and Cohen's kappa; below 0.60 blocks release.
+- Versioned features: a newer cue may supersede older ones (`SUPERSEDES` in `coach.rs` and in
+  `tools/lia_study.py`, which must agree). The export keeps every term, so every historical
+  replay is exact; the Python refit must give the Rust decision on every row.
+- Reviewed label corrections live in
+  [corrections.tsv](../crates/liyab-core/training/corrections.tsv), pinned by hash. The current
+  fit and the export use them; historical replays use the original labels.
+- Round 9 field answers that changed are graded again in
+  [round9-field-regrades.tsv](../crates/liyab-core/evaluation/round9-field-regrades.tsv); each
+  response keeps its own grade. See [study 20](research/20-lia-answer-keys.md).
+
+### Round 9: questions written by other people
+
+- [Round 9 contracts](../tools/lia_round9.py) hold four kinds of evidence apart. The 72
+  Round 8 stress prompts and 96 paired controls are regenerated and pinned to the Round 8
+  plan fingerprint; every answer and every stop is required. The 72 traps and 17 guards are
+  developer specifications, written after inspecting failures: they test the specification,
+  not generalization.
+- The [20 topic specifications](../crates/liyab-core/evaluation/round9.tsv) are exported with
+  the other routes. Case 14 is a known miss caused by two older cues; any other miss fails
+  engineering, and case 14 still blocks release.
+- New intent cues are prefixed `@9:` and exist only for the intent router. Every replay of
+  rounds 6 to 8 removes them and must reproduce the earlier errors exactly. Never change an
+  earlier feature in place.
+- The [field set](../crates/liyab-core/evaluation/round9-field.tsv) holds 104 Stack Exchange
+  titles (CC BY-SA, with author, link and licence per row), labelled under
+  [the guide](research/round9-guide.md) before Lia answered. The
+  [grades](../crates/liyab-core/evaluation/round9-field-grades.tsv) store a SHA-256 of the
+  exact answer each grade belongs to. When an answer changes, verification fails until a
+  person grades it again. The 65 sealed questions are now regression data, not fresh evidence.
+- The release check recomputes the Round 9 summary from the saved replies and reports the
+  remaining specification miss and the 24 field answers graded off-target or misleading.
+  See [study 19](research/19-lia-field-evaluation.md) for the method and limits.
+
+### Round 8: numerical decisions, not just an intent label
+
+- Pin the [20 boundary pairs](../crates/liyab-core/evaluation/round8.tsv) and
+  [51 later intents](../crates/liyab-core/evaluation/round8-audit.tsv). Reconstruct
+  the earlier fit from the pinned 377-row intent prefix and remove only the five
+  new intent cues. The timing and revision models must not see them. Reject
+  duplicate lexical templates between the new probes and earlier material.
+- In the 210 new cases require 102 programs, 34 explanations, 61 clarifications
+  and 13 explicit unknowns. Rebuild each specification, regrade the saved reply,
+  require exact conversion bodies, and count both unwarranted refusal and code at
+  a stop. Check two board profiles, retries, role and dimension changes, endpoint
+  overflow, signed scales, unsupported formats, keyboard input and mixed tasks.
+  In `30-coach` require an ADC follow-up and a unit conversion without replacing
+  the existing monitor sketch.
+- Run a separate local Rust harness only for the **exact**, approved pure ADC
+  functions. Compare with a wider quotient/remainder oracle in 5,407 cases.
+  This is not an execution service for arbitrary generated code. Reconstruct
+  the harness from saved evidence and recheck its source and log hashes on
+  `--release-check`. No host exercise establishes a real transfer curve.
+- Retain all three wrong topic decisions, even if the answer layer has a
+  useful fallback. Check the post-exposure 51 replies separately for response
+  kind, expected terms, the presence of key numbers and lack of invented drafts.
+  These checks were written after inspection. Never count them as 51 more blind
+  successes. A passing substring test is not a human judgment of teaching quality.
+- The separate [study 18](research/18-lia-numeric-reliability.md) includes a
+  [research-only audit](research/round8_probe.py) written after freezing the app.
+  Rerun `python -B docs/research/round8_probe.py --collect` with its verified
+  checker. Six complete indirect formulations were not answered. These failures
+  are additional release debt, **outside** the 382 checks. The exploratory rewrite
+  is not in the app. Move these examples to regression testing before the next fit;
+  an independent, sealed evaluation remains necessary.
+
+### Formatter synchronization
+
+`24-edit` and `29-menu-lessons` use `wait-format` after requesting Auto format. The test
+waits until the worker is done and the editor has applied pending edits. It still checks
+both the actual text and the rustfmt status message. A missing tool, error or the existing
+20 second application timeout does not become a pass. Do not replace this with a longer
+fixed delay or accept a screenshot as evidence of an edit.
 
 ### Repeating the workbench checks
 
@@ -103,6 +345,15 @@ expected diagnostic code and primary line in the reviewed `EXPECTED_ERRORS` tabl
 Rust checker. The previous compiler log is evidence to inspect, not a source of automatic
 approval. For example, a missing compiler or wrong toolchain cannot satisfy the expected
 `E0599` on line 12. An unknown `--only` selector fails, even inside a mixed batch.
+
+`what-a-future-is/forgot` is different: it **must build** and teach one warning. On
+each supported ESP profile the checker requires exactly one `unused_must_use` for the
+unpolled Embassy timer. Require the sketch's sole primary span on line 45, columns 9 to
+45, the specific timer message, the future note and the matching Lia explanation. Do
+not offer `let _ =` as a one-click fix. Its `main` companion must differ only by adding
+`.await` and build cleanly. Both need loadable executables. A missing, additional, moved
+or suppressed warning fails. These pairs run in their own early batches, not twice.
+A toolchain wording or location change needs review, not a blanket exception.
 
 If interrupted, check that the previous runner and any active compilation have stopped.
 Use `--resume` with the same run ID. The runner checks the source fingerprint, repeats
