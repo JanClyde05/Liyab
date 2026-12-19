@@ -187,8 +187,9 @@ list only (quick), or about 1,200 public titles are keyed by hand (slow).
 
 ## Gate 6. Code and the version
 
-Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` (19 December, after run
-`20261219-095704` passed). Next for this gate: build from a clean checkout of that commit.
+Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` as `c090a69` (19 December, after run
+`20261219-095704` passed), and a clean checkout of that commit builds (14 min, the lock tests pass; without
+the voice bank, which is not in Git by design). Not pushed.
 Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
 it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
 tag `v0.1.0`, make the package from the tag.

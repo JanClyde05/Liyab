@@ -36,6 +36,9 @@ the second run checked the fixed code from the start.
 | Desktop interaction | 124 runs at four sizes, 1,816 assertions, 900 captures (45 min) |
 | Firmware builds | 2,904 compiler cases on 10 targets, deliberate errors included; 6 reviewed timer warnings with clean fixes (3 h 48 min: the computer was shared with other work) |
 | `python -B tools/verify.py --release-check 20261219-095704` | exit 3: 10 of 104, 13 of 129, 21 of 140, 18 of 127 and 19 of 128 field answers off-target or misleading |
+| Committed as `c090a69`; its fingerprinted inputs are exactly those run `20261219-095704` checked | source id `44fc29d5...` the same |
+| Clean checkout of `c090a69` (a detached worktree, its own target folder): `cargo build --release --workspace --frozen`, then the `locks` tests | 869 files, unchanged; built in 14 min 6 s; 7 of 7 tests pass; the one warning is the expected one, that the voice bank is not in Git. Log `scratch\release\clean-checkout.log`; the checkout and its 1.7 GB of build files removed after. |
+| The test package again (`packaging\make-msix.ps1 -TestSign`) from the verified `liyab.exe` (SHA-256 `e6d88c5d...`) | 234,579,317 bytes, SHA-256 `94387190...`: `liyab.exe`, espflash with its two licences, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` (1.76 MB), 29 logos, one `resources.pri` |
 
 Also: `cargo +nightly --version` (to read a version) made rustup start installing nightly into the owner's
 Rust; it was stopped within two minutes and removed (`docs/LEARNED.md`). The worktree's `scratch` lost
