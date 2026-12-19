@@ -518,6 +518,18 @@ fn route(text: &str) -> (&'static str, f64) {
     MODEL.get_or_init(|| Router::fit(CORPUS)).predict(text)
 }
 
+/// Round 14: the requests the coach is for, as its router learned them: every line of its
+/// training corpus that has a topic. A reply of the coach that is not a program is given
+/// only to a question near one of these.
+pub(super) fn requests() -> impl Iterator<Item = &'static str> {
+    CORPUS
+        .lines()
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .filter_map(|line| line.split_once('\t'))
+        .filter(|(topic, _)| *topic != "other")
+        .map(|(_, request)| request)
+}
+
 /// Inspection for the offline checker. Use the same fitted models and exact
 /// normalization as Ask. Scores are cosine similarities, not probabilities.
 #[doc(hidden)]

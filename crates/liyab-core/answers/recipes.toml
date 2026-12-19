@@ -9,13 +9,21 @@
 # not help with the task at hand.
 #
 # `ask` is the ways the question is put, with a bar between them, the first being the
-# one a test finds the note by. `say` is what she speaks: sentences, and no code that
+# one a test finds the note by. `points` are the questions the note answers, each written
+# from its own words and never from a question somebody asked: she answers with the note
+# only when a question means nearly what one of them, a way of asking or the title means
+# (Round 14). `say` is what she speaks: sentences, and no code that
 # cannot be said.
 
 [[note]]
 id = "how-light-on"
 title = "Switching the light of the board"
 ask = "turn on the led|turn the led on|switch on the light|switch the led on|turn off the led|switch the light off|make the led light up|how to light the led|turn led on and off|turn the light off|switch an led on and off|turn an led on and off with a microcontroller"
+points = [
+    "How do I turn on the LED on my board?",
+    "How do I switch the board's light on and off?",
+    "How do I toggle the LED?",
+]
 say = "The light on the board is board dot led. Tell it on to light it, off to put it out, and toggle to change it to the other of the two. It is the same on every board, whichever pin the light is on and whichever level lights it: the libraries know both."
 more = '''
 board.led.on();
@@ -31,6 +39,10 @@ see = ["how-blink-times", "how-color", "active-low"]
 id = "how-blink-times"
 title = "Blinking a number of times"
 ask = "blink three times|blink the led 3 times|blink the led three times|blink n times|blink a number of times|blink several times|blink twice|flash the led five times|blink the led ten times|blink times|flash a few times|pulse an led a number of times|blink n times then stop"
+points = [
+    "How do I blink an LED a number of times?",
+    "How do I repeat something three times?",
+]
 say = "To do a thing a number of times, write a for with a range: zero, two dots and the number. The block then runs that many times. Here the light goes on and off three times, and the underscore says that the count itself is not needed inside."
 more = '''
 for _ in 0..3 {
@@ -49,6 +61,11 @@ see = ["for", "how-light-on", "how-function"]
 id = "how-color"
 title = "Giving the light a color"
 ask = "change the color of the led|set the color of the light|led color|make the led red|rgb color of the led|color of the light|change color|set color|red green blue led|led.color|color of the led|colored light"
+points = [
+    "How do I give the board's light a color?",
+    "How do I set an RGB color?",
+    "How do I know whether my board's light can show colors?",
+]
 say = "A light that can show colors takes three numbers, each from 0 to 255: how much red, how much green and how much blue. The word is color. On a board with a plain light any color simply lights it, and has_color says which kind of light the board has."
 more = '''
 board.led.color(255, 0, 0); // red
@@ -66,6 +83,11 @@ see = ["how-light-on", "neopixel"]
 id = "how-wait"
 title = "Waiting"
 ask = "wait two seconds|how to wait|pause the program|sleep for a second|wait a second|wait half a second|how long is wait_ms|make it wait|stop for a moment|wait_ms|make a delay|delay for a second|add a delay"
+points = [
+    "How do I wait for a second?",
+    "How do I delay in Rust?",
+    "Why is my button ignored while the program waits?",
+]
 say = "wait_ms stops the program for a number of milliseconds, and a thousand of them are one second. Nothing else happens meanwhile: a button is not looked at while the program waits. For a light that blinks while a button is watched, ask how to do something every second."
 more = '''
 wait_ms(2000); // two seconds
@@ -80,6 +102,10 @@ see = ["how-every", "blocking", "millis-pattern"]
 id = "how-every"
 title = "Doing something every second"
 ask = "do something every second|every second without waiting|repeat every 500 ms|run every second|blink and read a button at the same time|every n milliseconds without delay|periodic without blocking|Every::ms"
+points = [
+    "How do I do something every second?",
+    "How do I run code at a steady rate without delay?",
+]
 say = "Every keeps a rhythm without stopping the program. Make one with the number of milliseconds, and ask it each time round the loop whether it is due. It answers yes once for every stretch of time that has passed, and the rest of the loop goes on freely."
 more = '''
 let mut tick = Every::ms(1000);
@@ -99,6 +125,10 @@ see = ["millis-pattern", "how-wait", "blocking"]
 id = "how-count-presses"
 title = "Counting the presses of the button"
 ask = "count button presses|count the presses|how many times was the button pressed|counter with a button|increase a number when pressed|press counter|add one each press|button counter|count up with a button|increment a counter with a button|count how many times a button is pressed"
+points = [
+    "How do I count button presses?",
+    "Why does my counter start again at zero?",
+]
 say = "was_pressed answers yes once for each press, however long the button is held, so adding one each time it says yes counts the presses. The number has to be made with let mut before the loop, or it would begin again at zero every time round."
 more = '''
 let mut presses = 0;
@@ -119,6 +149,10 @@ see = ["button", "debounce", "mutability"]
 id = "how-toggle-on-press"
 title = "A press that switches the light"
 ask = "toggle the led with a button|button switches the light on and off|press once for on and again for off|push button toggle|latch with a button|switch the led each press|use the button to turn on the led|button turns the led on"
+points = [
+    "How do I toggle an LED with a button press?",
+    "Why does my light flicker when I hold the button?",
+]
 say = "Ask the button whether it was pressed, and when it says yes, tell the light to toggle. One press lights it and the next puts it out. is_pressed would be wrong here: it says yes for as long as the button is held, and the light would flicker."
 more = '''
 loop {
@@ -137,6 +171,10 @@ see = ["how-count-presses", "how-held", "debounce"]
 id = "how-held"
 title = "Lit while the button is held"
 ask = "light on while the button is held|led on only while pressed|hold the button to light|is the button down now|while holding the button|button held"
+points = [
+    "How do I light an LED only while the button is held?",
+    "How do I make the light follow the button?",
+]
 say = "is_pressed says whether the button is down at this moment. Handing its answer to set makes the light follow the button: lit while it is held, dark when it is let go. Round a loop this is read again and again, many times a second."
 more = '''
 loop {
@@ -153,6 +191,10 @@ see = ["how-toggle-on-press", "button", "how-long-press"]
 id = "how-long-press"
 title = "Telling a long press from a short one"
 ask = "long press|detect a long press|how long was the button held|short press and long press|hold for two seconds|measure the length of a press|press duration"
+points = [
+    "How do I tell a long press from a short press?",
+    "How do I measure how long a button is held?",
+]
 say = "Note the time when the button goes down, wait until it is let go, and take the one time from the other. milsec gives the milliseconds since the board started. A press of more than a second is a long one here, and you choose where the line is."
 more = '''
 loop {
@@ -180,6 +222,10 @@ see = ["how-held", "how-measure-time", "debounce"]
 id = "how-print-value"
 title = "Printing a value with words round it"
 ask = "print a value with text|show a variable in the serial monitor|print the count|write a number to the computer|print text and a number together|output a reading|println with a variable"
+points = [
+    "How do I print a value with text around it?",
+    "How do I print several values on one line?",
+]
 say = "println writes a line to the serial monitor. Each pair of braces in its text is a place for a value, and the values follow the text in the same order, with commas between them. Open the Serial tab after the upload to read what the board writes."
 more = '''
 let count = 7;
@@ -195,6 +241,10 @@ see = ["format", "serial", "how-read-typed"]
 id = "how-read-typed"
 title = "Doing what is typed to the board"
 ask = "react to a typed command|do what i type in the serial monitor|turn the led on from the serial monitor|command from the computer|read a number i type|control the board by typing|listen for a word"
+points = [
+    "How do I read what is typed into the serial monitor?",
+    "How do I act on a command typed to the board?",
+]
 say = "heard hands over a whole line that was typed in the serial monitor and sent, or nothing when none has come. Ask the line whether it is a word, or take the number after a word. Most times round the loop there is nothing, and the loop simply goes on."
 more = '''
 loop {
@@ -221,6 +271,10 @@ see = ["typed-lines", "serial", "if-let"]
 id = "how-own-led"
 title = "An LED of your own on a pin"
 ask = "led on a pin|external led|connect my own led|led on the breadboard|light on pin a|use another pin for an led|second led|add an led"
+points = [
+    "How do I connect my own LED to a pin?",
+    "How do I control an external LED?",
+]
 say = "Take a pin from the board and make a Light at it. It is then told on, off and toggle like the light of the board. Wire the long leg of the LED to the pin through a resistor of 220 to 330 ohms, and its short leg to ground."
 more = '''
 let mut lamp = Light::at(board.pin(PIN_A));
@@ -237,6 +291,10 @@ see = ["led", "pins-by-name", "how-own-button"]
 id = "how-own-button"
 title = "A button of your own on a pin"
 ask = "button on a pin|external button|connect my own button|push button on the breadboard|second button|add a button|button on pin b"
+points = [
+    "How do I connect my own button to a pin?",
+    "Do I need a resistor for a button?",
+]
 say = "Take a pin from the board and make a Button at it. Wire the button between that pin and ground, with nothing else: the resistor that holds the pin up is inside the chip, and the library turns it on. It is then asked was_pressed like the button of the board."
 more = '''
 let mut button = Button::at(board.pin(PIN_B));
@@ -256,6 +314,11 @@ see = ["button", "pull-up", "how-own-led"]
 id = "how-read-knob"
 title = "Reading a knob"
 ask = "read a knob|read a potentiometer|get the value of a pot|read an analog pin|how to read a voltage|knob value|analog value of a pin|read the adc"
+points = [
+    "How do I read a potentiometer?",
+    "How do I wire a potentiometer?",
+    "How do I read a knob's position?",
+]
 say = "Ask the board for an analog pin. Use milVolts for its voltage, or kilo for its position from zero to a thousand. Halfway is five hundred. Wire the middle leg of a knob to the analog pin and the outside legs to the supply and ground."
 more = '''
 let mut knob = board.analog(ANALOG);
@@ -275,6 +338,10 @@ see = ["adc", "how-scale", "analog-sensors"]
 id = "how-scale"
 title = "Turning one range into another"
 ask = "map a value|map one range to another|scale a reading|convert 0 to 1000 into an angle of 0 to 180|map function|arduino map|turn a reading into an angle|fit a range"
+points = [
+    "How do I map one range of values to another?",
+    "What is the Rust version of the Arduino map function?",
+]
 subject = ["map", "mapping", "scale", "scaling", "range", "ranges", "angle", "degrees", "percent", "percentage", "fit"]
 say = "scale takes a value, the range it comes from and the range it should go to, and gives the value at the same place in the new range. Half way along the first is half way along the second. It is what the Arduino IDE calls map, with each range written as a pair in brackets."
 more = '''
@@ -291,6 +358,11 @@ see = ["how-read-knob", "how-limit", "arduino-words"]
 id = "how-limit"
 title = "Keeping a value within bounds"
 ask = "limit a value|keep a number between two values|clamp|constrain|minimum and maximum|not below zero|not above 100|cap a value"
+points = [
+    "How do I keep a value within limits?",
+    "What is the Rust version of constrain?",
+    "How do I take the smaller of two numbers?",
+]
 say = "clamp keeps a number between a least and a most: below the least it gives the least, above the most it gives the most, and between them the number itself. min and max take the smaller or the larger of two numbers. The Arduino IDE calls the first of these constrain."
 more = '''
 let reading: i32 = 1380;
@@ -308,6 +380,10 @@ see = ["how-scale", "integers", "overflow"]
 id = "how-servo-sweep"
 title = "Sweeping a servo"
 ask = "sweep a servo|move a servo back and forth|turn a servo to an angle|servo from 0 to 180|servo sweep|rotate a servo slowly|servo motor code"
+points = [
+    "How do I sweep a servo back and forth?",
+    "How do I turn a servo to an angle?",
+]
 say = "Make a Servo at a pin and tell it turn_to with an angle from 0 to 180 and how long to hold it there, in milliseconds. A for over a row of angles moves it step by step. Power the servo from 5 volts and join its ground to the ground of the board."
 more = '''
 let mut servo = Servo::new(board.pin(PIN_A));
@@ -326,6 +402,11 @@ see = ["servo", "how-scale", "for"]
 id = "how-beep"
 title = "A beep and a tune"
 ask = "make a beep|play a tone|play a tune|buzzer sound|make a sound|play notes on a buzzer|beep when pressed|alarm sound"
+points = [
+    "How do I make a buzzer beep?",
+    "How do I play a tune on a buzzer?",
+    "How do I play a note of a given pitch?",
+]
 say = "Make a Buzzer at a pin. beep gives one short note, and tone takes a pitch in hertz and a length in milliseconds. A row of pairs, each a pitch and a length, is a tune, and a for plays it note by note."
 more = '''
 let mut buzzer = Buzzer::new(board.pin(PIN_A));
@@ -345,6 +426,10 @@ see = ["pwm", "tuples", "for"]
 id = "how-measure-time"
 title = "Measuring how long something takes"
 ask = "measure how long it takes|stopwatch|seconds since the board started|time a piece of code|stopwatch code|how many milliseconds passed|elapsed time since|time between two events|how long since the start|time in microseconds|measure microseconds"
+points = [
+    "How do I measure how long code takes to run?",
+    "How do I time something in microseconds?",
+]
 say = "milsec gives the milliseconds since the board started. Keep its answer before the thing you want to time, ask again after, and take the first from the second. microsec does the same in millionths of a second, for what is over in a blink."
 more = '''
 let began = milsec();
@@ -361,6 +446,10 @@ see = ["timers", "how-every", "how-long-press"]
 id = "how-function"
 title = "A function of your own, handed a value"
 ask = "write my own function|function with a parameter|pass a value to a function|make a blink function|reuse code|call my function|function that takes the light|helper function"
+points = [
+    "How do I write my own function?",
+    "How do I pass the LED to a function?",
+]
 say = "A function is written once and called by its name wherever it is needed. What it is handed stands in its brackets, each with its kind after a colon. To let it change the light it borrows it with an ampersand and mut, and the call hands the light over the same way."
 more = '''
 fn blink(light: &mut Light, times: u32) {
@@ -383,6 +472,10 @@ see = ["functions", "borrowing", "how-function-returns"]
 id = "how-function-returns"
 title = "A function that gives a value back"
 ask = "function that returns a value|return a number from a function|calculate in a function|function result|give back from a function|convert in a function|function with an answer"
+points = [
+    "How do I write a function that returns a value?",
+    "How does a function give back a value?",
+]
 say = "After the brackets of a function an arrow says what kind of value it gives back. The last line, written without a semicolon, is that value. The call can stand anywhere a value can, to the right of let for one."
 more = '''
 fn to_degrees(millivolts: u32) -> u32 {
@@ -401,6 +494,10 @@ see = ["return", "functions", "semicolon"]
 id = "how-choose"
 title = "Choosing among several cases"
 ask = "choose between several values|if else if chain|several conditions|more than two cases|check ranges|grade a reading|low medium high|multiple ifs"
+points = [
+    "How do I choose among more than two cases?",
+    "How do I write else if in Rust?",
+]
 say = "For more than two cases, an else can carry another if, as often as needed. They are asked from the top down and the first that is true wins, so put the narrowest case first. The last else catches everything that is left."
 more = '''
 let reading = 640;
@@ -421,6 +518,10 @@ see = ["if", "match", "comparison"]
 id = "how-match-number"
 title = "One thing for each number"
 ask = "do a different thing for each number|switch on a number|match a number|case for each value|dice roll decides|pick by number|one branch per value"
+points = [
+    "How do I do one thing for each number?",
+    "What is the Rust version of switch case?",
+]
 say = "match takes a value and has one arm for each case: the case, a fat arrow, and what to do. An underscore is the arm for everything else, and Rust wants it there unless every case is named. It is what other languages call switch."
 more = '''
 let roll = random(3);
@@ -439,6 +540,10 @@ see = ["match", "random", "enums"]
 id = "how-list"
 title = "Going through a row of values"
 ask = "go through a list of values|loop over a list|for each value in a list|pattern of pauses|sequence of numbers|step through a list|list of delays"
+points = [
+    "How do I go through a list of values?",
+    "How do I loop over an array of numbers?",
+]
 say = "Write the values in square brackets with commas between them, and a for hands them out one at a time, in order. Here each is a pause, so the light keeps the rhythm the row spells. Changing the row changes the rhythm, and the loop stays as it is."
 more = '''
 let pauses = [100, 300, 100, 600];
@@ -456,6 +561,10 @@ see = ["arrays", "for", "how-blink-times"]
 id = "how-modes"
 title = "Modes that a press steps through"
 ask = "modes with a button|cycle through modes|step through modes|off slow fast|change mode on each press|mode switch with enum|several modes one button"
+points = [
+    "How do I switch between modes with a button?",
+    "How do I step through modes with each press?",
+]
 say = "An enum names the modes, and a variable holds the one that is on now. Each press gives it the next, with a match that says which follows which. After that the sketch does what the mode asks for. This is a small state machine."
 more = '''
 #[derive(Clone, Copy, PartialEq)]
@@ -492,6 +601,10 @@ see = ["state-machine", "enums", "match"]
 id = "how-average"
 title = "Smoothing a reading by its average"
 ask = "average of several readings|smooth a noisy reading|take the mean|average an analog value|steady a jumping value|filter noise|add up readings|running average|rolling average|discard outliers|average of the last readings"
+points = [
+    "How do I average several readings?",
+    "How do I smooth a reading by averaging?",
+]
 say = "One reading of a pin jumps about. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mut, because it grows."
 more = '''
 let mut knob = board.analog(ANALOG);
@@ -512,6 +625,11 @@ see = ["how-read-knob", "division", "floating"]
 id = "how-threshold"
 title = "Switching at a level, without flicker"
 ask = "switch on at a level|turn on when dark|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below|pump control with hysteresis|switch at two levels"
+points = [
+    "How do I stop a light flickering at a threshold?",
+    "What is hysteresis?",
+    "How do I switch something on and off at a level without flicker?",
+]
 say = "A light that goes on above a level and off below the same level flickers when the reading sits right at it. Use two levels: on above the higher, off below the lower, and between them leave things as they are. That gap is called hysteresis."
 more = '''
 let mut sensor = board.analog(ANALOG);
@@ -534,6 +652,10 @@ see = ["how-read-knob", "analog-sensors", "how-choose"]
 id = "how-distance"
 title = "Measuring a distance"
 ask = "ultrasonic sensor code|hc-sr04 code|code to measure a distance|how far is something|distance in centimeters|parking sensor code|read the sonar"
+points = [
+    "How do I measure distance with an HC-SR04?",
+    "How do I use an ultrasonic sensor?",
+]
 say = "Make an Ultrasonic with its trigger pin and its echo pin, and ask it for the distance. It gives a number of centimeters, or nothing when no echo came back, which is why the answer is taken out with if let. An HC-SR04 runs on 5 volts, and its echo wants a divider down to 3.3."
 more = '''
 let mut sonar = Ultrasonic::new(board.pin(PIN_A), board.pin(PIN_B));
@@ -555,6 +677,11 @@ see = ["option", "if-let", "voltage-divider"]
 id = "how-temperature"
 title = "Reading temperature and humidity"
 ask = "read temperature and humidity|dht22 code|dht11 code|get the temperature|temperature sensor code|humidity reading|read a dht"
+points = [
+    "How do I read a DHT22?",
+    "How do I read temperature and humidity?",
+    "How often can I read a DHT sensor?",
+]
 say = "Make a Dht at a pin, for a DHT22 or a DHT11, and ask it to read. It gives a reading with a temperature and a humidity, or nothing when the sensor did not answer. Leave two seconds between readings: the sensor needs them."
 more = '''
 let mut sensor = Dht::dht22(board.pin(PIN_A));
@@ -575,6 +702,10 @@ see = ["temperature", "option", "match"]
 id = "how-screen"
 title = "Writing on a small screen"
 ask = "write text on a screen|oled code|show text on the oled|print to a display|display a value on the screen|ssd1306 code|show a number on a display"
+points = [
+    "How do I write text on an OLED screen?",
+    "How do I use an SSD1306 display?",
+]
 say = "A small OLED screen is on the bus of two wires. Make the bus from the board, make the screen from the bus, and print to it. Making the screen gives nothing when no screen answers, so the sketch says so and stops there. go_to moves to a column and a row."
 more = '''
 let bus = board.i2c(SDA, SCL);
@@ -597,6 +728,10 @@ see = ["i2c", "option", "how-print-value"]
 id = "how-random-blink"
 title = "Doing something at random"
 ask = "blink at random|random delay|random pause|unpredictable timing|surprise timing|random time between blinks|wait a random time"
+points = [
+    "How do I blink at random?",
+    "How do I get a random number between two bounds?",
+]
 say = "random gives a whole number below the one you name. Add a least to it and you have a number between two bounds, here a pause of 200 to 999 milliseconds. Each time round the loop it is another, so the light never keeps a rhythm."
 more = '''
 loop {
@@ -614,6 +749,10 @@ see = ["random", "how-wait", "how-match-number"]
 id = "how-fade"
 title = "Fading an LED by hand"
 ask = "breathing led|fade an led|fade the led in and out|dim the light slowly|brightness up and down|soft blink|make the led glow|glow slowly"
+points = [
+    "How do I fade an LED?",
+    "How do I make an LED dim slowly?",
+]
 say = "A light looks dim when it is switched on and off faster than the eye follows, and is on for only a share of each round. Here each round is ten milliseconds, and the share that it is on grows and then shrinks. The chip has a part that does this by itself, called PWM, which the lessons on the chip use."
 more = '''
 loop {
@@ -636,6 +775,10 @@ see = ["pwm", "iterators", "how-wait"]
 id = "how-arithmetic"
 title = "Adding, taking away, multiplying, dividing"
 ask = "add two numbers|sum of two numbers|subtract two numbers|multiply two numbers|do math|plus and minus|calculate something|add one to a variable|increase a variable|arithmetic"
+points = [
+    "How do I add, subtract, multiply and divide?",
+    "How do I add to a variable?",
+]
 say = "The marks are those of a calculator: plus, minus, a star to multiply, a slash to divide, and a percent sign for what is left over after dividing. Two whole numbers divide into a whole number, so seven by two is three. Plus with an equals sign adds to a value that was made with mut."
 more = '''
 let a = 7;
@@ -658,6 +801,10 @@ see = ["division", "overflow", "precedence"]
 id = "how-counter"
 title = "Counting up, and printing the count"
 ask = "count up|print a counter|counter that goes up every second|count from 1 to 10|increase a number every second|print numbers one after another|counting program"
+points = [
+    "How do I count up and print the count?",
+    "How do I make a counter that goes up every second?",
+]
 say = "Make a value with mut before the loop, so that it may change. Inside the loop print it, add one to it, and wait. Open the serial monitor and the count goes up once a second. A value made inside the loop would begin again every time round."
 more = '''
 let mut count = 0;
@@ -676,6 +823,10 @@ see = ["variables", "mutability", "how-print-value"]
 id = "how-rainbow"
 title = "Going through the colors"
 ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow|rgb animation|color animation"
+points = [
+    "How do I cycle through colors?",
+    "How do I make a rainbow on an RGB LED?",
+]
 say = "Keep the colors in a row, each as three numbers for red, green and blue, and go through the row with a for. Each turn hands the three numbers to color, and waits. On a board with a plain light, the light simply stays on."
 more = '''
 let colors = [(255, 0, 0), (255, 120, 0), (255, 255, 0), (0, 255, 0), (0, 0, 255), (150, 0, 255)];
@@ -695,6 +846,10 @@ see = ["how-color", "arrays", "tuples"]
 id = "how-traffic-light"
 title = "Three lights in turn"
 ask = "traffic light|three leds one after another|leds in sequence|running lights|chase lights|several leds in a row|light up leds one by one"
+points = [
+    "How do I make a traffic light with three LEDs?",
+    "How do I light several LEDs in turn?",
+]
 say = "Make a Light at each pin, and say in order what each does and for how long. This is a traffic light: red, then green, then yellow for a short while. Each LED needs a resistor of its own, of 220 to 330 ohms, and all their short legs go to ground."
 more = '''
 let mut red = Light::at(board.pin(PIN_A));
@@ -721,6 +876,10 @@ see = ["how-own-led", "led", "pins-by-name"]
 id = "how-button-light"
 title = "A button that lights an LED of your own"
 ask = "button controls an led|press a button to light an led|button and led together|led follows the button|switch an external led with a button|button turns on a lamp"
+points = [
+    "How do I light an LED when a button is pressed?",
+    "How do I use a button and an LED together?",
+]
 say = "Make a Light at one pin and a Button at another. Each time round the loop, ask the button whether it is pressed, and tell the light on or off to match. The short wait keeps the loop from spinning faster than a finger needs."
 more = '''
 let mut lamp = Light::at(board.pin(PIN_A));
@@ -743,6 +902,10 @@ see = ["how-own-button", "how-own-led", "how-toggle-on-press"]
 id = "how-blink"
 title = "Blinking the light"
 ask = "blink an led|blink the light|make the led blink|blinking led|blink code|blink forever|flash the led on and off|blink"
+points = [
+    "How do I blink an LED?",
+    "How do I make the LED blink faster?",
+]
 say = "A blink is a loop with two things in it: change the light, and wait. toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds: a smaller number, a faster blink."
 more = '''
 loop {
@@ -759,6 +922,10 @@ see = ["how-blink-times", "how-wait", "how-every"]
 id = "how-once"
 title = "Doing a thing once, and then nothing"
 ask = "run only once|stop the program|do it once and stop|end the program|stop after three times|run once then stop|make it stop|how to stop a loop"
+points = [
+    "How do I do something only once?",
+    "How do I stop my program?",
+]
 say = "A program on a chip has nowhere to go back to, so main never ends. What should happen once is written before the loop. What should happen a few times goes in a for, or in a loop that is left with break. After it, a last loop does nothing but wait: that is how a program stops."
 more = '''
 for _ in 0..3 {
@@ -781,6 +948,10 @@ see = ["loop", "never", "how-blink-times"]
 id = "how-hello"
 title = "Saying hello to the computer"
 ask = "hello world|print hello|print a message|print text|say something in the serial monitor|write a line to the computer|show a message"
+points = [
+    "How do I print hello to the computer?",
+    "How do I send text to the serial monitor?",
+]
 say = "println writes a line of text to the computer, and the Serial tab under the editor shows it. The text stands in double quotes. Here the board says hello once when it starts, and then says every second how long it has been running."
 more = '''
 println!("Hello from the board!");
@@ -798,6 +969,10 @@ see = ["how-print-value", "serial", "format"]
 id = "how-pin-high"
 title = "Setting a pin high or low"
 ask = "set a pin high|set a pin low|turn on a pin|make a pin an output|drive a pin|output on a pin|switch a pin|pin high and low"
+points = [
+    "How do I set a pin high or low?",
+    "What is digitalWrite in Rust?",
+]
 say = "Ask the board for a pin as an output, and tell it high or low. High is the supply voltage of the chip, 3.3 volts on these boards, and low is ground. It is what digitalWrite does in the Arduino IDE. PIN_A names a free pin on every board, and a number may stand in its place."
 more = '''
 let mut pin = board.output(PIN_A);
@@ -814,6 +989,10 @@ see = ["gpio", "pins-by-name", "how-pin-read"]
 id = "how-pin-read"
 title = "Reading whether a pin is high or low"
 ask = "is a pin high|read a pin as high or low|read a switch on a pin|input on a pin|check the level of a pin|read a digital pin|pin as an input"
+points = [
+    "How do I read whether a pin is high or low?",
+    "What is digitalRead in Rust?",
+]
 say = "Ask the board for a pin as an input with its pull-up, and ask the pin whether it is low. The pull-up holds the pin high while nothing is joined to it, so a switch between the pin and ground reads as low when it is closed. It is what digitalRead does in the Arduino IDE."
 more = '''
 let pin = board.input_pullup(PIN_B);
@@ -833,6 +1012,10 @@ see = ["gpio", "pull-up", "how-own-button"]
 id = "how-frame"
 title = "What every sketch begins with"
 ask = "what does a sketch need|empty sketch|minimum program|where do i write my code|setup and loop in liyab|where is setup|skeleton of a sketch|structure of a sketch|bare sketch"
+points = [
+    "What does every sketch begin with?",
+    "What are the lines at the top of a sketch?",
+]
 say = "Every sketch has the same frame. Two lines at the top say that there is no operating system. One line brings the Liyab libraries in. main is where the chip starts: what stands before its loop runs once, as setup does in the Arduino IDE, and what stands inside the loop runs again and again."
 more = '''
 #![no_std]
@@ -860,6 +1043,10 @@ see = ["entry", "no-std", "arduino-sketch"]
 id = "how-four-bases"
 title = "One number, four calculator keys"
 ask = "calculator keys|number bases|four bases|print all bases|print decimal hex binary octal|dec hex bin oct|show a byte in four bases|calculator display"
+points = [
+    "How do I print a number in hexadecimal, binary or octal?",
+    "What do dec, hex, bin and oct do?",
+]
 say = "These four words change how a number prints. They do not change the number. Try forty two, then change it to fifteen. In hexadecimal, fifteen takes just one digit, the letter F."
 more = '''
 let n = 42_u8;
@@ -875,6 +1062,10 @@ see = ["hex-binary", "numbers-written", "format"]
 id = "how-measure-current"
 title = "Measure small currents with an INA219"
 ask = "measure current|read current in microamps|read a current sensor|current meter code|how to measure milliamps|INA219 current code|why zero milliamps|read small currents|milAmps vs microAmps|milAmps different from microAmps"
+points = [
+    "How do I measure a small current with an INA219?",
+    "Why does the INA219 show zero milliamps?",
+]
 say = "With a tenth of an ohm across the meter inputs, each step is a hundred microamps. Use microAmps before rounding. Seven steps are seven hundred microamps, but zero whole milliamps. No answer from the meter is different from a zero reading."
 more = '''
 let bus = board.i2c(SDA, SCL);

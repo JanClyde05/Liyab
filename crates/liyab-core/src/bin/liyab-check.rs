@@ -33,6 +33,14 @@
 //!                                        what Lia answers in Ask, as the window would show
 //!                                        it: the sketch is the board's first example unless
 //!                                        one is named
+//! liyab-check ask-each FILE [--board ID]
+//!                                        what Lia answers to each line of FILE, a line of
+//!                                        JSON each (Round 14)
+//! liyab-check sense QUESTION [--top N]   how near the question comes to what each note
+//!                                        declares it answers, the nearest first
+//! liyab-check declared FILE              works out the numbers of every declared question
+//!                                        into FILE: crates/liyab-core/answers/declared.bin;
+//!                                        with --texts, prints the declared questions
 //! liyab-check ask-lines [FILE]           every line she speaks in Ask that is no step of a
 //!                                        lesson, for the tool that records her voice
 //! liyab-check marks [--board ID]         the words each step of each lesson marks in the
@@ -1127,6 +1135,112 @@ fn route(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
+/// What one answer is, as JSON: what `ask --json` prints, and each line of `ask-each`.
+fn answer_json(board: &boards::Board, answer: &liyab_core::tutor::Answer) -> serde_json::Value {
+    serde_json::json!({
+        "board": board.id, "title": answer.title, "text": answer.text,
+        "also": answer.also, "code": answer.more, "voice": answer.voice,
+        "change": answer.change, "can_revise": answer.can_revise(),
+        "practice": answer.practice.as_ref().map(|draft| &draft.code),
+        "target": answer.practice.as_ref().map(|draft| draft.board_id),
+        "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
+    })
+}
+
+/// Round 14: what Lia answers to each line of a file, one line of JSON each, with the
+/// question beside it. One program reads the encoder once for all of them.
+fn ask_each(args: &[String]) -> Result<bool, String> {
+    use liyab_core::tutor::{self, Context};
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("ask-each wants a file of questions, one a line")?;
+    let questions = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let board = match argument(args, "--board") {
+        Some(_) => board_named(args)?,
+        None => boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?,
+    };
+    let source = examples::first(board).unwrap_or_default();
+    // With --sense N, the N owners of declared questions that come nearest, for study.
+    let near: Option<usize> = argument(args, "--sense").and_then(|n| n.parse().ok());
+    for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
+        let context = Context { board, source: &source, help: None, problem: None, lesson: None };
+        let answer = tutor::ask(question, context);
+        let mut report = answer_json(board, &answer);
+        report["question"] = serde_json::Value::from(question);
+        if let (Some(most), Some((encoder, declared))) = (near, liyab_core::sense::ready()) {
+            let mut nearness: Vec<(&str, (f32, usize))> = declared.nearness(&encoder.embed(question)).into_iter().collect();
+            nearness.sort_by(|a, b| b.1 .0.total_cmp(&a.1 .0).then_with(|| a.0.cmp(b.0)));
+            report["sense"] = nearness
+                .iter()
+                .take(most)
+                .map(|(owner, (score, _))| serde_json::json!([owner, score]))
+                .collect();
+        }
+        println!("{report}");
+    }
+    Ok(true)
+}
+
+/// Round 14: how near a question comes to what each thing she answers with declares it
+/// answers, the nearest first, with the declared question that comes nearest.
+fn sense(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    let question = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("sense wants a question: liyab-check sense \"what is a slice\"")?;
+    let top: usize = argument(args, "--top").and_then(|n| n.parse().ok()).unwrap_or(8);
+    let (encoder, declared) = sense::ready().ok_or("this Liyab has no encoder, or declared questions made by another")?;
+    let texts = liyab_core::tutor::declared_texts();
+    if sense::texts_sha256(&texts) != declared.texts {
+        return Err("answers/declared.bin is not made from the notes as they are: run liyab-check declared".into());
+    }
+    let started = std::time::Instant::now();
+    let numbers = encoder.embed(question);
+    let took = started.elapsed();
+    let mut near: Vec<(&str, (f32, usize))> = declared.nearness(&numbers).into_iter().collect();
+    near.sort_by(|a, b| b.1 .0.total_cmp(&a.1 .0).then_with(|| a.0.cmp(b.0)));
+    let rows: Vec<serde_json::Value> = near
+        .iter()
+        .take(top)
+        .map(|(owner, (score, index))| serde_json::json!({"owner": owner, "score": score, "nearest": texts[*index].1}))
+        .collect();
+    println!(
+        "{}",
+        serde_json::json!({"question": question, "pieces": encoder.pieces(question).len(), "ms": took.as_secs_f64() * 1000.0, "near": rows})
+    );
+    Ok(true)
+}
+
+/// Round 14: works out the numbers of every declared question with the encoder and writes
+/// them to a file: `answers/declared.bin`, which the program is built with.
+fn declared(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    // The declared questions themselves, for a check from outside: [[owner, question], ...].
+    if args.get(1).map(String::as_str) == Some("--texts") {
+        println!("{}", serde_json::json!(liyab_core::tutor::declared_texts()));
+        return Ok(true);
+    }
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("declared wants the file to write: liyab-check declared crates\\liyab-core\\answers\\declared.bin")?;
+    let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
+    let texts = liyab_core::tutor::declared_texts();
+    let started = std::time::Instant::now();
+    let bytes = sense::Declared::write(encoder, &texts);
+    std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
+    println!(
+        "{file}: {} declared questions, {} bytes, in {:.1} s, texts {}",
+        texts.len(),
+        bytes.len(),
+        started.elapsed().as_secs_f64(),
+        sense::texts_sha256(&texts)
+    );
+    Ok(true)
+}
+
 /// What Lia answers to a question, printed as the window lays it out.
 fn ask(args: &[String]) -> Result<bool, String> {
     use liyab_core::tutor::{self, Context};
@@ -1159,15 +1273,7 @@ fn ask(args: &[String]) -> Result<bool, String> {
         }
     }
     if args.iter().skip(2).any(|word| word == "--json") {
-        let report = serde_json::json!({
-            "board": board.id, "title": answer.title, "text": answer.text,
-            "also": answer.also, "code": answer.more, "voice": answer.voice,
-            "change": answer.change, "can_revise": answer.can_revise(),
-            "practice": answer.practice.as_ref().map(|draft| &draft.code),
-            "target": answer.practice.as_ref().map(|draft| draft.board_id),
-            "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
-        });
-        println!("{report}");
+        println!("{}", answer_json(board, &answer));
         return Ok(true);
     }
     if args.iter().skip(2).any(|word| word == "--practice") {
@@ -1259,6 +1365,9 @@ fn main() -> ExitCode {
             }
         },
         Some("ask") => ask(&args),
+        Some("ask-each") => ask_each(&args),
+        Some("sense") => sense(&args),
+        Some("declared") => declared(&args),
         Some("recipes") => check_recipes(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
@@ -1274,7 +1383,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] | sense QUESTION [--top N] | declared FILE | declared --texts | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

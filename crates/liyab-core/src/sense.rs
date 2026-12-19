@@ -1,0 +1,905 @@
+//! Round 14: what a question means, as a small network reads it.
+//!
+//! Lia matches a question to a note by its words (`tutor.rs`). In Rounds 11 to 13 that
+//! found the right subject and still missed the point: "How do I configure a UART with the
+//! embedded HAL" shares its words with the card of a crate and is not answered by it. So
+//! each note now declares the questions it answers (`points` in `answers/*.toml`, its ways
+//! of being asked and its title), and she answers with a note only when the question means
+//! nearly what one of them means.
+//!
+//! What "means nearly" is measured with: all-MiniLM-L6-v2 of sentence-transformers (Apache
+//! License 2.0), a network of six layers that reads a sentence and gives 384 numbers, so
+//! that two sentences that mean the same give nearly the same numbers. It runs here, in
+//! Rust, on the computer, with nothing sent anywhere. Its 22.7 million weights are one
+//! file, `assets/lia-sense.bin` (`tools/make_sense.py`), kept as float16: no similarity
+//! between two sentences moved by more than 0.0004 against the float32 network. Without
+//! that file Liyab still builds and Lia answers as she did in Round 13.
+//!
+//! The numbers of every declared question are worked out beforehand, by
+//! `liyab-check declared`, into `answers/declared.bin`, which is in the repository. A test
+//! holds it to the notes as they are now.
+use serde::Deserialize;
+use sha2::{Digest, Sha256};
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
+/// The encoder as it is built into the program: `build.rs` hands over
+/// `assets/lia-sense.bin` when it is there, and four noughts when it is not.
+static BUILT_IN: &[u8] = include_bytes!(env!("LIA_SENSE"));
+
+/// The numbers of every declared question, made by `liyab-check declared`.
+static DECLARED: &[u8] = include_bytes!("../answers/declared.bin");
+
+/// How many numbers the encoder gives for a sentence.
+pub const WIDTH: usize = 384;
+
+/// A question is read up to its first 254 word pieces, with the two marks around them, as
+/// sentence-transformers reads it.
+const MOST_PIECES: usize = 256;
+
+/// A word longer than this is one unknown piece, as in BERT.
+const LONGEST_WORD: usize = 100;
+
+/// Round 15: a question and a note are read together up to this many word pieces, as the
+/// checker was trained.
+pub const CHECKED_PIECES: usize = 128;
+
+#[derive(Deserialize)]
+struct Header {
+    source: String,
+    revision: String,
+    weights_sha256: String,
+    config: Config,
+    tensors: Vec<Entry>,
+    vocab: Span,
+}
+
+#[derive(Deserialize)]
+struct Config {
+    hidden_size: usize,
+    num_hidden_layers: usize,
+    num_attention_heads: usize,
+    intermediate_size: usize,
+    max_position_embeddings: usize,
+    vocab_size: usize,
+    layer_norm_eps: f64,
+}
+
+#[derive(Deserialize)]
+struct Entry {
+    name: String,
+    shape: Vec<usize>,
+    offset: usize,
+}
+
+#[derive(Deserialize)]
+struct Span {
+    offset: usize,
+    length: usize,
+}
+
+/// One layer of the network: attention, then a wider layer and back.
+struct Layer {
+    query: Linear,
+    key: Linear,
+    value: Linear,
+    out: Linear,
+    after_attention: Norm,
+    widen: Linear,
+    narrow: Linear,
+    after_widening: Norm,
+}
+
+/// Weights as PyTorch keeps them: a row for each output.
+struct Linear {
+    weight: Vec<f32>,
+    bias: Vec<f32>,
+    inputs: usize,
+}
+
+struct Norm {
+    weight: Vec<f32>,
+    bias: Vec<f32>,
+}
+
+/// The network and its words.
+pub struct Encoder {
+    /// Where it comes from, and the SHA-256 of its float32 weights.
+    pub source: String,
+    pub revision: String,
+    pub weights_sha256: String,
+    vocab: HashMap<String, u32>,
+    unknown: u32,
+    begin: u32,
+    end: u32,
+    /// The table of word vectors stays as float16 in the file: a question uses a few rows.
+    words: &'static [u8],
+    positions: Vec<f32>,
+    /// Two rows: the first sentence of a pair, and the second.
+    kinds: Vec<f32>,
+    first_norm: Norm,
+    layers: Vec<Layer>,
+    heads: usize,
+    epsilon: f32,
+    /// Round 15: a checker has a head that reads the first row: pooled, then one number.
+    pooler: Option<Linear>,
+    classifier: Option<Linear>,
+}
+
+fn half(bits: u16) -> f32 {
+    let sign = u32::from(bits >> 15) << 31;
+    let exponent = u32::from((bits >> 10) & 0x1f);
+    let mantissa = u32::from(bits & 0x3ff);
+    let value = match (exponent, mantissa) {
+        (0, 0) => sign,
+        (0, _) => {
+            // A subnormal number: shift until the leading one stands where it would.
+            let mut exponent = 127 - 15 + 1;
+            let mut mantissa = mantissa;
+            while mantissa & 0x400 == 0 {
+                mantissa <<= 1;
+                exponent -= 1;
+            }
+            sign | (exponent << 23) | ((mantissa & 0x3ff) << 13)
+        }
+        (0x1f, _) => sign | 0x7f80_0000 | (mantissa << 13),
+        _ => sign | ((exponent + 127 - 15) << 23) | (mantissa << 13),
+    };
+    f32::from_bits(value)
+}
+
+fn halves(bytes: &[u8]) -> Vec<f32> {
+    bytes
+        .chunks_exact(2)
+        .map(|pair| half(u16::from_le_bytes([pair[0], pair[1]])))
+        .collect()
+}
+
+fn to_half(value: f32) -> u16 {
+    // Round to nearest, ties to even, as numpy's astype(float16) does.
+    let bits = value.to_bits();
+    let sign = ((bits >> 16) & 0x8000) as u16;
+    let exponent = ((bits >> 23) & 0xff) as i32;
+    let mantissa = bits & 0x7f_ffff;
+    if exponent == 0xff {
+        return sign | 0x7c00 | if mantissa != 0 { 0x200 } else { 0 };
+    }
+    let unbiased = exponent - 127;
+    if unbiased > 15 {
+        return sign | 0x7c00;
+    }
+    if unbiased >= -14 {
+        let mut half_exponent = (unbiased + 15) as u32;
+        let mut half_mantissa = mantissa >> 13;
+        let rest = mantissa & 0x1fff;
+        if rest > 0x1000 || (rest == 0x1000 && half_mantissa & 1 == 1) {
+            half_mantissa += 1;
+            if half_mantissa == 0x400 {
+                half_mantissa = 0;
+                half_exponent += 1;
+                if half_exponent == 0x1f {
+                    return sign | 0x7c00;
+                }
+            }
+        }
+        return sign | ((half_exponent as u16) << 10) | half_mantissa as u16;
+    }
+    if unbiased < -25 {
+        return sign;
+    }
+    // A subnormal half: the leading one joins the mantissa.
+    let full = mantissa | 0x80_0000;
+    let shift = (-14 - unbiased + 13) as u32;
+    let mut half_mantissa = full >> shift;
+    let rest = full & ((1 << shift) - 1);
+    let halfway = 1 << (shift - 1);
+    if rest > halfway || (rest == halfway && half_mantissa & 1 == 1) {
+        half_mantissa += 1;
+    }
+    sign | half_mantissa as u16
+}
+
+fn dot(a: &[f32], b: &[f32]) -> f32 {
+    let mut lanes = [0.0f32; 8];
+    for (x, y) in a.chunks_exact(8).zip(b.chunks_exact(8)) {
+        for lane in 0..8 {
+            lanes[lane] += x[lane] * y[lane];
+        }
+    }
+    let done = a.len() / 8 * 8;
+    let mut sum: f32 = lanes.iter().sum();
+    for index in done..a.len() {
+        sum += a[index] * b[index];
+    }
+    sum
+}
+
+impl Linear {
+    /// Every row of `x` (`rows` of `inputs` numbers) times the weights, plus the bias.
+    fn apply(&self, x: &[f32], rows: usize) -> Vec<f32> {
+        let outputs = self.bias.len();
+        let mut y = vec![0.0; rows * outputs];
+        for (output, weights) in self.weight.chunks_exact(self.inputs).enumerate() {
+            let bias = self.bias[output];
+            for row in 0..rows {
+                y[row * outputs + output] = bias + dot(weights, &x[row * self.inputs..(row + 1) * self.inputs]);
+            }
+        }
+        y
+    }
+}
+
+impl Norm {
+    fn apply(&self, x: &mut [f32], epsilon: f32) {
+        let width = self.weight.len();
+        for row in x.chunks_exact_mut(width) {
+            let mean = row.iter().sum::<f32>() / width as f32;
+            let variance = row.iter().map(|value| (value - mean) * (value - mean)).sum::<f32>() / width as f32;
+            let scale = 1.0 / (variance + epsilon).sqrt();
+            for ((value, weight), bias) in row.iter_mut().zip(&self.weight).zip(&self.bias) {
+                *value = (*value - mean) * scale * weight + bias;
+            }
+        }
+    }
+}
+
+/// The error function, to within 1.2e-7 everywhere (Numerical Recipes, erfc by Chebyshev
+/// fitting): GELU is x times the share of a normal curve below x.
+fn erf(x: f64) -> f64 {
+    let z = x.abs();
+    let t = 1.0 / (1.0 + 0.5 * z);
+    let tail = t
+        * (-z * z - 1.265_512_23
+            + t * (1.000_023_68
+                + t * (0.374_091_96
+                    + t * (0.096_784_18
+                        + t * (-0.186_288_06
+                            + t * (0.278_868_07
+                                + t * (-1.135_203_98 + t * (1.488_515_87 + t * (-0.822_152_23 + t * 0.170_872_77)))))))))
+            .exp();
+    if x >= 0.0 {
+        1.0 - tail
+    } else {
+        tail - 1.0
+    }
+}
+
+fn gelu(values: &mut [f32]) {
+    for value in values {
+        let x = f64::from(*value);
+        *value = (0.5 * x * (1.0 + erf(x / std::f64::consts::SQRT_2))) as f32;
+    }
+}
+
+/// Whether a character is a mark of punctuation as BERT splits them: every mark of ASCII
+/// that is not a letter, a figure or a space, and the punctuation of Unicode.
+fn punctuation(letter: char) -> bool {
+    let code = letter as u32;
+    if letter.is_ascii() {
+        return matches!(code, 33..=47 | 58..=64 | 91..=96 | 123..=126);
+    }
+    matches!(
+        code,
+        0xA1 | 0xA7 | 0xAB | 0xB6 | 0xB7 | 0xBB | 0xBF | 0x37E | 0x387 | 0x55A..=0x55F | 0x589 | 0x58A
+            | 0x5BE | 0x5C0 | 0x5C3 | 0x5C6 | 0x5F3 | 0x5F4 | 0x609 | 0x60A | 0x60C | 0x60D | 0x61B
+            | 0x61E | 0x61F | 0x66A..=0x66D | 0x6D4 | 0x964 | 0x965 | 0x970 | 0xE4F | 0xE5A | 0xE5B
+            | 0x2010..=0x2027 | 0x2030..=0x2043 | 0x2045..=0x2051 | 0x2053..=0x205E | 0x207D | 0x207E
+            | 0x208D | 0x208E | 0x2308..=0x230B | 0x2329 | 0x232A | 0x2768..=0x2775 | 0x27C5 | 0x27C6
+            | 0x27E6..=0x27EF | 0x2983..=0x2998 | 0x29D8..=0x29DB | 0x29FC | 0x29FD | 0x2CF9..=0x2CFC
+            | 0x2CFE | 0x2CFF | 0x2E00..=0x2E2E | 0x2E30..=0x2E4F | 0x3001..=0x3003 | 0x3008..=0x3011
+            | 0x3014..=0x301F | 0x3030 | 0x303D | 0x30A0 | 0x30FB | 0xFE10..=0xFE19 | 0xFE30..=0xFE52
+            | 0xFE54..=0xFE61 | 0xFE63 | 0xFE68 | 0xFE6A | 0xFE6B | 0xFF01..=0xFF03 | 0xFF05..=0xFF0A
+            | 0xFF0C..=0xFF0F | 0xFF1A | 0xFF1B | 0xFF1F | 0xFF20 | 0xFF3B..=0xFF3D | 0xFF3F | 0xFF5B
+            | 0xFF5D | 0xFF5F..=0xFF65
+    )
+}
+
+/// The ideographs BERT puts spaces around, so that each is a word.
+fn ideograph(letter: char) -> bool {
+    matches!(
+        letter as u32,
+        0x4E00..=0x9FFF | 0x3400..=0x4DBF | 0x20000..=0x2A6DF | 0x2A700..=0x2B73F | 0x2B740..=0x2B81F
+            | 0x2B820..=0x2CEAF | 0xF900..=0xFAFF | 0x2F800..=0x2FA1F
+    )
+}
+
+/// Characters BERT drops: controls, the marks of format that cannot be seen, and the
+/// characters of private use.
+fn dropped(letter: char) -> bool {
+    if matches!(letter, '\t' | '\n' | '\r') {
+        return false;
+    }
+    letter == '\0'
+        || letter == '\u{FFFD}'
+        || letter.is_control()
+        || matches!(
+            letter as u32,
+            0xAD | 0x200B..=0x200F | 0x202A..=0x202E | 0x2060..=0x2064 | 0xFEFF | 0xE000..=0xF8FF
+        )
+}
+
+/// A Latin letter without its accent, as decomposing it and dropping the mark gives. Only
+/// Latin-1 and Latin Extended-A are known here: letters further on keep their accents, and
+/// a question in English seldom holds one.
+fn unaccented(letter: char) -> char {
+    const LATIN1: &str = "AAAAAA\u{C6}CEEEEIIII\u{D0}NOOOOO\u{D7}\u{D8}UUUUY\u{DE}\u{DF}aaaaaa\u{E6}ceeeeiiii\u{F0}nooooo\u{F7}\u{F8}uuuuy\u{FE}y";
+    const EXTENDED: &str = "AaAaAaCcCcCcCcDd\u{110}\u{111}EeEeEeEeEeGgGgGgGgHh\u{126}\u{127}IiIiIiIiI\u{131}\u{132}\u{133}JjKk\u{138}LlLlLl\u{13F}\u{140}\u{141}\u{142}NnNnNn\u{149}\u{14A}\u{14B}OoOoOo\u{152}\u{153}RrRrRrSsSsSsSsTtTt\u{166}\u{167}UuUuUuUuUuUuWwYyYZzZzZz\u{17F}";
+    let code = letter as u32;
+    match code {
+        0xC0..=0xFF => LATIN1.chars().nth((code - 0xC0) as usize).unwrap_or(letter),
+        0x100..=0x17F => EXTENDED.chars().nth((code - 0x100) as usize).unwrap_or(letter),
+        _ => letter,
+    }
+}
+
+/// The combining marks, which decomposing a letter leaves and BERT then drops.
+fn combining(letter: char) -> bool {
+    matches!(letter as u32, 0x300..=0x36F | 0x1AB0..=0x1AFF | 0x1DC0..=0x1DFF | 0x20D0..=0x20FF | 0xFE20..=0xFE2F)
+}
+
+/// The words of a text as BERT's uncased tokenizer cuts them, before word pieces.
+pub fn words(text: &str) -> Vec<String> {
+    let mut cleaned = String::with_capacity(text.len() + 8);
+    for letter in text.chars() {
+        if dropped(letter) {
+            continue;
+        }
+        if letter.is_whitespace() {
+            cleaned.push(' ');
+        } else if ideograph(letter) {
+            cleaned.push(' ');
+            cleaned.push(letter);
+            cleaned.push(' ');
+        } else if !combining(letter) {
+            for small in unaccented(letter).to_lowercase() {
+                if !combining(small) {
+                    cleaned.push(small);
+                }
+            }
+        }
+    }
+    let mut found = Vec::new();
+    for word in cleaned.split(' ').filter(|word| !word.is_empty()) {
+        let mut current = String::new();
+        for letter in word.chars() {
+            if punctuation(letter) {
+                if !current.is_empty() {
+                    found.push(std::mem::take(&mut current));
+                }
+                found.push(letter.to_string());
+            } else {
+                current.push(letter);
+            }
+        }
+        if !current.is_empty() {
+            found.push(current);
+        }
+    }
+    found
+}
+
+impl Encoder {
+    fn read(bytes: &'static [u8]) -> Result<Self, String> {
+        if bytes.get(..8) != Some(b"LSEN0001") {
+            return Err("not a sense file".into());
+        }
+        let length = u32::from_le_bytes(bytes[8..12].try_into().unwrap()) as usize;
+        let header: Header = serde_json::from_slice(&bytes[12..12 + length]).map_err(|error| error.to_string())?;
+        let data = &bytes[12 + length..];
+        let config = &header.config;
+        let width = config.hidden_size;
+        if width != WIDTH || config.num_attention_heads == 0 || width % config.num_attention_heads != 0 {
+            return Err(format!("a network of width {width}"));
+        }
+        let mut tensors: HashMap<String, (&[usize], &'static [u8])> = HashMap::new();
+        for entry in &header.tensors {
+            let count: usize = entry.shape.iter().product();
+            let raw = data
+                .get(entry.offset..entry.offset + 2 * count)
+                .ok_or_else(|| format!("{} runs past the end", entry.name))?;
+            let name = entry.name.strip_prefix("bert.").unwrap_or(&entry.name).to_string();
+            tensors.insert(name, (entry.shape.as_slice(), raw));
+        }
+        let take = |name: &str, shape: &[usize]| -> Result<&'static [u8], String> {
+            let (found, raw) = tensors.get(name).ok_or_else(|| format!("{name} is missing"))?;
+            if *found != shape {
+                return Err(format!("{name} is {found:?}, not {shape:?}"));
+            }
+            Ok(*raw)
+        };
+        let linear = |name: &str, outputs: usize, inputs: usize| -> Result<Linear, String> {
+            Ok(Linear {
+                weight: halves(take(&format!("{name}.weight"), &[outputs, inputs])?),
+                bias: halves(take(&format!("{name}.bias"), &[outputs])?),
+                inputs,
+            })
+        };
+        let norm = |name: &str| -> Result<Norm, String> {
+            Ok(Norm {
+                weight: halves(take(&format!("{name}.weight"), &[width])?),
+                bias: halves(take(&format!("{name}.bias"), &[width])?),
+            })
+        };
+        let wide = config.intermediate_size;
+        let mut layers = Vec::new();
+        for number in 0..config.num_hidden_layers {
+            let at = format!("encoder.layer.{number}");
+            layers.push(Layer {
+                query: linear(&format!("{at}.attention.self.query"), width, width)?,
+                key: linear(&format!("{at}.attention.self.key"), width, width)?,
+                value: linear(&format!("{at}.attention.self.value"), width, width)?,
+                out: linear(&format!("{at}.attention.output.dense"), width, width)?,
+                after_attention: norm(&format!("{at}.attention.output.LayerNorm"))?,
+                widen: linear(&format!("{at}.intermediate.dense"), wide, width)?,
+                narrow: linear(&format!("{at}.output.dense"), width, wide)?,
+                after_widening: norm(&format!("{at}.output.LayerNorm"))?,
+            });
+        }
+        let vocab_bytes = data
+            .get(header.vocab.offset..header.vocab.offset + header.vocab.length)
+            .ok_or("the words run past the end")?;
+        let vocab_text = std::str::from_utf8(vocab_bytes).map_err(|error| error.to_string())?;
+        let vocab: HashMap<String, u32> = vocab_text
+            .lines()
+            .enumerate()
+            .map(|(index, word)| (word.to_string(), index as u32))
+            .collect();
+        if vocab.len() != config.vocab_size {
+            return Err(format!("{} words, not {}", vocab.len(), config.vocab_size));
+        }
+        let special = |word: &str| vocab.get(word).copied().ok_or_else(|| format!("{word} is not a word of it"));
+        let kinds = halves(take("embeddings.token_type_embeddings.weight", &[2, width])?);
+        let head = |name: &str, outputs: usize| -> Result<Option<Linear>, String> {
+            if tensors.contains_key(&format!("{name}.weight")) {
+                linear(name, outputs, width).map(Some)
+            } else {
+                Ok(None)
+            }
+        };
+        let pooler = head("pooler.dense", width)?;
+        let classifier = head("classifier", 1)?;
+        Ok(Self {
+            unknown: special("[UNK]")?,
+            begin: special("[CLS]")?,
+            end: special("[SEP]")?,
+            words: take("embeddings.word_embeddings.weight", &[config.vocab_size, width])?,
+            positions: halves(take(
+                "embeddings.position_embeddings.weight",
+                &[config.max_position_embeddings, width],
+            )?),
+            kinds,
+            first_norm: norm("embeddings.LayerNorm")?,
+            layers,
+            heads: config.num_attention_heads,
+            epsilon: config.layer_norm_eps as f32,
+            pooler,
+            classifier,
+            vocab,
+            source: header.source,
+            revision: header.revision,
+            weights_sha256: header.weights_sha256,
+        })
+    }
+
+    /// The word pieces of a text, as BERT's uncased tokenizer cuts them, without the marks.
+    fn word_pieces(&self, text: &str, most: usize) -> Vec<u32> {
+        let mut ids = Vec::new();
+        for word in words(text) {
+            if ids.len() >= most {
+                break;
+            }
+            let letters: Vec<(usize, char)> = word.char_indices().collect();
+            if letters.len() > LONGEST_WORD {
+                ids.push(self.unknown);
+                continue;
+            }
+            let mut found = Vec::new();
+            let mut start = 0;
+            while start < letters.len() {
+                let mut end = letters.len();
+                let mut piece = None;
+                while start < end {
+                    let from = letters[start].0;
+                    let to = letters.get(end).map_or(word.len(), |(at, _)| *at);
+                    let text = &word[from..to];
+                    let id = if start > 0 {
+                        self.vocab.get(&format!("##{text}"))
+                    } else {
+                        self.vocab.get(text)
+                    };
+                    if let Some(id) = id {
+                        piece = Some(*id);
+                        break;
+                    }
+                    end -= 1;
+                }
+                match piece {
+                    Some(id) => {
+                        found.push(id);
+                        start = end;
+                    }
+                    None => {
+                        found = vec![self.unknown];
+                        break;
+                    }
+                }
+            }
+            ids.extend(found);
+        }
+        ids.truncate(most);
+        ids
+    }
+
+    /// The word pieces of a text, between the marks that begin and end a sentence.
+    pub fn pieces(&self, text: &str) -> Vec<u32> {
+        let mut ids = vec![self.begin];
+        ids.extend(self.word_pieces(text, MOST_PIECES - 2));
+        ids.push(self.end);
+        ids
+    }
+
+    /// Round 15: two texts as one input, as the tokenizer of a cross-encoder joins them: the marks,
+    /// the first text, a mark, the second, a mark; the second text's pieces are of the second kind.
+    /// When both are too long for `most` pieces, the longer one is cut first, as the tokenizer's
+    /// "longest first" does.
+    pub fn pair(&self, first: &str, second: &str, most: usize) -> (Vec<u32>, Vec<u32>) {
+        let room = most - 3;
+        let mut a = self.word_pieces(first, usize::MAX);
+        let mut b = self.word_pieces(second, usize::MAX);
+        if a.len() + b.len() > room {
+            // The shorter is kept whole when it fills at most half; otherwise each gets half.
+            let short = a.len().min(b.len());
+            let (keep_short, keep_long) = if short <= room / 2 {
+                (short, room - short)
+            } else {
+                (room / 2, room / 2 + room % 2)
+            };
+            if a.len() <= b.len() {
+                a.truncate(keep_short);
+                b.truncate(keep_long);
+            } else {
+                a.truncate(keep_long);
+                b.truncate(keep_short);
+            }
+        }
+        let mut ids = vec![self.begin];
+        ids.extend(&a);
+        ids.push(self.end);
+        let mut kinds = vec![0; ids.len()];
+        ids.extend(&b);
+        ids.push(self.end);
+        kinds.resize(ids.len(), 1);
+        (ids, kinds)
+    }
+
+    /// The 384 numbers of a text, of length one.
+    pub fn embed(&self, text: &str) -> Vec<f32> {
+        let ids = self.pieces(text);
+        let kinds = vec![0; ids.len()];
+        let x = self.hidden(&ids, &kinds);
+        let width = WIDTH;
+        let mut pooled = vec![0.0f32; width];
+        for row in x.chunks_exact(width) {
+            for (into, from) in pooled.iter_mut().zip(row) {
+                *into += from;
+            }
+        }
+        let length = pooled.iter().map(|value| value * value).sum::<f32>().sqrt();
+        for value in &mut pooled {
+            *value /= length;
+        }
+        pooled
+    }
+
+    /// Round 15: how strongly the network, if it is a checker, holds that the passage answers the
+    /// question: one number, above zero for yes. `None` for an encoder without a head.
+    pub fn check(&self, question: &str, passage: &str) -> Option<f32> {
+        let (pooler, classifier) = (self.pooler.as_ref()?, self.classifier.as_ref()?);
+        let (ids, kinds) = self.pair(question, passage, CHECKED_PIECES);
+        let x = self.hidden(&ids, &kinds);
+        let mut first = pooler.apply(&x[..WIDTH], 1);
+        for value in &mut first {
+            *value = value.tanh();
+        }
+        Some(classifier.apply(&first, 1)[0])
+    }
+
+    /// The numbers of every word piece after the last layer, a row of 384 for each.
+    fn hidden(&self, ids: &[u32], kinds: &[u32]) -> Vec<f32> {
+        let rows = ids.len();
+        let width = WIDTH;
+        let mut x = vec![0.0f32; rows * width];
+        for (row, (id, kind)) in ids.iter().zip(kinds).enumerate() {
+            let start = *id as usize * width * 2;
+            let word = halves(&self.words[start..start + width * 2]);
+            let position = &self.positions[row * width..(row + 1) * width];
+            let kind = &self.kinds[*kind as usize * width..(*kind as usize + 1) * width];
+            for column in 0..width {
+                x[row * width + column] = word[column] + position[column] + kind[column];
+            }
+        }
+        self.first_norm.apply(&mut x, self.epsilon);
+        let size = width / self.heads;
+        let scale = 1.0 / (size as f32).sqrt();
+        for layer in &self.layers {
+            let query = layer.query.apply(&x, rows);
+            let key = layer.key.apply(&x, rows);
+            let value = layer.value.apply(&x, rows);
+            let mut context = vec![0.0f32; rows * width];
+            let mut weights = vec![0.0f32; rows];
+            for head in 0..self.heads {
+                let part = head * size..(head + 1) * size;
+                for row in 0..rows {
+                    let asked = &query[row * width..][part.clone()];
+                    let mut most = f32::NEG_INFINITY;
+                    for (other, weight) in weights.iter_mut().enumerate() {
+                        *weight = dot(asked, &key[other * width..][part.clone()]) * scale;
+                        most = most.max(*weight);
+                    }
+                    let mut total = 0.0;
+                    for weight in weights.iter_mut() {
+                        *weight = (*weight - most).exp();
+                        total += *weight;
+                    }
+                    let out = &mut context[row * width..][part.clone()];
+                    for (other, weight) in weights.iter().enumerate() {
+                        let share = weight / total;
+                        for (into, from) in out.iter_mut().zip(&value[other * width..][part.clone()]) {
+                            *into += share * from;
+                        }
+                    }
+                }
+            }
+            let mut attended = layer.out.apply(&context, rows);
+            for (into, from) in attended.iter_mut().zip(&x) {
+                *into += from;
+            }
+            layer.after_attention.apply(&mut attended, self.epsilon);
+            let mut widened = layer.widen.apply(&attended, rows);
+            gelu(&mut widened);
+            let mut narrowed = layer.narrow.apply(&widened, rows);
+            for (into, from) in narrowed.iter_mut().zip(&attended) {
+                *into += from;
+            }
+            layer.after_widening.apply(&mut narrowed, self.epsilon);
+            x = narrowed;
+        }
+        x
+    }
+}
+
+/// A network file that is used: the one built in, or the file of that name beside the program
+/// or in Liyab's home.
+fn asset(built_in: &'static [u8], name: &str) -> Option<&'static [u8]> {
+    if built_in.len() > 4 {
+        return Some(built_in);
+    }
+    let beside = std::env::current_exe()
+        .ok()
+        .and_then(|program| program.parent().map(|folder| folder.join(name)));
+    let at_home = Some(crate::paths::Paths::find().home.join(name));
+    for place in [beside, at_home].into_iter().flatten() {
+        if let Ok(bytes) = std::fs::read(&place) {
+            if bytes.len() > 4 {
+                // It is read once and kept for as long as the program runs.
+                return Some(Box::leak(bytes.into_boxed_slice()));
+            }
+        }
+    }
+    None
+}
+
+/// The encoder, read once; `None` when this Liyab has none, or it does not read.
+pub fn encoder() -> Option<&'static Encoder> {
+    static READ: OnceLock<Option<Encoder>> = OnceLock::new();
+    READ.get_or_init(|| asset(BUILT_IN, "lia-sense.bin").and_then(|bytes| Encoder::read(bytes).ok()))
+        .as_ref()
+}
+
+/// Round 15: the note checker as it is built into the program: `build.rs` hands over
+/// `assets/lia-check.bin` when it is there, and four noughts when it is not.
+static CHECK_BUILT_IN: &[u8] = include_bytes!(env!("LIA_CHECK"));
+
+/// Round 15: the note checker, read once: a network that reads a question and a note together
+/// and says whether the note answers it. `None` when this Liyab has none.
+pub fn checker() -> Option<&'static Encoder> {
+    static READ: OnceLock<Option<Encoder>> = OnceLock::new();
+    READ.get_or_init(|| {
+        asset(CHECK_BUILT_IN, "lia-check.bin")
+            .and_then(|bytes| Encoder::read(bytes).ok())
+            .filter(|network| network.classifier.is_some())
+    })
+    .as_ref()
+}
+
+/// The numbers of every declared question, and whose question each is.
+pub struct Declared {
+    /// The SHA-256 of the weights of the encoder that made them.
+    pub model: String,
+    /// The SHA-256 of the declared questions, in order, each on a line of its own.
+    pub texts: String,
+    owners: Vec<String>,
+    of: Vec<u16>,
+    vectors: Vec<f32>,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+struct DeclaredHeader {
+    model: String,
+    texts: String,
+    owners: Vec<String>,
+    of: Vec<u16>,
+}
+
+/// The SHA-256 of declared questions, in order, each on a line of its own.
+pub fn texts_sha256(declared: &[(String, String)]) -> String {
+    let mut hash = Sha256::new();
+    for (owner, text) in declared {
+        hash.update(owner.as_bytes());
+        hash.update(b"\t");
+        hash.update(text.as_bytes());
+        hash.update(b"\n");
+    }
+    format!("{:x}", hash.finalize())
+}
+
+impl Declared {
+    fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LDEC0001") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: DeclaredHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let vectors = halves(bytes.get(12 + length..)?);
+        if vectors.len() != header.of.len() * WIDTH || header.of.iter().any(|&owner| owner as usize >= header.owners.len()) {
+            return None;
+        }
+        Some(Self { model: header.model, texts: header.texts, owners: header.owners, of: header.of, vectors })
+    }
+
+    /// The file for these declared questions, as `encoder` reads them.
+    pub fn write(encoder: &Encoder, declared: &[(String, String)]) -> Vec<u8> {
+        let mut owners: Vec<String> = Vec::new();
+        let mut of = Vec::new();
+        let mut numbers = Vec::new();
+        for (owner, text) in declared {
+            let index = match owners.iter().position(|known| known == owner) {
+                Some(index) => index,
+                None => {
+                    owners.push(owner.clone());
+                    owners.len() - 1
+                }
+            };
+            of.push(u16::try_from(index).expect("fewer than 65536 owners"));
+            for value in encoder.embed(text) {
+                numbers.extend_from_slice(&to_half(value).to_le_bytes());
+            }
+        }
+        let header = DeclaredHeader {
+            model: encoder.weights_sha256.clone(),
+            texts: texts_sha256(declared),
+            owners,
+            of,
+        };
+        let encoded = serde_json::to_vec(&header).expect("a header is JSON");
+        let mut file = b"LDEC0001".to_vec();
+        file.extend_from_slice(&u32::try_from(encoded.len()).unwrap().to_le_bytes());
+        file.extend_from_slice(&encoded);
+        file.extend_from_slice(&numbers);
+        file
+    }
+
+    /// How many declared questions there are.
+    pub fn len(&self) -> usize {
+        self.of.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.of.is_empty()
+    }
+
+    /// For each owner, how near its nearest declared question is to the question whose
+    /// numbers are given, and which of its questions that is (its index among all).
+    pub fn nearness(&self, asked: &[f32]) -> HashMap<&str, (f32, usize)> {
+        let mut best: HashMap<&str, (f32, usize)> = HashMap::new();
+        for (index, (owner, numbers)) in self.of.iter().zip(self.vectors.chunks_exact(WIDTH)).enumerate() {
+            let score = dot(asked, numbers);
+            let entry = best.entry(self.owners[*owner as usize].as_str()).or_insert((f32::NEG_INFINITY, index));
+            if score > entry.0 {
+                *entry = (score, index);
+            }
+        }
+        best
+    }
+
+    /// The numbers of one declared question.
+    pub fn vector(&self, index: usize) -> &[f32] {
+        &self.vectors[index * WIDTH..(index + 1) * WIDTH]
+    }
+
+    /// Whose declared question this is.
+    pub fn owner(&self, index: usize) -> &str {
+        &self.owners[self.of[index] as usize]
+    }
+}
+
+/// The declared questions as they were worked out, when the file reads.
+pub fn declared() -> Option<&'static Declared> {
+    static READ: OnceLock<Option<Declared>> = OnceLock::new();
+    READ.get_or_init(|| Declared::read(DECLARED)).as_ref()
+}
+
+/// Both halves, when this Liyab has an encoder and declared questions made by it.
+pub fn ready() -> Option<(&'static Encoder, &'static Declared)> {
+    let encoder = encoder()?;
+    let declared = declared()?;
+    (declared.model == encoder.weights_sha256 && !declared.is_empty()).then_some((encoder, declared))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn halves_are_read_and_written_as_numpy_does() {
+        for value in [0.0f32, -0.0, 1.0, -2.5, 0.1, 65504.0, 6.1e-5, 5.96e-8, 3.0e-6, -0.000_123, 0.333_333] {
+            let bits = to_half(value);
+            let back = half(bits);
+            let tolerance = value.abs() * 1e-3 + 6e-8;
+            assert!((back - value).abs() <= tolerance, "{value}: {back}");
+        }
+        // Exact cases: 1 + 2^-10 is the next half after 1, and 1 + 2^-11 rounds to even.
+        assert_eq!(to_half(1.0 + 1.0 / 1024.0), 0x3c01);
+        assert_eq!(to_half(1.0 + 1.0 / 2048.0), 0x3c00);
+        assert_eq!(to_half(1.0 + 3.0 / 2048.0), 0x3c02);
+        assert_eq!(half(0x0001), 5.960_464_5e-8);
+        assert_eq!(to_half(f32::INFINITY), 0x7c00);
+    }
+
+    #[test]
+    fn words_are_cut_as_bert_cuts_them() {
+        assert_eq!(words("What's PWM?"), ["what", "'", "s", "pwm", "?"]);
+        assert_eq!(words("Café  naïve\tRÉSUMÉ"), ["cafe", "naive", "resume"]);
+        assert_eq!(words("a\u{2014}b \u{201c}quoted\u{201d}"), ["a", "\u{2014}", "b", "\u{201c}", "quoted", "\u{201d}"]);
+        assert_eq!(words("25°C x²"), ["25°c", "x²"]);
+        assert_eq!(words("\u{200b}zero\u{feff}width"), ["zerowidth"]);
+        assert_eq!(words("board.led.toggle()"), ["board", ".", "led", ".", "toggle", "(", ")"]);
+    }
+
+    #[test]
+    fn the_error_function_is_close() {
+        for (x, want) in [(0.0, 0.0), (0.5, 0.520_499_877_8), (1.0, 0.842_700_792_9), (-1.5, -0.966_105_146_5), (3.0, 0.999_977_909_5)] {
+            assert!((erf(x) - want).abs() < 2e-7, "{x}: {}", erf(x));
+        }
+    }
+
+    /// With the encoder, the word pieces and the numbers are those of the Python reference:
+    /// the tokenizer of sentence-transformers and the ONNX network, for the same sentences.
+    #[test]
+    fn the_encoder_reads_as_the_reference_does() {
+        let Some(encoder) = encoder() else {
+            eprintln!("no assets/lia-sense.bin: this build has no encoder, and the check is for one that does");
+            return;
+        };
+        let reference: serde_json::Value =
+            serde_json::from_str(include_str!("../evaluation/sense-reference.json")).expect("the reference reads");
+        assert_eq!(reference["weights_sha256"], encoder.weights_sha256.as_str());
+        for case in reference["cases"].as_array().unwrap() {
+            let text = case["text"].as_str().unwrap();
+            let ids: Vec<u32> = case["ids"].as_array().unwrap().iter().map(|id| id.as_u64().unwrap() as u32).collect();
+            assert_eq!(encoder.pieces(text), ids, "{text}");
+            let mine = encoder.embed(text);
+            let theirs: Vec<f32> = case["head"].as_array().unwrap().iter().map(|value| value.as_f64().unwrap() as f32).collect();
+            for (index, (a, b)) in mine.iter().zip(&theirs).enumerate() {
+                assert!((a - b).abs() < 2e-3, "{text}: number {index} is {a}, not {b}");
+            }
+        }
+        for pair in reference["pairs"].as_array().unwrap() {
+            let a = encoder.embed(pair["a"].as_str().unwrap());
+            let b = encoder.embed(pair["b"].as_str().unwrap());
+            let want = pair["cosine"].as_f64().unwrap() as f32;
+            let got = dot(&a, &b);
+            assert!((got - want).abs() < 2e-3, "{} / {}: {got}, not {want}", pair["a"], pair["b"]);
+        }
+    }
+}

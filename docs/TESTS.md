@@ -11,6 +11,53 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 14 on the record, with its gate off, 19 and 20 December 2026
+
+What is committed: the sentence encoder in Rust (`crates/liyab-core/src/sense.rs`, with pairs and a checker head for
+Round 15), the declared questions (`answers/declared.bin`) and the points of every note, the gate of Round 14 in
+`tutor.rs` with `ANSWER_GATE = false`, and `liyab-check sense`, `ask-each` and `declared`. With the gate off Lia
+answers exactly as the verified Round 13 build did: the gate is the only path that reads the encoder.
+
+- Core tests 249 of 249 (`cargo test --release -p liyab-core --lib`), among them the encoder against its reference,
+  the freshness of `declared.bin`, the format of the points and the mending of slips.
+- Quick verification `20261220-003129` **passed** (00:31 to 00:52): host (391 workspace, 29 kit and 62 verifier
+  tests), course (401 lessons, 384 quizzes, 2,886 programs parsed), speech (3,063 clips) and assistant: 60 answer
+  and 112 dialogue checks, 167 starters type-checked, Round 8 51 of 51, and the field answers of Rounds 9 to 13
+  graded as before (104, 129, 140, 127 and 128 answers; 10, 13, 21, 18 and 19 off-target or misleading), which
+  is what "she answers as in Round 13" means. The window and firmware stages were not run again: the last full
+  run is `20261219-095704`, and a full run comes before any release. Three earlier quick runs
+  stopped at the host stage and are kept as they are: `20261219-233257` failed on a build warning that the
+  checker file of Round 15 is not there yet (the build is now quiet about both network files: they change nothing
+  while the gate is off); `20261219-235426` and `20261220-001738` failed one test,
+  `ports::tests::a_monitor_that_is_closed_has_let_go_of_its_port` ("the port was still held when the monitor was
+  gone"): the monitor waits at most 600 ms for its reader thread, and the owner's `llama-server` was using about
+  three cores at above-normal priority, so the reader thread did not run in time. The same test passed in the core
+  run above. As in Round 12, the verifier was then run above normal priority with a watcher that raises its own
+  programs, the test programs included (`scratch/round15/raise-tests.ps1`); the owner's processes were not touched.
+
+## Round 14 development, 19 December 2026 (16:30 to 20:30)
+
+Not a release candidate: the rules measured here were not adopted, and no sealed question was read ([study 24](research/24-lia-declared-points.md)).
+
+- **The encoder against its reference.** `scratch/round14/rust_vs_python.py` read the vectors that the Rust encoder
+  wrote for all 4,045 declared questions of the first build and compared them with the ONNX export run in Python
+  (tokenizer of sentence-transformers, truncated at 256, not padded): smallest cosine 0.999999, mean 1.000000; on
+  2,000 random pairs the similarity moved by at most 0.00030 (mean 0.00007). The Rust test
+  `sense::tests::the_encoder_reads_as_the_reference_does` holds word pieces and numbers of 8 sentences and 6 pairs
+  to `crates/liyab-core/evaluation/sense-reference.json`.
+- **Unit tests of the encoder:** float16 read and written as numpy does (round to nearest even, subnormals), words cut as
+  BERT cuts them (accents, punctuation, zero-width marks), the error function within 2e-7.
+- **Tutor, encoder and notes tests** (`cargo test --release -p liyab-core --lib -- tutor:: sense:: answers::`): with the
+  strict rule (bar 0.85) 14 of 67 failed, among them "how do I wait 2 seconds", "Explain my sketch", slips of the keys
+  and the coach's questions back; after the gentle rule (bar 0.60), typo mending and the coach's corpus as its
+  declared requests, **70 of 70 passed** (19.4 s), including the freshness of `answers/declared.bin` and the points
+  format.
+- **Development questions** (`scratch/round14/dev_eval.py`, 678 questions, about 40 to 80 s a variant): results in the
+  table of study 24. A first run of the gentle variants gave Round 13's numbers exactly: the program had been built
+  before `declared.bin` was made again, so its declared questions no longer matched the notes and the encoder was
+  off. The freshness check now makes that visible (`liyab-check sense` refuses; the test fails).
+- Not run on the Round 14 code: the contracts of `tools/lia_*.py`, the window runs and the full verification.
+
 ## Release verification, 19 December 2026 (07:37 to 14:45)
 
 **Full run `20261219-095704` passed every stage (report: Passed, 09:57 to 14:44). The release check exits

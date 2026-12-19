@@ -26,6 +26,7 @@ pub mod placeholders;
 pub mod ports;
 pub mod project;
 pub mod runner;
+pub mod sense;
 pub mod setup;
 pub mod suggest;
 pub mod toolchain;

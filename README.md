@@ -738,6 +738,16 @@ recording is not yet available. `tools/make_lia.py` produces the bank and
 `tools/check_voice.py` checks recording-specific evidence. No speaker playback is
 required for the automated checks.
 
+Round 14 gave Lia a small sentence encoder, all-MiniLM-L6-v2 (Apache-2.0), which measures how near a question
+comes to the questions each of her notes declares it answers
+([study 24](docs/research/24-lia-declared-points.md)). It runs in Rust inside Liyab, offline, and is one file
+of 45 MB, `assets/lia-sense.bin`, which is not in the repository: `python tools/make_sense.py` downloads the
+pinned source and writes it (numpy needed). She does not answer by it yet: the gate it was built for was
+measured and not adopted, and stays off (`ANSWER_GATE` in `crates/liyab-core/src/tutor.rs`) until a round
+adopts it. Liyab builds with or without the file.
+`liyab-check declared crates\liyab-core\answers\declared.bin` works out the numbers of the declared
+questions again after a note changes; a test says when that is due.
+
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recognizer and compares what
 it hears with what was to be said: of 1,953 recordings the likeness is 0.995

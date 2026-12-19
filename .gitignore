@@ -16,6 +16,11 @@ __pycache__/
 # large for git and changes whenever a lesson does. Liyab builds without it, and a release
 # carries it. assets/lia.words.json holds her short lines for a build without it.
 /assets/lia.bank
+# The sentence encoder Lia measures questions with (45 MB, Round 14): tools/make_sense.py
+# makes it from its pinned source. Liyab builds without it and Lia then answers as before.
+/assets/lia-sense.bin
+# Round 15: the note checker (45 MB), made by tools/make_sense.py --checker from its training.
+/assets/lia-check.bin
 # The larger Lia, parked: films a picture model made and drawings traced from them, kept
 # as something to draw from. They are not part of the application.
 /docs/Lia-handoff.zip

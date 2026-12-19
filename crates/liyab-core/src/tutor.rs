@@ -232,6 +232,351 @@ const ABOUT_WHAT_IS_OPEN: &[(Intent, &str)] = &[
     (Intent::Error, "this error|my error|fix this|fix the error|why build fails|why does it not build|what is wrong with this|the red line|current error"),
 ];
 
+/// Round 14: how near the question must come to one of the questions that the note the
+/// router found declares, by the cosine of what the encoder makes of the two (`sense.rs`),
+/// for that note to answer it. The same bar holds for the ways of asking about the board and
+/// the sketch that are open. Below it the question means something else than what was found
+/// by its words: "What is the reverse recovery time in a diode?" is not about the light of
+/// the board. Chosen on development questions alone (docs/research/round14-guide.md).
+pub const KEEPS: f32 = 0.6;
+
+/// Round 14: how near a question must come to a declared question of a note that the
+/// router did not find, for that note to answer it on its meaning alone.
+pub const MEANS: f32 = 0.85;
+
+/// Round 14: how near a question must come to a request the coach is for (its training
+/// corpus) before a reply of the coach that is not a program is given: a question back for a
+/// detail the request lacks, or a word about the board. "RPi Pico - write to flash in Rust" is
+/// not a request to flash the light of a Pico.
+pub const REQUESTS: f32 = 0.45;
+
+/// Round 14: whether what she found by words must also pass the gate of meaning before it is
+/// given. Off: Round 14 measured the gate on development questions and froze no candidate
+/// (docs/research/24-lia-declared-points.md), so she answers as in Round 13, which was verified.
+/// The encoder, the declared questions and the gate stay in the program, tested, for the round
+/// that adopts them; Round 15 trains a checker for it.
+pub const ANSWER_GATE: bool = false;
+
+/// Round 14: the question with each word she does not know put right, where a word she knows
+/// is one slip away, as the router puts it right: "what is borowing" is read as "what is
+/// borrow". The encoder reads a slip as other word pieces, and means something else by them.
+fn mended_text(model: &Model, question: &str) -> String {
+    question
+        .split_whitespace()
+        .map(|token| {
+            let core = token.trim_matches(|letter: char| !letter.is_alphanumeric());
+            let stems = terms(core);
+            let Some(stem) = stems.iter().next().filter(|_| stems.len() == 1) else {
+                return token.to_string();
+            };
+            if model.weights.contains_key(stem) {
+                return token.to_string();
+            }
+            match model.mended(&stems).into_iter().next() {
+                Some(known) if &known != stem && !core.is_empty() => {
+                    token.replacen(core, surface(&known).unwrap_or(&known), 1)
+                }
+                _ => token.to_string(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Round 14: a word as it is written in her notes, for the form the router brings it to:
+/// "lifetime" for "lifetim". The first met wins.
+fn surface(stemmed: &str) -> Option<&'static str> {
+    static WRITTEN: OnceLock<BTreeMap<String, String>> = OnceLock::new();
+    WRITTEN
+        .get_or_init(|| {
+            let mut written = BTreeMap::new();
+            for note in answers::all() {
+                let text = format!("{} {} {} {}", note.title, note.ask, note.points.join(" "), note.say);
+                for word in words_of(&text) {
+                    for form in terms(&word) {
+                        written.entry(form).or_insert_with(|| word.clone());
+                    }
+                }
+            }
+            written
+        })
+        .get(stemmed)
+        .map(String::as_str)
+}
+
+/// Round 14: whose declared questions a way of looking at what is open is.
+fn open_owner(intent: Intent) -> &'static str {
+    match intent {
+        Intent::Led => "open/led",
+        Intent::Board => "open/board",
+        Intent::Speed => "open/speed",
+        Intent::Trace => "open/trace",
+        Intent::Error => "open/error",
+        Intent::Crate(_) | Intent::Step(..) | Intent::Note(_) => "",
+    }
+}
+
+/// Round 14: every question that something she answers with declares it answers, with whose
+/// it is: for each note its points, its ways of being asked, its title and the questions in
+/// students' own words that find it; the ways of asking about the board and the sketch that
+/// are open; and the requests the coach is for, from its training corpus. This is the order of
+/// `answers/declared.bin`, which `liyab-check declared` writes from it.
+pub fn declared_texts() -> Vec<(String, String)> {
+    let mut declared: Vec<(String, String)> = Vec::new();
+    let mut seen: BTreeSet<(String, String)> = BTreeSet::new();
+    let mut add = |owner: &str, text: &str| {
+        let text = text.trim();
+        if !text.is_empty() && seen.insert((owner.to_string(), text.to_lowercase())) {
+            declared.push((owner.to_string(), text.to_string()));
+        }
+    };
+    for note in answers::all() {
+        for point in &note.points {
+            add(&note.id, point);
+        }
+        for way in note.ask.split('|') {
+            add(&note.id, way);
+        }
+        add(&note.id, &note.title);
+        for (question, id) in IN_STUDENTS_WORDS {
+            if *id == note.id {
+                add(&note.id, question);
+            }
+        }
+    }
+    for &(intent, ways) in ABOUT_WHAT_IS_OPEN {
+        for way in ways.split('|') {
+            add(open_owner(intent), way);
+        }
+    }
+    for request in coach::requests() {
+        add("coach/request", request);
+    }
+    declared
+}
+
+/// Round 14: the encoder and the declared questions, when both are there and the declared
+/// questions were worked out from the notes as they are now. Otherwise she answers as she did
+/// in Round 13, and a test says that `liyab-check declared` has to be run.
+fn sense_ready() -> Option<(&'static crate::sense::Encoder, &'static crate::sense::Declared)> {
+    static FRESH: OnceLock<bool> = OnceLock::new();
+    let (encoder, declared) = crate::sense::ready()?;
+    let fresh = FRESH.get_or_init(|| declared.texts == crate::sense::texts_sha256(&declared_texts()));
+    fresh.then_some((encoder, declared))
+}
+
+/// Round 14: what the encoder makes of a question: for each owner of declared questions, how
+/// near its nearest one comes, and which one that is.
+struct Sensed {
+    near: std::collections::HashMap<&'static str, (f32, usize)>,
+}
+
+impl Sensed {
+    /// Nothing when this Liyab has no encoder: she then answers as she did in Round 13.
+    fn of(question: &str) -> Option<Self> {
+        if !ANSWER_GATE {
+            return None;
+        }
+        let (encoder, declared) = sense_ready()?;
+        Some(Self { near: declared.nearness(&encoder.embed(question)) })
+    }
+
+    fn score(&self, owner: &str) -> f32 {
+        self.near.get(owner).map_or(f32::NEG_INFINITY, |(score, _)| *score)
+    }
+
+    /// Whether the question means nearly enough what the owner declares for what was found by
+    /// its words to stand.
+    fn keeps(&self, owner: &str) -> bool {
+        self.score(owner) >= KEEPS
+    }
+
+    /// The notes in order of how near their nearest declared question comes, the nearest
+    /// first, those at the bar or above.
+    fn notes_meant(&self) -> Vec<&'static Note> {
+        let mut found: Vec<(&str, f32)> = self
+            .near
+            .iter()
+            .filter(|(owner, (score, _))| !owner.contains('/') && *score >= MEANS)
+            .map(|(owner, (score, _))| (*owner, *score))
+            .collect();
+        found.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(b.0)));
+        found.into_iter().filter_map(|(owner, _)| answers::find(owner)).collect()
+    }
+
+    /// Whether a reply of the coach that is not a whole program may be given: one of her
+    /// notes when the question means what it declares, a question back or a word about the
+    /// board when the question is a request of the kind the coach is for. Other replies of
+    /// the coach answer narrow questions it names word for word, and stand.
+    fn lets_coach(&self, answer: &Answer) -> bool {
+        match answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")) {
+            Some("coach-clarify" | "coach-profile" | "coach-retry") => self.score("coach/request") >= REQUESTS,
+            Some(id) if answers::find(id).is_some() => self.keeps(id),
+            _ => true,
+        }
+    }
+}
+
+/// Questions in a student's own words, each with the note that answers it. A test holds
+/// her to finding each note by them, and since Round 14 they are among the questions a
+/// note declares it answers (`declared_texts`). The developer wrote them for build 11
+/// (14 December 2026) and after, not from anybody's question.
+pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
+    // The language.
+    ("what is a variable", "variables"),
+    ("why can't I change my variable", "mutability"),
+    ("cannot assign twice to immutable variable", "mutability"),
+    ("what does mut mean", "mutability"),
+    ("can I use the same name twice with let", "shadowing"),
+    ("difference between const and static", "constants"),
+    ("how big can a u8 be", "integers"),
+    ("what happens when a number overflows", "overflow"),
+    ("how do I convert a u8 to a u32", "casting"),
+    ("should I use floats on a microcontroller", "floats"),
+    ("why is 5 / 2 equal to 2", "division"),
+    ("how do I write an if statement", "if"),
+    ("how do I repeat something ten times", "for"),
+    ("how do I get out of a loop", "break"),
+    ("how do I write a function", "how-function"),
+    ("why is there no semicolon on the last line", "semicolon"),
+    ("what does -> ! mean", "never"),
+    ("how do I return two values", "tuples"),
+    ("index out of bounds", "arrays"),
+    ("what is a slice", "slices"),
+    ("difference between &str and String", "strings"),
+    ("how do I print a number in hex", "format"),
+    ("how do I make my own type", "structs"),
+    ("what is impl", "methods"),
+    ("what is &self", "self"),
+    ("how does match work", "match"),
+    ("is there null in rust", "option"),
+    ("how do I handle errors", "result"),
+    ("what does the ? operator do", "question-mark"),
+    ("should I use unwrap", "unwrap"),
+    ("what is if let", "if-let"),
+    ("my program panicked", "panic"),
+    ("use of moved value", "ownership"),
+    ("what is the borrow checker", "borrowing"),
+    ("what does 'static mean", "static-lifetime"),
+    ("borrowed value does not live long enough", "lifetimes"),
+    ("what is a trait", "traits"),
+    ("what are generics", "generics"),
+    ("what is a closure", "closures"),
+    ("how do I get the average of an array", "iterators"),
+    ("what does use do", "modules"),
+    ("what is Cargo.toml", "crates"),
+    ("what does the ! after println mean", "macros"),
+    ("what does #[derive(Debug)] do", "derive"),
+    ("what is no_std", "no-std"),
+    ("how do I make a list that grows", "heapless"),
+    ("is unsafe bad", "unsafe"),
+    ("how do I share a variable with an interrupt", "static-mut"),
+    ("what is a future", "future"),
+    ("why does my other task not run", "blocking"),
+    ("mismatched types", "mismatched-types"),
+    // The chip, and what is wired to it.
+    ("what is a microcontroller", "microcontroller"),
+    ("difference between flash and ram", "flash-ram"),
+    ("what is a stack overflow", "stack"),
+    ("what is a pull-up resistor", "pull-up"),
+    ("why does my input read random values", "floating"),
+    ("which resistor do I need for an LED", "led"),
+    ("can I drive a motor from a pin", "output-current"),
+    ("how do I use a relay", "relay"),
+    ("can I connect a 5v sensor", "levels"),
+    ("how do I measure a battery voltage", "voltage-divider"),
+    ("what is an ADC", "adc"),
+    ("my readings jump around", "noise"),
+    ("how do I dim an LED", "pwm"),
+    ("why does my servo jitter", "servo"),
+    ("my button triggers twice", "debounce"),
+    ("what is an interrupt", "interrupts"),
+    ("how do I blink without delay", "millis-pattern"),
+    ("what is a state machine", "state-machine"),
+    ("how do I save battery", "sleep"),
+    ("my board keeps restarting", "reset"),
+    ("what does the boot button do", "boot-mode"),
+    ("garbage characters in the serial monitor", "uart"),
+    ("what is i2c", "i2c"),
+    ("how do I find the address of my sensor", "i2c-scan"),
+    ("what is spi", "spi"),
+    ("I do not have enough pins", "shift-register"),
+    ("what is big endian", "endianness"),
+    ("how do I keep a value after power off", "eeprom"),
+    ("what is a watchdog", "watchdog"),
+    ("how do I find a bug", "debugging"),
+    ("why is the first build so slow", "first-build"),
+    ("what is a com port", "ports"),
+    // Networks.
+    ("how do I connect to wifi", "wifi"),
+    ("where do I put my wifi password", "ssid-password"),
+    ("my board cannot connect to wifi", "wifi-fails"),
+    ("what is an ip address", "ip-address"),
+    ("difference between tcp and udp", "tcp-udp"),
+    ("how do I call an api", "http"),
+    ("how do I control an led from my phone", "web-server"),
+    ("how can I reach my board from anywhere", "outside"),
+    ("what is mqtt", "mqtt"),
+    ("how do I get the current time", "ntp"),
+    ("what is a mac address", "mac-address"),
+    ("how strong is the wifi signal", "rssi"),
+    ("what is iot", "iot"),
+    // Liyab, and coming to it from somewhere else.
+    ("what are the liyab libraries", "liyab-libraries"),
+    ("how do I add a library", "add-library"),
+    ("how do I see what is inside a function", "peek"),
+    ("can I run my code without a board", "simulator"),
+    ("does liyab support arduino uno", "boards-supported"),
+    ("where are my sketches saved", "save-sketch"),
+    ("how do I open a file from my usb", "save-sketch"),
+    ("how do I save my code under another name", "save-sketch"),
+    ("where is the file menu", "save-sketch"),
+    ("does liyab need internet", "offline"),
+    ("can I sell what I make", "licence"),
+    ("who are you", "who-is-lia"),
+    ("what is void setup and void loop in rust", "arduino-sketch"),
+    ("what is digitalWrite in rust", "arduino-words"),
+    ("why rust instead of c", "why-rust"),
+    ("which pin is PIN_A", "pins-by-name"),
+    ("my sensor returns None", "sensor-nothing"),
+    // Programming in general.
+    ("what is a compiler", "compiler"),
+    ("what is an algorithm", "algorithm"),
+    ("how do I convert binary to hex", "hex-binary"),
+    ("how many bits in a byte", "bytes"),
+    ("what is ascii", "ascii"),
+    ("how do I get a random number", "random"),
+    ("I am a beginner where do I start", "learn"),
+    ("what can I build", "project-ideas"),
+    // Asked on the evening of 14 December 2026, when each of these had no note
+    // or went to the wrong one.
+    ("how do I read what I type in the serial monitor", "typed-lines"),
+    ("read a number from the keyboard", "typed-lines"),
+    ("send a command to the board", "typed-lines"),
+    ("serial monitor", "serial"),
+    ("how do I sort numbers", "sorting"),
+    ("the board is not detected", "ports"),
+    ("what is a thread", "threads"),
+    ("what is DMA", "dma"),
+    ("why is rust safe", "why-rust"),
+    ("how to convert an integer to a float", "casting"),
+    ("what is voltage", "ohms-law"),
+    ("how do I read a temperature sensor", "temperature"),
+    ("what is an RTC", "rtc"),
+    ("how do I save a value when power is off", "eeprom"),
+    ("is Liyab free", "licence"),
+    ("how do I read a schematic", "schematic"),
+    ("what is a PCB", "schematic"),
+    ("what is a logic analyzer", "oscilloscope"),
+    ("what is an oscilloscope", "oscilloscope"),
+    ("what is a multimeter", "multimeter"),
+    ("how do I solder", "soldering"),
+    ("what is a UF2 file", "uf2"),
+    ("what is espflash", "espflash"),
+    ("I am stuck", "stuck"),
+    ("what is a variable's scope", "scope"),
+];
+
 /// Marks of the language, and the words they are known by. A question may hold the mark
 /// or the word, and so may the ways a note is asked for.
 const MARKS: &[(&str, &str)] = &[
@@ -1098,12 +1443,22 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         return answer;
     }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
-    if let Some(mut answer) = coach::resume_adc(question, &cx, previous)
-        .or_else(|| coach::revise(question, &cx, previous))
-        .or_else(|| coach::compose(question, &cx))
+    if let Some(mut answer) =
+        coach::resume_adc(question, &cx, previous).or_else(|| coach::revise(question, &cx, previous))
     {
         answer.practice = coach::practice(&answer, cx.board);
         return answer;
+    }
+    // Round 14: what she makes of the question, when this Liyab has the encoder, with the slips
+    // of the keys put right as the router puts them.
+    let sensed = Sensed::of(&mended_text(model(), question));
+    if let Some(mut answer) = coach::compose(question, &cx) {
+        answer.practice = coach::practice(&answer, cx.board);
+        // Round 14: a reply of the coach that is not a whole program is given only when the
+        // question is of the kind it answers. Otherwise the question goes on.
+        if answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer)) {
+            return answer;
+        }
     }
     // The Liyab libraries come first: a part or a word of theirs is answered from their
     // own source.
@@ -1123,6 +1478,12 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     }
     for (index, library) in LIBRARIES.iter().enumerate() {
         if asked.is_superset(&terms(library.name)) {
+            // Round 14: the card of a crate answers a question about the crate as such, not
+            // every question that names it: "How do I configure a UART in Rust using the
+            // embedded HAL?" is not answered by what the HAL is.
+            if sensed.is_some() && !about_the_crate(question, library.name) {
+                continue;
+            }
             return library_answer(index, cx.source);
         }
     }
@@ -1218,7 +1579,37 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         if let Some(fit) = own {
             best = Some(fit.intent);
         } else if let Some(answer) = coach::guide_topic(question) {
-            return answer;
+            if sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer)) {
+                return answer;
+            }
+        }
+    }
+    // Round 14: what was found by its words answers only when the question means nearly what
+    // it declares it answers. Otherwise the note whose declared question comes nearest
+    // answers, when it comes near enough and speaks of what is asked, and otherwise she stops.
+    // A lesson step and the card of a crate declare nothing, and are not offered as answers:
+    // the stop offers the lesson instead.
+    let mut set_aside_lesson = None;
+    if let Some(sensed) = &sensed {
+        let kept = match best {
+            Some(Intent::Note(note)) => sensed.keeps(&note.id),
+            Some(intent @ (Intent::Led | Intent::Board | Intent::Speed | Intent::Trace | Intent::Error)) => {
+                sensed.keeps(open_owner(intent))
+            }
+            Some(Intent::Crate(_) | Intent::Step(..)) | None => false,
+        };
+        if !kept {
+            // The stop still offers the lesson that what was set aside belongs to.
+            set_aside_lesson = match best {
+                Some(Intent::Step(lesson, _)) => Some(lesson.id.as_str()),
+                Some(Intent::Note(note)) => note.lesson.as_deref(),
+                _ => None,
+            };
+            best = sensed
+                .notes_meant()
+                .into_iter()
+                .find(|note| speaks(&Intent::Note(note)))
+                .map(Intent::Note);
         }
     }
     match best {
@@ -1308,12 +1699,15 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         },
         None => {
             if let Some(hint) = coach::guide(question) {
-                return hint;
+                if sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&hint)) {
+                    return hint;
+                }
             }
             let near = nearest(&fits, None, 3);
             let name = if near.is_empty() { "nothing-near" } else { "unknown" };
             Answer {
                 related: near,
+                lesson: set_aside_lesson,
                 ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
             }
         }
@@ -2144,6 +2538,19 @@ const ABOUT_A_PART: &str = "what whats is are was does do did how to use using u
 /// it is, what it does, why it is an error or is written another way.
 const ABOUT_A_WORD: &str = "what whats is are was does do did mean means meaning how to use using used the a an my i why error errors wrong work works working not dont doesnt isnt t it this that in code sketch call called calling return returns returned of for with and help explain me please word words function method can could should spell spelled spelling written write instead same thing don doesn isn didn t";
 
+/// Round 14: whether a question that names a crate asks about the crate as such: besides its
+/// name, it holds only the words a question about a part is made of, and words for a crate.
+fn about_the_crate(question: &str, name: &str) -> bool {
+    const ABOUT_A_CRATE: &str = "crate crates rust embedded cargo dependency dependencies version versions add adding install installing docs documentation purpose why need";
+    let named = words_of(name);
+    words_of(question).iter().all(|word| {
+        named.contains(word)
+            || word.bytes().all(|byte| byte.is_ascii_digit())
+            || ABOUT_A_PART.split_ascii_whitespace().any(|known| known == word)
+            || ABOUT_A_CRATE.split_ascii_whitespace().any(|known| known == word)
+    })
+}
+
 /// What she says of one of the Liyab libraries: what it is and what joins it to the
 /// board, and what else its source says it needs. This is the text of its recording.
 fn part_words(index: usize) -> (String, String) {
@@ -2434,163 +2841,42 @@ mod tests {
     }
 
     #[test]
+    fn round14_the_declared_questions_are_worked_out_from_the_notes_as_they_are() {
+        let declared = crate::sense::declared().expect("answers/declared.bin reads");
+        let texts = declared_texts();
+        assert_eq!(declared.len(), texts.len(), "run liyab-check declared crates\\liyab-core\\answers\\declared.bin");
+        assert_eq!(
+            declared.texts,
+            crate::sense::texts_sha256(&texts),
+            "answers/declared.bin is not made from the notes as they are: run liyab-check declared crates\\liyab-core\\answers\\declared.bin"
+        );
+        for (index, (owner, _)) in texts.iter().enumerate() {
+            assert_eq!(declared.owner(index), owner);
+        }
+        // Made by the encoder that this Liyab carries, when it carries one.
+        if let Some(encoder) = crate::sense::encoder() {
+            assert_eq!(declared.model, encoder.weights_sha256);
+            for index in [0, texts.len() / 2, texts.len() - 1] {
+                let numbers = encoder.embed(&texts[index].1);
+                let stored = declared.vector(index);
+                let cosine: f32 = numbers.iter().zip(stored).map(|(a, b)| a * b).sum();
+                assert!(cosine > 0.9999, "{}: {cosine}", texts[index].1);
+            }
+        }
+    }
+
+    #[test]
+    fn round14_a_slip_of_the_keys_is_put_right_before_the_question_is_read() {
+        let model = model();
+        assert!(mended_text(model, "what is borowing?").starts_with("what is borrow"));
+        assert!(mended_text(model, "what is a lifetme").starts_with("what is a lifetime"));
+        assert_eq!(mended_text(model, "How do I blink an LED"), "How do I blink an LED");
+    }
+
+    #[test]
     fn a_question_in_a_students_own_words_finds_its_note() {
         let mut missed = Vec::new();
-        for (query, id) in [
-            // The language.
-            ("what is a variable", "variables"),
-            ("why can't I change my variable", "mutability"),
-            ("cannot assign twice to immutable variable", "mutability"),
-            ("what does mut mean", "mutability"),
-            ("can I use the same name twice with let", "shadowing"),
-            ("difference between const and static", "constants"),
-            ("how big can a u8 be", "integers"),
-            ("what happens when a number overflows", "overflow"),
-            ("how do I convert a u8 to a u32", "casting"),
-            ("should I use floats on a microcontroller", "floats"),
-            ("why is 5 / 2 equal to 2", "division"),
-            ("how do I write an if statement", "if"),
-            ("how do I repeat something ten times", "for"),
-            ("how do I get out of a loop", "break"),
-            ("how do I write a function", "how-function"),
-            ("why is there no semicolon on the last line", "semicolon"),
-            ("what does -> ! mean", "never"),
-            ("how do I return two values", "tuples"),
-            ("index out of bounds", "arrays"),
-            ("what is a slice", "slices"),
-            ("difference between &str and String", "strings"),
-            ("how do I print a number in hex", "format"),
-            ("how do I make my own type", "structs"),
-            ("what is impl", "methods"),
-            ("what is &self", "self"),
-            ("how does match work", "match"),
-            ("is there null in rust", "option"),
-            ("how do I handle errors", "result"),
-            ("what does the ? operator do", "question-mark"),
-            ("should I use unwrap", "unwrap"),
-            ("what is if let", "if-let"),
-            ("my program panicked", "panic"),
-            ("use of moved value", "ownership"),
-            ("what is the borrow checker", "borrowing"),
-            ("what does 'static mean", "static-lifetime"),
-            ("borrowed value does not live long enough", "lifetimes"),
-            ("what is a trait", "traits"),
-            ("what are generics", "generics"),
-            ("what is a closure", "closures"),
-            ("how do I get the average of an array", "iterators"),
-            ("what does use do", "modules"),
-            ("what is Cargo.toml", "crates"),
-            ("what does the ! after println mean", "macros"),
-            ("what does #[derive(Debug)] do", "derive"),
-            ("what is no_std", "no-std"),
-            ("how do I make a list that grows", "heapless"),
-            ("is unsafe bad", "unsafe"),
-            ("how do I share a variable with an interrupt", "static-mut"),
-            ("what is a future", "future"),
-            ("why does my other task not run", "blocking"),
-            ("mismatched types", "mismatched-types"),
-            // The chip, and what is wired to it.
-            ("what is a microcontroller", "microcontroller"),
-            ("difference between flash and ram", "flash-ram"),
-            ("what is a stack overflow", "stack"),
-            ("what is a pull-up resistor", "pull-up"),
-            ("why does my input read random values", "floating"),
-            ("which resistor do I need for an LED", "led"),
-            ("can I drive a motor from a pin", "output-current"),
-            ("how do I use a relay", "relay"),
-            ("can I connect a 5v sensor", "levels"),
-            ("how do I measure a battery voltage", "voltage-divider"),
-            ("what is an ADC", "adc"),
-            ("my readings jump around", "noise"),
-            ("how do I dim an LED", "pwm"),
-            ("why does my servo jitter", "servo"),
-            ("my button triggers twice", "debounce"),
-            ("what is an interrupt", "interrupts"),
-            ("how do I blink without delay", "millis-pattern"),
-            ("what is a state machine", "state-machine"),
-            ("how do I save battery", "sleep"),
-            ("my board keeps restarting", "reset"),
-            ("what does the boot button do", "boot-mode"),
-            ("garbage characters in the serial monitor", "uart"),
-            ("what is i2c", "i2c"),
-            ("how do I find the address of my sensor", "i2c-scan"),
-            ("what is spi", "spi"),
-            ("I do not have enough pins", "shift-register"),
-            ("what is big endian", "endianness"),
-            ("how do I keep a value after power off", "eeprom"),
-            ("what is a watchdog", "watchdog"),
-            ("how do I find a bug", "debugging"),
-            ("why is the first build so slow", "first-build"),
-            ("what is a com port", "ports"),
-            // Networks.
-            ("how do I connect to wifi", "wifi"),
-            ("where do I put my wifi password", "ssid-password"),
-            ("my board cannot connect to wifi", "wifi-fails"),
-            ("what is an ip address", "ip-address"),
-            ("difference between tcp and udp", "tcp-udp"),
-            ("how do I call an api", "http"),
-            ("how do I control an led from my phone", "web-server"),
-            ("how can I reach my board from anywhere", "outside"),
-            ("what is mqtt", "mqtt"),
-            ("how do I get the current time", "ntp"),
-            ("what is a mac address", "mac-address"),
-            ("how strong is the wifi signal", "rssi"),
-            ("what is iot", "iot"),
-            // Liyab, and coming to it from somewhere else.
-            ("what are the liyab libraries", "liyab-libraries"),
-            ("how do I add a library", "add-library"),
-            ("how do I see what is inside a function", "peek"),
-            ("can I run my code without a board", "simulator"),
-            ("does liyab support arduino uno", "boards-supported"),
-            ("where are my sketches saved", "save-sketch"),
-            ("how do I open a file from my usb", "save-sketch"),
-            ("how do I save my code under another name", "save-sketch"),
-            ("where is the file menu", "save-sketch"),
-            ("does liyab need internet", "offline"),
-            ("can I sell what I make", "licence"),
-            ("who are you", "who-is-lia"),
-            ("what is void setup and void loop in rust", "arduino-sketch"),
-            ("what is digitalWrite in rust", "arduino-words"),
-            ("why rust instead of c", "why-rust"),
-            ("which pin is PIN_A", "pins-by-name"),
-            ("my sensor returns None", "sensor-nothing"),
-            // Programming in general.
-            ("what is a compiler", "compiler"),
-            ("what is an algorithm", "algorithm"),
-            ("how do I convert binary to hex", "hex-binary"),
-            ("how many bits in a byte", "bytes"),
-            ("what is ascii", "ascii"),
-            ("how do I get a random number", "random"),
-            ("I am a beginner where do I start", "learn"),
-            ("what can I build", "project-ideas"),
-            // Asked on the evening of 14 December 2026, when each of these had no note
-            // or went to the wrong one.
-            ("how do I read what I type in the serial monitor", "typed-lines"),
-            ("read a number from the keyboard", "typed-lines"),
-            ("send a command to the board", "typed-lines"),
-            ("serial monitor", "serial"),
-            ("how do I sort numbers", "sorting"),
-            ("the board is not detected", "ports"),
-            ("what is a thread", "threads"),
-            ("what is DMA", "dma"),
-            ("why is rust safe", "why-rust"),
-            ("how to convert an integer to a float", "casting"),
-            ("what is voltage", "ohms-law"),
-            ("how do I read a temperature sensor", "temperature"),
-            ("what is an RTC", "rtc"),
-            ("how do I save a value when power is off", "eeprom"),
-            ("is Liyab free", "licence"),
-            ("how do I read a schematic", "schematic"),
-            ("what is a PCB", "schematic"),
-            ("what is a logic analyzer", "oscilloscope"),
-            ("what is an oscilloscope", "oscilloscope"),
-            ("what is a multimeter", "multimeter"),
-            ("how do I solder", "soldering"),
-            ("what is a UF2 file", "uf2"),
-            ("what is espflash", "espflash"),
-            ("I am stuck", "stuck"),
-            ("what is a variable's scope", "scope"),
-        ] {
+        for &(query, id) in IN_STUDENTS_WORDS {
             let found = note_for(query);
             if found != id {
                 missed.push(format!("{query}: {found}, not {id}"));
@@ -2991,7 +3277,13 @@ mod tests {
         // "address", and the note on text does not answer it.
         assert_ne!(note_for("Convert String to IPAddress"), "strings");
         // One letter more is the same part: an L298N is an L298.
-        assert_eq!(question("INA219 with L298N POWER LOGGER").voice.as_deref(), Some("current-and-power/0"));
+        // Round 14: a lesson step is no longer read out as an answer (round14-guide.md, item 3):
+        // she stops and offers the lesson the question was found in.
+        let logger = question("INA219 with L298N POWER LOGGER");
+        assert!(
+            logger.voice.as_deref() == Some("current-and-power/0") || logger.lesson == Some("current-and-power"),
+            "{logger:?}"
+        );
         assert_eq!(note_for("map a reading of 0 to 4095 onto an angle"), "how-scale");
         assert_ne!(note_for("Button state changing randomly"), "reset");
         assert_ne!(note_for("Button state changing randomly"), "random");

@@ -1,7 +1,10 @@
 # Liyab itself, its libraries, and coming to it from Arduino.
 #
 # What Lia answers in Ask when a question is about one of these. `ask` is the ways the
-# question is put, with a bar between them. `say` is her answer: she speaks it, so it is
+# question is put, with a bar between them. `points` are the questions the note answers,
+# each written from its own words and never from a question somebody asked: she answers
+# with the note only when a question means nearly what one of them, a way of asking or
+# the title means (Round 14). `say` is her answer: she speaks it, so it is
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
@@ -10,6 +13,11 @@
 id = "liyab-libraries"
 title = "The Liyab libraries"
 ask = "liyab libraries|liyab library|kit|prelude|use liyab|what are the liyab libraries|short way|easy way|arduino like"
+points = [
+    "What are the Liyab libraries?",
+    "How do I use the Liyab libraries in a sketch?",
+    "Can one sketch build for an ESP32, an RP2040 and an STM32?",
+]
 say = "The Liyab libraries are short words for what a first program does: start the board, switch its light, read its button, wait, print, and talk to common parts. One line at the top of a sketch brings them all in. The same sketch then builds for an ESP32, an RP2040 or an STM32. Their source is beside your sketch, and you may read it."
 more = '''
 use liyab::prelude::*;
@@ -22,6 +30,10 @@ see = ["long-way", "add-library", "peek"]
 id = "long-way"
 title = "The long way: the chip's own library"
 ask = "long way|without liyab libraries|esp-hal directly|bare|real rust|professional way|esp_hal::init|production code"
+points = [
+    "Can I use the chip's own HAL instead of the Liyab libraries?",
+    "What is the long way in the examples?",
+]
 say = "Under the Liyab libraries is the library of each chip family, which is what Rust programs for these chips are normally written with. A sketch may use it directly: it is longer, differs from chip to chip, and gives you everything the chip can do. The examples and many lessons come both ways, so you can see what the short words stand for."
 lesson = "your-first-light"
 manner = "crate"
@@ -31,6 +43,11 @@ see = ["liyab-libraries", "hal-pac", "peek"]
 id = "add-library"
 title = "Adding a library"
 ask = "add library|add a crate|install library|library manager|include library|how to use a library|import library|dependencies list"
+points = [
+    "How do I add a library to my sketch?",
+    "How do I add a crate in Liyab?",
+    "Where is the Libraries list?",
+]
 say = "Open Libraries at the left. The Liyab libraries come first: each has a card with its wiring, its words and an example to open. Under Crates are libraries from the public registry: choose one and it is added to your sketch with a line at the top. Verify builds it. The first time, a crate may need to be downloaded."
 lesson = "the-libraries-list"
 manner = "tool"
@@ -40,6 +57,11 @@ see = ["liyab-libraries", "crates"]
 id = "peek"
 title = "Looking inside a word"
 ask = "peek|go to definition|what is inside|how does this function work|see the source|definition|f12|look inside a function|where is this defined|step into"
+points = [
+    "How do I see where a function is defined?",
+    "What does Alt F12 do?",
+    "How do I peek at a word?",
+]
 say = "Put the cursor on a word and press Alt and F12, or hold Control and click it: a panel opens under the line with the place where the word is written, whether that is in your sketch or inside the Liyab libraries. F12 goes there. Resting the pointer on a word shows what goes in and what comes out."
 lesson = "the-editor"
 manner = "tool"
@@ -49,6 +71,11 @@ see = ["liyab-libraries", "simulator"]
 id = "simulator"
 title = "Step through: a board in the window"
 ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board|program without a board|without a real board|no board yet"
+points = [
+    "How do I step through my sketch without a board?",
+    "What does Step through do?",
+    "What are F10 and F8 in the simulator?",
+]
 say = "Step through runs a sketch a line at a time inside the window, with no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
 lesson = "step-through"
 manner = "tool"
@@ -58,6 +85,11 @@ see = ["debugging", "peek"]
 id = "boards-supported"
 title = "Which boards Liyab programs"
 ask = "which boards|supported boards|does liyab support|arduino uno|attiny|pic|avr|stm32|raspberry pi pico|esp8266|what chips"
+points = [
+    "Which boards does Liyab support?",
+    "Can Liyab program a PIC?",
+    "Does Liyab work with the RP2040?",
+]
 say = "Liyab builds today for the ESP32 family, the RP2040 boards and the STM32 blue and black pills. The Boards list shows each board and how far it is: builds, uploads, or what it still lacks. A chip that Rust itself cannot program yet, such as most PICs, is listed too, with the reason and what to take instead."
 lesson = "which-chips-rust-can-program"
 manner = "chip"
@@ -67,6 +99,10 @@ see = ["choose-board", "upload"]
 id = "choose-board"
 title = "Choosing the board"
 ask = "choose board|select board|which board do i have|change board|wrong board|board not listed|chip mismatch"
+points = [
+    "How do I choose my board?",
+    "Why does Liyab say it found a different chip?",
+]
 say = "The board is chosen at the top of the window. Liyab reads what is plugged in and offers the board on that port. The choice sets the compiler, the pins and the upload, so a sketch built for one board is not sent to another: Liyab stops and says which chip it found."
 lesson = "the-bar-at-the-top"
 manner = "tool"
@@ -76,6 +112,11 @@ see = ["boards-supported", "ports"]
 id = "save-sketch"
 title = "Where sketches are kept"
 ask = "save|save sketch|where are my files|open sketch|sketch folder|file location|ctrl s|file menu|file button|open a file|open file|save as|save my code|open my code|load sketch|import sketch|recent files|open a file from a usb stick"
+points = [
+    "Where are my sketches saved?",
+    "How do I save my sketch under another name?",
+    "How do I open a sketch from another folder?",
+]
 say = "A sketch is one file. File, at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liyab folder inside your documents, and listed under Sketches at the left. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
 lesson = "your-sketches"
 manner = "tool"
@@ -85,6 +126,10 @@ see = ["examples-list", "shortcuts"]
 id = "examples-list"
 title = "The examples"
 ask = "examples|example|sample code|where are examples|open example|starter code|template"
+points = [
+    "Where are the examples?",
+    "How do I open an example sketch?",
+]
 say = "Examples at the left holds a working sketch for each part and each idea, most of them both ways: with the Liyab libraries, and with the chip's own. Each is built for every board it lists before a release. Open one, read it, change one thing, and press Verify."
 lesson = "the-lists"
 manner = "tool"
@@ -94,6 +139,11 @@ see = ["liyab-libraries", "save-sketch"]
 id = "shortcuts"
 title = "Keys"
 ask = "shortcut|shortcuts|keyboard|keys|hotkey|ctrl r|ctrl u|f5|f10|f11|zoom in|bigger text"
+points = [
+    "What are the keyboard shortcuts?",
+    "What key verifies my sketch?",
+    "How do I make the text bigger?",
+]
 say = "Control and R verifies, Control and U uploads, Control and S saves. Control and N starts a new sketch, and Control and O opens one from anywhere. Control with plus or minus changes the size of the text, and Control with the wheel does the same. F11 fills the screen and Shift F11 hides the side panels. F12 goes to where a word is defined, and Alt F12 peeks at it."
 lesson = "tools-and-keys"
 manner = "tool"
@@ -103,6 +153,10 @@ see = ["peek", "simulator"]
 id = "offline"
 title = "Does Liyab need the internet?"
 ask = "offline|internet|need internet|without internet|no connection|download|works offline"
+points = [
+    "Does Liyab need the internet?",
+    "Can I use Liyab offline?",
+]
 subject = ["offline", "internet", "connection", "online", "wifi", "network"]
 say = "Liyab works without a network: the lessons, my voice, my notes and the simulator are all inside it. The compiler has to be installed once, and a crate that is new to this computer is fetched the first time it is built. After that, building and uploading need no network either."
 lesson = "tools-and-keys"
@@ -113,6 +167,10 @@ see = ["first-build", "add-library"]
 id = "licence"
 title = "May I use what I build?"
 ask = "licence|license|can i sell|mit|open source|copyright|commercial|share my code|who owns my program|is liyab free|do i have to pay"
+points = [
+    "May I sell what I build with Liyab?",
+    "What licence do the Liyab libraries have?",
+]
 say = "What you build is yours. The Liyab libraries, the examples and the programs of the lessons carry the MIT License, so a program made with them may be used, shared and sold. Liyab itself, the application, is free to use and may not be sold."
 lesson = "one-line-at-the-top"
 manner = "idea"
@@ -122,6 +180,11 @@ see = ["liyab-libraries"]
 id = "who-is-lia"
 title = "Who I am"
 ask = "who are you|what are you|lia|your name|are you an ai|are you real|what can you do|help"
+points = [
+    "Who are you?",
+    "Who is Lia?",
+    "What can Lia do?",
+]
 say = "I am Lia. I live in Liyab and help you learn Rust for small chips. Ask me about a word of Rust, a part you want to wire, an error by its number, or your own sketch: say explain my sketch, or name a line. I answer from notes and lessons kept on this computer, so I never guess, and I say so when I have no note."
 lesson = "lia-and-ask"
 manner = "idea"
@@ -131,6 +194,11 @@ see = ["simulator", "errors"]
 id = "arduino-sketch"
 title = "Coming from Arduino: setup and loop"
 ask = "arduino|setup and loop|void setup|void loop|coming from arduino|arduino to rust|difference from arduino|c++ to rust"
+points = [
+    "How do setup and loop work in Rust?",
+    "Where do I put setup code in Rust?",
+    "How is an Arduino sketch written in Rust?",
+]
 say = "An Arduino sketch has setup, run once, and loop, run for ever. In Rust both are in main: what is done once comes first, and then a loop that never ends. The board is started in one line, and its light, button and pins are reached through it."
 more = '''
 #[entry]
@@ -150,6 +218,12 @@ see = ["arduino-words", "entry", "liyab-libraries"]
 id = "arduino-words"
 title = "Arduino words and their Liyab words"
 ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of|serial.println in rust|serial print equivalent"
+points = [
+    "What is digitalWrite in Liyab?",
+    "What replaces delay and millis in Liyab?",
+    "What is analogRead in Liyab?",
+    "How do I write Serial.println in Rust?",
+]
 subject = ["digitalwrite", "digitalread", "pinmode", "analogread", "analogwrite", "millis", "delay", "serial", "println", "arduino", "begin"]
 say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is milsec, short for milliseconds. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
 more = '''
@@ -169,6 +243,11 @@ see = ["arduino-sketch", "gpio", "adc"]
 id = "arduino-types"
 title = "int, void and String in Rust"
 ask = "unsigned long|int in arduino|void in arduino|byte in arduino|String arduino|#define|#include|c types|float arduino|char array"
+points = [
+    "What is an Arduino int in Rust?",
+    "What is byte or unsigned long in Rust?",
+    "What replaces define and include in Rust?",
+]
 say = "An Arduino int is i16 or i32 depending on the board: in Rust you say which. byte is u8, unsigned long is u32, and void is simply no arrow. A define for a number is a const, and an include is use. A String that grows becomes a heapless String with a fixed room."
 more = '''
 const LED_PIN: u8 = 8;          // #define LED_PIN 8
@@ -183,6 +262,10 @@ see = ["arduino-words", "integers", "strings"]
 id = "why-rust"
 title = "Why Rust on a microcontroller?"
 ask = "why rust|rust vs c|rust vs arduino|rust vs micropython|is rust good for embedded|advantages of rust|rust or c++|instead of c|better than c|why not c|why not arduino|benefits of rust|is it worth learning|should i choose rust|why is rust safe|is rust safe|memory safe|safe language|what makes rust safe"
+points = [
+    "Why use Rust on a microcontroller?",
+    "Is Rust as fast as C on a microcontroller?",
+]
 subject = ["rust", "liyab", "why", "safe", "safety", "worth", "benefits", "advantages", "choose"]
 say = "Rust finds at build time the mistakes that in C show up on the bench at midnight: a value used after it was given away, two parts of a program changing one thing, an index past the end. It is as fast and as small as C, with no collector pausing it. The price is a compiler that argues with you first."
 lesson = "what-liyab-is"
@@ -193,6 +276,11 @@ see = ["ownership", "borrowing", "errors"]
 id = "menus"
 title = "The menus at the top"
 ask = "menu bar|menus|the menu|tools menu|edit menu|sketch menu|help menu|where is tools|where is edit|what is in the menus"
+points = [
+    "What is in the menus at the top?",
+    "Where is the serial monitor?",
+    "What does the Tools menu have?",
+]
 say = "Five menus stand at the top of the window. File is for the sketch as a file. Edit is for its text: undo, copy and paste, find and replace, comments and tidying. Sketch verifies, uploads and steps through it. Tools has the serial monitor and the plotter, the board and its port, and what is installed. Help has the lessons, and me. Rest the pointer on any line of a menu, and a note says what it does."
 lesson = "the-menus"
 manner = "tool"
@@ -202,6 +290,11 @@ see = ["shortcuts", "edit-keys", "right-button"]
 id = "edit-keys"
 title = "Keys for editing"
 ask = "keys for editing|edit shortcuts|ctrl slash|ctrl t|ctrl f|ctrl h|ctrl l|ctrl space|f2 key|f9 key|keys of the edit menu"
+points = [
+    "How do I comment out lines?",
+    "How do I indent lines?",
+    "How do I go to a line number?",
+]
 say = "Control and slash switches the selected lines off as comments, and on again. Tab and Shift with Tab move them in and out. Control and T tidies the whole sketch. Control and F finds, Control and H replaces, and Control and L goes to a line by its number. F2 renames the word under the cursor everywhere, Control and Space offers the words that fit, and F9 marks a line for the simulator to stop at."
 lesson = "the-edit-menu"
 manner = "tool"
@@ -211,6 +304,11 @@ see = ["shortcuts", "find-replace", "auto-format"]
 id = "auto-format"
 title = "Tidying a sketch: Auto format"
 ask = "auto format|format my code|tidy my code|rustfmt|fix the indentation|clean up my code|format document|format the selection|indent my code properly|make my code neat"
+points = [
+    "How do I format my code?",
+    "What does Auto format do?",
+    "Why can my sketch not be tidied?",
+]
 say = "Auto format, in Edit and in Tools, has the tool called rustfmt write your sketch the way most Rust is written: its spaces, its line breaks, and how far in each line stands. What the sketch does is not changed. Control and T does it for the whole sketch, and the right mouse button offers it for only the lines that are selected. A sketch with a bracket missing cannot be tidied, and I say what stands in the way."
 lesson = "the-edit-menu"
 manner = "tool"
@@ -220,6 +318,10 @@ see = ["edit-keys", "comment-lines", "naming"]
 id = "find-replace"
 title = "Finding and replacing"
 ask = "find a word in my code|search in my sketch|find and replace|replace a word|search for a text|find next|replace all|look for a word|where is a word used"
+points = [
+    "How do I find and replace text?",
+    "How do I replace every occurrence of a word?",
+]
 say = "Control and F opens a bar over the editor. Type what you look for, and every place it stands is marked, with a count of them. Enter and F3 go on to the next, and Shift with F3 goes back. Control and H adds a second box: what to write instead, in one place or in all of them at once. Two small buttons make it match large and small letters exactly, or whole words only. Escape puts the bar away."
 lesson = "the-edit-menu"
 manner = "tool"
@@ -229,6 +331,10 @@ see = ["rename", "edit-keys", "go-to-line"]
 id = "rename"
 title = "Renaming a name everywhere"
 ask = "rename a variable|rename a function|change a name everywhere|rename|rename symbol|change all occurrences|give a variable another name"
+points = [
+    "How do I rename a variable everywhere?",
+    "What does F2 do?",
+]
 say = "Put the cursor on a name and press F2, or use the right mouse button and choose Rename. Type the new name and press Enter. It is changed in every place it stands as a word of the program, and comments and text in quotes are left alone. Change all occurrences, with Control and F2, changes those as well. Control and Z takes either back in one step."
 lesson = "the-right-button"
 manner = "tool"
@@ -238,6 +344,10 @@ see = ["find-replace", "right-button", "naming"]
 id = "go-to-line"
 title = "Going to a line by its number"
 ask = "go to line|jump to a line|go to a line number|where is line 20|find a line by its number"
+points = [
+    "How do I jump to a line by its number?",
+    "How do I find a function in my sketch?",
+]
 say = "Control and L asks for the number of a line and puts the cursor on it. The compiler names its errors by their lines, and so do I. Go to a part of the sketch, in the Sketch menu, lists the functions and the fixed values of the sketch instead, to go to one by its name."
 lesson = "the-edit-menu"
 manner = "tool"
@@ -247,6 +357,10 @@ see = ["find-replace", "edit-keys"]
 id = "comment-lines"
 title = "Switching lines off and on"
 ask = "comment out a line|uncomment a line|switch a line off|disable a line|comment several lines|comment out code"
+points = [
+    "How do I switch a line off?",
+    "How do I comment out code quickly?",
+]
 say = "Select the lines, or put the cursor on one, and press Control and slash. Two slashes are put before each, and Rust skips them. The same again takes the slashes off. It is a quick way to switch a line off, and see what the program does without it."
 lesson = "the-edit-menu"
 manner = "tool"
@@ -256,6 +370,10 @@ see = ["comments", "edit-keys"]
 id = "right-button"
 title = "The right mouse button in the editor"
 ask = "right click|right mouse button|context menu|right click menu|what does right click do|menu on a word"
+points = [
+    "What does the right mouse button do in the editor?",
+    "How do I ask Lia about a word?",
+]
 say = "The right mouse button on a word of your sketch opens a menu for that word. Go to definition and Peek show where it is written. Rename and Change all occurrences give it another name. Under them are cut, copy and paste, Format the selection, and Ask Lia about it. While the simulator is open, two lines come first: Run to this line, and Break here."
 lesson = "the-right-button"
 manner = "tool"
@@ -265,6 +383,10 @@ see = ["peek", "rename", "breakpoints"]
 id = "breakpoints"
 title = "Stopping at a line: breakpoints"
 ask = "breakpoint|set a breakpoint|stop at a line|run to a line|pause at a line|red dot|run to cursor|break here|debug mode"
+points = [
+    "How do I set a breakpoint?",
+    "How do I make the simulator stop at a line?",
+]
 say = "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line."
 lesson = "debug-mode"
 manner = "tool"
@@ -274,6 +396,11 @@ see = ["simulator", "debugging", "right-button"]
 id = "suggestions"
 title = "Words that are offered as you type"
 ask = "autocomplete|auto complete|code completion|suggestions|code suggestions|intellisense|suggest the syntax|what can i write here|words that are offered|list of words while typing"
+points = [
+    "How does autocomplete work?",
+    "How do I see what a board can do after a dot?",
+    "What does Control and Space do?",
+]
 say = "As you type, a small list opens under the cursor with the words that fit. After a dot it holds what that part can do: after board dot led it has on, off, toggle and color, each with a sentence. The arrow keys choose, Tab or Enter puts the word in with its brackets, and Escape puts the list away. Control and Space asks for the list at any time. A word that is nearly right is offered too: type millis, as the Arduino IDE has it, and I offer milsec."
 lesson = "words-that-are-offered"
 manner = "tool"
@@ -283,6 +410,10 @@ see = ["did-you-mean", "liyab-libraries", "peek"]
 id = "did-you-mean"
 title = "Did you mean: a change the compiler proposes"
 ask = "quick fix|fix my error for me|apply the fix|put it in button|the compiler suggests a word|correct it automatically|did you mean another word"
+points = [
+    "What does did you mean do?",
+    "How do I apply the compiler's suggested fix?",
+]
 say = "When a build fails and the compiler knows what you most likely meant, the card about the error shows it: did you mean this word? The button beside it puts that change into your sketch, at the place of the error, and nothing else is touched. Verify again afterwards. Control and Z takes it back, like anything else you change."
 lesson = "words-that-are-offered"
 manner = "fix"
@@ -292,6 +423,11 @@ see = ["suggestions", "errors", "edit-keys"]
 id = "archive"
 title = "Packing a sketch into one file"
 ask = "archive the sketch|zip my sketch|send my sketch|hand in my sketch|export the project|share my code|pack the sketch"
+points = [
+    "How do I hand in my sketch as one file?",
+    "How do I archive a sketch?",
+    "How do I copy code for a forum?",
+]
 say = "Archive the sketch, in Tools, packs the sketch and the project Liyab writes around it into one zip file beside the sketch, with the date in its name. It is the thing to hand in or to send: whoever opens it has the sketch, and a project that Cargo builds without Liyab. To paste code into a chat or a forum instead, use Copy for a forum, in Edit."
 lesson = "the-tools-menu"
 manner = "tool"
@@ -301,6 +437,11 @@ see = ["save-sketch", "sketch-options", "menus"]
 id = "sketch-options"
 title = "Renaming, copying and deleting a sketch"
 ask = "rename a sketch|delete a sketch|duplicate a sketch|copy a sketch|remove a sketch|rename my file|right click a sketch"
+points = [
+    "How do I rename a sketch?",
+    "How do I delete a sketch?",
+    "How do I copy a sketch?",
+]
 say = "In the Sketches list at the left, the right mouse button on a sketch, or the three dots at the end of its row, opens what can be done with it: open it, give it another name, make a copy of it, show it in its folder, or delete it. A deleted sketch goes to the Recycle Bin of Windows, so it can be brought back from there."
 lesson = "your-sketches"
 manner = "tool"
@@ -310,6 +451,10 @@ see = ["save-sketch", "new-sketch", "archive"]
 id = "new-sketch"
 title = "A new sketch"
 ask = "new sketch|start a new program|blank sketch|new file|start from scratch|create a sketch|what kind of sketch"
+points = [
+    "How do I start a new sketch?",
+    "What is in a new sketch?",
+]
 say = "File, New sketch, or Control and N, starts a sketch that holds only the frame every program needs: the lines at the top, a place for what runs once when the board starts, and a loop for what runs again and again. Nothing in it does anything yet, like the empty setup and loop of the Arduino IDE. The plus in the Sketches list offers two more beginnings: a blink, and a sketch that prints."
 lesson = "your-sketches"
 manner = "tool"
@@ -319,6 +464,10 @@ see = ["how-frame", "save-sketch", "examples-list"]
 id = "unsaved-changes"
 title = "Changes that are not saved"
 ask = "unsaved changes|do you want to save|save popup|lose my changes|i did not save|close without saving|ask before closing|is my work saved"
+points = [
+    "What does the dot beside the sketch name mean?",
+    "Does Verify save my sketch?",
+]
 say = "A dot beside the name of the sketch says that it has changes that are not saved. When something else is about to take the editor, another sketch, an example, a new sketch, or closing Liyab, a small window asks first: Save, Do not save, or Cancel. Cancel leaves everything as it is. Control and S saves at any time, and Verify and Upload save a sketch before they build it."
 lesson = "your-sketches"
 manner = "tool"
@@ -328,6 +477,10 @@ see = ["save-sketch", "new-sketch"]
 id = "leave-lesson"
 title = "Leaving a lesson"
 ask = "leave the lesson|exit the lesson|close the lesson|stop the lesson|get out of a lesson|quit the lesson|go back to my own sketch"
+points = [
+    "How do I leave a lesson?",
+    "How do I get my sketch back after a lesson?",
+]
 say = "Under my words, beside Back and Next, is a small door: Leave. It closes the lesson at once, wherever you are in it, and puts back the sketch you had in the editor before the lesson began. The lesson stays in the Lessons list, and begins again whenever you open it."
 lesson = "what-liyab-is"
 manner = "tool"
@@ -337,6 +490,11 @@ see = ["learn", "save-sketch"]
 id = "pins-by-name"
 title = "PIN_A, SDA and other names"
 ask = "PIN_A|PIN_B|pin names|which pin is PIN_A|SDA|SCL|LED pin|pin number|what pin should i use|pin constants"
+points = [
+    "What is PIN_A?",
+    "Which real pin is SDA on my board?",
+    "Can I use a pin number instead of PIN_A?",
+]
 say = "The Liyab libraries name a few pins so that one sketch fits every board: PIN_A to PIN_D are four free pins, SDA and SCL are the usual two for I2C, and LED is the light. The Board tab shows which real pin each is on your board. You may always write a number instead."
 lesson = "pins-by-number"
 manner = "chip"
@@ -346,6 +504,11 @@ see = ["gpio", "strapping-pins", "liyab-libraries"]
 id = "sensor-nothing"
 title = "When a sensor gives nothing"
 ask = "sensor not working|sensor returns none|no reading|sensor gives nothing|always zero|None from sensor|read failed|sensor not responding"
+points = [
+    "Why does my sensor give nothing?",
+    "Why does my sensor return None?",
+    "What do I check when a sensor does not answer?",
+]
 say = "A part of the Liyab libraries gives None when the part did not answer, instead of a made-up number. Check four things in this order: power and ground, the pins in the sketch against the wires, the pull-up or the level the part needs, and whether it needs a moment after power on before the first reading."
 lesson = "a-sensor-in-three-lines"
 manner = "fix"

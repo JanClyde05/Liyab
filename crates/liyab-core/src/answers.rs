@@ -81,6 +81,12 @@ pub struct Note {
     pub title: String,
     /// The ways the question is put, with a bar between them.
     pub ask: String,
+    /// Round 14: the questions the note answers, each written from its own words and never
+    /// from a question somebody asked. She answers with the note only when a question means
+    /// nearly what one of these, one of its ways of being asked or its title means
+    /// (`sense.rs`).
+    #[serde(default)]
+    pub points: Vec<String>,
     /// What she says.
     pub say: String,
     /// Lines of a program shown under it, and not said.
@@ -247,6 +253,23 @@ mod tests {
             }
             assert!(!note.ask.trim().is_empty() && !note.ask.contains("||"), "{which}: how it is asked");
             assert!(note.ask.split('|').count() >= 4, "{which}: it is asked in more ways than that");
+        }
+    }
+
+    #[test]
+    fn round14_every_note_declares_two_to_six_points_it_answers() {
+        for note in all() {
+            let which = &note.id;
+            assert!((2..=6).contains(&note.points.len()), "{which}: {} points", note.points.len());
+            for (index, point) in note.points.iter().enumerate() {
+                assert!(point.ends_with('?') && point.chars().count() <= 90, "{which}: {point}");
+                assert!(point.chars().next().is_some_and(char::is_uppercase), "{which}: {point}");
+                assert!(!point.contains('\u{2014}') && !point.contains('\u{2013}'), "{which}: a long dash");
+                assert!(
+                    !note.points[..index].iter().any(|other| other.eq_ignore_ascii_case(point)),
+                    "{which}: {point} twice"
+                );
+            }
         }
     }
 

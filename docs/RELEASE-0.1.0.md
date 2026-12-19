@@ -177,6 +177,16 @@ asks for, learners' questions, decides it. The owner chooses (`scratch/round14/l
 classmates write about 300 questions from the course list (best), another AI writes them from the course
 list only (quick), or about 1,200 public titles are keyed by hand (slow).
 
+**Round 14, result (19 December, 20:00, [study 24](research/24-lia-declared-points.md)).** The owner said
+"go do what ever we need here", so a third set was added by a fixed rule before it was read: 389 concept
+questions in learners' own words (Addendum 1). Every note now declares the questions it answers, and a small
+sentence encoder in Rust measures how near a question comes to them. On the 678 development questions no rule
+reached 90%: answering only very near questions gives 81 to 83% of about 25 answers and stops questions students
+type in the window (14 earlier tests fail); keeping her usual answer only when it comes near enough keeps every
+test and gives 58 to 66%. No candidate was frozen; the 663 sealed questions stay unread for the next one.
+**Next, Round 15:** a note checker trained by distillation ("does this note answer this question?"), more notes
+for the questions learners ask most, then the sealed run. If the encoder ships, the program grows by 45 MB.
+
 ## Gate 5. Checks only a person can do
 
 - Watch the intro and the full-screen start on this PC and on one other.
@@ -189,7 +199,8 @@ list only (quick), or about 1,200 public titles are keyed by hand (slow).
 
 Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` as `c090a69` (19 December, after run
 `20261219-095704` passed), and a clean checkout of that commit builds (14 min, the lock tests pass; without
-the voice bank, which is not in Git by design). Not pushed.
+the voice bank, which is not in Git by design). Not pushed. Round 14's record, the encoder and the declared
+questions followed on 20 December with the gate off (quick run `20261220-003129`; she answers as in Round 13).
 Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
 it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
 tag `v0.1.0`, make the package from the tag.
@@ -204,6 +215,7 @@ tag `v0.1.0`, make the package from the tag.
 
 ## Order of work
 
-Gates 1 to 3 are done as far as this computer allows, verified and committed. Next: the owner chooses the
-learners' questions for Gate 4, then Round 14; the App Certification Kit and the Partner Center steps with
-the owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5; Gate 6 last.
+Gates 1 to 3 are done as far as this computer allows, verified and committed. Round 14 measured, no candidate.
+Next: Round 15 for Gate 4 (the note checker, more notes, the sealed run); the App Certification Kit and the
+Partner Center steps with the owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5;
+Gate 6 last.

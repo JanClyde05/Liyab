@@ -1372,3 +1372,36 @@ a sketch, opening one, and the rest. What that left behind:
   folders to look in.
 - Pause and resume did their job. A resumed run checks every stage again; only finished firmware batches
   are kept. When a fix changes the source, the run is stale: start a new one.
+
+## From the fourteenth training round, 19 December 2026, evening
+
+- **Points copy the questions their writer has read.** Ten of the 867 questions the notes declare were, word
+  for word or nearly, field titles the developer had keyed earlier ("Does a delay in a loop save power?"
+  beside "Does a delay in a loop save energy?"). A similarity check against all 782 field titles found them
+  before any candidate was built, and they were rewritten from the notes' own words. *Rule: before anything is
+  measured on written points, prompts or notes, compare them with every question the writer has seen.*
+- **A rule tuned on the world's questions can wreck the student's.** Answering only questions that come within
+  0.85 of a declared question gave 81 to 83% helpful answers on field titles, and stopped "how do I wait 2
+  seconds", "Explain my sketch", every slip of the keys and the coach's questions back: 14 tests failed.
+  *Rule: every change to how Lia chooses is measured on both sides at once, the earlier tests (what students
+  type in the window) and the field titles (what the world asks).*
+- **A program built before its data file is made again runs the old behaviour, silently.** The first run of
+  the gentle rule gave exactly Round 13's numbers: `liyab-check` had been built before `answers/declared.bin`
+  was made again, so the declared questions no longer matched the notes. *Rule: generated data carries the
+  hash of what it was made from, and the program refuses (or turns the feature off, visibly) when they
+  differ; a test holds the file to its sources.*
+- **Nearness of meaning is not "answers it".** On the keyed development questions the right note was the
+  nearest in about half, at the same nearness as notes that answer nothing. A sentence encoder finds the
+  subject; it does not judge an answer. That needs a model trained on that judgement.
+- **The fallback rule written first did its job.** No variant reached 90%; the rule written before the sample
+  (the most precise variant that still answers 15% of the new development questions) chose no change, and the
+  sealed questions stayed unread for a better candidate instead of being spent on this one.
+- **Windows PowerShell 5 writes a byte order mark** with `Out-File`/`Set-Content -Encoding utf8` and may garble
+  non-ASCII text taken from a program's output. *Rule: read a program's JSON output in Python as bytes, decoded
+  as UTF-8.*
+- **A test that waits a fixed time fails when the owner's language model is busy, not only a window.** The
+  serial monitor's test waits at most 600 ms for a thread; with `llama-server` on about three cores at
+  above-normal priority (and once a training run beside it), it failed twice in a row and passed when run alone.
+  The fix of Round 12 for the window runs works for the test programs as well: run the verifier above normal,
+  and let a watcher raise each program it starts (`scratch/round15/raise-tests.ps1`). *Rule: before a
+  verification, look at what is using the processor; never change a timing test to make it pass.*
