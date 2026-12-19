@@ -748,6 +748,13 @@ adopts it. Liyab builds with or without the file.
 `liyab-check declared crates\liyab-core\answers\declared.bin` works out the numbers of the declared
 questions again after a note changes; a test says when that is due.
 
+Round 15 trained a second small network on top of the same code, a note checker that reads a question and a
+note together and says whether the note answers the question
+([study 25](docs/research/25-lia-note-checker.md)). It was measured and not adopted, so no checker file ships:
+`liyab-check check-each FILE --checker FILE` runs one for a study, and
+`python tools/make_sense.py --checker WEIGHTS --base DIR --out FILE` writes one from trained weights. The
+teacher's questions and the scripts of that round are in `docs/research/round15/`.
+
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recognizer and compares what
 it hears with what was to be said: of 1,953 recordings the likeness is 0.995

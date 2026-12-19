@@ -1,0 +1,422 @@
+{
+ "liyab-libraries": {
+  "yes": [
+   "what are the liyab libraries",
+   "can the same sketch run on esp32 and rp2040",
+   "where is the source of the liyab libraries"
+  ],
+  "no": [
+   "how do I add my own part to the liyab libraries",
+   "how do I use liyab libraries outside the ide",
+   "which version of esp-hal do the liyab libraries use"
+  ]
+ },
+ "long-way": {
+  "yes": [
+   "can I use the chip's own library instead of liyab",
+   "what is under the liyab libraries",
+   "why would I write a sketch the long way"
+  ],
+  "no": [
+   "how do I use esp-idf with rust",
+   "how do I configure the clock with esp-hal",
+   "how do I port a liyab sketch to stm32 hal"
+  ]
+ },
+ "add-library": {
+  "yes": [
+   "how do I add a library to my sketch",
+   "where are the crates in liyab",
+   "how do I open an example of a part"
+  ],
+  "no": [
+   "how do I add a crate that is not in the list",
+   "how do I pin a crate version",
+   "how do I remove a library from my sketch"
+  ]
+ },
+ "peek": {
+  "yes": [
+   "how do I see where a word is defined",
+   "what does alt f12 do",
+   "how do I look inside a liyab function"
+  ],
+  "no": [
+   "how do I find all references to a function",
+   "how do I see the documentation of a crate",
+   "how do I jump back after go to definition"
+  ]
+ },
+ "simulator": {
+  "yes": [
+   "how do I step through my sketch without a board",
+   "what does f10 do in the simulator",
+   "how do I stop the simulator at a line"
+  ],
+  "no": [
+   "can the simulator run wifi code",
+   "how do I simulate a sensor value",
+   "how do I debug on the real chip with a probe"
+  ]
+ },
+ "boards-supported": {
+  "yes": [
+   "which boards does liyab support",
+   "can liyab program a pic",
+   "does liyab work with stm32"
+  ],
+  "no": [
+   "when will liyab support the esp32-c6 wifi",
+   "can liyab program an arduino uno",
+   "how do I add a new board to liyab"
+  ]
+ },
+ "choose-board": {
+  "yes": [
+   "how do I choose my board",
+   "why does liyab refuse to upload to my board",
+   "does liyab find my board by itself"
+  ],
+  "no": [
+   "how do I make a board profile for a custom pcb",
+   "how do I change the flash size of my board",
+   "how do I set the cpu speed"
+  ]
+ },
+ "save-sketch": {
+  "yes": [
+   "where are my sketches saved",
+   "how do I save a sketch under another name",
+   "does saving an example change the original"
+  ],
+  "no": [
+   "how do I sync my sketches to the cloud",
+   "how do I recover an unsaved sketch after a crash",
+   "how do I export a sketch as a cargo project"
+  ]
+ },
+ "examples-list": {
+  "yes": [
+   "where are the examples",
+   "are the examples tested",
+   "how should I use an example"
+  ],
+  "no": [
+   "how do I add my own example to the list",
+   "where is an example for a gps module",
+   "how do I search the examples"
+  ]
+ },
+ "shortcuts": {
+  "yes": [
+   "what are the keyboard shortcuts",
+   "how do I upload with the keyboard",
+   "how do I make the text bigger"
+  ],
+  "no": [
+   "how do I change a keyboard shortcut",
+   "how do I use vim keys in the editor",
+   "how do I open the command palette"
+  ]
+ },
+ "offline": {
+  "yes": [
+   "does liyab need the internet",
+   "can I use liyab without wifi",
+   "when does liyab download something"
+  ],
+  "no": [
+   "how do I install liyab on a computer with no internet",
+   "how do I copy the crates cache to another pc",
+   "how much disk space does liyab need"
+  ]
+ },
+ "licence": {
+  "yes": [
+   "can I sell a program I made with liyab",
+   "what licence do the examples have",
+   "is liyab free"
+  ],
+  "no": [
+   "what licence should I choose for my own project",
+   "can I use liyab in a company",
+   "how do I credit a library in my product"
+  ]
+ },
+ "who-is-lia": {
+  "yes": [
+   "who are you",
+   "what can lia help me with",
+   "do you guess answers"
+  ],
+  "no": [
+   "how were you trained",
+   "can you write a whole project for me",
+   "can you search the internet"
+  ]
+ },
+ "arduino-sketch": {
+  "yes": [
+   "where do setup and loop go in rust",
+   "how is a rust sketch like an arduino sketch",
+   "what replaces setup in rust"
+  ],
+  "no": [
+   "how do I convert an arduino library to rust",
+   "can I run arduino code in liyab",
+   "how do I use arduino interrupts in rust"
+  ]
+ },
+ "arduino-words": {
+  "yes": [
+   "what is digitalwrite in liyab",
+   "what replaces delay and millis",
+   "how do I write serial.println in rust"
+  ],
+  "no": [
+   "what replaces analogwrite",
+   "what replaces attachinterrupt",
+   "what replaces the wire library"
+  ]
+ },
+ "arduino-types": {
+  "yes": [
+   "what is an arduino int in rust",
+   "what is byte in rust",
+   "how do I write a define in rust"
+  ],
+  "no": [
+   "what is a float in arduino compared to rust",
+   "what replaces arduino arrays of strings",
+   "how do I use progmem in rust"
+  ]
+ },
+ "why-rust": {
+  "yes": [
+   "why use rust on a microcontroller",
+   "is rust as fast as c",
+   "what mistakes does rust catch"
+  ],
+  "no": [
+   "is rust used in industry for embedded",
+   "how big is a rust binary compared to c",
+   "does rust work on 8 bit avr"
+  ]
+ },
+ "menus": {
+  "yes": [
+   "what is in the menus at the top",
+   "where is the serial plotter",
+   "which menu verifies and uploads"
+  ],
+  "no": [
+   "how do I add my own menu item",
+   "how do I change the theme",
+   "where are the settings"
+  ]
+ },
+ "edit-keys": {
+  "yes": [
+   "how do I comment out lines quickly",
+   "how do I go to a line number",
+   "how do I rename a word everywhere"
+  ],
+  "no": [
+   "how do I select a column of text",
+   "how do I duplicate a line",
+   "how do I fold a function"
+  ]
+ },
+ "auto-format": {
+  "yes": [
+   "how do I tidy my code",
+   "what does auto format do",
+   "why can't liyab format my sketch"
+  ],
+  "no": [
+   "how do I change the rustfmt settings",
+   "how do I format on save",
+   "how do I set the tab width"
+  ]
+ },
+ "find-replace": {
+  "yes": [
+   "how do I find a word in my sketch",
+   "how do I replace all occurrences",
+   "how do I match whole words only"
+  ],
+  "no": [
+   "how do I search with regular expressions",
+   "how do I search in all sketches",
+   "how do I find and replace across files"
+  ]
+ },
+ "rename": {
+  "yes": [
+   "how do I rename a variable everywhere",
+   "does rename change comments",
+   "how do I undo a rename"
+  ],
+  "no": [
+   "how do I rename a sketch file",
+   "how do I rename a function in a library",
+   "how do I rename a module"
+  ]
+ },
+ "go-to-line": {
+  "yes": [
+   "how do I go to line 42",
+   "how do I jump to a function by name",
+   "how do I find the line of a compiler error"
+  ],
+  "no": [
+   "how do I show line numbers",
+   "how do I bookmark a line",
+   "how do I split the editor"
+  ]
+ },
+ "comment-lines": {
+  "yes": [
+   "how do I switch a line off",
+   "what does control slash do",
+   "how do I uncomment lines"
+  ],
+  "no": [
+   "how do I write a block comment",
+   "how do I add a todo comment",
+   "how do I hide comments"
+  ]
+ },
+ "right-button": {
+  "yes": [
+   "what does the right click menu do in the editor",
+   "how do I ask lia about a word",
+   "how do I run to a line in the simulator"
+  ],
+  "no": [
+   "how do I add an item to the right click menu",
+   "how do I right click on a mac trackpad",
+   "what does the right click do in the sketches list"
+  ]
+ },
+ "breakpoints": {
+  "yes": [
+   "how do I set a breakpoint",
+   "what is the red dot next to the line",
+   "how do I stop once at a line without a breakpoint"
+  ],
+  "no": [
+   "how do I set a conditional breakpoint",
+   "how do I set a breakpoint on the real chip",
+   "how do I see the call stack at a breakpoint"
+  ]
+ },
+ "suggestions": {
+  "yes": [
+   "how do I get code suggestions while typing",
+   "what does control space do",
+   "why does liyab offer milsec when I type millis"
+  ],
+  "no": [
+   "how do I turn off suggestions",
+   "how do I add my own snippets",
+   "how do I get ai code completion"
+  ]
+ },
+ "did-you-mean": {
+  "yes": [
+   "what is the did you mean button",
+   "how do I accept the compiler's suggested fix",
+   "can I undo a suggested fix"
+  ],
+  "no": [
+   "why is there no suggestion for my error",
+   "how do I apply all compiler fixes at once",
+   "how do I use cargo fix"
+  ]
+ },
+ "archive": {
+  "yes": [
+   "how do I pack my sketch into a zip",
+   "how do I hand in my sketch",
+   "how do I copy my code for a forum"
+  ],
+  "no": [
+   "how do I open an archived sketch",
+   "how do I export to github",
+   "how do I share a sketch with a link"
+  ]
+ },
+ "sketch-options": {
+  "yes": [
+   "how do I rename a sketch",
+   "how do I delete a sketch",
+   "can I get a deleted sketch back"
+  ],
+  "no": [
+   "how do I move sketches to a usb stick",
+   "how do I sort my sketches",
+   "how do I make folders for sketches"
+  ]
+ },
+ "new-sketch": {
+  "yes": [
+   "how do I start a new sketch",
+   "what is in a new empty sketch",
+   "how do I start from a blink"
+  ],
+  "no": [
+   "how do I make a sketch from a template of my own",
+   "how do I start a sketch with two files",
+   "how do I import a cargo project"
+  ]
+ },
+ "unsaved-changes": {
+  "yes": [
+   "what is the dot beside my sketch name",
+   "will liyab ask me to save",
+   "does verify save my sketch"
+  ],
+  "no": [
+   "how do I turn on autosave",
+   "how do I see what changed since my last save",
+   "how do I recover an older version"
+  ]
+ },
+ "leave-lesson": {
+  "yes": [
+   "how do I leave a lesson",
+   "will I get my sketch back after a lesson",
+   "can I start a lesson again"
+  ],
+  "no": [
+   "how do I skip to the end of a lesson",
+   "how do I mark a lesson as done",
+   "how do I see my lesson progress"
+  ]
+ },
+ "pins-by-name": {
+  "yes": [
+   "what is PIN_A",
+   "which pin is SDA on my board",
+   "can I use a pin number instead of PIN_A"
+  ],
+  "no": [
+   "how do I name my own pins",
+   "how many free pins does my board have",
+   "which pins are safe to use on the esp32-s3"
+  ]
+ },
+ "sensor-nothing": {
+  "yes": [
+   "why does my sensor give None",
+   "my sensor returns nothing",
+   "what should I check when a sensor does not answer"
+  ],
+  "no": [
+   "why does my sensor give wrong values",
+   "how do I reset a stuck i2c bus",
+   "how do I read a sensor that needs 5 volts"
+  ]
+ }
+}

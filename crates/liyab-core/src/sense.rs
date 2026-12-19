@@ -199,19 +199,105 @@ fn to_half(value: f32) -> u16 {
     sign | half_mantissa as u16
 }
 
+/// The sum of the products of two rows of numbers. Nearly all the time of a reading goes
+/// here, so where the processor has them it is done eight numbers at a time with a multiply
+/// and add in one step (AVX2 and FMA, in every processor made for a desktop since about 2015),
+/// found when the program runs: the program itself still starts on any 64-bit processor.
 fn dot(a: &[f32], b: &[f32]) -> f32 {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+            // SAFETY: both features were just found in the processor this runs on.
+            return unsafe { dot_wide(a, b) };
+        }
+    }
+    dot_plain(a, b)
+}
+
+fn dot_plain(a: &[f32], b: &[f32]) -> f32 {
     let mut lanes = [0.0f32; 8];
     for (x, y) in a.chunks_exact(8).zip(b.chunks_exact(8)) {
         for lane in 0..8 {
             lanes[lane] += x[lane] * y[lane];
         }
     }
-    let done = a.len() / 8 * 8;
+    let done = a.len().min(b.len()) / 8 * 8;
     let mut sum: f32 = lanes.iter().sum();
-    for index in done..a.len() {
+    for index in done..a.len().min(b.len()) {
         sum += a[index] * b[index];
     }
     sum
+}
+
+/// `dot` with four sums of eight numbers each, so that the processor's two multiply-and-add
+/// units are both kept busy.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn dot_wide(a: &[f32], b: &[f32]) -> f32 {
+    use std::arch::x86_64::{
+        _mm256_add_ps, _mm256_fmadd_ps, _mm256_loadu_ps, _mm256_setzero_ps, _mm256_storeu_ps,
+    };
+    let length = a.len().min(b.len());
+    let (from_a, from_b) = (a.as_ptr(), b.as_ptr());
+    // SAFETY: every read below is of eight numbers that begin before `length - 7`, or of one
+    // number before `length`, and both rows hold at least `length` numbers.
+    unsafe {
+        let mut sums = [_mm256_setzero_ps(); 4];
+        let mut at = 0;
+        while at + 32 <= length {
+            for (lane, sum) in sums.iter_mut().enumerate() {
+                let x = _mm256_loadu_ps(from_a.add(at + 8 * lane));
+                let y = _mm256_loadu_ps(from_b.add(at + 8 * lane));
+                *sum = _mm256_fmadd_ps(x, y, *sum);
+            }
+            at += 32;
+        }
+        while at + 8 <= length {
+            sums[0] = _mm256_fmadd_ps(_mm256_loadu_ps(from_a.add(at)), _mm256_loadu_ps(from_b.add(at)), sums[0]);
+            at += 8;
+        }
+        let both = _mm256_add_ps(_mm256_add_ps(sums[0], sums[1]), _mm256_add_ps(sums[2], sums[3]));
+        let mut parts = [0.0f32; 8];
+        _mm256_storeu_ps(parts.as_mut_ptr(), both);
+        let mut sum: f32 = parts.iter().sum();
+        while at < length {
+            sum += *from_a.add(at) * *from_b.add(at);
+            at += 1;
+        }
+        sum
+    }
+}
+
+/// How many threads read a text of so many word pieces: one for a short question, where
+/// starting threads costs more than it saves, and otherwise one for every sixteen pieces, up
+/// to the processors of the computer and to four. `LIYAB_SENSE_THREADS` sets another most: 1
+/// keeps every reading on the thread that asked for it. The numbers come out the same either
+/// way, since a row is worked out the same whoever works it out.
+fn workers(rows: usize) -> usize {
+    static MOST: OnceLock<usize> = OnceLock::new();
+    let most = *MOST.get_or_init(|| {
+        let asked = std::env::var("LIYAB_SENSE_THREADS").ok().and_then(|text| text.trim().parse::<usize>().ok());
+        let processors = std::thread::available_parallelism().map_or(1, |count| count.get());
+        asked.unwrap_or(4).clamp(1, processors.max(1))
+    });
+    (rows / 16).clamp(1, most)
+}
+
+/// Does `work` on each share of `out` (so many numbers a share, the last one perhaps
+/// shorter), telling it which share it is: on this thread when there is one share, and with a
+/// thread more for every further share.
+fn shared<W: Fn(usize, &mut [f32]) + Sync>(out: &mut [f32], a_share: usize, work: W) {
+    let mut shares = out.chunks_mut(a_share.max(1)).enumerate();
+    let Some((first, mine)) = shares.next() else {
+        return;
+    };
+    std::thread::scope(|scope| {
+        for (index, theirs) in shares {
+            let work = &work;
+            scope.spawn(move || work(index, theirs));
+        }
+        work(first, mine);
+    });
 }
 
 impl Linear {
@@ -219,13 +305,24 @@ impl Linear {
     fn apply(&self, x: &[f32], rows: usize) -> Vec<f32> {
         let outputs = self.bias.len();
         let mut y = vec![0.0; rows * outputs];
-        for (output, weights) in self.weight.chunks_exact(self.inputs).enumerate() {
-            let bias = self.bias[output];
-            for row in 0..rows {
-                y[row * outputs + output] = bias + dot(weights, &x[row * self.inputs..(row + 1) * self.inputs]);
+        self.fill(x, &mut y, outputs, 0);
+        y
+    }
+
+    /// Every row of `x` times the weights, plus the bias, into `y`, whose rows are `stride`
+    /// numbers long: the result goes into each row from `offset` on. Sixteen rows are taken
+    /// at a time, so that they stay in the processor's nearest memory while every row of
+    /// weights passes over them.
+    fn fill(&self, x: &[f32], y: &mut [f32], stride: usize, offset: usize) {
+        const TOGETHER: usize = 16;
+        for (block, into) in x.chunks(TOGETHER * self.inputs).zip(y.chunks_mut(TOGETHER * stride)) {
+            for (output, weights) in self.weight.chunks_exact(self.inputs).enumerate() {
+                let bias = self.bias[output];
+                for (row, values) in block.chunks_exact(self.inputs).enumerate() {
+                    into[row * stride + offset + output] = bias + dot(weights, values);
+                }
             }
         }
-        y
     }
 }
 
@@ -264,10 +361,36 @@ fn erf(x: f64) -> f64 {
     }
 }
 
+/// GELU: x times the share of a normal curve below x.
+fn gelu_of(x: f64) -> f64 {
+    0.5 * x * (1.0 + erf(x / std::f64::consts::SQRT_2))
+}
+
+/// GELU of every number, read from a table: a reading works it out more than a million
+/// times. The table holds it from -8 to 8 in steps of 1/512, and a straight line between two
+/// entries is within 5e-7 of it. Below -8 it is nought and above 8 it is x, to within 1e-13.
 fn gelu(values: &mut [f32]) {
+    const REACH: f32 = 8.0;
+    const STEPS: f32 = 512.0;
+    static TABLE: OnceLock<Vec<f32>> = OnceLock::new();
+    let table = TABLE.get_or_init(|| {
+        (0..=(2.0 * REACH * STEPS) as usize)
+            .map(|index| gelu_of(f64::from(index as f32 / STEPS - REACH)) as f32)
+            .collect()
+    });
     for value in values {
-        let x = f64::from(*value);
-        *value = (0.5 * x * (1.0 + erf(x / std::f64::consts::SQRT_2))) as f32;
+        let x = *value;
+        *value = if x <= -REACH {
+            0.0
+        } else if x >= REACH {
+            x
+        } else {
+            // The place in the table is worked out in f64: in f32 it would be a thousandth
+            // of a step off, which is more than the straight line is.
+            let place = (f64::from(x) + f64::from(REACH)) * f64::from(STEPS);
+            let index = (place as usize).min(table.len() - 2);
+            table[index] + (table[index + 1] - table[index]) * (place - index as f64) as f32
+        };
     }
 }
 
@@ -604,7 +727,9 @@ impl Encoder {
         Some(classifier.apply(&first, 1)[0])
     }
 
-    /// The numbers of every word piece after the last layer, a row of 384 for each.
+    /// The numbers of every word piece after the last layer, a row of 384 for each. A long
+    /// text is read by several threads: each takes a share of the rows, since every step but
+    /// the attention is the work of one row, and in the attention each row only reads the others.
     fn hidden(&self, ids: &[u32], kinds: &[u32]) -> Vec<f32> {
         let rows = ids.len();
         let width = WIDTH;
@@ -621,48 +746,71 @@ impl Encoder {
         self.first_norm.apply(&mut x, self.epsilon);
         let size = width / self.heads;
         let scale = 1.0 / (size as f32).sqrt();
+        // The rows each thread takes.
+        let share = rows.div_ceil(workers(rows));
         for layer in &self.layers {
-            let query = layer.query.apply(&x, rows);
-            let key = layer.key.apply(&x, rows);
-            let value = layer.value.apply(&x, rows);
+            // What each row asks for, answers to and carries: three rows of 384 side by side.
+            let (asks, answers, carries) = (0, width, 2 * width);
+            let triple = 3 * width;
+            let mut read = vec![0.0f32; rows * triple];
+            shared(&mut read, share * triple, |index, part| {
+                let from = &x[index * share * width..][..part.len() / 3];
+                layer.query.fill(from, part, triple, asks);
+                layer.key.fill(from, part, triple, answers);
+                layer.value.fill(from, part, triple, carries);
+            });
+            // The attention: in each of its heads a row takes from every row what that row
+            // carries, the more the better that row answers what this one asks for.
             let mut context = vec![0.0f32; rows * width];
-            let mut weights = vec![0.0f32; rows];
-            for head in 0..self.heads {
-                let part = head * size..(head + 1) * size;
-                for row in 0..rows {
-                    let asked = &query[row * width..][part.clone()];
-                    let mut most = f32::NEG_INFINITY;
-                    for (other, weight) in weights.iter_mut().enumerate() {
-                        *weight = dot(asked, &key[other * width..][part.clone()]) * scale;
-                        most = most.max(*weight);
-                    }
-                    let mut total = 0.0;
-                    for weight in weights.iter_mut() {
-                        *weight = (*weight - most).exp();
-                        total += *weight;
-                    }
-                    let out = &mut context[row * width..][part.clone()];
-                    for (other, weight) in weights.iter().enumerate() {
-                        let share = weight / total;
-                        for (into, from) in out.iter_mut().zip(&value[other * width..][part.clone()]) {
-                            *into += share * from;
+            shared(&mut context, share * width, |index, part| {
+                let mut weights = vec![0.0f32; rows];
+                for (local, out) in part.chunks_exact_mut(width).enumerate() {
+                    let row = index * share + local;
+                    for head in 0..self.heads {
+                        let at = head * size;
+                        let asked = &read[row * triple + asks + at..][..size];
+                        let mut most = f32::NEG_INFINITY;
+                        for (other, weight) in weights.iter_mut().enumerate() {
+                            *weight = dot(asked, &read[other * triple + answers + at..][..size]) * scale;
+                            most = most.max(*weight);
+                        }
+                        let mut total = 0.0;
+                        for weight in weights.iter_mut() {
+                            *weight = (*weight - most).exp();
+                            total += *weight;
+                        }
+                        let out = &mut out[at..at + size];
+                        for (other, weight) in weights.iter().enumerate() {
+                            let portion = weight / total;
+                            for (into, from) in out.iter_mut().zip(&read[other * triple + carries + at..][..size]) {
+                                *into += portion * from;
+                            }
                         }
                     }
                 }
-            }
-            let mut attended = layer.out.apply(&context, rows);
-            for (into, from) in attended.iter_mut().zip(&x) {
-                *into += from;
-            }
-            layer.after_attention.apply(&mut attended, self.epsilon);
-            let mut widened = layer.widen.apply(&attended, rows);
-            gelu(&mut widened);
-            let mut narrowed = layer.narrow.apply(&widened, rows);
-            for (into, from) in narrowed.iter_mut().zip(&attended) {
-                *into += from;
-            }
-            layer.after_widening.apply(&mut narrowed, self.epsilon);
-            x = narrowed;
+            });
+            // The rest of the layer, row by row: what was attended to is added to the row,
+            // then a wider layer and back, added again.
+            let wide = layer.widen.bias.len();
+            let mut next = vec![0.0f32; rows * width];
+            shared(&mut next, share * width, |index, part| {
+                let from = index * share * width..index * share * width + part.len();
+                let mut attended = vec![0.0f32; part.len()];
+                layer.out.fill(&context[from.clone()], &mut attended, width, 0);
+                for (into, before) in attended.iter_mut().zip(&x[from]) {
+                    *into += before;
+                }
+                layer.after_attention.apply(&mut attended, self.epsilon);
+                let mut widened = vec![0.0f32; part.len() / width * wide];
+                layer.widen.fill(&attended, &mut widened, wide, 0);
+                gelu(&mut widened);
+                layer.narrow.fill(&widened, part, width, 0);
+                for (into, before) in part.iter_mut().zip(&attended) {
+                    *into += before;
+                }
+                layer.after_widening.apply(part, self.epsilon);
+            });
+            x = next;
         }
         x
     }
@@ -710,6 +858,13 @@ pub fn checker() -> Option<&'static Encoder> {
             .filter(|network| network.classifier.is_some())
     })
     .as_ref()
+}
+
+/// Round 15: a network read from a file that is named, for study and for checks from outside
+/// (`liyab-check check-each --checker FILE`). The file is kept for as long as the program runs.
+pub fn open(path: &std::path::Path) -> Result<Encoder, String> {
+    let bytes = std::fs::read(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    Encoder::read(Box::leak(bytes.into_boxed_slice()))
 }
 
 /// The numbers of every declared question, and whose question each is.
@@ -864,6 +1019,55 @@ mod tests {
         assert_eq!(words("25°C x²"), ["25°c", "x²"]);
         assert_eq!(words("\u{200b}zero\u{feff}width"), ["zerowidth"]);
         assert_eq!(words("board.led.toggle()"), ["board", ".", "led", ".", "toggle", "(", ")"]);
+    }
+
+    #[test]
+    fn the_wide_sum_is_the_plain_sum() {
+        // Lengths that are and are not whole eights and thirty-twos: a head of the attention
+        // (32), a row (384), a wide row (1536), and odd ones.
+        for length in [0usize, 1, 7, 8, 9, 31, 32, 33, 47, 384, 1536, 1541] {
+            let a: Vec<f32> = (0..length).map(|index| ((index * 37 % 101) as f32 - 50.0) / 64.0).collect();
+            let b: Vec<f32> = (0..length).map(|index| ((index * 53 % 89) as f32 - 44.0) / 32.0).collect();
+            let exact: f64 = a.iter().zip(&b).map(|(x, y)| f64::from(*x) * f64::from(*y)).sum();
+            let size: f64 = a.iter().zip(&b).map(|(x, y)| (f64::from(*x) * f64::from(*y)).abs()).sum();
+            let allowed = 1e-5 * size + 1e-6;
+            assert!((f64::from(dot_plain(&a, &b)) - exact).abs() <= allowed, "plain, {length}");
+            assert!((f64::from(dot(&a, &b)) - exact).abs() <= allowed, "as this processor does it, {length}");
+        }
+    }
+
+    #[test]
+    fn the_table_of_gelu_is_close() {
+        let mut worst = 0.0f64;
+        let mut values: Vec<f32> = (-9000..=9000).map(|index| index as f32 / 997.0).collect();
+        let asked = values.clone();
+        gelu(&mut values);
+        for (x, got) in asked.iter().zip(&values) {
+            worst = worst.max((f64::from(*got) - gelu_of(f64::from(*x))).abs());
+        }
+        assert!(worst < 1e-6, "{worst}");
+        let mut ends = [-8.0f32, 8.0, -100.0, 100.0, 0.0, f32::NAN];
+        gelu(&mut ends);
+        assert_eq!(&ends[..5], &[0.0, 8.0, 0.0, 100.0, 0.0]);
+        assert!(ends[5].is_nan());
+    }
+
+    #[test]
+    fn rows_are_shared_out_whole() {
+        // Every share is told which it is, and together they cover everything once.
+        for (length, a_share) in [(0usize, 4usize), (10, 4), (12, 4), (3, 8), (9, 1)] {
+            let mut out = vec![0.0f32; length];
+            shared(&mut out, a_share, |index, part| {
+                for (place, value) in part.iter_mut().enumerate() {
+                    *value += (index * a_share + place) as f32 + 1.0;
+                }
+            });
+            let want: Vec<f32> = (0..length).map(|place| place as f32 + 1.0).collect();
+            assert_eq!(out, want, "{length} in shares of {a_share}");
+        }
+        assert_eq!(workers(1), 1);
+        assert_eq!(workers(15), 1);
+        assert!(workers(128) >= 1 && workers(128) <= 4);
     }
 
     #[test]

@@ -1,13 +1,14 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 19 December 2026, 15:00: not ready.** What is done and proven: Get ready (Gate 1) and the Store
+**Status, 20 December 2026, 06:30: not ready.** What is done and proven: Get ready (Gate 1) and the Store
 package (Gate 2) on a clean Windows in Windows Sandbox, the listing, privacy policy and notices drafted
 (Gate 3), the owner's gate for Lia set (Gate 4: at least 90 to 95% of her answers right), and the full
-verification of this code: run `20261219-095704` passed every stage. The run before it found a fault a
-student would have met (an OLED and a BME280 in one sketch could not be built), now fixed in the lock
-files. Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia`. Still missing: Lia
-meeting her gate (Round 14, which needs a set of learners' questions, below), the App Certification Kit,
-and the owner's steps in Partner Center.
+verification of the code of 19 December: run `20261219-095704` passed every stage. Rounds 7 to 15 and
+Gates 1 to 3 are committed on `curriculum-and-lia`. Still missing: Lia meeting her gate, the App
+Certification Kit, and the owner's steps in Partner Center. Rounds 14 and 15 each built a way to hold her
+answers back (a sentence encoder, then a note checker) and neither was adopted. What holds her back now is
+not the judge but how few public questions her notes answer, and that is a decision for the owner (Gate 4,
+below).
 
 Sources for the Store rules: [Microsoft Store Policies 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)
 and [MSI/EXE package requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements),
@@ -187,6 +188,33 @@ test and gives 58 to 66%. No candidate was frozen; the 663 sealed questions stay
 **Next, Round 15:** a note checker trained by distillation ("does this note answer this question?"), more notes
 for the questions learners ask most, then the sealed run. If the encoder ships, the program grows by 45 MB.
 
+**Round 15, result (20 December, 06:20, [study 25](research/25-lia-note-checker.md)).** A small network was
+taught to judge whether a note answers a question, from 2,296 questions written out of the notes' own words
+and from the graded development answers; it runs in Rust with PyTorch's numbers. On the 678 development
+questions, each scored by a checker that never saw it, its surest judgements are right (16 notes of 16), but at
+the bar its rule gives it keeps 11 answers in 678, one of them among the 154 questions sampled the way the
+sealed ones were, and 32 of the 59 earlier tests fail: it turns down what students ask in the window. No
+candidate was frozen and the 663 sealed questions stay unread. Nothing of it ships; she answers as in Round 13.
+
+**Where the gate stands, and a decision for the owner.** Of the questions people post, a note of hers answers
+one in five, and she picks that note one time in five. So on public questions she can be right at best about
+once in 25 questions today, and the rules that are right nine times in ten answer about one question in 77.
+Sixty such answers would need about 4,600 sealed questions; 663 are sealed, and the same rules of collecting
+can give perhaps 2,000 more. Two ways on, which can go together:
+
+1. *Keep the gate as it is.* Then Lia needs many more notes for what people ask and a better choice of note:
+   several rounds of work, each ending in a sealed run.
+2. *Take the count of 60 on questions from the course.* Classmates write questions from the course list (about
+   250 questions from ten people would do), sealed and graded the same way; the 90% stands. The public
+   questions stay as a second check on what she says when asked beyond the course, reported with the count they
+   give. This is the first choice of `scratch/round14/learner-questions-plan.md`, and these are the questions a
+   tutor inside a course is for.
+
+Either way Round 16 starts from what Round 15 found afterwards: the nearness of Round 14 and the checker err in
+different places, and "near a question the note declares, or the checker is sure" kept 32 right answers of 33
+on development questions. That rule is written down before new questions are collected, and measured first on
+a development pool sampled exactly as the sealed set was.
+
 ## Gate 5. Checks only a person can do
 
 - Watch the intro and the full-screen start on this PC and on one other.
@@ -201,6 +229,8 @@ Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` as `c090a6
 `20261219-095704` passed), and a clean checkout of that commit builds (14 min, the lock tests pass; without
 the voice bank, which is not in Git by design). Not pushed. Round 14's record, the encoder and the declared
 questions followed on 20 December with the gate off (quick run `20261220-003129`; she answers as in Round 13).
+Round 15's record, the checker's code and the faster forward pass followed the same morning, again with the
+gate off (quick run `20261220-063438`).
 Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
 it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
 tag `v0.1.0`, make the package from the tag.
@@ -211,11 +241,13 @@ tag `v0.1.0`, make the package from the tag.
 - Putting the repository on GitHub (push), so that the privacy policy has its public address.
 - Running the App Certification Kit as administrator (Gate 2), or letting it be run.
 - The age rating questionnaire, and submitting the package.
+- Deciding what the count of 60 in Gate 4 is taken on, and asking classmates for questions if it is the
+  course's (Gate 4, 20 December).
 - Done on 19 December: Windows Sandbox turned on; the Lia gate set (at least 90 to 95%).
 
 ## Order of work
 
-Gates 1 to 3 are done as far as this computer allows, verified and committed. Round 14 measured, no candidate.
-Next: Round 15 for Gate 4 (the note checker, more notes, the sealed run); the App Certification Kit and the
-Partner Center steps with the owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5;
-Gate 6 last.
+Gates 1 to 3 are done as far as this computer allows, verified and committed. Rounds 14 and 15 measured, no
+candidate. Next: the owner's decision on the count of Gate 4; Round 16 (the rule of two signals, a development
+pool sampled as the sealed set was, more notes); the App Certification Kit and the Partner Center steps with the
+owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5; Gate 6 last.

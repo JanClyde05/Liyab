@@ -1,0 +1,482 @@
+{
+ "syntax": {
+  "yes": [
+   "what are the basic symbols in rust code",
+   "what do curly braces and semicolons do in rust",
+   "give me a quick overview of rust syntax"
+  ],
+  "no": [
+   "how do I write a generic function with trait bounds",
+   "what does the turbofish ::<> mean",
+   "how do I write a macro_rules macro"
+  ]
+ },
+ "variables": {
+  "yes": [
+   "how do I make a variable in rust",
+   "do I have to write the type of a variable",
+   "what does let do"
+  ],
+  "no": [
+   "how much RAM does a variable use on my chip",
+   "can I make a global variable in rust",
+   "how do I share a variable between two tasks"
+  ]
+ },
+ "mutability": {
+  "yes": [
+   "why does rust say cannot assign twice",
+   "how do I let a variable change later",
+   "what happens if I leave out mut"
+  ],
+  "no": [
+   "how do I change a value inside an interrupt handler",
+   "what is interior mutability with Cell",
+   "why can't I borrow mutably twice"
+  ]
+ },
+ "shadowing": {
+  "yes": [
+   "can I declare a variable with the same name again",
+   "why would I reuse a name with let",
+   "what happens to the old value when I shadow it"
+  ],
+  "no": [
+   "what is the difference between shadowing and mut in terms of memory",
+   "can I shadow a function parameter inside a closure",
+   "why does clippy warn about shadowing"
+  ]
+ },
+ "scope": {
+  "yes": [
+   "why is my variable gone after the loop",
+   "where does a variable stop existing",
+   "what happens to a value at the closing brace"
+  ],
+  "no": [
+   "how do I keep a value alive between calls of a function",
+   "what is a lifetime parameter",
+   "how do modules control visibility with pub"
+  ]
+ },
+ "constants": {
+  "yes": [
+   "when should I use const instead of let",
+   "what is the difference between const and static",
+   "how do I declare a fixed pin number"
+  ],
+  "no": [
+   "how do I change a static mut safely",
+   "can a const be computed by a function at compile time",
+   "where does the linker put static data"
+  ]
+ },
+ "types": {
+  "yes": [
+   "what types does rust have for numbers and text",
+   "what is bool and char in rust",
+   "does rust guess the type for me"
+  ],
+  "no": [
+   "how do I make my own type alias",
+   "what is a trait object",
+   "how big is a struct in memory"
+  ]
+ },
+ "integers": {
+  "yes": [
+   "how big a number fits in a u8",
+   "what is the difference between u32 and i32",
+   "what is usize used for"
+  ],
+  "no": [
+   "how do I store a 128 bit number",
+   "how do I convert an integer to a string",
+   "how do I read a 16 bit value from two bytes"
+  ]
+ },
+ "overflow": {
+  "yes": [
+   "what happens when a u8 goes past 255",
+   "why did my program panic when adding",
+   "how do I stop a counter from overflowing"
+  ],
+  "no": [
+   "how do I detect overflow in floating point math",
+   "what happens to millis after 49 days on arduino",
+   "how do I add big numbers without losing precision"
+  ]
+ },
+ "casting": {
+  "yes": [
+   "how do I convert a u8 to a u32",
+   "is it safe to use as to cast numbers",
+   "what does try_from do"
+  ],
+  "no": [
+   "how do I convert a float to a string with two decimals",
+   "how do I parse a number from text",
+   "how do I cast a pointer to a struct"
+  ]
+ },
+ "floats": {
+  "yes": [
+   "is using f32 slow on a microcontroller",
+   "should I use floats for temperature",
+   "how do I avoid floating point on a small chip"
+  ],
+  "no": [
+   "how do I compare two floats for equality",
+   "why is 0.1 plus 0.2 not exactly 0.3",
+   "does the ESP32 have a floating point unit"
+  ]
+ },
+ "division": {
+  "yes": [
+   "why does 7 divided by 2 give 3",
+   "what does the percent sign do in rust",
+   "how do I keep precision when dividing integers"
+  ],
+  "no": [
+   "how do I divide by zero safely",
+   "how do I round a division up",
+   "how do I do fixed point math"
+  ]
+ },
+ "bool": {
+  "yes": [
+   "how do I write and, or and not in rust",
+   "can I use 0 as false in an if",
+   "what is a bool"
+  ],
+  "no": [
+   "how do I store eight flags in one byte",
+   "how do I toggle a boolean atomically",
+   "how do I read a button into a bool"
+  ]
+ },
+ "comparison": {
+  "yes": [
+   "what is the difference between = and == in rust",
+   "how do I check if two values are not equal",
+   "how do I write less than or equal"
+  ],
+  "no": [
+   "how do I compare two floats safely",
+   "how do I compare strings ignoring case",
+   "how do I sort a list of numbers"
+  ]
+ },
+ "if": {
+  "yes": [
+   "how do I write an if else in rust",
+   "does an if condition need brackets",
+   "can an if give back a value"
+  ],
+  "no": [
+   "how do I write a switch statement with ranges",
+   "how do I avoid nested ifs",
+   "what is the ternary operator in rust"
+  ]
+ },
+ "loop": {
+  "yes": [
+   "why does main end in a loop",
+   "how do I repeat something forever in rust",
+   "what is the rust version of arduino loop()"
+  ],
+  "no": [
+   "how do I measure how many times my loop runs per second",
+   "why is my loop too slow",
+   "how do I make a loop run every 10 ms exactly"
+  ]
+ },
+ "while": {
+  "yes": [
+   "how do I wait until a button is pressed",
+   "when does a while loop stop",
+   "why does my while loop never end"
+  ],
+  "no": [
+   "how do I add a timeout to a while loop",
+   "what is the difference between while and do while",
+   "how do I wait without blocking other code"
+  ]
+ },
+ "for": {
+  "yes": [
+   "how do I count from 0 to 9 in rust",
+   "how do I loop over an array",
+   "does 0..10 include 10"
+  ],
+  "no": [
+   "how do I loop backwards over a range",
+   "how do I loop with a step of 2",
+   "how do I iterate over two arrays at once"
+  ]
+ },
+ "break": {
+  "yes": [
+   "how do I leave a loop early",
+   "what does continue do",
+   "can a loop return a value"
+  ],
+  "no": [
+   "how do I break out of two nested loops",
+   "how do I stop a running task",
+   "how do I exit the program"
+  ]
+ },
+ "functions": {
+  "yes": [
+   "how do I write a function in rust",
+   "how do I give a function parameters",
+   "how does a function return a value"
+  ],
+  "no": [
+   "how do I pass a function as a parameter",
+   "how do I write a recursive function",
+   "how do I call a C function from rust"
+  ]
+ },
+ "return": {
+  "yes": [
+   "do I need the return keyword",
+   "why does the compiler say expected value found ()",
+   "how do I return from a function early"
+  ],
+  "no": [
+   "how do I return two values",
+   "how do I return a reference from a function",
+   "how do I return an error"
+  ]
+ },
+ "semicolon": {
+  "yes": [
+   "why does the last line have no semicolon",
+   "what is the difference between a statement and an expression",
+   "when do I leave out the semicolon"
+  ],
+  "no": [
+   "why does rust need semicolons at all",
+   "how do I put two statements on one line",
+   "what does a semicolon after a struct mean"
+  ]
+ },
+ "unit": {
+  "yes": [
+   "what is () in rust",
+   "what does rust use instead of void",
+   "why did I get () instead of a number"
+  ],
+  "no": [
+   "what is a zero sized type",
+   "what is the never type used for in matches",
+   "how do I return nothing from a closure"
+  ]
+ },
+ "never": {
+  "yes": [
+   "what does -> ! mean",
+   "why must main never return on a microcontroller",
+   "what is the exclamation mark after the arrow"
+  ],
+  "no": [
+   "what happens if my embedded program panics",
+   "how do I reset the chip from code",
+   "how do I exit main in a std program"
+  ]
+ },
+ "tuples": {
+  "yes": [
+   "what is a tuple",
+   "how do I return two things from a function",
+   "how do I get the parts of a tuple"
+  ],
+  "no": [
+   "when should I use a struct instead of a tuple",
+   "how do I compare two tuples",
+   "what is a tuple struct"
+  ]
+ },
+ "arrays": {
+  "yes": [
+   "how do I make an array in rust",
+   "what happens if I read past the end of an array",
+   "is the size of an array fixed"
+  ],
+  "no": [
+   "how do I make an array grow",
+   "how do I sort an array",
+   "how do I make a two dimensional array"
+  ]
+ },
+ "slices": {
+  "yes": [
+   "what is a slice",
+   "how do I pass an array of any length to a function",
+   "why are buffers passed as slices"
+  ],
+  "no": [
+   "how do I split a slice in two",
+   "how do I copy one slice into another",
+   "how do I search a slice for a value"
+  ]
+ },
+ "strings": {
+  "yes": [
+   "what is the difference between str and String",
+   "can I use String on a microcontroller",
+   "how do I build text without a heap"
+  ],
+  "no": [
+   "how do I split a string by commas",
+   "how do I convert a string to uppercase",
+   "how do I format a float into a string"
+  ]
+ },
+ "char": {
+  "yes": [
+   "what is a char in rust",
+   "why is a char four bytes",
+   "how do I get the byte of a letter"
+  ],
+  "no": [
+   "how do I convert a char to a digit",
+   "how do I check if a char is a letter",
+   "how do I compare two chars ignoring case"
+  ]
+ },
+ "format": {
+  "yes": [
+   "what is the difference between {} and {:?}",
+   "how do I print a number in hex",
+   "how do I pad a number with zeros in println"
+  ],
+  "no": [
+   "how do I print to the serial monitor on an esp32",
+   "how do I implement Display for my struct",
+   "how do I print without a newline"
+  ]
+ },
+ "structs": {
+  "yes": [
+   "what is a struct",
+   "how do I group related values together",
+   "how do I read a field of a struct"
+  ],
+  "no": [
+   "how do I give a struct a default value",
+   "how do I copy a struct",
+   "how do I print a struct"
+  ]
+ },
+ "methods": {
+  "yes": [
+   "how do I add a method to a struct",
+   "what is impl in rust",
+   "does rust have classes"
+  ],
+  "no": [
+   "what is a trait and how do I implement it",
+   "how do I make a private method",
+   "how do I call a method on a trait object"
+  ]
+ },
+ "self": {
+  "yes": [
+   "what is &self",
+   "why does a method need &mut self",
+   "what is the difference between self and Self"
+  ],
+  "no": [
+   "how do I return self from a method for chaining",
+   "what is Box<Self>",
+   "how do I use self in a closure"
+  ]
+ },
+ "enums": {
+  "yes": [
+   "what is an enum",
+   "how do I write states in rust",
+   "can enum variants carry data"
+  ],
+  "no": [
+   "how do I convert an enum to a number",
+   "how do I iterate over all enum variants",
+   "how do I print the name of an enum variant"
+  ]
+ },
+ "match": {
+  "yes": [
+   "how does match work",
+   "what is the rust version of switch",
+   "what does the underscore arm mean"
+  ],
+  "no": [
+   "how do I match on a string",
+   "how do I match a range of numbers",
+   "what are match guards"
+  ]
+ },
+ "option": {
+  "yes": [
+   "what is Option",
+   "does rust have null",
+   "what does None mean"
+  ],
+  "no": [
+   "how do I convert an Option to a Result",
+   "how do I chain options with and_then",
+   "how do I get a default from an Option"
+  ]
+ },
+ "result": {
+  "yes": [
+   "what is Result",
+   "does rust have exceptions",
+   "what is Ok and Err"
+  ],
+  "no": [
+   "how do I make my own error type",
+   "how do I combine errors from different crates",
+   "how do I log an error on the serial port"
+  ]
+ },
+ "question-mark": {
+  "yes": [
+   "what does the question mark operator do",
+   "why can't I use ? in main",
+   "how do I pass an error up"
+  ],
+  "no": [
+   "how do I convert an error type with From",
+   "how do I use ? with Option and Result together",
+   "how do I add context to an error"
+  ]
+ },
+ "unwrap": {
+  "yes": [
+   "what does unwrap do",
+   "why did unwrap crash my program",
+   "what can I use instead of unwrap"
+  ],
+  "no": [
+   "how do I print a backtrace when unwrap panics",
+   "what does unwrap_or_else take",
+   "how do I handle a panic on an embedded board"
+  ]
+ },
+ "if-let": {
+  "yes": [
+   "what is if let",
+   "how do I act only when an Option has a value",
+   "what does while let do"
+  ],
+  "no": [
+   "what is let else",
+   "how do I match two options at once",
+   "how do I use if let with a Result error"
+  ]
+ }
+}

@@ -144,6 +144,12 @@ impl Note {
     pub fn voice(&self) -> String {
         format!("ask/{}", self.id)
     }
+
+    /// Round 15: what the note checker reads of this note: its title and what she says, as
+    /// the checker was trained on them (`note_text` in `docs/research/round15/train_checker.py`).
+    pub fn checked_text(&self) -> String {
+        format!("{}. {}", self.title, self.say)
+    }
 }
 
 #[derive(Deserialize)]

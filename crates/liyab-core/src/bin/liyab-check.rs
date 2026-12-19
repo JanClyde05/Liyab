@@ -41,6 +41,12 @@
 //! liyab-check declared FILE              works out the numbers of every declared question
 //!                                        into FILE: crates/liyab-core/answers/declared.bin;
 //!                                        with --texts, prints the declared questions
+//! liyab-check check-each FILE [--checker FILE] [--pieces]
+//!                                        what the note checker makes of each pair in FILE, a
+//!                                        line of JSON each: a question, and the id of a note
+//!                                        or a passage (Round 15). --checker names a checker
+//!                                        other than the one this Liyab was built with;
+//!                                        --pieces also prints the word pieces it read
 //! liyab-check ask-lines [FILE]           every line she speaks in Ask that is no step of a
 //!                                        lesson, for the tool that records her voice
 //! liyab-check marks [--board ID]         the words each step of each lesson marks in the
@@ -1241,6 +1247,47 @@ fn declared(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
+/// Round 15: what the note checker makes of each pair in a file, a line of JSON each: a
+/// `question`, and either the `note` it is checked against, by its id, or a `passage`. For
+/// each it prints the number (above zero: the note answers), how many word pieces were read
+/// and how long it took. One program reads the checker once for all of them.
+fn check_each(args: &[String]) -> Result<bool, String> {
+    use liyab_core::{answers, sense};
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("check-each wants a file of pairs, a line of JSON each")?;
+    let pairs = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let named;
+    let checker: &sense::Encoder = match argument(args, "--checker") {
+        Some(path) => {
+            named = sense::open(std::path::Path::new(&path))?;
+            &named
+        }
+        None => sense::checker().ok_or("this Liyab has no note checker: name one with --checker FILE")?,
+    };
+    let with_pieces = args.iter().any(|word| word == "--pieces");
+    for line in pairs.lines().map(str::trim).filter(|line| !line.is_empty()) {
+        let pair: serde_json::Value = serde_json::from_str(line).map_err(|error| format!("{line}: {error}"))?;
+        let question = pair["question"].as_str().ok_or("a pair without a question")?;
+        let passage = match (pair["note"].as_str(), pair["passage"].as_str()) {
+            (Some(id), _) => answers::find(id).ok_or_else(|| format!("{id} is not a note"))?.checked_text(),
+            (None, Some(passage)) => passage.to_string(),
+            (None, None) => return Err("a pair wants a note or a passage".into()),
+        };
+        let started = std::time::Instant::now();
+        let score = checker.check(question, &passage).ok_or("the network named is not a checker")?;
+        let took = started.elapsed();
+        let (ids, _) = checker.pair(question, &passage, sense::CHECKED_PIECES);
+        let mut report = serde_json::json!({"question": question, "note": pair["note"], "score": score, "pieces": ids.len(), "ms": took.as_secs_f64() * 1000.0});
+        if with_pieces {
+            report["ids"] = serde_json::json!(ids);
+        }
+        println!("{report}");
+    }
+    Ok(true)
+}
+
 /// What Lia answers to a question, printed as the window lays it out.
 fn ask(args: &[String]) -> Result<bool, String> {
     use liyab_core::tutor::{self, Context};
@@ -1368,6 +1415,7 @@ fn main() -> ExitCode {
         Some("ask-each") => ask_each(&args),
         Some("sense") => sense(&args),
         Some("declared") => declared(&args),
+        Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
@@ -1383,7 +1431,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] | sense QUESTION [--top N] | declared FILE | declared --texts | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] | sense QUESTION [--top N] | declared FILE | declared --texts | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

@@ -1,0 +1,542 @@
+{
+ "how-light-on": {
+  "yes": [
+   "how do I turn on the led on my board",
+   "how do I switch the onboard light off",
+   "what does board.led.toggle do"
+  ],
+  "no": [
+   "how do I control the led brightness",
+   "how do I turn on an led on pin 5 of an arduino",
+   "why does my onboard led not light on an esp32-s3"
+  ]
+ },
+ "how-blink-times": {
+  "yes": [
+   "how do I blink an led three times",
+   "how do I repeat something a number of times",
+   "what does the underscore in a for loop mean"
+  ],
+  "no": [
+   "how do I blink forever without delay",
+   "how do I blink two leds at different rates",
+   "how do I count blinks with an interrupt"
+  ]
+ },
+ "how-color": {
+  "yes": [
+   "how do I set the color of the board's light",
+   "what numbers does color take",
+   "how do I know if my board has a color led"
+  ],
+  "no": [
+   "how do I fade between two colors",
+   "how do I convert hsv to rgb",
+   "how do I control a strip of 60 leds"
+  ]
+ },
+ "how-wait": {
+  "yes": [
+   "how do I wait one second",
+   "what does wait_ms do",
+   "how do I pause my program"
+  ],
+  "no": [
+   "how do I wait for a sensor to be ready",
+   "how do I wait 100 microseconds exactly",
+   "how do I wait in an async task"
+  ]
+ },
+ "how-every": {
+  "yes": [
+   "how do I do something every second without stopping",
+   "what is Every in liyab",
+   "how do I keep a rhythm and still read a button"
+  ],
+  "no": [
+   "how do I run a task at 3 am every day",
+   "how do I make two Every timers stay in sync",
+   "how accurate is Every over a day"
+  ]
+ },
+ "how-count-presses": {
+  "yes": [
+   "how do I count button presses",
+   "why does my counter start again at zero",
+   "how do I add one each time the button is pressed"
+  ],
+  "no": [
+   "how do I save the count when the power goes off",
+   "how do I count presses with an interrupt",
+   "how do I reset the counter with a long press"
+  ]
+ },
+ "how-toggle-on-press": {
+  "yes": [
+   "how do I make a button toggle the led",
+   "why does my light flicker when I hold the button",
+   "what is the difference between is_pressed and was_pressed"
+  ],
+  "no": [
+   "how do I toggle a relay with a touch sensor",
+   "how do I toggle two lights with two buttons",
+   "how do I remember the light state after reset"
+  ]
+ },
+ "how-held": {
+  "yes": [
+   "how do I light the led only while the button is held",
+   "how do I make the light follow the button",
+   "what does is_pressed do"
+  ],
+  "no": [
+   "how do I detect when the button is released",
+   "how do I light the led for 5 seconds after a press",
+   "how do I read a button through a shift register"
+  ]
+ },
+ "how-long-press": {
+  "yes": [
+   "how do I detect a long press",
+   "how do I tell a long press from a short one",
+   "how long is a long press"
+  ],
+  "no": [
+   "how do I detect a double click",
+   "how do I detect a long press with an interrupt",
+   "how do I make a press and hold repeat"
+  ]
+ },
+ "how-print-value": {
+  "yes": [
+   "how do I print a value with text",
+   "how do I print two values on one line",
+   "where do I see what println prints"
+  ],
+  "no": [
+   "how do I print values in a table with aligned columns",
+   "how do I print to an lcd",
+   "how do I print without a newline"
+  ]
+ },
+ "how-read-typed": {
+  "yes": [
+   "how do I make my board react to a typed command",
+   "how do I read a number typed in the serial monitor",
+   "what does heard give back"
+  ],
+  "no": [
+   "how do I read binary data from serial",
+   "how do I make a command line menu with many options",
+   "how do I read serial from another board"
+  ]
+ },
+ "how-own-led": {
+  "yes": [
+   "how do I connect my own led to a pin",
+   "how do I make a Light on a pin",
+   "what resistor goes between my led and the pin"
+  ],
+  "no": [
+   "how do I connect ten leds",
+   "how do I drive a high power led",
+   "how do I use an rgb led with four legs"
+  ]
+ },
+ "how-own-button": {
+  "yes": [
+   "how do I connect my own button",
+   "do I need a resistor for my button",
+   "how do I make a Button on a pin"
+  ],
+  "no": [
+   "how do I wire a button to wake from deep sleep",
+   "how do I connect a button with a long cable",
+   "how do I wire a 3 pin button module"
+  ]
+ },
+ "how-read-knob": {
+  "yes": [
+   "how do I read a potentiometer",
+   "how do I get a knob position from 0 to 1000",
+   "how do I wire a knob"
+  ],
+  "no": [
+   "how do I read a rotary encoder",
+   "how do I read a joystick",
+   "how do I make the knob reading more accurate"
+  ]
+ },
+ "how-scale": {
+  "yes": [
+   "what is the rust version of map",
+   "how do I turn one range into another",
+   "how do I scale a reading to a percentage"
+  ],
+  "no": [
+   "how do I map a value logarithmically",
+   "how do I map with floats",
+   "how do I make a lookup table"
+  ]
+ },
+ "how-limit": {
+  "yes": [
+   "how do I keep a number between two limits",
+   "what is the rust version of constrain",
+   "what does clamp do"
+  ],
+  "no": [
+   "how do I limit how fast a value changes",
+   "how do I limit the current to a motor",
+   "how do I wrap a value around"
+  ]
+ },
+ "how-servo-sweep": {
+  "yes": [
+   "how do I sweep a servo",
+   "how do I move a servo to 90 degrees",
+   "how should I power a servo"
+  ],
+  "no": [
+   "how do I move a servo smoothly with easing",
+   "how do I control a servo with a potentiometer",
+   "why does my servo jitter"
+  ]
+ },
+ "how-beep": {
+  "yes": [
+   "how do I make a beep",
+   "how do I play a tune on a buzzer",
+   "how do I set the pitch of a tone"
+  ],
+  "no": [
+   "how do I play an mp3",
+   "how do I play two notes at the same time",
+   "how do I make a buzzer louder"
+  ]
+ },
+ "how-measure-time": {
+  "yes": [
+   "how do I measure how long something takes",
+   "what is microsec for",
+   "how do I time a function"
+  ],
+  "no": [
+   "how do I measure the frequency of a signal",
+   "how do I make a stopwatch with a display",
+   "how do I measure time while asleep"
+  ]
+ },
+ "how-function": {
+  "yes": [
+   "how do I write a function that takes a value",
+   "how do I pass the light to a function",
+   "why do I write &mut before the light"
+  ],
+  "no": [
+   "how do I write a function with optional parameters",
+   "how do I write a function that takes any number of values",
+   "how do I make a function run in the background"
+  ]
+ },
+ "how-function-returns": {
+  "yes": [
+   "how do I make a function give back a value",
+   "what does the arrow after a function mean",
+   "why is there no semicolon on the last line"
+  ],
+  "no": [
+   "how do I return two values from a function",
+   "how do I return an error from a function",
+   "how do I return a string from a function"
+  ]
+ },
+ "how-choose": {
+  "yes": [
+   "how do I choose among several cases",
+   "how do I write else if in rust",
+   "which case wins in an else if chain"
+  ],
+  "no": [
+   "how do I write a lookup table instead of many ifs",
+   "how do I choose based on a string",
+   "how do I combine two conditions"
+  ]
+ },
+ "how-match-number": {
+  "yes": [
+   "how do I do one thing for each number",
+   "what is the switch statement in rust",
+   "what does the underscore arm do"
+  ],
+  "no": [
+   "how do I match a range of numbers",
+   "how do I match on a tuple",
+   "how do I match an enum with data"
+  ]
+ },
+ "how-list": {
+  "yes": [
+   "how do I go through a list of values",
+   "how do I loop over an array of pauses",
+   "how do I write a list in rust"
+  ],
+  "no": [
+   "how do I add to a list while the program runs",
+   "how do I find the biggest value in a list",
+   "how do I sort a list"
+  ]
+ },
+ "how-modes": {
+  "yes": [
+   "how do I step through modes with a button",
+   "how do I make a mode switch",
+   "how do I keep track of the current mode"
+  ],
+  "no": [
+   "how do I save the mode in flash",
+   "how do I show the mode on a display",
+   "how do I make a menu with two buttons"
+  ]
+ },
+ "how-average": {
+  "yes": [
+   "how do I average several readings",
+   "how do I smooth a jumpy reading",
+   "how many readings should I average"
+  ],
+  "no": [
+   "how do I make a moving average with a ring buffer",
+   "how do I use a median filter",
+   "how do I filter out spikes"
+  ]
+ },
+ "how-threshold": {
+  "yes": [
+   "how do I stop a light from flickering at a threshold",
+   "what is hysteresis",
+   "how do I switch on above one level and off below another"
+  ],
+  "no": [
+   "how do I make a thermostat with a relay and a schedule",
+   "how do I pick the hysteresis gap",
+   "how do I use a schmitt trigger input"
+  ]
+ },
+ "how-distance": {
+  "yes": [
+   "how do I measure distance with an hc-sr04",
+   "why does the distance give nothing",
+   "does the ultrasonic echo need a divider"
+  ],
+  "no": [
+   "how do I measure distance with a laser sensor",
+   "how do I make a parking sensor with a buzzer",
+   "how do I measure distances over 4 meters"
+  ]
+ },
+ "how-temperature": {
+  "yes": [
+   "how do I read a dht22",
+   "how often can I read a dht sensor",
+   "how do I get humidity"
+  ],
+  "no": [
+   "how do I read a ds18b20",
+   "how do I calibrate the humidity reading",
+   "how do I read a bme280"
+  ]
+ },
+ "how-screen": {
+  "yes": [
+   "how do I write text on an oled screen",
+   "why does my screen give nothing",
+   "how do I move the cursor on the screen"
+  ],
+  "no": [
+   "how do I draw a picture on the oled",
+   "how do I use a larger tft screen",
+   "how do I change the font size"
+  ]
+ },
+ "how-random-blink": {
+  "yes": [
+   "how do I make a random delay",
+   "how do I get a random number between two values",
+   "how do I blink at random"
+  ],
+  "no": [
+   "how do I make a random color",
+   "how do I seed the random generator",
+   "how do I pick a random item from a list"
+  ]
+ },
+ "how-fade": {
+  "yes": [
+   "how do I fade an led",
+   "how does fading work without pwm",
+   "how do I make an led dim"
+  ],
+  "no": [
+   "how do I fade an led with hardware pwm on an esp32",
+   "how do I fade 8 leds at once",
+   "how do I make the fade look smooth to the eye"
+  ]
+ },
+ "how-arithmetic": {
+  "yes": [
+   "how do I add and multiply in rust",
+   "why does 7 divided by 2 give 3",
+   "what does += do"
+  ],
+  "no": [
+   "how do I compute a square root",
+   "how do I raise a number to a power",
+   "how do I compute sine and cosine"
+  ]
+ },
+ "how-counter": {
+  "yes": [
+   "how do I count up every second and print it",
+   "why does my count reset every time round the loop",
+   "how do I make a counter"
+  ],
+  "no": [
+   "how do I count down from 10",
+   "how do I show the count on a display",
+   "how do I count events per minute"
+  ]
+ },
+ "how-rainbow": {
+  "yes": [
+   "how do I go through colors on my board's light",
+   "how do I make a list of colors",
+   "how do I make a rainbow"
+  ],
+  "no": [
+   "how do I make a smooth rainbow with hsv",
+   "how do I make a rainbow on a strip of 30 leds",
+   "how do I sync colors to music"
+  ]
+ },
+ "how-traffic-light": {
+  "yes": [
+   "how do I make a traffic light",
+   "how do I light three leds in turn",
+   "do I need a resistor for each led"
+  ],
+  "no": [
+   "how do I add a pedestrian button to the traffic light",
+   "how do I make two traffic lights at a crossing",
+   "how do I make the traffic light with a state machine and timers"
+  ]
+ },
+ "how-button-light": {
+  "yes": [
+   "how do I make a button light an led",
+   "how do I wire a button and an led",
+   "why is there a short wait in the loop"
+  ],
+  "no": [
+   "how do I make one button control three leds",
+   "how do I make the led stay on after release",
+   "how do I use an interrupt for the button"
+  ]
+ },
+ "how-blink": {
+  "yes": [
+   "how do I blink an led",
+   "how do I make the blink faster",
+   "what does toggle do in a blink"
+  ],
+  "no": [
+   "how do I blink without delay",
+   "how do I blink two leds",
+   "how do I blink in morse code"
+  ]
+ },
+ "how-once": {
+  "yes": [
+   "how do I make something happen only once",
+   "how do I stop the program after a few blinks",
+   "where do I put code that runs once"
+  ],
+  "no": [
+   "how do I run something once a day",
+   "how do I restart the program",
+   "how do I put the board to sleep after"
+  ]
+ },
+ "how-hello": {
+  "yes": [
+   "how do I print hello to the computer",
+   "how do I say hello once at start",
+   "how do I print how long the board has been running"
+  ],
+  "no": [
+   "how do I print to the serial monitor at 9600 baud",
+   "how do I print to a second serial port",
+   "how do I print unicode characters"
+  ]
+ },
+ "how-pin-high": {
+  "yes": [
+   "how do I set a pin high",
+   "what is digitalwrite in rust",
+   "what voltage is a high pin"
+  ],
+  "no": [
+   "how do I set many pins at once",
+   "how do I make a pin open drain",
+   "how fast can I switch a pin"
+  ]
+ },
+ "how-pin-read": {
+  "yes": [
+   "how do I read if a pin is high or low",
+   "what is digitalread in rust",
+   "why does a pin with a pull-up read low when the switch is closed"
+  ],
+  "no": [
+   "how do I read an analog value",
+   "how do I read a pin without a pull-up",
+   "how do I read many pins at once"
+  ]
+ },
+ "how-frame": {
+  "yes": [
+   "what does every sketch start with",
+   "where is setup and loop in a rust sketch",
+   "why are there two lines at the top"
+  ],
+  "no": [
+   "how do I split a sketch into modules",
+   "how do I add a second file to my sketch",
+   "how do I add interrupts to the frame"
+  ]
+ },
+ "how-four-bases": {
+  "yes": [
+   "how do I print a number in hex, binary, octal and decimal",
+   "does hex change the number",
+   "what does dec do"
+  ],
+  "no": [
+   "how do I parse a hex string",
+   "how do I print with leading zeros",
+   "how do I convert a number to roman numerals"
+  ]
+ },
+ "how-measure-current": {
+  "yes": [
+   "how do I measure small currents with an ina219",
+   "why does my current read zero milliamps",
+   "what is microAmps for"
+  ],
+  "no": [
+   "how do I calibrate the ina219 for a 2 amp range",
+   "how do I measure ac current",
+   "how do I measure battery capacity over time"
+  ]
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "panic": {
+  "yes": [
+   "what is a panic in rust",
+   "what happens when my embedded program panics",
+   "where do I see the line that panicked"
+  ],
+  "no": [
+   "how do I make the chip restart automatically after a panic with a watchdog",
+   "how do I catch a panic and continue",
+   "how do I reduce the size of panic messages in flash"
+  ]
+ },
+ "ownership": {
+  "yes": [
+   "what is ownership in rust",
+   "why is my variable empty after passing it to a function",
+   "why can only one part of my program own a pin"
+  ],
+  "no": [
+   "how do I share ownership with Rc",
+   "what is the difference between Rc and Arc",
+   "how do I move a value into a thread"
+  ]
+ },
+ "borrowing": {
+  "yes": [
+   "what is the difference between & and &mut",
+   "why can't I change a value while it is borrowed",
+   "how many borrows can I have at once"
+  ],
+  "no": [
+   "how do I fix cannot borrow as mutable because it is also borrowed as immutable in a loop",
+   "what is a two-phase borrow",
+   "how do I borrow two fields of a struct at the same time"
+  ]
+ },
+ "lifetimes": {
+  "yes": [
+   "what is a lifetime in rust",
+   "what does 'a mean",
+   "why does the compiler say borrowed value does not live long enough"
+  ],
+  "no": [
+   "what is lifetime elision in impl blocks",
+   "how do I store a reference in a struct with a lifetime",
+   "what is variance of lifetimes"
+  ]
+ },
+ "static-lifetime": {
+  "yes": [
+   "what does 'static mean",
+   "why does an async task need 'static",
+   "what is StaticCell for"
+  ],
+  "no": [
+   "how do I leak a Box to get a static reference",
+   "how do I make a static HashMap",
+   "why is my static not initialized at boot"
+  ]
+ },
+ "copy-clone": {
+  "yes": [
+   "what is the difference between Copy and Clone",
+   "why can't I copy a pin",
+   "why does a number keep its value after I pass it"
+  ],
+  "no": [
+   "how do I implement Clone by hand",
+   "is clone expensive for a big array",
+   "what is Cow in rust"
+  ]
+ },
+ "traits": {
+  "yes": [
+   "what is a trait in rust",
+   "how does one sensor driver work on every chip",
+   "how do I give a type a trait"
+  ],
+  "no": [
+   "what is the difference between dyn Trait and impl Trait",
+   "how do I make a trait with an associated type",
+   "what is the orphan rule"
+  ]
+ },
+ "generics": {
+  "yes": [
+   "what are generics",
+   "does using generics make my program slower",
+   "what do the angle brackets after a function name mean"
+  ],
+  "no": [
+   "how do I write a generic struct with const generics",
+   "why does my generic code make the binary bigger",
+   "how do I constrain a generic to numbers"
+  ]
+ },
+ "closures": {
+  "yes": [
+   "what is a closure",
+   "what does move before a closure do",
+   "how do I write a small function in place"
+  ],
+  "no": [
+   "how do I pass a closure to an interrupt handler",
+   "what is the difference between Fn, FnMut and FnOnce",
+   "how do I make a closure that can be called many times with FnMut"
+  ]
+ },
+ "iterators": {
+  "yes": [
+   "how do I use map and filter",
+   "how do I sum the items of an array",
+   "are iterators slower than a for loop"
+  ],
+  "no": [
+   "how do I write my own iterator",
+   "how do I iterate over a map in sorted order",
+   "what does collect need on a microcontroller"
+  ]
+ },
+ "modules": {
+  "yes": [
+   "what does use do in rust",
+   "what do the two colons in a path mean",
+   "what is a prelude"
+  ],
+  "no": [
+   "how do I split my code into several files",
+   "what is mod.rs",
+   "how do I make a workspace with several crates"
+  ]
+ },
+ "visibility": {
+  "yes": [
+   "what does pub mean",
+   "why does the compiler say a function is private",
+   "how do I make a function usable from another module"
+  ],
+  "no": [
+   "what is pub(crate)",
+   "how do I hide a struct field but keep the struct public",
+   "how do I re-export a name"
+  ]
+ },
+ "crates": {
+  "yes": [
+   "what is a crate",
+   "what is Cargo.toml for",
+   "how do I add a library to my sketch in Liyab"
+  ],
+  "no": [
+   "how do I publish a crate to crates.io",
+   "how do I use a crate from a git repository",
+   "how do I update all my dependencies"
+  ]
+ },
+ "features": {
+  "yes": [
+   "what is a cargo feature",
+   "why do chip crates have features for each chip",
+   "who sets the features for my sketch"
+  ],
+  "no": [
+   "how do I make a feature optional in my own crate",
+   "why do two features conflict",
+   "how do I list the features of a crate"
+  ]
+ },
+ "macros": {
+  "yes": [
+   "why does println have an exclamation mark",
+   "what is a macro in rust",
+   "why is println a macro and not a function"
+  ],
+  "no": [
+   "how do I write a procedural macro",
+   "how do I debug what a macro expands to",
+   "what is a declarative macro repetition"
+  ]
+ },
+ "attributes": {
+  "yes": [
+   "what does #[derive] mean",
+   "what is the hash and square bracket line in rust",
+   "what does #! at the top of a file mean"
+  ],
+  "no": [
+   "what is #[inline] for",
+   "how do I write a custom attribute",
+   "what does #[cfg(test)] do"
+  ]
+ },
+ "derive": {
+  "yes": [
+   "what does derive Debug do",
+   "how do I make my struct printable with {:?}",
+   "how do I compare two structs with =="
+  ],
+  "no": [
+   "how do I derive Default with custom values",
+   "what does derive Hash need",
+   "how do I derive serde Serialize"
+  ]
+ },
+ "entry": {
+  "yes": [
+   "what does #[entry] mean",
+   "where does my embedded program start",
+   "where do I put arduino setup code in rust"
+  ],
+  "no": [
+   "how do I run code before main",
+   "what is the reset vector",
+   "how do I write an interrupt handler with #[interrupt]"
+  ]
+ },
+ "no-std": {
+  "yes": [
+   "what does #![no_std] mean",
+   "what is missing without the standard library",
+   "what is core in rust"
+  ],
+  "no": [
+   "how do I use std on an esp32",
+   "how do I write a library that works with and without std",
+   "how do I get the time in no_std"
+  ]
+ },
+ "heapless": {
+  "yes": [
+   "what is heapless",
+   "how do I make a vector without a heap",
+   "what happens when a heapless Vec is full"
+  ],
+  "no": [
+   "how do I use a heapless HashMap",
+   "how do I convert a heapless String to a str",
+   "what is a heapless spsc queue"
+  ]
+ },
+ "vec": {
+  "yes": [
+   "can I use Vec on a microcontroller",
+   "why does Box need an allocator",
+   "why does an esp32 wifi sketch set up a heap"
+  ],
+  "no": [
+   "how big should my heap be on an esp32",
+   "how do I find a memory leak",
+   "how do I use a custom allocator"
+  ]
+ },
+ "unsafe": {
+  "yes": [
+   "what does unsafe mean in rust",
+   "does unsafe turn off all checks",
+   "why does my sketch not need unsafe"
+  ],
+  "no": [
+   "how do I write a safe wrapper around unsafe code",
+   "what is undefined behaviour",
+   "how do I use miri to check unsafe code"
+  ]
+ },
+ "static-mut": {
+  "yes": [
+   "how do I share a variable with an interrupt",
+   "why should I avoid static mut",
+   "what is an atomic for"
+  ],
+  "no": [
+   "how do I share a struct between two cores",
+   "how do I use RefCell with a critical section",
+   "what is the critical_section crate"
+  ]
+ },
+ "comments": {
+  "yes": [
+   "how do I write a comment in rust",
+   "what are three slashes for",
+   "what should a good comment say"
+  ],
+  "no": [
+   "how do I generate documentation with cargo doc",
+   "how do I write a doc test",
+   "how do I comment out many lines quickly"
+  ]
+ },
+ "naming": {
+  "yes": [
+   "how should I name variables in rust",
+   "why does rust warn about camel case",
+   "how are constants written"
+  ],
+  "no": [
+   "how do I rename a crate in Cargo.toml",
+   "can I use unicode letters in names",
+   "how do I name a module file"
+  ]
+ },
+ "numbers-written": {
+  "yes": [
+   "how do I write a hex number in rust",
+   "how do I write a binary number",
+   "can I put underscores in a number"
+  ],
+  "no": [
+   "how do I print a number in binary",
+   "how do I write an octal escape in a string",
+   "how do I parse a hex string"
+  ]
+ },
+ "bits": {
+  "yes": [
+   "how do I set one bit of a number",
+   "how do I clear a bit",
+   "how do I check if a bit is set"
+  ],
+  "no": [
+   "how do I count the set bits",
+   "how do I reverse the bits of a byte",
+   "how do I read a bit field from a register with a crate"
+  ]
+ },
+ "type-inference": {
+  "yes": [
+   "why does rust say type annotations needed",
+   "how do I tell rust the type of a number",
+   "why can't rust guess the type of parse"
+  ],
+  "no": [
+   "what is the turbofish",
+   "how do I see the type rust inferred",
+   "what is impl Trait in return position"
+  ]
+ },
+ "mismatched-types": {
+  "yes": [
+   "what does mismatched types mean",
+   "why won't rust add a u8 and a u32",
+   "how do I fix expected u32 found u8"
+  ],
+  "no": [
+   "how do I fix expected &str found String",
+   "why do two closures have different types",
+   "how do I fix expected struct found enum"
+  ]
+ },
+ "warnings": {
+  "yes": [
+   "does a warning stop my program from building",
+   "how do I silence an unused variable warning",
+   "what is a compiler warning"
+  ],
+  "no": [
+   "how do I turn warnings into errors",
+   "how do I fix clippy lints",
+   "how do I silence a warning for a whole crate"
+  ]
+ },
+ "errors": {
+  "yes": [
+   "how do I read a rust compiler error",
+   "which error should I fix first",
+   "what does the number like E0382 mean"
+  ],
+  "no": [
+   "what does E0597 mean",
+   "how do I read a linker error",
+   "how do I search an error code online"
+  ]
+ },
+ "async": {
+  "yes": [
+   "how can tasks take turns with async",
+   "how can one processor run several tasks",
+   "what is embassy"
+  ],
+  "no": [
+   "how do I make main async in a std program",
+   "how do I cancel an async task",
+   "how do I use tokio"
+  ]
+ },
+ "future": {
+  "yes": [
+   "what is a future",
+   "why does calling an async function do nothing",
+   "what does await do to a future"
+  ],
+  "no": [
+   "how do I implement the Future trait by hand",
+   "what is Pin in async rust",
+   "how do I run two futures at the same time with join"
+  ]
+ },
+ "executor": {
+  "yes": [
+   "what is an executor",
+   "how do I start a task",
+   "why does one task block all the others"
+  ],
+  "no": [
+   "how many tasks can embassy run",
+   "how do I give a task a higher priority",
+   "how do I run an executor on the second core"
+  ]
+ },
+ "blocking": {
+  "yes": [
+   "what is a blocking wait",
+   "why should I not use a blocking delay in async code",
+   "what should I use instead of delay in an async task"
+  ],
+  "no": [
+   "how do I make a blocking driver work in async",
+   "how do I measure how long a function blocks",
+   "how do I use spawn_blocking"
+  ]
+ },
+ "channels": {
+  "yes": [
+   "how do tasks send values to each other",
+   "what is the difference between a channel and a signal",
+   "how do I pass a sensor reading to another task"
+  ],
+  "no": [
+   "how big should a channel be",
+   "how do I send to several receivers",
+   "how do I use a channel between an interrupt and a task"
+  ]
+ },
+ "async-mutex": {
+  "yes": [
+   "what is a mutex",
+   "how do two tasks share one I2C bus",
+   "does waiting for an async mutex block the processor"
+  ],
+  "no": [
+   "what is a deadlock and how do I avoid it",
+   "what is the difference between a mutex and a semaphore",
+   "how do I share an SPI bus with embedded-hal-bus"
+  ]
+ },
+ "embedded-hal": {
+  "yes": [
+   "what is embedded-hal",
+   "how can one driver work on esp32 and rp2040",
+   "what are the embedded-hal traits"
+  ],
+  "no": [
+   "what changed between embedded-hal 0.2 and 1.0",
+   "how do I implement embedded-hal for my own chip",
+   "what is embedded-hal-async"
+  ]
+ },
+ "typestate": {
+  "yes": [
+   "why is an input pin a different type than an output pin",
+   "why does my code not build when I set an input high",
+   "what is the typestate pattern"
+  ],
+  "no": [
+   "how do I change a pin from input to output at runtime in esp-hal",
+   "how do I store pins of different types in an array",
+   "how do I write my own typestate API"
+  ]
+ },
+ "rust-static": {
+  "yes": [
+   "what is a static in rust",
+   "what is the difference between static, const and let",
+   "is reading a static safe"
+  ],
+  "no": [
+   "how do I put a static in a special memory section",
+   "how do I initialize a static at runtime",
+   "how do I make a static array of structs"
+  ]
+ }
+}

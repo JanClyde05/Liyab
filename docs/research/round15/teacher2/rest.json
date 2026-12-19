@@ -1,0 +1,541 @@
+{
+ "how-temperature": {
+  "yes": [
+   "Reading temperature and humidity from a DHT22 on one pin",
+   "DHT sensor returns nothing when I read it more often than every two seconds"
+  ],
+  "no": [
+   "DHT22 reads minus 3276 degrees sometimes",
+   "BME280 pressure to altitude conversion",
+   "DHT11 versus DHT22 accuracy comparison"
+  ]
+ },
+ "how-read-knob": {
+  "yes": [
+   "How to wire a potentiometer and read its position on an analog pin",
+   "Get the knob position as a value from 0 to 1000"
+  ],
+  "no": [
+   "Read a slide potentiometer with a logarithmic taper",
+   "Rotary encoder counts wrong direction",
+   "Potentiometer value does not reach the full range"
+  ]
+ },
+ "how-average": {
+  "yes": [
+   "Average eight analog readings to smooth a jumpy potentiometer value",
+   "Why must the sum variable be declared mutable when averaging readings"
+  ],
+  "no": [
+   "Running average over the last 100 samples without storing them all",
+   "Exponential smoothing filter coefficient choice",
+   "Median of five samples to reject outliers"
+  ]
+ },
+ "how-measure-time": {
+  "yes": [
+   "Measure the elapsed time between two points of my program in milliseconds",
+   "Time something that only lasts a few microseconds"
+  ],
+  "no": [
+   "Measure the frequency of a square wave on an input pin",
+   "Accurate timing while the chip sleeps",
+   "Count the pulses per second from a flow sensor"
+  ]
+ },
+ "how-measure-current": {
+  "yes": [
+   "INA219 reads zero milliamps although a small current flows",
+   "Reading currents below one milliamp with an INA219"
+  ],
+  "no": [
+   "INA219 overflows above 3.2 amps, change the shunt resistor",
+   "Measure current with an ACS712 hall sensor",
+   "Log battery consumption over a day to an SD card"
+  ]
+ },
+ "how-beep": {
+  "yes": [
+   "Make a buzzer play a short beep and a simple melody",
+   "Set the frequency and length of a tone on a buzzer pin"
+  ],
+  "no": [
+   "Passive buzzer is too quiet, add a transistor",
+   "Play WAV audio through a speaker",
+   "Two tones at once on two pins conflict on the timer"
+  ]
+ },
+ "how-color": {
+  "yes": [
+   "Set the on board RGB LED to a given red green blue value",
+   "How do I find out whether my board's LED can show colors"
+  ],
+  "no": [
+   "Smooth transition between two colors over time",
+   "Color looks wrong, red and green swapped",
+   "Gamma correction for LED brightness"
+  ]
+ },
+ "how-blink-times": {
+  "yes": [
+   "Blink the LED exactly five times using a for loop",
+   "Repeat a block a fixed number of times in Rust"
+  ],
+  "no": [
+   "Blink error codes: two long and three short flashes repeating",
+   "Blink count depends on a value read from a sensor at runtime with non blocking timing",
+   "Blink faster as a measured distance gets smaller"
+  ]
+ },
+ "how-wait": {
+  "yes": [
+   "Pause the program for half a second",
+   "Is the button still checked while wait_ms is running"
+  ],
+  "no": [
+   "Wait until a sensor signals data ready with a timeout",
+   "Delay shorter than one microsecond",
+   "Sleep for several hours with low power"
+  ]
+ },
+ "how-count-presses": {
+  "yes": [
+   "Count how many times a push button was pressed and keep the total",
+   "Counter resets to zero on every loop iteration, what is wrong"
+  ],
+  "no": [
+   "Count pulses from a hall sensor at 5 kHz",
+   "Keep the press count after power off",
+   "Count presses on four buttons separately with interrupts"
+  ]
+ },
+ "how-every": {
+  "yes": [
+   "Run a piece of code once per second while the rest of the loop keeps going",
+   "Timer helper that tells me when an interval has passed"
+  ],
+  "no": [
+   "Execute a task at midnight every day",
+   "Two intervals drift apart over time",
+   "Run code every 100 microseconds precisely"
+  ]
+ },
+ "how-own-led": {
+  "yes": [
+   "Connect an external LED to a GPIO with a resistor and switch it from code",
+   "Which side of my LED goes to the pin and which to ground"
+  ],
+  "no": [
+   "Control a common anode RGB LED on three pins",
+   "Drive 20 LEDs from one output",
+   "LED stays dim when driven from the pin"
+  ]
+ },
+ "how-light-on": {
+  "yes": [
+   "Turn the built in LED on and off from my program",
+   "Is the on board LED command the same on different boards"
+  ],
+  "no": [
+   "On board LED of ESP32-S3 DevKit does not light, it is a NeoPixel on GPIO48",
+   "Dim the built in LED to half brightness",
+   "Which GPIO is the LED on a NodeMCU"
+  ]
+ },
+ "how-blink": {
+  "yes": [
+   "Simplest program to blink the LED and change how fast it blinks",
+   "What does toggling the LED in a loop with a wait do"
+  ],
+  "no": [
+   "Blink without blocking so that I can read sensors meanwhile",
+   "Blink two LEDs with different periods",
+   "LED blinks much faster than the delay I set"
+  ]
+ },
+ "how-screen": {
+  "yes": [
+   "Print text on a small I2C OLED display and position it by column and row",
+   "What happens in my sketch when no OLED answers on the bus"
+  ],
+  "no": [
+   "SSD1306 shows random dots, SH1106 compatibility",
+   "Draw a bitmap logo on the OLED",
+   "Scroll long text on a 128x64 display"
+  ]
+ },
+ "how-rainbow": {
+  "yes": [
+   "Cycle the RGB LED through a list of colors",
+   "Store colors as red green blue triples and step through them"
+  ],
+  "no": [
+   "Smooth HSV rainbow across a strip of 30 pixels",
+   "Rainbow effect is too bright, limit current",
+   "Random sparkle animation"
+  ]
+ },
+ "how-toggle-on-press": {
+  "yes": [
+   "Push button toggles the LED on each press",
+   "LED flickers while I hold the button when I use the pressed state instead of the press event"
+  ],
+  "no": [
+   "Toggle a relay with a capacitive touch sensor",
+   "Latch state survives a reboot",
+   "Toggle with debounce inside an interrupt"
+  ]
+ },
+ "how-fade": {
+  "yes": [
+   "Fade an LED in and out by switching it quickly by hand",
+   "Why does an LED look dim when it is on only part of each short period"
+  ],
+  "no": [
+   "Fade with the LEDC hardware PWM of an ESP32 at 5 kHz",
+   "Logarithmic fade so brightness looks linear",
+   "Fade several LEDs with different phases"
+  ]
+ },
+ "format": {
+  "yes": [
+   "Print a variable in hexadecimal or binary with println in Rust",
+   "Difference between the two brace forms {} and {:?} when printing"
+  ],
+  "no": [
+   "Format a float to a heapless String with two decimals in no_std",
+   "Implement core::fmt::Write for a UART",
+   "defmt versus println for embedded logging"
+  ]
+ },
+ "rust-static": {
+  "yes": [
+   "What is a static item in Rust and how does it differ from const",
+   "Do I need unsafe to change a static mut"
+  ],
+  "no": [
+   "Initialize a static with a non const function using lazy initialization",
+   "Place a static buffer in a specific linker section for DMA",
+   "Static array of trait objects"
+  ]
+ },
+ "async": {
+  "yes": [
+   "How can async tasks run several jobs on a single core microcontroller",
+   "What is the executor that runs async tasks on these boards"
+  ],
+  "no": [
+   "Run a long calculation from an async task without stalling the others",
+   "Select between two futures and cancel the other",
+   "Embassy timer accuracy and tick rate"
+  ]
+ },
+ "static-mut": {
+  "yes": [
+   "Share a flag between the main loop and an interrupt handler safely in Rust",
+   "Why is static mut discouraged and what should I use for one shared number"
+  ],
+  "no": [
+   "Share a peripheral between two interrupt handlers with RefCell and Mutex",
+   "Atomic operations are missing on thumbv6m",
+   "Lock free queue between ISR and main"
+  ]
+ },
+ "no-std": {
+  "yes": [
+   "What do I lose when I write no_std code for a microcontroller",
+   "Can I still use Option, Result and iterators without the standard library"
+  ],
+  "no": [
+   "Get a HashMap working in no_std",
+   "Print floating point numbers without the standard library",
+   "Use alloc in no_std with a global allocator"
+  ]
+ },
+ "closures": {
+  "yes": [
+   "What is a closure and why would I put move in front of it",
+   "Small inline function that uses variables around it in Rust"
+  ],
+  "no": [
+   "Closure does not live long enough when passed to a thread",
+   "Type of a closure stored in a struct field",
+   "Recursion with closures"
+  ]
+ },
+ "heapless": {
+  "yes": [
+   "Fixed capacity Vec and String for microcontrollers without a heap",
+   "What happens when I push to a full heapless vector"
+  ],
+  "no": [
+   "heapless Vec of trait objects",
+   "Serialize a heapless String with serde",
+   "Lock free queue from heapless between an interrupt and main"
+  ]
+ },
+ "embedded-hal": {
+  "yes": [
+   "How can the same sensor driver crate work on ESP32, RP2040 and STM32",
+   "What kind of traits does embedded-hal define"
+  ],
+  "no": [
+   "Migrate a driver from embedded-hal 0.2 to 1.0",
+   "Configure a UART with a specific HAL through embedded-hal traits",
+   "Write an SPI device driver generic over embedded-hal with chip select handling"
+  ]
+ },
+ "floats": {
+  "yes": [
+   "Are floating point numbers slow on small microcontrollers and what can I use instead",
+   "Store temperature as tenths of a degree in an integer"
+  ],
+  "no": [
+   "Does the Cortex-M4F use its FPU automatically in Rust",
+   "Print an f32 without pulling in huge formatting code",
+   "Floating point comparison with an epsilon"
+  ]
+ },
+ "iterators": {
+  "yes": [
+   "Use map, filter and sum on an array in Rust",
+   "Is an iterator chain slower than a hand written loop"
+  ],
+  "no": [
+   "Iterate over two slices in lockstep and collect into a heapless Vec",
+   "Implement the Iterator trait for my own struct",
+   "Windowed moving average with iterators over a ring buffer"
+  ]
+ },
+ "blocking": {
+  "yes": [
+   "Why should I not call a blocking delay inside an async task",
+   "What does it mean that a wait blocks the processor"
+  ],
+  "no": [
+   "Wrap a blocking I2C driver for use in async code",
+   "Detect which task is hogging the executor",
+   "Blocking read with a timeout on a UART"
+  ]
+ },
+ "errors": {
+  "yes": [
+   "How to read a Rust compiler error message and which one to fix first",
+   "What do the error number and the arrow in a compiler message mean"
+  ],
+  "no": [
+   "Linker error undefined symbol memory.x",
+   "Explain error E0499 two mutable borrows",
+   "rust-analyzer shows errors that cargo build does not"
+  ]
+ },
+ "borrowing": {
+  "yes": [
+   "Difference between a shared reference and a mutable reference in Rust",
+   "Why can only one mutable borrow exist at a time"
+  ],
+  "no": [
+   "Borrow checker error when mutating a struct inside a loop over its field",
+   "Return a reference to a local variable",
+   "Split a mutable slice into two mutable halves"
+  ]
+ },
+ "functions": {
+  "yes": [
+   "Define a function with typed parameters and a return value in Rust",
+   "Which line of a Rust function is its return value"
+  ],
+  "no": [
+   "Function pointers versus closures as callbacks",
+   "Default arguments for functions in Rust",
+   "Const functions evaluated at compile time"
+  ]
+ },
+ "typestate": {
+  "yes": [
+   "Why do HAL crates use a different type for input and output pins",
+   "Setting an input pin high is a compile error, why"
+  ],
+  "no": [
+   "Switch a pin between input and output at runtime with a HAL",
+   "Erase pin types to store them in an array",
+   "Builder pattern with typestates for a driver"
+  ]
+ },
+ "mqtt": {
+  "yes": [
+   "How do devices exchange messages through an MQTT broker with topics",
+   "What does publish and subscribe mean in MQTT"
+  ],
+  "no": [
+   "Bridge two MQTT brokers on different networks",
+   "MQTT client disconnects every 60 seconds, keep alive",
+   "Retained messages and QoS 2 explained"
+  ]
+ },
+ "web-server": {
+  "yes": [
+   "Serve a small web page from my board and toggle an LED with a link",
+   "Why can I only open my board's page from inside my home network"
+  ],
+  "no": [
+   "Serve gzip compressed files from flash",
+   "Handle several clients at the same time on an ESP32 web server",
+   "Add basic authentication to the board's web page"
+  ]
+ },
+ "wifi": {
+  "yes": [
+   "How does an ESP32 connect to my home Wi-Fi and get an address",
+   "Does the ESP32 work with 5 GHz Wi-Fi networks"
+  ],
+  "no": [
+   "ESP32 reconnects slowly after the router restarts",
+   "Connect to an enterprise network with a username",
+   "Static IP configuration instead of DHCP"
+  ]
+ },
+ "json": {
+  "yes": [
+   "Send sensor data as JSON from a microcontroller",
+   "Parse JSON without a heap on an embedded device in Rust"
+  ],
+  "no": [
+   "Deserialize a deeply nested JSON response from a weather API",
+   "ArduinoJson document size calculation",
+   "Stream a large JSON file from an SD card"
+  ]
+ },
+ "wifi-power": {
+  "yes": [
+   "Wi-Fi drains my battery quickly, how should a sensor node use the radio",
+   "Is ESP-NOW a better choice than Wi-Fi for a battery sensor"
+  ],
+  "no": [
+   "Measure the current peaks of an ESP32 during Wi-Fi transmit",
+   "Modem sleep and DTIM settings",
+   "Reduce transmit power to save energy"
+  ]
+ },
+ "http": {
+  "yes": [
+   "What is the difference between a GET and a POST request",
+   "What do status codes like 200 and 404 mean"
+  ],
+  "no": [
+   "HTTP POST with JSON body from an ESP32 using reqwless",
+   "Chunked transfer encoding parsing",
+   "HTTP request times out after 5 seconds"
+  ]
+ },
+ "access-point": {
+  "yes": [
+   "Let a phone connect directly to my ESP32 without a router",
+   "What is the difference between station mode and access point mode"
+  ],
+  "no": [
+   "Captive portal that opens automatically on the phone",
+   "Limit the number of clients of a soft AP",
+   "Access point and station at the same time with NAT"
+  ]
+ },
+ "lora": {
+  "yes": [
+   "What is LoRa good for compared with Wi-Fi",
+   "What hardware do I need on each side for a LoRa link"
+  ],
+  "no": [
+   "SX1276 register settings for spreading factor 12",
+   "LoRaWAN join fails on The Things Network",
+   "Legal duty cycle limits on 868 MHz"
+  ]
+ },
+ "ports-network": {
+  "yes": [
+   "What is a TCP port number and which one does HTTP use",
+   "Is a network port related to the COM port of my board"
+  ],
+  "no": [
+   "Port forwarding to reach my device from the internet",
+   "Port 80 is already in use on my PC",
+   "Scan open ports of a device"
+  ]
+ },
+ "rssi": {
+  "yes": [
+   "What RSSI value in dBm is a good Wi-Fi signal",
+   "How can I tell if my board is too far from the router"
+  ],
+  "no": [
+   "Estimate distance from RSSI for indoor positioning",
+   "Add an external antenna to an ESP32 module",
+   "RSSI differs between two identical boards"
+  ]
+ },
+ "arduino-words": {
+  "yes": [
+   "What are the Liyab equivalents of digitalWrite, delay and millis",
+   "How do I print like Serial.println when coming from Arduino"
+  ],
+  "no": [
+   "Equivalent of attachInterrupt in Rust",
+   "Port the Arduino Servo library to Rust",
+   "analogWrite replacement for PWM"
+  ]
+ },
+ "arduino-sketch": {
+  "yes": [
+   "Where do setup() and loop() go when I move an Arduino sketch to Rust",
+   "How is a Rust program for a board structured compared with an Arduino sketch"
+  ],
+  "no": [
+   "Use an Arduino C++ library from Rust through FFI",
+   "Compile an existing .ino file in a Rust IDE",
+   "Arduino String class equivalent with concatenation"
+  ]
+ },
+ "boards-supported": {
+  "yes": [
+   "Which microcontroller boards can I program with Liyab",
+   "Can I program PIC chips with Rust in Liyab"
+  ],
+  "no": [
+   "Does Liyab support the ESP8266",
+   "Add a custom STM32 board definition",
+   "Upload to an Arduino Uno with Rust"
+  ]
+ },
+ "why-rust": {
+  "yes": [
+   "What advantages does Rust have over C for microcontroller programming",
+   "Is Rust slower or bigger than C on embedded devices"
+  ],
+  "no": [
+   "Is Rust certified for safety critical firmware",
+   "Which companies ship Rust firmware",
+   "Compile times of Rust versus C for embedded"
+  ]
+ },
+ "sensor-nothing": {
+  "yes": [
+   "Sensor read returns None, what should I check first",
+   "My part gives no reading at all right after power on"
+  ],
+  "no": [
+   "Sensor returns values but they are off by a constant",
+   "I2C bus locks up after a few hours",
+   "Sensor works on 5 V but not on 3.3 V"
+  ]
+ },
+ "hex-binary": {
+  "yes": [
+   "How do hexadecimal digits map to bits, for example 0xFF",
+   "Why are register values usually written in hex"
+  ],
+  "no": [
+   "Convert a decimal string to hex in code",
+   "Subtract two hex numbers by hand",
+   "Print a byte as two hex digits with a leading zero"
+  ]
+ }
+}

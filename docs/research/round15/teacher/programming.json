@@ -1,0 +1,242 @@
+{
+ "program": {
+  "yes": [
+   "what is a program",
+   "what is firmware",
+   "how does a processor run my code"
+  ],
+  "no": [
+   "how do I write my first rust program on windows",
+   "what is an operating system",
+   "how big can a program for an esp32 be"
+  ]
+ },
+ "compiler": {
+  "yes": [
+   "what does a compiler do",
+   "what is the difference between a compiler and an interpreter",
+   "why is rust compiled and python interpreted"
+  ],
+  "no": [
+   "how do I install the rust compiler",
+   "how do I cross compile for arm",
+   "why is the rust compiler so slow"
+  ]
+ },
+ "algorithm": {
+  "yes": [
+   "what is an algorithm",
+   "how do I plan a program before coding",
+   "how do I turn an idea into steps"
+  ],
+  "no": [
+   "what is the fastest sorting algorithm",
+   "how do I write a pid control algorithm",
+   "what is big o notation"
+  ]
+ },
+ "bug": {
+  "yes": [
+   "what is a bug",
+   "what kinds of bugs are there",
+   "my program runs but does the wrong thing"
+  ],
+  "no": [
+   "how do I write unit tests for embedded code",
+   "how do I report a bug in a crate",
+   "what is a race condition"
+  ]
+ },
+ "hex-binary": {
+  "yes": [
+   "what is hexadecimal",
+   "how do I read a binary number",
+   "why are addresses written in hex"
+  ],
+  "no": [
+   "how do I convert a decimal number to binary by hand",
+   "how do I print a number in hex in rust",
+   "what is octal used for"
+  ]
+ },
+ "bytes": {
+  "yes": [
+   "how many bits are in a byte",
+   "what is a kilobyte",
+   "is 400 kilobytes of ram a lot for a microcontroller"
+  ],
+  "no": [
+   "what is the difference between kB and KiB",
+   "how do I check the free ram on my board",
+   "how many bytes does a float take"
+  ]
+ },
+ "ascii": {
+  "yes": [
+   "what is ascii",
+   "how do I turn a digit character into a number",
+   "what is utf-8"
+  ],
+  "no": [
+   "how do I print special symbols on an lcd",
+   "what is the ascii code for the degree symbol",
+   "how do I convert a string to bytes"
+  ]
+ },
+ "logic": {
+  "yes": [
+   "what is and, or, not",
+   "what is exclusive or",
+   "how do logic operators work on bits"
+  ],
+  "no": [
+   "how do I build a logic gate with transistors",
+   "what is a truth table for a full adder",
+   "what is de morgan's law"
+  ]
+ },
+ "precedence": {
+  "yes": [
+   "what is worked out first in an expression",
+   "does multiplication come before addition in rust",
+   "should I use brackets in calculations"
+  ],
+  "no": [
+   "what is the precedence of the as cast in rust",
+   "how do I write a calculator that parses expressions",
+   "what is operator overloading"
+  ]
+ },
+ "random": {
+  "yes": [
+   "how do I get a random number",
+   "where does randomness come from on a chip",
+   "is random good enough for a password"
+  ],
+  "no": [
+   "how do I use the esp32 hardware random number generator",
+   "how do I shuffle an array",
+   "how do I make the same random sequence every time"
+  ]
+ },
+ "recursion": {
+  "yes": [
+   "what is recursion",
+   "is recursion a good idea on a microcontroller",
+   "why does recursion use the stack"
+  ],
+  "no": [
+   "how do I write a recursive descent parser",
+   "what is tail call optimization",
+   "how do I compute fibonacci quickly"
+  ]
+ },
+ "dry": {
+  "yes": [
+   "what does do not repeat yourself mean",
+   "when should I make a function",
+   "why give numbers a name"
+  ],
+  "no": [
+   "how do I refactor a large program",
+   "what are design patterns",
+   "how do I write generic code to avoid repetition"
+  ]
+ },
+ "c-vs-rust": {
+  "yes": [
+   "what is different coming from c to rust",
+   "does rust have pointers",
+   "does rust have malloc and free"
+  ],
+  "no": [
+   "how do I call a c library from rust",
+   "how do I convert c headers to rust with bindgen",
+   "is rust faster than c"
+  ]
+ },
+ "python-vs-rust": {
+  "yes": [
+   "how is rust different from python",
+   "why does rust want types settled",
+   "does rust use indentation like python"
+  ],
+  "no": [
+   "can I run micropython on an esp32",
+   "how do I call rust from python",
+   "is rust harder to learn than python"
+  ]
+ },
+ "git": {
+  "yes": [
+   "what is git",
+   "what is github",
+   "what are good habits for version control"
+  ],
+  "no": [
+   "how do I undo a git commit",
+   "how do I resolve a merge conflict",
+   "how do I write a .gitignore"
+  ]
+ },
+ "learn": {
+  "yes": [
+   "where should I start learning",
+   "how do I learn embedded rust",
+   "what is the best way to learn with liyab"
+  ],
+  "no": [
+   "which book should I read about embedded rust",
+   "how long does it take to learn rust",
+   "is there a certificate for this course"
+  ]
+ },
+ "project-ideas": {
+  "yes": [
+   "what is a good first project",
+   "give me project ideas for a beginner",
+   "what can I build with one sensor and one output"
+  ],
+  "no": [
+   "what is a good final year project with esp32",
+   "how do I build a weather station with a website",
+   "how do I make a robot car"
+  ]
+ },
+ "ask-well": {
+  "yes": [
+   "how do I ask a good question",
+   "what should I include when I ask for help",
+   "how do I make a minimal example"
+  ],
+  "no": [
+   "where can I ask embedded rust questions online",
+   "how do I post code on stack overflow",
+   "how do I write a bug report"
+  ]
+ },
+ "sorting": {
+  "yes": [
+   "how do I sort values",
+   "how do I sort without extra memory on a chip",
+   "how do I take the median of readings"
+  ],
+  "no": [
+   "how do I sort strings alphabetically",
+   "how do I sort a vector of structs by a field descending",
+   "what is a stable sort"
+  ]
+ },
+ "stuck": {
+  "yes": [
+   "I am stuck",
+   "what do I do when nothing works",
+   "how do I get unstuck with a bug"
+  ],
+  "no": [
+   "how do I deal with burnout",
+   "where can I find a mentor",
+   "how do I ask my teacher for help"
+  ]
+ }
+}

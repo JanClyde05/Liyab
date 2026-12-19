@@ -1,0 +1,518 @@
+{
+ "microcontroller": {
+  "yes": [
+   "what is inside a microcontroller",
+   "is a microcontroller a small computer",
+   "does a microcontroller have an operating system"
+  ],
+  "no": [
+   "which microcontroller should I buy for a robot",
+   "how fast is an esp32 compared to an arduino uno",
+   "how do I program a microcontroller without a usb port"
+  ]
+ },
+ "flash-ram": {
+  "yes": [
+   "where is my program stored",
+   "is RAM cleared when the board loses power",
+   "where do my let values live"
+  ],
+  "no": [
+   "how do I store data in flash at runtime",
+   "how do I add external PSRAM to an esp32",
+   "why is my flash usage so high"
+  ]
+ },
+ "stack": {
+  "yes": [
+   "why does a big array in a function crash my board",
+   "what is stack overflow on a chip",
+   "where should I put a large buffer"
+  ],
+  "no": [
+   "how do I measure stack usage",
+   "how do I change the stack size on an rp2040",
+   "how do I give each task its own stack"
+  ]
+ },
+ "heap": {
+  "yes": [
+   "what is the heap",
+   "why do small programs avoid a heap",
+   "why does an esp32 wifi sketch need a heap"
+  ],
+  "no": [
+   "how big should the heap be for wifi",
+   "how do I check how much heap is free",
+   "how do I fix heap fragmentation"
+  ]
+ },
+ "registers": {
+  "yes": [
+   "what is a register in a microcontroller",
+   "how do pins and timers work underneath",
+   "does a sensor have registers too"
+  ],
+  "no": [
+   "how do I find a register address in the datasheet",
+   "what is the register map of an esp32-c3 gpio",
+   "how do I read a sensor register over spi"
+  ]
+ },
+ "volatile": {
+  "yes": [
+   "what is write_volatile",
+   "why do I need volatile for a register",
+   "why does writing to an address need unsafe"
+  ],
+  "no": [
+   "what does volatile mean in C for interrupts",
+   "how do I use a svd file",
+   "how do I write a register with a PAC"
+  ]
+ },
+ "hal-pac": {
+  "yes": [
+   "what is the difference between a HAL and a PAC",
+   "what is a board crate",
+   "what layers sit between my code and the chip"
+  ],
+  "no": [
+   "which HAL version should I use for an stm32f4",
+   "how do I generate a PAC with svd2rust",
+   "how do I contribute to esp-hal"
+  ]
+ },
+ "gpio": {
+  "yes": [
+   "what is a GPIO pin",
+   "what voltage is a high output",
+   "can a pin be both input and output"
+  ],
+  "no": [
+   "which GPIO pins can I use on an esp32-c3 supermini",
+   "how do I set a pin to open drain",
+   "how fast can I toggle a GPIO"
+  ]
+ },
+ "pull-up": {
+  "yes": [
+   "what is a pull-up resistor",
+   "why does my button read low when pressed",
+   "is 10 kilohms a good pull-up for a button"
+  ],
+  "no": [
+   "how do I enable a pull-up in esp-hal",
+   "do I need pull-ups on the uart lines",
+   "what is an open collector output"
+  ]
+ },
+ "floating": {
+  "yes": [
+   "why does my input read random values",
+   "my pin changes when I touch it",
+   "what is a floating pin"
+  ],
+  "no": [
+   "how do I protect an input from static",
+   "how long can the wire to a button be",
+   "how do I read a switch far away"
+  ]
+ },
+ "active-low": {
+  "yes": [
+   "why does my led turn on when the pin is low",
+   "what does active low mean",
+   "is my board broken if the light is inverted"
+  ],
+  "no": [
+   "how do I make a relay module active high",
+   "how do I invert a pwm signal",
+   "what is an active low reset pin"
+  ]
+ },
+ "led": {
+  "yes": [
+   "how many ohms in series with an led on 3.3 volts",
+   "which leg of an led is positive",
+   "how do I calculate an led resistor"
+  ],
+  "no": [
+   "how do I make an led breathe smoothly",
+   "how many leds can I connect to one pin",
+   "why is my blue led dim at 3.3 volts"
+  ]
+ },
+ "ohms-law": {
+  "yes": [
+   "what is ohm's law",
+   "how much current flows through 330 ohms at 3.3 volts",
+   "how do I calculate current from voltage and resistance"
+  ],
+  "no": [
+   "how do I calculate the power a resistor must handle",
+   "how do I measure resistance with a multimeter",
+   "what is impedance"
+  ]
+ },
+ "output-current": {
+  "yes": [
+   "how much current can a gpio pin give",
+   "can I drive a motor straight from a pin",
+   "what can a pin power directly"
+  ],
+  "no": [
+   "how much current does the whole esp32 use with wifi",
+   "how much current can the 3.3 volt regulator supply",
+   "how much current does an led strip need"
+  ]
+ },
+ "transistor": {
+  "yes": [
+   "how do I switch a big load with a pin",
+   "how do I wire an npn transistor as a switch",
+   "what is a logic-level mosfet for"
+  ],
+  "no": [
+   "how do I choose a transistor gain",
+   "how do I make an amplifier with a transistor",
+   "how do I switch AC with a triac"
+  ]
+ },
+ "relay": {
+  "yes": [
+   "how do I control a relay from a 3.3 volt pin",
+   "should I use a relay module",
+   "is it safe to switch mains with a relay"
+  ],
+  "no": [
+   "why does my relay click but the load does not turn on",
+   "what is a solid state relay",
+   "how many times can a relay switch before it wears out"
+  ]
+ },
+ "flyback": {
+  "yes": [
+   "why do I need a diode across a relay coil",
+   "what is a flyback diode",
+   "which diode should I use across a relay"
+  ],
+  "no": [
+   "how do I protect a circuit from reverse polarity",
+   "what is a zener diode for",
+   "how do I choose a TVS diode"
+  ]
+ },
+ "common-ground": {
+  "yes": [
+   "why must the grounds be connected",
+   "my sensor on another supply gives nonsense",
+   "do two boards need a common ground"
+  ],
+  "no": [
+   "what is a ground loop",
+   "how do I isolate two circuits with an optocoupler",
+   "what is the difference between earth and ground"
+  ]
+ },
+ "levels": {
+  "yes": [
+   "can I connect a 5 volt sensor to a 3.3 volt board",
+   "do I need a level shifter",
+   "will a 3.3 volt output work with a 5 volt part"
+  ],
+  "no": [
+   "how does a bidirectional level shifter work inside",
+   "which level shifter is fast enough for neopixels",
+   "how do I convert 12 volt signals"
+  ]
+ },
+ "voltage-divider": {
+  "yes": [
+   "what is a voltage divider",
+   "how do I bring a voltage down to measure it",
+   "what do two equal resistors in series give"
+  ],
+  "no": [
+   "why can't I power a motor through a voltage divider",
+   "how do I choose resistor values to save battery",
+   "what is the output impedance of a divider"
+  ]
+ },
+ "adc": {
+  "yes": [
+   "what is an ADC",
+   "what range does the esp32-c3 adc measure",
+   "which pins can measure voltage"
+  ],
+  "no": [
+   "how do I calibrate the esp32 adc",
+   "how fast can the adc sample",
+   "how do I read the adc with DMA"
+  ]
+ },
+ "noise": {
+  "yes": [
+   "why do my analog readings jump around",
+   "how do I smooth sensor readings",
+   "how do I reduce noise at the sensor"
+  ],
+  "no": [
+   "how do I design a low pass filter",
+   "how do I shield a cable",
+   "what is oversampling"
+  ]
+ },
+ "dac": {
+  "yes": [
+   "can a pin output a voltage between 0 and 3.3",
+   "what is a DAC",
+   "how is analog output faked with PWM"
+  ],
+  "no": [
+   "which esp32 pins have a dac",
+   "how do I play audio through a dac",
+   "how do I smooth pwm into a voltage with an rc filter"
+  ]
+ },
+ "pwm": {
+  "yes": [
+   "what is PWM",
+   "what does duty cycle mean",
+   "how does pwm dim an led"
+  ],
+  "no": [
+   "what pwm frequency should I use for a motor",
+   "how many pwm channels does an esp32 have",
+   "how do I make two pwm signals in sync"
+  ]
+ },
+ "servo": {
+  "yes": [
+   "how is a servo told its angle",
+   "why does my board reset when the servo moves",
+   "how should I power a servo"
+  ],
+  "no": [
+   "how do I make a servo turn continuously",
+   "how do I control 16 servos with a pca9685",
+   "how do I read the position of a servo"
+  ]
+ },
+ "motor": {
+  "yes": [
+   "how do I drive a dc motor",
+   "how do I make a motor turn both ways",
+   "what is an h-bridge"
+  ],
+  "no": [
+   "how do I measure the speed of a motor",
+   "how do I choose a motor driver for 5 amps",
+   "how do I brake a motor"
+  ]
+ },
+ "stepper": {
+  "yes": [
+   "what is a stepper motor",
+   "how many steps for one turn of a 28byj-48",
+   "how many pins does a uln2003 stepper board need"
+  ],
+  "no": [
+   "how do I use microstepping with an a4988",
+   "how fast can a stepper turn",
+   "why does my stepper skip steps"
+  ]
+ },
+ "button": {
+  "yes": [
+   "how do I wire a button",
+   "how do I do something once per press",
+   "what does was_pressed do"
+  ],
+  "no": [
+   "how do I detect a long press",
+   "how do I read many buttons with one pin",
+   "how do I detect a double click"
+  ]
+ },
+ "debounce": {
+  "yes": [
+   "why does one button press count many times",
+   "how do I debounce a button",
+   "what is contact bounce"
+  ],
+  "no": [
+   "how do I debounce a rotary encoder",
+   "how do I debounce in an interrupt",
+   "what debounce time does a reed switch need"
+  ]
+ },
+ "interrupts": {
+  "yes": [
+   "what is an interrupt",
+   "what should an interrupt handler do",
+   "which esp32-c3 pins can raise an interrupt"
+  ],
+  "no": [
+   "how do I set interrupt priorities",
+   "how do I disable interrupts for a short time",
+   "what is the interrupt latency of an rp2040"
+  ]
+ },
+ "polling": {
+  "yes": [
+   "should I use polling or interrupts",
+   "what is polling",
+   "how do I wait for a pin in async"
+  ],
+  "no": [
+   "how often should I poll a sensor",
+   "how do I poll several sensors efficiently",
+   "what is busy waiting"
+  ]
+ },
+ "timers": {
+  "yes": [
+   "what is a timer in a microcontroller",
+   "what are timers used for",
+   "how do milsec and microsec work"
+  ],
+  "no": [
+   "how do I set up a hardware timer interrupt",
+   "how many timers does an esp32 have",
+   "how do I make a timer fire every 1 microsecond"
+  ]
+ },
+ "millis-pattern": {
+  "yes": [
+   "how do I blink and read a button at the same time",
+   "how do I avoid delay",
+   "how do I do two things without waiting"
+  ],
+  "no": [
+   "how do I pause and resume a timing pattern",
+   "how do I run tasks on two cores",
+   "how do I schedule a job at a set time of day"
+  ]
+ },
+ "state-machine": {
+  "yes": [
+   "what is a state machine",
+   "how do I write states with an enum",
+   "how do I avoid many flags in my program"
+  ],
+  "no": [
+   "how do I draw a state diagram",
+   "how do I write a hierarchical state machine",
+   "which crate is best for state machines"
+  ]
+ },
+ "clock": {
+  "yes": [
+   "how fast does an esp32-c3 run",
+   "what is the clock of a chip",
+   "why do baud rates depend on the clock"
+  ],
+  "no": [
+   "how do I overclock an rp2040",
+   "how do I use an external 32 khz crystal",
+   "how do I lower the clock to save power"
+  ]
+ },
+ "sleep": {
+  "yes": [
+   "how do I save power on a microcontroller",
+   "what happens after an esp32 wakes from deep sleep",
+   "does a chip waiting in a loop use power"
+  ],
+  "no": [
+   "how much current does an esp32-c3 draw in deep sleep",
+   "how do I keep a variable across deep sleep",
+   "how do I wake from deep sleep with a button on gpio2"
+  ]
+ },
+ "battery": {
+  "yes": [
+   "how long will my battery last",
+   "what voltage does a lithium battery give",
+   "how do I make a battery last weeks"
+  ],
+  "no": [
+   "which charger chip should I use",
+   "how do I measure the battery voltage",
+   "how do I run from two AA cells"
+  ]
+ },
+ "regulator": {
+  "yes": [
+   "why does my board reset when the motor starts",
+   "can the board's regulator power my sensors",
+   "what makes 3.3 volts from usb"
+  ],
+  "no": [
+   "which regulator should I use for 12 volts",
+   "how hot will my regulator get",
+   "what is the difference between an ldo and a buck converter"
+  ]
+ },
+ "decoupling": {
+  "yes": [
+   "what is a decoupling capacitor",
+   "why put a 100 nanofarad capacitor by a chip",
+   "do I need a capacitor on my breadboard rails"
+  ],
+  "no": [
+   "how do I choose a capacitor voltage rating",
+   "what is an electrolytic capacitor",
+   "how do I measure capacitance"
+  ]
+ },
+ "uart": {
+  "yes": [
+   "what is uart",
+   "how do I wire tx and rx",
+   "why do I see strange characters on serial"
+  ],
+  "no": [
+   "what is hardware flow control with rts and cts",
+   "how do I use rs485",
+   "how do I send binary data over uart reliably"
+  ]
+ },
+ "serial": {
+  "yes": [
+   "how do I print from my board to the computer",
+   "why is the serial monitor empty",
+   "how do I debug with println"
+  ],
+  "no": [
+   "how do I plot serial values",
+   "how do I log serial output to a file",
+   "how do I send commands from the pc to the board"
+  ]
+ },
+ "usb": {
+  "yes": [
+   "why does no port appear when I plug in my board",
+   "can a charging cable upload a program",
+   "what does the usb cable do"
+  ],
+  "no": [
+   "how do I make my board a usb keyboard",
+   "how do I install the ch340 driver",
+   "how do I use usb otg on an esp32-s3"
+  ]
+ },
+ "i2c": {
+  "yes": [
+   "what is i2c",
+   "do i2c lines need pull-up resistors",
+   "my i2c sensor does not answer, what do I do"
+  ],
+  "no": [
+   "how do I change the address of an i2c sensor",
+   "how long can i2c wires be",
+   "how do I use two i2c buses on an esp32"
+  ]
+ }
+}

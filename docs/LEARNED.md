@@ -1405,3 +1405,70 @@ a sketch, opening one, and the rest. What that left behind:
   The fix of Round 12 for the window runs works for the test programs as well: run the verifier above normal,
   and let a watcher raise each program it starts (`scratch/round15/raise-tests.ps1`). *Rule: before a
   verification, look at what is using the processor; never change a timing test to make it pass.*
+
+## From the fifteenth training round, 20 December 2026
+
+- **Count the questions that are sampled like the test, apart.** The development questions of Rounds 10 to 13
+  were found with search phrases about the notes' subjects: a note answers 42% of them. Those of Round 14 were
+  taken by the sites' own tags, as the sealed ones were: a note answers 20%, and the router's note is the right
+  one for 4%. A bar chosen on all 678 together looked like nine in ten and said almost nothing about the sealed
+  questions. *Rule: every result is reported apart for the questions that were sampled as the test will be, and
+  a rule is chosen on those.*
+- **Draw the funnel before training a judge.** Of 154 questions sampled like the test, a note answers 31; the
+  answering note is among the encoder's three nearest for 23, is the nearest for 17, and is the router's choice
+  for 6. Even a judge that never erred could keep 6 right answers in 154 from the router, about 26 in the 663
+  sealed questions, under the 60 the gate asks for. The funnel took ten minutes and shows where the next round
+  has to work. *Rule: before building a filter, count what the best possible filter could keep.*
+- **A judge tuned on the world's questions turned down the students'.** At the bar where the checker was right
+  nine times in ten on field titles, it turned down 31 of the 146 questions in students' own words and 52 notes
+  asked for by their first way of asking, questions it had been trained on among them. Nothing about that showed
+  in the scores of the field questions. *Rule (again, from Round 14): the earlier tests are run on every bar
+  before it is looked at twice; and a judge is also measured on in-scope questions kept out of its training.*
+- **More data of the same kind taught nothing.** 550 more teacher questions, written as people post them, moved
+  the checker from 0.730 to 0.725 on the same held-out questions; the two versions' scores agree to 0.98. What
+  the developer writes is not what learners write. *Rule: after each batch of written data, measure what it
+  added before writing the next; if it added nothing, the next batch must be of another kind (here: real
+  questions, labelled).*
+- **The script that decides must count as the contract counts.** Round 14's development table counted a question
+  back ("One detail first") as an answer; since Round 10 the contracts count it as an honest stop. The numbers
+  were stricter than the gate, and they hid good news as well: counted as the gate counts, Round 14's own signal
+  (how near a question comes to a question the router's note declares) keeps 26 right answers of 27 at 0.82,
+  where its table had shown two in three. *Rule: a development script takes its definitions (what is a stop,
+  what is an answer) from the contract's code, not from memory.*
+- **Set the signals side by side before training a new one.** Only at the end of the round were the checker and
+  the nearness of Round 14 looked at together on the same 144 answers: nearness tells right from wrong better
+  (AUC 0.78) than the checker a night was spent training (0.67), and they err in different places, so either
+  one being sure keeps 32 right of 33. Ten minutes at the start would have set the round another task. *Rule:
+  before building a signal, measure every signal already there on the same answers, alone and together.*
+- **A bar typed by hand is a rounded bar.** The script's bar was 5.4448 and the program was given 5.445, so one
+  answer whose number is the bar itself was left out, and the two seemed to disagree. *Rule: a program reads a
+  threshold from the file the decision wrote, or is given every digit.*
+- **A development build shares its test program with the real one.** The tests with the gate on were run with a
+  test program built from code with development switches; the next ordinary build writes over it under the same
+  name. *Rule: finish every run that needs a development build before building again, or give it a target
+  folder of its own.*
+- **Stop a chain before the run nobody needs.** Once it was clear that no candidate would be frozen, a file
+  named STOP ended the training chain after its last fold: the final checker on all the data would have taken
+  an hour of a shared laptop and invited a use the round had ruled out.
+- **A comparison works both sides out itself.** The first check of the Rust checker against PyTorch used a
+  score file made the day before; it had read 256 word pieces and Rust reads 128, so the longest pairs differed
+  by 0.55 and the code looked wrong when it was right. *Rule: a check of two programs feeds both the same input
+  with the same settings in the same run; a file of scores names its settings.*
+- **Compare word pieces, not their number.** Two tokenizers that cut a long text at 128 pieces both report 128,
+  whatever they kept. The check now compares the pieces themselves (the same in all 400 pairs).
+- **A job at below-normal priority can get almost nothing.** With the owner's language model and two other jobs
+  on the laptop, the training had 0.28 of a processor: a run of 50 minutes would have taken four hours, and the
+  log looked merely slow. At normal priority with other above-normal work it had 0.7. *Rule: when a long job
+  is slow, measure the share of the processor it gets (seconds of processor time over seconds of clock) before
+  anything else. Tell the owner when two of his jobs compete; never touch his.*
+- **Fewer threads can be as fast as more.** Under that load two threads trained as fast as four (4.9 and 5.3 s
+  a step) and left more for the rest. *Rule: time the thread count under the load of the day.*
+- **A timing on a busy computer is not a timing.** The checker took 0.5 s a check with one thread and between
+  0.3 and 0.5 s with four, in the same minute. The processor time of the two was the same (23 s for 60 checks),
+  which is the one number that held still. *Rule: report processor time beside clock time, and call no speed
+  measured until the computer was free.*
+- **Speed in Rust without a library:** find AVX2 and FMA when the program runs (`is_x86_feature_detected!`), so
+  that one build serves every processor; keep four running sums in a product of two rows; take rows sixteen at
+  a time so they stay in the nearest memory; give each thread whole rows, so the numbers do not depend on how
+  many threads there are; read GELU from a table (a million evaluations of the error function a reading are
+  not free). The reference test passed unchanged.

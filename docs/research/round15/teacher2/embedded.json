@@ -1,0 +1,673 @@
+{
+ "millis-pattern": {
+  "yes": [
+   "Button is ignored while my LED blink uses delay(1000), how can the loop do both",
+   "Arduino: blink a lamp and still check a switch every pass without stopping the program"
+  ],
+  "no": [
+   "Timer built on millis() drifts several seconds per hour against a real clock",
+   "Software PWM on six pins at once with micros() on an ATtiny85",
+   "Schedule a pump to run at 6 am and 6 pm every day without an RTC"
+  ]
+ },
+ "pwm": {
+  "yes": [
+   "Why does my LED get dimmer when I lower the PWM duty to 25 percent",
+   "What exactly do duty cycle and frequency mean for a PWM pin on a microcontroller"
+  ],
+  "no": [
+   "Change Timer1 prescaler to get 25 kHz PWM for a PC fan on Arduino Uno",
+   "PWM output on ESP32 jitters when Wi-Fi is active",
+   "Generate three phase PWM with dead time for a BLDC inverter on STM32"
+  ]
+ },
+ "analog-sensors": {
+  "yes": [
+   "How to wire an LDR photoresistor to an analog pin, do I need another resistor",
+   "Reading a simple resistive sensor (light or heat) with a fixed resistor and an analog input"
+  ],
+  "no": [
+   "Capacitive soil moisture sensor v1.2 gives different values on battery than on USB",
+   "NTC 10k thermistor Steinhart-Hart coefficients for accurate temperature",
+   "MQ-135 gas sensor ppm calculation and burn-in time"
+  ]
+ },
+ "adc": {
+  "yes": [
+   "What number do I get from a 12 bit ADC and what voltage range does it cover on an ESP32-C3",
+   "Which pins of an RP2040 can read an analog voltage"
+  ],
+  "no": [
+   "ESP32 ADC is non-linear near 3.3 V, how to calibrate with eFuse values",
+   "Sample an ADC at 1 MSPS with DMA on STM32F4 and stream over USB",
+   "Analog reading changes when I touch the wire, 50 Hz hum on the input"
+  ]
+ },
+ "led": {
+  "yes": [
+   "LED on a 3.3 V GPIO, is 220 ohm ok and which leg goes to the pin",
+   "How to pick the series resistor value for an LED from supply voltage and current"
+  ],
+  "no": [
+   "Driving a 3 W power LED from an Arduino pin with constant current",
+   "My LED glows faintly even when the pin is LOW",
+   "Charlieplexing 12 LEDs on 4 pins, ghosting problem"
+  ]
+ },
+ "timers": {
+  "yes": [
+   "What is a hardware timer inside a microcontroller actually used for",
+   "How can I measure how many milliseconds a function took on my board"
+  ],
+  "no": [
+   "Configure TIM2 on STM32 for a 1 kHz update interrupt with HAL",
+   "ESP32 hardware timer alarm fires twice as fast as expected",
+   "Input capture to measure frequency of an external signal with Timer1"
+  ]
+ },
+ "voltage-divider": {
+  "yes": [
+   "Two resistors to bring a 5 V signal down so a 3.3 V pin can measure it, how to compute the output",
+   "What voltage do I get between two equal resistors from 3.3 V to ground"
+  ],
+  "no": [
+   "Voltage divider output drops when I connect a load to it",
+   "Using a voltage divider to power an ESP32 from a 9 V battery",
+   "High value divider resistors give noisy ADC readings, input impedance question"
+  ]
+ },
+ "interrupts": {
+  "yes": [
+   "What should I put inside an interrupt service routine and what should stay in the main loop",
+   "Can every GPIO of the ESP32-C3 trigger an interrupt on a rising or falling edge"
+  ],
+  "no": [
+   "Interrupt fires many times per button press on Arduino, attachInterrupt bouncing",
+   "Nested interrupts and priorities with NVIC on Cortex-M0",
+   "ISR is too slow, how to measure interrupt latency with an oscilloscope"
+  ]
+ },
+ "output-current": {
+  "yes": [
+   "Maximum current I can safely draw from one GPIO pin of an RP2040",
+   "Can an ESP32-C3 pin drive a small relay coil directly or do I need a transistor"
+  ],
+  "no": [
+   "Total current budget of the 3.3 V regulator on an ESP32 dev board",
+   "Why does my GPIO voltage sag to 2.6 V when sourcing 20 mA",
+   "Sinking current through an open drain pin to 5 V, is it allowed"
+  ]
+ },
+ "uart": {
+  "yes": [
+   "Garbage characters in the serial output between two boards, what is wrong",
+   "How do I connect TX and RX between two microcontrollers for UART"
+  ],
+  "no": [
+   "UART receive buffer overflows at 921600 baud on ESP32",
+   "Convert 3.3 V UART to RS-232 levels with a MAX3232",
+   "Software serial on arbitrary pins drops bytes"
+  ]
+ },
+ "sleep": {
+  "yes": [
+   "Battery powered sensor: how do I make the microcontroller use less power between readings",
+   "After deep sleep my ESP32 program starts from the beginning again, is that normal"
+  ],
+  "no": [
+   "ESP32-C3 deep sleep current is 400 uA instead of 5 uA on my dev board",
+   "Keep a counter in RTC memory across deep sleep cycles",
+   "Wake an ESP32 from deep sleep with a touch pad or ext1 on several pins"
+  ]
+ },
+ "neopixel": {
+  "yes": [
+   "How does a WS2812 LED receive its color over a single data wire",
+   "Can I set the color of the built in RGB LED on my board"
+  ],
+  "no": [
+   "WS2812 strip shows random colors on the first pixel",
+   "Driving 1000 NeoPixels at 60 fps, which microcontroller is fast enough",
+   "SK6812 RGBW white channel order is wrong in my library"
+  ]
+ },
+ "i2c": {
+  "yes": [
+   "What are SDA and SCL and how can several sensors share the same two wires",
+   "Do I need pull-up resistors on the I2C lines and what values are usual at 3.3 V"
+  ],
+  "no": [
+   "Two sensors with the same I2C address on one bus, how to use both",
+   "I2C bus hangs with SDA stuck low after a reset",
+   "Maximum cable length for I2C at 400 kHz between two buildings"
+  ]
+ },
+ "transistor": {
+  "yes": [
+   "Using an NPN transistor so a GPIO can switch a load bigger than the pin can drive",
+   "Where does the load go and do the grounds need to be connected when a pin drives a MOSFET"
+  ],
+  "no": [
+   "Calculate base resistor for a 2N2222 switching 500 mA with hFE 100",
+   "P-channel high side switch for a 12 V load from a 3.3 V pin",
+   "MOSFET gets hot when PWM dimming an LED strip at 20 kHz"
+  ]
+ },
+ "debounce": {
+  "yes": [
+   "One push of my button is counted three or four times, how do I fix it in code",
+   "What is contact bounce and can a capacitor across the switch help"
+  ],
+  "no": [
+   "Debounce a rotary encoder with a state table",
+   "Hardware debounce with a Schmitt trigger and RC values for 10 ms",
+   "Debouncing 16 keys of a matrix keypad with one timer"
+  ]
+ },
+ "eeprom": {
+  "yes": [
+   "How can I save a setting so it survives a power cut on my microcontroller",
+   "Will writing to EEPROM in every loop iteration wear it out"
+  ],
+  "no": [
+   "Store a struct with floats and strings in EEPROM and read it back",
+   "ESP32 NVS returns ESP_ERR_NVS_NOT_ENOUGH_SPACE",
+   "Emulated EEPROM on STM32F103 with two flash pages"
+  ]
+ },
+ "noise": {
+  "yes": [
+   "My analog sensor value jitters by a few counts, how can I steady it",
+   "Does averaging several ADC samples make the reading respond slower"
+  ],
+  "no": [
+   "Design a second order low pass filter for 50 Hz noise on an ADC input",
+   "Kalman filter for an MPU6050 angle estimate",
+   "ADC readings spike whenever the relay switches"
+  ]
+ },
+ "regulator": {
+  "yes": [
+   "Board resets every time the motor or servo turns on, is it a power problem",
+   "Can I power a few sensors from the 3.3 V pin of my dev board"
+  ],
+  "no": [
+   "AMS1117 gets too hot dropping 12 V to 3.3 V, how much heat is that",
+   "Choosing a buck converter for an ESP32 with a LiPo battery",
+   "Choosing a capacitor to stop voltage dips when a GSM module transmits"
+  ]
+ },
+ "ohms-law": {
+  "yes": [
+   "How much current flows through a 330 ohm resistor across 3.3 volts",
+   "Basic formula relating voltage, current and resistance for choosing a resistor"
+  ],
+  "no": [
+   "Power dissipated in a resistor and which wattage rating to buy",
+   "Equivalent resistance of resistors in parallel",
+   "Why does a real battery voltage drop under load, internal resistance"
+  ]
+ },
+ "battery": {
+  "yes": [
+   "How do I estimate how many hours a 2000 mAh battery will run my board",
+   "Can I connect a 3.7 V lithium cell straight to a 3.3 V board"
+  ],
+  "no": [
+   "Measure LiPo battery percentage with a voltage divider on the ADC",
+   "TP4056 charger module wiring with load sharing",
+   "Run an ESP32 from two AA batteries without a regulator"
+  ]
+ },
+ "serial": {
+  "yes": [
+   "Nothing appears in the serial monitor after uploading my sketch",
+   "How can I use println to find out what my program is doing"
+  ],
+  "no": [
+   "Plot two sensor values live as a graph from serial data",
+   "Serial monitor shows boot messages at 74880 baud on ESP8266",
+   "Send commands from a Python script to my board over serial"
+  ]
+ },
+ "strip-wiring": {
+  "yes": [
+   "Power supply and capacitor needed for a 60 LED WS2812 strip",
+   "Should I add a resistor on the data line of an addressable LED strip"
+  ],
+  "no": [
+   "Addressable strip flickers at the far end of 5 meters, power injection",
+   "12 V analog RGB strip with three MOSFETs and PWM",
+   "FastLED color order and brightness limiter settings"
+  ]
+ },
+ "switch-choice": {
+  "yes": [
+   "Relay, MOSFET or plain transistor to switch a 12 V water pump from a microcontroller",
+   "When is a relay a better choice than a MOSFET for switching a load"
+  ],
+  "no": [
+   "Solid state relay does not turn off a small AC load, leakage current",
+   "IRF520 module does not fully switch on at 3.3 V gate voltage",
+   "Optocoupler plus triac circuit to dim a mains lamp"
+  ]
+ },
+ "levels": {
+  "yes": [
+   "Connecting a 5 V sensor output to a 3.3 V microcontroller input safely",
+   "Will a 5 V device understand a 3.3 V high level from my board"
+  ],
+  "no": [
+   "Bidirectional level shifter with BSS138 for I2C, how does it work",
+   "Level shifting a 5 V WS2812 data line with a 74AHCT125",
+   "Are ESP32 GPIOs 5 V tolerant according to the datasheet"
+  ]
+ },
+ "volatile": {
+  "yes": [
+   "Writing directly to a peripheral register address in Rust with a raw pointer",
+   "Why must register access use read_volatile and write_volatile"
+  ],
+  "no": [
+   "Generate a peripheral access crate from an SVD file with svd2rust",
+   "volatile keyword for a variable shared with an ISR in C",
+   "Bit-banding on Cortex-M3 to set a single bit atomically"
+  ]
+ },
+ "motor": {
+  "yes": [
+   "How to run a DC motor forward and backward with speed control from a microcontroller",
+   "Why can't I connect a small DC motor straight to a GPIO pin"
+  ],
+  "no": [
+   "L298N gets very hot and the motor is weak, voltage drop",
+   "PID speed control of a DC motor with an encoder",
+   "Brushless motor with an ESC and servo signal"
+  ]
+ },
+ "shift-register": {
+  "yes": [
+   "Running out of pins: control 8 LEDs with only three GPIOs",
+   "Difference between a 74HC595 shift register and a PCF8574 I2C expander for more outputs"
+  ],
+  "no": [
+   "74HC595 outputs flicker while shifting, output enable pin",
+   "Read 16 buttons with two 74HC165 chips",
+   "Drive a 4 digit 7 segment display with shift registers and multiplexing"
+  ]
+ },
+ "pull-up": {
+  "yes": [
+   "Why does a button to ground need a pull-up and how big is the internal one on an ESP32-C3",
+   "Input reads random values until I enable the pull-up resistor"
+  ],
+  "no": [
+   "Pull-up value for a 1 meter open collector sensor cable at 5 V",
+   "Internal pull-ups too weak for I2C at 400 kHz",
+   "Pull-down on a MOSFET gate to keep it off during boot"
+  ]
+ },
+ "clock": {
+  "yes": [
+   "What clock speed does the RP2040 run at and why do baud rates depend on it",
+   "What does the system clock of a microcontroller do"
+  ],
+  "no": [
+   "Configure PLL on STM32F4 for 168 MHz from an 8 MHz crystal",
+   "ESP32 with a 26 MHz crystal prints garbage on boot",
+   "Reduce CPU frequency to 80 MHz to save power in esp-hal"
+  ]
+ },
+ "registers": {
+  "yes": [
+   "What is a register in a microcontroller and how do peripherals get controlled through them",
+   "Do sensors on a bus also have registers"
+  ],
+  "no": [
+   "GPIO output register address for port B on ATmega328P",
+   "Read-modify-write race when two interrupts change the same register",
+   "Decode the CTRL_MEAS register bits of the BME280"
+  ]
+ },
+ "typed-lines": {
+  "yes": [
+   "Send a text command from the serial monitor to my sketch and react to it",
+   "How do I read a whole line typed into the serial monitor"
+  ],
+  "no": [
+   "Parse comma separated values from serial into floats",
+   "Non blocking serial read of binary packets with a checksum",
+   "Serial input stops after 64 characters, buffer size"
+  ]
+ },
+ "rtc": {
+  "yes": [
+   "My board forgets the time when unplugged, what part keeps the clock running",
+   "Is the DS3231 a good real time clock module for a microcontroller"
+  ],
+  "no": [
+   "Set a DS3231 alarm to wake the microcontroller every hour",
+   "DS1307 loses several minutes per day",
+   "Use the internal RTC of the ESP32 to timestamp data in deep sleep"
+  ]
+ },
+ "relay": {
+  "yes": [
+   "Switch a lamp with a relay module from a 3.3 V GPIO, what do I need",
+   "Why does my relay module turn on when the pin is LOW"
+  ],
+  "no": [
+   "Relay clicks but the 230 V load stays off",
+   "5 V relay module does not trigger from a 3.3 V ESP32 pin",
+   "Relay contacts weld when switching a motor, snubber circuit"
+  ]
+ },
+ "spi": {
+  "yes": [
+   "How does SPI select which device to talk to if there are no addresses",
+   "What wires does an SPI bus have and what are the clock modes"
+  ],
+  "no": [
+   "SD card over SPI fails to initialize at 20 MHz",
+   "SPI slave mode on ESP32 with DMA",
+   "MISO line stays high when two SPI devices share the bus"
+  ]
+ },
+ "stepper": {
+  "yes": [
+   "How does a 28BYJ-48 stepper with ULN2003 board get driven and how many steps per turn",
+   "Why does a stepper motor let the program know its position without a sensor"
+  ],
+  "no": [
+   "NEMA17 with A4988 misses steps at high speed",
+   "Set the current limit on a DRV8825 driver",
+   "Acceleration ramp for a stepper with a timer interrupt"
+  ]
+ },
+ "temperature": {
+  "yes": [
+   "Which temperature sensor should I pick if I also want humidity",
+   "What temperature sensors are supported and which one works on a long cable"
+  ],
+  "no": [
+   "DS18B20 reads 85 degrees after power up",
+   "K-type thermocouple with MAX6675 reads zero",
+   "Compensate the self heating of a BME280"
+  ]
+ },
+ "flyback": {
+  "yes": [
+   "Do I need a diode across a relay coil or motor when switching it with a transistor",
+   "Is a 1N4007 fine across the coil of a small relay"
+  ],
+  "no": [
+   "Schottky or fast diode for flyback in a 20 kHz PWM motor drive",
+   "TVS diode to protect a 12 V automotive input",
+   "Snubber RC values for a solenoid valve"
+  ]
+ },
+ "distance": {
+  "yes": [
+   "How does an HC-SR04 turn echo time into distance",
+   "HC-SR04 echo pin is 5 V, can I connect it to a 3.3 V board"
+  ],
+  "no": [
+   "Ultrasonic sensor gives unstable readings beyond 2 meters",
+   "VL53L0X time of flight sensor range in sunlight",
+   "Use two ultrasonic sensors without crosstalk"
+  ]
+ },
+ "usb": {
+  "yes": [
+   "My board does not show up as a COM port when plugged in",
+   "What does the USB cable do besides powering the board"
+  ],
+  "no": [
+   "Make an ESP32-S3 act as a USB keyboard",
+   "CH340 driver not working on Windows 11",
+   "USB CDC serial drops data when the host is slow"
+  ]
+ },
+ "spi-many": {
+  "yes": [
+   "Two SPI devices on the same bus, do they each need their own chip select",
+   "Can a display and another SPI part share clock and data lines"
+  ],
+  "no": [
+   "SD card does not release MISO and breaks the other SPI device",
+   "Share one SPI bus between two async tasks with a mutex",
+   "Daisy chain eight MAX7219 modules"
+  ]
+ },
+ "floating": {
+  "yes": [
+   "Digital input changes when I move my hand near the wire",
+   "Why does an unconnected input pin read HIGH and LOW randomly"
+  ],
+  "no": [
+   "Long button cable picks up interference from a motor",
+   "ESD protection for a user accessible input",
+   "Reading a three state switch with one analog pin"
+  ]
+ },
+ "one-wire": {
+  "yes": [
+   "How can several DS18B20 sensors work on one data pin",
+   "What resistor does the 1-Wire data line need"
+  ],
+  "no": [
+   "DS18B20 not found on the bus with a 10 meter cable",
+   "Parasite power mode timing for DS18B20 conversion",
+   "Read the 64 bit ROM address of each 1-Wire device"
+  ]
+ },
+ "button": {
+  "yes": [
+   "Wiring a push button without an external resistor and reading it",
+   "How do I run code once per press instead of the whole time the button is held"
+  ],
+  "no": [
+   "Detect short press, long press and double click on one button",
+   "Read five buttons on one analog pin with a resistor ladder",
+   "Button wakes the board from deep sleep"
+  ]
+ },
+ "led-why-resistor": {
+  "yes": [
+   "Is a resistor really necessary for an LED on a GPIO and what happens without one",
+   "Does it matter if the LED resistor is on the positive or the ground side"
+  ],
+  "no": [
+   "One resistor shared by three parallel LEDs, why is brightness uneven",
+   "Resistor value for a blue LED on a 3 V coin cell",
+   "LED resistor gets warm at 12 V, power rating"
+  ]
+ },
+ "negative-voltage": {
+  "yes": [
+   "How can a microcontroller ADC read a signal that swings below ground",
+   "Is it dangerous to apply a negative voltage to an analog input pin"
+  ],
+  "no": [
+   "Measure AC mains current with an SCT-013 current transformer",
+   "Generate a minus 5 V rail from 5 V with a charge pump",
+   "Differential ADC input for a load cell bridge"
+  ]
+ },
+ "decoupling": {
+  "yes": [
+   "Why is there a 100 nF capacitor next to every chip's power pins",
+   "Should I add a big capacitor across the breadboard power rails for a motor or radio"
+  ],
+  "no": [
+   "Ceramic or electrolytic for a 3.3 V regulator output, ESR stability",
+   "How to place decoupling capacitors on a four layer PCB",
+   "Capacitor value to hold up a board for 100 ms after power loss"
+  ]
+ },
+ "i2c-scan": {
+  "yes": [
+   "I2C scanner finds no devices at all, what should I check",
+   "Sensor shows up at 0x77 instead of 0x76 in the bus scan"
+  ],
+  "no": [
+   "I2C scan works but reading the sensor returns NACK",
+   "Change the address of an ADS1115 with the ADDR pin",
+   "Scan for devices on a TCA9548A multiplexer"
+  ]
+ },
+ "threads": {
+  "yes": [
+   "Can a small microcontroller without an operating system run two things at the same time",
+   "What is the difference between threads on a PC and tasks on a microcontroller"
+  ],
+  "no": [
+   "FreeRTOS task stack size and priorities on ESP32",
+   "Run code on the second core of the RP2040",
+   "Mutex versus semaphore in an RTOS"
+  ]
+ },
+ "watchdog": {
+  "yes": [
+   "What does a watchdog timer do and why does my board reboot if I never reset it",
+   "How can a device recover by itself when the firmware hangs"
+  ],
+  "no": [
+   "Task watchdog got triggered on ESP32 in a long loop",
+   "Configure the independent watchdog on STM32 for a 2 second timeout",
+   "External watchdog chip versus the internal one"
+  ]
+ },
+ "dac": {
+  "yes": [
+   "Can a normal GPIO output 1.5 V or only high and low",
+   "What is the difference between PWM as analog output and a real DAC"
+  ],
+  "no": [
+   "ESP32 DAC output range and noise for audio",
+   "MCP4725 I2C DAC wiring and code",
+   "RC filter values to turn PWM into a steady voltage"
+  ]
+ },
+ "flash-wear": {
+  "yes": [
+   "How many times can flash memory be written before it wears out",
+   "How often should a logger save its counter to flash to avoid wearing it"
+  ],
+  "no": [
+   "LittleFS versus SPIFFS wear leveling on ESP32",
+   "Recover data from a corrupted flash file system",
+   "Erase block size of the W25Q64"
+  ]
+ },
+ "hal-pac": {
+  "yes": [
+   "What is the difference between a PAC, a HAL and a board support crate in embedded Rust",
+   "Which layer names the registers of the chip"
+  ],
+  "no": [
+   "Which stm32 HAL crate for an STM32G0 and how to set features",
+   "Mixing PAC register writes with HAL drivers safely",
+   "Write a HAL for a new microcontroller"
+  ]
+ },
+ "baud-rates": {
+  "yes": [
+   "Which baud rates are standard for UART and how many bytes per second is 115200",
+   "Why do both sides of a serial link need the same baud rate"
+  ],
+  "no": [
+   "Baud rate error with a 16 MHz crystal at 115200",
+   "Auto baud detection on STM32",
+   "Highest reliable baud rate over a 5 meter cable"
+  ]
+ },
+ "heap": {
+  "yes": [
+   "Why do embedded programs often avoid dynamic memory allocation",
+   "Why does a Wi-Fi sketch for the ESP32 set up a heap first"
+  ],
+  "no": [
+   "Heap size needed for TLS on an ESP32-C3",
+   "Detect heap fragmentation at runtime",
+   "Use the linked-list-allocator crate on a Cortex-M"
+  ]
+ },
+ "oscilloscope": {
+  "yes": [
+   "Logic analyzer or oscilloscope, which one do I need to look at a signal",
+   "What tool shows the bytes on an I2C or SPI bus"
+  ],
+  "no": [
+   "Set the trigger of my scope to catch a single glitch",
+   "Cheap logic analyzer sample rate limits with sigrok",
+   "Probe grounding and ringing on fast edges"
+  ]
+ },
+ "reset": {
+  "yes": [
+   "Microcontroller keeps rebooting, what are the usual causes",
+   "Board resets exactly when the radio or a motor starts"
+  ],
+  "no": [
+   "Read the reset reason register on an ESP32",
+   "Software reset of an STM32 from code",
+   "Reset circuit with a supervisor chip"
+  ]
+ },
+ "twos-complement": {
+  "yes": [
+   "Sensor returns 65535 where I expect minus 1, how to read signed 16 bit values",
+   "How are negative readings encoded in the bytes from a sensor"
+  ],
+  "no": [
+   "Sign extend a 12 bit two's complement number to 16 bits",
+   "Convert a 24 bit ADC result to a signed integer",
+   "Why is the range of i8 minus 128 to 127"
+  ]
+ },
+ "stack": {
+  "yes": [
+   "Program crashes when I declare a large array inside a function on a microcontroller",
+   "How much stack does a small chip have and where should big buffers go"
+  ],
+  "no": [
+   "Measure maximum stack usage with a canary pattern",
+   "Stack overflow detection with flip-link in Rust",
+   "Set the main task stack size in esp-idf"
+  ]
+ },
+ "flash-ram": {
+  "yes": [
+   "Difference between flash and RAM on a microcontroller and where variables live",
+   "Is the content of RAM kept when the board is powered off"
+  ],
+  "no": [
+   "Program too big, region FLASH overflowed by 2 kB",
+   "Put a lookup table in flash instead of RAM in C with PROGMEM",
+   "Use external SPI RAM with an ESP32"
+  ]
+ },
+ "optimization": {
+  "yes": [
+   "My firmware does not fit in flash, what usually makes a build big",
+   "Does the build optimize for size or for speed"
+  ],
+  "no": [
+   "Enable LTO and opt-level z in Cargo for embedded",
+   "Find which functions take the most flash with cargo bloat",
+   "Speed up a slow floating point loop on a Cortex-M0"
+  ]
+ },
+ "microcontroller": {
+  "yes": [
+   "What is the difference between a microcontroller and a normal computer",
+   "What parts are inside a microcontroller chip"
+  ],
+  "no": [
+   "ESP32 versus STM32 versus RP2040, which to choose for a product",
+   "Microcontroller versus microprocessor for running Linux",
+   "How many GPIOs does the ATmega328P have"
+  ]
+ }
+}

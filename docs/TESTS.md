@@ -11,6 +11,59 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 15: a note checker, measured and not adopted, 19 and 20 December 2026
+
+Not a release candidate: no rule of the round was adopted, no sealed question was read and no checker file ships
+([study 25](research/25-lia-note-checker.md)). What is committed is the checker's code in Rust, a faster forward
+pass, `liyab-check check-each`, `tools/make_sense.py --checker ... --out`, `tools/raise-tests.ps1` and the record of
+the round (`docs/research/round15/`). `ANSWER_GATE` stays false, so Lia answers exactly as the verified Round 13
+build did.
+
+- **Core tests 252 of 252** (`cargo test --release -p liyab-core --lib`, 20 December 06:17, 3.9 s). Three more than
+  after Round 14, all on the new arithmetic of `sense.rs`: the wide sum (AVX2 and FMA) against the plain sum, the
+  table of GELU against the function, and rows shared out whole among threads. The encoder's reference test
+  (`sense::tests::the_encoder_reads_as_the_reference_does`) passes unchanged with the faster code.
+- **Quick verification `20261220-063438` passed** (06:34 to 06:52): host (394 workspace, 29 kit and 62 verifier
+  tests), course (401 lessons, 384 quizzes, 2,886 programs parsed), speech (3,063 clips) and assistant: 60 answer
+  and 112 dialogue checks, 167 starters type-checked, Round 8 51 of 51, and the field answers of Rounds 9 to 13
+  graded as before (104, 129, 140, 127 and 128 answers; 10, 13, 21, 18 and 19 off-target or misleading). The run
+  before it, `20261220-062051`, is kept as it failed: every test of the workspace had passed, and then the
+  simulation of the coach's programs ran into its limit of 10 seconds (`models.log`). Three programs of the
+  owner's were using four cores at above-normal priority, and the watcher that raises the verifier's programs knew
+  them by name and did not know `simulation.exe`. `tools/raise-tests.ps1` now raises every program the verifier
+  starts, whatever its name, and itself. The window and firmware stages were not run again: the last full run is
+  `20261219-095704`, and a full run comes before any release.
+- **The checker in Rust against PyTorch** ([rust_vs_torch.py](research/round15/rust_vs_torch.py), 20 December
+  03:26): both given the same 400 development pairs in the same run, with the starting weights, 11 of them cut
+  at 128 word pieces. The word pieces are the same in all 400; the scores differ by 0.0035 at most (0.0008 on
+  average, on scores from -11.5 to 5.9); correlation 0.99999998. A first comparison had seemed to show a
+  difference of 0.55: its PyTorch scores came from a file made the day before with 256 pieces.
+- **The earlier tests with the gate on.** A development build with switches (kept outside the repository; none
+  ships) ran the tutor's 59 tests with a trained checker (the first run's):
+
+  | Rule for a note to stand | Pass | Fail |
+  |---|---:|---:|
+  | Nothing turned down, every decision written out (501 decisions) | 59 | 0 |
+  | The checker gives 2.0 or more | 50 | 9 |
+  | Everything she states, the checker gives 5.445 or more (the bar the round's rule gives) | 27 | 32 |
+  | Within 0.85 of a question the note declares, or the checker gives 2.0 or more | 55 | 4 |
+  | Within 0.75, or 2.0 | 57 | 2 |
+  | Within 0.60, or 2.0 | 59 | 0 |
+
+  At 2.0 the checker turns down 31 of the 146 questions in students' own words and 52 notes asked for by their
+  first way of asking, though it was trained on them. With the gate on the 59 tests take about two minutes; with
+  it off, seconds.
+- **The candidate run by the program itself** (20 December 06:16): `liyab-check ask-each` of the development
+  build answered all 678 development questions with the gate on, each with the checker that had not seen it. At
+  the bar of 5.44: 11 answers, 10 right, the same replies as the script works out from the scores, and no note's
+  number more than 0.05 from PyTorch's.
+- **Speed, not measured cleanly.** With other programs filling the processor a check took 0.35 s on average and
+  0.5 s for the longest texts (60 checks, one thread: 348 ms; four threads: 332 ms; processor time the same);
+  before the change the median was 0.70 s. A timing on a free processor is still owed.
+- **Not run:** the window and firmware stages; any timing on a free processor. The training runs are not part of
+  a verification: their record is the ledger (`docs/research/round15/ledger.json`), which holds the SHA-256 of the
+  guide, the addendum, every file of scores and every trained checker.
+
 ## Round 14 on the record, with its gate off, 19 and 20 December 2026
 
 What is committed: the sentence encoder in Rust (`crates/liyab-core/src/sense.rs`, with pairs and a checker head for

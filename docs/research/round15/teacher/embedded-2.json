@@ -1,0 +1,506 @@
+{
+ "i2c-scan": {
+  "yes": [
+   "how do I find the address of my i2c device",
+   "my i2c scan finds nothing",
+   "why does my sensor answer at a different address"
+  ],
+  "no": [
+   "how do I write an i2c scanner for stm32 in C",
+   "how do I change the address of a pcf8574",
+   "how do I scan a spi bus"
+  ]
+ },
+ "spi": {
+  "yes": [
+   "what is spi",
+   "does spi use addresses",
+   "what is the chip select wire for"
+  ],
+  "no": [
+   "what spi clock speed should I use for an sd card",
+   "how do I use spi with dma",
+   "how do I share an spi bus between two tasks"
+  ]
+ },
+ "one-wire": {
+  "yes": [
+   "what is 1-wire",
+   "can several ds18b20 share one wire",
+   "what pull-up does 1-wire need"
+  ],
+  "no": [
+   "how long can a 1-wire cable be",
+   "how do I read the rom code of a ds18b20",
+   "how do I use parasite power"
+  ]
+ },
+ "shift-register": {
+  "yes": [
+   "how do I get more outputs from few pins",
+   "how does a 74hc595 shift register work",
+   "what is a pcf8574 expander"
+  ],
+  "no": [
+   "how do I read many buttons with a 74hc165",
+   "how do I chain shift registers for 64 leds",
+   "how do I drive a 7 segment display with a shift register"
+  ]
+ },
+ "multiplexing": {
+  "yes": [
+   "what is multiplexing",
+   "how does a keypad get read with few pins",
+   "how is an led matrix lit"
+  ],
+  "no": [
+   "how do I use a cd74hc4067 analog multiplexer",
+   "how do I reduce flicker in a multiplexed display",
+   "how do I wire a 4x4 keypad"
+  ]
+ },
+ "endianness": {
+  "yes": [
+   "what is big endian and little endian",
+   "how do I put two bytes together into a number",
+   "what does from_be_bytes do"
+  ],
+  "no": [
+   "how do I swap the bytes of a u32",
+   "what endianness does modbus use",
+   "how do I send a float over uart"
+  ]
+ },
+ "twos-complement": {
+  "yes": [
+   "why does my sensor show 65535 instead of minus one",
+   "how do I read a negative temperature from bytes",
+   "what is two's complement"
+  ],
+  "no": [
+   "how do I compute two's complement by hand",
+   "how do I sign extend a 12 bit value",
+   "how do I convert a negative number to hex"
+  ]
+ },
+ "checksum": {
+  "yes": [
+   "what is a checksum",
+   "why does my dht22 driver return nothing",
+   "what is a crc"
+  ],
+  "no": [
+   "how do I calculate a crc8 in rust",
+   "which crc polynomial does modbus use",
+   "how do I add a checksum to my own protocol"
+  ]
+ },
+ "eeprom": {
+  "yes": [
+   "how do I keep a value when the power is off",
+   "how many times can eeprom be written",
+   "should I write to eeprom every loop"
+  ],
+  "no": [
+   "how do I use the esp32 preferences library",
+   "how do I store a struct in eeprom",
+   "how do I erase a flash sector on an rp2040"
+  ]
+ },
+ "watchdog": {
+  "yes": [
+   "what is a watchdog timer",
+   "why does my board keep restarting with a watchdog",
+   "how does a device recover from a hang by itself"
+  ],
+  "no": [
+   "how do I set the watchdog timeout on an esp32",
+   "how do I use the watchdog in embassy",
+   "how do I find which task starved the watchdog"
+  ]
+ },
+ "reset": {
+  "yes": [
+   "why does my board keep restarting",
+   "why does my board reset when the motor starts",
+   "my board restarts at the same line every time"
+  ],
+  "no": [
+   "how do I read the reset reason on an esp32",
+   "how do I reset the board from code",
+   "how do I add a reset button"
+  ]
+ },
+ "boot-mode": {
+  "yes": [
+   "what is the boot button for",
+   "how do I upload when my board is locked up",
+   "what is the bootloader"
+  ],
+  "no": [
+   "how do I write my own bootloader",
+   "how do I update firmware over the air",
+   "how do I protect the bootloader from being erased"
+  ]
+ },
+ "strapping-pins": {
+  "yes": [
+   "why won't my board start when a sensor is connected",
+   "what are strapping pins",
+   "which pins should I avoid at boot"
+  ],
+  "no": [
+   "what are the strapping pins of the esp32-s3",
+   "how do I change the boot mode with efuses",
+   "what is gpio9 used for at boot on the c3"
+  ]
+ },
+ "upload": {
+  "yes": [
+   "what is the difference between verify and upload",
+   "does verify change my board",
+   "what does upload do"
+  ],
+  "no": [
+   "how do I upload over wifi",
+   "how do I upload to two boards at once",
+   "why does upload fail with a timeout"
+  ]
+ },
+ "debugging": {
+  "yes": [
+   "how do I find a mistake in my program",
+   "how do I debug without a debugger",
+   "what is a good way to narrow down a bug"
+  ],
+  "no": [
+   "how do I use probe-rs with breakpoints",
+   "how do I debug a hard fault on stm32",
+   "how do I use gdb with an esp32"
+  ]
+ },
+ "datasheet": {
+  "yes": [
+   "how do I read a datasheet",
+   "what should I look at first in a datasheet",
+   "what is a register map"
+  ],
+  "no": [
+   "where can I find the datasheet for the bme280",
+   "what does absolute maximum rating mean exactly",
+   "how do I read a timing diagram"
+  ]
+ },
+ "breadboard": {
+  "yes": [
+   "how does a breadboard work",
+   "which holes of a breadboard are connected",
+   "why does my circuit on the breadboard not work"
+  ],
+  "no": [
+   "how do I move a circuit from breadboard to a pcb",
+   "what is a perfboard",
+   "how much current can a breadboard carry"
+  ]
+ },
+ "analog-sensors": {
+  "yes": [
+   "how do I read a light sensor",
+   "how do I read a thermistor or potentiometer",
+   "how do I turn a resistance into a reading"
+  ],
+  "no": [
+   "how do I calibrate a soil moisture sensor",
+   "what is the beta value of a thermistor",
+   "how do I read a 4-20 mA sensor"
+  ]
+ },
+ "distance": {
+  "yes": [
+   "how does an ultrasonic sensor measure distance",
+   "can I connect an hc-sr04 to a 3.3 volt board",
+   "how do I turn echo time into distance"
+  ],
+  "no": [
+   "how accurate is the hc-sr04",
+   "how do I use a tof sensor like the vl53l0x",
+   "why does my ultrasonic sensor read zero sometimes"
+  ]
+ },
+ "neopixel": {
+  "yes": [
+   "what is a neopixel",
+   "how does a ws2812 get its color",
+   "can I set the color of my board's light"
+  ],
+  "no": [
+   "how do I make a rainbow animation",
+   "how do I drive 300 leds fast",
+   "what is the difference between ws2812 and sk6812"
+  ]
+ },
+ "fixed-point": {
+  "yes": [
+   "how do I use fractions without floats",
+   "what is fixed point math",
+   "how do I avoid overflow when multiplying"
+  ],
+  "no": [
+   "how do I use the fixed crate",
+   "how do I compute a square root in fixed point",
+   "what is q15 format"
+  ]
+ },
+ "optimization": {
+  "yes": [
+   "why is my program too big for the flash",
+   "does Liyab build for size or speed",
+   "what makes a build large"
+  ],
+  "no": [
+   "how do I enable link time optimization",
+   "how do I make my code run faster",
+   "how do I see which functions take the most space"
+  ]
+ },
+ "first-build": {
+  "yes": [
+   "why is the first build so slow",
+   "will the next build be faster",
+   "why does adding a library make the build slow again"
+  ],
+  "no": [
+   "how do I speed up cargo with sccache",
+   "how do I build on more cores",
+   "how do I clean the build cache"
+  ]
+ },
+ "ports": {
+  "yes": [
+   "what is a com port",
+   "why is the port busy",
+   "why don't I see any port"
+  ],
+  "no": [
+   "how do I find the port of my board on linux",
+   "how do I rename a com port",
+   "how do I use a bluetooth serial port"
+  ]
+ },
+ "typed-lines": {
+  "yes": [
+   "how do I send text from the serial monitor to my board",
+   "what does heard do",
+   "how do I read a number typed in the monitor"
+  ],
+  "no": [
+   "how do I read binary data from uart",
+   "how do I parse json from serial",
+   "how do I read serial without blocking in embassy"
+  ]
+ },
+ "threads": {
+  "yes": [
+   "can a microcontroller run threads",
+   "how do I do two things side by side without an os",
+   "what is the difference between a thread and a task"
+  ],
+  "no": [
+   "how do I use freertos tasks on an esp32",
+   "how do I pin a task to a core",
+   "what is a thread pool"
+  ]
+ },
+ "dma": {
+  "yes": [
+   "what is dma",
+   "why is dma used for led strips and displays",
+   "does dma free the processor"
+  ],
+  "no": [
+   "how do I set up dma on an stm32 with registers",
+   "how do I use dma with the esp32 i2s",
+   "what is a dma descriptor chain"
+  ]
+ },
+ "temperature": {
+  "yes": [
+   "which temperature sensors does liyab support",
+   "which sensor gives humidity too",
+   "which temperature sensor works on a long cable"
+  ],
+  "no": [
+   "how accurate is the dht22",
+   "how do I measure 500 degrees with a thermocouple",
+   "how do I read an ntc thermistor"
+  ]
+ },
+ "rtc": {
+  "yes": [
+   "how does my board keep the time when it is off",
+   "what is a real time clock",
+   "is the ds3231 a good clock"
+  ],
+  "no": [
+   "how do I set the time on a ds3231",
+   "how accurate is the ds3231 per year",
+   "how do I use the esp32 internal rtc in deep sleep"
+  ]
+ },
+ "multimeter": {
+  "yes": [
+   "what is a multimeter for",
+   "how do I check if two points are connected",
+   "how do I check my board gets 3.3 volts"
+  ],
+  "no": [
+   "how do I measure current with a multimeter",
+   "which multimeter should I buy",
+   "how do I measure a capacitor"
+  ]
+ },
+ "oscilloscope": {
+  "yes": [
+   "what is an oscilloscope",
+   "what is a logic analyser",
+   "what is the difference between a scope and a logic analyser"
+  ],
+  "no": [
+   "how do I trigger an oscilloscope on a pulse",
+   "which logic analyser software should I use",
+   "how do I decode i2c with sigrok"
+  ]
+ },
+ "soldering": {
+  "yes": [
+   "how do I solder header pins",
+   "what does a good solder joint look like",
+   "do I need to solder my board's pins"
+  ],
+  "no": [
+   "what temperature should my soldering iron be",
+   "how do I desolder a chip",
+   "which solder should I buy"
+  ]
+ },
+ "schematic": {
+  "yes": [
+   "how do I read a schematic",
+   "what is a pcb",
+   "what do wire names on a schematic mean"
+  ],
+  "no": [
+   "how do I design a pcb in kicad",
+   "how do I order a pcb",
+   "what does a capacitor symbol look like"
+  ]
+ },
+ "uf2": {
+  "yes": [
+   "what is a uf2 file",
+   "how do I put a program on an rp2040",
+   "my rp2040 does not answer when I upload"
+  ],
+  "no": [
+   "how do I convert an elf to uf2 by hand",
+   "how do I make a uf2 for an esp32-s2",
+   "how do I erase the rp2040 flash"
+  ]
+ },
+ "espflash": {
+  "yes": [
+   "what is espflash",
+   "what happens when I press upload on an esp32",
+   "espflash cannot reach the chip, what do I do"
+  ],
+  "no": [
+   "how do I flash an esp32 with esptool",
+   "how do I flash a bin file at an offset",
+   "how do I read the flash of an esp32"
+  ]
+ },
+ "led-why-resistor": {
+  "yes": [
+   "why does an led need a resistor",
+   "does the resistor go before or after the led",
+   "what happens if I connect an led without a resistor"
+  ],
+  "no": [
+   "how do I choose the resistor for a white led at 5 volts",
+   "can I use one resistor for several leds",
+   "why does my led flicker"
+  ]
+ },
+ "baud-rates": {
+  "yes": [
+   "which serial speeds are standard",
+   "why must both ends use the same baud rate",
+   "how many bytes per second at 9600 baud"
+  ],
+  "no": [
+   "what is the maximum baud rate of an esp32 uart",
+   "how do I detect the baud rate automatically",
+   "why does 74880 baud show boot messages"
+  ]
+ },
+ "spi-many": {
+  "yes": [
+   "can several devices share one spi bus",
+   "do spi devices need separate chip select pins",
+   "how do I connect two spi parts"
+  ],
+  "no": [
+   "how do I share an spi bus with an sd card and a display in embassy",
+   "how do I daisy chain max7219 modules",
+   "what spi mode does an sd card use"
+  ]
+ },
+ "switch-choice": {
+  "yes": [
+   "should I use a relay or a mosfet for a pump",
+   "which switch suits a dc motor",
+   "when is a relay the right choice"
+  ],
+  "no": [
+   "how do I choose a mosfet for 10 amps",
+   "how do I switch 230 volts safely",
+   "what is the difference between a bjt and a darlington"
+  ]
+ },
+ "strip-wiring": {
+  "yes": [
+   "how much current does an led strip need",
+   "do I need a capacitor for my ws2812 strip",
+   "what resistor goes in the data line of a strip"
+  ],
+  "no": [
+   "how do I make a rainbow on my led strip",
+   "how do I control a 12 volt rgb strip",
+   "how do I cut an led strip"
+  ]
+ },
+ "flash-wear": {
+  "yes": [
+   "will writing to flash wear it out",
+   "how often should I save settings to flash",
+   "how do I make eeprom last longer"
+  ],
+  "no": [
+   "how do I use littlefs on an esp32",
+   "how do I store logs on an sd card",
+   "how do I check how many writes are left"
+  ]
+ },
+ "negative-voltage": {
+  "yes": [
+   "can an adc read a negative voltage",
+   "how do I measure a signal that goes below zero",
+   "how do I shift a signal into the adc range"
+  ],
+  "no": [
+   "how do I measure mains voltage safely",
+   "how do I make a negative supply voltage",
+   "how do I measure a differential voltage"
+  ]
+ }
+}

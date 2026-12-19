@@ -9,10 +9,11 @@ as she did before Round 14.
 
     python tools/make_sense.py                 download the pinned files, then write assets/lia-sense.bin
     python tools/make_sense.py --from DIR      use model.safetensors, vocab.txt and config.json from DIR
-    python tools/make_sense.py --checker WEIGHTS --base DIR
+    python tools/make_sense.py --checker WEIGHTS --base DIR [--out FILE]
                                                Round 15: write assets/lia-check.bin, the note checker, from
                                                the trained WEIGHTS (safetensors) and the vocabulary and
-                                               configuration of its starting model in DIR
+                                               configuration of its starting model in DIR; with --out, write
+                                               FILE instead, for a checker that is studied and not shipped
 
 Needs numpy. Format: b'LSEN0001', a little-endian u32 length, a JSON header (source, revision, SHA-256 of the
 weights, config, and for each tensor its name, shape and byte offset), then the tensors as little-endian float16,
@@ -97,13 +98,14 @@ def main() -> None:
     parser.add_argument('--from', dest='source', type=Path, help='a folder with the three files')
     parser.add_argument('--checker', type=Path, help='Round 15: trained weights of the note checker')
     parser.add_argument('--base', type=Path, help='Round 15: the folder of the checker\'s starting model')
+    parser.add_argument('--out', type=Path, help='Round 15: where to write the checker, if not into assets')
     args = parser.parse_args()
     if args.checker:
         if not args.base:
             raise SystemExit('--checker needs --base, the folder of its starting model')
         raw = args.checker.read_bytes()
         source = json.loads((args.base / 'SOURCE.json').read_text(encoding='utf-8'))
-        write(CHECK_OUT, tensors(args.checker), (args.base / 'vocab.txt').read_bytes(),
+        write(args.out or CHECK_OUT, tensors(args.checker), (args.base / 'vocab.txt').read_bytes(),
               json.loads((args.base / 'config.json').read_text(encoding='utf-8')),
               dict(source=f"Liyab note checker, fine-tuned from {source['repo']}", revision=source['revision'],
                    licence='Apache-2.0', weights_sha256=hashlib.sha256(raw).hexdigest()))

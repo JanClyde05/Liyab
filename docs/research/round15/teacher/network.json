@@ -1,0 +1,314 @@
+{
+ "wifi": {
+  "yes": [
+   "how does my esp32 join wifi",
+   "can my board connect to a 5 ghz network",
+   "what is station mode"
+  ],
+  "no": [
+   "how do I make my esp32 connect faster to wifi",
+   "how do I use wpa2 enterprise",
+   "how do I set a static ip address"
+  ]
+ },
+ "ssid-password": {
+  "yes": [
+   "what is an ssid",
+   "where do I put my wifi name and password",
+   "why won't liyab upload my wifi sketch"
+  ],
+  "no": [
+   "how do I store the wifi password in flash",
+   "how do I change the wifi password without reflashing",
+   "how do I hide my network ssid"
+  ]
+ },
+ "wifi-fails": {
+  "yes": [
+   "why can't my board find my network",
+   "my board finds the network but cannot join",
+   "how do I test wifi with a phone hotspot"
+  ],
+  "no": [
+   "why does my esp32 disconnect every few hours",
+   "how do I fix brownout when wifi starts",
+   "how do I connect to a captive portal network"
+  ]
+ },
+ "access-point": {
+  "yes": [
+   "can my board make its own wifi network",
+   "what is access point mode",
+   "how do devices let you enter the wifi password the first time"
+  ],
+  "no": [
+   "how many clients can an esp32 access point take",
+   "how do I make a captive portal",
+   "how do I run station and access point at once"
+  ]
+ },
+ "ip-address": {
+  "yes": [
+   "what is an ip address",
+   "what is dhcp",
+   "how do I find my board's address to open it in a browser"
+  ],
+  "no": [
+   "how do I reserve an ip address in my router",
+   "what is the difference between ipv4 and ipv6",
+   "how do I use mdns to reach esp32.local"
+  ]
+ },
+ "dns": {
+  "yes": [
+   "what is dns",
+   "how does my board turn a name into an address",
+   "where does the board get its dns server"
+  ],
+  "no": [
+   "how do I run a dns server on my esp32",
+   "why does dns lookup fail on my board",
+   "how do I use a custom dns server"
+  ]
+ },
+ "tcp-udp": {
+  "yes": [
+   "what is the difference between tcp and udp",
+   "does mqtt use tcp",
+   "should I send sensor readings over udp"
+  ],
+  "no": [
+   "how do I broadcast a udp packet",
+   "what is the maximum size of a udp packet",
+   "how do I detect a lost tcp connection"
+  ]
+ },
+ "ports-network": {
+  "yes": [
+   "what is a port number",
+   "which port does a web server use",
+   "is a network port the same as a com port"
+  ],
+  "no": [
+   "how do I forward a port on my router",
+   "which ports are blocked by my isp",
+   "how do I listen on two ports"
+  ]
+ },
+ "http": {
+  "yes": [
+   "what is http",
+   "what does 404 mean",
+   "what is the difference between get and post"
+  ],
+  "no": [
+   "how do I send an http request from an esp32 in rust",
+   "how do I parse http headers",
+   "what is http keep-alive"
+  ]
+ },
+ "https": {
+  "yes": [
+   "what is https",
+   "why is https hard on a small chip",
+   "can I send a password over plain http"
+  ],
+  "no": [
+   "how do I add a root certificate to my esp32",
+   "how do I use mbedtls",
+   "how do I get a free tls certificate"
+  ]
+ },
+ "web-server": {
+  "yes": [
+   "can my board be a web server",
+   "how do I switch a light from my phone",
+   "how does a board send a web page"
+  ],
+  "no": [
+   "how do I serve files from flash with a web server",
+   "how do I add a password to my board's web page",
+   "how do I make the page update without reloading"
+  ]
+ },
+ "outside": {
+  "yes": [
+   "how do I reach my board from outside my home",
+   "should I open a port on my router",
+   "how can my phone control my board from anywhere"
+  ],
+  "no": [
+   "how do I set up a vpn to my home network",
+   "how do I use ngrok",
+   "how do I use dynamic dns"
+  ]
+ },
+ "websocket": {
+  "yes": [
+   "what is a websocket",
+   "how can a board push readings to a page",
+   "what is the difference between http and websocket"
+  ],
+  "no": [
+   "how do I write a websocket server in rust for esp32",
+   "how do I reconnect a websocket automatically",
+   "how do I send binary over a websocket"
+  ]
+ },
+ "mqtt": {
+  "yes": [
+   "what is mqtt",
+   "what is a topic in mqtt",
+   "what is a broker"
+  ],
+  "no": [
+   "how do I install mosquitto",
+   "what is qos in mqtt",
+   "how do I use a last will message"
+  ]
+ },
+ "json": {
+  "yes": [
+   "what is json",
+   "how do I parse json on a chip without a heap",
+   "how do I send json from my board"
+  ],
+  "no": [
+   "how do I parse nested json arrays",
+   "how do I validate json against a schema",
+   "how do I use serde_json with std"
+  ]
+ },
+ "ntp": {
+  "yes": [
+   "how does my board get the time of day",
+   "what is ntp",
+   "how do I keep the time without network"
+  ],
+  "no": [
+   "how do I set the time zone",
+   "how often should I sync ntp",
+   "how do I handle daylight saving time"
+  ]
+ },
+ "esp-now": {
+  "yes": [
+   "what is esp-now",
+   "do esp-now boards need a router",
+   "how big can an esp-now message be"
+  ],
+  "no": [
+   "how far does esp-now reach",
+   "can I use esp-now and wifi at the same time",
+   "how do I encrypt esp-now messages"
+  ]
+ },
+ "mac-address": {
+  "yes": [
+   "what is a mac address",
+   "how is a mac address written",
+   "is the mac address the same as the ip address"
+  ],
+  "no": [
+   "how do I change the mac address of my esp32",
+   "how do I read the mac address in rust",
+   "how do I filter devices by mac on my router"
+  ]
+ },
+ "ble": {
+  "yes": [
+   "what is bluetooth low energy",
+   "can my esp32 do bluetooth",
+   "does liyab have a bluetooth lesson"
+  ],
+  "no": [
+   "how do I make a ble beacon",
+   "how do I connect two esp32 boards with ble",
+   "what is a gatt service uuid"
+  ]
+ },
+ "lora": {
+  "yes": [
+   "what is lora",
+   "how far can lora reach",
+   "what do I need for lora"
+  ],
+  "no": [
+   "which lora frequency is legal in my country",
+   "what is lorawan and the things network",
+   "how do I set the spreading factor"
+  ]
+ },
+ "rssi": {
+  "yes": [
+   "what does rssi mean",
+   "is minus 70 dbm a good signal",
+   "how do I check if my board is in wifi range"
+  ],
+  "no": [
+   "how do I improve wifi range with an external antenna",
+   "how do I convert dbm to milliwatts",
+   "how do I estimate distance from rssi"
+  ]
+ },
+ "wifi-power": {
+  "yes": [
+   "how much power does wifi use",
+   "how do I run a wifi sensor on a battery",
+   "is esp-now better for battery"
+  ],
+  "no": [
+   "how do I lower the wifi transmit power",
+   "how long does an esp32 take to join wifi",
+   "how do I use modem sleep"
+  ]
+ },
+ "ota": {
+  "yes": [
+   "what is ota update",
+   "can liyab upload over wifi",
+   "how does an over the air update avoid bricking"
+  ],
+  "no": [
+   "how do I set up an ota partition table",
+   "how do I sign ota updates",
+   "how do I roll back a failed ota"
+  ]
+ },
+ "security": {
+  "yes": [
+   "how do I keep my iot device safe",
+   "should I share a sketch with my wifi password",
+   "is plain mqtt safe"
+  ],
+  "no": [
+   "how do I enable secure boot on an esp32",
+   "how do I encrypt flash",
+   "how do I store a secret key in hardware"
+  ]
+ },
+ "iot": {
+  "yes": [
+   "what is iot",
+   "what are the steps of an iot project",
+   "where do I start with iot on esp32"
+  ],
+  "no": [
+   "which iot cloud platform is best",
+   "how do I build an iot dashboard with grafana",
+   "how do I manage hundreds of devices"
+  ]
+ },
+ "thingspeak": {
+  "yes": [
+   "how do I put my readings on a dashboard",
+   "how does a board send data to thingspeak",
+   "is my api key a secret"
+  ],
+  "no": [
+   "how do I make charts in thingspeak",
+   "how often can I send to thingspeak for free",
+   "how do I send email alerts from my readings"
+  ]
+ }
+}
