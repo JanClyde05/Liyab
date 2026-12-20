@@ -815,7 +815,6 @@ ask = "spi|mosi|miso|sck|chip select|cs pin|spi mode|clock polarity|sd card|fast
 points = [
     "What is SPI?",
     "How does SPI select a device?",
-    "What is the difference between SPI and I2C?",
     "What are the SPI clock modes?",
 ]
 say = "SPI is a fast bus with a clock wire, a wire each way for data, and one select wire for each part: the board pulls a part's select low to speak to it. There are no addresses. The clock has four modes, and the part's datasheet says which. Displays, SD cards and radios use it."

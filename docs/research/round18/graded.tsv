@@ -1,0 +1,109 @@
+# Round 18: the 106 answers that were graded blind, twice: the 64 of the frozen program, the 2 that Round 16's
+# program gives and the frozen one does not, and 40 that only Round 13 gives. helpful only when both passes say so.
+# index	who	kind	voice	shelf	student	pass A	pass B	question	title of the reply
+0	frozen	note	ask/microcontroller	Start here	1	helpful	helpful	what even is a microcontroller	What a microcontroller is
+1	frozen	open	ask/board-esp32-c3-supermini	Start here	1	off	off	what is a pin map	ESP32-C3 Super Mini
+2	frozen	note	ask/no-std	Start here	1	helpful	helpful	what is a no_std	#![no_std]: no operating system
+3	frozen	note	ask/led-why-resistor	Start here	1	helpful	helpful	is a resistor actually needed for the led	Why an LED needs a resistor
+4	frozen	open	ask/the-timing	Start here	1	helpful	helpful	why is my led blinking the wrong speed	The timing of your sketch
+5	frozen	note	ask/serial	The window, part by part	2	helpful	helpful	where do I go to see what the serial monitor is printing?	The serial monitor
+6	frozen	note	ask/simulator	The window, part by part	2	helpful	helpful	what is the right way to step through my code line by line?	Step through: a board in the window
+7	frozen	note	ask/add-library	The window, part by part	2	helpful	helpful	how do I add a new library to my project?	Adding a library
+8	frozen	note	ask/breakpoints	The window, part by part	2	off	off	what should I do when my code stops at a breakpoint?	Stopping at a line: breakpoints
+9	frozen	note	ask/how-light-on	The Liyab libraries	3	helpful	helpful	how do i turn on the led on the board?	Switching the light of the board
+10	frozen	note	ask/polling	The Liyab libraries	3	helpful	helpful	is it better to use polling or interrupts for a button?	Polling or interrupts?
+11	frozen	note	ask/question-mark	The Liyab libraries	3	helpful	helpful	what does the ? operator do after a result?	The question mark
+12	frozen	note	ask/no-std	The Liyab libraries	3	helpful	helpful	what does no_std mean in my main file?	#![no_std]: no operating system
+13	frozen	note	ask/unwrap	The Liyab libraries	3	helpful	helpful	what does unwrap do and why should i use it?	unwrap and expect
+14	frozen	note	ask/typestate	The Liyab libraries	3	helpful	helpful	what is a typestate pin and why does it matter?	Why a pin's type says what it is
+15	frozen	coach	ask/coach-press	The Liyab libraries	3	helpful	helpful	how do i debounce a button in rust code?	Debounce without sleeping
+16	frozen	note	ask/how-beep	The Liyab libraries	3	helpful	helpful	how do i make a sound with the buzzer?	A beep and a tune
+17	frozen	note	ask/pull-up	The Liyab libraries	3	helpful	helpful	what is the difference between an input and a pullup input?	Pull-up and pull-down
+18	frozen	note	ask/match	Rust from nothing, on a chip	4	helpful	helpful	what does the underscore mean in a match arm	match: one arm for each case
+19	frozen	note	ask/option	Rust from nothing, on a chip	4	helpful	helpful	why is there no null in rust and what do i use instead	Option: a value, or nothing
+20	frozen	note	ask/generics	Rust from nothing, on a chip	4	helpful	helpful	how do i use generics to make one function for many types	Generics: one function, many types
+21	frozen	note	ask/traits	Rust from nothing, on a chip	4	helpful	helpful	what is a trait and how is it like an interface	Traits: what a type can do
+22	frozen	note	ask/strings	Rust from nothing, on a chip	4	helpful	helpful	what is the difference between a String and a &str	Text: &str and String
+23	frozen	note	ask/no-std	Rust from nothing, on a chip	5	helpful	helpful	what does no_std mean exactly?	#![no_std]: no operating system
+24	frozen	note	ask/constants	Rust from nothing, on a chip	5	helpful	helpful	what is the difference between const and static on a chip?	const and static
+25	frozen	note	ask/registers	How a microcontroller works	0	off	off	how do i read what is in a register	Registers
+26	frozen	note	ask/hal-pac	How a microcontroller works	0	off	off	what does pac stand for	HAL, PAC and board crates
+27	frozen	note	ask/clock	How a microcontroller works	0	helpful	helpful	how fast is the chip clock	The clock of a chip
+28	frozen	note	ask/stack	How a microcontroller works	0	helpful	helpful	what is the stack for	The stack
+29	frozen	note	ask/unsafe	How a microcontroller works	1	helpful	helpful	what does unsafe actually mean and do i have to use it	unsafe
+30	frozen	note	ask/static-mut	Pins, buses and parts, one by one	2	helpful	helpful	can i share a variable between the main loop and the interrupt handler	Sharing a value with an interrupt
+31	frozen	note	ask/how-read-knob	Pins, buses and parts, one by one	2	helpful	helpful	how do i calculate the voltage from the adc reading	Reading a knob
+32	frozen	note	ask/debounce	Pins, buses and parts, one by one	2	helpful	helpful	why does my button trigger multiple times on one press	Debouncing
+33	frozen	note	ask/pull-up	Pins, buses and parts, one by one	3	helpful	helpful	what is a pull up resistor and why do i need one for the dht22?	Pull-up and pull-down
+34	frozen	crate	ask/crate-embeddedhal	Pins, buses and parts, one by one	3	off	off	what is an embedded hal and why do i need it for my sensors?	embedded-hal 1.0.0
+35	frozen	note	ask/unwrap	Pins, buses and parts, one by one	3	helpful	helpful	why does the program panic when i call unwrap on the sensor reading?	unwrap and expect
+36	frozen	note	ask/web-server	The ESP32 and the internet of things	5	helpful	helpful	how do I control an led from my phone through the board?	A web server on the board
+37	frozen	note	ask/ntp	The ESP32 and the internet of things	5	helpful	helpful	how can I get the current time from the internet?	The time of day
+38	frozen	note	ask/mqtt	The ESP32 and the internet of things	5	helpful	helpful	what is an mqtt broker and how does it work?	MQTT
+39	frozen	note	ask/microcontroller	The ESP32 and the internet of things	0	helpful	helpful	what is a microcontroller actually	What a microcontroller is
+40	frozen	note	ask/pwm	The ESP32 and the internet of things	0	helpful	helpful	what is pwm used for	PWM
+41	frozen	note	ask/how-fade	The ESP32 and the internet of things	0	helpful	helpful	how do i make the led fade in and out	Fading an LED by hand
+42	frozen	note	ask/websocket	The ESP32 and the internet of things	0	helpful	helpful	what is a websocket	WebSocket
+43	frozen	note	ask/channels	The ESP32 and the internet of things	2	helpful	helpful	how do i share data between two different tasks?	Channels and signals between tasks
+44	frozen	note	ask/wifi	The ESP32 and the internet of things	2	helpful	helpful	how do i connect to wifi on the esp32?	Joining Wi-Fi
+45	frozen	note	ask/executor	Async and Embassy	3	helpful	helpful	what is an executor and do i need to write my own	The executor and its tasks
+46	frozen	note	ask/async-mutex	Async and Embassy	4	helpful	helpful	what is a mutex and when should i use it instead of a channel?	A mutex: one at a time
+47	frozen	note	ask/executor	Async and Embassy	4	helpful	helpful	what is an executor and do i need more than one?	The executor and its tasks
+48	frozen	note	ask/no-std	Board by board	5	helpful	helpful	what is no_std and why do i need it	#![no_std]: no operating system
+49	frozen	note	ask/panic	Board by board	5	off	off	why does it say panic_handler function required	A panic: the program stops
+50	frozen	note	ask/how-count-presses	Board by board	5	helpful	helpful	why does my button press trigger like ten times at once	Counting the presses of the button
+51	frozen	note	ask/static-mut	Board by board	0	helpful	helpful	how do i share data between an interrupt and my main loop?	Sharing a value with an interrupt
+52	frozen	note	ask/crates	Tools, and finding what is wrong	1	helpful	helpful	why do i need cargo.toml for my project?	Crates and Cargo
+53	frozen	note	ask/breakpoints	Tools, and finding what is wrong	1	helpful	helpful	how do i set a breakpoint to pause my code?	Stopping at a line: breakpoints
+54	frozen	note	ask/simulator	Tools, and finding what is wrong	1	helpful	helpful	can i test my code without the board plugged in?	Step through: a board in the window
+55	frozen	note	ask/traits	Writing drivers and libraries	2	helpful	helpful	what is a trait exactly?	Traits: what a type can do
+56	frozen	note	ask/async-mutex	Writing drivers and libraries	2	helpful	helpful	can i share an i2c bus between two sensors?	A mutex: one at a time
+57	frozen	note	ask/question-mark	Writing drivers and libraries	2	helpful	helpful	what does the ? operator do with results?	The question mark
+58	frozen	kit	ask/word-i2c-writeread	Writing drivers and libraries	2	off	off	what is the purpose of the register address in write_read?	write_read · a word of I2c
+59	frozen	note	ask/no-std	Mastery	3	helpful	helpful	what does no_std actually mean?	#![no_std]: no operating system
+60	frozen	note	ask/hal-pac	Mastery	3	off	off	what is svd2rust for?	HAL, PAC and board crates
+61	frozen	note	ask/no-std	Mastery	4	helpful	helpful	What is a no_std program?	#![no_std]: no operating system
+62	frozen	note	ask/unsafe	Mastery	4	helpful	helpful	What does unsafe really mean in Rust?	unsafe
+63	frozen	note	ask/hal-pac	Mastery	4	helpful	helpful	What is a HAL and why do I need it?	HAL, PAC and board crates
+64	committed	open	ask/led-esp32-c3-supermini	Board by board	5	off	off	how many pins can i use for led at once	ESP32-C3 Super Mini
+65	committed	open	ask/led-esp32-c3-supermini	Board by board	0	helpful	helpful	why is my led dark even though i set the pin?	ESP32-C3 Super Mini
+66	r13	step	lab-pico-debug/0	Board by board	0	helpful	helpful	what is a debug probe and do i really need one?	A debug probe: stepping through a program · step 1
+67	r13	step	lab-memory-map/0	Mastery	3	off	off	how do i know which memory addresses to put in memory.x?	The linker script and memory.x · step 1
+68	r13	step	lab-blue-pill/0	Board by board	0	helpful	helpful	what do the jumpers on the blue pill do?	Blue Pill: the ST-Link and the two jumpers · step 1
+69	r13	note	ask/one-wire	Pins, buses and parts, one by one	3	helpful	helpful	how do i read data from the ds18b20 when it uses one wire?	1-Wire
+70	r13	note	ask/datasheet	Board by board	0	off	off	where do i find the datasheet for my chip?	Reading a datasheet
+71	r13	note	ask/threads	Async and Embassy	3	helpful	helpful	why are there no threads in embassy	Threads and tasks
+72	r13	note	ask/errors	Tools, and finding what is wrong	1	helpful	helpful	what do the numbers in the compiler error mean?	Reading a compiler error
+73	r13	note	ask/hal-pac	How a microcontroller works	0	off	off	how do i know which hal to choose	HAL, PAC and board crates
+74	r13	note	ask/constants	Async and Embassy	4	off	off	why do i have to put static everywhere?	const and static
+75	r13	step	lab-future-driver/0	Writing drivers and libraries	2	off	off	how do i make my driver async?	An async driver · step 1
+76	r13	step	lab-ble-observer/0	The ESP32 and the internet of things	1	helpful	helpful	why does my ble scan not find my other device	BLE: scanning for other devices · step 1
+77	r13	note	ask/integers	Rust from nothing, on a chip	5	off	off	what happens if i add 1 to a u8 that is 255?	Whole numbers and their sizes
+78	r13	note	ask/bug	The ESP32 and the internet of things	2	off	off	why is the clock frequency wrong on my serial output?	A bug
+79	r13	note	ask/i2c	The ESP32 and the internet of things	2	off	off	how do i read from a sensor over i2c?	I2C
+80	r13	note	ask/loop	Async and Embassy	3	off	off	how do i stop a task from waiting forever if the sensor breaks	loop: again and again for ever
+81	r13	step	timers-and-tickers/0	Async and Embassy	3	off	off	should i use a ticker or just a timer for my loop	Timers and tickers · step 1
+82	r13	step	lab-lp-core/0	The ESP32 and the internet of things	1	helpful	helpful	what is the low power core and how do i use it	The low-power core · step 1
+83	r13	open	ask/the-timing	Pins, buses and parts, one by one	4	off	off	what is SPI and why is it faster than I2C?	The timing of your sketch
+84	r13	note	ask/panic	Start here	1	off	off	my code says error: #[panic_handler] function required	A panic: the program stops
+85	r13	note	ask/esp-now	The ESP32 and the internet of things	1	helpful	helpful	how do i send data without wifi using esp-now	ESP-NOW
+86	r13	note	ask/heapless	Start here	1	off	off	what does into_push_pull_output do	heapless: lists with a fixed room
+87	r13	note	ask/static-mut	Mastery	4	helpful	helpful	How do I send data from an interrupt to my main loop?	Sharing a value with an interrupt
+88	r13	note	ask/how-light-on	The ESP32 and the internet of things	0	helpful	helpful	how do i turn on the led on this board	Switching the light of the board
+89	r13	note	ask/button	The Liyab libraries	3	helpful	helpful	why is my led flickering when i press the button?	Reading a button
+90	r13	step	lab-draw-target/0	Writing drivers and libraries	2	helpful	helpful	how do i implement a drawtarget for my display driver?	A driver that anybody can draw on: DrawTarget · step 1
+91	r13	note	ask/lora	Pins, buses and parts, one by one	4	off	off	how do I send data over LoRa to another board?	LoRa: far and slow
+92	r13	step	lab-usb-keys/0	Pins, buses and parts, one by one	4	off	off	can I use the USB port for debugging and as a keyboard?	USB: the board as a keyboard · step 1
+93	r13	note	ask/boot-mode	Mastery	3	off	off	can i write a bootloader in rust?	The BOOT button
+94	r13	note	ask/interrupts	How a microcontroller works	1	off	off	how do i move my peripheral into an interrupt handler	Interrupts
+95	r13	step	lab-rtic-vs-emb/0	Async and Embassy	4	off	off	should i use embassy or rtic for a robot arm?	RTIC and Embassy side by side · step 1
+96	r13	note	ask/constants	Async and Embassy	3	off	off	how do i send data from one task to another without global variables	const and static
+97	r13	note	ask/unsafe	Rust from nothing, on a chip	5	helpful	helpful	is it safe to use unsafe blocks to talk to hardware?	unsafe
+98	r13	note	ask/structs	Mastery	3	off	off	can i use structs or do i have to use registers?	Structs: values that belong together
+99	r13	note	ask/distance	Pins, buses and parts, one by one	2	helpful	helpful	how do i read an ultrasonic sensor distance in rust	Measuring distance by sound
+100	r13	note	ask/how-own-button	The Liyab libraries	3	off	off	is there a way to see if my probe is connected?	A button of your own on a pin
+101	r13	step	lab-read-disassembly/0	Mastery	4	off	off	How do I read the machine code the compiler makes?	Reading the machine code the compiler makes · step 1
+102	r13	note	ask/comparison	Rust from nothing, on a chip	5	off	off	what does the | operator do to bits?	Comparing values
+103	r13	note	ask/mutability	Rust from nothing, on a chip	4	helpful	helpful	why can i not change this variable after i let it	mut: a value that may change
+104	r13	step	lab-ffi-boundary/0	Writing drivers and libraries	2	off	off	how do i use a c library inside my rust project?	Using a C library from Rust · step 1
+105	r13	note	ask/question-mark	Rust from nothing, on a chip	4	helpful	helpful	why does the question mark at the end of a function call work	The question mark

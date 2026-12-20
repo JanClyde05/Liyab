@@ -201,7 +201,7 @@ installed. The prompts are project fixtures, not the learner's conversations.
   buttons ([study 26](research/26-lia-two-signals.md)). That works only in a program that carries
   her encoder. `liyab-check gate` prints four things as JSON: `switched_on` (`ANSWER_GATE`),
   `at_work` (the encoder is in the program), `encoder` (the SHA-256 of its weights) and `declared`
-  (the number of declared questions, 4,491 on 20 December 2026). The verifier requires the first
+  (the number of declared questions, 4,491 in Round 16). The verifier requires the first
   two, the hash pinned as `SENSE_WEIGHTS` in `tools/verify.py` and at least one declared question
   before it asks for any answer. `--release-check` requires the same record in `lia.json`.
 - Why the check exists: Liyab builds without `assets/lia-sense.bin`, and such a program answers as
@@ -227,6 +227,21 @@ installed. The prompts are project fixtures, not the learner's conversations.
   SHA-256 of the guide, its three addenda, every file of replies and both programs.
   For a study, `liyab-check ask-each FILE --fits` also writes what the router found by the words
   of each question, and `liyab-check sense QUESTION` how near it comes to what each note declares.
+
+### Round 18: what she says of the open sketch, and questions an assistant wrote
+
+- What Lia says of the open sketch and board (the pin of the light, the timing, a walk through the sketch,
+  "Press Verify first") is given by the rule of the notes since Round 18: the question comes within 0.82 of a
+  way of asking for it and tells of no fault that way does not tell of. A core test,
+  `round18_what_she_says_of_the_open_sketch_must_be_meant_and_a_recipe_is_no_why`, holds both sides: "Explain my
+  sketch" and "Why is the LED inverted?" are answered by looking, and "What destroys a LED in the reverse
+  direction?" is not. The window scripts `08-studio`, `18-ask` and `27-ask-lines` ask the first two.
+- `answers/asked.tsv` may now hold a question for a look at what is open (`open/led`, `open/speed`,
+  `open/trace`) and a question another assistant wrote (`written round17`), which has no link and no author. The
+  core test of that file knows both. 4,645 questions are declared on 20 December 2026.
+- Neither round's measurement is part of a verification. Their records are the ledgers of
+  [Round 17](research/round17/ledger.json) and [Round 18](research/round18/ledger.json). No earlier field
+  answer changed with Round 18, so no regrade file did.
 
 ### Rounds 14 and 15: the encoder, and a checker that was not adopted
 

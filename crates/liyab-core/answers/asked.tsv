@@ -1,13 +1,16 @@
 # Questions that a note declares it answers, besides its points, its ways of being asked, its title and the
 # questions in students' own words (tutor.rs): what Round 16's gate needs to know that a note is asked for.
-# One line each: whose it is (a note by its id, or coach/request), the question, where it is from, and for a
-# question somebody posted its link, its author and its licence (Stack Exchange titles are CC BY-SA by their
-# authors).
+# One line each: whose it is (a note by its id, coach/request, or a look at what is open such as open/led), the
+# question, where it is from, and for a question somebody posted its link, its author and its licence (Stack
+# Exchange titles are CC BY-SA by their authors).
 # - test: a question that a test of the program asks in a student's words (written by the developer);
 # - guard: a question that a guard of the verification asks (tools/lia_round*.py, written by the developer);
 # - contract: a question that a contract of the verification asks (tools/lia_numeric.py, by the developer): the
 #   coach's questions back about a camera, and two requests of its review of Round 8 put indirectly;
-# - field: a question somebody posted, to which her note was graded helpful in the round named.
+# - field: a question somebody posted, to which her note was graded helpful in the round named;
+# - written: a question another assistant wrote from the titles of the lessons in the round named (Round 17:
+#   docs/research/27-lia-course-questions.md), to which her note, or what she says of the open sketch, was graded
+#   helpful. Nobody posted it, so it has no link and no author.
 # Where the API gave no licence for a title, CC BY-SA stands without its version, as the sites' terms say.
 debounce	do I need a capacitor to debounce a button	test round10
 relay	how do I switch a lamp with a relay	test round11
@@ -18,6 +21,7 @@ decoupling	what capacitor should I put next to the chip for decoupling	test roun
 how-blink-times	blink the onboard led 3 times then stop	test round10
 how-blink-times	how do I flash the on-board LED a few times at startup	test round10
 how-scale	map a reading of 0 to 4095 onto an angle	test round12
+open/trace	Explain my sketch	test sketch
 pull-up	what is the value of the internal pull-up resistor	guard round12
 pull-up	what are the internal pull-up resistors of the RP2040	guard round12
 warnings	Warning when verifying sketch with VS code	guard round12
@@ -110,3 +114,157 @@ transistor	I don't care how a transistor works, how do I get one to work?	field 
 coach/request	Use a separate release point for the high voltage trigger	contract novel
 coach/request	Wait for my contact to stay in the new state before accepting a click	contract novel
 debounce	The input chatters for a few milliseconds at each press, how do I filter it?	contract novel
+adc	can i use any pin for adc or just some	written round17
+adc	what does 12-bit resolution mean for my sensor	written round17
+async	can i run two things at once	written round17
+async	what is a task	written round17
+async	what is an async task and why do i need it for blinking?	written round17
+async-mutex	how do i share an i2c bus between two different sensors	written round17
+async-mutex	how do i share one i2c bus between two sensors	written round17
+async-mutex	what is a mutex and why does my code need it for the buzzer	written round17
+async-mutex	what is a mutex and why does rust make me use it	written round17
+bits	how do I do bitwise math like in arduino	written round17
+bits	how do I flip bits in rust	written round17
+blocking	how do i stop a task from blocking others	written round17
+blocking	what is the difference between a blocking delay and async?	written round17
+boards-supported	how do i know if my board supports rust	written round17
+bool	why cant i use 0 as false in an if?	written round17
+bool	why does rust say if condition must be bool?	written round17
+boot-mode	how do i get my board back into bootsel mode to upload again?	written round17
+boot-mode	my code wont upload what does download mode mean?	written round17
+boot-mode	what does the bootloader do when i press flash	written round17
+boot-mode	what is the bootloader mode for?	written round17
+boot-mode	when do i need to hold the boot button during upload?	written round17
+breadboard	how do i use the rails on the breadboard?	written round17
+breadboard	where do i plug the wires on the breadboard?	written round17
+break	how do i get a value out of a loop?	written round17
+breakpoints	how do i set a breakpoint to stop the code?	written round17
+button	why does the button give me five readings for one press?	written round17
+casting	how do I convert u32 to u16 safely	written round17
+channels	can i use a channel to send data between two tasks?	written round17
+checksum	what does the checksum byte do in the aht20 data	written round17
+clock	how does the clock tree affect my baud rate	written round17
+crates	how do i know which version of a crate to use	written round17
+debugging	how do i debug code that runs on the chip?	written round17
+eeprom	how do i store settings so they dont get deleted?	written round17
+embedded-hal	how do i make my rust code portable across different microcontrollers	written round17
+errors	what do the numbers in my error message mean	written round17
+errors	why are there so many errors	written round17
+executor	how do i define a task for the embassy executor?	written round17
+executor	what is an async executor and why do I need one?	written round17
+executor	what is an async executor and why do i need it?	written round17
+executor	what is an executor and why do i need one for async code	written round17
+executor	what is the executor doing when all tasks are pending?	written round17
+find-replace	how do i search for a word inside my files	written round17
+flash-ram	how do i measure how much memory my firmware is using	written round17
+floats	should i use floats for sensor data on an rp2040?	written round17
+future	what is a future exactly and why do i need to await it?	written round17
+gpio	how do i make a pin an output in rust?	written round17
+gpio	what are pins and how do i use them as inputs?	written round17
+hal-pac	what is a hal and why do i need one?	written round17
+heapless	can i use vector and string like on my pc?	written round17
+heapless	why cant i use a standard vector or string?	written round17
+how-blink	how do i blink a led on my esp32 in rust	written round17
+how-blink	how do i blink a led on the rp2040	written round17
+how-blink	how do i blink an led on the rp2040 using rust	written round17
+how-read-knob	how do i read the adc value in rust	written round17
+how-read-knob	how do i turn an adc reading into an actual voltage	written round17
+how-read-knob	whats a pot and how do i wire it to the pico	written round17
+i2c	how do i find the i2c address of my sensor	written round17
+i2c-scan	my bus scan shows nothing for my sensor is the address wrong	written round17
+i2c-scan	why is my i2c scan showing no devices at all	written round17
+led	how do i tell which leg of the led is which?	written round17
+led	why do i need a resistor for a simple led?	written round17
+lifetimes	what do the little tick marks like a mean in rust	written round17
+lifetimes	why do I keep getting missing lifetime specifier errors	written round17
+lifetimes	why does the compiler want me to define lifetimes	written round17
+macros	what are macros and how do i know what they do	written round17
+menus	where are the tools and settings	written round17
+millis-pattern	is there a way to read buttons without blocking everything?	written round17
+mismatched-types	how do i fix this type mismatch error in my loop?	written round17
+multimeter	how do i know if my jumper wires are broken	written round17
+mutability	what does it mean when the compiler says my variable is immutable	written round17
+mutability	why cant i change this variable?	written round17
+never	why wont my code compile with just fn main?	written round17
+no-std	can i use std for my project	written round17
+no-std	do i need to install an operating system to run rust on a chip?	written round17
+no-std	is it normal for my code to be no_std	written round17
+no-std	my code wont compile because of a missing crate for std	written round17
+no-std	what does no_std mean at the top of the file?	written round17
+no-std	what does no_std mean in my code?	written round17
+no-std	what does no_std mean in my project file?	written round17
+no-std	what does no_std mean in rust?	written round17
+no-std	what does rust mean when it says std is not allowed?	written round17
+no-std	what is a no_std program and why do I need it	written round17
+no-std	what is core and why cant I use the standard library	written round17
+no-std	what is the point of putting no_std in my library	written round17
+no-std	why do i get an error saying no std crate found	written round17
+no-std	why do i need no_std if i already know rust?	written round17
+no-std	why do i need no_std in my code	written round17
+no-std	why does my code have no_std at the top?	written round17
+no-std	why does my code say error: can't find crate for std	written round17
+noise	how do i average my sensor readings to stop the noise	written round17
+optimization	how do i make my program smaller to fit on the chip	written round17
+option	is there a way to say nothing instead of null	written round17
+option	what is Option for if we dont have null?	written round17
+output-current	how much current can these pins handle safely?	written round17
+ownership	i dont get what ownership means for this led	written round17
+ownership	what does it mean when it says move	written round17
+panic	how do i see the backtrace when it crashes	written round17
+panic	what does the panic handler do when the code crashes	written round17
+panic	what is a panic and why does my board keep stopping	written round17
+panic	what is a panic handler and why does the compiler want one	written round17
+panic	whats a panic handler and why does the compiler need one	written round17
+panic	why does my code need a panic_handler?	written round17
+panic	why does my program panic when it runs	written round17
+polling	is it better to use an interrupt or an async loop for a button?	written round17
+ports	why does windows say the port is access denied?	written round17
+pull-up	what is a pull up input and why do i need it for a button	written round17
+pull-up	what is a pull-up resistor and why does my dht22 need one	written round17
+python-vs-rust	how is this different from python for my project?	written round17
+question-mark	what does the question mark do to my result	written round17
+question-mark	what is the question mark for after a function call?	written round17
+recursion	how do I fix a stack overflow when using deep recursion?	written round17
+regulator	why does my board reset when i start wifi	written round17
+result	how do i handle i2c errors instead of just unwraping	written round17
+result	how do i handle the Result type when i just want the value?	written round17
+result	what is a result type and why do i have to unwrap it	written round17
+right-button	can i use the right mouse button to see help	written round17
+rust-static	why does my code say i cant change a static variable	written round17
+scope	what happens to my variables when they go out of scope	written round17
+self	what does &self mean in a method?	written round17
+serial	how can i see what the board says in the serial monitor	written round17
+simulator	how can i test my code without the board?	written round17
+simulator	how do i step through my code line by line	written round17
+simulator	how do i step through my code one line at a time	written round17
+sleep	what does deep sleep mean for my code?	written round17
+stack	how do i fix error stack overflow in task main	written round17
+static-mut	can i share a number between main and an interrupt without using locks	written round17
+static-mut	how do i share a number between my main loop and an interrupt without crashing	written round17
+static-mut	should i use a Mutex or an atomic for shared data?	written round17
+static-mut	what is the difference between atomics and a mutex in rust	written round17
+static-mut	what is the point of a critical section if i am on a single core	written round17
+static-mut	why cant i just make a global variable to share with the interrupt?	written round17
+tuples	can i have different types in my tuple	written round17
+twos-complement	why does my sensor return a huge number for a negative temperature	written round17
+typestate	what is a typestate and how does it help with hardware pins	written round17
+typestate	what is a typestate and why do i care?	written round17
+typestate	what is typestate and why does it matter for pins?	written round17
+typestate	what is typestate and why should i use it for pins?	written round17
+uart	how many wires do i need for uart	written round17
+uf2	how do i flash my code if my board is a drive	written round17
+unsafe	what does unsafe mean exactly	written round17
+unsafe	why do i need unsafe for hardware	written round17
+unwrap	why does my program panic when i use unwrap	written round17
+unwrap	why does unwrap panic my program?	written round17
+usb	what is a charge only usb cable?	written round17
+vec	can i use malloc on a microcontroller	written round17
+volatile	what does volatile do for the compiler	written round17
+volatile	why does the code disappear when i dont use volatile	written round17
+warnings	what do those warnings mean when i build	written round17
+who-is-lia	is lia the one who helps with errors	written round17
+wifi-fails	what happens if the wifi signal drops?	written round17
+wifi-fails	why does my board disconnect from wifi after a while?	written round17
+open/led	why does my code compile but the led stays dark?	written round17
+open/led	how do i know which pins to use for led	written round17
+open/speed	why is my led blinking at the wrong speed?	written round17

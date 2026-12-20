@@ -1554,3 +1554,33 @@ a sketch, opening one, and the rest. What that left behind:
   must be run by hand, set `LIYAB_HOME` to a folder in `scratch` first, as the verifier does.*
 - **The agent's sense of the hour is not a clock.** The guide says it was written at 18:25. The computer's clock
   said 17:57. *Rule: take every time in a record from the computer.*
+
+## From the eighteenth round, 20 December 2026: a mend that worked and a number that did not move
+
+- **Work out how many answers a change needs before measuring it.** Round 17 gave 89.6% of 106 answers and Round
+  18 gave 87.5% of 64. The interval of each is about eight points either way, so the two are one number, and no
+  mend that moves a share by three points can be seen in sixty answers. Telling 88 from 93% takes about 300.
+  *Rule: write the size of the change you hope for and the answers needed to see it into the guide. If the set
+  cannot show it, say beforehand that the round measures where she stands, not whether she moved.*
+- **A mend can be right and not show.** Five of nine replies about the open sketch had been wrong over two rounds,
+  and the mend removed that kind of miss. The new set held two such replies. *Rule: judge a mend on the kind of
+  reply it concerns, pooled over every set that has one, and not on the total of one small set.*
+- **Sort the misses before choosing the cure.** Sorted by what was nearest, the nineteen misses of two sets came
+  apart: six are notes found for a thing they name and do not explain, five ask more than the declared question,
+  six are replies that are not notes. No bar and no rule about kinds reaches the first group. It is a fault in
+  what was written. *Rule: for each miss, write down the declared text that brought it, and read that text beside
+  the answer before touching the code.*
+- **A keyword is a claim.** "svd2rust" among a note's ways of asking brings every question about svd2rust to a note
+  that never names it. *Rule: a note may claim only what its text says. When a way of asking is added for the
+  router's sake, read the note again as the answer to that way.*
+- **Questions another party wrote, declared after grading, carry a short way.** 154 questions of Round 17 were
+  declared by the notes that answer them. On 533 new questions from the same assistant and the same lessons they
+  brought 14 answers, 12 helpful. On 7,371 public questions they brought none.
+- **Grading for use is more generous than grading blind.** Two of those fourteen did not help, and one came from
+  a question declared on a kind reading ("why does my code need a panic_handler?" for a note that says what the
+  handler does). *Rule: what is declared from a single, unblinded reading should be the clear cases only.*
+- **A rule about words must know who can see what.** "This" in a question to a note points at something she
+  cannot see, and the note is set aside. "This" in a question about the open sketch points at the sketch, which
+  she sees. The first form of the rule treated both alike and broke "how can I change the timing of this".
+- **Say that a result stands before it is known.** The guide of Round 18 said so, and the result was a hair worse
+  than the one it was meant to better. It is reported as it is, beside Round 17's.

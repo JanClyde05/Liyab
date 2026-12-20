@@ -404,6 +404,20 @@ more, and for more than a third of the questions she has no note at all. Student
 MQTT, whether BLE and Wi-Fi run together, where the methods of a struct are written. The lessons teach these, and
 her notes do not hold them yet. See the [round 17 study](research/27-lia-course-questions.md).
 
+## Round 18: mends, and the same measure again
+
+What Lia says by looking at the open sketch and board (the pin of the light, the timing, a walk through the
+program) is now given only when the question means one of the ways of asking for it, by the same bar as her notes.
+"What destroys a LED in the reverse direction?" is no longer answered with the pin of the board's light. A recipe
+is not given to a question that asks why. And 154 questions of Round 17 that one of her notes answers are now
+questions that note declares, so she says the note where she used to offer it.
+
+Measured again on 533 new questions from the course, written the same way: 64 answers, 56 helpful, 87.5%. The
+program before the mends gives 52 answers to the same questions, 45 helpful. So she answers a little more and is
+right as often as before: about seven times in eight, a little under the owner's nine in ten. What keeps her
+there is in her notes. Several are found for a thing they name and do not explain, such as what PAC stands for or
+how a register is read. See the [round 18 study](research/28-lia-mends-and-a-second-set.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

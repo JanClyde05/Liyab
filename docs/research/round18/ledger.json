@@ -1,0 +1,528 @@
+{
+ "round": 18,
+ "events": [
+  {
+   "time": "2026-12-20 18:45:57",
+   "step": "guide written and hashed, before any question of Round 18 exists and before any change to Lia",
+   "file": "round18-guide.md",
+   "sha256": "0b90ec0a223e8c72b613c5e43e5dfd04c124984ea1540d963fe69c8ddad4f1ad",
+   "starts_from": "commit 1a75fcd (the program of ac1c2c3, verification 20261220-160528)"
+  },
+  {
+   "time": "2026-12-20 19:23:47",
+   "step": "development, on questions already read. Every one of the 419 notes she set aside in Round 17 was read beside its questions and graded once (375 of them now, 44 had been graded blind twice): 151 questions to which the note is helpful are declared by that note in answers/asked.tsv as 'written round17', and three that a look at the open sketch answered. The mends are in tutor.rs and embedded.toml",
+   "graded_once": {
+    "notes": 375,
+    "helpful": 130
+   },
+   "graded_before": {
+    "notes": 44,
+    "helpful": 21
+   },
+   "declared_now": {
+    "for_notes": 151,
+    "for_looks_at_what_is_open": 3,
+    "a_test_question": "open/trace: Explain my sketch",
+    "all_declared_questions": 4645
+   },
+   "mends": [
+    "what she says of the open board and sketch stands by STANDS (0.82) against the ways of asking for it, in place of 0.60; for those the pointing words (this, my) are no other kind of question, a fault the way does not tell of still is; a question about an error with a failed build behind it (help in the context) keeps its explanation",
+    "a recipe (a note whose lines can be put into a sketch) is no answer to a question that holds the word why",
+    "the point 'What is the difference between SPI and I2C?' is taken out of the SPI note, which does not say it",
+    "asked.tsv may hold questions for a look at what is open (open/led, open/speed, open/trace) and questions an assistant wrote (written round17)"
+   ],
+   "dropped": [
+    "a rule against 'how do I write a X' answered by a note that says what X is: on Round 17's answers it would take two misses and two or three helpful answers",
+    "changes to the texts of notes (memory map, static mut, panic handler, servo jitter): they are recorded in her voice"
+   ],
+   "core_tests": "255 of 255 (one new: round18_what_she_says_of_the_open_sketch_must_be_meant_and_a_recipe_is_no_why)",
+   "first_build": "two tests failed with the first form of the rule: 'Explain my sketch' comes within 0.77 of 'my sketch' (now declared), and 'how can I change the timing of this' was turned down for its 'this' (now no other kind for a look at what is open)",
+   "audit": "scratch/round16/audit.py on the development program: nothing refused; all 628 earlier field answers as graded, 0 changed",
+   "development_program_sha256": "b8eac86959d575b1d5917aca10b4674a524b2848a05180868b5dcf8676009113",
+   "on_round17_questions": {
+    "her_106": {
+     "kept_helpful": 95,
+     "kept_not_helpful": 6,
+     "no_longer_given_helpful": 0,
+     "no_longer_given_not_helpful": 5
+    },
+    "new_answers": 151,
+    "new_answers_that_are_the_declared_questions_themselves": 151,
+    "still_not_helpful": [
+     "registers: what is a memory map",
+     "servo: jitter",
+     "boot-mode: how do i write one",
+     "panic: how do I write a panic handler",
+     "pwm: how do i use a servo with pwm",
+     "static-mut: what does static mut actually do"
+    ]
+   },
+   "on_round16_sealed_public_questions": {
+    "answers_before": 75,
+    "answers_now": 73,
+    "helpful_kept": 41,
+    "no_longer_given": [
+     "Why don't LEDs have built-in resistors?",
+     "What destroys a LED in the reverse direction?"
+    ],
+    "new_answers": 0
+   },
+   "on_the_teachers_questions_of_round15": {
+    "replies_that_differ": 12,
+    "of": 2296,
+    "its_note_said_where_it_answers": [
+     407,
+     409
+    ],
+    "answers_where_it_does_not": [
+     63,
+     58
+    ]
+   }
+  },
+  {
+   "time": "2026-12-20 19:39:47",
+   "step": "the mended program is frozen: every core test passes (255), quick verification 20261220-192256 passed on the source (397 workspace, 29 kit and 64 verifier tests; course; voice; the gate at work; every Lia contract; field answers of Rounds 9 to 13 as graded: 1, 1, 4, 1 and 0 off-target or misleading). No question of this round exists yet",
+   "verification": "20261220-192256",
+   "source_mark": "cb70f9047fc4b6722a5103576afe91016d5e1ae5ec4cd9a70bcbae9ac370f801",
+   "program": "the liyab-check.exe the verification built and asked, kept as bin/liyab-check-frozen.exe",
+   "program_sha256": "6e973dfdfe33618639619e23a6652cb27ba9abb43f2ce56e740a9c88e377e1d7",
+   "same_as_the_report": true,
+   "gate": {
+    "at_work": true,
+    "declared": 4645,
+    "encoder": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "switched_on": true
+   },
+   "collector": "collect.py",
+   "collector_sha256": "f50695091e61f5f01258091cfbdca4f25a86f43d4402cd287e1cec0e2e014a1d",
+   "grader": "grade.py",
+   "grader_sha256": "5e6da78777729195f14cf3b81b0647f76efc6cbbdecd3e2d3c3bd7173cd9c694"
+  },
+  {
+   "time": "2026-12-20 19:42:21",
+   "step": "the new set, first pass: 22 requests with the students shifted by one, each answered once; only counts printed, no reply and no question read",
+   "requests": 22,
+   "questions": 533,
+   "questions_file": "field/questions-pass1.json",
+   "questions_sha256": "0d0cb2320462a13f5f85e5ee2399f59dece36a909ad8a8ffefb31c0a3ed8db47",
+   "asked_sha256": "5c481e15b7d5727afe2e4f49a0f4897038eb77a00ebbc3c2b9bae7249896f449",
+   "pieces": [
+    {
+     "piece": 0,
+     "student": 1,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "8a7b0cfac74fc17729bf00629c5aca3d1035edf74194f2e4f0ad63725629e97d"
+    },
+    {
+     "piece": 1,
+     "student": 2,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "db8319ccf0e4e6a0fac4659e02dc95f924ea2d9228df9059e4c523ecea389930"
+    },
+    {
+     "piece": 2,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "d4f842563b8103b70a736513f75b2bdbceb5333252ac3282f788098f4fe74cea"
+    },
+    {
+     "piece": 3,
+     "student": 4,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "b2a933e6a6f4f384e5860763b6feeb209c14da86eb3e22071424571ccdd4af9a"
+    },
+    {
+     "piece": 4,
+     "student": 5,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "53a0986b83af8a010a3dfa557e7fb19730c77db5f5e6f2c20f62760d45b13bea"
+    },
+    {
+     "piece": 5,
+     "student": 0,
+     "questions": 23,
+     "repeats": 2,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "3b4077c883392cd1709d152cceda13c39e1e5e2ef879bd11d8cd54a8b4acf405"
+    },
+    {
+     "piece": 6,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "06751533d040689a51d230ad7cd50e2726f66facfd731304e86a177b0be98763"
+    },
+    {
+     "piece": 7,
+     "student": 2,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "2211371bc4992889c253a7ba35920db8c21099231d94fb3cef900ef03bc393d4"
+    },
+    {
+     "piece": 8,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "6b20dffba6d1eb1686058e7ebd6784826733ffaf5fe796d73388fa1fd5ef6371"
+    },
+    {
+     "piece": 9,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "664a89b25902491fd78d54443765d1efc94d416565a044a76db3d41440a6a4ad"
+    },
+    {
+     "piece": 10,
+     "student": 5,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "80428d97231ea9dbb50133088d7e0fe063e73da50b3eb0eb1c63afe7ab238031"
+    },
+    {
+     "piece": 11,
+     "student": 0,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "d593bee932a28d6f54bbef1eab4647089ce936eb72ad13c3c01ad667e638e1cc"
+    },
+    {
+     "piece": 12,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "e481aea778e426982d564aeb50424d9ec06ca7a81b4bdfb56a94ced6772bf405"
+    },
+    {
+     "piece": 13,
+     "student": 2,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "a40e557eff39f04459446d029e08ed241ac135e560b6a2e7bcb0aaeba64937fa"
+    },
+    {
+     "piece": 14,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "0a2329e30745410d81351adca5f1687b65c7c06169adc092a70036187398eda8"
+    },
+    {
+     "piece": 15,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "6ae4cd9f45d01f1160ee96138ca67c7524b0b82cdb145ebc0ecbb719030e407b"
+    },
+    {
+     "piece": 16,
+     "student": 5,
+     "questions": 23,
+     "repeats": 2,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "e6bfb7209f6634f3afd425e8421300650faa96ac98d16b55e2c29354bf999bd2"
+    },
+    {
+     "piece": 17,
+     "student": 0,
+     "questions": 22,
+     "repeats": 3,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "df680474e65be8a7192490d641ffc86b4f92c7f699e9e8be4de18fee6e1ba840"
+    },
+    {
+     "piece": 18,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "8076a98ac67b2918d6cfce55e65d913445e51ad8c4a500130da3354934fff419"
+    },
+    {
+     "piece": 19,
+     "student": 2,
+     "questions": 22,
+     "repeats": 3,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "0f49644f660afd94616c466775ad818fb33926478432e6b567379b4c92bbeeb8"
+    },
+    {
+     "piece": 20,
+     "student": 3,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "91b74fd185d0a14bbcd7b1237f72b3b0b20e0204bd440c93fb1c17bd40fb7e54"
+    },
+    {
+     "piece": 21,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "b3d5ae3fb9907cdff50d85cd762be06a9f2dd6b0b3089d693aa07028f67b2af3"
+    }
+   ],
+   "transport_errors": 0
+  },
+  {
+   "time": "2026-12-20 19:44:00",
+   "step": "the run, once: three programs answered the 533 new questions. The frozen program gives 64 answers (59 notes, 2 looks at the open sketch, one program of the coach, one crate card, one word of the libraries) and stops on 469; Round 16's program gives 52; Round 13 gives 326. 64 is at least 60, so no further pass is made. The sheets hold her 64 answers, the 2 that Round 16's program gives and the frozen one does not, and 40 of the 260 that only Round 13 gives. Nothing is read yet",
+   "frozen_replies_sha256": "ed3590dd508e9ad7b6b705f73d9bb7c72ded5dea7215d1f81426ab2525990779",
+   "committed_replies_sha256": "843aa399f550e1ee6667f887fa2dae430d8324987019bc78ffba93bd49aebee9",
+   "round13_replies_sha256": "8460e4d665db84e9137ce1cc1bb027fa3a95bd045996904207c98b786969aaa1",
+   "sheet_a_sha256": "5f99a2d343f966f7dc2e442ec0cd548421c1b4bc8674ae4b17ae561d74746158",
+   "sheet_b_sha256": "5a3a3c7a79f02aa1675bf7f10675a540c95f4d07dfdcc26fb33584939c2e7920",
+   "questions": 533,
+   "frozen_answers": 64,
+   "committed_answers": 52,
+   "round13_answers": 326,
+   "to_grade": 106
+  },
+  {
+   "time": "2026-12-20 19:45:56",
+   "step": "the first blind pass is graded: 106 answers in the seeded order of sheet A, before any count by program is looked at",
+   "sheet_a_graded_sha256": "96ab47f7a1f2ca91164278719fd98d22803008e33fad736fdc0ab3155451591d",
+   "grades": {
+    "helpful": 73,
+    "off": 33
+   }
+  },
+  {
+   "time": "2026-12-20 19:47:37",
+   "step": "the second blind pass is graded: the same 106 answers in the seeded order of sheet B; a reply that came up again in the pass was shown by its title. No count by program was looked at before both passes were written",
+   "sheet_b_graded_sha256": "688eb91c56b7187b4c0adf5108c2fe2b79f6180e40d544765ab9f5382f7370f8",
+   "grades": {
+    "helpful": 73,
+    "off": 33
+   }
+  },
+  {
+   "time": "2026-12-20 19:49:13",
+   "step": "the result, from the two blind passes (grade.py result pass1): the gate on this set is not met. The mended program does about as well as Round 16's on the same questions, with more answers",
+   "result": "result.json",
+   "result_sha256": "87635c60af30bd9e077e4f9e430a37c981bdb18ae18d76f89afc622af65db3fc",
+   "passes": {
+    "graded": 106,
+    "same_grade": 106
+   },
+   "gate_4_on_this_set": {
+    "answers": 64,
+    "helpful": 56,
+    "share": 0.875,
+    "interval_95": [
+     0.77,
+     0.94
+    ],
+    "met": false,
+    "why": "at least 60 answers are given; the share is under 0.90"
+   },
+   "round16_program_on_the_same_questions": {
+    "answers": 52,
+    "helpful": 45,
+    "share": 0.865,
+    "interval_95": [
+     0.74,
+     0.94
+    ]
+   },
+   "round16_program_over_rounds_17_and_18": {
+    "answers": 158,
+    "helpful": 140,
+    "share": 0.886,
+    "interval_95": [
+     0.826,
+     0.931
+    ]
+   },
+   "what_the_mends_changed_here": {
+    "no_longer_given": [
+     "how many pins can i use for led at once (not helpful)",
+     "why is my led dark even though i set the pin? (helpful)"
+    ],
+    "gained": {
+     "answers": 14,
+     "helpful": 12,
+     "by": "questions declared from Round 17"
+    },
+    "gained_and_not_helpful": [
+     "breakpoints: what should I do when my code stops at a breakpoint? (0.844 from 'how do i set a breakpoint to stop the code?')",
+     "panic: why does it say panic_handler function required (0.883 from 'why does my code need a panic_handler?')"
+    ]
+   },
+   "her_eight_misses": [
+    "the board's words: what is a pin map (0.92 from the way 'pin map')",
+    "breakpoints: what should I do when my code stops at a breakpoint?",
+    "registers: how do i read what is in a register (0.92 from the way 'read a register')",
+    "hal-pac: what does pac stand for (0.93 from 'What is a PAC?')",
+    "the card of embedded-hal: what is an embedded hal and why do i need it for my sensors?",
+    "panic: why does it say panic_handler function required",
+    "the word write_read: what is the purpose of the register address in write_read?",
+    "hal-pac: what is svd2rust for? (0.86 from the way 'svd2rust')"
+   ],
+   "round13": {
+    "answers": 326,
+    "neither_later_program_gives": 260,
+    "sample": 40,
+    "sample_helpful": 16
+   },
+   "stops": {
+    "all": 469,
+    "offer_something": 463
+   }
+  },
+  {
+   "time": "2026-12-20 19:56:16",
+   "step": "afterwards: every ask line of the window scripts (47 distinct, tools/scripts) gets the same reply from the frozen program as from Round 16's, so the window stage of a full verification asks nothing that changed. The round is written up; the source is as quick verification 20261220-192256 checked it. Nothing is published",
+   "source_mark": "cb70f9047fc4b6722a5103576afe91016d5e1ae5ec4cd9a70bcbae9ac370f801",
+   "documents": [
+    "docs/research/28-lia-mends-and-a-second-set.md",
+    "docs/research/round18-guide.md",
+    "docs/research/round18/",
+    "docs/pictures/lia-round18.png",
+    "docs/research/README.md",
+    "docs/TESTS.md",
+    "docs/VERIFICATION.md",
+    "docs/RELEASE-0.1.0.md",
+    "docs/LEARNED.md",
+    "docs/COURSE-AND-LIA.md",
+    "README.md"
+   ],
+   "picture_sha256": "be18413afa7ce77e3abf30ad6f6e7f35d8d4e5245823867fb36764bbbd189ee5",
+   "questions_tsv_sha256": "dc777ef9b2e4f86f7908d6d73bd0fca5af9674eda38749185a3d1a470cc3de6d",
+   "graded_tsv_sha256": "32c73110b9673bdc1a487d85b0e1dc2b0de1dcdfe257fdd655fb1974c847192b"
+  }
+ ]
+}

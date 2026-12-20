@@ -1,0 +1,423 @@
+# Round 18, development: the 419 notes she set aside in Round 17, each beside the question it was found for.
+# graded: once (read beside the note, not blind) or twice (blind, in Round 17). declared: the question is now in
+# answers/asked.tsv for that note.
+# number in Round 17	note	graded	helpful	declared	question
+823	access-point	once	no	no	what is a captive portal and how does it catch the phone?
+798	active-low	once	no	no	why is my led low when i press it
+189	adc	once	yes	yes	can i use any pin for adc or just some
+731	adc	once	yes	yes	what does 12-bit resolution mean for my sensor
+402	add-library	once	no	no	how do i install the rust toolchain for the rp2040
+370	arduino-sketch	once	no	no	can i just use delay like in c?
+389	async	once	no	no	what is a waker and why does embassy need one?
+569	async	twice	yes	yes	what is an async task and why do i need it for blinking?
+772	async	once	no	no	can i use two things at once
+797	async	once	no	no	can i use two things at once or does rust block
+916	async	once	no	no	why do i need to use await
+918	async	once	yes	yes	what is a task
+920	async	once	yes	yes	can i run two things at once
+180	async-mutex	once	yes	yes	what is a mutex and why does my code need it for the buzzer
+357	async-mutex	once	no	no	why should i use a mutex instead of a channel?
+481	async-mutex	twice	yes	yes	how do i share one i2c bus between two sensors
+721	async-mutex	once	yes	yes	what is a mutex and why does rust make me use it
+926	async-mutex	twice	no	no	should i use a mutex or a channel
+1015	async-mutex	once	yes	yes	how do i share an i2c bus between two different sensors
+380	auto-format	once	no	no	how do i send data from one task to another properly?
+464	baud-rates	once	no	no	how many bytes does a log line cost
+108	bits	once	yes	yes	how do I do bitwise math like in arduino
+110	bits	once	yes	yes	how do I flip bits in rust
+306	ble	once	no	no	why wont my phone see the board for bluetooth?
+864	ble	once	no	no	how do i read a characteristic from another device?
+67	blocking	once	yes	yes	what is the difference between a blocking delay and async?
+353	blocking	once	no	no	how do i stop a task if it takes too long?
+446	blocking	once	no	no	why do i need to freeze the clocks
+509	blocking	once	no	no	why does my code freeze if i dont have a debugger?
+892	blocking	once	no	no	why does my code just hang and do nothing when i run it?
+929	blocking	once	yes	yes	how do i stop a task from blocking others
+969	blocking	once	no	no	why does my code fail if i dont freeze the clocks
+324	boards-supported	twice	yes	yes	how do i know if my board supports rust
+404	boards-supported	once	no	no	can i use the same code for the pico and the stm32
+424	boards-supported	once	no	no	how do i connect the stm32 to the pc
+434	boards-supported	once	no	no	is the rp2040 better than the stm32
+549	boards-supported	twice	no	no	what is the difference between an stm32 and a raspberry pi pico?
+941	boards-supported	once	no	no	can i use rust for my arduino uno?
+942	boards-supported	once	no	no	what is the difference between an rp2040 and a raspberry pi pico?
+975	boards-supported	once	no	no	why does my stm32 have jumpers
+79	bool	once	yes	yes	why does rust say if condition must be bool?
+80	bool	once	yes	yes	why cant i use 0 as false in an if?
+15	boot-mode	once	yes	yes	when do i need to hold the boot button during upload?
+163	boot-mode	once	yes	yes	what does the bootloader do when i press flash
+267	boot-mode	once	yes	yes	my code wont upload what does download mode mean?
+318	boot-mode	once	no	no	what is the difference between boot and reset buttons?
+564	boot-mode	once	yes	yes	how do i get my board back into bootsel mode to upload again?
+816	boot-mode	once	no	no	why is my esp32 stuck in download mode
+945	boot-mode	once	yes	yes	what is the bootloader mode for?
+485	borrowing	once	no	no	why do i get a borrow checker error when passing the delay object
+525	borrowing	once	no	no	what does unsafe actually do if it doesnt turn off the borrow checker
+19	breadboard	once	yes	yes	where do i plug the wires on the breadboard?
+20	breadboard	once	yes	yes	how do i use the rails on the breadboard?
+82	break	once	yes	yes	how do i get a value out of a loop?
+83	break	once	no	no	how do i break out of two loops at once?
+159	break	twice	no	no	how do i write to flash memory without breaking it
+625	break	once	no	no	why wont my loop stop when i want it to
+589	breakpoints	twice	no	no	why does the board stop when i pause in debug mode
+1003	breakpoints	once	yes	yes	how do i set a breakpoint to stop the code?
+54	button	once	yes	yes	why does the button give me five readings for one press?
+792	button	once	no	no	why does my led turn on when the button is not pressed
+644	bytes	once	no	no	how do i tell the compiler exactly how many bits my number has
+1030	c-vs-rust	twice	no	no	how do i convert a c struct into a rust type
+115	casting	once	yes	yes	how do I convert u32 to u16 safely
+208	casting	once	no	no	how do i convert a float to a string for the oled display
+351	channels	once	yes	yes	can i use a channel to send data between two tasks?
+375	channels	once	no	no	how do i share a pin between two tasks without the program crashing?
+884	channels	once	no	no	how do i share resources between tasks in embassy
+922	channels	once	no	no	how do i share a button between two tasks
+95	char	once	no	no	how do i get the number of characters in a string?
+762	checksum	once	yes	yes	what does the checksum byte do in the aht20 data
+431	clock	once	yes	yes	how does the clock tree affect my baud rate
+273	comments	once	no	no	where do i find the docs for these peripheral pins?
+347	comments	once	no	no	where can i find documentation for the camera driver
+890	comments	once	no	no	where do i find the docs for my specific chip pins
+24	common-ground	once	no	no	the serial monitor is showing garbage text what happened?
+69	common-ground	once	no	no	why is my serial output looking like garbage?
+432	common-ground	once	no	no	why is my serial output just garbage data
+581	common-ground	once	no	no	how many boards can i connect at once
+422	comparison	once	no	no	how do i write a blinky that uses less power
+169	compiler	once	no	no	how do i read machine code to see what my blink does
+714	compiler	once	no	no	how do i see the machine code generated by my blink program
+178	constants	once	no	no	the compiler says i cannot use a global variable here what do i do
+241	constants	once	no	no	is there a way to share data between tasks without global variables
+390	constants	once	no	no	why cant i just use global variables like i did in python?
+538	constants	once	no	no	why cant i just use a global variable to share data
+742	constants	once	no	no	why does my code not compile with a global variable
+901	constants	twice	no	no	can i just use a global variable to share data between tasks?
+1071	constants	once	no	no	why cant i just use a global variable for my sensor data
+452	crates	once	no	no	where do i put my chip settings in cargo.toml
+495	crates	twice	yes	yes	how do i know which version of a crate to use
+888	crates	twice	no	no	can i use standard crates from crates.io on a micro
+126	datasheet	once	no	no	how do i read a register from the datasheet
+620	debugging	twice	yes	yes	how do i debug code that runs on the chip?
+1010	debugging	once	no	no	how do i find a bug that only happens once a day?
+727	distance	once	no	no	is there a library for the hc-sr04 sensor
+627	division	once	no	no	what does the dot dot equals mean in my for loop
+229	dma	once	no	no	how do i use dma with uart to read gps data without blocking
+401	dma	once	no	no	is there a way to blink without blocking the cpu
+1050	dma	twice	no	no	how do i pass data to dma without causing memory issues?
+236	eeprom	once	no	no	how do i write to an eeprom chip using i2c
+854	eeprom	once	yes	yes	how do i store settings so they dont get deleted?
+248	embedded-hal	once	yes	yes	how do i make my rust code portable across different microcontrollers
+325	embedded-hal	once	no	no	what is a crate and why do i need them for sensors
+482	embedded-hal	once	no	no	is a dht22 driver supposed to be generic over pins
+512	embedded-hal	once	no	no	can i have two drivers use the same peripheral?
+252	enums	once	no	no	how do i get the state of a pin in rust?
+794	enums	once	no	no	how do i read a pin state in rust
+8	errors	twice	no	no	why is the red light on my board not turning on?
+49	errors	once	no	no	what does this error message mean
+66	errors	once	no	no	why does the compiler error when i try to use the pin twice?
+164	errors	once	no	no	why wont my code compile when i change the pin setup
+361	errors	once	no	no	why do i get pin errors when moving things?
+368	errors	once	no	no	what does the error message about poll pending mean?
+472	errors	once	yes	yes	what do the numbers in my error message mean
+570	errors	once	no	no	why does my code compile but the led wont turn on?
+787	errors	once	yes	yes	why are there so many errors
+795	errors	once	no	no	my code wont compile what does expect type mean
+299	esp-now	once	no	no	how do i make the board talk to my wifi at home?
+1047	esp-now	once	no	no	can i have two things talking to the same peripheral?
+235	executor	once	yes	yes	what is an executor and why do i need one for async code
+272	executor	once	yes	yes	how do i define a task for the embassy executor?
+355	executor	once	yes	yes	what is the executor doing when all tasks are pending?
+369	executor	once	no	no	should i use an interrupt executor for my sensor?
+373	executor	once	yes	yes	what is an async executor and why do i need it?
+829	executor	once	yes	yes	what is an async executor and why do I need one?
+906	executor	once	no	no	why does the executor sleep the processor when tasks are waiting?
+928	executor	once	no	no	why does it say executor has no work
+594	find-replace	once	yes	yes	how do i search for a word inside my files
+851	find-replace	once	no	no	how do i find a peripheral device with my code?
+295	first-build	once	no	no	why is the build so slow when i use the std path
+321	flash-ram	once	no	no	what does it mean when the flash is full?
+383	flash-ram	once	no	no	how do i know how much memory my task is using?
+407	flash-ram	once	no	no	i keep getting region FLASH overflowed what does it mean
+441	flash-ram	once	no	no	how do i fix a region flash overflowed error
+517	flash-ram	once	no	no	how do i define where flash and ram are in memory?
+529	flash-ram	twice	yes	yes	how do i measure how much memory my firmware is using
+687	flash-ram	twice	no	no	how does .data get copied from flash to ram
+692	flash-ram	once	no	no	how do I tell the compiler where my flash and ram are
+608	floats	once	yes	yes	should i use floats for sensor data on an rp2040?
+22	format	once	no	no	how do i see what the board is printing?
+136	format	twice	no	no	why cant i use println
+496	format	once	no	no	can i use debug to print my custom struct
+1038	format	once	no	no	how do i get println to work on this thing?
+392	future	once	no	no	what does it mean when the compiler says my future is not send?
+891	future	once	yes	yes	what is a future exactly and why do i need to await it?
+53	gpio	once	no	no	how can i read the pin if i already turned it into an output?
+183	gpio	once	no	no	how do i know which gpio pin is for pwm
+405	gpio	once	no	no	why does my pin not move into output mode
+511	gpio	once	yes	yes	how do i make a pin an output in rust?
+956	gpio	once	yes	yes	what are pins and how do i use them as inputs?
+973	gpio	once	no	no	what does ownership mean for a gpio pin
+133	hal-pac	once	no	no	should i use a PAC or a HAL
+503	hal-pac	once	no	no	what is an svd file and how do i use it?
+873	hal-pac	once	no	no	is it better to use embassy or just plain esp-hal
+954	hal-pac	once	yes	yes	what is a hal and why do i need one?
+1019	hal-pac	once	no	no	what does the postcard crate do for my protocol
+1055	hal-pac	once	no	no	is a bsp just a library for my specific board?
+105	heap	once	no	no	how do I make a list of things without using heap
+655	heap	once	no	no	how can i store strings if i dont have a heap
+1056	heap	once	no	no	how do i handle memory if i have no heap?
+616	heapless	once	yes	yes	why cant i use a standard vector or string?
+886	heapless	once	no	no	how do i handle errors without std::Result
+1039	heapless	twice	yes	yes	can i use vector and string like on my pc?
+145	hex-binary	once	no	no	is there a way to see bits in binary
+70	how-beep	twice	no	no	is it possible to play more than one note at a time?
+190	how-beep	once	no	no	how do i make a sound on the buzzer without using delay
+618	how-beep	once	no	no	is the buzzer supposed to make sound during the delay?
+784	how-beep	once	no	no	why does the buzzer beep
+149	how-blink	once	no	no	why are there two ways to blink an led
+226	how-blink	once	yes	yes	how do i blink an led on the rp2040 using rust
+553	how-blink	once	no	no	why does my board show a red light instead of blinking?
+574	how-blink	once	no	no	how do i get my blinky code onto the board
+868	how-blink	once	yes	yes	how do i blink a led on my esp32 in rust
+965	how-blink	once	yes	yes	how do i blink a led on the rp2040
+605	how-count-presses	once	no	no	why does my button count as ten presses when i click it once?
+84	how-function	once	no	no	why is my variable moved when i pass it to a function?
+398	how-match-number	once	no	no	how do i know which target to pick for my board
+463	how-match-number	once	no	no	what is a target triple and which one do i pick
+588	how-match-number	once	no	no	do i need to pick a board every time i start
+978	how-match-number	once	no	no	how do i know which chip to pick for a project
+961	how-own-button	once	no	no	how do i know which rust target to add?
+175	how-read-knob	once	yes	yes	whats a pot and how do i wire it to the pico
+177	how-read-knob	once	yes	yes	how do i read the adc value in rust
+722	how-read-knob	once	yes	yes	how do i turn an adc reading into an actual voltage
+801	how-read-knob	once	no	no	why does the adc reading change when wifi is on
+320	how-read-typed	once	no	no	how do i see what the board is doing while it runs?
+775	how-screen	once	no	no	why is my screen black
+65	i2c	once	no	no	how do i know which pin supports I2C?
+210	i2c	once	yes	yes	how do i find the i2c address of my sensor
+269	i2c	once	no	no	can i use i2c with this sensor?
+601	i2c	once	no	no	how do i know which pins are for i2c?
+871	i2c	once	no	no	how do i use i2c to talk to my sensor
+953	i2c	twice	no	no	can i use i2c with the pico?
+224	i2c-scan	once	yes	yes	why is my i2c scan showing no devices at all
+751	i2c-scan	once	yes	yes	my bus scan shows nothing for my sensor is the address wrong
+259	integers	once	no	no	how do i send a get request without using a big library?
+182	interrupts	once	no	no	why does my button trigger the interrupt like 10 times in a row
+362	interrupts	twice	no	no	how do i wake a task from an interrupt?
+707	interrupts	once	no	no	how do i move a driver from main into an interrupt handler
+723	interrupts	once	no	no	can i use delay in my interrupt handler
+290	iot	once	no	no	is it better to use std or no std for an iot project
+139	ip-address	once	no	no	how do i know which address to use
+838	ip-address	once	no	no	can I set a static ip so I dont need dhcp every time?
+268	json	twice	no	no	how do i send data to just one other esp32?
+826	json	once	no	no	how do I send a float in json to the server?
+7	led	once	yes	yes	how do i tell which leg of the led is which?
+548	led	once	yes	yes	why do i need a resistor for a simple led?
+116	lifetimes	once	yes	yes	why do I keep getting missing lifetime specifier errors
+652	lifetimes	once	yes	yes	what do the little tick marks like a mean in rust
+669	lifetimes	once	yes	yes	why does the compiler want me to define lifetimes
+260	liyab-libraries	once	no	no	can i run two things at once like in arduino?
+788	loop	once	no	no	how do i store data forever
+876	loop	once	no	no	my build is taking forever is this normal
+106	macros	once	no	no	what does the ! mean after my function return type
+501	macros	once	no	no	what does the ! in the return type mean?
+662	macros	twice	yes	yes	what are macros and how do i know what they do
+36	menus	twice	yes	yes	where are the tools and settings
+253	millis-pattern	once	yes	yes	is there a way to read buttons without blocking everything?
+274	mismatched-types	once	yes	yes	how do i fix this type mismatch error in my loop?
+57	mqtt	twice	no	no	why is the sensor not sending any data back?
+288	mqtt	once	no	no	what is a last will in mqtt
+812	mqtt	once	no	no	how do i publish a message to a topic
+880	mqtt	once	no	no	which crate do i need for an mqtt client
+9	multimeter	once	no	no	is my board broken if there is no light?
+444	multimeter	once	yes	yes	how do i know if my jumper wires are broken
+75	mutability	once	yes	yes	why cant i change this variable?
+648	mutability	once	yes	yes	what does it mean when the compiler says my variable is immutable
+516	never	once	no	no	why did the compiler say the function never returns?
+949	never	once	yes	yes	why wont my code compile with just fn main?
+100	no-std	once	yes	yes	what is a no_std program and why do I need it
+127	no-std	once	no	no	why do i get an error about no_std
+255	no-std	once	yes	yes	what does no_std mean in my project file?
+298	no-std	once	yes	yes	what does rust mean when it says std is not allowed?
+327	no-std	once	yes	yes	why does my code say error: can't find crate for std
+403	no-std	twice	yes	yes	my code wont compile because of a missing crate for std
+423	no-std	once	yes	yes	why do i need no_std in my code
+442	no-std	once	yes	yes	can i use std for my project
+466	no-std	once	yes	yes	is it normal for my code to be no_std
+469	no-std	once	no	no	why is the linker saying it cannot find the crate
+486	no-std	once	yes	yes	what is the point of putting no_std in my library
+498	no-std	once	yes	yes	what does no_std mean in rust?
+542	no-std	once	yes	yes	why do i get an error saying no std crate found
+556	no-std	once	yes	yes	what does no_std mean at the top of the file?
+597	no-std	once	no	no	what does no_std mean and why cant i use println?
+658	no-std	once	no	no	how do i use someone elses library if they are not in the standard library
+683	no-std	once	no	no	why do I need no_std and no_main
+684	no-std	once	yes	yes	what is core and why cant I use the standard library
+940	no-std	once	yes	yes	do i need to install an operating system to run rust on a chip?
+948	no-std	once	yes	yes	what does no_std mean in my code?
+986	no-std	once	yes	yes	why does my code have no_std at the top?
+1036	no-std	once	yes	yes	why do i need no_std if i already know rust?
+743	noise	twice	yes	yes	how do i average my sensor readings to stop the noise
+957	noise	once	no	no	why is my button reading fluctuating so much?
+287	ntp	once	no	no	how do i send sensor data to a browser in real time
+90	numbers-written	once	no	no	what is the point of the underscore in match?
+632	numbers-written	once	no	no	why do i have to put a underscore in my match
+4	ohms-law	once	no	no	how do i calculate the right resistor for my led?
+187	ohms-law	once	no	no	how do i calculate the resistor for my own led
+216	one-wire	once	no	no	why does the ds18b20 need a delay after requesting a measurement
+395	optimization	once	no	no	why does my program size get so big when i add networking?
+457	optimization	once	yes	yes	how do i make my program smaller to fit on the chip
+468	optimization	once	no	no	what is the difference between debug and release builds
+91	option	once	yes	yes	what is Option for if we dont have null?
+643	option	once	yes	yes	is there a way to say nothing instead of null
+861	ota	once	no	no	how do i handle a failed ota update?
+61	output-current	once	yes	yes	how much current can these pins handle safely?
+71	overflow	once	no	no	what should i do if the flash memory overflows?
+870	overflow	once	no	no	what is a peripheral and why do i have to pass it around
+980	overflow	once	no	no	what does it mean when the flash overflows
+179	ownership	once	yes	yes	i dont get what ownership means for this led
+297	ownership	once	no	no	why do i get an error about peripheral ownership
+578	ownership	once	yes	yes	what does it mean when it says move
+94	panic	once	no	no	should i use panic or Result?
+107	panic	once	yes	yes	what is a panic handler and why does the compiler want one
+137	panic	once	no	no	how do i fix #[panic_handler] missing
+317	panic	once	no	no	why is my code crashing when i try to use the sensor?
+344	panic	once	yes	yes	what does the panic handler do when the code crashes
+399	panic	once	no	no	why do i get an error saying panic_handler not found
+443	panic	once	no	no	why did my program stop running after flashing
+465	panic	once	yes	yes	why does my program panic when it runs
+470	panic	twice	yes	yes	how do i see the backtrace when it crashes
+499	panic	once	yes	yes	why does my code need a panic_handler?
+562	panic	once	no	no	what happens if i forget the panic handler?
+587	panic	twice	no	no	how do i fix this panic handler error
+653	panic	once	no	no	why does my program crash when i try to add these two numbers
+656	panic	once	yes	yes	whats a panic handler and why does the compiler need one
+872	panic	once	no	no	my code says #[panic_handler] missing what do i do
+952	panic	once	no	no	why does it say panic_handler function required but not found?
+966	panic	once	no	no	why do i get error panic_handler required
+996	panic	once	no	no	why do i get an error about panic_handler?
+1005	panic	once	no	no	what does a backtrace tell me about the crash?
+1043	panic	once	no	no	why do i get an error saying panic_handler is required?
+1067	panic	once	yes	yes	what is a panic and why does my board keep stopping
+397	peek	once	no	no	where do i define the hardware peripherals so tasks can see them?
+936	peek	once	no	no	where do i define the pin
+55	polling	once	no	no	is it better to use a timer or an interrupt for the buzzer?
+161	polling	twice	no	no	is it better to use a timer or just wait in my loop
+394	polling	once	yes	yes	is it better to use an interrupt or an async loop for a button?
+12	ports	once	yes	yes	why does windows say the port is access denied?
+319	program	once	no	no	can i update the firmware if i dont have a cable?
+934	project-ideas	once	no	no	how do i add networking to my project
+744	pull-up	once	yes	yes	what is a pull-up resistor and why does my dht22 need one
+793	pull-up	twice	yes	yes	what is a pull up input and why do i need it for a button
+176	pwm	once	no	no	why is my led so dim when i add the resistor
+728	pwm	once	no	no	how do i do pwm on these pins
+741	pwm	once	no	no	can i use the same pin for pwm and adc
+561	python-vs-rust	once	no	no	how do i turn an led on using rust instead of python?
+987	python-vs-rust	once	yes	yes	how is this different from python for my project?
+1004	python-vs-rust	once	no	no	can i step through my code like in python?
+93	question-mark	once	yes	yes	what is the question mark for after a function call?
+636	question-mark	once	yes	yes	what does the question mark do to my result
+837	recursion	twice	yes	yes	how do I fix a stack overflow when using deep recursion?
+125	registers	once	no	no	what is a peripheral exactly
+333	registers	once	no	no	what does it mean when it says a peripheral is already in use
+440	registers	once	no	no	what is a peripheral
+506	registers	once	no	no	how do i read or write to a hardware register?
+157	regulator	once	no	no	why does my board reset when i try to blink an led
+337	regulator	once	no	no	what is a brownout and why is my device turning off
+869	regulator	once	yes	yes	why does my board reset when i start wifi
+60	result	once	yes	yes	how do i handle the Result type when i just want the value?
+205	result	once	yes	yes	what is a result type and why do i have to unwrap it
+710	result	once	no	no	how do i handle an error inside an interrupt if i cannot panic
+1021	result	twice	yes	yes	how do i handle i2c errors instead of just unwraping
+1033	result	once	no	no	why are there so many different error types in the results
+591	right-button	twice	yes	yes	can i use the right mouse button to see help
+303	rtc	once	no	no	how do i send a message to another board without wifi?
+725	rust-static	once	yes	yes	why does my code say i cant change a static variable
+147	save-sketch	once	no	no	where is my memory.x file
+590	save-sketch	once	no	no	where is the library list kept
+659	scope	once	yes	yes	what happens to my variables when they go out of scope
+88	self	once	yes	yes	what does &self mean in a method?
+134	sensor-nothing	once	no	no	why does take return none
+471	sensor-nothing	once	no	no	why is my peripheral not responding
+681	sensor-nothing	once	no	no	why does take() return none the second time
+908	sensor-nothing	once	no	no	my sensor sometimes fails to respond how do i add a timeout?
+29	serial	once	yes	yes	how can i see what the board says in the serial monitor
+595	serial	twice	no	no	where do i find the settings for the serial monitor
+270	shortcuts	once	no	no	why is my rust code so much bigger than my arduino sketch?
+411	simulator	once	no	no	do i need a debugger probe for the esp32
+467	simulator	once	yes	yes	how do i step through my code one line at a time
+583	simulator	once	yes	yes	how do i step through my code line by line
+999	simulator	once	yes	yes	how can i test my code without the board?
+308	sleep	once	yes	yes	what does deep sleep mean for my code?
+391	sleep	once	no	no	how do i sleep the cpu to save power while waiting?
+810	sleep	once	no	no	how do i make my board go to sleep to save battery
+865	sleep	once	no	no	why is my device not going into light sleep?
+881	sleep	once	no	no	how do i put my board into deep sleep to save power
+933	sleep	once	no	no	does async save more battery than a loop
+639	slices	once	no	no	what is a string slice and why does it keep failing
+246	spi	twice	no	no	how do i save data to an sd card using rust
+420	spi	twice	no	no	can i use the same pins for i2c and spi
+779	spi	once	no	no	is my sd card broken
+882	spi	once	no	no	is there an easy way to log data to an sd card
+1024	spi	once	no	no	how do i write to a register using spi
+1014	spi-many	once	no	no	what is the difference between spi bus and spi device
+263	ssid-password	once	no	no	how do i save my wifi password so i dont have to type it?
+302	ssid-password	twice	no	no	can i save my wifi password so it doesnt forget it?
+843	ssid-password	once	no	no	how do i reach my board by name on the network?
+844	ssid-password	once	no	no	why does my wifi credential disapear when i reset?
+151	stack	once	no	no	my program just stops working and i dont get an error is it a stack overflow
+289	stack	once	no	no	why do i get a stack overflow error when i use tls
+696	stack	once	yes	yes	how do i fix error stack overflow in task main
+717	stack	once	no	no	why does my bootloader say i have a stack overflow
+59	static-mut	once	yes	yes	why cant i just make a global variable to share with the interrupt?
+73	static-mut	once	yes	yes	should i use a Mutex or an atomic for shared data?
+152	static-mut	once	no	no	why does the ide say error when i try to use static mut
+153	static-mut	once	yes	yes	how do i share a number between my main loop and an interrupt without crashing
+155	static-mut	once	no	no	what is a critical section and why does it make my code slow
+541	static-mut	once	yes	yes	what is the point of a critical section if i am on a single core
+698	static-mut	once	yes	yes	can i share a number between main and an interrupt without using locks
+699	static-mut	twice	yes	yes	what is the difference between atomics and a mutex in rust
+1064	static-mut	once	no	no	how do i know if my code is running in a critical section
+141	structs	once	no	no	can i use structs for registers
+508	structs	once	no	no	what does take() do on the peripherals struct?
+340	stuck	once	no	no	why do i get a hard fault error when i flash my code
+438	stuck	once	no	no	what does it mean when i get a hard fault
+460	stuck	once	no	no	what does hard fault mean and how do i fix it
+984	stuck	once	no	no	how do i fix a hard fault
+1002	stuck	once	no	no	what is a hard fault and how do i fix it?
+804	tcp-udp	once	no	no	how do i send data to my phone over udp
+1013	traits	once	no	no	why am i getting an error saying the trait is not implemented for my pin
+628	tuples	once	yes	yes	can i have different types in my tuple
+489	twos-complement	once	yes	yes	why does my sensor return a huge number for a negative temperature
+785	typed-lines	once	no	no	can i make a keyboard with this
+239	typestate	once	yes	yes	what is a typestate and how does it help with hardware pins
+513	typestate	once	yes	yes	what is typestate and why does it matter for pins?
+603	typestate	twice	yes	yes	what is a typestate and why do i care?
+1049	typestate	once	yes	yes	what is typestate and why should i use it for pins?
+776	uart	twice	yes	yes	how many wires do i need for uart
+410	uf2	once	yes	yes	how do i flash my code if my board is a drive
+120	unsafe	once	yes	yes	what does unsafe mean exactly
+130	unsafe	once	yes	yes	why do i need unsafe for hardware
+518	unsafe	once	no	no	is it safe to use unsafe blocks for hardware access?
+545	unsafe	once	no	no	what does it mean when a trait is marked unsafe
+700	unsafe	once	no	no	how do i blink an led without using any unsafe blocks
+92	unwrap	once	yes	yes	why does unwrap panic my program?
+766	unwrap	once	yes	yes	why does my program panic when i use unwrap
+109	upload	once	no	no	what is the difference between & and | for bits
+10	usb	once	yes	yes	what is a charge only usb cable?
+599	usb	once	no	no	why do i need a debug probe if i have a usb cable?
+938	usb	once	no	no	how do i get started with usb
+124	variables	once	no	no	why did my variable turn into 1 when I set it to 9
+670	variables	once	no	no	why did my variable turn into 1 when i put 9 into it
+1044	variables	once	no	no	is there a way to see what my variables are doing?
+168	vec	once	yes	yes	can i use malloc on a microcontroller
+5	volatile	once	no	no	can i plug the led directly into the board?
+131	volatile	once	yes	yes	what does volatile do for the compiler
+142	volatile	once	yes	yes	why does the code disappear when i dont use volatile
+1057	volatile	once	no	no	is volatile really needed just to turn on a led?
+449	warnings	twice	yes	yes	what do those warnings mean when i build
+286	websocket	once	no	no	why does my server code not keep the connection open for web sockets
+580	who-is-lia	twice	yes	yes	is lia the one who helps with errors
+219	why-rust	once	no	no	what are the advantages of using embassy over standard blocking loops
+502	why-rust	once	no	no	why cant i just use main like in c?
+799	wifi	twice	no	no	how do i connect to wifi without a router
+262	wifi-fails	once	yes	yes	why does my board disconnect from wifi after a while?
+315	wifi-fails	once	yes	yes	what happens if the wifi signal drops?
+331	wifi-power	once	no	no	why is my esp32 resetting every time i turn on the wifi

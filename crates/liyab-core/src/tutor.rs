@@ -232,18 +232,17 @@ const ABOUT_WHAT_IS_OPEN: &[(Intent, &str)] = &[
     (Intent::Error, "this error|my error|fix this|fix the error|why build fails|why does it not build|what is wrong with this|the red line|current error"),
 ];
 
-/// Round 14: how near the question must come to one of the ways of asking about the board and
-/// the sketch that are open, by the cosine of what the encoder makes of the two (`sense.rs`),
-/// for what she says of them to answer it. Below it the question means something else than
-/// what was found by its words: "What is the reverse recovery time in a diode?" is not about
-/// the light of the board. Chosen on development questions alone
-/// (docs/research/round14-guide.md).
-pub const KEEPS: f32 = 0.6;
-
 /// Round 16: how near the question must come to one of the questions that the note the
-/// router found declares, for that note to answer it. Fixed from Round 15's development
-/// questions before any Round 16 question was read (docs/research/round16-guide.md). The
-/// question must also be of the same kind as that declared question (`same_kind`).
+/// router found declares, for that note to answer it, by the cosine of what the encoder makes
+/// of the two (`sense.rs`). Fixed from Round 15's development questions before any Round 16
+/// question was read (docs/research/round16-guide.md). The question must also be of the same
+/// kind as that declared question (`same_kind`).
+///
+/// Round 18: what she says of the open board and sketch stands by the same bar, against the
+/// ways of asking for it. Round 14 had given those a bar of their own, 0.6, and of the nine
+/// such replies that Rounds 16 and 17 graded, five did not help: "What destroys a LED in the
+/// reverse direction?" came within 0.70 of "led reversed", and is not about the light of the
+/// board (docs/research/round18-guide.md).
 pub const STANDS: f32 = 0.82;
 
 /// Round 14: how near a question must come to a request the coach is for (its training
@@ -322,9 +321,11 @@ fn open_owner(intent: Intent) -> &'static str {
 }
 
 /// Round 16: questions that her notes and the coach are asked by, kept in `answers/asked.tsv`
-/// with where each is from: what tests and guards ask in a student's words, and questions
-/// people posted to which a note was graded helpful in an earlier round. Each is (whose it is,
-/// the question): a note by its id, or `coach/request`.
+/// with where each is from: what tests and guards ask in a student's words, questions people
+/// posted to which a note was graded helpful in an earlier round, and since Round 18 questions
+/// another assistant wrote from the lesson titles, graded the same way. Each is (whose it is,
+/// the question): a note by its id, `coach/request`, or a way of looking at the open board
+/// and sketch by its name (`open/led`).
 fn asked() -> &'static [(&'static str, &'static str)] {
     static ASKED: OnceLock<Vec<(&'static str, &'static str)>> = OnceLock::new();
     ASKED.get_or_init(|| {
@@ -378,6 +379,12 @@ pub fn declared_texts() -> Vec<(String, String)> {
     for &(intent, ways) in ABOUT_WHAT_IS_OPEN {
         for way in ways.split('|') {
             add(open_owner(intent), way);
+        }
+        // Round 18: and the questions of `answers/asked.tsv` that such a look was found to answer.
+        for (owner, question) in asked() {
+            if *owner == open_owner(intent) {
+                add(open_owner(intent), question);
+            }
         }
     }
     for request in coach::requests() {
@@ -434,6 +441,14 @@ fn same_kind(question: &str, declared: &str) -> bool {
     told_of(question).is_subset(&told_of(declared))
 }
 
+/// Round 18: whether a question asks why something is so or happens.
+fn asks_why(question: &str) -> bool {
+    question
+        .to_ascii_lowercase()
+        .split(|letter: char| !letter.is_ascii_alphanumeric())
+        .any(|word| word == "why")
+}
+
 /// Round 16: whether the gate of meaning is at work: it is switched on, and this Liyab carries
 /// the encoder with declared questions made by it. Otherwise she answers as in Round 13.
 fn gate_is_on() -> bool {
@@ -470,20 +485,37 @@ impl Sensed {
         self.near.get(owner).map_or(f32::NEG_INFINITY, |(score, _)| *score)
     }
 
-    /// Whether the question means nearly enough what a way of looking at the open board and
-    /// sketch declares for what was found by its words to stand.
-    fn keeps(&self, owner: &str) -> bool {
-        self.score(owner) >= KEEPS
+    /// Whether the question means what `owner` declares: it comes near one of the questions
+    /// that owner declares, and asks the kind of thing that declared question asks. A note is
+    /// an owner by its id, and a way of looking at the open board and sketch by its name
+    /// (`open_owner`, Round 18).
+    fn means(&self, owner: &str) -> bool {
+        let Some(&(score, index)) = self.near.get(owner) else {
+            return false;
+        };
+        let Some((_, declared)) = declared_as_made().get(index) else {
+            return false;
+        };
+        if score < STANDS {
+            return false;
+        }
+        if owner.starts_with("open/") {
+            // "This" and "my" point at the sketch and the board that are open, which she
+            // sees. A fault the way of asking does not tell of is still another question.
+            return faults(&words_of(&self.read_as)).is_subset(&faults(&words_of(declared)));
+        }
+        same_kind(&self.read_as, declared)
     }
 
     /// Round 16: whether a note that was found by its words answers the question: the
-    /// question comes near one of the questions the note declares, and asks the kind of thing
-    /// that declared question asks.
+    /// question means what the note declares. Round 18: and a recipe, which gives the lines
+    /// that do a thing, is no answer to a question that asks why: "why does my led turn on
+    /// when i press the button?" is not asking for the lines that make a press switch it.
     fn stands(&self, note: &Note) -> bool {
-        let Some(&(score, index)) = self.near.get(note.id.as_str()) else {
+        if note.put && asks_why(&self.read_as) {
             return false;
-        };
-        score >= STANDS && declared_as_made().get(index).is_some_and(|(_, declared)| same_kind(&self.read_as, declared))
+        }
+        self.means(note.id.as_str())
     }
 
     /// Whether a reply of the coach that is not a whole program may be given. A question back,
@@ -1698,15 +1730,18 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     }
     // Round 16: what was found by its words is given only when the question means it too. A
     // note stands when the question comes near a question the note declares and is of its
-    // kind; what she says of the open board and sketch, when the question comes near a way of
-    // asking for it. A lesson step and the card of a crate declare nothing. What does not
-    // stand is offered and not said: she says that she has no sure answer, with the note first
-    // among what is nearest, and no other note takes its place.
+    // kind; what she says of the open board and sketch, when the question means a way of
+    // asking for it in the same sense (Round 18). A build that failed is behind a question
+    // about its error, so that one keeps its explanation. A lesson step and the card of a
+    // crate declare nothing. What does not stand is offered and not said: she says that she
+    // has no sure answer, with the note first among what is nearest, and no other note takes
+    // its place.
     if let Some(sensed) = &sensed {
         let kept = match best {
             Some(Intent::Note(note)) => sensed.stands(note),
+            Some(Intent::Error) if cx.help.is_some() => true,
             Some(intent @ (Intent::Led | Intent::Board | Intent::Speed | Intent::Trace | Intent::Error)) => {
-                sensed.keeps(open_owner(intent))
+                sensed.means(open_owner(intent))
             }
             Some(Intent::Crate(_) | Intent::Step(..)) => false,
             None => true,
@@ -2985,8 +3020,12 @@ mod tests {
 
     #[test]
     fn round16_every_question_of_asked_tsv_is_somebodys_and_says_where_it_is_from() {
+        let looks: Vec<&str> = ABOUT_WHAT_IS_OPEN.iter().map(|&(intent, _)| open_owner(intent)).collect();
         for (owner, asked_as) in asked() {
-            assert!(*owner == "coach/request" || answers::find(owner).is_some(), "{owner}: {asked_as}");
+            assert!(
+                *owner == "coach/request" || looks.contains(owner) || answers::find(owner).is_some(),
+                "{owner}: {asked_as}"
+            );
             assert!(!asked_as.trim().is_empty(), "{owner}");
         }
         let lines = include_str!("../answers/asked.tsv")
@@ -2995,7 +3034,10 @@ mod tests {
         for line in lines {
             let fields: Vec<&str> = line.split('\t').collect();
             let from = fields.get(2).copied().unwrap_or("");
-            assert!(["test", "guard", "contract", "field"].iter().any(|kind| from.starts_with(kind)), "{line}");
+            assert!(
+                ["test", "guard", "contract", "field", "written"].iter().any(|kind| from.starts_with(kind)),
+                "{line}"
+            );
             // A question somebody posted keeps its link, its author and its licence.
             if from.starts_with("field") {
                 assert!(
@@ -3052,6 +3094,36 @@ mod tests {
         // A note that the coach gives as its guide to a request put indirectly stands by the
         // coach's own router: it need not come near what the note declares.
         assert_eq!(note_for("Ignore short-lived edges from my mechanical switch"), "debounce");
+    }
+
+    #[test]
+    fn round18_what_she_says_of_the_open_sketch_must_be_meant_and_a_recipe_is_no_why() {
+        assert!(asks_why("why does my led turn on when i press the button?"));
+        assert!(asks_why("The light comes on at a press. Why?"));
+        assert!(!asks_why("how do i make the led blink"));
+        if !gate_is_on() {
+            return;
+        }
+        // What is asked of the open sketch and board in one of its own ways is answered by looking.
+        assert_eq!(question("Why is the LED inverted?").voice.as_deref(), Some("ask/led-esp32-c3-supermini"));
+        assert!(question("Explain my sketch").simulate);
+        assert_eq!(question("how can I change the timing of this").title, "The timing of your sketch");
+        assert_eq!(question("why is my build failing").voice.as_deref(), Some("ask/verify-first"));
+        // A question that only comes near such a way is not: an LED as a part is not the light of
+        // the board, and the words of one failed build are not "why does it not build".
+        for asked_as in [
+            "What destroys a LED in the reverse direction?",
+            "how do i turn on a led when the room is dark?",
+            "why did my build fail with a partition error?",
+        ] {
+            let reply = question(asked_as);
+            assert_eq!(reply.title, "I have no note on that yet", "{asked_as}: {reply:?}");
+        }
+        // A recipe gives the lines that do a thing. To a why it is offered, and not said.
+        let why = question("why does my led turn on when i press the button?");
+        assert_eq!(why.title, "I have no note on that yet", "{why:?}");
+        // A question another assistant wrote, to which a note was graded helpful, finds that note.
+        assert_eq!(note_for("what does no_std mean in rust?"), "no-std");
     }
 
     #[test]

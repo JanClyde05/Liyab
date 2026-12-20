@@ -1,0 +1,133 @@
+{
+ "questions": 533,
+ "collected": [
+  "pass1"
+ ],
+ "frozen": {
+  "answers": 64,
+  "graded": 64,
+  "helpful": 56
+ },
+ "gate": {
+  "met": false,
+  "share": 0.875,
+  "interval_95": [
+   0.7685,
+   0.9445
+  ]
+ },
+ "committed": {
+  "answers": 52,
+  "graded": 52,
+  "helpful": 45,
+  "no_longer_given": 2,
+  "no_longer_given_helpful": 1
+ },
+ "round13": {
+  "answers": 326,
+  "only_its": 260,
+  "sample": 40,
+  "sample_helpful": 16
+ },
+ "passes": {
+  "same_grade": 106,
+  "same_side": 106,
+  "graded": 106
+ },
+ "by": {
+  "shelf Start here": [
+   5,
+   4
+  ],
+  "student 1": [
+   9,
+   8
+  ],
+  "kind note": [
+   59,
+   54
+  ],
+  "kind open": [
+   2,
+   1
+  ],
+  "shelf The window, part by part": [
+   4,
+   3
+  ],
+  "student 2": [
+   13,
+   11
+  ],
+  "shelf The Liyab libraries": [
+   9,
+   9
+  ],
+  "student 3": [
+   15,
+   13
+  ],
+  "kind coach": [
+   1,
+   1
+  ],
+  "shelf Rust from nothing, on a chip": [
+   7,
+   7
+  ],
+  "student 4": [
+   10,
+   10
+  ],
+  "student 5": [
+   8,
+   7
+  ],
+  "shelf How a microcontroller works": [
+   5,
+   3
+  ],
+  "student 0": [
+   9,
+   7
+  ],
+  "shelf Pins, buses and parts, one by one": [
+   6,
+   5
+  ],
+  "kind crate": [
+   1,
+   0
+  ],
+  "shelf The ESP32 and the internet of things": [
+   9,
+   9
+  ],
+  "shelf Async and Embassy": [
+   3,
+   3
+  ],
+  "shelf Board by board": [
+   4,
+   3
+  ],
+  "shelf Tools, and finding what is wrong": [
+   3,
+   3
+  ],
+  "shelf Writing drivers and libraries": [
+   4,
+   3
+  ],
+  "kind kit": [
+   1,
+   0
+  ],
+  "shelf Mastery": [
+   5,
+   4
+  ]
+ },
+ "stops": 469,
+ "stops_that_offer": 463
+}

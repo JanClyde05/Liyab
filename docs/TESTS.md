@@ -11,6 +11,45 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 18: mends from two rounds, and 533 new questions from the course, 20 December 2026
+
+What changed in the program: what Lia says of the open sketch and board is given only when the question means one
+of the ways of asking for it (the bar of the notes, 0.82, in place of 0.60); a recipe is no answer to a question
+that asks why; the SPI note no longer declares a comparison it does not make; and 154 questions of Round 17 that a
+note or a look at the sketch was graded to answer are declared in `answers/asked.tsv`
+([study 28](research/28-lia-mends-and-a-second-set.md)). Still not a release: the owner's gate for Lia is not met,
+and the window and firmware stages were not run again.
+
+- **Core tests 255 of 255** (`cargo test --release -p liyab-core --lib`, 19:05). One is new:
+  `round18_what_she_says_of_the_open_sketch_must_be_meant_and_a_recipe_is_no_why`. The first build with the rule
+  failed two of 254: "Explain my sketch" comes within 0.77 of the way "my sketch" (it is now declared), and "how can
+  I change the timing of this" was turned down for its "this" (pointing at the open sketch is now no other kind of
+  question).
+- **What the verification asks, asked beforehand** (`scratch/round16/audit.py`, 19:06 to 19:09): nothing refused, and
+  all 628 earlier field answers as graded, none changed.
+- **Quick verification `20261220-192256` passed** (19:22 to 19:39) on the source that is committed: host (397
+  workspace, 29 kit and 64 verifier tests), course (401 lessons, 384 quizzes, 2,886 programs parsed), speech (3,063
+  clips) and assistant: the gate at work with the pinned encoder, 4,645 declared questions, 60 answer and 112
+  dialogue checks, 167 starters type-checked, Round 8 51 of 51, every guard of Rounds 9 to 13, and their field
+  answers as graded (1, 1, 4, 1 and 0 off-target or misleading). Source mark `cb70f904...`, program `6e973dfd...`.
+- **On questions already read** (19:10 to 19:20): of her 106 answers to Round 17's questions the mended program
+  keeps the 95 helpful and 6 of the 11 others, and gives 151 more, each a question now declared. On Round 16's
+  7,371 public questions: 73 answers where there were 75, the 41 helpful kept, none new. On the teacher's 2,296
+  questions 12 replies differ. The program the verification built gives Round 17's questions the same replies as
+  the development build, byte for byte.
+- **The new set** (19:42): 22 requests to the same assistant with the students shifted by one, 533 questions after
+  17 repeats of Round 17's were dropped; no reply and no question read before the run. The rule on links no longer
+  drops a question that names HTTP.
+- **The run, once** (19:43): the frozen program gives 64 answers, Round 16's program 52, Round 13 326.
+- **The grading** (19:44 to 19:47): her 64 answers, the 2 that Round 16's program gives and she no longer does,
+  and 40 of the 260 only Round 13 gives, blind, twice. The passes agree on all 106.
+- **Result: 56 of her 64 answers help, 87.5% (exact 95% interval 77 to 94%). The gate asks for 90%: not met.**
+  Round 16's program on the same questions: 45 of 52, 86.5%. The questions declared from Round 17 brought 14
+  answers, 12 helpful. The guide said the result stands whatever it is, and no further set was made.
+- **Not run:** the window and firmware stages (last full run `20261219-095704`); a new package; the App
+  Certification Kit. The collection and the grading are not part of a verification: their record is the ledger
+  (`docs/research/round18/ledger.json`).
+
 ## Round 17: the committed program on 1,085 questions from the course, 20 December 2026
 
 Nothing in the program changed, so no verification was run: the source is the one quick verification
