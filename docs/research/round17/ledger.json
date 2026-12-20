@@ -1,0 +1,835 @@
+{
+ "round": 17,
+ "events": [
+  {
+   "time": "2026-12-20 17:57:32",
+   "step": "guide written and hashed, before any question of Round 17 exists or any reply is asked for",
+   "file": "round17-guide.md",
+   "sha256": "75c70d8d7aefdc7e95815eb63161e4e3c2d20aaa01836c66ca4334a12a05c764",
+   "program": "scratch/round16/bin/liyab-check-verified-160528.exe",
+   "program_sha256": "018ff2e0911bd5804ba1e30e6669fa2fff551dfb765833dc768cecc97c7e1d49",
+   "round13_program_sha256": "33d1ca5db6062526d820471e35e40c76e5ba88e49d6cd75af83069df7c332a3a",
+   "commit": "ac1c2c3",
+   "curriculum_sha256": "bc6f96ae9fb90a6e1bc0d0897adcd082a197971083eac4e94654568006f86bdc",
+   "pieces": [
+    {
+     "piece": 0,
+     "shelf": "Start here",
+     "part": "1/1",
+     "lessons": 10,
+     "student": 0
+    },
+    {
+     "piece": 1,
+     "shelf": "The window, part by part",
+     "part": "1/1",
+     "lessons": 21,
+     "student": 1
+    },
+    {
+     "piece": 2,
+     "shelf": "The Liyab libraries",
+     "part": "1/1",
+     "lessons": 18,
+     "student": 2
+    },
+    {
+     "piece": 3,
+     "shelf": "Rust from nothing, on a chip",
+     "part": "1/2",
+     "lessons": 18,
+     "student": 3
+    },
+    {
+     "piece": 4,
+     "shelf": "Rust from nothing, on a chip",
+     "part": "2/2",
+     "lessons": 17,
+     "student": 4
+    },
+    {
+     "piece": 5,
+     "shelf": "How a microcontroller works",
+     "part": "1/2",
+     "lessons": 15,
+     "student": 5
+    },
+    {
+     "piece": 6,
+     "shelf": "How a microcontroller works",
+     "part": "2/2",
+     "lessons": 15,
+     "student": 0
+    },
+    {
+     "piece": 7,
+     "shelf": "Pins, buses and parts, one by one",
+     "part": "1/3",
+     "lessons": 24,
+     "student": 1
+    },
+    {
+     "piece": 8,
+     "shelf": "Pins, buses and parts, one by one",
+     "part": "2/3",
+     "lessons": 24,
+     "student": 2
+    },
+    {
+     "piece": 9,
+     "shelf": "Pins, buses and parts, one by one",
+     "part": "3/3",
+     "lessons": 23,
+     "student": 3
+    },
+    {
+     "piece": 10,
+     "shelf": "The ESP32 and the internet of things",
+     "part": "1/4",
+     "lessons": 22,
+     "student": 4
+    },
+    {
+     "piece": 11,
+     "shelf": "The ESP32 and the internet of things",
+     "part": "2/4",
+     "lessons": 21,
+     "student": 5
+    },
+    {
+     "piece": 12,
+     "shelf": "The ESP32 and the internet of things",
+     "part": "3/4",
+     "lessons": 21,
+     "student": 0
+    },
+    {
+     "piece": 13,
+     "shelf": "The ESP32 and the internet of things",
+     "part": "4/4",
+     "lessons": 21,
+     "student": 1
+    },
+    {
+     "piece": 14,
+     "shelf": "Async and Embassy",
+     "part": "1/2",
+     "lessons": 13,
+     "student": 2
+    },
+    {
+     "piece": 15,
+     "shelf": "Async and Embassy",
+     "part": "2/2",
+     "lessons": 12,
+     "student": 3
+    },
+    {
+     "piece": 16,
+     "shelf": "Board by board",
+     "part": "1/2",
+     "lessons": 22,
+     "student": 4
+    },
+    {
+     "piece": 17,
+     "shelf": "Board by board",
+     "part": "2/2",
+     "lessons": 21,
+     "student": 5
+    },
+    {
+     "piece": 18,
+     "shelf": "Tools, and finding what is wrong",
+     "part": "1/1",
+     "lessons": 22,
+     "student": 0
+    },
+    {
+     "piece": 19,
+     "shelf": "Writing drivers and libraries",
+     "part": "1/1",
+     "lessons": 15,
+     "student": 1
+    },
+    {
+     "piece": 20,
+     "shelf": "Mastery",
+     "part": "1/2",
+     "lessons": 13,
+     "student": 2
+    },
+    {
+     "piece": 21,
+     "shelf": "Mastery",
+     "part": "2/2",
+     "lessons": 13,
+     "student": 3
+    }
+   ],
+   "a_trial_of_the_tool": "one request about spreadsheet lessons, not about the course, to see whether the assistant writes such a list and in what form: 12 questions, one a line, then a list of sources; read by the developer"
+  },
+  {
+   "time": "2026-12-20 17:59:27",
+   "step": "the collector is written and hashed before the first request. Two points of form that the guide leaves open are settled in it: a bullet or a number is a list mark only when a space follows it (\"3.3v or 5v\" keeps its 3.), a backtick is no quote mark, and runs of spaces inside a line are written as one space. A request that fails in the tool (no reply at all) is sent again, up to three times; that is no second reply",
+   "collector": "collect.py",
+   "collector_sha256": "bee8dad258cbb6407c9dfbfa2c84c9a6e2de0f3cc1bbb3bc7e23c8f3fc964e62"
+  },
+  {
+   "time": "2026-12-20 18:01:24",
+   "step": "questions collected by the rules of sections 4 to 6: 22 requests, each answered once; only counts printed, no reply and no question read. Two lines were dropped by the rule on \"http\" in the second piece on the ESP32 and the internet: the rule was meant for links and also drops a question that names HTTP. It stands as written; so questions that name HTTP are not in this measurement",
+   "requests": 22,
+   "questions": 547,
+   "questions_file": "field/questions-pass1.json",
+   "questions_sha256": "238aad446915e6e2092a991cbca20434e434634861c13e457dcd1561a5fce6d9",
+   "asked_file": "runs/questions-pass1.txt",
+   "asked_sha256": "2ea9541abf267ca0e672ae145b0f503835faa5939974ea93afa72b4978ff1042",
+   "pieces": [
+    {
+     "piece": 0,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "0266cec2ffb8b0aefe4c12ce4fa963a129e0e8dacd4fbbed61265b0e9c470dad",
+     "mean_length": 44.2
+    },
+    {
+     "piece": 1,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "9483bb4ab4fad68497813c8d4e123ebfe518190a7cc5602b58676ee6217a4186",
+     "mean_length": 35.0
+    },
+    {
+     "piece": 2,
+     "student": 2,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "3ab01519554ddaaff62450692a8d0837521f92fa403ab38f48100f9765864cb2",
+     "mean_length": 52.8
+    },
+    {
+     "piece": 3,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "6dece057b5c01b54c0cc4b73c52cf7195f4be15c10b5f894683ec7699bad2445",
+     "mean_length": 40.9
+    },
+    {
+     "piece": 4,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "fa8e6c6051b9855840a86d2bfaa676be37487b4c3ac47844f85290b0797b834e",
+     "mean_length": 42.0
+    },
+    {
+     "piece": 5,
+     "student": 5,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "02d8357e08232593caf501c08aecceba596cb8ec56bd73b4e5cab5c0d303631c",
+     "mean_length": 33.5
+    },
+    {
+     "piece": 6,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "6347bd62a9d7c4cfac96fb685337196eb8c02acb719a2595a35bf324470261bd",
+     "mean_length": 52.9
+    },
+    {
+     "piece": 7,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "252143dd5d6150b2b35ee2e8a00b460914c246247087f5e97fe1e76718656097",
+     "mean_length": 50.2
+    },
+    {
+     "piece": 8,
+     "student": 2,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "cb4de025344cf6469358bca1706e2b6421063019610f2764337fce3ae4ef2b0d",
+     "mean_length": 57.3
+    },
+    {
+     "piece": 9,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "ce9f6e4abc51f8ffffd0d665eae0c8ab46a5bbcb3a61e496bfbebfcb57f4b82a",
+     "mean_length": 57.0
+    },
+    {
+     "piece": 10,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "5509490bc9ba1c0c875b0799538953c26f4cdd5530ccd54a77a0498de470442e",
+     "mean_length": 49.4
+    },
+    {
+     "piece": 11,
+     "student": 5,
+     "questions": 23,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 2
+     },
+     "reply_sha256": "7081cd5c3655fe0908830ac65458be092a436a5adf5f46d56578ccc76c6e2b18",
+     "mean_length": 52.0
+    },
+    {
+     "piece": 12,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "03fc30b794958d0dde772368260e99b8c096e03315c038f10c3ee3a48a11c20d",
+     "mean_length": 48.7
+    },
+    {
+     "piece": 13,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "59afc2c391ff73772e51be216c6bc529d97dab971506944c6c2c34d6657fe6c6",
+     "mean_length": 51.6
+    },
+    {
+     "piece": 14,
+     "student": 2,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "ec13572209e12ac6618c1dd3d0d4f8775893bc5c5fe1681fa05847ccd02563e4",
+     "mean_length": 45.1
+    },
+    {
+     "piece": 15,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "b6f569e15ef48036b3f4e3a50855f440f23d19a31253f6e158ea57a6be371ff1",
+     "mean_length": 59.5
+    },
+    {
+     "piece": 16,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "0c4f6a552121feca902b90e0aba52470cac1a314ca880228092df1d5b971ce79",
+     "mean_length": 46.8
+    },
+    {
+     "piece": 17,
+     "student": 5,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "905710492a0b235927b681d18ee8099dbdc58c393daffe0cde7d85cd0122b9a9",
+     "mean_length": 37.2
+    },
+    {
+     "piece": 18,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "5c9524c3faa68a477b8290e73825ef55b172b5c64c982ed0ee4e47212a13d5a2",
+     "mean_length": 43.4
+    },
+    {
+     "piece": 19,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "13cb5f600f2bbd0afa138c670b3725ab954efa688e38782c81ebc059cf715401",
+     "mean_length": 54.2
+    },
+    {
+     "piece": 20,
+     "student": 2,
+     "questions": 24,
+     "repeats": 1,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "13daf046264052fd14da5740bf3bec76c9f43e9c7bd135bae8c66fdb58823d33",
+     "mean_length": 43.7
+    },
+    {
+     "piece": 21,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "dropped": {
+      "empty": 0,
+      "short": 0,
+      "long": 0,
+      "link": 0
+     },
+     "reply_sha256": "80ad2041fdd16ceca8d839cbe5160d06ac17b438c2d2f2f043b967013a0aa9a4",
+     "mean_length": 56.0
+    }
+   ],
+   "end_with_a_question_mark": 199,
+   "hold_a_bracket": 1,
+   "hold_a_star_or_hash": 1,
+   "transport_errors": 0
+  },
+  {
+   "time": "2026-12-20 18:04:06",
+   "step": "the run, once: both programs answered the 547 questions. The committed program gives 55 answers (50 notes and 5 words about the open sketch) and stops on 492; Round 13 gives 368. Fewer than 60 answers, so by section 9 a second pass is collected with the students shifted by three, and the two are graded on one sheet. Nothing is graded yet and no question is read; the two sheets written for the first pass alone were deleted unread",
+   "committed_replies": "runs/pass1-committed.jsonl",
+   "committed_replies_sha256": "97632af98cbd5e9834f427c605beeeed39f8d4af648bc4404437572aa325f947",
+   "round13_replies": "runs/pass1-r13.jsonl",
+   "round13_replies_sha256": "bb50010154c1a6992ded7c775f8e71708f5fc4af9e4f19d7f56c530eea39cfc6",
+   "grader": "grade.py",
+   "grader_sha256": "77719a2f1f5ab2268aca95ff2a305b36f4a57f1ca6edc767bcb8129b82fd55a3",
+   "collector_sha256_now": "949049f68315bb4be4e6d1501e9df90b06eab95ae4f5f0c044599a4994fa36c9",
+   "collector_change": "a question of the first pass counts as asked already in the second (the rule on repeats)",
+   "committed_answers": 55,
+   "round13_answers": 368,
+   "questions": 547
+  },
+  {
+   "time": "2026-12-20 18:06:48",
+   "step": "the second pass, by section 9: 22 more requests with the students shifted by three, 538 questions (12 repeats of the first pass dropped), answered once by both programs. Both passes: 1,085 questions; Round 13 gives 684 answers, the committed program 106 (96 notes, 8 words about the open sketch, one program of the coach, one explained error code) and stops on 979. The sheets hold her 106 answers and 60 of the 578 that only Round 13 gives, in two seeded orders. Nothing is read yet",
+   "questions_file": "field/questions-pass2.json",
+   "questions_sha256": "779d846bd1d0b1fa78371086cc938eb620051f70deca434d47240ba8e33307bc",
+   "asked_sha256": "93a3162dfa38957c30b2bee7226e6a2587a751652289410a592bbe1a0557ad6d",
+   "committed_replies_sha256": "9c7c412f7b1ec10fc86b98c3b9d2969e65f1af7d74c8567d4a0ad0f9fcd261d2",
+   "round13_replies_sha256": "9028a2843ab3c16764ad32af0091c35864d3c23b87bfd051c78b9984860591be",
+   "replies_of_the_assistant": [
+    {
+     "piece": 0,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "9a84ffc72868222914d5b279988ad57e476e05649acbdd845376e0898dbb5920"
+    },
+    {
+     "piece": 1,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "86dbe252a3103c8fd101def073d0f4deb887eea9cc030bcba4244cae0e17e1a0"
+    },
+    {
+     "piece": 2,
+     "student": 5,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "c54963f01a6fdbbe4701606575e9008d270ca3e7582de03476bd2aaade020b73"
+    },
+    {
+     "piece": 3,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "44e214dea872512a9174a676af9fd77be052ec8e15f5d69b92069f5337b327cf"
+    },
+    {
+     "piece": 4,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "704104cfd941201115a86dc882de4d8de3898a9abaeded4a205711187d0b62a7"
+    },
+    {
+     "piece": 5,
+     "student": 2,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "ffae25070932c2b83cae11719d258d313f854003e403a6d8cb5f9c31735e0bca"
+    },
+    {
+     "piece": 6,
+     "student": 3,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "3d4b6c5a15cb36ba21e23926e6e70ce791408a4d9b8370fb4034f9d6d1b44704"
+    },
+    {
+     "piece": 7,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "c339d387af5af2c60ef3f47afe4326202a1e0d3e602a381b11ce67954b095d4d"
+    },
+    {
+     "piece": 8,
+     "student": 5,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "4ca82f41a5ac8f0cc1392210cd8f745f6a81ffee31385c051c23a584ce597498"
+    },
+    {
+     "piece": 9,
+     "student": 0,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "4a48873863877443f7be52506841ef4cd030aba413b1a3e87233e15583712e59"
+    },
+    {
+     "piece": 10,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "b3dd143aa75dc161024928de08502031aebd365eac8c094ca1ff667f1ffbe240"
+    },
+    {
+     "piece": 11,
+     "student": 2,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "299f8a2d84bc9be66b311de9a1b05f29324db87f524a6fdf857adca3deca5043"
+    },
+    {
+     "piece": 12,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "46de6c3c8a1f691d6c572f4204579d51d93049c3247cd5cf8908fe24082c7057"
+    },
+    {
+     "piece": 13,
+     "student": 4,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "ea9b1ca1adc18b0ef32ceedc1d0f621434ea600ef5c4ab8f14c1143b9c2ece7d"
+    },
+    {
+     "piece": 14,
+     "student": 5,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "91b1f79e69ab2930e2b0fcc3aaf2d2743d0550aa52dc8f168d5cc18e05907bf8"
+    },
+    {
+     "piece": 15,
+     "student": 0,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "960a75ea607ce7e96161a7c5edc17ccda439e2492787ee4da9cca51888a12bfa"
+    },
+    {
+     "piece": 16,
+     "student": 1,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "c2a28a28d0aa5cb377c975c9eaa3776ceee07bf9d4afe1a9e5f25aa42c1248a0"
+    },
+    {
+     "piece": 17,
+     "student": 2,
+     "questions": 22,
+     "repeats": 3,
+     "reply_sha256": "3bcfd5cb7d66c22477b1962c84dc6c63050ed6ff0bf4962b86525cc8b0d46d48"
+    },
+    {
+     "piece": 18,
+     "student": 3,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "7b90fbd12cf5a4d54e97ab13b33769b81b7fe632d90b1095e3bf707803e55854"
+    },
+    {
+     "piece": 19,
+     "student": 4,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "d0dc93151d861b50541f999caaae4334883884e21ddb2c28fe417a60b2c56a95"
+    },
+    {
+     "piece": 20,
+     "student": 5,
+     "questions": 24,
+     "repeats": 1,
+     "reply_sha256": "5a2908beb2eb1857448eb71e8651dbd49cf94281bd395afeaf3e267e13f41d08"
+    },
+    {
+     "piece": 21,
+     "student": 0,
+     "questions": 25,
+     "repeats": 0,
+     "reply_sha256": "5f590867892a41c0f5bde2113b74a5ff2e72ed9c993feceb2f34ae06bf257dc8"
+    }
+   ],
+   "sheet_a": "grading/pass1+pass2-pass-a.tsv",
+   "sheet_a_sha256": "98f4e02cb08d7bda6795afd066575e061b5c10cac630e1d25a9aabe87f403ba7",
+   "sheet_b": "grading/pass1+pass2-pass-b.tsv",
+   "sheet_b_sha256": "9b5f9473a92e0cf4a67cfbace79ee52d5b3120ed38f07ca5daba892dfae3c081",
+   "questions": 1085,
+   "committed_answers": 106,
+   "round13_answers": 684,
+   "to_grade": 166
+  },
+  {
+   "time": "2026-12-20 18:12:47",
+   "step": "the first blind pass is graded: 166 answers in the seeded order of sheet A, before any count by program is looked at",
+   "sheet_a_graded_sha256": "a5be6e133c7fb1f6589a3b8c77e1055209bff91fa5cc16d7e3b0bc54f0418cae",
+   "grades": {
+    "helpful": 120,
+    "off": 46
+   }
+  },
+  {
+   "time": "2026-12-20 18:15:35",
+   "step": "the second blind pass is graded: the same 166 answers in the seeded order of sheet B; a reply that came up again in the pass was shown by its title and the place of its first showing. No count by program was looked at before both passes were written",
+   "sheet_b_graded_sha256": "3d9f35972bf84466f4f1d6b496145cef17aaa463661356216653b087406db61e",
+   "grades": {
+    "helpful": 118,
+    "off": 48
+   }
+  },
+  {
+   "time": "2026-12-20 18:29:11",
+   "step": "the result, from the two blind passes (grade.py result pass1 pass2): the gate on this set is not met, by one answer",
+   "result": "result.json",
+   "result_sha256": "2f4a0e3d5c12eec2c2e432e4cbd4faf897173e0d79956591ecf65fa6bba4d96f",
+   "passes": {
+    "graded": 166,
+    "same_grade": 164,
+    "differ": [
+     "why is my servo jittering when i turn the knob (hers; helpful, then off)",
+     "where do i find the settings for the serial monitor (Round 13's only; helpful, then off)"
+    ]
+   },
+   "gate_4_on_this_set": {
+    "answers": 106,
+    "helpful": 95,
+    "share": 0.8962,
+    "interval_95": [
+     0.82,
+     0.95
+    ],
+    "met": false,
+    "why": "at least 60 answers are given; the share is under 0.90 by one answer"
+   },
+   "answers_that_do_not_help": {
+    "committed": 11,
+    "of_questions": 1085
+   },
+   "round13": {
+    "answers": 684,
+    "the_committed_gives_unchanged": 105,
+    "only_its": 578,
+    "sample": 60,
+    "sample_helpful": 23,
+    "estimated_helpful": 316,
+    "estimated_not_helpful": 368
+   },
+   "set_aside": {
+    "notes": 419,
+    "lesson_steps": 112,
+    "words_about_the_sketch": 27,
+    "crate_cards": 12,
+    "error_codes": 8,
+    "offered_first": 420,
+    "graded_notes": 44,
+    "graded_notes_helpful": 21,
+    "graded_steps": 12,
+    "graded_steps_helpful": 2,
+    "graded_sketch_words": 4,
+    "graded_sketch_words_helpful": 0
+   },
+   "her_answers_by_kind": {
+    "notes": [
+     97,
+     89
+    ],
+    "words_about_the_sketch_or_build": [
+     7,
+     4
+    ],
+    "coach": [
+     1,
+     1
+    ],
+    "error_code": [
+     1,
+     1
+    ]
+   },
+   "a_quirk": "grade.py counts the note ask/led-why-resistor among the words about the sketch (its name begins with led-), as Round 16's script would; the counts above put it with the notes",
+   "stops": {
+    "all": 979,
+    "offer_something": 972,
+    "neither_program_answers": 401
+   }
+  },
+  {
+   "time": "2026-12-20 18:29:12",
+   "step": "after the grading the questions were read, and the committed program answered them once more with --sense 400 --fits for study: the same 1,085 replies. The nearness of the note she said does not tell her eight unhelpful notes (0.83 to 0.96) from the 89 helpful (0.82 up). Of the 419 notes set aside, 67 came within 0.75 to 0.82, 70 within 0.70 to 0.75, 122 within 0.60 to 0.70, 152 under 0.60, and 8 at 0.82 or more that the kind of the question turned down",
+   "fits_pass1_sha256": "ddeb95f85c23fe38c9788419082d3e0d23caa3b0115399a1c08ef7025032db12",
+   "fits_pass2_sha256": "78aae0f5d6da0f60f9ec3be608fc7502ad2d539b0990fe3add4366c9e1cdb007",
+   "graded_notes_set_aside_by_nearness": {
+    "0.75 to 0.82": [
+     5,
+     2
+    ],
+    "0.70 to 0.75": [
+     11,
+     8
+    ],
+    "0.60 to 0.70": [
+     11,
+     4
+    ],
+    "under 0.60": [
+     16,
+     7
+    ]
+   }
+  },
+  {
+   "time": "2026-12-20 18:34:14",
+   "step": "a wrong hour in the guide, noted and left as it is hashed: its first line says it was written at 18:25. The clock of the computer said 17:57 when it was hashed (the first line of this ledger); the hour in the guide was the agent's estimate. Every time in this ledger is the computer's",
+   "guide_sha256": "75c70d8d7aefdc7e95815eb63161e4e3c2d20aaa01836c66ca4334a12a05c764"
+  },
+  {
+   "time": "2026-12-20 18:37:40",
+   "step": "the round is written up. Nothing in the source changed: the mark of the source worked out again is the one quick verification 20261220-160528 passed. Nothing is published",
+   "source_mark": "214e28476d439d5021a4c5b0fd070e7437426f3b25cfc8bebae0c1b3079a8918",
+   "documents": [
+    "docs/research/27-lia-course-questions.md",
+    "docs/research/round17-guide.md",
+    "docs/research/round17/",
+    "docs/pictures/lia-round17.png",
+    "docs/research/README.md",
+    "docs/research/ai-references.bib",
+    "docs/TESTS.md",
+    "docs/RELEASE-0.1.0.md",
+    "docs/LEARNED.md",
+    "docs/COURSE-AND-LIA.md",
+    "README.md"
+   ],
+   "picture_sha256": "3f32b7bfd72ab95eda8d3b2ef788dfedea4b3c35733ad2b14a937ca949faee39",
+   "questions_tsv_sha256": "8a2a557fe72277535632b1a5b1cc810eaaa93d41e0f5674e4eb291a87faa49c6",
+   "graded_tsv_sha256": "556ae99f1fb64661c7f61b3af817697bc541e2d3fbe3d94e9a60dd3a32ea89e7"
+  }
+ ]
+}

@@ -11,6 +11,45 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 17: the committed program on 1,085 questions from the course, 20 December 2026
+
+Nothing in the program changed, so no verification was run: the source is the one quick verification
+`20261220-160528` passed, and its mark worked out again is the same (`214e2847...`). This round is a measurement
+([study 27](research/27-lia-course-questions.md)). Still not a release: the owner's gate for Lia is one answer
+short on these questions and unmet on public ones, and the window and firmware stages were not run again.
+
+- **The program:** `liyab-check.exe` as verification `20261220-160528` built it (SHA-256 `018ff2e0...`), which is
+  commit `ac1c2c3`. Round 13's program (`33d1ca5d...`) answered the same questions for comparison.
+- **The questions** (18:00 and 18:05): 44 requests to another assistant, the web search assistant among the
+  developer's tools, each with the titles of one piece of the course (22 pieces of at most 24 lessons) and one of
+  six kinds of student, asking for 25 questions. 1,085 questions after the rules of
+  [the guide](research/round17-guide.md): two lines dropped for holding "http", 13 repeats dropped. No reply and no
+  question was read before both programs had answered; the collector prints counts only. One trial request, about
+  spreadsheet lessons, was read first to see what form a reply takes.
+- **The run, once** (18:02 and 18:06, 25 to 30 s for the committed program, 9 s for Round 13): the committed program
+  gives 106 answers and stops on 979; Round 13 gives 684. The first 547 questions gave 55 answers, under the 60 the
+  gate needs, so the guide's rule added the second pass of 538.
+- **The grading** (18:07 to 18:15): her 106 answers and 60 of the 578 only Round 13 gives, on one sheet, graded
+  blind twice in two seeded orders. The passes agree on 164 of 166.
+- **Result: 95 of her 106 answers help, 89.6% (exact 95% interval 82 to 95%). The gate asks for 90%: not met, by
+  one answer.** Answers that do not help: 11 in 1,085 questions, against about 368 for Round 13 (23 of the 60
+  graded would have helped, so about 316 of its 684 answers help). By kind: 97 notes (89 helpful), 7 words about
+  the open sketch or the build (4), one program of the coach (1), one explained error code (1).
+- **What she sets aside:** 419 notes, each offered first under her stop (21 of 44 graded would have helped), 112
+  lesson steps (2 of 12), 27 words about the sketch (0 of 4), 12 crate cards and 8 error codes. For 401 questions
+  neither program has anything.
+- **Afterwards, for study** (18:17 to 18:21): the committed program answered the questions again with `--sense 400
+  --fits`: the same 1,085 replies. The nearness of the note she said does not tell her eight unhelpful notes (0.83
+  to 0.96) from the 89 helpful ones.
+- **Not run:** any verification (no source changed); the window and firmware stages (last full run
+  `20261219-095704`); a new package; the App Certification Kit. The collection, the grading and the scripts are
+  not part of a verification: their record is the ledger (`docs/research/round17/ledger.json`).
+- **A mistake of the session, outside the repository** (17:45): `liyab-check lessons` was run by hand to see what
+  it prints. It builds every lesson program, and without `LIYAB_HOME` it builds into the user's own Liyab home
+  (`%LOCALAPPDATA%\Liyab`). The shell's limit ended it after a minute: three build folders of 14 December had been
+  written again and seven new ones made, which were removed. The verifier always sets `LIYAB_HOME`; a command run
+  by hand must too.
+
 ## Round 16: the gate of meaning turned on, and measured on 7,371 sealed questions, 20 December 2026
 
 What changed in the program: `ANSWER_GATE` is true. A note Lia finds by the words of a question is said only when

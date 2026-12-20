@@ -749,7 +749,9 @@ questions again after a note or `answers/asked.tsv` changes; a test says when th
 Since Round 16 she answers by it ([study 26](docs/research/26-lia-two-signals.md)): a note she finds by the
 words of a question is said only when the question comes near a question that note declares and is of the same
 kind; otherwise she says that she has no note on that yet and offers the note as a button. On 7,371 sealed
-questions of other people that took her answers that do not help from about 1,300 to 34. The switch is
+questions of other people that took her answers that do not help from about 1,300 to 34. On 1,085 questions from
+the course that another assistant wrote, 95 of the 106 answers she gives help, and she answers one question in
+ten ([study 27](docs/research/27-lia-course-questions.md)). The switch is
 `ANSWER_GATE` in `crates/liyab-core/src/tutor.rs`, and it needs the encoder: Liyab still builds without the
 file, but then she answers as before Round 16. `liyab-check gate` and `liyab --version` say which it is, and
 verification and packaging refuse a build without it.

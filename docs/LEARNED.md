@@ -1523,3 +1523,34 @@ a sketch, opening one, and the rest. What that left behind:
   committed one on the same questions and compare the files.*
 - **Two blind passes are cheap and worth it.** 150 answers graded twice in two orders agreed on 148. The two that
   differed were both borderline, and counting them as not helpful cost one answer.
+
+## From the seventeenth round, 20 December 2026: a measurement, and a mistake
+
+- **A guess about a base rate is not a measurement of it.** Study 26 said the gate would be right about 95% of
+  the time on course questions, "with four notes in five right". The gate behaved as measured. The four in five
+  was a guess: on 1,085 course questions written by another assistant, 46% of what the words find is right, and
+  the same gate gives 89.6%. *Rule: when a model's answer hangs on a rate nobody measured, say which one, and
+  measure it before quoting the answer.*
+- **When the owner cannot bring the data, find who else can.** Three times the next step waited for questions
+  written by somebody else. An assistant among the agent's own tools wrote 1,085 in two minutes, from lesson
+  titles alone, and the agent saved its replies unread. *Rule: before writing "this needs the owner", list every
+  other party that could supply it, and what each could not vouch for.*
+- **Sealed can mean sealed from the agent too.** A tool's reply returns to the script, not to the reader. Save it,
+  hash it, print counts, and read nothing until the run is done.
+- **A filter for one thing catches another.** The rule "drop a line that holds http" was meant for links. It also
+  drops a question about HTTP: two were lost, and such questions are missing from the measurement. A list mark
+  "3." would have eaten the start of "3.3v or 5v", which a test of the rule caught before the first request.
+  *Rule: test a text rule on the words of the subject it will meet, not only on the noise it is for.*
+- **Report what the gate costs beside what it saves.** One number, 89.6% of her answers help, hides that she
+  answers one question in ten. Grading 60 of the answers she set aside showed the other side: 38% would have
+  helped. *Rule: when a system may decline, always grade a sample of what it declined.*
+- **Nearness is no judge below its bar either.** Among the notes she set aside, those that would have helped are
+  spread evenly from 0.82 down to under 0.60. Lowering the bar buys answers at about one right in two.
+- **Coverage is its own measure.** For 37% of the course's questions neither program has anything. No gate mends
+  that. Only notes do.
+- **Never run a command to see what it does.** `liyab-check lessons` was run by hand to see its output. It builds
+  every lesson program, and without `LIYAB_HOME` it builds into the user's own Liyab home. A minute of it rewrote
+  three build folders there and made seven. *Rule: read the usage text in the source. When a program of Liyab
+  must be run by hand, set `LIYAB_HOME` to a folder in `scratch` first, as the verifier does.*
+- **The agent's sense of the hour is not a clock.** The guide says it was written at 18:25. The computer's clock
+  said 17:57. *Rule: take every time in a record from the computer.*

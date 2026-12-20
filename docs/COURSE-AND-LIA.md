@@ -391,6 +391,19 @@ for 344 (480 before) and offers it as a button under 312 of her stops. Counting 
 as found, the right note is in front of the student for 79% of them, against 58% said before.
 She says less, and what she says is wrong about a tenth as often.
 
+## Round 17: questions from the course, written by another assistant
+
+Nothing of Lia changed in this round. It asked how she does on questions about the course that the developer did
+not write. Another assistant was given the titles of the lessons, a part of the course at a time, and one of six
+kinds of student, and wrote 1,085 questions. They were saved unread and she answered them once.
+
+She gives 106 answers, and 95 of them help: 89.6%, one answer short of the owner's nine in ten. Her answers that
+do not help are one in a hundred questions; without the gate they would be 34 in a hundred. The other side of
+that: she answers one question in ten, puts the note that would have helped first among the buttons for about two
+more, and for more than a third of the questions she has no note at all. Students ask what a last will is in
+MQTT, whether BLE and Wi-Fi run together, where the methods of a struct are written. The lessons teach these, and
+her notes do not hold them yet. See the [round 17 study](research/27-lia-course-questions.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

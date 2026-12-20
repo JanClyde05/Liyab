@@ -1,0 +1,1087 @@
+# Round 17: the 1,085 questions an assistant wrote from lesson titles, as they were asked.
+# collected	number	piece	shelf	student	the committed program	Round 13	question
+pass1	0	0	Start here	0	note	note	what is a gpio pin exactly?
+pass1	1	0	Start here	0	stop	open	how do i know which pin number to use in my code?
+pass1	2	0	Start here	0	note	note	what does it mean when the pin is floating?
+pass1	3	0	Start here	0	open	open	why does my led need a resistor?
+pass1	4	0	Start here	0	stop	note	how do i calculate the right resistor for my led?
+pass1	5	0	Start here	0	stop	note	can i plug the led directly into the board?
+pass1	6	0	Start here	0	stop	open	what is the difference between anode and cathode?
+pass1	7	0	Start here	0	stop	note	how do i tell which leg of the led is which?
+pass1	8	0	Start here	0	stop	note	why is the red light on my board not turning on?
+pass1	9	0	Start here	0	stop	note	is my board broken if there is no light?
+pass1	10	0	Start here	0	stop	note	what is a charge only usb cable?
+pass1	11	0	Start here	0	stop	stop	how do i pick a port in the ide?
+pass1	12	0	Start here	0	stop	note	why does windows say the port is access denied?
+pass1	13	0	Start here	0	stop	open	my code says failed to connect to esp32 what do i do?
+pass1	14	0	Start here	0	note	note	what does the bootsel button actually do?
+pass1	15	0	Start here	0	stop	note	when do i need to hold the boot button during upload?
+pass1	16	0	Start here	0	stop	stop	why is my program giving me a permissionerror?
+pass1	17	0	Start here	0	stop	stop	how do i know if i need a driver for my board?
+pass1	18	0	Start here	0	stop	stop	what is the difference between the dev board and the chip?
+pass1	19	0	Start here	0	stop	note	where do i plug the wires on the breadboard?
+pass1	20	0	Start here	0	stop	note	how do i use the rails on the breadboard?
+pass1	21	0	Start here	0	stop	stop	why is my led not blinking even after uploading?
+pass1	22	0	Start here	0	stop	note	how do i see what the board is printing?
+pass1	23	0	Start here	0	note	note	what is a baud rate and why does it matter?
+pass1	24	0	Start here	0	stop	note	the serial monitor is showing garbage text what happened?
+pass1	25	1	The window, part by part	1	stop	step	what is the bar at the top for
+pass1	26	1	The window, part by part	1	stop	step	how do i use the six lists at the left
+pass1	27	1	The window, part by part	1	stop	step	what does the editor do
+pass1	28	1	The window, part by part	1	stop	step	why does the build say output and problems
+pass1	29	1	The window, part by part	1	stop	note	how can i see what the board says in the serial monitor
+pass1	30	1	The window, part by part	1	stop	step	how do i step through to watch the program run
+pass1	31	1	The window, part by part	1	stop	step	can i find a mistake by stepping
+pass1	32	1	The window, part by part	1	note	note	who is lia and how do i ask her
+pass1	33	1	The window, part by part	1	stop	step	where is the board tab
+pass1	34	1	The window, part by part	1	stop	step	how do i use the libraries list
+pass1	35	1	The window, part by part	1	stop	open	how do i see my sketches and the project
+pass1	36	1	The window, part by part	1	stop	note	where are the tools and settings
+pass1	37	1	The window, part by part	1	stop	step	how do i get a program onto the board
+pass1	38	1	The window, part by part	1	note	note	what does looking inside a word mean
+pass1	39	1	The window, part by part	1	note	note	what do the menus at the top do
+pass1	40	1	The window, part by part	1	stop	step	how do i use the tools line by line
+pass1	41	1	The window, part by part	1	stop	step	can i edit the text of a sketch
+pass1	42	1	The window, part by part	1	note	note	what is the right mouse button for
+pass1	43	1	The window, part by part	1	stop	step	how do i stop where i choose in debug mode
+pass1	44	1	The window, part by part	1	stop	step	why are there words offered and slips mended
+pass1	45	1	The window, part by part	1	stop	step	how do i use liyab on a second screen
+pass1	46	1	The window, part by part	1	open	open	why is my build failing
+pass1	47	1	The window, part by part	1	note	note	which board should i choose from the list
+pass1	48	1	The window, part by part	1	stop	stop	how much memory do i have left
+pass1	49	1	The window, part by part	1	stop	note	what does this error message mean
+pass1	50	2	The Liyab libraries	2	stop	step	how do i start the board just one time?
+pass1	51	2	The Liyab libraries	2	open	open	why does my code compile but the led stays dark?
+pass1	52	2	The Liyab libraries	2	stop	code	what does it mean when it says E0382 use of moved value?
+pass1	53	2	The Liyab libraries	2	stop	note	how can i read the pin if i already turned it into an output?
+pass1	54	2	The Liyab libraries	2	stop	note	why does the button give me five readings for one press?
+pass1	55	2	The Liyab libraries	2	stop	note	is it better to use a timer or an interrupt for the buzzer?
+pass1	56	2	The Liyab libraries	2	stop	stop	can i connect the display and the sensor on the same wires?
+pass1	57	2	The Liyab libraries	2	stop	note	why is the sensor not sending any data back?
+pass1	58	2	The Liyab libraries	2	stop	stop	what is the difference between into_push_pull_output and other modes?
+pass1	59	2	The Liyab libraries	2	stop	note	why cant i just make a global variable to share with the interrupt?
+pass1	60	2	The Liyab libraries	2	stop	note	how do i handle the Result type when i just want the value?
+pass1	61	2	The Liyab libraries	2	stop	note	how much current can these pins handle safely?
+pass1	62	2	The Liyab libraries	2	stop	stop	why does the code fail only once a week?
+pass1	63	2	The Liyab libraries	2	note	note	what does unwrap do exactly and is it bad to use?
+pass1	64	2	The Liyab libraries	2	stop	stop	do i need to pull up the pins myself or is it built in?
+pass1	65	2	The Liyab libraries	2	stop	note	how do i know which pin supports I2C?
+pass1	66	2	The Liyab libraries	2	stop	note	why does the compiler error when i try to use the pin twice?
+pass1	67	2	The Liyab libraries	2	stop	note	what is the difference between a blocking delay and async?
+pass1	68	2	The Liyab libraries	2	stop	stop	how do i print stuff to the console without std?
+pass1	69	2	The Liyab libraries	2	stop	note	why is my serial output looking like garbage?
+pass1	70	2	The Liyab libraries	2	stop	note	is it possible to play more than one note at a time?
+pass1	71	2	The Liyab libraries	2	stop	note	what should i do if the flash memory overflows?
+pass1	72	2	The Liyab libraries	2	stop	open	how can i tell if my wiring is wrong or if the code is wrong?
+pass1	73	2	The Liyab libraries	2	stop	note	should i use a Mutex or an atomic for shared data?
+pass1	74	2	The Liyab libraries	2	stop	stop	how do i debug a hard fault when it just stops running?
+pass1	75	3	Rust from nothing, on a chip	3	stop	note	why cant i change this variable?
+pass1	76	3	Rust from nothing, on a chip	3	stop	stop	whats the diff between let and mut?
+pass1	77	3	Rust from nothing, on a chip	3	note	note	how do i make a variable that can be reassigned?
+pass1	78	3	Rust from nothing, on a chip	3	stop	stop	can i shadow a variable to change its type?
+pass1	79	3	Rust from nothing, on a chip	3	stop	note	why does rust say if condition must be bool?
+pass1	80	3	Rust from nothing, on a chip	3	stop	note	why cant i use 0 as false in an if?
+pass1	81	3	Rust from nothing, on a chip	3	stop	stop	what does 1..=5 mean vs 1..5?
+pass1	82	3	Rust from nothing, on a chip	3	stop	note	how do i get a value out of a loop?
+pass1	83	3	Rust from nothing, on a chip	3	stop	note	how do i break out of two loops at once?
+pass1	84	3	Rust from nothing, on a chip	3	stop	note	why is my variable moved when i pass it to a function?
+pass1	85	3	Rust from nothing, on a chip	3	note	note	how do i borrow a value instead of moving it?
+pass1	86	3	Rust from nothing, on a chip	3	stop	stop	can i have two mutable borrows at the same time?
+pass1	87	3	Rust from nothing, on a chip	3	stop	stop	where do i write methods for my struct?
+pass1	88	3	Rust from nothing, on a chip	3	stop	note	what does &self mean in a method?
+pass1	89	3	Rust from nothing, on a chip	3	stop	step	why does rust make me match every single case?
+pass1	90	3	Rust from nothing, on a chip	3	stop	note	what is the point of the underscore in match?
+pass1	91	3	Rust from nothing, on a chip	3	stop	note	what is Option for if we dont have null?
+pass1	92	3	Rust from nothing, on a chip	3	stop	note	why does unwrap panic my program?
+pass1	93	3	Rust from nothing, on a chip	3	stop	note	what is the question mark for after a function call?
+pass1	94	3	Rust from nothing, on a chip	3	stop	note	should i use panic or Result?
+pass1	95	3	Rust from nothing, on a chip	3	stop	note	how do i get the number of characters in a string?
+pass1	96	3	Rust from nothing, on a chip	3	stop	stop	why cant i index a string with s?
+pass1	97	3	Rust from nothing, on a chip	3	note	note	what is the difference between String and &str?
+pass1	98	3	Rust from nothing, on a chip	3	stop	stop	what is a slice actually pointing to?
+pass1	99	3	Rust from nothing, on a chip	3	note	note	how do i define a generic function for many types?
+pass1	100	4	Rust from nothing, on a chip	4	stop	note	what is a no_std program and why do I need it
+pass1	101	4	Rust from nothing, on a chip	4	stop	stop	how do I print stuff without println in rust
+pass1	102	4	Rust from nothing, on a chip	4	stop	stop	why does my code say println not found in this scope
+pass1	103	4	Rust from nothing, on a chip	4	note	note	what is the difference between const and static
+pass1	104	4	Rust from nothing, on a chip	4	stop	open	can I use vec in my embedded rust code
+pass1	105	4	Rust from nothing, on a chip	4	stop	note	how do I make a list of things without using heap
+pass1	106	4	Rust from nothing, on a chip	4	stop	note	what does the ! mean after my function return type
+pass1	107	4	Rust from nothing, on a chip	4	stop	note	what is a panic handler and why does the compiler want one
+pass1	108	4	Rust from nothing, on a chip	4	stop	note	how do I do bitwise math like in arduino
+pass1	109	4	Rust from nothing, on a chip	4	stop	note	what is the difference between & and | for bits
+pass1	110	4	Rust from nothing, on a chip	4	stop	note	how do I flip bits in rust
+pass1	111	4	Rust from nothing, on a chip	4	stop	stop	how do I turn off just one bit in a register
+pass1	112	4	Rust from nothing, on a chip	4	stop	step	what is a shift and mask
+pass1	113	4	Rust from nothing, on a chip	4	note	note	is integer overflow a bad thing in rust
+pass1	114	4	Rust from nothing, on a chip	4	note	note	what is wrapping_add vs just adding
+pass1	115	4	Rust from nothing, on a chip	4	stop	note	how do I convert u32 to u16 safely
+pass1	116	4	Rust from nothing, on a chip	4	stop	note	why do I keep getting missing lifetime specifier errors
+pass1	117	4	Rust from nothing, on a chip	4	note	note	what is a static lifetime
+pass1	118	4	Rust from nothing, on a chip	4	stop	open	can I put my code in more than one file
+pass1	119	4	Rust from nothing, on a chip	4	stop	stop	how do I use someone elses crate
+pass1	120	4	Rust from nothing, on a chip	4	stop	note	what does unsafe mean exactly
+pass1	121	4	Rust from nothing, on a chip	4	stop	stop	how do I test code on my computer instead of the chip
+pass1	122	4	Rust from nothing, on a chip	4	note	note	is there a way to use fractions without a float unit
+pass1	123	4	Rust from nothing, on a chip	4	stop	open	what does it mean when my program gives up
+pass1	124	4	Rust from nothing, on a chip	4	stop	note	why did my variable turn into 1 when I set it to 9
+pass1	125	5	How a microcontroller works	5	stop	note	what is a peripheral exactly
+pass1	126	5	How a microcontroller works	5	stop	note	how do i read a register from the datasheet
+pass1	127	5	How a microcontroller works	5	stop	note	why do i get an error about no_std
+pass1	128	5	How a microcontroller works	5	stop	step	what does the linker script do
+pass1	129	5	How a microcontroller works	5	stop	stop	is a register just a variable in memory
+pass1	130	5	How a microcontroller works	5	stop	note	why do i need unsafe for hardware
+pass1	131	5	How a microcontroller works	5	stop	note	what does volatile do for the compiler
+pass1	132	5	How a microcontroller works	5	stop	stop	how do i set just one bit in a register
+pass1	133	5	How a microcontroller works	5	stop	note	should i use a PAC or a HAL
+pass1	134	5	How a microcontroller works	5	stop	note	why does take return none
+pass1	135	5	How a microcontroller works	5	note	note	what is a memory map
+pass1	136	5	How a microcontroller works	5	stop	note	why cant i use println
+pass1	137	5	How a microcontroller works	5	stop	note	how do i fix #[panic_handler] missing
+pass1	138	5	How a microcontroller works	5	stop	stop	what does the reset handler actually do
+pass1	139	5	How a microcontroller works	5	stop	note	how do i know which address to use
+pass1	140	5	How a microcontroller works	5	stop	stop	how much ram does my chip have
+pass1	141	5	How a microcontroller works	5	stop	note	can i use structs for registers
+pass1	142	5	How a microcontroller works	5	stop	note	why does the code disappear when i dont use volatile
+pass1	143	5	How a microcontroller works	5	note	note	how do i toggle a bit without changing others
+pass1	144	5	How a microcontroller works	5	stop	step	what is the vector table for
+pass1	145	5	How a microcontroller works	5	stop	note	is there a way to see bits in binary
+pass1	146	5	How a microcontroller works	5	note	note	why is main returning !
+pass1	147	5	How a microcontroller works	5	stop	note	where is my memory.x file
+pass1	148	5	How a microcontroller works	5	stop	open	how do i know if my register write worked
+pass1	149	5	How a microcontroller works	5	stop	note	why are there two ways to blink an led
+pass1	150	6	How a microcontroller works	0	note	note	what is a stack and how do i know if its full
+pass1	151	6	How a microcontroller works	0	stop	note	my program just stops working and i dont get an error is it a stack overflow
+pass1	152	6	How a microcontroller works	0	stop	note	why does the ide say error when i try to use static mut
+pass1	153	6	How a microcontroller works	0	stop	note	how do i share a number between my main loop and an interrupt without crashing
+pass1	154	6	How a microcontroller works	0	stop	stop	can i use a mutex to stop the chip from being tapped on the shoulder
+pass1	155	6	How a microcontroller works	0	stop	note	what is a critical section and why does it make my code slow
+pass1	156	6	How a microcontroller works	0	stop	stop	what does the watchdog timer actually watch
+pass1	157	6	How a microcontroller works	0	stop	note	why does my board reset when i try to blink an led
+pass1	158	6	How a microcontroller works	0	stop	stop	i keep getting an error about unsafe code what does it mean
+pass1	159	6	How a microcontroller works	0	stop	note	how do i write to flash memory without breaking it
+pass1	160	6	How a microcontroller works	0	note	note	what is an interrupt handler and how do i make one
+pass1	161	6	How a microcontroller works	0	stop	note	is it better to use a timer or just wait in my loop
+pass1	162	6	How a microcontroller works	0	note	note	how do i know which byte comes first in my data
+pass1	163	6	How a microcontroller works	0	stop	note	what does the bootloader do when i press flash
+pass1	164	6	How a microcontroller works	0	stop	note	why wont my code compile when i change the pin setup
+pass1	165	6	How a microcontroller works	0	note	note	what is typestate and why is it bothering me
+pass1	166	6	How a microcontroller works	0	stop	stop	is 20kb of ram enough for my project
+pass1	167	6	How a microcontroller works	0	stop	stop	why does my program act like variables change by themselves
+pass1	168	6	How a microcontroller works	0	stop	note	can i use malloc on a microcontroller
+pass1	169	6	How a microcontroller works	0	stop	note	how do i read machine code to see what my blink does
+pass1	170	6	How a microcontroller works	0	stop	stop	what does the compiler mean by undefined behaviour
+pass1	171	6	How a microcontroller works	0	stop	stop	why do i have to clear a pending bit in my interrupt
+pass1	172	6	How a microcontroller works	0	stop	stop	how many times can i write to the flash before it dies
+pass1	173	6	How a microcontroller works	0	stop	stop	do i need to disable interrupts to read a shared value
+pass1	174	6	How a microcontroller works	0	stop	stop	what is the difference between an interrupt and a timer
+pass1	175	7	Pins, buses and parts, one by one	1	stop	note	whats a pot and how do i wire it to the pico
+pass1	176	7	Pins, buses and parts, one by one	1	stop	note	why is my led so dim when i add the resistor
+pass1	177	7	Pins, buses and parts, one by one	1	stop	note	how do i read the adc value in rust
+pass1	178	7	Pins, buses and parts, one by one	1	stop	note	the compiler says i cannot use a global variable here what do i do
+pass1	179	7	Pins, buses and parts, one by one	1	stop	note	i dont get what ownership means for this led
+pass1	180	7	Pins, buses and parts, one by one	1	stop	note	what is a mutex and why does my code need it for the buzzer
+pass1	181	7	Pins, buses and parts, one by one	1	stop	stop	is the mq-2 sensor supposed to get this hot
+pass1	182	7	Pins, buses and parts, one by one	1	stop	note	why does my button trigger the interrupt like 10 times in a row
+pass1	183	7	Pins, buses and parts, one by one	1	stop	note	how do i know which gpio pin is for pwm
+pass1	184	7	Pins, buses and parts, one by one	1	stop	stop	is the ultrasonic sensor 5v or 3v because i dont want to fry it
+pass1	185	7	Pins, buses and parts, one by one	1	stop	stop	what is the difference between active and passive buzzer
+pass1	186	7	Pins, buses and parts, one by one	1	stop	open	my code says moved value what does that mean
+pass1	187	7	Pins, buses and parts, one by one	1	stop	note	how do i calculate the resistor for my own led
+pass1	188	7	Pins, buses and parts, one by one	1	note	note	why is my servo jittering when i turn the knob
+pass1	189	7	Pins, buses and parts, one by one	1	stop	note	can i use any pin for adc or just some
+pass1	190	7	Pins, buses and parts, one by one	1	stop	note	how do i make a sound on the buzzer without using delay
+pass1	191	7	Pins, buses and parts, one by one	1	note	note	what is a voltage divider and why do i need one for the ldr
+pass1	192	7	Pins, buses and parts, one by one	1	stop	stop	i keep getting an error about a critical section what is that
+pass1	193	7	Pins, buses and parts, one by one	1	stop	step	how do i calibrate my soil moisture sensor readings
+pass1	194	7	Pins, buses and parts, one by one	1	stop	stop	my led wont turn on when i cover the ldr what did i mess up
+pass1	195	7	Pins, buses and parts, one by one	1	stop	stop	is it okay to power a motor directly from the gpio pin
+pass1	196	7	Pins, buses and parts, one by one	1	stop	stop	what is the wrap value for 1khz pwm
+pass1	197	7	Pins, buses and parts, one by one	1	stop	stop	how do i share the adc value between two tasks
+pass1	198	7	Pins, buses and parts, one by one	1	stop	stop	why does the rust compiler complain about my static variable
+pass1	199	7	Pins, buses and parts, one by one	1	stop	stop	how do i turn an adc number into actual volts
+pass1	200	8	Pins, buses and parts, one by one	2	stop	stop	what is rust ownership and why does the compiler keep complaining about moved values
+pass1	201	8	Pins, buses and parts, one by one	2	stop	stop	why cant i pass the i2c bus to two different sensors at the same time
+pass1	202	8	Pins, buses and parts, one by one	2	stop	step	how do i read a specific register from a sensor if there isnt a driver for it
+pass1	203	8	Pins, buses and parts, one by one	2	stop	crate	what is a trait in rust and why do i need embedded-hal
+pass1	204	8	Pins, buses and parts, one by one	2	stop	stop	how do i handle i2c errors like when the sensor isnt responding
+pass1	205	8	Pins, buses and parts, one by one	2	stop	note	what is a result type and why do i have to unwrap it
+pass1	206	8	Pins, buses and parts, one by one	2	stop	stop	why is my dht22 reading failing so often with timing errors
+pass1	207	8	Pins, buses and parts, one by one	2	stop	stop	do i need an external pullup resistor for the dht22 module
+pass1	208	8	Pins, buses and parts, one by one	2	stop	note	how do i convert a float to a string for the oled display
+pass1	209	8	Pins, buses and parts, one by one	2	stop	stop	what is the difference between a bare sensor and a module
+pass1	210	8	Pins, buses and parts, one by one	2	stop	note	how do i find the i2c address of my sensor
+pass1	211	8	Pins, buses and parts, one by one	2	stop	stop	why is the display flickering when i update it every loop
+pass1	212	8	Pins, buses and parts, one by one	2	stop	crate	can i use the same i2c bus for both the bme280 and the ssd1306
+pass1	213	8	Pins, buses and parts, one by one	2	stop	stop	how do i use refcelldevice to share the bus
+pass1	214	8	Pins, buses and parts, one by one	2	stop	stop	how many devices can i put on one i2c bus
+pass1	215	8	Pins, buses and parts, one by one	2	stop	stop	what does the slice &u8 mean compared to a c pointer
+pass1	216	8	Pins, buses and parts, one by one	2	stop	note	why does the ds18b20 need a delay after requesting a measurement
+pass1	217	8	Pins, buses and parts, one by one	2	stop	step	is the tm1637 driver blocking or async
+pass1	218	8	Pins, buses and parts, one by one	2	stop	step	how do i calibrate the load cell with the hx711
+pass1	219	8	Pins, buses and parts, one by one	2	stop	note	what are the advantages of using embassy over standard blocking loops
+pass1	220	8	Pins, buses and parts, one by one	2	stop	stop	why do i get an error saying the peripheral is already in use
+pass1	221	8	Pins, buses and parts, one by one	2	stop	stop	how do i implement a driver for a sensor that uses spi instead of i2c
+pass1	222	8	Pins, buses and parts, one by one	2	stop	stop	how do i read multiple bytes from the aht20 sensor
+pass1	223	8	Pins, buses and parts, one by one	2	stop	crate	does the oled driver support custom fonts with embedded-graphics
+pass1	224	8	Pins, buses and parts, one by one	2	stop	note	why is my i2c scan showing no devices at all
+pass1	225	9	Pins, buses and parts, one by one	3	stop	stop	what is rust ownership and why does the compiler keep complaining about it
+pass1	226	9	Pins, buses and parts, one by one	3	stop	note	how do i blink an led on the rp2040 using rust
+pass1	227	9	Pins, buses and parts, one by one	3	stop	code	i keep getting error e0382 what does it mean
+pass1	228	9	Pins, buses and parts, one by one	3	stop	stop	why cant i access the same pin from two different places in my code
+pass1	229	9	Pins, buses and parts, one by one	3	stop	note	how do i use dma with uart to read gps data without blocking
+pass1	230	9	Pins, buses and parts, one by one	3	stop	crate	what is the difference between spibus and spidevice in embedded-hal
+pass1	231	9	Pins, buses and parts, one by one	3	stop	stop	do i need an rtos for async tasks in rust or can i just use embassy
+pass1	232	9	Pins, buses and parts, one by one	3	stop	step	how do i send data to a max7219 led matrix using spi
+pass1	233	9	Pins, buses and parts, one by one	3	stop	stop	how many wires do i need for spi exactly
+pass1	234	9	Pins, buses and parts, one by one	3	stop	stop	why does my code fail when i try to read a buffer while dma is using it
+pass1	235	9	Pins, buses and parts, one by one	3	stop	note	what is an executor and why do i need one for async code
+pass1	236	9	Pins, buses and parts, one by one	3	stop	note	how do i write to an eeprom chip using i2c
+pass1	237	9	Pins, buses and parts, one by one	3	stop	stop	can i use the same i2c bus for both a sensor and a display
+pass1	238	9	Pins, buses and parts, one by one	3	stop	step	how do i turn the esp32 into a usb keyboard
+pass1	239	9	Pins, buses and parts, one by one	3	stop	note	what is a typestate and how does it help with hardware pins
+pass1	240	9	Pins, buses and parts, one by one	3	stop	stop	why does my sensor data look wrong when i read it inside an interrupt
+pass1	241	9	Pins, buses and parts, one by one	3	stop	note	is there a way to share data between tasks without global variables
+pass1	242	9	Pins, buses and parts, one by one	3	stop	step	how do i parse nmea sentences from a gps module
+pass1	243	9	Pins, buses and parts, one by one	3	stop	step	what does the rc522 rfid reader use to communicate with the chip
+pass1	244	9	Pins, buses and parts, one by one	3	stop	stop	how do i handle i2s audio with embassy
+pass1	245	9	Pins, buses and parts, one by one	3	stop	stop	why is my led blinking red when i use the scd40 sensor
+pass1	246	9	Pins, buses and parts, one by one	3	stop	note	how do i save data to an sd card using rust
+pass1	247	9	Pins, buses and parts, one by one	3	stop	stop	what is the best way to connect lora boards over long distances
+pass1	248	9	Pins, buses and parts, one by one	3	stop	note	how do i make my rust code portable across different microcontrollers
+pass1	249	9	Pins, buses and parts, one by one	3	stop	stop	why is my program crashing when i try to use the usb serial port
+pass1	250	10	The ESP32 and the internet of things	4	note	note	why does my led turn on when i press the button?
+pass1	251	10	The ESP32 and the internet of things	4	stop	stop	what is the difference between into_pull_up_input and push_pull_output?
+pass1	252	10	The ESP32 and the internet of things	4	stop	note	how do i get the state of a pin in rust?
+pass1	253	10	The ESP32 and the internet of things	4	stop	note	is there a way to read buttons without blocking everything?
+pass1	254	10	The ESP32 and the internet of things	4	stop	stop	why am i getting an error when i try to use gpio9?
+pass1	255	10	The ESP32 and the internet of things	4	stop	note	what does no_std mean in my project file?
+pass1	256	10	The ESP32 and the internet of things	4	stop	stop	how do i check which esp32 chip i actually have?
+pass1	257	10	The ESP32 and the internet of things	4	stop	stop	why does my adc reading look weird when wifi is on?
+pass1	258	10	The ESP32 and the internet of things	4	stop	step	what is attenuation and do i need to set it?
+pass1	259	10	The ESP32 and the internet of things	4	stop	note	how do i send a get request without using a big library?
+pass1	260	10	The ESP32 and the internet of things	4	stop	note	can i run two things at once like in arduino?
+pass1	261	10	The ESP32 and the internet of things	4	note	note	what is the difference between tcp and udp for my sensor?
+pass1	262	10	The ESP32 and the internet of things	4	stop	note	why does my board disconnect from wifi after a while?
+pass1	263	10	The ESP32 and the internet of things	4	stop	note	how do i save my wifi password so i dont have to type it?
+pass1	264	10	The ESP32 and the internet of things	4	note	note	what is an mqtt broker and why do i need one?
+pass1	265	10	The ESP32 and the internet of things	4	stop	step	how do i make my sensor wake up from deep sleep?
+pass1	266	10	The ESP32 and the internet of things	4	stop	step	what does boot and en mean on the board?
+pass1	267	10	The ESP32 and the internet of things	4	stop	note	my code wont upload what does download mode mean?
+pass1	268	10	The ESP32 and the internet of things	4	stop	note	how do i send data to just one other esp32?
+pass1	269	10	The ESP32 and the internet of things	4	stop	note	can i use i2c with this sensor?
+pass1	270	10	The ESP32 and the internet of things	4	stop	note	why is my rust code so much bigger than my arduino sketch?
+pass1	271	10	The ESP32 and the internet of things	4	stop	stop	what are these static resources everyone talks about?
+pass1	272	10	The ESP32 and the internet of things	4	stop	note	how do i define a task for the embassy executor?
+pass1	273	10	The ESP32 and the internet of things	4	stop	note	where do i find the docs for these peripheral pins?
+pass1	274	10	The ESP32 and the internet of things	4	stop	note	how do i fix this type mismatch error in my loop?
+pass1	275	11	The ESP32 and the internet of things	5	stop	step	what is a ledc and why is it diffrent from mcpwm
+pass1	276	11	The ESP32 and the internet of things	5	stop	open	how do i blink the onboard led if it is a neopixel
+pass1	277	11	The ESP32 and the internet of things	5	stop	stop	why does my program panic when i try to use the second core
+pass1	278	11	The ESP32 and the internet of things	5	stop	stop	how can i read the internal temp sensor value
+pass1	279	11	The ESP32 and the internet of things	5	stop	stop	what is rmt and why do i need it for led strips
+pass1	280	11	The ESP32 and the internet of things	5	stop	stop	how do i assign a static ip so i dont rely on dhcp
+pass1	281	11	The ESP32 and the internet of things	5	stop	stop	can the board be an access point and join my wifi at the same time
+pass1	282	11	The ESP32 and the internet of things	5	stop	step	how do i make a captive portal so i can set wifi passwords from my phone
+pass1	283	11	The ESP32 and the internet of things	5	stop	step	is json on a chip just the same as rust on my pc
+pass1	284	11	The ESP32 and the internet of things	5	stop	stop	how do i call a weather api and show the data on my screen
+pass1	285	11	The ESP32 and the internet of things	5	stop	step	what is the difference between an access point and a station
+pass1	286	11	The ESP32 and the internet of things	5	stop	note	why does my server code not keep the connection open for web sockets
+pass1	287	11	The ESP32 and the internet of things	5	stop	note	how do i send sensor data to a browser in real time
+pass1	288	11	The ESP32 and the internet of things	5	stop	note	what is a last will in mqtt
+pass1	289	11	The ESP32 and the internet of things	5	stop	note	why do i get a stack overflow error when i use tls
+pass1	290	11	The ESP32 and the internet of things	5	stop	note	is it better to use std or no std for an iot project
+pass1	291	11	The ESP32 and the internet of things	5	stop	stop	how do i store my wifi credentials so they stay after a reboot
+pass1	292	11	The ESP32 and the internet of things	5	stop	stop	why is my json response being cut off
+pass1	293	11	The ESP32 and the internet of things	5	stop	step	can i use websocket to update a graph in my browser
+pass1	294	11	The ESP32 and the internet of things	5	stop	step	what does the rmt peripheral actually do with the pulses
+pass1	295	11	The ESP32 and the internet of things	5	stop	note	why is the build so slow when i use the std path
+pass1	296	11	The ESP32 and the internet of things	5	stop	stop	how do i test my hardware code automatically
+pass1	297	11	The ESP32 and the internet of things	5	stop	note	why do i get an error about peripheral ownership
+pass1	298	12	The ESP32 and the internet of things	0	stop	note	what does rust mean when it says std is not allowed?
+pass1	299	12	The ESP32 and the internet of things	0	stop	note	how do i make the board talk to my wifi at home?
+pass1	300	12	The ESP32 and the internet of things	0	stop	stop	why is the light blinking red after i uploaded my code?
+pass1	301	12	The ESP32 and the internet of things	0	stop	step	what is a partition and why do i need to change it?
+pass1	302	12	The ESP32 and the internet of things	0	stop	note	can i save my wifi password so it doesnt forget it?
+pass1	303	12	The ESP32 and the internet of things	0	stop	note	how do i send a message to another board without wifi?
+pass1	304	12	The ESP32 and the internet of things	0	stop	stop	is esp-now better than bluetooth for my project?
+pass1	305	12	The ESP32 and the internet of things	0	stop	stop	what is a gatt server and why do i need one?
+pass1	306	12	The ESP32 and the internet of things	0	stop	note	why wont my phone see the board for bluetooth?
+pass1	307	12	The ESP32 and the internet of things	0	stop	stop	how can i make the battery last for more than one day?
+pass1	308	12	The ESP32 and the internet of things	0	stop	note	what does deep sleep mean for my code?
+pass1	309	12	The ESP32 and the internet of things	0	note	note	why does the board keep restarting on its own?
+pass1	310	12	The ESP32 and the internet of things	0	note	note	what is an ota update and how do i do it?
+pass1	311	12	The ESP32 and the internet of things	0	stop	step	is it possible to use wifi and bluetooth at the same time?
+pass1	312	12	The ESP32 and the internet of things	0	stop	stop	why am i getting an error about memory limit?
+pass1	313	12	The ESP32 and the internet of things	0	stop	stop	how do i know if my message actually arrived?
+pass1	314	12	The ESP32 and the internet of things	0	stop	stop	which bluetooth mode should i choose for a remote control?
+pass1	315	12	The ESP32 and the internet of things	0	stop	note	what happens if the wifi signal drops?
+pass1	316	12	The ESP32 and the internet of things	0	stop	stop	how many bytes can i store in the nvs partition?
+pass1	317	12	The ESP32 and the internet of things	0	stop	note	why is my code crashing when i try to use the sensor?
+pass1	318	12	The ESP32 and the internet of things	0	stop	note	what is the difference between boot and reset buttons?
+pass1	319	12	The ESP32 and the internet of things	0	stop	note	can i update the firmware if i dont have a cable?
+pass1	320	12	The ESP32 and the internet of things	0	stop	note	how do i see what the board is doing while it runs?
+pass1	321	12	The ESP32 and the internet of things	0	stop	note	what does it mean when the flash is full?
+pass1	322	12	The ESP32 and the internet of things	0	stop	stop	is there a way to make the connection go further?
+pass1	323	13	The ESP32 and the internet of things	1	stop	stop	why do i need std in my cargo toml and what does no_std actually mean
+pass1	324	13	The ESP32 and the internet of things	1	stop	note	how do i know if my board supports rust
+pass1	325	13	The ESP32 and the internet of things	1	stop	note	what is a crate and why do i need them for sensors
+pass1	326	13	The ESP32 and the internet of things	1	stop	stop	how do i connect the i2s mic to the esp32 pins
+pass1	327	13	The ESP32 and the internet of things	1	stop	note	why does my code say error: can't find crate for std
+pass1	328	13	The ESP32 and the internet of things	1	stop	stop	i cant get the camera to work, is it a hardware issue or software
+pass1	329	13	The ESP32 and the internet of things	1	stop	step	what is the difference between esp-hal and esp-idf-svc
+pass1	330	13	The ESP32 and the internet of things	1	stop	step	how do i read a file from the sd card, do i need a special library
+pass1	331	13	The ESP32 and the internet of things	1	stop	note	why is my esp32 resetting every time i turn on the wifi
+pass1	332	13	The ESP32 and the internet of things	1	stop	stop	how do i use an async function in my main loop
+pass1	333	13	The ESP32 and the internet of things	1	stop	note	what does it mean when it says a peripheral is already in use
+pass1	334	13	The ESP32 and the internet of things	1	stop	open	can i use my arduino sensors with the rust code
+pass1	335	13	The ESP32 and the internet of things	1	stop	stop	why is my binary so big, does it include the whole os
+pass1	336	13	The ESP32 and the internet of things	1	stop	stop	how do i make my code sleep to save battery
+pass1	337	13	The ESP32 and the internet of things	1	stop	note	what is a brownout and why is my device turning off
+pass1	338	13	The ESP32 and the internet of things	1	note	note	how do i send data to my dashboard over mqtt
+pass1	339	13	The ESP32 and the internet of things	1	stop	stop	is it better to use embassy or std for a remote car
+pass1	340	13	The ESP32 and the internet of things	1	stop	note	why do i get a hard fault error when i flash my code
+pass1	341	13	The ESP32 and the internet of things	1	stop	stop	how many tasks can i run on the esp32 at once
+pass1	342	13	The ESP32 and the internet of things	1	stop	stop	how do i choose between esp-idf and no_std for my project
+pass1	343	13	The ESP32 and the internet of things	1	note	note	why is the serial output just garbage characters
+pass1	344	13	The ESP32 and the internet of things	1	stop	note	what does the panic handler do when the code crashes
+pass1	345	13	The ESP32 and the internet of things	1	stop	stop	do i need to manually handle memory in rust like in c
+pass1	346	13	The ESP32 and the internet of things	1	stop	stop	how do i check current usage in my code
+pass1	347	13	The ESP32 and the internet of things	1	stop	note	where can i find documentation for the camera driver
+pass1	348	14	Async and Embassy	2	note	note	what is a future really?
+pass1	349	14	Async and Embassy	2	note	note	how do i wait for a timer without blocking?
+pass1	350	14	Async and Embassy	2	stop	stop	why does my code hang when i dont await a future?
+pass1	351	14	Async and Embassy	2	stop	note	can i use a channel to send data between two tasks?
+pass1	352	14	Async and Embassy	2	stop	stop	whats the diff between a channel and a signal?
+pass1	353	14	Async and Embassy	2	stop	note	how do i stop a task if it takes too long?
+pass1	354	14	Async and Embassy	2	stop	stop	why does rust complain about borrowing my peripheral?
+pass1	355	14	Async and Embassy	2	stop	note	what is the executor doing when all tasks are pending?
+pass1	356	14	Async and Embassy	2	stop	stop	can i wait for a button and a timer at the same time?
+pass1	357	14	Async and Embassy	2	stop	note	why should i use a mutex instead of a channel?
+pass1	358	14	Async and Embassy	2	stop	stop	how do i share a single i2c bus between drivers?
+pass1	359	14	Async and Embassy	2	stop	step	is a ticker better than a timer for periodic tasks?
+pass1	360	14	Async and Embassy	2	stop	stop	what happens if i do a long loop without an await?
+pass1	361	14	Async and Embassy	2	stop	note	why do i get pin errors when moving things?
+pass1	362	14	Async and Embassy	2	stop	note	how do i wake a task from an interrupt?
+pass1	363	14	Async and Embassy	2	stop	stop	is a pubsubchannel overkill for simple tasks?
+pass1	364	14	Async and Embassy	2	stop	stop	what does the waker actually do?
+pass1	365	14	Async and Embassy	2	stop	stop	how many tasks can the executor run at once?
+pass1	366	14	Async and Embassy	2	open	open	why is my led blinking at the wrong speed?
+pass1	367	14	Async and Embassy	2	stop	stop	how do i send a message if the channel is full?
+pass1	368	14	Async and Embassy	2	stop	note	what does the error message about poll pending mean?
+pass1	369	14	Async and Embassy	2	stop	note	should i use an interrupt executor for my sensor?
+pass1	370	14	Async and Embassy	2	stop	note	can i just use delay like in c?
+pass1	371	14	Async and Embassy	2	stop	stop	why does my signal only keep the latest value?
+pass1	372	14	Async and Embassy	2	stop	stop	how do i fix a task that keeps hanging silently?
+pass1	373	15	Async and Embassy	3	stop	note	what is an async executor and why do i need it?
+pass1	374	15	Async and Embassy	3	stop	stop	why does the code say await instead of just running the function?
+pass1	375	15	Async and Embassy	3	stop	note	how do i share a pin between two tasks without the program crashing?
+pass1	376	15	Async and Embassy	3	stop	stop	what does static lifetime mean and why is the compiler yelling at me about it?
+pass1	377	15	Async and Embassy	3	stop	stop	can i run embassy on my rp2040 and stm32 at the same time?
+pass1	378	15	Async and Embassy	3	stop	stop	why does my task just stop doing anything when it hits a long calculation?
+pass1	379	15	Async and Embassy	3	stop	step	is rtic better than embassy for simple led blinking?
+pass1	380	15	Async and Embassy	3	stop	note	how do i send data from one task to another properly?
+pass1	381	15	Async and Embassy	3	stop	stop	what happens if two tasks try to lock the same mutex at once?
+pass1	382	15	Async and Embassy	3	stop	stop	why is my interrupt handler not clearing the event and causing a lockup?
+pass1	383	15	Async and Embassy	3	stop	note	how do i know how much memory my task is using?
+pass1	384	15	Async and Embassy	3	stop	step	is embassy-net included in the default cargo setup?
+pass1	385	15	Async and Embassy	3	stop	stop	why do i get an error saying my task cannot accept generic arguments?
+pass1	386	15	Async and Embassy	3	stop	stop	how can i use a higher priority for a specific task?
+pass1	387	15	Async and Embassy	3	stop	stop	what is the difference between a channel and a mutex?
+pass1	388	15	Async and Embassy	3	stop	stop	can i write my own driver if one doesnt exist for my sensor?
+pass1	389	15	Async and Embassy	3	stop	note	what is a waker and why does embassy need one?
+pass1	390	15	Async and Embassy	3	stop	note	why cant i just use global variables like i did in python?
+pass1	391	15	Async and Embassy	3	stop	note	how do i sleep the cpu to save power while waiting?
+pass1	392	15	Async and Embassy	3	stop	note	what does it mean when the compiler says my future is not send?
+pass1	393	15	Async and Embassy	3	stop	step	how do i combine rtic and embassy in the same project?
+pass1	394	15	Async and Embassy	3	stop	note	is it better to use an interrupt or an async loop for a button?
+pass1	395	15	Async and Embassy	3	stop	note	why does my program size get so big when i add networking?
+pass1	396	15	Async and Embassy	3	stop	stop	what does the poll pending return value actually do in the background?
+pass1	397	15	Async and Embassy	3	stop	note	where do i define the hardware peripherals so tasks can see them?
+pass1	398	16	Board by board	4	stop	note	how do i know which target to pick for my board
+pass1	399	16	Board by board	4	stop	note	why do i get an error saying panic_handler not found
+pass1	400	16	Board by board	4	note	note	what does no_std mean and why do i need it
+pass1	401	16	Board by board	4	stop	note	is there a way to blink without blocking the cpu
+pass1	402	16	Board by board	4	stop	note	how do i install the rust toolchain for the rp2040
+pass1	403	16	Board by board	4	stop	note	my code wont compile because of a missing crate for std
+pass1	404	16	Board by board	4	stop	note	can i use the same code for the pico and the stm32
+pass1	405	16	Board by board	4	stop	note	why does my pin not move into output mode
+pass1	406	16	Board by board	4	stop	stop	how do i reset the board if it stops responding
+pass1	407	16	Board by board	4	stop	note	i keep getting region FLASH overflowed what does it mean
+pass1	408	16	Board by board	4	stop	stop	how do i print stuff to the serial monitor in rust
+pass1	409	16	Board by board	4	note	note	whats a pac and why is it different from a hal
+pass1	410	16	Board by board	4	stop	note	how do i flash my code if my board is a drive
+pass1	411	16	Board by board	4	stop	note	do i need a debugger probe for the esp32
+pass1	412	16	Board by board	4	stop	step	what is a pio and why would i use it on the pico
+pass1	413	16	Board by board	4	stop	stop	how do i handle interrupts without crashing
+pass1	414	16	Board by board	4	stop	stop	is embassy the best way to do async tasks
+pass1	415	16	Board by board	4	note	note	why is my serial output just garbage characters
+pass1	416	16	Board by board	4	note	note	my program builds but nothing happens on the board
+pass1	417	16	Board by board	4	stop	step	what is the difference between blue pill and black pill
+pass1	418	16	Board by board	4	stop	stop	do i need to clear the interrupt flag manually
+pass1	419	16	Board by board	4	stop	stop	is there a way to see logs without a probe
+pass1	420	16	Board by board	4	stop	note	can i use the same pins for i2c and spi
+pass1	421	16	Board by board	4	stop	stop	why does it say duplicate lang item panic_impl
+pass1	422	16	Board by board	4	stop	note	how do i write a blinky that uses less power
+pass1	423	17	Board by board	5	stop	note	why do i need no_std in my code
+pass1	424	17	Board by board	5	stop	note	how do i connect the stm32 to the pc
+pass1	425	17	Board by board	5	stop	step	what is a debug probe
+pass1	426	17	Board by board	5	stop	step	why does probe-rs not find my board
+pass1	427	17	Board by board	5	stop	step	what are the jumpers for on the blue pill
+pass1	428	17	Board by board	5	open	open	how do i know which pins to use for led
+pass1	429	17	Board by board	5	stop	stop	why does the compiler say i cannot move the pin
+pass1	430	17	Board by board	5	stop	stop	what is the difference between blocking and async
+pass1	431	17	Board by board	5	stop	note	how does the clock tree affect my baud rate
+pass1	432	17	Board by board	5	stop	note	why is my serial output just garbage data
+pass1	433	17	Board by board	5	note	note	what is dma and why should i use it
+pass1	434	17	Board by board	5	stop	note	is the rp2040 better than the stm32
+pass1	435	17	Board by board	5	stop	stop	how much memory do i actually have
+pass1	436	17	Board by board	5	stop	stop	why is my led dark even though i set it high
+pass1	437	17	Board by board	5	note	note	how do i share data between main and an interrupt
+pass1	438	17	Board by board	5	stop	note	what does it mean when i get a hard fault
+pass1	439	17	Board by board	5	stop	step	how do i use bluetooth on the nrf52840
+pass1	440	17	Board by board	5	stop	note	what is a peripheral
+pass1	441	17	Board by board	5	stop	note	how do i fix a region flash overflowed error
+pass1	442	17	Board by board	5	stop	note	can i use std for my project
+pass1	443	17	Board by board	5	stop	note	why did my program stop running after flashing
+pass1	444	17	Board by board	5	stop	note	how do i know if my jumper wires are broken
+pass1	445	17	Board by board	5	note	note	what is a typestate
+pass1	446	17	Board by board	5	stop	note	why do i need to freeze the clocks
+pass1	447	17	Board by board	5	stop	stop	how many tasks can i run on the pico
+pass1	448	18	Tools, and finding what is wrong	0	note	note	what is a compiler error and how do i read it
+pass1	449	18	Tools, and finding what is wrong	0	stop	note	what do those warnings mean when i build
+pass1	450	18	Tools, and finding what is wrong	0	stop	open	why does my code not run when i press start
+pass1	451	18	Tools, and finding what is wrong	0	stop	step	what is a linker script and why do i need one
+pass1	452	18	Tools, and finding what is wrong	0	stop	note	where do i put my chip settings in cargo.toml
+pass1	453	18	Tools, and finding what is wrong	0	stop	stop	why does my code from last year not work now
+pass1	454	18	Tools, and finding what is wrong	0	stop	step	how do i use a probe-rs debugger to stop at a line
+pass1	455	18	Tools, and finding what is wrong	0	stop	stop	how can i print stuff without a serial port
+pass1	456	18	Tools, and finding what is wrong	0	stop	stop	why is my binary file so huge
+pass1	457	18	Tools, and finding what is wrong	0	stop	note	how do i make my program smaller to fit on the chip
+pass1	458	18	Tools, and finding what is wrong	0	stop	stop	can i run my tests on my computer instead of the board
+pass1	459	18	Tools, and finding what is wrong	0	stop	crate	what is embedded-hal-mock and how do i use it
+pass1	460	18	Tools, and finding what is wrong	0	stop	note	what does hard fault mean and how do i fix it
+pass1	461	18	Tools, and finding what is wrong	0	stop	stop	why is nothing showing up in my logs
+pass1	462	18	Tools, and finding what is wrong	0	stop	stop	how do i see if my wire is doing anything
+pass1	463	18	Tools, and finding what is wrong	0	stop	note	what is a target triple and which one do i pick
+pass1	464	18	Tools, and finding what is wrong	0	stop	note	how many bytes does a log line cost
+pass1	465	18	Tools, and finding what is wrong	0	stop	note	why does my program panic when it runs
+pass1	466	18	Tools, and finding what is wrong	0	stop	note	is it normal for my code to be no_std
+pass1	467	18	Tools, and finding what is wrong	0	stop	note	how do i step through my code one line at a time
+pass1	468	18	Tools, and finding what is wrong	0	stop	note	what is the difference between debug and release builds
+pass1	469	18	Tools, and finding what is wrong	0	stop	note	why is the linker saying it cannot find the crate
+pass1	470	18	Tools, and finding what is wrong	0	stop	note	how do i see the backtrace when it crashes
+pass1	471	18	Tools, and finding what is wrong	0	stop	note	why is my peripheral not responding
+pass1	472	18	Tools, and finding what is wrong	0	stop	note	what do the numbers in my error message mean
+pass1	473	19	Writing drivers and libraries	1	note	note	what is a pac and why do i need it
+pass1	474	19	Writing drivers and libraries	1	stop	stop	how do i read a datasheet to find the register addresses
+pass1	475	19	Writing drivers and libraries	1	stop	stop	why does the compiler complain about move of value when i use the i2c bus
+pass1	476	19	Writing drivers and libraries	1	stop	stop	what is a trait and how is it different from a class
+pass1	477	19	Writing drivers and libraries	1	stop	stop	why do i get a result error instead of the value i want
+pass1	478	19	Writing drivers and libraries	1	stop	stop	can i just use unwrap everywhere or will it break my board
+pass1	479	19	Writing drivers and libraries	1	stop	stop	how do i make my driver work on both esp32 and rp2040
+pass1	480	19	Writing drivers and libraries	1	stop	stop	what does it mean when the error says pin does not implement inputpin
+pass1	481	19	Writing drivers and libraries	1	stop	note	how do i share one i2c bus between two sensors
+pass1	482	19	Writing drivers and libraries	1	stop	note	is a dht22 driver supposed to be generic over pins
+pass1	483	19	Writing drivers and libraries	1	stop	stop	what is the difference between spi and spidevice
+pass1	484	19	Writing drivers and libraries	1	stop	step	how do i write a test that runs on my pc without the chip
+pass1	485	19	Writing drivers and libraries	1	stop	note	why do i get a borrow checker error when passing the delay object
+pass1	486	19	Writing drivers and libraries	1	stop	note	what is the point of putting no_std in my library
+pass1	487	19	Writing drivers and libraries	1	stop	step	how do i convert a c library to rust
+pass1	488	19	Writing drivers and libraries	1	stop	step	what is postcard and why should i use it for my protocol
+pass1	489	19	Writing drivers and libraries	1	stop	note	why does my sensor return a huge number for a negative temperature
+pass1	490	19	Writing drivers and libraries	1	stop	stop	is there an easy way to see what bytes are going over the serial port
+pass1	491	19	Writing drivers and libraries	1	stop	stop	how do i handle i2c errors gracefully without crashing
+pass1	492	19	Writing drivers and libraries	1	stop	stop	why does the compiler say the trait bound is not satisfied
+pass1	493	19	Writing drivers and libraries	1	stop	crate	do i need to include the embedded-hal crate in my dependencies
+pass1	494	19	Writing drivers and libraries	1	stop	step	what is the difference between blocking and async drivers
+pass1	495	19	Writing drivers and libraries	1	stop	note	how do i know which version of a crate to use
+pass1	496	19	Writing drivers and libraries	1	stop	note	can i use debug to print my custom struct
+pass1	497	19	Writing drivers and libraries	1	stop	step	how do i publish my crate so others can use it
+pass1	498	20	Mastery	2	stop	note	what does no_std mean in rust?
+pass1	499	20	Mastery	2	stop	note	why does my code need a panic_handler?
+pass1	500	20	Mastery	2	stop	stop	how do i set the reset vector properly?
+pass1	501	20	Mastery	2	stop	note	what does the ! in the return type mean?
+pass1	502	20	Mastery	2	stop	note	why cant i just use main like in c?
+pass1	503	20	Mastery	2	stop	note	what is an svd file and how do i use it?
+pass1	504	20	Mastery	2	stop	stop	how do i install a target for my microcontroller?
+pass1	505	20	Mastery	2	note	note	what is a pac and why should i use it?
+pass1	506	20	Mastery	2	stop	note	how do i read or write to a hardware register?
+pass1	507	20	Mastery	2	stop	stop	why do i get a load failed error in gdb?
+pass1	508	20	Mastery	2	stop	note	what does take() do on the peripherals struct?
+pass1	509	20	Mastery	2	stop	note	why does my code freeze if i dont have a debugger?
+pass1	510	20	Mastery	2	note	note	what is a hal and how is it different from a pac?
+pass1	511	20	Mastery	2	stop	note	how do i make a pin an output in rust?
+pass1	512	20	Mastery	2	stop	note	can i have two drivers use the same peripheral?
+pass1	513	20	Mastery	2	stop	note	what is typestate and why does it matter for pins?
+pass1	514	20	Mastery	2	stop	stop	what is the difference between core and std?
+pass1	515	20	Mastery	2	stop	stop	how do i handle memory safety with dma?
+pass1	516	20	Mastery	2	stop	note	why did the compiler say the function never returns?
+pass1	517	20	Mastery	2	stop	note	how do i define where flash and ram are in memory?
+pass1	518	20	Mastery	2	stop	note	is it safe to use unsafe blocks for hardware access?
+pass1	519	20	Mastery	2	stop	stop	how do i fix an error about missing lang items?
+pass1	520	20	Mastery	2	note	note	what is a bootloader and how do i write one?
+pass1	521	20	Mastery	2	stop	stop	why is the linker throwing away my functions?
+pass1	522	21	Mastery	3	stop	stop	what is a crate exactly and why do i keep needing it
+pass1	523	21	Mastery	3	stop	stop	how come my code works in debug but fails in release
+pass1	524	21	Mastery	3	stop	code	why am i getting error E0499 when i try to use the serial port
+pass1	525	21	Mastery	3	stop	note	what does unsafe actually do if it doesnt turn off the borrow checker
+pass1	526	21	Mastery	3	stop	stop	how do i read the registers to toggle a pin manually
+pass1	527	21	Mastery	3	stop	stop	why is my motor interrupt sometimes late and how do i fix jitter
+pass1	528	21	Mastery	3	stop	stop	is it better to use an rtos or just use embassy for async
+pass1	529	21	Mastery	3	stop	note	how do i measure how much memory my firmware is using
+pass1	530	21	Mastery	3	stop	stop	what is the difference between a result and a panic in embedded
+pass1	531	21	Mastery	3	stop	stop	why does my code throw a hard fault as soon as it starts
+pass1	532	21	Mastery	3	stop	stop	how do i check if my interrupt is even firing
+pass1	533	21	Mastery	3	stop	stop	what happens to my variables when the processor goes to sleep
+pass1	534	21	Mastery	3	stop	stop	how do i make sure my firmware update is actually secure
+pass1	535	21	Mastery	3	stop	stop	do i really need to write unsafe to talk to a peripheral
+pass1	536	21	Mastery	3	note	note	what is the right way to share data between main and an interrupt
+pass1	537	21	Mastery	3	stop	step	how do i calculate the latency for a real time deadline
+pass1	538	21	Mastery	3	stop	note	why cant i just use a global variable to share data
+pass1	539	21	Mastery	3	stop	step	is it safe to use assembly inside a rust function
+pass1	540	21	Mastery	3	stop	stop	how do i tell the compiler to stop making my code so big
+pass1	541	21	Mastery	3	stop	note	what is the point of a critical section if i am on a single core
+pass1	542	21	Mastery	3	stop	note	why do i get an error saying no std crate found
+pass1	543	21	Mastery	3	stop	stop	how do i know if my flash is full before i try to run it
+pass1	544	21	Mastery	3	stop	stop	can i use rust for safety critical things instead of c
+pass1	545	21	Mastery	3	stop	note	what does it mean when a trait is marked unsafe
+pass1	546	21	Mastery	3	stop	step	how do i run a test on my actual chip instead of just my pc
+pass2	547	0	Start here	3	stop	stop	what is a microcontroller and how is it different from my laptop?
+pass2	548	0	Start here	3	stop	note	why do i need a resistor for a simple led?
+pass2	549	0	Start here	3	stop	note	what is the difference between an stm32 and a raspberry pi pico?
+pass2	550	0	Start here	3	stop	stop	how do i read these pin map diagrams, they look confusing?
+pass2	551	0	Start here	3	stop	step	do i need to buy a second pico to act as a debug probe?
+pass2	552	0	Start here	3	stop	step	how do i connect the debug probe to my pc?
+pass2	553	0	Start here	3	stop	note	why does my board show a red light instead of blinking?
+pass2	554	0	Start here	3	stop	stop	how do i know if my usb cable is broken or if the board is dead?
+pass2	555	0	Start here	3	note	note	what is rust and why are we using it instead of python?
+pass2	556	0	Start here	3	stop	note	what does no_std mean at the top of the file?
+pass2	557	0	Start here	3	stop	open	why cant i just use print in my code?
+pass2	558	0	Start here	3	stop	step	what is a linker script and why is it complaining about memory.x?
+pass2	559	0	Start here	3	stop	code	my code says error e0382, what did i do wrong?
+pass2	560	0	Start here	3	stop	stop	why does the compiler say my pin is already owned by something else?
+pass2	561	0	Start here	3	stop	note	how do i turn an led on using rust instead of python?
+pass2	562	0	Start here	3	stop	note	what happens if i forget the panic handler?
+pass2	563	0	Start here	3	stop	stop	why is my computer not seeing the pico anymore after i flashed it?
+pass2	564	0	Start here	3	stop	note	how do i get my board back into bootsel mode to upload again?
+pass2	565	0	Start here	3	stop	stop	is it better to use embassy or the hal crates?
+pass2	566	0	Start here	3	stop	stop	what is the difference between setting a pin high and low?
+pass2	567	0	Start here	3	stop	stop	how many leds can i plug into one pin before it fails?
+pass2	568	0	Start here	3	stop	step	why do i need a debug probe to see my log messages?
+pass2	569	0	Start here	3	stop	note	what is an async task and why do i need it for blinking?
+pass2	570	0	Start here	3	stop	note	why does my code compile but the led wont turn on?
+pass2	571	0	Start here	3	stop	stop	how much current does an led actually need?
+pass2	572	1	The window, part by part	4	stop	stop	what is this rust thing exactly
+pass2	573	1	The window, part by part	4	stop	open	why is there no println in my code
+pass2	574	1	The window, part by part	4	stop	note	how do i get my blinky code onto the board
+pass2	575	1	The window, part by part	4	stop	step	what are these lists on the left for
+pass2	576	1	The window, part by part	4	open	open	why does the build say no main
+pass2	577	1	The window, part by part	4	stop	stop	can i use a regular usb cable for this
+pass2	578	1	The window, part by part	4	stop	note	what does it mean when it says move
+pass2	579	1	The window, part by part	4	stop	stop	where do i find the pins for my board
+pass2	580	1	The window, part by part	4	stop	note	is lia the one who helps with errors
+pass2	581	1	The window, part by part	4	stop	note	how many boards can i connect at once
+pass2	582	1	The window, part by part	4	stop	open	why is my code not running after i flash it
+pass2	583	1	The window, part by part	4	stop	note	how do i step through my code line by line
+pass2	584	1	The window, part by part	4	stop	step	can i change the size of the text in liyab
+pass2	585	1	The window, part by part	4	note	note	what is the serial monitor doing
+pass2	586	1	The window, part by part	4	stop	open	why does the editor show red lines under my words
+pass2	587	1	The window, part by part	4	stop	note	how do i fix this panic handler error
+pass2	588	1	The window, part by part	4	stop	note	do i need to pick a board every time i start
+pass2	589	1	The window, part by part	4	stop	note	why does the board stop when i pause in debug mode
+pass2	590	1	The window, part by part	4	stop	note	where is the library list kept
+pass2	591	1	The window, part by part	4	stop	note	can i use the right mouse button to see help
+pass2	592	1	The window, part by part	4	stop	stop	what is a cargo project anyway
+pass2	593	1	The window, part by part	4	note	note	why is the build so slow the first time
+pass2	594	1	The window, part by part	4	stop	note	how do i search for a word inside my files
+pass2	595	1	The window, part by part	4	stop	note	where do i find the settings for the serial monitor
+pass2	596	1	The window, part by part	4	stop	stop	why does the compiler get mad when i use a pin twice
+pass2	597	2	The Liyab libraries	5	stop	note	what does no_std mean and why cant i use println?
+pass2	598	2	The Liyab libraries	5	stop	stop	how do i blink a led without a real os?
+pass2	599	2	The Liyab libraries	5	stop	note	why do i need a debug probe if i have a usb cable?
+pass2	600	2	The Liyab libraries	5	stop	stop	is it better to use rp2040-hal or embassy?
+pass2	601	2	The Liyab libraries	5	stop	note	how do i know which pins are for i2c?
+pass2	602	2	The Liyab libraries	5	stop	stop	why does the compiler say use of moved value when i try to use my pin?
+pass2	603	2	The Liyab libraries	5	stop	note	what is a typestate and why do i care?
+pass2	604	2	The Liyab libraries	5	note	note	how do i share a variable between main and an interrupt?
+pass2	605	2	The Liyab libraries	5	stop	note	why does my button count as ten presses when i click it once?
+pass2	606	2	The Liyab libraries	5	code	code	what does the error E0382 mean?
+pass2	607	2	The Liyab libraries	5	stop	stop	how do i read a pot and change a servo angle?
+pass2	608	2	The Liyab libraries	5	stop	note	should i use floats for sensor data on an rp2040?
+pass2	609	2	The Liyab libraries	5	stop	stop	what happens if i call pac::Peripherals::take().unwrap() twice?
+pass2	610	2	The Liyab libraries	5	stop	stop	how do i connect many sensors on one i2c bus?
+pass2	611	2	The Liyab libraries	5	stop	stop	is it safe to ignore errors with .ok()?
+pass2	612	2	The Liyab libraries	5	stop	stop	how much memory do i actually have on this thing?
+pass2	613	2	The Liyab libraries	5	stop	stop	can i print stuff to my pc terminal without using uart?
+pass2	614	2	The Liyab libraries	5	stop	stop	why does my program panic when i try to take the peripherals?
+pass2	615	2	The Liyab libraries	5	open	open	how do i turn on a led when the room is dark?
+pass2	616	2	The Liyab libraries	5	stop	note	why cant i use a standard vector or string?
+pass2	617	2	The Liyab libraries	5	stop	stop	how do i fix a trait bound not satisfied error?
+pass2	618	2	The Liyab libraries	5	stop	note	is the buzzer supposed to make sound during the delay?
+pass2	619	2	The Liyab libraries	5	stop	stop	why did my led stop blinking after i added the sensor code?
+pass2	620	2	The Liyab libraries	5	stop	note	how do i debug code that runs on the chip?
+pass2	621	3	Rust from nothing, on a chip	0	note	note	why does the compiler say i cant change my variable
+pass2	622	3	Rust from nothing, on a chip	0	stop	stop	is it better to use let again or mut when i change my mind
+pass2	623	3	Rust from nothing, on a chip	0	stop	stop	what does the error mean when i try to put an if inside a let
+pass2	624	3	Rust from nothing, on a chip	0	stop	stop	can i use a number instead of a bool in my if statement
+pass2	625	3	Rust from nothing, on a chip	0	stop	note	why wont my loop stop when i want it to
+pass2	626	3	Rust from nothing, on a chip	0	stop	stop	how do i get out of two loops at the same time
+pass2	627	3	Rust from nothing, on a chip	0	stop	note	what does the dot dot equals mean in my for loop
+pass2	628	3	Rust from nothing, on a chip	0	stop	note	can i have different types in my tuple
+pass2	629	3	Rust from nothing, on a chip	0	stop	open	why does it say i have a move error when i pass my pin
+pass2	630	3	Rust from nothing, on a chip	0	stop	stop	what is the difference between a struct and an enum
+pass2	631	3	Rust from nothing, on a chip	0	note	note	how do i read a field from a struct i just made
+pass2	632	3	Rust from nothing, on a chip	0	stop	note	why do i have to put a underscore in my match
+pass2	633	3	Rust from nothing, on a chip	0	note	note	can an enum hold different kinds of data
+pass2	634	3	Rust from nothing, on a chip	0	stop	stop	what is the difference between some and none
+pass2	635	3	Rust from nothing, on a chip	0	note	note	should i use unwrap or is there a better way
+pass2	636	3	Rust from nothing, on a chip	0	stop	note	what does the question mark do to my result
+pass2	637	3	Rust from nothing, on a chip	0	stop	stop	how do i share a pin with a function without moving it
+pass2	638	3	Rust from nothing, on a chip	0	stop	stop	why can i not use indexing on a string
+pass2	639	3	Rust from nothing, on a chip	0	stop	note	what is a string slice and why does it keep failing
+pass2	640	3	Rust from nothing, on a chip	0	stop	step	how do i make my function work for many types
+pass2	641	3	Rust from nothing, on a chip	0	stop	stop	do i write the methods inside the struct or somewhere else
+pass2	642	3	Rust from nothing, on a chip	0	note	note	why does it say my variable does not live long enough
+pass2	643	3	Rust from nothing, on a chip	0	stop	note	is there a way to say nothing instead of null
+pass2	644	3	Rust from nothing, on a chip	0	stop	note	how do i tell the compiler exactly how many bits my number has
+pass2	645	3	Rust from nothing, on a chip	0	stop	stop	why is it complaining that my trait is not implemented
+pass2	646	4	Rust from nothing, on a chip	1	stop	stop	why cant i use println when im not connected to a computer
+pass2	647	4	Rust from nothing, on a chip	1	stop	stop	how do i make a variable that stays the same for the whole program
+pass2	648	4	Rust from nothing, on a chip	1	stop	note	what does it mean when the compiler says my variable is immutable
+pass2	649	4	Rust from nothing, on a chip	1	stop	stop	why is my rust code complaining about using a vec when i just want a list
+pass2	650	4	Rust from nothing, on a chip	1	note	note	what is the difference between const and static for memory
+pass2	651	4	Rust from nothing, on a chip	1	stop	stop	how do i set just one bit in a register without messing up the others
+pass2	652	4	Rust from nothing, on a chip	1	stop	note	what do the little tick marks like a mean in rust
+pass2	653	4	Rust from nothing, on a chip	1	stop	note	why does my program crash when i try to add these two numbers
+pass2	654	4	Rust from nothing, on a chip	1	stop	stop	how do i turn a u32 into a u8 without an error
+pass2	655	4	Rust from nothing, on a chip	1	stop	note	how can i store strings if i dont have a heap
+pass2	656	4	Rust from nothing, on a chip	1	stop	note	whats a panic handler and why does the compiler need one
+pass2	657	4	Rust from nothing, on a chip	1	stop	step	can i write tests on my laptop for code that runs on the chip
+pass2	658	4	Rust from nothing, on a chip	1	stop	note	how do i use someone elses library if they are not in the standard library
+pass2	659	4	Rust from nothing, on a chip	1	stop	note	what happens to my variables when they go out of scope
+pass2	660	4	Rust from nothing, on a chip	1	stop	open	why is my code giving me an error about unsafe
+pass2	661	4	Rust from nothing, on a chip	1	stop	stop	how do i print stuff without using std
+pass2	662	4	Rust from nothing, on a chip	1	stop	note	what are macros and how do i know what they do
+pass2	663	4	Rust from nothing, on a chip	1	note	note	how do i do math with fractions if the chip has no float support
+pass2	664	4	Rust from nothing, on a chip	1	stop	stop	is there a way to shift bits like in arduino
+pass2	665	4	Rust from nothing, on a chip	1	stop	stop	what does the pipe symbol do when i am masking registers
+pass2	666	4	Rust from nothing, on a chip	1	stop	stop	how do i check if my number went over the max size
+pass2	667	4	Rust from nothing, on a chip	1	stop	open	why is my loop not working the way i counted
+pass2	668	4	Rust from nothing, on a chip	1	stop	stop	what is the best way to choose between a trait and a struct
+pass2	669	4	Rust from nothing, on a chip	1	stop	note	why does the compiler want me to define lifetimes
+pass2	670	4	Rust from nothing, on a chip	1	stop	note	why did my variable turn into 1 when i put 9 into it
+pass2	671	5	How a microcontroller works	2	stop	stop	how do I know what address a register lives at
+pass2	672	5	How a microcontroller works	2	stop	stop	can I just use a pointer like in C to talk to hardware
+pass2	673	5	How a microcontroller works	2	stop	stop	why does rust need unsafe for simple register writes
+pass2	674	5	How a microcontroller works	2	note	note	what is volatile for and why do I need it
+pass2	675	5	How a microcontroller works	2	stop	stop	why did my write to the register disappear
+pass2	676	5	How a microcontroller works	2	stop	stop	how do I set just one bit without killing the others
+pass2	677	5	How a microcontroller works	2	stop	stop	what is the difference between a PAC and a HAL
+pass2	678	5	How a microcontroller works	2	stop	stop	should I use the HAL or the PAC for a beginner project
+pass2	679	5	How a microcontroller works	2	note	note	what is a peripheral access crate
+pass2	680	5	How a microcontroller works	2	stop	step	what does it mean that a peripheral can be taken once
+pass2	681	5	How a microcontroller works	2	stop	note	why does take() return none the second time
+pass2	682	5	How a microcontroller works	2	stop	stop	what is a singleton pattern in this context
+pass2	683	5	How a microcontroller works	2	stop	note	why do I need no_std and no_main
+pass2	684	5	How a microcontroller works	2	stop	note	what is core and why cant I use the standard library
+pass2	685	5	How a microcontroller works	2	stop	stop	how does the chip know where to start running my code
+pass2	686	5	How a microcontroller works	2	stop	step	what is the vector table
+pass2	687	5	How a microcontroller works	2	stop	note	how does .data get copied from flash to ram
+pass2	688	5	How a microcontroller works	2	note	note	what happens when the program panics
+pass2	689	5	How a microcontroller works	2	note	note	how do I write a panic handler
+pass2	690	5	How a microcontroller works	2	stop	stop	why does my code complain about a missing panic_handler
+pass2	691	5	How a microcontroller works	2	stop	step	what is a linker script for
+pass2	692	5	How a microcontroller works	2	stop	note	how do I tell the compiler where my flash and ram are
+pass2	693	5	How a microcontroller works	2	stop	stop	why are my struct fields being reordered by the compiler
+pass2	694	5	How a microcontroller works	2	stop	stop	what does repr(C) do for my register struct
+pass2	695	6	How a microcontroller works	3	stop	stop	what is a heap and why is it expensive to use on a chip
+pass2	696	6	How a microcontroller works	3	stop	note	how do i fix error stack overflow in task main
+pass2	697	6	How a microcontroller works	3	stop	stop	why does rust complain when i try to use static mut variables
+pass2	698	6	How a microcontroller works	3	stop	note	can i share a number between main and an interrupt without using locks
+pass2	699	6	How a microcontroller works	3	stop	note	what is the difference between atomics and a mutex in rust
+pass2	700	6	How a microcontroller works	3	stop	note	how do i blink an led without using any unsafe blocks
+pass2	701	6	How a microcontroller works	3	stop	stop	what happens if my interrupt handler tries to access something that isnt ready yet
+pass2	702	6	How a microcontroller works	3	stop	stop	why do i keep getting an interrupt storm when i use a timer
+pass2	703	6	How a microcontroller works	3	stop	step	is it safe to use refcell inside a mutex for my shared data
+pass2	704	6	How a microcontroller works	3	stop	stop	why does rust force me to use a critical section token to access my data
+pass2	705	6	How a microcontroller works	3	stop	stop	how do i know if my chip has enough flash memory for my program
+pass2	706	6	How a microcontroller works	3	stop	stop	what is a watchdog and how do i pet it before it resets my board
+pass2	707	6	How a microcontroller works	3	stop	note	how do i move a driver from main into an interrupt handler
+pass2	708	6	How a microcontroller works	3	stop	stop	can i use a mutex to stop my interrupt from being preempted
+pass2	709	6	How a microcontroller works	3	stop	stop	what does it mean when the compiler says a type is not sync
+pass2	710	6	How a microcontroller works	3	stop	note	how do i handle an error inside an interrupt if i cannot panic
+pass2	711	6	How a microcontroller works	3	stop	stop	why are critical sections dangerous if they are too long
+pass2	712	6	How a microcontroller works	3	stop	stop	is it better to use atomics or a mutex for a simple counter
+pass2	713	6	How a microcontroller works	3	stop	stop	what is typestate and how does it prevent me from configuring pins wrong
+pass2	714	6	How a microcontroller works	3	stop	note	how do i see the machine code generated by my blink program
+pass2	715	6	How a microcontroller works	3	stop	stop	why does my code compile but still have a race condition
+pass2	716	6	How a microcontroller works	3	stop	stop	what is the best way to handle interrupts on an rp2040 vs stm32
+pass2	717	6	How a microcontroller works	3	stop	note	why does my bootloader say i have a stack overflow
+pass2	718	6	How a microcontroller works	3	stop	stop	how do i clear a pending interrupt flag in rust
+pass2	719	7	Pins, buses and parts, one by one	4	stop	stop	how do i read the adc pin on the pico
+pass2	720	7	Pins, buses and parts, one by one	4	stop	stop	why is my adc value jumping around so much
+pass2	721	7	Pins, buses and parts, one by one	4	stop	note	what is a mutex and why does rust make me use it
+pass2	722	7	Pins, buses and parts, one by one	4	stop	note	how do i turn an adc reading into an actual voltage
+pass2	723	7	Pins, buses and parts, one by one	4	stop	note	can i use delay in my interrupt handler
+pass2	724	7	Pins, buses and parts, one by one	4	stop	stop	how do i hook up a pot to the adc pins
+pass2	725	7	Pins, buses and parts, one by one	4	stop	note	why does my code say i cant change a static variable
+pass2	726	7	Pins, buses and parts, one by one	4	note	note	what is a critical section and why do i need it
+pass2	727	7	Pins, buses and parts, one by one	4	stop	note	is there a library for the hc-sr04 sensor
+pass2	728	7	Pins, buses and parts, one by one	4	stop	note	how do i do pwm on these pins
+pass2	729	7	Pins, buses and parts, one by one	4	stop	step	how do i convert resistance to temp from a thermistor
+pass2	730	7	Pins, buses and parts, one by one	4	stop	stop	why is my led blinking when i turn the knob
+pass2	731	7	Pins, buses and parts, one by one	4	stop	note	what does 12-bit resolution mean for my sensor
+pass2	732	7	Pins, buses and parts, one by one	4	coach	coach	how do i debounce a button in rust
+pass2	733	7	Pins, buses and parts, one by one	4	note	note	how do i share data between the main loop and interrupt
+pass2	734	7	Pins, buses and parts, one by one	4	note	note	why does it say cannot borrow as mutable
+pass2	735	7	Pins, buses and parts, one by one	4	stop	stop	how do i wire an ldr to the adc
+pass2	736	7	Pins, buses and parts, one by one	4	note	note	how do i use a servo with pwm
+pass2	737	7	Pins, buses and parts, one by one	4	stop	stop	why is my buzzer tone sounding weird
+pass2	738	7	Pins, buses and parts, one by one	4	stop	stop	how do i read a voltage divider with the pico
+pass2	739	7	Pins, buses and parts, one by one	4	stop	stop	what is the formula for the thermistor
+pass2	740	7	Pins, buses and parts, one by one	4	stop	stop	why do i get an error with shared resources
+pass2	741	7	Pins, buses and parts, one by one	4	stop	note	can i use the same pin for pwm and adc
+pass2	742	7	Pins, buses and parts, one by one	4	stop	note	why does my code not compile with a global variable
+pass2	743	7	Pins, buses and parts, one by one	4	stop	note	how do i average my sensor readings to stop the noise
+pass2	744	8	Pins, buses and parts, one by one	5	stop	note	what is a pull-up resistor and why does my dht22 need one
+pass2	745	8	Pins, buses and parts, one by one	5	stop	stop	my dht22 gives me garbage data is the timing wrong
+pass2	746	8	Pins, buses and parts, one by one	5	stop	step	how do i hook up this 4-digit tm1637 display
+pass2	747	8	Pins, buses and parts, one by one	5	stop	stop	why does my compiler say move occurs when i pass i2c to two drivers
+pass2	748	8	Pins, buses and parts, one by one	5	stop	stop	how can i read from multiple i2c devices on the same two pins
+pass2	749	8	Pins, buses and parts, one by one	5	stop	code	i get error E0382 when using my bme280 and ssd1306 together
+pass2	750	8	Pins, buses and parts, one by one	5	stop	step	what is a register and how do i read it from the sensor
+pass2	751	8	Pins, buses and parts, one by one	5	stop	note	my bus scan shows nothing for my sensor is the address wrong
+pass2	752	8	Pins, buses and parts, one by one	5	stop	stop	can i use a 10k resistor for the ds18b20 data line
+pass2	753	8	Pins, buses and parts, one by one	5	stop	stop	what is the difference between i2c and 1-wire
+pass2	754	8	Pins, buses and parts, one by one	5	stop	stop	my oled display stays dark what should i check first
+pass2	755	8	Pins, buses and parts, one by one	5	stop	stop	how do i use refcelldevice to share the i2c bus
+pass2	756	8	Pins, buses and parts, one by one	5	stop	stop	is 400khz too fast for my long breadboard wires
+pass2	757	8	Pins, buses and parts, one by one	5	stop	stop	how do i convert a float to a string for the display without heap
+pass2	758	8	Pins, buses and parts, one by one	5	stop	stop	my ds18b20 returns error on reset what does that mean
+pass2	759	8	Pins, buses and parts, one by one	5	stop	step	is the hx711 better than the ads1115 for weighing things
+pass2	760	8	Pins, buses and parts, one by one	5	stop	stop	why is my display blinking at maximum brightness
+pass2	761	8	Pins, buses and parts, one by one	5	stop	stop	how do i debug i2c communication errors
+pass2	762	8	Pins, buses and parts, one by one	5	stop	note	what does the checksum byte do in the aht20 data
+pass2	763	8	Pins, buses and parts, one by one	5	stop	crate	is the bme280 address 0x76 or 0x77
+pass2	764	8	Pins, buses and parts, one by one	5	stop	stop	how do i write to a specific register on the mpu-6050
+pass2	765	8	Pins, buses and parts, one by one	5	stop	step	do i need to calibrate the qmc5883l compass
+pass2	766	8	Pins, buses and parts, one by one	5	stop	note	why does my program panic when i use unwrap
+pass2	767	8	Pins, buses and parts, one by one	5	stop	crate	how do i make the embedded-graphics text bigger on the oled
+pass2	768	9	Pins, buses and parts, one by one	0	note	note	what is a pin
+pass2	769	9	Pins, buses and parts, one by one	0	note	note	how do i make the led light up
+pass2	770	9	Pins, buses and parts, one by one	0	note	note	is spi the same as i2c
+pass2	771	9	Pins, buses and parts, one by one	0	stop	code	why does it say error e0382
+pass2	772	9	Pins, buses and parts, one by one	0	stop	note	can i use two things at once
+pass2	773	9	Pins, buses and parts, one by one	0	note	note	what does async mean
+pass2	774	9	Pins, buses and parts, one by one	0	stop	step	how do i read the rfid card
+pass2	775	9	Pins, buses and parts, one by one	0	stop	note	why is my screen black
+pass2	776	9	Pins, buses and parts, one by one	0	stop	note	how many wires do i need for uart
+pass2	777	9	Pins, buses and parts, one by one	0	stop	stop	what is the difference between spi and i2c
+pass2	778	9	Pins, buses and parts, one by one	0	note	note	why wont it compile
+pass2	779	9	Pins, buses and parts, one by one	0	stop	note	is my sd card broken
+pass2	780	9	Pins, buses and parts, one by one	0	note	note	what does the dma thing do
+pass2	781	9	Pins, buses and parts, one by one	0	stop	step	how do i talk to the gps
+pass2	782	9	Pins, buses and parts, one by one	0	stop	stop	how do i send data to my laptop
+pass2	783	9	Pins, buses and parts, one by one	0	stop	stop	do i need a battery for the rfid tag
+pass2	784	9	Pins, buses and parts, one by one	0	stop	note	why does the buzzer beep
+pass2	785	9	Pins, buses and parts, one by one	0	stop	note	can i make a keyboard with this
+pass2	786	9	Pins, buses and parts, one by one	0	stop	step	how do i use the e-paper display
+pass2	787	9	Pins, buses and parts, one by one	0	stop	note	why are there so many errors
+pass2	788	9	Pins, buses and parts, one by one	0	stop	note	how do i store data forever
+pass2	789	9	Pins, buses and parts, one by one	0	stop	stop	how do i connect the fan
+pass2	790	9	Pins, buses and parts, one by one	0	stop	stop	is this pin okay to use
+pass2	791	9	Pins, buses and parts, one by one	0	stop	stop	why does the code fail on the board but not on my pc
+pass2	792	10	The ESP32 and the internet of things	1	stop	note	why does my led turn on when the button is not pressed
+pass2	793	10	The ESP32 and the internet of things	1	stop	note	what is a pull up input and why do i need it for a button
+pass2	794	10	The ESP32 and the internet of things	1	stop	note	how do i read a pin state in rust
+pass2	795	10	The ESP32 and the internet of things	1	stop	note	my code wont compile what does expect type mean
+pass2	796	10	The ESP32 and the internet of things	1	stop	stop	what is the difference between esp32 and the c6
+pass2	797	10	The ESP32 and the internet of things	1	stop	note	can i use two things at once or does rust block
+pass2	798	10	The ESP32 and the internet of things	1	stop	note	why is my led low when i press it
+pass2	799	10	The ESP32 and the internet of things	1	stop	note	how do i connect to wifi without a router
+pass2	800	10	The ESP32 and the internet of things	1	stop	stop	what happens if i forget to pull up my pin
+pass2	801	10	The ESP32 and the internet of things	1	stop	note	why does the adc reading change when wifi is on
+pass2	802	10	The ESP32 and the internet of things	1	note	note	what is a struct and why is it everywhere
+pass2	803	10	The ESP32 and the internet of things	1	stop	stop	can i read more than one sensor at the same time
+pass2	804	10	The ESP32 and the internet of things	1	stop	note	how do i send data to my phone over udp
+pass2	805	10	The ESP32 and the internet of things	1	note	note	what does the boot button actually do
+pass2	806	10	The ESP32 and the internet of things	1	stop	stop	my code says no such file or directory what now
+pass2	807	10	The ESP32 and the internet of things	1	note	note	how do i find my boards ip address
+pass2	808	10	The ESP32 and the internet of things	1	stop	stop	why does my sensor report weird numbers
+pass2	809	10	The ESP32 and the internet of things	1	note	note	what is a mutex and why do i need it for tasks
+pass2	810	10	The ESP32 and the internet of things	1	stop	note	how do i make my board go to sleep to save battery
+pass2	811	10	The ESP32 and the internet of things	1	note	note	what is a mqtt broker and where do i find one
+pass2	812	10	The ESP32 and the internet of things	1	stop	note	how do i publish a message to a topic
+pass2	813	10	The ESP32 and the internet of things	1	note	note	what is a strapping pin
+pass2	814	10	The ESP32 and the internet of things	1	stop	open	how do i see what my board is printing
+pass2	815	10	The ESP32 and the internet of things	1	stop	stop	what does no_std mean and why cant i use standard stuff
+pass2	816	10	The ESP32 and the internet of things	1	stop	note	why is my esp32 stuck in download mode
+pass2	817	11	The ESP32 and the internet of things	2	stop	step	what even is a singleton and why do I have to own it?
+pass2	818	11	The ESP32 and the internet of things	2	stop	stop	why does the compiler yell at me when I try to use a pin twice?
+pass2	819	11	The ESP32 and the internet of things	2	stop	stop	is LEDC better than just bit-banging the pwm?
+pass2	820	11	The ESP32 and the internet of things	2	stop	step	how do I make the second core actually do something?
+pass2	821	11	The ESP32 and the internet of things	2	stop	stop	how much memory does a tls handshake take?
+pass2	822	11	The ESP32 and the internet of things	2	stop	stop	why is my program blocked for seconds when I fetch a webpage?
+pass2	823	11	The ESP32 and the internet of things	2	stop	note	what is a captive portal and how does it catch the phone?
+pass2	824	11	The ESP32 and the internet of things	2	stop	stop	how do I store the password so I dont have to retype it every time?
+pass2	825	11	The ESP32 and the internet of things	2	stop	stop	is there a way to serve a webpage without putting it in flash?
+pass2	826	11	The ESP32 and the internet of things	2	stop	note	how do I send a float in json to the server?
+pass2	827	11	The ESP32 and the internet of things	2	stop	stop	is websocket just a fancy tcp socket or what?
+pass2	828	11	The ESP32 and the internet of things	2	stop	code	why does the rust compiler keep saying E0382 move error?
+pass2	829	11	The ESP32 and the internet of things	2	stop	note	what is an async executor and why do I need one?
+pass2	830	11	The ESP32 and the internet of things	2	stop	stop	can I use both access point and station mode at the same time?
+pass2	831	11	The ESP32 and the internet of things	2	stop	step	how do I make a graph update live with server-sent events?
+pass2	832	11	The ESP32 and the internet of things	2	stop	stop	does the internal temperature sensor actually work well?
+pass2	833	11	The ESP32 and the internet of things	2	stop	stop	why is the rmt peripheral so much better for leds than just toggling pins?
+pass2	834	11	The ESP32 and the internet of things	2	stop	stop	how do I handle a lost connection in mqtt?
+pass2	835	11	The ESP32 and the internet of things	2	stop	stop	what is a last will and testament in mqtt for?
+pass2	836	11	The ESP32 and the internet of things	2	stop	stop	is there a limit to how many web clients can connect at once?
+pass2	837	11	The ESP32 and the internet of things	2	stop	note	how do I fix a stack overflow when using deep recursion?
+pass2	838	11	The ESP32 and the internet of things	2	stop	note	can I set a static ip so I dont need dhcp every time?
+pass2	839	11	The ESP32 and the internet of things	2	stop	step	why are there so many different pwm modules like ledc and mcpwm?
+pass2	840	11	The ESP32 and the internet of things	2	stop	stop	how do I know if my heap usage is too high?
+pass2	841	11	The ESP32 and the internet of things	2	stop	stop	is it possible to unit test code that talks to the hardware?
+pass2	842	12	The ESP32 and the internet of things	3	stop	stop	what is the difference between GAP and GATT?
+pass2	843	12	The ESP32 and the internet of things	3	stop	note	how do i reach my board by name on the network?
+pass2	844	12	The ESP32 and the internet of things	3	stop	note	why does my wifi credential disapear when i reset?
+pass2	845	12	The ESP32 and the internet of things	3	stop	step	what is an mDNS and why would i need it?
+pass2	846	12	The ESP32 and the internet of things	3	stop	stop	can i send data over esp-now while wifi is still running?
+pass2	847	12	The ESP32 and the internet of things	3	open	open	why did my build fail with a partition error?
+pass2	848	12	The ESP32 and the internet of things	3	stop	step	how do i make my sensor run for a full year on battery?
+pass2	849	12	The ESP32 and the internet of things	3	stop	step	is there a way to encrypt esp-now packets?
+pass2	850	12	The ESP32 and the internet of things	3	stop	stop	what does the error message trait bound not satisfied mean?
+pass2	851	12	The ESP32 and the internet of things	3	stop	note	how do i find a peripheral device with my code?
+pass2	852	12	The ESP32 and the internet of things	3	stop	stop	what is the difference between a gatt server and client?
+pass2	853	12	The ESP32 and the internet of things	3	stop	stop	why cant my phone find the device im advertising?
+pass2	854	12	The ESP32 and the internet of things	3	stop	note	how do i store settings so they dont get deleted?
+pass2	855	12	The ESP32 and the internet of things	3	stop	stop	how do i update my code over wifi without a cable?
+pass2	856	12	The ESP32 and the internet of things	3	stop	stop	is there a limit to how much data i can send via esp-now?
+pass2	857	12	The ESP32 and the internet of things	3	stop	step	how do i use the low power core for my sensor?
+pass2	858	12	The ESP32 and the internet of things	3	stop	step	what is bonding and how is it different from pairing?
+pass2	859	12	The ESP32 and the internet of things	3	stop	stop	can i use ble and wifi at the same time?
+pass2	860	12	The ESP32 and the internet of things	3	stop	stop	why am i getting an async waker error in my loop?
+pass2	861	12	The ESP32 and the internet of things	3	stop	note	how do i handle a failed ota update?
+pass2	862	12	The ESP32 and the internet of things	3	stop	stop	what is the difference between a notification and an indication?
+pass2	863	12	The ESP32 and the internet of things	3	stop	stop	how do i setup a battery service for my device?
+pass2	864	12	The ESP32 and the internet of things	3	stop	note	how do i read a characteristic from another device?
+pass2	865	12	The ESP32 and the internet of things	3	stop	note	why is my device not going into light sleep?
+pass2	866	12	The ESP32 and the internet of things	3	stop	step	how do i choose which partition scheme to use?
+pass2	867	13	The ESP32 and the internet of things	4	stop	stop	what is the diff between std and no_std anyway
+pass2	868	13	The ESP32 and the internet of things	4	stop	note	how do i blink a led on my esp32 in rust
+pass2	869	13	The ESP32 and the internet of things	4	stop	note	why does my board reset when i start wifi
+pass2	870	13	The ESP32 and the internet of things	4	stop	note	what is a peripheral and why do i have to pass it around
+pass2	871	13	The ESP32 and the internet of things	4	stop	note	how do i use i2c to talk to my sensor
+pass2	872	13	The ESP32 and the internet of things	4	stop	note	my code says #[panic_handler] missing what do i do
+pass2	873	13	The ESP32 and the internet of things	4	stop	note	is it better to use embassy or just plain esp-hal
+pass2	874	13	The ESP32 and the internet of things	4	stop	stop	how do i get a print statement in my console
+pass2	875	13	The ESP32 and the internet of things	4	stop	stop	can i use vec and string in my embedded project
+pass2	876	13	The ESP32 and the internet of things	4	stop	note	my build is taking forever is this normal
+pass2	877	13	The ESP32 and the internet of things	4	stop	stop	what is a brownout detector error mean
+pass2	878	13	The ESP32 and the internet of things	4	stop	stop	how do i read data from the camera over spi
+pass2	879	13	The ESP32 and the internet of things	4	stop	stop	why cant i find the println macro in my code
+pass2	880	13	The ESP32 and the internet of things	4	stop	note	which crate do i need for an mqtt client
+pass2	881	13	The ESP32 and the internet of things	4	stop	note	how do i put my board into deep sleep to save power
+pass2	882	13	The ESP32 and the internet of things	4	stop	note	is there an easy way to log data to an sd card
+pass2	883	13	The ESP32 and the internet of things	4	stop	stop	do i really need to compile the whole c framework
+pass2	884	13	The ESP32 and the internet of things	4	stop	note	how do i share resources between tasks in embassy
+pass2	885	13	The ESP32 and the internet of things	4	stop	stop	why is my binary so huge
+pass2	886	13	The ESP32 and the internet of things	4	stop	note	how do i handle errors without std::Result
+pass2	887	13	The ESP32 and the internet of things	4	stop	stop	what does it mean when the compiler says move occurred
+pass2	888	13	The ESP32 and the internet of things	4	stop	note	can i use standard crates from crates.io on a micro
+pass2	889	13	The ESP32 and the internet of things	4	stop	stop	how do i debug my code without a screen
+pass2	890	13	The ESP32 and the internet of things	4	stop	note	where do i find the docs for my specific chip pins
+pass2	891	14	Async and Embassy	5	stop	note	what is a future exactly and why do i need to await it?
+pass2	892	14	Async and Embassy	5	stop	note	why does my code just hang and do nothing when i run it?
+pass2	893	14	Async and Embassy	5	stop	stop	can i use std::thread::sleep in my async task?
+pass2	894	14	Async and Embassy	5	stop	stop	i got an error saying my task is not Unpin what does that mean?
+pass2	895	14	Async and Embassy	5	stop	open	how do i wait for two pins to change at the same time?
+pass2	896	14	Async and Embassy	5	stop	stop	my timer seems to drift over time is that normal?
+pass2	897	14	Async and Embassy	5	stop	stop	why is my led blinking so slow when i added that computation loop?
+pass2	898	14	Async and Embassy	5	stop	stop	how do i share a single i2c bus between two different sensors?
+pass2	899	14	Async and Embassy	5	stop	stop	what happens if i send to a channel that is already full?
+pass2	900	14	Async and Embassy	5	stop	stop	why do i have to put static everywhere in my task arguments?
+pass2	901	14	Async and Embassy	5	stop	note	can i just use a global variable to share data between tasks?
+pass2	902	14	Async and Embassy	5	stop	stop	is it better to use a mutex or a channel for sharing pins?
+pass2	903	14	Async and Embassy	5	stop	stop	why did my program panic when i tried to spawn the same task twice?
+pass2	904	14	Async and Embassy	5	stop	stop	how do i know how much stack space my tasks need?
+pass2	905	14	Async and Embassy	5	stop	stop	is there a way to cancel a task if it takes too long?
+pass2	906	14	Async and Embassy	5	stop	note	why does the executor sleep the processor when tasks are waiting?
+pass2	907	14	Async and Embassy	5	stop	stop	how do i read from a uart port without blocking the whole program?
+pass2	908	14	Async and Embassy	5	stop	note	my sensor sometimes fails to respond how do i add a timeout?
+pass2	909	14	Async and Embassy	5	stop	stop	what does the poll function actually do inside the executor?
+pass2	910	14	Async and Embassy	5	stop	stop	can i run high priority tasks alongside low priority ones?
+pass2	911	14	Async and Embassy	5	stop	stop	is it possible to have too many async tasks running at once?
+pass2	912	14	Async and Embassy	5	stop	stop	what does it mean when a task is cooperative?
+pass2	913	14	Async and Embassy	5	stop	stop	why is the compiler complaining about my large buffer inside an async fn?
+pass2	914	14	Async and Embassy	5	stop	stop	how do i make sure my periodic task runs exactly on time?
+pass2	915	15	Async and Embassy	0	note	note	what is async exactly
+pass2	916	15	Async and Embassy	0	stop	note	why do i need to use await
+pass2	917	15	Async and Embassy	0	note	note	how do i make the led blink
+pass2	918	15	Async and Embassy	0	stop	note	what is a task
+pass2	919	15	Async and Embassy	0	note	note	what does static mean
+pass2	920	15	Async and Embassy	0	stop	note	can i run two things at once
+pass2	921	15	Async and Embassy	0	stop	stop	why is the compiler yelling at me about lifetime
+pass2	922	15	Async and Embassy	0	stop	note	how do i share a button between two tasks
+pass2	923	15	Async and Embassy	0	stop	step	is embassy better than rtic
+pass2	924	15	Async and Embassy	0	stop	stop	how much memory do i have for my tasks
+pass2	925	15	Async and Embassy	0	stop	stop	why is my led not blinking
+pass2	926	15	Async and Embassy	0	stop	note	should i use a mutex or a channel
+pass2	927	15	Async and Embassy	0	note	note	what is a future
+pass2	928	15	Async and Embassy	0	stop	note	why does it say executor has no work
+pass2	929	15	Async and Embassy	0	stop	note	how do i stop a task from blocking others
+pass2	930	15	Async and Embassy	0	note	note	how do i use an interrupt
+pass2	931	15	Async and Embassy	0	stop	stop	why did my code stop working when i added that print
+pass2	932	15	Async and Embassy	0	stop	stop	is it okay to use unsafe
+pass2	933	15	Async and Embassy	0	stop	note	does async save more battery than a loop
+pass2	934	15	Async and Embassy	0	stop	note	how do i add networking to my project
+pass2	935	15	Async and Embassy	0	stop	step	can i use my own hardware driver
+pass2	936	15	Async and Embassy	0	stop	note	where do i define the pin
+pass2	937	15	Async and Embassy	0	stop	open	how do i fix the overrun error
+pass2	938	15	Async and Embassy	0	stop	note	how do i get started with usb
+pass2	939	16	Board by board	1	note	note	what even is a microcontroller exactly?
+pass2	940	16	Board by board	1	stop	note	do i need to install an operating system to run rust on a chip?
+pass2	941	16	Board by board	1	stop	note	can i use rust for my arduino uno?
+pass2	942	16	Board by board	1	stop	note	what is the difference between an rp2040 and a raspberry pi pico?
+pass2	943	16	Board by board	1	stop	stop	why does my code say error cannot find macro println in this scope?
+pass2	944	16	Board by board	1	stop	step	how do i blink the led on a black pill?
+pass2	945	16	Board by board	1	stop	note	what is the bootloader mode for?
+pass2	946	16	Board by board	1	stop	step	should i choose the blue pill or the black pill?
+pass2	947	16	Board by board	1	stop	stop	how do i get my program into the attiny85 with a usbasp?
+pass2	948	16	Board by board	1	stop	note	what does no_std mean in my code?
+pass2	949	16	Board by board	1	stop	note	why wont my code compile with just fn main?
+pass2	950	16	Board by board	1	stop	stop	is there a way to use interrupts on the arduino uno in rust?
+pass2	951	16	Board by board	1	stop	stop	how much memory does an arduino uno actually have?
+pass2	952	16	Board by board	1	stop	note	why does it say panic_handler function required but not found?
+pass2	953	16	Board by board	1	stop	note	can i use i2c with the pico?
+pass2	954	16	Board by board	1	stop	note	what is a hal and why do i need one?
+pass2	955	16	Board by board	1	stop	stop	how do i copy the file onto the pico when it looks like a drive?
+pass2	956	16	Board by board	1	stop	note	what are pins and how do i use them as inputs?
+pass2	957	16	Board by board	1	stop	note	why is my button reading fluctuating so much?
+pass2	958	16	Board by board	1	stop	step	how do i send data over serial on the uno?
+pass2	959	16	Board by board	1	stop	step	what is a pio on the pico?
+pass2	960	16	Board by board	1	stop	stop	can i control a servo with pwm on the attiny85?
+pass2	961	16	Board by board	1	stop	note	how do i know which rust target to add?
+pass2	962	16	Board by board	1	stop	stop	why is my program not running after i flash it?
+pass2	963	16	Board by board	1	stop	stop	what is the easiest way to power down the attiny85 to save battery?
+pass2	964	17	Board by board	2	stop	stop	what is a microcontroller anyway
+pass2	965	17	Board by board	2	stop	note	how do i blink a led on the rp2040
+pass2	966	17	Board by board	2	stop	note	why do i get error panic_handler required
+pass2	967	17	Board by board	2	stop	stop	what is the difference between pico and pico 2
+pass2	968	17	Board by board	2	stop	step	what does the clock tree do on stm32
+pass2	969	17	Board by board	2	stop	note	why does my code fail if i dont freeze the clocks
+pass2	970	17	Board by board	2	stop	open	how do i use dma to speed up my uart
+pass2	971	17	Board by board	2	stop	step	what is a debug probe and why do i need one
+pass2	972	17	Board by board	2	stop	step	can i use two cores on the pico at the same time
+pass2	973	17	Board by board	2	stop	note	what does ownership mean for a gpio pin
+pass2	974	17	Board by board	2	note	note	how do i share data between an interrupt and main loop
+pass2	975	17	Board by board	2	stop	note	why does my stm32 have jumpers
+pass2	976	17	Board by board	2	stop	stop	why cant i debug the riscv cores
+pass2	977	17	Board by board	2	note	note	what is embassy and should i use it
+pass2	978	17	Board by board	2	stop	note	how do i know which chip to pick for a project
+pass2	979	17	Board by board	2	stop	stop	what is the difference between stlink and daplink
+pass2	980	17	Board by board	2	stop	note	what does it mean when the flash overflows
+pass2	981	17	Board by board	2	stop	stop	how do i use the button on the microbit
+pass2	982	17	Board by board	2	stop	stop	is rust hard compared to c for this stuff
+pass2	983	17	Board by board	2	stop	stop	why is the compiler yelling about a move
+pass2	984	17	Board by board	2	stop	note	how do i fix a hard fault
+pass2	985	17	Board by board	2	stop	step	why is the wifi on the pico w different
+pass2	986	18	Tools, and finding what is wrong	3	stop	note	why does my code have no_std at the top?
+pass2	987	18	Tools, and finding what is wrong	3	stop	note	how is this different from python for my project?
+pass2	988	18	Tools, and finding what is wrong	3	note	note	what is a crate and why do i need them?
+pass2	989	18	Tools, and finding what is wrong	3	stop	stop	why wont my code from last year compile now?
+pass2	990	18	Tools, and finding what is wrong	3	note	note	what does cargo.toml actually do for me?
+pass2	991	18	Tools, and finding what is wrong	3	stop	stop	how do i know which features to pick in cargo.toml?
+pass2	992	18	Tools, and finding what is wrong	3	stop	stop	why is my binary so big, can i make it smaller?
+pass2	993	18	Tools, and finding what is wrong	3	stop	step	what is a linker script and do i need to edit it?
+pass2	994	18	Tools, and finding what is wrong	3	stop	step	probe-rs says no probe found, what does that mean?
+pass2	995	18	Tools, and finding what is wrong	3	stop	stop	how do i print stuff if i dont have a serial port?
+pass2	996	18	Tools, and finding what is wrong	3	stop	note	why do i get an error about panic_handler?
+pass2	997	18	Tools, and finding what is wrong	3	stop	stop	how does defmt save space on the chip?
+pass2	998	18	Tools, and finding what is wrong	3	stop	stop	what is the difference between info and trace logs?
+pass2	999	18	Tools, and finding what is wrong	3	stop	note	how can i test my code without the board?
+pass2	1000	18	Tools, and finding what is wrong	3	stop	crate	what is embedded-hal-mock for exactly?
+pass2	1001	18	Tools, and finding what is wrong	3	stop	stop	why does my program just stop running suddenly?
+pass2	1002	18	Tools, and finding what is wrong	3	stop	note	what is a hard fault and how do i fix it?
+pass2	1003	18	Tools, and finding what is wrong	3	stop	note	how do i set a breakpoint to stop the code?
+pass2	1004	18	Tools, and finding what is wrong	3	stop	note	can i step through my code like in python?
+pass2	1005	18	Tools, and finding what is wrong	3	stop	note	what does a backtrace tell me about the crash?
+pass2	1006	18	Tools, and finding what is wrong	3	stop	stop	how do i know if my pins are set up right?
+pass2	1007	18	Tools, and finding what is wrong	3	stop	stop	is there a tool to see if the wires are working?
+pass2	1008	18	Tools, and finding what is wrong	3	stop	open	how do i make my loop run faster?
+pass2	1009	18	Tools, and finding what is wrong	3	stop	stop	why does clippy yell at me for my code style?
+pass2	1010	18	Tools, and finding what is wrong	3	stop	note	how do i find a bug that only happens once a day?
+pass2	1011	19	Writing drivers and libraries	4	note	crate	what exactly are embedded-hal traits and why do i need them
+pass2	1012	19	Writing drivers and libraries	4	stop	stop	how do i read a datasheet to figure out the timing for a dht22
+pass2	1013	19	Writing drivers and libraries	4	stop	note	why am i getting an error saying the trait is not implemented for my pin
+pass2	1014	19	Writing drivers and libraries	4	stop	note	what is the difference between spi bus and spi device
+pass2	1015	19	Writing drivers and libraries	4	stop	note	how do i share an i2c bus between two different sensors
+pass2	1016	19	Writing drivers and libraries	4	stop	stop	why does the compiler say use of moved value when i pass the bus to a second driver
+pass2	1017	19	Writing drivers and libraries	4	stop	stop	can i use std lib in my driver code
+pass2	1018	19	Writing drivers and libraries	4	stop	stop	how do i write a unit test for my driver if i dont have the hardware
+pass2	1019	19	Writing drivers and libraries	4	stop	note	what does the postcard crate do for my protocol
+pass2	1020	19	Writing drivers and libraries	4	stop	crate	is it better to use embedded-hal or embedded-hal-async
+pass2	1021	19	Writing drivers and libraries	4	stop	note	how do i handle i2c errors instead of just unwraping
+pass2	1022	19	Writing drivers and libraries	4	stop	stop	why is my display buffer taking so long to update
+pass2	1023	19	Writing drivers and libraries	4	stop	stop	what is a typestate and why does the compiler complain about my pin mode
+pass2	1024	19	Writing drivers and libraries	4	stop	note	how do i write to a register using spi
+pass2	1025	19	Writing drivers and libraries	4	stop	step	can i use a c library from arduino in my rust project
+pass2	1026	19	Writing drivers and libraries	4	stop	step	how do i document my crate before publishing it
+pass2	1027	19	Writing drivers and libraries	4	stop	stop	where do i find the spi chip select settings in the traits
+pass2	1028	19	Writing drivers and libraries	4	stop	stop	what is the difference between a hal and a pac
+pass2	1029	19	Writing drivers and libraries	4	stop	stop	why does my dht22 sensor return garbage data sometimes
+pass2	1030	19	Writing drivers and libraries	4	stop	note	how do i convert a c struct into a rust type
+pass2	1031	19	Writing drivers and libraries	4	stop	stop	do i need to use refcelldevice for all shared peripherals
+pass2	1032	19	Writing drivers and libraries	4	stop	step	what is the command line over serial lesson trying to teach me
+pass2	1033	19	Writing drivers and libraries	4	stop	note	why are there so many different error types in the results
+pass2	1034	19	Writing drivers and libraries	4	stop	crate	how do i verify my driver with embedded-hal-mock
+pass2	1035	19	Writing drivers and libraries	4	stop	stop	is there a specific way to handle pull-up resistors in the code
+pass2	1036	20	Mastery	5	stop	note	why do i need no_std if i already know rust?
+pass2	1037	20	Mastery	5	stop	stop	what does no_main actually do if there is no main?
+pass2	1038	20	Mastery	5	stop	note	how do i get println to work on this thing?
+pass2	1039	20	Mastery	5	stop	note	can i use vector and string like on my pc?
+pass2	1040	20	Mastery	5	stop	stop	why does my code compile but do absolutely nothing?
+pass2	1041	20	Mastery	5	note	note	what is a pac and why do i need to generate it?
+pass2	1042	20	Mastery	5	stop	step	is the linker script for just setting memory addresses?
+pass2	1043	20	Mastery	5	stop	note	why do i get an error saying panic_handler is required?
+pass2	1044	20	Mastery	5	stop	note	is there a way to see what my variables are doing?
+pass2	1045	20	Mastery	5	stop	stop	what is the reset handler and do i really have to write one?
+pass2	1046	20	Mastery	5	stop	stop	how do i know if my memory layout is wrong?
+pass2	1047	20	Mastery	5	stop	note	can i have two things talking to the same peripheral?
+pass2	1048	20	Mastery	5	stop	stop	what happens if i try to read a write-only register?
+pass2	1049	20	Mastery	5	stop	note	what is typestate and why should i use it for pins?
+pass2	1050	20	Mastery	5	stop	note	how do i pass data to dma without causing memory issues?
+pass2	1051	20	Mastery	5	stop	open	why is my program just halting without an error?
+pass2	1052	20	Mastery	5	stop	open	how do i flash my code to an rp2040 vs an esp32?
+pass2	1053	20	Mastery	5	stop	stop	what are these linker errors about lma and flash banks?
+pass2	1054	20	Mastery	5	stop	step	why can i not call an exception handler like a normal function?
+pass2	1055	20	Mastery	5	stop	note	is a bsp just a library for my specific board?
+pass2	1056	20	Mastery	5	stop	note	how do i handle memory if i have no heap?
+pass2	1057	20	Mastery	5	stop	note	is volatile really needed just to turn on a led?
+pass2	1058	20	Mastery	5	stop	stop	what is the difference between core and alloc?
+pass2	1059	20	Mastery	5	stop	stop	why does cargo build say my binary is too big for flash?
+pass2	1060	21	Mastery	0	note	note	what is a microcontroller and how does it work
+pass2	1061	21	Mastery	0	stop	step	what is the difference between rust and just writing assembly
+pass2	1062	21	Mastery	0	stop	code	why does my code give me error E0499 when i try to share the uart
+pass2	1063	21	Mastery	0	stop	crate	what is the heapless crate and how do i use it for my queue
+pass2	1064	21	Mastery	0	stop	note	how do i know if my code is running in a critical section
+pass2	1065	21	Mastery	0	stop	stop	is it okay to use unsafe if i dont know what else to do
+pass2	1066	21	Mastery	0	stop	stop	why does my motor task jitter sometimes when i use a mutex
+pass2	1067	21	Mastery	0	stop	note	what is a panic and why does my board keep stopping
+pass2	1068	21	Mastery	0	stop	step	how do i measure the latency of my task to prove the deadline
+pass2	1069	21	Mastery	0	stop	stop	what happens if i turn off interrupts while a task is running
+pass2	1070	21	Mastery	0	stop	stop	how do i make sure my code is safe for safety critical stuff
+pass2	1071	21	Mastery	0	stop	note	why cant i just use a global variable for my sensor data
+pass2	1072	21	Mastery	0	stop	step	is miri a tool i should be using to check my code
+pass2	1073	21	Mastery	0	note	note	how much current can i actually pull from one pin
+pass2	1074	21	Mastery	0	stop	stop	what is the point of a secure boot and do i need it
+pass2	1075	21	Mastery	0	stop	stop	what happens to my data if the power goes out while writing
+pass2	1076	21	Mastery	0	stop	stop	how do i verify my firmware is actually the one i wrote
+pass2	1077	21	Mastery	0	stop	stop	what is a race condition and how does it happen in rust
+pass2	1078	21	Mastery	0	stop	step	what is a priority inversion and why is it bad
+pass2	1079	21	Mastery	0	stop	stop	how do i tell the factory what to build and what parts to use
+pass2	1080	21	Mastery	0	stop	stop	why does my code work in debug but break in release
+pass2	1081	21	Mastery	0	note	note	what does static mut actually do and why is it always unsafe
+pass2	1082	21	Mastery	0	stop	stop	is it better to use a queue or a mutex for sharing data
+pass2	1083	21	Mastery	0	stop	step	how do i read the machine code to see what the compiler did
+pass2	1084	21	Mastery	0	stop	stop	how do i handle errors without panicking my whole system

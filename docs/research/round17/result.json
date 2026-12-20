@@ -1,0 +1,125 @@
+{
+ "questions": 1085,
+ "collected": [
+  "pass1",
+  "pass2"
+ ],
+ "committed": {
+  "answers": 106,
+  "graded": 106,
+  "helpful": 95
+ },
+ "gate": {
+  "met": false,
+  "share": 0.8962,
+  "interval_95": [
+   0.8219,
+   0.947
+  ]
+ },
+ "round13": {
+  "answers": 684,
+  "only_its": 578,
+  "sample": 60,
+  "sample_helpful": 23
+ },
+ "passes": {
+  "same_grade": 164,
+  "same_side": 164,
+  "graded": 166
+ },
+ "by": {
+  "shelf Start here": [
+   6,
+   6
+  ],
+  "student 0": [
+   31,
+   29
+  ],
+  "kind note": [
+   96,
+   88
+  ],
+  "kind open": [
+   8,
+   5
+  ],
+  "shelf The window, part by part": [
+   9,
+   8
+  ],
+  "student 1": [
+   20,
+   19
+  ],
+  "shelf The Liyab libraries": [
+   5,
+   4
+  ],
+  "student 2": [
+   14,
+   12
+  ],
+  "shelf Rust from nothing, on a chip": [
+   16,
+   16
+  ],
+  "student 3": [
+   9,
+   8
+  ],
+  "student 4": [
+   21,
+   18
+  ],
+  "shelf How a microcontroller works": [
+   11,
+   9
+  ],
+  "student 5": [
+   11,
+   9
+  ],
+  "shelf Pins, buses and parts, one by one": [
+   13,
+   10
+  ],
+  "shelf The ESP32 and the internet of things": [
+   14,
+   12
+  ],
+  "shelf Async and Embassy": [
+   8,
+   8
+  ],
+  "shelf Board by board": [
+   11,
+   11
+  ],
+  "shelf Tools, and finding what is wrong": [
+   3,
+   3
+  ],
+  "shelf Writing drivers and libraries": [
+   2,
+   2
+  ],
+  "shelf Mastery": [
+   8,
+   6
+  ],
+  "kind code": [
+   1,
+   1
+  ],
+  "kind coach": [
+   1,
+   1
+  ]
+ },
+ "stops": 979,
+ "stops_that_offer": 972,
+ "notes_set_aside": 419,
+ "offered_first": 419
+}
