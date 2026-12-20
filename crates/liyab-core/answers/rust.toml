@@ -8,6 +8,8 @@
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
+# `find` holds ways by which the note is found and that it does not claim to answer. They are not
+# declared, so a question that means one of them is offered the note and not told it (Round 19).
 
 [[note]]
 id = "syntax"
@@ -206,11 +208,13 @@ see = ["integers", "overflow"]
 [[note]]
 id = "floats"
 title = "Numbers with a fraction"
-ask = "float|floats|f32|f64|decimal|fraction|floating point|decimal number|division gives zero|numbers after the point|floats on a microcontroller|should i use floats"
+ask = "float|floats|f32|f64|decimal|fraction|floating point|decimal number|numbers after the point|floats on a microcontroller|should i use floats|does my chip support floating point|floating point hardware|fpu"
+find = "division gives zero"
 points = [
     "How do I use decimal numbers in Rust?",
     "Are floats slow on a microcontroller?",
     "What is f32?",
+    "Does my chip have hardware for floats?",
 ]
 say = "f32 is a number with a fraction, such as 21.5. Many small chips have no hardware for it, so it is done in software, which is slow and takes room. Often a whole number in a smaller unit does the job: tenths of a degree, or millivolts. The Liyab libraries give such numbers for that reason."
 more = '''
@@ -220,6 +224,36 @@ println!("{}.{}", tenths / 10, tenths % 10);
 lesson = "fractions"
 manner = "count"
 see = ["integers", "division"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 has no hardware for floats: every sum on an f32 is done in software."
+source = "Espressif, ESP32-C3 Series Datasheet (RISC-V core, RV32IMC)"
+
+[[note.figures]]
+chip = "ESP32-S3"
+text = "An ESP32-S3 has hardware for f32, and does f64 in software."
+source = "Espressif, ESP32-S3 Series Datasheet (Xtensa LX7 with a single-precision FPU)"
+
+[[note.figures]]
+chip = "ESP32"
+text = "The first ESP32 has hardware for f32, and does f64 in software."
+source = "Espressif, ESP32 Series Datasheet (Xtensa LX6)"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 has no hardware for floats, and keeps fast routines for them in its ROM."
+source = "Raspberry Pi, RP2040 Datasheet, bootrom floating point library"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103 has no hardware for floats."
+source = "STMicroelectronics, DS5319 (Cortex-M3 core)"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "An STM32F411 has hardware for f32, and does f64 in software."
+source = "STMicroelectronics, DS10314 (Cortex-M4 core with FPU)"
 
 [[note]]
 id = "division"
@@ -333,11 +367,13 @@ see = ["loop", "for"]
 [[note]]
 id = "for"
 title = "for: once for each"
-ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times|loop that runs ten times|loop a number of times"
+ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times|loop that runs ten times|loop a number of times|dot dot equals|inclusive range|range with an equals sign|1 to 5 inclusive"
 points = [
     "How do I write a for loop in Rust?",
     "How do I count from 0 to 9 in Rust?",
     "How do I go through every item of an array?",
+    "What does ..= mean in a for loop?",
+    "What is the difference between .. and ..= in a range?",
 ]
 say = "for goes through a row of things one at a time. A range is written with two dots between its ends: from 0 to 10 it counts 0 to 9, and an equals sign after the dots includes the 10. Over an array or a slice it gives each item in turn, with no index to get wrong."
 more = '''
@@ -356,13 +392,14 @@ see = ["loop", "iterators", "arrays"]
 [[note]]
 id = "break"
 title = "break and continue"
-ask = "break|continue|leave a loop|exit loop|skip|stop a loop|get out of a loop|label"
+ask = "break|continue|leave a loop|exit loop|skip|stop a loop|get out of a loop|label|break out of two loops|break out of a nested loop|loop label"
 points = [
     "How do I leave a loop early?",
     "What is the difference between break and continue?",
     "Can a loop return a value in Rust?",
+    "How do I break out of two loops at once?",
 ]
-say = "break leaves the loop it is in at once. continue skips the rest of this round and starts the next. A loop can even give a value back through break, which is how you try something until it works and keep the result."
+say = "break leaves the loop it is in at once. continue skips the rest of this round and starts the next. To leave an outer loop from inside an inner one, give the outer loop a label, a tick and a name before it, and write break with that label. A loop can even give a value back through break, which is how you try something until it works and keep the result."
 more = '''
 let found = loop {
     if let Some(value) = sensor.read() {
@@ -370,6 +407,15 @@ let found = loop {
     }
     wait_ms(100);
 };
+
+// A label names the outer loop, so that break can leave both.
+'rows: for row in 0..8 {
+    for column in 0..8 {
+        if pressed(row, column) {
+            break 'rows;
+        }
+    }
+}
 '''
 lesson = "choosing-and-repeating"
 manner = "code"
@@ -447,7 +493,7 @@ see = ["return", "semicolon", "never"]
 [[note]]
 id = "never"
 title = "main never returns: -> !"
-ask = "never type|exclamation mark|arrow bang|fn main|main never returns|why does main have !|-> !|no return from main|diverging"
+ask = "never type|exclamation mark|arrow bang|fn main|main never returns|why does main have !|-> !|no return from main|diverging|exclamation mark in the return type|! after the arrow|! in fn main"
 points = [
     "What does -> ! mean on main?",
     "Why does main never return on a microcontroller?",
@@ -527,7 +573,8 @@ see = ["arrays", "borrowing", "strings"]
 [[note]]
 id = "strings"
 title = "Text: &str and String"
-ask = "string|strings|str|text|&str|String|concatenate|join text|text on a chip|char array|format text"
+ask = "string|strings|str|text|&str|String|join text|text on a chip|format text"
+find = "concatenate|char array"
 points = [
     "What is the difference between &str and String?",
     "How do I use strings on a microcontroller without a heap?",
@@ -669,7 +716,7 @@ see = ["match", "option", "state-machine"]
 [[note]]
 id = "match"
 title = "match: one arm for each case"
-ask = "match|match statement|switch|switch case|arms|pattern|patterns|underscore arm|non exhaustive patterns|case|fat arrow|=>"
+ask = "match|match statement|switch|switch case|arms|pattern|patterns|underscore arm|non exhaustive patterns|case|fat arrow|=>|underscore in match|underscore in my match"
 points = [
     "How does match work in Rust?",
     "What is the Rust version of switch?",
@@ -789,7 +836,7 @@ see = ["option", "match"]
 [[note]]
 id = "panic"
 title = "A panic: the program stops"
-ask = "panic|panicked|panic handler|program stopped|crash|what happens on panic|esp_backtrace|panic_halt|abort"
+ask = "panic|panicked|program stopped|crash|what happens on panic|abort"
 points = [
     "What is a panic in Rust?",
     "What happens on a microcontroller when the program panics?",
@@ -803,7 +850,7 @@ see = ["unwrap", "overflow", "arrays"]
 [[note]]
 id = "ownership"
 title = "Ownership: one owner for each value"
-ask = "ownership|owner|owns|moved|move|use of moved value|value used after move|borrow of moved value|give away|E0382"
+ask = "ownership|owner|owns|moved|move|use of moved value|value used after move|borrow of moved value|give away|E0382|variable moved when i pass it to a function|why does rust use ownership for pins"
 points = [
     "What is ownership in Rust?",
     "Why is my variable empty after I pass it to a function?",
@@ -905,7 +952,8 @@ see = ["generics", "embedded-hal", "derive"]
 [[note]]
 id = "generics"
 title = "Generics: one function, many types"
-ask = "generic|generics|angle brackets|type parameter|<T>|impl Trait|where clause|turbofish|template"
+ask = "generic|generics|angle brackets|type parameter|<T>"
+find = "impl Trait|where clause|turbofish|template"
 points = [
     "What are generics in Rust?",
     "How do I write one function for many types?",
@@ -930,7 +978,8 @@ see = ["traits", "embedded-hal"]
 [[note]]
 id = "closures"
 title = "Closures: a function written in place"
-ask = "closure|closures|lambda|anonymous function|vertical bars|pipe symbols|move closure|callback|Fn FnMut FnOnce"
+ask = "closure|closures|lambda|anonymous function|vertical bars|pipe symbols|move closure|callback"
+find = "Fn FnMut FnOnce"
 points = [
     "What is a closure in Rust?",
     "What does move do in front of a closure?",
@@ -948,7 +997,8 @@ see = ["iterators", "functions"]
 [[note]]
 id = "iterators"
 title = "Iterators: map, filter, sum"
-ask = "iterator|iterators|iter|map|filter|sum|collect|for each|chain|enumerate|average of an array|max of an array"
+ask = "iterator|iterators|iter|map|filter|sum|for each|average of an array|max of an array"
+find = "collect|chain|enumerate"
 points = [
     "What is an iterator in Rust?",
     "How do I use map, filter and sum?",
@@ -967,7 +1017,8 @@ see = ["for", "closures", "arrays"]
 [[note]]
 id = "modules"
 title = "Modules and use"
-ask = "module|modules|mod|use|import|include|double colon|path|namespace|prelude|bring into scope"
+ask = "module|modules|use|import|include|double colon|path|namespace|prelude|bring into scope"
+find = "mod"
 points = [
     "What does use do in Rust?",
     "What are the two colons in a path?",
@@ -1025,7 +1076,8 @@ see = ["crates", "attributes"]
 [[note]]
 id = "macros"
 title = "Macros: the words with a !"
-ask = "macro|macros|exclamation mark after name|println!|vec!|macro_rules|what does the ! mean|bang"
+ask = "macro|macros|exclamation mark after name|println!|what does the ! mean|bang"
+find = "vec!|macro_rules"
 points = [
     "What is a macro in Rust?",
     "Why does println have an exclamation mark?",
@@ -1039,7 +1091,8 @@ see = ["format", "attributes"]
 [[note]]
 id = "attributes"
 title = "Attributes: #[...]"
-ask = "attribute|attributes|hash bracket|#[derive]|#[entry]|#![no_std]|#[allow]|cfg|annotation|pound sign"
+ask = "attribute|attributes|hash bracket|#[derive]|#[entry]|#![no_std]|#[allow]|annotation|pound sign"
+find = "cfg"
 points = [
     "What does #[...] mean in Rust?",
     "What is an attribute in Rust?",
@@ -1074,13 +1127,14 @@ see = ["traits", "format", "copy-clone"]
 [[note]]
 id = "entry"
 title = "#[entry]: where the chip starts"
-ask = "entry|#[entry]|entry point|where does the program start|main function|no_main|setup function|start of program"
+ask = "entry|#[entry]|entry point|where does the program start|main function|no_main|setup function|start of program|why no_main|no_std and no_main"
 points = [
     "What does #[entry] mean?",
     "Where does the program start on a microcontroller?",
     "Where does Arduino setup and loop code go in Rust?",
+    "What does no_main mean?",
 ]
-say = "When a chip gets power it runs a little startup code that readies memory, and then jumps to one function. The word entry, in square brackets after a hash, marks that function. It is main by custom, and it must never return. What an Arduino sketch puts in setup goes at its top, and what it puts in loop goes inside the loop."
+say = "When a chip gets power it runs a little startup code that readies memory, and then jumps to one function. The word entry, in square brackets after a hash, marks that function. It is main by custom, and it must never return. The line no_main at the top says that there is no ordinary main for an operating system to start, and entry takes its place. What an Arduino sketch puts in setup goes at its top, and what it puts in loop goes inside the loop."
 lesson = "your-first-light"
 manner = "chip"
 see = ["never", "no-std", "arduino-sketch"]
@@ -1088,14 +1142,17 @@ see = ["never", "no-std", "arduino-sketch"]
 [[note]]
 id = "no-std"
 title = "#![no_std]: no operating system"
-ask = "no_std|no std|#![no_std]|standard library|std|core|alloc|can't find crate for std|E0463|bare metal|without std"
+ask = "no_std|no std|#![no_std]|standard library|std|core|can't find crate for std|E0463|bare metal|without std|crates from crates.io on a microcontroller|use std like normal"
+find = "alloc"
 points = [
     "What does #![no_std] mean?",
     "Why do embedded Rust programs use no_std?",
     "What is missing without the standard library?",
     "What is core in Rust?",
+    "What does bare metal mean?",
+    "Can I use any crate from crates.io on a microcontroller?",
 ]
-say = "The standard library of Rust expects an operating system for files, threads and memory. A chip has none, so the line no_std at the top of a sketch leaves it out. What remains is called core, and it is most of the language: numbers, slices, Option, Result, iterators. What is missing is mainly Vec and String, which the crate heapless replaces."
+say = "The standard library of Rust expects an operating system for files, threads and memory. A chip has none, so the line no_std at the top leaves it out. Running with nothing under the program is called bare metal. What remains is called core, and it is most of the language: numbers, slices, Option and Result. What is missing is mainly Vec and String, which the crate heapless replaces. A crate from the registry works on a chip only if it is no_std too."
 lesson = "your-first-light"
 manner = "chip"
 see = ["heapless", "heap", "entry"]
@@ -1103,7 +1160,8 @@ see = ["heapless", "heap", "entry"]
 [[note]]
 id = "heapless"
 title = "heapless: lists with a fixed room"
-ask = "heapless|heapless vec|vector|vec|Vec|growable list|push|dynamic array|list that grows|queue|buffer of values|format! in no_std|string formatting without std|write! to a buffer"
+ask = "heapless|heapless vec|vector|vec|Vec|growable list|push|dynamic array|list that grows|buffer of values|list without a heap|strings without a heap|no heap|list without vec"
+find = "queue"
 points = [
     "What is heapless?",
     "How do I use a Vec without a heap?",
@@ -1137,7 +1195,7 @@ see = ["heapless", "heap", "stack"]
 [[note]]
 id = "unsafe"
 title = "unsafe"
-ask = "unsafe|unsafe block|is unsafe bad|raw pointer|dereference raw pointer|why unsafe|E0133|unsafe function"
+ask = "unsafe|unsafe block|is unsafe bad|raw pointer|dereference raw pointer|why unsafe|E0133|unsafe function|unsafe to talk to hardware"
 points = [
     "What does unsafe mean in Rust?",
     "Does unsafe turn off the borrow checker?",
@@ -1151,14 +1209,16 @@ see = ["volatile", "static-mut", "registers"]
 [[note]]
 id = "static-mut"
 title = "Sharing a value with an interrupt"
-ask = "static mut|global mutable|share between interrupt and main|share data|critical section|atomic|AtomicBool|RefCell|shared variable|volatile variable|mutable static|static mut unsafe|share a variable between functions|value written once at startup"
+ask = "static mut|global mutable|share between interrupt and main|share data|atomic|AtomicBool|shared variable|mutable static|static mut unsafe"
+find = "RefCell|volatile variable|value written once at startup|share a variable between functions"
 points = [
     "How do I share a variable between an interrupt and the main loop?",
     "Why should I avoid static mut?",
     "How do I use an AtomicBool?",
     "How do I update a variable inside an interrupt?",
+    "Why is static mut unsafe?",
 ]
-say = "A value that both the main loop and an interrupt touch must be guarded, or one may see it half changed. For a single number or flag, an atomic such as AtomicBool does it with no fuss. For anything larger, a Mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mut is the thing to avoid."
+say = "A value that both the main loop and an interrupt touch must be guarded, or one may see it half changed. For a single number or flag, an atomic such as AtomicBool does it with no fuss. For anything larger, a Mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mut is the thing to avoid: every use of it is unsafe, because the compiler cannot rule out that an interrupt changes it halfway."
 more = '''
 use core::sync::atomic::{AtomicBool, Ordering};
 static PRESSED: AtomicBool = AtomicBool::new(false);
@@ -1174,7 +1234,7 @@ see = ["interrupts", "unsafe", "async-mutex"]
 [[note]]
 id = "comments"
 title = "Comments"
-ask = "comment|comments|two slashes|doc comment|three slashes|documentation|comment out|notes in code"
+ask = "comment|comments|two slashes|doc comment|three slashes|comment out|notes in code"
 points = [
     "How do I write a comment in Rust?",
     "What is a doc comment?",
@@ -1200,7 +1260,8 @@ see = ["comments", "constants"]
 [[note]]
 id = "numbers-written"
 title = "Writing numbers: hex, binary, underscores"
-ask = "0x|0b|binary literal|underscore in number|number literal|suffix|500u32|octal|write a number in hex"
+ask = "0x|0b|binary literal|underscore in number|number literal|suffix|500u32|write a number in hex"
+find = "octal"
 points = [
     "How do I write a hexadecimal number in Rust?",
     "How do I write a binary number in Rust?",
@@ -1220,7 +1281,7 @@ see = ["bits", "hex-binary"]
 [[note]]
 id = "bits"
 title = "Working on single bits"
-ask = "bit|bits|set a bit|clear a bit|toggle a bit|test a bit|bit mask|mask|bitwise|shift|shift left|and or xor|bit manipulation|flip a bit|flip one bit|one bit|clear one bit"
+ask = "bit|bits|set a bit|clear a bit|toggle a bit|test a bit|bit mask|mask|bitwise|shift|shift left|and or xor|bit manipulation|flip a bit|flip one bit|one bit|clear one bit|or operator on bits|and operator on bits|bitwise or|bitwise and|turn one bit on|difference between and and or for bits"
 points = [
     "How do I set a single bit?",
     "How do I clear a bit?",
@@ -1241,7 +1302,8 @@ see = ["numbers-written", "registers", "hex-binary"]
 [[note]]
 id = "type-inference"
 title = "Why a type is sometimes asked for"
-ask = "type annotations needed|cannot infer type|E0282|E0283|infer|inference|turbofish|specify type|consider giving a type"
+ask = "type annotations needed|cannot infer type|E0282|E0283|infer|inference|specify type|consider giving a type"
+find = "turbofish"
 points = [
     "Why does Rust ask me to write a type?",
     "Why does the compiler say type annotations needed?",
@@ -1328,11 +1390,12 @@ see = ["future", "executor", "blocking"]
 [[note]]
 id = "future"
 title = "What a future is"
-ask = "future|futures|pending|ready|lazy|what does await do|what is a future|state machine async"
+ask = "future|futures|pending|ready|lazy|what does await do|what is a future|state machine async|forgot await|why do i need await|without await nothing happens|need to use await"
 points = [
     "What is a future in Rust?",
     "Why does calling an async function do nothing?",
     "What does await do?",
+    "Why do I need to write await?",
 ]
 say = "A future is work that is not finished yet. Calling an async function does nothing by itself: it hands you a future. await runs it, and pauses your function whenever the future says it is not ready. Underneath, the compiler turns each async function into a small machine that remembers where it stopped."
 lesson = "what-a-future-is"
@@ -1342,14 +1405,15 @@ see = ["async", "executor"]
 [[note]]
 id = "executor"
 title = "The executor and its tasks"
-ask = "executor|spawner|spawn|spawn a task|task|tasks|#[embassy_executor::task]|scheduler|run tasks|background task"
+ask = "executor|spawner|spawn|spawn a task|task|tasks|#[embassy_executor::task]|scheduler|run tasks|background task|waker|task that never awaits|long loop in a task"
 points = [
     "What is an executor?",
     "How are async tasks run?",
     "What does spawn do?",
     "Why does one task hold up all the others?",
+    "What is a waker?",
 ]
-say = "The executor is the loop that runs tasks: it wakes each one when what it awaits is ready, and sleeps the processor when none is. A task is an async function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up."
+say = "The executor is the loop that runs tasks: it wakes each one when what it awaits is ready, and sleeps the processor when none is. A task leaves a waker with whatever it waits for: a handle by which a timer or an interrupt tells the executor to run that task again. A task is an async function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up."
 lesson = "two-things-at-once"
 manner = "idea"
 see = ["async", "blocking", "channels"]
@@ -1357,7 +1421,8 @@ see = ["async", "blocking", "channels"]
 [[note]]
 id = "blocking"
 title = "Blocking: waiting that holds everything up"
-ask = "blocking|block|delay in async|busy wait|blocking delay|why does my task stop|other task does not run|freeze|hang"
+ask = "blocking|block|delay in async|busy wait|blocking delay|why does my task stop|other task does not run"
+find = "freeze|hang"
 points = [
     "What is a blocking wait?",
     "Why should I not use a blocking delay in an async task?",
@@ -1388,7 +1453,8 @@ see = ["async", "async-mutex", "executor"]
 [[note]]
 id = "async-mutex"
 title = "A mutex: one at a time"
-ask = "mutex|lock|shared bus|share a peripheral between tasks|two tasks one bus|guard|deadlock"
+ask = "mutex|lock|shared bus|two tasks one bus"
+find = "deadlock|guard"
 points = [
     "What is a mutex?",
     "How do two tasks share an I2C bus?",
@@ -1402,11 +1468,13 @@ see = ["channels", "static-mut", "i2c"]
 [[note]]
 id = "embedded-hal"
 title = "embedded-hal: one driver, every chip"
-ask = "embedded-hal|embedded hal|driver|portable driver|write a driver|sensor crate|generic driver|hardware abstraction|generics with hal structs|hal traits"
+ask = "embedded-hal|embedded hal|driver|portable driver|sensor crate|generic driver|hardware abstraction|generics with hal structs|hal traits"
+find = "write a driver"
 points = [
     "What is embedded-hal?",
     "How can one driver crate work on every chip?",
     "What are the embedded-hal traits?",
+    "Why do sensor drivers need embedded-hal?",
 ]
 say = "embedded-hal is a set of traits that every chip's library implements: a pin that can be set, a bus that can be written to, a delay. A driver for a sensor is written against those traits alone, so the same driver crate works on an ESP32, an RP2040 and an STM32."
 lesson = "traits"
@@ -1453,3 +1521,287 @@ const STATUS: *mut u32 = 0x6000_4000 as *mut u32;   // a fixed address: a raw po
 lesson = "the-memory-map"
 manner = "code"
 see = ["static-mut", "constants", "static-lifetime"]
+
+[[note]]
+id = "panic-handler"
+title = "The panic handler a program must have"
+ask = "panic handler|panic_handler|#[panic_handler]|panic handler missing|panic_handler function required|panic handler not found|write a panic handler|forget the panic handler|duplicate lang item panic_impl|two panic handlers|why is a panic handler required|panic_halt|esp_backtrace"
+points = [
+    "Why does a no_std program need a panic handler?",
+    "How do I write a panic handler?",
+    "How do I fix panic_handler function required but not found?",
+    "What does duplicate lang item panic_impl mean?",
+    "What happens if I forget the panic handler?",
+]
+say = "Every program must say what happens on a panic. The standard library says it for a computer, so a program without it has to bring its own: one function marked as the panic handler, which never returns. Most programs take it from a crate with one line of use: one crate halts, another prints where it happened first. With none, the build says that the panic handler is required. With two, it says that the item is a duplicate. The Liyab libraries bring one."
+more = '''
+use core::panic::PanicInfo;
+
+#[panic_handler]
+fn panic(_info: &PanicInfo) -> ! {
+    loop {}
+}
+
+// Or take one from a crate, and write none yourself:
+// use panic_halt as _;       // halts
+// use esp_backtrace as _;    // prints where, then halts (ESP32)
+'''
+lesson = "lab-panic-policy"
+manner = "code"
+see = ["panic", "no-std", "entry"]
+
+[[note]]
+id = "peripherals-once"
+title = "Taking the peripherals of the chip, once"
+ask = "peripherals take|peripherals::take|take returns none|take twice|can only call take once|peripherals struct|what does take do|init twice|peripheral already taken|peripheral already in use|take the peripherals"
+points = [
+    "What does Peripherals take do?",
+    "Why can I take the peripherals only once?",
+    "Why does take return None the second time?",
+    "How do I use a peripheral in two places?",
+]
+say = "The chip has one of each peripheral: one of each timer, one of each bus, one of each pin. The library of the chip hands them all over once, as one value with a field for each, at the top of main: with take, or with its init function. A second take gives None, because two owners of one timer would fight over it. So take them once, and hand each field on to the driver that needs it. To use one in two places, lend it, or share it behind a mutex."
+more = '''
+let peripherals = esp_hal::init(esp_hal::Config::default());
+let led = Output::new(peripherals.GPIO8, Level::Low, OutputConfig::default());
+// peripherals.GPIO8 has moved into led, and cannot be taken again.
+'''
+lesson = "lab-singletons"
+manner = "code"
+see = ["ownership", "peripheral", "pin-one-owner"]
+
+[[note]]
+id = "pin-one-owner"
+title = "A pin used twice"
+ask = "use a pin twice|pin used twice|same pin in two places|pin moved|use of moved value pin|pin already used|pin has one owner|peripheral ownership|pass a peripheral around|pin errors when moving|error when i use the pin twice"
+points = [
+    "Why does the compiler stop me from using a pin twice?",
+    "What does use of moved value mean for a pin?",
+    "How do I use the same pin in two parts of my program?",
+    "Why does a pin have one owner?",
+]
+say = "A pin is a value with one owner. Making an output from it moves the pin into that output, and the name it was taken from is empty from then on. Asking for the same pin again, for a second driver or in a second task, is the error use of moved value: the compiler keeps two parts of a program from driving one wire. Make the driver once, and pass it to the function that needs it. For two tasks, give it to one and send that task messages."
+more = '''
+let led = Output::new(peripherals.GPIO8, Level::Low, OutputConfig::default());
+// error[E0382]: use of moved value: `peripherals.GPIO8`
+let again = Output::new(peripherals.GPIO8, Level::Low, OutputConfig::default());
+'''
+lesson = "who-owns-the-pin"
+manner = "fix"
+see = ["ownership", "peripherals-once", "one-pin-two-tasks"]
+
+[[note]]
+id = "interrupts-held-off"
+title = "A critical section"
+ask = "critical section|critical_section|critical section with|disable interrupts|interrupt free|cost of a critical section|turn interrupts off|what is a critical section"
+points = [
+    "What is a critical section?",
+    "Why do I need a critical section for shared data?",
+    "What does a critical section cost?",
+    "Why must a critical section be short?",
+]
+say = "A critical section is a short stretch of a program during which interrupts are held off, so that nothing can cut in while a shared value is changed. The function with, of the crate critical-section, runs a closure that way, and a Mutex of that crate gives its value only inside one. Its price is time: while it lasts no interrupt is served, so everything else waits. Keep it to a few lines: copy the value out, and do the long work outside."
+more = '''
+static COUNT: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
+
+critical_section::with(|cs| {
+    let count = COUNT.borrow(cs);
+    count.set(count.get() + 1);
+});
+'''
+lesson = "lab-critical-duration"
+manner = "code"
+see = ["static-mut", "interrupts", "async-mutex"]
+
+[[note]]
+id = "globals"
+title = "Why not just a global variable?"
+ask = "global variable to share data|why not a global variable|global variables like in c|global variables like in python|cannot use a global variable|share data without global variables|global for my sensor data|why cant i just use a global|global variable between tasks"
+points = [
+    "Why can I not just use a global variable in Rust?",
+    "How do I share data without a global variable?",
+    "Can I use a global variable to share data between tasks?",
+    "What do I use in place of a global variable?",
+]
+say = "In C and in Python a global variable is the easy way to share a value. In Rust a global that changes is a static mut, and every use of it is unsafe, because an interrupt or another task could change it halfway through. So Rust makes you say who may touch a value. Hand it to the function that needs it. For a number or a flag that an interrupt shares, use a static atomic. For anything larger use a static Mutex, and between async tasks a channel or a signal."
+lesson = "const-and-static"
+manner = "idea"
+see = ["static-mut", "constants", "channels"]
+
+[[note]]
+id = "one-pin-two-tasks"
+title = "Sharing a pin or a driver between tasks"
+ask = "share a pin between two tasks|share a peripheral between tasks|share resources between tasks|share a button between two tasks|two tasks one pin|share a driver between tasks|two tasks use the same pin|share hardware between tasks"
+points = [
+    "How do I share a pin between two tasks?",
+    "How do two tasks use the same peripheral?",
+    "Should one task own a peripheral?",
+    "How do I share a driver between tasks in Embassy?",
+]
+say = "A pin or a driver has one owner, so two tasks cannot both simply hold it. The plain way is to give it to one task, and let the others ask that task through a channel or a signal: one task owns the light, and the rest send it commands. When two tasks really must use the same thing, such as one bus with two sensors on it, put it in a static Mutex of the async kind, and let each task lock it for the moment that it needs it."
+lesson = "lab-owner-task"
+manner = "code"
+see = ["channels", "async-mutex", "bus-for-two"]
+
+[[note]]
+id = "mutex-or-channel"
+title = "A mutex, a channel or a signal?"
+ask = "mutex or channel|mutex vs channel|channel vs mutex|channel or signal or mutex|when to use a channel|when to use a mutex|mutex instead of a channel|difference between a mutex and a channel|channel or mutex"
+points = [
+    "Should I use a mutex or a channel?",
+    "What is the difference between a mutex and a channel?",
+    "When is a signal better than a channel?",
+]
+say = "The difference between a channel and a mutex is in what happens to the value. A channel hands it over: the sender is done with it, and the receiver owns it. A mutex keeps one thing in place, and tasks take turns at it. Use a channel to tell another task something, such as a reading, and a signal when only the newest value counts. Use a mutex for a thing that cannot be handed about, such as a bus. When in doubt, take a channel."
+lesson = "a-mutex-that-waits"
+manner = "idea"
+see = ["channels", "async-mutex", "one-pin-two-tasks"]
+
+[[note]]
+id = "timeout"
+title = "Not waiting for ever: a timeout"
+ask = "timeout|with_timeout|stop a task that takes too long|give up waiting|wait at most|cancel a task|cancel a future|sensor never answers|stop waiting after a while|add a timeout"
+points = [
+    "How do I add a timeout to an await?",
+    "How do I stop waiting when a sensor never answers?",
+    "How is async work cancelled?",
+    "What does with_timeout give back?",
+]
+say = "A task that awaits something that never comes waits for ever. with timeout, from the time crate of Embassy, takes a length of time and a piece of async work, and gives back either the result of the work or an error that says the time ran out. The work is dropped at that moment, wherever it was. That is how async work is cancelled: by no longer waiting for it. Give every wait for a sensor or for the network a timeout, and decide what to do when it runs out."
+more = '''
+match with_timeout(Duration::from_millis(500), sensor.read()).await {
+    Ok(value) => println!("{}", value),
+    Err(_) => println!("no answer in half a second"),
+}
+'''
+lesson = "timeouts"
+manner = "code"
+see = ["async", "wait-for-two", "blocking"]
+
+[[note]]
+id = "wait-for-two"
+title = "Waiting for two things: join and select"
+ask = "wait for two things|whichever comes first|button or timeout|wait for either|run two futures together|select on two things|wait for both|embassy-futures|join and select|select or join"
+points = [
+    "How do I wait for two things at once?",
+    "What is the difference between join and select?",
+    "How do I wait for a button or a timer, whichever comes first?",
+]
+say = "Two pieces of async work can be awaited together. join runs both and goes on when both are done, with both results. select runs both and goes on with whichever is done first, and drops the other. That is how a task waits for a press of a button or for five seconds, whichever comes first, and learns which of the two it was. Both come from the crate embassy-futures."
+more = '''
+match select(button.wait_for_falling_edge(), Timer::after(Duration::from_secs(5))).await {
+    Either::First(_) => println!("pressed"),
+    Either::Second(_) => println!("too late"),
+}
+'''
+lesson = "join-and-select"
+manner = "code"
+see = ["async", "timeout", "future"]
+
+[[note]]
+id = "print-no-std"
+title = "println on a chip"
+ask = "println not found|cannot find macro println|cant use println|println in no_std|print without std|println does not work|get println to work|esp-println|print without the standard library|format! in no_std|string formatting without std|write! to a buffer|why cant i use println"
+points = [
+    "Why can the compiler not find println?",
+    "How do I print without the standard library?",
+    "Which crate gives println on an ESP32?",
+    "How do I build text in memory without a heap?",
+]
+say = "println belongs to the standard library, which sends its text to a screen that a chip does not have. So a program without that library has no println until something brings one, and the compiler says that it cannot find the macro. A crate for the chip supplies it and sends the text down the USB cable: for an ESP32 that crate is esp-println. The Liyab libraries bring one for every board. Text can also be built in memory, with write on a heapless String."
+more = '''
+use esp_println::println;          // the long way, on an ESP32
+
+use core::fmt::Write;
+let mut line: heapless::String<32> = heapless::String::new();
+write!(line, "t={}", tenths).ok();  // text built in memory
+'''
+lesson = "lab-format-budget"
+manner = "code"
+see = ["no-std", "serial", "format"]
+
+[[note]]
+id = "std-or-no-std"
+title = "std on an ESP32, or not"
+ask = "std path|use std on esp32|std or no_std|esp-idf|std vs no_std|std or no std for an iot project|can i use the standard library on an esp32"
+find = "esp-idf-svc|esp-idf-hal"
+points = [
+    "Can I use the standard library on an ESP32?",
+    "What is the difference between std and no_std on an ESP32?",
+    "Should I choose std or no_std for my project?",
+    "What is esp-idf?",
+]
+say = "An ESP32 can be programmed in Rust two ways, and the difference is in what sits under the program. Without the standard library, the program is alone on the chip, on top of esp-hal: it is small, starts at once, and is what Liyab uses. With the standard library, it runs on top of the system that Espressif writes in C, called esp-idf: that brings threads, files and ready network services, and takes far more flash and far longer to build. Begin without it."
+lesson = "lab-esp-standard"
+manner = "idea"
+see = ["no-std", "long-way", "which-hal"]
+
+[[note]]
+id = "for-which-processor"
+title = "The target: which processor to build for"
+ask = "target triple|which target|rust target|rustup target add|what target for my board|which target to pick|target for the pico|target for the esp32|build target"
+find = "cross compile"
+points = [
+    "What is a target in Rust?",
+    "What is a target triple?",
+    "Which target do I pick for my board?",
+    "How do I add a target?",
+]
+say = "A target is the kind of processor that the compiler builds for. Its name is called a triple: a few short words joined by hyphens, where the first names the processor and the word none says that there is no operating system. A program built for one target does not run on another. A target is added once, with rustup target add and its name. Liyab knows the target of every board and sets it from the board you chose, so in a sketch there is nothing to pick."
+lesson = "lab-build-inputs"
+manner = "tool"
+see = ["compiler", "choose-board", "linker-memory"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 is built for the target riscv32imc-unknown-none-elf."
+source = "The rustc book, Platform Support; esp-rs, The Rust on ESP Book"
+
+[[note.figures]]
+chip = "ESP32-C6"
+text = "An ESP32-C6 is built for the target riscv32imac-unknown-none-elf."
+source = "The rustc book, Platform Support; esp-rs, The Rust on ESP Book"
+
+[[note.figures]]
+chip = "ESP32-S3"
+text = "An ESP32-S3 is built for the target xtensa-esp32s3-none-elf, with the compiler that Espressif keeps for its Xtensa chips."
+source = "esp-rs, The Rust on ESP Book"
+
+[[note.figures]]
+chip = "ESP32-S2"
+text = "An ESP32-S2 is built for the target xtensa-esp32s2-none-elf, with the compiler that Espressif keeps for its Xtensa chips."
+source = "esp-rs, The Rust on ESP Book"
+
+[[note.figures]]
+chip = "ESP32"
+text = "The first ESP32 is built for the target xtensa-esp32-none-elf, with the compiler that Espressif keeps for its Xtensa chips."
+source = "esp-rs, The Rust on ESP Book"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 is built for the target thumbv6m-none-eabi."
+source = "The rustc book, Platform Support"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103 is built for the target thumbv7m-none-eabi."
+source = "The rustc book, Platform Support"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "An STM32F411 is built for the target thumbv7em-none-eabihf."
+source = "The rustc book, Platform Support"
+
+[[note]]
+id = "host-tests"
+title = "Testing on the computer, without the chip"
+ask = "test my code without a board|unit test|cargo test for embedded|test on the pc|host test|test a driver without hardware|how do i test my code|write tests for embedded|test without the sensor"
+points = [
+    "How do I test code for a chip on my computer?",
+    "Can I use cargo test for an embedded program?",
+    "How do I test a driver without the hardware?",
+]
+say = "Most of a program for a chip is arithmetic and decisions that need no chip at all: turning a raw reading into degrees, or choosing the next state. Put that into plain functions that take numbers and give numbers, away from the pins. Those can be tested on the computer with ordinary Rust tests. Only the thin part that touches the hardware then has to be tried on the board. In Liyab, Step through also runs a sketch with no board at all."
+lesson = "lab-host-tests"
+manner = "tool"
+see = ["simulator", "functions", "debugging"]

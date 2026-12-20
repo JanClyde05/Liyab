@@ -1584,3 +1584,68 @@ a sketch, opening one, and the rest. What that left behind:
   she sees. The first form of the rule treated both alike and broke "how can I change the timing of this".
 - **Say that a result stands before it is known.** The guide of Round 18 said so, and the result was a hair worse
   than the one it was meant to better. It is reported as it is, beside Round 17's.
+
+## From the nineteenth round, 20 and 21 December 2026: the notes, read from end to end
+
+- **When the fault is in what was written, read all of it.** Rounds 17 and 18 said her misses were notes found for a
+  thing they name and do not explain. So every note was read once, 291 of them, beside its ways of being asked, its
+  points, and the 444 questions it had been found for and had not answered. A count of words could not do this work:
+  two ways in three hold a word the note never uses, because a way is how a student says it and a note is how she
+  says it. The reading found three kinds of fault, and only one of them had been looked for. *Rule: read the whole
+  of it beside the questions it met, not a sample, before writing any rule.*
+- **One list was doing two jobs.** A way of asking brought the note up, and also declared that the note answers it.
+  Taking "sd card" out of the note on SPI would lose the button. Leaving it in told students what SPI is when they
+  asked how to save a file. A second field, `find`, keeps the first job without the second. *Rule: when mending a
+  list for one purpose harms another, the list is two lists.*
+- **What students ask next is a subject of its own.** Under the note on panics stood 21 questions, most of them
+  about the handler a program must have. Under the note on const and static, 13 about why a global variable will not
+  do. A sentence added to the old note would not have answered them. Thirty-eight notes were written, and a third of
+  her note answers on the new set came from them: 109 of the 111 that were graded help.
+- **A text that says what the product lacks goes stale.** Three notes said that Liyab has no lesson on Bluetooth,
+  WebSocket and updates over the air. The lessons had been written since. *Rule: when a lesson is added, search the
+  notes for the words "no lesson".*
+- **A name is read by more than its reader.** A word of a note's id becomes a thing she knows by name when few notes
+  speak of it. A new note named `startup` made "at startup" such a thing, and "how do I flash the on-board LED a few
+  times at startup" lost its recipe. Sixteen of the new notes were renamed, and a core test now holds that 33 common
+  words are no such things. *Rule: before naming anything in a system that learns from names, find everything that
+  reads the names.*
+- **More knowledge makes the nearest note less often the right one.** With 38 notes more, four answers that had been
+  graded helpful were lost to new neighbours: the words found the new note first, the gate turned it down, and she
+  stopped. Now a note that fits, speaks of what is asked and stands by the gate answers in its place: 52 answers of
+  the new set came that way, and 41 of the 42 graded help. This was not among the mends the guide planned, and the
+  ledger and the study say so. *Rule: after adding knowledge, ask again every question whose answer was graded
+  helpful, and count what was lost before counting what was gained.*
+- **Mark the close calls while grading.** Helpful or not is one bit, and it hides how many grades lean on the
+  rubric's benefit of the doubt: a question in two parts with the main part answered, a "how do I" answered by what
+  to do without lines of a program. 29 of her 311 helpful answers were marked so. The result is 97.2% as graded,
+  92.5% with half of them against her and 88.1% with all. *Rule: put a mark beside every grade that stands on a rule
+  of the rubric, publish the marked rows, and report the result three ways.*
+- **Run the last program on the new set, and read its two scores.** Round 18's program had 87.5% on its own
+  questions and about 91% on these. The intervals overlap. Still, that difference is the best measure there is of
+  how much kinder this set or this grading may be, and it should be taken off before two rounds are compared.
+- **A sheet is not blind to the one who wrote the answers.** The order was seeded and no row said which program gave
+  it. A new note's title says it anyway to the developer who wrote the note the day before. Two passes by the same
+  reader agreed on all 400: that catches a slip and not a habit. *Rule: say in the first lines who graded and what
+  that grader knew, and ask for the one thing that cannot be made here: forty answers read by someone else.*
+- **What moved her was what she knows, not how she decides.** Round 18 mended rules, and on its new questions the
+  share did not move: 87.5% beside 86.5% for the program before it. Round 19 read and wrote notes, and on its new
+  questions she gives 419 answers where Round 18's program gives 239, with about six points more of them helpful by
+  the same grader. *Rule: when a system declines well and still falls short, look at what it knows before looking
+  again at how it decides.*
+- **A count on questions already read is no result.** Before the freeze her answers to the 1,618 questions of Rounds
+  17 and 18 went from 170 to 536. Of the 366 new ones 134 are questions declared by hand, and the rest were read by
+  the developer who had just mended the notes for them. On new questions the same program gives 419 where the old
+  one gives 239. *Rule: quote a development count only beside how it was made.*
+- **A count pinned in a test is a second place to change.** The first verification failed in six seconds:
+  `tools/test_verify.py` still expected 32 and 25 rows in two regrade files that now hold 38 and 28. It failed early
+  because the verifier tests itself first. *Rule: after adding rows to a file, search the tools for its old count
+  before a long run.*
+- **A check reads its inputs when it starts.** The audit of the earlier field answers takes nine minutes. The
+  regrade rows and the hashes pinned in the tools were written after it had ended, and it was run again before the
+  verification. *Rule: change nothing that a running check reads. Let it end, change, and run it again.*
+- **A test that fails only on a busy machine is still saying something.**
+  `a_monitor_that_is_closed_has_let_go_of_its_port` failed twice while her voice was being recorded or packed beside
+  the tests. Closing a monitor waits at most 600 ms for the port, and that wait ran out. On a student's slow
+  computer an upload straight after the monitor could meet the same thing. Nothing was changed, because the program
+  was about to be frozen. *Rule: before calling a timing test touchy, read the bound it rests on and write down what
+  that bound means for a user.*

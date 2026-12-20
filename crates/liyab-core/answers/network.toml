@@ -8,6 +8,8 @@
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
+# `find` holds ways by which the note is found and that it does not claim to answer. They are not
+# declared, so a question that means one of them is offered the note and not told it (Round 19).
 
 [[note]]
 id = "wifi"
@@ -59,13 +61,14 @@ see = ["ssid-password", "wifi", "rssi"]
 [[note]]
 id = "access-point"
 title = "The board as its own network"
-ask = "access point mode|ap mode|soft ap|board makes its own wifi|hotspot from esp32|no router|setup network|captive portal"
+ask = "access point mode|ap mode|soft ap|board makes its own wifi|hotspot from esp32|no router|setup network|access point and station at once|ap and station together|connect to wifi without a router"
 points = [
     "How do I make the ESP32 its own Wi-Fi network?",
     "What is an access point?",
     "How do devices let you type in the Wi-Fi password the first time?",
+    "Can a board be an access point and join a network at once?",
 ]
-say = "A board can make a network of its own instead of joining one: it is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time."
+say = "A board can make a network of its own instead of joining one: it is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time. A board can also do both at once: be an access point and join a network, on one channel."
 lesson = "joining-wifi"
 manner = "radio"
 see = ["wifi", "web-server"]
@@ -73,13 +76,15 @@ see = ["wifi", "web-server"]
 [[note]]
 id = "ip-address"
 title = "IP addresses and DHCP"
-ask = "ip|ip address|dhcp|static ip|address of the board|192.168|find the board on the network|gateway|subnet"
+ask = "ip|ip address|dhcp|static ip|address of the board|192.168|find the board on the network"
+find = "gateway|subnet"
 points = [
     "What is an IP address?",
     "What is DHCP?",
     "How do I find the IP address of my board?",
+    "How do I give my board a static IP address?",
 ]
-say = "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins, by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has one: that is what you type into a browser to reach it."
+say = "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins, by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has one: that is what you type into a browser to reach it. A static address is one you write into the program instead: choose it inside the range of the router and outside what the router hands out, or two devices clash."
 lesson = "joining-wifi"
 manner = "radio"
 see = ["wifi", "dns", "ports-network"]
@@ -100,7 +105,8 @@ see = ["ip-address", "http", "tcp-udp"]
 [[note]]
 id = "tcp-udp"
 title = "TCP and UDP"
-ask = "tcp|udp|socket|difference between tcp and udp|connection|packet|datagram|reliable|stream"
+ask = "tcp|udp|difference between tcp and udp|connection|packet|datagram|reliable|stream"
+find = "socket"
 points = [
     "What is the difference between TCP and UDP?",
     "Should I use TCP or UDP?",
@@ -128,14 +134,21 @@ see = ["tcp-udp", "ip-address"]
 [[note]]
 id = "http"
 title = "HTTP"
-ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client|send data to a server|post sensor data|http request from esp32"
+ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client|send data to a server|post sensor data|http request from esp32|raw http get request|get request by hand|get request without a library"
 points = [
     "What is HTTP?",
     "What is the difference between GET and POST?",
     "What does status 404 mean?",
     "What is an API?",
+    "What does a raw HTTP GET request look like?",
 ]
 say = "HTTP is how a page is asked for: the client sends a few lines of text that name the page, and the server answers with a status, such as 200 for found or 404 for not found, some headers, and the page. GET asks for something and POST sends something. An API is the same exchange with data in place of a page."
+more = '''
+// A whole GET request, as it goes over TCP. An empty line ends it.
+GET /index.html HTTP/1.1
+Host: example.com
+Connection: close
+'''
 lesson = "http-by-hand"
 manner = "radio"
 see = ["https", "web-server", "json"]
@@ -191,15 +204,16 @@ points = [
     "What is the difference between HTTP and a WebSocket?",
     "How can a board push readings to a web page?",
 ]
-say = "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment: a board can push each new reading to a page with no asking. Liyab has no lesson that builds one yet. The web server and the lessons on TCP are the ground it stands on."
-lesson = "a-web-server"
+say = "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment: a board can push each new reading to a page with no asking. It begins as an HTTP request that asks for an upgrade, and after that carries messages in small frames. The lessons on WebSocket build one, and draw a live graph with it."
+lesson = "lab-ws-open"
 manner = "radio"
 see = ["http", "web-server", "mqtt"]
 
 [[note]]
 id = "mqtt"
 title = "MQTT"
-ask = "mqtt|broker|publish|subscribe|topic|mosquitto|iot protocol|qos|retain|send sensor data to cloud|home assistant|send data with mqtt|mqtt from esp32|aws iot|mqtt client|mqtt broker vs server|is a broker a server"
+ask = "mqtt|broker|publish|subscribe|topic|iot protocol|send sensor data to cloud|home assistant|send data with mqtt|mqtt from esp32|mqtt client|mqtt broker vs server|is a broker a server"
+find = "mosquitto|aws iot"
 points = [
     "What is MQTT?",
     "What is an MQTT broker?",
@@ -245,16 +259,22 @@ see = ["timers", "wifi"]
 [[note]]
 id = "esp-now"
 title = "ESP-NOW"
-ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link"
+ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link|esp-now with wifi|esp-now range|esp-now and wifi at the same time"
 points = [
     "What is ESP-NOW?",
     "How do two ESP32 boards talk without a router?",
     "How long can an ESP-NOW message be?",
+    "Can ESP-NOW run together with Wi-Fi?",
+    "How far does ESP-NOW reach?",
 ]
-say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel. It suits sensors that report to one hub."
+say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel: a board that is also joined to Wi-Fi sends on the channel of its router, so its partners must use that one. It reaches about as far as Wi-Fi does. It suits sensors that report to one hub."
 lesson = "boards-that-talk"
 manner = "radio"
 see = ["mac-address", "wifi", "ble"]
+
+[[note.figures]]
+text = "ESP-NOW reaches about 200 meters between two boards in the open, by Espressif's own figure. Walls and other radios cut that down to the tens of meters of Wi-Fi."
+source = "Espressif, ESP-NOW solution page (200 meters in open space at up to +21 dBm)"
 
 [[note]]
 id = "mac-address"
@@ -274,21 +294,23 @@ see = ["esp-now", "ip-address"]
 [[note]]
 id = "ble"
 title = "Bluetooth Low Energy"
-ask = "bluetooth|ble|bluetooth low energy|gatt|advertise|phone app bluetooth|beacon|characteristic|classic bluetooth"
+ask = "bluetooth|ble|bluetooth low energy|gatt|advertise|phone app bluetooth|characteristic"
+find = "classic bluetooth|beacon"
 points = [
     "What is Bluetooth Low Energy?",
     "Can my board use Bluetooth?",
     "What is a BLE characteristic?",
 ]
-say = "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. These chips have the radio for it. Liyab has no lesson on it yet, and it says so on the shelf of what is to come."
-lesson = "the-esp32-family"
+say = "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. Most chips of the ESP32 family have the radio for it, and the lessons on it go from advertising to notifying a phone."
+lesson = "lab-ble-roles"
 manner = "radio"
 see = ["esp-now", "wifi"]
 
 [[note]]
 id = "lora"
 title = "LoRa: far and slow"
-ask = "lora|lorawan|long range|kilometers|sx1276|rfm95|far away sensor|range of wifi|long range wireless|send data over kilometers|long distance wireless"
+ask = "lora|long range|kilometers|sx1276|rfm95|far away sensor|range of wifi|long range wireless|send data over kilometers|long distance wireless"
+find = "lorawan"
 points = [
     "What is LoRa?",
     "How far can LoRa reach?",
@@ -301,7 +323,8 @@ see = ["spi", "esp-now", "sleep"]
 [[note]]
 id = "rssi"
 title = "Signal strength"
-ask = "rssi|signal strength|dbm|weak signal|range|how strong is the wifi|antenna|bars"
+ask = "rssi|signal strength|dbm|weak signal|range|how strong is the wifi|bars"
+find = "antenna"
 points = [
     "What is RSSI?",
     "What is a good Wi-Fi signal strength?",
@@ -315,7 +338,8 @@ see = ["wifi-fails", "wifi"]
 [[note]]
 id = "wifi-power"
 title = "Wi-Fi and the battery"
-ask = "wifi power consumption|wifi battery|radio current|esp32 battery life wifi|modem sleep|turn off wifi"
+ask = "wifi power consumption|wifi battery|radio current|esp32 battery life wifi|turn off wifi"
+find = "modem sleep"
 points = [
     "How much power does Wi-Fi use?",
     "How do I run a Wi-Fi board on a battery?",
@@ -334,8 +358,10 @@ points = [
     "What is an OTA update?",
     "Can Liyab upload a program over Wi-Fi?",
     "How does updating over the air work?",
+    "What happens when an update over the air fails?",
 ]
-say = "Over the air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. Liyab uploads over USB only for now, and has no lesson on this yet."
+say = "Over the air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. If the new one will not start, a careful design goes back to the old. Liyab itself uploads over USB only, and a lesson shows how an update over Wi-Fi is put together."
+lesson = "lab-update-ota"
 manner = "radio"
 see = ["upload", "security"]
 
@@ -377,3 +403,104 @@ say = "A dashboard service keeps what your board sends and draws it. Most take a
 lesson = "mqtt-a-sensor-that-reports"
 manner = "radio"
 see = ["mqtt", "http", "security"]
+
+[[note]]
+id = "captive-portal"
+title = "A captive portal"
+ask = "captive portal|what is a captive portal|page opens by itself when i join|sign in window on the phone|portal page|setup page of the board|how does a captive portal catch the phone"
+points = [
+    "What is a captive portal?",
+    "How does a captive portal open by itself on a phone?",
+    "Why does no setup page open when I join the board's network?",
+]
+say = "A captive portal is the page that opens by itself when a phone joins a network. On joining, the phone asks for a test page on the internet. A board that is an access point answers every name the phone looks up with its own address, so the test lands on the board, which sends back its own page. The phone sees that this is not the internet, and shows the page as a sign-in window. If no window opens, type the address of the board."
+lesson = "lab-portal-flow"
+manner = "radio"
+see = ["access-point", "dns", "wifi-credentials"]
+
+[[note]]
+id = "wifi-credentials"
+title = "Keeping the Wi-Fi password on the board"
+ask = "save my wifi password|save wifi credentials|wifi password after reset|store the wifi password|credentials disappear when i reset|change the wifi password from my phone|remember the wifi network|wifi settings in flash"
+points = [
+    "How do I save my Wi-Fi password on the board?",
+    "Why does my board forget the Wi-Fi password after a reset?",
+    "How do I change the Wi-Fi password without a new upload?",
+]
+say = "A sketch with the name and the password written in it works, and must never be shared as it is. A finished device keeps them in the part of its flash that is set aside for settings. The first time, or when joining fails, it starts as an access point with a small page where you type them in from a phone. It saves them, restarts, and joins. They stay through resets and power cuts, until a new program erases that part of the flash."
+lesson = "lab-settings-nvs"
+manner = "radio"
+see = ["ssid-password", "captive-portal", "eeprom"]
+
+[[note]]
+id = "mqtt-more"
+title = "MQTT: QoS, retain and the last will"
+ask = "qos|last will|mqtt last will|mqtt qos|quality of service|retained message|mqtt reconnect|what is a last will in mqtt|mqtt retain"
+find = "mqtt keep alive"
+points = [
+    "What is QoS in MQTT?",
+    "What is a retained message in MQTT?",
+    "What is a last will in MQTT?",
+    "What should a device do when it loses the broker?",
+]
+say = "In MQTT, the quality of service, QoS, says how hard a message is tried: at 0 it is sent once, at 1 it is repeated until the broker confirms it, so it may come twice, and at 2 it comes exactly once. Retain makes the broker keep the last message of a topic for whoever subscribes later. A last will is a message that the broker sends out for a device that dropped off without saying goodbye. A device that loses the broker connects and subscribes again."
+lesson = "lab-mqtt-will"
+manner = "radio"
+see = ["mqtt", "tcp-udp", "wifi-fails"]
+
+[[note]]
+id = "mdns"
+title = "mDNS: reaching the board by name"
+ask = "mdns|reach my board by name|give my board a name|dot local|hostname of the board|find the board by name|name on my network|board.local"
+points = [
+    "How do I reach my board by a name and not an address?",
+    "What is mDNS?",
+    "What is a name that ends in dot local?",
+]
+say = "mDNS lets a device answer to a name of its own on the local network, such as board dot local, with no name server. Whoever looks for the name asks every device nearby at once, and the one that owns it answers with its address. Phones and computers understand it, so a browser can open the board by its name and not by a number that may change. It works inside one network only, and not across the internet."
+lesson = "lab-local-name"
+manner = "radio"
+see = ["dns", "ip-address", "web-server"]
+
+[[note]]
+id = "ble-gap-gatt"
+title = "BLE: who advertises, who connects, and GATT"
+ask = "gap and gatt|gatt|peripheral role|central and peripheral|ble service|uuid|ble notify|ble roles|read a characteristic|ble central"
+points = [
+    "What are GAP and GATT?",
+    "What is the difference between a central and a peripheral in BLE?",
+    "What is a UUID in BLE?",
+    "What does notify do on a BLE characteristic?",
+]
+say = "A Bluetooth Low Energy device plays one of two roles. A peripheral advertises: it sends out its name a few times a second, and waits. A central, often a phone, scans, picks a peripheral and connects. That first half is called GAP. From then on GATT says how the data is laid out: services, each holding characteristics, each named by a long number called a UUID. A characteristic can be read, written, or set to notify, which sends each new value by itself."
+lesson = "lab-ble-roles"
+manner = "radio"
+see = ["ble", "ble-nothing", "coexist"]
+
+[[note]]
+id = "ble-nothing"
+title = "When the phone does not find the board"
+ask = "phone cannot find the board|phone does not see the board bluetooth|ble device not showing|advertising not showing up on my phone|bluetooth not found|board not in bluetooth list|cannot see my ble device|nrf connect"
+points = [
+    "Why does my phone not see my BLE board?",
+    "Why is my BLE advertising not showing up?",
+    "Which app shows BLE devices?",
+]
+say = "A phone often does not list a Bluetooth Low Energy board in its own Bluetooth settings, which are for headphones and the like. Look with a scanner app made for it, such as nRF Connect. If the board is not there either, check that it is advertising, that the advertisement says it can be connected to, and that nothing is connected to it already: most boards stop advertising while a phone is connected. Then move closer, and restart the board."
+lesson = "lab-ble-advertise"
+manner = "fix"
+see = ["ble", "ble-gap-gatt", "rssi"]
+
+[[note]]
+id = "coexist"
+title = "Wi-Fi and Bluetooth at the same time"
+ask = "wifi and bluetooth at the same time|ble with wifi|bluetooth and wifi together|coexistence|coex|wifi and ble at once|use bluetooth while on wifi"
+points = [
+    "Can I use Wi-Fi and Bluetooth at the same time?",
+    "Why is my network slower with Bluetooth on?",
+    "Do Wi-Fi and Bluetooth share one radio on an ESP32?",
+]
+say = "An ESP32 has one radio and one antenna, so Wi-Fi and Bluetooth take turns on it, many times a second. Both work at the same time, and each gets less time on the air: expect a slower network, and Bluetooth packets that come a little late. ESP-NOW shares that radio too, and has to use the channel that the Wi-Fi is on. The library of the chip has a switch for this sharing, and it takes more memory."
+lesson = "lab-coexist"
+manner = "radio"
+see = ["ble", "wifi", "esp-now"]

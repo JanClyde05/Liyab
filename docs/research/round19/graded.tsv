@@ -1,0 +1,404 @@
+# Round 19: the 400 answers that were graded blind, twice: 320 of the 419 of the frozen program (drawn with seed
+# 19200), 40 of the 84 that Round 18's program gives and the frozen one does not give so (seed 19204), and 40 of
+# the 1,089 that only Round 13 gives (seed 19201). helpful only when both passes say so.
+# index	who	kind	voice	shelf	list of students	student	pass A	pass B	question	title of the reply
+0	frozen	note	ask/debug-probe	Start here	first	4	helpful	helpful	what is a debug probe and do i really need two boards	A debug probe
+1	frozen	note	ask/chip-and-board	Start here	first	4	helpful	helpful	what is the difference between a chip and a dev board	A chip and a board
+2	frozen	note	ask/flash-overflow	Start here	first	4	helpful	helpful	how do i fix region FLASH overflowed error	When the program does not fit
+3	frozen	note	ask/how-blink	The window, part by part	first	5	helpful	helpful	how do i blink the led	Blinking the light
+4	frozen	note	ask/errors	The window, part by part	first	5	helpful	helpful	why wont my code compile	Reading a compiler error
+5	frozen	note	ask/choose-board	The window, part by part	first	5	helpful	helpful	which board should i choose	Choosing the board
+6	frozen	note	ask/which-chip	The window, part by part	first	5	helpful	helpful	is the pico better than the stm32	ESP32, RP2040 or STM32: how they differ
+7	frozen	note	ask/print-no-std	The window, part by part	first	5	helpful	helpful	why is println not working	println on a chip
+8	frozen	note	ask/crates	The window, part by part	first	5	helpful	helpful	what is a crate	Crates and Cargo
+9	frozen	note	ask/simulator	The window, part by part	first	5	helpful	helpful	how do i step through code	Step through: a board in the window
+10	frozen	note	ask/first-build	The window, part by part	first	5	helpful	helpful	why is the build so slow	Why the first build is slow
+11	frozen	note	ask/hal-pac	The window, part by part	first	5	helpful	helpful	what is a hal	HAL, PAC and board crates
+12	frozen	note	ask/debugging	The window, part by part	first	5	helpful	helpful	how do i fix a mistake	Finding a mistake
+13	frozen	note	ask/simulator	The window, part by part	first	5	helpful	helpful	what is a debugger	Step through: a board in the window
+14	frozen	note	ask/gpio	The Liyab libraries	first	0	helpful	helpful	what is a gpio pin	GPIO: the pins
+15	frozen	note	ask/debounce	The Liyab libraries	first	0	helpful	helpful	why is my button pressing multiple times	Debouncing
+16	frozen	note	ask/unwrap	The Liyab libraries	first	0	helpful	helpful	what does unwrap do	unwrap and expect
+17	frozen	note	ask/uart	The Liyab libraries	first	0	helpful	helpful	why is the serial output garbage	UART: serial
+18	frozen	note	ask/no-std	The Liyab libraries	first	0	helpful	helpful	what does no_std mean	#![no_std]: no operating system
+19	frozen	note	ask/mutability	Rust from nothing, on a chip	first	1	helpful	helpful	how do i make a variable that i can change later	mut: a value that may change
+20	frozen	note	ask/question-mark	Rust from nothing, on a chip	first	1	helpful	helpful	what does the question mark do after a function call	The question mark
+21	frozen	note	ask/overflow	Rust from nothing, on a chip	first	2	helpful	helpful	how do i check for integer overflow	When a number gets too big
+22	frozen	note	ask/panic	Rust from nothing, on a chip	first	2	helpful	helpful	what happens when my program panics on the chip	A panic: the program stops
+23	frozen	note	ask/heapless	Rust from nothing, on a chip	first	2	helpful	helpful	how do i make a fixed size string	heapless: lists with a fixed room
+24	frozen	note	ask/casting	Rust from nothing, on a chip	first	2	helpful	helpful	what is the best way to convert types	Changing one number type to another
+25	frozen	note	ask/panic-handler	How a microcontroller works	first	3	helpful	helpful	why do i need a panic handler	The panic handler a program must have
+26	frozen	note	ask/clock	How a microcontroller works	first	3	helpful	helpful	why do i have to freeze the clocks	The clock of a chip
+27	frozen	note	ask/flash-ram	How a microcontroller works	first	3	helpful	helpful	what is the difference between flash and ram	Flash and RAM
+28	frozen	note	ask/bits	How a microcontroller works	first	3	helpful	helpful	how do i clear a bit without changing the others	Working on single bits
+29	frozen	note	ask/stack	How a microcontroller works	first	4	helpful	helpful	what is a stack overflow exactly	The stack
+30	frozen	note	ask/interrupts-held-off	How a microcontroller works	first	4	helpful	helpful	what is a critical section and why do i need one	A critical section
+31	frozen	note	ask/watchdog	How a microcontroller works	first	4	helpful	helpful	what does the watchdog actually do	The watchdog
+32	frozen	note	ask/adc	Pins, buses and parts, one by one	first	5	helpful	helpful	what is an adc exactly	ADC: measuring a voltage
+33	frozen	note	ask/led	Pins, buses and parts, one by one	first	5	helpful	helpful	why do i need a resistor for the led	An LED and its resistor
+34	frozen	note	ask/globals	Pins, buses and parts, one by one	first	5	helpful	helpful	rust says i cant use a global variable why	Why not just a global variable?
+35	frozen	note	ask/async-mutex	Pins, buses and parts, one by one	first	5	helpful	helpful	how to use a mutex for the buzzer	A mutex: one at a time
+36	frozen	note	ask/voltage-divider	Pins, buses and parts, one by one	first	5	helpful	helpful	what is a voltage divider for	A voltage divider
+37	frozen	note	ask/debounce	Pins, buses and parts, one by one	first	5	helpful	helpful	my button press is counting like 50 times	Debouncing
+38	frozen	note	ask/shift-register	Pins, buses and parts, one by one	first	0	helpful	helpful	what is a shift register and why would i need one	More outputs from three pins
+39	frozen	note	ask/ownership	Pins, buses and parts, one by one	first	0	helpful	helpful	why does the compiler say use of moved value	Ownership: one owner for each value
+40	frozen	note	ask/pull-up	Pins, buses and parts, one by one	first	0	helpful	helpful	what is a pull-up resistor and where does it go	Pull-up and pull-down
+41	frozen	note	ask/temperature	Pins, buses and parts, one by one	first	0	off	off	which sensor is better for room temperature	Measuring temperature
+42	frozen	note	ask/unwrap	Pins, buses and parts, one by one	first	0	helpful	helpful	my program panics at unwrap what does that mean	unwrap and expect
+43	frozen	note	ask/dht-reads	Pins, buses and parts, one by one	first	0	helpful	helpful	why is the timing so hard for the dht22	A DHT22 that will not read
+44	frozen	note	ask/async	Pins, buses and parts, one by one	first	1	helpful	helpful	what does async and await actually do in my code?	async and await
+45	frozen	note	ask/strip-wiring	Pins, buses and parts, one by one	first	1	helpful	helpful	how do i power the ws2812 leds from the board?	Power and wiring for an LED strip
+46	frozen	note	ask/async-mutex	The ESP32 and the internet of things	first	2	helpful	helpful	what is a mutex and do i need it?	A mutex: one at a time
+47	frozen	note	ask/ota	The ESP32 and the internet of things	first	2	helpful	helpful	how can i update my firmware over the air?	Updating over the air
+48	frozen	note	ask/watchdog	The ESP32 and the internet of things	first	5	helpful	helpful	what causes a watchdog reset and how do i prevent it?	The watchdog
+49	frozen	note	ask/blocking	Async and Embassy	first	0	helpful	helpful	how do i make my task wait without stopping everything?	Blocking: waiting that holds everything up
+50	frozen	note	ask/threads	Async and Embassy	first	0	helpful	helpful	is a task the same thing as a thread?	Threads and tasks
+51	frozen	note	ask/wait-for-two	Async and Embassy	first	0	helpful	helpful	how do i wait for a button or a timer whichever comes first?	Waiting for two things: join and select
+52	frozen	note	ask/mutex-or-channel	Async and Embassy	first	0	helpful	helpful	is it better to use a mutex or a channel to share a pin?	A mutex, a channel or a signal?
+53	frozen	note	ask/threads	Async and Embassy	first	0	helpful	helpful	how do i run two things at the same time?	Threads and tasks
+54	frozen	note	ask/mutex-or-channel	Async and Embassy	first	1	helpful	helpful	what is a channel and when should i use it instead of a mutex	A mutex, a channel or a signal?
+55	frozen	note	ask/uart	Board by board	first	2	helpful	helpful	why is my serial output just garbage	UART: serial
+56	frozen	note	ask/registers	Board by board	first	2	helpful	helpful	what is a memory mapped register	Registers
+57	frozen	note	ask/microcontroller	Board by board	first	3	helpful	helpful	What is a microcontroller exactly?	What a microcontroller is
+58	frozen	note	ask/hal-pac	Board by board	first	3	helpful	helpful	What is a HAL and do I really need it?	HAL, PAC and board crates
+59	frozen	note	ask/for-which-processor	Board by board	first	3	helpful	helpful	How do I know which target to use for my board?	The target: which processor to build for
+60	frozen	note	ask/no-std	Board by board	first	3	helpful	helpful	Why does my code say error: cannot find crate for std?	#![no_std]: no operating system
+61	frozen	note	ask/linker-memory	Board by board	first	3	helpful	helpful	What is a memory.x file and why is it needed?	memory.x: where flash and RAM are
+62	frozen	note	ask/hardfault	Board by board	first	3	helpful	helpful	What is a hard fault and why does it keep happening?	A hard fault
+63	frozen	note	ask/panic-handler	Board by board	first	3	helpful	helpful	What does the panic handler actually do?	The panic handler a program must have
+64	frozen	note	ask/optimization	Tools, and finding what is wrong	first	4	helpful	helpful	why is my binary so big for such a simple code	The size and speed of a build
+65	frozen	note	ask/hardfault	Tools, and finding what is wrong	first	4	helpful	helpful	what does a hard fault mean and how do i find it	A hard fault
+66	frozen	note	ask/hal-pac	Writing drivers and libraries	first	5	helpful	helpful	what is a hal exactly and how is it different from a pac	HAL, PAC and board crates
+67	frozen	note	ask/print-no-std	Writing drivers and libraries	first	5	helpful	helpful	what is no_std and why cant i use println in my main	println on a chip
+68	frozen	note	ask/bus-for-two	Writing drivers and libraries	first	5	helpful	helpful	how do i share an i2c bus between two different sensor drivers	Two drivers on one bus
+69	frozen	note	ask/hal-pac	Mastery	first	0	helpful	helpful	what is an svd file and where do i find one for my chip?	HAL, PAC and board crates
+70	frozen	note	ask/which-hal	Mastery	first	0	helpful	helpful	is it better to use a hal or the pac?	Which crate for which chip
+71	frozen	note	ask/never	Mastery	first	0	helpful	helpful	what does the ! mean in the function return type?	main never returns: -> !
+72	frozen	note	ask/typestate	Mastery	first	0	helpful	helpful	what is a typestate and how does it stop me from making mistakes?	Why a pin's type says what it is
+73	frozen	note	ask/flash-ram	Mastery	first	0	helpful	helpful	how much ram and flash do i have left?	Flash and RAM
+74	frozen	note	ask/no-std	Mastery	first	1	helpful	helpful	what is #![no_std] and why do i need it on my pico?	#![no_std]: no operating system
+75	frozen	note	ask/executor	Mastery	first	1	helpful	helpful	what is an executor and do i need it for a simple timer?	The executor and its tasks
+76	frozen	note	ask/peripheral	Start here	first	2	helpful	helpful	what is a peripheral and why does it have an owner	What a peripheral is
+77	frozen	note	ask/which-chip	Start here	first	2	helpful	helpful	is the pico better than the stm32 for a beginner	ESP32, RP2040 or STM32: how they differ
+78	frozen	note	ask/peripherals-once	Start here	first	2	helpful	helpful	what happens if i try to take the peripherals twice	Taking the peripherals of the chip, once
+79	frozen	note	ask/debug-probe	Start here	first	2	helpful	helpful	why do i need a debug probe instead of just a usb cable	A debug probe
+80	frozen	note	ask/add-library	The window, part by part	first	3	helpful	helpful	how do i add a new library to my sketch?	Adding a library
+81	frozen	note	ask/crates	The window, part by part	first	3	helpful	helpful	what is a crate and how do i use it?	Crates and Cargo
+82	frozen	note	ask/simulator	The window, part by part	first	3	off	off	how do i run my code on the board?	Step through: a board in the window
+83	frozen	note	ask/serial	The window, part by part	first	3	helpful	helpful	the serial monitor is blank what do i do?	The serial monitor
+84	frozen	note	ask/save-sketch	The window, part by part	first	3	helpful	helpful	how do i save my work in a new sketch?	Where sketches are kept
+85	frozen	coach	ask/coach-press	The Liyab libraries	first	4	helpful	helpful	what is the best way to debounce a button in rust?	Debounce without sleeping
+86	frozen	note	ask/flash-overflow	The Liyab libraries	first	4	helpful	helpful	why does my program say region flash overflowed?	When the program does not fit
+87	frozen	note	ask/blocking	The Liyab libraries	first	4	helpful	helpful	should i use blocking delay or async for my project?	Blocking: waiting that holds everything up
+88	frozen	note	ask/uart	The Liyab libraries	first	4	helpful	helpful	why is my serial output all garbage?	UART: serial
+89	frozen	note	ask/no-std	The Liyab libraries	first	4	helpful	helpful	why does it say cannot find crate for std?	#![no_std]: no operating system
+90	frozen	note	ask/option	Rust from nothing, on a chip	first	5	helpful	helpful	What does Option do if there is no null?	Option: a value, or nothing
+91	frozen	note	ask/question-mark	Rust from nothing, on a chip	first	5	helpful	helpful	What does the ? operator do on a Result?	The question mark
+92	frozen	note	ask/print-no-std	Rust from nothing, on a chip	first	0	helpful	helpful	why does rust say it cannot find macro println	println on a chip
+93	frozen	note	ask/panic-handler	Rust from nothing, on a chip	first	0	helpful	helpful	my program says panic handler required what does that mean	The panic handler a program must have
+94	frozen	note	ask/warnings	Rust from nothing, on a chip	first	0	helpful	helpful	how do i turn off the compiler warnings about unused variables	Warnings
+95	frozen	note	ask/flash-ram	How a microcontroller works	first	1	helpful	helpful	what is the difference between ram and flash exactly?	Flash and RAM
+96	frozen	note	ask/hal-pac	How a microcontroller works	first	1	helpful	helpful	what is a peripheral access crate and why do i need one?	HAL, PAC and board crates
+97	frozen	note	ask/volatile	How a microcontroller works	first	1	helpful	helpful	what does volatile actually do to the compiler?	Writing to an address
+98	frozen	note	ask/chip-starts	How a microcontroller works	first	1	helpful	helpful	what is the vector table and who makes it?	What happens before main
+99	frozen	note	ask/static-mut	How a microcontroller works	first	2	helpful	helpful	what is a static mut and why does it always need unsafe	Sharing a value with an interrupt
+100	frozen	note	ask/flash-overflow	How a microcontroller works	first	2	helpful	helpful	what does region FLASH overflowed mean when i try to flash	When the program does not fit
+101	frozen	note	ask/led	Pins, buses and parts, one by one	first	3	helpful	helpful	why do i need a resistor for my led	An LED and its resistor
+102	frozen	note	ask/debounce	Pins, buses and parts, one by one	first	3	helpful	helpful	how do i debounc a button properly	Debouncing
+103	frozen	note	ask/pwm	Pins, buses and parts, one by one	first	3	helpful	helpful	what is a pulse width	PWM
+104	frozen	note	ask/servo	Pins, buses and parts, one by one	first	3	helpful	helpful	can i use a servo with pwm	How a servo is told its angle
+105	frozen	note	ask/debounce	Pins, buses and parts, one by one	first	3	helpful	helpful	why is my button triggering ten times instead of once	Debouncing
+106	frozen	kit	ask/kit-dht	Pins, buses and parts, one by one	first	4	helpful	helpful	is dht22 just i2c or does it use one-wire like the ds18b20?	DHT: one data pin, not an SPI or I2C device
+107	frozen	note	ask/i2c-limits	Pins, buses and parts, one by one	first	4	helpful	helpful	how many devices can i put on one i2c bus at once?	How many parts, and how fast, on I2C
+108	frozen	note	ask/structs	The ESP32 and the internet of things	first	0	helpful	helpful	what is a struct in rust and why am i creating one for the led?	Structs: values that belong together
+109	frozen	note	ask/tcp-udp	The ESP32 and the internet of things	first	0	helpful	helpful	what is the difference between tcp and udp?	TCP and UDP
+110	frozen	note	ask/millis-pattern	The ESP32 and the internet of things	first	1	helpful	helpful	how do i blink the led without using a delay?	Doing two things without waiting
+111	frozen	note	ask/access-point	The ESP32 and the internet of things	first	1	helpful	helpful	can i use both wifi station and access point at once?	The board as its own network
+112	frozen	note	ask/coexist	The ESP32 and the internet of things	first	2	helpful	helpful	is it possible to use ble and wifi at the same time	Wi-Fi and Bluetooth at the same time
+113	frozen	note	ask/registers	The ESP32 and the internet of things	first	3	off	off	what is a memory map and why does it matter?	Registers
+114	frozen	note	ask/flash-overflow	The ESP32 and the internet of things	first	3	helpful	helpful	what does it mean when the compiler says region flash overflowed?	When the program does not fit
+115	frozen	note	ask/wait-for-two	Async and Embassy	first	4	helpful	helpful	how do i wait for both a button and a timer	Waiting for two things: join and select
+116	frozen	note	ask/timeout	Async and Embassy	first	4	helpful	helpful	how do i stop a task if it takes to long	Not waiting for ever: a timeout
+117	frozen	note	ask/one-pin-two-tasks	Async and Embassy	first	5	helpful	helpful	how can i share a led pin between two different tasks	Sharing a pin or a driver between tasks
+118	frozen	note	ask/lifetimes	Async and Embassy	first	5	helpful	helpful	why does the compiler say my variable does not live long enough	Lifetimes
+119	frozen	note	ask/static-lifetime	Async and Embassy	first	5	helpful	helpful	why does the task need to be static	'static: for the whole program
+120	frozen	note	ask/no-std	Board by board	first	0	helpful	helpful	why does rust need no_std	#![no_std]: no operating system
+121	frozen	note	ask/entry	Board by board	first	0	helpful	helpful	what does no_main mean	#[entry]: where the chip starts
+122	frozen	note	ask/gpio	Board by board	first	0	helpful	helpful	how do i use a pin as an output	GPIO: the pins
+123	frozen	note	ask/button	Board by board	first	0	helpful	helpful	how do i read a button	Reading a button
+124	frozen	note	ask/interrupts	Board by board	first	0	helpful	helpful	what is an interrupt	Interrupts
+125	frozen	note	ask/uart	Board by board	first	0	helpful	helpful	why is my serial output garbage	UART: serial
+126	frozen	note	ask/flash-overflow	Board by board	first	0	helpful	helpful	how do i fix region flash overflowed	When the program does not fit
+127	frozen	note	ask/chip-and-board	Board by board	first	0	helpful	helpful	is the rp2040 the same as the pico	A chip and a board
+128	frozen	note	ask/i2c	Board by board	first	0	helpful	helpful	how do i use i2c	I2C
+129	frozen	note	ask/microcontroller	Board by board	first	1	helpful	helpful	what is a microcontroler exactly	What a microcontroller is
+130	frozen	note	ask/entry	Board by board	first	1	helpful	helpful	what does no_main mean in my code	#[entry]: where the chip starts
+131	frozen	note	ask/debug-probe	Board by board	first	1	helpful	helpful	whats a debug probe and do i need one	A debug probe
+132	frozen	note	ask/for-which-processor	Tools, and finding what is wrong	first	2	helpful	helpful	how do i know which target i should use for my board?	The target: which processor to build for
+133	frozen	note	ask/linker-memory	Tools, and finding what is wrong	first	2	helpful	helpful	what is a linker script and why do i need it?	memory.x: where flash and RAM are
+134	frozen	note	ask/embedded-hal	Writing drivers and libraries	first	3	helpful	helpful	what is embedded-hal and why do i need it for my project?	embedded-hal: one driver, every chip
+135	frozen	note	ask/embedded-hal	Writing drivers and libraries	first	3	off	off	what is an associated type in the embedded-hal traits?	embedded-hal: one driver, every chip
+136	frozen	note	ask/panic-handler	Mastery	first	4	helpful	helpful	how do i write my own panic handler	The panic handler a program must have
+137	frozen	note	ask/linker-memory	Mastery	first	4	helpful	helpful	what is a memory.x file for	memory.x: where flash and RAM are
+138	frozen	note	ask/chip-starts	Mastery	first	4	helpful	helpful	how does the device know where to start running code	What happens before main
+139	frozen	note	ask/panic-handler	Mastery	first	4	helpful	helpful	why do i get an error saying no panic handler found	The panic handler a program must have
+140	frozen	note	ask/typestate	Mastery	first	4	helpful	helpful	what is typestate and why do i need it	Why a pin's type says what it is
+141	frozen	note	ask/breadboard	Start here	first	5	helpful	helpful	what is a breadboard for	A breadboard
+142	frozen	note	ask/print-no-std	Start here	first	5	helpful	helpful	why cant i use println like on my pc	println on a chip
+143	frozen	note	ask/panic-handler	Start here	first	5	helpful	helpful	why does my code give an error about panic_handler	The panic handler a program must have
+144	frozen	note	ask/which-chip	Start here	first	5	helpful	helpful	is the pico better than the stm32 for beginners	ESP32, RP2040 or STM32: how they differ
+145	frozen	note	ask/uart	Start here	first	5	helpful	helpful	why is my serial output all garbage characters	UART: serial
+146	frozen	note	ask/how-frame	The window, part by part	first	0	helpful	helpful	what is a sketch?	What every sketch begins with
+147	frozen	note	ask/breakpoints	The window, part by part	first	0	helpful	helpful	what is a breakpoint and how do i use it?	Stopping at a line: breakpoints
+148	frozen	code	ask/code-e0382	The Liyab libraries	first	1	helpful	helpful	the compiler says E0382 what does that mean	This value was already given away
+149	frozen	note	ask/break	Rust from nothing, on a chip	first	2	helpful	helpful	how do I break out of a loop that is inside another loop?	break and continue
+150	frozen	coach		Rust from nothing, on a chip	first	2	helpful	helpful	what is the difference between Option and Result?	Absence or an error?
+151	frozen	note	ask/match	Rust from nothing, on a chip	first	2	helpful	helpful	what does the underscore do in a match statement?	match: one arm for each case
+152	frozen	note	ask/print-no-std	Rust from nothing, on a chip	first	3	helpful	helpful	what is no_std and why cant i use println here	println on a chip
+153	frozen	note	ask/casting	Rust from nothing, on a chip	first	3	helpful	helpful	how do i convert between different integer types	Changing one number type to another
+154	frozen	note	ask/fixed-point	Rust from nothing, on a chip	first	3	helpful	helpful	how do i do math with fractions without using floats	Fractions without floats
+155	frozen	note	ask/no-std	How a microcontroller works	first	4	helpful	helpful	What does #![no_std] actually mean in my code?	#![no_std]: no operating system
+156	frozen	note	ask/print-no-std	How a microcontroller works	first	4	helpful	helpful	How come I cant use println in my project?	println on a chip
+157	frozen	note	ask/volatile	How a microcontroller works	first	4	helpful	helpful	How do I write to a memory address directly in Rust?	Writing to an address
+158	frozen	note	ask/volatile	How a microcontroller works	first	4	helpful	helpful	Why do I have to use volatile with registers?	Writing to an address
+159	frozen	note	ask/pin-one-owner	How a microcontroller works	first	4	helpful	helpful	How do I take ownership of a peripheral?	A pin used twice
+160	frozen	note	ask/hardfault	How a microcontroller works	first	4	helpful	helpful	Why do I get a hard fault at start?	A hard fault
+161	frozen	note	ask/flash-overflow	How a microcontroller works	first	4	helpful	helpful	My code says region FLASH overflowed what does that mean?	When the program does not fit
+162	frozen	note	ask/never	How a microcontroller works	first	4	helpful	helpful	Why is my function return type !?	main never returns: -> !
+163	frozen	note	ask/hardfault	How a microcontroller works	first	5	helpful	helpful	why does my code get a hard fault at start	A hard fault
+164	frozen	note	ask/linker-memory	How a microcontroller works	first	5	helpful	helpful	how do i read the memory map	memory.x: where flash and RAM are
+165	frozen	note	ask/bootloader	How a microcontroller works	first	5	helpful	helpful	what does the bootloader do before my code runs	Do I have to write a bootloader?
+166	frozen	note	ask/static-mut	How a microcontroller works	first	5	helpful	helpful	is it safe to use static mut	Sharing a value with an interrupt
+167	frozen	note	ask/flash-overflow	How a microcontroller works	first	5	helpful	helpful	how do i fix the region flash overflowed error	When the program does not fit
+168	frozen	note	ask/static-mut	How a microcontroller works	first	5	helpful	helpful	how do i share a number between main and an interrupt	Sharing a value with an interrupt
+169	frozen	note	ask/interrupts-held-off	How a microcontroller works	first	5	helpful	helpful	what is a critical section	A critical section
+170	frozen	note	ask/panic-handler	How a microcontroller works	first	5	helpful	helpful	why did i get duplicate lang item panic_impl	The panic handler a program must have
+171	frozen	note	ask/led-why-resistor	Pins, buses and parts, one by one	first	0	helpful	helpful	why do i need a resistor with my led	Why an LED needs a resistor
+172	frozen	note	ask/voltage-divider	Pins, buses and parts, one by one	first	0	helpful	helpful	how do i read the battery voltage	A voltage divider
+173	frozen	note	ask/debounce	Pins, buses and parts, one by one	first	0	helpful	helpful	why does my button trigger twice when i press it once	Debouncing
+174	frozen	note	ask/pull-up	Pins, buses and parts, one by one	first	1	helpful	helpful	why do i need a pullup resistor for the dht22?	Pull-up and pull-down
+175	frozen	note	ask/i2c-scan	Pins, buses and parts, one by one	first	1	helpful	helpful	how do i figure out the address of my sensor?	Finding a part on the bus
+176	frozen	note	ask/i2c-limits	Pins, buses and parts, one by one	first	1	helpful	helpful	how many devices can i connect to the i2c pins?	How many parts, and how fast, on I2C
+177	frozen	note	ask/dht-reads	Pins, buses and parts, one by one	first	1	helpful	helpful	why am i getting a checksum error with the dht22?	A DHT22 that will not read
+178	frozen	note	ask/registers	Pins, buses and parts, one by one	first	1	helpful	helpful	what is a register in a sensor?	Registers
+179	frozen	note	ask/pull-up	The ESP32 and the internet of things	first	3	helpful	helpful	Why does my button read low when its pressed?	Pull-up and pull-down
+180	frozen	note	ask/mutex-or-channel	The ESP32 and the internet of things	first	4	helpful	helpful	what is the difference between a mutex and a channel?	A mutex, a channel or a signal?
+181	frozen	note	ask/mdns	The ESP32 and the internet of things	first	5	helpful	helpful	what is mdns and how does it find my board	mDNS: reaching the board by name
+182	frozen	note	ask/peripheral	The ESP32 and the internet of things	first	0	helpful	helpful	what is a peripheral and how do i use it?	What a peripheral is
+183	frozen	note	ask/interrupts	The ESP32 and the internet of things	first	0	helpful	helpful	what is an interrupt and why should i use one instead of a loop?	Interrupts
+184	frozen	note	ask/async-mutex	Async and Embassy	first	1	helpful	helpful	how do i share one i2c bus between two tasks	A mutex: one at a time
+185	frozen	note	ask/executor	Async and Embassy	first	1	helpful	helpful	what is the executor doing if my task is just waiting	The executor and its tasks
+186	frozen	note	ask/executor	Async and Embassy	first	1	helpful	helpful	what is a waker and why do i need one	The executor and its tasks
+187	frozen	note	ask/no-std	Board by board	first	3	helpful	helpful	why do i have to put no_std at the top of my file?	#![no_std]: no operating system
+188	frozen	note	ask/chip-and-board	Board by board	first	3	helpful	helpful	is the rp2040 the same thing as the pico board?	A chip and a board
+189	frozen	note	ask/hal-pac	Board by board	first	4	helpful	helpful	what is a HAL and do i need it?	HAL, PAC and board crates
+190	frozen	note	ask/no-std	Board by board	first	4	helpful	helpful	why does it say no_std at the top of the file?	#![no_std]: no operating system
+191	frozen	note	ask/for-which-processor	Board by board	first	4	helpful	helpful	how do i know which rust target to add for my chip?	The target: which processor to build for
+192	frozen	note	ask/which-chip	Board by board	first	4	helpful	helpful	is it better to use a pico or an stm32 for my project?	ESP32, RP2040 or STM32: how they differ
+193	frozen	note	ask/typestate	Board by board	first	4	helpful	helpful	what is a typestate and why should i care?	Why a pin's type says what it is
+194	frozen	note	ask/optimization	Tools, and finding what is wrong	first	5	helpful	helpful	why is my binary so big and how can i make it smaller for my chip	The size and speed of a build
+195	frozen	note	ask/features	Tools, and finding what is wrong	first	5	helpful	helpful	what are crate features and how do i know which ones to enable	Features of a crate
+196	frozen	note	ask/rtt-defmt	Tools, and finding what is wrong	first	5	helpful	helpful	why is defmt better than using println and how does it work	Printing through the probe: RTT and defmt
+197	frozen	note	ask/breakpoints	Tools, and finding what is wrong	first	5	helpful	helpful	how do i set up a breakpoint to stop my code and check variables	Stopping at a line: breakpoints
+198	frozen	note	ask/host-tests	Tools, and finding what is wrong	first	5	helpful	helpful	how can i test my code on my pc without actually using the chip	Testing on the computer, without the chip
+199	frozen	note	ask/dht-reads	Writing drivers and libraries	first	0	helpful	helpful	why does my dht22 driver fail to read anything	A DHT22 that will not read
+200	frozen	note	ask/panic-handler	Mastery	first	1	helpful	helpful	why do i need a panic_handler in my code	The panic handler a program must have
+201	frozen	note	ask/linker-memory	Mastery	first	1	helpful	helpful	what is a linker script and where does it go	memory.x: where flash and RAM are
+202	frozen	note	ask/no-std	Mastery	first	1	helpful	helpful	how do i fix error: can't find crate for std	#![no_std]: no operating system
+203	frozen	open	ask/led-esp32-c3-supermini	Mastery	first	1	helpful	helpful	how do i know which pins to use for an led	ESP32-C3 Super Mini
+204	frozen	note	ask/typestate	Mastery	first	1	helpful	helpful	what is typestate and how does it help me	Why a pin's type says what it is
+205	frozen	note	ask/chip-starts	Mastery	first	1	helpful	helpful	what is the vector table and why does it need to be at the start	What happens before main
+206	frozen	code	ask/code-e0499	Mastery	first	2	helpful	helpful	what does E0499 mean and how do i fix it	Two things want to change this at the same time
+207	frozen	open	ask/board-esp32-c3-supermini	Start here	second	0	helpful	helpful	what is a pin map and how do i use it	ESP32-C3 Super Mini
+208	frozen	note	ask/no-std	Start here	second	0	helpful	helpful	why does my code say it cant find crate for std	#![no_std]: no operating system
+209	frozen	note	ask/ports	Start here	second	0	helpful	helpful	how do i check which port my board is on	Ports
+210	frozen	note	ask/how-blink	Start here	second	0	helpful	helpful	how do i make the led blink faster	Blinking the light
+211	frozen	note	ask/which-chip	Start here	second	0	helpful	helpful	how do i choose between an esp32 and a raspberry pi pico	ESP32, RP2040 or STM32: how they differ
+212	frozen	note	ask/hardfault	Start here	second	0	helpful	helpful	why is it saying hard fault at start	A hard fault
+213	frozen	note	ask/ports	The window, part by part	second	1	helpful	helpful	why does it say no board detected?	Ports
+214	frozen	note	ask/save-sketch	The window, part by part	second	1	helpful	helpful	how do I save my current sketch?	Where sketches are kept
+215	frozen	note	ask/entry	The Liyab libraries	second	2	off	off	why do i need no_std and no_main at the start	#[entry]: where the chip starts
+216	frozen	note	ask/gpio	The Liyab libraries	second	2	helpful	helpful	what is a gpio pin and how do i use it	GPIO: the pins
+217	frozen	note	ask/pull-up	The Liyab libraries	second	2	helpful	helpful	what is a pullup resistor and why use it	Pull-up and pull-down
+218	frozen	note	ask/interrupts	The Liyab libraries	second	2	helpful	helpful	what is an interrupt and when should i use one	Interrupts
+219	frozen	note	ask/sensor-nothing	The Liyab libraries	second	2	helpful	helpful	why is the sensor reading just zero	When a sensor gives nothing
+220	frozen	note	ask/mutability	Rust from nothing, on a chip	second	3	helpful	helpful	why does it say i cant assign to immutable variable?	mut: a value that may change
+221	frozen	note	ask/print-no-std	Rust from nothing, on a chip	second	4	helpful	helpful	why does my code say it cant find println macro?	println on a chip
+222	frozen	note	ask/crates	Rust from nothing, on a chip	second	4	helpful	helpful	what is a crate and how do i use one for my project?	Crates and Cargo
+223	frozen	note	ask/overflow	Rust from nothing, on a chip	second	4	helpful	helpful	what is the difference between saturating and wrapping add?	When a number gets too big
+224	frozen	note	ask/fixed-point	Rust from nothing, on a chip	second	4	helpful	helpful	how do i do math with fractions when there is no float unit?	Fractions without floats
+225	frozen	note	ask/bits	How a microcontroller works	second	5	helpful	helpful	how do i clear one bit without changing the rest of the bits?	Working on single bits
+226	frozen	note	ask/heap	How a microcontroller works	second	0	helpful	helpful	what is a heap and why should i care about it	The heap
+227	frozen	note	ask/static-lifetime	How a microcontroller works	second	0	helpful	helpful	what does the word static mean exactly	'static: for the whole program
+228	frozen	note	ask/static-mut	How a microcontroller works	second	0	helpful	helpful	how do i share a number between my loop and an interrupt	Sharing a value with an interrupt
+229	frozen	note	ask/async-mutex	How a microcontroller works	second	0	helpful	helpful	what is a mutex and why do i need it for my variable	A mutex: one at a time
+230	frozen	note	ask/interrupts-held-off	How a microcontroller works	second	0	helpful	helpful	what is a critical section and how long should it be	A critical section
+231	frozen	note	ask/endianness	How a microcontroller works	second	0	helpful	helpful	what is the difference between little and big endian	Which byte comes first
+232	frozen	note	ask/servo	Pins, buses and parts, one by one	second	1	helpful	helpful	how do i make a servo move to a specific angle	How a servo is told its angle
+233	frozen	note	ask/servo	Pins, buses and parts, one by one	second	1	helpful	helpful	my servo is jittering is that normal	How a servo is told its angle
+234	frozen	note	ask/pin-one-owner	Pins, buses and parts, one by one	second	3	helpful	helpful	what does it mean when the compiler says a pin has one owner	A pin used twice
+235	frozen	note	ask/pull-up	The ESP32 and the internet of things	second	4	helpful	helpful	why does my button read low when i press it	Pull-up and pull-down
+236	frozen	note	ask/pull-up	The ESP32 and the internet of things	second	4	helpful	helpful	what is a pull up input	Pull-up and pull-down
+237	frozen	note	ask/wifi	The ESP32 and the internet of things	second	4	helpful	helpful	how do i connect to my home wifi	Joining Wi-Fi
+238	frozen	note	ask/mqtt	The ESP32 and the internet of things	second	4	helpful	helpful	how do i send sensor data over mqtt	MQTT
+239	frozen	note	ask/ports-network	The ESP32 and the internet of things	second	4	helpful	helpful	what is a port number	Port numbers
+240	frozen	note	ask/captive-portal	The ESP32 and the internet of things	second	5	helpful	helpful	what is a captive portal and how do i build one?	A captive portal
+241	frozen	note	ask/wifi-credentials	The ESP32 and the internet of things	second	0	helpful	helpful	can i save my wifi password so i dont have to type it every time	Keeping the Wi-Fi password on the board
+242	frozen	note	ask/async-mutex	The ESP32 and the internet of things	second	1	helpful	helpful	how do i share a single i2c bus between two tasks?	A mutex: one at a time
+243	frozen	note	ask/mutex-or-channel	Async and Embassy	second	2	helpful	helpful	is a mutex the same thing as a channel	A mutex, a channel or a signal?
+244	frozen	note	ask/executor	Async and Embassy	second	3	helpful	helpful	what is an executor and how many should i have?	The executor and its tasks
+245	frozen	note	ask/mutex-or-channel	Async and Embassy	second	3	helpful	helpful	is it better to use a channel or a mutex for my button?	A mutex, a channel or a signal?
+246	frozen	open	ask/the-timing	Async and Embassy	second	3	helpful	helpful	why is my led blinking faster than the timer i set?	The timing of your sketch
+247	frozen	note	ask/globals	Async and Embassy	second	3	helpful	helpful	is it safe to use global variables for my sensor data?	Why not just a global variable?
+248	frozen	note	ask/crates	Board by board	second	4	helpful	helpful	what exactly is a crate and why do i need them	Crates and Cargo
+249	frozen	note	ask/for-which-processor	Board by board	second	5	helpful	helpful	how do i know which rust target to use	The target: which processor to build for
+250	frozen	note	ask/blocking	Board by board	second	5	helpful	helpful	what is the difference between blocking and async delays	Blocking: waiting that holds everything up
+251	frozen	note	ask/clock	Board by board	second	5	helpful	helpful	what is the clock tree and why do i need to freeze it	The clock of a chip
+252	frozen	note	ask/one-pin-two-tasks	Board by board	second	5	helpful	helpful	is it safe to share peripherals between tasks	Sharing a pin or a driver between tasks
+253	frozen	note	ask/chip-starts	Board by board	second	5	helpful	helpful	what is the point of a vector table	What happens before main
+254	frozen	note	ask/no-std	Tools, and finding what is wrong	second	0	helpful	helpful	why does it say cant find crate for std?	#![no_std]: no operating system
+255	frozen	note	ask/flash-overflow	Tools, and finding what is wrong	second	0	helpful	helpful	how do i make the program fit in the flash memory?	When the program does not fit
+256	frozen	note	ask/linker-memory	Tools, and finding what is wrong	second	0	helpful	helpful	what does that linker script thing do?	memory.x: where flash and RAM are
+257	frozen	note	ask/panic	Tools, and finding what is wrong	second	0	helpful	helpful	why does my program stop with a panic?	A panic: the program stops
+258	frozen	note	ask/breakpoints	Tools, and finding what is wrong	second	0	helpful	helpful	how do i use a breakpoint?	Stopping at a line: breakpoints
+259	frozen	note	ask/debug-probe	Tools, and finding what is wrong	second	0	helpful	helpful	do i need to wire up a debugger for the esp32?	A debug probe
+260	frozen	note	ask/linker-memory	Tools, and finding what is wrong	second	0	helpful	helpful	what is a memory.x file?	memory.x: where flash and RAM are
+261	frozen	note	ask/no-std	Mastery	second	2	helpful	helpful	why does the compiler say it cant find crate for std?	#![no_std]: no operating system
+262	frozen	note	ask/linker-memory	Mastery	second	2	helpful	helpful	what is a memory.x file used for?	memory.x: where flash and RAM are
+263	frozen	note	ask/never	Mastery	second	2	helpful	helpful	what does the ! in fn main() -> ! mean?	main never returns: -> !
+264	frozen	note	ask/hal-pac	Mastery	second	2	helpful	helpful	what is a svd file and why do i need it?	HAL, PAC and board crates
+265	frozen	note	ask/hardfault	Mastery	second	2	helpful	helpful	why am i getting a hard fault at start?	A hard fault
+266	frozen	note	ask/panic-handler	Mastery	second	2	helpful	helpful	can i write my own panic handler?	The panic handler a program must have
+267	frozen	note	ask/chip-starts	Mastery	second	2	helpful	helpful	what is a vector table and where should it go?	What happens before main
+268	frozen	note	ask/executor	Mastery	second	3	helpful	helpful	what is an async executor and why is it needed for sensors?	The executor and its tasks
+269	frozen	note	ask/print-no-std	Start here	second	1	helpful	helpful	what exactly is no_std and why cant i just use println?	println on a chip
+270	frozen	note	ask/simulator	The window, part by part	second	2	helpful	helpful	How do I start stepping through my code line by line?	Step through: a board in the window
+271	frozen	note	ask/save-sketch	The window, part by part	second	2	helpful	helpful	Where are my saved sketches stored on my computer?	Where sketches are kept
+272	frozen	note	ask/menus	The window, part by part	second	2	helpful	helpful	What do the different items in the top menus do?	The menus at the top
+273	frozen	note	ask/crates	The Liyab libraries	second	3	helpful	helpful	what is a crate exactly?	Crates and Cargo
+274	frozen	open	ask/led-esp32-c3-supermini	The Liyab libraries	second	3	helpful	helpful	how do i know which pin to use for my led?	ESP32-C3 Super Mini
+275	frozen	note	ask/pin-one-owner	The Liyab libraries	second	3	helpful	helpful	what does it mean that the pin moved?	A pin used twice
+276	frozen	note	ask/adc	The Liyab libraries	second	3	helpful	helpful	what is an adc and why do i need one?	ADC: measuring a voltage
+277	frozen	coach	ask/coach-press	The Liyab libraries	second	3	helpful	helpful	how do i stop the button from bouncing?	Debounce without sleeping
+278	frozen	note	ask/static-mut	The Liyab libraries	second	3	helpful	helpful	how do i share a variable between the loop and an interrupt?	Sharing a value with an interrupt
+279	frozen	note	ask/choose-board	The Liyab libraries	second	3	off	off	why is the board not showing up in the list?	Choosing the board
+280	frozen	note	ask/option	Rust from nothing, on a chip	second	4	helpful	helpful	why is there no null here	Option: a value, or nothing
+281	frozen	note	ask/lifetimes	Rust from nothing, on a chip	second	5	helpful	helpful	why does my code error with missing lifetime specifier	Lifetimes
+282	frozen	note	ask/casting	Rust from nothing, on a chip	second	5	helpful	helpful	how do i safely cast u32 to u8	Changing one number type to another
+283	frozen	note	ask/hal-pac	How a microcontroller works	second	0	helpful	helpful	is the pac the same thing as a hal	HAL, PAC and board crates
+284	frozen	note	ask/hardfault	How a microcontroller works	second	0	helpful	helpful	what does hard fault mean	A hard fault
+285	frozen	note	ask/static-mut	Pins, buses and parts, one by one	second	2	helpful	helpful	how do i share a variable between my main loop and the interrupt handler safely	Sharing a value with an interrupt
+286	frozen	note	ask/rust-static	Pins, buses and parts, one by one	second	2	helpful	helpful	is it possible to use a static variable in rust like i did in c	static in Rust
+287	frozen	note	ask/no-std	Pins, buses and parts, one by one	second	3	helpful	helpful	what does no_std mean and why does it break my code?	#![no_std]: no operating system
+288	frozen	note	ask/structs	Pins, buses and parts, one by one	second	4	helpful	helpful	what is a struct and why does rust want me to use it	Structs: values that belong together
+289	frozen	note	ask/executor	Pins, buses and parts, one by one	second	4	helpful	helpful	what is an async executor	The executor and its tasks
+290	frozen	note	ask/ble-nothing	The ESP32 and the internet of things	second	1	helpful	helpful	why cant my phone see my ble device advertising	When the phone does not find the board
+291	frozen	note	ask/dma	The ESP32 and the internet of things	second	2	helpful	helpful	what is dma and why do i need it	DMA: data moved without the processor
+292	frozen	note	ask/future	Async and Embassy	second	3	helpful	helpful	what is a future really in rust?	What a future is
+293	frozen	note	ask/mutex-or-channel	Async and Embassy	second	3	helpful	helpful	is it better to use a mutex or a channel?	A mutex, a channel or a signal?
+294	frozen	note	ask/async	Async and Embassy	second	4	helpful	helpful	what is async and why do i need it for blinky	async and await
+295	frozen	note	ask/one-pin-two-tasks	Async and Embassy	second	4	helpful	helpful	how do i share one led pin between two different tasks	Sharing a pin or a driver between tasks
+296	frozen	note	ask/rust-static	Async and Embassy	second	4	helpful	helpful	why does the compiler say my variable isnt static	static in Rust
+297	frozen	note	ask/mutex-or-channel	Async and Embassy	second	4	helpful	helpful	is it better to use a channel or a mutex for sharing data	A mutex, a channel or a signal?
+298	frozen	note	ask/no-std	Board by board	second	5	helpful	helpful	can i use std library for my project?	#![no_std]: no operating system
+299	frozen	note	ask/how-blink	Board by board	second	5	off	off	how do i blink an led without using main?	Blinking the light
+300	frozen	note	ask/hal-pac	Board by board	second	5	helpful	helpful	what is an hal and why should i use one?	HAL, PAC and board crates
+301	frozen	note	ask/static-mut	Board by board	second	5	helpful	helpful	how do i share data between interrupts and main?	Sharing a value with an interrupt
+302	frozen	note	ask/debug-probe	Board by board	second	0	helpful	helpful	what is a debug probe and do i need one	A debug probe
+303	frozen	note	ask/button	Board by board	second	0	helpful	helpful	why is my button not working when i press it	Reading a button
+304	frozen	note	ask/which-chip	Board by board	second	0	helpful	helpful	how do i pick between stm32 and esp32	ESP32, RP2040 or STM32: how they differ
+305	frozen	note	ask/clock	Board by board	second	0	helpful	helpful	what is a clock tree and why does it matter	The clock of a chip
+306	frozen	note	ask/print-no-std	Tools, and finding what is wrong	second	1	helpful	helpful	Why can I not use println like I do in Arduino?	println on a chip
+307	frozen	note	ask/no-std	Tools, and finding what is wrong	second	1	helpful	helpful	What does no_std mean exactly and why do I need it?	#![no_std]: no operating system
+308	frozen	note	ask/linker-memory	Tools, and finding what is wrong	second	1	helpful	helpful	What does the linker script actually do for my project?	memory.x: where flash and RAM are
+309	frozen	note	ask/dht-reads	Writing drivers and libraries	second	2	off	off	how do i know if my dht22 timing is right?	A DHT22 that will not read
+310	frozen	note	ask/chip-starts	Mastery	second	3	off	off	how do i write a reset handler myself	What happens before main
+311	frozen	note	ask/linker-memory	Mastery	second	3	helpful	helpful	what is a linker script and why does it need memory.x	memory.x: where flash and RAM are
+312	frozen	note	ask/hal-pac	Mastery	second	3	helpful	helpful	what is a peripheral access crate or pac	HAL, PAC and board crates
+313	frozen	note	ask/hardfault	Mastery	second	3	helpful	helpful	why is my hard faulting at start	A hard fault
+314	frozen	note	ask/flash-overflow	Mastery	second	3	helpful	helpful	why is region flash overflowed showing up	When the program does not fit
+315	frozen	note	ask/panic-handler	Mastery	second	3	helpful	helpful	what does it mean when it says duplicate lang item panic_impl	The panic handler a program must have
+316	frozen	note	ask/static-mut	Mastery	second	4	helpful	helpful	how do I share a variable between my main loop and an interrupt	Sharing a value with an interrupt
+317	frozen	note	ask/panic-handler	Mastery	second	4	helpful	helpful	what is a panic handler and which one should I pick	The panic handler a program must have
+318	frozen	note	ask/rust-static	Mastery	second	4	helpful	helpful	is it safe to use a global variable in rust	static in Rust
+319	frozen	note	ask/borrowing	Mastery	second	4	helpful	helpful	what does the borrow checker want from me right now	Borrowing: & and &mut
+320	r18	kit	ask/word-alone-print	Start here	first	4	off	off	can i use print! instead of defmt	print! · a word of the Liyab libraries
+321	r18	note	ask/no-std	The window, part by part	first	5	helpful	helpful	what is no_std	#![no_std]: no operating system
+322	r18	note	ask/registers	How a microcontroller works	first	3	off	off	how do i read a bit from a register	Registers
+323	r18	note	ask/flash-ram	How a microcontroller works	first	3	helpful	helpful	what is the difference between flash and ram	Flash and RAM
+324	r18	note	ask/microcontroller	Board by board	first	3	helpful	helpful	What is a microcontroller exactly?	What a microcontroller is
+325	r18	note	ask/hal-pac	Board by board	first	3	helpful	helpful	What is a HAL and do I really need it?	HAL, PAC and board crates
+326	r18	note	ask/panic	Board by board	first	3	helpful	helpful	What does the panic handler actually do?	A panic: the program stops
+327	r18	note	ask/hal-pac	Mastery	first	0	helpful	helpful	what is a peripheral access crate and why use it?	HAL, PAC and board crates
+328	r18	note	ask/flash-ram	How a microcontroller works	first	1	helpful	helpful	what is the difference between ram and flash exactly?	Flash and RAM
+329	r18	note	ask/static-mut	How a microcontroller works	first	2	off	off	what is a static mut and why does it always need unsafe	Sharing a value with an interrupt
+330	r18	note	ask/static-mut	How a microcontroller works	first	2	helpful	helpful	what is the difference between atomic and a mutex	Sharing a value with an interrupt
+331	r18	note	ask/led	Pins, buses and parts, one by one	first	3	helpful	helpful	why do i need a resistor for my led	An LED and its resistor
+332	r18	note	ask/no-std	Board by board	first	0	helpful	helpful	why does rust need no_std	#![no_std]: no operating system
+333	r18	note	ask/microcontroller	Board by board	first	1	helpful	helpful	what is a microcontroler exactly	What a microcontroller is
+334	r18	note	ask/breakpoints	The window, part by part	first	0	helpful	helpful	what is a breakpoint and how do i use it?	Stopping at a line: breakpoints
+335	r18	note	ask/break	Rust from nothing, on a chip	first	2	off	off	how do I break out of a loop that is inside another loop?	break and continue
+336	r18	note	ask/static-mut	How a microcontroller works	first	5	helpful	helpful	is it safe to use static mut	Sharing a value with an interrupt
+337	r18	note	ask/static-mut	How a microcontroller works	first	5	helpful	helpful	how do i share a number between main and an interrupt	Sharing a value with an interrupt
+338	r18	note	ask/executor	Async and Embassy	first	1	helpful	helpful	what is the executor doing if my task is just waiting	The executor and its tasks
+339	r18	note	ask/no-std	Board by board	first	3	helpful	helpful	what does it mean when the compiler says it cannot find crate for std?	#![no_std]: no operating system
+340	r18	note	ask/no-std	Board by board	first	4	helpful	helpful	why does it say no_std at the top of the file?	#![no_std]: no operating system
+341	r18	note	ask/no-std	Start here	second	0	helpful	helpful	why does my code say it cant find crate for std	#![no_std]: no operating system
+342	r18	note	ask/breakpoints	The window, part by part	second	1	off	off	what is the debug mode doing exactly?	Stopping at a line: breakpoints
+343	r18	note	ask/interrupts	The Liyab libraries	second	2	helpful	helpful	what is an interrupt and when should i use one	Interrupts
+344	r18	note	ask/static-mut	Rust from nothing, on a chip	second	4	off	off	how do i share a variable between two functions?	Sharing a value with an interrupt
+345	r18	note	ask/servo	Pins, buses and parts, one by one	second	1	helpful	helpful	how do i make a servo move to a specific angle	How a servo is told its angle
+346	r18	note	ask/servo	Pins, buses and parts, one by one	second	1	off	off	my servo is jittering is that normal	How a servo is told its angle
+347	r18	note	ask/sleep	The ESP32 and the internet of things	second	4	helpful	helpful	what is deep sleep and why use it	Sleep and saving power
+348	r18	note	ask/executor	Async and Embassy	second	3	helpful	helpful	what is an executor and how many should i have?	The executor and its tasks
+349	r18	note	ask/executor	Board by board	second	5	helpful	helpful	how does the embassy executor manage my tasks	The executor and its tasks
+350	r18	note	ask/async-mutex	Board by board	second	5	helpful	helpful	is it safe to share peripherals between tasks	A mutex: one at a time
+351	r18	note	ask/no-std	Tools, and finding what is wrong	second	0	helpful	helpful	why does it say cant find crate for std?	#![no_std]: no operating system
+352	r18	note	ask/no-std	Mastery	second	2	helpful	helpful	why does the compiler say it cant find crate for std?	#![no_std]: no operating system
+353	r18	note	ask/executor	Mastery	second	3	helpful	helpful	what is an async executor and why is it needed for sensors?	The executor and its tasks
+354	r18	note	ask/panic	The Liyab libraries	second	3	off	off	what is a panic handler and why is it missing?	A panic: the program stops
+355	r18	note	ask/hal-pac	How a microcontroller works	second	0	helpful	helpful	is the pac the same thing as a hal	HAL, PAC and board crates
+356	r18	note	ask/static-mut	Pins, buses and parts, one by one	second	2	helpful	helpful	how do i share a variable between my main loop and the interrupt handler safely	Sharing a value with an interrupt
+357	r18	note	ask/executor	Pins, buses and parts, one by one	second	4	helpful	helpful	what is an async executor	The executor and its tasks
+358	r18	note	ask/static-mut	Board by board	second	5	helpful	helpful	how do i share data between interrupts and main?	Sharing a value with an interrupt
+359	r18	note	ask/no-std	Tools, and finding what is wrong	second	1	helpful	helpful	What does no_std mean exactly and why do I need it?	#![no_std]: no operating system
+360	r13	note	ask/baud-rates	The window, part by part	second	2	off	off	What is the fastest way to get my code onto the board?	Serial speeds
+361	r13	note	ask/borrowing	Pins, buses and parts, one by one	first	2	off	off	i get a borrow checker error how do i share data between interrupts?	Borrowing: & and &mut
+362	r13	step	lab-usb-runner/0	Async and Embassy	second	3	off	off	what is an embassy-usb and how do i make a serial port?	embassy-usb · step 1
+363	r13	note	ask/esp-now	The ESP32 and the internet of things	first	2	off	off	how can i tell if my esp-now message arrived	ESP-NOW
+364	r13	open	ask/the-sketch	The window, part by part	first	0	off	off	how do i get my code onto the board?	Your sketch · simulation
+365	r13	note	ask/how-screen	Pins, buses and parts, one by one	first	1	off	off	what is the best way to print numbers to the oled?	Writing on a small screen
+366	r13	note	ask/no-std	Start here	first	5	helpful	helpful	what does no_std mean in my cargo file	#![no_std]: no operating system
+367	r13	note	ask/threads	Board by board	first	4	helpful	helpful	can i run two things at the same time on the pico?	Threads and tasks
+368	r13	step	the-stm32/0	Board by board	first	1	off	off	how do i connect the blue pill to my stlink	The STM32: the Blue Pill and the Black Pill · step 1
+369	r13	note	ask/volatile	How a microcontroller works	second	0	helpful	helpful	why does the compiler skip my writes if i dont use volatile	Writing to an address
+370	r13	step	channels/0	Async and Embassy	first	1	helpful	helpful	can i use a channel to send my sensor data to the screen task	Channels: tasks that send each other values · step 1
+371	r13	note	ask/static-mut	How a microcontroller works	first	2	off	off	why does the code size matter for critical sections	Sharing a value with an interrupt
+372	r13	note	ask/analog-sensors	Pins, buses and parts, one by one	first	5	off	off	does the mq2 need to warm up first	Sensors that give a voltage
+373	r13	step	lab-version-drift/0	Tools, and finding what is wrong	first	5	helpful	helpful	the example i found online is from last year and it wont build why	Crates and versions: why an example from last year does not build · step 1
+374	r13	note	ask/executor	Board by board	first	4	helpful	helpful	what is an executor and why does embassy need one?	The executor and its tasks
+375	r13	note	ask/methods	Rust from nothing, on a chip	first	5	helpful	helpful	Why do I need an impl block for methods?	Methods and impl
+376	r13	note	ask/panic	The window, part by part	first	3	off	off	why did the program stop here?	A panic: the program stops
+377	r13	step	lab-real-probe/0	Board by board	first	1	off	off	why does probe-rs say it cant find my target	probe-rs: a debug probe on the chip · step 1
+378	r13	note	ask/sleep	The ESP32 and the internet of things	second	0	off	off	how do i set the board to stay in deep sleep for a whole year	Sleep and saving power
+379	r13	crate	ask/crate-bme280	Pins, buses and parts, one by one	first	4	off	off	how do i scan the i2c bus to find the address of my bme280?	bme280 0.5.1
+380	r13	note	ask/constants	Async and Embassy	first	1	off	off	do i have to make everything static	const and static
+381	r13	note	ask/volatile	How a microcontroller works	first	1	off	off	what does it mean when a memory address has a peripheral at it?	Writing to an address
+382	r13	note	ask/mqtt	The ESP32 and the internet of things	second	2	off	off	why wont the mqtt client connect	MQTT
+383	r13	note	ask/i2c	The Liyab libraries	second	3	helpful	helpful	can i use two sensors on the same wires?	I2C
+384	r13	note	ask/volatile	Mastery	first	4	off	off	how can i access registers without writing unsafe pointers	Writing to an address
+385	r13	note	ask/heapless	Mastery	first	4	helpful	helpful	can i use vectors or strings in my code	heapless: lists with a fixed room
+386	r13	step	lab-ble-notify/0	The ESP32 and the internet of things	first	4	off	off	why is my ble notify not arriving at the phone app	BLE: notifying a phone · step 1
+387	r13	note	ask/licence	The ESP32 and the internet of things	first	2	off	off	how do i know which pins are free to use?	May I use what I build?
+388	r13	note	ask/loop	Async and Embassy	first	5	off	off	why does my code wait forever at the await point	loop: again and again for ever
+389	r13	note	ask/python-vs-rust	Board by board	first	3	off	off	why cant i use println in my rust code like i do in python?	From Python to Rust
+390	r13	note	ask/ble	The ESP32 and the internet of things	first	5	off	off	what is a gatt characteristic and how do i define one	Bluetooth Low Energy
+391	r13	note	ask/fixed-point	The Liyab libraries	second	3	off	off	can i use floats for my sensor math?	Fractions without floats
+392	r13	note	ask/async-mutex	Async and Embassy	second	2	off	off	can i share a variable between two tasks without a mutex	A mutex: one at a time
+393	r13	note	ask/add-library	The window, part by part	second	1	helpful	helpful	how do I know if my library installed correctly?	Adding a library
+394	r13	note	ask/sleep	The ESP32 and the internet of things	first	5	off	off	why is my deep sleep current so high	Sleep and saving power
+395	r13	note	ask/typed-lines	Board by board	first	3	off	off	What is a peripheral and how do I talk to it?	Typing to the board: heard
+396	r13	note	ask/how-temperature	Pins, buses and parts, one by one	first	0	off	off	is the dht22 the same as the dht11	Reading temperature and humidity
+397	r13	open	ask/led-esp32-c3-supermini	The Liyab libraries	first	1	off	off	can i use pin 15 for both the led and the buzzer	ESP32-C3 Super Mini
+398	r13	step	lab-update-recovery/0	Mastery	second	3	off	off	what is the right way to update firmware without bricking it	Firmware updates that cannot brick a device · step 1
+399	r13	note	ask/peek	The window, part by part	second	1	helpful	helpful	how do I look inside a word to see its definition?	Looking inside a word

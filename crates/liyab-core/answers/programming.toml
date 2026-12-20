@@ -8,6 +8,8 @@
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
+# `find` holds ways by which the note is found and that it does not claim to answer. They are not
+# declared, so a question that means one of them is offered the note and not told it (Round 19).
 
 [[note]]
 id = "program"
@@ -90,7 +92,8 @@ see = ["bits", "bytes", "numbers-written"]
 [[note]]
 id = "bytes"
 title = "Bits, bytes and kilobytes"
-ask = "byte|bytes|bit vs byte|kilobyte|megabyte|how many bits|size of memory|kb|mb|nibble|word size"
+ask = "byte|bytes|bit vs byte|kilobyte|megabyte|how many bits|size of memory|kb|mb"
+find = "nibble|word size"
 points = [
     "What is the difference between a bit and a byte?",
     "How many values can a byte hold?",
@@ -169,7 +172,8 @@ see = ["adc"]
 [[note]]
 id = "recursion"
 title = "A function that calls itself"
-ask = "recursion|recursive|function calls itself|factorial|stack overflow recursion|base case"
+ask = "recursion|recursive|function calls itself|stack overflow recursion|base case"
+find = "factorial"
 points = [
     "What is recursion?",
     "Should I use recursion on a microcontroller?",
@@ -219,7 +223,8 @@ see = ["borrowing", "option", "ownership", "why-rust"]
 [[note]]
 id = "python-vs-rust"
 title = "From Python to Rust"
-ask = "python|micropython|circuitpython|python to rust|indentation|dynamic typing|def|print in python"
+ask = "python|micropython|circuitpython|python to rust|indentation|dynamic typing"
+find = "def|print in python"
 points = [
     "What is different between Python and Rust?",
     "Why is Rust harder than Python at the start?",

@@ -1,0 +1,188 @@
+{
+ "questions": 2528,
+ "collected": [
+  "pass1",
+  "pass2",
+  "pass3",
+  "pass4",
+  "pass5"
+ ],
+ "frozen": {
+  "answers": 419,
+  "graded": 320,
+  "helpful": 311
+ },
+ "gate": {
+  "met": true,
+  "share": 0.9719,
+  "interval_95": [
+   0.9473,
+   0.9871
+  ]
+ },
+ "round18": {
+  "answers": 239,
+  "graded": 153,
+  "helpful": 141,
+  "not_given_so_now": 84,
+  "of_those_graded": 40,
+  "of_those_helpful": 32
+ },
+ "by_what_this_round_did": {
+  "new": [
+   111,
+   109
+  ],
+  "said_or_shown_changed": [
+   70,
+   68
+  ],
+  "gained_declared_questions": [
+   89,
+   87
+  ],
+  "other_replies": [
+   111,
+   107
+  ]
+ },
+ "round13": {
+  "answers": 1476,
+  "only_its": 1089,
+  "sample": 40,
+  "sample_helpful": 11
+ },
+ "passes": {
+  "same_grade": 400,
+  "same_side": 400,
+  "graded": 400
+ },
+ "by": {
+  "shelf Start here": [
+   19,
+   19
+  ],
+  "students first 4": [
+   36,
+   36
+  ],
+  "list of students: first": [
+   207,
+   203
+  ],
+  "kind note": [
+   310,
+   301
+  ],
+  "shelf The window, part by part": [
+   23,
+   22
+  ],
+  "students first 5": [
+   45,
+   45
+  ],
+  "shelf The Liyab libraries": [
+   23,
+   21
+  ],
+  "students first 0": [
+   43,
+   42
+  ],
+  "shelf Rust from nothing, on a chip": [
+   25,
+   25
+  ],
+  "students first 1": [
+   31,
+   31
+  ],
+  "students first 2": [
+   21,
+   21
+  ],
+  "shelf How a microcontroller works": [
+   38,
+   38
+  ],
+  "students first 3": [
+   31,
+   28
+  ],
+  "shelf Pins, buses and parts, one by one": [
+   37,
+   36
+  ],
+  "shelf The ESP32 and the internet of things": [
+   25,
+   24
+  ],
+  "shelf Async and Embassy": [
+   25,
+   25
+  ],
+  "shelf Board by board": [
+   42,
+   41
+  ],
+  "shelf Tools, and finding what is wrong": [
+   19,
+   19
+  ],
+  "shelf Writing drivers and libraries": [
+   7,
+   5
+  ],
+  "shelf Mastery": [
+   37,
+   36
+  ],
+  "kind coach": [
+   3,
+   3
+  ],
+  "kind kit": [
+   1,
+   1
+  ],
+  "kind code": [
+   2,
+   2
+  ],
+  "kind open": [
+   4,
+   4
+  ],
+  "students second 0": [
+   26,
+   26
+  ],
+  "list of students: second": [
+   113,
+   108
+  ],
+  "students second 1": [
+   10,
+   10
+  ],
+  "students second 2": [
+   20,
+   18
+  ],
+  "students second 3": [
+   23,
+   21
+  ],
+  "students second 4": [
+   21,
+   21
+  ],
+  "students second 5": [
+   13,
+   12
+  ]
+ },
+ "stops": 2109,
+ "stops_that_offer": 2100
+}

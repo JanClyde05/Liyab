@@ -81,6 +81,12 @@ pub struct Note {
     pub title: String,
     /// The ways the question is put, with a bar between them.
     pub ask: String,
+    /// Round 19: ways the note is found by and does not claim to answer, with a bar between
+    /// them. "sd card" finds the note on SPI, which says only that SD cards use that bus. The
+    /// router reads them as it reads `ask`. They are not among the questions the note declares,
+    /// so a question that means one of them is offered the note and not told it.
+    #[serde(default)]
+    pub find: String,
     /// Round 14: the questions the note answers, each written from its own words and never
     /// from a question somebody asked. She answers with the note only when a question means
     /// nearly what one of these, one of its ways of being asked or its title means
@@ -249,7 +255,7 @@ mod tests {
             assert!(!note.say.contains('\n'), "{which}: what she says is one paragraph");
             assert!(note.say.ends_with('.'), "{which}: it ends in a full stop");
             assert!(!note.title.ends_with('.') && note.title.chars().count() <= 44, "{which}: {}", note.title);
-            for text in [&note.say, &note.title, &note.more, &note.ask] {
+            for text in [&note.say, &note.title, &note.more, &note.ask, &note.find] {
                 assert!(!text.contains('\u{2014}') && !text.contains('\u{2013}'), "{which}: a long dash");
                 assert!(!text.contains('\t'), "{which}: a tab");
             }

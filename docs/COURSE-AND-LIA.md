@@ -418,6 +418,27 @@ right as often as before: about seven times in eight, a little under the owner's
 there is in her notes. Several are found for a thing they name and do not explain, such as what PAC stands for or
 how a register is read. See the [round 18 study](research/28-lia-mends-and-a-second-set.md).
 
+## Round 19: notes that say what they claim
+
+Every one of Lia's notes was read once, beside the ways it is asked for and the questions of Rounds 17 and 18 that
+had found it and that it had not answered. Three things were done with what the reading showed.
+
+Thirty-one notes gained what was asked of them: what PAC stands for, how a register is read, why a servo twitches,
+why `static mut` is unsafe, the difference between BOOT and reset. Thirty-eight notes are new, for what students
+ask next: the panic handler a program must have, why a global variable will not do, what happens before main, the
+linker's "region FLASH overflowed", a hard fault, a screen that stays dark, a DHT22 that will not read, a captive
+portal, the last will in MQTT, whether Wi-Fi and Bluetooth run together. Each points to the lesson that goes
+further, and each is recorded in her voice. And a note may now be found by a word without claiming to answer it:
+asked how to save data to an SD card, she says that she has no note on that yet and offers the note on SPI, where
+she used to tell what SPI is.
+
+Measured on 2,528 new questions from the course, written the same way, with six more kinds of student: she gives 419
+answers, one question in six where it was one in ten. Of the 320 that were graded, 311 help: 97%. The program before
+the mends gives 239 answers to the same questions, and about 91% of them help. That is over the owner's nine in ten
+for the first time. It was graded by the developer who wrote the notes, and 29 of the helpful answers are close
+calls: with half of those counted against her it is 92.5%. No second reader has checked it yet. On questions that
+other people post in public she is where she was. See the [round 19 study](research/29-lia-notes-that-say.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

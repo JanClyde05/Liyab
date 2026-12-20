@@ -1,15 +1,17 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 20 December 2026, 20:00: not ready.** What is done and proven: Get ready (Gate 1) and the Store
-package (Gate 2) on a clean Windows in Windows Sandbox, the listing, privacy policy and notices drafted
-(Gate 3), the owner's gate for Lia set (Gate 4: at least 90 to 95% of her answers right), and the full
-verification of the code of 19 December: run `20261219-095704` passed every stage. Rounds 7 to 18 and
-Gates 1 to 3 are committed on `curriculum-and-lia`. Round 16 turned Lia's gate of meaning on: on 7,371 sealed
-questions of other people her answers that do not help fell from about 1,300 to 34. Rounds 17 and 18 measured her
-on questions from the course, written by another assistant: 95 of 106 answers help (89.6%), and after the mends of
-Round 18, on 533 new questions, 56 of 64 (87.5%). Still missing: Lia meeting her gate (it asks for 90%; on course
-questions she is right about seven times in eight, and on public ones 55% of the time), a new package with this
-Lia, the App Certification Kit, and the owner's steps in Partner Center.
+**Status, 21 December 2026, 01:50: not released, and waiting for the owner's word.** What is done and proven: Get
+ready (Gate 1) and the Store package (Gate 2) on a clean Windows in Windows Sandbox, the listing, privacy policy and
+notices drafted (Gate 3), the owner's gate for Lia set (Gate 4: at least 90 to 95% of her answers right), and the
+full verification of the code of 19 December: run `20261219-095704` passed every stage. Rounds 7 to 19 and Gates 1
+to 3 are committed on `curriculum-and-lia`. Round 16 turned Lia's gate of meaning on: on 7,371 sealed questions of
+other people her answers that do not help fell from about 1,300 to 34. Rounds 17 and 18 measured her on questions
+from the course, written by another assistant: 95 of 106 answers help (89.6%), then 56 of 64 (87.5%). Round 19
+mended the notes and measured on 2,528 new questions: she gives 419 answers, and 311 of 320 graded ones help (97.2%,
+interval 94.7 to 98.7%). **Gate 4 is met on that set, by one grader who also wrote the notes;** with half of that
+grader's close calls against her it is 92.5%. On public questions nothing has moved: 55% of the few answers she
+gives. Still missing: a second grader or the owner's word on that result, the full verification on this source, a
+new package with this Lia, the App Certification Kit, and the owner's steps in Partner Center.
 
 Sources for the Store rules: [Microsoft Store Policies 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)
 and [MSI/EXE package requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements),
@@ -239,27 +241,51 @@ written by the same assistant.
   answers and one more that does not help.
 - Sixty answers know a share to within eight points. 89.6% and 87.5% are one number: about seven in eight.
 
+**Round 19, result (21 December, 01:10, [study 29](research/29-lia-notes-that-say.md)).** The owner said "go ahead.
+continue it", so the notes were mended as study 28 said. Every note was read once beside its ways of being asked and
+the 444 questions of Rounds 17 and 18 that it had been found for and had not answered. 31 notes gained what they
+claimed, 38 are new, 71 ways now only find their note and are no claim of what it answers (a new field, `find`), and
+161 questions she had set aside are declared. When the note the words found first is not meant, another note that
+fits and is meant may answer. The program was frozen after quick verification `20261221-002852` passed, and only
+then did the same assistant write 2,528 new questions, two passes in five for a second list of students.
+
+- **She gives 419 answers, and of 320 graded blind twice 311 help: 97.2% (interval 94.7 to 98.7%). Met on this
+  set.**
+- Round 18's program on the same questions: 239 answers, about 91% of them helpful. On the same footing the mends
+  brought three quarters more answers and about six points.
+- Answers that do not help: about 12 in 2,528 questions, one in two hundred. She answers one question in six and
+  stops on the rest, nearly always with something to press.
+- **What it rests on.** One developer wrote the notes and graded the answers. By that grader's own marks 29 of the
+  311 are close calls: with half of them against her 92.5%, with all of them 88.1%. Round 18's program did about
+  three points better on this set than on its own. Nobody else has graded an answer or read a new note.
+
 **Where the gate stands.**
 
-1. *On public questions* (7,371 sealed, Round 16): **not met.** 75 answers, 55% helpful (73 answers and 56% with
-   the mends of Round 18). No bar will reach nine in ten there.
-2. *On questions from the course written by another assistant* (Rounds 17 and 18, 1,618 in all): **not met, and
-   close.** 89.6% of 106 answers, then 87.5% of 64 on new questions; Round 16's program over both sets, 140 of 158,
-   88.6% (interval 83 to 93%). These are not students' questions.
-3. *What the same runs show beside it:* of all her replies, 99.5% (public) and 98.5 to 99% (course) are a helpful
+1. *On public questions* (7,371 sealed, Round 16): **not met.** 75 answers, 55% helpful. With the notes of Round 19
+   she gives 83; the 15 new ones were read and not graded. No bar will reach nine in ten there.
+2. *On questions from the course written by another assistant:* **met on the newest set, by one grader.** Rounds 17
+   and 18 (1,618 questions): 89.6% of 106 answers, then 87.5% of 64. Round 19 (2,528 new questions, after the notes
+   were mended): 97.2% of 320 graded answers, interval 94.7 to 98.7%. With half of that grader's close calls counted
+   against her 92.5%, with all of them 88.1%. These are not students' questions.
+3. *What the same runs show beside it:* of all her replies, 99.5% (public) and 98.5 to 99.5% (course) are a helpful
    answer or an honest stop; in Round 13 it was 82% and about 67%. That is what "she must learn when to ask rather
    than confidently guess" asked for. It is not the gate the owner set.
-4. *Why it stays a little under:* her misses are mostly notes found for a thing they name and do not explain
-   ("read a register", "svd2rust", what PAC stands for, "memory mapped"). Neither the bar nor a rule mends that.
-   The notes must say what they claim, and they are recorded in her voice.
-5. *What comes next without the owner:* go through every note with its ways of asking; add the sentence or take
-   the claim out; record the changed notes; write notes for what the lessons teach and she cannot answer (37% of
-   course questions get nothing). Then measure on enough questions to see a change (about 300 graded answers).
-6. *What stays with the owner:* questions that classmates write (`scratch/round14/learner-questions-plan.md`), as
-   the confirmation an assistant's questions cannot give, and the word on the release.
+4. *Why the notes were the place to mend:* her misses in Rounds 17 and 18 were mostly notes found for a thing they
+   name and do not explain ("read a register", "svd2rust", what PAC stands for, "memory mapped"). Round 19 made each
+   note say what it claims or stop claiming it, and wrote the notes students asked for next. A third of her note
+   answers in Round 19 came from notes one day old, and 109 of the 111 that were graded help.
+5. *What comes next without the owner:* the nine misses of Round 19 name small mends (study 29, section 7), and the
+   questions she sets aside name more notes: she stops on five questions in six. Neither is needed for the gate as
+   it was measured.
+6. *What stays with the owner:* a second reading of forty graded answers, by him or a classmate, which is the one
+   check the developer cannot make. A sheet with the forty questions and her full replies is ready
+   (`scratch/round19/second-grader/sheet.md`, drawn with a seed from the 320; the grades are in
+   `docs/research/round19/graded.tsv` and the 29 close calls in `close-calls.tsv` beside it). Then questions that
+   classmates write (`scratch/round14/learner-questions-plan.md`), as the confirmation an assistant's questions
+   cannot give; and the word on the release.
 
-The owner decides whether v0.1.0 waits for the notes to be mended and measured again, waits for classmates'
-questions, or goes out on what is measured. Until he says so it is held.
+The owner decides whether v0.1.0 goes out on this measurement, waits for a second grader, or waits for classmates'
+questions. Until he says so it is held.
 
 ## Gate 5. Checks only a person can do
 
@@ -267,7 +293,9 @@ questions, or goes out on what is measured. Until he says so it is held.
 - Listen to a sample of Lia's voice through speakers.
 - Use the menus, pickers and editor with a real keyboard and mouse.
 - Upload to each owned board (RP2040-Zero, ESP32-C3 SuperMini).
-- An independent reviewer (a classmate or teacher) reads a sample of Lia's notes.
+- An independent reviewer (a classmate or teacher) reads a sample of Lia's notes. 38 of the 329 were written in
+  Round 19 and nobody else has read them (`docs/research/round19-note-sources.md` says where their facts come
+  from).
 
 ## Gate 6. Code and the version
 
@@ -280,7 +308,9 @@ gate off (quick run `20261220-063438`). Round 16 followed in the afternoon with 
 `20261220-160528`, commit `ac1c2c3`): the package in `scratch\msix` is older than this Lia and has to be made
 again, from a build that carries the encoder (`liyab --version` says when it does not, and
 `packaging\make-msix.ps1` refuses it). Round 17 followed in the evening: a measurement, with no change to the
-program (`1a75fcd`). Round 18 followed it with the mends of study 28 (quick run `20261220-192256`).
+program (`1a75fcd`). Round 18 followed it with the mends of study 28 (quick run `20261220-192256`, commit
+`3c12877`). Round 19 followed in the night with the notes mended and 38 written (quick run `20261221-002852`).
+None of these is pushed, and the window and firmware stages have not run on any source since 19 December.
 Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
 it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
 tag `v0.1.0`, make the package from the tag.
@@ -291,20 +321,22 @@ tag `v0.1.0`, make the package from the tag.
 - Putting the repository on GitHub (push), so that the privacy policy has its public address.
 - Running the App Certification Kit as administrator (Gate 2), or letting it be run.
 - The age rating questionnaire, and submitting the package.
-- Gate 4, after Round 18: saying whether v0.1.0 waits for the notes to be mended and measured again, waits for
-  classmates' questions, or goes out on what is measured (about 88% on course questions written by an assistant,
-  55% on public ones); and, when he can, getting questions from classmates who do not know Lia's notes
-  (`scratch/round14/learner-questions-plan.md`; saved as a file, not pasted into the chat).
+- Gate 4, after Round 19: reading forty of the graded answers, or asking a classmate to
+  (`scratch/round19/second-grader/sheet.md`, about fifteen minutes), and saying whether v0.1.0 goes out on what is
+  measured: 97% of the answers she gives to course questions written by an assistant, by one grader, 92.5% with half
+  of the close calls against her, and 55% on public questions, where she answers about one in ninety. And, when he
+  can, getting questions from classmates who do not know Lia's notes (`scratch/round14/learner-questions-plan.md`;
+  saved as a file, not pasted into the chat).
 - Done on 19 December: Windows Sandbox turned on; the Lia gate set (at least 90 to 95%).
 
 ## Order of work
 
 Gates 1 to 3 are done as far as this computer allows, verified and committed. Rounds 14 and 15 measured, no
-candidate; Round 16 turned the gate on and measured it on sealed public questions; Rounds 17 and 18 measured her
-on questions from the course written by another assistant, before and after the mends two rounds named: about
-seven answers in eight help, a little under nine in ten. Next: the notes. Every note says what its ways of asking
-claim, or does not claim it; the changed notes are recorded; notes are written for what the lessons teach and she
-cannot answer. Then a measurement large enough to see the change. Beside it: a crate's card and a word of the
-libraries answer only a question about the thing as such; a new package and a full verification; the App
-Certification Kit and the Partner Center steps with the owner; the ESP32 and Microsoft's installer in the sandbox
-with the owner; Gate 5; Gate 6 last.
+candidate; Round 16 turned the gate on and measured it on sealed public questions; Rounds 17 and 18 measured her on
+questions from the course written by another assistant: about seven answers in eight help. Round 19 mended the notes
+and measured again on 2,528 new questions: 97% by one grader, and over nine in ten also when half of the close calls
+are taken off. Next, with the owner: a second reading of forty graded answers, and his word on Gate 4. Then, in this
+order: the full verification on an idle desktop; a new package from a build that carries the encoder; the App
+Certification Kit and the Partner Center steps; the ESP32 and Microsoft's installer in the sandbox; Gate 5; Gate 6
+last. Beside it, when there is time: the nine misses of study 29, more notes for what she sets aside, and whether an
+upload should try a port a second time (the test record of Round 19).

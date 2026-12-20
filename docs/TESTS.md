@@ -11,6 +11,73 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 19: every note read and mended, and 2,528 new questions from the course, 20 and 21 December 2026
+
+What changed in the program: a note has a new field, `find`, for ways that find it and are not claims of what it
+answers (71 ways in 41 notes); 38 notes are new and 31 gained a sentence, lines or figures; 161 questions of Rounds
+17 and 18 are declared in `answers/asked.tsv`; an error code is explained when the words round it are a student's or
+the compiler's; a crate's card gives way to a note that stands; asked what a pin map is, she says so; a word of the
+libraries answers only what is asked of the word; and when the note the words found first is not meant, another note
+that fits and is meant answers ([study 29](research/29-lia-notes-that-say.md)). Still not a release: the gate for
+Lia is met on this set by one grader's reading and the owner has not yet said what he makes of it, and the window
+and firmware stages were not run again.
+
+- **Core tests 257 of 257** (`cargo test --release -p liyab-core --lib`, 00:16). Two are new:
+  `round19_a_note_claims_what_it_says_and_other_replies_keep_to_what_is_asked` and
+  `round19_the_name_of_a_new_note_makes_no_common_word_a_thing`. The held-out test now expects the lesson
+  `lab-ws-open` for its WebSocket wording, where it expected `a-web-server`: the note on WebSocket points to the
+  workshop the course now has. Five builds were made on the way (22:53 to 00:16), each with every core test run.
+- **What the verification asks, asked beforehand** (`scratch/round16/audit.py`, 23:53 to 00:02, and again at 00:22):
+  17 of the 628 earlier field answers had changed (2, 6, 2, 4 and 3 in Rounds 9 to 13). Each was graded again by
+  reading and added to that round's `field-regrades.tsv` with "Round 19" beside it: 16 help, and one is off the
+  point as it was before. The audit then refuses nothing.
+- **A first verification failed in six seconds** (`20261221-002340`): two counts pinned in `tools/test_verify.py`,
+  the regrades of Rounds 10 and 13, still said 32 and 25 where the files now hold 38 and 28. The counts were
+  corrected and nothing else was changed.
+- **Quick verification `20261221-002852` passed** (00:28 to 00:47) on the source that is committed: host (399
+  workspace, 29 kit and 64 verifier tests), course (401 lessons, 384 quizzes, 2,886 programs parsed), speech (3,101
+  clips) and assistant: the gate at work with the pinned encoder, 5,351 declared questions, 60 answer and 112
+  dialogue checks, 167 starters type-checked, Round 8 51 of 51, every guard of Rounds 9 to 13, and their field
+  answers as graded (1, 1, 4, 1 and 0 off-target or misleading). Source mark `0bb37f7e...`, program `3a9ce9fb...`.
+- **The voice** (22:56 to 00:14): 64 lines recorded for the new and mended notes and heard by the recogniser, the
+  least alike of the new ones 0.98. The bank holds 3,101 clips.
+- **One core test is touchy under load.** `ports::tests::a_monitor_that_is_closed_has_let_go_of_its_port` failed in
+  two of the five development runs (23:26 and 23:54), while her voice was being recorded or packed and the tests
+  took 35 and 32 s where they take 10. Closing a monitor waits at most 600 ms for the port to be free, and on a
+  machine that busy the wait ran out. The test passed in the other three runs and in the verification. Its code was
+  not touched in this round. Whether an upload should try the port a second time is left for a later one.
+- **On questions already read** (before the freeze): 536 answers to the 1,618 questions of Rounds 17 and 18 where
+  there were 170. All 151 that had been graded helpful are still answered. Of the 19 that had not helped, 6 are
+  stops, 5 get another reply, and 8 the same note with its words mended. Of the 366 new answers 134 are questions
+  declared by hand, and the other 232 were read once, not blind. The program the verification built gives the 1,618
+  questions the same replies as the development build, byte for byte (00:49). Counted after the result, at 01:17,
+  with the frozen program: on Round 16's 7,371 public questions 83 answers where Round 18's program gave 73, 15 new
+  and 5 gone, read and not graded.
+- **The new set** (00:50 to 00:57): 110 requests to the same assistant in five passes, three for the six students of
+  before (shifted by 4, 2 and 5) and two for a second list of six (shifted by 0 and 1). 2,528 questions after 222
+  repeats were dropped. No request failed. No reply and no question was read before the run.
+- **The run, once** (01:00): the frozen program gives 419 answers, Round 18's program 239, Round 13 1,476.
+- **The grading** (01:00 to 01:10): 320 of her 419 answers drawn with a seed, 40 of the 84 that Round 18's program
+  gives and she does not give in the same words, and 40 of the 1,089 only Round 13 gives, blind, twice. The passes
+  agree on all 400.
+- **Result: 311 of her 320 graded answers help, 97.2% (exact 95% interval 94.7 to 98.7%). The gate asks for 90%: met
+  on this set.** Round 18's program on the same questions: 141 of 153 graded, about 91% when its two parts are
+  weighted by their sizes. By who asked: 203 of 207 for the students of before, 108 of 113 for the second list.
+- **What the result rests on:** one grader, who wrote the notes. By that grader's own marks 29 of the 311 are close
+  calls (`docs/research/round19/close-calls.tsv`): with all of them against her 282 of 320 help (88.1%), with half
+  92.5%. Round 18's program did about three points better on this set than on its own, so the set or the grader may
+  be that much kinder.
+- **What the window scripts ask** (afterwards, 02:12): of the 47 distinct questions the window scripts put to her,
+  44 get the same reply from the frozen program as from Round 18's. The three that differ are mended notes (ESP-NOW,
+  a register, a breakpoint), and what the scripts expect to read after each is still in the reply. This was asked
+  from a terminal, with no sketch open. The window stage itself was not run.
+- **For a second reader** (afterwards, 02:05): forty of the 320 graded answers were drawn with seed 19300 and
+  written out with her full replies (`scratch/round19/second-grader/sheet.md`), the developer's grades in a file
+  beside it. Nobody has read it yet.
+- **Not run:** the window and firmware stages (last full run `20261219-095704`); a new package; the App
+  Certification Kit. No second person has graded an answer. The collection and the grading are not part of a
+  verification: their record is the ledger (`docs/research/round19/ledger.json`).
+
 ## Round 18: mends from two rounds, and 533 new questions from the course, 20 December 2026
 
 What changed in the program: what Lia says of the open sketch and board is given only when the question means one

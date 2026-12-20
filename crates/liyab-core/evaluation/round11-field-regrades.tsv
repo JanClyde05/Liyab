@@ -63,3 +63,9 @@ dev	arduino	13983	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd0
 dev	stackoverflow	54223174	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
 final	stackoverflow	79086884	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
 final	stackoverflow	74566785	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+# Round 19: answers that changed when the notes were mended (20 and 21 December 2026): a note gained a sentence,
+# lines or figures, a new note answers the question, or a note that the question means answers in place of the
+# one its words found first (docs/research/29-lia-notes-that-say.md). Graded again by reading with the Round 11
+# rubric, one developer. Regression cases, not evidence.
+final	arduino	4451	612c6f16147ad63af80606f5f551776a3e16969cba3491f6519037c77b273cf1	key	helpful	nyyyy	Interrupts
+final	arduino	781	62382b93e4104c685d93449e34743f2ced1eb6b33bb0b804ec31ad929fd1edf3	key	helpful	nyyyy	Power for the board

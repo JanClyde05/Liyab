@@ -1,0 +1,426 @@
+{
+ "round": 19,
+ "events": [
+  {
+   "time": "2026-12-20 21:54:34",
+   "step": "guide written and hashed, before any change to Lia in this round and before any question of it exists. The owner's word on reading Round 18's result: 'go ahead. continue it'",
+   "file": "round19-guide.md",
+   "sha256": "bb44d32e27c32f395f54c0b4398b921ca068a4afe01ed573057210af80753166",
+   "starts_from": "commit 3c12877 (quick verification 20261220-192256, program 6e973dfd...)"
+  },
+  {
+   "time": "2026-12-20 22:52:19",
+   "step": "mends written",
+   "notes_before": 291,
+   "notes_after": 329,
+   "new_notes": [
+    "peripheral",
+    "which-hal",
+    "flash-full",
+    "memory-x",
+    "startup",
+    "hard-fault",
+    "debug-probe",
+    "rtt-defmt",
+    "chip-and-board",
+    "chips-compared",
+    "esp32-family",
+    "oled-dark",
+    "dht-reads",
+    "buzzer-kinds",
+    "i2c-limits",
+    "bootloader",
+    "shared-bus",
+    "panic-handler",
+    "peripherals-take",
+    "pin-used-twice",
+    "critical-section",
+    "globals",
+    "share-between-tasks",
+    "mutex-or-channel",
+    "timeout",
+    "select-join",
+    "print-no-std",
+    "std-or-no-std",
+    "target",
+    "host-tests",
+    "docs",
+    "captive-portal",
+    "wifi-credentials",
+    "mqtt-more",
+    "mdns",
+    "ble-roles",
+    "ble-not-found",
+    "coexist"
+   ],
+   "notes_whose_spoken_text_changed": [
+    "microcontroller",
+    "stack",
+    "registers",
+    "hal-pac",
+    "led",
+    "servo",
+    "interrupts",
+    "timers",
+    "clock",
+    "regulator",
+    "one-wire",
+    "boot-mode",
+    "optimization",
+    "break",
+    "entry",
+    "no-std",
+    "static-mut",
+    "executor",
+    "boards-supported",
+    "breakpoints",
+    "access-point",
+    "ip-address",
+    "websocket",
+    "esp-now",
+    "ble",
+    "ota"
+   ],
+   "ways_that_only_find": 54,
+   "notes_with_such_ways": 31,
+   "questions_of_rounds_17_and_18_declared": 160,
+   "code": [
+    "answers.rs: a note has `find`, ways that find it and are not declared",
+    "tutor.rs: asks_for_the_code takes the words round a code and the compiler's own",
+    "tutor.rs: a crate named in a question that is not about it as a crate gives way to a note that stands",
+    "tutor.rs: asked what a pin map is, the words about the board say so",
+    "tutor.rs: a word of the libraries with an underscore answers only what is asked of the word"
+   ],
+   "how_chosen": "every note read once with its ways, its points and the questions of Rounds 17 and 18 that it was found for and did not answer (scratch/round19/dev/notes-audit-sheet.txt); no question of this round exists yet"
+  },
+  {
+   "time": "2026-12-21 00:50:15",
+   "step": "the mended program is frozen: every core test passes (257), quick verification 20261221-002852 passed on the source (399 workspace, 29 kit and 64 verifier tests; 401 lessons; 3,101 clips; every guard of Rounds 9 to 13 and their field answers as graded), and the program it built is kept",
+   "verification": "20261221-002852",
+   "source_mark": "0bb37f7e74687af661fe3a2fee4d8bb9231f11315e65d899d579e02f4b2850be",
+   "program": "the liyab-check.exe the verification built and asked, kept as bin/liyab-check-frozen.exe",
+   "program_sha256": "3a9ce9fbc77464344416634d875eb4bf9d8252ef29b69cc3156eb572f389de65",
+   "same_as_the_report": true,
+   "gate": {
+    "at_work": true,
+    "declared": 5351,
+    "encoder": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "switched_on": true
+   },
+   "before": {
+    "notes": 291,
+    "ways_declared": 2709,
+    "points": 866,
+    "figures": 18,
+    "lines_of_asked_tsv": 256,
+    "declared_questions": 4645
+   },
+   "after": {
+    "notes": 329,
+    "new_notes": 38,
+    "notes_whose_said_or_shown_text_changed": 31,
+    "recordings_made": 64,
+    "ways_declared": 3049,
+    "ways_that_only_find": 71,
+    "notes_with_ways_that_only_find": 41,
+    "points": 1046,
+    "figures": 50,
+    "lines_of_asked_tsv": 418,
+    "of_them_read_in_round19": 161,
+    "declared_questions": 5351
+   },
+   "what_was_done": [
+    "every note read once with its ways, its points and the questions of Rounds 17 and 18 it was found for and did not answer (dev/notes-audit-sheet.txt)",
+    "31 notes gained a sentence, lines or figures; 38 notes are new (docs/research/round19-note-sources.md says where their facts come from)",
+    "71 ways in 41 notes go on finding their note and are no longer declared (a note's `find`)",
+    "161 questions of Rounds 17 and 18 that she had set aside or sent to another note are declared by the note that answers them, on one reading that was not blind (asked.tsv, 'read round19'); and one field question of Round 10 by the note that now answers it",
+    "64 lines recorded and heard by the recogniser (least alike of the new ones 0.98)",
+    "an error code is explained when the words round it are a student's or the compiler's own",
+    "a crate named in a question that is not about it as a crate gives way to a note that stands",
+    "asked what a pin map is, she says so under the words about the board",
+    "a word of the libraries with an underscore answers only what is asked of the word",
+    "when the note the words found first is not meant, another note that fits, speaks of what is asked and is meant answers (added during development, on questions already read; not among the mends the guide planned)",
+    "sixteen of the new notes were renamed before the freeze: a word of a note's name is a thing she knows by name, and `startup`, `full`, `dark`, `select`, `target` are no such things"
+   ],
+   "on_questions_already_read": {
+    "questions": 1618,
+    "answers_when_they_were_measured": 170,
+    "answers_of_the_frozen_program": 536,
+    "graded_helpful_then": 151,
+    "of_them_still_answered": 151,
+    "graded_not_helpful_then": 19,
+    "of_them_now": {
+     "stop": 6,
+     "another_reply": 5,
+     "the_same_note_mended": 8
+    },
+    "new_answers_declared_by_hand": 134,
+    "new_answers_not_declared_by_hand": 232,
+    "read_by_the_developer_not_blind": "of 212 new answers of the first candidate that were not declared by hand, about six did not help, and three ways behind them were taken out; of 38 answers by a note that was not the first the words found, two were doubtful",
+    "the_frozen_program_and_the_development_build": "the same replies to all 1,618, byte for byte"
+   },
+   "nearness_and_help_in_round17": "of her graded notes of Round 17: 27 of 30 helpful between 0.82 and 0.86, 18 of 21 to 0.90, 33 of 34 to 0.95, 11 of 12 above: the bar was left at 0.82",
+   "earlier_field_answers": "17 of 628 changed and were graded again by reading (16 helpful, one off-target as before); the audit then refuses nothing",
+   "collector": "collect.py",
+   "collector_sha256": "3618d015f9d1d2497a51bade6c72d0dea73dc16f298722552eaec4351abb8b43",
+   "grader": "grade.py",
+   "grader_sha256": "dbbce136452f84469dbf9dc8a778f8e73b16204c80bcfc64798f9f16333c83e3",
+   "notes_changed": "notes-changed.json",
+   "notes_changed_sha256": "dc6ce8190143baec18c280b9e7158954c53212a29593a256fa968ade8e1e492b"
+  },
+  {
+   "time": "2026-12-21 00:57:37",
+   "step": "the new set: five passes, 110 requests to the assistant, each answered once; only counts printed, no reply and no question read. 2,528 questions after repeats of Rounds 17 and 18 and of earlier passes were dropped, so the rule of the guide stops here",
+   "passes": [
+    {
+     "name": "pass1",
+     "shift": 4,
+     "students": "first",
+     "questions": 511,
+     "repeats_dropped": 39,
+     "requests": 22,
+     "questions_file": "field/questions-pass1.json",
+     "questions_sha256": "ae35791dc3fa598cc325f5642db3c572576e8c3f845f069ad1f8ac5ba65d835a",
+     "asked_sha256": "f433d123c0587310616641fd6412dd85b2286d448f2303ec80268d5b5cdcff0d"
+    },
+    {
+     "name": "pass2",
+     "shift": 2,
+     "students": "first",
+     "questions": 504,
+     "repeats_dropped": 46,
+     "requests": 22,
+     "questions_file": "field/questions-pass2.json",
+     "questions_sha256": "86deac418020c83bc53b9151d5c904ac4714e0b293c42c5a383e5bd1d6069759",
+     "asked_sha256": "002938f6366729f331c31ab879af45b99d031ba9c1a816ed46f3226983de84a0"
+    },
+    {
+     "name": "pass3",
+     "shift": 5,
+     "students": "first",
+     "questions": 505,
+     "repeats_dropped": 45,
+     "requests": 22,
+     "questions_file": "field/questions-pass3.json",
+     "questions_sha256": "c6ce017a6ae70c7a00fb088d8c7861da37671dad694c598bd286b06d40f1ec3f",
+     "asked_sha256": "7dab7bb2b1f8837a8af9877a7628b707bd94dc5c6f4b7540b42ca58f7914ac62"
+    },
+    {
+     "name": "pass4",
+     "shift": 0,
+     "students": "second",
+     "questions": 508,
+     "repeats_dropped": 42,
+     "requests": 22,
+     "questions_file": "field/questions-pass4.json",
+     "questions_sha256": "90c9c676d711af95fdbb9ce1d105be2330017b663c5161cf908188e5a2e0e769",
+     "asked_sha256": "3e6eaa27af4d3a192142c4dbcc87cbe234104c2db6629b81e9999f99dc56d835"
+    },
+    {
+     "name": "pass5",
+     "shift": 1,
+     "students": "second",
+     "questions": 500,
+     "repeats_dropped": 50,
+     "requests": 22,
+     "questions_file": "field/questions-pass5.json",
+     "questions_sha256": "6138d6d185a8ab30f67b6ed51130785e95adc0cc710f277f379ba64134970b16",
+     "asked_sha256": "2ad05011f1713fb3274701ea8c53eb4987c94641b515a3a2d35791f12f36a5b5"
+    }
+   ],
+   "questions": 2528,
+   "transport_errors": 0
+  },
+  {
+   "time": "2026-12-21 01:00:22",
+   "step": "the run, once: three programs answered the 2,528 new questions. The frozen program gives 419 answers (405 notes, 4 looks at the open sketch, 4 replies of the coach, 3 error codes, 3 words of the libraries), Round 18's program 239, Round 13's 1,476. The sheets hold 320 of the frozen program's answers drawn with seed 19200, 40 of the 84 that Round 18's program gives and the frozen one does not give so (seed 19204), and 40 of the 1,089 that only Round 13 gives (seed 19201)",
+   "replies_sha256": {
+    "pass1-frozen": "5cabb1b9803cb2ce889ea2d270f9cca7f174ebca8677035d98d1b1335f229cf9",
+    "pass1-r18": "4766d3fb57571b74fa02c19aff39cd1be27b818a38b6e24dee8774a3989e8a1c",
+    "pass1-r13": "8a452cb5eadd321c58758d7808e80c956d0b5813c93b3479982bf98c1ba84bd0",
+    "pass2-frozen": "5b7bdf706d3769a27355292044bdbfe6f5cf4fc81c8ae98ace34103000cb062f",
+    "pass2-r18": "19d8da2bc2153aaacd3d37803ced38ce8845fb4145e9956ba68ed9bc0a335e9f",
+    "pass2-r13": "ab38a18596478fc4bf811d5c37f53fe6c8f79d7b75d5ac64ba15a32c5b9c678e",
+    "pass3-frozen": "bc52dc6d63de5e8b382e3560165c9d2303bd6b9a2f2cc2b3c6afadb73ac09a94",
+    "pass3-r18": "4830c5b26bf0be5c9ef7d266043758c8704ea8c24c003a25deae76861df225be",
+    "pass3-r13": "f407e66865d90fe9425d531e612fb89df8b54080454a977b2d0a2576b270c700",
+    "pass4-frozen": "2944019b6fe7c680b4e3517426fda3e6345aeca7b7dde87358634f1d507a636b",
+    "pass4-r18": "dd172912831132a546403f1a9004033ad8ba7ede3e4f986b1ff0429bfb7f8d13",
+    "pass4-r13": "476ccd21735fdcef60cea02b8ac31a5fd58fb8277e29cdb166f485ef9bc982e6",
+    "pass5-frozen": "1fc2ed57bcc5c3d360b5f01ce2c46b1e33926e2bada8e7686c051107f94a8107",
+    "pass5-r18": "ccf922573cc29701b631091e0087e095b748be57fa40bdad1720138250793801",
+    "pass5-r13": "29799f73f5af6b7d6f44c41ef79908bad09ca8f385c6ceec0718bdc85f049ff0"
+   },
+   "sheet_a_sha256": "8cbb8f472f49f6058bd9b36ed2a5ed212ea74b858ebc180c1418d532664e4519",
+   "sheet_b_sha256": "b525f1b34a2fd2e3befee555e17b7d4f8803ac6ba066aca0b4222bf598adb4e6",
+   "questions": 2528,
+   "frozen_answers": 419,
+   "round18_answers": 239,
+   "round13_answers": 1476,
+   "to_grade": 400
+  },
+  {
+   "time": "2026-12-21 01:05:12",
+   "step": "the first blind pass is graded: 400 answers in the seeded order of sheet A, before any count by program is looked at. A reply that came up again in the pass was shown by the place it was first shown at",
+   "sheet_a_graded_sha256": "61a3d95e4ae80a4042c433e6c465cf4f222bf11681cf1edf6a7bf0516839c36c",
+   "grades": {
+    "off": 46,
+    "helpful": 354
+   }
+  },
+  {
+   "time": "2026-12-21 01:10:15",
+   "step": "the second blind pass is graded: the same 400 answers in the seeded order of sheet B, each read again; a reply that came up again in the pass was shown by the place it was first shown at",
+   "sheet_b_graded_sha256": "6c88cb6e8167167d261cf57c534070ed0700f41770a9bd251283db4804d08e91",
+   "grades": {
+    "helpful": 354,
+    "off": 46
+   }
+  },
+  {
+   "time": "2026-12-21 01:10:48",
+   "step": "the result, from the two blind passes (grade.py result pass1 to pass5): the gate on this set is met. 311 of 320 graded answers of the frozen program help, 97.2% (exact 95% interval 94.7 to 98.7%); she gives 419 answers to 2,528 questions",
+   "result": "result.json",
+   "result_sha256": "fb0cefad1b4550f116a544ee045700109054a8a82867350fbafc5077ccb1a369",
+   "passes": {
+    "same_grade": 400,
+    "same_side": 400,
+    "graded": 400
+   },
+   "gate_4_on_this_set": {
+    "met": true,
+    "share": 0.9719,
+    "interval_95": [
+     0.9473,
+     0.9871
+    ],
+    "answers": 419,
+    "graded": 320,
+    "helpful": 311
+   },
+   "round18_program_on_the_same_questions": {
+    "answers": 239,
+    "graded": 153,
+    "helpful": 141,
+    "not_given_so_now": 84,
+    "of_those_graded": 40,
+    "of_those_helpful": 32
+   },
+   "by_what_this_round_did": {
+    "new": [
+     111,
+     109
+    ],
+    "said_or_shown_changed": [
+     70,
+     68
+    ],
+    "gained_declared_questions": [
+     89,
+     87
+    ],
+    "other_replies": [
+     111,
+     107
+    ]
+   },
+   "round13": {
+    "answers": 1476,
+    "only_its": 1089,
+    "sample": 40,
+    "sample_helpful": 11
+   },
+   "stops": {
+    "all": 2109,
+    "offer_something": 2100
+   }
+  },
+  {
+   "time": "2026-12-21 02:18:14",
+   "step": "afterwards: counts made from the measured answers, a check of what the window scripts ask, a sheet for a second reader, and the documents. Nothing of the program was changed after the freeze: the source is as quick verification 20261221-002852 checked it. Nothing is published",
+   "source_mark": "0bb37f7e74687af661fe3a2fee4d8bb9231f11315e65d899d579e02f4b2850be",
+   "close_calls": {
+    "what": "helpful answers of the frozen program that the grader marked while grading as standing on the rubric's rules for a question in two parts or a 'how do I'; the same grader's marks, not blind",
+    "marked": 29,
+    "of_helpful": 311,
+    "all_against_her": {
+     "helpful": 282,
+     "graded": 320,
+     "share": 0.8813,
+     "interval_95": [
+      0.84,
+      0.915
+     ]
+    },
+    "half_against_her": {
+     "share": 0.925,
+     "interval_95": [
+      0.89,
+      0.95
+     ]
+    },
+    "file": "docs/research/round19/close-calls.tsv",
+    "sha256": "4ab3b8340e6ec7e7520344d660f37b64c8a49b3952c1fad8d5ba985e1939a818"
+   },
+   "answers_by_a_note_that_was_not_the_first_found": {
+    "counted": "01:19, by asking her 419 answers again with what the router found (after/frozen-answered-fits.jsonl)",
+    "given": 52,
+    "graded": 42,
+    "helpful": 41
+   },
+   "round16_public_questions": {
+    "counted": "01:17, with the frozen program on the 7,371 sealed questions of Round 16 (after/r16-sealed-frozen.jsonl)",
+    "answers": 83,
+    "round18_program": 73,
+    "new": 15,
+    "gone": 5,
+    "graded": false
+   },
+   "window_scripts": {
+    "asked": "02:12, the 47 distinct ask lines of tools/scripts, from a terminal with no sketch open",
+    "same_reply_as_round18_program": 44,
+    "differ": [
+     "ESP-NOW",
+     "what is a regster",
+     "how do I set a breakpoint"
+    ],
+    "expect_lines_after_them_still_hold": true,
+    "window_stage_run": false
+   },
+   "second_reader": {
+    "sheet": "scratch/round19/second-grader/sheet.md",
+    "drawn": "40 of the 320 graded answers of the frozen program, random.Random(19300).sample over their indexes in order",
+    "sheet_sha256": "300e7518f52b696f45b098806d67a83352c87c27e0b794a45e549f1debe8076c",
+    "key_sha256": "1ce17c3e8d92d0e837f466df784fd24a661a637370c7f350bafa171b7c8cc958",
+    "by_the_developers_grades": {
+     "helpful": 37,
+     "of": 40,
+     "close_calls": 4
+    },
+    "read_by_anyone": false
+   },
+   "not_among_the_guides_plans": [
+    "the rule by which a note that fits and is meant answers in place of the first note found (development, before the freeze)",
+    "the marks of close calls, and the sheet for a second reader (after the result)"
+   ],
+   "documents": [
+    "docs/research/29-lia-notes-that-say.md",
+    "docs/research/round19-guide.md",
+    "docs/research/round19-note-sources.md",
+    "docs/research/round19/",
+    "docs/pictures/lia-round19.png",
+    "docs/research/README.md",
+    "docs/TESTS.md",
+    "docs/VERIFICATION.md",
+    "docs/RELEASE-0.1.0.md",
+    "docs/LEARNED.md",
+    "docs/COURSE-AND-LIA.md",
+    "README.md"
+   ],
+   "picture_sha256": "5f0fc605502fda27b1705bec67d77ea25d236aec9efb8bc5711f7a0f665cfb1d",
+   "questions_tsv_sha256": "9b5ff2af622e32bf93a601460f8d50aef19794f1acf81c907ce8f8caee76f681",
+   "graded_tsv_sha256": "e51d1d27b7c41ad0d3a69eec72dd299c4e6ae0dcbafb1940231fe26ba5545612",
+   "notes_audit_sheet_sha256": "10b1fdd447442c7ffe8850c69cb42c8666d3340519f93d3821a2217e19c86f92"
+  }
+ ]
+}

@@ -7,10 +7,15 @@
 # - guard: a question that a guard of the verification asks (tools/lia_round*.py, written by the developer);
 # - contract: a question that a contract of the verification asks (tools/lia_numeric.py, by the developer): the
 #   coach's questions back about a camera, and two requests of its review of Round 8 put indirectly;
-# - field: a question somebody posted, to which her note was graded helpful in the round named;
+# - field: a question somebody posted, to which her note was graded helpful in the round named. One of Round 10
+#   has a second line that ends in "regraded round19": since Round 19 another note answers it, and that
+#   reply was graded again by reading (evaluation/round10-field-regrades.tsv);
 # - written: a question another assistant wrote from the titles of the lessons in the round named (Round 17:
 #   docs/research/27-lia-course-questions.md), to which her note, or what she says of the open sketch, was graded
 #   helpful. Nobody posted it, so it has no link and no author.
+#   A line that ends in "read round19" is a question of Round 17 or 18 that she had set aside or sent to
+#   another note: in Round 19 the developer held it beside the note as it was mended or newly written, and
+#   found that the note answers it. Those were not graded blind (docs/research/29-lia-notes-that-say.md).
 # Where the API gave no licence for a title, CC BY-SA stands without its version, as the sites' terms say.
 debounce	do I need a capacitor to debounce a button	test round10
 relay	how do I switch a lamp with a relay	test round11
@@ -268,3 +273,165 @@ wifi-fails	why does my board disconnect from wifi after a while?	written round17
 open/led	why does my code compile but the led stays dark?	written round17
 open/led	how do i know which pins to use for led	written round17
 open/speed	why is my led blinking at the wrong speed?	written round17
+uart	the serial monitor is showing garbage text what happened?	written round17, read round19
+uart	why is my serial output looking like garbage?	written round17, read round19
+uart	why is the serial output just garbage characters	written round17, read round19
+uart	why is my serial output just garbage characters	written round17, read round19
+uart	why is my serial output just garbage data	written round17, read round19
+uart	why does my serial output look like garbage	written round18, read round19
+uart	my serial output looks like total garbage what did i do	written round18, read round19
+led	what is the right resistor for this led	written round18, read round19
+led	how do i calculate the right resistor for my led?	written round17, read round19
+led	how do i calculate the resistor for my own led	written round17, read round19
+led	what is the difference between anode and cathode?	written round17, read round19
+stack	why do i keep getting a stack overflow error	written round18, read round19
+heapless	how do I make a list of things without using heap	written round17, read round19
+heapless	how can i store strings if i dont have a heap	written round17, read round19
+heapless	how do i make a list of things without using Vec?	written round18, read round19
+vec	why cant I use Vec in my program?	written round18, read round19
+eeprom	how can i keep my settings saved if i turn the power off	written round18, read round19
+debounce	why does my button trigger the interrupt like 10 times in a row	written round17, read round19
+debounce	why does my button count as ten presses when i click it once?	written round17, read round19
+if	can i have an if statement that returns a value	written round18, read round19
+for	what does the dot dot equals mean in my for loop	written round17, read round19
+match	what is the point of the underscore in match?	written round17, read round19
+match	why do i have to put a underscore in my match	written round17, read round19
+never	what does the ! mean in fn main -> !?	written round18, read round19
+never	what does the ! mean after my function return type	written round17, read round19
+never	what does the ! in the return type mean?	written round17, read round19
+bits	how do i turn just one bit on	written round18, read round19
+bits	what does the | operator do to bits?	written round18, read round19
+bits	what is the difference between & and | for bits	written round17, read round19
+ownership	what does it mean when the compiler says the pin has one owner?	written round18, read round19
+ownership	Why does Rust use ownership for hardware pins?	written round18, read round19
+ownership	why is my variable moved when i pass it to a function?	written round17, read round19
+lifetimes	what are these lifetimes and do i need them?	written round18, read round19
+unsafe	do i have to use unsafe to talk to hardware?	written round18, read round19
+future	why do i need to use await	written round17, read round19
+blocking	what is the best way to delay without blocking the whole cpu	written round18, read round19
+blocking	what is the best way to do a delay without freezing everything	written round18, read round19
+clock	why do i need to freeze the clocks	written round17, read round19
+clock	what is the clock tree and why do i have to freeze it?	written round18, read round19
+clock	why does my code fail if i dont freeze the clocks	written round17, read round19
+regulator	what is a brownout and why is my device turning off	written round17, read round19
+boot-mode	what is the difference between boot and reset buttons?	written round17, read round19
+boot-mode	why is my esp32 stuck in download mode	written round17, read round19
+bootloader	what is a bootloader and how do i write one?	written round17, read round19
+bootloader	can i write a bootloader in rust?	written round18, read round19
+optimization	what is the difference between debug and release builds	written round17, read round19
+optimization	why is my binary getting so big?	written round18, read round19
+optimization	why does my program size get so big when i add networking?	written round17, read round19
+optimization	why is my firmware size so big?	written round18, read round19
+optimization	why is my binary file so big?	written round18, read round19
+reset	why is my esp32 resetting every time i turn on the wifi	written round17, read round19
+reset	why does the board stop working when i turn on wifi	written round18, read round19
+one-wire	why does the ds18b20 need a delay after requesting a measurement	written round17, read round19
+interrupts	can i use delay in my interrupt handler	written round17, read round19
+interrupts	how do i read a sensor value inside an interrupt	written round18, read round19
+how-pin-read	how do i check if a specific pin is high or low	written round18, read round19
+no-std	what does #[no_std] do to my code	written round18, read round19
+no-std	can i use standard crates from crates.io on a micro	written round17, read round19
+no-std	can i just use std like normal	written round18, read round19
+registers	how do i read or write to a hardware register?	written round17, read round19
+registers	how do i read what is in a register	written round18, read round19
+hal-pac	what does pac stand for	written round18, read round19
+hal-pac	what is an svd file and how do i use it?	written round17, read round19
+hal-pac	is a bsp just a library for my specific board?	written round17, read round19
+which-hal	should i use a PAC or a HAL	written round17, read round19
+which-hal	should i use a hal or the pac	written round18, read round19
+which-hal	how do i know which hal to choose	written round18, read round19
+servo	why is my servo jittering when i turn the knob	written round17, read round19
+servo	how do i use a servo with pwm	written round17, read round19
+breakpoints	what should I do when my code stops at a breakpoint?	written round18, read round19
+static-mut	what does static mut actually do and why is it always unsafe	written round17, read round19
+static-mut	How do I use a static variable without unsafe?	written round18, read round19
+interrupts-held-off	what is a critical section and why does it make my code slow	written round17, read round19
+interrupts-held-off	what is the cost of using a critical section	written round18, read round19
+interrupts-held-off	what is a critical section and why do I need it for shared data?	written round18, read round19
+globals	why cant i just use global variables like i did in python?	written round17, read round19
+globals	why cant i just use a global variable to share data	written round17, read round19
+globals	can i just use a global variable to share data between tasks?	written round17, read round19
+globals	why cant i just use a global variable for my sensor data	written round17, read round19
+globals	is there a way to share data between tasks without global variables	written round17, read round19
+globals	why cant i just use a global for my timer value	written round18, read round19
+one-pin-two-tasks	how do i share a pin between two tasks without the program crashing?	written round17, read round19
+one-pin-two-tasks	how do i share resources between tasks in embassy	written round17, read round19
+one-pin-two-tasks	how do i share a button between two tasks	written round17, read round19
+one-pin-two-tasks	how do i share a pin between two different tasks?	written round18, read round19
+one-pin-two-tasks	how do i share a pin between two tasks without it crashing?	written round18, read round19
+mutex-or-channel	why should i use a mutex instead of a channel?	written round17, read round19
+mutex-or-channel	should i use a mutex or a channel	written round17, read round19
+bus-for-two	can i have two drivers use the same peripheral?	written round17, read round19
+timeout	how do i stop a task if it takes too long?	written round17, read round19
+timeout	how do i stop a task from waiting forever if the sensor breaks	written round18, read round19
+executor	what is a waker and why does embassy need one?	written round17, read round19
+panic-handler	how do i fix #[panic_handler] missing	written round17, read round19
+panic-handler	why do i get an error saying panic_handler not found	written round17, read round19
+panic-handler	what happens if i forget the panic handler?	written round17, read round19
+panic-handler	how do I write a panic handler	written round17, read round19
+peripherals-once	what does take() do on the peripherals struct?	written round17, read round19
+peripherals-once	why can i only call take once	written round18, read round19
+peripherals-once	why does take return none	written round17, read round19
+peripherals-once	why does take() return none the second time	written round17, read round19
+peripherals-once	why does it say take() returns none?	written round18, read round19
+pin-one-owner	why does the compiler error when i try to use the pin twice?	written round17, read round19
+pin-one-owner	why do i get pin errors when moving things?	written round17, read round19
+pin-one-owner	why do i get an error about peripheral ownership	written round17, read round19
+peripheral	what is a peripheral exactly	written round17, read round19
+peripheral	what is a peripheral	written round17, read round19
+flash-overflow	what does it mean when the flash is full?	written round17, read round19
+flash-overflow	i keep getting region FLASH overflowed what does it mean	written round17, read round19
+flash-overflow	how do i fix a region flash overflowed error	written round17, read round19
+flash-overflow	why does it say region FLASH overflowed	written round18, read round19
+flash-overflow	what should i do if the flash memory overflows?	written round17, read round19
+flash-overflow	what does it mean when the flash overflows	written round17, read round19
+flash-overflow	why is my flash memory overflowing?	written round18, read round19
+flash-overflow	why is my firmware too large for the chip	written round18, read round19
+linker-memory	how do i define where flash and ram are in memory?	written round17, read round19
+linker-memory	how do I tell the compiler where my flash and ram are	written round17, read round19
+linker-memory	where is my memory.x file	written round17, read round19
+chip-starts	how does .data get copied from flash to ram	written round17, read round19
+chip-starts	how does the chip know where to start running my code	written round17, read round19
+chip-starts	how does the chip know where to start	written round18, read round19
+hardfault	what does it mean when i get a hard fault	written round17, read round19
+hardfault	what does hard fault mean and how do i fix it	written round17, read round19
+hardfault	how do i fix a hard fault	written round17, read round19
+hardfault	how do i fix a hard fault at start	written round18, read round19
+hardfault	what is a hard fault and how do i fix it?	written round17, read round19
+hardfault	why does my code hard fault at startup?	written round18, read round19
+hardfault	why do i get a hard fault error when i flash my code	written round17, read round19
+debug-probe	do i need a debugger probe for the esp32	written round17, read round19
+debug-probe	why do i need a debug probe if i have a usb cable?	written round17, read round19
+for-which-processor	what is a target triple and which one do i pick	written round17, read round19
+for-which-processor	how do i know which target to pick for my board	written round17, read round19
+for-which-processor	how do i know which rust target to add?	written round17, read round19
+print-no-std	why cant i use println	written round17, read round19
+print-no-std	what does no_std mean and why cant i use println?	written round17, read round19
+print-no-std	why does rust say it cannot find println	written round18, read round19
+print-no-std	how do i get println to work on this thing?	written round17, read round19
+std-or-no-std	is it better to use std or no std for an iot project	written round17, read round19
+chip-and-board	what is the difference between an rp2040 and a raspberry pi pico?	written round17, read round19
+which-chip	is the rp2040 better than the stm32	written round17, read round19
+which-chip	what is the difference between an stm32 and a raspberry pi pico?	written round17, read round19
+boards-supported	can i use rust for my arduino uno?	written round17, read round19
+oled-nothing	why is my screen black	written round17, read round19
+captive-portal	what is a captive portal and how does it catch the phone?	written round17, read round19
+access-point	how do i connect to wifi without a router	written round17, read round19
+wifi-credentials	how do i save my wifi password so i dont have to type it?	written round17, read round19
+wifi-credentials	can i save my wifi password so it doesnt forget it?	written round17, read round19
+wifi-credentials	why does my wifi credential disapear when i reset?	written round17, read round19
+wifi-credentials	how can i change the wifi password from my phone	written round18, read round19
+mdns	how do i reach my board by name on the network?	written round17, read round19
+mdns	how do i give my board a name so i can find it on my network	written round18, read round19
+ip-address	can I set a static ip so I dont need dhcp every time?	written round17, read round19
+mqtt-more	what is a last will in mqtt	written round17, read round19
+ble-nothing	why wont my phone see the board for bluetooth?	written round17, read round19
+ble-nothing	why is the advertising not showing up on my phone	written round18, read round19
+docs	where do i find the docs for these peripheral pins?	written round17, read round19
+docs	where do i find the docs for my specific chip pins	written round17, read round19
+http	how do I send a raw http get request?	written round18, read round19
+ota	how do i handle a failed ota update?	written round17, read round19
+host-tests	how do i test my driver if i dont have the sensor yet?	written round18, read round19
+mutability	why does the compiler say my variable is not mutable	written round18, read round19
+embedded-hal	what is an embedded hal and why do i need it for my sensors?	written round18, read round19
+print-no-std	How can I use the format! macro in a no_std environment?	field round10, regraded round19	https://stackoverflow.com/questions/50200268/how-can-i-use-the-format-macro-in-a-no-std-environment	Ferdia McKeogh	CC BY-SA 4.0

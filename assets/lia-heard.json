@@ -7608,8 +7608,8 @@
   "alike": 0.997
  },
  "ask/break": {
-  "mark": "773e2d9a53c3c93728c2",
-  "heard": "Break leaves the loop it is in at once. Continue skips the rest of this round and starts the next. A loop can even give a value back through break, which is how you try something until it works and keep the result.",
+  "mark": "f3974a2da69d734199bf",
+  "heard": "Break leaves the loop it is in at once. Continue skips the rest of this round and starts the next. To leave an outer loop from inside an inner one, give the outer loop a label, a tick and a name before it, and write break with that label. A loop can even give a value back through break, which is how you try something until it works and keep the result.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -7842,14 +7842,14 @@
   "alike": 0.98
  },
  "ask/entry": {
-  "mark": "fbab4f1ddf14e236f1e5",
-  "heard": "When a chip gets power, it runs a little startup code that readies memory and then jumps to one function. The word entry in square brackets after a hash marks that function. It is main by custom and it must never return. What an Arduino sketch puts in setup goes at its top and what it puts in loop goes inside the loop.",
+  "mark": "8d61b77021a9d5e88e5b",
+  "heard": "When a chip gets power, it runs a little startup code that readies memory and then jumps to one function. The word entry in square brackets after a hash marks that function. It is main by custom and it must never return. The line no main at the top says that there is no ordinary main for an operating system to start and entry takes its place. What an Arduino sketch puts in setup goes at its top and what it puts in loop goes inside the loop.",
   "by": "small.en",
   "alike": 1.0
  },
  "ask/no-std": {
-  "mark": "a8e2a099e081fbc85a07",
-  "heard": "The standard library of Rust expects an operating system for files, threads, and memory. A chip has none, so the line no standard library at the top of a sketch leaves it out. What remains is called core, and it is most of the language. Numbers, slices, option, result, iterators. What is missing is mainly vec and string, which the crate heap-less replaces.",
+  "mark": "626d4ea7ee5412a0d672",
+  "heard": "The standard library of Rust expects an operating system for files, threads, and memory. A chip has none, so the line no standard library at the top leaves it out. Running with nothing under the program is called bare metal. What remains is called core, and it is most of the language. Numbers, slices, option, and result. What is missing is mainly vec and string, which the crate heap-less replaces. A crate from the registry works on a chip only if it is no standard library too.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -7872,8 +7872,8 @@
   "alike": 1.0
  },
  "ask/static-mut": {
-  "mark": "99137553b6514d731930",
-  "heard": "A value that both the main loop and an interrupt touch must be guarded, or one may see it half-changed. For a single number or flag, an atomic such as atomic bool does it with no fuss. For anything larger, a mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mute is the thing to avoid.",
+  "mark": "043221a8b7e5df00e76e",
+  "heard": "A value that both the main loop and an interrupt touch must be guarded, or one may see it half-changed. For a single number or flag, an atomic such as atomic bool does it with no fuss. For anything larger, a mutex that works by a critical section holds interrupts off for the moment of the change. A plain static mute is the thing to avoid. Every use of it is unsafe, because the compiler cannot rule out that an interrupt changes it halfway.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -7938,10 +7938,10 @@
   "alike": 1.0
  },
  "ask/executor": {
-  "mark": "60abe317eebea1a14c4a",
-  "heard": "The executor is the loop that runs tasks. It wakes each one when what it awaits is ready and sleeps the processor when none is. A task is in a sync function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up.",
+  "mark": "2d2f8edbe2c74698e3e1",
+  "heard": "The executor is the loop that runs tasks. It wakes each one when what it awaits is ready and sleeps the processor when none is. A task leaves a waker with whatever it waits for, a handle by which a timer or an interrupt tells the executor to run that task again. A task is in a sync function marked as one and started with spawn. Tasks take turns only at an await, so a task that never awaits holds all the others up.",
   "by": "small.en",
-  "alike": 0.995
+  "alike": 0.997
  },
  "ask/blocking": {
   "mark": "4f5b560ca78621f7b7f6",
@@ -7974,8 +7974,8 @@
   "alike": 1.0
  },
  "ask/microcontroller": {
-  "mark": "49d8d49eab997185437c",
-  "heard": "A microcontroller is a whole small computer in one chip, a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers, and a radio. It runs one program from the moment it gets power, with no operating system under it.",
+  "mark": "0668a8fbeeb9de861f2d",
+  "heard": "A microcontroller is a whole small computer in one chip, a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers, and a radio. It runs one program from the moment it gets power, with no operating system under it. A microprocessor is the processor alone, and needs memory and other chips around it.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -7986,8 +7986,8 @@
   "alike": 1.0
  },
  "ask/stack": {
-  "mark": "884882dd0081dd7a469d",
-  "heard": "The stack is the part of RAM where a function keeps its values while it runs and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static.",
+  "mark": "72f816a2a91769d116d4",
+  "heard": "The stack is the part of RAM where a function keeps its values while it runs and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static. Nothing warns you on a chip. The program crashes or goes on with spoiled values.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -7998,10 +7998,10 @@
   "alike": 0.998
  },
  "ask/registers": {
-  "mark": "9ae409950633bc0b5d91",
-  "heard": "A register is a row of switches at one address inside the chip, 32 of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers, and the radio are all worked through registers. A sensor has registers of its own, reached over its bus.",
+  "mark": "04fa8399afcc7eb4dc23",
+  "heard": "A register is a row of switches at one address inside the chip, 32 of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. This is called memory mapped, reading or writing that a dress works the hardware itself. The pins, the timers and the radio are all worked through registers, by the names the chip's library gives them. A sensor has registers of its own, reached over its bus.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.999
  },
  "ask/volatile": {
   "mark": "b433b02cc807537f4c9a",
@@ -8010,8 +8010,8 @@
   "alike": 1.0
  },
  "ask/hal-pac": {
-  "mark": "4efda1b522e75a4bc1fe",
-  "heard": "Three layers sit between a sketch and the chip. A pack names every register and is made by a tool from the maker's description of the chip. A HAL is written on top of it and gives pins, buses, and timers that are safe to use. A board crate, or the Liab libraries, add the names of one board and its parts.",
+  "mark": "f869fed2212ed4326196",
+  "heard": "Three layers sit between a sketch and the chip. A pack, short for peripheral access crate, names every register. It is made by a tool, SVD2 rust, from the maker's description of the chip, which is called an SVD file. A HAL, a hardware abstraction layer, is written on top of it and gives pins, buses, and timers that are safe to use. A board crate, also called a BSP, or the Liab libraries, add the names of one board and its parts.",
   "by": "small.en",
   "alike": 0.998
  },
@@ -8040,8 +8040,8 @@
   "alike": 1.0
  },
  "ask/led": {
-  "mark": "88f6eec073071cfad136",
-  "heard": "An LED lets current through one-way only, from its long leg to its short one, and takes far too much if nothing limits it. Put a resistor in series, 220 to 330 ohms, suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps.",
+  "mark": "ad09f5484682a48ea751",
+  "heard": "An LED lets current through one-way only, from its long leg, the anode, to its short one, the cathode, and takes far too much if nothing limits it. Put a resistor in series. 220 to 330 ohms suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8118,8 +8118,8 @@
   "alike": 1.0
  },
  "ask/servo": {
-  "mark": "b19b20d6819b95c4da83",
-  "heard": "A hobby servo gets a pulse 50 times a second, and the length of the pulse is the angle — about one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give — feed it from five volts of its own and join the grounds, or the board resets.",
+  "mark": "c9ba1df85634aa937bfd",
+  "heard": "A hobby servo gets a pulse 50 times a second, and the length of the pulse is the angle. About one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give. Feed it from five volts of its own and join the grounds, or the board resets. A servo that twitches, or will not move, is nearly always short of power, or follows a reading that jumps about.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8148,8 +8148,8 @@
   "alike": 1.0
  },
  "ask/interrupts": {
-  "mark": "beef41f29d0fc4ee3008",
-  "heard": "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. Keep the function tiny, set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded.",
+  "mark": "cbf318130ba5f23745d4",
+  "heard": "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. A pin can raise one on a rising edge, as it goes from low to high or on a falling one. Keep the function tiny and never wait or print in it. Set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8160,8 +8160,8 @@
   "alike": 1.0
  },
  "ask/timers": {
-  "mark": "ad37c775889204fef641",
-  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. Milsec and Microsec in the LIAB libraries read one that has run since the board started.",
+  "mark": "7cdfc412b81833a95402",
+  "heard": "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. A pre-scaler divides the clock first, so that the counter steps more slowly and can count longer times. Milsec and Microsec in the Liab libraries read one that has run since the board started.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8178,10 +8178,10 @@
   "alike": 0.998
  },
  "ask/clock": {
-  "mark": "2ca318f900a41fda17bf",
-  "heard": "Everything in the chip moves in step with a clock. A crystal or an oscillator inside, multiplied up to the speed the processor runs at. An ESP32C3 runs at 160 million steps a second, and RP2040 at 125 million. BOD rates and timers are all counted from it, so the library set it first.",
+  "mark": "411d0484b4fa0d0d16ec",
+  "heard": "Everything in the chip moves in step with a clock. A crystal or an oscillator inside, multiplied up by a part called a PLL to the speed the processor runs at. An ESP32C3 runs at 160 million steps a second and RP2040 at 125 million. The path from the crystal to each part is the clock tree. BOD rates and timers are all counted from it, so the libraries set it first and some make you freeze it. Fix the speeds once so that drivers can rely on them.",
   "by": "small.en",
-  "alike": 0.982
+  "alike": 0.994
  },
  "ask/sleep": {
   "mark": "72af7b5c33318258e0a2",
@@ -8196,8 +8196,8 @@
   "alike": 0.998
  },
  "ask/regulator": {
-  "mark": "d11b78959c513ce7b6af",
-  "heard": "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power. Give the hungry part a supply of its own.",
+  "mark": "8cabbe4dad368c4e2e0a",
+  "heard": "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power. The dip is called a brownout, and the chip restarts itself when it sees one. Give the hungry part a supply of its own.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8244,10 +8244,10 @@
   "alike": 0.998
  },
  "ask/one-wire": {
-  "mark": "ec7973fff209a47970d5",
-  "heard": "One wire carries data and can even carry power on a single wire, with a 4.7-kylone pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with.",
+  "mark": "02b9d09933db8491c923",
+  "heard": "One wire carries data and can even carry power on a single wire, with a 4.7 kyloam pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with. A reading takes it up to three-quarters of a second, so a driver asks, waits, and then reads.",
   "by": "small.en",
-  "alike": 0.983
+  "alike": 0.986
  },
  "ask/shift-register": {
   "mark": "2ac795501e15800f169f",
@@ -8298,8 +8298,8 @@
   "alike": 1.0
  },
  "ask/boot-mode": {
-  "mark": "d1a1cfd9b790459f4713",
-  "heard": "A small program in the chip, the bootloader, takes a new program over USB. Liab asks the board to enter it by itself. When a program has locked the board up, hold boot while you plug it in or press reset. The chip then waits for an upload and runs nothing of its own.",
+  "mark": "9e57c54a509f07d3639b",
+  "heard": "A small program in the chip, the bootloader, takes a new program over USB. Liab asks the board to enter it by itself. When a program has locked the board up, hold boot while you plug it in or press reset. The chip then waits for an upload and runs nothing of its own. Reset alone only starts your program again from the top. A board that stays waiting for a download had boot held or has something pulling that pin low. Let go and press reset.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8394,16 +8394,16 @@
   "alike": 0.966
  },
  "ask/access-point": {
-  "mark": "7673859a1580da164e1b",
-  "heard": "A board can make a network of its own instead of joining one. It is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time.",
+  "mark": "327b4070334754c00fd7",
+  "heard": "A board can make a network of its own instead of joining one. It is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time. A board can also do both at once. Be an access point and join a network on one channel.",
   "by": "small.en",
   "alike": 1.0
  },
  "ask/ip-address": {
-  "mark": "0599f5d50ef69d98a75f",
-  "heard": "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has won. That is what you type into a browser to reach it.",
+  "mark": "7ec3a9f224bbee982fee",
+  "heard": "An IP address is the number a device is reached by on a network. A router hands one out to each device that joins by a protocol called DHCP, and it may hand out another next time. The board prints its address when it has won. That is what you type into a browser to reach it. A static address is one you write into the program instead. Choose it inside the range of the router, and outside with the router hands out, or two devices clash.",
   "by": "small.en",
-  "alike": 0.982
+  "alike": 0.977
  },
  "ask/dns": {
   "mark": "d79518e573b0a292b915",
@@ -8448,8 +8448,8 @@
   "alike": 1.0
  },
  "ask/websocket": {
-  "mark": "5de5f140db6cc32e2cc5",
-  "heard": "An HTTP request gets one answer and ends. A web socket starts as one and then stays open, so either side can send at any moment. A board can push each new reading to a page with no asking. Liab has no lesson that builds one yet. The web server and the lessons on TCP are the ground it stands on.",
+  "mark": "038041545947a940764d",
+  "heard": "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment. A board can push each new reading to a page with no asking. It begins as an HTTP request that asks for an upgrade, and after that carries messages in small frames. The lessons on WebSocket build one and draw a live graph with it.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8472,10 +8472,10 @@
   "alike": 1.0
  },
  "ask/esp-now": {
-  "mark": "310c0f73b797bdf2afb4",
-  "heard": "ESP now lets expressive boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel. It suits sensors that report to one hub.",
+  "mark": "d7707c672123aa504e8e",
+  "heard": "ESP now lets expressive boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address or to all that listen. Both boards must be on the same channel. A board that is also joined to Wi-Fi sends on the channel of its router, so its partners must use that one. It reaches about as far as Wi-Fi does. suit sensors that report to one hub.",
   "by": "small.en",
-  "alike": 0.989
+  "alike": 0.976
  },
  "ask/mac-address": {
   "mark": "967713377ec6adedb63e",
@@ -8484,8 +8484,8 @@
   "alike": 1.0
  },
  "ask/ble": {
-  "mark": "ff3eb7f2ba9e84a513f0",
-  "heard": "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. These chips have the radio for it. Liab has no lesson on it yet, and it says so on the shelf of what is to come.",
+  "mark": "fc570513161a80bebe99",
+  "heard": "Bluetooth Low Energy is made for small amounts of data at very little power. A device advertises that it is there, a phone connects, and values are read and written as named characteristics. Most chips of the ESP32 family have the radio for it, and the lessons on it go from advertising to notifying a phone.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8508,8 +8508,8 @@
   "alike": 1.0
  },
  "ask/ota": {
-  "mark": "747c76af3ccab0c2d8e8",
-  "heard": "Over the air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. Liab uploads over USB only for now, and has no lesson on this yet.",
+  "mark": "28cb488f4e7f6be91341",
+  "heard": "Over-the-air means sending a new program to a board through the network instead of the cable. The chip keeps two copies, writes the new one beside the old, and switches only if it arrived whole. If the new one will not start, a careful design goes back to the old. Leab itself uploads over USB only, and a lesson shows how an update over Wi-Fi is put together.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8562,8 +8562,8 @@
   "alike": 1.0
  },
  "ask/boards-supported": {
-  "mark": "285739038f7706fdb405",
-  "heard": "Liab builds today for the ESP32 family, the RP2040 boards, and the STM32 blue and black pills. The boards list shows each board and how far it is—builds, uploads, or what it still lacks. A chip that rust itself cannot program yet, such as most PICs, is listed too, with the reason and what to take instead.",
+  "mark": "9a169280da550c115a22",
+  "heard": "Liab builds today for the ESP32 family, the RP2040 boards, and the STM32 blue and black pills. The boards list shows each board and how far it is—builds, uploads, or what it still lacks. The Arduino Uno and the ATtiny85 are listed as well. Rust can program them, and Liab has no recipe for them yet. A chip that Rust itself cannot program, such as most PICs and the ESP8266, is listed with the reason and what to take instead.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -10956,8 +10956,8 @@
   "alike": 0.996
  },
  "ask/breakpoints": {
-  "mark": "e8b408a9e0ded9cf4847",
-  "heard": "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line.",
+  "mark": "86a43e2b8a3b7cb87eb5",
+  "heard": "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. Look at the values of your names there, then step on with F10 or play on. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -11298,8 +11298,8 @@
   "alike": 1.0
  },
  "ask/optimization": {
-  "mark": "fbeea911aa353f04393a",
-  "heard": "The compiler can build for speed, for size, or for easy debugging. Liab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in. Formatting floats and large tables are the usual weight.",
+  "mark": "18e089de6cf505044c08",
+  "heard": "The compiler can build for speed, for size, or for easy debugging. A debug build compiles quickly and comes out large and slow, and a release build is the optimized one. Liab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in. Formatting floats, large tables, and the network stack are the usual weight.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -17254,5 +17254,233 @@
   "heard": "And a DC pin reads only from zero volts up to its range, and much below zero can damage it. To read a signal that swings below zero, shift it up first. One resistor from the signal and one from a steady 3.3 volts meet at the pin. With equal resistors, minus 3.3 to plus 3.3 volts lands between zero and 3.3, so pick values that keep it inside your chip's range. The program takes the shift back off.",
   "by": "small.en",
   "alike": 0.998
+ },
+ "ask/panic-handler": {
+  "mark": "fd2a1b5575764ce5bfd0",
+  "heard": "Every program must say what happens on a panic. The standard library says it for a computer, so a program without it has to bring its own. One function marked as the panic handler, which never returns. Most programs take it from a crate with one line of use, one crate halts, another prints where it happened first. With none, the build says that the panic handler is required. With two, it says that the item is a duplicate. The Liab libraries bring one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/peripherals-once": {
+  "mark": "b097048a4f05aed5996d",
+  "heard": "The chip has one of each peripheral. One of each timer, one of each bus, one of each pin. The library of the chip hands them all over once as one value with a field for each at the top of main, with take, or with its init function. A second take gives none because two owners of one timer would fight over it. So take them once and hand each field onto the driver that needs it. To use one in two places, lend it or share it behind a mutex.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/pin-one-owner": {
+  "mark": "b89ab5de42ebd52917fd",
+  "heard": "A pin is a value with one owner. Making an output from it moves the pin into that output, and the name it was taken from is empty from then on. Asking for the same pin again, for a second driver or in a second task, is the error use of moved value. The compiler keeps two parts of a program from driving one wire. Make the driver once and pass it to the function that needs it. For two tasks, give it to one and send that task messages.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/interrupts-held-off": {
+  "mark": "40a697fa4851926e83b9",
+  "heard": "A critical section is a short stretch of a program during which interrupts are held off, so that nothing can cut in while a shared value is changed. The function width of the crate critical section runs a closure that way, and a mutex of that crate gives its value only inside one. Its price is time, while at last, no interrupt is served, so everything else waits. Keep it to a few lines, copy the value out, and do the long work outside.",
+  "by": "small.en",
+  "alike": 0.98
+ },
+ "ask/globals": {
+  "mark": "a5e6bda65fe65d162389",
+  "heard": "In C and in Python, a global variable is the easy way to share a value. In Rust, a global that changes is a static mute, and every use of it is unsafe, because an interrupt or another task could change it halfway through. So Rust makes you say who may touch a value. Hand it to the function that needs it. For a number or a flag that an interrupt shares, use a static atomic. For anything larger, use a static mutex. And between a sync, tasks a channel or a signal. You",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/one-pin-two-tasks": {
+  "mark": "a1c4baa67afa4f768854",
+  "heard": "A pin or a driver has one owner, so two tasks cannot both simply hold it. The plain way is to give it to one task, and let the others ask that task through a channel or a signal. One task owns the light, and the rest send it commands. When two tasks really must use the same thing, such as one bus with two sensors on it, put it in a static mutex of the async kind, and let each task lock it for the moment that it needs it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/mutex-or-channel": {
+  "mark": "dff26bd140d8ba177226",
+  "heard": "The difference between a channel and a mutex is in what happens to the value. A channel hands it over, the sender is done with it, and the receiver owns it. A mutex keeps one thing in place and tasks take turns at it. Use a channel to tell another task something, such as a reading, and a signal when only the newest value counts. Use a mutex for a thing that cannot be handed about, such as a bus. When in doubt, take a channel.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/timeout": {
+  "mark": "da0f2d8a50f1167fbd0b",
+  "heard": "A task that awaits something that never comes waits forever, with timeout from the time creative embassy takes a length of time and a piece of a sync work and gives back either the result of the work or an error that says the time ran out. The work is dropped at that moment, wherever it was. That is how a sync work is cancelled, by no longer waiting for it. Give every wait for a sensor or for the network a timeout, and decide what to do when it runs out.",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "ask/wait-for-two": {
+  "mark": "ccaacc93bc74ca293d9b",
+  "heard": "Two pieces of a sync work can be awaited together. Join runs both and goes on when both are done with both results. Select runs both and goes on with whichever is done first and drops the other. That is how a task waits for a press of a button or for five seconds, whichever comes first and learns which of the two it was. Both come from the crate Embassy Futures.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/print-no-std": {
+  "mark": "147a91207171d3a531a5",
+  "heard": "Printland belongs to the standard library, which sends its text to a screen that a chip does not have. So a program without that library has no Printland until something brings one, and the compiler says that it cannot find the macro. A crate for the chip supplies it and sends the text down the USB cable. For an ESP32, that crate is S Printland. The Liab libraries bring one for every board. Text can also be built in memory with write on a heap-less string.",
+  "by": "small.en",
+  "alike": 0.961
+ },
+ "ask/std-or-no-std": {
+  "mark": "165376357fe20f1bd30d",
+  "heard": "An ESP32 can be programmed in RUS2 ways, and the difference is in what sits under the program. Without the standard library, the program is alone on the chip, on top of S-PAL. It is small, starts at once, and is what Liab uses. With the standard library, it runs on top of the system that Espressif writes in C, called S-PIDE. That brings threads, files, and ready network services, and takes far more flash and far longer to build. without it.",
+  "by": "small.en",
+  "alike": 0.936
+ },
+ "ask/for-which-processor": {
+  "mark": "ab853152de50888f9559",
+  "heard": "A target is the kind of processor that the compiler builds for. Its name is called a triple. A few short words joined by hyphens, where the first name's the processor, and the word none says that there is no operating system. A program built for one target does not run on another. A target is added once, with RustUp target add and its name. Liab knows the target of every board, and sets it from the board you chose, so in In a sketch there is nothing to pick.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/host-tests": {
+  "mark": "86406ac800646fa5d2cf",
+  "heard": "Most of a program for a chip is arithmetic and decisions that need no chip at all, turning a raw reading into degrees or choosing the next state. Put that into plain functions that take numbers and give numbers away from the pins. Those can be tested on the computer with ordinary rust tests. Only the thin part that touches the hardware then has to be tried on the board. In Liab, StepThru also runs a sketch with no board at all.",
+  "by": "small.en",
+  "alike": 0.993
+ },
+ "ask/peripheral": {
+  "mark": "1a9d9d876eeec059fd2f",
+  "heard": "A peripheral is a part inside the chip, beside the processor, that does one job in hardware. A timer counts, a UART sends bytes, and a DC measures a voltage, and the radio is one too. The processor works each of them through its registers. In Rust, each peripheral is a value that the program owns, so two parts of a program cannot use the same one by accident. A sensor, or a screen that you wire to the board, is often called a peripheral as well.",
+  "by": "small.en",
+  "alike": 0.954
+ },
+ "ask/which-hal": {
+  "mark": "700426c393414837bb1a",
+  "heard": "Each family of chips has a HAL of its own. For the ESP32, family it is SPAL, which Espressif itself keeps. For the RP2040, it is Embassy RP, and for the STM32 chips Embassy SDM32. Liab uses these three and picks the one for the board you chose. Use the HAL for everyday work. It is safe, and it is what examples are written with. Reach under it to the pack only for the rare thing the HAL does not offer yet.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "ask/flash-overflow": {
+  "mark": "51b0df2938556dfaa824",
+  "heard": "When the build says that a region overflowed, the program is larger than the memory the chip has for it. Flash for the program or RAM for its values. Nothing is broken. LIAB already builds for size, so make the program smaller. Leave out crates and features you do not use and print fewer formatted numbers which pull in much code. If RAM overflowed, make a large buffer smaller. And check that the right board is chosen. The sizes come from it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/linker-memory": {
+  "mark": "9b2312e13c6f0a2daac0",
+  "heard": "The linker has to know where the flash and the RAM of the chip begin and how long each is. That list is the memory map. For an RM chip that is written in a small file named memory.x, one line for each region. A wrong length there gives a program that does not fit or one that crashes at once. The library of an ESP32 brings its own. Liab writes the file from the board you chose and keeps it in the project around your sketch so you never write it.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "ask/chip-starts": {
+  "mark": "3e8172c842ca84d7281e",
+  "heard": "When power comes on, an RM chip reads two numbers from the start of its flash, the top of the vector table, where the stack begins, and where the first code is. The runtime crate writes that table and that first code, so you do not. The code copies the starting values of your statics from flash into RAM, fills the rest with zeros, and then calls main. The same table holds the function for each interrupt. An ESP32 goes through its bootloader first.",
+  "by": "small.en",
+  "alike": 0.999
+ },
+ "ask/hardfault": {
+  "mark": "7972e4641b7a35a51065",
+  "heard": "A hard fault is the processor of an RM chip, such as an RP2040 or an STM32, refusing to go on. It was told to use an address that does not exist, or to run something that is not code, or its stack ran off the end of memory. Look for three causes first. A stack that overflowed, a wrong address inside unsafe, and memory sizes that do not match the chip. A debug probe shows where it happened. A panic is different. The Rust itself stopped the program.",
+  "by": "small.en",
+  "alike": 0.978
+ },
+ "ask/debug-probe": {
+  "mark": "42b1b18b825c247cd29a",
+  "heard": "A debug probe is a tool between the computer and the debug pins of a chip. Through it the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in, behind their own USB. A Raspberry Pi Pico wants a separate one, and an ST-M32 and ST-Link. You do not need one to begin. The ab uploads to an ESP32 and to a Pico over the USB cable alone.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/rtt-defmt": {
+  "mark": "67463a15d5238e4a2d84",
+  "heard": "A board with no serial port to spare can still print. With RTT, the text waits in a small buffer in the RAM of the chip, and a debug probe reads it out while the program runs, so it takes the probe and no pins. Defint goes further. The chip sends only a number for each message and its values, and the computer puts the words back. That makes a line of log cost a few bytes and almost no time. The sketches of Liab print over the USB cable with println instead.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/chip-and-board": {
+  "mark": "edd2cddf0216bf58d5f6",
+  "heard": "The chip is the small black square, an RP2040, an ESP32C3, and STM32F103. A board carries the chip together with what it needs to be used. A USB socket, a regulator, a crystal, a light, and rows of pins. A Raspberry Pi Pico is a board with an RP2040 on it, and a blue pill is a board with an STM32F103. Many boards carry the same chip. So a program is built for the chip, and the board decides which pin is which.",
+  "by": "small.en",
+  "alike": 0.998
+ },
+ "ask/which-chip": {
+  "mark": "7dc3a10ca4f8798d9839",
+  "heard": "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with. It shows up as a drive and has two cores and no radio. An STM32 comes in hundreds of kinds with many timers and buses and wants a probe to program it. None is better in everything. With the Liab libraries, the same sketch builds for all three.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/esp32-kinds": {
+  "mark": "1cdb3f0a49e1c8d96765",
+  "heard": "ESP32 is a family, and the difference between its chips is in what each can do. The first ESP32 has two cores, Wi-Fi, and both kinds of Bluetooth. The S2 has one core, Wi-Fi, and no Bluetooth. The S3 is the strong one, two cores, Wi-Fi, Bluetooth low energy, and its own USB. The C3 is the small and cheap one, with one core, Wi-Fi, and Bluetooth low energy. The C6 is a C3 grown-up, with a third radio for smart homes. For learning, take a C3.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/oled-nothing": {
+  "mark": "2354a6ded34649433426",
+  "heard": "A small screen that stays dark is usually one of four things. Its power or its ground is missing. SD and SCL are swapped. The address is not the one the program uses. Most of these screens answer at hexadecimal 3C and some at 3D. Or nothing was sent yet. Many libraries build the picture in memory first, and it shows only when it is sent with flush. Scan the bus. If the screen answers at an address, the wiring is right, and the rest is in the program.",
+  "by": "small.en",
+  "alike": 0.999
+ },
+ "ask/dht-reads": {
+  "mark": "127b01055e0a4be931e1",
+  "heard": "A DHT22 sends its reading as 40 bits, and each bit is told apart by the length of a pulse of some tens of microseconds, so the program must time the wire very exactly. It can measure only once in two seconds, and a DHT11 once a second. Ask sooner, it gives nothing. Its data pin needs a pull-up of about 10 kylomes, which most modules carry. So an error now and then is normal. the last good reading and try again two seconds later.",
+  "by": "small.en",
+  "alike": 0.976
+ },
+ "ask/buzzer-kinds": {
+  "mark": "f7d154150353028491a2",
+  "heard": "There are two kinds of buzzer and they look alike. An active buzzer has its own oscillator inside. Give it a steady voltage and it sounds always at one pitch. A passive buzzer is only a small speaker. It sounds when the pin itself switches on and off and how fast it switches is the pitch, so it can play a tune. To tell what you have, hold it across 3.3 volts for a moment, an active one beeps and a passive one only clicks.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/i2c-limits": {
+  "mark": "c8fa61c1ad60822c8fdc",
+  "heard": "An I2C bus holds many parts, as long as each has an address of its own. There is room for one hundred twelve devices. In practice, the wire sets the limit. Every part and every length of wire adds capacitance, so keep the wires short. The usual speeds are one hundred kilohertz, called standard, and four hundred, called fast. Two parts with the same fixed address cannot share a bus. Change the address jumper of one, or put a multiplexer, such as the T, see a ninety 4548 amps between them.",
+  "by": "small.en",
+  "alike": 0.91
+ },
+ "ask/bootloader": {
+  "mark": "4daebd0e6ca0f6e85444",
+  "heard": "A bootloader is the small program that runs first and either takes a new program or starts the one that is there. Every board here already has one, so you never have to write it. An ESP32 has a first part fixed inside the chip and a second at the start of its flash. An RP2040 has its own in the chip. It is what makes the board show up as a drive. Writing one yourself is possible in Rust and is advanced work. do it to update a device over the air.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/bus-for-two": {
+  "mark": "97f1bd6f364427a458bd",
+  "heard": "A driver takes the bus it is given, so a second driver finds that the bus has moved away. The way round it is to share the bus and give each driver a device of its own on it. The crate-embedded HAL bus does that, wrap the bus once, in a ref cell for plane program or in a mutex for tasks, and make a device from it for each sensor. A device holds the bus only for one exchange. The Liab libraries do this for you. Every part is made from the same bus.",
+  "by": "small.en",
+  "alike": 0.993
+ },
+ "ask/captive-portal": {
+  "mark": "5292efa30e42f262a1ac",
+  "heard": "A captive portal is the page that opens by itself when a phone joins a network. On joining, the phone asks for a test page on the internet. A board that is an access point answers every name the phone looks up with its own address, so the test lands on the board, which sends back its own page. The phone sees that this is not the internet and shows the page as a sign-in window. If no window opens, type the address of the board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/wifi-credentials": {
+  "mark": "72062986b3a6a1cab384",
+  "heard": "A sketch with a name and the password written in it works, and must never be shared as it is. A finished device keeps them in the part of its flash that is set aside for settings. The first time, or when joining fails, it starts as an access point with a small page where you type them in from a phone. It saves them, restarts, and joins. They stay through resets and power cuts, until a new program erases that part of the flash.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "ask/mqtt-more": {
+  "mark": "0bd471b36f0e0e61f4a2",
+  "heard": "In MQTT, the quality of service, CoS, says how hard a message is tried. At zero, it is sent once. At one, it is repeated until the broker confirms it, so it may come twice, and at two, it comes exactly once. Retain makes the broker keep the last message of a topic for whoever subscribes later. A last will is a message that the broker sends out for a device that dropped off without saying goodbye. A device that loses the broker connects and subscribes again.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/mdns": {
+  "mark": "b28c561aed156edc860e",
+  "heard": "MDNS lets a device answer to a name of its own on the local network, such as board.local, with no name server. Whoever looks for the name asks every device nearby at once, and the one that owns it answers with its address. Phones and computers understand it, so a browser can open the board by its name and not by a number that may change. It works inside one network only, and not across the internet.",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/ble-gap-gatt": {
+  "mark": "efe61ec96f23cc603a6f",
+  "heard": "A Bluetooth low-energy device plays one of two roles. A peripheral advertises. It sends out its name a few times a second and waits. A central, often a phone, scans, picks a peripheral and connects. That first half is called GAP. From then on G, a TT says how the data is laid out. Services, each holding characteristics, each named by a long number called a UUID. A characteristic can be read, written, or set to notify, which sends each new value by itself.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/ble-nothing": {
+  "mark": "d594d1634e7b08d464cb",
+  "heard": "A phone often does not list a Bluetooth low-energy board in its own Bluetooth settings, which are for headphones and the like. Look with a scanner app made for it, such as NRF Connect. If the board is not there either, check that it is advertising, that the advertisement says it can be connected to, and that nothing is connected to it already. Most boards stop advertising while a phone is connected. Then move closer, and restart the board.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/coexist": {
+  "mark": "e90befa18024abd64a9e",
+  "heard": "An ESP32 has one radio and one antenna, so Wi-Fi and Bluetooth take turns on it, many times a second. Both work at the same time, and each gets less time on the air. Expect a slower network and Bluetooth packets that come a little late. ESP now shares that radio, too, and has to use the channel that the Wi-Fi is on. The library of the chip has a switch for this sharing, and it takes more memory.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/docs": {
+  "mark": "2f4244fe87c178185766",
+  "heard": "Every crate has its pages at docs.rs under the crate's name. For the library of a chip, pick your own chip on that page, because the pins and the parts differ. The chip itself is described by its maker in a datasheet and a longer reference manual on the maker site. In Liab, the card of a library shows its wiring and its words, the board tab shows the pins of your board, and resting the pointer on a word shows what it takes and gives.",
+  "by": "small.en",
+  "alike": 0.994
  }
 }

@@ -8,18 +8,22 @@
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
+# `find` holds ways by which the note is found and that it does not claim to answer. They are not
+# declared, so a question that means one of them is offered the note and not told it (Round 19).
 
 [[note]]
 id = "microcontroller"
 title = "What a microcontroller is"
-ask = "microcontroller|mcu|what is a microcontroller|chip|difference between microcontroller and computer|microprocessor|soc|what is inside"
+ask = "microcontroller|mcu|what is a microcontroller|chip|difference between microcontroller and computer|microprocessor|what is inside"
+find = "soc"
 points = [
     "What is a microcontroller?",
     "What is inside a microcontroller?",
     "What is the difference between a microcontroller and a computer?",
     "Does a microcontroller have an operating system?",
+    "What is the difference between a microprocessor and a microcontroller?",
 ]
-say = "A microcontroller is a whole small computer in one chip: a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers and a radio. It runs one program from the moment it gets power, with no operating system under it."
+say = "A microcontroller is a whole small computer in one chip: a processor, memory for the program, memory to work in, and the parts that touch the world, such as pins, timers and a radio. It runs one program from the moment it gets power, with no operating system under it. A microprocessor is the processor alone, and needs memory and other chips around it."
 lesson = "what-is-inside-the-chip"
 manner = "chip"
 see = ["flash-ram", "gpio", "registers"]
@@ -27,18 +31,59 @@ see = ["flash-ram", "gpio", "registers"]
 [[note]]
 id = "flash-ram"
 title = "Flash and RAM"
-ask = "flash|ram|memory|rom|storage|how much memory|program memory|where is my program stored|out of memory|region overflowed"
+ask = "flash|ram|memory|rom|storage|how much memory|program memory|where is my program stored|how much ram|how much flash|how much ram does my chip have|size of the flash"
 points = [
     "What is the difference between flash and RAM?",
     "Where is my program stored on a microcontroller?",
     "Is RAM cleared when the power goes off?",
     "Where do my variables live, in flash or in RAM?",
     "How much flash does my program take?",
+    "How much flash and RAM does my chip have?",
 ]
 say = "Flash keeps the program, and keeps it without power. RAM is where the program works: it is faster, far smaller, and empty at every start. A value in a let lives in RAM. Text and tables that never change stay in flash. The bar under the editor shows how much of the flash a build takes."
 lesson = "the-memory-map"
 manner = "chip"
 see = ["stack", "heap", "eeprom"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 has 400 KB of RAM. Most small boards carry the kind with 4 MB of flash inside the chip."
+source = "Espressif, ESP32-C3 Series Datasheet, features and series comparison (400 KB SRAM; ESP32-C3FH4 with 4 MB of flash)"
+
+[[note.figures]]
+chip = "ESP32-C6"
+text = "An ESP32-C6 has 512 KB of RAM, and its DevKitC-1 board carries 8 MB of flash."
+source = "Espressif, ESP32-C6 Series Datasheet (512 KB HP SRAM); ESP32-C6-DevKitC-1 user guide (ESP32-C6-WROOM-1 N8)"
+
+[[note.figures]]
+chip = "ESP32-S3"
+text = "An ESP32-S3 has 512 KB of RAM, and its modules carry 4 to 32 MB of flash beside it, some with extra RAM as well."
+source = "Espressif, ESP32-S3 Series Datasheet (512 KB SRAM); ESP32-S3-WROOM-1 datasheet, ordering information"
+
+[[note.figures]]
+chip = "ESP32-S2"
+text = "An ESP32-S2 has 320 KB of RAM. The S2 Mini carries 4 MB of flash and 2 MB of extra RAM."
+source = "Espressif, ESP32-S2 Series Datasheet (320 KB SRAM; ESP32-S2FN4R2)"
+
+[[note.figures]]
+chip = "ESP32"
+text = "The first ESP32, the chip of the WROOM-32 module, has 520 KB of RAM, and the module carries 4 MB of flash."
+source = "Espressif, ESP32 Series Datasheet (520 KB SRAM); ESP32-WROOM-32 datasheet"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 has 264 KB of RAM and no flash of its own: the Raspberry Pi Pico and the RP2040-Zero carry a 2 MB flash chip beside it."
+source = "Raspberry Pi, RP2040 Datasheet (264 kB SRAM); Raspberry Pi Pico Datasheet (2 MB flash); Waveshare, RP2040-Zero"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103C8, the chip of the blue pill, has 20 KB of RAM and 64 KB of flash."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "An STM32F411CE, the chip of the black pill, has 128 KB of RAM and 512 KB of flash."
+source = "STMicroelectronics, STM32F411xC and STM32F411xE datasheet DS10314"
 
 [[note]]
 id = "stack"
@@ -51,7 +96,7 @@ points = [
     "Where should a large buffer go?",
     "How big is the stack on a microcontroller?",
 ]
-say = "The stack is the part of RAM where a function keeps its values while it runs, and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static."
+say = "The stack is the part of RAM where a function keeps its values while it runs, and gives them back when it ends. It is small on a chip, often a few thousand bytes. A large array inside a function, or a function that calls itself too deep, runs off its end. Large buffers belong in a static. Nothing warns you on a chip: the program crashes, or goes on with spoiled values."
 lesson = "the-memory-map"
 manner = "chip"
 see = ["heap", "flash-ram", "recursion"]
@@ -79,8 +124,17 @@ points = [
     "What is a register in a microcontroller?",
     "How are pins and timers controlled inside the chip?",
     "What are a sensor's registers?",
+    "What does memory mapped mean?",
+    "How do I read or write a register?",
 ]
-say = "A register is a row of switches at one address inside the chip: thirty-two of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. The pins, the timers and the radio are all worked through registers. A sensor has registers of its own, reached over its bus."
+say = "A register is a row of switches at one address inside the chip: thirty-two of them on these boards. Some you set, and the chip acts on them. Others the chip sets, and you read them. This is called memory mapped: reading or writing that address works the hardware itself. The pins, the timers and the radio are all worked through registers, by the names the chip's library gives them. A sensor has registers of its own, reached over its bus."
+more = '''
+// By hand: the address from the chip's manual, inside unsafe.
+let value = unsafe { core::ptr::read_volatile(0x6000_4004 as *const u32) };
+
+// With the chip's own crate, by name:
+// let value = peripherals.GPIO.out().read().bits();
+'''
 lesson = "a-register-is-a-row-of-switches"
 manner = "chip"
 see = ["volatile", "bits", "hal-pac"]
@@ -108,14 +162,16 @@ see = ["registers", "unsafe", "bits"]
 [[note]]
 id = "hal-pac"
 title = "HAL, PAC and board crates"
-ask = "hal|pac|bsp|esp-hal|embassy-rp|embassy-stm32|peripheral access crate|svd|svd2rust|layers|which crate for my chip"
+ask = "hal|pac|bsp|esp-hal|embassy-rp|embassy-stm32|peripheral access crate|svd|svd2rust|layers"
 points = [
     "What is the difference between a HAL and a PAC?",
     "What is a HAL in embedded Rust?",
     "What is a PAC?",
     "What is a board support crate?",
+    "What does PAC stand for?",
+    "What is svd2rust?",
 ]
-say = "Three layers sit between a sketch and the chip. A PAC names every register, and is made by a tool from the maker's description of the chip. A HAL is written on top of it and gives pins, buses and timers that are safe to use. A board crate, or the Liyab libraries, add the names of one board and its parts."
+say = "Three layers sit between a sketch and the chip. A PAC, short for peripheral access crate, names every register. It is made by a tool, svd2rust, from the maker's description of the chip, which is called an SVD file. A HAL, a hardware abstraction layer, is written on top of it and gives pins, buses and timers that are safe to use. A board crate, also called a BSP, or the Liyab libraries, add the names of one board and its parts."
 lesson = "what-the-kit-does-for-you"
 manner = "crate"
 see = ["registers", "embedded-hal", "long-way"]
@@ -211,14 +267,14 @@ see = ["led", "gpio"]
 [[note]]
 id = "led"
 title = "An LED and its resistor"
-ask = "led|resistor for led|which resistor|led burns|220 ohm resistor|330 ohm resistor|long leg|anode|cathode|led not lighting"
+ask = "led|resistor for led|which resistor|led burns|220 ohm resistor|330 ohm resistor|long leg|anode|cathode|led not lighting|calculate the resistor for my led|right resistor for my led"
 points = [
     "What resistor should I use with an LED?",
     "How do I work out the resistor for an LED?",
     "Which leg of an LED is positive?",
     "How much current should an LED get?",
 ]
-say = "An LED lets current through one way only, from its long leg to its short one, and takes far too much if nothing limits it. Put a resistor in series: 220 to 330 ohms suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps."
+say = "An LED lets current through one way only, from its long leg, the anode, to its short one, the cathode, and takes far too much if nothing limits it. Put a resistor in series: 220 to 330 ohms suits a 3.3 volt pin. The value is the supply less the LED's own voltage, divided by the current you want, about 5 to 10 milliamps."
 lesson = "an-led-of-your-own"
 manner = "wire"
 see = ["ohms-law", "output-current", "active-low"]
@@ -450,7 +506,7 @@ see = ["how-fade", "servo", "motor"]
 [[note]]
 id = "servo"
 title = "How a servo is told its angle"
-ask = "servo|servo angle|sg90|servo jitter|servo pulse|servo not moving|1.5 ms|servo power|servo twitch"
+ask = "servo|servo angle|sg90|servo jitter|servo pulse|servo not moving|1.5 ms|servo power|servo twitch|servo with pwm"
 points = [
     "How do I control a servo?",
     "How is a servo told its angle?",
@@ -458,7 +514,7 @@ points = [
     "How do I power a servo?",
     "Why does my board reset when the servo moves?",
 ]
-say = "A hobby servo gets a pulse fifty times a second, and the length of the pulse is the angle: about one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give: feed it from 5 volts of its own and join the grounds, or the board resets."
+say = "A hobby servo gets a pulse fifty times a second, and the length of the pulse is the angle: about one millisecond for one end, two for the other. It draws far more current than a pin or the board's regulator should give: feed it from 5 volts of its own and join the grounds, or the board resets. A servo that twitches or will not move is nearly always short of power, or follows a reading that jumps about."
 more = '''
 let mut servo = Servo::new(board.pin(PIN_A));
 servo.turn_to(90, 500);
@@ -524,7 +580,7 @@ see = ["pull-up", "debounce", "interrupts"]
 [[note]]
 id = "debounce"
 title = "Debouncing"
-ask = "debounce|bounce|bouncing|button triggers twice|multiple presses|double press|contact bounce|chatter|debouncing multiple buttons|switch bounce|button bounce|debounce several buttons|ignore bounces"
+ask = "debounce|bounce|bouncing|button triggers twice|multiple presses|double press|contact bounce|chatter|debouncing multiple buttons|switch bounce|button bounce|debounce several buttons|ignore bounces|button counts as many presses|one press counts ten times|interrupt fires many times for one press"
 points = [
     "What is switch bounce?",
     "How do I debounce a button?",
@@ -545,8 +601,10 @@ points = [
     "How do interrupts work on a microcontroller?",
     "What should an interrupt handler do?",
     "How do I share a value between an interrupt and the main loop?",
+    "What are a rising edge and a falling edge?",
+    "Can I use a delay inside an interrupt handler?",
 ]
-say = "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. Keep the function tiny: set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded."
+say = "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. A pin can raise one on a rising edge, as it goes from low to high, or on a falling one. Keep the function tiny, and never wait or print in it: set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded."
 lesson = "a-button-by-interrupt"
 manner = "chip"
 see = ["static-mut", "polling", "debounce"]
@@ -588,8 +646,9 @@ points = [
     "What is a timer in a microcontroller?",
     "How do I measure how long something takes?",
     "What are timers used for?",
+    "What is a prescaler?",
 ]
-say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. milsec and microsec in the Liyab libraries read one that has run since the board started."
+say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. A prescaler divides the clock first, so that the counter steps more slowly and can count longer times. milsec and microsec in the Liyab libraries read one that has run since the board started."
 more = '''
 let started = milsec();
 // ...
@@ -658,8 +717,10 @@ points = [
     "What is the clock speed of the ESP32-C3?",
     "What is the clock speed of the RP2040?",
     "What does the clock of a microcontroller do?",
+    "What is the clock tree?",
+    "Why do I have to freeze the clocks?",
 ]
-say = "Everything in the chip moves in step with a clock: a crystal or an oscillator inside, multiplied up to the speed the processor runs at. An ESP32-C3 runs at 160 million steps a second, an RP2040 at 125 million. Baud rates and timers are all counted from it, so the libraries set it first."
+say = "Everything in the chip moves in step with a clock: a crystal or an oscillator inside, multiplied up by a part called a PLL to the speed the processor runs at. An ESP32-C3 runs at 160 million steps a second, an RP2040 at 125 million. The path from the crystal to each part is the clock tree. Baud rates and timers are all counted from it, so the libraries set it first, and some make you freeze it: fix the speeds once, so that drivers can rely on them."
 lesson = "what-is-inside-the-chip"
 manner = "chip"
 see = ["timers", "sleep"]
@@ -667,14 +728,21 @@ see = ["timers", "sleep"]
 [[note]]
 id = "sleep"
 title = "Sleep and saving power"
-ask = "sleep|deep sleep|low power|battery life|power saving|wake up|light sleep|save battery|current consumption|microamps"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|light sleep|save battery|current consumption|microamps|put the board into deep sleep|go to sleep to save battery"
 points = [
     "How do I save power on a microcontroller?",
     "Does a chip that waits in a loop use power?",
     "What is deep sleep?",
     "What happens to the program after deep sleep on an ESP32?",
+    "How do I put an ESP32 into deep sleep?",
 ]
 say = "A chip that waits in a loop burns power all the while. Asleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. In deep sleep an ESP32 forgets nearly everything and starts again from the top on waking, so it measures, sends, and sleeps again."
+more = '''
+// The long way, on an ESP32: sleep for ten seconds, then start again from the top.
+let mut power = LowPower::new(peripherals.LPWR);
+power.set_wakeup_deadline(Instant::now() + Duration::from_secs(10));
+power.sleep_deep(RtcSleepConfig::deep())
+'''
 lesson = "deep-sleep"
 manner = "chip"
 see = ["battery", "clock", "wifi-power"]
@@ -703,8 +771,9 @@ points = [
     "How much current can the board's regulator give?",
     "Why does my board reset when a motor switches on?",
     "Can I power a motor from the 3.3 volt pin?",
+    "What is a brownout?",
 ]
-say = "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power: give the hungry part a supply of its own."
+say = "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power: the dip is called a brownout, and the chip restarts itself when it sees one. Give the hungry part a supply of its own."
 manner = "wire"
 see = ["battery", "servo", "decoupling", "common-ground"]
 
@@ -725,7 +794,8 @@ see = ["regulator", "noise"]
 [[note]]
 id = "uart"
 title = "UART: serial"
-ask = "uart|serial|rx|tx|baud|baud rate|115200|9600|serial port|rs232|garbage characters|serial communication|usart|configure uart|set up a serial port|uart in rust|serial in rust"
+ask = "uart|serial|rx|tx|baud|baud rate|115200|9600|serial port|garbage characters|serial communication|serial output is garbage|garbage text in the serial monitor|serial monitor shows garbage|serial output looks like garbage"
+find = "rs232|usart|configure uart|set up a serial port|uart in rust|serial in rust"
 points = [
     "What is UART?",
     "How do I connect TX and RX?",
@@ -758,7 +828,8 @@ see = ["typed-lines", "format", "ports", "debugging"]
 [[note]]
 id = "usb"
 title = "USB on these boards"
-ask = "usb|usb cable|usb serial|cdc|charge only cable|no com port|cable|driver|ch340|cp2102|usb to serial"
+ask = "usb|usb cable|usb serial|charge only cable|no com port|cable|driver|ch340|cp2102|usb to serial"
+find = "cdc"
 points = [
     "Why does no port appear when I plug in the board?",
     "What does the USB cable do for the board?",
@@ -811,7 +882,8 @@ see = ["i2c", "common-ground"]
 [[note]]
 id = "spi"
 title = "SPI"
-ask = "spi|mosi|miso|sck|chip select|cs pin|spi mode|clock polarity|sd card|fast bus|four wire"
+ask = "spi|mosi|miso|sck|chip select|cs pin|spi mode|clock polarity|fast bus|four wire"
+find = "sd card"
 points = [
     "What is SPI?",
     "How does SPI select a device?",
@@ -831,8 +903,9 @@ points = [
     "How do I read a DS18B20 thermometer?",
     "Can several DS18B20 sensors share one wire?",
     "What pull-up resistor does 1-Wire need?",
+    "Why does a DS18B20 need a wait before it is read?",
 ]
-say = "1-Wire carries data and can even carry power on a single wire, with a 4.7 kilohm pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with."
+say = "1-Wire carries data and can even carry power on a single wire, with a 4.7 kilohm pull-up on it. Each part has a number of its own burned in, so several can share the wire. The DS18B20 thermometer is the part most people meet it with. A reading takes it up to three quarters of a second, so a driver asks, waits, and then reads."
 more = '''
 let mut thermometer = Ds18b20::new(board.pin(PIN_A));
 if let Some(reading) = thermometer.read() {
@@ -962,11 +1035,12 @@ see = ["reset", "panic"]
 [[note]]
 id = "reset"
 title = "Why a board restarts"
-ask = "reset|restart|reboot|keeps restarting|boot loop|reset reason|resets randomly|board restarts"
+ask = "reset|restart|reboot|keeps restarting|boot loop|reset reason|resets randomly|board restarts|resets when wifi turns on|stops working when i turn on wifi|keeps rebooting"
 points = [
     "Why does my board keep restarting?",
     "Why does my board reset when the motor or radio starts?",
     "Why does my board reset at the same line every time?",
+    "Why does my ESP32 reset when Wi-Fi turns on?",
 ]
 subject = ["reset", "resets", "restart", "restarts", "restarting", "reboot", "reboots", "rebooting", "boot", "brownout", "crash", "crashes", "watchdog"]
 say = "A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where."
@@ -981,9 +1055,11 @@ points = [
     "What is the BOOT button for?",
     "How do I upload when my board is locked up?",
     "What is a bootloader?",
+    "What is the difference between the BOOT button and the reset button?",
+    "Why is my board stuck waiting for a download?",
 ]
 subject = ["boot", "bootloader", "bootsel", "mode", "flash", "upload", "connecting"]
-say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. When a program has locked the board up, hold BOOT while you plug it in or press reset: the chip then waits for an upload and runs nothing of its own."
+say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. When a program has locked the board up, hold BOOT while you plug it in or press reset: the chip then waits for an upload and runs nothing of its own. Reset alone only starts your program again from the top. A board that stays waiting for a download had BOOT held, or has something pulling that pin low: let go, and press reset."
 lesson = "getting-a-program-onto-a-board"
 manner = "tool"
 see = ["upload", "usb", "strapping-pins"]
@@ -991,16 +1067,37 @@ see = ["upload", "usb", "strapping-pins"]
 [[note]]
 id = "strapping-pins"
 title = "Pins with a job at start"
-ask = "strapping|strapping pins|pins i should not use|gpio0|gpio9|gpio2|boot fails with sensor|which pins are safe|reserved pins|flash pins"
+ask = "strapping|strapping pins|pins i should not use|gpio0|gpio9|gpio2|boot fails with sensor|which pins are safe|reserved pins|flash pins|which pins are reserved|strapping and flash pins"
 points = [
     "What are strapping pins?",
     "Why does my board not start when a part is connected?",
     "Which pins should I avoid on an ESP32?",
+    "Which pins are the strapping pins of my chip?",
 ]
 say = "A few pins are read by the chip at the moment it starts, to decide how to boot, and a few more are wired to its flash memory. A part that pulls one of them the wrong way keeps the board from starting. The Board tab marks them. Use the others first."
 lesson = "pins-that-are-not-free"
 manner = "warn"
 see = ["boot-mode", "gpio"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "On an ESP32-C3 the strapping pins are GPIO2, GPIO8 and GPIO9, and GPIO9 is the one on the BOOT button. GPIO12 to GPIO17 go to the flash."
+source = "Espressif, ESP32-C3 Series Datasheet, strapping pins and pin overview"
+
+[[note.figures]]
+chip = "ESP32-S3"
+text = "On an ESP32-S3 the strapping pins are GPIO0, GPIO3, GPIO45 and GPIO46, with GPIO0 on the BOOT button. GPIO26 to GPIO32 go to the flash."
+source = "Espressif, ESP32-S3 Series Datasheet, strapping pins"
+
+[[note.figures]]
+chip = "ESP32"
+text = "On the first ESP32 the strapping pins are GPIO0, 2, 5, 12 and 15, with GPIO0 on the BOOT button. GPIO6 to 11 go to the flash, and GPIO34 to 39 are inputs only."
+source = "Espressif, ESP32 Series Datasheet, strapping pins; ESP32-WROOM-32 datasheet"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 has no strapping pins among its GPIOs: its BOOTSEL button sits on a pin of the flash chip."
+source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
 
 [[note]]
 id = "upload"
@@ -1136,13 +1233,15 @@ see = ["floats", "division", "overflow"]
 [[note]]
 id = "optimization"
 title = "The size and speed of a build"
-ask = "optimize|optimization|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster|reduce flash size"
+ask = "optimize|optimization|binary size|program too big|opt-level|release|debug build|lto|make it smaller|make it faster|reduce flash size|binary so big|firmware size|firmware too large|size gets big with networking|debug and release builds"
 points = [
     "Why is my program too big for the flash?",
     "How do I make my build smaller?",
     "Does Liyab build for size or for speed?",
+    "What is the difference between a debug build and a release build?",
+    "Why is my binary so big?",
 ]
-say = "The compiler can build for speed, for size, or for easy debugging. Liyab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in: formatting floats and large tables are the usual weight."
+say = "The compiler can build for speed, for size, or for easy debugging: a debug build compiles quickly and comes out large and slow, and a release build is the optimized one. Liyab builds for size with the settings a chip needs, so there is nothing to choose. If a program grows too large for the flash, look first at what it pulls in: formatting floats, large tables and the network stack are the usual weight."
 lesson = "what-a-build-says"
 manner = "tool"
 see = ["flash-ram", "first-build"]
@@ -1439,3 +1538,301 @@ lesson = "measuring-a-voltage"
 manner = "chip"
 see = ["adc", "voltage-divider"]
 subject = ["negative", "bipolar", "minus", "below"]
+
+[[note]]
+id = "peripheral"
+title = "What a peripheral is"
+ask = "peripheral|peripherals|what is a peripheral|on chip peripheral|parts inside the chip|hardware peripheral"
+points = [
+    "What is a peripheral?",
+    "What peripherals does a microcontroller have?",
+    "How does a program use a peripheral in Rust?",
+]
+say = "A peripheral is a part inside the chip, beside the processor, that does one job in hardware: a timer counts, a UART sends bytes, an ADC measures a voltage, and the radio is one too. The processor works each of them through its registers. In Rust each peripheral is a value that the program owns, so two parts of a program cannot use the same one by accident. A sensor or a screen that you wire to the board is often called a peripheral as well."
+lesson = "what-is-inside-the-chip"
+manner = "chip"
+see = ["registers", "peripherals-once", "hal-pac"]
+
+[[note]]
+id = "which-hal"
+title = "Which crate for which chip"
+ask = "which crate for my chip|which hal|which hal to choose|hal for the esp32|hal for the rp2040|hal for stm32|pac or hal|should i use a pac or a hal|how do i know which hal to choose"
+points = [
+    "Which HAL crate do I use for my chip?",
+    "Should I use the PAC or the HAL?",
+    "Which crate is the HAL of an ESP32?",
+    "Which crate is the HAL of an RP2040?",
+]
+say = "Each family of chips has a HAL of its own. For the ESP32 family it is esp-hal, which Espressif itself keeps. For the RP2040 it is embassy-rp, and for the STM32 chips embassy-stm32. Liyab uses these three, and picks the one for the board you chose. Use the HAL for everyday work: it is safe, and it is what examples are written with. Reach under it to the PAC only for the rare thing the HAL does not offer yet."
+lesson = "lab-blink-levels"
+manner = "crate"
+see = ["hal-pac", "embedded-hal", "long-way"]
+
+[[note]]
+id = "flash-overflow"
+title = "When the program does not fit"
+ask = "region flash overflowed|region overflowed|flash overflowed|flash is full|program does not fit|will not fit in region|section will not fit|firmware too large for the chip|out of flash|flash memory overflows"
+find = "out of memory"
+points = [
+    "What does region FLASH overflowed mean?",
+    "What do I do when my program does not fit in the flash?",
+    "Why does the linker say a section will not fit?",
+    "What does it mean when the flash is full?",
+]
+say = "When the build says that a region overflowed, the program is larger than the memory the chip has for it: flash for the program, or RAM for its values. Nothing is broken. Liyab already builds for size, so make the program smaller: leave out crates and features you do not use, and print fewer formatted numbers, which pull in much code. If RAM overflowed, make a large buffer smaller. And check that the right board is chosen: the sizes come from it."
+lesson = "lab-memory-map"
+manner = "fix"
+see = ["flash-ram", "optimization", "linker-memory"]
+
+[[note]]
+id = "linker-memory"
+title = "memory.x: where flash and RAM are"
+ask = "linker script|memory.x|tell the compiler where flash and ram are|define where flash and ram are|where is my memory.x file|memory layout file|memory regions|memory map"
+find = "link.x"
+points = [
+    "What is memory.x?",
+    "How does the linker know where flash and RAM are?",
+    "What is a linker script?",
+    "Where is my memory.x file in Liyab?",
+    "What is a memory map?",
+]
+say = "The linker has to know where the flash and the RAM of the chip begin, and how long each is: that list is the memory map. For an ARM chip that is written in a small file named memory dot x, one line for each region. A wrong length there gives a program that does not fit, or one that crashes at once. The library of an ESP32 brings its own. Liyab writes the file from the board you chose and keeps it in the project around your sketch, so you never write it."
+more = '''
+/* memory.x of a blue pill (STM32F103C8) */
+MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 20K
+}
+'''
+lesson = "lab-memory-map"
+manner = "chip"
+see = ["flash-ram", "flash-overflow", "chip-starts"]
+
+[[note]]
+id = "chip-starts"
+title = "What happens before main"
+ask = "vector table|reset vector|what happens before main|how does the chip know where to start|data copied from flash to ram|reset handler|before main runs|code that runs before main"
+find = "bss"
+points = [
+    "What happens before main runs?",
+    "How does the chip know where to start?",
+    "What is the vector table?",
+    "How do the starting values of statics get into RAM?",
+]
+say = "When power comes on, an ARM chip reads two numbers from the start of its flash, the top of the vector table: where the stack begins, and where the first code is. The runtime crate writes that table and that first code, so you do not. The code copies the starting values of your statics from flash into RAM, fills the rest with zeros, and then calls main. The same table holds the function for each interrupt. An ESP32 goes through its bootloader first."
+lesson = "lab-vectors"
+manner = "chip"
+see = ["entry", "linker-memory", "interrupts"]
+
+[[note]]
+id = "hardfault"
+title = "A hard fault"
+ask = "hard fault|hardfault|fix a hard fault|what is a hard fault|hard fault when i flash|hard fault at start"
+find = "bus fault|usage fault|hard fault handler"
+points = [
+    "What is a hard fault?",
+    "Why does my program hard fault at startup?",
+    "How do I find the cause of a hard fault?",
+]
+say = "A hard fault is the processor of an ARM chip, such as an RP2040 or an STM32, refusing to go on. It was told to use an address that does not exist, or to run something that is not code, or its stack ran off the end of memory. Look for three causes first: a stack that overflowed, a wrong address inside unsafe, and memory sizes that do not match the chip. A debug probe shows where it happened. A panic is different: there Rust itself stopped the program."
+lesson = "lab-fault-context"
+manner = "fix"
+see = ["stack", "panic", "debug-probe"]
+
+[[note]]
+id = "debug-probe"
+title = "A debug probe"
+ask = "debug probe|do i need a debug probe|st-link|stlink|debugger probe|why a probe if i have usb"
+find = "jtag|swd|probe-rs|picoprobe"
+points = [
+    "What is a debug probe?",
+    "Do I need a debug probe?",
+    "Which debug probe does my board need?",
+    "What can a debug probe do that USB cannot?",
+]
+say = "A debug probe is a tool between the computer and the debug pins of a chip. Through it the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in, behind their own USB. A Raspberry Pi Pico wants a separate one, and an STM32 an ST-Link. You do not need one to begin: Liyab uploads to an ESP32 and to a Pico over the USB cable alone."
+lesson = "lab-real-probe"
+manner = "tool"
+see = ["simulator", "rtt-defmt", "boards-supported"]
+
+[[note]]
+id = "rtt-defmt"
+title = "Printing through the probe: RTT and defmt"
+ask = "rtt|defmt|logging without a serial port|read prints with no serial port|log over the probe|defmt or println|real time transfer|defmt info"
+points = [
+    "What is RTT?",
+    "What is defmt?",
+    "How do I print without a serial port?",
+    "Why is defmt cheaper than println?",
+]
+say = "A board with no serial port to spare can still print. With RTT the text waits in a small buffer in the RAM of the chip, and a debug probe reads it out while the program runs, so it takes the probe and no pins. defmt goes further: the chip sends only a number for each message and its values, and the computer puts the words back. That makes a line of log cost a few bytes and almost no time. The sketches of Liyab print over the USB cable with println instead."
+lesson = "lab-rtt-buffer"
+manner = "tool"
+see = ["debug-probe", "serial", "print-no-std"]
+
+[[note]]
+id = "chip-and-board"
+title = "A chip and a board"
+ask = "difference between a chip and a board|chip or board|what is a development board|dev board|difference between an rp2040 and a raspberry pi pico|is the pico the same as the rp2040|what is a blue pill|devkit"
+points = [
+    "What is the difference between a chip and a board?",
+    "What is the difference between an RP2040 and a Raspberry Pi Pico?",
+    "What is a development board?",
+]
+say = "The chip is the small black square: an RP2040, an ESP32-C3, an STM32F103. A board carries the chip together with what it needs to be used: a USB socket, a regulator, a crystal, a light, and rows of pins. A Raspberry Pi Pico is a board with an RP2040 on it, and a blue pill is a board with an STM32F103. Many boards carry the same chip. So a program is built for the chip, and the board decides which pin is which."
+lesson = "lab-board-budget"
+manner = "chip"
+see = ["microcontroller", "boards-supported", "which-chip"]
+
+[[note]]
+id = "which-chip"
+title = "ESP32, RP2040 or STM32: how they differ"
+ask = "difference between esp32 and stm32|esp32 vs rp2040|pico vs stm32|is the rp2040 better than the stm32|which chip is better|compare the chips|esp32 or pico|which microcontroller should i choose|difference between an stm32 and a raspberry pi pico|pico or esp32|which board should i buy"
+points = [
+    "What is the difference between an ESP32, an RP2040 and an STM32?",
+    "Which chip should I choose for my project?",
+    "Is an RP2040 better than an STM32?",
+    "Which chip has Wi-Fi built in?",
+]
+say = "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with: it shows up as a drive, and has two cores and no radio. An STM32 comes in hundreds of kinds, with many timers and buses, and wants a probe to program it. None is better in everything. With the Liyab libraries, the same sketch builds for all three."
+lesson = "lab-board-budget"
+manner = "chip"
+see = ["chip-and-board", "esp32-kinds", "boards-supported"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "ESP32-C3: one RISC-V core at 160 MHz, 400 KB of RAM, Wi-Fi and Bluetooth Low Energy."
+source = "Espressif, ESP32-C3 Series Datasheet"
+
+[[note.figures]]
+chip = "RP2040"
+text = "RP2040: two Cortex-M0+ cores, 264 KB of RAM, no radio, and 2 MB of flash on a Raspberry Pi Pico."
+source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "STM32F103C8: one Cortex-M3 core at up to 72 MHz, 20 KB of RAM, 64 KB of flash, no radio."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "STM32F411CE: one Cortex-M4 core at up to 100 MHz with hardware for f32, 128 KB of RAM, 512 KB of flash, no radio."
+source = "STMicroelectronics, STM32F411xC and STM32F411xE datasheet DS10314"
+
+[[note]]
+id = "esp32-kinds"
+title = "The ESP32 family: which is which"
+ask = "difference between esp32 and esp32-c3|esp32 s3 vs c3|which esp32|esp32 variants|esp32 family|esp32-c3 vs esp32|esp32-s3 or esp32-c3|difference between the esp32 chips|which esp32 should i buy|esp32-c6"
+points = [
+    "What is the difference between the ESP32 chips?",
+    "Which ESP32 should I choose?",
+    "What is the difference between an ESP32-C3 and an ESP32-S3?",
+    "Which ESP32 has Bluetooth?",
+]
+say = "ESP32 is a family, and the difference between its chips is in what each can do. The first ESP32 has two cores, Wi-Fi, and both kinds of Bluetooth. The S2 has one core, Wi-Fi and no Bluetooth. The S3 is the strong one: two cores, Wi-Fi, Bluetooth Low Energy and its own USB. The C3 is the small and cheap one, with one core, Wi-Fi and Bluetooth Low Energy. The C6 is a C3 grown up, with a third radio for smart homes. For learning, take a C3."
+lesson = "the-esp32-family"
+manner = "chip"
+see = ["which-chip", "wifi", "ble"]
+
+[[note]]
+id = "oled-nothing"
+title = "A small screen that stays dark"
+ask = "oled not working|oled is black|screen is black|display shows nothing|oled blank|screen stays dark|ssd1306 not working|oled not turning on|why is my screen black|nothing on the oled"
+points = [
+    "Why is my OLED screen black?",
+    "Why does my SSD1306 show nothing?",
+    "What do I check when a small screen stays dark?",
+]
+say = "A small screen that stays dark is usually one of four things. Its power or its ground is missing. SDA and SCL are swapped. The address is not the one the program uses: most of these screens answer at hexadecimal 3C, and some at 3D. Or nothing was sent yet: many libraries build the picture in memory first, and it shows only when it is sent with flush. Scan the bus. If the screen answers at an address, the wiring is right, and the rest is in the program."
+lesson = "an-oled-display"
+manner = "fix"
+see = ["i2c-scan", "how-screen", "sensor-nothing"]
+
+[[note]]
+id = "dht-reads"
+title = "A DHT22 that will not read"
+ask = "dht22 not working|dht22 error|dht22 timeout|dht11 not working|dht22 returns nothing|why does my dht22 fail|dht22 timing|how often can i read a dht22"
+find = "dht22 checksum error|dht22 wrong values"
+points = [
+    "Why does my DHT22 give an error?",
+    "How often can a DHT22 be read?",
+    "Why is the timing of a DHT22 so strict?",
+    "Does a DHT22 need a pull-up resistor?",
+]
+say = "A DHT22 sends its reading as forty bits, and each bit is told apart by the length of a pulse of some tens of microseconds, so the program must time the wire very exactly. It can measure only once in two seconds, and a DHT11 once a second: asked sooner, it gives nothing. Its data pin needs a pull-up of about ten kilohms, which most modules carry. So an error now and then is normal: keep the last good reading, and try again two seconds later."
+lesson = "a-dht22"
+manner = "fix"
+see = ["how-temperature", "checksum", "sensor-nothing"]
+
+[[note]]
+id = "buzzer-kinds"
+title = "Active and passive buzzers"
+ask = "active buzzer|passive buzzer|active or passive buzzer|difference between active and passive buzzer|buzzer only clicks|buzzer one tone only|which buzzer do i have"
+points = [
+    "What is the difference between an active and a passive buzzer?",
+    "Why does my buzzer only click?",
+    "Which buzzer can play a tune?",
+]
+say = "There are two kinds of buzzer, and they look alike. An active buzzer has its own oscillator inside: give it a steady voltage and it sounds, always at one pitch. A passive buzzer is only a small speaker: it sounds when the pin itself switches on and off, and how fast it switches is the pitch, so it can play a tune. To tell which you have, hold it across 3.3 volts for a moment: an active one beeps, and a passive one only clicks."
+lesson = "a-buzzer"
+manner = "wire"
+see = ["how-beep", "pwm", "transistor"]
+
+[[note]]
+id = "i2c-limits"
+title = "How many parts, and how fast, on I2C"
+ask = "how many i2c devices|how many devices on one i2c bus|i2c speed|how fast is i2c|i2c 400 khz|two sensors with the same address|same i2c address|i2c address conflict|tca9548a|i2c multiplexer"
+points = [
+    "How many devices can share one I2C bus?",
+    "How fast is I2C?",
+    "What do I do when two I2C parts have the same address?",
+    "Why should I2C wires be short?",
+]
+say = "An I2C bus holds many parts, as long as each has an address of its own: there is room for 112 devices. In practice the wire sets the limit: every part and every length of wire adds capacitance, so keep the wires short. The usual speeds are 100 kilohertz, called standard, and 400, called fast. Two parts with the same fixed address cannot share a bus: change the address jumper of one, or put a multiplexer such as the TCA9548A between them."
+lesson = "many-parts-one-bus"
+manner = "wire"
+see = ["i2c", "i2c-scan", "bus-for-two"]
+
+[[note.figures]]
+text = "Standard mode is 100 kHz and fast mode is 400 kHz. The wires and the parts of one bus may add up to 400 pF at most."
+source = "NXP, UM10204 I2C-bus specification and user manual"
+
+[[note]]
+id = "bootloader"
+title = "Do I have to write a bootloader?"
+ask = "write a bootloader|bootloader in rust|write my own bootloader|do i need a bootloader|what does a bootloader do|second stage bootloader|how does a bootloader work"
+find = "embassy-boot"
+points = [
+    "Do I need to write a bootloader?",
+    "Can I write a bootloader in Rust?",
+    "Where is the bootloader of my board?",
+    "What does a bootloader do?",
+]
+say = "A bootloader is the small program that runs first, and either takes a new program or starts the one that is there. Every board here already has one, so you never have to write it. An ESP32 has a first part fixed inside the chip and a second at the start of its flash. An RP2040 has its own in the chip: it is what makes the board show up as a drive. Writing one yourself is possible in Rust, and is advanced work: people do it to update a device over the air."
+lesson = "lab-loader-path"
+manner = "chip"
+see = ["boot-mode", "uf2", "ota"]
+
+[[note]]
+id = "bus-for-two"
+title = "Two drivers on one bus"
+ask = "two drivers one bus|share an i2c bus between two drivers|two sensors on one i2c bus in rust|bus moved into the first driver|refcelldevice|embedded-hal-bus|share the bus between drivers|second driver cannot use the bus|two drivers use the same peripheral|share the i2c bus"
+points = [
+    "How do I share one I2C bus between two drivers?",
+    "Why can the second driver not use the bus?",
+    "What is embedded-hal-bus?",
+    "How do two sensors use one bus in Rust?",
+]
+say = "A driver takes the bus it is given, so a second driver finds that the bus has moved away. The way round it is to share the bus, and give each driver a device of its own on it. The crate embedded-hal-bus does that: wrap the bus once, in a RefCell for a plain program or in a mutex for tasks, and make a device from it for each sensor. A device holds the bus only for one exchange. The Liyab libraries do this for you: every part is made from the same bus."
+more = '''
+use core::cell::RefCell;
+use embedded_hal_bus::i2c::RefCellDevice;
+
+let bus = RefCell::new(i2c);
+let mut first = FirstDriver::new(RefCellDevice::new(&bus));
+let mut second = SecondDriver::new(RefCellDevice::new(&bus));
+'''
+lesson = "lab-shared-device"
+manner = "code"
+see = ["i2c", "ownership", "async-mutex"]

@@ -37,7 +37,7 @@ forgets the proposal. [Follow a worked conversation](docs/COURSE-AND-LIA.md#roun
 | Course | 401 topics, 2,402 steps, 384 quizzes. Includes 234 workshops and 62 new executable Rust models. |
 | Examples | 138: 86 for the ESP32, 49 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
 | The Liyab libraries | 34, on the Libraries list: 9 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
-| What Lia answers in Ask | 283 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board and numbered error. 44 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. She speaks each answer, and says so when she has none |
+| What Lia answers in Ask | 329 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board and numbered error. 44 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. She speaks each answer, and says so when she has none |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
 | Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colors the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
@@ -286,7 +286,7 @@ voice, and she holds herself by what the answer is about, counting on her finger
 at code, warning. What only a screen can carry, a few lines of a program, is shown under
 what she says, with the lesson that goes further and what to ask next.
 
-She answers from 283 notes that were written for her: Rust from a variable to a lifetime,
+She answers from 329 notes that were written for her: Rust from a variable to a lifetime,
 electronics from a resistor to a watchdog, networks, Liyab itself, and programming at
 large. Or she reads the answer off what is in the window: the pin of the light, the board,
 the waits in your program, the error, a step of a lesson. Ask her "servo", or "what does
@@ -732,8 +732,8 @@ route to the chair. It reuses one nearest-neighbor room texture. Scene time adva
 a save and a copy need different signals, not a new video for every menu entry.
 
 The original steps and coaching clips are recorded locally with Kokoro. The 936 new
-workshop captions have been rendered. A full pack contains 3,055 clips,
-including 613 Ask lines and 40 short reactions. Text remains readable even where a
+workshop captions have been rendered. A full pack contains 3,101 clips,
+including 659 Ask lines and 40 short reactions. Text remains readable even where a
 recording is not yet available. `tools/make_lia.py` produces the bank and
 `tools/check_voice.py` checks recording-specific evidence. No speaker playback is
 required for the automated checks.
@@ -750,13 +750,18 @@ Since Round 16 she answers by it ([study 26](docs/research/26-lia-two-signals.md
 words of a question is said only when the question comes near a question that note declares and is of the same
 kind; otherwise she says that she has no note on that yet and offers the note as a button. On 7,371 sealed
 questions of other people that took her answers that do not help from about 1,300 to 34. On questions from the
-course that another assistant wrote, about seven of eight answers she gives help (95 of 106, then 56 of 64 on a
-new set), and she answers one question in ten ([study 27](docs/research/27-lia-course-questions.md),
+course that another assistant wrote, about seven of eight answers she gave helped in Rounds 17 and 18 (95 of
+106, then 56 of 64 on a new set), and she answered one question in ten
+([study 27](docs/research/27-lia-course-questions.md),
 [study 28](docs/research/28-lia-mends-and-a-second-set.md)). What she says of the open sketch passes the same
-gate since Round 18. The switch is
-`ANSWER_GATE` in `crates/liyab-core/src/tutor.rs`, and it needs the encoder: Liyab still builds without the
-file, but then she answers as before Round 16. `liyab-check gate` and `liyab --version` say which it is, and
-verification and packaging refuse a build without it.
+gate since Round 18. Round 19 read every note, mended 31 and wrote 38, and gave a note a second list, `find`,
+for the ways that bring it up without claiming that it answers them. On 2,528 new questions she then gives 419
+answers, one question in six, and 311 of the 320 that were graded help: 97% by one grader, who also wrote the
+notes, and 92.5% when half of that grader's close calls are counted against her
+([study 29](docs/research/29-lia-notes-that-say.md)). The switch is `ANSWER_GATE` in
+`crates/liyab-core/src/tutor.rs`, and it needs the encoder: Liyab still builds without the file, but then she
+answers as before Round 16. `liyab-check gate` and `liyab --version` say which it is, and verification and
+packaging refuse a build without it.
 
 Round 15 trained a second small network on top of the same code, a note checker that reads a question and a
 note together and says whether the note answers the question
@@ -992,7 +997,7 @@ the history of the repository.
 - Step through is a teaching simulator, not the chip. It follows a small program that does one
   thing after another: pins, delays, loops, simple functions. It does not run the radio or
   tasks, and it stops at the two newest libraries, `Every` and `heard`.
-- Ask answers from 283 written notes, from the source of the libraries and from what is in
+- Ask answers from 329 written notes, from the source of the libraries and from what is in
   the window. It is not a chat and not a language model. Asked what it has no note for, it
   says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.
@@ -1007,7 +1012,7 @@ the history of the repository.
 
 | File | What it holds |
 |---|---|
-| `CONTEXT.md` | What the owner asked for, what was decided, and what is still open. |
+| `CONTEXT.md` | What the owner asked for, what was decided, and what is still open. Kept beside the repository, not in it. |
 | `docs/RESEARCH.md` | What was looked up, with sources: toolchains, crates, boards, books, how others teach. |
 | `docs/CHIPS.md` | Which chips Liyab builds for, which Rust can program, which it cannot, and what adding a family costs. |
 | `docs/SENSORS.md` | 53 kinds of part: wiring, address, cautions, the example and the lesson of each. |
@@ -1017,9 +1022,13 @@ the history of the repository.
 | `docs/CURRICULUM.md` | Every lesson, written and planned. |
 | `docs/PLAN.md` | What comes next, in order. |
 | `docs/TESTS.md` | What was run, and what was not. |
+| `docs/VERIFICATION.md` | The automated verification: how to run it, what it checks, and what a pass never means. |
+| `docs/COURSE-AND-LIA.md` | The course as a student meets it, and what each round of Lia's training changed. |
+| `docs/RELEASE-0.1.0.md` | The gates between this program and the Microsoft Store, and where each stands. |
+| `docs/STORE-LISTING.md`, `docs/PRIVACY.md` | The draft of the Store listing, and the privacy policy. |
 | `docs/LEARNED.md` | What went wrong, and the rule each thing left behind. |
 | `docs/SKILLS.md` | The skills that were looked for. |
-| `docs/research/` | The twelve questions of the ninth build as they were answered, with their sources, and one of the tenth. |
+| `docs/research/` | The studies, each with its sources: the thirteen questions of the ninth and tenth builds (01 to 13), then how Lia is trained and measured, round by round (14 to 29). `README.md` there is the handbook. |
 | `docs/runs/` | The logs of the runs. |
 | `docs/pictures/` | The pictures in these documents. All of the window are the program's own. |
 

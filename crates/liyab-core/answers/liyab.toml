@@ -8,6 +8,8 @@
 # sentences and holds no code that cannot be said. `more` is shown under it and not
 # spoken: a few lines of a program. `lesson` is the lesson that goes further, `manner` is
 # how she holds herself while she says it, and `see` names the notes beside this one.
+# `find` holds ways by which the note is found and that it does not claim to answer. They are not
+# declared, so a question that means one of them is offered the note and not told it (Round 19).
 
 [[note]]
 id = "liyab-libraries"
@@ -89,8 +91,10 @@ points = [
     "Which boards does Liyab support?",
     "Can Liyab program a PIC?",
     "Does Liyab work with the RP2040?",
+    "Can I use Rust on an Arduino Uno?",
+    "Can Liyab program an ATtiny85?",
 ]
-say = "Liyab builds today for the ESP32 family, the RP2040 boards and the STM32 blue and black pills. The Boards list shows each board and how far it is: builds, uploads, or what it still lacks. A chip that Rust itself cannot program yet, such as most PICs, is listed too, with the reason and what to take instead."
+say = "Liyab builds today for the ESP32 family, the RP2040 boards and the STM32 blue and black pills. The Boards list shows each board and how far it is: builds, uploads, or what it still lacks. The Arduino Uno and the ATtiny85 are listed as well: Rust can program them, and Liyab has no recipe for them yet. A chip that Rust itself cannot program, such as most PICs and the ESP8266, is listed with the reason and what to take instead."
 lesson = "which-chips-rust-can-program"
 manner = "chip"
 see = ["choose-board", "upload"]
@@ -138,7 +142,8 @@ see = ["liyab-libraries", "save-sketch"]
 [[note]]
 id = "shortcuts"
 title = "Keys"
-ask = "shortcut|shortcuts|keyboard|keys|hotkey|ctrl r|ctrl u|f5|f10|f11|zoom in|bigger text"
+ask = "shortcut|shortcuts|keyboard|keys|hotkey|ctrl r|ctrl u|f11|zoom in|bigger text"
+find = "f5|f10"
 points = [
     "What are the keyboard shortcuts?",
     "What key verifies my sketch?",
@@ -386,8 +391,9 @@ ask = "breakpoint|set a breakpoint|stop at a line|run to a line|pause at a line|
 points = [
     "How do I set a breakpoint?",
     "How do I make the simulator stop at a line?",
+    "What do I do when the program stops at a breakpoint?",
 ]
-say = "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line."
+say = "A click in the margin, left of a line number, marks the line with a red dot, and so does F9 on the line of the cursor. When the simulator plays, it stops by itself where the program comes to that line: look at the values of your names there, then step on with F10 or play on. The same again takes the mark off. To stop at a line once, without marking it, use the right mouse button on it and choose Run to this line."
 lesson = "debug-mode"
 manner = "tool"
 see = ["simulator", "debugging", "right-button"]
@@ -513,3 +519,17 @@ say = "A part of the Liyab libraries gives None when the part did not answer, in
 lesson = "a-sensor-in-three-lines"
 manner = "fix"
 see = ["option", "i2c-scan", "common-ground"]
+
+[[note]]
+id = "docs"
+title = "Where the documentation is"
+ask = "documentation|docs|where are the docs|docs.rs|read the docs of a crate|where do i find the documentation|documentation for my chip|reference manual|docs for the pins"
+points = [
+    "Where do I find the documentation of a crate?",
+    "Where do I find the documentation of my chip?",
+    "Where does Liyab show what a word or a library does?",
+]
+say = "Every crate has its pages at docs dot rs, under the crate's name. For the library of a chip, pick your own chip on that page, because the pins and the parts differ. The chip itself is described by its maker in a datasheet and a longer reference manual, on the maker's site. In Liyab, the card of a library shows its wiring and its words, the Board tab shows the pins of your board, and resting the pointer on a word shows what it takes and gives."
+lesson = "lab-manifest"
+manner = "tool"
+see = ["datasheet", "peek", "add-library"]

@@ -1,0 +1,35 @@
+# Round 19: the 29 answers of the frozen program that both blind passes graded helpful and that the grader
+# marked, while grading, as close calls: helpful by the rubric's rules for a question in two parts (the main
+# part is answered) or for a "how do I" (the reply says what to do), and not by more than that. Study 29,
+# section 8, counts them: with all 29 against her 282 of 320 help (88.1%), with half 92.5%. The marks are the
+# same grader's and were not made blind. index is the one in graded.tsv.
+# index	kind	question	title of the reply
+5	note	which board should i choose	Choosing the board
+35	note	how to use a mutex for the buzzer	A mutex: one at a time
+47	note	how can i update my firmware over the air?	Updating over the air
+69	note	what is an svd file and where do i find one for my chip?	HAL, PAC and board crates
+73	note	how much ram and flash do i have left?	Flash and RAM
+75	note	what is an executor and do i need it for a simple timer?	The executor and its tasks
+103	note	what is a pulse width	PWM
+108	note	what is a struct in rust and why am i creating one for the led?	Structs: values that belong together
+141	note	what is a breadboard for	A breadboard
+146	note	what is a sketch?	What every sketch begins with
+159	note	How do I take ownership of a peripheral?	A pin used twice
+164	note	how do i read the memory map	memory.x: where flash and RAM are
+165	note	what does the bootloader do before my code runs	Do I have to write a bootloader?
+172	note	how do i read the battery voltage	A voltage divider
+174	note	why do i need a pullup resistor for the dht22?	Pull-up and pull-down
+177	note	why am i getting a checksum error with the dht22?	A DHT22 that will not read
+203	open	how do i know which pins to use for an led	ESP32-C3 Super Mini
+237	note	how do i connect to my home wifi	Joining Wi-Fi
+238	note	how do i send sensor data over mqtt	MQTT
+240	note	what is a captive portal and how do i build one?	A captive portal
+244	note	what is an executor and how many should i have?	The executor and its tasks
+245	note	is it better to use a channel or a mutex for my button?	A mutex, a channel or a signal?
+246	open	why is my led blinking faster than the timer i set?	The timing of your sketch
+268	note	what is an async executor and why is it needed for sensors?	The executor and its tasks
+274	open	how do i know which pin to use for my led?	ESP32-C3 Super Mini
+288	note	what is a struct and why does rust want me to use it	Structs: values that belong together
+296	note	why does the compiler say my variable isnt static	static in Rust
+311	note	what is a linker script and why does it need memory.x	memory.x: where flash and RAM are
+317	note	what is a panic handler and which one should I pick	The panic handler a program must have

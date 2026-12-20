@@ -468,9 +468,10 @@ class Guardrails(unittest.TestCase):
     def test_round10_regrades_keep_the_half_and_the_baseline(self):
         first = round10.field_grades(v.CORE)
         later = round10.field_regrades(v.CORE)
-        # Nine regrades from Round 11 development, one from Round 12 (question 124), four from Round 13 and
-        # eighteen from Round 16, when the gate of meaning was turned on.
-        self.assertEqual(sum(len(options) for options in later.values()), 32)
+        # Nine regrades from Round 11 development, one from Round 12 (question 124), four from Round 13,
+        # eighteen from Round 16, when the gate of meaning was turned on, and six from Round 19, when the
+        # notes were mended.
+        self.assertEqual(sum(len(options) for options in later.values()), 38)
         for question, options in later.items():
             for option in options:
                 self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])
@@ -646,8 +647,9 @@ class Guardrails(unittest.TestCase):
     def test_round13_regrades_keep_the_half_and_the_baseline(self):
         first = round13.field_grades(v.CORE)
         later = round13.field_regrades(v.CORE)
-        # Round 16 turned the gate of meaning on: 25 answers changed, each into a stop.
-        self.assertEqual(sum(len(options) for options in later.values()), 25)
+        # Round 16 turned the gate of meaning on: 25 answers changed, each into a stop. Round 19 mended the
+        # notes: three more changed, each an answer.
+        self.assertEqual(sum(len(options) for options in later.values()), 28)
         for question, options in later.items():
             for option in options:
                 self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])

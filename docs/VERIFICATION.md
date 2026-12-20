@@ -243,6 +243,35 @@ installed. The prompts are project fixtures, not the learner's conversations.
   [Round 17](research/round17/ledger.json) and [Round 18](research/round18/ledger.json). No earlier field
   answer changed with Round 18, so no regrade file did.
 
+### Round 19: a way that only finds, and a note that answers in another's place
+
+- Since Round 19 a note in `answers/*.toml` may have a field `find` beside `ask`. The router reads both the same
+  way. Only the ways under `ask` are among the questions the note declares (`declared_texts` in `tutor.rs`), so
+  a question that means a way under `find` is offered the note as a button and is not told it. 71 ways in 41
+  notes are such: "sd card" finds the note on SPI, which says only that SD cards use that bus
+  ([study 29](research/29-lia-notes-that-say.md)).
+- When the note the words found first does not stand by the gate of meaning, another note the router found may
+  answer in its place: one that passes the router's bars, speaks of what is asked and stands. Both signals still
+  agree on every note she says. A core test,
+  `round19_a_note_claims_what_it_says_and_other_replies_keep_to_what_is_asked`, holds this, the ways that only
+  find, and what else the round changed: an error code is explained when the words round it are a student's or
+  the compiler's, a crate's card gives way to a note that stands, and a word of the libraries answers only what
+  is asked of the word.
+- A word of a note's id is a thing she knows by name when few notes speak of it, and a note then answers a
+  question that names the thing only if the note speaks of it. A second core test,
+  `round19_the_name_of_a_new_note_makes_no_common_word_a_thing`, holds that 33 common words are no such things,
+  among them "startup", "full", "target" and "memory". Sixteen new notes were renamed for it before the freeze.
+- `answers/asked.tsv` may now hold a line that ends in `read round19` (a question of Round 17 or 18 that the
+  developer read beside the note and found answered, on one reading that was not blind) or in
+  `regraded round19`. 161 lines are of the first kind and one of the second. 5,351 questions are declared on 21
+  December 2026.
+- 17 of the 628 field answers of Rounds 9 to 13 changed with this round. Each is graded again in the regrade
+  file of its round, under a comment that begins "Round 19". The numbers pinned for those files were brought up
+  to date: `REGRADES_SHA` in `tools/lia_round9.py` to `tools/lia_round13.py`, and two counts in
+  `tools/test_verify.py`. Graded off-target or misleading: 1, 1, 4, 1 and 0, as before.
+- The measurement of the round, 2,528 questions an assistant wrote, is not part of a verification. Its record is
+  [the ledger](research/round19/ledger.json).
+
 ### Rounds 14 and 15: the encoder, and a checker that was not adopted
 
 - Round 14 added the sentence encoder in Rust (`crates/liyab-core/src/sense.rs`), the declared

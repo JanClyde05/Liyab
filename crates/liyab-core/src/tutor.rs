@@ -295,7 +295,7 @@ fn surface(stemmed: &str) -> Option<&'static str> {
         .get_or_init(|| {
             let mut written = BTreeMap::new();
             for note in answers::all() {
-                let text = format!("{} {} {} {}", note.title, note.ask, note.points.join(" "), note.say);
+                let text = format!("{} {} {} {} {}", note.title, note.ask, note.find, note.points.join(" "), note.say);
                 for word in words_of(&text) {
                     for form in terms(&word) {
                         written.entry(form).or_insert_with(|| word.clone());
@@ -539,18 +539,35 @@ impl Sensed {
 /// else: the code alone, the compiler's own line (`error[E0382]: borrow of moved value`), or
 /// the code with the small words of a question about a word around it. "E0382 when I move a
 /// String into a closure on the ESP32" asks more than what E0382 means.
-fn asks_for_the_code(question: &str) -> bool {
+///
+/// Round 19: of the thirteen questions of Rounds 17 and 18 that name a code, that rule let one
+/// through. A student puts more words round a code than a question about a word has ("i keep
+/// getting error e0382 what does it mean", "why does it say error e0382"), and often repeats
+/// what the compiler said ("E0382 use of moved value"). Those words are allowed now, and so
+/// are the words of her own explanation of that code (`help`). A thing of the student's own
+/// that the question names is still another question: "i get error E0382 when using my
+/// bme280 and ssd1306 together" asks how two drivers share a bus.
+fn asks_for_the_code(question: &str, help: Option<&explain::Help>) -> bool {
     const ABOUT_A_CODE: &str = "rust rustc compiler number fix";
-    if question.to_ascii_lowercase().contains("error[e") {
+    const AROUND_A_CODE: &str = "keep keeps kept getting get gets got say says saying said give gives giving gave show shows showing tell tells telling throw throws throwing when if while still again always now just you your solve resolve mend about message messages build builds building compile compiles compiling compiled program happen happens happening happened see seeing seen am im i'm did";
+    const OF_THE_COMPILER: &str = "use used moved move value values borrow borrowed cannot mutable immutable more than once at time mismatched types type trait bound satisfied implemented find found scope annotations needed live long enough missing lifetime specifier assign twice variable private unresolved import method named expected";
+    let lowered = question.to_ascii_lowercase();
+    if lowered.contains("error[e") {
         return true;
     }
-    question
-        .to_ascii_lowercase()
+    let own: BTreeSet<String> = help
+        .map(|help| terms(&format!("{} {} {}", help.title, help.means, help.try_this.join(" "))))
+        .unwrap_or_default();
+    lowered
         .split(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '\''))
         .filter(|word| !word.is_empty())
         .all(|word| {
             let code = word.len() == 5 && word.starts_with('e') && word[1..].bytes().all(|byte| byte.is_ascii_digit());
-            code || ABOUT_A_WORD.split_ascii_whitespace().chain(ABOUT_A_CODE.split_ascii_whitespace()).any(|known| known == word)
+            code
+                || [ABOUT_A_WORD, ABOUT_A_CODE, AROUND_A_CODE, OF_THE_COMPILER]
+                    .iter()
+                    .any(|known| known.split_ascii_whitespace().any(|known| known == word))
+                || terms(word).iter().all(|stem| own.contains(stem))
         })
 }
 
@@ -960,6 +977,10 @@ impl Model {
             for question in note.ask.split('|') {
                 samples.push((terms(question), Intent::Note(note), 1.0));
             }
+            // Round 19: and the ways that find it without being claims of what it answers.
+            for question in note.find.split('|') {
+                samples.push((terms(question), Intent::Note(note), 1.0));
+            }
             samples.push((terms(&note.title), Intent::Note(note), 0.98));
             // What the note says is a way to find it too, though a weak one: it is long.
             samples.push((terms(&note.say), Intent::Note(note), 0.7));
@@ -1132,6 +1153,8 @@ const NAME_GLUE: &[&str] = &[
     "measuring", "reading", "drawing", "scanning", "kinds", "finer", "survives", "more", "other", "touch",
     "air", "once", "held", "press", "presses", "returns", "modes", "frame", "bases", "hello", "learn",
     "stuck", "project", "lesson", "question", "mark", "go", "line",
+    // Round 19: the note on tests that run on the computer, `host-tests`.
+    "host", "tests",
 ];
 
 /// Round 13: where a question is asked, not what about.
@@ -1531,8 +1554,9 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         // Round 16: what a code means answers the code, the compiler's own line, the code with
         // small words around it, and a question about the error that is open. A question that
         // asks something else and names a code goes on, to the notes.
-        if !gate_is_on() || matching.is_some() || asks_for_the_code(question) {
-            return match explain::of_code(&code, message) {
+        let help = explain::of_code(&code, message);
+        if !gate_is_on() || matching.is_some() || asks_for_the_code(question, help.as_ref()) {
+            return match help {
                 Some(help) => {
                     // Asked for by its number alone, it is the help that number always has.
                     let mut answer = for_help(&help, matching);
@@ -1620,6 +1644,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         answer.related = nearest(&fits, None, 2);
         return answer;
     }
+    let mut card = None;
     for (index, library) in LIBRARIES.iter().enumerate() {
         if asked.is_superset(&terms(library.name)) {
             // Round 14: the card of a crate answers a question about the crate as such, not
@@ -1628,7 +1653,15 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             if sensed.is_some() && !about_the_crate(question, library.name) {
                 continue;
             }
-            return library_answer(index, cx.source);
+            // Round 19: named as a crate, or by its name alone, it is the card. Asked what the
+            // thing is or why it is needed, a note that stands for the question is said in its
+            // place, further down: "what is an embedded hal and why do i need it for my
+            // sensors?" was answered by the version of the crate and how to add it.
+            if sensed.is_none() || named_as_a_crate(question, library.name) {
+                return library_answer(index, cx.source);
+            }
+            card = Some(index);
+            break;
         }
     }
     // Round 10: when the best note leaves out what the question names, a later one that
@@ -1688,6 +1721,21 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         .enumerate()
         .find(|(rank, fit)| stands_in(*rank, &fit.intent) && speaks(&fit.intent))
         .map(|(_, fit)| fit.intent);
+    // Round 19: a crate was named in a question that is not about it as a crate. A note that
+    // fits, speaks of what is asked and stands for the question answers it. Otherwise the card
+    // does, as before.
+    if let Some(index) = card {
+        let standing = sensed.as_ref().and_then(|sensed| {
+            fits.iter().filter(passes).find_map(|fit| match fit.intent {
+                Intent::Note(note) if speaks(&fit.intent) && sensed.stands(note) => Some(note),
+                _ => None,
+            })
+        });
+        match standing {
+            Some(note) => best = Some(Intent::Note(note)),
+            None => return library_answer(index, cx.source),
+        }
+    }
     // Round 10: a near tie between notes goes to the note of the confident coaching topic.
     // Round 11: also when the best note was set aside and nothing stood in for it.
     let topic = coach::topic_notes(question);
@@ -1746,7 +1794,23 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             Some(Intent::Crate(_) | Intent::Step(..)) => false,
             None => true,
         };
-        if !kept {
+        // Round 19: the words found one thing, and the question does not mean it. Another note
+        // that fits by its words, speaks of what is asked, and is meant by the question answers
+        // in its place: both signals agree on it, as they must on any note she says. With more
+        // notes side by side, the nearest by words is less often the one that is meant: "whats
+        // a pac and why is it different from a hal" was found by the note on which crate to
+        // take, and means the note on the three layers (0.94).
+        let other = (!kept)
+            .then(|| {
+                fits.iter().filter(passes).find_map(|fit| match fit.intent {
+                    Intent::Note(note) if speaks(&fit.intent) && sensed.stands(note) => Some(note),
+                    _ => None,
+                })
+            })
+            .flatten();
+        if let Some(note) = other {
+            best = Some(Intent::Note(note));
+        } else if !kept {
             let found = match best {
                 Some(Intent::Note(note)) => Some(note),
                 _ => None,
@@ -1769,7 +1833,14 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     match best {
         Some(Intent::Crate(index)) => library_answer(index, cx.source),
         Some(Intent::Board) => {
-            let (words, rest) = board_words(board);
+            let (words, mut rest) = board_words(board);
+            // Round 19: asked what a pin map is, she says so under what she says of the board,
+            // whose pin map is shown beside it. "What is a pin map" was answered by the chip
+            // of the board alone.
+            if says_phrase(&question_words, "pin map") || question_words.iter().any(|word| word == "pinout") {
+                let what = "A pin map, or pinout, is the drawing of a board that says what each pin is and what it can do. The Board tab shows the one of this board.";
+                rest = if rest.is_empty() { what.to_string() } else { format!("{what} {rest}") };
+            }
             Answer {
                 show_board: true,
                 also: rest,
@@ -2609,6 +2680,16 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     let alone = asked.len() == 1;
     let compares_amps = asked.iter().any(|word| word == "milamps")
         && asked.iter().any(|word| word == "microamps");
+    // Round 19: here too the word answers what is asked of the word and nothing more. "What
+    // is the purpose of the register address in write_read?" asks about an address, and was
+    // answered by what write_read does.
+    let more_than = |named: &str| {
+        asked.iter().any(|other| {
+            other != named
+                && !other.bytes().all(|byte| byte.is_ascii_digit())
+                && !ABOUT_A_WORD.split_ascii_whitespace().any(|known| known == other)
+        })
+    };
     for word in asked
         .iter()
         .filter(|word| {
@@ -2623,6 +2704,9 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
             if let Some(name) = suggest::meant(word).filter(|name| name.eq_ignore_ascii_case(word)) {
                 words = kit_guide::named(name);
             }
+        }
+        if more_than(word) {
+            continue;
         }
         if !words.is_empty() {
             return Some(word_answer(&words));
@@ -2702,6 +2786,16 @@ fn about_the_crate(question: &str, name: &str) -> bool {
             || ABOUT_A_PART.split_ascii_whitespace().any(|known| known == word)
             || ABOUT_A_CRATE.split_ascii_whitespace().any(|known| known == word)
     })
+}
+
+/// Round 19: whether a question that names a crate names it as a crate: by a word for crates
+/// and their keeping, or by its name and nothing else.
+fn named_as_a_crate(question: &str, name: &str) -> bool {
+    const OF_CRATES: &str = "crate crates cargo dependency dependencies version versions add adding install installing docs documentation";
+    let named = words_of(name);
+    let words = words_of(question);
+    words.iter().all(|word| named.contains(word))
+        || words.iter().any(|word| OF_CRATES.split_ascii_whitespace().any(|known| known == word))
 }
 
 /// What she says of one of the Liyab libraries: what it is and what joins it to the
@@ -2966,7 +3060,7 @@ mod tests {
             ("Is my pin moved?", "who-owns-the-pin"),
             ("How can I borrow this peripheral?", "lending-the-light"),
             ("Does ESP-NOW need a router?", "boards-that-talk"),
-            ("Can a WebSocket push values?", "a-web-server"),
+            ("Can a WebSocket push values?", "lab-ws-open"),
             ("How do I await in Rust?", "two-things-at-once"),
             ("Is there an allocator on bare metal?", "your-first-light"),
             // The shelf on how a microcontroller works.
@@ -3058,10 +3152,10 @@ mod tests {
         assert!(!same_kind("Assistance with Level Shifter", "level shifter"));
         assert!(!same_kind("How does this transistor work?", "transistor"));
         // An error code is explained when it is what is asked.
-        assert!(asks_for_the_code("E0382"));
-        assert!(asks_for_the_code("what does E0382 mean"));
-        assert!(asks_for_the_code("error[E0382]: borrow of moved value: `led`"));
-        assert!(!asks_for_the_code("E0382 when I move a String into a closure on the ESP32"));
+        assert!(asks_for_the_code("E0382", None));
+        assert!(asks_for_the_code("what does E0382 mean", None));
+        assert!(asks_for_the_code("error[E0382]: borrow of moved value: `led`", None));
+        assert!(!asks_for_the_code("E0382 when I move a String into a closure on the ESP32", None));
         // The rest is the gate at work, in a Liyab that carries the encoder: without one she
         // answers as in Round 13, and verification requires the encoder.
         if !gate_is_on() {
@@ -3124,6 +3218,106 @@ mod tests {
         assert_eq!(why.title, "I have no note on that yet", "{why:?}");
         // A question another assistant wrote, to which a note was graded helpful, finds that note.
         assert_eq!(note_for("what does no_std mean in rust?"), "no-std");
+    }
+
+    #[test]
+    fn round19_a_note_claims_what_it_says_and_other_replies_keep_to_what_is_asked() {
+        // A way that only finds a note is none of the questions the note declares.
+        let spi = answers::find("spi").unwrap();
+        assert!(spi.find.split('|').any(|way| way == "sd card") && !spi.ask.split('|').any(|way| way == "sd card"));
+        let declared = declared_texts();
+        assert!(!declared.iter().any(|(owner, text)| owner == "spi" && text == "sd card"));
+        assert!(declared.iter().any(|(owner, text)| owner == "spi" && text == "chip select"));
+        for note in answers::all() {
+            for way in note.find.split('|').filter(|way| !way.is_empty()) {
+                assert!(!note.ask.split('|').any(|other| other == way), "{}: {way} both finds and is claimed", note.id);
+            }
+        }
+        // The words a student puts round an error code, and the compiler's own words for it.
+        let moved = explain::of_code("E0382", "");
+        for asked_as in [
+            "i keep getting error e0382 what does it mean",
+            "why does it say error e0382",
+            "what does it mean when it says E0382 use of moved value?",
+            "my code says error e0382, what did i do wrong?",
+            "why does the rust compiler keep saying E0382 move error?",
+        ] {
+            assert!(asks_for_the_code(asked_as, moved.as_ref()), "{asked_as}");
+        }
+        assert!(asks_for_the_code("how do i fix error E0277 trait bound not satisfied?", explain::of_code("E0277", "").as_ref()));
+        // A thing of the student's own in the question is still another question.
+        assert!(!asks_for_the_code("i get error E0382 when using my bme280 and ssd1306 together", moved.as_ref()));
+        assert!(!asks_for_the_code("why does my code give me error E0382 when using the buffer?", moved.as_ref()));
+        assert!(!asks_for_the_code("E0382 when I move a String into a closure on the ESP32", moved.as_ref()));
+        // Named as a crate, or by its name alone, a crate is its card.
+        assert!(named_as_a_crate("heapless", "heapless"));
+        assert!(named_as_a_crate("How do I use the crate heapless?", "heapless"));
+        assert!(!named_as_a_crate("what is an embedded hal and why do i need it for my sensors?", "embedded-hal"));
+        assert!(question("How do I use the crate heapless?").library.is_some());
+        // A word of the libraries answers what is asked of the word, and nothing more.
+        assert!(question("what does write_read do").kit.is_some());
+        assert!(question("what is the purpose of the register address in write_read?").kit.is_none());
+        if !gate_is_on() {
+            return;
+        }
+        // Found by a way that is no claim, the note is offered and not said.
+        let card = question("how do i save data to an sd card using rust");
+        assert_eq!(card.title, "I have no note on that yet", "{card:?}");
+        // Asked what the thing is and why it is needed, the note is said and not the card.
+        assert_eq!(note_for("what is an embedded hal and why do i need it for my sensors?"), "embedded-hal");
+        // Asked what a pin map is, she says so under the board.
+        let map = question("what is a pin map");
+        assert!(map.show_board && map.also.starts_with("A pin map, or pinout, is the drawing"), "{map:?}");
+        // What Rounds 17 and 18 asked of a note that did not say it, the note says now, or a
+        // new note does.
+        for (asked_as, note) in [
+            ("how do i fix a hard fault", "hardfault"),
+            ("why does it say region FLASH overflowed", "flash-overflow"),
+            ("how do I write a panic handler", "panic-handler"),
+            ("why does take() return none the second time", "peripherals-once"),
+            ("should i use a mutex or a channel", "mutex-or-channel"),
+            ("what does pac stand for", "hal-pac"),
+            ("what is a peripheral", "peripheral"),
+            ("what is a last will in mqtt", "mqtt-more"),
+            ("why is my screen black", "oled-nothing"),
+            ("what is a critical section and why do I need it for shared data?", "interrupts-held-off"),
+        ] {
+            assert_eq!(note_for(asked_as), note, "{asked_as}");
+        }
+        // The words found another note first, and the question means this one, which fits it
+        // too: it answers in the other's place.
+        for (asked_as, note) in [
+            ("whats a pac and why is it different from a hal", "hal-pac"),
+            ("what does no_std mean in my main file?", "no-std"),
+            ("how do i share data between two different tasks?", "channels"),
+            ("can i share an i2c bus between two sensors?", "async-mutex"),
+        ] {
+            assert_eq!(note_for(asked_as), note, "{asked_as}");
+        }
+        // Nothing that fits is meant: she stops, and offers what the words found.
+        let nothing = question("How does this transistor work?");
+        assert_eq!(nothing.title, "I have no note on that yet", "{nothing:?}");
+    }
+
+    #[test]
+    fn round19_the_name_of_a_new_note_makes_no_common_word_a_thing() {
+        // A word of a note's name is a thing she knows by name when few notes speak of it
+        // (`things_named`), and a note then answers a question that names it only if the note
+        // speaks of it. A note named `startup` made "at startup" such a thing, and "flash the
+        // on-board LED a few times at startup" lost its recipe. The names of this round's notes
+        // are made of words that name their subject, or that many notes speak of.
+        let things = &model().things;
+        for common in [
+            "startup", "start", "full", "hard", "dark", "select", "join", "twice", "target", "role", "family",
+            "compared", "section", "share", "shared", "between", "take", "tests", "host", "found", "before",
+            "one", "two", "for", "which", "once", "nothing", "kinds", "more", "off", "held", "wait", "memory",
+        ] {
+            assert!(!things.contains(&stem(common)), "`{common}` names nothing in particular");
+        }
+        for named in ["hardfault", "bootloader", "mdns"] {
+            assert!(things.contains(&stem(named)), "`{named}` is a thing a note is named by");
+        }
+        assert_eq!(note_for("how do I flash the on-board LED a few times at startup"), "how-blink-times");
     }
 
     #[test]
