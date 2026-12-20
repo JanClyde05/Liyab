@@ -13,3 +13,26 @@ final	arduino	43080	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84b
 final	arduino	43707	a7d08a97d4be66006f590d7451771e09dd0d59b04d31646fd6dd32ea92682c05	outside	helpful	nyyyy	Several parts on one SPI bus
 final	electronics	9264	d151c72d5c4bb59c43398814cea758bf691e4ab5d1ce722bdebe63ef23a69b5b	outside	helpful	nyyyy	Serial speeds
 final	arduino	38197	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+# Round 16: answers that changed when the gate of meaning was turned on (the second candidate of Round 16, 20
+# December 2026): what she finds by words is given only when the question means it, and is offered otherwise.
+# Graded again with the Round 11 rubric, one developer, as docs/research/round16-addendum-2.md says: a stop is a
+# stop. Regression cases, not evidence.
+dev	arduino	77642	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	92826	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	stackoverflow	65755746	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	1092	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	electronics	13746	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	72684	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	46140	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	3535	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	8514	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	28761	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	1270	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	21843	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	270834	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	electronics	100627	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	1391	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	1885	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	9388	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	716	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	699	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet

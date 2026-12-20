@@ -15,9 +15,10 @@ fn main() {
 }
 
 /// A network file of `assets` is built in when it is there; otherwise an empty file stands in, and
-/// the program looks for the file beside itself when it runs. Neither is needed for what Lia says
-/// while `tutor::ANSWER_GATE` is off, so a build without them is quiet: a build that warns does not
-/// pass verification. The round that turns the gate on makes the verifier require the files.
+/// the program looks for the file beside itself when it runs. A build without them is quiet: a
+/// build that warns does not pass verification. Round 16 turned `tutor::ANSWER_GATE` on, which
+/// needs the encoder: the verifier refuses a program in which the gate is not at work
+/// (`liyab-check gate`), and `liyab --version` says so. The checker of Round 15 is not used.
 fn hand_over(name: &str, variable: &str) {
     let path = format!("../../assets/{name}");
     println!("cargo:rerun-if-changed={path}");

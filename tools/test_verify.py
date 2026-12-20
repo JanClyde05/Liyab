@@ -468,8 +468,9 @@ class Guardrails(unittest.TestCase):
     def test_round10_regrades_keep_the_half_and_the_baseline(self):
         first = round10.field_grades(v.CORE)
         later = round10.field_regrades(v.CORE)
-        # Nine regrades from Round 11 development, one from Round 12 (question 124) and four from Round 13.
-        self.assertEqual(sum(len(options) for options in later.values()), 14)
+        # Nine regrades from Round 11 development, one from Round 12 (question 124), four from Round 13 and
+        # eighteen from Round 16, when the gate of meaning was turned on.
+        self.assertEqual(sum(len(options) for options in later.values()), 32)
         for question, options in later.items():
             for option in options:
                 self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])
@@ -636,6 +637,25 @@ class Guardrails(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'changed'):
                 read(self.path)
             (dest / name).write_bytes(original)
+
+    def test_the_encoder_the_verifier_asks_for_is_the_one_that_is_made(self):
+        # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins.
+        made = (v.TOOLS / 'make_sense.py').read_text(encoding='utf-8')
+        self.assertIn(f"WEIGHTS_SHA256 = '{v.SENSE_WEIGHTS}'", made)
+
+    def test_round13_regrades_keep_the_half_and_the_baseline(self):
+        first = round13.field_grades(v.CORE)
+        later = round13.field_regrades(v.CORE)
+        # Round 16 turned the gate of meaning on: 25 answers changed, each into a stop.
+        self.assertEqual(sum(len(options) for options in later.values()), 25)
+        for question, options in later.items():
+            for option in options:
+                self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])
+                self.assertEqual((option['half'], option['baseline'], option['baseline_key']),
+                                 (first[question]['half'], first[question]['baseline'],
+                                  first[question]['baseline_key']))
+                self.assertEqual(round13.rubric_grade(option['rubric']), option['grade'])
+                self.assertEqual(option['source'], round13.REGRADES_FILE)
 
     def test_round13_refusing_everything_fails_its_guards(self):
         def refusal(board, turns):

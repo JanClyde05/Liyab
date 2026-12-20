@@ -1,0 +1,489 @@
+{
+ "round": 16,
+ "events": [
+  {
+   "time": "2026-12-20 12:48:19",
+   "step": "guide written and hashed, before any Round 16 question is collected, any model trained or any sealed question read",
+   "file": "round16-guide.md",
+   "sha256": "8ee2c75ca6f017aab31fb5a307feb81ff67c639121b61376f77d80f3fc526442"
+  },
+  {
+   "time": "2026-12-20 12:58:13",
+   "step": "questions collected by the rules of section 3; only counts printed, the sealed half and the cache unread",
+   "collector": "round16_field.py",
+   "collector_sha256": "b1afac030d38868e4eac3f2fca43cea1d52d55a4f46acbd1169d47b686111b16",
+   "pool": "field/pool.json",
+   "pool_sha256": "365cb1cbddbc37b4fc0acd64688d684add2776ca00afba394539f24e72ec9347",
+   "dev_sheet": "field/dev.tsv",
+   "dev_sheet_sha256": "daf2d0d73391fabba69db437f989ab111187b76304e0b1c83c76bc234723bb28",
+   "requests": 238,
+   "quota_left": 62,
+   "numbers_used_before": 1445,
+   "counts": {
+    "parts/dev": 1494,
+    "parts/final": 4327,
+    "concepts/dev": 734,
+    "concepts/final": 2381,
+    "arduino/dev": 677,
+    "arduino/final": 1998,
+    "electronics/dev": 1227,
+    "electronics/final": 3634,
+    "stackoverflow/dev": 324,
+    "stackoverflow/final": 1076,
+    "dev": 2228,
+    "final": 6708
+   },
+   "sealed_in_hand": "663 of Round 14 and 6708 new: 7371"
+  },
+  {
+   "time": "2026-12-20 13:01:15",
+   "step": "two points the guide leaves open, settled before any Round 16 question or reply is read",
+   "kit_answers": "A part or a word of the Liyab libraries (voices ask/kit-* and ask/word-*) is not named in section 2. It is answered as now: the question must name the part or the word and ask nothing else of it (Round 9), and none of Round 15's 678 development questions got one. It counts among her answers and is graded like the others.",
+   "freeze_on_the_program_itself": "Section 4 works the candidate's replies out from Round 13's replies. Where the coach's question back is turned down the router goes on and may find a note, which that cannot show. So after the rule is written into the program, the program itself is run on the same development questions; every answer it gives that was not graded yet is graded the same blind way, and the freeze is decided on the program's own answers. Both counts are reported.",
+   "error_codes": "'The code with small words around it' is fixed in the program as: besides the code, only words of a question about a word (ABOUT_A_WORD in tutor.rs), 'rust', 'rustc', 'compiler', 'code', 'number', 'fix'; the compiler's own line is a question that holds 'error[E....]'."
+  },
+  {
+   "time": "2026-12-20 13:14:24",
+   "step": "Round 13 (commit 2c814a6, gate off) answered the 2382 development questions sampled as the sealed ones are: 154 of Round 14 and the 2228 of the new development half",
+   "program": "bin/liyab-check-r13.exe (ask-each --sense 400)",
+   "program_sha256": "33d1ca5db6062526d820471e35e40c76e5ba88e49d6cd75af83069df7c332a3a",
+   "questions": "dev-questions.json",
+   "questions_sha256": "78080d591621d6bd5977ff28591e3c40de7c8719e13bd1fb2eed1fa908ad17f8",
+   "replies": "runs/dev-r13.jsonl",
+   "replies_sha256": "83ab0082f71ce0788c15693c60235145cfc3b0a9b7daee6e36491effbae5028b",
+   "replies_by_kind": {
+    "stop": 1957,
+    "note": 370,
+    "step": 40,
+    "coach": 5,
+    "crate": 5,
+    "open": 5
+   },
+   "notes_within_0_82_of_a_declared_question": 22,
+   "pairs_for_the_checker": 348,
+   "read_so_far": "counts only: no question and no reply of Round 16 has been read"
+  },
+  {
+   "time": "2026-12-20 13:18:45",
+   "step": "the checker of the candidate: Round 15's recipe (train_checker.py v2 final) on everything Round 15 had, started 12:48:40 before any Round 16 question was collected, ended 13:17:55",
+   "weights": "scratch/round15/checker/v2-final.safetensors",
+   "weights_sha256": "de2d71e0531e4c55595ac95f293f366b8501ceae0fe400e18f51e415f255bd41",
+   "for_rust": "scratch/round15/checker/v2-final-check.bin, copied to assets/lia-check.bin",
+   "for_rust_sha256": "694368aaa3b826e9b257f310e2662f806bbbeac0f898bc4e19d47808f5113592",
+   "bytes": 45668654,
+   "training": "4174 teacher pairs (2071 yes) and 2206 field pairs (441 helpful), 2 epochs, 798 steps, mean loss of the last epoch 0.3244, 1671 s on 2 threads",
+   "encoder_sha256": "5e31cd8790944683f26fdf981f8d9ca96c64d99955ff3f419f0c5f8ade2851c9"
+  },
+  {
+   "time": "2026-12-20 13:23:28",
+   "step": "the candidate worked out on the development questions from Round 13's replies, the nearness and the checker: counts only, before any answer is read",
+   "script": "candidate.py",
+   "checks": "runs/dev-checks.jsonl",
+   "checks_sha256": "74eaf5371a03151d5e4665a1847950b12c63178652b5bbb2ab4d5bf0e12d712a",
+   "questions": 2382,
+   "round13_answers": 425,
+   "candidate_answers": 59,
+   "kept_by": {
+    "near": 22,
+    "checker": 31,
+    "a request of the coach": 5,
+    "open/led": 1
+   },
+   "by_stratum": {
+    "round14-dev": [
+     72,
+     0
+    ],
+    "round14-concepts-dev": [
+     82,
+     2
+    ],
+    "round16-parts": [
+     1494,
+     38
+    ],
+    "round16-concepts": [
+     734,
+     19
+    ]
+   },
+   "predicted_on_7371_sealed": 183,
+   "grading_sheet": "grading/dev-sheet.tsv: the 59 answers and 59 of Round 13's that the candidate does not give, seed 1620, no scores",
+   "grading_sheet_sha256": "3d00e29ed5d33e386042e241381b0b3bf7a5667f0859f2cf4eee026766b52c95"
+  },
+  {
+   "time": "2026-12-20 13:30:28",
+   "step": "the candidate of section 2 on the development questions, graded blind by the Round 11 rubric: it is not frozen and the sealed questions stay unread",
+   "sheet": "grading/dev-sheet.tsv",
+   "sheet_sha256": "4a22faba77b518e76be9bcb00804050c239054575447756adc8d01f0335369ae",
+   "graded": 118,
+   "candidate": {
+    "answers": 59,
+    "helpful": 20,
+    "share": 0.339,
+    "interval_95": [
+     0.22,
+     0.47
+    ]
+   },
+   "round13_only_sample": {
+    "answers": 59,
+    "helpful": 9,
+    "share": 0.153
+   },
+   "by_signal": {
+    "near >= 0.82": [
+     22,
+     10
+    ],
+    "checker >= 3.0": [
+     31,
+     8
+    ],
+    "a request of the coach": [
+     5,
+     2
+    ],
+    "open/led": [
+     1,
+     0
+    ]
+   },
+   "decision": "Section 4 asks for at least 90% helpful with at least 12 answers. 34% is far from it: the candidate is not frozen, no sealed question is read, and the gate stays off in the repository until a candidate passes.",
+   "why": "Round 15's 32 of 33 was measured on questions of Rounds 10 to 13, whose wording the notes had already been taught. On new questions most misses are a note on the right subject that does not hold the particular thing asked (39 of 59): neither the nearness nor this checker sees that."
+  },
+  {
+   "time": "2026-12-20 14:02:34",
+   "step": "every note Round 13's router gave to the development questions graded by reading (103 in the blind sheet, 267 note by note without scores), and the signals measured against the grades",
+   "grades": "grading/dev-router-notes.tsv",
+   "grades_sha256": "cd9823ac853a2d9637fc394f276c694a52595d02f3d65590a74cc995d96310c1",
+   "router_notes": 370,
+   "helpful": 51,
+   "off": 280,
+   "misleading": 39,
+   "auc": {
+    "nearness": 0.695,
+    "checker v2-final": 0.701,
+    "span reader (deepset/minilm-uncased-squad2)": 0.619,
+    "router score": 0.626,
+    "router cover": 0.629,
+    "all together, cross-validated": 0.7
+   },
+   "by_rule": {
+    "near >= 0.82": [
+     22,
+     10
+    ],
+    "near >= 0.90": [
+     6,
+     5
+    ],
+    "near >= 0.82 or check >= 3.0": [
+     53,
+     18
+    ],
+    "near >= 0.82 and same kind": [
+     16,
+     10
+    ]
+   },
+   "teacher_questions": "runs/teacher-questions.json (Round 15's teacher sets, 2296 not counting repeats): the router gives the right note to 480 of 829 plain ones and 80 of 220 worded as posted; within 0.82 keeps 345 and 19 of those, and 14 of the 234 wrong notes it gives to the 'no' questions",
+   "span_reader_sha256": "240478c7251d5e55be35feb47177054b960259b9328af662ea3cee87ce9755a6"
+  },
+  {
+   "time": "2026-12-20 14:02:34",
+   "step": "addendum 1 written and hashed, after the development half was graded and before any sealed question is read: the checker is dropped, the second candidate (C16b) and what decides on the sealed questions",
+   "file": "round16-addendum-1.md",
+   "sha256": "af1b67a67c7cd3e39015e0adc9b13c2505a858139d8aab3369885f1f6d05b01f"
+  },
+  {
+   "time": "2026-12-20 14:53:12",
+   "step": "addendum 2 written and hashed, before any sealed question is read: the coach as in Round 14, the questions notes and the coach now declare (answers/asked.tsv), and the regrades of earlier field answers",
+   "file": "round16-addendum-2.md",
+   "sha256": "b047417e3977b9c084113bc98ad8ed913cd2b874959b67661cf2ab79a13b5e0e",
+   "asked": "crates/liyab-core/answers/asked.tsv",
+   "asked_sha256": "c615dbfc3dd4f75b0119a24020e42cf46b037ee121d2b2783ea81ba3b3db7cfd",
+   "asked_lines": {
+    "test": 9,
+    "guard": 13,
+    "contract": 2,
+    "field": 74
+   },
+   "declared_from_tests": [
+    "do I need a capacitor to debounce a button",
+    "how do I switch a lamp with a relay",
+    "How much current can an ESP32-C3 pin source?",
+    "what is the syntax for the led color",
+    "how do I wait 2 seconds",
+    "what capacitor should I put next to the chip for decoupling",
+    "blink the onboard led 3 times then stop",
+    "how do I flash the on-board LED a few times at startup",
+    "map a reading of 0 to 4095 onto an angle"
+   ],
+   "declared_from_guards": [
+    "Can I put the resistor on the ground side of the LED?",
+    "Can my ADC read a voltage below ground?",
+    "Do several SPI parts need their own select pins?",
+    "How do I stop my program from wearing out the flash?",
+    "Should I switch my pump with a MOSFET or a relay?",
+    "Using EEPROM to write a counter value",
+    "Warning when verifying sketch with VS code",
+    "What capacitor and resistor does a WS2812 strip need?",
+    "my relay flickers at the limit",
+    "what are the internal pull-up resistors of the RP2040",
+    "what does static mean in Rust",
+    "what is the value of the internal pull-up resistor"
+   ],
+   "declared_for_the_coach": [
+    "Can you count cars with my camera?",
+    "How do I check my camera resolution?"
+   ],
+   "field_answers_regraded": {
+    "round9": 12,
+    "round10": 18,
+    "round11": 22,
+    "round12": 19,
+    "round13": 25
+   },
+   "regrades_sha256": {
+    "round9": "f0f2408ad862215b6d03fcfa7645844a47d1020ad1507b2cf2c80c831e8c8ce9",
+    "round10": "d3956d2458beb78f25a2a8a39892e3028e9bccdfb793858b37364bc9484c7ae3",
+    "round11": "1c19b7dd027ce8bcb7a87fe3fdf0502977dd53ab72e8225811c69560496f4ebf",
+    "round12": "6d1505c3c2aefb3462ae8271623e5d1d55ef1ca70d19437cc15be564a8f91ae5",
+    "round13": "ed245c9e1c6b1e649236e12ece7e95c454c61456c9f49915666159551fd059f1"
+   },
+   "core_tests": "254 pass with the gate on (252 of before and 2 of Round 16); tools/test_verify.py 63 pass"
+  },
+  {
+   "time": "2026-12-20 15:40:58",
+   "step": "addendum 3 written and hashed, before any sealed question is read: a note the coach gives as its guide stands by the coach's requests (0.45); three more requests of its Round 8 review declared; the verifier refuses a program without the gate at work",
+   "file": "round16-addendum-3.md",
+   "sha256": "1d8f295fc59a7264f9a2614c7ae9eb8f08c94f8b1f6aef3aa849384ec5568584",
+   "asked_sha256": "3a995aff83ef660c87ac08d0cf5578f9eb152a07cabbfad1f3d27b62679bdb9a",
+   "asked_lines": 101,
+   "first_quick_verifications": "20261220-145545 stopped at a mistake of the verifier's own (gate was not among its read-only commands); 20261220-150429 failed on ten indirect requests of the Round 8 review, which this addendum answers",
+   "candidate_program": "bin/liyab-check-c16b.exe",
+   "candidate_program_sha256": "37df6586903daa55825da6834439302a51514e8ba1e96fca9a618d687572a0ea",
+   "declared_questions": 4491,
+   "declared_sha256": "89c4d007a170a5e5e37f460b0a8cdb3f4dfcdaeeb76d320892d0cd6de5b9c438",
+   "audit": "scratch/round16/audit.py asks what tools/verify.py asks Lia (1357 questions): nothing refused; every field answer of Rounds 9 to 13 graded",
+   "core_tests": "254 pass"
+  },
+  {
+   "time": "2026-12-20 15:55:38",
+   "step": "the second candidate is frozen: every test passes with the gate on and quick verification 20261220-154212 passed (396 workspace, 29 kit and 63 verifier tests; course; voice; all of Lia's contracts and guards; every field answer of Rounds 9 to 13 graded)",
+   "verification": "20261220-154212",
+   "source_mark": "f185062f4f0622a342b79b8f1e7ced8d1f48081fd066c3427e54078f5cd5a6e0",
+   "program": "the liyab-check.exe the verification built and asked, kept as bin/liyab-check-verified-154212.exe",
+   "program_sha256": "ffd897e3a6e67a77636c8d47491829d276dbba61c51832ef0b3a8107b20afc30",
+   "gate": {
+    "switched_on": true,
+    "at_work": true,
+    "declared": 4491,
+    "encoder": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+   },
+   "development_half": "the frozen rule answered the 2382 development questions itself (runs/dev-c16b.jsonl, a build of the same source): 49 answers, each one that Round 13 gave too and graded before: 38 helpful, 8 off the point, 3 misleading. 25 of the helpful ones are questions the notes now declare, so this flatters it: without them 13 of 24.",
+   "sealed_questions": "runs/sealed-questions.txt, 7371 lines, written by sealed.py without showing a title",
+   "sealed_questions_sha256": "a13f421e176a204958133ddd50121911bf1c574f742316ac8714f988a5f438c9"
+  },
+  {
+   "time": "2026-12-20 16:05:52",
+   "step": "the sealed run, once: the frozen program and Round 13 answered the 7371 sealed questions; the sheets for the blind grading are written (every answer of the candidate and as many that only Round 13 gives, seed 16201, in two seeded orders); counts only so far",
+   "candidate_replies": "runs/sealed-c16b.jsonl",
+   "candidate_replies_sha256": "c07e1665083478be6a15a5195b2bc66ff64768dfcf311a2ab0b86f6442927e0d",
+   "round13_replies": "runs/sealed-r13.jsonl",
+   "round13_replies_sha256": "4f4ac2faaa3f6323b7f8037e8d000dbc9dae48c42294c43ec71957318b697c95",
+   "questions": 7371,
+   "round13_answers": 1413,
+   "candidate_answers": 75,
+   "answered_by": {
+    "neither": 5958,
+    "Round 13 only": 1338,
+    "both": 75,
+    "the candidate only": 0
+   },
+   "sheets": {
+    "grading/sealed-pass1.tsv": "dc22b85afc1f0f1033cae8e6f8cd24e68ccc7cae4b79a76825c7760ad89c75ae",
+    "grading/sealed-pass2.tsv": "dc12b7016393543c970900971cc3c145e609b9434507ebc8b6580a3f943bc47a"
+   },
+   "to_grade": 150
+  },
+  {
+   "time": "2026-12-20 16:09:58",
+   "step": "the first pass of the blind grading of the sealed answers is done (150 answers; nothing unblinded yet)",
+   "sheet": "grading/sealed-pass1.tsv",
+   "sheet_sha256": "2f0fbbed2a3a05c728b356cae87434b62d4cbcc4bc3644e04bacefde804a851c",
+   "grades": {
+    "mis": 14,
+    "off": 89,
+    "helpful": 47
+   }
+  },
+  {
+   "time": "2026-12-20 16:12:13",
+   "step": "the second pass of the blind grading of the sealed answers, in the other order, is done; then the result",
+   "sheet": "grading/sealed-pass2.tsv",
+   "sheet_sha256": "7b21aae3015b14252fd1c014923fc7b5c57162d463077dbd4d0dd2f9bcaa3972",
+   "grades": {
+    "off": 91,
+    "helpful": 45,
+    "mis": 14
+   }
+  },
+  {
+   "time": "2026-12-20 16:20:34",
+   "step": "the result of the sealed run, from the two blind passes (sealed_grade.py result)",
+   "result": "sealed-result.json",
+   "result_sha256": "2ba8d6c0a15afda7b3004f59d293b8f38c51f2e900e612b144cad313b451e7a6",
+   "passes": {
+    "answers graded": 150,
+    "same grade in both": 148,
+    "same on helpful or not": 148,
+    "differ": [
+     "How do Rust closures work and how does it execute a closure? (the candidate's; helpful, then off)",
+     "Relays just switch ON and OFF on delay(), not on millis() (Round 13's only; helpful, then off)"
+    ]
+   },
+   "gate_4_as_written": {
+    "answers": 75,
+    "helpful": 41,
+    "share": 0.5467,
+    "interval_95": [
+     0.43,
+     0.66
+    ],
+    "met": false,
+    "why": "at least 60 answers are given; the share is under 0.90"
+   },
+   "answers_that_do_not_help": {
+    "candidate": 34,
+    "of_questions": 7371,
+    "share": 0.00461,
+    "interval_95": [
+     0.0032,
+     0.0064
+    ]
+   },
+   "round13": {
+    "answers": 1413,
+    "the_candidate_gives_too": 75,
+    "only_its": 1338,
+    "sample": 75,
+    "sample_helpful": 4,
+    "helpful_estimate": 112,
+    "not_helpful_estimate": 1301,
+    "share_of_questions": 0.1765
+   },
+   "whether_the_gate_stays_on": "at most 1% and at most a fifth of Round 13: 0.46% and 0.026 of Round 13: it stays on",
+   "by_kind": {
+    "note": [
+     59,
+     37
+    ],
+    "coach": [
+     9,
+     3
+    ],
+    "kit": [
+     4,
+     1
+    ],
+    "code": [
+     1,
+     0
+    ],
+    "open": [
+     2,
+     0
+    ]
+   },
+   "by_stratum": {
+    "round14 concepts": [
+     5,
+     3
+    ],
+    "round14 parts": [
+     3,
+     2
+    ],
+    "round14 rust": [
+     1,
+     0
+    ],
+    "round16 concepts": [
+     25,
+     14
+    ],
+    "round16 parts": [
+     41,
+     22
+    ]
+   },
+   "stops": {
+    "candidate": 7296,
+    "notes_of_round13_no_longer_said": 1157,
+    "offered_first_under_the_stop": 1157
+   }
+  },
+  {
+   "time": "2026-12-20 16:20:34",
+   "step": "after the freeze a comment in tutor.rs and build.rs was mended, liyab --version was made to say when the encoder is missing, and a test of the verifier was added; quick verification 20261220-160528 passed on that source. Its program is another file than the frozen one, so it answered the 7371 sealed questions again: the file of replies is the same, byte for byte",
+   "verification": "20261220-160528",
+   "source_mark": "214e28476d439d5021a4c5b0fd070e7437426f3b25cfc8bebae0c1b3079a8918",
+   "program_sha256": "018ff2e0911bd5804ba1e30e6669fa2fff551dfb765833dc768cecc97c7e1d49",
+   "replies_again": "runs/sealed-c16b-again.jsonl",
+   "replies_again_sha256": "c07e1665083478be6a15a5195b2bc66ff64768dfcf311a2ab0b86f6442927e0d",
+   "tests": "396 workspace, 29 kit and 64 verifier tests"
+  },
+  {
+   "time": "2026-12-20 16:20:34",
+   "step": "the frozen program on the teacher's questions of Round 15 (not declared), for what the gate costs where notes are right",
+   "replies": "runs/teacher-c16b.jsonl",
+   "replies_sha256": "739f68eec2bcf02890073222bfb6651d7278ca123d08c4e8a42c1036eb53c893",
+   "plain_questions_a_note_answers": {
+    "questions": 829,
+    "round13_says_the_note": 480,
+    "gate_says_the_note": 344,
+    "gate_stops": 430,
+    "stops_that_offer_the_note": 312,
+    "offered_first": 193
+   },
+   "plain_questions_it_does_not_answer": {
+    "questions": 873,
+    "round13_says_a_note": 454,
+    "gate_says_a_note": 49
+   },
+   "posted_style_it_answers": {
+    "questions": 220,
+    "round13_says_the_note": 80,
+    "gate_says_the_note": 18,
+    "stops_that_offer_the_note": 159
+   },
+   "posted_style_it_does_not_answer": {
+    "questions": 330,
+    "round13_says_a_note": 62,
+    "gate_says_a_note": 1
+   }
+  },
+  {
+   "time": "2026-12-20 17:37:30",
+   "step": "the round is written up; the source is as verification 20261220-160528 checked it (the mark of the source worked out again is the same), and only documents outside the mark changed afterwards. Nothing is published",
+   "verification": "20261220-160528",
+   "source_mark": "214e28476d439d5021a4c5b0fd070e7437426f3b25cfc8bebae0c1b3079a8918",
+   "documents": [
+    "docs/research/26-lia-two-signals.md",
+    "docs/research/README.md",
+    "docs/research/round16/README.md",
+    "docs/pictures/lia-round16.png",
+    "docs/TESTS.md",
+    "docs/VERIFICATION.md",
+    "docs/RELEASE-0.1.0.md",
+    "docs/LEARNED.md",
+    "README.md"
+   ],
+   "picture_sha256": "bb11a3fb179c6abc623c4ab1875d51f99668f61e1d3cccd62d73bfd1020c6082",
+   "sealed_grades_sha256": "905a369ebe7095c921e27ac756ed551445fbffac9a28d27d5a5f639b7905df63",
+   "gate_4": "not met on public questions (41 of 75 helpful); the gate stays on by the criterion of addendum 1 (answers that do not help: 34 of 7371, under 1% and under a fifth of Round 13's)"
+  }
+ ]
+}

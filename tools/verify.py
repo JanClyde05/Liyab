@@ -38,6 +38,8 @@ CORE = ROOT / 'crates' / 'liyab-core'
 SCRATCH = ROOT / 'scratch'
 RUNS = SCRATCH / 'verification'
 SIZES = ('1280x720', '1366x705', '1100x620', '960x540')
+# The weights of the encoder Lia measures questions with, as tools/make_sense.py pins them (Round 14).
+SENSE_WEIGHTS = '53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db'
 FRAME_MS = 1000 / 60
 
 
@@ -327,7 +329,7 @@ def lock_files(env: dict) -> dict:
 def checked_cli(release: Path, env: dict, args, timeout=90) -> str:
     # Deliberately narrow: none of these commands communicate with a device.
     check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program',
-                      'ask', 'trace', 'boards', 'marks', 'routes'), 'not a read-only command')
+                      'ask', 'trace', 'boards', 'marks', 'routes', 'gate'), 'not a read-only command')
     result = subprocess.run(
         [release / 'liyab-check.exe', *args], cwd=ROOT, env=env, timeout=timeout,
         stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding='utf-8', errors='replace',
@@ -524,6 +526,13 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
         return json.loads(checked_cli(release, env, args))
 
     checker = sha(release / 'liyab-check.exe')
+    # Round 16: what she finds by words is given only when the question means it. That gate works only
+    # in a program that carries her encoder: without it she would answer as in Round 13, unnoticed.
+    gate = json.loads(checked_cli(release, env, ['gate']))
+    check(gate.get('switched_on') is True and gate.get('at_work') is True and gate.get('encoder') == SENSE_WEIGHTS
+          and gate.get('declared', 0) > 0,
+          'Lia answers without the gate of meaning: make assets/lia-sense.bin with tools/make_sense.py, '
+          'run liyab-check declared, and build again')
     evidence = run / 'lia.json'
     exported = json.loads(checked_cli(release, env, ['routes']))
     routes = lia.routing(CORE, exported)
@@ -536,7 +545,7 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
     newest = round11.evaluate(ask, CORE)
     fresh = round12.evaluate(ask, CORE)
     current = round13.evaluate(ask, CORE)
-    write_json(evidence, dict(schema=9, checker=checker, probes=lia.ROUTING_SHA,
+    write_json(evidence, dict(schema=10, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
                               contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
@@ -551,7 +560,8 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
                               regrades11_set=round11.REGRADES_SHA, round12=fresh,
                               field12_set=round12.FIELD_SHA, grades12_set=round12.GRADES_SHA,
                               regrades12_set=round12.REGRADES_SHA, round13=current,
-                              field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA))
+                              field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
+                              regrades13_set=round13.REGRADES_SHA))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
                    dialogues=reliability.score_dialogues(conversations),
@@ -593,7 +603,7 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
     check(summary['compiled'] == (lia.EXPECTED_KINDS['program'] + reliability.DIALOGUE_KINDS['program']
                                   + numeric.KINDS['program']),
           'incomplete starter type checks')
-    return dict(summary, sha256=sha(evidence), checker=checker)
+    return dict(summary, sha256=sha(evidence), checker=checker, gate=gate)
 
 
 def offline_audit(run: Path, release: Path, env: dict) -> dict:
@@ -1049,7 +1059,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     record = info['stages']['assistant']['metrics']['lia']
     check(sha(evidence) == record['sha256'], 'changed Lia evidence')
     data = read_json(evidence)
-    check(data['schema'] == 9 and data['probes'] == lia.ROUTING_SHA
+    check(data['schema'] == 10 and data['probes'] == lia.ROUTING_SHA
           and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
           and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
           and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
@@ -1060,8 +1070,10 @@ def check_release(run: Path, info: dict, source: str) -> int:
           and data['grades11_set'] == round11.GRADES_SHA and data['regrades11_set'] == round11.REGRADES_SHA
           and data['field12_set'] == round12.FIELD_SHA and data['grades12_set'] == round12.GRADES_SHA
           and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
-          and data['grades13_set'] == round13.GRADES_SHA,
+          and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA,
           'wrong review set')
+    check(data['gate'] == record['gate'] and data['gate']['at_work'] is True
+          and data['gate']['encoder'] == SENSE_WEIGHTS, 'Lia was not verified with the gate of meaning at work')
     check(data['checker'] == record['checker'] == host_result['liyab-check.exe'], 'checker identity mismatch')
     check(lia.routing(CORE, data['exported']) == data['routing'], 'cannot reproduce the training study')
     check(reliability.round7(CORE, data['exported'], data['routing']) ==
@@ -1287,12 +1299,12 @@ Source fingerprint: {esc(info['source'][:12])}</p></main></body></html>'''
 def source_id() -> str:
     # Keep a run tied to the app, course, assets and rules it actually checked.
     files = {ROOT / p for p in ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml',
-             'docs/LIBRARIES.md', 'docs/CURRICULUM.md', 'assets/lia.bank']}
+             'docs/LIBRARIES.md', 'docs/CURRICULUM.md', 'assets/lia.bank', 'assets/lia-sense.bin']}
     for directory, globs in [
         (ROOT / '.cargo', ('*.toml',)),
         (ROOT / 'crates', ('*/Cargo.toml', '*/build.rs', '*/src/**/*.rs')),
-        (CORE, ('kit/Cargo.*', 'kit/src/*.rs', 'lessons/**/*.toml', 'lessons/*.json', 'answers/*.toml', 'training/*.tsv',
-                'evaluation/*.tsv', 'examples-for-boards/**/*.rs')),
+        (CORE, ('kit/Cargo.*', 'kit/src/*.rs', 'lessons/**/*.toml', 'lessons/*.json', 'answers/*.toml', 'answers/*.tsv',
+                'answers/*.bin', 'training/*.tsv', 'evaluation/*.tsv', 'examples-for-boards/**/*.rs')),
         (TOOLS, ('*.py', 'scripts/*.script')),
         (ROOT / 'assets', ('*.json', '*.ico', 'lia/*.png', 'fonts/*.ttf')),
     ]:

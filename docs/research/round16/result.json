@@ -1,0 +1,14 @@
+{
+ "questions": 7371,
+ "candidate": {
+  "answers": 75,
+  "helpful": 41,
+  "not_helpful": 34
+ },
+ "round13": {
+  "answers": 1413,
+  "helpful": 112.4,
+  "not_helpful": 1300.6,
+  "note": "41 of the 75 answers the candidate gives too, and 4 of a sample of 75 of the 1,338 only it gives"
+ }
+}

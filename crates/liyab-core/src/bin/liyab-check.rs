@@ -1169,6 +1169,7 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     let source = examples::first(board).unwrap_or_default();
     // With --sense N, the N owners of declared questions that come nearest, for study.
     let near: Option<usize> = argument(args, "--sense").and_then(|n| n.parse().ok());
+    let fits = args.iter().any(|word| word == "--fits");
     for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
         let context = Context { board, source: &source, help: None, problem: None, lesson: None };
         let answer = tutor::ask(question, context);
@@ -1182,6 +1183,11 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
                 .take(most)
                 .map(|(owner, (score, _))| serde_json::json!([owner, score]))
                 .collect();
+        }
+        // Round 16, with --fits: what the router found by the words, the best first, each with
+        // how well it fits and how much of the question it covers, for study.
+        if fits {
+            report["fits"] = serde_json::json!(tutor::why(question).1);
         }
         println!("{report}");
     }
@@ -1243,6 +1249,23 @@ fn declared(args: &[String]) -> Result<bool, String> {
         bytes.len(),
         started.elapsed().as_secs_f64(),
         sense::texts_sha256(&texts)
+    );
+    Ok(true)
+}
+
+/// Round 16: whether this program gives what she finds by words only when the question means
+/// it: the gate is switched on, and it is at work, which wants the encoder built in or beside
+/// the program and declared questions made by it. As JSON, for the verification.
+fn gate() -> Result<bool, String> {
+    use liyab_core::{sense, tutor};
+    println!(
+        "{}",
+        serde_json::json!({
+            "switched_on": tutor::ANSWER_GATE,
+            "at_work": tutor::gate_at_work(),
+            "encoder": sense::encoder().map(|encoder| encoder.weights_sha256.clone()),
+            "declared": sense::declared().map_or(0, sense::Declared::len),
+        })
     );
     Ok(true)
 }
@@ -1415,6 +1438,7 @@ fn main() -> ExitCode {
         Some("ask-each") => ask_each(&args),
         Some("sense") => sense(&args),
         Some("declared") => declared(&args),
+        Some("gate") => gate(),
         Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
         Some("marks") => list_marks(&args),
@@ -1431,7 +1455,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] | sense QUESTION [--top N] | declared FILE | declared --texts | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

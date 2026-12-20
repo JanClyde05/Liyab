@@ -36,3 +36,19 @@ final	arduino	84645	b88b40433d64d59412fb3e1934307e74fea34bad286b30a095bb558de8f3
 dev	arduino	17940	b88b40433d64d59412fb3e1934307e74fea34bad286b30a095bb558de8f31bc8	off-target	helpful	Power and wiring for an LED strip
 dev	arduino	176	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	helpful	stop	I have no note on that yet
 dev	electronics	13079	39b4a6c28139f3b42ca279e1eb02356771ca1323a40d54d02acc363c595cc7b6	off-target	helpful	A transistor, a MOSFET or a relay
+# Round 16: answers that changed when the gate of meaning was turned on (the second candidate of Round 16, 20
+# December 2026): what she finds by words is given only when the question means it, and is offered otherwise.
+# Graded again with the Round 11 rubric, one developer, as docs/research/round16-addendum-2.md says: a stop is a
+# stop. Regression cases, not evidence.
+dev	arduino	20425	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	113	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	arduino	26289	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	helpful	stop	I have no note on that yet
+final	arduino	76897	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	arduino	19535	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	helpful	stop	I have no note on that yet
+final	electronics	429595	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	40041	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	18745	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	177019	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+dev	arduino	17940	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	arduino	40	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet
+final	electronics	42784	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	off-target	stop	I have no note on that yet

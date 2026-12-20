@@ -1,0 +1,112 @@
+# Questions that a note declares it answers, besides its points, its ways of being asked, its title and the
+# questions in students' own words (tutor.rs): what Round 16's gate needs to know that a note is asked for.
+# One line each: whose it is (a note by its id, or coach/request), the question, where it is from, and for a
+# question somebody posted its link, its author and its licence (Stack Exchange titles are CC BY-SA by their
+# authors).
+# - test: a question that a test of the program asks in a student's words (written by the developer);
+# - guard: a question that a guard of the verification asks (tools/lia_round*.py, written by the developer);
+# - contract: a question that a contract of the verification asks (tools/lia_numeric.py, by the developer): the
+#   coach's questions back about a camera, and two requests of its review of Round 8 put indirectly;
+# - field: a question somebody posted, to which her note was graded helpful in the round named.
+# Where the API gave no licence for a title, CC BY-SA stands without its version, as the sites' terms say.
+debounce	do I need a capacitor to debounce a button	test round10
+relay	how do I switch a lamp with a relay	test round11
+output-current	How much current can an ESP32-C3 pin source?	test round12
+how-color	what is the syntax for the led color	test recipes
+how-wait	how do I wait 2 seconds	test recipes
+decoupling	what capacitor should I put next to the chip for decoupling	test round10
+how-blink-times	blink the onboard led 3 times then stop	test round10
+how-blink-times	how do I flash the on-board LED a few times at startup	test round10
+how-scale	map a reading of 0 to 4095 onto an angle	test round12
+pull-up	what is the value of the internal pull-up resistor	guard round12
+pull-up	what are the internal pull-up resistors of the RP2040	guard round12
+warnings	Warning when verifying sketch with VS code	guard round12
+how-threshold	my relay flickers at the limit	guard round12
+eeprom	Using EEPROM to write a counter value	guard round13
+led-why-resistor	Can I put the resistor on the ground side of the LED?	guard round13
+spi-many	Do several SPI parts need their own select pins?	guard round13
+switch-choice	Should I switch my pump with a MOSFET or a relay?	guard round13
+constants	what does static mean in Rust	guard round13
+rust-static	what does static mean in Rust	guard round13
+strip-wiring	What capacitor and resistor does a WS2812 strip need?	guard round13
+flash-wear	How do I stop my program from wearing out the flash?	guard round13
+negative-voltage	Can my ADC read a voltage below ground?	guard round13
+coach/request	Can you count cars with my camera?	contract numeric
+coach/request	How do I check my camera resolution?	contract numeric
+how-average	How can I filter out noise from ADC lines without delay or signal change?	field round9	https://arduino.stackexchange.com/questions/994/how-can-i-filter-out-noise-from-adc-lines-without-delay-or-signal-change	user862	CC BY-SA 3.0
+millis-pattern	Control time without delay() Arduino	field round9	https://arduino.stackexchange.com/questions/34819/control-time-without-delay-arduino	zuzu	CC BY-SA
+debounce	Arduino Debounce Sketch	field round9	https://arduino.stackexchange.com/questions/29920/arduino-debounce-sketch	Ali Gul	CC BY-SA 3.0
+how-threshold	How to add hysteresis to threshold values?	field round9	https://arduino.stackexchange.com/questions/9115/how-to-add-hysteresis-to-threshold-values	Andy	CC BY-SA 4.0
+simulator	Can I program for Arduino without having a real board?	field round9	https://arduino.stackexchange.com/questions/61/can-i-program-for-arduino-without-having-a-real-board	totymedli	CC BY-SA 3.0
+spi	How do you use SPI on an Arduino?	field round9	https://arduino.stackexchange.com/questions/16348/how-do-you-use-spi-on-an-arduino	Nick Gammon	CC BY-SA 3.0
+shift-register	Is there a way to have more than 14 Output pins on arduino?	field round9	https://arduino.stackexchange.com/questions/117/is-there-a-way-to-have-more-than-14-output-pins-on-arduino	JVarhol	CC BY-SA 3.0
+regulator	What are the 5V and VIN pins for?	field round9	https://arduino.stackexchange.com/questions/4458/what-are-the-5v-and-vin-pins-for	Mads Skjern	CC BY-SA 3.0
+switch-choice	When is a MOSFET more appropriate as a switch than a BJT?	field round9	https://electronics.stackexchange.com/questions/13079/when-is-a-mosfet-more-appropriate-as-a-switch-than-a-bjt	Mark	CC BY-SA 4.0
+pull-up	Push-pull/open drain; pull-up/pull-down	field round9	https://electronics.stackexchange.com/questions/28091/push-pull-open-drain-pull-up-pull-down	Randomblue	CC BY-SA 3.0
+how-toggle-on-press	Toggling a blinking led ON & OFF	field round10	https://arduino.stackexchange.com/questions/74753/toggling-a-blinking-led-on-off	Zaffresky	CC BY-SA 4.0
+how-blink-times	Trying to Pulse an LED a number of times outside of the main loop	field round10	https://arduino.stackexchange.com/questions/60794/trying-to-pulse-an-led-a-number-of-times-outside-of-the-main-loop	rcpilotp51	CC BY-SA 4.0
+millis-pattern	Time delay without using delay() and millis()	field round10	https://arduino.stackexchange.com/questions/35911/time-delay-without-using-delay-and-millis	Vignesh	CC BY-SA 3.0
+millis-pattern	How can I control things without using delay?	field round10	https://electronics.stackexchange.com/questions/67089/how-can-i-control-things-without-using-delay	Anonymous Penguin	CC BY-SA 3.0
+debounce	minimal code for multiple buttons de-bouncing	field round10	https://arduino.stackexchange.com/questions/53002/minimal-code-for-multiple-buttons-de-bouncing	moyoumos	CC BY-SA 4.0
+how-count-presses	Push button counter from 0-999, but increment in 1, 4 and 6	field round10	https://electronics.stackexchange.com/questions/430943/push-button-counter-from-0-999-but-increment-in-1-4-and-6	jockster	CC BY-SA 4.0
+how-measure-current	current sensor for small currents?	field round10	https://electronics.stackexchange.com/questions/47098/current-sensor-for-small-currents	waspinator	CC BY-SA 3.0
+hex-binary	Array, hexadecimal and serial write	field round10	https://arduino.stackexchange.com/questions/50241/array-hexadecimal-and-serial-write	Jibeji	CC BY-SA 4.0
+twos-complement	Two's complement of hexadecimal	field round10	https://electronics.stackexchange.com/questions/32159/twos-complement-of-hexadecimal	Jorge Zapata	CC BY-SA 3.0
+sleep	Remote temperature and humidity sensor with long battery life	field round10	https://arduino.stackexchange.com/questions/13718/remote-temperature-and-humidity-sensor-with-long-battery-life	Huygens	CC BY-SA 3.0
+neopixel	How does an addressable LED in a strip work?	field round10	https://electronics.stackexchange.com/questions/249162/how-does-an-addressable-led-in-a-strip-work	IcyLime	CC BY-SA 3.0
+heapless	How can I use the format! macro in a no_std environment?	field round10	https://stackoverflow.com/questions/50200268/how-can-i-use-the-format-macro-in-a-no-std-environment	Ferdia McKeogh	CC BY-SA 4.0
+optimization	Rust embedded binary size	field round10	https://stackoverflow.com/questions/58075821/rust-embedded-binary-size	l4z6_z	CC BY-SA 4.0
+rust-static	How do I declare a static variable as a reference to a hard-coded memory address?	field round10	https://stackoverflow.com/questions/48701896/how-do-i-declare-a-static-variable-as-a-reference-to-a-hard-coded-memory-address	Krisztián Szegi	CC BY-SA 3.0
+heap	Rust no_std find why global memory allocator is required	field round10	https://stackoverflow.com/questions/72791679/rust-no-std-find-why-global-memory-allocator-is-required	Jarred Allen	CC BY-SA 4.0
+mqtt	Rust on ESP32 - How to send (and receive) data using the MQTT protocol to AWS IoT (Core)?	field round10	https://stackoverflow.com/questions/75299434/rust-on-esp32-how-to-send-and-receive-data-using-the-mqtt-protocol-to-aws-io	Nico V	CC BY-SA 4.0
+hal-pac	Using Rust crates for an STM32 microcontroller board	field round10	https://stackoverflow.com/questions/67654351/using-rust-crates-for-an-stm32-microcontroller-board	Rafael Boy	CC BY-SA 4.0
+interrupts	Counting pulses with interrupt	field round11	https://arduino.stackexchange.com/questions/4451/counting-pulses-with-interrupt	Brandon Whosville	CC BY-SA 4.0
+i2c	How do I use I2C devices with Arduino?	field round11	https://arduino.stackexchange.com/questions/158/how-do-i-use-i2c-devices-with-arduino	Peter Bloomfield	CC BY-SA 3.0
+eeprom	What is the real lifetime of EEPROM?	field round11	https://arduino.stackexchange.com/questions/226/what-is-the-real-lifetime-of-eeprom	Marlon Abeykoon	CC BY-SA 3.0
+millis-pattern	Millis() Function with Relay Connected to Motor	field round11	https://electronics.stackexchange.com/questions/535233/millis-function-with-relay-connected-to-motor	Johnny Huang	CC BY-SA 4.0
+debounce	Simple debounce coding	field round11	https://arduino.stackexchange.com/questions/96889/simple-debounce-coding	Solmod	CC BY-SA 4.0
+flyback	How to choose a flyback diode for a relay?	field round11	https://electronics.stackexchange.com/questions/110574/how-to-choose-a-flyback-diode-for-a-relay	Nate	CC BY-SA 3.0
+how-measure-time	Get elapsed time since some instant in embedded rust	field round11	https://stackoverflow.com/questions/76251222/get-elapsed-time-since-some-instant-in-embedded-rust	Hardware	CC BY-SA 4.0
+rust-static	How do I declare a static variable in a specific memory region in Rust?	field round11	https://stackoverflow.com/questions/55493611/how-do-i-declare-a-static-variable-in-a-specific-memory-region-in-rust	Kristoffer	CC BY-SA 4.0
+rust-static	Declare static variable contains the address to another static variable	field round11	https://stackoverflow.com/questions/73669847/declare-static-variable-contains-the-address-to-another-static-variable	w568w	CC BY-SA 4.0
+baud-rates	What standard UART rates are there?	field round12	https://electronics.stackexchange.com/questions/9264/what-standard-uart-rates-are-there	Thomas O	CC BY-SA 2.5
+sleep	What are (or how do I use) the power saving options of the Arduino to extend battery life?	field round12	https://arduino.stackexchange.com/questions/6/what-are-or-how-do-i-use-the-power-saving-options-of-the-arduino-to-extend-bat	sachleen	CC BY-SA 3.0
+timers	How can you check how long a timer interrupt really is?	field round12	https://arduino.stackexchange.com/questions/25396/how-can-you-check-how-long-a-timer-interrupt-really-is	Gabriela Marinho	CC BY-SA 3.0
+decoupling	Decoupling capacitors: what size and how many?	field round12	https://electronics.stackexchange.com/questions/2262/decoupling-capacitors-what-size-and-how-many	jeremy	CC BY-SA 3.0
+voltage-divider	How to select which resistor is required for my curcuit to reduce voltage	field round12	https://arduino.stackexchange.com/questions/38255/how-to-select-which-resistor-is-required-for-my-curcuit-to-reduce-voltage	N Sharma	CC BY-SA 3.0
+shift-register	Going from one shift register to two shift registers	field round13	https://arduino.stackexchange.com/questions/6512/going-from-one-shift-register-to-two-shift-registers	letsjak	CC BY-SA 3.0
+analog-sensors	Why do you need a second resistor when using a photoresistor/LDR?	field round13	https://arduino.stackexchange.com/questions/7921/why-do-you-need-a-second-resistor-when-using-a-photoresistor-ldr	Jason	CC BY-SA 3.0
+how-temperature	DHT11 humidity and temperature sensor	field round13	https://arduino.stackexchange.com/questions/85008/dht11-humidity-and-temperature-sensor	Maciaz99	CC BY-SA 4.0
+led	How much current and voltage has my resistor + LED	field round13	https://arduino.stackexchange.com/questions/5127/how-much-current-and-voltage-has-my-resistor-led	Samul	CC BY-SA 3.0
+analog-sensors	Understanding Soil Moisture Sensor Values	field round13	https://arduino.stackexchange.com/questions/33873/understanding-soil-moisture-sensor-values	Ciasto piekarz	CC BY-SA 3.0
+web-server	Why do people create web server on a microcontroller?	field round13	https://electronics.stackexchange.com/questions/72566/why-do-people-create-web-server-on-a-microcontroller	quantum231	CC BY-SA 3.0
+adc	Analog read not working while using WiFi	field round12	https://arduino.stackexchange.com/questions/84888/analog-read-not-working-while-using-wifi	Coder9390	CC BY-SA 4.0
+led-why-resistor	What happens to the Arduino if you don't use a resistor with an LED?	field round12	https://arduino.stackexchange.com/questions/206/what-happens-to-the-arduino-if-you-dont-use-a-resistor-with-an-led	Peter Bloomfield	CC BY-SA 3.0
+eeprom	EEPROM - Arduino	field round16 development	https://arduino.stackexchange.com/questions/48153/eeprom-arduino	Hasan	CC BY-SA 3.0
+servo	How do you power 6 servos	field round16 development	https://electronics.stackexchange.com/questions/125635/how-do-you-power-6-servos	Fraïssé	CC BY-SA 3.0
+levels	Level shifter 3.3V to 5V	field round16 development	https://electronics.stackexchange.com/questions/671749/level-shifter-3-3v-to-5v	John	CC BY-SA 4.0
+pull-up	Finding the Pull-up Resistor Value	field round16 development	https://electronics.stackexchange.com/questions/174124/finding-the-pull-up-resistor-value	Therusscher	CC BY-SA 3.0
+motor	DC Motor speed control by using pwm	field round16 development	https://arduino.stackexchange.com/questions/12125/dc-motor-speed-control-by-using-pwm	Danny_Kim	CC BY-SA 4.0
+stack	How is stack memory used for fuctions and local variables?	field round14 development	https://arduino.stackexchange.com/questions/3175/how-is-stack-memory-used-for-fuctions-and-local-variables	Nafis Abdullah Khan	CC BY-SA 3.0
+dac	How to output a true analog voltage at output pin	field round14 development	https://arduino.stackexchange.com/questions/31664/how-to-output-a-true-analog-voltage-at-output-pin	bytk	CC BY-SA 3.0
+how-fade	Arduino PWM fading led	field round16 development	https://arduino.stackexchange.com/questions/2939/arduino-pwm-fading-led	wair92	CC BY-SA 3.0
+voltage-divider	How to step down analog sensor signal voltage using voltage divider	field round16 development	https://electronics.stackexchange.com/questions/276337/how-to-step-down-analog-sensor-signal-voltage-using-voltage-divider	Simon Robb	CC BY-SA 3.0
+strip-wiring	Level shifter for a WS2811 LED strip	field round16 development	https://electronics.stackexchange.com/questions/444170/level-shifter-for-a-ws2811-led-strip	zoptune	CC BY-SA 4.0
+servo	Jumpy servo with arduino	field round16 development	https://electronics.stackexchange.com/questions/51474/jumpy-servo-with-arduino	BetaRide	CC BY-SA 3.0
+switch-choice	What to look for in the datasheet when choosing a MOSFET?	field round16 development	https://electronics.stackexchange.com/questions/71378/what-to-look-for-in-the-datasheet-when-choosing-a-mosfet	Norfeldt	CC BY-SA 3.0
+millis-pattern	Replacing delay() with millis()	field round16 development	https://arduino.stackexchange.com/questions/19519/replacing-delay-with-millis	ArcAiN6	CC BY-SA 3.0
+led	Why does my blue LED keep burning out?	field round16 development	https://electronics.stackexchange.com/questions/545300/why-does-my-blue-led-keep-burning-out	Beamish Boy	CC BY-SA 4.0
+transistor	Gate of Logic level MOSFET connect to Esp32 gpio	field round16 development	https://electronics.stackexchange.com/questions/607402/gate-of-logic-level-mosfet-connect-to-esp32-gpio	DJDB999	CC BY-SA 4.0
+rtc	Do I have to use an RTC to build a clock?	field round16 development	https://arduino.stackexchange.com/questions/19672/do-i-have-to-use-an-rtc-to-build-a-clock	spund3	CC BY-SA 3.0
+flyback	Voltage Spikes in MOSFET H Bridge	field round16 development	https://electronics.stackexchange.com/questions/347382/voltage-spikes-in-mosfet-h-bridge	Chinthaka	CC BY-SA 3.0
+floating	How to ground a floating ADC input	field round16 development	https://electronics.stackexchange.com/questions/9459/how-to-ground-a-floating-adc-input	Robert Deml	CC BY-SA 2.5
+noise	How to smooth potentiometer values	field round16 development	https://electronics.stackexchange.com/questions/64677/how-to-smooth-potentiometer-values	user3045	CC BY-SA 3.0
+flyback	Back EMF from Relay causing trigger on INPUT pin	field round16 development	https://arduino.stackexchange.com/questions/85137/back-emf-from-relay-causing-trigger-on-input-pin	Matt D	CC BY-SA 4.0
+match	Why do I get an error about non-exhaustive patterns?	field round16 development	https://stackoverflow.com/questions/41037114/why-do-i-get-an-error-about-non-exhaustive-patterns	Bernardo Meurer	CC BY-SA 3.0
+lifetimes	Why does the variable not live long enough?	field round16 development	https://stackoverflow.com/questions/24542064/why-does-the-variable-not-live-long-enough	Christoph	CC BY-SA 3.0
+watchdog	ESP32: interrupt error (The following tasks did not reset the watchdog in time)	field round16 development	https://arduino.stackexchange.com/questions/80950/esp32-interrupt-error-the-following-tasks-did-not-reset-the-watchdog-in-time	Yigal B	CC BY-SA 4.0
+static-mut	Interrupt fails to change variable, how so?	field round16 development	https://electronics.stackexchange.com/questions/170201/interrupt-fails-to-change-variable-how-so	Raidho Coaxil	CC BY-SA 3.0
+transistor	I don't care how a transistor works, how do I get one to work?	field round16 development	https://electronics.stackexchange.com/questions/5336/i-dont-care-how-a-transistor-works-how-do-i-get-one-to-work	Robert Atkins	CC BY-SA 2.5
+coach/request	Use a separate release point for the high voltage trigger	contract novel
+coach/request	Wait for my contact to stay in the new state before accepting a click	contract novel
+debounce	The input chatters for a few milliseconds at each press, how do I filter it?	contract novel

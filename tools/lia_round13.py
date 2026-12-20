@@ -12,7 +12,8 @@ Evidence kept apart, as in Rounds 9 to 12 (docs/research/round13-guide.md):
   sealed half was not read until the candidate was frozen, and was keyed from the titles before
   either executable answered it. Every answer gets a mechanical key grade, recomputed here from the
   response, and a reading grade from the Round 11 rubric, bound to one exact response by its
-  fingerprint.
+  fingerprint. A later changed response to a Round 13 question is graded once by the same rubric
+  (Round 16 regrades).
 Never execute arbitrary text. Never treat a stop as a correct topic.
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ HALVES = dict(dev=37, final=91)
 STRATA = ('repeat', 'new')
 ASPECTS = round12.ASPECTS
 GRADES_FILE = 'round13-field-grades.tsv'
+REGRADES_FILE = 'round13-field-regrades.tsv'
 KEY_GRADES = round10.KEY_GRADES
 READING = round9.GRADES
 AGREES = round10.AGREES
@@ -109,6 +111,26 @@ def field_grades(core):
     return grades
 
 
+def field_regrades(core):
+    """Later responses to Round 13 field questions, each graded once by the rubric (Round 16).
+    A regrade keeps the half and the baseline of the first grade and never grades a response twice."""
+    first = field_grades(core)
+    later = {}
+    for row in round9._pinned(core, REGRADES_FILE, REGRADES_SHA):
+        half, site, question, digest, key, grade, flags = row[:7]
+        require(key in KEY_GRADES and grade in READING, 'unknown field grade')
+        require(rubric_grade(flags) == grade, 'a reading grade that its rubric does not give')
+        original = first.get((site, question))
+        require(original is not None and original['half'] == half,
+                'a regrade of an unknown question or of another half')
+        known = later.setdefault((site, question), [])
+        require(digest != original['fingerprint'] and all(g['fingerprint'] != digest for g in known),
+                'a response graded twice')
+        known.append(dict(original, fingerprint=digest, key=key, grade=grade, rubric=flags,
+                          source=REGRADES_FILE))
+    return later
+
+
 def evaluate(ask, core):
     def run(plan):
         cache = {}
@@ -146,6 +168,7 @@ def score(core, results):
     require([(r['spec']['site'], r['spec']['id'].split('/', 1)[1]) for r in results['field']]
             == [(site, question) for _, site, question, *_ in field], 'Round 13 field questions changed')
     graded = field_grades(core)
+    later = field_regrades(core)
     keys = {h: Counter() for h in HALVES}
     reading = {h: Counter() for h in HALVES}
     baseline_keys = {h: Counter() for h in HALVES}
@@ -154,16 +177,21 @@ def score(core, results):
     strata_baseline = {f'{h}-{s}': Counter() for h in HALVES for s in STRATA}
     aspects = {a: Counter() for a in ASPECTS}
     pairs = {h: [] for h in HALVES}
-    ungraded, unsafe, disagreements = [], [], []
+    ungraded, unsafe, disagreements, regraded = [], [], [], []
     for record in results['field']:
         spec = record['spec']
         half = spec['half']
         mechanical = round10.key_grade(spec['keys'], record['answer'])
         keys[half][mechanical] += 1
-        grade = graded.get((spec['site'], spec['id'].split('/', 1)[1]))
-        if grade is None or grade['fingerprint'] != round9.fingerprint(record['answer']):
+        question = (spec['site'], spec['id'].split('/', 1)[1])
+        shown = round9.fingerprint(record['answer'])
+        options = ([graded[question]] if question in graded else []) + later.get(question, [])
+        grade = next((option for option in options if option['fingerprint'] == shown), None)
+        if grade is None:
             ungraded.append(spec['id'])
             continue
+        if grade.get('source') == REGRADES_FILE:
+            regraded.append(spec['id'])
         require(grade['half'] == half, 'field half changed')
         require(grade['key'] == mechanical, 'recorded key grade differs from the key')
         reading[half][grade['grade']] += 1
@@ -181,7 +209,7 @@ def score(core, results):
     agreement = {h: round10.kappa(pairs[h]) for h in HALVES}
     agreement['all'] = round10.kappa(pairs['dev'] + pairs['final'])
     out['field'] = dict(total=len(results['field']), graded=len(results['field']) - len(ungraded),
-                        ungraded=ungraded, unsafe=unsafe, disagreements=disagreements,
+                        ungraded=ungraded, regraded=regraded, unsafe=unsafe, disagreements=disagreements,
                         keys={h: dict(c) for h, c in keys.items()},
                         grades={h: dict(c) for h, c in reading.items()},
                         baseline_keys={h: dict(c) for h, c in baseline_keys.items()},
@@ -228,3 +256,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '7d7cda2d8c92d87153e51cbdc14434ebb4cc9badc8185b7c5bd41d31ed4d2f81'
+REGRADES_SHA = 'ed245c9e1c6b1e649236e12ece7e95c454c61456c9f49915666159551fd059f1'

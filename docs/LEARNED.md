@@ -1472,3 +1472,54 @@ a sketch, opening one, and the rest. What that left behind:
   a time so they stay in the nearest memory; give each thread whole rows, so the numbers do not depend on how
   many threads there are; read GELU from a table (a million evaluations of the error function a reading are
   not free). The reference test passed unchanged.
+
+## From the sixteenth training round, 20 December 2026
+
+- **A rule that is right 32 times in 33 on old questions can be right one time in three on new ones.** The rule
+  Round 15 ended with was found on questions of Rounds 10 to 13, whose wording the notes had been taught for four
+  rounds. Written down first and tried on 2,382 new questions, it kept 59 answers and 20 helped. *Rule: a rule
+  found on questions the system was built against is a guess until it has met questions it was not built against;
+  say so when it is written down.*
+- **Grade everything once, then ask the signals.** Reading all 370 notes the router gave took about an hour and
+  ended a night's worth of guessing: one in seven helps, and no signal (nearness, the checker, a SQuAD 2.0 reader,
+  the router's own score), alone or together, tells them apart better than 0.70. *Rule: before choosing among
+  judges, grade one set fully and measure every judge on it in the same table.*
+- **Work out what the target asks before trying to reach it.** With the share of notes that help (14%), nine
+  answers in ten helpful asks a gate to keep a helpful note 56 times as readily as an unhelpful one. That one line
+  of arithmetic would have saved Round 15 its training. *Rule: write the target as a likelihood ratio at the
+  measured base rate, and compare it with what the signals give, before building anything.*
+- **A share of right answers belongs to a population, not to a rule.** The same gate that is right 55% of the time
+  on public titles is right about 95% of the time where four notes in five are right to begin with. The count that
+  moved most on public titles was not the share but wrong answers for each question asked: 17.7% to 0.46%. *Rule:
+  report a selective system by both, and choose the test set for a share from the people it is for.*
+- **What kind of question it is, is a signal of its own.** "Relay module not working" comes within 0.84 of "relay
+  module". Nearness says same subject; it does not say same question. A fault, a bare "question about", or a
+  "this" that points at something unseen, when the declared question has none, took half the wrong answers at
+  0.82 and four right answers of 345 in-scope ones.
+- **A note declared by a keyword draws everything on its subject.** Most wrong answers at high nearness were near a
+  two-word way of asking ("level shifter", "analog input"), not near a question. Declared questions should be
+  questions.
+- **Real questions as neighbours do not travel.** Declaring the teacher's 1,049 questions, or other graded real
+  questions, added no helpful answer on new ones: real titles are too far apart for the nearest one to help.
+- **The tests found what the plan had wrong, twice.** Holding the coach's programs to the bar for its questions
+  back broke eight tests of long requests; sending the coach's guide through the rule for notes turned down nine
+  indirect requests of Round 8's review. Each was caught by a test or by the verification before the sealed
+  run, and each change went into an addendum first. *Rule: run the whole verification on a candidate before the
+  sealed run, and let it change the candidate only on paper first.*
+- **Ask the verification's questions without the verification.** `audit.py` asks a named program the 1,357
+  questions the verifier asks Lia and says what it would refuse, in four minutes and not a whole run. It also showed
+  that 96 earlier field answers would change, each needing a grade, before any verification was started.
+- **A switch that needs a file must say when the file is missing.** The gate works only with the encoder, which is
+  not in the repository. A build without it answers as before and passes every test. Now `liyab-check gate` says
+  whether the gate is at work, the verifier refuses a program in which it is not, `liyab --version` says so and
+  the packaging script refuses the build.
+- **A check that looks for a word must be tried with the word missing.** The packaging script refused a program
+  "built without Lia's voice" by looking for the word "without" in what `liyab --version` prints. That sentence
+  never held the word. The check had never been seen to fire. *Rule: when a guard is written, break the thing it
+  guards once and watch it refuse.*
+- **Freeze the file, not only the source.** After the freeze a comment was mended, and the verified program was
+  then another file than the one that had answered the sealed questions. It answered them again: the same replies,
+  byte for byte. *Rule: keep the program that made a sealed run, and when the committed one differs, run the
+  committed one on the same questions and compare the files.*
+- **Two blind passes are cheap and worth it.** 150 answers graded twice in two orders agreed on 148. The two that
+  differed were both borderline, and counting them as not helpful cost one answer.

@@ -340,6 +340,57 @@ way; on the 28 questions that ask for a number, unsafe answers fell from 10 to 1
 not more helpful. The [round 12 study](research/22-lia-answer-types.md) lists the remaining 21
 and the Round 13 plan.
 
+## Round 13: name the thing
+
+A note or a lesson step now answers only when it speaks of at least one thing the question names:
+SPI, an OLED, EEPROM, `static`, MQTT, and not words such as value, pin or time. "ESP32 IR remote"
+no longer gets the note on Ohm's law. Eight notes were written for aspects that earlier questions
+had asked about: serial speeds, flash wear, why an LED needs a resistor, negative voltages,
+`static` in Rust, several SPI parts on one bus, power and wiring for an LED strip, and which
+switch suits which load.
+
+Lia answered 128 new titles, keyed before she saw them. On the 91 kept sealed, 8 answers were
+helpful, 69 honest stops, 13 off-target and 1 misleading (the Round 12 candidate: 8, 65, 13 and
+5). Of the answers she gave, 64% still did not help. None of the eight new notes reached a sealed
+question. See the [round 13 study](research/23-lia-named-things.md).
+
+## Rounds 14 and 15: two judges that were built and not used
+
+Round 14 had every note declare the questions it answers, in its own words, and gave Lia a small
+sentence encoder (all-MiniLM-L6-v2, 45 MB, running in Rust inside Liyab, offline). It measures
+how near a student's question comes to the questions a note declares. No rule built on it reached
+nine helpful answers in ten on development questions without breaking earlier tests, so the gate
+was built and left off ([round 14 study](research/24-lia-declared-points.md)).
+
+Round 15 trained a second small network to read a question and a note together and say whether
+the note answers the question. It learned from 2,296 questions written out of the notes' own
+words. It was right where it was surest and nearly blind elsewhere, and at its bar 32 of 59
+earlier tests failed. It was not adopted and no checker file ships
+([round 15 study](research/25-lia-note-checker.md)).
+
+## Round 16: say a note only when the question means it
+
+Since Round 16 the gate is on. A note that Lia finds by the words of a question is said only when
+the question comes near a question that note declares, and is of the same kind: a question that
+tells of a fault is not answered by a note that says what a part is. Otherwise she says "I have
+no note on that yet" and puts that note first among the buttons under her reply, so it is one
+press away. Programs from the coach and sums with units are given as before.
+
+This was measured once on 7,371 questions that other people posted and nobody had read. The
+Round 13 program gave 1,413 answers, of which about 1,300 did not help. With the gate she gives
+75 answers: 41 help and 34 do not, which is 0.46% of the questions. The owner's bar for release,
+nine helpful answers in ten, is not met on such questions (41 of 75). The
+[round 16 study](research/26-lia-two-signals.md) shows with a model why no judge tried so far can
+meet it there: of the notes her router finds for public questions one in seven is right, so a
+judge would have to let through 56 times as large a share of the right notes as of the wrong
+ones. The judges that were tried separate the two far less well (an AUC of about 0.70, where
+about 0.93 is needed).
+
+What it costs: on 829 plain questions written from her own notes she now says the right note
+for 344 (480 before) and offers it as a button under 312 of her stops. Counting an offered note
+as found, the right note is in front of the student for 79% of them, against 58% said before.
+She says less, and what she says is wrong about a tenth as often.
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

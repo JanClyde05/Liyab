@@ -38,7 +38,8 @@ foreach ($tool in "makeappx.exe", "makepri.exe", "signtool.exe") {
 if (-not (Test-Path $exe)) { throw "No release build: $exe. Build it with cargo build --release." }
 $said = (& $exe --version | Out-String).Trim()
 "liyab.exe: {0:N1} MB, says: {1}" -f ((Get-Item $exe).Length / 1MB), $said
-if ($said -match "without") { throw "This liyab.exe was built without Lia's voice (assets\lia.bank)." }
+if ($said -match "recordings are not in this program") { throw "This liyab.exe was built without Lia's voice (assets\lia.bank)." }
+if ($said -match "encoder is not in this program") { throw "This liyab.exe was built without Lia's encoder (assets\lia-sense.bin, made by tools\make_sense.py): she would answer without the gate of meaning." }
 if (-not (Test-Path $espflash)) { throw "No $espflash. Make it with packaging\bundled-tools.ps1." }
 $sha = (Get-FileHash $espflash -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($sha -ne $espflashSha) { throw "espflash.exe is not the one that was checked: $sha" }

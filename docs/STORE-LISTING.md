@@ -1,9 +1,10 @@
 # The Microsoft Store listing of Liyab IDE 0.1.0
 
-Draft, 19 December 2026, for the owner to paste into Partner Center. Every number here comes from
-the code or from a run recorded in `docs/TESTS.md`; change one only with what it was measured by.
-The rules it follows: Microsoft Store Policies 10.1.1 (an accurate description, with its limits),
-10.2.4 (dependencies stated first) and 11.16 (what an assistant is).
+Draft, 19 December 2026 (what Lia is: 20 December, after Round 16), for the owner to paste into
+Partner Center. Every number here comes from the code or from a run recorded in `docs/TESTS.md`;
+change one only with what it was measured by. The rules it follows: Microsoft Store Policies
+10.1.1 (an accurate description, with its limits), 10.2.4 (dependencies stated first) and 11.16
+(what an assistant is).
 
 ## Product name
 
@@ -31,8 +32,9 @@ Developer tools (Education also fits).
 >
 > What Lia is: Lia does not use a generative AI model, and nothing you ask her leaves your
 > computer. Her answers come from notes written for Liyab and from the source of its libraries.
-> She can be wrong, or answer another question than the one you meant. Check what she says against
-> the lessons, and press Report under an answer to tell us.
+> When she has no note that fits your question she says so, and offers the nearest notes to
+> choose from. She can still be wrong, or answer another question than the one you meant. Check
+> what she says against the lessons, and press Report under an answer to tell us.
 >
 > Boards that build: ESP32 DevKit, ESP32-S2 Mini, ESP32-S3 DevKitC, ESP32-C3 DevKitM and SuperMini,
 > ESP32-C6 DevKitC, Raspberry Pi Pico, Waveshare RP2040-Zero, STM32 Blue Pill and Black Pill.

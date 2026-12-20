@@ -1,14 +1,15 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 20 December 2026, 06:30: not ready.** What is done and proven: Get ready (Gate 1) and the Store
+**Status, 20 December 2026, 16:30: not ready.** What is done and proven: Get ready (Gate 1) and the Store
 package (Gate 2) on a clean Windows in Windows Sandbox, the listing, privacy policy and notices drafted
 (Gate 3), the owner's gate for Lia set (Gate 4: at least 90 to 95% of her answers right), and the full
-verification of the code of 19 December: run `20261219-095704` passed every stage. Rounds 7 to 15 and
-Gates 1 to 3 are committed on `curriculum-and-lia`. Still missing: Lia meeting her gate, the App
-Certification Kit, and the owner's steps in Partner Center. Rounds 14 and 15 each built a way to hold her
-answers back (a sentence encoder, then a note checker) and neither was adopted. What holds her back now is
-not the judge but how few public questions her notes answer, and that is a decision for the owner (Gate 4,
-below).
+verification of the code of 19 December: run `20261219-095704` passed every stage. Rounds 7 to 16 and
+Gates 1 to 3 are committed on `curriculum-and-lia`. Round 16 turned Lia's gate of meaning on: measured once on
+7,371 sealed questions of other people, her answers that do not help fell from about 1,300 to 34. Still missing:
+Lia meeting her gate (41 of the 75 answers she still gives help, 55%; it asks for 90%), a new package with this
+Lia, the App Certification Kit, and the owner's steps in Partner Center. Round 16 also showed that nine in ten
+cannot be met on public questions by any rule of this size, and where it can be measured: on questions from the
+course, which need the owner (Gate 4, below).
 
 Sources for the Store rules: [Microsoft Store Policies 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)
 and [MSI/EXE package requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements),
@@ -196,24 +197,39 @@ the bar its rule gives it keeps 11 answers in 678, one of them among the 154 que
 sealed ones were, and 32 of the 59 earlier tests fail: it turns down what students ask in the window. No
 candidate was frozen and the 663 sealed questions stay unread. Nothing of it ships; she answers as in Round 13.
 
-**Where the gate stands, and a decision for the owner.** Of the questions people post, a note of hers answers
-one in five, and she picks that note one time in five. So on public questions she can be right at best about
-once in 25 questions today, and the rules that are right nine times in ten answer about one question in 77.
-Sixty such answers would need about 4,600 sealed questions; 663 are sealed, and the same rules of collecting
-can give perhaps 2,000 more. Two ways on, which can go together:
+**Round 16, result (20 December, 16:20, [study 26](research/26-lia-two-signals.md)).** The owner said "continue
+improving Lia until we can publish it ... make mathematical models or what, just to make this work", so the gate
+stayed as written and the round went on. The rule Round 15 ended with was written down first, 8,936 new public
+questions were collected by the old rules (2,228 to read, 6,708 sealed), and on the questions to read the rule
+failed: 20 helpful answers of 59, graded blind. All 370 notes she gave there were then graded: 51 help. A model with
+those numbers says what nine in ten would take, a judge of AUC 0.93, and the judges of this round (nearness, the
+checker, a reader trained on SQuAD 2.0, the router's own score) reach 0.62 to 0.70. So a narrower gate was written
+down before the sealed questions were read, and turned on:
 
-1. *Keep the gate as it is.* Then Lia needs many more notes for what people ask and a better choice of note:
-   several rounds of work, each ending in a sealed run.
-2. *Take the count of 60 on questions from the course.* Classmates write questions from the course list (about
-   250 questions from ten people would do), sealed and graded the same way; the 90% stands. The public
-   questions stay as a second check on what she says when asked beyond the course, reported with the count they
-   give. This is the first choice of `scratch/round14/learner-questions-plan.md`, and these are the questions a
-   tutor inside a course is for.
+- A note is said only when the question comes within 0.82 of a question the note declares and is of the same
+  kind. What does not pass is offered as a button under "I have no note on that yet". No checker: the package
+  does not grow.
+- **On 7,371 sealed questions, graded blind twice:** answers that do not help, 34 (0.46% of the questions) against
+  about 1,301 from Round 13 (17.7%). **Helpful: 41 of the 75 answers she gives, 54.7% (interval 43 to 66%).**
+- Where notes are right the gate costs directness: of 829 plain questions a note answers (the teacher's of Round
+  15), she says the note for 344 where she said it for 480, and offers it under 312 more.
 
-Either way Round 16 starts from what Round 15 found afterwards: the nearness of Round 14 and the checker err in
-different places, and "near a question the note declares, or the checker is sure" kept 32 right answers of 33
-on development questions. That rule is written down before new questions are collected, and measured first on
-a development pool sampled exactly as the sealed set was.
+**Where the gate stands.**
+
+1. *By the gate as written* (of the answers she gives to sealed learners' questions, at least 90% helpful, at
+   least 60 answers): **not met.** 75 answers, 55% helpful. The count is reached; the share is not, and on public
+   questions no bar will reach it: for about 2% of them the note she finds helps, and telling those from the rest
+   nine times in ten is beyond a judge of this size.
+2. *What the same run shows beside it:* of all her replies to the 7,371 questions, 99.5% are a helpful answer or
+   an honest stop (82% in Round 13). That is what "she must learn when to ask rather than confidently guess"
+   asked for. It is not the gate the owner set, and it is not counted as meeting it.
+3. *Where nine in ten can be measured:* on questions from the course, where most notes she finds are right. With
+   four notes in five right before the gate, the same gate gives 95%. That set has to be written by people who do
+   not know her notes: classmates (about 250 questions from ten people), or another assistant given only the
+   course list. `scratch/round14/learner-questions-plan.md` has the plan and the prompt. It is sealed and graded
+   as this one was, and the public questions stay as the check on what she says beyond the course.
+
+The owner decides whether v0.1.0 waits for 3 or goes out on 2. Until he says so it is held.
 
 ## Gate 5. Checks only a person can do
 
@@ -230,7 +246,9 @@ Rounds 7 to 13 and Gates 1 to 3 are committed on `curriculum-and-lia` as `c090a6
 the voice bank, which is not in Git by design). Not pushed. Round 14's record, the encoder and the declared
 questions followed on 20 December with the gate off (quick run `20261220-003129`; she answers as in Round 13).
 Round 15's record, the checker's code and the faster forward pass followed the same morning, again with the
-gate off (quick run `20261220-063438`).
+gate off (quick run `20261220-063438`). Round 16 followed in the afternoon with the gate on (quick run
+`20261220-160528`): the package in `scratch\msix` is older than this Lia and has to be made again, from a build
+that carries the encoder (`liyab --version` says when it does not, and `packaging\make-msix.ps1` refuses it).
 Before the release: merge to `main`, run the full verification on that commit, build from a clean checkout of
 it (proof that the repository alone builds: the lock files of the crate sets are guarded in `.gitignore`),
 tag `v0.1.0`, make the package from the tag.
@@ -241,13 +259,16 @@ tag `v0.1.0`, make the package from the tag.
 - Putting the repository on GitHub (push), so that the privacy policy has its public address.
 - Running the App Certification Kit as administrator (Gate 2), or letting it be run.
 - The age rating questionnaire, and submitting the package.
-- Deciding what the count of 60 in Gate 4 is taken on, and asking classmates for questions if it is the
-  course's (Gate 4, 20 December).
+- Gate 4, after Round 16: getting questions from the course written by people who do not know Lia's notes
+  (classmates, or another assistant with the prompt of `scratch/round14/learner-questions-plan.md`, saved as a file
+  and not pasted into the chat), or deciding that v0.1.0 goes out on what the sealed run of 20 December shows.
 - Done on 19 December: Windows Sandbox turned on; the Lia gate set (at least 90 to 95%).
 
 ## Order of work
 
 Gates 1 to 3 are done as far as this computer allows, verified and committed. Rounds 14 and 15 measured, no
-candidate. Next: the owner's decision on the count of Gate 4; Round 16 (the rule of two signals, a development
-pool sampled as the sealed set was, more notes); the App Certification Kit and the Partner Center steps with the
+candidate; Round 16 turned the gate on and measured it on sealed questions. Next: questions from the course for
+Gate 4, or the owner's word that the sealed run is enough; what the 34 misses name (a word of the libraries
+answered wherever it stands, the open board at too low a bar, the coach's program for a question about its
+subject); a new package and a full verification; the App Certification Kit and the Partner Center steps with the
 owner; the ESP32 and Microsoft's installer in the sandbox with the owner; Gate 5; Gate 6 last.

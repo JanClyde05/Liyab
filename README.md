@@ -742,11 +742,17 @@ Round 14 gave Lia a small sentence encoder, all-MiniLM-L6-v2 (Apache-2.0), which
 comes to the questions each of her notes declares it answers
 ([study 24](docs/research/24-lia-declared-points.md)). It runs in Rust inside Liyab, offline, and is one file
 of 45 MB, `assets/lia-sense.bin`, which is not in the repository: `python tools/make_sense.py` downloads the
-pinned source and writes it (numpy needed). She does not answer by it yet: the gate it was built for was
-measured and not adopted, and stays off (`ANSWER_GATE` in `crates/liyab-core/src/tutor.rs`) until a round
-adopts it. Liyab builds with or without the file.
+pinned source and writes it (numpy needed).
 `liyab-check declared crates\liyab-core\answers\declared.bin` works out the numbers of the declared
-questions again after a note changes; a test says when that is due.
+questions again after a note or `answers/asked.tsv` changes; a test says when that is due.
+
+Since Round 16 she answers by it ([study 26](docs/research/26-lia-two-signals.md)): a note she finds by the
+words of a question is said only when the question comes near a question that note declares and is of the same
+kind; otherwise she says that she has no note on that yet and offers the note as a button. On 7,371 sealed
+questions of other people that took her answers that do not help from about 1,300 to 34. The switch is
+`ANSWER_GATE` in `crates/liyab-core/src/tutor.rs`, and it needs the encoder: Liyab still builds without the
+file, but then she answers as before Round 16. `liyab-check gate` and `liyab --version` say which it is, and
+verification and packaging refuse a build without it.
 
 Round 15 trained a second small network on top of the same code, a note checker that reads a question and a
 note together and says whether the note answers the question

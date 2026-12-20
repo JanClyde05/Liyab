@@ -28,13 +28,16 @@ python tools/verify.py --release-check latest
 | Full | Desktop, then every supported board, library, recipe, example, lesson program and board-cache switch | Before handing out a release. Run overnight if necessary. |
 
 **Requirements.** Python 3.11 or newer, Cargo, the toolchains and cached crates for the targets
-being checked, Windows desktop support and the local voice bank. The runner uses Python's
-standard library, not an API key or a cloud testing service. It sets Cargo offline, uses
-`--frozen` for the workspace and the standalone kit, and does not install missing tools. The
+being checked, Windows desktop support, the local voice bank and Lia's sentence encoder. The runner
+uses Python's standard library, not an API key or a cloud testing service. It sets Cargo offline,
+uses `--frozen` for the workspace and the standalone kit, and does not install missing tools. The
 bank is deliberately not in Git. See the voice section in the README to prepare it. A checkout
-without it can run the original `tools/check.ps1` developer checks but cannot pass a voiced
-release. The desktop may enumerate available port names; no hardware-test permissions are
-inherited. Do not run another test suite against the same scratch compiler cache at the same time.
+without it can run the original `tools/check.ps1` developer checks but cannot pass a voiced release.
+The encoder (`assets/lia-sense.bin`, 45 MB) is not in Git either: `python tools/make_sense.py`
+downloads its pinned source and writes it. Liyab builds without it, but Lia then answers without her
+gate of meaning, and no profile passes such a program (see Round 16 below). The desktop may
+enumerate available port names; no hardware-test permissions are inherited. Do not run another test
+suite against the same scratch compiler cache at the same time.
 
 **Lock files first.** Firmware is built from the versions in `crates/liyab-core/locks`, offline.
 Before anything else, a desktop or full run checks them with `tools/check_locks.py`: every version
@@ -71,18 +74,22 @@ key grade recomputed from the key written before any answer. Round 11 adds, for 
 17 more answer guards and a reading grade for every one of the 140 Round 11 field answers,
 bound to that exact answer, that must follow from its five rubric flags. Round 12 adds, for
 engineering: 21 more answer guards and a rubric reading grade for every one of the 127 Round 12
-field answers, with changed Round 11 answers graded again in their own file.
+field answers, with changed Round 11 answers graded again in their own file. Round 13 adds, for
+engineering: 20 more answer guards and a rubric reading grade for every one of the 128 Round 13
+field answers. Round 16 adds, for engineering: Lia's gate of meaning at work with the pinned
+encoder, and a grade for every earlier field answer that the gate changed.
 The strict check requires **all 495 routing decisions and 382 response contracts**,
 all 20 Round 9 and 12 Round 10 topic specifications, **no field answer graded
-off-target or misleading** in any of the four field sets, and agreement of the key and
-reading grades of at least kappa 0.60 in Rounds 10, 11 and 12, plus the separate user-facing and arithmetic
-evidence described below.
+off-target or misleading** in any of the five field sets, and agreement of the key and
+reading grades of at least kappa 0.60 in Rounds 10 to 13, plus the separate user-facing and
+arithmetic evidence described below.
 A correct clarification does not erase an incorrect classification.
 Neither an engineering pass nor the workspace version is release approval.
 
 Run `python tools/verify.py --release-check latest` after a full run. Substitute the
 run ID for `latest` to check a particular result. This rereads the source fingerprint,
-run identity, checker identity, graded answers, routing decisions, saved desktop executable,
+run identity, checker identity, the state of Lia's gate and the hash of her encoder, graded
+answers, routing decisions, saved desktop executable,
 script and capture hashes, frame measurements, catalog, compiler logs and recorded ELF
 sizes. It checks the receipts of the original run, not the hardware or fresh program
 binaries. Reports are local evidence, not cryptographic attestations. Do not change them.
@@ -124,6 +131,7 @@ The kit has its own build directory when tested directly inside its workspace.
 | File safety | New skeleton, open, save, save as, extension handling, recent files, invalid names, duplicate, archive/delete, canceled save, discard and keep | Use scratch files. A real Windows dialog, permissions and external-file conflict still require a separate pass. |
 | Learning debugger | Breakpoints, step, over, out, run to line, variables, loops, supported expressions, rejected operations, microsecond timing and base displays | The calculator lesson must print `750 us` followed by `42 2A 101010 52` twice on every buildable profile. That is simulated time. |
 | Lia answers | Topic and recipe tests, sources, fallback, selected code, context, spelling, library names, Ask insertion and undo | Run the Rust tutor tests, 24 topic probes, 185 familiar, 93 round 6, 64 paired, 62 earlier audit, 40 ADC boundary and 51 new routing probes, 60 answer, 112 dialogue and 210 numeric/context checks. Keep raw model scores separate from the final answers. |
+| Lia's gate of meaning | `liyab-check gate`: switched on, at work, the SHA-256 of the encoder against `SENSE_WEIGHTS` in `tools/verify.py`, and more than zero declared questions. A core test compares `answers/declared.bin` with the notes and `answers/asked.tsv`. | Checked before any answer is asked for. A program built without `assets/lia-sense.bin` answers as before Round 16 and says so only in `liyab --version`: the verifier stops, and `packaging/make-msix.ps1` refuses to package it. |
 | Generated Rust | Check the current checker and all three training hashes. Compile 82 examples, including ten revisions, and 81 starter bodies against the host kit. Run eleven bounded schedules and 62 workshop models. | Do not accept missing, duplicated or stale summaries. The socket adapter is the one deliberately incomplete example. A host check is not a chip link. |
 | Follow-up conversations | Report, sampling, mean size, debounce, LED rate and direction of both thresholds. Compare unrequested settings and reject ambiguous edits. | No code on an invalid revision. Preserve the last valid settings for the next attempt. New sketch and Start fresh must leave unrelated source alone. |
 | Voice | Caption keys and text, lengths, offset continuity, Ogg data and offline decode, cached speech review by recording hash, name clip, silence, cutoffs, pause and resampling | Each clip is over 0.35 s and under 45 s at 24 kHz. Stored recognizer agreement must meet the project's 0.86 rule or have a recording-specific exception. No fresh microphone test or playback. |
@@ -140,13 +148,16 @@ The kit has its own build directory when tested directly inside its workspace.
 
 Each profile runs the [offline study](../tools/lia_study.py) and the
 [round 6 and 7 replay](../tools/lia_reliability.py) plus the [round 8 checks](../tools/lia_numeric.py).
-The current `lia.json` is schema 8. It contains the checker's exported features and
+The current `lia.json` is schema 10. It contains the checker's exported features and
 decisions, eight routing suites, trial model decisions, 60 original answer checks,
 112 dialogue checks, 210 numeric/context records, 51 post-exposure replies, the
-Round 9 records (72 stress, 96 control, 72 trap and 17 guard replies and 104 field answers)
+Round 9 records (72 stress, 96 control, 72 trap and 17 guard replies and 104 field answers),
 the Round 10 records (17 guard replies and 129 field answers), the Round 11 records
-(17 guard replies and 140 field answers) and the Round 12 records (21 guard replies and 127
-field answers), with the hash of every pinned set, including the Round 9, 10 and 11 regrades. The verifier regrades the replies and refits the
+(17 guard replies and 140 field answers), the Round 12 records (21 guard replies and 127
+field answers) and the Round 13 records (20 guard replies and 128 field answers), with the
+hash of every pinned set, including the regrades of Rounds 9 to 13, and since Round 16 the
+state of the gate of meaning (`gate`: switched on, at work, the hash of the encoder and the
+number of declared questions). The verifier regrades the replies and refits the
 comparison on the saved features for the final release check. Trial students are not
 installed. The prompts are project fixtures, not the learner's conversations.
 
@@ -181,6 +192,72 @@ installed. The prompts are project fixtures, not the learner's conversations.
   with training-only features; it is a separate research experiment, not part of the
   app fingerprint. The [research handbook](research/README.md) explains the handoff,
   statistical assumptions, and why synthetic tests cannot guarantee all future answers.
+
+### Round 16: the gate of meaning
+
+- Since Round 16 a note that Lia finds by the words of a question is said only when the question
+  comes within 0.82 (`STANDS` in `tutor.rs`) of a question that note declares and is of the same
+  kind. Otherwise she says that she has no note on that yet and offers the note first among the
+  buttons ([study 26](research/26-lia-two-signals.md)). That works only in a program that carries
+  her encoder. `liyab-check gate` prints four things as JSON: `switched_on` (`ANSWER_GATE`),
+  `at_work` (the encoder is in the program), `encoder` (the SHA-256 of its weights) and `declared`
+  (the number of declared questions, 4,491 on 20 December 2026). The verifier requires the first
+  two, the hash pinned as `SENSE_WEIGHTS` in `tools/verify.py` and at least one declared question
+  before it asks for any answer. `--release-check` requires the same record in `lia.json`.
+- Why the check exists: Liyab builds without `assets/lia-sense.bin`, and such a program answers as
+  in Round 13. Each of its field answers still has its first grade in the grade files, so the
+  older checks of the assistant stage cannot tell it from a program with the gate, and nothing on
+  the screen would say so. `liyab --version` now says when the encoder is missing, and
+  `packaging/make-msix.ps1` refuses to package that program.
+- The declared questions are those written in the notes and the lines of
+  [asked.tsv](../crates/liyab-core/answers/asked.tsv): a question a note has been found to answer,
+  whose note it is and where the question is from (a test, a guard, a contract, or a field set
+  with the link, author and licence of the person who posted it). `liyab-check declared` writes
+  their numbers to `answers/declared.bin`, and a core test fails when that file is older than the
+  notes or `asked.tsv`. Both files and the encoder are in the source fingerprint.
+- The gate changed 96 of the 628 field answers of Rounds 9 to 13, 95 of them into stops. Each is
+  graded again in the regrade file of its round;
+  [round13-field-regrades.tsv](../crates/liyab-core/evaluation/round13-field-regrades.tsv) is new.
+  As before, the scorer picks the grade whose fingerprint matches the answer, and an answer without
+  a grade fails the run. Graded off-target or misleading now: 1, 1, 4, 1 and 0 (10, 13, 21, 18 and
+  19 before), so the finite criteria are still unmet. These 628 questions are regression data: 49
+  of the 81 that are still answered helpfully are declared by their notes.
+- The fresh evidence of the round is a sealed run of 7,371 questions, made once. It is not part of
+  a verification. Its record is [the ledger](research/round16/ledger.json), which holds the
+  SHA-256 of the guide, its three addenda, every file of replies and both programs.
+  For a study, `liyab-check ask-each FILE --fits` also writes what the router found by the words
+  of each question, and `liyab-check sense QUESTION` how near it comes to what each note declares.
+
+### Rounds 14 and 15: the encoder, and a checker that was not adopted
+
+- Round 14 added the sentence encoder in Rust (`crates/liyab-core/src/sense.rs`), the declared
+  questions and `liyab-check sense`, `ask-each` and `declared`
+  ([study 24](research/24-lia-declared-points.md)). A core test,
+  `sense::tests::the_encoder_reads_as_the_reference_does`, compares it with reference numbers.
+  The gate stayed off in Rounds 14 and 15, so a verification of those rounds required that Lia
+  answer exactly as in Round 13.
+- Round 15 trained a note checker and did not adopt it
+  ([study 25](research/25-lia-note-checker.md)). No checker file ships and no profile reads one.
+  `liyab-check check-each` runs one for a study.
+- `tools/raise-tests.ps1` raises the priority of every program the verifier starts, and its own.
+  Use it on a PC where other programs run above normal priority; it leaves those alone. Three
+  quick runs of Rounds 14 and 15 failed on timing alone before it took its present form (see
+  [the test record](TESTS.md)).
+
+### Round 13: named things and notes for the aspect asked
+
+- [Round 13 contracts](../tools/lia_round13.py) add 20 answer guards, each beside the case that
+  must keep working: a note or a lesson step answers only when it speaks of at least one thing
+  the question names; the eight notes written for aspects that earlier field questions asked,
+  each asked in words of its own; the subject words of the notes on LED strips, negative voltages,
+  motors and several SPI parts; and a comparison that the note on flash wear does not answer.
+  They are developer specifications, written with the changes.
+- The [field set](../crates/liyab-core/evaluation/round13-field.tsv) is the pre-registered labels
+  file byte for byte: 128 titles in two strata (the phrases of Round 12 again, and phrases on
+  parts no round had searched), 91 of them sealed until the candidate was frozen. Grades in
+  [round13-field-grades.tsv](../crates/liyab-core/evaluation/round13-field-grades.tsv) follow from
+  their rubric flags, as in Rounds 11 and 12. Kappa below 0.60 blocks release. See
+  [study 23](research/23-lia-named-things.md).
 
 ### Round 12: answer types and figures with sources
 
@@ -339,6 +416,14 @@ logs are private. A screenshot can include machine paths or device names. Do not
 raw run folders. A report can say Running, Failed, Paused, Stale or Passed. A skipped
 category is not a pass. A failed batch is counted as unaccepted, not as evidence that every
 individual program in it was wrong.
+
+The source fingerprint at the foot of the report ties a run to what it checked: the Cargo and
+toolchain files, the sources and build script of every crate, the kit, the lessons, Lia's notes
+and declared questions (`answers/*.toml`, `answers/*.tsv` and `answers/*.bin`), the training and
+evaluation sets, the examples for boards, the verifier's own tools and scripts, the assets, the
+voice bank and the encoder. A change to any of them makes an earlier run stale. Of the documents
+only `docs/LIBRARIES.md` and `docs/CURRICULUM.md` are in it, because the program is compared
+with them; editing another document does not call for a new run.
 
 A review is required when a new intentionally broken lesson is added. Put the program ID,
 expected diagnostic code and primary line in the reviewed `EXPECTED_ERRORS` table in the

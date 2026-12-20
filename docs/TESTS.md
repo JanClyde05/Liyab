@@ -11,6 +11,55 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 16: the gate of meaning turned on, and measured on 7,371 sealed questions, 20 December 2026
+
+What changed in the program: `ANSWER_GATE` is true. A note Lia finds by the words of a question is said only when
+the question comes within 0.82 of a question the note declares and is of the same kind; otherwise she says that she
+has no note on that yet and offers the note first among the buttons ([study 26](research/26-lia-two-signals.md)).
+No checker ships. Still not a release: the owner's gate for Lia (nine answers in ten helpful) is not met on public
+questions, and the window and firmware stages were not run again.
+
+- **Core tests 254 of 254** with the gate on (`cargo test --release -p liyab-core --lib`, 15:35 and again in the
+  verification). Two are new: what a question tells of that a note about a thing does not answer, an error code
+  explained only when it is what is asked, the stop that offers the note, the coach's programs and guides; and
+  every line of `answers/asked.tsv` has an owner and says where it is from. The first run with the gate on failed
+  12 of 252: eight tests of the coach's planner (a long request that states its values is far from the short
+  requests the coach declares, so programs keep Round 14's rule) and four tests that ask in a student's words:
+  nine questions in all, which their notes now declare.
+- **Quick verification `20261220-160528` passed** (16:05 to 16:17) on the source that is committed: host (396
+  workspace, 29 kit and 64 verifier tests), course (401 lessons, 384 quizzes, 2,886 programs parsed), speech (3,063
+  clips) and assistant: the gate at work with the pinned encoder (`liyab-check gate`), 60 answer and 112 dialogue
+  checks, 167 starters type-checked, Round 8 51 of 51, every guard of Rounds 9 to 13, and their field answers
+  graded: 104, 129, 140, 127 and 128 answers, of which 1, 1, 4, 1 and 0 off-target or misleading (10, 13, 21, 18
+  and 19 before the gate). `20261220-154212` passed the same on the frozen source, before a comment and the
+  `--version` line. Two runs before it are kept as they failed: `20261220-145545` stopped at a mistake of the
+  verifier's own (`gate` was not among the commands it may run), and `20261220-150429` failed "user-facing response
+  regression": ten indirect requests of Round 8's review got a stop, because a note the coach gives as its guide
+  went through the rule for notes. It now stands by the coach's own requests ([addendum
+  3](research/round16-addendum-3.md)).
+- **The earlier field answers** (Rounds 9 to 13, 628 questions): 96 changed with the gate, 95 into stops and one
+  crate card into the note on embedded-hal; each is graded again in its round's regrade file (Round 13 has one
+  now). Answers 178 to 88, helpful 97 to 81, not helpful 81 to 7. 49 of those 81 questions are declared by their
+  notes (`answers/asked.tsv`), so this is not evidence of anything but the bookkeeping.
+- **The sealed run** (15:55 to 16:05, once): the frozen program and Round 13 answered 7,371 questions that nobody
+  had read. Round 13 gave 1,413 answers and the frozen program 75. Its 75 and 75 that only Round 13 gives were
+  graded by reading, blind, twice in two orders (148 of 150 the same). **Helpful: 41 of 75 (54.7%, 95% interval 43
+  to 66%).** Answers that do not help: 34 in 7,371 questions (0.46%) against about 1,301 for Round 13 (17.7%; 4
+  helpful in the sample of 75 of its other answers). The program of the last verification is another file than the
+  frozen one (a comment changed), so it answered the 7,371 again: the replies are the same, byte for byte.
+- **The development half** (2,382 questions, read): the first candidate, with the checker, gave 59 answers, 20
+  helpful when graded blind; all 370 notes of the router were then graded (51 helpful). The frozen program gives
+  49 answers there, 38 helpful, which flatters it: 25 of those questions are now declared.
+- **What it costs where notes are right** (the teacher's 829 plain questions of Round 15 that a note answers, none
+  declared): the note is said for 344 (480 before) and offered under 312 of the 430 stops. For the 873 on a note's
+  subject that it does not answer, a note is said for 49 (454 before).
+- **Packaging:** `packaging\make-msix.ps1` refuses a `liyab.exe` built without the encoder. Its older check for the
+  voice looked for the word "without", which `liyab --version` never said; it now looks for the sentence that is
+  printed. Not run: no package was made in this round.
+- **Not run:** the window and firmware stages (the last full run is `20261219-095704`, and a full run comes before
+  any release); a new test package; the App Certification Kit. The collection, the grading and the scripts of the
+  round are not part of a verification: their record is the ledger (`docs/research/round16/ledger.json`).
+
 ## Round 15: a note checker, measured and not adopted, 19 and 20 December 2026
 
 Not a release candidate: no rule of the round was adopted, no sealed question was read and no checker file ships

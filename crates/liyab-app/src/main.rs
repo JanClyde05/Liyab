@@ -217,6 +217,11 @@ fn parse_args() -> (Args, Window) {
                 if !voice::has_voice() {
                     println!("Lia's recordings are not in this program. With lia.bank beside it, she speaks.");
                 }
+                // And one built without her encoder: she then says what she finds by its words
+                // without weighing what the question means, as before Round 16.
+                if !liyab_core::tutor::gate_at_work() {
+                    println!("Lia's encoder is not in this program. With lia-sense.bin beside it, she weighs what a question means.");
+                }
                 std::process::exit(0);
             }
             "--script" => {

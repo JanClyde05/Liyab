@@ -232,17 +232,19 @@ const ABOUT_WHAT_IS_OPEN: &[(Intent, &str)] = &[
     (Intent::Error, "this error|my error|fix this|fix the error|why build fails|why does it not build|what is wrong with this|the red line|current error"),
 ];
 
-/// Round 14: how near the question must come to one of the questions that the note the
-/// router found declares, by the cosine of what the encoder makes of the two (`sense.rs`),
-/// for that note to answer it. The same bar holds for the ways of asking about the board and
-/// the sketch that are open. Below it the question means something else than what was found
-/// by its words: "What is the reverse recovery time in a diode?" is not about the light of
-/// the board. Chosen on development questions alone (docs/research/round14-guide.md).
+/// Round 14: how near the question must come to one of the ways of asking about the board and
+/// the sketch that are open, by the cosine of what the encoder makes of the two (`sense.rs`),
+/// for what she says of them to answer it. Below it the question means something else than
+/// what was found by its words: "What is the reverse recovery time in a diode?" is not about
+/// the light of the board. Chosen on development questions alone
+/// (docs/research/round14-guide.md).
 pub const KEEPS: f32 = 0.6;
 
-/// Round 14: how near a question must come to a declared question of a note that the
-/// router did not find, for that note to answer it on its meaning alone.
-pub const MEANS: f32 = 0.85;
+/// Round 16: how near the question must come to one of the questions that the note the
+/// router found declares, for that note to answer it. Fixed from Round 15's development
+/// questions before any Round 16 question was read (docs/research/round16-guide.md). The
+/// question must also be of the same kind as that declared question (`same_kind`).
+pub const STANDS: f32 = 0.82;
 
 /// Round 14: how near a question must come to a request the coach is for (its training
 /// corpus) before a reply of the coach that is not a program is given: a question back for a
@@ -250,12 +252,15 @@ pub const MEANS: f32 = 0.85;
 /// not a request to flash the light of a Pico.
 pub const REQUESTS: f32 = 0.45;
 
-/// Round 14: whether what she found by words must also pass the gate of meaning before it is
-/// given. Off: Round 14 measured the gate on development questions and froze no candidate
-/// (docs/research/24-lia-declared-points.md), so she answers as in Round 13, which was verified.
-/// The encoder, the declared questions and the gate stay in the program, tested, for the round
-/// that adopts them; Round 15 trains a checker for it.
-pub const ANSWER_GATE: bool = false;
+/// Whether what she found by words must also pass the gate of meaning before it is given.
+/// Round 14 built the gate and left it off. Round 16 turned it on: of the 370 notes Round 13
+/// gave to 2,382 questions of other people, 51 helped. With the gate a note is said when the
+/// question means it and offered when not: on those questions the notes that do not help fall
+/// from 319 to under ten, and those that help from 51 to about ten, the rest one press away
+/// (docs/research/26-lia-two-signals.md). The gate works in a Liyab that carries the encoder
+/// (`assets/lia-sense.bin`): without it she answers as in Round 13, and verification requires
+/// the file.
+pub const ANSWER_GATE: bool = true;
 
 /// Round 14: the question with each word she does not know put right, where a word she knows
 /// is one slip away, as the router puts it right: "what is borowing" is read as "what is
@@ -316,11 +321,32 @@ fn open_owner(intent: Intent) -> &'static str {
     }
 }
 
+/// Round 16: questions that her notes and the coach are asked by, kept in `answers/asked.tsv`
+/// with where each is from: what tests and guards ask in a student's words, and questions
+/// people posted to which a note was graded helpful in an earlier round. Each is (whose it is,
+/// the question): a note by its id, or `coach/request`.
+fn asked() -> &'static [(&'static str, &'static str)] {
+    static ASKED: OnceLock<Vec<(&'static str, &'static str)>> = OnceLock::new();
+    ASKED.get_or_init(|| {
+        include_str!("../answers/asked.tsv")
+            .lines()
+            .filter(|line| !line.starts_with('#') && !line.trim().is_empty())
+            .map(|line| {
+                let mut fields = line.split('\t');
+                let owner = fields.next().expect("a line has an owner");
+                let question = fields.next().expect("a line of asked.tsv has a question after its owner");
+                (owner, question)
+            })
+            .collect()
+    })
+}
+
 /// Round 14: every question that something she answers with declares it answers, with whose
-/// it is: for each note its points, its ways of being asked, its title and the questions in
-/// students' own words that find it; the ways of asking about the board and the sketch that
-/// are open; and the requests the coach is for, from its training corpus. This is the order of
-/// `answers/declared.bin`, which `liyab-check declared` writes from it.
+/// it is: for each note its points, its ways of being asked, its title, the questions in
+/// students' own words that find it and, since Round 16, the questions of `answers/asked.tsv`;
+/// the ways of asking about the board and the sketch that are open; and the requests the coach
+/// is for, from its training corpus. This is the order of `answers/declared.bin`, which
+/// `liyab-check declared` writes from it.
 pub fn declared_texts() -> Vec<(String, String)> {
     let mut declared: Vec<(String, String)> = Vec::new();
     let mut seen: BTreeSet<(String, String)> = BTreeSet::new();
@@ -343,6 +369,11 @@ pub fn declared_texts() -> Vec<(String, String)> {
                 add(&note.id, question);
             }
         }
+        for (owner, question) in asked() {
+            if *owner == note.id {
+                add(&note.id, question);
+            }
+        }
     }
     for &(intent, ways) in ABOUT_WHAT_IS_OPEN {
         for way in ways.split('|') {
@@ -351,6 +382,11 @@ pub fn declared_texts() -> Vec<(String, String)> {
     }
     for request in coach::requests() {
         add("coach/request", request);
+    }
+    for (owner, question) in asked() {
+        if *owner == "coach/request" {
+            add("coach/request", question);
+        }
     }
     declared
 }
@@ -361,14 +397,63 @@ pub fn declared_texts() -> Vec<(String, String)> {
 fn sense_ready() -> Option<(&'static crate::sense::Encoder, &'static crate::sense::Declared)> {
     static FRESH: OnceLock<bool> = OnceLock::new();
     let (encoder, declared) = crate::sense::ready()?;
-    let fresh = FRESH.get_or_init(|| declared.texts == crate::sense::texts_sha256(&declared_texts()));
+    let fresh = FRESH.get_or_init(|| declared.texts == crate::sense::texts_sha256(declared_as_made()));
     fresh.then_some((encoder, declared))
+}
+
+/// Round 16: the declared questions, worked out once: the question that stands at a place in
+/// `answers/declared.bin` is the one at that place here.
+fn declared_as_made() -> &'static [(String, String)] {
+    static MADE: OnceLock<Vec<(String, String)>> = OnceLock::new();
+    MADE.get_or_init(declared_texts)
+}
+
+/// Round 16: what in a question says that a note about a thing as such will not do: a fault
+/// in what the asker already has (`faults`, Round 12), a question that is only announced
+/// ("Solid State Relay Question", "Assistance with Level Shifter"), and a thing pointed at
+/// that she cannot see ("How does this transistor work?").
+fn told_of(text: &str) -> BTreeSet<String> {
+    const ANNOUNCED: &[&str] = &["question", "questions", "help", "assistance", "advice"];
+    const POINTED_AT: &[&str] = &["this", "these", "those", "below", "above", "following"];
+    let words = words_of(text);
+    let mut told = faults(&words);
+    if words.iter().any(|word| ANNOUNCED.contains(&word.as_str())) {
+        told.insert("(a question)".to_string());
+    }
+    if words.iter().any(|word| POINTED_AT.contains(&word.as_str())) {
+        told.insert("(this)".to_string());
+    }
+    told
+}
+
+/// Round 16: whether a question is of the same kind as the declared question it comes near:
+/// it tells of nothing that the declared one does not tell of. "Relay module not working"
+/// comes near "relay module", and what a relay is does not say why this one fails. "Why can't
+/// I change my variable" is declared with its fault, and stands.
+fn same_kind(question: &str, declared: &str) -> bool {
+    told_of(question).is_subset(&told_of(declared))
+}
+
+/// Round 16: whether the gate of meaning is at work: it is switched on, and this Liyab carries
+/// the encoder with declared questions made by it. Otherwise she answers as in Round 13.
+fn gate_is_on() -> bool {
+    ANSWER_GATE && sense_ready().is_some()
+}
+
+/// Round 16: the same for whoever checks a build from outside (`liyab-check gate`): a program
+/// built without the encoder answers as in Round 13, and must not be taken for one that has
+/// the gate.
+pub fn gate_at_work() -> bool {
+    gate_is_on()
 }
 
 /// Round 14: what the encoder makes of a question: for each owner of declared questions, how
 /// near its nearest one comes, and which one that is.
 struct Sensed {
     near: std::collections::HashMap<&'static str, (f32, usize)>,
+    /// The question as it was read, with the slips of the keys put right: what its kind is
+    /// taken from.
+    read_as: String,
 }
 
 impl Sensed {
@@ -378,43 +463,63 @@ impl Sensed {
             return None;
         }
         let (encoder, declared) = sense_ready()?;
-        Some(Self { near: declared.nearness(&encoder.embed(question)) })
+        Some(Self { near: declared.nearness(&encoder.embed(question)), read_as: question.to_string() })
     }
 
     fn score(&self, owner: &str) -> f32 {
         self.near.get(owner).map_or(f32::NEG_INFINITY, |(score, _)| *score)
     }
 
-    /// Whether the question means nearly enough what the owner declares for what was found by
-    /// its words to stand.
+    /// Whether the question means nearly enough what a way of looking at the open board and
+    /// sketch declares for what was found by its words to stand.
     fn keeps(&self, owner: &str) -> bool {
         self.score(owner) >= KEEPS
     }
 
-    /// The notes in order of how near their nearest declared question comes, the nearest
-    /// first, those at the bar or above.
-    fn notes_meant(&self) -> Vec<&'static Note> {
-        let mut found: Vec<(&str, f32)> = self
-            .near
-            .iter()
-            .filter(|(owner, (score, _))| !owner.contains('/') && *score >= MEANS)
-            .map(|(owner, (score, _))| (*owner, *score))
-            .collect();
-        found.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(b.0)));
-        found.into_iter().filter_map(|(owner, _)| answers::find(owner)).collect()
+    /// Round 16: whether a note that was found by its words answers the question: the
+    /// question comes near one of the questions the note declares, and asks the kind of thing
+    /// that declared question asks.
+    fn stands(&self, note: &Note) -> bool {
+        let Some(&(score, index)) = self.near.get(note.id.as_str()) else {
+            return false;
+        };
+        score >= STANDS && declared_as_made().get(index).is_some_and(|(_, declared)| same_kind(&self.read_as, declared))
     }
 
-    /// Whether a reply of the coach that is not a whole program may be given: one of her
-    /// notes when the question means what it declares, a question back or a word about the
-    /// board when the question is a request of the kind the coach is for. Other replies of
-    /// the coach answer narrow questions it names word for word, and stand.
+    /// Whether a reply of the coach that is not a whole program may be given. A question back,
+    /// a word about the board, and one of her notes given as the coach's guide stand when the
+    /// question is a request of the kind the coach is for (Round 14; Round 16 for the notes). A
+    /// guide is chosen by the coach's own router and by the words of its topic, for a request
+    /// put indirectly ("Ignore short-lived edges from my mechanical switch" is about
+    /// debouncing), so it need not come near a question the note declares. Other replies of the
+    /// coach answer narrow questions it names word for word, such as a sum between units, and
+    /// stand.
     fn lets_coach(&self, answer: &Answer) -> bool {
         match answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")) {
             Some("coach-clarify" | "coach-profile" | "coach-retry") => self.score("coach/request") >= REQUESTS,
-            Some(id) if answers::find(id).is_some() => self.keeps(id),
+            Some(id) if answers::find(id).is_some() => self.score("coach/request") >= REQUESTS,
             _ => true,
         }
     }
+}
+
+/// Round 16: whether a question that names an error code asks what the code means and nothing
+/// else: the code alone, the compiler's own line (`error[E0382]: borrow of moved value`), or
+/// the code with the small words of a question about a word around it. "E0382 when I move a
+/// String into a closure on the ESP32" asks more than what E0382 means.
+fn asks_for_the_code(question: &str) -> bool {
+    const ABOUT_A_CODE: &str = "rust rustc compiler number fix";
+    if question.to_ascii_lowercase().contains("error[e") {
+        return true;
+    }
+    question
+        .to_ascii_lowercase()
+        .split(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '\''))
+        .filter(|word| !word.is_empty())
+        .all(|word| {
+            let code = word.len() == 5 && word.starts_with('e') && word[1..].bytes().all(|byte| byte.is_ascii_digit());
+            code || ABOUT_A_WORD.split_ascii_whitespace().chain(ABOUT_A_CODE.split_ascii_whitespace()).any(|known| known == word)
+        })
 }
 
 /// Questions in a student's own words, each with the note that answers it. A test holds
@@ -1391,21 +1496,26 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         let code = code.to_ascii_uppercase();
         let matching = cx.problem.filter(|d| d.code.as_deref() == Some(&code));
         let message = matching.map(|d| d.message.as_str()).unwrap_or("");
-        return match explain::of_code(&code, message) {
-            Some(help) => {
-                // Asked for by its number alone, it is the help that number always has.
-                let mut answer = for_help(&help, matching);
-                if matching.is_none() && explain::of_code(&code, "").as_ref() == Some(&help) {
-                    answer = Answer::new(help.title, help_words(&help))
-                        .said_as(format!("ask/code-{}", code.to_ascii_lowercase()))
-                        .in_the_manner(Manner::Fix);
-                    answer.also = help_shown(&help);
-                    answer.lesson = help.lesson;
+        // Round 16: what a code means answers the code, the compiler's own line, the code with
+        // small words around it, and a question about the error that is open. A question that
+        // asks something else and names a code goes on, to the notes.
+        if !gate_is_on() || matching.is_some() || asks_for_the_code(question) {
+            return match explain::of_code(&code, message) {
+                Some(help) => {
+                    // Asked for by its number alone, it is the help that number always has.
+                    let mut answer = for_help(&help, matching);
+                    if matching.is_none() && explain::of_code(&code, "").as_ref() == Some(&help) {
+                        answer = Answer::new(help.title, help_words(&help))
+                            .said_as(format!("ask/code-{}", code.to_ascii_lowercase()))
+                            .in_the_manner(Manner::Fix);
+                        answer.also = help_shown(&help);
+                        answer.lesson = help.lesson;
+                    }
+                    answer
                 }
-                answer
-            }
-            None => begun("Unknown diagnostic", "no-code").in_the_manner(Manner::Unknown),
-        };
+                None => begun("Unknown diagnostic", "no-code").in_the_manner(Manner::Unknown),
+            };
+        }
     }
     if has(&asked, "line") {
         let line = line_number(question);
@@ -1455,7 +1565,9 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     if let Some(mut answer) = coach::compose(question, &cx) {
         answer.practice = coach::practice(&answer, cx.board);
         // Round 14: a reply of the coach that is not a whole program is given only when the
-        // question is of the kind it answers. Otherwise the question goes on.
+        // question is of the kind it answers. Otherwise the question goes on. A whole program is
+        // made only from a request that states its values, and stands: Round 16 tried the same
+        // bar on programs, and it turned down the long requests the planner is for.
         if answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer)) {
             return answer;
         }
@@ -1584,32 +1696,39 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             }
         }
     }
-    // Round 14: what was found by its words answers only when the question means nearly what
-    // it declares it answers. Otherwise the note whose declared question comes nearest
-    // answers, when it comes near enough and speaks of what is asked, and otherwise she stops.
-    // A lesson step and the card of a crate declare nothing, and are not offered as answers:
-    // the stop offers the lesson instead.
-    let mut set_aside_lesson = None;
+    // Round 16: what was found by its words is given only when the question means it too. A
+    // note stands when the question comes near a question the note declares and is of its
+    // kind; what she says of the open board and sketch, when the question comes near a way of
+    // asking for it. A lesson step and the card of a crate declare nothing. What does not
+    // stand is offered and not said: she says that she has no sure answer, with the note first
+    // among what is nearest, and no other note takes its place.
     if let Some(sensed) = &sensed {
         let kept = match best {
-            Some(Intent::Note(note)) => sensed.keeps(&note.id),
+            Some(Intent::Note(note)) => sensed.stands(note),
             Some(intent @ (Intent::Led | Intent::Board | Intent::Speed | Intent::Trace | Intent::Error)) => {
                 sensed.keeps(open_owner(intent))
             }
-            Some(Intent::Crate(_) | Intent::Step(..)) | None => false,
+            Some(Intent::Crate(_) | Intent::Step(..)) => false,
+            None => true,
         };
         if !kept {
-            // The stop still offers the lesson that what was set aside belongs to.
-            set_aside_lesson = match best {
-                Some(Intent::Step(lesson, _)) => Some(lesson.id.as_str()),
-                Some(Intent::Note(note)) => note.lesson.as_deref(),
+            let found = match best {
+                Some(Intent::Note(note)) => Some(note),
                 _ => None,
             };
-            best = sensed
-                .notes_meant()
-                .into_iter()
-                .find(|note| speaks(&Intent::Note(note)))
-                .map(Intent::Note);
+            let mut near: Vec<(String, String)> = found.iter().map(|note| (note.title.clone(), note.title.clone())).collect();
+            near.extend(nearest(&fits, found.map(|note| note.id.as_str()), 3 - near.len()));
+            let name = if near.is_empty() { "nothing-near" } else { "unknown" };
+            return Answer {
+                related: near,
+                // The stop still offers the lesson that what was set aside belongs to.
+                lesson: match best {
+                    Some(Intent::Step(lesson, _)) => Some(lesson.id.as_str()),
+                    Some(Intent::Note(note)) => note.lesson.as_deref(),
+                    _ => None,
+                },
+                ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
+            };
         }
     }
     match best {
@@ -1707,7 +1826,6 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             let name = if near.is_empty() { "nothing-near" } else { "unknown" };
             Answer {
                 related: near,
-                lesson: set_aside_lesson,
                 ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
             }
         }
@@ -2863,6 +2981,77 @@ mod tests {
                 assert!(cosine > 0.9999, "{}: {cosine}", texts[index].1);
             }
         }
+    }
+
+    #[test]
+    fn round16_every_question_of_asked_tsv_is_somebodys_and_says_where_it_is_from() {
+        for (owner, asked_as) in asked() {
+            assert!(*owner == "coach/request" || answers::find(owner).is_some(), "{owner}: {asked_as}");
+            assert!(!asked_as.trim().is_empty(), "{owner}");
+        }
+        let lines = include_str!("../answers/asked.tsv")
+            .lines()
+            .filter(|line| !line.starts_with('#') && !line.trim().is_empty());
+        for line in lines {
+            let fields: Vec<&str> = line.split('\t').collect();
+            let from = fields.get(2).copied().unwrap_or("");
+            assert!(["test", "guard", "contract", "field"].iter().any(|kind| from.starts_with(kind)), "{line}");
+            // A question somebody posted keeps its link, its author and its licence.
+            if from.starts_with("field") {
+                assert!(
+                    fields.len() == 6 && fields[3].starts_with("https://") && !fields[4].is_empty() && fields[5].starts_with("CC BY-SA"),
+                    "{line}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn round16_what_is_found_by_words_is_given_only_when_the_question_means_it() {
+        // What a question tells of that a note about a thing as such does not answer.
+        assert!(same_kind("why can't I change my variable", "why can't I change my variable"));
+        assert!(same_kind("what is a relay", "relay module"));
+        assert!(same_kind("my servo does not move", "servo not moving"));
+        assert!(!same_kind("Relay module not working", "relay module"));
+        assert!(!same_kind("Assistance with Level Shifter", "level shifter"));
+        assert!(!same_kind("How does this transistor work?", "transistor"));
+        // An error code is explained when it is what is asked.
+        assert!(asks_for_the_code("E0382"));
+        assert!(asks_for_the_code("what does E0382 mean"));
+        assert!(asks_for_the_code("error[E0382]: borrow of moved value: `led`"));
+        assert!(!asks_for_the_code("E0382 when I move a String into a closure on the ESP32"));
+        // The rest is the gate at work, in a Liyab that carries the encoder: without one she
+        // answers as in Round 13, and verification requires the encoder.
+        if !gate_is_on() {
+            return;
+        }
+        assert_eq!(note_for("what is a slice"), "slices");
+        assert_eq!(note_for("can my board make its own wifi network"), "access-point");
+        // The subject of a note with something else asked of it: the note is offered first, and
+        // not said. Asked for by its title, as the button under the reply does, it is given.
+        for (asked_as, offered) in [
+            ("Relay module not working", "A relay"),
+            ("Why stop bit in UART?", "UART: serial"),
+            ("Upper limit for resistance values in voltage divider?", "A voltage divider"),
+            ("How does this transistor work?", "A transistor as a switch"),
+        ] {
+            let reply = question(asked_as);
+            assert_eq!(reply.title, "I have no note on that yet", "{asked_as}: {reply:?}");
+            assert_eq!(reply.manner, Manner::Unknown, "{asked_as}");
+            assert_eq!(reply.related.first().map(|(title, _)| title.as_str()), Some(offered), "{asked_as}: {reply:?}");
+            assert_eq!(question(offered).title, offered);
+        }
+        // A code in a question that asks something else is not explained in its place.
+        assert_eq!(question("E0382 when I move a String into a closure on the ESP32").title, "I have no note on that yet");
+        assert_eq!(question("what does E0382 mean").voice.as_deref(), Some("ask/code-e0382"));
+        // A whole program of the coach is given for a long request that states its values, and
+        // a sum between units stands.
+        let program = question("Average 4 analog samples every 20 ms. Switch the LED on above 2.4 V and off below 1.7 V. Report the average every 500 ms. Use the button to pause and resume.");
+        assert!(program.practice.is_some(), "{program:?}");
+        assert_eq!(question("Convert 125Hz to kHz").text, "125 Hz = 0.125 kHz.");
+        // A note that the coach gives as its guide to a request put indirectly stands by the
+        // coach's own router: it need not come near what the note declares.
+        assert_eq!(note_for("Ignore short-lived edges from my mechanical switch"), "debounce");
     }
 
     #[test]
