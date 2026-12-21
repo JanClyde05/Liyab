@@ -540,6 +540,8 @@ pub struct App {
     cost_whole: (f64, u32),
     quitting: bool,
     pub scripted: bool,
+    /// Writes the settings down soon after they change. See `settings::Keeper`.
+    kept: crate::settings::Keeper,
     /// How long she thinks before an answer in Ask in a run worked by a script: nought,
     /// unless the script says otherwise, so that an answer can be read at once.
     thinks_for: f64,
@@ -603,6 +605,9 @@ impl App {
         cc.egui_ctx
             .options_mut(|options| options.zoom_with_keyboard = false);
         let fill_first = crate::outro::fills_the_screen(scripted, args.plain_window, &settings);
+        // As the file has them: that Liyab was opened once more is the first thing to be
+        // written down.
+        let kept = crate::settings::Keeper::new(&settings);
         let mut settings = settings;
         if !scripted {
             settings.starts = settings.starts.saturating_add(1);
@@ -699,6 +704,7 @@ impl App {
             cost_whole: (0.0, 0),
             quitting: false,
             scripted,
+            kept,
             thinks_for: 0.0,
             started: Instant::now(),
             full_screen: false,
@@ -2641,17 +2647,13 @@ impl App {
     /// passes two hundred questions the oldest go.
     fn keep_unanswered(&self) {
         let file = self.paths.home.join("unanswered.txt");
-        let mut lines: Vec<String> = std::fs::read_to_string(&file)
+        let lines: Vec<String> = std::fs::read_to_string(&file)
             .map(|text| text.lines().map(str::to_string).collect())
             .unwrap_or_default();
-        let question = squeezed(&self.studio.asked);
-        if question.is_empty() || lines.iter().any(|line| line.eq_ignore_ascii_case(&question)) {
-            return;
+        if let Some(lines) = with_the_question(lines, &self.studio.asked) {
+            // Nothing depends on this list: if it cannot be written, nothing is said.
+            let _ = std::fs::write(&file, lines.join("\n") + "\n");
         }
-        lines.push(question);
-        let from = lines.len().saturating_sub(200);
-        // Nothing depends on this list: if it cannot be written, nothing is said.
-        let _ = std::fs::write(&file, lines[from..].join("\n") + "\n");
     }
 
     pub fn say(&mut self, text: String) {
@@ -2780,6 +2782,8 @@ impl App {
                     .filter(|error| error.in_sketch && error.line > 0);
                 return match (errors, place) {
                     (1, Some(error)) => (format!("One error, on line {}. Lia explains it on the right.", error.line), Tone::Bad),
+                    // The linker, or cargo: it said "1 errors. Start with the first".
+                    (1, None) => ("One error, and not in a line of the sketch. Lia explains it on the right.".to_string(), Tone::Bad),
                     (0, _) => ("The build failed before it reached your program. The Output tab says why.".to_string(), Tone::Bad),
                     (count, _) => (format!("{count} errors. Start with the first: the others often follow from it."), Tone::Bad),
                 };
@@ -3951,6 +3955,12 @@ impl eframe::App for App {
             && !self.debug_visible() && self.side == Side::Lia && !self.workspace.focus;
         self.studio.want = self.attention();
         self.run_script(ctx);
+        // What Liyab remembers is written down soon after it changes, and not only when
+        // the window closes: a computer that is shut down with Liyab open closes nothing.
+        // A run worked by a script leaves no trace, as when it ends.
+        if !self.scripted && self.kept.due(&self.settings, self.now()) {
+            let _ = self.settings.save(&self.paths.settings());
+        }
         if self.fill_first {
             // The window is made at an ordinary size and then fills the screen, so that
             // stepping down from the whole screen gives a window of a sensible size.
@@ -4029,6 +4039,24 @@ impl eframe::App for App {
             let _ = self.settings.save(&self.paths.settings());
         }
     }
+}
+
+/// The list of questions she had no note for, with one more: the newest two hundred.
+/// Nothing when there is nothing to add, because the question is empty or is in the
+/// list already, however it was spaced and whichever letters were large.
+///
+/// The question is kept as it was asked, on one line. It used to be kept with every
+/// space taken out, which told two spellings of one question apart from one and left a
+/// list nobody could read: `whatisthecorrectwaytodothis`.
+fn with_the_question(mut lines: Vec<String>, asked: &str) -> Option<Vec<String>> {
+    let question = asked.split_whitespace().collect::<Vec<_>>().join(" ");
+    let same = |line: &String| squeezed(line).eq_ignore_ascii_case(&squeezed(&question));
+    if question.is_empty() || lines.iter().any(same) {
+        return None;
+    }
+    lines.push(question);
+    let from = lines.len().saturating_sub(200);
+    Some(lines.split_off(from))
 }
 
 /// A text with every space and line end taken out, for seeing whether a student typed
@@ -4154,6 +4182,25 @@ fn reading_order(path: &std::path::Path) -> Vec<NamePart> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_question_she_had_no_note_for_is_kept_so_that_it_can_be_read() {
+        let kept = with_the_question(Vec::new(), "  how do I  read\ttwo buttons at once? ").unwrap();
+        assert_eq!(kept, ["how do I read two buttons at once?"]);
+        // The same question again is not kept twice, however it is spaced or written.
+        assert!(with_the_question(kept.clone(), "How do I read two buttons at once?").is_none());
+        assert!(with_the_question(kept.clone(), "howdoIreadtwobuttonsatonce?").is_none());
+        // Nor one that an earlier Liyab kept with its spaces taken out.
+        let old = vec!["whatisthecorrectwaytodothis".to_string()];
+        assert!(with_the_question(old, "What is the correct way to do this").is_none());
+        assert!(with_the_question(kept.clone(), "   ").is_none());
+        // The list keeps the newest two hundred.
+        let mut many: Vec<String> = (0..200).map(|number| format!("question {number}")).collect();
+        many = with_the_question(many, "one more").unwrap();
+        assert_eq!(many.len(), 200);
+        assert_eq!(many.first().map(String::as_str), Some("question 1"));
+        assert_eq!(many.last().map(String::as_str), Some("one more"));
+    }
 
     #[test]
     fn sketches_are_listed_the_way_their_names_are_read() {

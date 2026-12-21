@@ -7,7 +7,7 @@
 
 use crate::boards;
 use std::io::Write;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -147,10 +147,80 @@ pub struct Monitor {
     ended: Arc<AtomicBool>,
     /// Hears once, when the port has been let go of.
     let_go: Receiver<()>,
+    /// How much has been read from the port and not yet taken by `poll`, as `weight`
+    /// counts it.
+    waiting: Arc<AtomicUsize>,
 }
 
 /// How many letters the USB of an ESP32 chip keeps when nobody is listening.
 const ESP_USB_HOLDS: usize = 64;
+
+/// The longest piece with no line end that is held back for its end, in bytes. A program
+/// that never ends a line is given in pieces of about this length.
+const LONGEST_HELD: usize = 4096;
+
+/// How long a piece with no line end is held back while more of it keeps coming.
+const HELD_AT_MOST: Duration = Duration::from_secs(1);
+
+/// How much may wait to be taken before the port is left unread: a megabyte, which is
+/// a minute of a board that writes a line every few milliseconds.
+const WAITING_AT_MOST: usize = 1024 * 1024;
+
+/// What a line that waits to be taken counts for: its letters, and what a line costs
+/// to keep when it has none.
+fn weight(line: &str) -> usize {
+    line.len() + 32
+}
+
+/// A line without the signs that color it in a terminal.
+///
+/// A program made with the tools of the chip's maker, as the one many an ESP32 board
+/// comes with, writes `ESC [ 0 ; 3 2 m` before a line and `ESC [ 0 m` after it. A
+/// terminal turns the line green and shows neither. Here they stood in the line as a
+/// box and letters: `[0;32mI (294) cpu_start: Starting scheduler.[0m`.
+pub fn without_colors(line: &str) -> std::borrow::Cow<'_, str> {
+    const ESCAPE: char = '\u{1b}';
+    if !line.contains(ESCAPE) {
+        return std::borrow::Cow::Borrowed(line);
+    }
+    let mut plain = String::with_capacity(line.len());
+    let mut letters = line.chars().peekable();
+    while let Some(letter) = letters.next() {
+        if letter != ESCAPE {
+            plain.push(letter);
+            continue;
+        }
+        // The sign itself is never shown. After `[` come figures and semicolons, and one
+        // letter that ends it.
+        if letters.peek() == Some(&'[') {
+            letters.next();
+            for part in letters.by_ref() {
+                if ('@'..='~').contains(&part) {
+                    break;
+                }
+            }
+        }
+    }
+    std::borrow::Cow::Owned(plain)
+}
+
+/// How many of these bytes are whole letters: all of them, unless they end in the first
+/// bytes of a letter of two, three or four bytes whose rest has not come yet.
+fn whole_letters(bytes: &[u8]) -> usize {
+    let length = bytes.len();
+    for back in 1..=length.min(3) {
+        let needs = match bytes[length - back] {
+            0b1100_0000..=0b1101_1111 => 2,
+            0b1110_0000..=0b1110_1111 => 3,
+            0b1111_0000..=0b1111_0111 => 4,
+            // A byte from the middle of a letter: its first byte is further back.
+            0b1000_0000..=0b1011_1111 => continue,
+            _ => return length,
+        };
+        return if needs > back { length - back } else { length };
+    }
+    length
+}
 
 /// The USB that an ESP32-C3, C6 or S3 has of its own, without an adapter chip.
 const ESP_OWN_USB: (u16, u16) = (0x303A, 0x1001);
@@ -254,12 +324,14 @@ impl Monitor {
         let (tell, let_go) = channel::<()>();
         let stop = Arc::new(AtomicBool::new(false));
         let ended = Arc::new(AtomicBool::new(false));
+        let waiting = Arc::new(AtomicUsize::new(0));
         let stopping = Arc::clone(&stop);
         let ending = Arc::clone(&ended);
+        let piling = Arc::clone(&waiting);
         std::thread::spawn(move || {
             // The port is given to this, which lets go of it when it comes back. Only
             // then is it said that the port is free.
-            listen(serial, first_of_an_esp, &to_port, &send_line, &stopping, &ending);
+            listen(serial, first_of_an_esp, &to_port, &send_line, &stopping, &ending, &piling);
             let _ = tell.send(());
         });
         Monitor {
@@ -270,12 +342,17 @@ impl Monitor {
             stop,
             ended,
             let_go,
+            waiting,
         }
     }
 
     /// The lines that have come since the last time it was asked.
     pub fn poll(&self) -> Vec<String> {
-        self.lines.try_iter().collect()
+        let lines: Vec<String> = self.lines.try_iter().collect();
+        // Each was counted before it was handed over, so this never takes more than is there.
+        let taken: usize = lines.iter().map(|line| weight(line)).sum();
+        self.waiting.fetch_sub(taken, Ordering::Relaxed);
+        lines
     }
 
     pub fn send(&self, text: &str) {
@@ -324,6 +401,17 @@ impl Drop for Monitor {
 
 /// Reads a port until it is told to stop, the port fails, or nobody takes its lines any
 /// more. The port is its own, and is let go of when this comes back.
+///
+/// A line is given when its end has come. What has no end yet is given after a quarter
+/// of a second of quiet, so that a prompt is not lost. And a program that writes on and
+/// on without ending a line is given by the second, or by `LONGEST_HELD` when it writes
+/// faster than that: `print!(".")` every tenth of a second used to show nothing at all,
+/// because the quiet never came, and what it wrote was kept for as long as it wrote.
+///
+/// While the lines are not taken, because the window is not being drawn, the port is
+/// left unread once `WAITING_AT_MOST` waits. The computer then holds the board back, as
+/// it does for any program that reads slowly, where this used to keep everything a
+/// board wrote for as long as the window was away.
 fn listen<P>(
     mut serial: P,
     mut first_of_an_esp: bool,
@@ -331,23 +419,43 @@ fn listen<P>(
     send_line: &Sender<String>,
     stopping: &AtomicBool,
     ending: &AtomicBool,
+    waiting: &AtomicUsize,
 ) where
     P: std::io::Read + std::io::Write,
 {
     let mut buffer = [0u8; 1024];
     let mut pending: Vec<u8> = Vec::new();
     let mut last_byte = Instant::now();
+    // When the oldest byte that is still held back came.
+    let mut held_since = Instant::now();
+    // Hands a line over, counted as waiting until it is taken. It says whether anybody
+    // is there to take it.
+    let give = |text: String| {
+        let text = without_colors(&text).into_owned();
+        waiting.fetch_add(weight(&text), Ordering::Relaxed);
+        send_line.send(text).is_ok()
+    };
     while !stopping.load(Ordering::Relaxed) {
         for bytes in to_port.try_iter() {
             let _ = serial.write_all(&bytes);
         }
-        match serial.read(&mut buffer) {
-            Ok(0) => {}
+        if waiting.load(Ordering::Relaxed) >= WAITING_AT_MOST {
+            std::thread::sleep(Duration::from_millis(40));
+            continue;
+        }
+        // Whether the port had nothing to give. Quiet is the port being quiet, and not
+        // this thread waiting a quarter of a second for its turn.
+        let came_up_empty = match serial.read(&mut buffer) {
+            Ok(0) => true,
             Ok(count) => {
+                if pending.is_empty() {
+                    held_since = Instant::now();
+                }
                 pending.extend_from_slice(&buffer[..count]);
                 last_byte = Instant::now();
                 while let Some(end) = pending.iter().position(|byte| *byte == b'\n') {
                     let line: Vec<u8> = pending.drain(..=end).collect();
+                    held_since = Instant::now();
                     let mut text = String::from_utf8_lossy(&line)
                         .trim_end_matches(['\r', '\n'])
                         .to_string();
@@ -356,29 +464,37 @@ fn listen<P>(
                     if std::mem::take(&mut first_of_an_esp) {
                         if let Some((note, rest)) = split_boot_note(&text) {
                             let (note, rest) = (format!("{START_UP_NOTE}{note}"), rest.to_string());
-                            if send_line.send(note).is_err() {
+                            if !give(note) {
                                 return;
                             }
                             text = rest;
                         }
                     }
-                    if send_line.send(text).is_err() {
+                    if !give(text) {
                         return;
                     }
                 }
+                false
             }
-            Err(error) if error.kind() == std::io::ErrorKind::TimedOut => {}
+            Err(error) if error.kind() == std::io::ErrorKind::TimedOut => true,
             Err(_) => {
                 ending.store(true, Ordering::Relaxed);
                 return;
             }
-        }
-        // What has no line end yet is shown after a moment, so a prompt is not lost.
-        if !pending.is_empty() && last_byte.elapsed() > Duration::from_millis(250) {
-            let text = String::from_utf8_lossy(&pending).to_string();
-            pending.clear();
-            if send_line.send(text).is_err() {
-                return;
+        };
+        let quiet = came_up_empty && last_byte.elapsed() > Duration::from_millis(250);
+        let held_long = pending.len() >= LONGEST_HELD || held_since.elapsed() > HELD_AT_MOST;
+        if !pending.is_empty() && (quiet || held_long) {
+            // While more is coming, a letter of several bytes that is half here waits
+            // for its other half. After the quiet there is no more to wait for.
+            let whole = if quiet { pending.len() } else { whole_letters(&pending) };
+            if whole > 0 {
+                let text = String::from_utf8_lossy(&pending[..whole]).to_string();
+                pending.drain(..whole);
+                held_since = Instant::now();
+                if !give(text) {
+                    return;
+                }
             }
         }
     }
@@ -551,7 +667,9 @@ fn number_of(chunk: &str) -> Option<f64> {
         return None;
     }
     let sign = chunk.len() - body.len();
-    chunk[..sign + length].parse().ok()
+    // A row of four hundred figures reads as a number without end. Drawn, it left the
+    // plot empty until 240 more readings had come: it is no reading.
+    chunk[..sign + length].parse().ok().filter(|number: &f64| number.is_finite())
 }
 
 fn piece_of(chunk: &str) -> Piece {
@@ -826,6 +944,11 @@ mod tests {
         assert!(readings("12:30:05").is_empty());
         assert!(readings("t=").is_empty());
         assert!(readings("").is_empty());
+        // The largest number a program can print is one to plot. A row of figures longer
+        // than any number is not.
+        assert_eq!(values(&format!("big={}", f64::MAX)), named(&[("big", f64::MAX)]));
+        assert!(readings(&"9".repeat(400)).is_empty());
+        assert!(readings(&format!("t=-{}", "9".repeat(400))).is_empty());
         // What an ESP32 says while it starts is not a reading either.
         assert!(
             readings("rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)").is_empty()
@@ -861,13 +984,25 @@ mod tests {
         let_go: Arc<AtomicBool>,
         /// How long a read that has nothing to give takes to come back.
         comes_back_after: Duration,
+        /// How long each piece takes to come: a board that writes a little at a time.
+        each_after: Duration,
+        /// How many pieces have been read so far.
+        given: Arc<AtomicUsize>,
+        /// How many times it has been asked for something, the time that is going on
+        /// counted in.
+        asked: Arc<AtomicUsize>,
     }
 
     impl std::io::Read for PretendPort {
         fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+            self.asked.fetch_add(1, Ordering::SeqCst);
             match self.says.pop_front() {
                 Some(bytes) => {
+                    if !self.each_after.is_zero() {
+                        std::thread::sleep(self.each_after);
+                    }
                     buffer[..bytes.len()].copy_from_slice(&bytes);
+                    self.given.fetch_add(1, Ordering::SeqCst);
                     Ok(bytes.len())
                 }
                 None => {
@@ -902,8 +1037,22 @@ mod tests {
             says: says.iter().map(|bytes| bytes.to_vec()).collect(),
             let_go: Arc::clone(&let_go),
             comes_back_after: Duration::from_millis(40),
+            each_after: Duration::ZERO,
+            given: Arc::new(AtomicUsize::new(0)),
+            asked: Arc::new(AtomicUsize::new(0)),
         };
         (port, let_go)
+    }
+
+    /// Waits until a monitor is in the middle of reading its port. A thread that was
+    /// started is not a thread that runs: on a computer with every core busy, 60 ms
+    /// were not always enough for it to get there (21 December 2026).
+    fn until_it_reads(asked: &AtomicUsize) {
+        let started = Instant::now();
+        while asked.load(Ordering::SeqCst) == 0 && started.elapsed() < Duration::from_secs(120) {
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        assert!(asked.load(Ordering::SeqCst) > 0, "the monitor never read its port");
     }
 
     /// A port whose read takes this long to come back: a reader that does not get its
@@ -918,14 +1067,16 @@ mod tests {
     fn before_an_upload_a_monitor_is_waited_for_until_the_port_is_free() {
         // The read comes back after 900 ms: later than plain closing waits.
         let (port, let_go) = pretend_slow(Duration::from_millis(900));
+        let asked = Arc::clone(&port.asked);
         let monitor = Monitor::listening_to("COM0", 115_200, port, false);
-        std::thread::sleep(Duration::from_millis(60));
+        until_it_reads(&asked);
         assert!(monitor.close(Duration::from_secs(20)), "the port was not free when closing said so");
         assert!(let_go.load(Ordering::SeqCst), "closing said the port is free, and it is held");
         // And it does not say free of a port that is still held.
         let (port, let_go) = pretend_slow(Duration::from_secs(4));
+        let asked = Arc::clone(&port.asked);
         let monitor = Monitor::listening_to("COM0", 115_200, port, false);
-        std::thread::sleep(Duration::from_millis(60));
+        until_it_reads(&asked);
         let free = monitor.close(Duration::from_millis(20));
         assert!(!free || let_go.load(Ordering::SeqCst), "closing said free of a port that is held");
         assert!(!free, "a read that takes four seconds was over in a fiftieth of one");
@@ -962,6 +1113,112 @@ mod tests {
         }
         assert_eq!(lines, ["round 1: red", "round 2: green", "ready> "]);
         assert!(!monitor.has_ended());
+    }
+
+    /// What a monitor gives until it is enough, or the time is up.
+    fn all_until(monitor: &Monitor, at_most: Duration, enough: impl Fn(&[String]) -> bool) -> Vec<String> {
+        let mut lines = Vec::new();
+        let started = Instant::now();
+        while !enough(&lines) && started.elapsed() < at_most {
+            lines.extend(monitor.poll());
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        lines
+    }
+
+    #[test]
+    fn what_never_ends_its_line_is_shown_while_it_comes() {
+        // `print!(".")` every 25 ms, sixty times: a second and a half with no line end
+        // and never a quarter of a second of quiet. It was held back until the quiet
+        // came, and for a program that goes on, that is never.
+        let dots: Vec<&[u8]> = vec![b"."; 60];
+        let (mut port, _) = pretend(&dots);
+        port.each_after = Duration::from_millis(25);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        let lines = all_until(&monitor, Duration::from_secs(30), |lines| {
+            lines.iter().map(String::len).sum::<usize>() >= 60
+        });
+        assert_eq!(lines.concat(), ".".repeat(60));
+        assert!(lines[0].len() < 60, "nothing was shown before the last dot had come");
+    }
+
+    #[test]
+    fn a_flood_with_no_line_end_comes_in_pieces_and_no_letter_is_cut() {
+        // A program that writes as fast as it can and never ends a line. Every 1,024
+        // bytes of it end in an `ñ`, which is two bytes, and it is read 1,023 bytes at a
+        // time: some reads end between the two.
+        let whole = format!("{}ñ", "x".repeat(1022)).repeat(64);
+        let reads: Vec<&[u8]> = whole.as_bytes().chunks(1023).collect();
+        let (port, _) = pretend(&reads);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        let lines = all_until(&monitor, Duration::from_secs(30), |lines| {
+            lines.iter().map(String::len).sum::<usize>() >= whole.len()
+        });
+        assert!(lines.concat() == whole, "what came is not what was written");
+        // No piece is longer than what is held back at most, and one read more.
+        let longest = lines.iter().map(String::len).max().unwrap_or(0);
+        assert!(
+            longest <= 4096 + 1024,
+            "a piece of {longest} bytes was held back for an end that never came"
+        );
+    }
+
+    #[test]
+    fn a_port_is_left_unread_while_nobody_takes_its_lines() {
+        // A board that writes without a pause, and a window that is not being drawn:
+        // everything it wrote used to be kept for as long as that lasted.
+        // Three megabytes of lines, a kilobyte each. One may wait.
+        let line = format!("{}\n", "y".repeat(1023));
+        let count = 3 * 1024;
+        let reads: Vec<&[u8]> = vec![line.as_bytes(); count];
+        let (port, _) = pretend(&reads);
+        let given = Arc::clone(&port.given);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        std::thread::sleep(Duration::from_millis(600));
+        let read = given.load(Ordering::SeqCst) * 1024;
+        assert!(
+            read <= 1024 * 1024 + 2 * 1024,
+            "{read} bytes were read while nobody took a line"
+        );
+        // Once the lines are taken the rest is read, and nothing of it is lost.
+        let lines = all_until(&monitor, Duration::from_secs(60), |lines| lines.len() >= count);
+        assert_eq!(lines.len(), count);
+        assert!(lines.iter().all(|line| line.len() == 1023));
+    }
+
+    #[test]
+    fn the_signs_that_color_a_line_in_a_terminal_are_not_shown() {
+        // What a program made with the tools of the chip's maker writes, as it comes.
+        let colored = "\u{1b}[0;32mI (294) cpu_start: Starting scheduler on PRO CPU.\u{1b}[0m";
+        assert_eq!(without_colors(colored), "I (294) cpu_start: Starting scheduler on PRO CPU.");
+        // Without them it is known for what the chip says of itself.
+        assert!(is_start_up_note(&without_colors(colored)));
+        assert_eq!(without_colors("\u{1b}[1;31mE (12) x: no\u{1b}[0m and on"), "E (12) x: no and on");
+        // A line with none of them is handed back as it is, and so is a bracket.
+        assert!(matches!(without_colors("t=24.5 [C]"), std::borrow::Cow::Borrowed("t=24.5 [C]")));
+        // One that is cut off, or stands alone, takes nothing with it but itself.
+        assert_eq!(without_colors("ready\u{1b}"), "ready");
+        assert_eq!(without_colors("a\u{1b}b"), "ab");
+        assert_eq!(without_colors("half \u{1b}[0;3"), "half ");
+        // And the monitor hands the line over without them.
+        let (port, _) = pretend(&[b"\x1b[0;32mI (1) boot: up\x1b[0m\r\nplain\r\n"]);
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        let lines = all_until(&monitor, Duration::from_secs(20), |lines| lines.len() >= 2);
+        assert_eq!(lines, ["I (1) boot: up", "plain"]);
+    }
+
+    #[test]
+    fn a_letter_that_is_half_here_is_known() {
+        assert_eq!(whole_letters(b""), 0);
+        assert_eq!(whole_letters(b"abc"), 3);
+        assert_eq!(whole_letters("añ".as_bytes()), 3);
+        assert_eq!(whole_letters(&"añ".as_bytes()[..2]), 1, "the first byte of two");
+        assert_eq!(whole_letters(&"a€".as_bytes()[..3]), 1, "two bytes of three");
+        assert_eq!(whole_letters(&"a🙂".as_bytes()[..4]), 1, "three bytes of four");
+        assert_eq!(whole_letters("a🙂".as_bytes()), 5);
+        // Bytes that are no text at all are not waited with: they are given as they are.
+        assert_eq!(whole_letters(&[0x80, 0x80, 0x80, 0x80]), 4);
+        assert_eq!(whole_letters(&[0xff, 0xfe]), 2);
     }
 
     #[test]

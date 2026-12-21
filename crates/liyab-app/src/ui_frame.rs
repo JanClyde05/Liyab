@@ -279,8 +279,10 @@ impl App {
         let console = if !self.workspace.dock_open {
             36.0
         } else if self.tab == Tab::Debug {
+            // In a low window: the buttons, what the step did, the values and the whole
+            // row of tiles. At 170 the row of tiles was cut through its middle.
             if h < 640.0 {
-                170.0
+                180.0
             } else {
                 200.0
             }

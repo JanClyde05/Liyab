@@ -1592,6 +1592,8 @@ impl App {
         egui::ScrollArea::both()
             .id_salt("output")
             .auto_shrink([false, false])
+            // As high as the room it has, and no higher: see `serial_tab`.
+            .min_scrolled_height(0.0)
             .stick_to_bottom(true)
             .show_rows(ui, row_height - 2.0, self.output.len(), |ui, rows| {
                 for line in &self.output[rows] {
@@ -1625,6 +1627,8 @@ impl App {
         egui::ScrollArea::vertical()
             .id_salt("problems")
             .auto_shrink([false, false])
+            // As high as the room it has, and no higher: see `serial_tab`.
+            .min_scrolled_height(0.0)
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 for (index, problem) in self.problems.iter().enumerate() {
@@ -1770,7 +1774,9 @@ impl App {
                 });
             }
         });
-        ui.add_space(4.0);
+        // No space is added under the row: in a window lower than 640 points the four
+        // points that stood here left room for two lines of what the board wrote, one
+        // point short of three.
         let whole = ui.available_rect_before_wrap();
         // Tools, Serial plotter gives the plot the wide part of the tab, and shows its
         // frame before any number has come, so that it is seen where they will be drawn.
@@ -1808,6 +1814,12 @@ impl App {
             egui::ScrollArea::both()
                 .id_salt("serial")
                 .auto_shrink([false, false])
+                // A list that scrolls is never made lower than 64 points unless it is told
+                // otherwise, and takes them whether they are there or not. In a window
+                // lower than 640 points this one has fewer: it reached under the bar at
+                // the foot of the window, and the line the board wrote last stood there,
+                // where nobody saw it.
+                .min_scrolled_height(0.0)
                 .stick_to_bottom(true)
                 .show_rows(&mut text_ui, row_height, self.heard.len(), |ui, rows| {
                     for index in rows {

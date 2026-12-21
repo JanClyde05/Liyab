@@ -145,6 +145,46 @@ impl Settings {
     }
 }
 
+/// Sees to it that the settings are written down while Liyab runs, and not only when its
+/// window closes.
+///
+/// They used to be written when the window closed, and at no other time but for a lock
+/// on a port. A computer that is shut down with Liyab open closes no window: Windows ends
+/// the program. So does a battery that runs out. Every lesson finished since Liyab was
+/// opened was then not done, and the board that was chosen was the one before.
+pub struct Keeper {
+    /// The settings as they were written last.
+    written: Settings,
+    /// When that was, in the seconds the window counts.
+    at: f64,
+}
+
+impl Keeper {
+    /// The least time between two writings, in seconds: a border that is dragged changes
+    /// a width at every frame.
+    pub const APART: f64 = 2.0;
+
+    /// Begins with the settings as they stand in the file.
+    pub fn new(in_the_file: &Settings) -> Keeper {
+        Keeper {
+            written: in_the_file.clone(),
+            at: f64::NEG_INFINITY,
+        }
+    }
+
+    /// Whether the settings are to be written now: they are not as they were written
+    /// last, and that was `APART` ago or longer. They count as written from then on, so
+    /// this says yes once for a change.
+    pub fn due(&mut self, settings: &Settings, now: f64) -> bool {
+        if now - self.at < Self::APART || *settings == self.written {
+            return false;
+        }
+        self.written = settings.clone();
+        self.at = now;
+        true
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,6 +198,24 @@ mod tests {
             .join("scratch")
             .join("tests")
             .join(format!("{name}-{}", std::process::id()))
+    }
+
+    #[test]
+    fn what_changes_is_written_down_soon_and_not_at_every_frame() {
+        let mut settings = Settings::default();
+        let mut keeper = Keeper::new(&settings);
+        assert!(!keeper.due(&settings, 0.0), "nothing had changed, and it was to be written");
+        settings.mark_done("your-first-light");
+        assert!(keeper.due(&settings, 10.0), "a lesson was finished, and that was not written down");
+        assert!(!keeper.due(&settings, 10.1), "one change was written twice");
+        // A border that is dragged changes a width at every frame. It is written once the
+        // time has passed, as it stands then, and not once a frame.
+        settings.list_width = Some(240.0);
+        assert!(!keeper.due(&settings, 10.2));
+        settings.list_width = Some(250.0);
+        assert!(!keeper.due(&settings, 11.9));
+        assert!(keeper.due(&settings, 12.0));
+        assert!(!keeper.due(&settings, 60.0), "nothing changed again, and it was to be written");
     }
 
     #[test]

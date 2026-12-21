@@ -735,8 +735,58 @@ pub fn of(diagnostic: &Diagnostic) -> Option<Help> {
         .code
         .as_deref()
         .and_then(|code| of_code(code, &diagnostic.message))
+        .or_else(|| of_the_linker(diagnostic))
         .or_else(|| of_text(&diagnostic.message))
         .or_else(|| of_text(&diagnostic.rendered))
+}
+
+/// The help for what a linker said, when the last step of a build failed.
+///
+/// The compiler's message is then only "linking with `rust-lld` failed", and what went
+/// wrong stands in the notes under it, in the linker's own words. The message was
+/// looked at first, and it is known: the last step failed. So the notes were never read,
+/// and a program too large for its chip was told that the lines above say why (seen on
+/// 21 December 2026, with a blink for the Blue Pill that held 90 kB of numbers).
+///
+/// Only what a linker writes is looked for, since the notes begin with every word the
+/// linker was handed: `linkall.x` is among them in each build for an ESP32.
+fn of_the_linker(diagnostic: &Diagnostic) -> Option<Help> {
+    if !diagnostic.message.starts_with("linking with") {
+        return None;
+    }
+    let said = diagnostic.rendered.as_str();
+    let has = |part: &str| said.contains(part);
+    let not_found = has("cannot open linker script file") || has("No such file or directory");
+    // A letter that is not one of the plain 26, in the path of a folder.
+    let other_letters = said.chars().any(|letter| !letter.is_ascii() && letter.is_alphabetic());
+    if not_found && other_letters {
+        // Tried on 21 December 2026 with Liyab's home in a folder named `Niño Peña`: a blink
+        // for the ESP32-C3 and one for the RP2040 built, one for the ESP32 did not. The
+        // compiler hands this linker its list in a file, and the linker reads the `ñ` in
+        // it as two other letters.
+        Some(help(
+            "The linker of this chip cannot read the name of a folder",
+            "The pieces of the program lie in a folder whose path has a letter in it that is not one of the plain 26, such as ñ, é or ü: often it is in the name of the person the computer belongs to. The linker of the ESP32, the ESP32-S2 and the ESP32-S3 does not read such a letter, so it did not find what it was handed.",
+            &[
+                "A board with an ESP32-C3, an ESP32-C6, an RP2040 or an STM32 is built with another linker, which reads such letters. A program for one of those builds as things are.",
+                "For this chip, Liyab needs a folder with plain letters in its whole path. Make one, such as C:\\Liyab. Then, in the Start menu, type environment, open Edit environment variables for your account, press New, and give the name LIYAB_HOME the value C:\\Liyab. Close Liyab and open it again.",
+                "Liyab then keeps everything in that folder. Press Get ready once more, and copy your sketches from the folder Liyab in your Documents into C:\\Liyab\\sketches.",
+            ],
+            None,
+        ))
+    } else if has("will not fit in region") || has("overflowed by") {
+        of_text("will not fit in region")
+    } else if has("esp_app_desc") && (has("duplicate symbol") || has("multiple definition")) {
+        of_text("esp_app_desc: duplicate symbol")
+    } else if has("undefined symbol: _stack_start") || has("cannot open linker script file") {
+        of_text("undefined symbol: _stack_start")
+    } else if has("undefined symbol: esp_app_desc") || has("undefined reference to `esp_app_desc") {
+        of_text("undefined symbol: esp_app_desc")
+    } else if has("undefined symbol: ") || has("undefined reference to ") {
+        of_text("undefined symbol")
+    } else {
+        None
+    }
 }
 
 /// Whether a message speaks of a type that is one capital letter, as the types of a generic
@@ -1020,6 +1070,65 @@ mod tests {
         assert_eq!(of(&kinds), of_code("E0308", "mismatched types"));
         // What has no words yet still has none: the card says so, and shows the compiler's.
         assert_eq!(of(&diagnostic(Some("E0999"), "something nobody has put plainly", "error[E0999]: something")), None);
+    }
+
+    #[test]
+    fn what_a_linker_said_is_read_under_the_message() {
+        // What the compiler said of a blink for the Blue Pill with 90 kB of numbers in it,
+        // on 21 December 2026, with the list of what the linker was handed cut short.
+        let too_large = diagnostic(
+            None,
+            "linking with `rust-lld` failed: exit code: 1",
+            "error: linking with `rust-lld` failed: exit code: 1\n  |\n  = note: \"rust-lld\" \"-flavor\" \"gnu\" \"-L\" \"D:\\\\home\\\\target\\\\out\" \"--gc-sections\" \"-Tlink.x\"\n  = note: some arguments are omitted. use `--verbose` to show all linker arguments\n  = note: rust-lld: error: section '.rodata' will not fit in region 'FLASH': overflowed by 31524 bytes\n          rust-lld: error: section '.data' will not fit in region 'FLASH': overflowed by 31532 bytes\n",
+        );
+        assert_eq!(of(&too_large).unwrap().title, "The program is too large for the chip");
+        // A name nothing has: the linker's words for it, not "the last step failed".
+        let no_such_name = diagnostic(
+            None,
+            "linking with `rust-lld` failed: exit code: 1",
+            "error: linking with `rust-lld` failed: exit code: 1\n  = note: \"rust-lld\" \"-Tlink.x\"\n  = note: rust-lld: error: undefined symbol: read_the_sensor\n",
+        );
+        assert_eq!(of(&no_such_name).unwrap().title, "A piece the program needs was never built in");
+        // A blink for the ESP32 with Liyab's home in a folder named with an `ñ`: what the
+        // linker of that chip wrote, with the list cut short.
+        let other_letters = diagnostic(
+            None,
+            "linking with `xtensa-esp32-elf-gcc` failed: exit code: 1",
+            "error: linking with `xtensa-esp32-elf-gcc` failed: exit code: 1\n  |\n  = note: \"xtensa-esp32-elf-gcc\" \"-L\" \"C:\\\\Users\\\\Niño Peña\\\\AppData\\\\Local\\\\Liyab\\\\target\\\\out\" \"-nostartfiles\" \"-Tlinkall.x\"\n  = note: some arguments are omitted. use `--verbose` to show all linker arguments\n  = note: C:/Users/x/.rustup/toolchains/esp/xtensa-esp-elf/bin/ld.exe: cannot open linker script file linkall.x: No such file or directory\n          collect2.exe: error: ld returned 1 exit status\n",
+        );
+        let help = of(&other_letters).unwrap();
+        assert_eq!(help.title, "The linker of this chip cannot read the name of a folder");
+        assert!(help.try_this.iter().any(|step| step.contains("LIYAB_HOME")));
+        // The same words with plain letters in every folder: the file is missing, and that
+        // is said.
+        let plain_letters = diagnostic(
+            None,
+            "linking with `xtensa-esp32-elf-gcc` failed: exit code: 1",
+            "error: linking with `xtensa-esp32-elf-gcc` failed: exit code: 1\n  = note: \"xtensa-esp32-elf-gcc\" \"-L\" \"C:\\\\Liyab\\\\target\\\\out\" \"-Tlinkall.x\"\n  = note: ld.exe: cannot open linker script file linkall.x: No such file or directory\n",
+        );
+        assert_eq!(
+            of(&plain_letters).unwrap().title,
+            "The linker was not told how the chip's memory is laid out"
+        );
+        // The description of the program, written twice: the linker is the one to say so.
+        let twice = diagnostic(
+            None,
+            "linking with `rust-lld` failed: exit code: 1",
+            "error: linking with `rust-lld` failed: exit code: 1\n  = note: \"rust-lld\" \"-Tlinkall.x\"\n  = note: rust-lld: error: duplicate symbol: esp_app_desc\n          >>> defined at main.rs\n",
+        );
+        assert_eq!(of(&twice), of_text("esp_app_desc: duplicate symbol"));
+        assert!(of(&twice).is_some());
+        // A linker that says something nobody has put plainly: the last step failed, as
+        // before, although every build for an ESP32 names `linkall.x` in what it hands over.
+        let unknown = diagnostic(
+            None,
+            "linking with `xtensa-esp32-elf-gcc` failed: exit code: 1",
+            "error: linking with `xtensa-esp32-elf-gcc` failed: exit code: 1\n  = note: \"xtensa-esp32-elf-gcc\" \"-Tlinkall.x\"\n  = note: ld.exe: something went wrong\n",
+        );
+        assert_eq!(
+            of(&unknown).unwrap().title,
+            "The last step, joining the pieces into one program, failed"
+        );
     }
 
     /// One thing the compiler said, with nothing else known of it.

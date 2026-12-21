@@ -235,6 +235,9 @@ impl App {
         let scrolled = egui::ScrollArea::vertical()
             .id_salt(("right", self.side as usize, page))
             .auto_shrink([false, false])
+            // As high as `body`, which may be 40 points, and not the 64 a list that
+            // scrolls takes by itself: the rest of it would lie under the card below.
+            .min_scrolled_height(0.0)
             .show(&mut inner, |ui| {
                 // Keep the question and all short choices together on a small monitor.
                 // The studio returns on the next regular step. Captions and audio stay.
