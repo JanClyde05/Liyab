@@ -1712,8 +1712,9 @@ hours of packaging, certifying and verifying it.
   tile: no options, the intro, a window that fills the screen. Only the certification kit had started it so, and the
   kit says whether it crashed, not what it showed. The sandbox test was given that step on this day: it starts the
   package once from the Start menu, takes pictures of the screen, asks whether it still answers, and asks it to
-  close. Its first run is still to come. *Rule: write down how the first user starts the thing, and test that very
-  way once.*
+  close. Run after noon, it showed the intro, then the window filling a screen of 1076 by 525, lower than any size
+  the scripts had tried (540 at the least), with nothing out of place. *Rule: write down how the first user starts
+  the thing, and test that very way once.*
 - **A trap written in one script is not read when writing the next.** `make-msix.ps1` says in a comment that
   PowerShell names ignore case, so a parameter `$Exe` and a variable `$exe` are one thing. The script that takes the
   Store pictures was written the same night with a switch `-EmptyHome` and a variable `$emptyHome`. The assignment
@@ -1730,8 +1731,9 @@ hours of packaging, certifying and verifying it.
   comment before it cuts a line, no semicolon in a comment.*
 - **Two jobs can each be allowed and still not fit together.** The firmware stage and the Store pictures use the
   same home, and a picture of a build writes the very project folder the verifier builds in. The pictures that build
-  nothing were taken beside the run; the two that build waited for it to end. The sandbox waited for another reason,
-  and in the end did not run again on this day: it asks for 4 GB, and with the owner's model server at 7 to 13 GB, 1
-  to 5 GB were free. The clean-PC test of the day's package is therefore still to come, and the documents say so.
-  *Rule: before starting a second job, name what both write and how much memory is free, not only how busy the
-  processor is. When a test cannot run, write that down where the result would have stood.*
+  nothing were taken beside the run; the two that build waited for it to end. The sandbox waited for another reason:
+  it asks for about 4 GB, and with the owner's model server at 7 to 14 GB, 1 to 5 GB were free all morning. The
+  documents of 09:30 said that the clean-PC test of the day's package was not run, and why. It ran after noon, when
+  the memory was back, and passed. *Rule: before starting a second job, name what both write and how much memory is
+  free, not only how busy the processor is. When a test cannot run, write that down where the result would have
+  stood, and run it as soon as it can.*

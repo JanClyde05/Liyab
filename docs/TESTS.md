@@ -11,7 +11,7 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
-## Release work, 21 December 2026: a full verification, the Store package and its pictures, the certification kit
+## Release work, 21 December 2026: a full verification, the Store package and its pictures, the certification kit, a clean Windows
 
 At 03:15 the owner said: "keep working on this. so we can upload it soon to MS Store". Nothing of the program was
 changed: the source is the one of commit `80eae9a` (Round 19), mark `0bb37f7e...`. What changed is beside it:
@@ -54,17 +54,17 @@ a first start and a test with no network, the Store pictures) and the documents 
   status Running"; refused too for a run that is not there, and for `-Run` with `-Program`. In the package:
   `liyab.exe` (`c26b555b...`, 286 MB), espflash, 194 crates, two fonts, the encoder and the voice model in its
   notices, 29 logos. 275.6 MB as PowerShell counts, SHA-256 `a5574f70...`. Two earlier test packages of the night:
-  one from the first run's program (04:38, the one the kit was run on), one from this run's program made with
+  one from the first run's program (04:38, the one the kit was first run on), one from this run's program made with
   `-Program` (06:51, replaced).
 - **The Windows App Certification Kit, in Windows Sandbox** (`packaging/sandbox-wack.ps1`, kit 10.0.26100.7705, on a
-  clean Windows 10 where the script is an administrator), on the first test package. First run, 04:41 to 04:55:
-  FAIL. Six tests of the metadata of Windows Runtime could not start ("The platform metadata directory does not
-  exist"): the kit alone does not bring that metadata, the SDK does. Second run, 05:01 to 05:14, with four small
-  installers of the SDK beside the kit: **PASS**, 24 tests in 751 s. One optional test does not pass and is not
-  counted by the Store: "Blocked executables", which says that the program starts other programs and so will not
-  work on Windows in S mode. That limit is now in the description. The reports are in
-  `scratch/release/wack-20261221`. **Not run on the package of 09:13,** which holds the same source with the program
-  linked a second time: the sandbox had no memory (below).
+  clean Windows 10 where the script is an administrator). On the first test package, 04:41 to 04:55: FAIL. Six tests
+  of the metadata of Windows Runtime could not start ("The platform metadata directory does not exist"): the kit
+  alone does not bring that metadata, the SDK does. Again on that package, 05:01 to 05:14, with four small
+  installers of the SDK beside the kit: **PASS**, 24 tests in 751 s. **On the package of 09:13, the one of the
+  verified program, 12:16 to 12:25: PASS**, 24 tests in 530 s (`appcert.exe test` ended with 0, `OVERALL_RESULT`
+  PASS). In both passes one optional test does not pass and is not counted by the Store: "Blocked executables",
+  which says that the program starts other programs and so will not work on Windows in S mode. That limit is now in
+  the description. Reports: `scratch/release/wack-20261221-package3` and `scratch/release/wack-20261221`.
 - **The nine pictures of the listing** (`packaging/store-pictures.ps1 -Run 20261221-052245`, 09:11, scenes in
   `packaging/store-scenes`): each 1366 x 768, the program's own picture of its window, worked by the first lines of
   a reviewed script, taken by the program the verification worked. Nine scenes, each ended with 0. Each was looked
@@ -80,6 +80,27 @@ a first start and a test with no network, the Store pictures) and the documents 
   `scratch/release/no-network-host/shots`. And what Tools offers a new computer for the Pico was looked at for the
   notes for certification: "About 180 MB from the internet and 2.0 GB on this computer, in about 8 minutes"; the
   notes had said six.
+- **On a clean Windows, from the package of the verified program** (`packaging/sandbox-test.ps1 -NoTerminal`, 12:31
+  to 12:53; Windows 10.0.19041 in Windows Sandbox, no Rust, no Visual Studio, no Visual C++ runtime, Windows' own
+  software renderer). Installed in 11 s. **The first start, from the Start menu with no options** (a new step of
+  `packaging/sandbox-inside.ps1`; no script had started Liyab this way before): its window after 1.8 s; pictures of
+  the sandbox's whole screen (1076 x 525) at 3, 8, 14 and 24 s show the intro (Lia waves, then writes a blink), then
+  the window filling the screen with her greeting being spoken; the program answered Windows each time, used 67 to
+  77 MB, and when asked to close ended with 0 after 27.6 s. **RP2040-Zero:** Get ready and Verify in 693 s, "It
+  builds, in 17 s. It takes 45 kB of the chip's 2 MB of flash"; its home in the package 1,561 MB (Rust 697, crates
+  110, built 753). **ESP32-C3 SuperMini:** 570 s, "It builds, in 14 s. It takes 62 kB of the chip's 4 MB of flash";
+  the home then 2,425 MB. Nothing in the user's own AppData. Both Liyab runs ended with 0. The computer had 1.1 to
+  2.2 GB free while the sandbox compiled, which is why the first board took 693 s where it took 373 s on 19 December
+  and the card says about 8 minutes. Log and twelve pictures: `scratch/release/clean-pc-20261221`.
+- **On a clean Windows with no network** (`packaging/sandbox-test.ps1 -Offline -Boards pico -MinutesPerBoard 6`,
+  12:57 to 12:58; curl in the sandbox: "Could not resolve host: static.rust-lang.org"). Installed in 16 s. The first
+  start as above: its window after 3.9 s, answering at 3, 8, 14 and 24 s, closed with 0. Get ready for the Raspberry
+  Pi Pico: "Get ready stopped", "Could not fetch https://static.rust-lang.org/... Is the computer online?", curl's
+  own words, "Get ready again". Verify: "Missing: rustup, which installs Rust. Rust is not installed on this
+  computer" and to press Get ready. Liyab ended with 0 after 20 s and had installed nothing. From a terminal outside
+  the package, `liyab-check setup --board pico --yes` (the checker of the verification) ended with 1 after 8 s:
+  "FAILED: Rust 1.95.0 ... Could not fetch ... Is the computer online?", "Not ready". Logs and eight pictures:
+  `scratch/release/clean-pc-20261221-no-network`.
 - **Found by reading Microsoft's own lists against the work** (Store Policies 7.20, the readiness checklist for MSIX
   of November 2026): the version of the package; the encoder, built into the program since Round 16, was in no
   notice; "Arduino" among the search terms, which may not hold the title of another product; and two limits missing
@@ -92,12 +113,11 @@ a first start and a test with no network, the Store pictures) and the documents 
   mended: it is a change to the source. A script of the window cuts a line at a semicolon before it asks whether the
   line is a comment: a comment with a semicolon ended a picture run with "`nothing` is not a command of a script".
   Not mended either, for the same reason. None of the 31 reviewed scripts has such a comment.
-- **Not run.** The clean-PC test of the package of this day in Windows Sandbox (`packaging/sandbox-test.ps1`, which
-  now also starts the package once from the Start menu with no options, and `-Offline`), and the certification kit
-  on that package: the sandbox asks for 4 GB, and 1 to 3 GB were free beside the owner's model server. Get ready and
-  Verify from the package passed in the sandbox on 19 December with the program of that day. Also not run: an upload
-  to a board by a person; the ESP32, S2 and S3 on a clean PC; a computer in S mode; a screen reader; the submission
-  itself, which needs the owner's account. No person has used this build: the scripts worked its window.
+- **Not run.** An upload to a board by a person; the ESP32, S2 and S3 on a clean PC; a computer in S mode; a screen
+  reader; the submission itself, which needs the owner's account; the kit and the clean-PC test on the package with
+  the Store's names, which does not exist yet. No person has used this build: the scripts worked its window. The
+  three tests in the sandbox waited from 09:13 until after noon: the sandbox asks for about 4 GB, and the owner's
+  model server held 10 to 14 GB of the computer's 20 until then.
 
 ## Round 19: every note read and mended, and 2,528 new questions from the course, 20 and 21 December 2026
 

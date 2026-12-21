@@ -16,11 +16,11 @@ driver. Created by Jan Clyde T. Talosig.
 **21 December 2026: verified and packaged for the Microsoft Store, and not in it yet.** The
 program is the one of Round 19, with nothing changed. On that day the full verification passed
 every stage (run `20261221-052245`, with 124 runs of the window at four sizes and 2,904 firmware
-builds for ten boards among them), the Store package was made from the very program that run
-worked, and Microsoft's certification kit passed a package of the same source on a clean
-Windows. The texts and the nine pictures of the listing are ready. What is left is the owner's:
-the account, the name and Submit. One test waits for memory on this computer and is run before
-the upload: the clean-PC test of this day's package.
+builds for ten boards among them), and the Store package was made from the very program that run
+worked. Microsoft's certification kit passed that package on a clean Windows. There it was also
+started from the Start menu as a student starts it, Get ready and Verify worked for two boards,
+and with no network Get ready said why it stopped. The texts and the nine pictures of the
+listing are ready. What is left is the owner's: the account, the name and Submit.
 [docs/RELEASE-0.1.0.md](docs/RELEASE-0.1.0.md) says where each gate stands and what was not run.
 
 16 December 2026, version 0.1.0, course and coaching preview (based on build 15).
@@ -998,8 +998,9 @@ the history of the repository.
   folder of pages for a web server, which the owner asked for, is not there yet.
 - The lessons on a Wi-Fi portal, on a page kept in the program and on WebSocket that the
   owner asked for are not written.
-- The start that fills the screen was not seen: the scripts run the window at a size, off to
-  the side.
+- The start that fills the screen was seen once, on 21 December, as four pictures of a clean
+  Windows in Windows Sandbox whose screen was 1076 by 525: the opening, then the window. No person has
+  watched it, and on this computer the scripts still run the window at a size, off to the side.
 - The drawn Lia has no back and no side view. Pulled sideways she looks and reaches that way.
   She does not turn round.
 - Lia's voice was checked by a speech recognizer, not by an ear. That holds for every answer
@@ -1011,13 +1012,14 @@ the history of the repository.
   the window. It is not a chat and not a language model. Asked what it has no note for, it
   says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.
-- One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, on 19 December, the Store
-  package's Get ready and Verify worked for the RP2040-Zero and the ESP32-C3. That test was not
-  repeated with the package of 21 December. The ESP32, S2 and S3 were not tried on a clean PC:
-  Microsoft's installer needs a person to press Install.
+- One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, on 19 and again on 21
+  December, the Store package's Get ready and Verify worked for the RP2040-Zero and the ESP32-C3. The
+  ESP32, S2 and S3 were not tried on a clean PC: Microsoft's installer needs a person to press
+  Install.
 - It is not in the Microsoft Store yet. Its package is made by `packaging\make-msix.ps1` from the
-  program a full verification worked, and a package of the same source passed Microsoft's
-  certification kit in Windows Sandbox on 21 December (`packaging\sandbox-wack.ps1`). What is left is
+  program a full verification worked. On 21 December that package passed Microsoft's certification
+  kit in Windows Sandbox (`packaging\sandbox-wack.ps1`) and was installed, started from the Start
+  menu and used there, with a network and with none (`packaging\sandbox-test.ps1`). What is left is
   the owner's, in `docs/STORE-SUBMISSION.md`, and where each gate stands is in
   `docs/RELEASE-0.1.0.md`.
 - It is not for Windows in S mode, which runs no program the Store did not bring: the compilers Get

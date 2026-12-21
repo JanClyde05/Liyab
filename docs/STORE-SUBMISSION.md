@@ -14,7 +14,7 @@ screens now and then, so a button may have another name than here: the fields ar
 | 1. Open the developer account | you (an identity document and a selfie) | 15 minutes, then Microsoft's check |
 | 2. Reserve the name "Liyab IDE" | you | 2 minutes |
 | 3. Copy three values into the chat | you | 1 minute |
-| 4. Make the Store package with those values, and test it on a clean Windows | the developer | about an hour, with 4 GB of memory free |
+| 4. Make the Store package with those values, and test it on a clean Windows | the developer | about 50 minutes, with 4 GB of memory free |
 | 5. Say "push", so that the privacy policy has its address | you, then the developer | 1 minute |
 | 6. Fill in the submission and upload the package | you, pasting from STORE-LISTING.md | 20 minutes |
 | 7. Submit for certification | you | Microsoft: up to three business days |
@@ -68,10 +68,11 @@ It is not signed: the Store signs what it publishes. Its version is 1.1.0.0, bec
 no package whose first number is 0. Liyab itself still says 0.1.0. The developer checks that its
 manifest says what Partner Center says, and makes a second copy signed for testing (the same command
 with `-TestSign` and without `-Out`). On that copy, in Windows Sandbox, the developer runs the
-certification kit (`packaging\sandbox-wack.ps1`, about fifteen minutes) and the clean-PC test
+certification kit (`packaging\sandbox-wack.ps1`, about ten minutes) and the clean-PC test
 (`packaging\sandbox-test.ps1`: a first start from the Start menu, Get ready and Verify for two
-boards, then once more with no network, about forty minutes), and only then names the file to
-upload. The sandbox needs 4 GB of memory free: no other heavy work on the computer meanwhile.
+boards, then once more with no network, about thirty minutes), as on 21 December with the test
+package, and only then names the file to upload. The sandbox needs about 4 GB of memory free: no
+other heavy work on the computer meanwhile.
 
 ## 5. The privacy policy needs its address
 
@@ -161,15 +162,15 @@ each gate stands.
 
 | What | Result |
 |---|---|
-| The source | Commit `80eae9a` (Round 19) and the release commit after it, which changes only `docs/`, `packaging/` and `README.md`. Source mark `0bb37f7e...` for both. |
+| The source | Commit `80eae9a` (Round 19) and the two release commits after it, which change only `docs/`, `packaging/` and `README.md`. Source mark `0bb37f7e...` for all three. |
 | Full verification `20261221-052245` | Passed every stage, 05:22 to 09:07: 399 workspace, 29 kit and 64 verifier tests; 401 lessons; 3,101 clips; Lia's contracts and guards; 124 runs of the window at four sizes, 1,816 assertions; 2,904 firmware builds for ten boards. |
 | The program in the package | `liyab.exe`, SHA-256 `c26b555b2aabaea95eea5df6a44b3f896c2178729eab73ca8ae633f465bae04c`: the very file the window stage of that run worked. `make-msix.ps1 -Run` refuses any other. |
 | Lia | The checker of that run gives the 2,528 questions of Round 19 the replies that were graded, byte for byte. |
 | A clean checkout | The 968 tracked files of `80eae9a` build, without her voice and encoder, which are not in Git. |
 | The package | Version 1.1.0.0 (the Store takes no first number 0). Test-signed copy of 09:13: 275.6 MB, SHA-256 `a5574f70...`. The one to upload is made in step 4, with the Store's names. |
-| Windows App Certification Kit | **PASS**, 24 tests, on a clean Windows 10 in Windows Sandbox (05:01 to 05:14), on a test package of the same source. Only the optional "Blocked executables" does not pass: S mode, which the description names. Run again in step 4 on the package with the Store's names. |
-| On a clean Windows, from the package | 19 December, with the package of that day: installed, Get ready and Verify for the RP2040-Zero and the ESP32-C3 SuperMini. **Not repeated on 21 December:** the sandbox had no memory beside the owner's model server. It runs in step 4, with a first start from the Start menu and a test with no network. |
-| With nothing to fetch | On this computer, with every request sent to a closed port: Get ready says why it stopped and offers to try again, Verify says what is missing, Lia still answers. |
+| Windows App Certification Kit | **PASS**, 24 tests, on a clean Windows 10 in Windows Sandbox, on the test-signed copy of 09:13 (12:16 to 12:25), and before that on the night's first test package (05:01 to 05:14). Only the optional "Blocked executables" does not pass: S mode, which the description names. Run again in step 4 on the package with the Store's names. |
+| On a clean Windows, from the package | 21 December, 12:31 to 12:53, Windows Sandbox: installed in 11 s; started from the Start menu with no options, the intro plays, the window fills the screen, the program answers Windows throughout and closes when asked; Get ready and Verify for the RP2040-Zero ("It builds, in 17 s") and the ESP32-C3 SuperMini ("It builds, in 14 s"). First done on 19 December with the package of that day. |
+| With no network | 21 December, 12:57, Windows Sandbox with no network: the same first start; Get ready says "Could not fetch ... Is the computer online?" and offers "Get ready again"; Verify says what is missing; the program ends when asked. The same on this computer with every request sent to a closed port, where Lia also still answered. |
 | The pictures | Nine, 1366 x 768, the program's own, taken by the program of that run. Each was looked at. |
 | Not run | The five checks of step 7. The ESP32, S2 and S3 on a clean PC. A computer in S mode. A screen reader. A second grader for Lia's answers. |
 

@@ -1,24 +1,25 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 21 December 2026, 09:28: not released, and nearly everything that needs no hand of the owner's is done.**
-At 03:15 the owner said: "keep working on this. so we can upload it soon to MS Store". It is taken as his word that
+**Status, 21 December 2026, 13:09: not released, and everything that needs no hand of the owner's is done.** At
+03:15 the owner said: "keep working on this. so we can upload it soon to MS Store". It is taken as his word that
 v0.1.0 goes to the Store with Lia as Round 19 left her (Gate 4). Since then, with nothing of the program changed:
 
-- a clean checkout of the commit of Round 19 builds, and the release commit adds no file a build reads (Gate 6);
+- a clean checkout of the commit of Round 19 builds, and the release commits add no file a build reads (Gate 6);
 - the full verification `20261221-052245` passed every stage on this source, in 3 hours 45 minutes: 124 runs of
   the window at four sizes with 1,816 assertions, and 2,904 firmware builds for ten boards among them (Gate 6);
 - the Store package is made from the very program that run worked, as version 1.1.0.0, because the Store takes no
   package whose first number is 0 (Gate 2);
-- the Windows App Certification Kit passed a test package of the same source on a clean Windows (Gate 2);
+- the Windows App Certification Kit passed that package on a clean Windows: 24 tests (Gate 2);
+- on a clean Windows, from that package: started from the Start menu as a student starts it, the intro plays and
+  the window fills the screen; Get ready and Verify work for the RP2040-Zero and the ESP32-C3 SuperMini; and with
+  no network Get ready says why it stopped and the program goes on working (Gates 1 and 2);
 - the listing is ready to paste, with nine pictures, and the owner has his list of what to click, in order
   ([STORE-LISTING.md](STORE-LISTING.md), [STORE-SUBMISSION.md](STORE-SUBMISSION.md), Gate 3).
 
-**Not run on this day, and why.** The clean-PC test of this package in Windows Sandbox: its first start from the
-Start menu, Get ready and Verify for two boards, and Get ready with no network. The sandbox asks for 4 GB, and the
-owner's own model server held 10 to 13 GB of the computer's 20 beside this work, so 1 to 3 GB were free. Get ready
-and Verify from the package passed there on 19 December, and nothing of them was changed since. The scripts are
-ready (`packaging/sandbox-test.ps1`), and they run before the upload, with the certification kit on the package
-that carries the Store's names.
+![The first start from the Start menu on a clean Windows: the intro](pictures/release-first-start-intro.png)
+
+The three tests on a clean Windows waited until after noon. Windows Sandbox asks for about 4 GB, and through the
+morning the owner's own model server held 10 to 14 GB of the computer's 20.
 
 What is left is the owner's: the developer account and the name in Partner Center, three values copied back, the
 word to push, the five checks of Gate 5, and Submit. What was not done at all, and is said in the listing or below:
@@ -34,9 +35,10 @@ and the [readiness checklist](https://learn.microsoft.com/windows/apps/publish/s
 ## Gate 1. From install to a blinking board, with no terminal (the largest gap)
 
 **Status, 19 December 2026, 08:00: built and proven, on this computer with the owner's Rust and
-Visual Studio hidden, and on a clean Windows in Windows Sandbox, from the Store package. Left: the
-ESP32, S2 and S3 on a clean PC (Microsoft's installer needs a person to press Install), a person's
-upload to the two owned boards, probe-rs for STM32 upload.**
+Visual Studio hidden, and on a clean Windows in Windows Sandbox, from the Store package. Proven
+there again on 21 December with the package of the release, with its first start and with no
+network. Left: the ESP32, S2 and S3 on a clean PC (Microsoft's installer needs a person to press
+Install), a person's upload to the two owned boards, probe-rs for STM32 upload.**
 
 - **What a student sees.** Tools shows a card, "Get this computer ready for the <board>", whenever
   something the board needs to build is missing (`crates/liyab-app/src/ui_ready.rs`). It lists each
@@ -118,24 +120,39 @@ upload to the two owned boards, probe-rs for STM32 upload.**
     folder (`crates/liyab-core/src/paths.rs`). Also found: a stopped Get ready showed its reason
     below the steps, off a small screen; it now shows it first, and every line of Get ready goes to
     Output.
-- **When nothing can be fetched (21 December, on this computer,
-  `scratch/release/no-network-host.ps1`).** The program the full verification worked, an empty home,
-  the owner's Rust hidden, and every request sent to a closed port, so that each fetch fails at
-  once, as with no network. Get ready stopped after two seconds and said so on its card: "Get ready
-  stopped", "Could not fetch https://static.rust-lang.org/... Is the computer online?", then what
-  curl said, the step marked "stopped here" and a button "Get ready again". Verify then said "Rust
-  is not installed on this computer" and "Press Get ready in the Tools list on the left", Lia
-  answered a question, and the program ended as it was asked to. One blemish, left for the next
-  version: before curl's own words the card shows the marks of its progress bar. The same on a clean
-  Windows with no network at all is written (`packaging/sandbox-test.ps1 -Offline`) and was not
-  run: the status at the top says why.
+- **On a clean PC again (Windows Sandbox, 21 December, 12:31 to 12:53), from package 1.1.0.0 with
+  the program the full verification worked.** No Rust, no Visual Studio, no Visual C++ runtime, no
+  graphics driver; installed in 11 s. *First start, from the Start menu with no options, as a
+  student starts it* (the scripts never went this way before): its window after 1.8 s, the intro,
+  then the window filling the sandbox's screen of 1076 x 525 with Lia saying her greeting; it
+  answered Windows at 3, 8, 14 and 24 s, and closed with 0 when asked. *RP2040-Zero:* Get ready,
+  then Verify: "It builds, in 17 s", 45 kB of 2 MB; 693 s in all, on a computer short of memory (the
+  card says about 8 minutes; it was 373 s on 19 December). *ESP32-C3 SuperMini:* "It builds, in 14
+  s", 62 kB of 4 MB; 570 s in all. Liyab's home was inside the package (2.4 GB after both boards)
+  and nothing in the user's own AppData. Log and pictures: `scratch/release/clean-pc-20261221`.
+
+  ![From the package on a clean Windows: Get ready, then Verify, for the RP2040-Zero](pictures/release-clean-pc-built.png)
+
+- **When nothing can be fetched (21 December).** *On a clean Windows with no network at all*
+  (`packaging/sandbox-test.ps1 -Offline`, 12:57): the package installed, the first start went as
+  with a network (its window after 3.9 s, answering throughout, closed with 0), and Get ready for
+  the Raspberry Pi Pico stopped after six seconds and said so on its card: "Get ready stopped",
+  "Could not fetch https://static.rust-lang.org/... Is the computer online?", then what curl said
+  ("Could not resolve host"), and a button "Get ready again". Verify then said "Rust is not
+  installed on this computer" and "Press Get ready in the Tools list on the left". The program ended
+  as it was asked to, 20 s after its start. From a terminal the same: `liyab-check setup` ended with
+  "Not ready" and the same reason. *On this computer* the same had been seen in the morning with
+  every request sent to a closed port (`scratch/release/no-network-host.ps1`), and there Lia also
+  answered a question afterwards. One blemish, left for the next version: before curl's own words
+  the card shows the marks of its progress bar. Logs and pictures:
+  `scratch/release/clean-pc-20261221-no-network`.
+
+  ![With no network: Get ready says why it stopped](pictures/release-no-network.png)
+
 - **Done since 19 December:** every example, lesson and recipe built with the lock files in place,
   in the full verifications `20261219-095704` and `20261221-052245` (2,904 compiler cases in the
   second).
 - **Left for Gate 1.**
-  - The clean-PC test again, with the package of 21 December (version 1.1.0.0, the Lia of Round
-    19): its first start from the Start menu, Get ready and Verify for two boards, and Get ready
-    with no network. Written, and waiting for memory for the sandbox.
   - The ESP32, S2 and S3 on a clean PC: Microsoft's installer opens its own window there, and
     someone has to press Install in it, so this test needs the owner beside the sandbox.
   - A person uploads to the RP2040-Zero and the ESP32-C3 SuperMini (never the thesis ESP32-S3).
@@ -143,9 +160,9 @@ upload to the two owned boards, probe-rs for STM32 upload.**
 
 ## Gate 2. A Store package
 
-**Status, 21 December 2026: made from the program the verification worked. The Windows App Certification Kit
-passed a package of the same source on a clean Windows. Left: the clean-PC test of this package, and the identity
-from Partner Center.**
+**Status, 21 December 2026: made from the program the verification worked, passed by the Windows App
+Certification Kit on a clean Windows, and installed, started and used there. Left: the identity from Partner
+Center.**
 
 - **Choice: MSIX.** Microsoft signs MSIX packages and hosts them for free. An EXE or MSI installer would need a paid
   code-signing certificate from a trusted authority, a versioned download URL on our own server and a silent install
@@ -174,26 +191,27 @@ from Partner Center.**
 - **Test signing.** `-TestSign` signs a copy with a certificate made in the current user's store, for test computers
   only; the Store signs the real one.
 - **The Windows App Certification Kit** (10.0.26100.7705), in Windows Sandbox, a clean Windows 10 where the script
-  is an administrator (`packaging/sandbox-wack.ps1`, 21 December). First run, 04:41 to 04:55: FAIL, for a reason
-  that had nothing to do with Liyab. Six tests read the metadata of Windows Runtime, which the SDK brings and the
-  kit alone does not ("The platform metadata directory does not exist"). Second run, 05:01 to 05:14, with four small
-  installers of the SDK beside the kit: **PASS**, 24 tests in 751 s. One optional test does not pass and is not
-  counted: "Blocked executables", which says that the program starts other programs and so will not work on Windows
-  in S mode. That limit is in the description. **What it was run on:** the first test package of that night, made
-  from the program of full run `20261221-033356` (`b55b3faf...`). The package of the run that passed (`c26b555b...`)
-  is the same source, manifest, logos and notices, with the program linked a second time. The kit was not run on
-  that one, for want of memory for the sandbox (the status at the top says why). It runs again on the package that
-  carries the Store's names, before the upload. Reports: `scratch/release/wack-20261221`.
-- **Proven on a clean Windows on 19 December,** with the package of that day (0.1.0.0, the program of `c090a69`):
-  installed in Windows Sandbox in 12 to 43 s, started by its alias, Get ready and Verify for two boards (Gate 1
-  above). What Get ready installs is in the package's own folder, so uninstalling removes it. **Not repeated on 21
-  December** with package 1.1.0.0. The script is ready and now also starts the package once from the Start menu with
-  no options, as a student and a tester of the Store do: pictures of the screen, whether the program answers,
-  whether it closes when asked (`packaging/sandbox-test.ps1`). It waits for memory for the sandbox.
-- **Left for Gate 2.** First, the clean-PC test and the certification kit on the package of the verified program:
-  about an hour in the sandbox, once it can have its memory. Then the identity: the three values of the Product
-  identity page of Partner Center, once the name is reserved. The package is made again with them, not test-signed,
-  and uploaded ([STORE-SUBMISSION.md](STORE-SUBMISSION.md), steps 3 and 4).
+  is an administrator (`packaging/sandbox-wack.ps1`, 21 December). **On the package of the verified program**
+  (`a5574f70...`, program `c26b555b...`), 12:16 to 12:25: **PASS**, 24 tests in 530 s. One optional test does not
+  pass and is not counted: "Blocked executables", which says that the program starts other programs and so will not
+  work on Windows in S mode. That limit is in the description. Two runs before it, on the night's first test package
+  (the same source, the program of full run `20261221-033356`): 04:41, FAIL, for a reason that had nothing to do
+  with Liyab, because six tests read the metadata of Windows Runtime, which the SDK brings and the kit alone does
+  not ("The platform metadata directory does not exist"); and 05:01, with four small installers of the SDK beside
+  the kit, PASS, 24 tests in 751 s. The kit runs once more on the package that carries the Store's names, before the
+  upload. Reports: `scratch/release/wack-20261221-package3` and `scratch/release/wack-20261221`.
+- **Proven on a clean Windows** (`packaging/sandbox-test.ps1`, 21 December, package 1.1.0.0): installed in Windows
+  Sandbox in 11 to 16 s; started from the Start menu with no options, as a student and a tester of the Store start
+  it, where the intro plays, the window fills the screen, the program answers Windows throughout and closes when
+  asked; Get ready and Verify for two boards; and the same start and an honest stop of Get ready with no network
+  (Gate 1 above has the numbers). What Get ready installs is in the package's own folder, so uninstalling removes
+  it. First proven so on 19 December with the package of that day.
+
+  ![The window after the intro, on the first start from the Start menu on a clean Windows](pictures/release-first-start-window.png)
+
+- **Left for Gate 2.** The identity: the three values of the Product identity page of Partner Center, once the name
+  is reserved. The package is made again with them, not test-signed, a test-signed copy goes through the kit and the
+  clean-PC test once more, and the package is uploaded ([STORE-SUBMISSION.md](STORE-SUBMISSION.md), steps 3 and 4).
 
 ## Gate 3. Store listing and policies
 
@@ -233,7 +251,7 @@ for MSIX packages against the draft:
 | 10.1.3 search terms | Seven, none the title of another product. "Rust" is the first word of a game's title in the Store; the listing says what to write if certification objects. |
 | 10.3 testable | The notes for certification: six steps a tester can do with no board and no account. |
 | 10.4.1 tell the student when the PC cannot run it | The package installs only on Windows 10 1809 or later. With no graphics card that has Direct3D 12, the window is drawn by Windows' own software renderer, as it was in the sandbox. A message at start for a computer where even that fails is not written. |
-| 10.4.2 start promptly, stay responsive, also with no network | The window stage of the full verification: 124 runs, none hung. The certification kit started the package on a clean Windows, and it passed. With nothing to fetch, Get ready stops in two seconds, says why and offers to try again, and the program goes on working: seen on 21 December on this computer, with every request sent to a closed port. On a clean Windows with no network at all the test is written and was not run. |
+| 10.4.2 start promptly, stay responsive, also with no network | The window stage of the full verification: 124 runs, none hung. On a clean Windows, started from the Start menu, the package shows its window in two to four seconds, answers Windows throughout and closes when asked, with a network and with none. With no network Get ready stops in six seconds, says why and offers to try again, and the program goes on working (21 December, Windows Sandbox). The certification kit passed. |
 | 10.6 capabilities | `runFullTrust` only, with its reason in the submission. |
 | 10.7 localization | English only, the program and the listing. |
 | 10.14 account type | An individual account: one developer working on his own, under his own name, and nothing is sold. |
@@ -396,16 +414,17 @@ where their facts come from).
 **Status, 21 December 2026: the commit is verified and tagged on this computer, and not pushed.**
 
 - **The commits.** Rounds 7 to 19 and Gates 1 to 3 are on the branch `curriculum-and-lia`. Round 19 is `80eae9a`.
-  The release work of 21 December is the commit after it, the one that holds this document: the packaging (the
-  version of the package, `-Run`, the notice of the encoder, the scripts for the certification kit, for the first
-  start and for the test with no network, the scenes of the Store pictures) and the documents of the listing. It
-  changes nothing of the program: the source mark of the verifier is the same before and after, `0bb37f7e...`, and
-  beside `80eae9a` it touches only `docs/`, `packaging/` and `README.md`.
+  The release work of 21 December is the two commits after it. `d147409` holds the packaging (the version of the
+  package, `-Run`, the notice of the encoder, the scripts for the certification kit, for the first start and for the
+  test with no network, the scenes of the Store pictures) and the documents of the listing. The one that holds this
+  document adds what the three tests in the sandbox showed that afternoon. Neither changes anything of the program:
+  the source mark of the verifier is the same before and after, `0bb37f7e...`, and beside `80eae9a` they touch only
+  `docs/`, `packaging/` and `README.md`.
 - **A clean checkout builds** (`scratch/release/clean-checkout.ps1`, 21 December, 03:21 to 03:31): the 968 tracked
   files of `80eae9a` and nothing else, the workspace in 8 min 1 s and the seven lock tests in 1 min 25 s. Without
   Lia's voice and without her encoder, which are not in Git by design: the repository alone builds a Liyab that says
   so (`liyab --version`), and `packaging/make-msix.ps1` refuses to package it. The Store package is made on the
-  developer's computer, from the program the full verification worked. The release commit was not built again from a
+  developer's computer, from the program the full verification worked. The release commits were not built again from a
   clean checkout: no file that a build reads differs.
 - **The full verification on this source:** run `20261221-052245`, 05:22 to 09:07, passed every stage. Host: 399
   workspace, 29 kit and 64 verifier tests (8.5 min). Course: 401 lessons, 384 quizzes, 2,886 programs parsed.
@@ -419,8 +438,8 @@ where their facts come from).
   try the certification kit first. Resumed, it would have built the program again and begun again (Gate 2), so a new
   run was started.
 - **`main` and the tag.** The commit that holds this document is the release commit. `main` is moved forward to it
-  (a fast-forward: nothing is merged by hand) and it is tagged `v0.1.0`, both on this computer only. Nothing is
-  pushed: the owner says when.
+  (a fast-forward: nothing is merged by hand) and it is tagged `v0.1.0`, both on this computer only. The tag stood
+  on `d147409` from the morning until this commit was made. Nothing is pushed: the owner says when.
 - **What the verifier still prints.** Every run ends with "v0.1.0: HELD", also this one. That is by design. The
   checks it can count ask that none of the 628 field answers of Rounds 9 to 13 be off the point, and seven are (1,
   1, 4, 1 and 0). Its last reason is always the same: finite tests cannot guarantee every future answer. A technical
@@ -434,9 +453,9 @@ In this order; [STORE-SUBMISSION.md](STORE-SUBMISSION.md) says what to click.
 1. Open the developer account (free for an individual, with an identity document and a selfie) and reserve the
    name "Liyab IDE".
 2. Copy the three values of the Product identity page into the chat. The developer then makes the package for the
-   Store with them, from the same program, and tests a copy of it on a clean Windows: the certification kit, and
-   the clean-PC test that is still owed. That takes about an hour and 4 GB of free memory, so no other heavy job
-   should run on the computer meanwhile.
+   Store with them, from the same program, and tests a copy of it on a clean Windows as on 21 December: the
+   certification kit and the clean-PC test. That takes about an hour and 4 GB of free memory, so no other heavy
+   job should run on the computer meanwhile.
 3. Say "push". GitHub then has the commit, the tag `v0.1.0` and the privacy policy at its public address.
 4. The five checks of Gate 5.
 5. Fill in the submission from [STORE-LISTING.md](STORE-LISTING.md), upload the package and press Submit for
@@ -454,15 +473,16 @@ December).
 Done, in the order it was done: Gates 1 to 3 as far as this computer allows (19 December); Rounds 14 to 19 for
 Gate 4 (19 to 21 December); the owner's word (21 December, 03:15); then, the same night and morning, the clean
 checkout, the certification kit on a first package, the full verification, the package from its program, the
-listing and its pictures, the commit and the tag.
+listing and its pictures, a commit and the tag; and after noon, when the computer had its memory back, the
+certification kit on that package, the clean-PC test with its first start, and the test with no network.
 
 Next, with the owner: the account and the name; the three values; the package for the Store, and on a test-signed
-copy of it the certification kit and the clean-PC test, which is still owed for this day's package; the push; Gate
-5; the submission. Microsoft says certification can take up to three business days. If the computer has 4 GB free
-before the owner comes back, the clean-PC test of the test package is run first.
+copy of it the certification kit and the clean-PC test once more; the push; Gate 5; the submission. Microsoft says
+certification can take up to three business days.
 
 After the release, for 0.1.1 or 0.2.0: the build script that makes every build a new program (`build.rs` watches a
 file that is not there); a second grader for Lia and questions from classmates; the nine misses of study 29 and
 more notes for what she sets aside; a message at start for a computer whose graphics cannot draw the window;
 probe-rs for STM32 upload; the ESP32, S2 and S3 on a clean PC; a screen reader; poster and box art for the Store,
-drawn by the code; and whether an upload should try a port a second time (the test record of Round 19).
+drawn by the code; the marks of curl's progress bar in the reason Get ready gives when it stops; and whether an
+upload should try a port a second time (the test record of Round 19).
