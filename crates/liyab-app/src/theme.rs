@@ -83,6 +83,7 @@ pub fn radius(points: u8) -> CornerRadius {
 }
 
 /// Sets the typefaces and the look of every control. Called once, when the window opens.
+/// The look is the same whether Windows is set to dark or to light.
 pub fn apply(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     let files: [(&str, &'static [u8]); 6] = [
@@ -145,7 +146,7 @@ pub fn apply(ctx: &egui::Context) {
     );
     ctx.set_fonts(fonts);
 
-    let mut style = (*ctx.style()).clone();
+    let mut style = (*ctx.style_of(egui::Theme::Dark)).clone();
     style.text_styles = [
         (TextStyle::Heading, heading(18.0)),
         (TextStyle::Body, body(13.0)),
@@ -229,7 +230,13 @@ pub fn apply(ctx: &egui::Context) {
     visuals.widgets.open.bg_stroke = none;
     visuals.widgets.open.corner_radius = round;
 
-    ctx.set_style(style);
+    // Liyab has one look. egui keeps a style for a system set to dark and one for a system set
+    // to light, and follows the system by itself: on a Windows set to light, as Windows comes,
+    // it took its own light style from the first frame on, and every control it draws from the
+    // style (a check box, a menu, a text field) came out pale and white on the dark panels.
+    ctx.set_theme(egui::ThemePreference::Dark);
+    ctx.set_style_of(egui::Theme::Dark, style.clone());
+    ctx.set_style_of(egui::Theme::Light, style);
 }
 
 #[cfg(test)]
@@ -269,6 +276,39 @@ mod tests {
             (light(b), light(a))
         };
         (high + 0.05) / (low + 0.05)
+    }
+
+    #[test]
+    fn a_windows_set_to_light_gets_the_same_look() {
+        // Windows comes set to light. egui keeps a style for a dark system and one for a light
+        // system and follows the system: Liyab's look was only its dark one, and from the first
+        // frame on such a computer egui drew its own light controls on Liyab's dark panels.
+        let ctx = egui::Context::default();
+        apply(&ctx);
+        let wanted = ctx.style_of(egui::Theme::Dark);
+        let systems = [
+            None,
+            Some(egui::Theme::Light),
+            Some(egui::Theme::Dark),
+            Some(egui::Theme::Light),
+        ];
+        for system in systems {
+            let input = egui::RawInput {
+                system_theme: system,
+                ..Default::default()
+            };
+            let _ = ctx.run(input, |ctx| {
+                assert_eq!(ctx.theme(), egui::Theme::Dark, "system {system:?}");
+                let style = ctx.style();
+                assert_eq!(style.visuals.panel_fill, PANEL, "system {system:?}");
+                assert_eq!(style.visuals.widgets.inactive.bg_fill, PANEL_RAISED);
+                assert_eq!(style.visuals.widgets.inactive.fg_stroke.color, TEXT);
+                assert_eq!(style.spacing.interact_size.y, 26.0);
+                assert!(*style == *wanted, "system {system:?}");
+            });
+        }
+        // Whatever asks for the light style by its name is given the same one.
+        assert!(*ctx.style_of(egui::Theme::Light) == *wanted);
     }
 
     #[test]
