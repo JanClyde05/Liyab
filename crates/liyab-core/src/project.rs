@@ -11,7 +11,7 @@
 //! opens it: the step from Liyab to working without it.
 
 use crate::boards::{pin_number, Board, Family, PinKind};
-use crate::paths::{file_name, Paths};
+use crate::paths::{package_name, Paths};
 use crate::toolchain::Found;
 use std::path::PathBuf;
 
@@ -227,28 +227,29 @@ impl Library {
             return sketch.to_owned();
         }
         // Keep inner crate attributes and documentation ahead of all imports.
-        let offset = syn::parse_file(sketch)
-            .ok()
-            .and_then(|file| {
-                file.items.first().map(|i| {
-                    use syn::spanned::Spanned;
-                    sketch
-                        .split_inclusive('\n')
-                        .take(i.span().start().line.saturating_sub(1))
-                        .map(str::len)
-                        .sum::<usize>()
-                })
-            })
-            .unwrap_or_else(|| {
+        // The sketch is read where there is room for it (`room`). One that is not read
+        // there is gone through by its lines, as one that is not Rust at the moment is.
+        let offset = crate::room::read(sketch, |file| {
+            file.items.first().map(|i| {
+                use syn::spanned::Spanned;
                 sketch
                     .split_inclusive('\n')
-                    .take_while(|line| {
-                        let s = line.trim_start();
-                        s.starts_with("//") || s.starts_with("#!") || s.is_empty()
-                    })
+                    .take(i.span().start().line.saturating_sub(1))
                     .map(str::len)
-                    .sum()
-            });
+                    .sum::<usize>()
+            })
+        })
+        .flatten()
+        .unwrap_or_else(|| {
+            sketch
+                .split_inclusive('\n')
+                .take_while(|line| {
+                    let s = line.trim_start();
+                    s.starts_with("//") || s.starts_with("#!") || s.is_empty()
+                })
+                .map(str::len)
+                .sum()
+        });
         let (a, b) = sketch.split_at(offset);
         let nl = if sketch.contains("\r\n") {
             "\r\n"
@@ -1625,7 +1626,7 @@ pub fn write(
     if !board.can_build() {
         return Err(format!("{}: {}", board.name, board.lacks));
     }
-    let package = file_name(sketch_name);
+    let package = package_name(sketch_name);
     let dir = paths.build_dir(board.id, sketch_name);
     let (pack, mut files) = match board.family {
         Family::EspRiscv | Family::EspXtensa => (
@@ -1760,6 +1761,24 @@ mod tests {
         // The pin that carries what a sketch prints is not one a sketch may take.
         assert!(!kit_pins(blue).contains(&9) && kit_pins(blue).contains(&28));
         assert!(has_kit(blue) && stm_config(black).contains("thumbv7em-none-eabihf"));
+    }
+
+    #[test]
+    fn a_library_is_added_to_a_sketch_that_is_not_read_as_rust() {
+        // Nested deeper than is read (`room`): the line is put in by the lines of the
+        // sketch, under what stands at its top, and taken out again the same way.
+        let deep = format!(
+            "//! Deep\n#![no_std]\n#![no_main]\nfn main() {{ let _x = {}1{}; }}\n",
+            "(".repeat(400),
+            ")".repeat(400)
+        );
+        assert!(!crate::room::fits(&deep));
+        for lib in LIBRARIES {
+            let changed = lib.toggle(&deep);
+            assert!(lib.added(&changed), "{}", lib.name);
+            assert!(changed.starts_with("//! Deep\n#![no_std]\n#![no_main]\nuse "), "{}", lib.name);
+            assert_eq!(lib.toggle(&changed), deep, "{}", lib.name);
+        }
     }
 
     #[test]

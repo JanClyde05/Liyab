@@ -641,21 +641,52 @@ impl App {
                 let ui = &mut inside;
                 ui.set_clip_rect(place);
                 // The head: the word, what it is, where it is, and what can be done.
+                //
+                // What can be done is given its room first, from the right, and the words
+                // at the left take what is left and end in "…" where that is too little.
+                // It used to be laid out from the left, and what did not fit was cut off:
+                // in a window of 960 points the cross that puts the panel away was out of
+                // sight, and "Ask Lia" was "Ask L" (seen on 21 December 2026). Where even
+                // the buttons with their words leave the word no room, they are pictures,
+                // and say what they do when the pointer rests on them.
                 ui.horizontal(|ui| {
                     ui.set_height(26.0);
+                    let room = ui.available_width();
+                    let gap = ui.spacing().item_spacing.x;
+                    let line_to_go_to = definition
+                        .as_ref()
+                        .filter(|definition| definition.in_the_sketch())
+                        .map(|definition| definition.line);
+                    let go_label = line_to_go_to.map(|line| format!("Go to line {line}"));
+                    let width_of_buttons = |ui: &Ui, with_words: bool| -> f32 {
+                        let word_of = |words: &str| if with_words { words.to_string() } else { String::new() };
+                        let mut wide = 20.0 + gap + widgets::button_width(ui, true, &word_of("Ask Lia"));
+                        if let Some(label) = &go_label {
+                            wide += gap + widgets::button_width(ui, true, &word_of(label));
+                        }
+                        if depth > 1 {
+                            wide += gap + widgets::button_width(ui, true, &word_of("Back"));
+                        }
+                        wide
+                    };
+                    let word_font = theme::mono_medium(13.0);
+                    let word_wide = widgets::text_width(ui, &word, word_font.clone());
+                    let with_words = 16.0 + gap + word_wide.min(150.0) + gap + width_of_buttons(ui, true) <= room;
+                    let at_the_right = width_of_buttons(ui, with_words);
+                    let at_the_left = (room - 16.0 - gap - at_the_right - gap).max(24.0);
+
                     let (mark, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
                     icons::paint(ui.painter(), mark.shrink(1.0), Icon::Code, theme::EMBER);
-                    ui.label(
-                        egui::RichText::new(&word)
-                            .font(theme::mono_medium(13.0))
-                            .color(theme::TEXT),
-                    );
+                    let name = widgets::one_line(ui, &word, word_font, theme::TEXT, at_the_left);
+                    let name_wide = name.size().x;
+                    ui.add(egui::Label::new(name).selectable(false));
                     if let Some(definition) = &definition {
-                        ui.label(
-                            egui::RichText::new(format!("{}, {}", definition.what(), definition.place()))
-                                .font(theme::body(12.0))
-                                .color(theme::TEXT_DIM),
-                        );
+                        let rest = at_the_left - name_wide - gap;
+                        if rest >= 48.0 {
+                            let says = format!("{}, {}", definition.what(), definition.place());
+                            let says = widgets::one_line(ui, &says, theme::body(12.0), theme::TEXT_DIM, rest);
+                            ui.add(egui::Label::new(says).selectable(false));
+                        }
                     }
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         let (cross, pressed) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::click());
@@ -667,16 +698,26 @@ impl App {
                         {
                             close = true;
                         }
-                        if widgets::button(ui, Some(Icon::Chat), "Ask Lia", Look::Quiet, true).clicked() {
+                        // A button with its words, or the picture alone with the words
+                        // for the pointer.
+                        let press = |ui: &mut Ui, icon: Icon, words: &str| -> bool {
+                            if with_words {
+                                widgets::button(ui, Some(icon), words, Look::Quiet, true).clicked()
+                            } else {
+                                widgets::button(ui, Some(icon), "", Look::Quiet, true)
+                                    .on_hover_text(words)
+                                    .clicked()
+                            }
+                        };
+                        if press(ui, Icon::Chat, "Ask Lia") {
                             ask = true;
                         }
-                        if let Some(definition) = definition.as_ref().filter(|definition| definition.in_the_sketch()) {
-                            let label = format!("Go to line {}", definition.line);
-                            if widgets::button(ui, Some(Icon::Link), &label, Look::Quiet, true).clicked() {
-                                go_to = Some(definition.line);
+                        if let (Some(line), Some(label)) = (line_to_go_to, &go_label) {
+                            if press(ui, Icon::Link, label) {
+                                go_to = Some(line);
                             }
                         }
-                        if depth > 1 && widgets::button(ui, Some(Icon::Back), "Back", Look::Quiet, true).clicked() {
+                        if depth > 1 && press(ui, Icon::Back, "Back") {
                             back = true;
                         }
                     });

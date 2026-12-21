@@ -338,6 +338,8 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
 pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
+    // What the compiler says first, with or without the word it puts before it.
+    let begins = |part: &str| text.strip_prefix("error: ").unwrap_or(text).starts_with(part);
     Some(if has("still holds a placeholder") {
         // Liyab's own refusal (`placeholders.rs`): an upload was asked for, and the sketch
         // still says YOUR_WIFI_NAME where the name of a network goes.
@@ -405,6 +407,108 @@ pub fn of_text(text: &str) -> Option<Help> {
             "A chip has no operating system, so the big standard library `std` does not exist for it.",
             &["Begin the sketch with `#![no_std]` and `#![no_main]`.", "If `core` is missing, the part of Rust for this chip is not installed: see Tools."],
             None,
+        )
+    } else if begins("expected `;`") {
+        // The slips of typing. The compiler has no number for most of them, and until 21
+        // December 2026 Lia had no words: a sketch with a quotation mark left open, or a
+        // bracket, got "I have no plain words for this one yet". They are the first
+        // errors anyone makes.
+        help(
+            "A semicolon is missing",
+            "In Rust a statement ends with a semicolon, as a sentence ends with a full stop. The compiler read on past the end and met something that cannot follow.",
+            &["Put `;` at the end of the line before the mark. The mark is where the compiler noticed, and that is often one line late."],
+            Some("when-it-goes-red"),
+        )
+    } else if has("unclosed delimiter") {
+        help(
+            "A bracket is opened and never closed",
+            "Every `{`, `(` and `[` has a partner that closes it. One of them has none, so the compiler came to the end of the sketch while still inside it.",
+            &[
+                "Look at the line the compiler marks as unclosed. Its partner is missing somewhere below it.",
+                "Count the brackets of the function the mark is in: each `{` needs a `}`.",
+            ],
+            Some("when-it-goes-red"),
+        )
+    } else if has("unexpected closing delimiter") || has("mismatched closing delimiter") {
+        help(
+            "A bracket closes something that was not opened",
+            "There is one closing bracket too many, or it is of another kind than the one that was opened: a `)` where a `}` belongs.",
+            &[
+                "If the bracket that is marked is one too many, remove it.",
+                "If it is of the wrong kind, find its partner above and make the two the same kind.",
+            ],
+            Some("when-it-goes-red"),
+        )
+    } else if has("unterminated double quote") {
+        help(
+            "A text is opened with a quotation mark and never closed",
+            "A text in a program stands between two `\"`. The second is missing, so everything after the first was read as text, to the end of the sketch.",
+            &["Put `\"` where the text ends, on the line that is marked."],
+            None,
+        )
+    } else if has("character literal may only contain one codepoint") {
+        help(
+            "Single quotation marks hold one letter",
+            "`'a'` is one letter. A word or a sentence is a text, and a text stands between double quotation marks.",
+            &["Write the text with double quotation marks: `\"hello\"`."],
+            None,
+        )
+    } else if has("unknown start of token") {
+        help(
+            "There is a letter here that Rust does not use",
+            "Often it is a curly quotation mark or a long dash that came along when the line was copied from a document or a web page. They look like the plain ones and are other letters.",
+            &[
+                "Type the mark again on the keyboard, in the place of the one that is marked.",
+                "Inside a text between quotation marks, and in a comment, any letter may stand.",
+            ],
+            None,
+        )
+    } else if has("defined multiple times") && (has("rt_main") || has("rt__main")) {
+        help(
+            "The sketch has two places to start",
+            "`#[entry]` marks the one function a chip begins with. In this sketch two functions are marked.",
+            &["Keep `#[entry]` on one function. Take it off the other, or remove that function."],
+            None,
+        )
+    } else if has("is defined multiple times") {
+        help(
+            "Two things have the same name",
+            "A function, a constant or a type is written twice under one name, and the compiler cannot know which of the two is meant.",
+            &["Give one of the two another name, or remove the one that was left over from copying."],
+            Some("names-for-values"),
+        )
+    } else if begins("cannot find macro") {
+        help(
+            "This word with `!` after it is not known",
+            "A word that ends in `!` is a macro, as `println!` is. No macro of this name is in reach: it is mistyped, or the line that brings it in is missing.",
+            &[
+                "Check how it is spelt: `println!` has no gap and no line under it.",
+                "With the Liyab kit, `println!` comes with `use liyab::prelude::*;` at the top of the sketch.",
+            ],
+            None,
+        )
+    } else if [
+        "expected one of",
+        "expected expression",
+        "expected item",
+        "expected identifier",
+        "expected pattern",
+        "expected `",
+    ]
+    .iter()
+    .any(|start| begins(start))
+    {
+        // What the reader of the language says. "expected value, found struct" and its
+        // like come later, from the part that knows what a name stands for, and have
+        // numbers.
+        help(
+            "Rust could not read this line",
+            "The words stand in an order the language does not have. The message names what the compiler expected at the mark, and what it found there.",
+            &[
+                "Look at the mark and at the line before it: a missing `;`, `)` or `}` is noticed one line late.",
+                "Compare the line with one like it in an example, piece by piece.",
+            ],
+            Some("when-it-goes-red"),
         )
     } else if has("literal out of range") {
         help(
@@ -855,6 +959,85 @@ mod tests {
             assert!(!help.means.starts_with("Not an error"), "{text}");
             let lesson = help.lesson.unwrap();
             assert!(written.contains(&lesson), "the lesson '{lesson}' is not written");
+        }
+    }
+
+    #[test]
+    fn the_slips_of_typing_have_plain_words() {
+        let written: Vec<&str> = crate::lessons::all()
+            .iter()
+            .map(|lesson| lesson.id.as_str())
+            .collect();
+        // What rustc 1.95 says, as the Problems tab gave it on 21 December 2026.
+        for (said, title) in [
+            ("expected `;`, found `board`", "A semicolon is missing"),
+            ("error: expected `;`, found keyword `let`\n --> src/main.rs:12:38", "A semicolon is missing"),
+            ("this file contains an unclosed delimiter", "A bracket is opened and never closed"),
+            ("unexpected closing delimiter: `}`", "A bracket closes something that was not opened"),
+            ("mismatched closing delimiter: `)`", "A bracket closes something that was not opened"),
+            ("unterminated double quote string", "A text is opened with a quotation mark and never closed"),
+            ("unterminated double quote byte string", "A text is opened with a quotation mark and never closed"),
+            ("character literal may only contain one codepoint", "Single quotation marks hold one letter"),
+            ("unknown start of token: \u{201c}", "There is a letter here that Rust does not use"),
+            ("the name `__risc_v_rt__main` is defined multiple times", "The sketch has two places to start"),
+            ("the name `__cortex_m_rt_main` is defined multiple times", "The sketch has two places to start"),
+            ("the name `blink` is defined multiple times", "Two things have the same name"),
+            ("cannot find macro `printn` in this scope", "This word with `!` after it is not known"),
+            ("expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `led`", "Rust could not read this line"),
+            ("expected expression, found `)`", "Rust could not read this line"),
+            ("expected item, found `{`", "Rust could not read this line"),
+            ("expected identifier, found keyword `loop`", "Rust could not read this line"),
+        ] {
+            let help = of_text(said).unwrap_or_else(|| panic!("no help for '{said}'"));
+            assert_eq!(help.title, title, "{said}");
+            assert!(!help.title.ends_with('.') && help.means.ends_with('.'), "{said}");
+            assert!(!help.means.starts_with("Not an error"), "{said}");
+            assert!(!help.try_this.is_empty(), "{said}");
+            for step in help.try_this {
+                assert!(step.ends_with('.'), "{said}: '{step}' is not a sentence");
+            }
+            if let Some(lesson) = help.lesson {
+                assert!(written.contains(&lesson), "the lesson '{lesson}' is not written");
+            }
+            // Through a diagnostic it is the same, with the number of the compiler or without.
+            let number = said.contains("unterminated").then_some("E0765");
+            let through = of(&diagnostic(number, said, ""));
+            assert_eq!(through.map(|help| help.title), Some(title), "{said}");
+        }
+        // What only has the word in it somewhere is not taken for a slip of typing.
+        assert_eq!(of_text("mismatched types: this was expected to be `u32`"), None);
+        assert_eq!(of_text("note: expected due to this"), None);
+        assert_eq!(of_text("expected unit struct, unit variant or constant, found tuple variant `Some`"), None);
+        // The firmware description of an ESP keeps its own answer.
+        let twice = of_text("the name `esp_app_desc` is defined multiple times").unwrap();
+        assert_ne!(twice.title, "Two things have the same name");
+        // And a number that has help of its own keeps it.
+        let kinds = diagnostic(
+            Some("E0308"),
+            "mismatched types",
+            "error[E0308]: mismatched types\n  expected `u32`, found `&str`",
+        );
+        assert_eq!(of(&kinds), of_code("E0308", "mismatched types"));
+        // What has no words yet still has none: the card says so, and shows the compiler's.
+        assert_eq!(of(&diagnostic(Some("E0999"), "something nobody has put plainly", "error[E0999]: something")), None);
+    }
+
+    /// One thing the compiler said, with nothing else known of it.
+    fn diagnostic(code: Option<&str>, message: &str, rendered: &str) -> Diagnostic {
+        Diagnostic {
+            level: crate::runner::Level::Error,
+            code: code.map(str::to_string),
+            message: message.to_string(),
+            line: 0,
+            column: 0,
+            end_line: 0,
+            end_column: 0,
+            label: String::new(),
+            help: Vec::new(),
+            rendered: rendered.to_string(),
+            in_sketch: true,
+            one_primary: true,
+            fix: None,
         }
     }
 

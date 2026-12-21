@@ -209,6 +209,20 @@ pub fn not_a_name(word: &str) -> Option<String> {
     None
 }
 
+/// A place in a text as one the text can be cut at: its end for a place past the end, and
+/// the start of the letter for a place inside a letter of more than one byte (`ñ` is two).
+///
+/// What an editor hands over is such a place already. A place that was kept while the
+/// text changed under it may not be one any more, and a text that is cut inside a letter
+/// ends the program: so whatever takes a place from outside settles it first.
+pub fn settled(source: &str, byte: usize) -> usize {
+    let mut at = byte.min(source.len());
+    while !source.is_char_boundary(at) {
+        at -= 1;
+    }
+    at
+}
+
 /// The line a byte of a text is on, counted from one.
 pub fn line_of(source: &str, byte: usize) -> usize {
     source.as_bytes()[..byte.min(source.len())]
@@ -1155,5 +1169,21 @@ mod tests {
         let [year, month, day, hour, minute, second] = local_now();
         assert!(year >= 2024 && (1..=12).contains(&month) && (1..=31).contains(&day));
         assert!(hour < 24 && minute < 60 && second < 61);
+    }
+
+    #[test]
+    fn a_place_that_is_none_is_settled_to_the_one_before_it() {
+        // `ñ` is two bytes and the flame is four.
+        let text = "a\u{f1}b\u{1f525}c";
+        assert_eq!(text.len(), 9);
+        let settled_all: Vec<usize> = (0..=12).map(|byte| settled(text, byte)).collect();
+        assert_eq!(settled_all, [0, 1, 1, 3, 4, 4, 4, 4, 8, 9, 9, 9, 9]);
+        for byte in 0..=12 {
+            let at = settled(text, byte);
+            // What it gives can be cut at, both ways.
+            let _ = (&text[..at], &text[at..]);
+        }
+        assert_eq!(settled("", 0), 0);
+        assert_eq!(settled("", 7), 0);
     }
 }

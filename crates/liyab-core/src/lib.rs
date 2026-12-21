@@ -25,6 +25,7 @@ pub mod peek;
 pub mod placeholders;
 pub mod ports;
 pub mod project;
+pub mod room;
 pub mod runner;
 pub mod sense;
 pub mod setup;

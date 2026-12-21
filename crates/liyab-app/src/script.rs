@@ -530,6 +530,12 @@ pub fn parse(text: &str) -> Result<Vec<Command>, String> {
     // Notepad and the older PowerShell put a mark at the very start of a file they save.
     // It is no part of the first command.
     for line in text.trim_start_matches('\u{feff}').lines() {
+        // A line of remarks is no command, whatever stands in it. One with a `;` in it
+        // used to be cut there, and what came after was read as a command (found on 21
+        // December 2026, by a script whose remark had one).
+        if line.trim_start().starts_with('#') {
+            continue;
+        }
         // A line that carries text may have a `;` in the text, so it is not cut.
         let carries_text = ["replace", "hear", "expect", "ask ", "type", "find ", "box "]
             .iter()
@@ -551,6 +557,16 @@ pub fn parse(text: &str) -> Result<Vec<Command>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_remark_with_a_semicolon_in_it_is_still_a_remark() {
+        assert_eq!(
+            parse("# first the lesson; then the picture\n  # and this; too\nquit\n").unwrap(),
+            vec![Command::Quit]
+        );
+        // After a command and its `;` a remark may follow, as it always could.
+        assert_eq!(parse("quit; # done").unwrap(), vec![Command::Quit]);
+    }
 
     #[test]
     fn a_script_is_read_a_line_at_a_time() {

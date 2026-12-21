@@ -894,6 +894,26 @@ class Guardrails(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.read_cost(wrong)
 
+    def test_a_project_is_named_as_the_program_names_it(self):
+        # The same names and answers as `the_project_of_a_sketch_has_a_name_that_builds` in
+        # crates/liyab-core/src/paths.rs: the two are written apart and must agree.
+        for name, made in (
+            ('example-kit-blink', 'example-kit-blink'),
+            ('lesson-your-first-light-blink', 'lesson-your-first-7f00c6'),
+            ('lesson-a-thermometer-that-does-not-touch-glow', 'lesson-a-thermome-b0ef86'),
+            ('lesson-a-register-is-a-row-of-switches-row', 'lesson-a-register-f37aad'),
+            ('time-and-printing/bases', 'time-and-printing-bases'),
+            ('Liyab', 'sketch-liyab'), ('build', 'sketch-build'), ('COM3', 'sketch-com3'),
+            ('9 lives', 'sketch-9-lives'), ('x' * 25, 'x' * 17 + '-c1d267'), ('My first LED!', 'my-first-led'),
+            ('', 'sketch'),
+        ):
+            self.assertEqual(v.package_name(name), made)
+            self.assertLessEqual(len(v.package_name(name)), v.LONGEST_PACKAGE)
+        info = {'pack': 'esp-2026-11', 'target': 'riscv32imc-unknown-none-elf'}
+        path = v.elf_filename({'LIYAB_HOME': 'home'}, 'esp32-c3-supermini', info, 'lesson-your-first-light/blink')
+        self.assertEqual(path.name, v.package_name('lesson-your-first-light-blink'))
+        self.assertEqual(path.parent.parent.parent.name, 'esp-2026-11-esp32-c3-supermini')
+
     def test_wrong_elf_machine_and_truncated_image_fail(self):
         path = self.path / 'program'
         fixture = bytearray(96)

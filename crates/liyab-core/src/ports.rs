@@ -285,6 +285,25 @@ impl Monitor {
     pub fn has_ended(&self) -> bool {
         self.ended.load(Ordering::Relaxed)
     }
+
+    /// Lets go of the port and waits for that as long as it is given, where plain closing
+    /// waits 600 ms. It says whether the port is free.
+    ///
+    /// This is for what needs the port next. An upload that begins while the port is
+    /// still held is told "Access is denied" and fails, and the student is told that
+    /// another program holds the port, when it was this one. On a computer whose cores
+    /// are all busy the thread that reads does not always get its turn within 600 ms:
+    /// the test of plain closing failed for that on the computer Liyab is made on, in
+    /// Rounds 14 and 19, while other work kept its cores (`docs/TESTS.md`).
+    pub fn close(self, wait: Duration) -> bool {
+        self.stop.store(true, Ordering::Relaxed);
+        // The word comes once. A sender that is gone says the same: the thread has
+        // ended, and the port went with it.
+        !matches!(
+            self.let_go.recv_timeout(wait),
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+        )
+    }
 }
 
 impl Drop for Monitor {
@@ -840,6 +859,8 @@ mod tests {
     struct PretendPort {
         says: std::collections::VecDeque<Vec<u8>>,
         let_go: Arc<AtomicBool>,
+        /// How long a read that has nothing to give takes to come back.
+        comes_back_after: Duration,
     }
 
     impl std::io::Read for PretendPort {
@@ -850,8 +871,9 @@ mod tests {
                     Ok(bytes.len())
                 }
                 None => {
-                    // As a port that was opened with 40 ms to wait.
-                    std::thread::sleep(Duration::from_millis(40));
+                    // As a port that was opened with 40 ms to wait, unless the test
+                    // wants one that is slow to come back.
+                    std::thread::sleep(self.comes_back_after);
                     Err(std::io::ErrorKind::TimedOut.into())
                 }
             }
@@ -879,8 +901,34 @@ mod tests {
         let port = PretendPort {
             says: says.iter().map(|bytes| bytes.to_vec()).collect(),
             let_go: Arc::clone(&let_go),
+            comes_back_after: Duration::from_millis(40),
         };
         (port, let_go)
+    }
+
+    /// A port whose read takes this long to come back: a reader that does not get its
+    /// turn, as on a computer with every core busy.
+    fn pretend_slow(comes_back_after: Duration) -> (PretendPort, Arc<AtomicBool>) {
+        let (mut port, let_go) = pretend(&[]);
+        port.comes_back_after = comes_back_after;
+        (port, let_go)
+    }
+
+    #[test]
+    fn before_an_upload_a_monitor_is_waited_for_until_the_port_is_free() {
+        // The read comes back after 900 ms: later than plain closing waits.
+        let (port, let_go) = pretend_slow(Duration::from_millis(900));
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        std::thread::sleep(Duration::from_millis(60));
+        assert!(monitor.close(Duration::from_secs(20)), "the port was not free when closing said so");
+        assert!(let_go.load(Ordering::SeqCst), "closing said the port is free, and it is held");
+        // And it does not say free of a port that is still held.
+        let (port, let_go) = pretend_slow(Duration::from_secs(4));
+        let monitor = Monitor::listening_to("COM0", 115_200, port, false);
+        std::thread::sleep(Duration::from_millis(60));
+        let free = monitor.close(Duration::from_millis(20));
+        assert!(!free || let_go.load(Ordering::SeqCst), "closing said free of a port that is held");
+        assert!(!free, "a read that takes four seconds was over in a fiftieth of one");
     }
 
     #[test]

@@ -352,17 +352,21 @@ impl Reader<'_> {
 
 /// Everything of one file that a name can stand for. None when the file is not Rust
 /// that can be read as it is: a sketch in the middle of being typed.
+///
+/// It is read where there is room for it (`room`): a sketch nested deeper than is read
+/// there counts as one that cannot be read, and is looked into by its lines.
 fn read(file: &str, source: &str) -> Option<Vec<Definition>> {
-    let parsed = syn::parse_file(source).ok()?;
-    let mut reader = Reader {
-        file,
-        source,
-        found: Vec::new(),
-    };
-    for item in &parsed.items {
-        reader.item(item);
-    }
-    Some(reader.found)
+    crate::room::read(source, |parsed| {
+        let mut reader = Reader {
+            file,
+            source,
+            found: Vec::new(),
+        };
+        for item in &parsed.items {
+            reader.item(item);
+        }
+        reader.found
+    })
 }
 
 /// What can be found by reading lines alone, for a sketch that does not read as Rust at
@@ -531,6 +535,7 @@ impl Index {
             source: self.text(SKETCH),
             file: SKETCH,
         };
+        let from = crate::edit::settled(finder.source, from);
         match before(finder.source, from) {
             Before::Dot(chain) if chain == "self" => Place::Of(finder.part_around(from)),
             Before::Dot(chain) => Place::Of(finder.part_of_chain(&chain, from, DEEP)),
@@ -555,7 +560,7 @@ impl Index {
 /// The names made in a sketch above a place, in the function the place is in: with
 /// `let`, handed to the function, or the turn of a `for`. The nearest first.
 pub fn names_above(source: &str, byte: usize) -> Vec<String> {
-    let above = &source[..byte.min(source.len())];
+    let above = &source[..crate::edit::settled(source, byte)];
     let mut found: Vec<String> = Vec::new();
     let name_at = |text: &str| -> String {
         let text = text.trim_start();
@@ -641,7 +646,7 @@ pub fn word_at(source: &str, byte: usize) -> Option<(usize, usize)> {
 /// What stands before the word that begins at `from`.
 fn before(source: &str, from: usize) -> Before {
     let bytes = source.as_bytes();
-    let mut at = from;
+    let mut at = from.min(bytes.len());
     while at > 0 && bytes[at - 1] == b' ' {
         at -= 1;
     }
@@ -708,11 +713,25 @@ fn name_of(link: &str) -> &str {
 }
 
 /// The part a type written in a sketch is: `Light` for `&mut Light`, `Option<Light>`.
+///
+/// A type is a word or a few. One longer than a line is none that says which part a name
+/// is, and every `&` and `<` in it is a level for the reader: it is left unread. The rest
+/// is read where there is room (`room`), as the sketch is.
 fn part_written(text: &str) -> String {
-    syn::parse_str::<Type>(text.trim())
-        .map(|kind| part_of(&kind, ""))
-        .unwrap_or_default()
+    let text = text.trim();
+    if text.len() > LONGEST_TYPE || !crate::room::fits(text) {
+        return String::new();
+    }
+    crate::room::with_room(|| {
+        syn::parse_str::<Type>(text)
+            .map(|kind| part_of(&kind, ""))
+            .unwrap_or_default()
+    })
+    .unwrap_or_default()
 }
+
+/// The longest type that is read to find which part a name is, in bytes.
+const LONGEST_TYPE: usize = 200;
 
 /// A name made in a file before a place, and what is known of it.
 struct Local {
@@ -737,7 +756,7 @@ impl Finder<'_> {
     fn local(&self, name: &str, byte: usize, deep: usize) -> Option<Local> {
         // Down to the end of the line the place is on: the place may be the very name
         // that the line makes.
-        let byte = byte.min(self.source.len());
+        let byte = crate::edit::settled(self.source, byte);
         let end = self.source[byte..].find('\n').map_or(self.source.len(), |more| byte + more);
         let above = &self.source[..end];
         let lines: Vec<&str> = above.lines().collect();
@@ -963,7 +982,7 @@ impl Finder<'_> {
     /// The part whose functions are being written round a place in a file: the `impl`
     /// the place is in.
     fn part_around(&self, byte: usize) -> String {
-        let above = &self.source[..byte.min(self.source.len())];
+        let above = &self.source[..crate::edit::settled(self.source, byte)];
         above
             .lines()
             .rev()
@@ -1195,11 +1214,67 @@ mod tests {
     }
 
     #[test]
+    fn a_sketch_nested_deeper_than_is_read_is_looked_into_by_its_lines() {
+        // Four hundred `if` inside each other ended Liyab on 21 December 2026, with Peek
+        // and with Rename: "has overflowed its stack". Now such a sketch is not read as
+        // Rust, and what its lines begin with is still found.
+        let board = crate::boards::find("esp32-c3-supermini").unwrap();
+        let deep = format!(
+            "#![no_std]\n#![no_main]\nuse liyab::prelude::*;\nconst PAUSE: u32 = 500;\n#[entry]\nfn main() -> ! {{\n    let mut board = Board::start();\n    {}board.led.toggle();{}\n    loop {{}}\n}}\n",
+            "if true {".repeat(400),
+            "}".repeat(400)
+        );
+        assert!(!crate::room::fits(&deep));
+        let index = Index::of(&deep, board);
+        let found = find(&index, SKETCH, deep.find("PAUSE").unwrap()).expect("the word is there");
+        assert_eq!(found.definitions.len(), 1);
+        assert_eq!((found.definitions[0].kind, found.definitions[0].line), (Kind::Constant, 4));
+        // A word of the libraries is found in a sketch that is not read, as in any other.
+        let toggled = find(&index, SKETCH, deep.find("toggle").unwrap()).expect("toggle is a word");
+        assert!(!toggled.definitions.is_empty());
+        // As deep as is read: it is read as Rust, and let go of, on a stack of its own.
+        let shallower = deep.replace(&"if true {".repeat(400), &"if true {".repeat(200)).replace(&"}".repeat(400), &"}".repeat(200));
+        assert!(crate::room::fits(&shallower));
+        assert!(read(SKETCH, &shallower).is_some());
+        // A type as long as a page says nothing of a part, and ends nothing either.
+        assert_eq!(part_written(&format!("{}u8", "&".repeat(5_000))), "");
+        assert_eq!(part_written(&format!("{}Light", "&".repeat(150))), "Light");
+        assert_eq!(part_written("&mut Light"), "Light");
+        assert_eq!(part_written("Option<Light>"), "Light");
+    }
+
+    #[test]
     fn a_word_is_found_by_its_name_where_it_first_stands() {
         assert_eq!(first_place(SKETCH_TEXT, "toggle"), SKETCH_TEXT.find("toggle"));
         // Not inside another word, and not where a comment speaks of it.
         let text = "// wait_ms is below\nfn wait_ms_twice() {}\nwait_ms(5);\n";
         assert_eq!(first_place(text, "wait_ms"), Some(text.rfind("wait_ms").unwrap()));
         assert_eq!(first_place(text, "nothing"), None);
+    }
+
+    #[test]
+    fn a_place_inside_a_letter_or_past_the_end_ends_nothing() {
+        // A place that was kept while the text changed may stand inside a letter of more
+        // than one byte, or past the end. Handed such a place, these cut the text there,
+        // and that ends a program (found on 21 December 2026, by places chosen at random;
+        // the editor was not found to hand one over). Now every place there is, and four
+        // past the last, is asked of each.
+        let text = "//! Ang ilaw ni Ni\u{f1}o \u{1f525}\nfn main() {\n    let count = 1; // ni\u{f1}a\n    let mut board = Board::start();\n    board.led.\u{f1}\n    self.\u{f1}\n}\n";
+        let index = Index::of(text, boards::find("esp32-c3-supermini").unwrap());
+        for byte in 0..text.len() + 4 {
+            let _ = names_above(text, byte);
+            let _ = index.place(byte);
+            let _ = word_at(text, byte);
+            let _ = find(&index, SKETCH, byte);
+        }
+        // Past the end is the end, and inside a letter is before it.
+        assert_eq!(names_above(text, text.len() + 100), names_above(text, text.len()));
+        let inside = text.find('\u{1f525}').unwrap() + 2;
+        assert_eq!(names_above(text, inside), names_above(text, inside - 2));
+        assert_eq!(index.place(text.len() + 3), index.place(text.len()));
+        // And what stood there before is found as it was.
+        let dot = text.find("board.led.").unwrap() + "board.led.".len();
+        assert_eq!(index.place(dot), Place::Of("Light".to_string()));
+        assert_eq!(names_above(text, dot), ["board", "count"]);
     }
 }

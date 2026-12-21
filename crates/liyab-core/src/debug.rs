@@ -114,10 +114,22 @@ impl Value {
 
 /// BOOT is sampled before executing the next numbered frame. A change at frame n
 /// cannot rewrite an earlier branch on replay.
+///
+/// The sketch is read and run where there is room for it (`room`): reading follows every
+/// bracket inwards, and so does running. One nested deeper than is read there is refused
+/// in words.
 pub fn trace(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace> {
     if source.len() > 32_768 {
         return Err("Try a sketch under 32 KB in the simulator.".into());
     }
+    if !crate::room::fits(source) {
+        return Err("This sketch is nested deeper than the simulator follows.".into());
+    }
+    crate::room::with_room(|| trace_with_room(source, board, input))
+        .unwrap_or_else(|| Err("The simulator could not start. Try again.".into()))
+}
+
+fn trace_with_room(source: &str, board: &Board, input: &[(usize, bool)]) -> Sim<Trace> {
     let file =
         syn::parse_file(source).map_err(|e| format!("Line {}: {e}", e.span().start().line))?;
     let mut funcs = BTreeMap::new();
@@ -210,6 +222,38 @@ struct Machine<'a> {
     was_down: bool,
     line: usize,
     budget: usize,
+}
+
+/// The line an expression begins on.
+///
+/// `span()` asks for every token of the expression to find the first, so to ask it of
+/// each part of `1 + 1 + 1 + ...` is to walk the whole sum once for every `+` in it: a sum
+/// of eight thousand took the simulator fifty seconds, in which the window stood still
+/// (measured on 21 December 2026, on a sketch made for the purpose). An expression that
+/// begins with another begins where that one does, so this goes down to the first part
+/// and asks only that.
+fn first_line(e: &Expr) -> usize {
+    let mut first = e;
+    loop {
+        first = match first {
+            Expr::Binary(b) if b.attrs.is_empty() => &b.left,
+            Expr::Assign(a) if a.attrs.is_empty() => &a.left,
+            Expr::Field(f) if f.attrs.is_empty() => &f.base,
+            Expr::MethodCall(m) if m.attrs.is_empty() => &m.receiver,
+            Expr::Call(c) if c.attrs.is_empty() => &c.func,
+            Expr::Index(i) if i.attrs.is_empty() => &i.expr,
+            Expr::Cast(c) if c.attrs.is_empty() => &c.expr,
+            Expr::Try(t) if t.attrs.is_empty() => &t.expr,
+            // These begin with a word or a sign of their own, which is asked alone: an
+            // `else if` is an `if` inside an `if`, and a row of `!` is one inside the other.
+            Expr::If(i) if i.attrs.is_empty() => return i.if_token.span.start().line,
+            Expr::Unary(u) if u.attrs.is_empty() => return u.op.span().start().line,
+            Expr::Paren(p) if p.attrs.is_empty() => return p.paren_token.span.open().start().line,
+            Expr::Reference(r) if r.attrs.is_empty() => return r.and_token.spans[0].start().line,
+            Expr::Return(r) if r.attrs.is_empty() => return r.return_token.span.start().line,
+            _ => return first.span().start().line,
+        };
+    }
 }
 
 fn binding(p: &Pat) -> Sim<(String, u8)> {
@@ -469,7 +513,7 @@ impl<'a> Machine<'a> {
             .budget
             .checked_sub(1)
             .ok_or("Evaluation budget reached.")?;
-        let line = e.span().start().line;
+        let line = first_line(e);
         self.line = line;
         match e {
             Expr::Lit(lit) => match &lit.lit {
@@ -1084,6 +1128,71 @@ fn main() -> ! {
         // Dark is the light going off, and the clock has gone four and a half seconds.
         let dark = t.frames.iter().find(|f| f.effect == "The light goes off").unwrap();
         assert_eq!((dark.ms, dark.led), (4500, Some(false)));
+    }
+
+    #[test]
+    fn a_sketch_nested_deeper_than_is_followed_is_refused_in_words() {
+        let sketch = |inside: &str| {
+            format!("#![no_std]\n#![no_main]\nuse liyab::prelude::*;\n#[entry]\nfn main() -> ! {{\n    let mut board = Board::start();\n    {inside}\n    loop {{}}\n}}\n")
+        };
+        let nested = |times: usize| format!("{}board.led.toggle();{}", "if true {".repeat(times), "}".repeat(times));
+        // Before 21 December 2026 this ended Liyab: the reader ran out of stack.
+        assert_eq!(
+            trace(&sketch(&nested(400)), c3(), &[]).unwrap_err(),
+            "This sketch is nested deeper than the simulator follows."
+        );
+        // As deep as is followed, it is read and run, on a stack of its own.
+        let followed = trace(&sketch(&nested(200)), c3(), &[]).expect("two hundred deep is followed");
+        assert!(!followed.frames.is_empty());
+        // What is long and not deep is the same to the reader: each `+` is a level, and
+        // so is each `!`. They are run as far as the simulator goes, and nothing ends.
+        for long in [
+            format!("let _sum = 1{};", " + 1".repeat(7_000)),
+            format!("let _not = {}true;", "!".repeat(1_000)),
+            format!("let _chain = board{};", ".led".repeat(7_000)),
+            format!("let mut a = 0; a{} = 1;", " = a".repeat(7_000)),
+            format!("if false {{}}{} else {{}}", " else if false {}".repeat(1_500)),
+        ] {
+            let _ = trace(&sketch(&long), c3(), &[]);
+        }
+    }
+
+    #[test]
+    fn the_line_of_an_expression_is_the_line_of_its_first_part() {
+        // What `first_line` gives is what `span()` gives, for the shapes it goes down and
+        // for those it asks whole, over two lines and with a mark before the expression.
+        for written in [
+            "1 + 2",
+            "\n\n  a\n + b\n + c",
+            "\nboard\n  .led\n  .toggle()",
+            "\n\nf(1)\n  (2)",
+            "a[0]\n[1]",
+            "\n1 as u8\n as u16",
+            "\na = \nb",
+            "\n\n!\ntrue",
+            "\n(\n1 + 2)",
+            "\n#[allow(unused)]\n1 + 2",
+            "\nif true {\n 1 } else {\n 2 }",
+            "\n\n\nx?",
+            "\n\n  if a { 1 }\n else if b { 2 }\n else { 3 }",
+            "\n!\n!\ntrue",
+            "\n-\n1",
+            "\n\n*\nx",
+            "\n&\nx",
+            "\n&mut\n x",
+            "\n\nreturn\n 1",
+            "\n(\n(\n1))",
+            "\n\n{\n 1 }",
+            "\n|| \n1",
+            "\n\nloop {\n }",
+            "\n'outer: loop {\n }",
+            "\nwhile true {\n }",
+            "\n[\n1, 2]",
+            "\nmatch x {\n _ => 1 }",
+        ] {
+            let read: Expr = syn::parse_str(written).unwrap_or_else(|problem| panic!("{written:?}: {problem}"));
+            assert_eq!(first_line(&read), read.span().start().line, "{written:?}");
+        }
     }
 
     #[test]

@@ -280,7 +280,7 @@ fn of_the_sketch(definition: &peek::Definition) -> Suggestion {
 pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
     let source = index.text(peek::SKETCH);
     let bytes = source.as_bytes();
-    let to = byte.min(bytes.len());
+    let to = edit::settled(source, byte);
     let wordy = |byte: u8| byte.is_ascii_alphanumeric() || byte == b'_';
     // Only at the end of a word: in the middle of one, the word is there already.
     if bytes.get(to).is_some_and(|byte| wordy(*byte)) {
@@ -678,5 +678,33 @@ mod tests {
         // A dot after something whose part cannot be worked out offers nothing: no guess.
         let text = SKETCH.replace("        wa\n", "        mystery.\n");
         assert!(at(&text, "        mystery.", false).is_none());
+    }
+
+    #[test]
+    fn a_place_inside_a_letter_or_past_the_end_is_offered_as_the_place_before_it() {
+        // The cursor of the editor never stands inside a letter. A place that was kept
+        // while the text changed can, and handed such a place the text was cut there,
+        // which ends a program (found on 21 December 2026, by places chosen at random).
+        // Every place there is, and four past the last, asked both ways.
+        let text = SKETCH.replace("    // board.led.\n", "    // ni\u{f1}o \u{1f525}\n        ni\u{f1}\n");
+        let index = Index::of(&text, boards::find("esp32-c3-supermini").unwrap());
+        for byte in 0..text.len() + 4 {
+            for asked in [false, true] {
+                if let Some(found) = suggest(&index, byte, asked) {
+                    assert!(found.from <= found.to && found.to <= text.len(), "at {byte}");
+                    assert!(text.is_char_boundary(found.from) && text.is_char_boundary(found.to), "at {byte}");
+                    for one in found.items.iter().take(4) {
+                        let (put, cursor) = put_in(&text, found.from, one);
+                        assert!(cursor <= put.len() && put.is_char_boundary(cursor), "at {byte}");
+                    }
+                }
+            }
+        }
+        // Past the end is the end.
+        let ended = format!("{}\n        wa", text.trim_end());
+        let index = Index::of(&ended, boards::find("esp32-c3-supermini").unwrap());
+        let at_the_end = suggest(&index, ended.len(), false).map(|found| (found.from, found.to));
+        assert_eq!(suggest(&index, ended.len() + 3, false).map(|found| (found.from, found.to)), at_the_end);
+        assert!(at_the_end.is_some());
     }
 }

@@ -84,19 +84,53 @@ impl Settings {
     }
 
     /// What was kept, or the settings of a first run when nothing was or it cannot be read.
+    ///
+    /// The file is text anybody can change, so what is in it is not taken as it stands. A
+    /// size of text outside what `set_zoom` allows becomes the ordinary size: with
+    /// `"zoom": 0` the editor showed nothing at all, and with a very large number the
+    /// window stood still for most of a minute and then showed nothing (tried on 21
+    /// December 2026). A width that is no width is forgotten. The mark some editors put
+    /// at the very start of a file they save is no part of it.
     pub fn load(path: &Path) -> Settings {
-        std::fs::read_to_string(path)
+        let mut settings: Settings = std::fs::read_to_string(path)
             .ok()
-            .and_then(|text| serde_json::from_str(&text).ok())
-            .unwrap_or_default()
+            .and_then(|text| serde_json::from_str(text.trim_start_matches('\u{feff}')).ok())
+            .unwrap_or_default();
+        // A size nobody can have chosen is no size that is a little too large: the text
+        // goes back to its ordinary size.
+        if !(ZOOM_LEAST..=ZOOM_MOST).contains(&settings.zoom) {
+            settings.zoom = 1.0;
+        }
+        settings.set_zoom(settings.zoom);
+        for width in [
+            &mut settings.list_width,
+            &mut settings.lia_width,
+            &mut settings.output_height,
+        ] {
+            if width.is_some_and(|points| !points.is_finite() || points <= 0.0) {
+                *width = None;
+            }
+        }
+        settings
     }
 
+    /// Writes the settings beside their file and then puts them in its place, so that a
+    /// computer that loses power in the middle keeps the old file whole. A file that is
+    /// half written does not read, and then every lesson a person had done counted as
+    /// not done.
     pub fn save(&self, path: &Path) -> Result<(), String> {
         if let Some(folder) = path.parent() {
             std::fs::create_dir_all(folder)
                 .map_err(|error| format!("{}: {error}", folder.display()))?;
         }
         let text = serde_json::to_string_pretty(self).map_err(|error| error.to_string())?;
+        let beside = path.with_extension("json.new");
+        let put_in_place = std::fs::write(&beside, &text).and_then(|()| std::fs::rename(&beside, path));
+        if put_in_place.is_ok() {
+            return Ok(());
+        }
+        // Something holds one of the two for a moment: written straight, as it always was.
+        let _ = std::fs::remove_file(&beside);
         std::fs::write(path, text).map_err(|error| format!("{}: {error}", path.display()))
     }
 
@@ -164,6 +198,58 @@ mod tests {
         assert_eq!(older.board, "esp32-c6-devkitc-1");
         assert!(older.full_screen && older.zoom == 1.0 && older.list_width.is_none());
         assert!(older.recent.is_empty());
+        let _ = std::fs::remove_dir_all(&folder);
+    }
+
+    #[test]
+    fn what_a_hand_wrote_into_the_file_is_brought_within_bounds() {
+        let folder = scratch("settings-by-hand");
+        std::fs::create_dir_all(&folder).unwrap();
+        let path = folder.join("settings.json");
+        for (written, zoom) in [
+            (r#"{"zoom": 1e30}"#, 1.0),
+            (r#"{"zoom": 0}"#, 1.0),
+            (r#"{"zoom": -3}"#, 1.0),
+            (r#"{"zoom": 3.05}"#, 1.0),
+            (r#"{"zoom": 1.13}"#, 1.15),
+            (r#"{"zoom": 1.5}"#, 1.5),
+            (r#"{"zoom": 0.6}"#, ZOOM_LEAST),
+            (r#"{"zoom": 3.0}"#, ZOOM_MOST),
+        ] {
+            std::fs::write(&path, written).unwrap();
+            assert_eq!(Settings::load(&path).zoom, zoom, "{written}");
+        }
+        std::fs::write(&path, r#"{"list_width": -500, "lia_width": 0, "output_height": 240.0}"#).unwrap();
+        let widths = Settings::load(&path);
+        assert_eq!((widths.list_width, widths.lia_width, widths.output_height), (None, None, Some(240.0)));
+        // Saved by an editor that puts its mark before the first letter.
+        std::fs::write(&path, "\u{feff}{\"board\":\"pico\",\"done\":[\"your-first-light\"]}").unwrap();
+        let marked = Settings::load(&path);
+        assert_eq!(marked.board, "pico");
+        assert!(marked.is_done("your-first-light"));
+        let _ = std::fs::remove_dir_all(&folder);
+    }
+
+    #[test]
+    fn saving_leaves_one_whole_file_and_nothing_beside_it() {
+        let folder = scratch("settings-whole");
+        let path = folder.join("settings.json");
+        let mut settings = Settings::default();
+        for round in 0..3 {
+            settings.mark_done(&format!("lesson-{round}"));
+            settings.save(&path).unwrap();
+            assert_eq!(Settings::load(&path), settings);
+        }
+        let kept: Vec<String> = std::fs::read_dir(&folder)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().to_string_lossy().to_string())
+            .collect();
+        assert_eq!(kept, ["settings.json"]);
+        // What a save that was cut short left beside it does not stand in the way.
+        std::fs::write(path.with_extension("json.new"), "{ half").unwrap();
+        settings.save(&path).unwrap();
+        assert_eq!(Settings::load(&path), settings);
+        assert!(!path.with_extension("json.new").exists());
         let _ = std::fs::remove_dir_all(&folder);
     }
 

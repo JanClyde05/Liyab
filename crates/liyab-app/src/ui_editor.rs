@@ -1235,12 +1235,37 @@ impl App {
     }
 
     fn debug_panel(&mut self, ui: &mut Ui) {
-        let compact = ui.available_width() < 450.0;
         let about = "This runs your sketch on this computer, not on a board. Click beside a line number to make Play stop there. Verify checks the types of the whole sketch.";
+        let index = self.studio.debug.index;
+        let size = self.studio.debug.trace.frames.len();
+        // The button of the board: read with the library of the chip, or with the kit.
+        let has_button = ["Input::new", "board.button", "Button::at"]
+            .iter()
+            .any(|word| self.buffer.text.contains(word));
+        // The row is drawn with words on its buttons only where all of it fits, and with
+        // pictures alone where it does not. It used to be drawn with words from 450
+        // points of width on, which is less than it needs: in between, as in a window of
+        // 1100 with the list of lessons open, the count of steps was pressed into the
+        // last twenty points and stood one letter over the other (seen on 21 December
+        // 2026). It is measured with the longest words it can come to hold, so that it
+        // does not change while a program is stepped. The count of steps is shown where
+        // it fits beside the buttons as they are drawn, and is left out where it does not.
+        let gap = 4.0;
+        let picture = widgets::button_width(ui, true, "");
+        let worded: f32 = ["Step", "Over", "Out", "Look inside"]
+            .iter()
+            .map(|word| widgets::button_width(ui, true, word))
+            .sum();
+        let boot = if has_button { widgets::button_width(ui, false, "Release") + gap } else { 0.0 };
+        let count = widgets::text_width(ui, &format!("Step {size} / {size}"), theme::mono(11.5)) + gap;
+        let mark = widgets::tag_width(ui, "Simulator");
+        let room = ui.available_width() - 16.0;
+        let with_words = 3.0 * picture + worded + 7.0 * gap + boot + count + mark;
+        let with_pictures = 7.0 * picture + 7.0 * gap + boot + count + mark;
+        let compact = room < with_words;
+        let counted = size > 0 && room >= if compact { with_pictures } else { with_words };
         ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 4.0;
-            let index = self.studio.debug.index;
-            let size = self.studio.debug.trace.frames.len();
+            ui.spacing_mut().item_spacing.x = gap;
             let playing = self.studio.debug.playing;
             // A lesson lights each of these by name, and its pointer presses them.
             let restart = widgets::button(ui, Some(Icon::Reset), "", Look::Quiet, true)
@@ -1323,10 +1348,6 @@ impl App {
             }
             self.places
                 .insert("sim.controls", restart.rect.union(inside.rect));
-            // The button of the board: read with the library of the chip, or with the kit.
-            let has_button = ["Input::new", "board.button", "Button::at"]
-                .iter()
-                .any(|word| self.buffer.text.contains(word));
             if has_button {
                 let held = self.studio.debug.pressed();
                 let boot = widgets::button(
@@ -1344,12 +1365,16 @@ impl App {
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 widgets::tag(ui, "Simulator", theme::BLUE).on_hover_text(about);
-                if !compact && size > 0 {
-                    widgets::words(
-                        ui,
-                        &format!("Step {} / {size}", index + 1),
-                        theme::mono(11.5),
-                        theme::TEXT_DIM,
+                if counted {
+                    // One line whatever the room: it is never set one letter to a line.
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(format!("Step {} / {size}", index + 1))
+                                .font(theme::mono(11.5))
+                                .color(theme::TEXT_DIM),
+                        )
+                        .extend()
+                        .selectable(false),
                     );
                 }
             });
@@ -1623,14 +1648,19 @@ impl App {
                         painter.rect_filled(rect, theme::radius(7), theme::PANEL_RAISED);
                     }
                     painter.circle_filled(pos2(rect.left() + 10.0, rect.top() + 13.0), 3.5, colour);
-                    painter.text(
+                    let placed = painter.text(
                         pos2(rect.left() + 22.0, rect.top() + 13.0),
                         Align2::LEFT_CENTER,
                         &place,
                         theme::medium(12.0),
                         colour,
                     );
-                    let room = rect.width() - 86.0 - 8.0;
+                    // What the compiler says begins in one column for every line, and
+                    // further right where the place is longer than that: "Not in the
+                    // sketch" is, and was written over by the message until 21 December
+                    // 2026.
+                    let message_left = (rect.left() + 86.0).max(placed.right() + 12.0);
+                    let room = rect.right() - message_left - 8.0;
                     let code = problem
                         .code
                         .as_deref()
@@ -1638,7 +1668,7 @@ impl App {
                         .unwrap_or_default();
                     widgets::paint_line(
                         ui,
-                        pos2(rect.left() + 86.0, rect.top() + 13.0),
+                        pos2(message_left, rect.top() + 13.0),
                         &format!("{}{code}", problem.message),
                         theme::mono(11.5),
                         theme::TEXT,
@@ -1647,7 +1677,7 @@ impl App {
                     if !plain.is_empty() {
                         widgets::paint_line(
                             ui,
-                            pos2(rect.left() + 86.0, rect.top() + 31.0),
+                            pos2(message_left, rect.top() + 31.0),
                             plain,
                             theme::body(12.0),
                             theme::TEXT_DIM,

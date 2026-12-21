@@ -664,10 +664,40 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
 SAME_CHIP = (('rp2040-zero', 'pico'), ('esp32-c3-supermini', 'esp32-c3-devkitm-1'))
 
 
+# The name of the hidden project of a sketch, worked out here a second time and not asked
+# of the program: `paths::package_name` in liyab-core. Since 21 December 2026 it is at most 24
+# letters, because Microsoft's linker cannot write a build script whose whole path has 260,
+# and it is none of the names cargo, the Liyab kit or Windows has taken. The same names are
+# held to the same answers in the tests of both (test_verify.py and paths.rs).
+TAKEN_NAMES = ('build', 'deps', 'examples', 'incremental', 'liyab')
+LONGEST_PACKAGE = 24
+
+
+def kept_by_windows(name: str) -> bool:
+    bare = name.split('.')[0].rstrip(' ').lower()
+    return (bare in ('con', 'prn', 'aux', 'nul', 'conin$', 'conout$')
+            or (len(bare) == 4 and bare[:3] in ('com', 'lpt') and bare[3] in '0123456789'))
+
+
+def package_name(name: str) -> str:
+    whole = re.sub('[^A-Za-z0-9]+', '-', name).strip('-').lower()
+    if not whole:
+        whole = 'sketch'
+    elif kept_by_windows(whole) or not whole[0].isalpha():
+        whole = 'sketch-' + whole
+    if whole in TAKEN_NAMES:
+        whole = 'sketch-' + whole
+    if len(whole) <= LONGEST_PACKAGE:
+        return whole
+    mark = 0x811C9DC5  # FNV-1a, 32 bits
+    for byte in whole.encode():
+        mark = ((mark ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return f"{whole[:LONGEST_PACKAGE - 7].rstrip('-')}-{mark & 0xFFFFFF:06x}"
+
+
 def elf_filename(env: dict, board: str, info: dict, package: str) -> Path:
-    name = re.sub('[^a-z0-9]+', '-', package.lower()).strip('-')
     return (Path(env['LIYAB_HOME']) / 'target' / (info['pack'] + '-' + board)
-            / info['target'] / 'release' / name)
+            / info['target'] / 'release' / package_name(package))
 
 
 def check_elf(path: Path, target: str) -> int:

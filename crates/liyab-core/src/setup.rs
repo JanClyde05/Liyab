@@ -163,11 +163,33 @@ pub struct Step {
 
 /// Whether a line is a progress bar drawing itself again (curl's `#` bars, rustup's "MiB"
 /// and "ETA" lines): the card shows the last one, and a log is better without them.
+///
+/// Before curl knows how much is to come it draws a mark that flies to and fro, made of
+/// `-`, `=`, `#` and `O`: "-=O=-  #   #". A line of nothing but such marks is one too.
 pub fn is_progress(line: &str) -> bool {
-    line.trim_start().starts_with('#')
+    let only_marks = !line.trim().is_empty()
+        && line
+            .chars()
+            .all(|mark| matches!(mark, '#' | '=' | '-' | 'O' | '%' | '.' | ' ' | '\t') || mark.is_ascii_digit());
+    only_marks
+        || line.trim_start().starts_with('#')
         || line.contains("MiB")
         || line.contains("KiB")
         || line.contains("ETA:")
+}
+
+/// Keeps a line a tool wrote as what it ended on: the last that names an error, and the
+/// last of all. A progress bar and an empty line are neither. curl draws its bar once
+/// more after it has said why it stopped, and on 21 December 2026, with no network, what
+/// Get ready gave as the reason was that bar: "It said: ##O=# #".
+fn keep_as_last(kept: &mut (String, String), line: &str) {
+    if line.trim().is_empty() || is_progress(line) {
+        return;
+    }
+    if line.to_ascii_lowercase().contains("error") {
+        kept.0 = line.to_string();
+    }
+    kept.1 = line.to_string();
 }
 
 /// What Get ready would do for a board.
@@ -544,10 +566,7 @@ impl Worker {
             readers.push(std::thread::spawn(move || {
                 runner::lines_of(pipe, |line| {
                     if let Ok(mut kept) = last.lock() {
-                        if line.to_ascii_lowercase().contains("error") {
-                            kept.0 = line.clone();
-                        }
-                        kept.1 = line.clone();
+                        keep_as_last(&mut kept, &line);
                     }
                     let _ = send.send(Event::Line(line));
                 });
@@ -1126,6 +1145,30 @@ mod tests {
         assert!(is_progress("  rustc     63.7 MiB /  63.7 MiB (100 %)  10.2 MiB/s in  6s ETA:  0s"));
         assert!(!is_progress("info: installing component 'rustc'"));
         assert!(!is_progress("curl: (6) Could not resolve host: static.rust-lang.org"));
+        // The mark that flies while curl does not know how much is to come.
+        for mark in ["##O=# #", "-=O=-  #   #    #", "#=#=#", "-#O=#  #", "  3.2%"] {
+            assert!(is_progress(mark), "{mark}");
+        }
+        assert!(!is_progress(""));
+        assert!(!is_progress("   "));
+        assert!(!is_progress("Only 3 of 9 files came."));
+    }
+
+    #[test]
+    fn what_a_tool_ended_on_is_what_it_said_and_not_its_bar() {
+        // curl with no network, as it wrote in Windows Sandbox on 21 December 2026.
+        let mut kept = (String::new(), String::new());
+        for line in ["", "##O=# #", "curl: (6) Could not resolve host: static.rust-lang.org", "##O=# #", "   "] {
+            keep_as_last(&mut kept, line);
+        }
+        assert_eq!(kept.0, "");
+        assert_eq!(kept.1, "curl: (6) Could not resolve host: static.rust-lang.org");
+        // A line that names an error is kept over what comes after it.
+        for line in ["error: toolchain 'esp' is not installed", "info: trying again", "######## 12.5%"] {
+            keep_as_last(&mut kept, line);
+        }
+        assert_eq!(kept.0, "error: toolchain 'esp' is not installed");
+        assert_eq!(kept.1, "info: trying again");
     }
 
     #[test]

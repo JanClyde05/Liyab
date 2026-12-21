@@ -59,17 +59,26 @@ pub fn paint_line(
     size.x
 }
 
+/// How wide `button` draws a button with these words, with or without a picture before
+/// them. A row that has to choose between words and pictures asks this first.
+pub fn button_width(ui: &Ui, with_icon: bool, text: &str) -> f32 {
+    let icon_room = if with_icon { 20.0 } else { 0.0 };
+    let padding = if text.is_empty() { 8.0 } else { 12.0 };
+    text_width(ui, text, theme::medium(12.5)) + icon_room + 2.0 * padding
+        - if text.is_empty() && with_icon { 6.0 } else { 0.0 }
+}
+
+/// How wide `tag` draws a small word.
+pub fn tag_width(ui: &Ui, text: &str) -> f32 {
+    text_width(ui, text, theme::medium(10.5)) + 12.0
+}
+
 /// A button with an optional icon before its words.
 pub fn button(ui: &mut Ui, icon: Option<Icon>, text: &str, look: Look, enabled: bool) -> Response {
     let font = theme::medium(12.5);
     let icon_room = if icon.is_some() { 20.0 } else { 0.0 };
     let padding = if text.is_empty() { 8.0 } else { 12.0 };
-    let width = text_width(ui, text, font.clone()) + icon_room + 2.0 * padding
-        - if text.is_empty() && icon.is_some() {
-            6.0
-        } else {
-            0.0
-        };
+    let width = button_width(ui, icon.is_some(), text);
     let (rect, response) = ui.allocate_exact_size(
         vec2(width, 30.0),
         if enabled {
@@ -665,7 +674,7 @@ pub fn word_row(ui: &mut Ui, written: &str, name: &str, says: &str, tint: Color3
 /// A small word on a tinted ground: the state of a board, the kind of a file.
 pub fn tag(ui: &mut Ui, text: &str, color: Color32) -> Response {
     let font = theme::medium(10.5);
-    let width = text_width(ui, text, font.clone()) + 12.0;
+    let width = tag_width(ui, text);
     let (rect, response) = ui.allocate_exact_size(vec2(width, 18.0), Sense::hover());
     if ui.is_rect_visible(rect) {
         ui.painter()

@@ -1965,11 +1965,15 @@ impl App {
                 // The port cannot be listened to and written to at once, so the monitor
                 // lets go of it before the tool is started, not after: started first,
                 // the tool found the port taken on a real board on 14 December 2026.
-                // Dropping the monitor waits until the port is free. A monitor that was
-                // open is opened again when the upload is over, however it went.
+                // Closing the monitor waits until the port is free: for up to three
+                // seconds here, where a monitor that is only put away is given 600 ms,
+                // because a tool that finds the port held fails. A monitor that was open
+                // is opened again when the upload is over, however it went.
                 self.monitor_was_open = self.monitor.is_some();
                 self.monitor_again = None;
-                self.monitor = None;
+                if let Some(monitor) = self.monitor.take() {
+                    let _ = monitor.close(std::time::Duration::from_secs(3));
+                }
                 match runner::run(command, Kind::Upload) {
                     Ok(job) => {
                         self.job = Some(job);

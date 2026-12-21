@@ -19,15 +19,26 @@ fn main() {
 /// build that warns does not pass verification. Round 16 turned `tutor::ANSWER_GATE` on, which
 /// needs the encoder: the verifier refuses a program in which the gate is not at work
 /// (`liyab-check gate`), and `liyab --version` says so. The checker of Round 15 is not used.
+///
+/// A file that is not there is not named to cargo as one to watch. Cargo takes a file it
+/// cannot find for one that has changed, so with `lia-check.bin` named, which no build has,
+/// this script ran at every build, wrote its stand-in again, and with that every program was
+/// compiled and linked once more: two builds of the same source never gave the same file, and
+/// a verification that was taken up again built everything anew. Found on 21 December 2026.
+/// The folder is watched in its place, which is where a file that comes is seen, and the
+/// stand-in is written once.
 fn hand_over(name: &str, variable: &str) {
     let path = format!("../../assets/{name}");
-    println!("cargo:rerun-if-changed={path}");
     let file = Path::new(&path);
     let given = if file.is_file() {
+        println!("cargo:rerun-if-changed={path}");
         std::path::absolute(file).unwrap()
     } else {
+        println!("cargo:rerun-if-changed=../../assets");
         let empty = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join(format!("no-{name}"));
-        fs::write(&empty, [0u8; 4]).unwrap();
+        if fs::read(&empty).map_or(true, |kept| kept != [0u8; 4]) {
+            fs::write(&empty, [0u8; 4]).unwrap();
+        }
         empty
     };
     println!("cargo:rustc-env={variable}={}", given.display());

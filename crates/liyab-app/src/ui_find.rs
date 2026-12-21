@@ -150,9 +150,11 @@ pub fn not_a_file_name(name: &str) -> Option<String> {
     if name.ends_with('.') || name.ends_with(' ') {
         return Some("The name of a file cannot end in a dot or a space.".to_string());
     }
-    let bare = name.split('.').next().unwrap_or("").to_ascii_uppercase();
-    const KEPT: [&str; 8] = ["CON", "PRN", "AUX", "NUL", "COM1", "COM2", "LPT1", "LPT2"];
-    if KEPT.contains(&bare.as_str()) {
+    // Every name Windows keeps: `COM3` and `LPT9` as much as `CON`. Until 21 December
+    // 2026 only the first two of each were known here, and a sketch about a serial port
+    // is easily called `com3`.
+    if liyab_core::paths::kept_by_windows(name) {
+        let bare = name.split('.').next().unwrap_or("").trim().to_ascii_uppercase();
         return Some(format!("Windows keeps the name {bare} for itself."));
     }
     if name.len() > 80 {
@@ -343,7 +345,9 @@ impl App {
             let [first, last] = range.sorted();
             let from = byte_of(&self.buffer.text, first.index);
             let to = byte_of(&self.buffer.text, last.index);
-            let letters = |text: &str, byte: usize| text[..byte.min(text.len())].chars().count();
+            // A place that was worked out for the text as it was before an edit in the
+            // same list of edits may be no place of the text as it is now.
+            let letters = |text: &str, byte: usize| text[..edit::settled(text, byte)].chars().count();
             // The text as it is to be, what is selected in it, and what the bar says.
             let put: (String, (usize, usize), Option<String>) = match wanted {
                 Edit::Undo | Edit::Redo => {
@@ -1822,6 +1826,12 @@ mod tests {
         assert!(not_a_file_name("light.").unwrap().contains("dot"));
         assert!(not_a_file_name("con").unwrap().contains("CON"));
         assert!(not_a_file_name("COM1.old").unwrap().contains("COM1"));
+        for kept in ["com3", "COM9", "lpt3", "Lpt9.rs", "nul", "aux.old", "prn"] {
+            assert!(not_a_file_name(kept).unwrap().contains("keeps the name"), "{kept}");
+        }
+        for free in ["com", "com10", "comet", "console", "null", "lpt"] {
+            assert_eq!(not_a_file_name(free), None, "{free}");
+        }
         assert!(not_a_file_name(&"x".repeat(81)).is_some());
     }
 

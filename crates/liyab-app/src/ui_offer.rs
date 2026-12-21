@@ -67,6 +67,23 @@ fn look_of(kind: Kind) -> (Icon, Color32, &'static str) {
     }
 }
 
+/// Where the word that is being typed stands, when the list still belongs to the text:
+/// from a byte of it to a byte.
+///
+/// A list is made for the text as it stands, and is put away when the cursor moves. A
+/// text that is changed from elsewhere while the list is open can leave the cursor where
+/// it was, and then the two places kept with the list may lie past the end of the text
+/// or inside a letter of more than one byte. Cutting a text there ends the program, so
+/// they are held against the text first (the kept places were found to be trusted on 21
+/// December 2026; no way to bring it about by hand was found).
+fn still_there(text: &str, found: &Suggested) -> Option<(usize, usize)> {
+    let (from, to) = (found.from, found.to);
+    let whole = from <= to && to <= text.len() && text.is_char_boundary(from) && text.is_char_boundary(to);
+    // What was typed of the word is letters, digits and `_`, and nothing else.
+    let a_word = whole && text[from..to].bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_');
+    a_word.then_some((from, to))
+}
+
 impl App {
     /// Works out what can be written at the cursor, and opens the list when there is
     /// something. `asked` is whether the student asked for it with Ctrl+Space.
@@ -116,7 +133,10 @@ impl App {
             return;
         };
         let text = &self.buffer.text;
-        let (from, to) = (offering.found.from, offering.found.to.min(text.len()));
+        let Some((from, to)) = still_there(text, &offering.found) else {
+            self.note("The sketch changed while the list was open. Ctrl+Space opens it again.");
+            return;
+        };
         let (put, cursor) = suggest::put_in(text, from, chosen);
         let new_text = format!("{}{}{}", &text[..from], put, &text[to..]);
         let at = from + cursor;
@@ -135,11 +155,15 @@ impl App {
         if self.offering.as_ref().is_some_and(|offering| from != to || to != offering.cursor) {
             self.offering = None;
         }
+        // And to one text: where that changed under it, its place is no place any more.
+        if self.offering.as_ref().is_some_and(|offering| still_there(&self.buffer.text, &offering.found).is_none()) {
+            self.offering = None;
+        }
         let Some(offering) = &self.offering else {
             return;
         };
         let text = &self.buffer.text;
-        let letters = text[..offering.found.from.min(text.len())].chars().count();
+        let letters = text[..offering.found.from].chars().count();
         let at = galley.pos_from_ccursor(CCursor::new(letters)).translate(origin.to_vec2());
         if at.bottom() < view.top() || at.top() > view.bottom() {
             return;
@@ -173,7 +197,7 @@ impl App {
         } else {
             at.top() - 4.0 - height
         };
-        let typed = text[offering.found.from..offering.found.to.min(text.len())].to_string();
+        let typed = text[offering.found.from..offering.found.to].to_string();
         let of = offering.found.of.clone();
         let items: Vec<(usize, suggest::Suggestion)> = offering
             .found
@@ -314,5 +338,40 @@ impl App {
             }
             self.take_offered(None);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn list(from: usize, to: usize) -> Suggested {
+        Suggested { from, to, of: String::new(), items: Vec::new() }
+    }
+
+    #[test]
+    fn a_list_made_for_another_text_is_known_as_one() {
+        let text = "    board.led.to\n    wa\n";
+        let typed = text.find("to\n").unwrap();
+        // The word that is being typed, and the place after a dot where nothing is yet.
+        assert_eq!(still_there(text, &list(typed, typed + 2)), Some((typed, typed + 2)));
+        assert_eq!(still_there(text, &list(typed, typed)), Some((typed, typed)));
+        assert_eq!(still_there(text, &list(text.len(), text.len())), Some((text.len(), text.len())));
+        // The text grew shorter under the list, or is another text altogether.
+        assert_eq!(still_there("    wa", &list(typed, typed + 2)), None);
+        assert_eq!(still_there("", &list(2, 4)), None);
+        assert_eq!(still_there(text, &list(typed + 2, typed)), None);
+        // Where the word stood there is now something that is no word.
+        assert_eq!(still_there(text, &list(typed - 1, typed + 2)), None);
+        // A letter of two bytes, and one of four: no place inside them is a place.
+        let other = "// ni\u{f1}o \u{1f525} wa";
+        for from in 0..other.len() + 4 {
+            for to in from..other.len() + 4 {
+                if let Some((from, to)) = still_there(other, &list(from, to)) {
+                    assert!(other[from..to].bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_'));
+                }
+            }
+        }
+        assert_eq!(still_there(other, &list(6, 7)), None, "inside the letter");
     }
 }
