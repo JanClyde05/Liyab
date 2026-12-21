@@ -11,6 +11,297 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Deep check before the release, 21 December 2026, afternoon to night: odd sketches, a measure of depth, every picture by eye, what a script cannot reach, and a full verification of what was mended
+
+At 15:03 the owner said: "run verfications, deep check the codes for any bugs, and any visual bugs before we release
+anything." The program the morning's verification had passed (`liyab.exe` `c26b555b...`) was looked at in ways a
+verification does not look at it. Twenty-six faults were found and are mended in the source, each with a test where
+a test can hold it: sixteen by the evening (commit `3c301bd`), and ten more while the verification of those ran
+(commit `68118cd`). Ten more things are limits that are now written down. Then the full verification was run on the
+mended source in one piece, and the package was made from its program. The certification kit and the clean Windows
+are owed on that package (the end of this section). The working record, with every table and picture, is
+`scratch/review/FINDINGS.md` on the owner's computer.
+
+Three full verifications were started that day. The morning's (`20261221-052245`) passed, on the program before the
+deep check. The evening's (`20261221-191643`, on `3c301bd`) passed its host, course, speech and assistant stages and
+all 124 runs of the window (1,816 assertions, 900 captures), and was paused by its own `--pause` in the firmware
+stage at 166 of 2,904 cases, every one passed, because ten more faults had been found while it ran and a mend means
+a new run. The night's (`20261221-230006`, on `68118cd`) is the one this release stands on.
+
+**What was looked at**
+
+- **Every picture, by eye.** The pictures the morning's verification took at 960 x 540 (225), at 1100 x 620 (221)
+  and at 1366 x 705 (221), four to a sheet, and the 167 pictures of the runs below. The verifier asks of a picture
+  that it was taken, has the right size and is not blank. Five faults were in pictures it had passed: three found in
+  the afternoon, and two in the evening by asking of a picture what ought to be in it and is not. The set at 1280 x
+  720 was not looked at whole: the 192 pictures the evening's run took at that size were held against the morning's
+  point by point (none differs in more than 1.4 % of its points), and the 24 pictures of the places that were mended
+  were looked at in all four sizes.
+- **The window on sketches nobody would write** (`scratch/review/stress.ps1`): 33 sketches (empty, one letter, line
+  ends of three kinds, tabs, a mark at the start, other alphabets, a line of 8,000 letters, a word of 6,000, 15,015
+  lines, brackets that do not match, a text and a comment left open, 300 `if` inside each other, text that is not
+  Rust, bytes that are no text, two starts, none, and seven that the simulator must stop at: a division by nought,
+  a sum too large, a function that calls itself) each worked by up to 16 small scripts (open, move, type, the list of
+  words, comment, find, zoom, peek and go to, rename, the simulator, Ask, format, grow, save, Verify). 434 runs. 425
+  ended with 0, 7 with a script's own refusal (no `main` to look into), **2 ended the program**: "thread 'main' has
+  overflowed its stack", on the nested sketch, with Peek and with Rename.
+- **How deep a sketch may nest** (`scratch/review/fuzz`, a small program that calls one piece of work of
+  `liyab-core` on one shape at one depth, started again and again by another that halves the gap; a stack that runs
+  out cannot be caught, so it is measured from outside): 40 shapes by 8 pieces of work, 320 rows. On the stack of the
+  window's thread, one megabyte, the smallest depth that ended the process was 122 for types in each other's angle
+  brackets, 132 for functions inside functions, 148 for `if`, 160 `while`, 184 `loop`, 186 blocks, 196 `match`, 232
+  closures, 248 calls, 300 `&` before a type, 312 round brackets, 704 `!` or `-` in a row, 1,760 terms of a sum, 2,880
+  links of `a.b.c`, 15,872 `else if`: for looking a word up, for the list of words, for adding a library, and for
+  the simulator alike, since all four read the sketch with `syn`. What only scans letters (comments, find, the
+  outline, the placeholders) came through 100,000 of each.
+- **Names a student might give a sketch, each built for real**: 30 names. 27 built. `liyab` did not ("two packages
+  named `liyab` in this workspace": the kit inside every project has that name), `build` did not ("the binary target
+  name `build` is forbidden"), and a name of 80 letters did not ("LINK : fatal error LNK1104: cannot open file").
+  Tried at the edge: 78 letters build, 79 do not. The program of a build script then lies at a path of 260 letters,
+  which Microsoft's linker cannot write. That linker links the build scripts for the ESP32, the S2 and the S3 always,
+  and for anyone who builds with their own Rust. In the test home (71 letters) that is a name of 78, as tried. Worked
+  out from that edge and not tried: from the Store the home is 94 letters and the name of the user. With the owner's
+  17 the longest name is 38, and the projects of three lessons have 39, 42 and 45; with a user name of 20, thirteen
+  of the 440 projects the verification builds are too long, and with 25, fifty-seven.
+- **Settings a hand or a fault might leave**: 26 files of settings (numbers far outside, a lesson that is not there,
+  a board that is not there, a hundred thousand lessons done, a file cut in half, bytes, a list, `null`). None ended
+  the program. With `"zoom": 1e30` the window stood still for 48 s and then showed an empty editor at
+  "4294967295 %"; with 0 and with a negative number, an empty editor at "0 %".
+- **Places in a text, chosen at random** (the same small program, working another way, on the source as it was
+  mended by then: on the source of the morning it ended at the first nested sketch, as the window did): each of 55
+  texts (the odd sketches, and the first example of every board) changed at random 300 times, and each piece of
+  work of `liyab-core` that takes a place in a text called on it: comment and indent, find and replace, the word at
+  a place, the names above it, where a word is written, the list of words and what it puts in, the simulator, the
+  explainer, the names of projects, and Lia. 382,001 calls. With whole places, as an editor hands them over, no
+  call ended and none took longer than 1.5 s. With places at any byte, 381 calls ended in three places: handed a
+  place inside a letter of more than one byte (`ñ` is two), or past the end, the text was cut there.
+- **Clippy**, over the workspace: no lint of the kind that marks a fault. 152 places where text is cut by bytes and
+  397 by index were counted. Those of the core are worked by the runs above with other alphabets and odd lengths;
+  those of the window that keep a place from one frame to the next were read one by one after the finding above.
+- **What a script cannot reach.** A verification works the window by scripts, and in 46 places the window does
+  something else for a script than for a person: it does not write its settings, speak, open a port or show a window
+  of Windows. Those places were read, and with them the code of the port (`ports.rs`), of running the compiler
+  (`runner.rs`), of the upload (`upload.rs`, `uf2.rs`) and of the windows that choose a file (`files.rs`), and the 16
+  places where the window says "this cannot fail". One of them could be tried all the same: Liyab started as a person
+  starts it, off the edge of the screen with the sound off, and ended as a power cut ends it.
+- **The window at the scale of a screen set to 125 %, 150 % and 175 %** (`scratch/review/dpi.ps1`, with a copy of
+  the program built for this look alone, which hands the scale to the window toolkit as a screen with that scale
+  does): 10 scenes of the verification at 1366 x 705 and at 1920 x 1032 pixels, 40 runs, every one ended with 0, 240
+  pictures. Text, pictures and lines are sharp at each scale. 1536 x 826 points is larger than any window pictured
+  before: all 60 pictures of it were looked at, and nothing is out of place.
+- **The serial monitor fed by a script**: 2,500 lines, a line of 300,000 letters (99 ms a frame), seven numbers in a
+  row, a row of 400 figures, tabs, the signs a terminal reads as colors, letters of six alphabets. No run ended
+  otherwise than with 0.
+- **A home in a folder named `Niño Peña`**, with the owner's own Rust: a blink built there from nothing for the
+  ESP32-C3 (309 s) and for the RP2040-Zero (296 s), and did not link for the ESP32.
+- **What a linker says**, by giving it something to say: a blink for the Blue Pill with 90 kB of numbers in it.
+
+**What was found and mended** (the tests named are in the file named)
+
+1. *The program ends on a sketch nested deep.* A sketch is now read as Rust on a thread of its own with a stack of
+   512 MB, which Windows gives as it is used, and only when it is at most 64 kB, its brackets at most 256 deep and
+   no more than 1,024 of `!`, `-`, `*`, `&`, `|` stand in a row; one beyond that is looked into by its lines, as a
+   sketch that is half typed always was, and the simulator says "This sketch is nested deeper than the simulator
+   follows." (`crates/liyab-core/src/room.rs`, new, four tests; one each in `peek.rs`, `debug.rs`, `project.rs`).
+   After it: no depth up to 100,000 ends the process, for all 320 rows.
+2. *Every reading of the sketch was kept until Liyab closed.* `proc-macro2` keeps what it reads for as long as its
+   thread lives, and that thread was the window's. Typing four hundred times into a sketch of 56 kB, the program of
+   the morning went from 206 to 251 MB, the mended one from 208 to 218. Mended by the thread of 1, which ends.
+3. *A sketch named `liyab` or `build` does not build, and one with a long name does not where the home is long.* The
+   hidden project now has a name of its own (`paths::package_name`): `sketch-` before a name cargo, the kit or
+   Windows has taken, and at most 24 letters, as long as the longest crate a sketch is built with, the rest worked
+   into six letters so that two long names stay two projects. 168 of the 440 projects the verification builds have
+   another name for it, and none of them meets another. The verifier works the name out for itself, so it learned
+   the rule too, and both are held to one list of names and answers (`paths.rs`, three tests;
+   `tools/test_verify.py`, one).
+4. *`com3` to `com9` and `lpt3` to `lpt9` passed as names of a sketch,* which Windows keeps as it keeps `con`
+   (`paths::kept_by_windows`, used by the box that renames).
+5. *The count of steps of the debugger stood one letter over the other* in a window 1100 wide with the list open.
+   The row now measures what it needs: words on its buttons where all fits, pictures where it does not, and the
+   count on one line or not at all (`ui_editor.rs`).
+6. *The head of the peek panel was cut at 960 points:* no cross to close it, "Ask L". What can be done is given its
+   room first, and the words end in "…" (`ui_peek.rs`).
+7. *"Not in the sketch" was written over by the message* in the list of problems (`ui_editor.rs`).
+8. *A menu longer than the window showed no sign of it:* at 540 points Edit ended before Replace and the two sizes of
+   text, and the list of boards at its eighth. Its foot now fades, and an arrow in a narrow band of its own says so
+   (`menus.rs`). The arrow was first drawn straight onto the last line and stood on its last letter: seen in the
+   picture of the mend, and mended before anything was committed.
+9. *The first slips anyone makes had no plain words:* a quotation mark or a bracket left open, a bracket too many,
+   a missing semicolon, quotation marks copied from a document, single marks around a word, two things of one name,
+   two starts, a macro that is not known, and a line the reader of the language gives up on. Ten answers, found by
+   what the compiler says (`explain.rs`, one test of 17 messages). They are shown and not yet spoken: her voice
+   says what it says before any error it has no recording for.
+10. *The simulator stood still for fifty seconds on a sum of 8,192 terms,* found only once 1 let such a sum be read.
+    It asked each part where the whole begins (`debug::first_line`, one test of 27 shapes against the old answer).
+11. *Settings were taken as they stood.* A size of text that cannot be becomes the ordinary one, a width that is no
+    width is forgotten, a mark before the first letter is passed over, and the file is written beside itself and
+    put in place, so that a power cut leaves the old one whole (`settings.rs`, two tests).
+12. *Before an upload the monitor waited 600 ms for its port,* which a busy computer does not always keep: now up to
+    three seconds, there only (`ports::Monitor::close`, one test). The timing test that fails under load was not
+    touched.
+13. *Get ready gave curl's progress bar as the reason it stopped* (`setup.rs`, one test).
+14. *Every build linked both programs again* because the build script watched a file that is not there
+    (`crates/liyab-core/build.rs`): cargo takes a file it cannot find for one that has changed. Two builds of one
+    source never gave the same file, so a verification that is taken up again ran its window stage and its
+    firmware stage anew: the first of the two things the section below lists under "Found on the way" and leaves
+    unmended. After it: three builds in a row compiled 2, 0 and 0 crates, in 126 s, 1 s and 1 s, and gave the same
+    two files each time (`scratch/review/build-twice.txt`).
+15. *A remark in a script was cut at a semicolon* and its second half read as a command: the second of those two
+    things (`script.rs`, one test).
+16. *Three pieces of the core cut the text at whatever place they were handed* (the names above a place, where a
+    word is being typed, the list of words). The editor works its places out from the text as it is, and no way to
+    hand over a bad one by hand was found. A place that is kept while the text changes could be one: the list of
+    words keeps two, and an edit that waits behind another keeps what it selects. A place is now settled first
+    (`edit::settled`: the place before, where a place is none), the list of words is held against the text before
+    it is drawn or taken, and what an edit selects is settled (`edit.rs`, `peek.rs`, `suggest.rs`, `ui_offer.rs`,
+    one test each). After it: 1,909,131 calls with places at any byte, none ends.
+17. *In a window lower than 640 points the serial monitor did not show the line a board wrote last,* and cut the
+    one before it in half. It is in the verification's own pictures at 1100 x 620 and at 960 x 540: the plotter says
+    t 24.4, and the last line to be seen is t=25.1. A list that scrolls takes 64 points of height whether it has
+    them or not (`min_scrolled_height` of the window toolkit), and the monitor has fewer there, so its foot lay
+    under the bar at the foot of the window. The lists of the three tabs and of Lia's panel are now as high as their
+    room and no higher, and the monitor shows three whole lines there, the newest at the foot (`ui_editor.rs`,
+    `ui_lia.rs`).
+18. *A program that never ends a line showed nothing.* `print!(".")` every tenth of a second: the monitor waits for
+    a line end, or for a quarter of a second of quiet, and neither came. What it wrote was kept for as long as it
+    wrote. A piece with no line end is now given after a second, or at 4,096 bytes, cut between two letters. And
+    while nobody takes the lines, because the window is not being drawn, the port is left unread once a megabyte
+    waits, so that the computer holds the board back as it does for any program that reads slowly
+    (`ports::listen`, three tests, each of which fails on the monitor as it was).
+19. *What Liyab remembers was written down when its window closed, and at no other time.* A computer that is shut
+    down with Liyab open closes no window, and neither does a battery that runs out: every lesson finished since
+    Liyab was opened was then not done. The settings are now written within two seconds of a change
+    (`settings::Keeper`, one test). Tried on a run as a person starts it, ended as a power cut ends it: the program
+    of `3c301bd` had forgotten that it was opened, the mended one had not.
+20. *What a linker says was never read.* The compiler's message of a failed link is only "linking with `rust-lld`
+    failed"; it was looked at first, and it is known: "the last step failed. The lines above this one say why."
+    The blink with 90 kB of numbers was told that, while the Output tab said `will not fit in region 'FLASH'` and the
+    help "The program is too large for the chip" lay written and out of reach, as did four more. What a linker
+    writes under the message is now read first (`explain::of_the_linker`, one test of six cases). The bar at the
+    foot said "1 errors. Start with the first": it says "One error, and not in a line of the sketch."
+21. *The linker of the ESP32 in a folder named with an `ñ` was "the last step failed".* It is a limit, and it is in
+    the list below. What is mended is that it is said: a card of its own names the cause and the way out.
+22. *The questions Lia had no note for were kept with every space taken out,* in a list that is there to be read:
+    `whatisthecorrectwaytodoths`, in the list on the owner's own computer. They are kept as they were asked, on one
+    line (`app.rs`, one test).
+23. *The signs that color a line in a terminal stood in the monitor as a box and letters*
+    (`[0;32mI (294) cpu_start...`), as a program made with the tools of the chip's maker writes them, and many an
+    ESP32 board comes with such a program on it. They are taken out, and the line is then known for what a chip
+    says of itself (`ports::without_colors`, one test).
+24. *A row of 400 figures read as a number without end,* and the plotter was empty until 240 more readings had come.
+    It is no reading.
+25. *The debugger's row of tiles was cut through its middle* in a window lower than 640 points, in every picture of
+    it the verification took at two sizes. Its panel is 180 points high there, where it was 170.
+26. *A test of the afternoon took a thread that was started for a thread that runs.* It closed a monitor 60 ms after
+    starting it, and with every core busy the monitor had not begun to read: the test failed once that evening. It
+    waits until the port is being read. And quiet is now the port having nothing to give, where it was a quarter of
+    a second on this thread's clock.
+
+![The serial monitor in a window 1100 x 620: before the mend its newest line lay under the bar](pictures/deep-check-serial.png)
+
+![A program too large for the Blue Pill: before, "the last step failed"; after, what the linker said](pictures/deep-check-linker.png)
+
+![The head of the peek panel at 960 x 540: before, no cross and "Ask L"; after, both whole](pictures/deep-check-peek.png)
+
+![The debugger's row at 1100 x 620: before, the count of steps one letter to a line; after, on one line](pictures/deep-check-debug-row.png)
+
+![The Edit menu at 960 x 540: before, cut with no sign; after, its foot fades and an arrow says it goes on](pictures/deep-check-menu.png)
+
+**What was not mended, and is a limit**
+
+- With a Windows user folder whose name has a letter beyond the plain 26 in it, such as `ñ`, a program for the ESP32,
+  the ESP32-S2 or the ESP32-S3 does not link. The compiler hands the linker of those chips its long list in a file
+  written in UTF-8, and that linker reads the file in the ANSI code page of Windows, so the `ñ` becomes two other
+  letters and the folder is not found. Tried on its own: the same path on the linker's command line is found, and so
+  is the same list written in Windows-1252. The ESP32-C3 and the RP2040 were built in such a folder: they link with
+  `rust-lld`, which reads UTF-8, and so do the C6 and the STM32, which were not tried there. Liyab says what it is
+  and what to do (a folder with plain letters, named to Liyab by `LIYAB_HOME`). Not tried: Liyab's own Rust in
+  such a folder, which is where it lies when Liyab comes from the Store.
+- The plotter draws the first four numbers of a line.
+- A line of more than 4,096 bytes from a board is shown in pieces.
+- In the Debug tab of a window lower than 640 points, the line under the row of tiles is reached by scrolling.
+- The Output tab cuts a long line at its right edge in a window 960 wide: it moves sideways, as a terminal does,
+  and the same sentence stands whole in Lia's panel.
+- A sketch of 15,015 lines draws at 26 ms a frame and at about 100 ms while it is typed into: slow, and it works.
+  One of 3,921 lines draws at 9 ms. Frame times before and after the mends are the same within a millisecond.
+- Letters of Chinese, Japanese, Korean, Hebrew and Arabic, and most small pictures, show as boxes in the editor and
+  in the monitor: the fonts that come with Liyab do not hold them. Letters with accents, `ñ` and Greek are shown.
+- A file whose lines end in a lone carriage return shows as one line, which is how the compiler reads it.
+- The names of boards break in two in the narrow list of a window 960 or 1100 wide.
+- The outline takes 21 s on 32,768 functions inside each other.
+
+**The mended program, before it was verified**
+
+- The 13 deepest sketches by 16 scripts, 207 runs: all ended with 0. On the program of the morning the first 30 of
+  the same runs were taken: 8 ended it (Peek, Rename, the simulator and Ask, on two sketches).
+- The measure of depth, all 320 rows: none ends the process.
+- `liyab`, `build`, 79 and 80 letters: each builds. The three files of settings: the editor shows the sketch at its
+  ordinary size, in 6 s.
+- Seven scenes of the verification at 960 x 540 and at 1100 x 620, and three at 1366 x 705: every one ended with 0,
+  and the pictures of the four faults of the eye were looked at again.
+- The slowest and the oddest runs taken again on a quiet computer, 77 of them: all ended with 0, in 2 to 12 s. The
+  simulator on a sum of 4,000 terms: 5 s, where it had been 29.
+- With every mend but the last, the band under the arrow of a menu: 155 runs, those 77 and 78 more on the sketches
+  with other alphabets, tabs, line ends of three kinds and bytes that are no text, each with the list of words,
+  typing, find, comment and rename. 154 ended with 0 and one with a script's own refusal, as on the program of the
+  morning.
+- Places in a text at random, on the core as it was committed: 382,001 calls with whole places, and with any byte
+  382,001 and then 1,909,131. No call ended, none took longer than 1.5 s, and no name of a project came out that
+  is no folder or no package.
+- Her answers are the ones that were graded: the checker of this source (`liyab-check.exe` `f34675ac...`, which
+  is the file the verification below then worked with) was asked the 2,528 questions of Round 19. Five files of
+  replies, each byte for byte the frozen one.
+- Tests after the afternoon: 274 of the core (257 before), 123 of the window (119), 65 of the verifier (64).
+- The evening's ten, on the program as it grew: scenes of the monitor, the debugger, the errors and Lia's panel, 36
+  runs at up to four sizes, every one ended with 0, and the pictures of each mend were looked at. The three tests of
+  the monitor on the monitor as it was: all three fail ("nothing was shown before the last dot had come", "a piece
+  of 65536 bytes was held back for an end that never came", "3145728 bytes were read while nobody took a line").
+- The tests of the port 20 times over with 24 of them at once, and all tests of the core 12 times over with 24 at
+  once: none failed.
+- Places in a text and the lines of a board at random, on the core of `68118cd`: 454,001 calls with whole places and
+  as many with any byte. No call ended and none took longer than 1.5 s.
+- Tests: 280 of the core, 125 of the window, 6 of the checker, 17 of the mascot, 65 of the verifier. All pass, with
+  no warning.
+
+**The mended source, verified and packaged**
+
+- **Full verification `20261221-230006` passed every stage** (`python tools/verify.py --profile full`, 23:00:06
+  to 02:46:55 on 22 December, in one piece, on `68118cd`, source mark `cd54f63a...`). Host, 7.9 min: 428 workspace,
+  29 kit and 65 verifier tests, 82 snippets, 81 starters, 10 revisions, 11 simulated schedules, primary contrast
+  5.72:1. Course:
+  401 lessons, 384 quizzes, 2,886 programs parsed. Speech: 3,101 clips. Assistant, 19.8 min: the gate at work, and
+  every contract and guard of Rounds 8 to 13 with their field answers as graded. Windows, 47.9 min: 124 runs, 31
+  scenarios at four sizes, 1,816 assertions, 900 captures. Firmware, 150.2 min: 2,904 compiler cases on ten
+  boards, deliberate errors among them, none failed, six reviewed timer warnings. `liyab.exe` is `22acc64a...` and
+  `liyab-check.exe` `1ea6762c...`, the same files at the end as at the start. It ends "v0.1.0: HELD", as every run
+  does: that is the release hold, by design.
+- **Her answers are the ones that were graded.** The checker of this run was asked the 2,528 questions of Round 19:
+  five files of replies, each byte for byte the frozen one.
+- **The pictures of this run.** The 28 pictures of the places that were mended, at each of the four sizes, by eye:
+  each as intended. And all 884 set against the evening's run on `3c301bd`, point by point: at 1280 x 720 and 1366
+  x 705 none differs in more than 1.5 % of its points (Lia's pose, the time a build took, the words of a popup); at
+  1100 x 620 and at 960 x 540 the 20 and 27 that differ in more are the scenes of the Debug tab, whose panel is 10
+  points higher there, the intro, and builds.
+- **The package** (`packaging/make-msix.ps1 -Run 20261221-230006 -TestSign`, 02:49): version 1.1.0.0, 275.6 MB,
+  SHA-256 `c531454b48739d8cb931a30fc1cc2ca0bdf84a3ebcddc5060b4a64adc75e01df`, with `liyab.exe` `22acc64a...`, the very
+  file the window stage of that run worked, and the notices of its 194 crates. The package of the morning
+  (`a5574f70...`) is kept beside it in `scratch/msix/earlier-a5574f70`.
+- **Not run on this package yet: the certification kit, the clean-PC test and the test with no network.** The
+  sandbox of the kit was opened at 02:57 and Windows Sandbox refused its logon command ("0x800705b4, the timeout
+  period expired", as on 19 December): the owner's own jobs had started meanwhile and held all eight processors
+  (his model server and his SHM-Capstone scripts, at above-normal priority). The sandbox was closed and not opened
+  again while his work ran. The three run on the package of the morning, which was made from the program before
+  the deep check, passed (the section below). They run again on the package with the Store's names before the
+  upload, as step 4 of [STORE-SUBMISSION.md](STORE-SUBMISSION.md) says, and on this test package when the
+  computer is quiet.
+- **The nine pictures of the listing** were taken again by the program of this run (`packaging/store-pictures.ps1
+  -Run 20261221-230006`, 02:51 to 02:53, 0 of 9 scenes failed), each looked at at full size (no path of this
+  computer, no name in any), and published to `docs/pictures/store`. Against the morning's, the most any differs is
+  0.35 % of its points: the lines of the serial monitor, four points higher than before, Lia's pose, a popup.
+- **A clean checkout of `68118cd` builds** (`scratch/release/clean-checkout.ps1`, 01:01 to 01:12, at below-normal
+  priority beside the firmware stage): its 997 tracked files and nothing else, the workspace in 8 min 49 s and the
+  seven lock tests in 1 min 47 s. Without Lia's voice, which is not in Git: the build says so.
+
 ## Release work, 21 December 2026: a full verification, the Store package and its pictures, the certification kit, a clean Windows
 
 At 03:15 the owner said: "keep working on this. so we can upload it soon to MS Store". Nothing of the program was

@@ -1737,3 +1737,131 @@ hours of packaging, certifying and verifying it.
   the memory was back, and passed. *Rule: before starting a second job, name what both write and how much memory is
   free, not only how busy the processor is. When a test cannot run, write that down where the result would have
   stood, and run it as soon as it can.*
+
+## From the deep check before the release, 21 December 2026: what a verification that passes does not look at
+
+- **A verification asks what it was written to ask.** The full verification of the morning had passed every stage,
+  and the program it passed ended at once on a sketch with 148 `if` inside each other. Nothing in 124 window runs
+  and 2,904 builds gives the program a file it was not made for. Four hundred runs of the same program on
+  thirty-three odd sketches (empty, one line of thousands of letters, bytes that are no text, brackets that do not
+  match, nesting three hundred deep) found it in half an hour. *Rule: before a release, give the program what
+  nobody would write: the checks you have are the ones you thought of.*
+- **A reader that calls itself is as deep as the file it reads.** `syn` reads Rust by calling itself for each thing
+  inside another, and the thread of a window has one megabyte of stack. That was 122 to 312 levels of brackets and
+  704 `!` in a row. No sketch written by hand is that deep, and a program still must not end because of a file. The
+  mend is not a deeper stack alone: a text of any length can be deeper than any stack. It is a stack that was
+  chosen, a measure of what each level costs, and a refusal of what is beyond the two (`room.rs`). *Rule: where
+  what a person types is read by something that calls itself, choose the stack it runs on, measure what a level
+  costs, and refuse in words what would not fit.*
+- **Measure how deep by ending a program on purpose.** A stack that runs out cannot be caught in Rust, so a test
+  cannot ask "does this overflow". A small program that calls one piece of work on one shape at one depth, started
+  again and again by another that halves the gap, gave a table of 320 numbers in an hour, and the same table after
+  the mend is the proof of it. *Rule: what ends a process is measured from outside the process.*
+- **The mend of one fault uncovers the next.** With the stack mended, the simulator read a sum of 8,192 terms for
+  the first time, and took fifty seconds: it asked every part of the sum where the whole sum begins, which walks
+  the whole sum each time. It had always been so, and nothing had ever got that far. *Rule: after a mend that lets
+  more through, run the measuring again and read the times, not only whether it ended.*
+- **Choose the places nobody would hand over as well.** The small program that changes texts at random first chose
+  its places between letters, as an editor does: 382,001 calls, nothing. Told to choose any byte, 381 calls ended:
+  three pieces of the core cut a text wherever they were told to, and inside `ñ` that ends a program. Nothing in the
+  window hands such a place over today. A place that is kept while the text changes is one tomorrow. *Rule: what is
+  handed a place in a text settles it before it cuts; and a test that chooses places chooses the impossible ones
+  too.*
+- **A name a person gives goes into a path, and into a list of names that are taken.** A sketch called `liyab`
+  did not build, because the kit inside every project is called that; one called `build` did not, because cargo
+  keeps that name; and one whose name had 79 letters did not, because Microsoft's linker cannot write a file whose
+  whole path has 260. From the Store the home is forty letters longer than the test home, and by that edge the
+  projects of three lessons would not have linked for an ESP32 under the owner's own user name, and fifty-seven
+  under a name of 25 letters. Thirty names were built for real to find these. *Rule: build with the names a student
+  would give, the name of the program itself first; and where a name goes into a path, give it a longest length
+  that you chose.*
+- **A row laid out from the left hides what is at its right.** The head of the peek panel put the word, then what
+  it is, then the buttons: at 960 points the cross that closes it was out of sight. The debugger's row chose
+  between words and pictures by a width somebody guessed, and between that width and the one it needs, the count
+  of steps stood one letter over the other. *Rule: give room first to what must be reachable, let words end in "…",
+  and measure what a row needs instead of guessing it.*
+- **Read every picture, at the small sizes first.** Three of the four faults of the eye were in pictures the
+  verification itself had taken that morning: the head of the peek panel and the Edit menu at 960 x 540, the count
+  of steps at 1100 x 620. The verifier checks that a picture was taken, has the right size and is not blank. The
+  225 pictures of the smallest size were looked at four to a sheet, in about an hour. *Rule: the pictures of a
+  verification are evidence only once somebody has looked at them, and a window is most likely to be wrong where
+  it is smallest.*
+- **A mend of the eye is done when its picture has been looked at, enlarged.** The arrow that says a menu goes on
+  was drawn onto the last line of the menu, and in the before-and-after picture it stood on the last letter of
+  "Find what is selected". It had passed three runs of the scene, which ask whether the window ended with 0. It was
+  seen an hour later, when the picture was looked at for this document, and given a band of its own. *Rule: make
+  the before-and-after picture as part of the mend, and look at it at three times its size.*
+- **A timing test is mended in the program, or not at all.** The test of the serial monitor fails on a computer
+  with every core busy, because closing waits 600 ms for the port. The rule of Round 15 held: the test was not
+  touched. What it was saying about a student's slow computer was answered instead: before an upload the monitor
+  is now given three seconds.
+- **The verifier works a name out for itself, so a rule about names has two homes.** `tools/verify.py` finds what
+  was built by making the name of the project a second time. When the program began to shorten long names, the
+  verifier had to learn the same rule, and one list of names with their answers now stands in the tests of both.
+  *Rule: where two things must agree and are written apart on purpose, give both the same examples with the same
+  answers.*
+- **Write a file back with the line ends it had.** Three files of the window are kept with Windows line ends. A
+  helper that always writes the other kind turned a change of 60 lines into one of 3,900, caught by the size of
+  the diff before anything was committed. *Rule: read how a file ends its lines before writing it, and look at the
+  size of a diff before reading it.*
+- **Stop only what you started, by its number.** A window that would not close was stopped by its name, which
+  would have stopped any other Liyab the owner had open. Nothing else was running. *Rule: keep the number of every
+  program you start, and stop by that number.*
+- **PowerShell does not tell `$Seconds` from `$seconds`,** for the third time in one day: the limit of a run was
+  overwritten by the time the run took, and two hundred runs were measured against the wrong limit. *Rule: in a
+  script with parameters, a variable never has the name of a parameter in other letters. Look for it before the
+  first run, not after.*
+- **A log that is being written may not be readable.** `Add-Content` at the end of a pipe holds its file until the
+  pipe ends. A build of five minutes could not be watched. *Rule: let `cmd` write the log (`> file 2>&1`), and read
+  it with sharing.*
+- **Ask of a picture what ought to be in it.** The pictures of the serial monitor at the two low sizes had been
+  looked at twice, and looked right: lines of text, a plot, nothing cut that seemed to matter. The plot said t 24.4
+  and the last line of text said t=25.1. The newest line was under the bar at the foot of the window, and had been
+  since the window was allowed to be that low. It was seen only when the question changed from "is anything broken
+  here" to "the board wrote this last: where is it". *Rule: for each picture, name the one thing a student came to
+  that view for, and find it.*
+- **A list that scrolls has a least height of its own.** The window toolkit never makes one lower than 64 points
+  unless it is told to, and takes them whether they are there or not. The room was worked out to whole lines with
+  care, and the list then reached out of it. *Rule: where a list may be given less than 64 points, say so
+  (`min_scrolled_height`), and look for every such list when one is found.*
+- **What a script cannot reach, a verification by scripts does not verify.** In 46 places the window does something
+  else for a script than for a person, and for good reasons: a script must not speak, open a port or leave a trace.
+  So nothing had ever run the writing of the settings but a person closing the window, and nothing asked what
+  happens when no window is closed. *Rule: list the places where a test run differs from a real one, read each, and
+  try what can be tried: Liyab can be started as a person starts it, off the screen with the sound off, and ended
+  as a power cut ends it.*
+- **What went wrong is not always in the message.** When linking fails, the compiler's message says that linking
+  failed, and the linker's own words are in the notes under it. Looking at the message first is right for every
+  other error and wrong for this one, and five helps that had been written for what linkers say were never shown.
+  Nobody had tried one: a help was tested by handing its words to the function that knows them. *Rule: a help is
+  tested with the whole of what the compiler said, as the compiler says it, and one of each kind is brought about
+  for real.*
+- **A tool that is handed its list in a file reads it in its own alphabet.** A blink for the ESP32 does not link
+  when Liyab's home is in a folder named with an `ñ`. The compiler, cargo and the linker of the other chips read
+  such a path. The linker of the Xtensa chips is given its list in a file, and reads the two bytes of the `ñ` as
+  two letters. It was found the evening before the release by building in a folder called `Niño Peña`, which takes
+  fifteen minutes and had never been done. *Rule: before a release, build once for each kind of chip in a home
+  with a space and a letter beyond the plain 26 in its path.*
+- **A thread that was started is not a thread that runs.** A test written that afternoon slept 60 ms and took the
+  monitor to be in the middle of a read. With every core busy it had not begun. It passed every run of the afternoon
+  and failed once in the evening, an hour before a verification of three and a half hours would have run it.
+  *Rule: a test waits for the thing itself (a count of reads that began), not for a time in which it should have
+  happened; and a new test with threads in it is run twenty times with more of them at once than there are cores.*
+- **Show that the test fails without the mend.** The three rules of the monitor's mend are three numbers. With the
+  numbers set to "never", the monitor is the monitor as it was, and the three new tests fail with the words of the
+  fault. That took two minutes and is the only proof that the tests test the mend. *Rule: where a mend can be
+  switched off, switch it off once and keep what the tests said.*
+- **What is found while a verification runs costs the verification.** The evening's run was started when the
+  afternoon's sixteen were mended, and the reading went on while it ran. Ten more things were found, and the run,
+  an hour and a quarter in, could not be the one the release stands on. *Rule: do the reading and the looking
+  before the long run. Once it runs, either stop looking or be ready to run it again; and stop it by its own
+  `--pause`, which keeps what it has done.*
+- **Do not capture the output of a script that starts something that lives on.** A helper that waited for the
+  output of the script that starts the verification waited for the verification, and the session that ran it was
+  lost with what it held. *Rule: what starts a long-living program writes to a file and is not waited for.*
+- **The computer is the owner's at night too.** The sandbox of the certification kit was opened at 02:57, and his own
+  jobs had begun minutes before: his model server and his scripts, at above-normal priority, held all eight
+  processors. Windows Sandbox refused its logon command after its time ran out, as it had on 19 December while the
+  disk was busy. *Rule: read the load, not only the free memory, right before opening a sandbox, and do not open
+  one beside the owner's work: the test waits, his work does not.*
+

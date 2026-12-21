@@ -59,7 +59,7 @@ when the run did not pass or the file is not the one the run wrote down.
 
 ```text
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\make-msix.ps1 `
-    -Run 20261221-052245 `
+    -Run 20261221-230006 `
     -IdentityName "<Package/Identity/Name>" -Publisher "<Package/Identity/Publisher>" `
     -PublisherDisplayName "<Package/Properties/PublisherDisplayName>" -Out scratch\msix\store
 ```
@@ -157,22 +157,22 @@ policy number: copy the report into the chat.
 
 ## What stands behind the package
 
-As of 21 December 2026. [TESTS.md](TESTS.md) has the record, and [RELEASE-0.1.0.md](RELEASE-0.1.0.md) says where
-each gate stands.
+As of 22 December 2026, after the deep check the owner asked for on 21 December. [TESTS.md](TESTS.md) has the
+record, and [RELEASE-0.1.0.md](RELEASE-0.1.0.md) says where each gate stands.
 
 | What | Result |
 |---|---|
-| The source | Commit `80eae9a` (Round 19) and the two release commits after it, which change only `docs/`, `packaging/` and `README.md`. Source mark `0bb37f7e...` for all three. |
-| Full verification `20261221-052245` | Passed every stage, 05:22 to 09:07: 399 workspace, 29 kit and 64 verifier tests; 401 lessons; 3,101 clips; Lia's contracts and guards; 124 runs of the window at four sizes, 1,816 assertions; 2,904 firmware builds for ten boards. |
-| The program in the package | `liyab.exe`, SHA-256 `c26b555b2aabaea95eea5df6a44b3f896c2178729eab73ca8ae633f465bae04c`: the very file the window stage of that run worked. `make-msix.ps1 -Run` refuses any other. |
+| The source | Commit `68118cd`: Round 19 (`80eae9a`), the release commits of 21 December, and the two commits of the deep check, `3c301bd` and `68118cd`, which mend 26 faults with their tests. The commits after it change only `docs/`, `packaging/` and `README.md`. Source mark `cd54f63a...`. |
+| Full verification `20261221-230006` | Passed every stage, 21 December 23:00 to 22 December 02:47: 428 workspace, 29 kit and 65 verifier tests; 401 lessons; 3,101 clips; Lia's contracts and guards; 124 runs of the window at four sizes, 1,816 assertions; 2,904 firmware builds for ten boards. |
+| The program in the package | `liyab.exe`, SHA-256 `22acc64a9640c3b41d872050e443c9d0403818dae7336de736a5ae6a228bdd00`: the very file the window stage of that run worked. `make-msix.ps1 -Run` refuses any other. |
 | Lia | The checker of that run gives the 2,528 questions of Round 19 the replies that were graded, byte for byte. |
-| A clean checkout | The 968 tracked files of `80eae9a` build, without her voice and encoder, which are not in Git. |
-| The package | Version 1.1.0.0 (the Store takes no first number 0). Test-signed copy of 09:13: 275.6 MB, SHA-256 `a5574f70...`. The one to upload is made in step 4, with the Store's names. |
-| Windows App Certification Kit | **PASS**, 24 tests, on a clean Windows 10 in Windows Sandbox, on the test-signed copy of 09:13 (12:16 to 12:25), and before that on the night's first test package (05:01 to 05:14). Only the optional "Blocked executables" does not pass: S mode, which the description names. Run again in step 4 on the package with the Store's names. |
-| On a clean Windows, from the package | 21 December, 12:31 to 12:53, Windows Sandbox: installed in 11 s; started from the Start menu with no options, the intro plays, the window fills the screen, the program answers Windows throughout and closes when asked; Get ready and Verify for the RP2040-Zero ("It builds, in 17 s") and the ESP32-C3 SuperMini ("It builds, in 14 s"). First done on 19 December with the package of that day. |
-| With no network | 21 December, 12:57, Windows Sandbox with no network: the same first start; Get ready says "Could not fetch ... Is the computer online?" and offers "Get ready again"; Verify says what is missing; the program ends when asked. The same on this computer with every request sent to a closed port, where Lia also still answered. |
-| The pictures | Nine, 1366 x 768, the program's own, taken by the program of that run. Each was looked at. |
-| Not run | The five checks of step 7. The ESP32, S2 and S3 on a clean PC. A computer in S mode. A screen reader. A second grader for Lia's answers. |
+| A clean checkout | The 997 tracked files of `68118cd` build, without her voice and encoder, which are not in Git. |
+| The package | Version 1.1.0.0 (the Store takes no first number 0). Test-signed copy of 22 December, 02:50: 275.6 MB, SHA-256 `c531454b...`. The one to upload is made in step 4, with the Store's names. |
+| Windows App Certification Kit | **Not yet run on the package of 22 December**: Windows Sandbox refused its logon command at 02:57 while the owner's own jobs held every processor. On the package of 21 December, made from the program before the deep check: **PASS**, 24 tests, on a clean Windows 10 in Windows Sandbox (12:16 to 12:25), and before that on the night's first test package (05:01 to 05:14). Only the optional "Blocked executables" does not pass: S mode, which the description names. Run again in step 4 on the package with the Store's names. |
+| On a clean Windows, from the package | Not yet run on the package of 22 December. On the package of 21 December, 12:31 to 12:53, Windows Sandbox: installed in 11 s; started from the Start menu with no options, the intro plays, the window fills the screen, the program answers Windows throughout and closes when asked; Get ready and Verify for the RP2040-Zero ("It builds, in 17 s") and the ESP32-C3 SuperMini ("It builds, in 14 s"). First done on 19 December with the package of that day. |
+| With no network | Not yet run on the package of 22 December. On the package of 21 December, at 12:57, Windows Sandbox with no network: the same first start; Get ready says "Could not fetch ... Is the computer online?" and offers "Get ready again"; Verify says what is missing; the program ends when asked. The same on this computer with every request sent to a closed port, where Lia also still answered. |
+| The pictures | Nine, 1366 x 768, the program's own, taken again on 22 December by the program of that run. Each was looked at. |
+| Not run | The certification kit, the clean-PC test and the test with no network on the package of 22 December (they wait for a quiet computer). The five checks of step 7. The ESP32, S2 and S3 on a clean PC. A computer in S mode. A screen reader. A second grader for Lia's answers. |
 
 ## Microsoft's pages these steps come from
 

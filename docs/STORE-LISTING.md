@@ -27,13 +27,15 @@ Developer tools, subcategory Development kits. Secondary category: Education.
 
 ## Description
 
-Limit 10,000 characters; this is 2,251. The first paragraph is the dependencies, as 10.2.4 asks,
-and the one limit that keeps Liyab from working at all: Windows in S mode runs only programs from the Store,
+Limit 10,000 characters; this is 2,455. The first paragraph is the dependencies, as 10.2.4 asks,
+the one limit that keeps Liyab from working at all: Windows in S mode runs only programs from the Store,
 so the compilers Get ready downloads do not start there (Microsoft says so of packaged desktop programs that
-start other programs; it was not tried on such a computer).
+start other programs; it was not tried on such a computer), and the one that keeps three boards from
+building for some people: a user folder named with a letter beyond A to Z ([TESTS.md](TESTS.md), the deep
+check of 21 December 2026).
 
 ```text
-Needs an internet connection the first time you use a board, to download free tools: Rust from rust-lang.org and the board's crates from crates.io. That is about 180 MB, using about 2 GB of disk, for the Raspberry Pi Pico, RP2040-Zero, ESP32-C3, ESP32-C6 and STM32 boards. The ESP32, ESP32-S2 and ESP32-S3 also need Espressif's Rust (about 490 MB more, 1.7 GB on disk) and, when they are not installed, Microsoft's free C++ Build Tools (about 2 GB, 6 GB on disk), which Liyab installs through Microsoft's own installer. After that, sketches build without the internet, except the first time one names a crate that is not on the computer yet. Not for Windows in S mode, which does not run the compilers that Liyab downloads.
+Needs an internet connection the first time you use a board, to download free tools: Rust from rust-lang.org and the board's crates from crates.io. That is about 180 MB, using about 2 GB of disk, for the Raspberry Pi Pico, RP2040-Zero, ESP32-C3, ESP32-C6 and STM32 boards. The ESP32, ESP32-S2 and ESP32-S3 also need Espressif's Rust (about 490 MB more, 1.7 GB on disk) and, when they are not installed, Microsoft's free C++ Build Tools (about 2 GB, 6 GB on disk), which Liyab installs through Microsoft's own installer. After that, sketches build without the internet, except the first time one names a crate that is not on the computer yet. Not for Windows in S mode, which does not run the compilers that Liyab downloads. The ESP32, ESP32-S2 and ESP32-S3 do not build when the name of your Windows user folder has a letter beyond A to Z in it, such as ñ: Liyab says so, and how to give it a folder with plain letters instead.
 
 Liyab IDE: Embedded Rust, made simple. Liyab is a place to learn and write Rust for microcontrollers, made for students. It works the way the Arduino IDE does: write a sketch, press Verify to build it, press Upload to put it on the board. Lia, a pixel-art teacher beside the editor, walks you through the lessons, says what the compiler means in plain words, and answers questions about Rust and your board.
 

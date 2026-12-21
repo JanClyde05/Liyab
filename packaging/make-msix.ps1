@@ -17,8 +17,9 @@
 # the package of Liyab A.B.C is A+1.B.C.0: Liyab 0.1.0 is package 1.1.0.0, and a later 0.2.0 is
 # 1.2.0.0, which the Store takes as an update.
 #
-# Which program goes in. Every cargo build links liyab.exe again with another hash, so the package is
-# made from a file that was worked, not from a fresh build:
+# Which program goes in. The package is made from the very file a full verification worked, not from a
+# fresh build. Until 21 December 2026 every cargo build linked liyab.exe again with another hash; since
+# the deep check of that day two builds of one source give the same file, and the rule stands:
 #   -Run ID        the file the window stage of that full verification worked,
 #                  scratch\verification\ID\windows\liyab.exe. Refused unless the run is a full one that
 #                  passed and the file still has the hash the run wrote down. For the Store, use this.

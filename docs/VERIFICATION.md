@@ -492,14 +492,14 @@ log hash. An incomplete window set is retained and rerun. Changed inputs need a 
 A pause is cooperative: it takes effect at the next stage, window scenario or compiler batch.
 The low-space guard pauses firmware verification at 4 GiB remaining. No device-job retry is involved.
 
-**Until the build script is mended, a resume reuses nothing** (found on 21 December 2026).
-`crates/liyab-core/build.rs` tells Cargo to watch `assets/lia-check.bin`, a file that is not there,
-and Cargo takes a missing file as changed. So every build links both programs again, each with
-another hash. The host checks that a resume repeats therefore make a new `liyab.exe` and a new
-checker: the window matrix no longer fits the executable, no firmware batch fits the checker, and
-both stages run from the start. Run a full verification in one piece. The package for the Store is
-made from the very file a run's window stage worked, which the run keeps:
-`packaging\make-msix.ps1 -Run <run-id>` refuses any other.
+**A resume reuses what was done since the build script was mended** (21 December 2026, the deep
+check). Until then `crates/liyab-core/build.rs` told Cargo to watch `assets/lia-check.bin`, a file
+that is not there, and Cargo takes a missing file as changed: every build linked both programs again,
+each with another hash, the window matrix no longer fitted the executable, no firmware batch fitted
+the checker, and both stages ran from the start. Now three builds of one source in a row compile 2,
+0 and 0 crates and give the same two files. A release still runs a full verification in one piece,
+and the package for the Store is made from the very file a run's window stage worked, which the run
+keeps: `packaging\make-msix.ps1 -Run <run-id>` refuses any other.
 
 ## Checks never implied by an automated pass
 
@@ -507,6 +507,8 @@ made from the very file a run's window stage worked, which the run keeps:
    different monitors, move between them, dock and undock, maximize and restore. Test keyboard
    only, Narrator, high contrast, reduced motion, focus visibility, shortcuts, clipped menus,
    labels, text selection and drag handles. Check that information is not conveyed by color alone.
+   On 21 December 2026 the window was drawn at 125 %, 150 % and 175 % by a copy of the program that
+   sets the scale itself (`scratch/review/dpi.ps1`), for the look: no screen set so was used.
 2. **Teaching and audio.** Listen with speakers and headphones. Check the names, calculator
    digits versus electrical units, abrupt stop, replay, lesson exit and voice changes under
    load. Have a learner follow a highlighted step without assistance. Frame checks cannot
