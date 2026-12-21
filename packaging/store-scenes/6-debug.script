@@ -1,0 +1,18 @@
+# Store picture 6: Debug mode in its lesson, stopped at a marked line. The lines of
+# tools\scripts\28-debug-mode.script up to its second picture, without the step back.
+board esp32-c3-supermini
+wait 0.5
+lesson debug-mode
+wait 0.8
+expect editor round = 0;
+step 5
+wait 9.0
+expect stops line 27
+next
+wait 5.5
+expect bar Press Play (F5), and wait until it stops at line 27.
+play
+wait 8.0
+expect debug Step 55, line 27: round = 0
+shot scratch\shots\6-debug.png
+quit

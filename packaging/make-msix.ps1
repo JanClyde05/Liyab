@@ -11,22 +11,63 @@
 # can be installed on a test computer that trusts that certificate, as Windows Sandbox does in
 # packaging\sandbox-test.ps1.
 #
+# The version of the package is not the version of Liyab. The Store does not take a package whose
+# first number is 0 ("except for the first section, which cannot be 0", Microsoft Learn, App package
+# requirements for MSIX app, read on 21 December 2026), and keeps the fourth number for itself. So
+# the package of Liyab A.B.C is A+1.B.C.0: Liyab 0.1.0 is package 1.1.0.0, and a later 0.2.0 is
+# 1.2.0.0, which the Store takes as an update.
+#
+# Which program goes in. Every cargo build links liyab.exe again with another hash, so the package is
+# made from a file that was worked, not from a fresh build:
+#   -Run ID        the file the window stage of that full verification worked,
+#                  scratch\verification\ID\windows\liyab.exe. Refused unless the run is a full one that
+#                  passed and the file still has the hash the run wrote down. For the Store, use this.
+#   -Program PATH  any other file, for a trial.
+#   neither        target\release\liyab.exe.
+#
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\make-msix.ps1 [-TestSign]
-#        [-IdentityName NAME -Publisher "CN=..."]   (from Partner Center, for the Store)
+#        [-Run ID | -Program PATH] [-IdentityName NAME -Publisher "CN=..." -PublisherDisplayName NAME]
+#        (the three names are on the Product identity page of Partner Center, for the Store)
 param(
-    [string]$Version = "0.1.0.0",
+    [string]$Version = "1.1.0.0",
     [string]$IdentityName = "JanClydeTTalosig.LiyabIDE.Test",
     [string]$Publisher = "CN=Liyab Test Signing",
     [string]$PublisherDisplayName = "Jan Clyde T. Talosig",
     [string]$Out = (Join-Path $PSScriptRoot "..\scratch\msix"),
     [string]$Sdk = "C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64",
+    [string]$Program = "",
+    [string]$Run = "",
     [switch]$TestSign
 )
 $ErrorActionPreference = "Stop"
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $Out = [System.IO.Path]::GetFullPath($Out)
 $layout = Join-Path $Out "layout"
-$exe = Join-Path $root "target\release\liyab.exe"
+# PowerShell names ignore case, so the parameter is not called Exe: $Exe and $exe would be one variable.
+$exe = if ($Program) { [System.IO.Path]::GetFullPath($Program) } else { Join-Path $root "target\release\liyab.exe" }
+if ($Run -and $Program) { throw "Give -Run or -Program, not both." }
+if ($Run) {
+    $runFolder = Join-Path $root "scratch\verification\$Run"
+    $reportFile = Join-Path $runFolder "report.json"
+    $matrixFile = Join-Path $runFolder "windows\matrix.json"
+    foreach ($needed in $reportFile, $matrixFile) {
+        if (-not (Test-Path $needed)) { throw "Run ${Run}: $needed is not there." }
+    }
+    $report = Get-Content $reportFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($report.profile -ne "full" -or $report.status -ne "Passed") {
+        throw "Run $Run is not a full verification that passed: profile $($report.profile), status $($report.status)."
+    }
+    $matrix = Get-Content $matrixFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $exe = Join-Path $runFolder "windows\liyab.exe"
+    if (-not (Test-Path $exe)) { throw "Run ${Run}: the program its window stage worked is not kept: $exe" }
+    $worked = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+    if (-not $matrix.complete -or $worked -ne $matrix.app_sha) {
+        throw "Run ${Run}: $exe is not the program its window stage worked ($worked, the run says $($matrix.app_sha))."
+    }
+    "From full verification $Run, which passed: the program its window stage worked, source mark $($report.source)"
+}
+if ($Version -match '^0\.') { throw "The Store does not take a package version that begins with 0: $Version" }
+if ($Version -notmatch '^\d+\.\d+\.\d+\.0$') { throw "A package version is four numbers and ends in .0, which the Store keeps: $Version" }
 $espflash = Join-Path $root "scratch\bundled\espflash-4.7.0\bin\espflash.exe"
 $espflashSha = "f083dbba924e2dbbb8692415929d12f8a22bfd462814df860c898ea4689fa8cb"
 $espflashSource = Join-Path $env:USERPROFILE ".cargo\registry\src\index.crates.io-1949cf8c6b5b557f\espflash-4.7.0"
@@ -38,6 +79,7 @@ foreach ($tool in "makeappx.exe", "makepri.exe", "signtool.exe") {
 if (-not (Test-Path $exe)) { throw "No release build: $exe. Build it with cargo build --release." }
 $said = (& $exe --version | Out-String).Trim()
 "liyab.exe: {0:N1} MB, says: {1}" -f ((Get-Item $exe).Length / 1MB), $said
+"liyab.exe: {0}, SHA-256 {1}" -f $exe, (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($said -match "recordings are not in this program") { throw "This liyab.exe was built without Lia's voice (assets\lia.bank)." }
 if ($said -match "encoder is not in this program") { throw "This liyab.exe was built without Lia's encoder (assets\lia-sense.bin, made by tools\make_sense.py): she would answer without the gate of meaning." }
 if (-not (Test-Path $espflash)) { throw "No $espflash. Make it with packaging\bundled-tools.ps1." }
@@ -61,6 +103,11 @@ if (-not $python) { throw "Python is needed to write THIRD-PARTY-NOTICES.txt (pa
 $notices = Join-Path $Out "THIRD-PARTY-NOTICES.txt"
 & $python -B (Join-Path $PSScriptRoot "notices.py") $notices
 if ($LASTEXITCODE -ne 0) { throw "packaging\notices.py failed" }
+# What is built into liyab.exe besides the crates has to be named there too: the encoder was in the
+# program from Round 16 on and in no notice until 21 December 2026.
+foreach ($named in "all-MiniLM-L6-v2", "Kokoro", "PlusJakartaSans", "JetBrainsMono") {
+    if (-not (Select-String -Path $notices -SimpleMatch $named -Quiet)) { throw "THIRD-PARTY-NOTICES.txt does not name $named" }
+}
 Copy-Item $notices (Join-Path $layout "THIRD-PARTY-NOTICES.txt")
 # liyab.exe is a windowed program: PowerShell does not wait for it unless told to.
 $drawing = Start-Process -FilePath $exe -ArgumentList @("--logos", "`"$(Join-Path $layout 'Assets')`"") -Wait -PassThru

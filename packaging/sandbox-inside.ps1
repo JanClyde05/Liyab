@@ -1,7 +1,8 @@
 # Runs inside Windows Sandbox, a clean Windows with nothing of Rust, Visual Studio or Liyab:
-# it trusts the test certificate, installs Liyab's package as a student would get it, and for
-# each board opens Liyab, presses Get ready, waits, presses Verify, and takes pictures. What it
-# sees goes to the shared folder liyab-out on the Desktop, which is a folder of the host.
+# it trusts the test certificate, installs Liyab's package as a student would get it, starts it
+# once from the Start menu as a student does, and then for each board opens Liyab, presses Get
+# ready, waits, presses Verify, and takes pictures. What it sees goes to the shared folder
+# liyab-out on the Desktop, which is a folder of the host.
 # Started by packaging\sandbox-test.ps1; never run on a real computer.
 param([string]$Boards = "rp2040-zero,esp32-c3-supermini", [int]$MinutesPerBoard = 45)
 $rustupUrl = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc/rustup-init.exe"
@@ -54,6 +55,60 @@ $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\liyab.exe"
 Say "the alias liyab.exe is there: $(Test-Path $alias)"
 # A packaged Liyab keeps its home in the package's LocalCache (crates/liyab-core/src/paths.rs).
 $kept = Join-Path $env:LOCALAPPDATA ("Packages\{0}\LocalCache\Liyab" -f $installed.PackageFamilyName)
+
+# The first start, as a student or a tester of the Store starts it: from the Start menu, with no
+# options. The intro plays and the window fills the screen. The scripts below never go this way (a
+# scripted window has no intro and a size), so it is seen here: pictures of the whole screen, whether
+# the program still answers Windows, and whether it ends when asked to close as its own button asks.
+function Screen-Shot([string]$Path) {
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        Add-Type -AssemblyName System.Drawing
+        $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+        $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+        $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+        $bitmap.Save($Path, [System.Drawing.Imaging.ImageFormat]::Png)
+        $graphics.Dispose()
+        $bitmap.Dispose()
+        return "{0} x {1}" -f $bounds.Width, $bounds.Height
+    } catch {
+        return "no picture: $($_.Exception.Message)"
+    }
+}
+function First-Start {
+    Say "first start: from the Start menu, with no options"
+    $started = Get-Date
+    Start-Process ("shell:AppsFolder\{0}!Liyab" -f $installed.PackageFamilyName)
+    $first = $null
+    foreach ($try in 1..80) {
+        $first = Get-Process -Name liyab -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($first -and $first.MainWindowHandle -ne 0) { break }
+        Start-Sleep -Milliseconds 250
+    }
+    if (-not $first) {
+        Say "first start: no Liyab after 20 s"
+        return
+    }
+    # Taken now, or PowerShell has no exit code to give at the end.
+    $null = $first.Handle
+    Say ("first start: its window after {0:N1} s" -f ((Get-Date) - $started).TotalSeconds)
+    foreach ($second in 3, 8, 14, 24) {
+        $wait = $second - ((Get-Date) - $started).TotalSeconds
+        if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
+        $first.Refresh()
+        $picture = Screen-Shot (Join-Path $out ("first-start-{0:00}s.png" -f $second))
+        Say ("first start: at {0} s answering {1}, {2:N0} MB, picture {3}" -f $second, $first.Responding, ($first.WorkingSet64 / 1MB), $picture)
+    }
+    $asked = $first.CloseMainWindow()
+    if ($first.WaitForExit(20000)) {
+        Say ("first start: asked to close ({0}), ended with {1}, {2:N1} s after its start" -f $asked, $first.ExitCode, ((Get-Date) - $started).TotalSeconds)
+    } else {
+        Say "first start: still there 20 s after it was asked to close ($asked); stopped"
+        Stop-Process -Id $first.Id -Force -ErrorAction SilentlyContinue
+    }
+}
+try { First-Start } catch { Say "first start: the check itself failed: $($_.Exception.Message)" }
 
 foreach ($board in ($Boards -split ",")) {
     $board = $board.Trim()

@@ -1,0 +1,11 @@
+# Store picture 3: a build that fails on purpose, and Lia's explanation. The first lines of
+# tools\scripts\03-error.script. It builds once.
+lesson when-it-goes-red
+step 2
+verify
+wait-build
+wait 1.0
+expect bar One error, on line 12. Lia explains it on the right.
+expect scene standing, Borrow,
+shot scratch\shots\3-error.png
+quit

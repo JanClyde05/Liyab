@@ -11,6 +11,94 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Release work, 21 December 2026: a full verification, the Store package and its pictures, the certification kit
+
+At 03:15 the owner said: "keep working on this. so we can upload it soon to MS Store". Nothing of the program was
+changed: the source is the one of commit `80eae9a` (Round 19), mark `0bb37f7e...`. What changed is beside it:
+`packaging/` (the version of the package, which program goes in, the notices, the certification kit in the sandbox,
+a first start and a test with no network, the Store pictures) and the documents of the listing.
+
+- **A clean checkout of `80eae9a` builds** (03:21 to 03:31, `scratch/release/clean-checkout.ps1`): 968 tracked
+  files, nothing else. The workspace in 8 min 1 s and the seven lock tests in 1 min 25 s, 568 s in all. Without
+  Lia's voice and without her encoder, which are not in Git: `liyab-check gate` of that build says
+  `at_work: false`, and the packaging script refuses such a program. The script had written "tracked files 0" on 19
+  December and did again: a quoted path with a space came apart in `cmd`. It is mended. The release commit itself
+  was not built again from a clean checkout. Beside `80eae9a` it changes only `docs/`, `packaging/` and `README.md`,
+  none of which a build reads.
+- **Full verification `20261221-052245` passed every stage** (`python tools/verify.py --profile full`, 05:22:47
+  to 09:07:37, in one piece). Host, 8.5 min: 399 workspace, 29 kit and 64 verifier tests, 82 snippets, 81 starters,
+  10 revisions, 11 simulated schedules. Course: 401 lessons, 384 quizzes, 2,886 programs parsed. Speech: 3,101
+  clips. Assistant, 20.3 min: the gate at work, 60 answer and 112 dialogue checks, 167 starters type-checked, Round
+  8 51 of 51, every guard of Rounds 9 to 13, and their field answers as graded (1, 1, 4, 1 and 0 off-target or
+  misleading). Windows, 52.6 min: 124 runs (31 scenarios at four sizes), 1,816 assertions, 900 captures, none
+  failed. Firmware, 142.6 min: 2,904 compiler cases on ten boards, deliberate errors among them, none failed, six
+  reviewed timer warnings with clean fixes (Blue Pill and Black Pill 152 each, the two ESP32-C3 boards 381 each, the
+  C6, the ESP32, the S2 and the S3 379 each, the Pico and the RP2040-Zero 161 each). Source mark `0bb37f7e...`.
+  Programs: `liyab.exe` `c26b555b...`, `liyab-check.exe` `ced37fae...`, the same files at the end as at the start.
+  As always it ends with "v0.1.0: HELD": that line is the owner's to lift, not the verifier's.
+- **What ran beside it.** The owner's own model server (`llama-server` of Ollama) ran from 05:03 on, at above-normal
+  priority, on three to four of the eight processors, and held 6 to 13 GB of the 20. The verifier and every Liyab
+  window it opened were raised to above normal for that reason, as in the run of 19 December: a script of the window
+  waits fixed times. Cargo, rustc and the tests kept their own priority. The window stage took 52.6 min where it had
+  taken 46.1 two hours before, with the processors to itself.
+- **A first full run, not finished** (`20261221-033356`, 03:33): host 4.8 min, assistant 10.0 min and windows 46.1
+  min had passed (124 runs, 1,816 assertions, 900 captures) when it was paused at 04:36, 18 of 2,904 firmware cases
+  in, to try the certification kit first. It was not resumed: see "Found on the way".
+- **Her answers are the ones that were graded** (06:46 to 06:49, `scratch/release/equivalence-r19.ps1`): the checker
+  this verification built is not the file Round 19 froze (`3a9ce9fb...`), so it was asked the 2,528 questions of
+  Round 19 again. Five files of replies (511, 504, 505, 508 and 500 lines), each byte for byte the frozen one.
+- **The package** (`packaging/make-msix.ps1 -Run 20261221-052245 -TestSign`, 09:13): version 1.1.0.0, because the
+  Store takes no package whose first number is 0. `-Run` is new: it takes the very file the window stage of that
+  verification worked, and refuses unless the run is a full one that passed and the file has the hash the run wrote
+  down. Tried at 07:19 while the run was still going: refused, "not a full verification that passed: profile full,
+  status Running"; refused too for a run that is not there, and for `-Run` with `-Program`. In the package:
+  `liyab.exe` (`c26b555b...`, 286 MB), espflash, 194 crates, two fonts, the encoder and the voice model in its
+  notices, 29 logos. 275.6 MB as PowerShell counts, SHA-256 `a5574f70...`. Two earlier test packages of the night:
+  one from the first run's program (04:38, the one the kit was run on), one from this run's program made with
+  `-Program` (06:51, replaced).
+- **The Windows App Certification Kit, in Windows Sandbox** (`packaging/sandbox-wack.ps1`, kit 10.0.26100.7705, on a
+  clean Windows 10 where the script is an administrator), on the first test package. First run, 04:41 to 04:55:
+  FAIL. Six tests of the metadata of Windows Runtime could not start ("The platform metadata directory does not
+  exist"): the kit alone does not bring that metadata, the SDK does. Second run, 05:01 to 05:14, with four small
+  installers of the SDK beside the kit: **PASS**, 24 tests in 751 s. One optional test does not pass and is not
+  counted by the Store: "Blocked executables", which says that the program starts other programs and so will not
+  work on Windows in S mode. That limit is now in the description. The reports are in
+  `scratch/release/wack-20261221`. **Not run on the package of 09:13,** which holds the same source with the program
+  linked a second time: the sandbox had no memory (below).
+- **The nine pictures of the listing** (`packaging/store-pictures.ps1 -Run 20261221-052245`, 09:11, scenes in
+  `packaging/store-scenes`): each 1366 x 768, the program's own picture of its window, worked by the first lines of
+  a reviewed script, taken by the program the verification worked. Nine scenes, each ended with 0. Each was looked
+  at: no path of this computer and no name in any. Two build (the error that is explained, and the servo), so they
+  were taken after the firmware stage: they write the project folders the verifier builds in. In
+  `docs/pictures/store`, with the 300 x 300 tile of the package.
+- **With nothing to fetch** (09:17, `scratch/release/no-network-host.ps1`): the same program, an empty home, the
+  owner's Rust hidden, and every request sent to a closed port. Get ready for the Raspberry Pi Pico stopped after
+  two seconds: "Get ready stopped", "Could not fetch https://static.rust-lang.org/... Is the computer online?",
+  curl's own words, the step marked "stopped here", a button "Get ready again". Verify said "Rust is not installed
+  on this computer" and to press Get ready. Lia answered "what is borrowing". The program ended with 0 after 21 s. A
+  blemish: the card shows the marks of curl's progress bar before curl's words. Four pictures in
+  `scratch/release/no-network-host/shots`. And what Tools offers a new computer for the Pico was looked at for the
+  notes for certification: "About 180 MB from the internet and 2.0 GB on this computer, in about 8 minutes"; the
+  notes had said six.
+- **Found by reading Microsoft's own lists against the work** (Store Policies 7.20, the readiness checklist for MSIX
+  of November 2026): the version of the package; the encoder, built into the program since Round 16, was in no
+  notice; "Arduino" among the search terms, which may not hold the title of another product; and two limits missing
+  from the description, S mode and screen readers. Later the same morning: the privacy policy named the Report
+  button by words it does not carry, and the notes for certification now say that Liyab installs no driver and no
+  service.
+- **Found on the way.** Every `cargo build` compiles the core and links both programs again, with another hash,
+  because `crates/liyab-core/build.rs` watches a file that is not there. So a resumed verification runs its window
+  stage and its firmware stage again, and a package has to be made from the file the verification worked. Not
+  mended: it is a change to the source. A script of the window cuts a line at a semicolon before it asks whether the
+  line is a comment: a comment with a semicolon ended a picture run with "`nothing` is not a command of a script".
+  Not mended either, for the same reason. None of the 31 reviewed scripts has such a comment.
+- **Not run.** The clean-PC test of the package of this day in Windows Sandbox (`packaging/sandbox-test.ps1`, which
+  now also starts the package once from the Start menu with no options, and `-Offline`), and the certification kit
+  on that package: the sandbox asks for 4 GB, and 1 to 3 GB were free beside the owner's model server. Get ready and
+  Verify from the package passed in the sandbox on 19 December with the program of that day. Also not run: an upload
+  to a board by a person; the ESP32, S2 and S3 on a clean PC; a computer in S mode; a screen reader; the submission
+  itself, which needs the owner's account. No person has used this build: the scripts worked its window.
+
 ## Round 19: every note read and mended, and 2,528 new questions from the course, 20 and 21 December 2026
 
 What changed in the program: a note has a new field, `find`, for ways that find it and are not claims of what it

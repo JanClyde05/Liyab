@@ -5,8 +5,11 @@ The crates come from `cargo metadata`: every package liyab.exe depends on for Wi
 normal dependency, directly or through another. For each, its name, version, licence and
 repository, and the text of its licence files from Cargo's own copy of the crate (LICENSE*,
 LICENCE*, COPYING*, NOTICE*, COPYRIGHT*). The fonts in assets/fonts carry the SIL Open Font
-Licence, which asks that it go with them. Lia's voice was made with Kokoro (Apache-2.0), named
-here as a courtesy. espflash, which ships beside liyab.exe, has its own two licences there.
+Licence, which asks that it go with them. Lia's sentence encoder, all-MiniLM-L6-v2, is built into
+liyab.exe since Round 16 (assets/lia-sense.bin): its notice says where it is from, what was changed,
+and gives its licence and the one of the network it was trained from. Lia's voice was made with
+Kokoro (Apache-2.0), named here as a courtesy. espflash, which ships beside liyab.exe, has its own
+two licences there.
 
 Usage: python packaging/notices.py OUTPUT
 """
@@ -139,6 +142,28 @@ def main():
         lines.append("")
         lines.append(text.strip())
         lines.append("")
+    # Lia's sentence encoder: the weights and the vocabulary of a published network, built into
+    # liyab.exe. tools/make_sense.py names its revision and the SHA-256 of its weights.
+    lines.append("=" * 78)
+    lines.append("all-MiniLM-L6-v2 (the sentence encoder built into liyab.exe)")
+    lines.append("")
+    lines.extend([
+        "With it Lia measures how near a question is to the questions her notes declare that they",
+        "answer. Its 22.7 million weights and its vocabulary are inside liyab.exe.",
+        "",
+        "Source: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+        "Revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "Licence: Apache License 2.0, given in full above.",
+        "Changed for Liyab: the weights are stored as 16-bit numbers in a file format of Liyab's own,",
+        "with the vocabulary after them (tools/make_sense.py). Nothing was trained further.",
+        "",
+        "The network was trained by the sentence-transformers project from",
+        "nreimers/MiniLM-L6-H384-uncased, a six-layer version of microsoft/MiniLM-L12-H384-uncased,",
+        "which is under this licence:",
+        "",
+    ])
+    lines.append(read_licence("MiniLM-MIT.txt").strip())
+    lines.append("")
     lines.append("=" * 78)
     lines.append("Kokoro (the speech model Lia's recordings were made with), Apache-2.0:")
     lines.append("https://huggingface.co/hexgrad/Kokoro-82M")

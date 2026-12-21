@@ -1,0 +1,7 @@
+# Store picture 8: the boards, and the pin map of the chosen one. The first lines of
+# tools\scripts\04-boards.script.
+rail boards
+side board
+wait 0.8
+shot scratch\shots\8-boards.png
+quit

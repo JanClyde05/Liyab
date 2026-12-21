@@ -1,0 +1,6 @@
+# Store picture 1: the window as it opens. The lines of tools\scripts\01-start.script.
+wait 1.2
+expect lia Hi, I'm Lia! Ready to light up your first pin?
+expect bar Press Verify (Ctrl+R)
+shot scratch\shots\1-start.png
+quit

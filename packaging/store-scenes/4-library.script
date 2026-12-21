@@ -1,0 +1,27 @@
+# Store picture 4: a part by its name, from the Liyab libraries, and a build that passes. The
+# lines of tools\scripts\15-libraries.script up to its fourth picture. It builds twice, so that
+# the second build says only that it is finished.
+board esp32-c3-supermini
+example blink
+side lia
+rail libraries
+wait 0.8
+library Servo
+wait 0.9
+expect bar Servo. A hobby servo, turned to an angle.
+example kit-servo
+wait 0.9
+expect editor use liyab::prelude::*;
+expect editor Servo::new(board.pin(
+library in use
+wait 0.6
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+shot scratch\shots\4-library.png
+quit

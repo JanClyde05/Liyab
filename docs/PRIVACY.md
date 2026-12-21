@@ -38,9 +38,9 @@ internet connection and the file asked for. What they do with it is in their own
 
 ## Telling us about a wrong answer
 
-"Report this answer" opens a page in your web browser with your question and Lia's answer
-filled in, to make an issue on GitHub. Nothing is sent unless you send it there yourself, and
-then GitHub's privacy statement applies.
+Report, the button under an answer of Lia's, opens a page in your web browser with your question
+and her answer filled in, to make an issue on GitHub. Nothing is sent unless you send it there
+yourself, and then GitHub's privacy statement applies.
 
 ## Children
 

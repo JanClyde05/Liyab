@@ -6,5 +6,9 @@ These are the licence texts of parts of liyab.exe whose crates do not carry them
   come with egui 0.31.1, from https://github.com/emilk/egui/tree/0.31.1/crates/epaint_default_fonts/fonts.
   Its Noto Emoji is under the SIL Open Font Licence 1.1: egui-fonts-OFL-1.1.txt, as egui ships it.
 
+- MiniLM-MIT.txt: https://github.com/microsoft/unilm/blob/master/LICENSE, fetched on 21 December 2026.
+  Lia's sentence encoder, all-MiniLM-L6-v2 (Apache License 2.0), was trained from a six-layer version
+  of Microsoft's MiniLM, which is under this licence.
+
 packaging/notices.py puts them into THIRD-PARTY-NOTICES.txt, with the Apache License 2.0 taken from
 a crate that carries it.

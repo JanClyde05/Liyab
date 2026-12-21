@@ -1649,3 +1649,89 @@ a sketch, opening one, and the rest. What that left behind:
   computer an upload straight after the monitor could meet the same thing. Nothing was changed, because the program
   was about to be frozen. *Rule: before calling a timing test touchy, read the bound it rests on and write down what
   that bound means for a user.*
+
+## From the release work, 21 December 2026: the Store's own lists, a kit in a sandbox, a run in one piece
+
+The owner said to go for the Store at 03:15. Nothing of the program was changed after that. What follows is from the
+hours of packaging, certifying and verifying it.
+
+- **Hold the work against the judge's own list before the last day.** Microsoft published a readiness checklist for
+  packages in November 2026. Read line by line against Liyab on the night the owner said to go for the Store, it
+  named three things nobody had checked: the version of the package, the notices of what is built in, and what the
+  program does with no network. *Rule: when somebody else will judge the work, find their current list first, and
+  tick each line with something that was run or read.*
+- **The version of a package is not the version of the program.** The Store takes no package whose first number is
+  0. Liyab 0.1.0 as package 0.1.0.0 would have been turned down at the upload. The package is 1.1.0.0, by a rule
+  that keeps later versions in order (the first number plus one), and `packaging/make-msix.ps1` refuses a version
+  that begins with 0.
+- **What goes into the program needs its notice in the same commit.** Lia's sentence encoder has been inside
+  `liyab.exe` since Round 16. Its licence asks that the licence go with it and that changes be said. The notices
+  named 194 crates, the fonts and the voice model, and not the encoder. *Rule: the packaging script now refuses a
+  notices file that does not name each thing built in. A new one is added to that list on the day it is built in.*
+- **A search term may not be another product's title** (Store policy 10.1.3). "Arduino" was one of the seven. A
+  description may say what a program is like. It then says whose it is not.
+- **Say the limit that stops everything.** Windows in S mode runs only programs from the Store, so the compilers Get
+  ready downloads do not start there. No screen reader can read the window. Neither was in the listing. Both are in
+  its description now, though the first was read in Microsoft's pages and not tried.
+- **"An idle desktop" was two wishes written as one.** The window stage needs a processor that is not busy. It does
+  not need the screen: its windows open off the edge and never take the keyboard (`--aside`), which was built for
+  exactly that on 14 December. The developer first planned to wait for the owner to leave, then read the option.
+  *Rule: before planning around a rule in the notes, read the code the rule is about.*
+- **A number in a log that cannot be right is a fault in the log.** `clean-checkout.ps1` wrote "tracked files 0" on
+  19 December and again on the 21st, beside a build that passed: `cmd` took a quoted path with a space apart, and
+  nobody had read the line. *Rule: read a log's own counts once, the day it is first written.*
+- **Try the unknown thing first.** The certification kit had never been run, and the full verification still had
+  four hours to go. The verification was paused between two stages and the kit was run in the sandbox. Had the kit
+  asked for a change to the program, those hours would have been saved. It cost more than it looked, for the reason
+  in the next line.
+- **A resumed run is a new build.** `crates/liyab-core/build.rs` tells Cargo to watch `assets/lia-check.bin`, a file
+  that is not there, and Cargo takes a missing file as changed every time. So every `cargo build` compiles the core
+  again and links both programs again, with another hash. A resumed verification repeats its host checks, and then
+  finds that its window stage tested another program and that no firmware batch fits its checker: it would run both
+  again. The paused run was left, and a new one started from the top: an hour of stages that had passed was done
+  twice. *Rule: a build script names only files that exist, or the folder they would be in. Until that is mended in
+  the source, a verification is run in one piece, and the package is made from the file it worked.*
+- **A check that needs an administrator can run where everybody is one.** The kit needs elevation, and the
+  developer's tools have none. In Windows Sandbox the user is an administrator, and the kit's installers were in the
+  computer's package cache. The first run there failed six tests that had nothing to do with Liyab: they read the
+  metadata of Windows, which the SDK brings and the kit alone does not. With four small installers of the SDK beside
+  it the kit passed. *Rule: when a borrowed test fails, read its message before its verdict.*
+- **Do not wait on a job through a pipe it holds.** The second verification was started from Python with its output
+  captured. The launcher ended, the verification it had started kept the pipe open, and the call never came back:
+  the interpreter was stopped after two minutes with everything it remembered. The verification itself ran on.
+  *Rule: start a long job from the shell tool, or with its output sent to files and nothing captured, and keep
+  drafts on disk.*
+- **Make the safe way the easy way.** The package for the Store will be made days from now, with three names from
+  Partner Center, perhaps by someone who remembers nothing of this night. A sentence in a document saying "from the
+  program the verification worked" would not stop a fresh build from going in. `packaging/make-msix.ps1 -Run ID`
+  takes the program from the folder of a full verification and refuses unless that run passed and the file still has
+  the hash the run wrote down. *Rule: when a step will be done later by someone who was not there, put the check
+  into the tool and not into a sentence.*
+- **The way every student starts it was the one way no test went.** The scripts start the window with a size and
+  without the intro, on this computer and in the sandbox alike. A student, and a tester of the Store, presses the
+  tile: no options, the intro, a window that fills the screen. Only the certification kit had started it so, and the
+  kit says whether it crashed, not what it showed. The sandbox test was given that step on this day: it starts the
+  package once from the Start menu, takes pictures of the screen, asks whether it still answers, and asks it to
+  close. Its first run is still to come. *Rule: write down how the first user starts the thing, and test that very
+  way once.*
+- **A trap written in one script is not read when writing the next.** `make-msix.ps1` says in a comment that
+  PowerShell names ignore case, so a parameter `$Exe` and a variable `$exe` are one thing. The script that takes the
+  Store pictures was written the same night with a switch `-EmptyHome` and a variable `$emptyHome`. The assignment
+  failed, the home became the word "True", and a folder of that name was made in the worktree. The picture looked
+  right all the same, because any empty folder is an empty home. The same script printed "exit" with nothing after
+  it for six scenes: PowerShell has no exit code for a program it did not wait for unless its handle was taken at
+  once, which the sandbox script had learned on 19 December. *Rule: such traps go here, where the next script's
+  writer looks, and after a script fails in its first lines, look for what it made before running it again. A blank
+  where a number should be is not a zero.*
+- **A comment can be a command.** A script of the window may hold several commands on a line, with a semicolon
+  between them, and the line is cut there before it is asked whether it is a comment. "# An empty home; nothing is
+  pressed." ended a run with "`nothing` is not a command of a script". None of the 31 reviewed scripts has a
+  semicolon in a comment, by luck. Not mended: the reader of scripts is part of the program. *Rule: until it drops a
+  comment before it cuts a line, no semicolon in a comment.*
+- **Two jobs can each be allowed and still not fit together.** The firmware stage and the Store pictures use the
+  same home, and a picture of a build writes the very project folder the verifier builds in. The pictures that build
+  nothing were taken beside the run; the two that build waited for it to end. The sandbox waited for another reason,
+  and in the end did not run again on this day: it asks for 4 GB, and with the owner's model server at 7 to 13 GB, 1
+  to 5 GB were free. The clean-PC test of the day's package is therefore still to come, and the documents say so.
+  *Rule: before starting a second job, name what both write and how much memory is free, not only how busy the
+  processor is. When a test cannot run, write that down where the result would have stood.*

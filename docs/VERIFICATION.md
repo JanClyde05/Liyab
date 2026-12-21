@@ -492,6 +492,15 @@ log hash. An incomplete window set is retained and rerun. Changed inputs need a 
 A pause is cooperative: it takes effect at the next stage, window scenario or compiler batch.
 The low-space guard pauses firmware verification at 4 GiB remaining. No device-job retry is involved.
 
+**Until the build script is mended, a resume reuses nothing** (found on 21 December 2026).
+`crates/liyab-core/build.rs` tells Cargo to watch `assets/lia-check.bin`, a file that is not there,
+and Cargo takes a missing file as changed. So every build links both programs again, each with
+another hash. The host checks that a resume repeats therefore make a new `liyab.exe` and a new
+checker: the window matrix no longer fits the executable, no firmware batch fits the checker, and
+both stages run from the start. Run a full verification in one piece. The package for the Store is
+made from the very file a run's window stage worked, which the run keeps:
+`packaging\make-msix.ps1 -Run <run-id>` refuses any other.
+
 ## Checks never implied by an automated pass
 
 1. **Real windows and accessibility.** At 100%, 125%, 150% and 200% system scale, start on

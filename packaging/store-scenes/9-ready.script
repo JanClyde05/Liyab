@@ -1,0 +1,8 @@
+# Store picture 9: what Tools offers on a computer that has no Rust yet. An empty home, the
+# developer's own Rust hidden (as scratch\gate1\ui-run.ps1 -Offer did on 19 December). Nothing is
+# pressed and nothing is fetched.
+board rp2040-zero
+rail tools
+wait 2
+shot scratch\shots\9-ready.png
+quit

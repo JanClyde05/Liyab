@@ -1,0 +1,7 @@
+# Store picture 2: a lesson, with the line it is about lit. The first lines of
+# tools\scripts\02-lesson.script.
+lesson first-light
+step 3
+wait 0.8
+shot scratch\shots\2-lesson.png
+quit

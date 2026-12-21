@@ -13,6 +13,16 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
+**21 December 2026: verified and packaged for the Microsoft Store, and not in it yet.** The
+program is the one of Round 19, with nothing changed. On that day the full verification passed
+every stage (run `20261221-052245`, with 124 runs of the window at four sizes and 2,904 firmware
+builds for ten boards among them), the Store package was made from the very program that run
+worked, and Microsoft's certification kit passed a package of the same source on a clean
+Windows. The texts and the nine pictures of the listing are ready. What is left is the owner's:
+the account, the name and Submit. One test waits for memory on this computer and is run before
+the upload: the clean-PC test of this day's package.
+[docs/RELEASE-0.1.0.md](docs/RELEASE-0.1.0.md) says where each gate stands and what was not run.
+
 16 December 2026, version 0.1.0, course and coaching preview (based on build 15).
 
 [Course, research and improvement procedure](docs/COURSE-AND-LIA.md). The course now
@@ -1001,12 +1011,18 @@ the history of the repository.
   the window. It is not a chat and not a language model. Asked what it has no note for, it
   says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.
-- One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, the Store package's Get
-  ready and Verify worked for the RP2040-Zero and the ESP32-C3. The ESP32, S2 and S3 were not tried on
-  a clean PC: Microsoft's installer needs a person to press Install.
-- It is not in the Microsoft Store yet. Its package is made by `packaging\make-msix.ps1` and was
-  installed and used on a clean Windows in Windows Sandbox (`packaging\sandbox-test.ps1`); what is left
-  is in `docs/RELEASE-0.1.0.md`.
+- One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, on 19 December, the Store
+  package's Get ready and Verify worked for the RP2040-Zero and the ESP32-C3. That test was not
+  repeated with the package of 21 December. The ESP32, S2 and S3 were not tried on a clean PC:
+  Microsoft's installer needs a person to press Install.
+- It is not in the Microsoft Store yet. Its package is made by `packaging\make-msix.ps1` from the
+  program a full verification worked, and a package of the same source passed Microsoft's
+  certification kit in Windows Sandbox on 21 December (`packaging\sandbox-wack.ps1`). What is left is
+  the owner's, in `docs/STORE-SUBMISSION.md`, and where each gate stands is in
+  `docs/RELEASE-0.1.0.md`.
+- It is not for Windows in S mode, which runs no program the Store did not bring: the compilers Get
+  ready fetches would not start. That is read from Microsoft's pages and from its certification kit,
+  not tried. And no screen reader can read its window.
 
 ## Where things are written down
 
@@ -1025,7 +1041,7 @@ the history of the repository.
 | `docs/VERIFICATION.md` | The automated verification: how to run it, what it checks, and what a pass never means. |
 | `docs/COURSE-AND-LIA.md` | The course as a student meets it, and what each round of Lia's training changed. |
 | `docs/RELEASE-0.1.0.md` | The gates between this program and the Microsoft Store, and where each stands. |
-| `docs/STORE-LISTING.md`, `docs/PRIVACY.md` | The draft of the Store listing, and the privacy policy. |
+| `docs/STORE-LISTING.md`, `docs/STORE-SUBMISSION.md`, `docs/PRIVACY.md` | The texts and pictures of the Store listing, the owner's list of what to click, and the privacy policy. |
 | `docs/LEARNED.md` | What went wrong, and the rule each thing left behind. |
 | `docs/SKILLS.md` | The skills that were looked for. |
 | `docs/research/` | The studies, each with its sources: the thirteen questions of the ninth and tenth builds (01 to 13), then how Lia is trained and measured, round by round (14 to 29). `README.md` there is the handbook. |
@@ -1054,8 +1070,14 @@ and Liyab writes them beside every sketch, with the libraries. The owner decided
 The two typefaces are in `assets/fonts/` with their licences: Plus Jakarta Sans and JetBrains
 Mono, both under the SIL Open Font License 1.1.
 
-Lia's voice was made with Kokoro, the voice `af_heart`. Its licence has to be read with the
-others before Liyab is handed out.
+Lia's voice was made with Kokoro, the voice `af_heart`: a speech model under the Apache License
+2.0. What ships is the recordings, not the model. Her sentence encoder is all-MiniLM-L6-v2 of
+the sentence-transformers project, under the Apache License 2.0, trained from Microsoft's
+MiniLM (MIT License). Its weights are inside the program.
 
-Liyab is built from 375 packages, each under its own licence. They have not been gone
-through yet. That has to be done before Liyab is handed out.
+`Cargo.lock` names 387 packages. 194 of them are built into `liyab.exe` for Windows, each under
+its own licence. `packaging/notices.py` writes them out from Cargo's own list, each with the
+text of its licence, and after them the fonts, the encoder and the voice model. That file,
+`THIRD-PARTY-NOTICES.txt`, goes into the Store package beside the program, and the packaging
+script refuses to go on when one of them is not named in it. Nobody trained in law has read the
+list.
