@@ -1,36 +1,36 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 22 December 2026, 03:30: not released. The deep check the owner asked for is done, its 26 mends are
-verified in one piece, and the package is made from that program; the tests on a clean Windows are owed on it.** At
-03:15 on 21 December the owner said: "keep working on this. so we can upload it soon to MS Store", taken as his word
-that v0.1.0 goes to the Store with Lia as Round 19 left her (Gate 4). At 15:03 he said: "run verfications, deep check
-the codes for any bugs, and any visual bugs before we release anything." The deep check found 26 faults and mended
-them in the source, each with a test where a test can hold it ([TESTS.md](TESTS.md), its first section). Among them: a
-sketch nested deep ended the program, the serial monitor hid the line a board wrote last in a low window, what Liyab
-remembers was written only when its window closed, and a program too large for its chip was told that "the last step
-failed". So what rests on the program was done again with the mended one:
+**Status, 22 December 2026, 10:51: not released. The deep check the owner asked for is done, its 28 mends
+are verified in one piece, the package is made from that program, and it passed the certification kit and the tests on
+a clean Windows.** At 03:15 on 21 December the owner said: "keep working on this. so we can upload it soon to MS
+Store", taken as his word that v0.1.0 goes to the Store with Lia as Round 19 left her (Gate 4). At 15:03 he said: "run
+verfications, deep check the codes for any bugs, and any visual bugs before we release anything." The deep check found
+26 faults and mended them in the source, each with a test where a test can hold it ([TESTS.md](TESTS.md), its second
+section). Among them: a sketch nested deep ended the program, the serial monitor hid the line a board wrote last in a
+low window, what Liyab remembers was written only when its window closed, and a program too large for its chip was told
+that "the last step failed". The tests on a clean Windows then found two more ([TESTS.md](TESTS.md), its first
+section): on a Windows set to light, as Windows comes, every menu was pale grey with white words that cannot be read
+(this computer is set to dark, so no verification here could show it), and with no network Get ready gave curl's
+warning as its reason, where curl had said "Could not resolve host". Both are mended (`13c1ff5`, `2423e9b`), and what
+rests on the program was done again with the mended one:
 
-- the full verification `20261221-230006` passed every stage on the mended source (`68118cd`), in 3 hours 47 minutes:
-  124 runs of the window at four sizes with 1,816 assertions, and 2,904 firmware builds for ten boards among them
-  (Gate 6);
-- a clean checkout of that commit builds (Gate 6), and Lia's replies to the 2,528 questions of Round 19 are byte for
-  byte the graded ones (Gate 4);
-- the Store package is made from the very program that run worked, as version 1.1.0.0 (Gate 2);
+- the full verification `20261222-081852` passed every stage on the mended source, in 2 hours 3 minutes: 124 runs
+  of the window at four sizes with 1,816 assertions, and 2,904 firmware builds for ten boards among them (Gate 6);
+- a clean checkout of that commit builds (Gate 6), and the checker of the run gives the 2,528 questions of Round 19
+  the replies that were graded, byte for byte (Gate 4);
+- the Store package is made from the very program that run worked, as version 1.1.0.0, and on a clean Windows it
+  passed the certification kit, was installed, started and used for two boards, and with no network said why Get ready
+  stopped in curl's own words (Gates 1 and 2);
 - the nine pictures of the listing were taken again by that program, and each was looked at (Gate 3).
 
-![The serial monitor in a window 1100 x 620, before and after the deep check](pictures/deep-check-serial.png)
-
-Not done on the new package: the certification kit, the clean-PC test and the test with no network. At 02:57 the
-sandbox of the kit was opened, and Windows Sandbox refused its logon command because the owner's own jobs had begun
-and held every processor. It was closed, and the three wait for a quiet computer. They passed on the package of the
-morning (Gates 1 and 2), and they run again in any case on the package with the Store's names before the upload.
+![The File menu on a Windows set to light, before and after the mend](pictures/deep-check-light.png)
 
 What is left is the owner's: the developer account and the name in Partner Center, three values copied back, the
 word to push, the five checks of Gate 5, and Submit. What was not done at all, and is said in the listing or below:
 Lia was graded by one grader, who also wrote her notes; the ESP32, S2 and S3 were not tried on a clean PC; no
 computer in S mode and no screen reader was tried; and no person has used this build yet, the scripts worked its
-window. New in the listing: with a Windows user folder named with a letter beyond A to Z, such as ñ, the ESP32, S2
-and S3 do not build, and Liyab says so and what to do.
+window. In the listing: with a Windows user folder named with a letter beyond A to Z, such as ñ, the ESP32, S2 and S3
+do not build, and Liyab says so and what to do.
 
 Sources for the Store rules, read on 21 December 2026:
 [Microsoft Store Policies 7.20](https://learn.microsoft.com/windows/apps/publish/store-policies), the
@@ -42,8 +42,8 @@ and the [readiness checklist](https://learn.microsoft.com/windows/apps/publish/s
 **Status, 19 December 2026, 08:00: built and proven, on this computer with the owner's Rust and
 Visual Studio hidden, and on a clean Windows in Windows Sandbox, from the Store package. Proven
 there again on 21 December with the package of the release, with its first start and with no
-network. Owed: the same on the package of the program the deep check mended (22 December). Left:
-the ESP32, S2 and S3 on a clean PC (Microsoft's installer needs a person to press Install), a
+network, and on 22 December with the package of the program the deep check mended. Left: the
+ESP32, S2 and S3 on a clean PC (Microsoft's installer needs a person to press Install), a
 person's upload to the two owned boards, probe-rs for STM32 upload.**
 
 - **What a student sees.** Tools shows a card, "Get this computer ready for the <board>", whenever
@@ -158,11 +158,9 @@ person's upload to the two owned boards, probe-rs for STM32 upload.**
   ![With no network: Get ready says why it stopped](pictures/release-no-network.png)
 
 - **Done since 19 December:** every example, lesson and recipe built with the lock files in place,
-  in the full verifications `20261219-095704`, `20261221-052245` and `20261221-230006` (2,904
-  compiler cases in each of the last two).
+  in the full verifications `20261219-095704`, `20261221-052245`, `20261221-230006` and
+  `20261222-050004` (2,904 compiler cases in each of the last three).
 - **Left for Gate 1.**
-  - The clean-PC test and the test with no network on the package of 22 December, when the
-    computer is quiet.
   - The ESP32, S2 and S3 on a clean PC: Microsoft's installer opens its own window there, and
     someone has to press Install in it, so this test needs the owner beside the sandbox.
   - A Windows user folder named with a letter beyond A to Z, such as ñ: the ESP32, S2 and S3 do
@@ -174,10 +172,9 @@ person's upload to the two owned boards, probe-rs for STM32 upload.**
 
 ## Gate 2. A Store package
 
-**Status, 22 December 2026: made again from the program the night's verification worked, after the deep check
-(`c531454b...`). The package of the morning, made from the program before it, passed the Windows App Certification
-Kit on a clean Windows and was installed, started and used there; the new one waits for those tests. Left: those
-tests, and the identity from Partner Center.**
+**Status, 22 December 2026: made again from the program the verification of the mended source worked
+(`5de9e0f0...`, from run `20261222-081852`). It passed the Windows App Certification Kit on a clean Windows and was
+installed, started and used there, with a network and with none. Left: the identity from Partner Center.**
 
 - **Choice: MSIX.** Microsoft signs MSIX packages and hosts them for free. An EXE or MSI installer would need a paid
   code-signing certificate from a trusted authority, a versioned download URL on our own server and a silent install
@@ -215,15 +212,26 @@ tests, and the identity from Partner Center.**
   not ("The platform metadata directory does not exist"); and 05:01, with four small installers of the SDK beside
   the kit, PASS, 24 tests in 751 s. The kit runs once more on the package that carries the Store's names, before the
   upload. Reports: `scratch/release/wack-20261221-package3` and `scratch/release/wack-20261221`. **On the package of
-  22 December** (`c531454b...`, program `22acc64a...`, from run `20261221-230006`): not run yet. Windows Sandbox
+  the night of 22 December** (`c531454b...`, program `22acc64a...`, from run `20261221-230006`): Windows Sandbox
   refused the logon command of the kit at 02:57 ("0x800705b4, the timeout period expired") while the owner's own
-  jobs held every processor; the sandbox was closed and the test waits for a quiet computer.
+  jobs held every processor; the sandbox was closed, and at 03:27, with his jobs quiet, the kit ran: **PASS**, 24
+  tests, 458 s (`scratch/release/wack-20261222-package4`). On the package of the light mend (`d27a5674...`, program
+  `f6edc6f3...`, from run `20261222-050004`), 07:40 to 07:47: PASS, 24 tests, 297 s
+  (`scratch/release/wack-20261222-package5`). **On the package of the release** (`5de9e0f0...`, program
+  `a47821e2...`, from run `20261222-081852`), 10:27 to 10:33: **PASS**, 24 tests, 295 s, the same optional test not
+  passed (`scratch/release/wack-20261222-package6`).
 - **Proven on a clean Windows** (`packaging/sandbox-test.ps1`, 21 December, package 1.1.0.0): installed in Windows
   Sandbox in 11 to 16 s; started from the Start menu with no options, as a student and a tester of the Store start
   it, where the intro plays, the window fills the screen, the program answers Windows throughout and closes when
   asked; Get ready and Verify for two boards; and the same start and an honest stop of Get ready with no network
   (Gate 1 above has the numbers). What Get ready installs is in the package's own folder, so uninstalling removes
-  it. First proven so on 19 December with the package of that day.
+  it. First proven so on 19 December with the package of that day. Proven so again on 22 December on the package of
+  the release (`5de9e0f0...`): installed in 7 s, Get ready and Verify for the RP2040-Zero and the ESP32-C3 SuperMini,
+  and with no network a stop that says, in curl's own words, why (`scratch/release/clean-pc-20261222-release` and
+  `clean-pc-20261222-release-no-network`). A Windows in the sandbox comes set to light: there the clean-PC tests of 21
+  and 22 December showed the fault of Liyab's look that `13c1ff5` mends ([TESTS.md](TESTS.md)).
+
+  ![Tools on a clean Windows set to light, before and after the mend](pictures/deep-check-light-sandbox.png)
 
   ![The window after the intro, on the first start from the Start menu on a clean Windows](pictures/release-first-start-window.png)
 
@@ -237,7 +245,7 @@ tests, and the identity from Partner Center.**
 submission in a block of its own: the description with the dependencies and their sizes first, the features, the
 search terms, the licence terms, the notes for certification and the reason for `runFullTrust`, and nine pictures
 of 1366 x 768 with their captions, taken by the program the full verification worked (`docs/pictures/store`, taken
-again on 22 December by the program of run `20261221-230006`, and each looked at).
+again on 22 December by the program of run `20261222-081852`, and each looked at).
 [STORE-SUBMISSION.md](STORE-SUBMISSION.md) is the owner's list of what to click, in order, from opening the account
 to pressing Submit. `docs/PRIVACY.md` says that Liyab collects nothing. The Report button under every answer of Lia
 opens a GitHub issue with the question and answer filled in, and sends nothing by itself. Left for the owner: the
@@ -438,29 +446,35 @@ where their facts come from).
   network, the scenes of the Store pictures) and the documents of the listing, and `c198d2c` what the three tests in
   the sandbox showed that afternoon: neither changes anything of the program. Then the deep check the owner asked for
   at 15:03 changed the program: `3c301bd` mends sixteen faults and `68118cd` ten more, each with its tests
-  ([TESTS.md](TESTS.md)). The commit that holds this document adds the record of that source's verification and
-  of its package. It changes nothing a build reads, so the source mark of the verifier is the same before and after
-  it: `cd54f63a...`.
-- **A clean checkout builds.** The 997 tracked files of `68118cd` and nothing else
-  (`scratch/release/clean-checkout.ps1`, 22 December, 01:01 to 01:12, at below-normal priority beside the
-  verification's firmware stage): the workspace in 8 min 49 s and the seven lock tests in 1 min 47 s. On 21 December
-  the same for `80eae9a`, 968 files. Without Lia's voice and without her encoder, which are not in Git by design: the
+  ([TESTS.md](TESTS.md)), and `7adce53` records their verification. The clean Windows of that package showed one
+  more, and `13c1ff5` mends it: Liyab's look on a Windows set to light. The test with no network on the package of
+  that showed another, and `2423e9b` mends it: what Get ready says curl said. The commit that holds this document adds
+  the record of that source's verification and of its package. It changes nothing a build reads, so the source mark
+  of the verifier is the same before and after it: `39f5d9c9...`.
+- **A clean checkout builds.** The 1,002 tracked files of `2423e9b` and nothing else
+  (`scratch/release/clean-checkout.ps1`, 22 December, 09:21 to 09:30, at below-normal priority beside the
+  verification's firmware stage): the workspace in 6 min 50 s and the seven lock tests in 1 min 19 s. Before it the
+  same for `13c1ff5` (06:08 to 06:17), for `68118cd` (997 files, 01:01 to 01:12) and on 21 December for `80eae9a`
+  (968 files). Without Lia's voice and without her encoder, which are not in Git by design: the
   repository alone builds a Liyab that says so (`liyab --version`), and `packaging/make-msix.ps1` refuses to package
   it. The Store package is made on the developer's computer, from the program the full verification worked.
-- **The full verification on this source:** run `20261221-230006`, 23:00 on 21 December to 02:46:55 on 22 December,
-  passed every stage. Host: 428 workspace, 29 kit and 65 verifier tests (7.9 min). Course: 401 lessons, 384 quizzes,
-  2,886 programs parsed. Speech: 3,101 clips. Assistant: the gate at work, every contract and guard of Rounds 8 to 13,
-  and their 628 field answers as graded (19.8 min). Windows: 124 runs, 31 scenarios at four sizes, 1,816 assertions,
-  900 captures (47.9 min). Firmware: 2,904 compiler cases on ten boards, deliberate errors among them, none failed,
-  six reviewed timer warnings (150.2 min). `liyab.exe` is `22acc64a...` and `liyab-check.exe` `1ea6762c...`, the same
-  files at the end as at the start. The verifier and the windows it opened ran at above-normal
-  priority, as in the morning; the compilers did not. Two runs before it are not the one this release stands on:
-  `20261221-052245` passed every stage in the morning, on the program before the deep check, and `20261221-191643`,
-  on `3c301bd`, passed its first five stages and was paused in its firmware stage, at 166 of 2,904 cases, when ten
-  more faults had been found.
+- **The full verification on this source:** run `20261222-081852`, 08:18:53 to 10:22:20 on 22 December, passed
+  every stage. Host: 430 workspace, 29 kit and 65 verifier tests (5.5 min). Course: 401 lessons, 384 quizzes, 2,886
+  programs parsed. Speech: 3,101 clips. Assistant: the gate at work, every contract and guard of Rounds 8 to 13, and
+  their 628 field answers as graded (8.2 min). Windows: 124 runs, 31 scenarios at four sizes, 1,816 assertions, 900
+  captures (42.5 min). Firmware: 2,904 compiler cases on ten boards, deliberate errors among them, none failed, six
+  reviewed timer warnings (66.8 min). `liyab.exe` is `a47821e2...` and `liyab-check.exe` `8d04f424...`; with that
+  checker Lia's replies to the 2,528 questions of Round 19 are byte for byte the graded ones. The verifier and the
+  windows it opened ran at above-normal priority; the compilers did not. Four runs before it are not the one this
+  release stands on: `20261221-052245` passed every stage in the morning of 21 December, on the program before the
+  deep check; `20261221-191643`, on `3c301bd`, passed its first five stages and was paused in its firmware stage, at
+  166 of 2,904 cases, when ten more faults had been found; `20261221-230006`, on `68118cd`, passed every stage that
+  night, and its package showed on a clean Windows the fault `13c1ff5` mends; and `20261222-050004`, on `13c1ff5`,
+  passed every stage that morning, and the test with no network on its package showed the fault `2423e9b` mends.
 - **`main` and the tag.** The commit that holds this document is the release commit. `main` is moved forward to it
   (a fast-forward: nothing is merged by hand) and it is tagged `v0.1.0`, both on this computer only. The tag stood on
-  `c198d2c` from 21 December, 13:09, until this commit was made. Nothing is pushed: the owner says when.
+  `c198d2c` from 21 December, 13:09, and on `7adce53` from 22 December, 03:25, until this commit was made. Nothing is
+  pushed: the owner says when.
 - **What the verifier still prints.** Every run ends with "v0.1.0: HELD", also this one. That is by design. The
   checks it can count ask that none of the 628 field answers of Rounds 9 to 13 be off the point, and seven are (1,
   1, 4, 1 and 0). Its last reason is always the same: finite tests cannot guarantee every future answer. A technical
@@ -498,12 +512,16 @@ listing and its pictures, a commit and the tag; after noon, when the computer ha
 certification kit on that package, the clean-PC test with its first start, and the test with no network. Then the
 owner's second word (15:03): the deep check, its 26 mends in two commits, a verification paused when more was found,
 and through the night the full verification of the mended source, a clean checkout of it, the package from its
-program and the pictures of the listing taken again. On that package the certification kit, the clean-PC test and the
-test with no network wait for a quiet computer: the sandbox was refused at 02:57 while the owner's own jobs ran.
+program and the pictures of the listing taken again. The sandbox was refused at 02:57 while the owner's own jobs ran,
+and at 03:27, when they were quiet, the certification kit and the clean-PC test passed on that package. The clean-PC
+test showed the 27th fault, a Windows set to light; its mend, the full verification of it, a clean checkout and
+the package from its program followed, and on that package the certification kit and the clean-PC test passed and the
+test with no network showed the 28th, what Get ready says curl said. Its mend, once more the full verification, a
+clean checkout, the package, the pictures of the listing, and on that package the certification kit, the clean-PC
+test and the test with no network followed through the morning of 22 December.
 
-Next: the certification kit and the clean-PC test on the package of 22 December, when the computer is quiet. Then,
-with the owner: the account and the name; the three values; the package for the Store, and on a test-signed copy of
-it the certification kit and the clean-PC test once more; the push; Gate 5; the submission. Microsoft says
+Next, with the owner: the account and the name; the three values; the package for the Store, and on a test-signed
+copy of it the certification kit and the clean-PC test once more; the push; Gate 5; the submission. Microsoft says
 certification can take up to three business days.
 
 After the release, for 0.1.1 or 0.2.0: a second grader for Lia and questions from classmates; the nine misses of

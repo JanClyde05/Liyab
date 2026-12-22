@@ -13,18 +13,20 @@ driver. Created by Jan Clyde T. Talosig.
 
 ## Where it stands
 
-**22 December 2026: verified again after a deep check, packaged for the Microsoft Store, and not
-in it yet.** On 21 December the owner asked for a deep check for bugs and visual bugs before
-anything is released. It found 26 faults, among them a sketch nested deep that ended the program
-and a serial monitor that hid the newest line in a low window, and they are mended, each with a
-test where a test can hold it ([docs/TESTS.md](docs/TESTS.md)). The full verification then passed
-every stage on the mended source (run `20261221-230006`, with 124 runs of the window at four sizes
-and 2,904 firmware builds for ten boards among them), a clean checkout of it builds, and the Store
-package was made from the very program that run worked, with the nine pictures of the listing
-taken again. Microsoft's certification kit and the test on a clean Windows passed on the package of
-21 December, and wait for a quiet computer on the new one. What is left is the owner's: the
-account, the name and Submit. [docs/RELEASE-0.1.0.md](docs/RELEASE-0.1.0.md) says where each gate
-stands and what was not run.
+**22 December 2026: verified again after a deep check, packaged for the Microsoft Store, tested on
+a clean Windows, and not in it yet.** On 21 December the owner asked for a deep check for bugs and
+visual bugs before anything is released. It found 26 faults, among them a sketch nested deep that
+ended the program and a serial monitor that hid the newest line in a low window, and the tests on a
+clean Windows found two more: on a Windows set to light, as Windows comes, the menus were pale grey
+with white words, and with no network Get ready quoted curl's warning instead of its error. All 28
+are mended, each with a test where a test can hold it ([docs/TESTS.md](docs/TESTS.md)). The full
+verification then passed every stage on the mended source (run `20261222-081852`, with 124 runs of the window
+at four sizes and 2,904 firmware builds for ten boards among them), a clean checkout of it builds,
+and the Store package was made from the very program that run worked, with the nine pictures of the
+listing taken again. On a clean Windows that package passed Microsoft's certification kit, was
+installed, started and used for two boards, and with no network said why it stopped. What is left
+is the owner's: the account, the name and Submit. [docs/RELEASE-0.1.0.md](docs/RELEASE-0.1.0.md)
+says where each gate stands and what was not run.
 
 16 December 2026, version 0.1.0, course and coaching preview (based on build 15).
 
@@ -1027,12 +1029,11 @@ the history of the repository.
   serial monitor: the fonts that come with Liyab do not hold them. The serial plotter draws the
   first four numbers of a line.
 - It is not in the Microsoft Store yet. Its package is made by `packaging\make-msix.ps1` from the
-  program a full verification worked. On 21 December that package passed Microsoft's certification
-  kit in Windows Sandbox (`packaging\sandbox-wack.ps1`) and was installed, started from the Start
-  menu and used there, with a network and with none (`packaging\sandbox-test.ps1`). The package of
-  the program the deep check mended (22 December) waits for those tests. What is left is the
-  owner's, in `docs/STORE-SUBMISSION.md`, and where each gate stands is in
-  `docs/RELEASE-0.1.0.md`.
+  program a full verification worked. On 22 December the package of the program the deep check
+  mended passed Microsoft's certification kit in Windows Sandbox (`packaging\sandbox-wack.ps1`) and
+  was installed, started from the Start menu and used there, with a network and with none
+  (`packaging\sandbox-test.ps1`). What is left is the owner's, in `docs/STORE-SUBMISSION.md`, and
+  where each gate stands is in `docs/RELEASE-0.1.0.md`.
 - It is not for Windows in S mode, which runs no program the Store did not bring: the compilers Get
   ready fetches would not start. That is read from Microsoft's pages and from its certification kit,
   not tried. And no screen reader can read its window.

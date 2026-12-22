@@ -509,6 +509,13 @@ keeps: `packaging\make-msix.ps1 -Run <run-id>` refuses any other.
    labels, text selection and drag handles. Check that information is not conveyed by color alone.
    On 21 December 2026 the window was drawn at 125 %, 150 % and 175 % by a copy of the program that
    sets the scale itself (`scratch/review/dpi.ps1`), for the look: no screen set so was used.
+   **This computer is set to dark, and a Windows comes set to light.** Until 22 December 2026 egui drew
+   its own light menus and controls on a Windows set to light, and no run here could show it: the
+   clean-PC test, in a Windows Sandbox as it comes, did. Liyab now keeps one look whatever Windows is
+   set to, and a test in `theme.rs` holds it. The window on a Windows set to light is seen in the
+   pictures of the clean-PC test, and was seen in the 31 scenes by a copy of the program that tells
+   egui the system is light (`scratch/review/light-build.ps1`, `light-scenes.ps1`). Look at those
+   pictures as closely as at a verification's.
 2. **Teaching and audio.** Listen with speakers and headphones. Check the names, calculator
    digits versus electrical units, abrupt stop, replay, lesson exit and voice changes under
    load. Have a learner follow a highlighted step without assistance. Frame checks cannot

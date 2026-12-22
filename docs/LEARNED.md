@@ -1865,3 +1865,37 @@ hours of packaging, certifying and verifying it.
   disk was busy. *Rule: read the load, not only the free memory, right before opening a sandbox, and do not open
   one beside the owner's work: the test waits, his work does not.*
 
+## From the clean Windows, 22 December 2026: what the computer the tests run on is set to, and what a mend hides
+
+- **The computer that runs every test is set to something, and a student's is set otherwise.** This one is set to
+  dark. A Windows comes set to light. egui follows the system by itself, and Liyab had given its look to the dark half
+  only: on a Windows set to light every menu was pale grey with white words. All 900 captures of a verification are
+  taken here, so none could show it. The clean-PC test, on a Windows as it comes, showed it twice, on 21 and on 22
+  December, in a corner of a picture: two check boxes, white. Nobody had looked at that corner, because the log said
+  "Verified". *Rule: write down what the computer of the tests is set to (light or dark, the scale of the screen, the
+  language, the user name, the graphics, the fonts) and run the look once with each of them set the other way; and
+  look at the pictures of a clean-PC test as closely as at those of a verification.*
+- **A setter of a library sets what the library says, not what its name says.** `ctx.set_style` reads as "the style".
+  Its own words say "the style of the theme in use now", and egui keeps two. *Rule: where a library keeps more than
+  one of a thing (a style for each theme, a setting for each user, a value for each screen), read what the setter
+  sets, and pin down the one the program means.*
+- **A copy built for one look shows another computer for the price of a build.** One line in the hook of raw input,
+  read from a variable, made this computer a Windows set to light for the program. The 31 scenes of the verification
+  ran on it before and after the mend in twenty minutes each, and set against the night's pictures they gave a number
+  for the fault (205 of 225 pictures) and for the mend (5, all of builds). It is never committed, as the copy for the
+  scale of a screen was not. *Rule: where a test cannot set what a computer is, a copy that pretends it can, and the
+  pictures of the verification are what it is held against.*
+- **A mend that hides something can hide what stood beside it.** The deep check took curl's bar out of the reason Get
+  ready gives when it stops, so that a student reads words and not `##O=# #`. Curl writes why an attempt failed on the
+  very line its bar was drawn on, and the whole line went: the reason became "Will retry in 2 seconds. 1 retry left."
+  from a curl that had stopped. The test of that mend fed it lines as they were imagined, one thing to a line. *Rule:
+  test a reader of another program's output with that program's output, byte for byte, as the program writes it
+  (curl with a host under `.invalid` costs two seconds); and when a mend takes something away, look at what else it
+  took.*
+- **The failure paths are tested again after every mend, on the package.** The test with no network is short and
+  was nearly left out as "passed on 21 December". It is the one that showed the regression of a mend made after 21
+  December. *Rule: the three tests on a clean Windows run on every package that may be the one uploaded, the honest
+  stops as well as the happy path, and their pictures are read.*
+- **The test waits for a quiet computer, and the quiet comes.** The sandbox was refused at 02:57 beside the owner's
+  work. At 03:27 his jobs had gone quiet (19 to 32 %), and the kit and the clean-PC test ran then, and passed. Waiting
+  half an hour cost nothing; opening the sandbox beside his work cost a refused sandbox and his processors.

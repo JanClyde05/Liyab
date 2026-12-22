@@ -11,6 +11,134 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## A Windows set to light, and what Get ready says with no network, 22 December 2026, morning: two faults a clean Windows showed, and a full verification of their mends
+
+At 03:27 the owner's own jobs had gone quiet, and the three tests on a clean Windows that the section below leaves owed
+were run on its package (`c531454b...`). The certification kit and the clean-PC test passed, and the clean-PC test
+showed a fault no run on this computer could show (27 below). It was mended (`13c1ff5`) and verified in one piece, and
+on the package of that program the kit and the clean-PC test passed and the test with no network showed one more (28),
+mended in `2423e9b`. So once more: a full verification of the mended source in one piece, a package from its program,
+and the three tests on that package.
+
+**The package of the night on a clean Windows**
+
+- **The certification kit passed** (`packaging/sandbox-wack.ps1`, 03:27 to 03:36): OVERALL_RESULT PASS, 24 tests, the
+  app certification in 458 s. The one optional test that does not pass is "Blocked executables", which is about S
+  mode, as on every package before. Report: `scratch/release/wack-20261222-package4`.
+- **The clean-PC test passed** (`packaging/sandbox-test.ps1 -NoTerminal`, 03:46 to 04:10): a Windows 10 with no Rust,
+  no Visual Studio, no cargo; installed in 36 s; started from the Start menu with no options, answering at 3, 8, 14 and
+  24 s, and closed with 0 when asked; Get ready and Verify for the RP2040-Zero (682 s) and the ESP32-C3 SuperMini
+  (602 s), each "Verified"; all that Get ready fetched inside the package's own folder (2,425 MB), nothing outside it.
+  Results: `scratch/release/clean-pc-20261222`.
+
+**What it showed: egui's own light controls on a Windows set to light**
+
+27. *On a Windows set to light, as Windows comes, the window drew egui's light controls on its dark panels.* In the
+    pictures of the clean-PC test the two check boxes of Tools, "Reduce motion" and "Skip intro", are white squares
+    with words hardly to be seen; the pictures of the clean-PC test of 21 December show the same, and nobody had
+    looked at that corner. This computer is set to dark, and every verification runs on it: none of the 900 captures
+    of a verification could show it. egui 0.31 keeps a style for a system set to dark and one for a system set to
+    light, and follows the system by itself. `theme::apply` gave Liyab's style with `ctx.set_style`, which sets the
+    style of the theme in use at that moment, and when the window opens egui does not know the system yet and takes
+    dark. From the first frame on a Windows set to light, every control egui draws from its style was its light one:
+    the menus pale grey with white words that cannot be read, white lines between the panels, white check boxes, other
+    spaces and smaller small text. `theme::apply` now sets the theme to dark and gives Liyab's style to both
+    (`theme.rs`, one test: it runs frames with the system unknown, light, dark and light again, and asks that the
+    theme stay dark and the style be Liyab's, whole; on the source before the mend it failed with "left: Light, right:
+    Dark").
+
+    Seen before and after on this computer, with a copy of the program built for this look only, which tells egui every
+    frame that the system is light, as such a Windows does (`scratch/review/light-build.ps1`; that line was never
+    committed): the 31 scenes of the verification at 1366 x 705 (`scratch/review/light-scenes.ps1`), held point by
+    point against the pictures of the night's verification. Before the mend, 205 of 225 pictures differ in more than
+    1.5 % of their points, 115 in more than 7 %, and the menu of boards in 30 %; only the intro and the closing, which
+    draw every point themselves, are the same. After it, 5 differ in more than 1.5 %, by at most 2.4 %, and they are of
+    builds: the time a build took, Lia's words and the port the night's run had. All 62 runs ended with 0.
+
+![The File menu on a Windows set to light: before, egui's light menu; after, the same as on a Windows set to dark](pictures/deep-check-light.png)
+
+**The program of the light mend on a clean Windows**
+
+- **Full verification `20261222-050004` passed every stage** on `13c1ff5` (05:00:16 to 07:33:13): 429 workspace tests,
+  124 runs of the window with 1,816 assertions and 900 captures, 2,904 firmware cases. Its 900 pictures against the
+  night's: on this computer, set to dark, the mend changes nothing that is drawn (25 differ in more than 1.5 % of their
+  points, at most 3.1 %: builds, the intro, the list of ports). A clean checkout of `13c1ff5` builds (06:08 to 06:17).
+  Package `d27a5674...`, from its `liyab.exe` `f6edc6f3...`.
+- **The certification kit passed** on it (07:40 to 07:47): PASS, 24 tests, 297 s, the same optional test not passed.
+  Report: `scratch/release/wack-20261222-package5`.
+- **The clean-PC test passed** (07:49 to 07:59): installed in 7 s, started and closed with 0, Get ready and Verify for
+  the RP2040-Zero (258 s) and the ESP32-C3 SuperMini (219 s), each "Verified". On that Windows, set to light, Tools
+  shows Liyab's own controls. Results: `scratch/release/clean-pc-20261222-mend`.
+
+![Tools on a clean Windows set to light: before, white boxes and pale words; after, Liyab's own controls](pictures/deep-check-light-sandbox.png)
+
+- **The test with no network passed, and showed the 28th fault** (08:01 to 08:02): installed, started and closed with
+  0; Get ready stopped with "Could not fetch ... Is the computer online?"; Verify said what is missing. Results:
+  `scratch/release/clean-pc-20261222-mend-no-network`.
+
+28. *With no network, Get ready gave as what curl said the line before what curl said.* After "It said:" the card gave
+    "Warning: Problem : timeout. Will retry in 2 seconds. 1 retry left.": a line that says curl will try again, from a
+    curl that had stopped. On 21 December, before the deep check, it was "##O=# #  curl: (6) Could not resolve host:
+    static.rust-lang.org"; mend 13 of the deep check (below) took the bar away, and the reason went with it. Windows'
+    own curl (8.13.0) writes why each attempt after the first failed on the line its bar was drawn on: `##O=#  #`, 66
+    spaces, `curl: (6) Could not resolve host: ...`, seen byte for byte on this computer with a host that cannot be
+    found. A line that begins with `#` was taken for a bar, whole. Such a line is now its bar and its words, which Get
+    ready reads, logs and shows apart, and a line in curl's own form of an error names one (`setup::parts_of`, one
+    test of curl's output as it writes it: with the mend switched off it fails with the sandbox's reason). The Output
+    tab and `liyab-check setup` now show each failed attempt in words.
+
+![With no network, what Get ready says curl said: on 21 December, the bar; with the package of the light mend, a warning; mended, curl's own words](pictures/deep-check-curl.png)
+
+**The mended source, verified and packaged**
+
+- **Full verification `20261222-081852` passed every stage** (`python tools/verify.py --profile full`, 08:18:53 to
+  10:22:20, in one piece, on `2423e9b`, source mark `39f5d9c9...`; `scratch/release/run-full-curl.ps1`, the verifier
+  and its windows above normal). Host, 5.5 min: 430 workspace tests (126 of the window, 281 of the core, the tests of
+  the two mends among them), 29 kit and 65 verifier tests, 82 snippets, 81 starters, 10 revisions, 11 simulated
+  schedules, primary contrast 5.72:1. Course: 401 lessons, 384 quizzes, 2,886 programs parsed. Speech: 3,101 clips.
+  Assistant, 8.2 min: the gate at work, every contract and guard of Rounds 8 to 13 with their field answers as graded.
+  Windows, 42.5 min: 124 runs, 31 scenarios at four sizes, 1,816 assertions, 900 captures. Firmware, 66.8 min: 2,904
+  compiler cases on ten boards, deliberate errors among them, none failed, six reviewed timer warnings. `liyab.exe` is
+  `a47821e2...` and `liyab-check.exe` `8d04f424...`. It ends "v0.1.0: HELD", by design.
+- **Her answers are the ones that were graded.** The mend of curl's reason is in the core, so the checker is a new
+  file. It was asked the 2,528 questions of Round 19: five files of replies, each byte for byte the frozen one
+  (`scratch/review/equivalence-morning.txt`). The script that compares them said "same" once with no hash at all:
+  started from another shell, Windows PowerShell did not find `Get-FileHash`, and an empty hash equalled an empty
+  hash. The replies were compared again in Python, then by the mended script, which sets its module paths and never
+  calls an empty hash the same.
+- **The pictures of this run**, all 900, set point by point against the run of the light mend: 2 differ in more than
+  1.5 % of their points, at most 3.3 %, both the toast of a build whose words Lia chooses. Against the night's run on
+  `68118cd`, the same as for the run of the light mend: on this computer, set to dark, nothing drawn has changed.
+- **A clean checkout of `2423e9b` builds** (`scratch/release/clean-checkout.ps1`, 09:21 to 09:30, at below-normal
+  priority beside the firmware stage): its 1,002 tracked files and nothing else, the workspace in 6 min 50 s and the
+  seven lock tests in 1 min 19 s. Without Lia's voice, which is not in Git: the build says so.
+- **The package** (`packaging/make-msix.ps1 -Run 20261222-081852 -TestSign`, 10:24): version 1.1.0.0, 275.6 MB,
+  SHA-256 `5de9e0f0685d56f5d72c46c45c17a02b2b314b5c7313bf9c8236161cd129ed09`, with `liyab.exe` `a47821e2...`, the very
+  file the window stage of that run worked. The packages before it are kept in `scratch/msix/earlier-c531454b` and
+  `scratch/msix/earlier-d27a5674`.
+- **The nine pictures of the listing** were taken again by the program of this run (`packaging/store-pictures.ps1
+  -Run 20261222-081852`, 10:24 to 10:25, 0 of 9 scenes failed), each looked at at full size (no path of this
+  computer, no name in any), and published to `docs/pictures/store`. Against those of the night of 22 December, at
+  most 1.9 % of the points of one differ: no board was plugged in this time, so the port says "No port" and the bar
+  asks for a board, and Lia chose other words.
+- **The certification kit passed on this package** (`packaging/sandbox-wack.ps1`, 10:27 to 10:33): OVERALL_RESULT PASS,
+  24 tests, 295 s, the same optional test not passed. Report: `scratch/release/wack-20261222-package6`.
+- **The clean-PC test passed** (`packaging/sandbox-test.ps1 -NoTerminal`, 10:35 to 10:45): installed in 7 s; started
+  from the Start menu with no options, answering at 3, 8, 14 and 24 s, and closed with 0; Get ready and Verify for the
+  RP2040-Zero (285 s) and the ESP32-C3 SuperMini (225 s), each "Verified"; all that Get ready fetched inside the
+  package's own folder. On that Windows, set to light, the window is the one this computer shows. Results:
+  `scratch/release/clean-pc-20261222-release`.
+- **The test with no network passed** (`packaging/sandbox-test.ps1 -Offline -Boards pico -MinutesPerBoard 6`, 10:46 to
+  10:48): installed in 7 s, started and closed with 0; Get ready stopped with "Could not fetch ... Is the computer
+  online? curl.exe did not finish. It said: curl: (6) Could not resolve host: static.rust-lang.org", and the log has
+  each of curl's four attempts in words; Verify said what is missing; the program ended with 0 after 17 s. Results:
+  `scratch/release/clean-pc-20261222-release-no-network`.
+
+**What this says of the sections below.** Every picture in them was taken on this computer, which is set to dark. The
+pictures are of the window as a student with a Windows set to dark sees it, and since `13c1ff5` as every student
+sees it. Before `13c1ff5`, a student with a Windows set to light saw the menus and the controls of the window as the
+first picture above shows.
+
 ## Deep check before the release, 21 December 2026, afternoon to night: odd sketches, a measure of depth, every picture by eye, what a script cannot reach, and a full verification of what was mended
 
 At 15:03 the owner said: "run verfications, deep check the codes for any bugs, and any visual bugs before we release
@@ -19,7 +147,7 @@ verification does not look at it. Twenty-six faults were found and are mended in
 a test can hold it: sixteen by the evening (commit `3c301bd`), and ten more while the verification of those ran
 (commit `68118cd`). Ten more things are limits that are now written down. Then the full verification was run on the
 mended source in one piece, and the package was made from its program. The certification kit and the clean Windows
-are owed on that package (the end of this section). The working record, with every table and picture, is
+ran on that package early the next morning (the section above). The working record, with every table and picture, is
 `scratch/review/FINDINGS.md` on the owner's computer.
 
 Three full verifications were started that day. The morning's (`20261221-052245`) passed, on the program before the
@@ -286,14 +414,12 @@ a new run. The night's (`20261221-230006`, on `68118cd`) is the one this release
   SHA-256 `c531454b48739d8cb931a30fc1cc2ca0bdf84a3ebcddc5060b4a64adc75e01df`, with `liyab.exe` `22acc64a...`, the very
   file the window stage of that run worked, and the notices of its 194 crates. The package of the morning
   (`a5574f70...`) is kept beside it in `scratch/msix/earlier-a5574f70`.
-- **Not run on this package yet: the certification kit, the clean-PC test and the test with no network.** The
-  sandbox of the kit was opened at 02:57 and Windows Sandbox refused its logon command ("0x800705b4, the timeout
-  period expired", as on 19 December): the owner's own jobs had started meanwhile and held all eight processors
-  (his model server and his SHM-Capstone scripts, at above-normal priority). The sandbox was closed and not opened
-  again while his work ran. The three run on the package of the morning, which was made from the program before
-  the deep check, passed (the section below). They run again on the package with the Store's names before the
-  upload, as step 4 of [STORE-SUBMISSION.md](STORE-SUBMISSION.md) says, and on this test package when the
-  computer is quiet.
+- **The certification kit, the clean-PC test and the test with no network on this package.** The sandbox of the kit
+  was opened at 02:57 and Windows Sandbox refused its logon command ("0x800705b4, the timeout period expired", as on
+  19 December): the owner's own jobs had started meanwhile and held all eight processors (his model server and his
+  SHM-Capstone scripts, at above-normal priority). The sandbox was closed and not opened again while his work ran. At
+  03:27 they had gone quiet: the kit and the clean-PC test ran on this package then, passed, and showed the 27th fault
+  (the section above).
 - **The nine pictures of the listing** were taken again by the program of this run (`packaging/store-pictures.ps1
   -Run 20261221-230006`, 02:51 to 02:53, 0 of 9 scenes failed), each looked at at full size (no path of this
   computer, no name in any), and published to `docs/pictures/store`. Against the morning's, the most any differs is
