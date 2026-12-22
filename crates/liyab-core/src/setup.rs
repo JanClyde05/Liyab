@@ -178,18 +178,53 @@ pub fn is_progress(line: &str) -> bool {
         || line.contains("ETA:")
 }
 
+/// What a line holds, in the order it holds it. When an attempt fails, curl writes why on
+/// the line its bar was drawn on: "##O=#  #      curl: (6) Could not resolve host: ...".
+/// Such a line is its bar and its words; any other line is itself. A word begins at a
+/// letter, but not at the `O` of the mark that flies while curl does not know how much is
+/// to come ("-=O=-", "##O#-#"): an `O` begins a word when a letter follows it.
+pub fn parts_of(line: &str) -> Vec<&str> {
+    let bytes = line.as_bytes();
+    let words_at = (0..bytes.len()).find(|&at| {
+        let letter = bytes[at];
+        letter.is_ascii_alphabetic()
+            && (letter != b'O' || bytes.get(at + 1).is_some_and(|next| next.is_ascii_alphabetic()))
+    });
+    if let Some(at) = words_at.filter(|&at| at > 0) {
+        let bar = line[..at].trim();
+        let is_bar = bar.contains('#')
+            && bar
+                .chars()
+                .all(|mark| matches!(mark, '#' | '=' | '-' | 'O' | '%' | '.' | ' ' | '\t') || mark.is_ascii_digit());
+        if is_bar {
+            return vec![bar, line[at..].trim_end()];
+        }
+    }
+    vec![line]
+}
+
 /// Keeps a line a tool wrote as what it ended on: the last that names an error, and the
 /// last of all. A progress bar and an empty line are neither. curl draws its bar once
 /// more after it has said why it stopped, and on 21 December 2026, with no network, what
-/// Get ready gave as the reason was that bar: "It said: ##O=# #".
+/// Get ready gave as the reason was that bar: "It said: ##O=# #". A line in curl's own
+/// form of an error, "curl: (6) ...", names one.
 fn keep_as_last(kept: &mut (String, String), line: &str) {
     if line.trim().is_empty() || is_progress(line) {
         return;
     }
-    if line.to_ascii_lowercase().contains("error") {
+    if line.to_ascii_lowercase().contains("error") || line.starts_with("curl: (") {
         kept.0 = line.to_string();
     }
     kept.1 = line.to_string();
+}
+
+/// The line a tool ended on, of the two `keep_as_last` keeps.
+fn ended_on(kept: &(String, String)) -> String {
+    if kept.0.is_empty() {
+        kept.1.clone()
+    } else {
+        kept.0.clone()
+    }
 }
 
 /// What Get ready would do for a board.
@@ -565,10 +600,12 @@ impl Worker {
             let last = Arc::clone(&last);
             readers.push(std::thread::spawn(move || {
                 runner::lines_of(pipe, |line| {
-                    if let Ok(mut kept) = last.lock() {
-                        keep_as_last(&mut kept, &line);
+                    for part in parts_of(&line) {
+                        if let Ok(mut kept) = last.lock() {
+                            keep_as_last(&mut kept, part);
+                        }
+                        let _ = send.send(Event::Line(part.to_string()));
                     }
-                    let _ = send.send(Event::Line(line));
                 });
             }));
         }
@@ -580,10 +617,7 @@ impl Worker {
         if self.stopped() {
             return Err("Stopped.".to_string());
         }
-        let said = last
-            .lock()
-            .map(|kept| if kept.0.is_empty() { kept.1.clone() } else { kept.0.clone() })
-            .unwrap_or_default();
+        let said = last.lock().map(|kept| ended_on(&kept)).unwrap_or_default();
         let code = match status {
             Ok(status) => status.code().unwrap_or(-1),
             Err(_) => -1,
@@ -1161,7 +1195,8 @@ mod tests {
         for line in ["", "##O=# #", "curl: (6) Could not resolve host: static.rust-lang.org", "##O=# #", "   "] {
             keep_as_last(&mut kept, line);
         }
-        assert_eq!(kept.0, "");
+        // curl's own form of an error names one.
+        assert_eq!(kept.0, "curl: (6) Could not resolve host: static.rust-lang.org");
         assert_eq!(kept.1, "curl: (6) Could not resolve host: static.rust-lang.org");
         // A line that names an error is kept over what comes after it.
         for line in ["error: toolchain 'esp' is not installed", "info: trying again", "######## 12.5%"] {
@@ -1169,6 +1204,48 @@ mod tests {
         }
         assert_eq!(kept.0, "error: toolchain 'esp' is not installed");
         assert_eq!(kept.1, "info: trying again");
+    }
+
+    #[test]
+    fn what_curl_wrote_on_the_line_of_its_bar_is_its_reason() {
+        // Windows' own curl 8.13.0 with no network, as it writes (seen on this computer and
+        // in Windows Sandbox, 22 December 2026): every attempt after the first says why it
+        // failed on the line its bar was drawn on. The whole line was taken for a bar, and
+        // Get ready gave as its reason the line before it: "Warning: Problem : timeout. Will
+        // retry in 2 seconds. 1 retry left."
+        let pad = " ".repeat(66);
+        let error = "curl: (6) Could not resolve host: static.rust-lang.org";
+        let warning = |left: &str| format!("Warning: Problem : timeout. Will retry in 2 seconds. {left} left.\r\n");
+        let said = format!(
+            "{error}\r\n{}\r#=#=#{pad}{error}\r\n{}\r##O#-#{pad}{error}\r\n{}\r##O=#  #{pad}{error}\r\n\r\n",
+            warning("3 retries"),
+            warning("2 retries"),
+            warning("1 retry"),
+        );
+        let mut kept = (String::new(), String::new());
+        let mut shown = Vec::new();
+        runner::lines_of(said.as_bytes(), |line| {
+            for part in parts_of(&line) {
+                keep_as_last(&mut kept, part);
+                shown.push(part.to_string());
+            }
+        });
+        assert_eq!(ended_on(&kept), error);
+        // The four failed attempts are all in the log in words, and no line is a bar and words.
+        let told: Vec<_> = shown.iter().filter(|line| !is_progress(line)).collect();
+        assert_eq!(told.iter().filter(|line| line.as_str() == error).count(), 4);
+        assert!(shown.iter().all(|line| !(line.contains('#') && line.contains("curl"))));
+        // What is not a bar with words after it stays whole.
+        assert_eq!(parts_of("Warning: Problem : timeout."), vec!["Warning: Problem : timeout."]);
+        assert_eq!(parts_of("######## 12.5%"), vec!["######## 12.5%"]);
+        assert_eq!(parts_of("-=O=-  #   #    #"), vec!["-=O=-  #   #    #"]);
+        assert_eq!(
+            parts_of("  rustc     63.7 MiB /  63.7 MiB (100 %)"),
+            vec!["  rustc     63.7 MiB /  63.7 MiB (100 %)"]
+        );
+        assert_eq!(parts_of("1 of 9 files"), vec!["1 of 9 files"]);
+        // An O that begins a word begins the words.
+        assert_eq!(parts_of("#=#=#   Operation timed out"), vec!["#=#=#", "Operation timed out"]);
     }
 
     #[test]
