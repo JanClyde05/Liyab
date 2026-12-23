@@ -12,7 +12,7 @@
 
 use crate::runner::Diagnostic;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Help {
     /// The error in a few words.
     pub title: &'static str,
@@ -24,7 +24,7 @@ pub struct Help {
     pub lesson: Option<&'static str>,
 }
 
-const fn help(
+pub(crate) const fn help(
     title: &'static str,
     means: &'static str,
     try_this: &'static [&'static str],
@@ -335,6 +335,17 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
     })
 }
 
+/// What Windows and the compiler write when the compiler itself did not come to its end. Seen on
+/// 22 December 2026 with an array of 900,000 bytes for a chip that has 400,000: no error, two
+/// warnings, and after two minutes only this.
+const CRASHES: [&str; 5] = [
+    "STATUS_ACCESS_VIOLATION",
+    "0xc0000005",
+    "STATUS_STACK_BUFFER_OVERRUN",
+    "0xc0000409",
+    "STATUS_STACK_OVERFLOW",
+];
+
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
 pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
@@ -380,6 +391,8 @@ pub fn of_text(text: &str) -> Option<Help> {
             ],
             Some("a-board-that-is-a-drive"),
         )
+    } else if CRASHES.iter().any(|part| has(part)) {
+        crate::slips::words::CRASHED
     } else if has("duplicate lang item") && has("panic_impl") {
         help(
             "Two parts of the program both say what to do when it goes badly wrong",
@@ -730,11 +743,13 @@ pub fn of_text(text: &str) -> Option<Help> {
 }
 
 /// The help for one thing the compiler said, if there is any.
+///
+/// What was found with the sketch at hand comes first: [`crate::slips`] knows which slip it was,
+/// and the number of an error only knows the kind.
 pub fn of(diagnostic: &Diagnostic) -> Option<Help> {
     diagnostic
-        .code
-        .as_deref()
-        .and_then(|code| of_code(code, &diagnostic.message))
+        .said
+        .or_else(|| of_code(diagnostic.code.as_deref()?, &diagnostic.message))
         .or_else(|| of_the_linker(diagnostic))
         .or_else(|| of_text(&diagnostic.message))
         .or_else(|| of_text(&diagnostic.rendered))
@@ -1147,6 +1162,7 @@ mod tests {
             in_sketch: true,
             one_primary: true,
             fix: None,
+            said: None,
         }
     }
 
@@ -1163,6 +1179,17 @@ mod tests {
                     "{code} points to the lesson '{lesson}', which is not written"
                 );
             }
+        }
+    }
+
+    #[test]
+    fn a_compiler_that_stopped_itself_is_not_taken_for_a_mistake_of_the_sketch() {
+        for ended in [
+            "error: could not compile `sketch` (exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)",
+            "process didn't exit successfully: `rustc.exe` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)",
+        ] {
+            let help = of_text(ended).expect("it has words");
+            assert_eq!(help.title, crate::slips::words::CRASHED.title);
         }
     }
 }

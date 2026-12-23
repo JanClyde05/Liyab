@@ -179,23 +179,29 @@ pub fn meant(typed: &str) -> Option<&'static str> {
 }
 
 /// How many letters have to be changed, added or taken out to make one word of another,
-/// up to three.
-fn slips(one: &str, other: &str) -> usize {
+/// up to three. Two neighbours that changed places, as in `shwo`, are one slip and not two:
+/// the fingers were quick in the wrong order once.
+pub(crate) fn slips(one: &str, other: &str) -> usize {
     let (one, other): (Vec<char>, Vec<char>) = (one.chars().collect(), other.chars().collect());
     if one.len().abs_diff(other.len()) > 2 {
         return 3;
     }
-    let mut row: Vec<usize> = (0..=other.len()).collect();
+    let mut two_above = vec![0; other.len() + 1];
+    let mut above: Vec<usize> = (0..=other.len()).collect();
+    let mut row = vec![0; other.len() + 1];
     for (i, letter) in one.iter().enumerate() {
-        let mut before = row[0];
         row[0] = i + 1;
         for (j, against) in other.iter().enumerate() {
-            let swap = before + usize::from(letter != against);
-            before = row[j + 1];
-            row[j + 1] = swap.min(row[j] + 1).min(row[j + 1] + 1);
+            let changed = above[j] + usize::from(letter != against);
+            row[j + 1] = changed.min(above[j + 1] + 1).min(row[j] + 1);
+            if i > 0 && j > 0 && *letter == other[j - 1] && one[i - 1] == *against {
+                row[j + 1] = row[j + 1].min(two_above[j - 1] + 1);
+            }
         }
+        std::mem::swap(&mut two_above, &mut above);
+        std::mem::swap(&mut above, &mut row);
     }
-    row[other.len()].min(3)
+    above[other.len()].min(3)
 }
 
 /// The first sentence of what is written over a thing.
@@ -706,5 +712,20 @@ mod tests {
         let at_the_end = suggest(&index, ended.len(), false).map(|found| (found.from, found.to));
         assert_eq!(suggest(&index, ended.len() + 3, false).map(|found| (found.from, found.to)), at_the_end);
         assert!(at_the_end.is_some());
+    }
+
+    #[test]
+    fn two_letters_that_changed_places_are_one_slip() {
+        for (one, other, wanted) in [
+            ("pritnln", "println", 1),
+            ("lde", "led", 1),
+            ("led", "led", 0),
+            ("abc", "cab", 2),
+            ("on", "toggle", 3),
+            ("digitalwrite", "digitalWrite", 1),
+        ] {
+            assert_eq!(slips(one, other), wanted, "{one} and {other}");
+            assert_eq!(slips(other, one), wanted, "{other} and {one}");
+        }
     }
 }

@@ -3153,8 +3153,8 @@ impl App {
                         self.close_find(ctx);
                         true
                     }
-                    // The button of the card about an error that puts in what the
-                    // compiler proposed.
+                    // The button of the card about an error that makes the change Lia or
+                    // the compiler proposes.
                     "fix" => {
                         self.put_the_fix_in();
                         true
@@ -3578,7 +3578,7 @@ impl App {
                         .diagnostic
                         .as_ref()
                         .and_then(|error| error.fix.as_ref())
-                        .map(|fix| format!("\nDid you mean {}?", fix.put))
+                        .map(|fix| crate::ui_lia::proposed_in_words(fix, &self.buffer.text))
                         .unwrap_or_default();
                     format!("{}\n{means}\n{tries}{proposed}", title.unwrap_or_default())
                 }

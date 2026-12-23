@@ -1,0 +1,53 @@
+# How the card about an error shows the change it proposes: a line written anew, a line that
+# comes and a line that goes, each with its number and in the colors of a change.
+# It builds four times, and opens no port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.4
+# A word of Arduino's: the line as it stands, and under it the line as it will stand.
+replace board.led.toggle(); => digitalWrite(13, HIGH);
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card here you ask the pin itself
+expect card Lia proposes
+expect card board.led.on();
+shot scratch\shots\32-a-line-written-anew.png
+point digitalWrite
+wait 0.8
+shot scratch\shots\32-what-the-mark-says.png
+point away
+do fix
+wait 0.5
+expect editor board.led.on();
+expect bar is changed.
+# A name nothing was given to: one line comes, above the loop.
+replace board.led.on(); => relay.toggle();
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card has not been made yet
+expect card let mut relay = board.output(PIN_A);
+shot scratch\shots\32-a-line-that-comes.png
+do fix
+wait 0.5
+expect editor let mut relay = board.output(PIN_A);
+# A line of Arduino's that has nothing to do here: it goes.
+replace wait_ms(500); => Serial.begin(115200);
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card The serial port needs no beginning here
+expect card without
+shot scratch\shots\32-a-line-that-goes.png
+do fix
+wait 0.5
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+quit

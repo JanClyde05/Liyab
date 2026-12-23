@@ -466,16 +466,19 @@ impl App {
                             pos2(from, rect.top()),
                             pos2(to.max(from + 8.0), rect.bottom()),
                         );
-                        let words = match explain::of(error) {
-                            Some(help) => format!("{}\n\n{}", help.title, error.message),
-                            None => error.message.clone(),
-                        };
                         ui.interact(
                             span,
                             id.with(("problem", error.line, error.column)),
                             Sense::hover(),
                         )
-                        .on_hover_text(words);
+                        .on_hover_ui(|ui| {
+                            // What it is in plain words, and under it the compiler's own.
+                            if let Some(help) = explain::of(error) {
+                                widgets::words(ui, help.title, theme::medium(12.5), theme::TEXT);
+                            }
+                            let said = egui::RichText::new(&error.message).font(theme::mono(11.0));
+                            ui.add(egui::Label::new(said.color(theme::TEXT_DIM)).wrap());
+                        });
                     }
 
                     // The line numbers stay where they are when the code is moved sideways.
@@ -1670,24 +1673,23 @@ impl App {
                         .as_deref()
                         .map(|code| format!("  [{code}]"))
                         .unwrap_or_default();
+                    // The plain words come first, as on Lia's card, and the compiler's own
+                    // under them. Until 24 December 2026 it was the other way round.
+                    let (compiler_at, ink) = if plain.is_empty() {
+                        (rect.top() + 13.0, theme::TEXT)
+                    } else {
+                        let first = pos2(message_left, rect.top() + 13.0);
+                        widgets::paint_words(ui, first, plain, theme::medium(12.5), theme::TEXT, room);
+                        (rect.top() + 31.0, theme::TEXT_DIM)
+                    };
                     widgets::paint_line(
                         ui,
-                        pos2(message_left, rect.top() + 13.0),
+                        pos2(message_left, compiler_at),
                         &format!("{}{code}", problem.message),
-                        theme::mono(11.5),
-                        theme::TEXT,
+                        theme::mono(11.0),
+                        ink,
                         room,
                     );
-                    if !plain.is_empty() {
-                        widgets::paint_line(
-                            ui,
-                            pos2(message_left, rect.top() + 31.0),
-                            plain,
-                            theme::body(12.0),
-                            theme::TEXT_DIM,
-                            room,
-                        );
-                    }
                     if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
                         go_to = Some(index);
                     }

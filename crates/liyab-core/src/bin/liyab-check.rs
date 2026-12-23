@@ -138,6 +138,9 @@ fn say_error(error: &runner::Diagnostic) {
         Some(help) => println!("      Lia: {}. {}", help.title, help.means),
         None => println!("      Lia has nothing to say about this one."),
     }
+    for change in error.fix.iter().flat_map(|fix| &fix.changes) {
+        println!("      proposed on line {}: {}", change.line, change.put.trim());
+    }
 }
 
 fn argument(args: &[String], name: &str) -> Option<String> {
@@ -291,7 +294,7 @@ fn timer_warning(warnings: &[runner::Diagnostic]) -> bool {
         && d.one_primary
         && (d.line, d.column, d.end_line, d.end_column) == (FUTURE_LINE, 9, FUTURE_LINE, 45)
         && d.help.iter().any(|note| note == FUTURE_NOTE)
-        && d.fix.as_ref().is_none_or(|fix| fix.put.trim() != "let _ =")
+        && d.fix.iter().flat_map(|fix| &fix.changes).all(|change| change.put.trim() != "let _ =")
         && explain::of(d).is_some_and(|h| h.lesson == Some(FUTURE_LESSON))
 }
 
@@ -1595,6 +1598,7 @@ fn get_ready(args: &[String], paths: &Paths) -> Result<bool, String> {
 #[cfg(test)]
 mod verification_tests {
     use super::*;
+    use liyab_core::elsewhere::Known;
     use std::collections::BTreeSet;
 
     #[test]
@@ -1638,7 +1642,7 @@ mod verification_tests {
                            "line_start": 45, "line_end": 45, "column_start": 9, "column_end": 45}]
             }
         });
-        let read = |m: &serde_json::Value| match runner::read_message(&m.to_string()) {
+        let read = |m: &serde_json::Value| match runner::read_message(&m.to_string(), &Known::default()) {
             runner::Message::Diagnostic(d) => d,
             _ => panic!("expected a diagnostic"),
         };

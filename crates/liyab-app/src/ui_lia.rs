@@ -14,13 +14,44 @@ use crate::widgets::{self, Look};
 use egui::{pos2, vec2, Align2, Color32, CursorIcon, Rect, Sense, Stroke, Ui};
 use liyab_core::boards::{Pin, PinKind, Upload};
 use liyab_core::lessons;
-use liyab_core::runner::Level;
+use liyab_core::runner::{By, Does, Fix, Level};
 
 /// How high the foot of the panel is while a lesson is open: Back, Skip and Next.
 const NAV_HEIGHT: f32 = 46.0;
 /// From this height of panel up, Lia stands above what scrolls and is never scrolled
 /// out of sight. A lower panel needs the room, and she scrolls with the rest.
 const STAGE_PINNED_FROM: f32 = 460.0;
+
+fn who_proposes(fix: &Fix) -> &'static str {
+    match fix.by {
+        By::Lia => "Lia proposes",
+        By::Compiler => "The compiler proposes",
+    }
+}
+
+fn what_is_said_of(fix: &Fix) -> String {
+    match fix.by {
+        By::Lia => fix.says.clone(),
+        By::Compiler => format!("The compiler says: {}.", fix.says.trim_end_matches('.')),
+    }
+}
+
+/// The change the card offers, as a scene reads it: who proposes it, each line as it will
+/// stand, and what is said of it. Nothing when the card offers none.
+pub(crate) fn proposed_in_words(fix: &Fix, sketch: &str) -> String {
+    let lines = fix.lines(sketch);
+    if lines.is_empty() {
+        return String::new();
+    }
+    let mut words = format!("\n{}", who_proposes(fix));
+    for line in lines.iter().filter(|line| line.does != Does::Was) {
+        let goes = if line.does == Does::Goes { "without " } else { "" };
+        words.push_str(&format!("\n{goes}{}: {}", line.number, line.text.trim()));
+    }
+    words.push('\n');
+    words.push_str(&what_is_said_of(fix));
+    words
+}
 
 fn pin_colour(kind: PinKind) -> Color32 {
     match kind {
@@ -1476,15 +1507,21 @@ impl App {
                 });
             });
             ui.add_space(2.0);
-            // A change the compiler itself proposes is offered with one press: the word
-            // that was meant, where another was written. It stands first, right under
-            // what the error means: it is the first thing to try.
-            let proposed = trouble.diagnostic.as_ref().and_then(|error| error.fix.clone());
+            // A change that mends the error is offered with one press, and it is seen
+            // before it is made: each line as it is now and as it will be. Where the sketch
+            // was edited since and the place is gone, there is nothing to offer.
+            let proposed = trouble
+                .diagnostic
+                .as_ref()
+                .and_then(|error| error.fix.as_ref())
+                .map(|fix| (fix, fix.lines(&self.buffer.text)))
+                .filter(|(_, lines)| !lines.is_empty());
             let proposed_there = proposed.is_some();
             let mut offer_the_fix = |ui: &mut Ui| {
-                let Some(proposed) = &proposed else {
+                let Some((fix, lines)) = &proposed else {
                     return;
                 };
+                let only_goes = lines.iter().all(|line| line.does == Does::Goes);
                 ui.add_space(7.0);
                 egui::Frame::new()
                     .fill(theme::with_alpha(theme::GREEN, 0.09))
@@ -1497,26 +1534,22 @@ impl App {
                             ui.spacing_mut().item_spacing.x = 6.0;
                             let (dot, _) = ui.allocate_exact_size(vec2(15.0, 17.0), Sense::hover());
                             icons::paint(ui.painter(), Rect::from_center_size(dot.center(), vec2(13.0, 13.0)), Icon::Spark, theme::GREEN);
-                            widgets::words(
-                                ui,
-                                &if proposed.put.is_empty() {
-                                    "The compiler proposes to take something out here.".to_string()
-                                } else {
-                                    format!("Did you mean {}?", proposed.put)
-                                },
-                                theme::heading(12.5),
-                                theme::GREEN,
-                            );
+                            let who = who_proposes(fix);
+                            let title = if only_goes {
+                                format!("{who} to take this out")
+                            } else {
+                                who.to_string()
+                            };
+                            widgets::words(ui, &title, theme::heading(12.5), theme::GREEN);
                         });
-                        widgets::words(
-                            ui,
-                            &format!("The compiler says: {}.", proposed.says.trim_end_matches('.')),
-                            theme::body(11.5),
-                            theme::TEXT_DIM,
-                        );
+                        ui.add_space(3.0);
+                        widgets::changed_lines(ui, lines);
+                        ui.add_space(4.0);
+                        widgets::words(ui, &what_is_said_of(fix), theme::body(12.0), theme::TEXT_DIM);
                         ui.add_space(5.0);
-                        let button = widgets::button(ui, Some(Icon::Tick), "Put it in", Look::Primary, true)
-                            .on_hover_text("Writes what the compiler proposes into the sketch, where the error is. Ctrl+Z takes it back. Then verify again.");
+                        let press = if only_goes { "Take it out" } else { "Put it in" };
+                        let button = widgets::button(ui, Some(Icon::Tick), press, Look::Primary, true)
+                            .on_hover_text("Writes this into the sketch. Ctrl+Z takes it back. Then verify again.");
                         if button.clicked() {
                             mend = true;
                         }
@@ -1525,8 +1558,8 @@ impl App {
             match &trouble.help {
                 Some(help) => {
                     widgets::words(ui, help.title, theme::heading(13.5), theme::TEXT);
-                    // What the compiler proposes comes before what the error means: it
-                    // is short, and most often it is the whole answer.
+                    // The change comes before what the error means: it is short, and most
+                    // often it is the whole answer.
                     offer_the_fix(ui);
                     ui.add_space(if proposed_there { 6.0 } else { 2.0 });
                     // What it means, or the sentence about this one failure.
@@ -1650,7 +1683,7 @@ impl App {
         }
     }
 
-    /// Writes what the compiler proposed into the sketch, where the error is.
+    /// Makes the change that mends the error, which Lia or the compiler proposes.
     pub(crate) fn put_the_fix_in(&mut self) {
         let Some(fix) = self
             .trouble
@@ -1658,16 +1691,13 @@ impl App {
             .and_then(|trouble| trouble.diagnostic.as_ref())
             .and_then(|error| error.fix.clone())
         else {
-            self.note("The compiler proposed no change for this error.");
+            self.note("There is no change to put in for this error.");
             return;
         };
         match fix.applied(&self.buffer.text) {
             Some((text, cursor)) => {
-                let say = if fix.put.is_empty() {
-                    format!("What the compiler proposed is done on line {}. Press Verify to see whether it builds now.", fix.line)
-                } else {
-                    format!("{} is in, on line {}. Press Verify to see whether it builds now.", fix.put, fix.line)
-                };
+                let done = fix.done_in_words(&self.buffer.text);
+                let say = format!("{done} Press Verify to see whether it builds now.");
                 self.edits.push(crate::ui_find::Edit::Put { text, select: (cursor, cursor), say });
                 // The mark of the error that was mended goes with it: the line is no
                 // longer wrong in that way. Whether the sketch builds now, Verify says.

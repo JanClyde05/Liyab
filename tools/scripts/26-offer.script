@@ -1,5 +1,5 @@
 # The words the editor offers at the cursor, the word that was meant when one is spelt
-# another way, and the change the compiler proposes, in the lesson that teaches them.
+# another way, and the change that mends an error, in the lesson that teaches them.
 # It builds twice, and opens no port.
 board esp32-c3-supermini
 wait 0.5
@@ -82,7 +82,7 @@ shot scratch\shots\26-did-you-mean-in-the-next-step.png
 do fix
 wait 0.5
 expect editor board.led.toggle();
-expect bar toggle is in, on line 12.
+expect bar Line 12 is changed.
 verify
 wait-build
 wait 0.6

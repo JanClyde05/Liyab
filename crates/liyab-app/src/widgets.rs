@@ -5,7 +5,9 @@
 
 use crate::icons::{self, Icon};
 use crate::theme;
+use egui::text::{LayoutJob, TextFormat};
 use egui::{pos2, vec2, Align2, Color32, CursorIcon, FontId, Rect, Response, Sense, Stroke, Ui};
+use liyab_core::runner::{Does, ShownLine};
 
 /// How much a button asks to be pressed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,14 +35,18 @@ pub fn one_line(
     color: Color32,
     width: f32,
 ) -> std::sync::Arc<egui::Galley> {
-    let mut job = egui::text::LayoutJob::simple_singleline(text.to_owned(), font, color);
-    job.wrap = egui::text::TextWrapping {
+    let mut job = LayoutJob::simple_singleline(text.to_owned(), font, color);
+    job.wrap = in_one_line(width);
+    ui.fonts(|fonts| fonts.layout_job(job))
+}
+
+fn in_one_line(width: f32) -> egui::text::TextWrapping {
+    egui::text::TextWrapping {
         max_width: width.max(8.0),
         max_rows: 1,
         break_anywhere: true,
         overflow_character: Some('…'),
-    };
-    ui.fonts(|fonts| fonts.layout_job(job))
+    }
 }
 
 /// Paints one line of text with its left end at `left` and its middle at that height.
@@ -57,6 +63,15 @@ pub fn paint_line(
     ui.painter()
         .galley(pos2(left.x, left.y - size.y / 2.0), galley, color);
     size.x
+}
+
+/// The same for words with words of a program in them, each between backticks: see `words`.
+pub fn paint_words(ui: &Ui, left: egui::Pos2, text: &str, font: FontId, color: Color32, width: f32) {
+    let mut job = with_code(text, font, color);
+    job.wrap = in_one_line(width);
+    let galley = ui.fonts(|fonts| fonts.layout_job(job));
+    let top = left.y - galley.size().y / 2.0;
+    ui.painter().galley(pos2(left.x, top), galley, color);
 }
 
 /// How wide `button` draws a button with these words, with or without a picture before
@@ -589,6 +604,140 @@ pub fn code_box(ui: &mut Ui, code: &str) -> Response {
     response
 }
 
+/// The most lines of a change that are drawn. The others are counted.
+const LINES_OF_A_CHANGE: usize = 8;
+
+/// The lines a change touches, as the sketch has them now and as it will have them. What goes
+/// is red and struck through, what comes is green, and a line between them that stays is dim.
+/// Each has its number in the sketch before it.
+pub fn changed_lines(ui: &mut Ui, lines: &[ShownLine]) -> Response {
+    let (shown, others) = lines.split_at(lines.len().min(LINES_OF_A_CHANGE));
+    let margin = margin_of(shown);
+    let number_font = theme::mono(9.5);
+    let number_width = |line: &ShownLine| text_width(ui, &line.number.to_string(), number_font.clone());
+    // The bar, the number, the sign, and then the line itself.
+    let sign_left = 10.0 + shown.iter().map(number_width).fold(0.0, f32::max) + 5.0;
+    let code_left = sign_left + 12.0;
+    let width = ui.available_width();
+    let rows: Vec<_> = shown
+        .iter()
+        .map(|line| {
+            let mut job = job_of(line, margin);
+            job.wrap.max_width = (width - code_left - 8.0).max(60.0);
+            ui.fonts(|fonts| fonts.layout_job(job))
+        })
+        .collect();
+    let height_of = |row: &std::sync::Arc<egui::Galley>| row.size().y + 3.0;
+    let foot = if others.is_empty() { 0.0 } else { 16.0 };
+    let height = 12.0 + rows.iter().map(height_of).sum::<f32>() + foot;
+    let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
+    if !ui.is_rect_visible(rect) {
+        return response;
+    }
+    let one_row = ui.fonts(|fonts| fonts.row_height(&theme::mono(11.0)));
+    let painter = ui.painter();
+    painter.rect_filled(rect, theme::radius(8), theme::CANVAS);
+    let mut top = rect.top() + 6.0;
+    for (place, (line, row)) in shown.iter().zip(rows).enumerate() {
+        let height = height_of(&row);
+        let ground = Rect::from_min_size(pos2(rect.left(), top), vec2(width, height));
+        // The number and the sign stand beside the first row of a line that wraps.
+        let beside = top + 1.5 + one_row / 2.0;
+        if let Some(tint) = tint_of(line.does) {
+            painter.rect_filled(ground, 0.0, theme::with_alpha(tint, 0.10));
+            let bar = Rect::from_min_size(ground.min, vec2(2.5, height));
+            painter.rect_filled(bar, 0.0, theme::with_alpha(tint, 0.85));
+            // A line that only gets something more in it is no other line: it has no sign.
+            let was_before = place > 0 && shown[place - 1].does == Does::Was;
+            let sign = match line.does {
+                Does::Was | Does::Goes => "\u{2212}",
+                Does::Changes if !was_before => "",
+                _ => "+",
+            };
+            painter.text(
+                pos2(rect.left() + sign_left, beside),
+                Align2::LEFT_CENTER,
+                sign,
+                theme::mono_medium(11.0),
+                tint,
+            );
+        }
+        painter.text(
+            pos2(rect.left() + sign_left - 5.0, beside),
+            Align2::RIGHT_CENTER,
+            line.number.to_string(),
+            number_font.clone(),
+            theme::TEXT_FAINT,
+        );
+        painter.galley(pos2(rect.left() + code_left, top + 1.5), row, theme::TEXT);
+        top += height;
+    }
+    if !others.is_empty() {
+        let lines = if others.len() == 1 { "line" } else { "lines" };
+        painter.text(
+            pos2(rect.left() + code_left, top + 8.0),
+            Align2::LEFT_CENTER,
+            format!("and {} more {lines}", others.len()),
+            theme::body(10.5),
+            theme::TEXT_FAINT,
+        );
+    }
+    response
+}
+
+/// Green for what comes, red for what goes, and nothing for what stays.
+fn tint_of(does: Does) -> Option<Color32> {
+    match does {
+        Does::Stays => None,
+        Does::Was | Does::Goes => Some(theme::RED),
+        Does::Changes | Does::Comes => Some(theme::GREEN),
+    }
+}
+
+/// How many letters of space every one of these lines begins with.
+fn margin_of(lines: &[ShownLine]) -> usize {
+    let margin = |line: &ShownLine| line.text.len() - line.text.trim_start_matches([' ', '\t']).len();
+    lines
+        .iter()
+        .filter(|line| !line.text.trim().is_empty())
+        .map(margin)
+        .min()
+        .unwrap_or(0)
+}
+
+/// One line of a change in the colors of the editor, without the margin it has in common with
+/// the others. What changes in it stands on a ground of its own, unless that is all of it.
+fn job_of(line: &ShownLine, margin: usize) -> LayoutJob {
+    let code = line.text.get(margin..).unwrap_or("").trim_end();
+    let marks: Vec<(usize, usize)> = line
+        .lit
+        .iter()
+        .map(|part| (part.start.saturating_sub(margin), part.end.saturating_sub(margin)))
+        .collect();
+    let begins = code.len() - code.trim_start().len();
+    let all_of_it = marks == [(begins, code.len())];
+    let mut job = crate::highlight::job(code, theme::mono(11.0), None, if all_of_it { &[] } else { &marks });
+    for section in &mut job.sections {
+        let format = &mut section.format;
+        let marked = format.background != Color32::TRANSPARENT;
+        if let Some(tint) = tint_of(line.does).filter(|_| marked) {
+            format.background = theme::with_alpha(tint, 0.32);
+            format.underline = Stroke::NONE;
+        }
+        match line.does {
+            Does::Stays => format.color = theme::mix(format.color, theme::CANVAS, 0.5),
+            Does::Was | Does::Goes => {
+                format.color = theme::mix(format.color, theme::CANVAS, 0.25);
+                if marked || all_of_it || line.does == Does::Goes {
+                    format.strikethrough = Stroke::new(1.0, theme::with_alpha(theme::RED, 0.9));
+                }
+            }
+            Does::Changes | Does::Comes => {}
+        }
+    }
+    job
+}
+
 /// A word of the libraries as a row of its own: its name bright, what it is handed and
 /// what it gives back dimmer beside it, and under them the sentence that says what it
 /// does. A bar in the color of its kind stands at its left, and comes up under the
@@ -798,13 +947,56 @@ pub fn words_marked(ui: &mut Ui, text: &str, font: FontId, color: Color32, marke
     ui.add(egui::Label::new(job).wrap().selectable(false))
 }
 
-/// Words that wrap inside the width there is.
+/// Words that wrap inside the width there is. A word of a program stands between backticks in
+/// them, and is shown as the editor shows it.
 pub fn words(ui: &mut Ui, text: &str, font: FontId, color: Color32) -> Response {
+    if text.contains('`') {
+        return ui.add(egui::Label::new(with_code(text, font, color)).wrap().selectable(false));
+    }
     ui.add(
         egui::Label::new(egui::RichText::new(text).font(font).color(color))
             .wrap()
             .selectable(false),
     )
+}
+
+/// Words with every piece between two backticks in the letters of the editor, on a faint
+/// ground and without the marks. A mark that is never closed stays what it is.
+fn with_code(text: &str, font: FontId, color: Color32) -> LayoutJob {
+    let code = TextFormat {
+        font_id: theme::mono(font.size * 0.92),
+        color: theme::mix(color, Color32::WHITE, 0.3),
+        background: theme::with_alpha(theme::TEXT, 0.10),
+        ..Default::default()
+    };
+    let plain = TextFormat {
+        font_id: font,
+        color,
+        ..Default::default()
+    };
+    // The ground reaches a little past its letters, so what is beside it stands off a little.
+    let beside = |words: &str| match words.chars().next() {
+        Some(sign) if sign.is_whitespace() => 3.0,
+        _ => 1.5,
+    };
+    let mut job = LayoutJob::default();
+    let mut add = |words: &str, space: f32, format: &TextFormat| {
+        if !words.is_empty() {
+            let space = if job.text.is_empty() { 0.0 } else { space };
+            job.append(words, space, format.clone());
+        }
+    };
+    let mut rest = text;
+    while let Some((before, (inside, after))) = rest
+        .split_once('`')
+        .and_then(|(before, behind)| Some((before, behind.split_once('`')?)))
+    {
+        add(before, beside(before), &plain);
+        add(inside, 3.0, &code);
+        rest = after;
+    }
+    add(rest, beside(rest), &plain);
+    job
 }
 
 /// A row of a list, the full width: a title, a second line under it, and something small
@@ -988,4 +1180,74 @@ pub fn action_row(ui: &mut Ui, items: &[(Icon, &str)], enabled: bool) -> Option<
         }
     }
     choice
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn line(does: Does, text: &str, lit: &[std::ops::Range<usize>]) -> ShownLine {
+        ShownLine {
+            number: 1,
+            text: text.to_string(),
+            does,
+            lit: lit.to_vec(),
+        }
+    }
+
+    /// The pieces of a line that are struck through, and those on a ground of their own.
+    fn marked(job: &LayoutJob) -> (String, String) {
+        let of = |wanted: &dyn Fn(&TextFormat) -> bool| {
+            job.sections
+                .iter()
+                .filter(|section| wanted(&section.format))
+                .map(|section| &job.text[section.byte_range.clone()])
+                .collect::<String>()
+        };
+        (
+            of(&|format| format.strikethrough != Stroke::NONE),
+            of(&|format| format.background != Color32::TRANSPARENT),
+        )
+    }
+
+    #[test]
+    fn what_goes_of_a_line_is_struck_through_and_what_comes_is_lit() {
+        let was = job_of(&line(Does::Was, "    board.led.togle();", &[14..19]), 4);
+        assert_eq!(was.text, "board.led.togle();");
+        assert_eq!(marked(&was), ("togle".to_string(), "togle".to_string()));
+        let will_be = job_of(&line(Does::Changes, "    board.led.toggle();", &[14..20]), 4);
+        assert_eq!(marked(&will_be), (String::new(), "toggle".to_string()));
+        // Where all of it is new, the ground of the row says so, and no letter stands out.
+        let other = job_of(&line(Does::Changes, "    board.led.on();", &[4..19]), 4);
+        assert_eq!(marked(&other), (String::new(), String::new()));
+        let goes = job_of(&line(Does::Goes, "    int x = 5;", &[]), 4);
+        assert_eq!(marked(&goes).0, "int x = 5;");
+        let stays = job_of(&line(Does::Stays, "loop {", &[]), 0);
+        assert_eq!(marked(&stays), (String::new(), String::new()));
+    }
+
+    #[test]
+    fn the_margin_all_lines_have_is_taken_off() {
+        let lines = ["        if x {", "            y();", "        }"].map(|text| line(Does::Comes, text, &[]));
+        assert_eq!(margin_of(&lines), 8);
+        assert_eq!(job_of(&lines[1], 8).text, "    y();");
+        assert_eq!(margin_of(&[]), 0);
+        // A line with nothing in it has no margin to look at.
+        let lines = ["    a();", ""].map(|text| line(Does::Goes, text, &[]));
+        assert_eq!(margin_of(&lines), 4);
+        assert_eq!(job_of(&lines[1], 4).text, "");
+    }
+
+    #[test]
+    fn a_word_of_a_program_loses_its_backticks_and_is_written_as_in_the_editor() {
+        let job = with_code("Write `let` or `const` there.", theme::body(12.0), theme::TEXT);
+        assert_eq!(job.text, "Write let or const there.");
+        assert_eq!(marked(&job).1, "letconst");
+        let job = with_code("One ` alone, and `two`.", theme::body(12.0), theme::TEXT);
+        assert_eq!(marked(&job).1, " alone, and ");
+        assert_eq!(job.text, "One  alone, and two`.");
+        let job = with_code("None closed ` here", theme::body(12.0), theme::TEXT);
+        assert_eq!(job.text, "None closed ` here");
+        assert_eq!(marked(&job).1, "");
+    }
 }
