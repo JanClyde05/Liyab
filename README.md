@@ -498,8 +498,8 @@ words of the libraries, and whole shapes: a loop or an if with its brackets. Tab
 puts the chosen word in, and Ctrl+Space asks for the list. A word that is nearly right is
 offered too: type `colour`, as Britain writes it, or `millis`, as the Arduino IDE has it, and
 `color` or `milsec` is offered as the word that was meant. And when a slip gets as far as
-Verify and the compiler knows what was meant, the card about the error asks "Did you mean
-toggle?", with a button that puts it in.
+Verify, the card about the error shows the line that mends it, with what changes in color and
+who proposes it, the compiler or Lia. A button puts it in.
 
 ![The words a light has, offered after a dot](docs/pictures/words-offered.png)
 

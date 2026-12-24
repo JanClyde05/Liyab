@@ -279,6 +279,9 @@ pub struct LessonRun {
     pub came_from: Option<Origin>,
     /// How often each line of a menu had been done when the step was shown.
     pub chosen_before: HashMap<String, u32>,
+    /// A program of the lesson that was saved as a sketch while the lesson was open, by its
+    /// name, and where. A step that lights no lines leaves that sketch in the editor.
+    pub kept: Option<(String, PathBuf)>,
 }
 
 impl LessonRun {
@@ -348,6 +351,8 @@ pub struct SketchRow {
     pub saved: Option<std::time::SystemTime>,
     /// How many lines it has.
     pub lines: usize,
+    /// How many files lie beside it.
+    pub files: usize,
 }
 
 /// Transient view state, independent of the selected sketch and the serial connection.
@@ -401,6 +406,8 @@ pub struct App {
     pub open_shelves: HashSet<String>,
 
     pub buffer: Buffer,
+    /// The other files of the program: the one whose tab is in front, if one is.
+    pub data: crate::ui_data::Data,
     pub highlighter: Highlighter,
     /// A line to put the cursor on and bring into view, counted from one.
     pub jump_to: Option<usize>,
@@ -632,6 +639,7 @@ impl App {
             tab: Tab::Output,
             side: Side::Lia,
             open_shelves: HashSet::new(),
+            data: Default::default(),
             highlighter: Highlighter::default(),
             jump_to: None,
             looking: Default::default(),
@@ -802,6 +810,7 @@ impl App {
     fn set_buffer(&mut self, name: String, origin: Origin, text: String) {
         // What the bar was saying was about the program that is leaving.
         self.notice = None;
+        self.data_close();
         self.keep_changes();
         // A build that is running is of the program that is leaving.
         self.stop_a_build();
@@ -834,6 +843,20 @@ impl App {
         self.output.clear();
         self.problems.clear();
         self.trouble = None;
+    }
+
+    /// The text the problems are about: that of the last build, whether it passed or not. The
+    /// marks in the editor follow the lines from there.
+    ///
+    /// Until 24 December 2026 it was the text of the last build that passed. A sketch that had
+    /// built once, and then got a line with an error in it, showed no red mark on that line:
+    /// against the text that had passed, the line was a changed one.
+    pub(crate) fn text_of_the_problems(&self) -> Option<&str> {
+        if self.building_text.is_empty() {
+            self.built_text.as_deref()
+        } else {
+            Some(&self.building_text)
+        }
     }
 
     /// Stops a build that is running. An upload is let finish: a board with half a
@@ -1099,7 +1122,8 @@ impl App {
                 let lines = std::fs::read(&path)
                     .map(|bytes| bytes.iter().filter(|byte| **byte == b'\n').count())
                     .unwrap_or(0);
-                SketchRow { path, saved, lines }
+                let files = liyab_core::data::list(&liyab_core::data::folder_of(&path)).len();
+                SketchRow { path, saved, lines, files }
             })
             .collect();
         *self.sketch_rows.borrow_mut() = Some((now, rows.clone()));
@@ -1148,6 +1172,7 @@ impl App {
     fn save_as_new(&mut self, wanted: &str) -> Result<String, String> {
         let path = self.free_name(wanted);
         Self::write_sketch(&path, &self.buffer.text)?;
+        liyab_core::data::give(&self.other_files(), &path)?;
         Ok(path
             .file_stem()
             .map(|stem| stem.to_string_lossy().to_string())
@@ -1168,13 +1193,23 @@ impl App {
             _ => {
                 let path = self.free_name(&self.buffer.name);
                 Self::write_sketch(&path, &self.buffer.text)?;
+                // The files that came with an example go with the copy, and are the
+                // person's own from here on.
+                let front = self.data.open.clone();
+                liyab_core::data::give(&self.other_files(), &path)?;
                 self.buffer.saved = self.buffer.text.clone();
                 self.buffer.name = path
                     .file_stem()
                     .map(|stem| stem.to_string_lossy().to_string())
                     .unwrap_or_default();
                 self.remember_sketch(&path);
+                if let (Origin::Lesson { program, .. }, Some(run)) = (&self.buffer.origin, &mut self.lesson) {
+                    run.kept = Some((program.clone(), path.clone()));
+                }
                 self.buffer.origin = Origin::Sketch(path);
+                if let Some(name) = front {
+                    self.data_open(&name);
+                }
                 self.note(format!("Saved as the sketch {}.", self.buffer.name));
                 let now = self.now();
                 self.studio.fidget(Pose::Keep, now, 1.8);
@@ -1187,6 +1222,15 @@ impl App {
     /// with Ctrl+S, and says in the bar that it is done.
     pub fn save_and_say(&mut self) {
         if self.buffer.is_nothing() {
+            return;
+        }
+        // Ctrl+S saves what is in front. With a file of the sketch there, it is that file, and
+        // the sketch with it when it was changed.
+        let file = self.data.open.clone().filter(|_| self.data_folder().is_some());
+        if let Some(name) = file {
+            if self.data_save() && (!self.buffer.changed() || self.save().is_ok()) {
+                self.note(format!("Saved {name}."));
+            }
             return;
         }
         let was_a_sketch = matches!(self.buffer.origin, Origin::Sketch(_));
@@ -1204,7 +1248,9 @@ impl App {
     pub fn save_as(&mut self, path: &std::path::Path) -> Result<(), String> {
         let whole = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
         let path = crate::files::as_rust(&whole);
+        self.data_close();
         Self::write_sketch(&path, &self.buffer.text)?;
+        liyab_core::data::give(&self.other_files(), &path)?;
         self.buffer.saved = self.buffer.text.clone();
         self.buffer.name = path
             .file_stem()
@@ -1545,11 +1591,14 @@ impl App {
                 self.warn(error);
             }
         }
-        let project = match project::write(
+        // What was typed into a file beside the sketch goes with it.
+        self.data_save();
+        let project = match project::write_with(
             &self.paths,
             self.board,
             &self.buffer.project_name(),
             &self.buffer.text,
+            &self.other_files(),
             &self.found,
         ) {
             Ok(project) => project,
@@ -1692,8 +1741,32 @@ impl App {
         self.last_at = self.now();
         if outcome.ok {
             self.passed += 1;
+            let warnings = self
+                .problems
+                .iter()
+                .filter(|problem| problem.level == Level::Warning)
+                .count();
+            // What builds and still goes wrong on the board is said now, and not later by a board
+            // that stands still.
+            let tips = liyab_core::slips::tips::of(&self.building_text, self.board);
+            for tip in &tips {
+                self.push(Tone::Warn, format!("Lia, about line {}: {}", tip.line, tip.message));
+            }
+            self.problems.extend(tips.iter().cloned());
+            let tipped = tips.first().map(|tip| tip.line);
+            if let Some(first) = tips.into_iter().next() {
+                self.jump_to = Some(first.line);
+                self.trouble = Some(Trouble {
+                    help: explain::of(&first),
+                    diagnostic: Some(first),
+                    said: None,
+                    before: None,
+                });
+                self.side = Side::Lia;
+            }
             if !self.upload_after {
-                self.react(Cue::Built);
+                let has_a_tip = self.problems.iter().any(|problem| problem.level == Level::Warning);
+                self.react(if has_a_tip { Cue::Tip } else { Cue::Built });
             }
             self.program = outcome.program.clone();
             self.built_text = Some(std::mem::take(&mut self.building_text));
@@ -1711,16 +1784,14 @@ impl App {
                     )
                 })
                 .unwrap_or_default();
-            let warnings = self
-                .problems
-                .iter()
-                .filter(|problem| problem.level == Level::Warning)
-                .count();
-            let warned = match warnings {
+            let mut warned = match warnings {
                 0 => String::new(),
                 1 => " The compiler has one warning: see Problems.".to_string(),
                 more => format!(" The compiler has {more} warnings: see Problems."),
             };
+            if let Some(line) = tipped {
+                warned.push_str(&format!(" But look at line {line} before you upload: Lia says why."));
+            }
             self.tell(
                 Tone::Good,
                 format!("It builds, in {}.{size}{warned}", seconds(outcome.seconds)),
@@ -2222,6 +2293,7 @@ impl App {
             ticked: false,
             picked: None,
             loaded: Vec::new(),
+            kept: None,
             came_from,
             chosen_before: HashMap::new(),
         });
@@ -2338,7 +2410,17 @@ impl App {
                 .lesson
                 .as_ref()
                 .is_some_and(|run| run.loaded.contains(&program));
-            if !was_loaded || self.buffer.origin != origin {
+            // The student kept this program as a sketch and works in it. A step that lights no
+            // lines of the program goes on with that.
+            let shown = &lesson.steps[step];
+            let goes_on_with_the_copy = shown.focus.is_none()
+                && self.lesson.as_ref().and_then(|run| run.kept.as_ref()).is_some_and(|(kept, path)| {
+                    *kept == program && self.buffer.origin == Origin::Sketch(path.clone())
+                });
+            if shown.focus.is_some() {
+                self.data_close();
+            }
+            if (!was_loaded || self.buffer.origin != origin) && !goes_on_with_the_copy {
                 if let Some(text) = lesson.code_for(&program, self.board) {
                     self.set_buffer(program.clone(), origin, text);
                     if let Some(run) = &mut self.lesson {
@@ -2589,9 +2671,22 @@ impl App {
         if reply.manner == liyab_core::answers::Manner::Unknown && !self.scripted {
             self.keep_unanswered();
         }
-        // She thinks for a moment, and then says it: in her voice when the sound is on,
-        // and with movements that suit what it is about. A run worked by a script hears
-        // nothing, and waits only as long as the script says.
+        self.give_an_answer(reply);
+    }
+
+    /// None of the things she offered was meant: she has no note on it, and the question is
+    /// written down like any other she could not answer.
+    pub(crate) fn none_of_these(&mut self) {
+        if !self.scripted {
+            self.keep_unanswered();
+        }
+        self.give_an_answer(liyab_core::tutor::none_of_these());
+    }
+
+    /// She thinks for a moment, and then says it: in her voice when the sound is on, and with
+    /// movements that suit what it is about. A run worked by a script hears nothing, and waits only
+    /// as long as the script says.
+    fn give_an_answer(&mut self, reply: liyab_core::tutor::Answer) {
         let now = self.now();
         let recorded = reply
             .voice
@@ -3095,6 +3190,8 @@ impl App {
             Command::WaitReady => self.waiting_for_ready = true,
             Command::WaitFormat => self.waiting_for_format = true,
             Command::Replace(old, new) => {
+                // `\n` in a script is the end of a line.
+                let new = new.replace("\\n", "\n");
                 if self.buffer.text.contains(&old) {
                     self.buffer.text = self.buffer.text.replacen(&old, &new, 1);
                 } else {
@@ -3247,6 +3344,32 @@ impl App {
             Command::Sketch(what, name) => {
                 self.sketch_by_name(&what, &name);
                 self.waiting_until = self.now() + 0.3;
+            }
+            Command::Data(what, name) => {
+                match what.as_str() {
+                    "make" => {
+                        if self.data_folder().is_some() || self.save().is_ok() {
+                            self.data_make(name.trim(), liyab_core::data::Kind::of(name.trim()));
+                        }
+                    }
+                    "open" => self.data_open(name.trim()),
+                    "type" => self.data_type(&name),
+                    "put-in" => self.data_put_in(name.trim()),
+                    "delete" => self.data_delete(name.trim()),
+                    "rename" => {
+                        if let Some((old, new)) = name.split_once('>') {
+                            self.data_rename(old.trim(), new.trim());
+                        }
+                    }
+                    "ask-rename" => {
+                        let old = name.trim().to_string();
+                        let typed = liyab_core::data::last_of(&old).to_string();
+                        self.ask(crate::ui_find::Asking::DataName { old, typed });
+                    }
+                    "ask-delete" => self.ask(crate::ui_find::Asking::DataDelete { name: name.trim().to_string() }),
+                    _ => self.data_close(),
+                }
+                self.waiting_until = self.now() + 0.25;
             }
             Command::Break(line) => self.toggle_stop(line),
             Command::BreakAt(line) => {
@@ -3461,6 +3584,10 @@ impl App {
                     .collect();
                 if names.is_empty() { "none".to_string() } else { names.join(", ") }
             }
+            // The files beside the sketch, the one in front, and what it holds.
+            "data" => self.data_says(),
+            // What is underlined in the editor, by its line and its first and last column.
+            "marks" => self.marks_say(),
             // The file the sketch was last packed into, and how large it is.
             "archive" => match &self.archived {
                 Some(path) => format!(
@@ -3534,14 +3661,18 @@ impl App {
                 .reply
                 .as_ref()
                 .map(|r| {
+                    use liyab_core::answers::Manner;
+                    let titles: Vec<&str> = r.related.iter().map(|(title, _)| title.as_str()).collect();
+                    let offers = matches!(r.manner, Manner::Choose | Manner::Unknown) && !titles.is_empty();
                     format!(
-                        "{} {} {} {}{}{}",
+                        "{} {} {} {}{}{}{}",
                         r.title,
                         r.text,
                         r.also,
                         r.more,
                         if r.put { "\n(these lines can be put in)" } else { "" },
-                        r.change.as_ref().map_or(String::new(), |value| format!("\n{value}"))
+                        r.change.as_ref().map_or(String::new(), |value| format!("\n{value}")),
+                        if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() }
                     )
                 })
                 .unwrap_or_default(),
@@ -3905,6 +4036,7 @@ impl eframe::App for App {
         self.hear_job();
         self.hear_ready();
         self.hear_monitor();
+        self.data_keep(ctx);
         crate::aside::still_behind();
         // While a program is copied onto a board that shows up as a drive, Windows is
         // asked not to open a window of its own for that drive.
@@ -4032,6 +4164,7 @@ impl eframe::App for App {
     }
 
     fn on_exit(&mut self) {
+        self.data_save();
         self.keep_changes();
         self.settings.port = self.port.clone();
         // A run worked by a script leaves no trace in what the user's own runs remember.

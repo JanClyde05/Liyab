@@ -1,0 +1,73 @@
+id = "a-live-page"
+title = "A live page: WebSocket"
+shelf = "esp"
+minutes = 12
+about = "One connection that stays open, and either side speaks when it has something to say. The handshake, the hash, the frames, and what a stream does to messages."
+sources = ["RFC 6455: The WebSocket Protocol", "FIPS 180-4: Secure Hash Standard (SHA-1)", "RFC 4648: Base64", "MDN: the WebSocket object", "embassy-futures 0.1 documentation: select"]
+families = ["esp"]
+
+[[step]]
+say = "The page of the last lesson asked the board every second. That is work for both, and what it shows may be a second old. A WebSocket is one connection that stays open. The board speaks when something has happened, and the page speaks when somebody taps. Hold the button on the board, and the page shows it in the same moment."
+code = "main"
+
+[[step]]
+say = "It begins as an ordinary request. A browser that wants to talk both ways sends a key along, in a header with a long name. The board looks for that header. With a key, the connection becomes a live one. Without, the board sends the page."
+focus = [117, 123]
+mark = ["header", "live"]
+
+[[step]]
+say = "The board has to show that it understood. It answers with the number 101, which means: we change the language now. And it sends the answer to the key. From here on this is no longer HTTP."
+focus = [144, 150]
+mark = ["101 Switching Protocols", "accept_key"]
+
+[[step]]
+say = "The answer is worked out like this. A fixed text goes behind the key, the two are hashed, and the hash is written in letters. The fixed text is the same on every server in the world. It keeps nothing secret. It only proves that the other side speaks WebSocket, and is no old server that says yes to everything."
+focus = [235, 239]
+
+[[step]]
+say = "The hash is called SHA-1. It makes twenty bytes out of any text, and the same text always gives the same twenty. It is written out here so that you see there is no magic in it: add, turn the bits round, mix, eighty times for each block. wrapping_add lets a sum run over its end, which is what the rule asks for."
+focus = [259, 267]
+mark = ["rotate_left", "wrapping_add"]
+
+[[step]]
+say = "Now everything travels in frames. One byte says what kind it is, one byte how long the message is, and then comes the message. One is a text, eight is the end, and nine asks: are you still there? The answer to nine is ten, with the same words in it."
+focus = [194, 205]
+mark = ["TEXT", "CLOSE", "PING", "PONG"]
+
+[[step]]
+say = "What a browser sends is mixed with four bytes, the mask. Every byte of the message is combined with one of the four by exclusive or. Do the same once more, and the message is back. Exclusive or is its own way home."
+focus = [224, 227]
+
+[[step]]
+say = "TCP carries a stream, not messages. Half a frame may arrive, or two at once. So what comes is collected in a buffer. first_frame gives a frame only when all of it is there. Then it is taken out, and what stood behind it moves to the front."
+focus = [160, 173]
+mark = ["first_frame", "copy_within"]
+
+[[step]]
+say = "select waits for two things at once, and goes on with the one that comes first: something from the page, or the next beat of the ticker. Twenty times a second the board looks at itself, compares that with what it showed last, and sends only what is new."
+focus = [158, 158]
+
+[[step]]
+say = "A live page keeps its connection for hours. So serve runs three times side by side, and a second phone still gets in. LIT and HELD are shared by all of them: a light that is switched on one phone is on for every one."
+focus = [44, 45]
+
+[[step]]
+say = "On the other side it is three words. Look at the script at the end of index.html. onopen: the line is there. onmessage: the board has said something. And send. When the connection is lost, the page waits a second and tries again, because a board is reset now and then."
+show = "data.tabs"
+
+[[step]]
+say = "Verify it. With a board, put in the name and the password of your network, upload it, and open the address on two phones at once. Then hold the button on the board."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "A key, an answer, and then frames both ways: that is all of WebSocket."
+
+[step.quiz]
+ask = "Three bytes arrive, and the frame is eleven bytes long. What does the program do?"
+choices = ["It keeps them and waits for the rest", "It throws them away", "It answers with an error"]
+right = 0
+why = "They stay in the buffer. first_frame gives nothing until the whole frame is there."
+
+[code.main]
+esp = "@web-socket"

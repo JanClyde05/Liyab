@@ -5,6 +5,7 @@
 //! line and a column, not as text to be searched. Builds run at a lower priority than the
 //! window, so that an old laptop still answers while it compiles.
 
+use crate::data;
 use crate::elsewhere::Known;
 use crate::explain::Help;
 use crate::project::Project;
@@ -70,6 +71,17 @@ pub struct Diagnostic {
     /// while the sketch it is about is at hand.
     pub said: Option<Help>,
 }
+
+impl Diagnostic {
+    /// Whether Lia says this of a sketch that builds, and the compiler has nothing against it:
+    /// `slips::tips`.
+    pub fn is_a_tip(&self) -> bool {
+        self.level == Level::Warning && self.code.is_none() && self.rendered.starts_with(LIAS_OWN)
+    }
+}
+
+/// How what Lia says of a sketch that builds begins, where the words of the compiler would stand.
+pub(crate) const LIAS_OWN: &str = "Lia: ";
 
 /// Who proposes a change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -740,7 +752,9 @@ pub fn build(project: &Project, found: &Found) -> Result<Job, String> {
         }
     }
     let sketch = std::fs::read_to_string(project.dir.join("src").join("main.rs")).unwrap_or_default();
-    start(command, Kind::Build, Some(project.elf.clone()), Known::of(&sketch))
+    let files = data::list(&project.dir.join(data::IN_THE_PROJECT));
+    let known = Known::of(&sketch).with_files(files.into_iter().map(|file| file.name).collect());
+    start(command, Kind::Build, Some(project.elf.clone()), known)
 }
 
 /// Runs any command and passes its lines on.
@@ -779,7 +793,12 @@ pub fn read_message(line: &str, known: &Known) -> Message {
         "warning" => Level::Warning,
         _ => Level::Note,
     };
-    let spans = message["spans"].as_array().cloned().unwrap_or_default();
+    let spans: Vec<serde_json::Value> = message["spans"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|span| in_a_data_file(span, known).unwrap_or_else(|| span.clone()))
+        .collect();
     let primary = spans
         .iter()
         .find(|span| span["is_primary"] == true)
@@ -863,6 +882,22 @@ fn number_in(span: &serde_json::Value, key: &str) -> usize {
 
 fn in_the_sketch(span: &serde_json::Value) -> bool {
     span["file_name"].as_str().unwrap_or_default().replace('\\', "/") == "src/main.rs"
+}
+
+/// A place in a file of the data folder, as the place in the sketch that takes the file in. The
+/// compiler points into a picture that is no text, or at the whole of a page where bytes are
+/// wanted. The line that has to change is in the sketch.
+fn in_a_data_file(span: &serde_json::Value, known: &Known) -> Option<serde_json::Value> {
+    let file = span["file_name"].as_str()?.replace('\\', "/");
+    let path = &file[file.find(&format!("../{}/", data::IN_THE_PROJECT))?..];
+    let taken = data::places_in(known.text()).into_iter().find(|taken| taken.path == path)?;
+    let mut place = span.clone();
+    place["file_name"] = "src/main.rs".into();
+    place["line_start"] = taken.line.into();
+    place["line_end"] = taken.line.into();
+    place["column_start"] = taken.from.into();
+    place["column_end"] = taken.to.into();
+    Some(place)
 }
 
 /// The whole first line a place stands in, as it was built.

@@ -886,6 +886,18 @@ class Guardrails(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.parse_build(wrong, cases)
 
+    def test_the_lines_of_notes_are_counted_and_a_mistake_that_builds_is_refused(self):
+        catalog = self.sample_catalog()
+        cases = v.expected_cases(catalog, 'bluepill', 'notes', [])
+        rows = ('test board: 98 notes-kit samples, 0 warnings, ok=true\n'
+                '  note-pin-one-owner fails as it should, with E0382\n'
+                'test board: 26 notes-chip samples, 0 warnings, ok=true')
+        v.parse_build(rows, cases)
+        for wrong in (rows.replace('98', '97'), rows.replace('26 notes-chip samples', '26 other samples'),
+                      rows + '\n  WRONG note-pin-one-owner shows E0382, and the compiler says: '):
+            with self.assertRaises(ValueError):
+                v.parse_build(wrong, cases)
+
     def test_measurements_must_have_two_real_samples(self):
         first = 'a short program, measured: 97 lines, drawing 1.30 ms a frame, the whole frame 2.40 ms, over 210 frames'
         second = first.replace('short', 'long').replace('97 lines', '2910 lines')
@@ -948,6 +960,7 @@ class Guardrails(unittest.TestCase):
             'programs': {'time-and-printing/bases': False, 'words-that-are-offered/slip': True,
                          'third/valid': False, 'third/another': False},
             'extra_libraries': 0,
+            'note_lines': {'notes-kit': 98, 'notes-chip': 26},
         }
         names.update(f'esp-fixture-{n}' for n in range(4))
         profiles = {}
@@ -972,7 +985,8 @@ class Guardrails(unittest.TestCase):
             else:
                 actual.extend((board, name) for name in v.expected_cases(catalog, board, action, ids))
         wanted = [(board, name) for board, profile in catalog['profiles'].items()
-                  for name in [*profile['examples'], *profile['programs'], 'recipes', 'Liyab library samples']]
+                  for name in [*profile['examples'], *profile['programs'], 'recipes', 'Liyab library samples',
+                               'notes-kit samples', 'notes-chip samples']]
         self.assertCountEqual(actual, wanted)
         self.assertEqual(len(isolation), 8)
 

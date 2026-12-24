@@ -59,6 +59,8 @@ pub const PARTS: &[&str] = &[
     "m.save",
     "m.save-as",
     "m.folder",
+    "m.data-new",
+    "m.data-folder",
     "m.close",
     "m.undo",
     "m.redo",
@@ -149,6 +151,12 @@ pub const PARTS: &[&str] = &[
     "editor.name",
     "zoom",
     "save-copy",
+    // The other files of a sketch: the plus that makes one, the row of their tabs, and the
+    // strip over a file with the button that puts its line into the sketch.
+    "data.new",
+    "data.tabs",
+    "data.strip",
+    "data.put-in",
     // What is under the editor.
     "tabs",
     "tab.output",
@@ -872,7 +880,8 @@ mod tests {
                 let (doing, rest) = what.split_once(' ').unwrap_or((what.as_str(), ""));
                 match doing {
                     "chose" => {
-                        assert!(crate::menus::line_named(rest).is_some(), "{which} asks for `{rest}`, which is no line of a menu");
+                        let is_known = crate::menus::line_named(rest).is_some() || crate::menus::ALSO_DONE.contains(&rest);
+                        assert!(is_known, "{which} asks for `{rest}`, which is no line of a menu");
                         asked += 1;
                     }
                     "menu" => {

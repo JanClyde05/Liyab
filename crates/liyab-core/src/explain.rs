@@ -712,7 +712,10 @@ pub fn of_text(text: &str) -> Option<Help> {
     } else if has("No serial ports could be detected")
         || has("serial_not_found")
         || has("serial port") && has("could not be found")
-        || has("cannot find the file specified")
+        // The compiler says the same of a file beside the sketch that is not there: "couldn't
+        // read `src\\../data/page.html`: The system cannot find the file specified". Until 24
+        // December 2026 a student with a slip in that name was sent to look at the cable.
+        || has("cannot find the file specified") && !has("couldn't read")
         || has("No such file or directory") && has("COM")
     {
         help(

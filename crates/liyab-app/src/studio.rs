@@ -29,6 +29,9 @@ const POPUP_SECONDS: f32 = 3.25;
 pub enum Cue {
     Check,
     Built,
+    /// It builds, and the compiler has something to say about it. "Clean as a whistle" is not
+    /// true then: she is glad, and points at Problems.
+    Tip,
     Send,
     Land,
     Problem,
@@ -46,6 +49,7 @@ impl Cue {
                 &[Inspect, Type, Read, Tinker, Ponder, Wrench, Magnify, Note],
             ),
             Cue::Built => ("ok", &[Star, Heart, Jump, Wink, Cheer, Thumb, Clap, Yes]),
+            Cue::Tip => ("tip", &[Thumb, Wink, Idea, Note, Yes, Point]),
             Cue::Send => ("up", &[Rocket, Send, Fly, Point, Right, Zap, Plug, Signal]),
             Cue::Land => ("sent", &[Jump, Cheer, Star, Heart, Wave, Trophy, Dance, Thumb]),
             Cue::Problem => (
@@ -66,7 +70,7 @@ impl Cue {
     fn patience(self) -> f32 {
         match self {
             // What a build came to is worth a short wait.
-            Cue::Built | Cue::Land | Cue::Problem | Cue::Lost => 3.0,
+            Cue::Built | Cue::Tip | Cue::Land | Cue::Problem | Cue::Lost => 3.0,
             Cue::Check | Cue::Send => 1.2,
             Cue::Finish => 0.0,
         }
@@ -74,7 +78,7 @@ impl Cue {
     fn label(self) -> &'static str {
         match self {
             Cue::Check => "Verifying",
-            Cue::Built => "Verified",
+            Cue::Built | Cue::Tip => "Verified",
             Cue::Send => "Uploading",
             Cue::Land => "Upload complete",
             Cue::Problem => "Let's fix this",
@@ -159,6 +163,7 @@ fn ways(manner: Manner) -> (&'static [Pose], Pose) {
         Manner::Warn => (&[Warn, Hush, Explain, Nope], Yes),
         Manner::Crate => (&[Crate, Keep, Paper, Explain], Thumb),
         Manner::Look => (&[Magnify, Inspect, Note, Point], Yes),
+        Manner::Choose => (&[Ask, Ponder, Pinch, Point, Look], Wink),
         Manner::Unknown => (&[Shrug, Ponder, Look, Ask], Sorry),
     }
 }
@@ -449,6 +454,11 @@ impl Studio {
     /// Whether she is still thinking about what was asked: the answer is not shown yet.
     pub fn thinking(&self, now: f64) -> bool {
         self.answering.as_ref().is_some_and(|answer| now < answer.begins)
+    }
+    /// Whether her answer came in this moment: what it offers is brought into view then, and stays
+    /// where the student scrolls it afterwards.
+    pub fn has_just_answered(&self, now: f64) -> bool {
+        self.answering.as_ref().is_some_and(|answer| (answer.begins..answer.begins + 0.25).contains(&now))
     }
     /// Whether the camera of Ask is back from her face: she is answering, or just has.
     pub fn drawn_back(&self, now: f64) -> bool {
@@ -1013,7 +1023,7 @@ impl App {
         let x = place.left();
         let y = place.top() + 18.0 * (1.0 - opacity);
         let ink = match action.cue {
-            Cue::Built | Cue::Land | Cue::Finish => theme::GREEN,
+            Cue::Built | Cue::Tip | Cue::Land | Cue::Finish => theme::GREEN,
             Cue::Problem | Cue::Lost => theme::AMBER,
             _ => theme::EMBER,
         };
@@ -1129,7 +1139,7 @@ impl App {
             .action
             .as_ref()
             .filter(|a| !a.preview && self.now() - a.since < 1.35);
-        let success = recent.is_some_and(|a| a.cue == if upload { Cue::Land } else { Cue::Built });
+        let success = recent.is_some_and(|a| if upload { a.cue == Cue::Land } else { matches!(a.cue, Cue::Built | Cue::Tip) });
         if running {
             let phase = if quiet { 0.0 } else { now * 5.5 };
             let points = (0..23)
@@ -1417,7 +1427,7 @@ mod tests {
     #[test]
     fn repeated_events_change_pose_and_line_even_across_a_refill() {
         let mut stage = Studio::new(false);
-        for cue in [Cue::Built, Cue::Send, Cue::Check, Cue::Problem, Cue::Lost, Cue::Land] {
+        for cue in [Cue::Built, Cue::Tip, Cue::Send, Cue::Check, Cue::Problem, Cue::Lost, Cue::Land] {
             let mut previous: Option<Reaction> = None;
             for i in 0..36 {
                 stage.trigger(cue, i as f64, false);

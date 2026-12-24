@@ -1,0 +1,97 @@
+# The other files of a sketch: a web page, a table, a note. How one is made beside the sketch,
+# written in, taken into the program with one line, named anew and deleted. Then a build with
+# one, and what Lia says when the path in the line is not the right one.
+# It builds three times, and opens no port.
+board esp32-c3-supermini
+wait 0.5
+# An example that brought three files: each has a tab, and is read there.
+example web-page
+wait 0.8
+expect data index.html
+expect data the sketch is in front
+data open index.html
+wait 0.6
+expect data index.html is in front, and came with the program
+shot scratch\shots\33-an-example-with-files.png
+# A sketch of one's own has none. The small plus beside its name makes one.
+new-sketch
+wait 0.6
+expect data 0 files
+do data-new
+wait 0.6
+expect box New data file: Web page, `index.html`
+shot scratch\shots\33-a-new-file.png
+box-enter
+wait 0.6
+expect data index.html is in front
+expect bar index.html is kept beside the sketch
+data type <p>One more line.</p>\n
+wait 1.6
+expect data One more line.
+shot scratch\shots\33-written-in.png
+# The button over it writes the line that takes it in.
+data put-in index.html
+wait 0.6
+expect editor const INDEX_HTML: &str = include_str!("../data/index.html");
+expect data the sketch is in front
+shot scratch\shots\33-taken-in.png
+# The next one that is offered is what is not there yet.
+do data-new
+wait 0.5
+expect box New data file: Style, `style.css`
+box ../secret.css
+wait 0.3
+expect box Windows allows no `/`
+shot scratch\shots\33-a-name-that-cannot-be.png
+box-close
+wait 0.3
+data make notes.txt
+wait 0.4
+data make table.csv
+wait 0.4
+data sketch
+rail sketches
+wait 0.6
+shot scratch\shots\33-the-list-counts-them.png
+# Named anew, the line of the sketch goes along.
+data ask-rename index.html
+wait 0.5
+expect box Rename the file index.html: `index.html`
+box home.html
+wait 0.3
+shot scratch\shots\33-another-name.png
+box-enter
+wait 0.6
+expect data home.html
+expect editor include_str!("../data/home.html")
+expect bar index.html is called home.html now, and line
+data ask-delete notes.txt
+wait 0.5
+expect box Delete the file notes.txt?
+shot scratch\shots\33-delete.png
+box-enter
+wait 0.6
+expect data 2 files
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+# The path as somebody writes it who knows the folder from the Explorer.
+replace "../data/home.html" => "home.html"
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card The path of a file begins with
+expect card Lia proposes
+# The line is one that changed since the build that passed. It is underlined all the same.
+expect marks error on line 11, columns 26 to
+shot scratch\shots\33-the-path-is-wrong.png
+do fix
+wait 0.5
+expect editor include_str!("../data/home.html")
+verify
+wait-build
+wait 0.6
+expect output It builds, in
+quit

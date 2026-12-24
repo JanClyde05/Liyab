@@ -1,0 +1,1151 @@
+# How the lines each note shows are compiled.
+#
+# A note's `more` is what a student copies, so every one of them is read by the compiler.
+# The lines themselves stay in the note. Here is only what stands around them: the names a
+# note takes for granted (a `reading`, a `sensor`), and for which chips the lines are.
+#
+#   note     the note, by its id
+#   for      kit   lines written with the Liyab libraries, or plain Rust: every board
+#            esp   lines written with esp-hal, for the ESP32 family
+#            riscv the same, for the chips of that family with a RISC-V processor
+#            arm   lines with cortex-m-rt, for the RP2040 and the STM32
+#            rp    lines written with embassy-rp, for the RP2040
+#            text  not Rust: commands for a terminal, a table, a file of another kind
+#            pc    a test that runs on a computer, built by hand (see `why`)
+#   around   Rust, with @@ where the lines go. Without it they stand in a function that is
+#            handed the board, as main would have it.
+#   cut      words taken out before the lines are built, since a program has one of them
+#   wrong    the error the lines are there to show: they must fail with it
+#   why      for `text` and `pc`: what the lines are
+
+# ---- chips and wires ------------------------------------------------------------------
+
+[[lines]]
+note = "registers"
+for = "esp"
+around = '''
+fn lines(peripherals: esp_hal::peripherals::Peripherals) {
+@@
+}
+'''
+
+[[lines]]
+note = "volatile"
+for = "kit"
+
+[[lines]]
+note = "gpio"
+for = "kit"
+
+[[lines]]
+note = "pull-up"
+for = "kit"
+
+[[lines]]
+note = "relay"
+for = "kit"
+
+[[lines]]
+note = "adc"
+for = "kit"
+
+[[lines]]
+note = "noise"
+for = "kit"
+around = '''
+fn lines(mut knob: liyab::Analog) {
+@@
+}
+'''
+
+[[lines]]
+note = "servo"
+for = "kit"
+
+[[lines]]
+note = "stepper"
+for = "kit"
+
+[[lines]]
+note = "button"
+for = "kit"
+
+[[lines]]
+note = "timers"
+for = "kit"
+
+[[lines]]
+note = "millis-pattern"
+for = "kit"
+
+[[lines]]
+note = "state-machine"
+for = "kit"
+
+[[lines]]
+note = "sleep"
+for = "esp"
+around = '''
+use esp_hal::{
+    rtc_cntl::sleep::{LowPower, RtcSleepConfig},
+    time::{Duration, Instant},
+};
+fn lines(peripherals: esp_hal::peripherals::Peripherals) -> ! {
+@@
+}
+'''
+
+[[lines]]
+note = "serial"
+for = "kit"
+around = '''
+fn lines(reading: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "i2c"
+for = "kit"
+
+[[lines]]
+note = "one-wire"
+for = "kit"
+
+[[lines]]
+note = "endianness"
+for = "kit"
+
+[[lines]]
+note = "twos-complement"
+for = "kit"
+around = '''
+fn lines(high: u8, low: u8) {
+@@
+}
+'''
+
+[[lines]]
+note = "debugging"
+for = "kit"
+around = '''
+fn lines(reading: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "analog-sensors"
+for = "kit"
+
+[[lines]]
+note = "distance"
+for = "kit"
+
+[[lines]]
+note = "neopixel"
+for = "kit"
+
+[[lines]]
+note = "fixed-point"
+for = "kit"
+around = '''
+fn lines(raw: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "typed-lines"
+for = "kit"
+
+[[lines]]
+note = "linker-memory"
+for = "text"
+why = "a linker script"
+
+[[lines]]
+note = "bus-for-two"
+for = "kit"
+around = '''
+struct FirstDriver<B>(B);
+impl<B: embedded_hal::i2c::I2c> FirstDriver<B> {
+    fn new(bus: B) -> Self {
+        FirstDriver(bus)
+    }
+}
+struct SecondDriver<B>(B);
+impl<B: embedded_hal::i2c::I2c> SecondDriver<B> {
+    fn new(bus: B) -> Self {
+        SecondDriver(bus)
+    }
+}
+fn lines(mut board: Board) {
+    let i2c = board.i2c(SDA, SCL);
+@@
+}
+'''
+
+# ---- Liyab and other ways of programming ------------------------------------------------
+
+[[lines]]
+note = "liyab-libraries"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "arduino-sketch"
+for = "kit"
+around = "@@"
+cut = ["#[entry]"]
+
+[[lines]]
+note = "arduino-words"
+for = "kit"
+
+[[lines]]
+note = "arduino-types"
+for = "kit"
+
+[[lines]]
+note = "how-frame"
+for = "kit"
+around = "@@"
+cut = ["#![no_std]", "#![no_main]", "#[entry]"]
+
+# ---- networks ---------------------------------------------------------------------------
+
+[[lines]]
+note = "ssid-password"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "http"
+for = "text"
+why = "a request, as it goes over TCP"
+
+[[lines]]
+note = "json"
+for = "kit"
+around = '''
+fn lines(temperature: i32, humidity: u32) {
+@@
+}
+'''
+
+# ---- programming in general ---------------------------------------------------------------
+
+[[lines]]
+note = "hex-binary"
+for = "kit"
+
+[[lines]]
+note = "ascii"
+for = "kit"
+
+[[lines]]
+note = "precedence"
+for = "kit"
+around = '''
+fn lines(bit: u32, other: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "random"
+for = "kit"
+
+[[lines]]
+note = "dry"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "sorting"
+for = "kit"
+
+# ---- the language -------------------------------------------------------------------------
+
+[[lines]]
+note = "syntax"
+for = "kit"
+
+[[lines]]
+note = "variables"
+for = "kit"
+
+[[lines]]
+note = "mutability"
+for = "kit"
+
+[[lines]]
+note = "shadowing"
+for = "kit"
+
+[[lines]]
+note = "constants"
+for = "kit"
+
+[[lines]]
+note = "types"
+for = "kit"
+
+[[lines]]
+note = "overflow"
+for = "kit"
+
+[[lines]]
+note = "casting"
+for = "kit"
+
+[[lines]]
+note = "floats"
+for = "kit"
+
+[[lines]]
+note = "division"
+for = "kit"
+around = '''
+fn lines(part: u32, whole: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "bool"
+for = "kit"
+around = '''
+fn lines(light: u32, switch_off: bool, mut lamp: Light) {
+@@
+}
+'''
+
+[[lines]]
+note = "if"
+for = "kit"
+around = '''
+fn lines(reading: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "loop"
+for = "kit"
+
+[[lines]]
+note = "while"
+for = "kit"
+
+[[lines]]
+note = "for"
+for = "kit"
+around = '''
+fn lines(mut board: Board, readings: [u16; 5]) {
+@@
+}
+'''
+
+[[lines]]
+note = "break"
+for = "kit"
+around = '''
+fn pressed(row: usize, column: usize) -> bool {
+    row == column
+}
+fn lines(mut sensor: Dht) {
+@@
+}
+'''
+
+[[lines]]
+note = "functions"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "return"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "never"
+for = "kit"
+around = "@@"
+cut = ["#[entry]"]
+
+[[lines]]
+note = "tuples"
+for = "kit"
+
+[[lines]]
+note = "arrays"
+for = "kit"
+
+[[lines]]
+note = "slices"
+for = "kit"
+around = '''
+fn lines(readings: [u16; 5]) {
+@@
+}
+'''
+
+[[lines]]
+note = "strings"
+for = "kit"
+
+[[lines]]
+note = "char"
+for = "kit"
+
+[[lines]]
+note = "format"
+for = "kit"
+around = '''
+fn lines(temperature: i32, humidity: u32, reading: Climate, hour: u8, minute: u8, value: u8, volts: f32) {
+@@
+}
+'''
+
+[[lines]]
+note = "structs"
+for = "kit"
+
+[[lines]]
+note = "methods"
+for = "kit"
+around = '''
+struct Reading {
+    temperature: i32,
+    humidity: u32,
+}
+@@
+'''
+
+[[lines]]
+note = "enums"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "match"
+for = "kit"
+around = '''
+fn lines(key: char, mut lamp: Light, mut buzzer: Buzzer) {
+@@
+}
+'''
+
+[[lines]]
+note = "option"
+for = "kit"
+around = '''
+fn lines(mut sensor: Ultrasonic) {
+@@
+}
+'''
+
+[[lines]]
+note = "result"
+for = "kit"
+around = '''
+fn lines(bus: I2c) {
+@@
+}
+'''
+
+[[lines]]
+note = "question-mark"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "unwrap"
+for = "kit"
+around = '''
+fn lines(mut sensor: Ultrasonic) {
+@@
+}
+'''
+
+[[lines]]
+note = "if-let"
+for = "kit"
+around = '''
+fn lines(mut dht: Dht) {
+@@
+}
+'''
+
+[[lines]]
+note = "borrowing"
+for = "kit"
+
+[[lines]]
+note = "traits"
+for = "kit"
+around = '''
+struct Thermometer;
+@@
+'''
+
+[[lines]]
+note = "generics"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "closures"
+for = "kit"
+around = '''
+fn lines(readings: [u16; 5]) {
+@@
+}
+'''
+
+[[lines]]
+note = "iterators"
+for = "kit"
+around = '''
+fn lines(readings: [u16; 5]) {
+@@
+}
+'''
+
+[[lines]]
+note = "modules"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "derive"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "heapless"
+for = "kit"
+
+[[lines]]
+note = "static-mut"
+for = "kit"
+
+[[lines]]
+note = "numbers-written"
+for = "kit"
+
+[[lines]]
+note = "bits"
+for = "kit"
+around = '''
+fn lines(mut row: u8) {
+@@
+}
+'''
+
+[[lines]]
+note = "type-inference"
+for = "kit"
+
+[[lines]]
+note = "mismatched-types"
+for = "kit"
+around = '''
+fn lines(small_value: u8) {
+@@
+}
+'''
+
+[[lines]]
+note = "async"
+for = "esp"
+around = '''
+use embassy_time::Timer;
+use esp_hal::gpio::Output;
+@@
+'''
+
+[[lines]]
+note = "blocking"
+for = "esp"
+around = '''
+use embassy_time::Timer;
+async fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "rust-static"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "panic-handler"
+for = "kit"
+around = "@@"
+cut = ["#[panic_handler]"]
+
+[[lines]]
+note = "peripherals-once"
+for = "esp"
+around = '''
+use esp_hal::gpio::{Level, Output, OutputConfig};
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "pin-one-owner"
+for = "esp"
+wrong = "E0382"
+around = '''
+use esp_hal::gpio::{Level, Output, OutputConfig};
+fn lines(peripherals: esp_hal::peripherals::Peripherals) {
+@@
+}
+'''
+
+[[lines]]
+note = "interrupts-held-off"
+for = "esp"
+around = '''
+use core::cell::Cell;
+use critical_section::Mutex;
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "timeout"
+for = "esp"
+around = '''
+use embassy_time::{with_timeout, Duration};
+use esp_println::println;
+struct Sensor;
+impl Sensor {
+    async fn read(&mut self) -> i32 {
+        21
+    }
+}
+async fn lines(mut sensor: Sensor) {
+@@
+}
+'''
+
+[[lines]]
+note = "wait-for-two"
+for = "esp"
+around = '''
+use embassy_futures::select::{select, Either};
+use embassy_time::{Duration, Timer};
+use esp_hal::gpio::Input;
+use esp_println::println;
+async fn lines(mut button: Input<'static>) {
+@@
+}
+'''
+
+[[lines]]
+note = "print-no-std"
+for = "esp"
+around = '''
+fn lines(tenths: i32) {
+@@
+}
+'''
+
+# ---- going deeper: Round 20 -----------------------------------------------------------------
+
+[[lines]]
+note = "interrupt-write"
+for = "esp"
+around = '''
+use core::cell::RefCell;
+use critical_section::Mutex;
+use esp_hal::{
+    gpio::{Event, Input, Io},
+    handler,
+};
+static BUTTON: Mutex<RefCell<Option<Input>>> = Mutex::new(RefCell::new(None));
+fn lines(peripherals: esp_hal::peripherals::Peripherals, mut button: Input<'static>) {
+@@
+}
+'''
+
+[[lines]]
+note = "timer-interrupt"
+for = "esp"
+around = '''
+use core::cell::RefCell;
+use critical_section::Mutex;
+use esp_hal::{
+    handler,
+    time::Duration,
+    timer::{timg::TimerGroup, PeriodicTimer},
+    Blocking,
+};
+static BEAT: Mutex<RefCell<Option<PeriodicTimer<'static, Blocking>>>> = Mutex::new(RefCell::new(None));
+#[handler]
+fn on_beat() {
+    critical_section::with(|cs| {
+        if let Some(beat) = BEAT.borrow_ref_mut(cs).as_mut() {
+            beat.clear_interrupt();
+        }
+    });
+}
+fn lines(peripherals: esp_hal::peripherals::Peripherals) {
+@@
+}
+'''
+
+[[lines]]
+note = "driver-in-interrupt"
+for = "esp"
+around = '''
+use core::{cell::RefCell, sync::atomic::AtomicBool};
+use critical_section::Mutex;
+use esp_hal::gpio::Output;
+@@
+'''
+
+[[lines]]
+note = "lock-free"
+for = "kit"
+
+[[lines]]
+note = "task-count"
+for = "esp"
+around = '''
+use embassy_time::{Duration, Timer};
+use esp_hal::gpio::Output;
+@@
+'''
+
+[[lines]]
+note = "task-memory"
+for = "esp"
+around = '''
+use esp_println::println;
+async fn read_sensor() -> u16 {
+    embassy_time::Timer::after_millis(5).await;
+    512
+}
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "forgotten-await"
+for = "esp"
+around = '''
+use embassy_time::{Duration, Timer};
+async fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "ticker"
+for = "esp"
+around = '''
+use embassy_time::{Duration, Ticker};
+async fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "mutex-hang"
+for = "esp"
+around = '''
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
+use embassy_time::{Duration, Timer};
+struct Sensor;
+impl Sensor {
+    async fn read(&mut self) -> i32 {
+        21
+    }
+}
+static SENSOR: Mutex<CriticalSectionRawMutex, Sensor> = Mutex::new(Sensor);
+async fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "task-argument"
+for = "esp"
+around = '''
+use embassy_time::{Duration, Timer};
+use esp_hal::gpio::Output;
+@@
+'''
+
+[[lines]]
+note = "static-cell"
+for = "esp"
+around = '''
+use static_cell::StaticCell;
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "unpin"
+for = "esp"
+around = '''
+use embassy_futures::select::select;
+use embassy_time::Timer;
+async fn read_sensor() -> u16 {
+    Timer::after_millis(5).await;
+    512
+}
+async fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "uart-two-halves"
+for = "esp"
+around = '''
+use esp_hal::{uart::Uart, Async};
+fn lines(uart: Uart<'static, Async>) {
+@@
+}
+'''
+
+[[lines]]
+note = "spi-device"
+for = "esp"
+around = '''
+use esp_hal::{delay::Delay, gpio::Output, spi::master::Spi, Blocking};
+fn lines(spi: Spi<'static, Blocking>, select: Output<'static>) {
+@@
+}
+'''
+
+[[lines]]
+note = "trait-bound"
+for = "kit"
+
+[[lines]]
+note = "no-std-crate"
+for = "text"
+why = "a line of Cargo.toml"
+
+[[lines]]
+note = "probe-missing"
+for = "text"
+why = "a command"
+
+[[lines]]
+note = "driver-lifetime"
+for = "esp"
+around = '''
+use esp_hal::gpio::Output;
+@@
+'''
+
+[[lines]]
+note = "crate-versions"
+for = "text"
+why = "commands"
+
+[[lines]]
+note = "cargo-terminal"
+for = "text"
+why = "commands"
+
+[[lines]]
+note = "clippy"
+for = "kit"
+around = '''
+@@
+fn lines(a: u8, b: u8, c: u8, d: u8, e: u8, f: u8, g: u8, h: u8) {}
+'''
+
+[[lines]]
+note = "backtrace"
+for = "text"
+why = "a command"
+
+[[lines]]
+note = "publish-crate"
+for = "text"
+why = "commands"
+
+[[lines]]
+note = "miri"
+for = "text"
+why = "commands"
+
+[[lines]]
+note = "machine-code"
+for = "text"
+why = "commands"
+
+[[lines]]
+note = "memory-left"
+for = "esp"
+around = '''
+use esp_println::println;
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "partitions"
+for = "text"
+why = "a table of the flash, for espflash"
+
+[[lines]]
+note = "fault-handler"
+for = "arm"
+around = '''
+use core::sync::atomic::{AtomicU32, Ordering};
+use cortex_m_rt::{exception, ExceptionFrame};
+@@
+'''
+
+[[lines]]
+note = "pwm-wrap"
+for = "rp"
+around = '''
+use embassy_rp::pwm::Config;
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "inline-assembly"
+for = "riscv"
+around = '''
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "c-library"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "sensor-register"
+for = "kit"
+around = '''
+fn lines(mut board: Board) {
+    let mut i2c = board.i2c(SDA, SCL);
+@@
+}
+'''
+
+[[lines]]
+note = "soil-calibrate"
+for = "kit"
+around = '''
+fn lines(reading: i32) {
+@@
+}
+'''
+
+[[lines]]
+note = "aht20-bytes"
+for = "kit"
+around = '''
+fn lines(b: [u8; 6]) {
+@@
+}
+'''
+
+[[lines]]
+note = "draw-target"
+for = "kit"
+around = '''
+use embedded_graphics::{
+    mono_font::{ascii::FONT_6X10, MonoTextStyle},
+    pixelcolor::BinaryColor,
+    prelude::*,
+    text::Text,
+};
+use ssd1306::{mode::BufferedGraphicsMode, prelude::*, Ssd1306};
+fn lines(mut display: Ssd1306<I2CInterface<I2c>, DisplaySize128x64, BufferedGraphicsMode<DisplaySize128x64>>) {
+@@
+}
+'''
+
+[[lines]]
+note = "postcard"
+for = "kit"
+around = '''
+use serde::{Deserialize, Serialize};
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "number-to-text"
+for = "kit"
+
+[[lines]]
+note = "string-length"
+for = "kit"
+
+[[lines]]
+note = "fake-bus"
+for = "pc"
+why = "a test with embedded-hal-mock, which wants the standard library"
+
+[[lines]]
+note = "driver-errors"
+for = "kit"
+around = '''
+use embedded_hal::i2c::I2c;
+@@
+'''
+
+[[lines]]
+note = "page-in-program"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "data-files"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "module-or-crate"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "struct-change"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "use-spi"
+for = "esp"
+around = '''
+use esp_hal::gpio::{Level, Output, OutputConfig};
+use esp_hal::spi::{master::{Config, Spi}, Mode};
+use esp_hal::time::Rate;
+fn lines(peripherals: esp_hal::peripherals::Peripherals) {
+@@
+}
+'''
+
+[[lines]]
+note = "many-buttons"
+for = "kit"
+
+[[lines]]
+note = "clock-speed"
+for = "riscv"
+around = '''
+use esp_hal::clock::CpuClock;
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "reset-from-code"
+for = "esp"
+around = '''
+fn lines() {
+@@
+}
+'''
+
+[[lines]]
+note = "memory-x-numbers"
+for = "text"
+why = "a script for the linker"
+
+[[lines]]
+note = "second-core-start"
+for = "rp"
+around = '''
+use core::ptr::addr_of_mut;
+use cortex_m::asm::nop;
+use embassy_rp::multicore::{spawn_core1, Stack};
+use embassy_rp::peripherals::CORE1;
+use embassy_rp::Peri;
+@@
+'''
+
+[[lines]]
+note = "which-loop"
+for = "kit"
+
+[[lines]]
+note = "tuple-or-array"
+for = "kit"
+
+[[lines]]
+note = "array-or-slice"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "bytes-in-types"
+for = "kit"
+
+[[lines]]
+note = "set-bits"
+for = "kit"
+around = '''
+fn lines(old: u32) {
+@@
+}
+'''
+
+[[lines]]
+note = "iter-kinds"
+for = "kit"
+
+[[lines]]
+note = "closure-changes"
+for = "kit"
+
+[[lines]]
+note = "function-argument"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "both-ways-pin"
+for = "kit"
+
+[[lines]]
+note = "pio-use"
+for = "rp"
+around = '''
+use embassy_rp::bind_interrupts;
+use embassy_rp::peripherals::{PIN_2, PIO0};
+use embassy_rp::pio::{program::pio_asm, Config, Direction, InterruptHandler, Pio};
+use embassy_rp::Peri;
+bind_interrupts!(struct Irqs {
+    PIO0_IRQ_0 => InterruptHandler<PIO0>;
+});
+@@
+'''
+
+[[lines]]
+note = "atomic-use"
+for = "kit"
+around = "@@"

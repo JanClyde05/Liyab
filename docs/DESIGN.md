@@ -837,8 +837,10 @@ start."
 - **It is not a compiler.** It knows the libraries and the names of the sketch, not the
   types of everything. What it cannot work out it does not offer.
 - **What the compiler proposes is put in with one press.** When rustc gives a replacement it
-  holds for likely, the card about the error says "Did you mean toggle?" above what the
-  error means, with the button. The change is exactly the one the compiler named.
+  holds for likely, the card about the error shows it above what the error means, with the
+  button. The change is exactly the one the compiler named. Since 23 December the card shows
+  the whole line, as it stands and as it will, and says who proposes it: the compiler, or Lia,
+  who has a line of her own where the compiler has none or one that leads astray.
 
 ## How a thing is done (build 13)
 
@@ -885,6 +887,78 @@ placeholder at the start of the sketch like how Arduino IDE does it. No real cod
   the folder of the person begins: it is shorter, and no picture of it shows a name.
 - **A lesson can be left at any step,** by the door beside Back and Next. What was in the
   editor before the lesson is put back.
+
+## Files beside a sketch (24 December)
+
+"Usually with the data folder, so if this is the same here with Rust, lets make an easy option to
+generate a data folder for that specific project, so users can make also other file types
+everywhere."
+
+- **A sketch stays one file of Rust, and other files can lie beside it.** `light.rs` has
+  `light-data`. A page, a style, a script, a table, a text or a picture is no Rust, and reads
+  badly inside it.
+- **They are built into the program.** Liyab copies the folder into the hidden project of the
+  sketch as `data`, and plain Rust takes a file in: `include_str!("../data/index.html")`. In the
+  Arduino IDE the folder is a second upload, with a tool of its own, into a small file system on
+  the chip, and a program that finds it empty shows nothing. Here nothing can be forgotten: a
+  file that is missing is said by the compiler, before the board is touched. What this gives up
+  is a file that changes while the board runs, and Ask says so.
+- **Nobody has to know the line.** The small plus beside the name of the sketch asks what the
+  file is, gives it a name that is free and a beginning that works. The file opens in a tab, and
+  "Put it into the sketch" writes the line below the last `use`.
+- **A tab is a file, and the sketch is the first of them.** A sketch with no other files shows
+  only the plus: most never need more.
+- **What is typed into such a file is saved by itself,** a second after the last key and before
+  anything reads it. The sketch is saved when a person says so. A file beside it has no window
+  that asks, so it must not be able to lose anything.
+- **A file that gets another name keeps its line.** The name in the sketch is changed along with
+  it, and the bar says on which line. The constant keeps its name, because the rest of the sketch
+  says it.
+- **Everything that moves a sketch moves its files:** save as, rename, duplicate, delete, pack
+  for sending, and an example or a lesson that becomes a sketch of one's own.
+- **The compiler's words about a file are put into a student's.** "couldn't read
+  `src\../data/home.html`" is a path in a project nobody has seen. Lia says that no such file is
+  beside the sketch, or names the one that is nearly called so, or puts `../data/` before a path
+  as the Explorer shows it. Before this she said that the port was gone: the words of Windows for
+  a cable that was pulled and for a file that is missing are the same.
+
+## She says it, asks which one, or says that she does not know (24 December)
+
+"Lia must also learn when to ask for clarification rather than confidently guess."
+
+- **Three replies in the place of two.** Until now a note was said when two marks were met, and
+  everything else got "I have no note on that yet", also where the right note was the next best
+  one. Now every sign is weighed into one number, how probable it is that a note helps
+  (`tutor/decide.rs`, study 31). Sure, she says it. Fairly sure, she asks "Which of these do you
+  mean?" with up to three notes, each a row with a picture of what it is about. Else she says
+  that she has none, with what is nearest.
+- **"None of these" is one of the answers.** It says that she has no note, and the question is
+  written down on this computer like any other she could not answer.
+- **A question may lean on the one before.** "How do I use it?", "I don't get it", "show me an
+  example": alone, none of them says what it is about (`tutor/goes_on.rs`).
+- **Taglish is read as English.** A question like "bakit ayaw gumana yung servo ko" is how the
+  students this was made for write. Its Tagalog words are read as English ones before anything
+  looks at it (`tutor/taglish.rs`). She answers in English: her voice and her notes are.
+- **A word is not put right unless it is wrong.** A word of English, the name of a part and a name
+  out of a program are what they say.
+
+## What builds and still goes wrong (24 December)
+
+The compiler is content with a sketch that gives one pin to two parts, makes a servo anew in every
+round, or measures on a pin that cannot. The board is not: the program stops at that line, and
+says why in the serial monitor, where a beginner does not look.
+
+- **It is said before the upload.** A sketch that has built is read once more (`slips/tips.rs`),
+  and the card says it in amber, with "it builds" beside the line, and the change that mends it.
+- **Only what is sure.** Nine kinds of fault, and no program of the lessons, the examples or the
+  recipes may get a word: a test reads them all, for every board. A tip that is wrong once is not
+  read a second time.
+- **The upload is not held back.** It is advice. Who wants to see the board stop can.
+- **What a recipe makes goes above the loop.** The button that puts the lines of an answer into the
+  sketch put a new light into the loop, where the board stopped in the second round. Now what is
+  made once goes above the loop and what is done stays at the cursor (`slips/put_in.rs`).
+- **"Clean as a whistle" is only said of a sketch that is.** With a tip or a warning she is glad in
+  other words.
 
 ## Keys
 

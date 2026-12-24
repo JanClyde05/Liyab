@@ -1963,3 +1963,42 @@ hours of packaging, certifying and verifying it.
 - **What is kept only in a running interpreter is lost with it.** Helpers, lists and an unsaved edit went when the
   session was restarted, and the files were read all over again. *Rule: a helper that is used twice goes into a
   file, an edit goes to the disk at once, and what was learned is written down the same day.*
+
+## From the twentieth round, second part, 24 December 2026: weighing the signs, Taglish, and a mark that was not there
+
+- **What was read was not what was asked.** Since Round 14 a word she did not know was taken for a slip of the keys and put
+  right. On 2,382 questions people had posted that changed 233, nearly all of them for the worse: "unable" was read as
+  "enable", "sufficient" as "insufficient", "protection" as "projection", a DS1302 as a DS1307. Every test of the mending
+  held words with a slip, and none a word without one. *Rule: a thing that corrects is tried on what needs no
+  correcting, and the first number that is written down is how often it changes that.*
+- **Students in the Philippines do not write English.** Nineteen rounds were measured on English questions. A language
+  model asked to write as a first-year student here texts wrote "paano i-connect yung servo", and her words, her notes and
+  the encoder had nothing for "paano". *Rule: the first list of users is the people who will sit in front of it, and how
+  they write is asked before how well they are answered.*
+- **A few hundred words read as English did more than a larger network would.** With 820 words of Tagalog read as 180 English
+  ones, questions in Taglish are answered as often as English ones, by an encoder that never saw one. *Rule: before a
+  model is taught something, see whether a table does it. It costs nothing to run, and a wrong line in it is found and
+  mended in a minute.*
+- **The red mark was missing on the line that had just been changed.** The marks follow their lines since the first part of
+  this round, against the text of the last build. But that text was kept only when a build passed. A sketch that had
+  built once, and then got an error in a line, showed no mark on it: against the text that passed, the line was a changed
+  one. A picture of the data folder showed it, by chance. *Rule: where a thing is kept from the last success, ask what it
+  says after a failure; and a picture is looked at for what is missing, not only for what is there.*
+- **"The port is gone", for a file with a slip in its name.** The words for an upload are found by a piece of the message, and
+  Windows says "cannot find the file specified" of both. *Rule: words that are found by a piece of a text also ask where
+  that text comes from.*
+- **A rule that fills a gap with the likeliest guess.** `const PAGE = include_str!(...)` was offered `: u32`, because every
+  constant with no sign of its type got one. *Rule: "I cannot tell" is one of the answers a rule may give, and then the
+  compiler, which can tell, is asked.*
+- **More examples beat a cleverer model.** With the same measurements, twice the graded questions gave ten points more
+  answers at the same strictness, four times in a row. A second network gave as much as one doubling, at twice the size
+  of the program and a second of waiting. *Rule: draw the curve over the amount of examples before a new model is trained.
+  It says in a minute which of the two is worth the day.*
+- **A teacher that grades a dozen at a time.** 23,298 pairs took nine and a half minutes, because each call held one note and
+  twelve questions, and eight calls ran side by side. The same teacher asked for new questions gave the subjects back
+  instead, until the wording asked for a number of lines. *Rule: try a prompt on six subjects and read the reply before it
+  is sent four hundred times.*
+- **Two readers of one text did not read the same.** The study cut a note after 96 pieces, the app after 256, and a tenth of a
+  point of nearness lay between them. It was found because every measurement was compared between the study and the
+  program, on 300 questions, before a number was believed. *Rule: what was fitted in one program and runs in another is
+  compared number by number.*

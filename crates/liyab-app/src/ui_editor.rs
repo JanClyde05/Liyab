@@ -139,7 +139,16 @@ impl App {
             self.nothing_to_edit(ui);
             return;
         }
+        // A line of the sketch is to be shown: an error, a step of a lesson, a definition.
+        if self.data.open.is_some() && (self.jump_to.is_some() || self.reveal.is_some() || self.debug_visible()) {
+            self.data_close();
+        }
         self.editor_header(ui);
+        self.data_tabs(ui);
+        if self.data.open.is_some() {
+            self.data_editor(ui);
+            return;
+        }
         // What a menu asked to have done to the text is done before the text is shown.
         self.apply_edits(ui.ctx());
         if self.find.open || !self.find.query.is_empty() {
@@ -576,6 +585,15 @@ impl App {
                         );
                     }
 
+                    // Where the lines begin, with the room for their numbers, and rows as wide as
+                    // the window on them: brought into view, they show how the lines begin. A long
+                    // line that was put in the middle of the window had its first letters under
+                    // the numbers, and all the others with it.
+                    let lines_begin = origin.x - gutter;
+                    let from_the_left = |rows: egui::Rangef| {
+                        Rect::from_x_y_ranges(lines_begin..=lines_begin + view.width() - 2.0, rows)
+                    };
+
                     // The lines a step is about are brought into view when the step is
                     // shown, and again when the room for the editor changes, as it does
                     // when the output opens under it. After that the student scrolls.
@@ -588,11 +606,12 @@ impl App {
                             Some(top.union(*bottom))
                         });
                         if let (Some(rows), None, false) = (rows, jump, self.debug_visible()) {
-                            let hidden =
-                                rows.top() < view.top() + 2.0 || rows.bottom() > view.bottom() - 2.0;
+                            let hidden = rows.top() < view.top() + 2.0
+                                || rows.bottom() > view.bottom() - 2.0
+                                || lines_begin < view.left() - 0.5;
                             if hidden {
                                 ui.scroll_to_rect(
-                                    rows.expand2(vec2(0.0, 2.0 * row_height)),
+                                    from_the_left(rows.y_range().expand(2.0 * row_height)),
                                     Some(Align::Center),
                                 );
                             }
@@ -610,7 +629,7 @@ impl App {
                             if !self.debug_visible() {
                                 ui.memory_mut(|memory| memory.request_focus(id));
                             }
-                            ui.scroll_to_rect(rect.expand2(vec2(0.0, 60.0)), Some(Align::Center));
+                            ui.scroll_to_rect(from_the_left(rect.y_range().expand(60.0)), Some(Align::Center));
                             // The cursor is there from now, whoever asks where it is.
                             self.workspace.caret = Some((line, 1));
                         }
@@ -627,9 +646,17 @@ impl App {
                         let at = galley
                             .pos_from_ccursor(CCursor::new(letter))
                             .translate(origin.to_vec2());
-                        let wanted = at.expand2(vec2(60.0, 2.5 * row_height));
+                        // Where the place can be seen with the lines from their beginning, that
+                        // is how they are shown.
+                        let is_near = at.right() + 24.0 - lines_begin <= view.width();
+                        let wanted = if is_near {
+                            from_the_left(at.y_range().expand(2.5 * row_height))
+                        } else {
+                            at.expand2(vec2(60.0, 2.5 * row_height))
+                        };
                         let hidden = wanted.top() < view.top()
                             || wanted.bottom() > view.bottom()
+                            || is_near && lines_begin < view.left() - 0.5
                             || at.left() < view.left() + gutter
                             || at.right() > view.right() - 20.0;
                         if hidden {
@@ -665,7 +692,10 @@ impl App {
             [rect.left_bottom(), rect.right_bottom()],
             Stroke::new(1., theme::BORDER),
         );
-        let name = format!("{}.rs", self.buffer.name);
+        // With other files beside it, the row of tabs below names the sketch as one of them.
+        // Then this is the name of the whole: the sketch and what goes with it.
+        let has_tabs = self.data.open.is_some() || !self.data_list().is_empty();
+        let name = if has_tabs { self.buffer.name.clone() } else { format!("{}.rs", self.buffer.name) };
         let kind = self.buffer.kind();
         let changed = self.buffer.changed();
         let is_sketch = matches!(self.buffer.origin, crate::app::Origin::Sketch(_));
@@ -693,7 +723,9 @@ impl App {
         let zoom_width: f32 = zoom_parts.iter().map(|part| part.1).sum();
         let zoom_left = place.left() - zoom_width - if zoom_parts.is_empty() { 0. } else { 8. };
         let kind_width = widgets::text_width(ui, kind, theme::medium(10.5)) + 12.;
-        let room = zoom_left - rect.left() - 65.;
+        // The small plus for a file beside the sketch. With the row of tabs open it stands there.
+        let plus = if rect.width() >= 420. && !has_tabs { 30. } else { 0. };
+        let room = zoom_left - rect.left() - 65. - plus;
         let show_kind = room > kind_width + 114.;
         let available = (room - if show_kind { kind_width + 20. } else { 0. }).max(40.);
         let font = theme::heading(13.);
@@ -713,7 +745,7 @@ impl App {
         icons::paint(
             &painter,
             Rect::from_center_size(tab.left_center() + vec2(19., 0.), vec2(15., 15.)),
-            Icon::Code,
+            if has_tabs { Icon::Folder } else { Icon::Code },
             theme::EMBER,
         );
         widgets::paint_line(
@@ -749,6 +781,11 @@ impl App {
                     _ => theme::TEXT_DIM,
                 },
             );
+        }
+        if plus > 0. {
+            let left = tab.right() + if show_kind { kind_width + 14. } else { 4. };
+            let place = Rect::from_min_size(pos2(left, rect.top() + 7.), vec2(26., 26.));
+            self.data_plus(ui, place);
         }
         let mut child = ui.new_child(egui::UiBuilder::new().max_rect(place));
         let save = widgets::button(
@@ -1052,11 +1089,29 @@ impl App {
         self.studio.debug.stops = stops;
     }
 
-    /// How the lines of the sketch have moved since it was built. Nothing when they stand as they
-    /// were.
+    /// How the lines of the sketch have moved since the build that found its problems. Nothing
+    /// when they stand as they were.
     fn moved_since_the_build(&self) -> Option<edit::Moved> {
-        let built = self.built_text.as_ref().filter(|built| **built != self.buffer.text)?;
+        let built = self.text_of_the_problems().filter(|built| *built != self.buffer.text)?;
         Some(edit::Moved::between(built, &self.buffer.text))
+    }
+
+    /// What is underlined in the editor, for a script: `error on line 11, columns 26 to 51`.
+    pub(crate) fn marks_say(&self) -> String {
+        let marks: Vec<String> = self
+            .problems_as_they_stand()
+            .iter()
+            .map(|problem| {
+                let what = if problem.level == Level::Error { "error" } else { "warning" };
+                let to = if problem.end_line == problem.line {
+                    format!("columns {} to {}", problem.column, problem.end_column)
+                } else {
+                    format!("column {} to line {}", problem.column, problem.end_line)
+                };
+                format!("{what} on line {}, {to}", problem.line)
+            })
+            .collect();
+        if marks.is_empty() { "nothing is underlined".to_string() } else { marks.join("; ") }
     }
 
     /// The problems of the sketch with the lines they are on now. One whose line was changed is

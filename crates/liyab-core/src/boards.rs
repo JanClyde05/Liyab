@@ -1220,6 +1220,18 @@ pub fn usb_name(vid: u16, pid: u16) -> Option<&'static str> {
     })
 }
 
+/// A place in a program that is still to be filled for a board, such as `{{LED}}`. The two braces
+/// of a text that prints one are none: `"{{\"lit\": true}}"`.
+#[cfg(test)]
+pub(crate) fn gap_in(text: &str) -> Option<&str> {
+    let is_a_job = |letter: u8| letter.is_ascii_uppercase() || letter.is_ascii_digit() || letter == b'_';
+    text.split("{{")
+        .skip(1)
+        .filter_map(|rest| rest.split_once("}}"))
+        .map(|(name, _)| name)
+        .find(|name| !name.is_empty() && name.bytes().all(is_a_job))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

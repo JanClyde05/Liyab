@@ -44,6 +44,8 @@ pub struct Known {
     own: HashSet<String>,
     /// For each line, whether it stands outside every function.
     outside: Vec<bool>,
+    /// The files that lay beside the sketch when it was built, by their names in that folder.
+    files: Vec<String>,
 }
 
 impl Known {
@@ -71,11 +73,22 @@ impl Known {
             text: sketch.to_string(),
             own,
             outside,
+            files: Vec::new(),
         }
+    }
+
+    /// The same, with the files that lie beside the sketch.
+    pub fn with_files(self, files: Vec<String>) -> Known {
+        Known { files, ..self }
     }
 
     pub fn text(&self) -> &str {
         &self.text
+    }
+
+    /// The files beside the sketch. None are named where nobody said which there are.
+    pub fn files(&self) -> &[String] {
+        &self.files
     }
 
     /// Whether the sketch makes this name itself.
@@ -985,10 +998,23 @@ impl Reading<'_> {
                 // `const PAUSE = 500;`, as JavaScript has it.
                 if name_next && rest.get(1).is_some_and(|sign| sign.is("=")) {
                     self.shaped(CONSTANT);
+                    let value = &rest[2..];
+                    let is_worked_out_elsewhere = value.iter().zip(value.iter().skip(1)).any(|(name, open)| {
+                        name.sort == Sort::Name && open.is_one_of(&["(", "!", "::"])
+                    });
                     let kind = match rest.last().map(|last| (last.sort, last.text.contains('.'))) {
+                        // A file of the data folder.
+                        _ if value.first().is_some_and(|word| word.named("include_str")) => "&str",
+                        _ if value.first().is_some_and(|word| word.named("include_bytes")) => "&[u8]",
+                        // What a function or a macro gives cannot be read here. The compiler
+                        // knows it.
+                        _ if is_worked_out_elsewhere => {
+                            self.stop(CONSTANT);
+                            return None;
+                        }
                         Some((Sort::Text, _)) => "&str",
                         Some((Sort::Number, true)) => "f32",
-                        _ if truth(&rest[2..]).is_some() && rest[2].sort == Sort::Name => "bool",
+                        _ if truth(value).is_some() && rest[2].sort == Sort::Name => "bool",
                         _ => "i32",
                     };
                     let made = self.variables(kind, rest, true)?;

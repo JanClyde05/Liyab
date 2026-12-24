@@ -958,7 +958,7 @@ mod tests {
 
     #[test]
     fn every_short_line_has_several_ways_to_be_said() {
-        for prefix in ["check", "ok", "up", "sent", "oops", "lost", "finish", "bye"] {
+        for prefix in ["check", "ok", "tip", "up", "sent", "oops", "lost", "finish", "bye"] {
             assert!(variants(prefix) >= 3, "{prefix} has {}", variants(prefix));
         }
         assert!(words("hello").is_some() && words("hello2").is_some());

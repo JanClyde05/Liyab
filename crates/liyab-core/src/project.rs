@@ -11,6 +11,7 @@
 //! opens it: the step from Liyab to working without it.
 
 use crate::boards::{pin_number, Board, Family, PinKind};
+use crate::data::Files;
 use crate::paths::{package_name, Paths};
 use crate::toolchain::Found;
 use std::path::PathBuf;
@@ -186,12 +187,161 @@ pub const LIBRARIES: &[Library] = &[
         blurb: "Nonblocking calls and WouldBlock.",
         sample: "let _busy = nb::Error::<()>::WouldBlock;",
     },
+    Library {
+        name: "embedded-hal-bus",
+        version: "0.3.0",
+        features: &[],
+        blurb: "One bus, shared by several drivers.",
+        sample: "let bus = core::cell::RefCell::new(()); let _one = embedded_hal_bus::i2c::RefCellDevice::new(&bus);",
+    },
+    Library {
+        name: "serde",
+        version: "1.0.230",
+        features: &["derive"],
+        blurb: "Structs into data, and data back.",
+        sample: "#[derive(serde::Serialize, serde::Deserialize)] struct Reading { degrees: f32 } let _reading = Reading { degrees: 21.5 };",
+    },
+    Library {
+        name: "postcard",
+        version: "1.2.0",
+        features: &[],
+        blurb: "A struct as a few bytes, to send.",
+        sample: "let mut room = [0_u8; 8]; let _bytes = postcard::to_slice(&21.5_f32, &mut room);",
+    },
+    Library {
+        name: "portable-atomic",
+        version: "1.15.0",
+        features: &[],
+        blurb: "Every step on an atomic, on every chip.",
+        sample: "use portable_atomic::{AtomicU32, Ordering}; static PRESSES: AtomicU32 = AtomicU32::new(0); let _before = PRESSES.fetch_add(1, Ordering::Relaxed);",
+    },
 ];
+
+/// A crate that a sketch gets by naming it, and that needs no card on the shelf: how the
+/// sketch writes it, and the line of `Cargo.toml`.
+type Named = (&'static str, &'static str);
+
+const EMBASSY_FUTURES: Named = ("embassy_futures", "embassy-futures = \"0.1.2\"");
+const EMBASSY_SYNC: Named = ("embassy_sync", "embassy-sync = \"0.8.0\"");
+const EMBASSY_HAL: Named = ("embassy_embedded_hal", "embassy-embedded-hal = \"0.6.0\"");
+const STATIC_CELL: Named = ("static_cell", "static_cell = \"2.1.1\"");
+const CRITICAL_SECTION: Named = ("critical_section", "critical-section = \"1.2.0\"");
+const HAL_ASYNC: Named = ("embedded_hal_async", "embedded-hal-async = \"1.0.0\"");
+const IO_ASYNC: Named = ("embedded_io_async", "embedded-io-async = \"0.7.0\"");
+const PANIC_HALT: Named = ("panic_halt", "panic-halt = \"1.0\"");
+/// The tasks of Embassy on an ARM Cortex-M, the processor of the RP2040 and the STM32.
+const CORTEX_TASKS: Named = (
+    "embassy_executor",
+    "embassy-executor = { version = \"0.10.0\", features = [\"platform-cortex-m\", \"executor-thread\", \"executor-interrupt\"] }",
+);
+
+/// The crates a sketch for each family gets by naming them. A note of Lia's may use any of
+/// these on any board: until 22 December 2026 `critical_section` was there for an ESP32
+/// only, and `static_cell` there only beside a task.
+const ESP_NAMED: &[Named] = &[
+    EMBASSY_FUTURES,
+    EMBASSY_SYNC,
+    EMBASSY_HAL,
+    STATIC_CELL,
+    CRITICAL_SECTION,
+    HAL_ASYNC,
+    IO_ASYNC,
+];
+const RP_NAMED: &[Named] = &[
+    PANIC_HALT,
+    EMBASSY_FUTURES,
+    EMBASSY_SYNC,
+    EMBASSY_HAL,
+    ("embassy_usb", "embassy-usb = { version = \"=0.6.0\", default-features = false }"),
+    ("smart_leds", "smart-leds = \"0.4.0\""),
+    STATIC_CELL,
+    CRITICAL_SECTION,
+    HAL_ASYNC,
+    IO_ASYNC,
+];
+const STM_NAMED: &[Named] = &[
+    PANIC_HALT,
+    CORTEX_TASKS,
+    EMBASSY_FUTURES,
+    EMBASSY_SYNC,
+    EMBASSY_HAL,
+    STATIC_CELL,
+    CRITICAL_SECTION,
+    HAL_ASYNC,
+    IO_ASYNC,
+];
+
+/// Every crate a sketch for a board of this set gets by naming it, in its own spelling.
+pub fn named_crates(pack: &str) -> impl Iterator<Item = &'static str> {
+    let list = match pack {
+        ESP_PACK => ESP_NAMED,
+        RP_PACK => RP_NAMED,
+        STM_PACK => STM_NAMED,
+        _ => &[],
+    };
+    list.iter().map(|(symbol, _)| *symbol)
+}
+
+/// Adds a line of `Cargo.toml` for a crate that has none yet.
+fn declare(deps: &mut Vec<String>, line: String) {
+    let crate_of = |line: &str| line.split([' ', '=']).next().map(str::to_string);
+    if !deps.iter().any(|dep| crate_of(dep) == crate_of(&line)) {
+        deps.push(line);
+    }
+}
+
+/// The crates a sketch names beside those its chip always has: the ones Liyab knows by
+/// name, then the ones on the shelf.
+fn declare_named(deps: &mut Vec<String>, source: &str, pack: &str, list: &[Named]) {
+    for (symbol, line) in list {
+        if names(source, symbol) {
+            declare(deps, line.to_string());
+        }
+    }
+    for library in LIBRARIES.iter().filter(|library| library.selected(source)) {
+        declare(deps, library.line(pack));
+    }
+}
 
 impl Library {
     pub fn symbol(self) -> String {
         self.name.replace('-', "_")
     }
+
+    /// The features for a set of crates: those of every board, and what the processors of
+    /// the set need.
+    ///
+    /// The ESP32-C3 and the RP2040 have no instruction that reads a number, changes it and
+    /// writes it back in one step, so a queue between an interrupt and the program borrows
+    /// that step from the crate `portable-atomic`. On an ESP32 the crate of the chip has
+    /// already said how it is done (`unsafe-assume-single-core`), and saying it a second
+    /// way does not compile. On an RP2040 it is a critical section, which holds for both
+    /// of its processors. An STM32 has the instruction.
+    fn features_for(self, pack: &str) -> Vec<&'static str> {
+        let mut wanted = self.features.to_vec();
+        match (self.name, pack) {
+            ("heapless", ESP_PACK) => wanted.push("portable-atomic"),
+            ("heapless", RP_PACK) => wanted.push("portable-atomic-critical-section"),
+            ("portable-atomic", RP_PACK) => wanted.push("critical-section"),
+            _ => {}
+        }
+        wanted
+    }
+
+    /// The line of `Cargo.toml` that brings the crate in.
+    fn line(self, pack: &str) -> String {
+        let wanted = self.features_for(pack);
+        let wanted = if wanted.is_empty() {
+            String::new()
+        } else {
+            format!(", features = [{}]", features(&wanted))
+        };
+        format!(
+            "{} = {{ version = \"={}\", default-features = false{wanted} }}",
+            self.name, self.version
+        )
+    }
+
     pub fn selected(self, sketch: &str) -> bool {
         names(sketch, &self.symbol())
     }
@@ -326,12 +476,6 @@ pub fn esp_manifest(package: &str, chip: &str, source: &str) -> String {
         deps.push("embassy-time = \"0.5.0\"".to_string());
         deps.push("static_cell = \"2.1.1\"".to_string());
     }
-    if names(source, "embassy_futures") {
-        deps.push("embassy-futures = \"0.1\"".to_string());
-    }
-    if names(source, "embassy_sync") {
-        deps.push("embassy-sync = \"0.8\"".to_string());
-    }
     if radio {
         let mut wanted = vec![chip, "unstable", "esp-alloc", "log-04"];
         let wifi = names(source, "wifi") || names(source, "esp_now");
@@ -372,19 +516,7 @@ pub fn esp_manifest(package: &str, chip: &str, source: &str) -> String {
     if names(source, "bt_hci") {
         deps.push("bt-hci = \"0.9.0\"".to_string());
     }
-    for library in LIBRARIES {
-        if library.selected(source) && !(radio && library.name == "embedded-io") {
-            let wanted = if library.features.is_empty() {
-                String::new()
-            } else {
-                format!(", features = [{}]", features(library.features))
-            };
-            deps.push(format!(
-                "{} = {{ version = \"={}\", default-features = false{wanted} }}",
-                library.name, library.version
-            ));
-        }
-    }
+    declare_named(&mut deps, source, ESP_PACK, ESP_NAMED);
 
     // The chips with an Xtensa processor. The others are RISC-V.
     let xtensa = matches!(chip, "esp32" | "esp32s2" | "esp32s3");
@@ -1375,45 +1507,15 @@ pub fn rp_manifest(package: &str, source: &str) -> String {
     if kit {
         deps.push(KIT_DEPENDENCY.to_string());
     }
-    let direct = !kit
-        || names(source, "embassy_rp")
-        || names(source, "embassy_executor")
-        || names(source, "cortex_m_rt");
-    if direct {
+    let of_the_chip = ["cortex_m", "cortex_m_rt", "embassy_rp", "embassy_executor", "embassy_time"];
+    if !kit || of_the_chip.iter().any(|name| names(source, name)) {
         deps.push("cortex-m = \"0.7\"".to_string());
         deps.push("cortex-m-rt = \"0.7\"".to_string());
         deps.push(RP_HAL.to_string());
-        deps.push(format!(
-            "embassy-executor = {{ version = \"0.10.0\", features = [{}] }}",
-            features(&["platform-cortex-m", "executor-thread", "executor-interrupt"])
-        ));
+        deps.push(CORTEX_TASKS.1.to_string());
         deps.push("embassy-time = \"0.5.0\"".to_string());
     }
-    for (symbol, line) in [
-        ("panic_halt", "panic-halt = \"1.0\""),
-        ("embassy_futures", "embassy-futures = \"0.1.2\""),
-        ("embassy_sync", "embassy-sync = \"0.8.0\""),
-        ("embassy_usb", "embassy-usb = { version = \"=0.6.0\", default-features = false }"),
-        ("smart_leds", "smart-leds = \"0.4.0\""),
-        ("static_cell", "static_cell = \"2.1.1\""),
-    ] {
-        if names(source, symbol) {
-            deps.push(line.to_string());
-        }
-    }
-    for library in LIBRARIES {
-        if library.selected(source) {
-            let wanted = if library.features.is_empty() {
-                String::new()
-            } else {
-                format!(", features = [{}]", features(library.features))
-            };
-            deps.push(format!(
-                "{} = {{ version = \"={}\", default-features = false{wanted} }}",
-                library.name, library.version
-            ));
-        }
-    }
+    declare_named(&mut deps, source, RP_PACK, RP_NAMED);
     format!(
         r#"# Written by Liyab for this sketch. It is a normal Cargo project: `cargo build --release`
 # builds it without Liyab. The versions are a set that was built together; change one and
@@ -1515,36 +1617,11 @@ pub fn stm_manifest(package: &str, chip: &str, source: &str) -> String {
     if kit {
         deps.push(KIT_DEPENDENCY.to_string());
     }
-    let direct = !kit
-        || names(source, "embassy_stm32")
-        || names(source, "embassy_time")
-        || names(source, "cortex_m_rt");
-    if direct {
+    let of_the_chip = ["cortex_m", "cortex_m_rt", "embassy_stm32", "embassy_executor", "embassy_time"];
+    if !kit || of_the_chip.iter().any(|name| names(source, name)) {
         deps.extend(stm_base(chip));
     }
-    for (symbol, line) in [
-        ("panic_halt", "panic-halt = \"1.0\""),
-        ("embassy_futures", "embassy-futures = \"0.1.2\""),
-        ("embassy_sync", "embassy-sync = \"0.8.0\""),
-        ("static_cell", "static_cell = \"2.1.1\""),
-    ] {
-        if names(source, symbol) {
-            deps.push(line.to_string());
-        }
-    }
-    for library in LIBRARIES {
-        if library.selected(source) {
-            let wanted = if library.features.is_empty() {
-                String::new()
-            } else {
-                format!(", features = [{}]", features(library.features))
-            };
-            deps.push(format!(
-                "{} = {{ version = \"={}\", default-features = false{wanted} }}",
-                library.name, library.version
-            ));
-        }
-    }
+    declare_named(&mut deps, source, STM_PACK, STM_NAMED);
     format!(
         r#"# Written by Liyab for this sketch. It is a normal Cargo project: `cargo build --release`
 # builds it without Liyab. The versions are a set that was built together; change one and
@@ -1623,6 +1700,19 @@ pub fn write(
     source: &str,
     found: &Found,
 ) -> Result<Project, String> {
+    write_with(paths, board, sketch_name, source, &Files::None, found)
+}
+
+/// The same for a sketch that has other files beside it (`data`): they are copied into the
+/// project, where the sketch finds them under `../data/`.
+pub fn write_with(
+    paths: &Paths,
+    board: &Board,
+    sketch_name: &str,
+    source: &str,
+    other_files: &Files,
+    found: &Found,
+) -> Result<Project, String> {
     if !board.can_build() {
         return Err(format!("{}: {}", board.name, board.lacks));
     }
@@ -1688,6 +1778,7 @@ pub fn write(
         write_if_changed(&path, text)
             .map_err(|error| format!("Could not write {}: {error}", path.display()))?;
     }
+    crate::data::carry(other_files, &dir)?;
     // The versions every example was built with, before Cargo chooses any of its own.
     crate::locks::plant(&dir, pack).map_err(|error| {
         format!("Could not write the lock file in {}: {error}", dir.display())
@@ -1814,9 +1905,72 @@ mod tests {
         ));
         let air = esp_manifest("air", "esp32c3", "use bme280::i2c::BME280;\n");
         assert!(air.contains("features = [\"sync\"]"));
-        let plain = esp_manifest("plain", "esp32c3", "use heapless::Vec;\n");
-        assert!(plain.contains("heapless = { version = \"=0.9.4\", default-features = false }"));
         assert!(toml::from_str::<toml::Value>(&oled).is_ok());
+        // Without a feature of its own, a crate gets none.
+        let plain = esp_manifest("plain", "esp32c3", "use nb::Error;\n");
+        assert!(plain.contains("nb = { version = \"=1.1.0\", default-features = false }"), "{plain}");
+    }
+
+    /// `heapless::spsc`, the queue between an interrupt and the program, is not even there
+    /// for a processor that cannot change a number in one step, unless the crate borrows
+    /// that step. Seen on 22 December 2026: a note of Lia's showed one, and on an ESP32-C3
+    /// it did not build.
+    #[test]
+    fn a_queue_of_heapless_gets_the_step_its_processor_lacks() {
+        let sketch = "use heapless::spsc::Queue;\n";
+        let esp = esp_manifest("queue", "esp32c3", sketch);
+        assert!(esp.contains("default-features = false, features = [\"portable-atomic\"] }"), "{esp}");
+        let rp = rp_manifest("queue", sketch);
+        assert!(rp.contains("features = [\"portable-atomic-critical-section\"] }"), "{rp}");
+        let stm = stm_manifest("queue", "stm32f411ce", sketch);
+        assert!(stm.contains("heapless = { version = \"=0.9.4\", default-features = false }"), "{stm}");
+    }
+
+    /// A note of Lia's may show any of these on any board, with the Liyab libraries or
+    /// without them. A `Cargo.toml` that names a crate twice is not read at all.
+    #[test]
+    fn every_crate_a_sketch_may_name_is_in_the_project_once() {
+        type Manifest = fn(&str) -> String;
+        let sets: [(&str, Manifest); 3] = [
+            (ESP_PACK, |source| esp_manifest("named", "esp32c3", source)),
+            (RP_PACK, |source| rp_manifest("named", source)),
+            (STM_PACK, |source| stm_manifest("named", "stm32f411ce", source)),
+        ];
+        for (pack, manifest_of) in sets {
+            let shelf = LIBRARIES.iter().map(|library| library.symbol());
+            let symbols: Vec<String> = named_crates(pack).map(str::to_string).chain(shelf).collect();
+            for kit in ["", "use liyab::prelude::*;\n"] {
+                let one_by_one = symbols.iter().map(|symbol| (vec![symbol], format!("{kit}use {symbol} as _;\n")));
+                let together = symbols.iter().map(|symbol| format!("use {symbol} as _;\n")).collect::<String>();
+                let all = std::iter::once((symbols.iter().collect(), format!("{kit}{together}")));
+                for (wanted, source) in one_by_one.chain(all) {
+                    let manifest = manifest_of(&source);
+                    let read: toml::Value =
+                        toml::from_str(&manifest).unwrap_or_else(|error| panic!("{pack}: {source}{error}"));
+                    let declared = &read["dependencies"];
+                    for symbol in wanted {
+                        assert!(
+                            declared.get(symbol).or(declared.get(symbol.replace('_', "-"))).is_some(),
+                            "{pack}: a sketch that names {symbol} does not get it\n{source}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// Lia's notes show `embassy_time` beside the Liyab libraries. On an RP2040 such a
+    /// sketch got neither the crate nor the chip's own under it.
+    #[test]
+    fn a_sketch_with_the_kit_that_names_a_crate_of_the_chip_gets_the_chip() {
+        let kit = "use liyab::prelude::*;\n";
+        for named in ["embassy_time::Instant", "embassy_executor::Spawner", "cortex_m::asm"] {
+            let source = format!("{kit}use {named};\n");
+            let rp = rp_manifest("both", &source);
+            assert!(rp.contains(KIT_DEPENDENCY) && rp.contains("embassy-rp ="), "{named}: {rp}");
+            let stm = stm_manifest("both", "stm32f411ce", &source);
+            assert!(stm.contains(KIT_DEPENDENCY) && stm.contains("embassy-stm32 ="), "{named}: {stm}");
+        }
     }
 
     #[test]

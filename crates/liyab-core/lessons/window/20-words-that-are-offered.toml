@@ -47,7 +47,7 @@ check = "fails"
 do = "Press Verify, and let it fail."
 
 [[step]]
-say = "The card says in plain words what went wrong, and under that: did you mean toggle? The button beside it puts that one change into your sketch, at the place of the error. Press it, and verify again."
+say = "The card says in plain words what went wrong. It shows the line as it will stand, with what changes in color, and who proposes it: the compiler, or me. Put it in writes it into your sketch, and nothing else is touched. Press it, and verify again."
 show = "lia"
 check = "builds"
 do = "Press Put it in on the card, then verify."

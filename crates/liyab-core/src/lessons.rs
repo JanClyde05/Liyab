@@ -21,6 +21,7 @@
 //! error that Lia can explain.
 
 use crate::boards::{Board, Family};
+use crate::data::Files;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
@@ -298,6 +299,10 @@ pub struct Lesson {
     /// written with the Liyab kit, and is the same for every family that has the kit.
     #[serde(default)]
     pub code: BTreeMap<String, BTreeMap<String, String>>,
+    /// The files that go with a program of the lesson: by its name, then by their own, as they
+    /// would lie in the data folder of a sketch (`data`).
+    #[serde(default)]
+    pub files: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 impl Lesson {
@@ -336,6 +341,18 @@ impl Lesson {
                 .map(|example| example.for_board(board)),
             None => Some(board.fill(text)),
         }
+    }
+
+    /// The files that go with a program of the lesson on a board. A program that is an example
+    /// has the files of the example.
+    pub fn files_of(&self, name: &str, board: &Board) -> Files {
+        if let Some(files) = self.files.get(name) {
+            return Files::With(files.iter().map(|(name, holds)| (name.clone(), holds.clone())).collect());
+        }
+        let by_family = self.code.get(name);
+        let text = by_family.and_then(|by_family| by_family.get(board.family.key()).or_else(|| by_family.get("kit")));
+        text.and_then(|text| text.strip_prefix('@'))
+            .map_or(Files::None, |example| crate::examples::files_of(board.family, example.trim()))
     }
 
     /// The names of the programs that are wrong on purpose.
@@ -398,6 +415,7 @@ const FILES: &[&str] = &[
     include_str!("../lessons/window/18-the-right-button.toml"),
     include_str!("../lessons/window/19-debug-mode.toml"),
     include_str!("../lessons/window/20-words-that-are-offered.toml"),
+    include_str!("../lessons/window/21-files-beside-the-sketch.toml"),
     include_str!("../lessons/libraries/01-one-line-at-the-top.toml"),
     include_str!("../lessons/libraries/02-the-board.toml"),
     include_str!("../lessons/libraries/03-the-light.toml"),
@@ -517,6 +535,9 @@ const FILES: &[&str] = &[
     include_str!("../lessons/esp/11-http-by-hand.toml"),
     include_str!("../lessons/esp/12-a-web-server.toml"),
     include_str!("../lessons/esp/13-a-light-from-a-phone.toml"),
+    include_str!("../lessons/esp/22-a-page-of-its-own.toml"),
+    include_str!("../lessons/esp/23-a-live-page.toml"),
+    include_str!("../lessons/esp/24-a-setup-page.toml"),
     include_str!("../lessons/esp/14-udp.toml"),
     include_str!("../lessons/esp/15-time-from-the-internet.toml"),
     include_str!("../lessons/esp/16-mqtt.toml"),
@@ -716,7 +737,7 @@ mod tests {
                     let code = lesson.code_for(name, board).unwrap_or_else(|| {
                         panic!("{place} names the program '{name}', which is not there")
                     });
-                    assert!(!code.contains("{{"), "{place}: the program still has a gap");
+                    assert_eq!(crate::boards::gap_in(&code), None, "{place}: the program still has a gap");
                     lines = code.lines().count();
                 }
                 if let Some([first, last]) = step.focus {

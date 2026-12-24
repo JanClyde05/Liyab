@@ -178,7 +178,7 @@ def windows(run: Path, release: Path, sizes=SIZES, update=None) -> list[dict]:
     shutil.copy2(release / program.name, program)
     digest = sha(program)
     scripts = sorted((TOOLS / 'scripts').glob('*.script'))
-    check(len(scripts) >= 29, 'missing window scenarios')
+    check(len(scripts) >= 35, 'missing window scenarios')
     plans = [(script, sha(script), *script_plan(script)) for script in scripts]
     total = len(plans) * len(sizes)
     results = []
@@ -367,7 +367,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     check(inventory['schema'] == 1, 'unrecognized inventory')
     write_json(run / 'inventory.json', inventory)
     profiles = inventory['profiles']
-    minimums = dict(lessons=401, steps=2402, examples=138, notes=283, recipes=44, libraries=34)
+    minimums = dict(lessons=405, steps=2453, examples=141, notes=574, recipes=44, libraries=34)
     for name, minimum in minimums.items():
         check(inventory[name] >= minimum, f'{name} dropped below {minimum}')
     check(len(profiles) >= 10, 'missing build profiles')
@@ -380,6 +380,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     for board, info in profiles.items():
         check(info['programs'] and info['examples'], f'{board}: empty program list')
         check(0 < info['marked'] <= info['focused'], f'{board}: no marked lesson steps')
+        check(info['note_lines'].get('notes-kit', 0) >= 113, f'{board}: missing lines of notes')
     examples = {name for profile in profiles.values() for name in profile['examples']}
     check(len(examples) == inventory['examples'], 'unreachable example')
     lessons = [tomllib.loads(path.read_text(encoding='utf-8'))
@@ -404,7 +405,8 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
               f'out of date: {path.name}')
     counts = {key: inventory[key] for key in minimums}
     counts.update(boards=len(profiles), quizzes=len(quizzes), error_cases=len(errors), timer_profiles=timer_profiles,
-                  sources=sum(len(p['examples']) + len(p['programs']) + 2 for p in profiles.values()))
+                  sources=sum(len(p['examples']) + len(p['programs']) + 2 + len(p['note_lines'])
+                              for p in profiles.values()))
     return counts
 
 
@@ -634,7 +636,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
     scripts = {p.stem: (sha(p), *script_plan(p)) for p in sorted((TOOLS / 'scripts').glob('*.script'))}
     wanted = {(size, name) for size in sizes for name in scripts}
     rows = matrix['rows']
-    check(len(scripts) >= 31 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
+    check(len(scripts) >= 35 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
     check({(r['size'], r['name']) for r in rows} == wanted, 'wrong or duplicate scenario')
     timing = {}
     for row in rows:
@@ -654,7 +656,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
             timing[size] = samples
     expectations = sum(row['expectations'] for row in rows)
     pictures = sum(len(row['screenshots']) for row in rows)
-    check(expectations >= 448 * len(sizes) and pictures >= 223 * len(sizes), 'window coverage fell')
+    check(expectations >= 512 * len(sizes) and pictures >= 249 * len(sizes), 'window coverage fell')
     check(set(timing) == set(sizes), 'missing timing check')
     return dict(runs=len(rows), expectations=expectations, screenshots=pictures, timing=timing)
 
@@ -728,6 +730,8 @@ def expected_cases(catalog: dict, board: str, action: str, selectors: list[str])
     profile = catalog['profiles'][board]
     if action == 'recipes':
         return {'recipes': ('recipes-check', catalog['recipes'])}
+    if action == 'notes':
+        return {f'{name} samples': (name, count) for name, count in profile['note_lines'].items()}
     if action == 'libraries':
         out = {'Liyab library samples': ('liyab-shelf-check', catalog['libraries'])}
         if profile['extra_libraries']:
@@ -773,7 +777,8 @@ def parse_build(log: str, cases: dict) -> list[str]:
                       f'{label}: missing expected diagnostic')
             seen.append(label)
             continue
-        sample = re.fullmatch(r'.+: (\d+) (recipes|(?:Liyab )?library samples), 0 warnings, ok=true', row)
+        sample = re.fullmatch(r'.+: (\d+) (recipes|(?:Liyab )?library samples|notes-\w+ samples), '
+                              r'0 warnings, ok=true', row)
         if sample:
             check(sample[2] in cases and cases[sample[2]][1] == int(sample[1]), 'wrong sample count')
             seen.append(sample[2])
@@ -830,6 +835,7 @@ def groups(catalog, batch=8):
     for board in profiles:
         yield board, 'libraries', [], 'libraries', None
         yield board, 'recipes', [], 'recipes', None
+        yield board, 'notes', [], 'notes', None
     for left, right in SAME_CHIP:
         for turn, board in enumerate((left, right, left, right)):
             other = left if board == right else right
@@ -876,7 +882,7 @@ def board_matrix(run: Path, release: Path, env: dict, update) -> dict:
         check(sizes[label] > 0, f'{label}: empty batch')
         counts[board]['total'] += sizes[label]
     state['total'] = sum(sizes.values())
-    expected_total = sum(len(p['programs']) + len(p['examples']) + 2 + bool(p['extra_libraries'])
+    expected_total = sum(len(p['programs']) + len(p['examples']) + 2 + bool(p['extra_libraries']) + len(p['note_lines'])
                          for p in catalog['profiles'].values()) + 4 * len(SAME_CHIP)
     check(state['total'] == expected_total, 'missing compiler cases from plan')
     state['complete'] = False

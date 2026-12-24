@@ -127,7 +127,7 @@ impl Cue {
     pub(super) fn moment(self) -> Moment {
         match self {
             Cue::Check => Moment::Build,
-            Cue::Built | Cue::Finish | Cue::Land => Moment::Bravo,
+            Cue::Built | Cue::Tip | Cue::Finish | Cue::Land => Moment::Bravo,
             Cue::Problem => Moment::Repair,
             Cue::Lost => Moment::Cable,
             Cue::Send => Moment::Send,

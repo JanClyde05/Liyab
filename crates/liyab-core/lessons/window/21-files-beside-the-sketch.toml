@@ -1,0 +1,88 @@
+id = "files-beside-the-sketch"
+title = "Files beside the sketch: the data folder"
+shelf = "window"
+minutes = 7
+about = "A web page, a long text or a table of numbers in a file of its own: how one is made, how the sketch takes it in with one line, and where it is when the board runs."
+sources = ["The Rust Reference and the standard library: include_str and include_bytes", "Arduino core for the ESP32: the data folder of a sketch", "docs/DESIGN.md: files beside a sketch"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A sketch is one file of Rust. A web page, a long text or a table of numbers is no Rust, and in the middle of a program it is hard to read and easy to break. So a sketch can have other files beside it, in a folder of its own: the data folder."
+code = "main"
+show = "editor"
+
+[[step]]
+say = "The small plus beside the name of the sketch makes such a file. The File menu has a line for it too, and so has the right button on a sketch in the list."
+show = "data.new"
+
+[[step]]
+say = "Now you. Press the plus. Choose Text, leave the name as it is, and press Make it. This program is mine, so Liyab first keeps it as a sketch of yours. Then the folder has a place to lie."
+show = "data.new"
+check = "did:chose data-made"
+do = "Press the plus beside the name of the sketch, choose Text, and press Make it."
+
+[[step]]
+say = "The file is open, and over it stands a row of tabs: the sketch first, and then every file beside it. A click goes from one to the other. The folder is named after the sketch, with data behind it."
+show = "data.tabs"
+
+[[step]]
+say = "Type a line or two into it, whatever you like. There is nothing to save here: what you type is kept by itself, a moment after you stop. Then press Put it into the sketch."
+show = "data.put-in"
+check = "did:chose data-put-in"
+do = "Type a few words into the file, then press Put it into the sketch."
+
+[[step]]
+say = "The sketch is in front again, and one line is new. include_str is a word of Rust itself. While the sketch is built, the compiler opens that file and puts the whole text there. The two dots mean one folder up, and from there the way goes on into data."
+show = "editor"
+
+[[step]]
+say = "The name is in capitals, because it is a constant: a text that is there from the start and stays as it is. Now use it. Under the line that toggles the light, write a line that prints it, and press Verify."
+show = "editor"
+check = "built:println!(\"{}\", NOTES_TXT)"
+do = "Write println!(\"{}\", NOTES_TXT); inside the loop, and press Verify."
+
+[[step]]
+say = "It builds, and the words are a part of the program now. Nothing has to be copied to the board besides it. On other systems the files go into a small file system on the chip with a second upload, and a board whose file system is empty shows nothing. Here nothing can be forgotten."
+show = "editor"
+
+[[step]]
+say = "And when a file is missing? Then the sketch does not build, and I tell you which file it looked for. That is better than a board that stays silent."
+show = "tab.problems"
+
+[[step]]
+say = "A picture can lie there too, or any file you have already. Show the data folder, in the File menu, opens the folder. Put the file in, and its tab appears. The sketch takes such a file in as bytes, with include_bytes."
+show = "menu.panel"
+act = "menu file"
+
+[[step]]
+say = "All of it has to fit into the flash memory of the chip, together with the program. A web page is a few thousand letters, and there is room for many. A photograph from a phone is a thousand times that."
+show = "editor"
+
+[[step]]
+say = "The right button on a tab gives the file another name, puts its line into the sketch, or deletes it. Deleting puts it into the Recycle Bin, like a sketch."
+show = "data.tabs"
+
+[step.quiz]
+ask = "When is the text of the file read?"
+choices = ["While the sketch is built", "When the board starts", "Every time the program prints it"]
+right = 0
+why = "The compiler reads it and puts it into the program. The board never sees a file."
+
+[code.main]
+kit = """
+//! A light, and soon the words of a file. Any board will do.
+
+#![no_std]
+#![no_main]
+
+use liyab::prelude::*;
+
+#[entry]
+fn main() -> ! {
+    let mut board = Board::start();
+    loop {
+        board.led.toggle();
+        wait_ms(1000);
+    }
+}
+"""

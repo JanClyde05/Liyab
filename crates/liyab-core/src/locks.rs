@@ -49,11 +49,17 @@ const MARK_NOTE: &str = "# Cargo.lock in this folder began as the versions Liyab
 ///   `embassy-rp`) asks for 1.3: the RP2040 lock file keeps `az` 1.2.1 and `fixed` 1.29.0,
 ///   which takes 1.2, as every RP2040 build did until 19 December.
 ///
+/// The third is no fault. When `postcard` came to the shelf on 24 December, the crate under it
+/// brought `thiserror` 2.0.24 along. The ESP set stays with 2.0.21, which it takes as well and
+/// which every build for an ESP32 was checked with.
+///
 /// `liyab-check seed-locks` merges with these as it does with the versions the manifests pin.
 pub const HELD: &[(&str, &str)] = &[
     ("az", "1.2.1"),
     ("fixed", "1.29.0"),
     ("maybe-async-cfg", "0.2.4"),
+    ("thiserror", "2.0.21"),
+    ("thiserror-impl", "2.0.21"),
 ];
 
 /// The lock file of a set of crates.

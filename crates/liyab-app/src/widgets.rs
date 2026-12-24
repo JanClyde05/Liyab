@@ -198,6 +198,33 @@ impl<'a> MenuLine<'a> {
 /// How high a line of a menu is.
 pub const MENU_LINE: f32 = 27.0;
 
+/// One of a few things to choose from: a row across, with a picture on a tile, its words over as
+/// many lines as they need, and an arrow that says it leads somewhere.
+pub fn pick_row(ui: &mut Ui, icon: Icon, tint: Color32, text: &str) -> Response {
+    const LEFT: f32 = 40.0;
+    let width = ui.available_width();
+    let galley = ui.fonts(|fonts| fonts.layout(text.to_owned(), theme::medium(12.5), theme::TEXT, (width - LEFT - 26.0).max(40.0)));
+    let (rect, response) = ui.allocate_exact_size(vec2(width, (galley.size().y + 16.0).max(36.0)), Sense::click());
+    if ui.is_rect_visible(rect) {
+        let hot = ui.ctx().animate_bool_with_time(response.id.with("hot"), response.hovered(), 0.1);
+        let painter = ui.painter();
+        let ground = theme::mix(theme::PANEL_RAISED, theme::PANEL_HOVER, hot);
+        let edge = theme::mix(theme::BORDER, tint, 0.65 * hot);
+        painter.rect(rect, theme::radius(9), ground, Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+        let tile = Rect::from_center_size(pos2(rect.left() + 20.0, rect.center().y), vec2(24.0, 24.0));
+        painter.rect_filled(tile, theme::radius(7), theme::with_alpha(tint, 0.13 + 0.07 * hot));
+        icons::paint(painter, tile.shrink(6.0), icon, tint);
+        painter.galley(pos2(rect.left() + LEFT, rect.center().y - galley.size().y / 2.0), galley, theme::TEXT);
+        icons::paint(
+            painter,
+            Rect::from_center_size(pos2(rect.right() - 13.0 + 2.0 * hot, rect.center().y), vec2(11.0, 11.0)),
+            Icon::ChevronRight,
+            theme::mix(theme::TEXT_FAINT, tint, hot),
+        );
+    }
+    response.on_hover_cursor(CursorIcon::PointingHand)
+}
+
 pub fn menu_line(ui: &mut Ui, line: MenuLine<'_>) -> Response {
     let (rect, response) = ui.allocate_exact_size(
         vec2(ui.available_width(), MENU_LINE),
@@ -318,6 +345,15 @@ pub struct Entry<'a> {
     pub calm: bool,
 }
 
+/// The side of the tile an entry of a list has its picture on, and where its words begin.
+const TILE: f32 = 30.0;
+const BESIDE_THE_TILE: f32 = 6.0 + TILE + 10.0;
+
+/// Whether the small words of an entry fit on one line, with `right_room` kept free at its right.
+pub fn fits_in_an_entry(ui: &Ui, under: &str, right_room: f32) -> bool {
+    text_width(ui, under, theme::body(11.5)) + 1.0 <= ui.available_width() - BESIDE_THE_TILE - 8.0 - right_room
+}
+
 /// Lays out a few lines of words that end in three dots where there are more.
 fn few_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32, rows: usize) -> std::sync::Arc<egui::Galley> {
     let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, width.max(24.0));
@@ -327,9 +363,8 @@ fn few_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32, rows
 }
 
 pub fn entry(ui: &mut Ui, entry: Entry<'_>) -> Response {
-    const TILE: f32 = 30.0;
     let width = ui.available_width();
-    let left = 6.0 + TILE + 10.0;
+    let left = BESIDE_THE_TILE;
     let wrap = (width - left - 8.0 - entry.right_room).max(40.0);
     let ink = if entry.enabled {
         theme::TEXT

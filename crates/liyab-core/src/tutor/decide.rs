@@ -1,0 +1,730 @@
+//! Round 20: which note answers a question, how sure that is, and what she does with that.
+//!
+//! Until now a note was said when its words fitted and one question it declares came within 0.82 of
+//! what was asked. Two marks, each a yes or a no. On questions about the course that let one in seven
+//! through, and nearly nine in ten of those answers helped; the other six were turned away, and for
+//! four of them she had a note that would have helped.
+//!
+//! Here every sign counts for as much as it is worth. A language model graded more than a hundred
+//! thousand pairs of a question and a note, and its grades were set against 628 graded by hand
+//! (knowledge distillation: the large model is the teacher, and what runs here learns from its
+//! grades). From those pairs a small net learned how 35 measurements of a question and a note go
+//! together: 32 units, twelve hundred numbers. It gives the probability that the note helps. A
+//! straight line through the same measurements was nearly as good and served first; what the net
+//! adds is that a sign may count for less when another speaks against it. She then has three
+//! replies and not two:
+//!
+//! - sure: she says the note;
+//! - fairly sure: she asks which of up to three notes is meant;
+//! - neither: she says that she has no note on it, with what is nearest.
+//!
+//! The study is `docs/research/31-lia-weighs-the-signs.md`. The weights are `training/decide.json`,
+//! the graded questions `training/taught.tsv`.
+
+use super::*;
+use crate::sense::{self, Taught};
+use serde::Deserialize;
+
+/// How many notes are weighed: the first by their words, by the questions they declare, and by what
+/// they say.
+const BY_WORDS: usize = 12;
+const BY_MEANING: usize = 8;
+
+/// How surely a grade says that a note helps, and that it does not.
+const HELPS: f32 = 0.84;
+const DOES_NOT: f32 = 0.2;
+/// The nearness of a question that is not there.
+const FAR: f32 = 0.2;
+/// From here on a question is one that a note declares, but for a mark or the size of a letter. The
+/// pairs the rule was fitted on hold none of these, and the note is as sure as a note can be.
+const DECLARED_ITSELF: f32 = 0.985;
+const AS_SURE_AS_CAN_BE: f32 = 0.97;
+
+/// What a question is, worked out once for all the notes it is held against.
+pub(super) struct Asked<'a> {
+    pub model: &'a Model,
+    /// Its words, with the slips of the keys put right.
+    pub mended: BTreeSet<String>,
+    /// Every word in order, in small letters.
+    pub words: Vec<String>,
+    pub fits: Vec<Fit>,
+    /// The question as it is read, with the slips put right.
+    read_as: String,
+    wanted: Option<Wanted>,
+    board: &'a Board,
+}
+
+impl<'a> Asked<'a> {
+    pub fn of(question: &str, board: &'a Board) -> Asked<'a> {
+        let model = model();
+        let original = terms(&join_hyphens(question));
+        let read_as = mended_text(model, question);
+        let mended = terms(&join_hyphens(&read_as));
+        let fits = model.fits(&mended, &original);
+        Asked {
+            model,
+            fits,
+            mended,
+            words: words_of(question),
+            read_as,
+            wanted: wanted_number(question),
+            board,
+        }
+    }
+
+    /// What the rules of the earlier rounds hold against a note: that it leaves out a telling
+    /// word, or every thing that is named; does not take up the frame of the question; is about
+    /// one thing that is not named; is a recipe where a fault is told of; gives no number where
+    /// one is asked for.
+    pub fn against(&self, note: &Note) -> [bool; 6] {
+        let shown = figures_shown(note, &self.words, self.board);
+        [
+            self.model.leaves_out(&self.mended, note),
+            !self.model.things_left_out(&self.mended, &self.model.spoken(note)).is_empty(),
+            !frames_answered(self.model, &self.mended, &self.words, note),
+            !names_subject(&self.words, note),
+            !recipe_answers_fault(&self.words, note),
+            !gives_wanted(self.wanted, &self.words, &note.id, &format!("{} {shown}", note.say)),
+        ]
+    }
+}
+
+/// The net that weighs the measurements, and where the three replies begin.
+#[derive(Deserialize)]
+struct Rule {
+    names: Vec<String>,
+    /// The middle and the spread of each measurement over the pairs it learned from.
+    middle: Vec<f32>,
+    spread: Vec<f32>,
+    /// What every unit makes of the measurements, a row for each, and what it adds by itself.
+    units: Vec<Vec<f32>>,
+    unit_bias: Vec<f32>,
+    /// What the units are worth.
+    worth: Vec<f32>,
+    bias: f32,
+    /// How quickly a graded question counts for less the further it is away.
+    kernel: f32,
+    /// From here on she says the note.
+    sure: f32,
+    /// From here on she asks which one is meant.
+    fair: f32,
+    /// What a note needs to be offered beside another.
+    offered: f32,
+}
+
+/// The measurements, in the order of the rule. The first 24 speak of a question and a note, and the
+/// rest of how that note stands among the others, and of what was graded beside the question.
+const NAMES: [&str; 35] = [
+    "declared", "declared_margin", "declared_top3", "note_text", "note_text_margin", "yes", "no", "yes_minus_no",
+    "evidence", "evidence_weight", "words_score", "covers", "words_margin", "first_by_words", "against_0", "against_1",
+    "against_2", "against_3", "against_4", "against_5", "why_and_recipe", "recipe", "told_of", "word_count",
+    "yes_margin", "evidence_margin", "evidence_narrow", "evidence_wide", "helped_near", "not_helped_near",
+    "nearest_taught", "best_evidence", "place_by_evidence", "place_by_declared", "place_by_text",
+];
+const MANY: usize = NAMES.len();
+/// Where the measurements stand that others are made from.
+const DECLARED: usize = 0;
+const NOTE_TEXT: usize = 3;
+const YES: usize = 5;
+const EVIDENCE: usize = 8;
+
+fn rule() -> &'static Rule {
+    static READ: OnceLock<Rule> = OnceLock::new();
+    READ.get_or_init(|| {
+        let rule: Rule = serde_json::from_str(include_str!("../../training/decide.json")).expect("training/decide.json");
+        assert_eq!(rule.names, NAMES, "the rule was fitted on other measurements");
+        rule
+    })
+}
+
+/// A note, and how probable it is that it helps with what was asked.
+#[derive(Clone, Copy)]
+pub(super) struct Weighed {
+    pub note: &'static Note,
+    pub helps: f32,
+}
+
+/// What she does with a question about something a note may be about.
+#[derive(Clone)]
+pub(super) enum Reply {
+    Say(&'static Note),
+    /// Which of these is meant? One to three notes, the most probable first.
+    AskBack(Vec<&'static Note>),
+    /// There is none, and these are the nearest.
+    Stop(Vec<&'static Note>),
+}
+
+/// The first and the second largest number, and where the first stands.
+fn two_largest(numbers: &[f32]) -> (usize, f32, f32) {
+    let mut found = (0, f32::NEG_INFINITY, f32::NEG_INFINITY);
+    for (at, &number) in numbers.iter().enumerate() {
+        if number > found.1 {
+            found = (at, number, found.1);
+        } else if number > found.2 {
+            found.2 = number;
+        }
+    }
+    found
+}
+
+/// The places of the largest numbers, the largest first.
+fn largest(numbers: &[f32], most: usize) -> Vec<usize> {
+    let mut places: Vec<usize> = (0..numbers.len()).collect();
+    places.sort_by(|one, other| numbers[*other].total_cmp(&numbers[*one]).then(one.cmp(other)));
+    places.truncate(most);
+    places
+}
+
+/// The notes by their ids: where each stands in what was learned.
+fn place_of(taught: &'static Taught, note: &str) -> Option<usize> {
+    static PLACES: OnceLock<BTreeMap<&'static str, usize>> = OnceLock::new();
+    PLACES
+        .get_or_init(|| taught.notes.iter().enumerate().map(|(at, id)| (id.as_str(), at)).collect())
+        .get(note)
+        .copied()
+}
+
+/// How near the questions each note declares are: the nearest one, and the middle of the nearest
+/// three.
+fn declared_nearness(taught: &'static Taught, declared: &sense::Declared, asked: &[f32]) -> (Vec<f32>, Vec<f32>) {
+    let mut three = vec![[f32::NEG_INFINITY; 3]; taught.notes.len()];
+    for (index, near) in declared.nearness_of_each(asked).into_iter().enumerate() {
+        let Some(at) = place_of(taught, declared.owner(index)) else {
+            continue;
+        };
+        let best = &mut three[at];
+        if near > best[0] {
+            *best = [near, best[0], best[1]];
+        } else if near > best[1] {
+            *best = [best[0], near, best[1]];
+        } else if near > best[2] {
+            best[2] = near;
+        }
+    }
+    let first = three.iter().map(|best| if best[0].is_finite() { best[0] } else { -1.0 }).collect();
+    let middle = three
+        .iter()
+        .map(|best| {
+            let there: Vec<f32> = best.iter().copied().filter(|near| near.is_finite()).collect();
+            if there.is_empty() {
+                0.0
+            } else {
+                there.iter().sum::<f32>() / there.len() as f32
+            }
+        })
+        .collect();
+    (first, middle)
+}
+
+/// What the graded questions beside this one say of a note: the nearest it helped with, the nearest
+/// it did not, and what all of them come to, each counting for less the further it is away.
+struct Beside {
+    yes: f32,
+    no: f32,
+    evidence: f32,
+    weight: f32,
+    narrow: f32,
+    wide: f32,
+    helped: u32,
+    not_helped: u32,
+}
+
+impl Beside {
+    /// From here on a graded question lies near.
+    const NEAR: f32 = 0.6;
+
+    fn of(grades: &[(usize, f32)], to_graded: &[f32], kernel: f32) -> Beside {
+        let mut beside = Beside {
+            yes: FAR,
+            no: FAR,
+            evidence: 0.0,
+            weight: 0.0,
+            narrow: 0.0,
+            wide: 0.0,
+            helped: 0,
+            not_helped: 0,
+        };
+        // The same three times, over a narrow, a middle and a wide circle.
+        let mut sums = [(0.0f32, 0.0f32); 3];
+        for &(question, value) in grades {
+            let near = to_graded[question];
+            if value >= HELPS {
+                beside.yes = beside.yes.max(near);
+                beside.helped += u32::from(near > Self::NEAR);
+            } else if value <= DOES_NOT {
+                beside.no = beside.no.max(near);
+                beside.not_helped += u32::from(near > Self::NEAR);
+            }
+            for (sum, width) in sums.iter_mut().zip([kernel / 2.0, kernel, kernel * 2.5]) {
+                let weight = ((near - 1.0) / width).exp();
+                sum.0 += weight * (value - 0.4);
+                sum.1 += weight;
+            }
+        }
+        let [narrow, middle, wide] = sums.map(|(sum, total)| sum / (total + 1e-3));
+        (beside.narrow, beside.evidence, beside.wide) = (narrow, middle, wide);
+        beside.weight = (1000.0 * sums[1].1).ln_1p();
+        beside
+    }
+}
+
+/// What a question asks about when it only asks what a thing is: `servo` for "what is a servo?" and
+/// for "explain servos". Each word is brought to the form the router knows it by.
+fn only_names(words: &[String]) -> Option<String> {
+    const ASKS: &[&[&str]] = &[
+        &["what", "is", "meant", "by"],
+        &["what", "do", "you", "mean", "by"],
+        &["what", "is"],
+        &["what", "are"],
+        &["what", "s"],
+        &["whats"],
+        &["what", "does"],
+        &["what", "do"],
+        &["what"],
+        &["explain", "what", "is"],
+        &["explain"],
+        &["define"],
+        &["describe"],
+        &["tell", "me", "about"],
+        &["meaning", "of"],
+        &["the", "meaning", "of"],
+    ];
+    const ENDS: &[&[&str]] = &[&["stand", "for"], &["mean"], &["means"], &["exactly"], &["in", "rust"], &["again"], &["actually"]];
+    let is = |words: &[String], these: &[&str]| words.len() == these.len() && words.iter().zip(these).all(|(one, other)| one == other);
+    let start = ASKS.iter().filter(|frame| words.get(..frame.len()).is_some_and(|begin| is(begin, frame))).map(|frame| frame.len()).max()?;
+    let mut rest = &words[start..];
+    while let Some(end) = ENDS.iter().find(|end| rest.len() > end.len() && is(&rest[rest.len() - end.len()..], end)) {
+        rest = &rest[..rest.len() - end.len()];
+    }
+    named_by(rest)
+}
+
+/// A name as it is looked up: its words without an article before them, each in the form the router
+/// knows it by. Nothing for one that is too long to be a name.
+fn named_by(words: &[String]) -> Option<String> {
+    let words = match words {
+        [first, rest @ ..] if ["a", "an", "the"].contains(&first.as_str()) && !rest.is_empty() => rest,
+        _ => words,
+    };
+    (1..=4).contains(&words.len()).then(|| words.iter().map(|word| crate::tutor::stem(word)).collect::<Vec<_>>().join(" "))
+}
+
+/// The notes that are asked for by a name, by one of the ways they say that they are: "servo". A
+/// recipe is not what somebody wants who asks what a thing is.
+fn asked_by_name(words: &[String]) -> &'static [&'static Note] {
+    static NAMES: OnceLock<BTreeMap<String, Vec<&'static Note>>> = OnceLock::new();
+    let names = NAMES.get_or_init(|| {
+        let mut names: BTreeMap<String, Vec<&'static Note>> = BTreeMap::new();
+        for note in answers::all().iter().filter(|note| !note.put) {
+            for way in note.ask.split('|') {
+                let Some(name) = named_by(&words_of(way)) else { continue };
+                let notes = names.entry(name).or_default();
+                if !notes.iter().any(|other| other.id == note.id) {
+                    notes.push(note);
+                }
+            }
+        }
+        names
+    });
+    only_names(words).and_then(|name| names.get(&name)).map_or(&[], Vec::as_slice)
+}
+
+/// Every note that may answer, with the measurements of the question and the note.
+fn measured(asked: &Asked) -> Vec<(&'static Note, [f32; MANY])> {
+    let (Some(taught), Some((encoder, declared))) = (sense::taught(), sense_ready()) else {
+        return Vec::new();
+    };
+    let vector = encoder.embed(&asked.read_as);
+    let (near, top3) = declared_nearness(taught, declared, &vector);
+    let says = taught.nearness_of_notes(&vector);
+    let to_graded = taught.nearness_of_questions(&vector);
+    let ranked: Vec<(&'static Note, f32, f32)> = asked
+        .fits
+        .iter()
+        .filter_map(|fit| match fit.intent {
+            Intent::Note(note) => Some((note, fit.score, fit.covers)),
+            _ => None,
+        })
+        .collect();
+    let mut chosen: Vec<&'static Note> = Vec::new();
+    let by_words = ranked.iter().take(BY_WORDS).map(|(note, _, _)| *note);
+    let by_meaning = largest(&near, BY_MEANING).into_iter().chain(largest(&says, BY_MEANING));
+    let by_meaning = by_meaning.filter_map(|at| answers::find(&taught.notes[at]));
+    for note in by_words.chain(by_meaning).chain(asked_by_name(&asked.words).iter().copied()) {
+        if !chosen.iter().any(|other| other.id == note.id) {
+            chosen.push(note);
+        }
+    }
+    let of_words = |note: &Note| ranked.iter().position(|(other, _, _)| other.id == note.id);
+    let scores: Vec<f32> = chosen.iter().map(|note| of_words(note).map_or(0.0, |at| ranked[at].1)).collect();
+    let (_, best_words, next_words) = two_largest(&scores);
+    let (nearest, first_near, next_near) = two_largest(&near);
+    let (nearest_text, first_text, next_text) = two_largest(&says);
+    let is_why = asks_why(&asked.read_as);
+    let tells = !told_of(&asked.read_as).is_empty();
+    let kernel = rule().kernel;
+    let nearest_graded = to_graded.iter().copied().fold(-1.0, f32::max);
+    let mark = |yes: bool| f32::from(u8::from(yes));
+    let mut out: Vec<(&'static Note, [f32; MANY])> = Vec::new();
+    for note in chosen {
+        let Some(at) = place_of(taught, &note.id) else {
+            continue;
+        };
+        let place = of_words(note);
+        let (score, covers) = place.map_or((0.0, 0.0), |place| (ranked[place].1, ranked[place].2));
+        let other_words = if score == best_words { next_words.max(0.0) } else { best_words };
+        let beside = Beside::of(taught.grades(at), &to_graded, kernel);
+        let against = asked.against(note).map(mark);
+        out.push((
+            note,
+            [
+                near[at],
+                near[at] - if nearest == at { next_near } else { first_near },
+                top3[at],
+                says[at],
+                says[at] - if nearest_text == at { next_text } else { first_text },
+                beside.yes,
+                beside.no,
+                beside.yes - beside.no,
+                beside.evidence,
+                beside.weight,
+                score,
+                covers,
+                score - other_words,
+                mark(place == Some(0)),
+                against[0],
+                against[1],
+                against[2],
+                against[3],
+                against[4],
+                against[5],
+                mark(is_why && note.put),
+                mark(note.put),
+                mark(tells),
+                (asked.mended.len() as f32).ln_1p(),
+                // These two and the last four are known when every note is measured.
+                0.0,
+                0.0,
+                beside.narrow,
+                beside.wide,
+                (beside.helped as f32).ln_1p(),
+                (beside.not_helped as f32).ln_1p(),
+                nearest_graded,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ],
+        ));
+    }
+    set_against_each_other(&mut out);
+    out
+}
+
+/// How each note stands among the others that may answer: how far it is ahead by what was graded,
+/// and how many are before it.
+fn set_against_each_other(notes: &mut [(&'static Note, [f32; MANY])]) {
+    for (from, margin) in [(YES, 24), (EVIDENCE, 25)] {
+        let numbers: Vec<f32> = notes.iter().map(|(_, measures)| measures[from]).collect();
+        let (_, first, second) = two_largest(&numbers);
+        let second = if second.is_finite() { second } else { first };
+        for (_, measures) in notes.iter_mut() {
+            measures[margin] = measures[from] - if measures[from] >= first { second } else { first };
+            if from == EVIDENCE {
+                measures[31] = first;
+            }
+        }
+    }
+    for (from, place) in [(EVIDENCE, 32), (DECLARED, 33), (NOTE_TEXT, 34)] {
+        let numbers: Vec<f32> = notes.iter().map(|(_, measures)| measures[from]).collect();
+        for (_, measures) in notes.iter_mut() {
+            let before = numbers.iter().filter(|other| **other > measures[from] + 1e-6).count();
+            measures[place] = (before as f32).ln_1p();
+        }
+    }
+}
+
+/// How probable it is that a note helps. A question that a note declares itself, or that only asks
+/// what the thing is the note is asked for by, is that note's: the pairs the net learned from hold
+/// none of these. Where two notes declare one question, the net says which comes first.
+fn probability(measures: &[f32; MANY], is_named: bool) -> f32 {
+    let helps = rule().helps(measures);
+    if is_named || measures[DECLARED] >= DECLARED_ITSELF {
+        AS_SURE_AS_CAN_BE + 0.02 * helps
+    } else {
+        helps.min(AS_SURE_AS_CAN_BE)
+    }
+}
+
+impl Rule {
+    /// How probable it is that a note helps, by its measurements.
+    fn helps(&self, measures: &[f32; MANY]) -> f32 {
+        // Each as so many spreads from the middle, and none so far that it speaks for all others.
+        let measures: Vec<f32> = measures
+            .iter()
+            .enumerate()
+            .map(|(at, measure)| ((measure - self.middle[at]) / self.spread[at]).clamp(-6.0, 6.0))
+            .collect();
+        let mut sum = self.bias;
+        for ((unit, bias), worth) in self.units.iter().zip(&self.unit_bias).zip(&self.worth) {
+            let inside: f32 = unit.iter().zip(&measures).map(|(weight, measure)| weight * measure).sum();
+            sum += worth * (inside + bias).max(0.0);
+        }
+        1.0 / (1.0 + (-sum).exp())
+    }
+}
+
+/// The notes that may answer, the most probable first. None in a Liyab without the encoder, or whose
+/// graded questions were read by another one.
+pub(super) fn weighed(asked: &Asked) -> Vec<Weighed> {
+    let named = asked_by_name(&asked.words);
+    let mut found: Vec<Weighed> = measured(asked)
+        .into_iter()
+        .map(|(note, measures)| {
+            let is_named = named.iter().any(|other| other.id == note.id);
+            Weighed { note, helps: probability(&measures, is_named) }
+        })
+        .collect();
+    found.sort_by(|one, other| other.helps.total_cmp(&one.helps).then_with(|| one.note.id.cmp(&other.note.id)));
+    found
+}
+
+/// What she does with them.
+pub(super) fn reply(found: &[Weighed]) -> Reply {
+    let rule = rule();
+    let nearest = |least: f32| -> Vec<&'static Note> {
+        found.iter().filter(|one| one.helps >= least).take(3).map(|one| one.note).collect()
+    };
+    match found {
+        [first, ..] if first.helps >= rule.sure => Reply::Say(first.note),
+        // Two at the least: one alone is no choice.
+        [first, others @ ..] if first.helps >= rule.fair => {
+            let second = others.first().map_or(first.helps, |second| second.helps);
+            Reply::AskBack(nearest(rule.offered.min(second)))
+        }
+        _ => Reply::Stop(nearest(0.0)),
+    }
+}
+
+/// What stands for a note in the numbers of the encoder: its title and what it says.
+fn as_read(note: &Note) -> String {
+    format!("{}. {}", note.title, note.say)
+}
+
+/// The notes with what stands for each, and the graded questions: what `answers/taught.bin` is made
+/// from.
+pub fn taught_texts() -> (Vec<(String, String)>, Vec<sense::Graded>) {
+    let notes = answers::all().iter().map(|note| (note.id.clone(), as_read(note))).collect();
+    (notes, sense::graded_of(include_str!("../../training/taught.tsv")))
+}
+
+/// For the study: what the words say of each of these notes, and of the twelve they find first; and
+/// what the rule makes of the question.
+pub fn study(question: &str, notes: &[String], board: &Board) -> serde_json::Value {
+    let in_english = taglish::in_english(question);
+    let read_as = mended_text(model(), &in_english);
+    let asked = Asked::of(&in_english, board);
+    let mut ranked: Vec<(&'static str, f32, f32)> = Vec::new();
+    for fit in &asked.fits {
+        if let Intent::Note(note) = fit.intent {
+            ranked.push((note.id.as_str(), fit.score, fit.covers));
+        }
+    }
+    let first_is_no_note = asked.fits.first().is_some_and(|fit| !matches!(fit.intent, Intent::Note(_)));
+    let mut wanted: Vec<&str> = notes.iter().map(String::as_str).collect();
+    for (id, _, _) in ranked.iter().take(BY_WORDS) {
+        if !wanted.contains(id) {
+            wanted.push(id);
+        }
+    }
+    let rows: Vec<serde_json::Value> = wanted
+        .into_iter()
+        .filter_map(answers::find)
+        .map(|note| {
+            let place = ranked.iter().position(|(id, _, _)| *id == note.id);
+            let (score, covers) = place.map_or((0.0, 0.0), |at| (ranked[at].1, ranked[at].2));
+            serde_json::json!([
+                note.id,
+                place.map_or(-1, |at| at as i64),
+                score,
+                covers,
+                asked.against(note).map(u8::from),
+                u8::from(note.put),
+            ])
+        })
+        .collect();
+    let named = asked_by_name(&asked.words);
+    let mut chosen: Vec<(f32, serde_json::Value)> = measured(&asked)
+        .into_iter()
+        .map(|(note, measures)| {
+            let helps = probability(&measures, named.iter().any(|other| other.id == note.id));
+            (helps, serde_json::json!([note.id, helps, measures.as_slice()]))
+        })
+        .collect();
+    chosen.sort_by(|one, other| other.0.total_cmp(&one.0));
+    let chosen: Vec<serde_json::Value> = chosen.into_iter().take(6).map(|(_, row)| row).collect();
+    serde_json::json!({
+        "question": question,
+        "read_as": read_as,
+        "words": asked.mended.len(),
+        "first_is_no_note": first_is_no_note,
+        "told_of": told_of(&read_as).len(),
+        "why": asks_why(&read_as),
+        "notes": rows,
+        "chosen": chosen,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_rule_is_whole_and_its_three_replies_follow_each_other() {
+        let rule = rule();
+        assert_eq!((rule.middle.len(), rule.spread.len()), (MANY, MANY));
+        assert!(!rule.units.is_empty() && rule.units.iter().all(|unit| unit.len() == MANY));
+        assert_eq!((rule.unit_bias.len(), rule.worth.len()), (rule.units.len(), rule.units.len()));
+        assert!(rule.spread.iter().all(|spread| *spread > 0.0) && rule.kernel > 0.0);
+        assert!(1.0 > rule.sure && rule.sure > rule.fair && rule.fair >= rule.offered && rule.offered > 0.0);
+        for (at, name) in [(DECLARED, "declared"), (NOTE_TEXT, "note_text"), (YES, "yes"), (EVIDENCE, "evidence")] {
+            assert_eq!(NAMES[at], name);
+        }
+    }
+
+    #[test]
+    fn what_speaks_for_a_note_makes_her_surer_of_it() {
+        // A question and a note as they are in the middle, and then with more that speaks for the
+        // note: a declared question that is nearer, and graded questions beside it that it helped.
+        let rule = rule();
+        let of = |changes: &[(&str, f32)]| {
+            let mut measures = [0.0; MANY];
+            for (at, measure) in measures.iter_mut().enumerate() {
+                let by = changes.iter().find(|(name, _)| *name == NAMES[at]).map_or(0.0, |(_, by)| *by);
+                *measure = rule.middle[at] + by * rule.spread[at];
+            }
+            rule.helps(&measures)
+        };
+        let middle = of(&[]);
+        assert!((0.1..0.9).contains(&middle), "{middle}");
+        for name in ["declared", "yes", "evidence", "note_text"] {
+            let (less, more) = (of(&[(name, -1.0)]), of(&[(name, 1.0)]));
+            assert!(more > less, "{name}: {less} and {more}");
+        }
+        let all = |by: f32| of(&[("declared", by), ("yes", by), ("evidence", by), ("note_text", by), ("yes_margin", by)]);
+        assert!(all(1.5) > 0.6 && all(-1.5) < 0.2, "{} and {}", all(1.5), all(-1.5));
+    }
+
+    #[test]
+    fn what_was_graded_beside_a_question_counts_by_how_near_it_is() {
+        let near = [0.95, 0.3, 0.7];
+        let helped = Beside::of(&[(0, 0.96), (1, 0.02)], &near, 0.04);
+        assert_eq!((helped.yes, helped.no, helped.helped, helped.not_helped), (0.95, 0.3, 1, 0));
+        assert!(helped.evidence > 0.5 && helped.narrow > 0.5 && helped.wide > 0.4, "{}", helped.evidence);
+        let did_not = Beside::of(&[(0, 0.02), (2, 0.96)], &near, 0.04);
+        assert!(did_not.evidence < -0.3 && did_not.yes == 0.7, "{}", did_not.evidence);
+        let nobody = Beside::of(&[], &near, 0.04);
+        assert_eq!((nobody.yes, nobody.no, nobody.evidence, nobody.weight), (FAR, FAR, 0.0, 0.0));
+    }
+
+    #[test]
+    fn the_numbers_of_what_was_taught_are_of_the_notes_and_the_grades_as_they_are() {
+        let Some(encoder) = sense::encoder() else { return };
+        let taught = sense::taught().expect("answers/taught.bin is made by this encoder: run liyab-check taught");
+        let (notes, graded) = taught_texts();
+        assert_eq!(taught.model, encoder.weights_sha256);
+        assert_eq!(
+            taught.texts,
+            sense::taught_sha256(&notes, &graded),
+            "the notes or training/taught.tsv changed: run liyab-check taught crates\\liyab-core\\answers\\taught.bin"
+        );
+        assert_eq!((taught.notes.len(), taught.questions()), (answers::all().len(), graded.len()));
+        assert!(taught.questions() >= 9000, "only {} graded questions", taught.questions());
+        // Work out one of each again.
+        for (says, near) in [(&notes[7].1, taught.nearness_of_notes(&encoder.embed(&notes[7].1))[7])] {
+            assert!(near > 0.999, "{says}: {near}");
+        }
+        let near = taught.nearness_of_questions(&encoder.embed(&graded[11].question))[11];
+        assert!(near > 0.999, "{}: {near}", graded[11].question);
+    }
+
+    #[test]
+    fn two_largest_and_the_largest_agree() {
+        assert_eq!(two_largest(&[0.2, 0.9, 0.5]), (1, 0.9, 0.5));
+        assert_eq!(two_largest(&[0.7]), (0, 0.7, f32::NEG_INFINITY));
+        assert_eq!(largest(&[0.2, 0.9, 0.5, 0.9], 3), [1, 3, 2]);
+    }
+
+    fn board() -> &'static Board {
+        crate::boards::find("esp32-c3-supermini").unwrap()
+    }
+
+    fn first(question: &str) -> (&'static str, f32) {
+        let question = taglish::in_english(question);
+        let found = weighed(&Asked::of(&question, board()));
+        (found[0].note.id.as_str(), found[0].helps)
+    }
+
+    #[test]
+    fn a_question_a_note_declares_is_answered_with_that_note() {
+        if sense::taught().is_none() {
+            return;
+        }
+        for note in answers::all().iter().step_by(23) {
+            let question = &note.points[0];
+            let (id, helps) = first(question);
+            let is_shared = answers::all().iter().filter(|other| other.points.contains(question)).count() > 1;
+            assert!(id == note.id || is_shared, "{question}: {id}, not {}", note.id);
+            assert!(helps >= rule().sure, "{question}: {helps}");
+        }
+    }
+
+    #[test]
+    fn a_question_that_only_asks_what_a_thing_is_is_told_from_others() {
+        let name = |question: &str| only_names(&words_of(question));
+        assert_eq!(name("What is a servo?"), name("explain servos"));
+        assert_eq!(name("what does PWM stand for"), name("what's pwm exactly?"));
+        assert_eq!(name("what is the never type in Rust"), name("explain the never type"));
+        assert_eq!(name("what are lifetimes").as_deref(), Some(crate::tutor::stem("lifetimes").as_str()));
+        // Something is asked of the thing here, and not what it is.
+        for question in ["how do I use a servo", "why is my servo hot", "servo", "what is the best way to drive a servo"] {
+            let named = name(question);
+            assert!(named.is_none() || named.as_deref() != name("what is a servo").as_deref(), "{question}: {named:?}");
+        }
+    }
+
+    #[test]
+    fn what_a_thing_is_is_said_at_once() {
+        if sense::taught().is_none() {
+            return;
+        }
+        for (question, id) in [
+            ("what is a servo?", "servo"),
+            ("what is an LED", "led"),
+            ("what's gps", "gps"),
+            ("explain ota", "ota"),
+            ("what are macros", "macros"),
+            ("what is u8", "integers"),
+            ("what does usb mean", "usb"),
+            ("ano yung module", "modules"),
+        ] {
+            let (found, helps) = first(question);
+            assert!(found == id && helps >= rule().sure, "{question}: {found} {helps}");
+        }
+    }
+
+    #[test]
+    fn a_question_in_taglish_finds_what_the_english_one_finds() {
+        if sense::taught().is_none() {
+            return;
+        }
+        for (taglish, english) in [
+            ("ano yung pwm", "what is pwm"),
+            ("bakit kailangan ng pull-up resistor sa i2c", "why does i2c need pull-up resistors"),
+            ("paano gumamit ng relay sa board", "how do I use a relay"),
+            ("ano pinagkaiba ng i2c at spi", "what is the difference between i2c and spi"),
+        ] {
+            assert_eq!(first(taglish).0, first(english).0, "{taglish}");
+        }
+    }
+}

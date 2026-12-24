@@ -26,6 +26,18 @@ expect ask Blinking a number of times
 shot scratch\shots\27-the-lines-in-the-sketch.png
 do undo
 wait 0.3
+# A recipe that makes a part, with the cursor in the loop: the part is made once, above it.
+ask how do I sweep a servo
+wait 0.6
+expect ask (these lines can be put in)
+goto 16
+wait 0.3
+do answer-put
+wait 0.5
+expect bar above the loop
+shot scratch\shots\27-the-part-above-the-loop.png
+do undo
+wait 0.3
 # What only explains is shown, and not put in.
 ask what is borrowing
 wait 0.5
@@ -67,7 +79,7 @@ expect ask milliamps is written milAmps
 ask meter.microAmps()
 wait 0.4
 expect ask meter.microAmps() -> Option<i32>
-ask how do I print all four bases?
+ask how do I print a number in all four bases?
 wait 0.6
 expect ask One number, four calculator keys
 expect ask dec(n), hex(n), bin(n), oct(n)

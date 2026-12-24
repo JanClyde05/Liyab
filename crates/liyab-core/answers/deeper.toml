@@ -1,0 +1,2267 @@
+# What students of the later shelves ask.
+#
+# Round 20: a judge read 4,146 course questions against every note, and for one in three
+# no note was a good answer. These notes are for what was missing: interrupts and tasks,
+# the compiler and its tools, the memory of a chip, single parts, the radio, and how a
+# program is built up. The form is that of the other files (see network.toml). The points
+# are written from the words of each note, never from a question somebody asked.
+
+# ---- interrupts, tasks and real time ----
+
+[[note]]
+id = "interrupt-write"
+title = "Writing an interrupt handler"
+ask = "write an interrupt handler|interrupt handler in rust|attach interrupt|attachInterrupt|isr in rust|button interrupt|gpio interrupt"
+points = [
+    "How do I write an interrupt handler in Rust?",
+    "How do I run a function when a pin changes?",
+    "What does #[handler] do on an ESP32?",
+    "What is the Rust way of attachInterrupt?",
+]
+say = "There are four steps. Write a function that takes nothing and gives nothing back, with the attribute handler above it. Hand that function to the driver of the pins. Tell the pin which event to listen for, such as a falling edge. And keep the pin in a static behind a mutex, so that the handler can reach it. The first thing the handler does is to clear the interrupt."
+more = '''
+// ESP32. BUTTON is a static Mutex<RefCell<Option<Input>>>.
+#[handler]
+fn pressed() {
+    critical_section::with(|cs| {
+        if let Some(button) = BUTTON.borrow_ref_mut(cs).as_mut() {
+            button.clear_interrupt();
+        }
+    });
+}
+
+// In main:
+let mut io = Io::new(peripherals.IO_MUX);
+io.set_interrupt_handler(pressed);
+button.listen(Event::FallingEdge);
+'''
+lesson = "a-button-by-interrupt"
+manner = "code"
+see = ["interrupt-flag", "driver-in-interrupt", "interrupt-silent", "interrupt-or-async"]
+
+[[note]]
+id = "interrupt-flag"
+title = "Clearing an interrupt"
+ask = "clear the interrupt|clear_interrupt|pending interrupt|interrupt flag|interrupt keeps firing|interrupt storm|handler runs again and again"
+points = [
+    "Why must a handler clear its interrupt?",
+    "What does it mean that an interrupt is pending?",
+    "Why does my interrupt handler run for ever?",
+    "What happens if I do not clear the interrupt flag?",
+]
+say = "The hardware raises a flag when an event happens, and the interrupt is pending for as long as that flag is up. If the handler does not take the flag down, the processor calls it again the moment it ends, and the main program never gets a turn: the board looks frozen. So clear the interrupt first, and then do the short work. With Embassy the driver clears it for you."
+lesson = "lab-irq-handler"
+manner = "warn"
+see = ["interrupt-write", "interrupt-silent", "interrupts"]
+
+[[note]]
+id = "interrupt-silent"
+title = "An interrupt that never comes"
+ask = "interrupt not firing|interrupt not working|interrupt never called|handler is not called|isr not triggered|interrupt does nothing"
+points = [
+    "Why does my interrupt never fire?",
+    "Why is my handler not called?",
+    "How do I test whether an interrupt arrives?",
+]
+say = "Check the chain in order. The pin must be an input with a pull-up or a pull-down, and it must listen for the edge that really happens: a button to ground gives a falling edge. The handler must be registered. And the driver must stay alive, because a pin that is dropped at the end of a function stops listening. Count in an atomic inside the handler and print the count in the loop: then you see whether it arrives at all."
+lesson = "lab-irq-handler"
+manner = "fix"
+see = ["interrupt-write", "interrupt-flag", "pull-up"]
+
+[[note]]
+id = "timer-interrupt"
+title = "An interrupt from a timer"
+ask = "timer interrupt|periodic interrupt|hardware timer interrupt|run a function every millisecond|timer isr|interrupt every second"
+points = [
+    "How do I make a timer interrupt?",
+    "How do I call a function at a fixed rate with a hardware timer?",
+    "Do I need a timer interrupt to blink a light?",
+]
+say = "A hardware timer can call a handler at a steady beat. Make a periodic timer, give it the handler, let it listen, and start it with the time between two calls. In the handler, clear the interrupt and do something short. For a light, a sensor or a screen you do not need this: the word every, or a Ticker in an async task, keeps the beat and is far easier. Take the interrupt when the beat must hold to a few microseconds."
+more = '''
+// ESP32. BEAT is a static Mutex<RefCell<Option<PeriodicTimer<'static, Blocking>>>>.
+let timg0 = TimerGroup::new(peripherals.TIMG0);
+let mut beat = PeriodicTimer::new(timg0.timer0);
+beat.set_interrupt_handler(on_beat);
+beat.listen();
+beat.start(Duration::from_millis(500)).unwrap();
+critical_section::with(|cs| BEAT.borrow_ref_mut(cs).replace(beat));
+'''
+lesson = "lab-interrupt-basics"
+manner = "time"
+see = ["ticker", "how-every", "interrupt-write"]
+
+[[note]]
+id = "jitter"
+title = "Jitter: a beat that is not even"
+ask = "jitter|timing is not exact|uneven timing|timing drifts|loop time varies|interval is not steady"
+points = [
+    "What is jitter?",
+    "Why is my timing not even?",
+    "How do I keep the beat of a loop exact?",
+    "How do I measure jitter?",
+]
+say = "Jitter is how much the moment of an event moves about from one time to the next. It comes from long handlers, from critical sections, and from tasks that work for long without waiting. A wait added after the work drifts besides, because the work takes time too. A Ticker makes up for that, and hardware such as PWM or DMA keeps the beat without the processor. To measure it, switch a pin at each turn and look with a logic analyser."
+lesson = "lab-critical-duration"
+manner = "time"
+see = ["ticker", "deadline", "oscilloscope"]
+
+[[note]]
+id = "interrupt-or-async"
+title = "An interrupt or an async task?"
+ask = "interrupt or async|interrupts vs async|handler or task|do i need interrupts with embassy|async instead of interrupts"
+points = [
+    "Should I use an interrupt or an async task?",
+    "Does Embassy use interrupts?",
+    "When do I still need a handler of my own?",
+]
+say = "Begin with the async task. When a task waits for a pin with Embassy, the driver uses an interrupt underneath: its handler is already written, and it wakes your task. So you get the quick reaction without sharing anything by hand. Write a handler of your own only when something must happen within a few microseconds. Keep it short, and let it wake a task through a Signal that does the rest."
+lesson = "async-pins"
+manner = "idea"
+see = ["interrupts", "async", "interrupt-write"]
+
+[[note]]
+id = "driver-in-interrupt"
+title = "Why Mutex, RefCell and Option together"
+ask = "mutex refcell option|Mutex<RefCell<Option|share a driver with an interrupt|peripheral in interrupt handler|global peripheral|why so many wrappers"
+points = [
+    "Why do I need Mutex, RefCell and Option to share a pin with a handler?",
+    "How do I use a driver inside an interrupt handler?",
+    "How do I report an error from a handler?",
+]
+say = "Each of the three has one job. Option is there because the static exists before the driver is made, so it begins with nothing in it. RefCell lets you change what is inside a static. Mutex, the one of the crate critical section, lets you in only while interrupts are held off, so the handler and the main program never meet there. A handler cannot return an error: let it set an atomic flag, and let main look at the flag."
+more = '''
+static LED: Mutex<RefCell<Option<Output>>> = Mutex::new(RefCell::new(None));
+static FAILED: AtomicBool = AtomicBool::new(false);
+'''
+lesson = "lab-shared-cell"
+manner = "code"
+see = ["interrupt-write", "critical-or-atomic", "static-mut"]
+
+[[note]]
+id = "critical-or-atomic"
+title = "A critical section or an atomic?"
+ask = "critical section or atomic|atomic vs mutex|when to use atomics|share a counter with an interrupt|fetch_add missing"
+points = [
+    "When do I use an atomic and when a critical section?",
+    "How do I share one number with an interrupt?",
+    "Why does fetch_add not exist on my chip?",
+]
+say = "For one small value, such as a flag or a counter, take an atomic: it is read or written in one step, and interrupts stay on. For several values that belong together, or for a driver, take a critical section, so that nobody sees them half changed. The processors of the RP2040 and the ESP32-C3 can load and store an atomic, but they have no single step that adds to one. The crate portable-atomic fills that in."
+lesson = "lab-atomic-event"
+manner = "code"
+see = ["interrupts-held-off", "driver-in-interrupt", "lock-free"]
+
+[[note]]
+id = "lock-free"
+title = "A queue without locks"
+ask = "lock free queue|spsc|single producer single consumer|ring buffer|circular buffer|queue between interrupt and main"
+points = [
+    "What is a lock-free queue?",
+    "What is a ring buffer?",
+    "How do I pass bytes from an interrupt to main without losing any?",
+    "Why does a heapless queue hold one less than I asked for?",
+]
+say = "A ring buffer is a fixed row of places with a mark where to write and a mark where to read, and both go round. If only one side writes and only one side reads, neither needs a lock. That is a single producer, single consumer queue, and heapless has one. Split it, give one half to the handler and the other to main. One place always stays free, so a queue of sixteen holds fifteen. When it is full, enqueue gives the value back."
+more = '''
+use heapless::spsc::Queue;
+
+let mut queue: Queue<u8, 16> = Queue::new();
+let (mut giver, mut taker) = queue.split();
+giver.enqueue(7).ok();
+while let Some(byte) = taker.dequeue() {
+    println!("{}", byte);
+}
+'''
+lesson = "lab-queue-order"
+manner = "code"
+see = ["heapless", "channels", "critical-or-atomic"]
+
+[[note]]
+id = "rtic"
+title = "RTIC and Embassy"
+ask = "rtic|rtic vs embassy|real-time interrupt-driven concurrency|embassy or rtic|rtic framework"
+points = [
+    "What is RTIC?",
+    "How does RTIC differ from Embassy?",
+    "Should I take RTIC or Embassy?",
+]
+say = "RTIC builds a program out of interrupts: each task has a priority, and a more urgent one breaks into a less urgent one. Who may touch which value is worked out when you build, so tasks cannot lock one another for ever. Embassy builds a program out of async tasks that give way when they wait. Embassy is easier to begin with, and it is what the async lessons here use. RTIC suits work with hard deadlines."
+lesson = "lab-rtic-vs-emb"
+manner = "idea"
+see = ["embassy-or-hal", "priorities", "cooperative"]
+
+[[note]]
+id = "priorities"
+title = "Interrupt priorities"
+ask = "interrupt priority|priorities|nvic priority|which interrupt goes first|nested interrupts|urgent interrupt|interrupt executor"
+points = [
+    "What is an interrupt priority?",
+    "Can one interrupt break into another?",
+    "How do I give a task a higher priority in Embassy?",
+]
+say = "Every interrupt has a priority. A more urgent one breaks into the handler of a less urgent one, and one of the same priority waits its turn. On ARM chips the smaller number is the more urgent, on an ESP32 the larger one. All tasks of one Embassy executor count the same. For a task that must come first, run a second executor inside an interrupt: its tasks break into all the others."
+lesson = "lab-executor-priority"
+manner = "chip"
+see = ["interrupts", "cooperative", "deadline"]
+
+[[note]]
+id = "cooperative"
+title = "Cooperative and preemptive"
+ask = "cooperative multitasking|preemptive multitasking|cooperative vs preemptive|preemption|rtos scheduler"
+points = [
+    "What is the difference between cooperative and preemptive multitasking?",
+    "Is Embassy cooperative or preemptive?",
+    "Can one Embassy task interrupt another?",
+]
+say = "In a cooperative system a task runs until it waits, and only then does another get its turn. In a preemptive one the system may stop a task at any moment to run a more urgent one. Embassy is cooperative, while FreeRTOS and RTIC are preemptive. Cooperative is simpler: between two awaits no other task changes your values. The price is that one task which never waits holds up all the others."
+lesson = "lab-executor"
+manner = "idea"
+see = ["blocking", "priorities", "executor"]
+
+[[note]]
+id = "priority-inversion"
+title = "Priority inversion"
+ask = "priority inversion|priority inheritance|mars pathfinder|high priority task waits for low priority|blocked by a low priority task"
+points = [
+    "What is priority inversion?",
+    "What is priority inheritance?",
+    "How do I avoid priority inversion?",
+]
+say = "An urgent task waits for a lock that a slow task holds, and a middling task keeps the slow one from running. So the urgent task really waits for the middling one, which has nothing to do with it. That is priority inversion, and in 1997 it restarted the Pathfinder probe on Mars. The cure is inheritance: whoever holds the lock borrows the priority of whoever waits for it. And hold every lock for a short time only."
+lesson = "lab-priority-inversion"
+manner = "warn"
+see = ["priorities", "mutex-hang", "cooperative"]
+
+[[note]]
+id = "deadline"
+title = "Deadlines and the worst case"
+ask = "deadline|hard real time|real time system|worst case execution time|wcet|soft real time|react in time"
+points = [
+    "What is a real-time system?",
+    "What is the difference between hard and soft real time?",
+    "How do I know that my program meets its deadline?",
+    "What is worst-case execution time?",
+]
+say = "Real time does not mean fast. It means that the answer comes before a given moment, every time. If one late answer is a failure it is hard real time, and if it is only a nuisance, soft. Work out the worst case: your own longest work, plus the longest that anything else can hold you up. Switch a pin on at the start and off at the end, and measure it for a long time. The longest you saw is not the longest there is, so leave room."
+lesson = "lab-deadline"
+manner = "time"
+see = ["jitter", "priorities", "how-measure-time"]
+
+[[note]]
+id = "task-count"
+title = "How many tasks"
+ask = "how many tasks|too many tasks|maximum number of tasks|pool_size|spawn the same task twice|spawn error|spawner busy"
+points = [
+    "How many tasks can I run with Embassy?",
+    "How do I spawn the same task more than once?",
+    "What does pool_size mean?",
+]
+say = "There is no fixed limit: the room for every task is set aside in RAM when you build, so the RAM decides. A small task takes some tens to some hundreds of bytes. Each task function has room for one copy of itself. To run the same one several times, say how many with pool size in its attribute. If you spawn more than there is room for, you get an error and not a crash."
+more = '''
+#[embassy_executor::task(pool_size = 3)]
+async fn blink(mut led: Output<'static>, pause: Duration) {
+    loop {
+        led.toggle();
+        Timer::after(pause).await;
+    }
+}
+'''
+lesson = "lab-future-size"
+manner = "count"
+see = ["task-memory", "executor", "task-argument"]
+
+[[note]]
+id = "task-memory"
+title = "How much memory a task takes"
+ask = "task memory|task stack size|stack of a task|ram per task|future size|async memory use|how much ram does a task use"
+points = [
+    "How much memory does an async task take?",
+    "Does an Embassy task have a stack of its own?",
+    "How do I see the size of a future?",
+]
+say = "An async task has no stack of its own. It keeps only what must live across an await, in a place set aside when you build, and all tasks share the one stack while they run. So a big array that is still needed after an await makes the task big. Make it smaller, or put it in a block that ends before the await. The function size of val in core mem gives the size of a future in bytes."
+more = '''
+let work = read_sensor();   // an async function: a future, not started yet
+println!("{} bytes", core::mem::size_of_val(&work));
+'''
+lesson = "lab-future-size"
+manner = "count"
+see = ["task-count", "stack-size", "future"]
+
+[[note]]
+id = "forgotten-await"
+title = "A forgotten await"
+ask = "forgot await|unused implementer of future|futures do nothing unless you await|async function does nothing|missing await|timer does not wait"
+points = [
+    "What does futures do nothing unless you await or poll them mean?",
+    "Why does my async function do nothing?",
+    "Why does Timer::after not wait?",
+]
+say = "Calling an async function does not run it. It only makes a future, which is a plan of the work, and the work starts when you write dot await after it. Without that the line does nothing at all, and the compiler warns: futures do nothing unless you await or poll them. So a timer, a send and a read all need their dot await. Look for that warning first when an async line seems to be skipped."
+more = '''
+Timer::after(Duration::from_millis(500));         // a plan: nothing waits
+Timer::after(Duration::from_millis(500)).await;   // waits half a second
+'''
+lesson = "what-a-future-is"
+manner = "fix"
+see = ["async", "future", "ticker"]
+
+[[note]]
+id = "ticker"
+title = "A Timer or a Ticker"
+ask = "ticker|timer vs ticker|Ticker::every|periodic task|drift in async loop|run a task every second"
+points = [
+    "What is the difference between a Timer and a Ticker?",
+    "How do I run an async task at a steady rate?",
+    "Why does my async loop drift?",
+]
+say = "A Timer waits a length of time from now, so the time your work takes is added to every turn, and the beat drifts. A Ticker keeps a beat: its next moment is counted from the last one, not from now. Make it once before the loop, and wait for its next moment at the end of each turn. If one turn takes longer than the beat, the next ones come at once until it has caught up."
+more = '''
+let mut beat = Ticker::every(Duration::from_millis(100));
+loop {
+    // the work of one turn
+    beat.next().await;
+}
+'''
+lesson = "timers-and-tickers"
+manner = "time"
+see = ["jitter", "async", "how-every"]
+
+[[note]]
+id = "full-channel"
+title = "When a channel is full"
+ask = "channel full|channel is full|try_send|send blocks|channel capacity|lost messages|bounded channel"
+points = [
+    "What happens when a channel is full?",
+    "How big should a channel be?",
+    "What is the difference between send and try_send?",
+]
+say = "A channel has room for a fixed number of messages. When it is full, send waits until the other side takes one, so nothing is lost and the sender is held up. The other form, try send, never waits: it gives the message back, and you decide whether to drop it or to try again. If a channel fills up often, the receiver is too slow, and a bigger one only puts that off. If only the newest value matters, use a Signal."
+lesson = "channels"
+manner = "count"
+see = ["channels", "pubsub", "mutex-or-channel"]
+
+[[note]]
+id = "pubsub"
+title = "One message, many listeners"
+ask = "pubsub|publish subscribe channel|broadcast to tasks|several receivers|embassy watch|one sender many receivers"
+points = [
+    "How do I send one message to several tasks?",
+    "What is a PubSubChannel?",
+    "What is the difference between a Channel and a Watch?",
+]
+say = "A Channel hands each message to one receiver only. To let several tasks hear the same message, take a PubSubChannel: every subscriber gets a copy of its own. A subscriber that falls too far behind is told how many messages it missed. If the tasks only need the newest value, such as the latest temperature, a Watch is smaller and simpler: each one learns when the value has changed."
+lesson = "lab-pubsub"
+manner = "idea"
+see = ["channels", "full-channel", "mutex-or-channel"]
+
+[[note]]
+id = "mutex-hang"
+title = "Two locks that wait for each other"
+ask = "mutex hangs|deadlock|program hangs at lock|lock never returns|two mutexes|locked twice"
+points = [
+    "What is a deadlock?",
+    "Why does my program hang when it locks a mutex?",
+    "How do I avoid a deadlock?",
+]
+say = "A deadlock is two tasks that each hold what the other waits for, so both wait for ever. One task can do it alone too, by locking the same mutex a second time while it still holds it. Three rules prevent it. Hold one lock at a time. If you need two, take them in the same order everywhere. And end the lock soon: put it in a block of its own, so that it is let go at the closing brace, before any long wait."
+more = '''
+let warm = {
+    let mut sensor = SENSOR.lock().await;
+    sensor.read().await
+};   // the lock ends here
+Timer::after(Duration::from_secs(1)).await;
+'''
+lesson = "a-mutex-that-waits"
+manner = "warn"
+see = ["async-mutex", "priority-inversion", "timeout"]
+
+[[note]]
+id = "task-argument"
+title = "Handing things to a task"
+ask = "task argument|pass a pin to a task|borrowed value in task|task must be static|argument of a task|cannot pass a reference to a task"
+points = [
+    "How do I give a pin to a task?",
+    "Why can a task not take a reference?",
+    "Why must the arguments of a task live for ever?",
+]
+say = "A task may run for as long as the board is on, so it must own what it is given. Hand over the pin or the driver itself, by moving it in. A reference to something in main is refused, because main could end before the task does. For something that several tasks use, keep it in a static, such as a Mutex or a Channel, or put it once into a StaticCell, which gives a reference that lives for ever."
+more = '''
+#[embassy_executor::task]
+async fn blink(mut led: Output<'static>) {
+    loop {
+        led.toggle();
+        Timer::after(Duration::from_millis(250)).await;
+    }
+}
+'''
+lesson = "two-things-at-once"
+manner = "code"
+see = ["static-cell", "one-pin-two-tasks", "static-lifetime"]
+
+[[note]]
+id = "singleton"
+title = "A singleton: only one of it"
+ask = "singleton|singleton pattern|only one instance|single instance|peripheral singleton"
+points = [
+    "What is a singleton?",
+    "Why is each peripheral a singleton in Rust?",
+]
+say = "A singleton is a thing of which there is exactly one in the whole program. A chip has one UART with the number 0, so there should be one value for it too. Taking the peripherals gives you each of them once, and whoever owns that value is the only one who can use the hardware. So two parts of a program that would fight over one peripheral become a mistake that the compiler finds."
+lesson = "lab-singletons"
+manner = "idea"
+see = ["peripherals-once", "ownership", "static-cell"]
+
+[[note]]
+id = "static-cell"
+title = "StaticCell: a place that lasts"
+ask = "staticcell|static_cell|make a static mutable reference|static buffer|make_static|ConstStaticCell|reference that lives for ever"
+points = [
+    "What is a StaticCell for?",
+    "How do I get a mutable reference that lives for ever?",
+    "Why does a StaticCell panic the second time?",
+]
+say = "Some drivers and tasks want a reference that lives as long as the program, such as a buffer for the network. A StaticCell is a place in RAM for one such value. You put the value in once, with init, and get back a reference that may change it and that never ends. No unsafe is needed. Calling init a second time would make two such references to one place, so it panics. Do it once, near the start of main."
+more = '''
+static BUFFER: StaticCell<[u8; 1024]> = StaticCell::new();
+
+let buffer: &'static mut [u8; 1024] = BUFFER.init([0; 1024]);
+'''
+lesson = "two-things-at-once"
+manner = "code"
+see = ["static-lifetime", "task-argument", "static-mut"]
+
+[[note]]
+id = "unpin"
+title = "Pin and Unpin"
+ask = "pin unpin|unpin is not implemented|cannot be unpinned|pin macro|core::pin::pin|within impl future"
+points = [
+    "What does cannot be unpinned mean?",
+    "What is Pin in async Rust?",
+    "How do I pin a future?",
+]
+say = "This Pin has nothing to do with the pins of the chip. A future that has started may hold references into itself, so it must not be moved any more. Pinning it is the promise that it stays where it is. When a function says that your future cannot be unpinned, put the future through the macro pin first, and hand over what you get back as a mutable reference. A plain await does all of this for you."
+more = '''
+use core::pin::pin;
+
+let mut work = pin!(read_sensor());
+let done = select(work.as_mut(), Timer::after_secs(1)).await;
+'''
+lesson = "what-a-future-is"
+manner = "fix"
+see = ["future", "wait-for-two", "poll"]
+
+[[note]]
+id = "poll"
+title = "Poll and the waker"
+ask = "poll::pending|poll::ready|waker|how does await work|how does the executor know|context waker|poll a future"
+points = [
+    "What do Poll::Ready and Poll::Pending mean?",
+    "What is a waker?",
+    "How does an executor know when to run a task again?",
+]
+say = "The executor asks a future: are you done? The future answers Ready, with the result, or Pending, which means not yet. Before it says Pending it leaves a waker with whoever will know, which is usually an interrupt. When the event comes, the interrupt calls the waker, and the executor asks that one task again. In between nobody asks anything, so the processor can sleep. An await writes all of this for you."
+lesson = "lab-future-driver"
+manner = "chip"
+see = ["future", "executor", "unpin"]
+
+[[note]]
+id = "uart-two-halves"
+title = "Reading and writing a UART at once"
+ask = "split uart|uart split|read and write uart at the same time|uart tx and rx in two tasks|borrow uart twice|serial in two tasks"
+points = [
+    "How do I use the sending and the receiving side of a UART in two tasks?",
+    "What does split do on a UART?",
+    "Why can I not borrow my UART twice?",
+]
+say = "A UART is really two machines, one that sends and one that receives. As a single value it has a single owner, so two tasks cannot both use it, and the compiler says that it is borrowed more than once. Call split: you get a receiving half and a sending half, each with an owner of its own. Give one to each task. If several tasks want to send, let them put their messages into a channel, and let one task own the sending half."
+more = '''
+let (mut receiver, mut sender) = uart.split();
+'''
+lesson = "uart"
+manner = "wire"
+see = ["uart", "task-argument", "channels"]
+
+[[note]]
+id = "second-core"
+title = "Using the second core"
+ask = "second core|dual core|two cores|core 1|multicore|run on the other core|app cpu|cpu1"
+points = [
+    "How do I use the second core of my board?",
+    "Which boards have two cores?",
+    "Do I need the second core?",
+]
+say = "The ESP32, the ESP32-S3, the RP2040 and the RP2350 have two cores. The ESP32-C3, the C6, the S2 and most STM32 chips have one. A program runs on the first core until it starts something on the second, with a stack of its own. The two then really run at the same time, so share only through a Mutex, a Channel or an atomic. Most sketches do not need it: async tasks on one core go further than people expect."
+lesson = "lab-esp-dual"
+manner = "chip"
+see = ["threads", "cooperative", "critical-or-atomic"]
+
+[[note]]
+id = "blocking-or-async"
+title = "A blocking or an async driver"
+ask = "blocking or async driver|blocking driver in async|embedded-hal-async|async i2c|blocking i2c in embassy|blocking vs async"
+points = [
+    "Should I use a blocking or an async driver?",
+    "Can I use a blocking driver in an async task?",
+    "What is embedded-hal-async?",
+]
+say = "A blocking driver keeps the processor until the transfer is done. An async driver lets other tasks run meanwhile. There are traits for both: embedded-hal for blocking and embedded-hal-async for async, and a driver is written for one of them or for both. A few bytes over I2C take about a millisecond or less, so a blocking sensor driver in an async task does no harm. For a full screen, a memory card or a long wait, take the async one."
+lesson = "blocking-in-async"
+manner = "code"
+see = ["blocking", "embedded-hal", "async"]
+
+[[note]]
+id = "embassy-or-hal"
+title = "What Embassy is"
+ask = "what is embassy|embassy vs hal|is embassy a hal|embassy or esp-hal|embassy framework|do I need embassy|embassy"
+points = [
+    "What is Embassy?",
+    "Is Embassy a replacement for a HAL?",
+    "Do I need Embassy?",
+]
+say = "Embassy is a set of crates for async programs on microcontrollers: an executor that runs the tasks, timers, channels, a network stack and USB. It also has HALs of its own for the RP2040 and the STM32. On an ESP32 the HAL is esp-hal, and the two work together. So they are not rivals: a HAL drives the hardware, and Embassy lets several things go on at once. A simple sketch needs no Embassy."
+lesson = "two-things-at-once"
+manner = "idea"
+see = ["executor", "which-hal", "rtic"]
+
+[[note]]
+id = "traits-or-hal"
+title = "embedded-hal is not a HAL"
+ask = "embedded-hal vs hal|embedded-hal or esp-hal|difference between embedded-hal and a hal|what does embedded-hal do|is embedded-hal a driver"
+points = [
+    "What is the difference between embedded-hal and a HAL crate?",
+    "Does embedded-hal drive the pins?",
+    "Why do I need a HAL when there is embedded-hal?",
+]
+say = "The crate embedded-hal holds only traits, which are promises: this type is an output pin, this one is an I2C bus. It does no work itself. The HAL of your chip, such as esp-hal or embassy-rp, does the work and keeps the promises. A sensor driver is written against the promises, so it runs on any chip whose HAL keeps them. In your project you name the HAL, and embedded-hal comes along with it."
+lesson = "lab-hal-traits"
+manner = "crate"
+see = ["embedded-hal", "hal-pac", "which-hal"]
+
+[[note]]
+id = "spi-device"
+title = "SpiBus and SpiDevice"
+ask = "spidevice|spibus|spibus vs spidevice|exclusivedevice|spi device trait"
+points = [
+    "What is the difference between SpiBus and SpiDevice?",
+    "What is ExclusiveDevice for?",
+    "Why does my display driver want an SpiDevice?",
+]
+say = "SpiBus is the three wires. SpiDevice is one part on them: the wires together with the select pin of that part. A driver asks for an SpiDevice, so that it can talk to its part without disturbing the others. The crate embedded-hal-bus makes one out of a bus and a pin. Take ExclusiveDevice when the bus has a single part on it, and RefCellDevice when several share it."
+more = '''
+use embedded_hal_bus::spi::ExclusiveDevice;
+
+let device = ExclusiveDevice::new(spi, select, Delay::new()).unwrap();
+'''
+lesson = "lab-shared-device"
+manner = "wire"
+see = ["spi", "spi-many", "bus-for-two"]
+
+# ---- the compiler and the tools ----
+
+[[note]]
+id = "trait-bound"
+title = "The trait bound is not satisfied"
+ask = "trait bound is not satisfied|E0277|trait is not implemented|the trait Display is not implemented|doesn't implement|trait bound error"
+points = [
+    "What does the trait bound is not satisfied mean?",
+    "What does it mean that a trait is not implemented for my type?",
+    "What does doesn't implement Display mean?",
+]
+say = "You handed a function a type that lacks an ability it asks for. The message names both: the type you gave, and the trait it lacks. Three things help most often. Give another type that has the ability. Write derive Debug above your own struct, so that it can be printed. Or use two crates that agree on the version of embedded-hal, because the same trait from two versions counts as two different traits."
+more = '''
+#[derive(Debug)]
+struct Reading {
+    percent: u8,
+}
+
+println!("{:?}", Reading { percent: 40 });
+'''
+lesson = "lab-ten-errors"
+manner = "fix"
+see = ["traits", "derive", "crate-versions"]
+
+[[note]]
+id = "no-std-crate"
+title = "A crate that wants std"
+ask = "crate needs std|does this crate work without std|no_std crate|default-features false|crate not no_std"
+points = [
+    "Why does a crate not build for my chip?",
+    "How do I know whether a crate works without std?",
+    "How do I switch off std in a crate?",
+    "What does can't find crate for core mean?",
+]
+say = "The crate, or one that it uses, wants an operating system, and your chip has none. Look on its page for the words no std. Many crates do without once you switch off their default features: write default features false in Cargo.toml, and add back only what you need. If the message says that core is missing, it is something else: the Rust target for your chip is not installed. In Liyab, Get ready puts that right."
+more = '''
+serde = { version = "1", default-features = false, features = ["derive"] }
+'''
+lesson = "lab-crate-features"
+manner = "fix"
+see = ["no-std", "features", "crates"]
+
+[[note]]
+id = "builds-nothing"
+title = "It builds, and nothing happens"
+ask = "builds but nothing happens|uploaded but nothing happens|no error but does not work|program does nothing|board does nothing after upload|compiles but does not work"
+points = [
+    "Why does my program build and then do nothing?",
+    "What do I check when the board does nothing after the upload?",
+    "How do I find out where my program stops?",
+]
+say = "A build only says that the program can be made. Check three things first. Did you press Upload, and not only Verify? Is the board you picked at the top the one on your desk? Does the example First light run on it? Then print a line as the first thing in main, and one more after each step, and watch the Serial tab. The last line that comes out stands just before the place where the program stops."
+lesson = "finding-a-mistake"
+manner = "fix"
+see = ["debugging", "led-dark", "led-stops"]
+
+[[note]]
+id = "led-dark"
+title = "An LED that stays dark"
+ask = "my led is dark|led does not light|led not working|led stays off|led not blinking|external led does not turn on"
+points = [
+    "Why does my LED not light up?",
+    "How do I test an LED on a breadboard?",
+    "Which leg of an LED goes to ground?",
+]
+say = "Turn the LED round first: the long leg goes toward the pin, the short leg toward ground. Then move the wire from the pin to 3.3 volts. If the LED lights now, the wiring is good, and the program or the pin number is wrong. If it stays dark, look at the rows of the breadboard, at the ground wire, and at the resistor, which should be 220 to 1,000 ohms. A light that is built into a board may be lit when its pin is low."
+lesson = "an-led-of-your-own"
+manner = "fix"
+see = ["led", "active-low", "breadboard"]
+
+[[note]]
+id = "probe-missing"
+title = "The probe is not found"
+ask = "probe not found|no probe was found|probe-rs cannot find probe|st-link not detected|debugger not detected|probe-rs list|j-link not found"
+points = [
+    "Why does probe-rs say that no probe was found?",
+    "Why is my ST-Link not detected?",
+    "Is the USB cable of a Pico a debug probe?",
+]
+say = "The command probe-rs list shows the probes your computer can see. If the list is empty, try another USB cable, and on Windows install the driver of ST for an ST-Link. On Linux the rules for USB devices must allow it. A Pico or an Arduino on its own USB cable is not a probe: it needs a second device on its debug pins. An ESP32-C3, C6 or S3 has a probe built in, on its own USB pins."
+more = '''
+probe-rs list
+'''
+lesson = "lab-real-probe"
+manner = "fix"
+see = ["debug-probe", "st-link", "ports"]
+
+[[note]]
+id = "long-error"
+title = "A wall of red text"
+ask = "too many errors|long error message|hundreds of errors|error message is confusing|where do I start with errors|cannot read the error"
+points = [
+    "Where do I begin when there are many errors?",
+    "Which error should I mend first?",
+    "How do I read a long error message?",
+]
+say = "Begin with the first error and leave the rest: many of the others come from it and go away with it. In that one, read four places. The top line says what is wrong. The arrow gives the file and the line. The marks under the code show the exact spot. And the word help at the bottom often names the cure. Mend that one thing, press Verify again, and look at the new first error."
+lesson = "lab-diagnostic"
+manner = "fix"
+see = ["errors", "warnings", "did-you-mean"]
+
+[[note]]
+id = "driver-lifetime"
+title = "A driver inside your own struct"
+ask = "struct needs a lifetime|driver with lifetime|Output<'d>|store a driver in a struct|Output<'static>|struct that holds a pin"
+points = [
+    "How do I store a driver in my own struct?",
+    "What does the 'd in Output<'d> mean?",
+    "Why does my struct need a lifetime?",
+]
+say = "The small name after the tick says how long the pin or the peripheral inside the driver is lent to it. When your struct keeps such a driver, pass the same name on, or write static if the pin was taken at the start of main, because that one is yours for ever. It is simplest when the struct owns the driver and does not borrow it: then the only lifetime left is the one of the driver itself."
+more = '''
+struct Lamp {
+    led: Output<'static>,
+}
+
+struct Panel<'d> {
+    led: Output<'d>,
+}
+'''
+lesson = "lab-lifetimes"
+manner = "code"
+see = ["lifetimes", "static-lifetime", "structs"]
+
+[[note]]
+id = "crate-versions"
+title = "Two versions of one crate"
+ask = "version conflict|two versions of a crate|multiple different versions of crate|cargo tree|cargo tree -d|dependency conflict|same trait different version"
+points = [
+    "Why does it say multiple different versions of a crate are used?",
+    "How do I find out which versions of a crate I have?",
+    "Why is the same trait not the same trait?",
+]
+say = "Two crates in your project each ask for a version of a third one, and the versions do not fit, so Cargo builds both. A type from one is then not the type from the other, even with the same name. The command cargo tree with minus d lists every crate that is there twice, and with minus i it shows who asks for it. The cure is to move one of the two crates to a version that asks for the same thing."
+more = '''
+cargo tree -d
+cargo tree -i embedded-hal@0.2.7
+'''
+lesson = "lab-version-drift"
+manner = "crate"
+see = ["crates", "trait-bound", "cargo-toml"]
+
+[[note]]
+id = "cargo-terminal"
+title = "Cargo in a terminal"
+ask = "cargo commands|cargo new|cargo build|cargo run|cargo check|use cargo without an ide|cargo in the terminal|basic cargo commands"
+points = [
+    "Which Cargo commands do I need first?",
+    "What does cargo check do?",
+    "How do I start a project with Cargo?",
+]
+say = "Five commands carry you a long way. Cargo new makes a project in a new folder. Cargo check looks for mistakes without making a program, so it is the quick one. Cargo build makes the program. Cargo run builds it and starts it. Cargo add puts a crate into Cargo.toml. Verify and Upload in Liyab do this work for you, so you meet the commands only outside it."
+more = '''
+cargo new my-program
+cd my-program
+cargo add heapless
+cargo run
+'''
+lesson = "lab-terminal-build"
+manner = "tool"
+see = ["crates", "cargo-toml", "upload"]
+
+[[note]]
+id = "cargo-toml"
+title = "Cargo.toml and Cargo.lock"
+ask = "cargo.toml|cargo.lock|dependencies section|manifest|lock file|should I commit cargo.lock|cargo toml file"
+points = [
+    "What is Cargo.toml?",
+    "What is the difference between Cargo.toml and Cargo.lock?",
+    "Should I keep Cargo.lock in Git?",
+]
+say = "Cargo.toml is written by you: the name of the project, and the crates it uses with the versions you accept. Cargo.lock is written by Cargo: the exact version of every crate it settled on. With the lock file the project builds the same next year as today, so for a program keep it in Git. A sketch in Liyab needs neither from you: Liyab writes both, and takes the crates from the lines that begin with use."
+lesson = "lab-manifest"
+manner = "tool"
+see = ["crates", "crate-versions", "features"]
+
+[[note]]
+id = "clippy"
+title = "Clippy: advice on your code"
+ask = "clippy|cargo clippy|linter|lint|clippy warnings|rustfmt vs clippy|code quality tool"
+points = [
+    "What is Clippy?",
+    "What is the difference between Clippy and rustfmt?",
+    "How do I switch off a warning of Clippy?",
+]
+say = "Clippy reads your program and gives advice: a loop that could be simpler, a copy that is not needed, a comparison that is always true. You run it with cargo clippy, and it changes nothing by itself. Rustfmt is the other one: it only tidies the layout, which is what Auto format does in Liyab. When a piece of advice does not suit, say so in the code with an allow attribute, so the next reader sees that it was a choice."
+more = '''
+#[allow(clippy::too_many_arguments)]
+'''
+lesson = "lab-style-lint"
+manner = "tool"
+see = ["warnings", "auto-format", "attributes"]
+
+[[note]]
+id = "backtrace"
+title = "A backtrace"
+ask = "backtrace|stack trace|addresses after a panic|decode backtrace|addr2line|read a backtrace|numbers after a panic"
+points = [
+    "What is a backtrace?",
+    "How do I read the addresses after a panic?",
+    "How do I turn an address into a line of my program?",
+]
+say = "A backtrace is the list of functions that were running when the program stopped, the newest first. A chip prints them as bare addresses. The panic message above it already names the file and the line, so read that first. To turn an address into a line, let espflash watch the board and give it the file of your program, or hand the address to addr2line. Look for the first line that is your own."
+more = '''
+espflash monitor --elf target/riscv32imc-unknown-none-elf/release/my-program
+'''
+lesson = "lab-backtrace"
+manner = "fix"
+see = ["panic", "hardfault", "fault-handler"]
+
+[[note]]
+id = "publish-crate"
+title = "Publishing a crate"
+ask = "publish a crate|cargo publish|crates.io account|write my own library|make a crate|document my crate|cargo doc"
+points = [
+    "How do I publish my own crate?",
+    "How do I write documentation for my crate?",
+    "Can I take back a version I published?",
+]
+say = "Put the code into a library, so its main file is lib.rs. Write three slashes above everything that is public: cargo doc makes pages out of those lines. Fill in the description and the license in Cargo.toml. Try it with cargo publish and dry run, which checks everything and sends nothing. A version that is out can never be changed or deleted, only marked as not to be used, so every mend needs a new number."
+more = '''
+cargo new --lib my-driver
+cargo doc --open
+cargo publish --dry-run
+'''
+lesson = "lab-release-crate"
+manner = "crate"
+see = ["crates", "cargo-toml", "visibility"]
+
+[[note]]
+id = "svd"
+title = "SVD files and svd2rust"
+ask = "svd|svd2rust|svd file|how is a pac made|register definitions|svdtools|generate a pac"
+points = [
+    "What is an SVD file?",
+    "How is a PAC made?",
+    "What does svd2rust do?",
+]
+say = "An SVD file is a list of every register of a chip, written by its maker for computers to read: the address, the name and the meaning of each bit. The program svd2rust turns that list into Rust code, and the result is the PAC. A mistake in the file becomes a mistake in the PAC, so people keep a list of mends beside it and put them in with svdtools. You need this only for a chip that nobody has added yet."
+lesson = "lab-svd-generation"
+manner = "chip"
+see = ["hal-pac", "registers", "which-hal"]
+
+[[note]]
+id = "build-rs"
+title = "build.rs: work before the build"
+ask = "build.rs|build script|cargo build script|what does build.rs do|rerun-if-changed|cargo:rustc-link-arg"
+points = [
+    "What is build.rs for?",
+    "Does build.rs run on the chip?",
+    "Why do embedded projects have a build.rs?",
+]
+say = "A file called build.rs runs on your computer, just before your program is built, and never reaches the chip. In embedded projects it usually puts memory.x where the linker finds it and gives the linker its options. It can also turn a picture or a table into Rust code. What it prints are orders to Cargo, such as: run me again only when this file has changed. In a sketch Liyab writes this file for you."
+lesson = "lab-build-inputs"
+manner = "tool"
+see = ["linker-memory", "cargo-toml", "compiler"]
+
+[[note]]
+id = "custom-target"
+title = "A target of your own"
+ask = "custom target|target specification|json target|target triple json|unsupported chip target|build-std|make a new target"
+points = [
+    "How do I build for a chip Rust has no target for?",
+    "What is a custom target file?",
+    "What is build-std?",
+]
+say = "Look first whether a target that exists will do: most chips with an ARM or a RISC-V core already have one. If none fits, a JSON file can describe the processor to the compiler: its instructions, its data layout and its linker. For such a target no core library is ready made, so Cargo must build it too. That is build-std, and it needs the nightly compiler. It is the last way, not the first."
+lesson = "lab-custom-target"
+manner = "tool"
+see = ["for-which-processor", "compiler", "attiny"]
+
+[[note]]
+id = "miri"
+title = "Miri: finding undefined behavior"
+ask = "miri|cargo miri|undefined behavior|undefined behaviour|check unsafe code|ub in rust"
+points = [
+    "What is Miri?",
+    "What is undefined behavior?",
+    "How do I check my unsafe code?",
+]
+say = "Undefined behavior is code that breaks a rule the compiler relies on, such as two mutable references to one place. It may seem to work today and fail after the next build. Miri runs your tests in an interpreter that watches for it and names the line. It runs on your computer and knows no registers, so keep the unsafe part small, and test its logic apart from the hardware."
+more = '''
+rustup +nightly component add miri
+cargo +nightly miri test
+'''
+lesson = "lab-miri-check"
+manner = "tool"
+see = ["unsafe", "unsafe-when", "host-tests"]
+
+[[note]]
+id = "machine-code"
+title = "Looking at the machine code"
+ask = "assembly output|see the assembly|disassembly|objdump|cargo objdump|compiler explorer|machine code of my program|cargo asm"
+points = [
+    "How do I see the machine code of my program?",
+    "What is Compiler Explorer?",
+    "How do I check whether the compiler removed my loop?",
+]
+say = "For one small function, paste it into Compiler Explorer in the browser and pick the target of your chip: each line of Rust is shown next to its instructions. For your real program use cargo objdump from cargo-binutils, which prints the whole of it. Always look at a release build, because a debug build is long and says little. You need not read every instruction: often the question is only whether something is still there."
+more = '''
+rustup component add llvm-tools
+cargo install cargo-binutils
+cargo objdump --release -- --disassemble
+'''
+lesson = "lab-read-disassembly"
+manner = "tool"
+see = ["optimization", "volatile", "inline-assembly"]
+
+[[note]]
+id = "zero-cost"
+title = "Zero-cost abstractions"
+ask = "zero cost abstraction|zero-cost|do abstractions cost speed|is rust slower than c|iterator vs loop speed|does a hal make it slower"
+points = [
+    "What is a zero-cost abstraction?",
+    "Does a HAL make my program slower?",
+    "Are iterators slower than a loop?",
+]
+say = "It means that the comfortable way costs nothing extra while the program runs: the compiler turns it into the same instructions you would write by hand. An iterator becomes a plain loop, and setting a pin through the HAL often becomes a single store. That holds for an optimized build only. In a debug build every small call is really made, and the program can be many times slower, which is why Liyab always builds with optimization."
+lesson = "lab-zero-cost"
+manner = "idea"
+see = ["optimization", "iterators", "machine-code"]
+
+[[note]]
+id = "unsafe-when"
+title = "When unsafe is right"
+ask = "is unsafe bad|when to use unsafe|should I use unsafe|safety comment|how to write unsafe code safely|unsafe contract"
+points = [
+    "When should I use unsafe?",
+    "Is it bad to use unsafe?",
+    "What is a SAFETY comment?",
+]
+say = "Use it where there is no safe way: for a register that no driver covers, for a call into C, for assembly. Never to silence the borrow checker, because then the fault is still there and nobody warns you. Keep the block as small as you can, put it inside a safe function, and write a comment above it that begins with the word SAFETY and says why the rules are kept. If you cannot write that sentence, the code is not ready."
+lesson = "lab-unsafe-contract"
+manner = "warn"
+see = ["unsafe", "miri", "c-library"]
+
+[[note]]
+id = "debug-on-board"
+title = "Debugging on the real board"
+ask = "debug on the board|debug on real hardware|step through on the chip|hardware debugging|debug my esp32|watch variables on the board"
+points = [
+    "How do I debug a program on the real board?",
+    "Does Step through run on my board?",
+    "Can I go through my program line by line on the real chip?",
+    "What can I do without a debug probe?",
+]
+say = "Step through in Liyab runs the program on a board drawn in the window, not on the chip. On the real board there are three ways. Print what you want to know and read it in the Serial tab: that solves most cases. For timing, switch a spare pin and look at it with a logic analyser. And with a debug probe, tools such as probe-rs or GDB stop the chip itself at a line and show its memory."
+lesson = "debug-mode"
+manner = "tool"
+see = ["debugging", "debug-probe", "simulator"]
+
+# ---- the chip, its memory and its start ----
+
+[[note]]
+id = "linker"
+title = "What the linker does"
+ask = "what does the linker do|linker error|undefined symbol|undefined reference|linking failed|rust-lld error"
+points = [
+    "What does the linker do?",
+    "What does undefined symbol mean?",
+    "Why does linking fail when the code compiles?",
+]
+say = "The compiler makes many pieces, and the linker joins them into one program and gives every piece its address in flash or RAM. Undefined symbol means that something is called and no piece holds it: often a crate that is never used in the code, or a feature that is switched off. Region overflowed means that the pieces do not fit into the memory of the chip, and the word in the message says which memory: flash or RAM."
+lesson = "lab-linker-design"
+manner = "tool"
+see = ["linker-memory", "flash-overflow", "features"]
+
+[[note]]
+id = "vector-table"
+title = "The vector table"
+ask = "interrupt vector table|how are interrupts found|start of the flash|first bytes of the program|table of handlers"
+points = [
+    "How does the processor find an interrupt handler?",
+    "What is at the start of the flash of an ARM chip?",
+    "Who writes the vector table?",
+]
+say = "A program for an ARM chip begins with a list of addresses, the vector table. The first entry says where the stack begins, and the second where the program starts. The rest are the handlers, one place for each interrupt. When an interrupt comes, the processor looks up its place and jumps to the address it finds there. The runtime crate writes the table for you. If memory.x puts it at the wrong address, the chip never starts."
+lesson = "lab-vectors"
+manner = "chip"
+see = ["chip-starts", "linker-memory", "interrupts"]
+
+[[note]]
+id = "memory-left"
+title = "How much memory is used"
+ask = "free heap|how much ram is used|how much memory is left|free ram|text data bss|bss|memory usage of my program"
+points = [
+    "How much RAM does my program use?",
+    "What do text, data and bss mean?",
+    "How do I see how much heap is free?",
+]
+say = "After a build, the size of a program is split in three. Text is the program and its constants, and it lies in flash. Data is the values that start as something: they need flash and RAM. Bss is the values that start as zero, and they need RAM only. What is left of the RAM is for the stack and the heap. The heap can be asked while the program runs: on an ESP32 the crate esp-alloc tells how much of it is free."
+more = '''
+// ESP32, with a heap from the crate esp-alloc:
+println!("{} bytes of heap are free", esp_alloc::HEAP.free());
+'''
+lesson = "lab-size-budget"
+manner = "count"
+see = ["flash-ram", "stack-size", "heap", "optimization"]
+
+[[note]]
+id = "flash-files"
+title = "Files in flash"
+ask = "littlefs|spiffs|file system|filesystem|store files in flash|save a file on the esp32|files on a microcontroller"
+points = [
+    "Can I store files in the flash of my chip?",
+    "What is LittleFS?",
+    "What is the Rust way of SPIFFS or LittleFS?",
+    "Do I need a file system to keep settings?",
+]
+say = "You can keep files in the flash. The crate littlefs2 brings LittleFS, a small file system that survives a power cut in the middle of writing. Most projects need less. For a few settings a store of keys and values is enough, such as the crate sequential-storage, and pages and pictures that never change can be built into the program. Take a file system when files come and go while the board runs."
+lesson = "lab-flash-fs"
+manner = "chip"
+see = ["eeprom", "flash-wear", "sd-card", "page-in-program"]
+
+[[note]]
+id = "partitions"
+title = "Partitions of an ESP32"
+ask = "partition table|partitions|partitions.csv|nvs partition|otadata|app partition|partition scheme"
+points = [
+    "What is a partition table?",
+    "What are nvs, factory and otadata?",
+    "How do I give espflash a partition table of my own?",
+]
+say = "The flash of an ESP32 is divided into parts, and a small table near its start says where each part begins and what it is for. The part nvs keeps settings, and factory keeps the program. For updates over the air there are two places for programs and a note of which one is in use, so the old program is still there when the new one fails. The table is a file with commas, and espflash takes it with the option partition-table."
+more = '''
+# partitions.csv, for 4 megabytes of flash
+# name,   type, subtype, offset,   size
+nvs,      data, nvs,     0x9000,   0x6000
+otadata,  data, ota,     0xf000,   0x2000
+ota_0,    app,  ota_0,   0x20000,  0x180000
+ota_1,    app,  ota_1,   0x1a0000, 0x180000
+'''
+lesson = "lab-esp-partitions"
+manner = "chip"
+see = ["ota", "espflash", "eeprom"]
+
+[[note]]
+id = "dma-safe"
+title = "A buffer that DMA writes to"
+ask = "dma buffer|dma transfer rust|buffer for dma|dma static buffer|why does dma need static|dma ownership"
+points = [
+    "Why must a DMA buffer be static?",
+    "How do I use DMA safely in Rust?",
+    "Who owns the buffer while DMA runs?",
+]
+say = "While DMA runs, the hardware writes into your buffer and the compiler knows nothing of it. So the driver takes the buffer when the transfer starts and gives it back when you wait for the end: in between, your program cannot touch it. The buffer must not vanish before the transfer is over, so it lives in a static or belongs to the transfer itself. The macros of esp-hal that make DMA buffers give you the right kind."
+lesson = "lab-dma-sound"
+manner = "chip"
+see = ["dma", "ownership", "static-lifetime"]
+
+[[note]]
+id = "stack-size"
+title = "Running out of stack"
+ask = "measure stack usage|how much stack do i use|stack painting|flip-link|out of stack|stack too small|detect stack overflow"
+points = [
+    "How do I measure how much stack I use?",
+    "What happens when the stack runs into my static values?",
+    "What does flip-link do?",
+    "How much of the RAM should stay free for the stack?",
+]
+say = "The stack grows while functions call each other, and on many chips nothing stops it. It runs into the static values, and the crash comes later and somewhere else. The usual cause is a large array inside a function: make it static. To see how deep the stack gets, fill the free RAM with a pattern and look later how much of it is still there. Keep about a third free. On ARM chips flip-link turns an overflow into a clean stop."
+lesson = "lab-stack-budget"
+manner = "count"
+see = ["stack", "stack-pointer", "memory-left", "hardfault"]
+
+[[note]]
+id = "stack-pointer"
+title = "The stack pointer"
+ask = "stack pointer|which way does the stack grow|top of the stack|sp register|initial stack pointer"
+points = [
+    "What is the stack pointer?",
+    "In which direction does the stack grow?",
+    "Who sets the stack pointer at the start?",
+]
+say = "The stack pointer is a register of the processor, and it holds the address of the top of the stack. When a function is called, it moves down to make room for the values of that function, and when the function returns, it moves up again. So the stack grows from the end of its memory towards the beginning. On an ARM chip the hardware loads the first value from the start of the flash, and on a RISC-V chip the startup code sets it."
+lesson = "lab-stack-budget"
+manner = "chip"
+see = ["stack", "stack-size", "registers"]
+
+[[note]]
+id = "fault-handler"
+title = "Handling a hard fault yourself"
+ask = "hardfault handler|write a fault handler|exception handler|exceptionframe|find the line of a hardfault|fault registers"
+points = [
+    "How do I write a HardFault handler?",
+    "How do I find the line that caused a hard fault?",
+    "What do pc and lr tell me after a fault?",
+]
+say = "On an ARM chip, write a function called HardFault with the attribute exception of the crate cortex-m-rt. It is handed the registers as they were when it happened. The value pc is the instruction that failed, and lr is the place it was called from. Print the two or store them, and the tool addr2line turns them into a file and a line. The handler never returns, so end it with a loop or with a restart."
+more = '''
+// RP2040 or STM32, with the crate cortex-m-rt.
+static FAILED_AT: AtomicU32 = AtomicU32::new(0);
+
+#[exception]
+unsafe fn HardFault(frame: &ExceptionFrame) -> ! {
+    FAILED_AT.store(frame.pc(), Ordering::Relaxed);
+    loop {}   // a debugger can read FAILED_AT now
+}
+'''
+lesson = "lab-fault-context"
+manner = "fix"
+see = ["hardfault", "backtrace", "debug-probe"]
+
+[[note]]
+id = "pico-two"
+title = "The Pico and the Pico 2"
+ask = "rp2350|pico 2|rp2040 vs rp2350|pico or pico 2|raspberry pi pico 2|difference between pico and pico 2"
+points = [
+    "What is the difference between the Pico and the Pico 2?",
+    "What is an RP2350?",
+    "Does a program for the Pico run on a Pico 2?",
+    "Can Liyab program the Pico 2?",
+]
+say = "The Pico 2 has the newer chip, the RP2350: two faster cores that calculate with fractions in hardware, 520 kilobytes of RAM where the Pico has 264, twice the flash, and a third PIO block. Its pins are in the same places, so your wiring stays as it is. A program must be built for its own chip: a file for the one does not run on the other. In Liyab the Pico builds and uploads today, and the Pico 2 is planned."
+lesson = "lab-pico-two"
+manner = "chip"
+see = ["which-chip", "boards-supported", "pio", "uf2"]
+
+[[note]]
+id = "pio"
+title = "PIO: tiny programs beside the processor"
+ask = "pio|programmable io|programmable input output|pio state machine|rp2040 pio|pio assembly"
+points = [
+    "What is PIO on the RP2040?",
+    "What can I do with a PIO state machine?",
+    "How many instructions fit into a PIO block?",
+]
+say = "PIO is the special part of the RP2040: two blocks with four small state machines each, which run tiny programs of their own beside the processor. A block holds thirty-two instructions. They make signals that no ready part of the chip makes: the data of colored lights, extra serial ports, video, odd protocols. Main puts a word into the queue of a state machine, and PIO does the rest, exact to the clock cycle."
+lesson = "lab-pico-pio"
+manner = "chip"
+see = ["dma", "neopixel", "rmt", "peripheral"]
+
+[[note]]
+id = "rmt"
+title = "RMT: exact pulses on an ESP32"
+ask = "rmt|remote control peripheral|esp32 rmt|send exact pulses|neopixel with rmt|pulse train"
+points = [
+    "What is the RMT of an ESP32?",
+    "Why does a NeoPixel need RMT?",
+    "How do I send pulses of an exact length?",
+]
+say = "RMT is a part of the ESP32 that sends and receives trains of pulses by itself. It was made for infrared remotes. A NeoPixel profits from it as well, because it tells a one from a zero by whether the pulse lasts about 0.8 or 0.4 microseconds, and a loop is easily disturbed at that pace. The program fills a list of pulse lengths, and RMT sends it: an interrupt in between does no harm."
+lesson = "lab-rmt-ticks"
+manner = "chip"
+see = ["neopixel", "pio", "timers"]
+
+[[note]]
+id = "ledc-mcpwm"
+title = "LEDC and MCPWM"
+ask = "ledc|mcpwm|ledc or mcpwm|motor control pwm|dead time|half bridge|esp32 pwm peripheral"
+points = [
+    "What is the difference between LEDC and MCPWM?",
+    "Which PWM of the ESP32 do I use for a motor?",
+    "What is dead time in a motor bridge?",
+]
+say = "An ESP32 has two makers of PWM. LEDC is the simple one, and every ESP32 has it: enough for a light, a servo, or a hobby motor on a driver board. MCPWM is made for power electronics: it drives the two switches of a bridge in turn, leaves a short gap so that both are never on together, and can stop at once on a fault. The first ESP32 and the ESP32-S3 have it, the ESP32-C3 does not."
+lesson = "lab-mcpwm"
+manner = "chip"
+see = ["pwm", "pwm-pins", "motor"]
+
+[[note]]
+id = "pwm-pins"
+title = "Which pins can do PWM"
+ask = "which pins have pwm|pwm pins|which pins can do pwm|how many pwm channels|number of pwm pins|pwm on every pin"
+points = [
+    "Which pins of my board can do PWM?",
+    "How many PWM channels does my chip have?",
+    "Can every pin do PWM?",
+]
+say = "That depends on the chip. On an ESP32 almost every output pin can do PWM, and what is limited is the number of channels. On a Pico every pin can do it as well, but two pins may share one channel. On an STM32 only the pins that are wired to a timer can do it, and the tables in its datasheet name them with the timer and the channel. A servo and a light can run side by side when each has a channel of its own."
+lesson = "pwm"
+manner = "chip"
+see = ["pwm", "pwm-wrap", "ledc-mcpwm", "pin-map"]
+
+[[note.figures]]
+chip = "ESP32"
+text = "The first ESP32 has 16 channels for PWM in its LEDC part. GPIO 34 to 39 are inputs only, so those pins cannot do it."
+source = "Espressif, ESP32 Series Datasheet, LED PWM (16 channels) and IO_MUX (GPIO34 to 39 input only)"
+
+[[note.figures]]
+chip = "ESP32-S2"
+text = "An ESP32-S2 has 8 channels for PWM, and any output pin can carry one."
+source = "Espressif, ESP32-S2 Series Datasheet, LED PWM controller (8 channels)"
+
+[[note.figures]]
+chip = "ESP32-S3"
+text = "An ESP32-S3 has 8 channels for PWM, and any output pin can carry one."
+source = "Espressif, ESP32-S3 Series Datasheet, LED PWM controller (8 channels)"
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 has 6 channels for PWM, and any output pin can carry one."
+source = "Espressif, ESP32-C3 Series Datasheet, LED PWM controller (6 channels)"
+
+[[note.figures]]
+chip = "ESP32-C6"
+text = "An ESP32-C6 has 6 channels for PWM, and any output pin can carry one."
+source = "Espressif, ESP32-C6 Series Datasheet, LED PWM controller (6 channels)"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 has 16 channels for its 30 pins. Two pins that are 16 apart, such as GPIO 0 and GPIO 16, share a channel and give the same signal."
+source = "Raspberry Pi, RP2040 Datasheet, section 4.5, PWM (8 slices with two channels each)"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "On an STM32F103 these pins do PWM: PA0 to PA3 from timer 2, PA6, PA7, PB0 and PB1 from timer 3, PB6 to PB9 from timer 4, and PA8 to PA11 from timer 1."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, pin definitions"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "On an STM32F411 these pins do PWM: PA0 to PA3 from timer 2, PA6, PA7, PB0 and PB1 from timer 3, PB6 to PB9 from timer 4, and PA8 to PA11 from timer 1."
+source = "STMicroelectronics, STM32F411xC and STM32F411xE datasheet DS10314, alternate function mapping"
+
+[[note]]
+id = "pwm-wrap"
+title = "Frequency and steps of a PWM"
+ask = "pwm frequency|change pwm frequency|pwm resolution|pwm top value|wrap value|pwm divider|set pwm to 50 hz"
+points = [
+    "How do I set the frequency of a PWM?",
+    "What PWM frequency should I use?",
+    "Why does a higher PWM frequency give fewer steps?",
+    "How do I get exactly 50 hertz for a servo?",
+]
+say = "A PWM counts clock ticks up to a top value and then starts again. The frequency is the speed of the clock divided by the number of ticks, and that number is also how many steps of brightness or speed you have. So a higher frequency leaves fewer steps. For a light, stay above about 200 hertz. For a servo take exactly 50, and for a motor often 20 thousand. When the count gets too large, a divider slows the clock down first."
+more = '''
+// RP2040, whose clock runs at 125 MHz:
+// 125 000 000 / 125 / 20 000 = 50 rounds a second, for a servo.
+let mut config = Config::default();
+config.divider = 125.into();   // one tick is now a microsecond
+config.top = 19_999;           // 20 000 ticks are 20 milliseconds
+config.compare_a = 1_500;      // high for 1.5 milliseconds: the middle
+'''
+lesson = "pwm"
+manner = "count"
+see = ["pwm", "servo", "clock", "pwm-pins"]
+
+[[note]]
+id = "adc-wifi"
+title = "Analog pins and Wi-Fi"
+ask = "adc2|adc1 or adc2|analog read fails with wifi|adc wifi conflict|which analog pins with wifi|adc2 not working"
+points = [
+    "Why does my analog pin stop working when Wi-Fi is on?",
+    "What is the difference between ADC1 and ADC2?",
+    "Which analog pins can I use together with Wi-Fi?",
+]
+say = "Several ESP32 chips have two converters for voltages, and the radio uses the second one. While Wi-Fi is on, a reading of ADC2 fails or waits. So put your sensors on pins of ADC1. On the first ESP32 that is GPIO 32 to 39, on the S2 and the S3 GPIO 1 to 10, and on the C3 GPIO 0 to 4. The second converter of the C3 has one pin only, and its maker says not to rely on it."
+lesson = "the-adc-of-an-esp32"
+manner = "warn"
+see = ["adc", "analog-sensors", "wifi", "pin-check"]
+
+[[note]]
+id = "chip-temperature"
+title = "The thermometer inside the chip"
+ask = "internal temperature sensor|chip temperature|cpu temperature|temperature sensor inside the chip|on-chip temperature|esp32 temperature without a sensor"
+points = [
+    "Can I read the temperature inside my chip?",
+    "Why does the built-in temperature sensor read too high?",
+    "Can the chip measure the temperature of the room?",
+]
+say = "It measures the chip and not the room. The chip is several degrees warmer than the air around it, and more so while the radio is on. The value is rough besides: on an RP2040 an error of one percent in the reference voltage already makes more than four degrees, and two chips of the kind STM32F103 can differ by tens of degrees. Use it to see a change, or to notice that the chip gets too hot. For a room, take a sensor of its own."
+lesson = "lab-die-temperature"
+manner = "chip"
+see = ["temperature", "how-temperature", "adc"]
+
+[[note]]
+id = "pin-modes"
+title = "The modes of a pin"
+ask = "push pull|open drain|push-pull or open-drain|alternate function|pin modes|pinMode in rust"
+points = [
+    "What is the difference between push-pull and open drain?",
+    "What does alternate function mean?",
+    "Which modes can a pin have?",
+]
+say = "An input listens. It can be left alone, or be held high or low by a weak resistor inside the chip. An output that is push-pull drives the pin both high and low. With open drain it only pulls low, and a resistor makes the high, so several parts can share one wire, as on I2C. In the mode called alternate function a part of the chip, such as a serial port, owns the pin. In Rust the mode is part of the type, so a wrong use does not compile."
+lesson = "pins-by-number"
+manner = "chip"
+see = ["gpio", "pull-up", "typestate", "i2c"]
+
+[[note]]
+id = "many-leds"
+title = "Many LEDs at once"
+ask = "how many leds|several leds|many leds on one pin|leds in parallel|power many leds|ten leds"
+points = [
+    "How many LEDs can one pin drive?",
+    "Can several LEDs share one resistor?",
+    "How do I drive many LEDs from one board?",
+]
+say = "Each LED needs a resistor of its own, for behind one resistor they share the current unevenly. With 330 ohms, an LED takes about 4 milliamps from 3.3 volts. One pin lights one or two of them, and the chip has a limit for all its pins together. For more, let a transistor switch them, use a driver chip such as the 74HC595 or the MAX7219, or take a strip of colored lights, where one pin serves hundreds."
+lesson = "lab-current-budget"
+manner = "wire"
+see = ["led", "output-current", "transistor", "shift-register", "strip-wiring"]
+
+[[note]]
+id = "pin-check"
+title = "Which pins are safe to use"
+ask = "which pins are safe|pins to avoid|which pins can i use|pins i must not use|free pins|safe gpio|reserved pins"
+points = [
+    "Which pins are safe to use on my board?",
+    "Which pins should I leave alone?",
+    "Why does my board not start when a sensor is connected?",
+]
+say = "Look at the pin map in the Board tab: it says what each pin already does on your board. Leave alone the pins of the flash memory, the two pins of the USB port, and the serial pins while you use the Serial tab. Some pins are read when the chip starts, so nothing may pull them the wrong way at that moment. The easiest choice is the pins that Liyab calls PIN_A to PIN_D: they were picked because they are free."
+lesson = "lab-read-map"
+manner = "chip"
+see = ["strapping-pins", "pins-by-name", "pin-map", "adc-wifi"]
+
+[[note]]
+id = "pin-map"
+title = "Reading a pin map"
+ask = "pinout|pin map|gpio number or pin number|what does d4 mean|read a pinout diagram|physical pin number|board label and gpio"
+points = [
+    "How do I read a pinout diagram?",
+    "Is the pin number the same as the GPIO number?",
+    "What does D4 on my board mean?",
+]
+say = "A pin can have three names. The GPIO number is the one a program uses. The number by position only counts the legs of the board, so leg 21 of a Pico is GPIO 16. And a name such as D4 comes from the maker of the board and can be yet another GPIO. The other words on the map, such as SDA, TX or ADC, say what the pin can do besides. When in doubt, go by the GPIO number."
+lesson = "lab-read-map"
+manner = "chip"
+see = ["gpio", "pin-check", "pins-by-name"]
+
+[[note]]
+id = "board-broken"
+title = "Is my board broken?"
+ask = "is my board dead|board broken|bricked|board not responding|board does not turn on|did i kill my board|unbrick"
+points = [
+    "Is my board broken?",
+    "Can a bad program destroy my board?",
+    "How do I bring a board back that no longer answers?",
+    "What do I do when the chip gets hot?",
+]
+say = "Probably not. Take every wire off the board first. Then try another USB cable, because many only charge. Then hold the BOOT button while you plug the board in: the loader is built into the chip, and no program can erase it. If a port or a drive appears now, the board is alive and only the program on it was bad. If the chip gets hot with nothing connected to it, it is damaged."
+lesson = "lab-usb-cable"
+manner = "fix"
+see = ["boot-mode", "ports", "led-dark", "upload"]
+
+[[note]]
+id = "beginner-board"
+title = "Which board to buy first"
+ask = "first board|board for beginners|which board should a beginner buy|cheapest board|what do i need to start|starter kit|shopping list"
+points = [
+    "Which board should a beginner buy?",
+    "What do I need to start with Embedded Rust?",
+    "Which board is hard to break?",
+]
+say = "Two boards are good to begin with. The ESP32-C3 SuperMini has Wi-Fi and Bluetooth, and it uploads over its own USB port. The Raspberry Pi Pico has no radio, and in return it is very hard to break from software: a program is copied onto it like a file. Liyab builds for both and uploads to both. Buy with it a USB cable that carries data, a breadboard, wires, a few LEDs, resistors of 330 ohms, and a button."
+lesson = "lab-board-budget"
+manner = "idea"
+see = ["which-chip", "boards-supported", "breadboard", "project-ideas"]
+
+[[note]]
+id = "black-pill"
+title = "Blue Pill and Black Pill"
+ask = "black pill|blue pill|bluepill|blackpill|blue pill or black pill|stm32f411 or stm32f103|stm32 board for beginners"
+points = [
+    "What is the difference between a Blue Pill and a Black Pill?",
+    "Which STM32 board should I buy?",
+    "On which pin is the light of a Blue Pill?",
+]
+say = "The Black Pill is the better buy. It has an STM32F411 with 100 megahertz, 128 kilobytes of RAM, and fractions in hardware. The Blue Pill has an STM32F103 with 72 megahertz and 20 kilobytes, and very often the chip on it is a copy. On both, the light hangs on PC13 and is lit when the pin is low. Liyab builds for both, and STM32CubeProgrammer, or probe-rs with an ST-Link, puts the file on the board."
+lesson = "lab-blue-pill"
+manner = "chip"
+see = ["which-chip", "st-link", "active-low", "boards-supported"]
+
+[[note]]
+id = "st-link"
+title = "Wiring an ST-Link"
+ask = "st-link|stlink|swd wiring|swdio swclk|connect st-link to blue pill|st-link not connecting|swd pins"
+points = [
+    "How do I connect an ST-Link to my board?",
+    "What are SWDIO and SWCLK?",
+    "Why can the ST-Link not connect to my chip?",
+]
+say = "Three wires carry the work: SWDIO to SWDIO, SWCLK to SWCLK, and ground to ground. Connect 3.3 volts only when the board has no other power. Then a program on your PC, such as STM32CubeProgrammer or probe-rs, can load and debug. If it cannot connect, hold the reset button, start the upload, and let go: a program that turns off the debug pins, or that sleeps, shuts the probe out."
+lesson = "lab-real-probe"
+manner = "wire"
+see = ["debug-probe", "probe-missing", "black-pill"]
+
+[[note]]
+id = "attiny"
+title = "Rust on an ATtiny85"
+ask = "attiny85|attiny|rust on attiny|attiny85 rust|digispark|program an attiny85|rust on avr"
+points = [
+    "Can I program an ATtiny85 in Rust?",
+    "What do I need to put a program on an ATtiny85?",
+    "How much memory does an ATtiny85 have?",
+]
+say = "Rust can do it. The ATtiny85 is an AVR chip, and for those Rust still needs the nightly compiler and a core library that is built along with your program. The crate attiny-hal of the project avr-hal drives the pins, and a USBasp, or an Arduino used as a programmer, puts the program on. The chip has 8 kilobytes of flash and 512 bytes of RAM. In Liyab this board is planned: it does not build there yet."
+lesson = "lab-tiny-isp"
+manner = "chip"
+see = ["boards-supported", "attiny-sleep", "for-which-processor"]
+
+[[note]]
+id = "attiny-sleep"
+title = "An ATtiny85 on a battery"
+ask = "attiny85 sleep|attiny power down|attiny battery|watchdog wake up|attiny85 low power|sleep longer than 8 seconds"
+points = [
+    "How do I put an ATtiny85 to sleep?",
+    "How do I make an AVR sleep longer than 8 seconds?",
+    "Why does my sleeping ATtiny85 still use much current?",
+]
+say = "Take the mode called power-down, where almost everything stops. Switch the analog converter off first, or it keeps drawing current. The watchdog can wake the chip after 8 seconds at most, so for a longer sleep count the naps. A change on a pin wakes it too. Asleep, the chip takes a few microamps, and a power light or a regulator on the board takes far more: remove those, or use the bare chip."
+lesson = "lab-tiny-sleep"
+manner = "time"
+see = ["sleep", "battery", "attiny", "watchdog"]
+
+[[note]]
+id = "secure-boot"
+title = "Secure boot"
+ask = "secure boot|signed firmware|sign my firmware|efuse|only run my own firmware"
+points = [
+    "What is secure boot?",
+    "Can secure boot be undone?",
+]
+say = "With secure boot the chip starts only a program that is signed with your key. The fingerprint of the key is burned into fuses, and that can never be undone: a mistake makes the board useless. So do it last, and first on a board you can lose. In your own update code you can check a signature without any fuse. Flash encryption is something else: it hides the program, and it does not prove who wrote it."
+lesson = "lab-trust-boot"
+manner = "warn"
+see = ["security", "ota", "partitions"]
+
+[[note]]
+id = "can-bus"
+title = "CAN bus"
+ask = "can bus|canbus|twai|can transceiver|sn65hvd230|mcp2515|car network"
+points = [
+    "What is a CAN bus?",
+    "What do I need to connect an ESP32 to a CAN bus?",
+    "Why does my CAN bus only report errors?",
+    "Why does a CAN bus need 120 ohms?",
+]
+say = "CAN joins many boards with two wires, as in a car. A message carries up to eight bytes and a number that says what it is about, and no address. The ESP32 calls its controller TWAI, and it needs a transceiver beside it, such as the SN65HVD230. Put 120 ohms between the two wires at both ends of the line. Every message must be confirmed by another board, so a board alone on the bus reports only errors."
+lesson = "lab-twai-bus"
+manner = "wire"
+see = ["bus-for-two", "levels", "uart"]
+
+[[note]]
+id = "rust-os"
+title = "Operating systems written in Rust"
+ask = "tock os|hubris|operating system in rust|rtos in rust|is there an rtos for rust|rust kernel|freertos in rust"
+points = [
+    "Is there an operating system for microcontrollers in Rust?",
+    "What is Tock?",
+    "What is Hubris?",
+    "Is Embassy an RTOS?",
+]
+say = "There are a few. Tock keeps apps apart from each other and from its kernel, so a faulty one does no harm to the rest. Hubris was written by the company Oxide for the controllers in its servers, and its tasks are fixed when you build. Embassy is not an operating system, but it gives you tasks, timers and queues, and that covers what most projects want from one."
+lesson = "lab-embedded-os"
+manner = "idea"
+see = ["executor", "rtic", "threads", "task-count"]
+
+[[note]]
+id = "safety-critical"
+title = "Rust where safety counts"
+ask = "ferrocene|safety critical|iso 26262|iec 61508|rust in cars|medical device|certified compiler|functional safety"
+points = [
+    "Can Rust be used in cars or medical devices?",
+    "What is Ferrocene?",
+    "Is a qualified compiler enough to make a product safe?",
+]
+say = "Yes, with a compiler that is qualified for it. Ferrocene is such a Rust compiler: it is qualified for cars by ISO 26262, for industry by IEC 61508, and for medical devices by IEC 62304. The compiler alone does not make a product safe. You also need written requirements, tests that are traced to them, reviews, and an examiner from outside. Rust helps by ruling out whole kinds of mistakes."
+lesson = "lab-qualification"
+manner = "idea"
+see = ["why-rust", "unsafe", "host-tests"]
+
+[[note]]
+id = "inline-assembly"
+title = "Assembly inside Rust"
+ask = "inline assembly|asm macro|asm!|assembly in rust|write assembly|single instruction|nop"
+points = [
+    "How do I write assembly inside Rust?",
+    "Do I need assembly on a microcontroller?",
+    "Why is inline assembly unsafe?",
+]
+say = "The macro asm from core arch takes instructions of the processor as text. It stands inside unsafe, because the compiler cannot check what they do. You tell it which values go into registers, which come out, and what else is changed. You rarely need it: the crates cortex-m and riscv already have the single instructions, such as waiting for an interrupt or doing nothing for one clock tick."
+more = '''
+use core::arch::asm;
+
+// RISC-V, as on the ESP32-C3:
+let sum: u32;
+unsafe {
+    asm!("add {sum}, {a}, {b}", a = in(reg) 2u32, b = in(reg) 3u32, sum = out(reg) sum);
+}
+'''
+lesson = "lab-assembly-contract"
+manner = "code"
+see = ["unsafe", "registers", "machine-code"]
+
+[[note]]
+id = "c-library"
+title = "Using C code from Rust"
+ask = "call c from rust|use a c library|ffi|bindgen|extern c|c code in rust|call rust from c"
+points = [
+    "How do I call C code from Rust?",
+    "What does bindgen do?",
+    "How do I call a Rust function from C?",
+    "Can I use a C library in my project?",
+]
+say = "You can. The crate cc compiles the C file from your build script, and bindgen writes the Rust declarations from the header. A call into C is unsafe, because the compiler cannot check the other side, so wrap it in a small safe function. The other way round works too: a Rust function that is marked extern C and no mangle can be called from C. Liyab builds sketches of Rust alone, so this needs a project of your own."
+more = '''
+unsafe extern "C" {
+    fn add(a: i32, b: i32) -> i32;      // written in C
+}
+
+fn sum(a: i32, b: i32) -> i32 {
+    unsafe { add(a, b) }                // the small safe function
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn twice(x: i32) -> i32 { // C can call this one
+    x * 2
+}
+'''
+lesson = "lab-ffi-boundary"
+manner = "code"
+see = ["build-rs", "unsafe", "repr-c", "arduino-library"]
+
+[[note]]
+id = "repr-c"
+title = "repr(C): a layout C understands"
+ask = "repr c|#[repr(C)]|struct layout|order of fields in memory|packed struct|alignment|struct padding"
+points = [
+    "What does repr(C) do?",
+    "Why is my struct larger than its fields?",
+    "Can I send a struct byte for byte?",
+]
+say = "Rust may order the fields of a struct as it likes. The attribute repr C keeps your order, by the rules a C compiler follows, so C code and Rust code see the same thing. Between the fields there can be empty bytes, the padding, because larger numbers want an address that is a multiple of their size. Do not send a struct over a wire byte for byte: write its fields out one by one, or let a crate such as postcard do it."
+lesson = "lab-ffi-boundary"
+manner = "code"
+see = ["structs", "c-library", "postcard", "endianness"]
+
+[[note]]
+id = "arduino-library"
+title = "Can I use an Arduino library?"
+ask = "use an arduino library|arduino library in rust|port an arduino library|arduino driver in rust|convert arduino library"
+points = [
+    "Can I use an Arduino library in Rust?",
+    "There is only an Arduino library for my part. What now?",
+    "How do I find a Rust driver for my part?",
+]
+say = "The library itself no: it is C++ made for the Arduino core. The part it drives, yes. Look in the Libraries list of Liyab first. Then look on crates.io for the name that is printed on the chip, together with the word embedded-hal, for such drivers work on every kind of chip. If there is none, the datasheet says which bytes to send, and the old library shows how somebody else did it."
+lesson = "a-sensor-in-three-lines"
+manner = "crate"
+see = ["add-library", "embedded-hal", "sensor-register", "arduino-sketch"]
+
+[[note]]
+id = "sensor-register"
+title = "Talking to a sensor without a driver"
+ask = "sensor without a library|write my own driver|read a sensor register|write_read|who am i register|sensor with no crate"
+points = [
+    "How do I read a sensor that has no library?",
+    "What is a WHO_AM_I register?",
+    "What does write_read do?",
+]
+say = "Read two things in its datasheet: the address of the sensor and the numbers of its registers. To read one, send the register number and fetch the answer in one go, which is called write read. Begin with the register called who am I: it always holds the same known value, so you see at once whether the wiring is right. Read a value of two bytes in one go as well, or its halves can come from different moments."
+more = '''
+// The MPU6050: address 0x68, register 0x75 is WHO_AM_I.
+let mut answer = [0u8; 1];
+i2c.write_read(0x68u8, &[0x75], &mut answer).unwrap();
+// answer[0] is 0x68 when the wiring is right.
+'''
+lesson = "reading-a-register"
+manner = "wire"
+see = ["i2c", "datasheet", "i2c-scan", "arduino-library"]
+
+[[note]]
+id = "register-written"
+title = "A register that does not change"
+ask = "register does not change|register reads zero|write to register has no effect|peripheral clock not enabled|rcc enable|register stays 0"
+points = [
+    "Why does my write to a register do nothing?",
+    "Why do all registers of a peripheral read as zero?",
+    "What must be switched on before a peripheral works?",
+]
+say = "Most often the peripheral has no clock: until its clock is switched on, it swallows every write and reads as zero. On an STM32 switch it on in RCC, and on an RP2040 let the block out of reset. A HAL does both for you. Otherwise the register is locked and wants a key first, or it can be written once only, or it takes a whole word and ignores single bytes. The datasheet says which."
+lesson = "lab-pac"
+manner = "fix"
+see = ["registers", "volatile", "hal-pac", "clock"]
+
+# ---- single parts and their wires ----
+
+[[note]]
+id = "spi-or-i2c"
+title = "I2C, SPI or UART?"
+ask = "i2c or spi|spi vs i2c|uart vs spi|i2c vs uart|which bus should i use|difference between i2c and spi|fastest bus"
+points = [
+    "What is the difference between I2C, SPI and UART?",
+    "Should I use I2C or SPI for my display?",
+    "Which bus is the fastest?",
+]
+say = "UART joins two devices with two wires and no clock: a GPS, a radio, another board. I2C joins many parts with the same two wires, and each part has an address, but it is slow: good for sensors. SPI takes three wires and one more for each part, and it is ten to a hundred times faster: good for screens and memory cards. When a part offers both, take I2C for a few values and SPI for many. Each bus needs pins of its own."
+lesson = "spi"
+manner = "wire"
+see = ["i2c", "spi", "uart", "bus-for-two"]
+
+[[note]]
+id = "buzzer-odd"
+title = "A buzzer that clicks or stays quiet"
+ask = "buzzer too quiet|buzzer not loud|buzzer rattles|buzzer makes no sound|no sound from the buzzer|make the buzzer louder"
+points = [
+    "Why is my buzzer so quiet?",
+    "Why does my buzzer rattle?",
+    "Why does my buzzer make no sound?",
+]
+say = "It depends on the kind. A passive buzzer is only a small loudspeaker: a pin that goes high gives one click, and a tone needs PWM at the frequency of that tone. An active one makes its own sound as soon as it has power, and PWM makes it rattle: switch it on and off instead. When a passive one is too quiet, try 2 to 4 thousand hertz, where most of them are loudest, and feed it through a transistor."
+lesson = "a-buzzer"
+manner = "fix"
+see = ["buzzer-kinds", "how-beep", "pwm", "transistor"]
+
+[[note]]
+id = "rc522"
+title = "Wiring an RC522 card reader"
+ask = "rc522|mfrc522|rfid reader|nfc card|read a card|rfid not reading"
+points = [
+    "How do I connect an RC522 card reader?",
+    "How do I read the number of an RFID card?",
+    "What is the SDA pin of an RC522?",
+    "Is the number of an RFID card safe for a door lock?",
+]
+say = "The RC522 speaks SPI: clock, data in, data out, a select pin, and a reset pin. The pin marked SDA is the select pin here and has nothing to do with I2C. Give it 3.3 volts, because 5 volts can destroy it. The crate mfrc522 reads the number of a card. That number is no secret and can be copied, so it is fine for a school project and not for the lock of a house."
+lesson = "an-rfid-reader"
+manner = "wire"
+see = ["spi", "spi-many", "levels", "security"]
+
+[[note]]
+id = "sd-card"
+title = "Writing to a memory card"
+ask = "sd card|memory card|microsd|write to sd card|sd card not detected|log to sd card|embedded-sdmmc|data logger"
+points = [
+    "How do I write a file to an SD card?",
+    "Which format must an SD card have?",
+    "Why are the last lines of my log missing?",
+]
+say = "A memory card speaks SPI, and the crate embedded-sdmmc reads and writes its files. Format the card as FAT32, which fits cards of up to 32 gigabytes. The bus starts slowly, at 400 kilohertz, and goes faster once the card has answered. Writing takes bursts of up to 100 milliamps, so give it a good supply. Collect a few lines before you write them, and close the file, or the last lines are lost when the power goes."
+lesson = "lab-log-sd"
+manner = "wire"
+see = ["spi", "flash-files", "regulator", "decoupling"]
+
+[[note]]
+id = "tm1637"
+title = "A clock display with a TM1637"
+ask = "tm1637|four digit display|4 digit display|seven segment display|7 segment|clock display|display with clk and dio"
+points = [
+    "How does a TM1637 display work?",
+    "Why does an I2C scan not find my TM1637?",
+    "How do I switch on the colon of a clock display?",
+]
+say = "The TM1637 has two signal wires, CLK and DIO, and they can go to any two pins. It looks like I2C, but it has no address, so each display needs a pair of pins, and a scan of the bus does not find it. One byte stands for one digit: each of its bits is one bar, and the top bit is the point or the colon. When the display stays dark although everything is wired, set the brightness, which also switches it on."
+lesson = "a-four-digit-display"
+manner = "wire"
+see = ["i2c", "bits", "multiplexing"]
+
+[[note]]
+id = "max7219"
+title = "A light matrix with a MAX7219"
+ask = "max7219|led matrix|8x8 matrix|dot matrix|matrix all leds on|chain led matrix|scrolling text matrix"
+points = [
+    "How do I drive an 8 by 8 LED matrix?",
+    "How do I chain several LED matrix modules?",
+    "Why are all lights of my MAX7219 on?",
+]
+say = "The MAX7219 drives 64 lights with three wires: data, clock and select. You send it the number of a row and a byte, and each bit of the byte is one light of that row. Modules are chained from the output of one to the input of the next. When every light is on at once, the chip is in its test mode: switch that off first. It wants 5 volts, and signals of 3.3 volts usually work with it, although its datasheet asks for 3.5."
+lesson = "an-led-matrix"
+manner = "wire"
+see = ["spi", "levels", "multiplexing", "bits"]
+
+[[note]]
+id = "soil-calibrate"
+title = "Soil moisture in percent"
+ask = "calibrate soil moisture|soil moisture percent|soil sensor values|moisture sensor reading backwards|dry and wet value"
+points = [
+    "How do I calibrate a soil moisture sensor?",
+    "How do I turn a soil reading into percent?",
+    "Why does the number fall when the soil gets wetter?",
+]
+say = "Take two readings: one with the probe in dry air, and one with it in water up to the line. Each reading after that lies between the two, and its place between them is the moisture in percent. Keep the result between 0 and 100. With a capacitive probe the number falls when the soil gets wetter, so do not mind that the wet value is the smaller one. Take both readings again when you change the supply or the soil."
+more = '''
+let dry = 2800;   // the reading in dry air
+let wet = 1200;   // the reading in water
+let percent = ((dry - reading) * 100 / (dry - wet)).clamp(0, 100);
+'''
+lesson = "soil-moisture"
+manner = "count"
+see = ["how-scale", "how-limit", "analog-sensors"]
+
+[[note]]
+id = "load-cell"
+title = "Weighing with an HX711"
+ask = "hx711|load cell|weight sensor|calibrate a scale|tare|weigh with arduino|scale drifts"
+points = [
+    "How do I calibrate a load cell?",
+    "What is the tare of a scale?",
+    "Why does the weight of my scale drift?",
+]
+say = "First take the tare: read with nothing on the scale and keep that number. Then put on something whose weight you know. The difference divided by that weight is the factor. After that, every reading minus the tare, divided by the factor, is the weight. Average about ten readings, because single ones jump. The value drifts with warmth, so take the tare again at each start. The HX711 gives 10 readings a second."
+lesson = "a-load-cell"
+manner = "count"
+see = ["how-average", "noise", "negative-voltage"]
+
+[[note]]
+id = "dht-bits"
+title = "How a DHT22 sends its bits"
+ask = "dht22 protocol|dht timing|dht11 protocol|how does the dht22 send data|40 bits|dht checksum"
+points = [
+    "How does a DHT22 send its data?",
+    "How long is a one and how long is a zero of a DHT22?",
+    "How do I read a temperature below zero from a DHT22?",
+]
+say = "The board pulls the wire low for at least a millisecond and lets go. The sensor answers, and then it sends 40 bits. Each bit begins with 50 microseconds low. A high of about 27 microseconds after that is a zero, and one of about 70 is a one. The 40 bits make five bytes: two for the humidity, two for the temperature, and a sum to check them. The top bit of the temperature says that it is below zero."
+lesson = "lab-dht-driver"
+manner = "time"
+see = ["dht-reads", "checksum", "one-wire", "bits"]
+
+[[note]]
+id = "aht20-bytes"
+title = "What an AHT20 sends"
+ask = "aht20 bytes|convert aht20 reading|aht20 formula|aht20 20 bit|aht20 raw data|aht10"
+points = [
+    "How do I turn the bytes of an AHT20 into degrees?",
+    "How long does an AHT20 take for a measurement?",
+    "How do I know that an AHT20 is still busy?",
+]
+say = "After you ask for a measurement, wait 80 milliseconds and read six bytes. The first is the state, and its top bit says that the sensor is still busy. Then come 20 bits for the humidity and 20 bits for the temperature, and they share the middle byte. Divide each by 1,048,576. Times 100, that is the humidity in percent. Times 200 and minus 50, it is the temperature in degrees."
+more = '''
+// Send [0xAC, 0x33, 0x00], wait 80 ms, then read six bytes into b.
+let humidity = (b[1] as u32) << 12 | (b[2] as u32) << 4 | (b[3] as u32) >> 4;
+let temperature = (b[3] as u32 & 0x0F) << 16 | (b[4] as u32) << 8 | b[5] as u32;
+let percent = humidity as f32 * 100.0 / 1_048_576.0;
+let degrees = temperature as f32 * 200.0 / 1_048_576.0 - 50.0;
+'''
+lesson = "aht20"
+manner = "count"
+see = ["bits", "i2c", "temperature", "sensor-register"]
+
+[[note]]
+id = "keypad"
+title = "How a keypad is read"
+ask = "keypad|4x4 keypad|matrix keypad|read a keypad|scan a keypad|ghost keys|keypad wrong key"
+points = [
+    "How do I read a 4 by 4 keypad?",
+    "Why does my keypad report a key that is not pressed?",
+    "Why does a keypad with 16 keys have only 8 wires?",
+]
+say = "A keypad with 16 keys has only 8 wires: four rows and four columns, and each key joins one row with one column. Make the columns inputs with pull-ups. Then pull one row low, look which column is low too, and go on to the next row. That is quick enough to look like all at once. Read each key twice with some milliseconds between, because the contacts bounce. With three keys held down, a fourth can seem pressed."
+lesson = "a-keypad"
+manner = "wire"
+see = ["button", "debounce", "pull-up", "multiplexing"]
+
+[[note]]
+id = "gps"
+title = "Reading a GPS module"
+ask = "gps|neo-6m|nmea|gps module|gps no fix|read gps|gpgga|location"
+points = [
+    "How do I read a GPS module?",
+    "What is NMEA?",
+    "Why does my GPS give no position?",
+    "Which baud rate does a GPS module use?",
+]
+say = "A GPS module talks over UART, at 9,600 baud as a rule, and sends lines of text by itself every second. That format is called NMEA. The line that begins with GPGGA or GNGGA holds the time, the place, and the number of satellites. The crate nmea reads such lines for you. Until the module hears at least four satellites the place is empty: go outside or to a window, and give it a few minutes the first time."
+lesson = "a-gps-module"
+manner = "wire"
+see = ["uart", "baud-rates", "strings", "how-read-typed"]
+
+[[note]]
+id = "i2s-sound"
+title = "I2S: sound in and out"
+ask = "i2s|microphone|inmp441|max98357|play sound|record audio|i2s microphone|speaker"
+points = [
+    "What is I2S?",
+    "Is I2S the same as I2C?",
+    "How do I read a microphone?",
+    "How do I play a sound on a speaker?",
+]
+say = "I2S is a bus for sound, and in spite of its name it is not I2C. It has three wires: a clock for the bits, a clock that says left or right, and the data. A microphone such as the INMP441 sends 24 bits inside a frame of 32, and an amplifier such as the MAX98357 turns the numbers into sound. The samples never pause, so DMA moves them in the background while your program fills or empties the next buffer."
+lesson = "lab-mic-capture"
+manner = "wire"
+see = ["dma", "dma-safe", "adc", "how-beep"]
+
+[[note]]
+id = "draw-target"
+title = "Drawing with embedded-graphics"
+ask = "embedded-graphics|drawtarget|draw text on a display|draw a line|draw shapes|draw a bitmap|nothing appears after drawing"
+points = [
+    "How do I draw text on a display?",
+    "What is a DrawTarget?",
+    "Why does nothing appear after I draw?",
+    "Does the same drawing code work on another screen?",
+]
+say = "The crate embedded-graphics draws text, lines, circles and pictures, and it does not know your screen. The driver of the screen offers a thing called a draw target, and everything is drawn onto that. So the same drawing code works on an OLED and on a color screen. Many drivers draw into a copy in RAM first: nothing appears until you call flush, and that is also what stops the flicker."
+more = '''
+let style = MonoTextStyle::new(&FONT_6X10, BinaryColor::On);
+Text::new("Hello", Point::new(0, 12), style).draw(&mut display).unwrap();
+display.flush().unwrap();   // now it appears
+'''
+lesson = "lab-draw-target"
+manner = "code"
+see = ["how-screen", "oled-nothing", "blank-screen", "traits"]
+
+[[note]]
+id = "blank-screen"
+title = "A screen that stays white or black"
+ask = "white screen|display stays white|black screen|st7789|ili9341|tft not working|wrong colors on display|e-paper does nothing"
+points = [
+    "Why does my display stay white?",
+    "Why is my TFT screen black?",
+    "Why are red and blue swapped on my display?",
+    "Why does my e-paper display do nothing?",
+]
+say = "What you see tells you much. White means that the light is on and the start-up commands did not arrive: check the data, clock and select wires and the reset pin, and slow the bus down. Black means that the light behind the screen is off: look at the pin BL or LED. Swapped colors are the order of red and blue or the inversion, both a setting of the driver. A paper display that does nothing is waiting for its pin BUSY."
+lesson = "lab-st7789"
+manner = "fix"
+see = ["oled-nothing", "spi", "draw-target"]
+
+[[note]]
+id = "led-stops"
+title = "A blink that stops after a while"
+ask = "blink stops|program stops after a while|program freezes|board freezes|works for a while then stops|hangs after some minutes|random freeze"
+points = [
+    "Why does my program stop after a while?",
+    "Why does the light stop blinking after some minutes?",
+    "How do I find out where my program hangs?",
+]
+say = "Open the Serial tab first. If the program panicked, the last message there names the file and the line. If there is no message, the program is waiting for something that never comes: an answer from a sensor, a network, a full queue. Print a word before and after each wait, and the last word you see shows the place. Then give that wait a time limit. A watchdog that restarts the board helps until you have found it."
+lesson = "every-so-often"
+manner = "fix"
+see = ["panic", "timeout", "watchdog", "mutex-hang", "debugging"]
+
+[[note]]
+id = "usb-keyboard"
+title = "A board as a USB keyboard"
+ask = "usb keyboard|usb hid|board as a keyboard|macro pad|mouse emulation|type on the pc|badusb"
+points = [
+    "Can my board act as a keyboard?",
+    "Which boards can be a USB keyboard?",
+    "Why does a key repeat for ever when my board types?",
+]
+say = "A board can be a keyboard when its chip drives USB itself: the Pico, the ESP32-S2 and S3, and many STM32. The ESP32-C3 cannot, because its USB port is built for uploads and messages only. The crates embassy-usb and usbd-hid do the work. The board sends a report that names the keys that are down, and then an empty report, which lets them go. Without the second one the PC repeats the key for ever."
+lesson = "lab-usb-keys"
+manner = "tool"
+see = ["usb", "which-chip", "ports"]
+
+# ---- the radio and the network ----
+
+[[note]]
+id = "https-memory"
+title = "How much memory HTTPS takes"
+ask = "https memory|tls memory|tls out of memory|https allocation failed|tls buffer size|mbedtls memory|ram for https"
+points = [
+    "How much RAM does HTTPS need?",
+    "Why does HTTPS fail with an allocation error?",
+    "How do I make TLS smaller?",
+]
+say = "The encryption needs a buffer for each direction, and a full one has 16 kilobytes. With the keys and the certificates, an HTTPS connection takes about 40 kilobytes of heap, beside what Wi-Fi takes. That is why it fails with an allocation error on a small chip. Open one connection at a time and close it when you are done. If the server allows it, make the buffers smaller. At home, plain HTTP or MQTT costs nearly nothing."
+lesson = "lab-https-budget"
+manner = "count"
+see = ["https", "heap", "memory-left"]
+
+[[note]]
+id = "pico-wifi"
+title = "Wi-Fi on a Pico W"
+ask = "pico w|pico w wifi|cyw43|cyw43439|pico w led|wifi on the pico|pico wireless"
+points = [
+    "How do I use Wi-Fi on a Pico W?",
+    "Why does the light of a Pico W need the Wi-Fi driver?",
+    "Can Liyab program a Pico W?",
+]
+say = "The Pico W has a second chip for the radio, the CYW43439, and the crate cyw43 drives it. That chip forgets everything when the power goes, so the program carries its firmware along and sends it at every start. The light on the board hangs on the radio chip, and for that reason even a blink needs the driver. In Liyab the plain Pico builds and uploads today, and the Pico W is planned."
+lesson = "lab-pico-wireless"
+manner = "radio"
+see = ["wifi", "which-chip", "boards-supported", "pico-two"]
+
+[[note]]
+id = "espnow-secret"
+title = "Encrypting ESP-NOW"
+ask = "esp-now encryption|encrypt esp-now|pmk|lmk|esp-now key|esp-now security|how many esp-now peers"
+points = [
+    "How do I encrypt ESP-NOW messages?",
+    "What are PMK and LMK?",
+    "Can an ESP-NOW broadcast be encrypted?",
+    "How many partners can an ESP-NOW board have?",
+]
+say = "ESP-NOW has two keys of 16 bytes each. The main key, PMK, is set once for the board. The second, LMK, belongs to one partner, and only with it are the messages to that partner encrypted. Both sides need the same keys. A message to everybody can never be encrypted. A board can have 20 partners, and fewer of them with a key. Put a counter into each message, so that an old one that somebody recorded is refused."
+lesson = "lab-now-protected"
+manner = "radio"
+see = ["esp-now", "security", "mac-address"]
+
+[[note]]
+id = "espnow-range"
+title = "How far ESP-NOW reaches"
+ask = "esp-now range|how far does esp-now reach|esp-now distance|long range mode|increase esp-now range|esp-now through walls"
+points = [
+    "How far does ESP-NOW reach?",
+    "How do I make ESP-NOW reach farther?",
+    "What is the long range mode of an ESP32?",
+]
+say = "With the small antenna of a board, count on a few rooms indoors, and on a few hundred meters at best in the open with nothing in between. To get farther, raise the boards, turn the antennas the same way, or take a board with an antenna outside. Espressif's chips also have a long range mode. It sends at a quarter or half a megabit per second and by its maker's figures reaches 2 to 2.5 times as far. Both sides must switch it on."
+lesson = "lab-now-range"
+manner = "radio"
+see = ["esp-now", "rssi", "lora"]
+
+[[note]]
+id = "espnow-arrived"
+title = "Did my ESP-NOW message arrive?"
+ask = "esp-now send failed|esp-now acknowledgement|esp-now not received|esp-now message lost|esp-now delivery|esp-now same channel"
+points = [
+    "How do I know that an ESP-NOW message arrived?",
+    "Why does every ESP-NOW send fail?",
+    "Why does an ESP-NOW broadcast never report success?",
+]
+say = "The radio of the other board confirms each message, and your program is told whether that came. It says that the radio got it, not that the program used it. A message to everybody is never confirmed. When every send fails, the two boards are on different channels, or the address is wrong. When it must be certain, let the other program answer, number the messages, and send again when no answer comes."
+lesson = "lab-now-confirm"
+manner = "radio"
+see = ["esp-now", "mac-address", "espnow-range", "timeout"]
+
+[[note]]
+id = "mqtt-fails"
+title = "When MQTT does not work"
+ask = "mqtt not connecting|mqtt disconnects|mqtt connection refused|mqtt message not received|mqtt keeps reconnecting|broker drops connection"
+points = [
+    "Why does my MQTT client not connect?",
+    "Why does my MQTT connection come and go?",
+    "Why do I not receive any MQTT messages?",
+]
+say = "First test the broker from your PC with a program such as MQTT Explorer: then you know which side is at fault. Check the address and the port, which is 1883 without encryption. Topics care about capitals, and every slash counts. If the connection comes and goes, two clients use the same name: the broker throws out the first when the second arrives. And send something before the keep alive time is over, or the broker hangs up."
+lesson = "mqtt"
+manner = "fix"
+see = ["mqtt", "mqtt-more", "ports-network", "wifi-fails"]
+
+[[note]]
+id = "mqtt-crate"
+title = "Which crate for MQTT"
+ask = "mqtt crate|rust mqtt|minimq|rust-mqtt|mqttrust|mqtt library for esp32 rust|no_std mqtt"
+points = [
+    "Which MQTT crate works on a microcontroller?",
+    "Is there an MQTT library for Embassy?",
+    "Can I use MQTT without a library?",
+]
+say = "The crates rust-mqtt and minimq work without the standard library and go with Embassy, and mqttrust and mountain-mqtt are two more. You give them an open TCP connection and some buffers, and they do the rest. With most of them it is up to you to connect again after a break. The examples in Liyab write the few packets by hand, so that you can see what goes over the wire, and that is enough to send a value or to listen to a topic."
+lesson = "mqtt"
+manner = "crate"
+see = ["mqtt", "crates", "tcp-udp"]
+
+[[note]]
+id = "gatt-server"
+title = "Offering values over Bluetooth"
+ask = "gatt server|ble server|ble characteristic|trouble-host|offer a value over bluetooth|ble peripheral rust|make a ble service"
+points = [
+    "How do I offer a value over Bluetooth?",
+    "What is a characteristic?",
+    "Which crate do I use for Bluetooth on an ESP32?",
+    "Why does nobody find my board after the first connection?",
+]
+say = "The board offers its values like a small cupboard: a service is a drawer, and each characteristic in it is one value that a phone can read, write, or be told about. The crate trouble-host lets you describe them in a struct, and then you advertise, wait for a connection, and answer what the phone asks. After a phone has gone, start advertising again, or nobody finds the board a second time."
+lesson = "lab-ble-battery"
+manner = "radio"
+see = ["ble", "ble-gap-gatt", "ble-uuid", "ble-notify"]
+
+[[note]]
+id = "ble-uuid"
+title = "Which UUID to use"
+ask = "ble uuid|uuid|which uuid should i use|128 bit uuid|16 bit uuid|make a uuid|battery service uuid"
+points = [
+    "Which UUID should I use for my service?",
+    "What is the difference between a 16-bit and a 128-bit UUID?",
+    "Can I invent a UUID myself?",
+]
+say = "A UUID is the name of a service or a characteristic. The short ones with 16 bits are given out by the makers of Bluetooth: 180F is the battery service, and every phone knows it. For a thing of your own take a long one with 128 bits. Make it once with a random generator, write it down, and use the same one in the board and in the app. Never invent a short one: it may belong to somebody."
+lesson = "lab-ble-battery"
+manner = "radio"
+see = ["gatt-server", "ble", "hex-binary"]
+
+[[note]]
+id = "ble-notify"
+title = "Notify: the board sends by itself"
+ask = "ble notify|ble notification|cccd|ble indicate|notify not received|subscribe to a characteristic|push data over ble"
+points = [
+    "How does a board send new values over Bluetooth by itself?",
+    "What is a CCCD?",
+    "What is the difference between notify and indicate?",
+    "Why do no notifications arrive on my phone?",
+]
+say = "With notify the board sends a new value by itself, and the phone does not have to ask. The phone must switch it on first, by writing to a small entry beside the value that is called CCCD. So when nothing arrives, the app has probably not subscribed. Indicate is the same with a confirmation for each value, and slower. A notification fits into one packet: 20 bytes, unless both sides have agreed on more."
+lesson = "lab-ble-notify"
+manner = "radio"
+see = ["gatt-server", "ble-gap-gatt", "ble-phone"]
+
+[[note]]
+id = "ble-pairing"
+title = "Pairing and bonding"
+ask = "ble pairing|bonding|ble passkey|just works pairing|encrypt bluetooth|bluetooth security|phone refuses to pair"
+points = [
+    "What is the difference between pairing and bonding?",
+    "How do I make a Bluetooth connection secure?",
+    "Why does my phone refuse to connect after I uploaded a new program?",
+]
+say = "Pairing agrees on a key, so that the connection is encrypted. Bonding remembers that key, so that the two know each other next time. With Just Works nobody types anything: that stops a listener, but not somebody who stands between the two. A passkey that is shown on one side and typed on the other is safer. When a phone refuses to connect after an upload, delete the board from its list: it still holds the old key."
+lesson = "lab-ble-bond"
+manner = "radio"
+see = ["ble", "security", "gatt-server"]
+
+[[note]]
+id = "ble-phone"
+title = "Testing Bluetooth from a phone"
+ask = "nrf connect|test ble with a phone|web bluetooth|phone does not see my new service|ble app|phone shows old services|make an app for ble"
+points = [
+    "How do I test my Bluetooth program with a phone?",
+    "Why does my phone still show the old services?",
+    "Can a web page talk to my board over Bluetooth?",
+]
+say = "Use an app that shows everything, such as nRF Connect: it lists the boards nearby, their services and their values, and you can read, write and subscribe. Phones remember the services of a board they know, so after a change in your program switch Bluetooth off and on, or you see the old list. For a page of your own, Chrome on Android or on a PC can speak Bluetooth with Web Bluetooth. The browsers of an iPhone cannot."
+lesson = "lab-phone-client"
+manner = "tool"
+see = ["ble-nothing", "gatt-server", "ble-notify"]
+
+[[note]]
+id = "ws-alive"
+title = "Keeping a WebSocket open"
+ask = "websocket disconnects|websocket closes|websocket ping|keep websocket alive|websocket reconnect|websocket drops after a minute"
+points = [
+    "Why does my WebSocket close after a while?",
+    "How do I keep a WebSocket alive?",
+    "Does the browser open a lost WebSocket again?",
+]
+say = "A router or a browser drops a connection that stays silent. Send a ping about every 20 seconds: the browser answers it by itself, and if no answer comes, close the connection. The browser does not connect again on its own, so let the page try again after a second or two. On the board, free the socket of a lost connection. There are only a few of them, and when they are used up nobody gets in any more."
+lesson = "a-live-page"
+manner = "fix"
+see = ["websocket", "timeout", "web-server"]
+
+[[note]]
+id = "wifi-codes"
+title = "The numbers Wi-Fi gives as a reason"
+ask = "wifi reason code|disconnect reason|reason 201|no_ap_found|reason 15|reason 202|4-way handshake timeout|wifi disconnected reason"
+points = [
+    "What does Wi-Fi reason 201 mean?",
+    "What does Wi-Fi reason 15 mean?",
+    "What do the reason numbers of a lost Wi-Fi connection mean?",
+]
+say = "The radio gives a number for the reason. 201 means that no network of that name was found: look at the spelling, and remember that most of these chips hear only 2.4 gigahertz. 15 and 204 mean that the handshake failed, and that is nearly always a wrong password. 202 means that the router refused, and 200 that the router is no longer heard: it is too far away or was switched off."
+lesson = "joining-wifi"
+manner = "fix"
+see = ["wifi-fails", "ssid-password", "rssi"]
+
+[[note]]
+id = "thread-matter"
+title = "Thread, Zigbee and Matter"
+ask = "matter|thread network|zigbee|matter in rust|802.15.4|smart home standard|thread or zigbee"
+points = [
+    "What is Matter?",
+    "What is the difference between Thread, Zigbee and Matter?",
+    "Which ESP32 can speak Thread or Zigbee?",
+    "Is there Matter for Rust?",
+]
+say = "Thread and Zigbee are radio networks in which the devices pass on each other's messages. They need a radio of the kind 802.15.4, and the ESP32-C6 and H2 have one while the C3, S2 and S3 have not. Matter is no radio at all: it is a common language for things in the house, and it runs over Thread or over Wi-Fi. In Rust there is the crate rs-matter, and it is still young. To learn, begin with Wi-Fi and MQTT."
+lesson = "lab-mesh-radio"
+manner = "radio"
+see = ["mqtt", "iot", "esp32-kinds"]
+
+[[note]]
+id = "lora-range"
+title = "How far LoRa reaches"
+ask = "lora range|how far does lora reach|lora distance|spreading factor|lora duty cycle|lora frequency allowed|lorawan or lora"
+points = [
+    "How far does LoRa reach?",
+    "What is the spreading factor?",
+    "Which frequency may I use for LoRa?",
+    "Why can I send only a few bytes over LoRa?",
+]
+say = "Some kilometers over open land, and one or two in a town. You pay for that with time: each step up in the spreading factor reaches farther and nearly doubles how long a message takes. So send few bytes, and seldom. The law says which frequencies you may use and how much you may send, and that differs from country to country. Look it up before you buy, because a module is made for one band."
+lesson = "lab-lorawan-role"
+manner = "radio"
+see = ["lora", "espnow-range", "battery"]
+
+[[note]]
+id = "now-ble-wifi"
+title = "ESP-NOW, Bluetooth or Wi-Fi?"
+ask = "which radio should i use|esp-now or wifi|esp-now vs ble|bluetooth or wifi|connect two esp32|esp32 to esp32"
+points = [
+    "Should I use ESP-NOW, Bluetooth or Wi-Fi?",
+    "What is the best way to connect two ESP32 boards?",
+    "How do I send data from my board to a phone?",
+]
+say = "Ask who is at the other end. For two ESP32 boards take ESP-NOW, which needs no router and carries up to 250 bytes at once. For a phone nearby take Bluetooth, which also saves the battery. For a browser or the internet take Wi-Fi. They share one radio and one antenna, so two at a time work, but each gets slower, and ESP-NOW must use the channel that the router uses."
+lesson = "boards-that-talk"
+manner = "idea"
+see = ["esp-now", "ble", "wifi", "coexist"]
+
+# ---- data, text and how a program is built up ----
+
+[[note]]
+id = "postcard"
+title = "Structs as bytes: serde and postcard"
+ask = "postcard|serde|serialize a struct|send a struct|cobs|binary protocol|struct to bytes"
+points = [
+    "How do I send a struct over a serial line?",
+    "What is postcard?",
+    "What is COBS good for?",
+    "What does derive Serialize do?",
+    "What is serde?",
+]
+say = "The crates serde and postcard turn a struct into a few bytes and back. Derive Serialize and Deserialize for the struct, and let both sides use the same definition. Postcard writes no names into the data, so it is far shorter than JSON, and nobody can read it by eye. For a serial line take its version with COBS: that removes every zero from the data, so that a zero can mark the end of a message."
+more = '''
+#[derive(Serialize, Deserialize)]
+struct Reading {
+    id: u8,
+    degrees: f32,
+}
+
+let mut buffer = [0u8; 32];
+let reading = Reading { id: 1, degrees: 21.5 };
+let bytes = postcard::to_slice_cobs(&reading, &mut buffer).unwrap();
+'''
+lesson = "lab-postcard-protocol"
+manner = "crate"
+see = ["json", "structs", "checksum", "repr-c"]
+
+[[note]]
+id = "number-to-text"
+title = "A number as text, and back"
+ask = "number to string|convert int to string|float to string|string to number|parse a number|to_string no_std|format a number into a buffer"
+points = [
+    "How do I turn a number into text without an allocator?",
+    "How do I turn text into a number?",
+    "Why does to_string not exist in my no_std program?",
+    "Why does parse fail on the text I received?",
+]
+say = "Without an allocator there is no to_string. Take a String of the crate heapless, which has a fixed size, and write into it with the macro write: it takes the same marks as println. For the way back, parse turns text into a number and gives a Result, because the text may be no number at all. Cut off the spaces and the line end first with trim, or parse fails on them."
+more = '''
+use core::fmt::Write;
+use heapless::String;
+
+let mut line: String<32> = String::new();
+write!(line, "{:.1} C", 21.54).unwrap();      // "21.5 C"
+
+let typed = " 42\r\n";
+let number: Result<i32, _> = typed.trim().parse();   // Ok(42)
+'''
+lesson = "text-on-a-chip"
+manner = "code"
+see = ["format", "strings", "heapless", "casting"]
+
+[[note]]
+id = "string-length"
+title = "The length of a text"
+ask = "string length|len of a string|count characters|chars count|special characters|length of a str"
+points = [
+    "How do I get the length of a string?",
+    "Why is the length of my text larger than its letters?",
+    "How many bytes does a letter take?",
+]
+say = "The method len counts bytes and not letters. In Rust, text is UTF-8: a plain English letter takes one byte, and ñ or é takes two. So the word Niño has 5 bytes and 4 letters. For the letters, call chars and then count. This matters on a chip: a heapless String of 16 holds 16 bytes, so fewer letters when some of them have marks, and a text must never be cut in the middle of a letter."
+more = '''
+let word = "Niño";
+let bytes = word.len();             // 5
+let letters = word.chars().count(); // 4
+'''
+lesson = "text-on-a-chip"
+manner = "code"
+see = ["strings", "char", "ascii", "heapless"]
+
+[[note]]
+id = "fake-bus"
+title = "Testing a driver without the part"
+ask = "embedded-hal-mock|mock i2c|test a driver without hardware|fake i2c bus|mock a sensor|unit test a driver"
+points = [
+    "How do I test a driver without the sensor?",
+    "What is embedded-hal-mock?",
+    "What does done do at the end of a test with a mock?",
+]
+say = "Let the driver take any bus that offers the trait of embedded-hal, and give it a false one in the test. The crate embedded-hal-mock has such a bus: you write down which bytes it must expect and what it shall answer, and the test fails when the driver does anything else. At the end call done, which checks that everything on the list really happened. Such a test runs on your PC with cargo test, without a board."
+more = '''
+// embedded-hal-mock with its feature eh1, in a test on the PC:
+let expected = [Transaction::write_read(0x68, vec![0x75], vec![0x68])];
+let mut i2c = Mock::new(&expected);
+assert!(is_mpu6050(&mut i2c));
+i2c.done();
+'''
+lesson = "lab-mock-transfer"
+manner = "tool"
+see = ["host-tests", "embedded-hal", "traits"]
+
+[[note]]
+id = "result-or-panic"
+title = "A Result or a panic?"
+ask = "result or panic|when to panic|when to return an error|should a function panic|panic or error|avoid panics"
+points = [
+    "When should a function return a Result and when may it panic?",
+    "Is it bad when firmware panics?",
+    "How do I avoid panics on a board?",
+]
+say = "Return a Result when it can happen in normal life: a sensor does not answer, the network is gone, somebody typed nonsense. The caller then decides what to do. Let it panic when only a mistake in the program can cause it, such as an index outside an array. On a board nobody sees the message and the device stands still. So in a finished project hardly anything should panic, and a watchdog should start it again if it does."
+lesson = "result"
+manner = "idea"
+see = ["result", "panic", "unwrap", "watchdog"]
+
+[[note]]
+id = "driver-errors"
+title = "Errors of a driver of your own"
+ask = "error enum|my own error type|map_err|error type for a driver|custom error in rust|return my own error"
+points = [
+    "How do I make an error type of my own?",
+    "What does map_err do?",
+    "How should a driver report its errors?",
+]
+say = "Write an enum with one line for each thing that can go wrong: the bus failed, the sum was wrong, the chip was not found. Let every function of the driver return a Result with that enum. The error of the bus is put into yours with map_err, and then the question mark hands it on. Whoever uses the driver can tell the cases apart with match, and try again only where that makes sense."
+more = '''
+#[derive(Debug)]
+pub enum Error<E> {
+    Bus(E),
+    WrongChip(u8),
+}
+
+pub fn check<I: I2c>(i2c: &mut I) -> Result<(), Error<I::Error>> {
+    let mut id = [0u8; 1];
+    i2c.write_read(0x68u8, &[0x75], &mut id).map_err(Error::Bus)?;
+    match id[0] {
+        0x68 => Ok(()),
+        other => Err(Error::WrongChip(other)),
+    }
+}
+'''
+lesson = "lab-driver-errors"
+manner = "code"
+see = ["result", "question-mark", "enums", "embedded-hal"]
+
+[[note]]
+id = "trait-or-class"
+title = "Rust has no classes"
+ask = "class in rust|classes|inheritance|object oriented rust|base class|extend a class|polymorphism|class|object oriented"
+points = [
+    "Does Rust have classes?",
+    "How do I do inheritance in Rust?",
+    "What do I write instead of a class?",
+    "Is Rust object-oriented?",
+]
+say = "Rust has no classes, and nothing is inherited. A struct holds the data, its impl block holds the methods, and a trait says what a type can do. Where you would write a base class, write a trait and let several types implement it. Where you would inherit to use old code again, put the one struct into the other as a field. When the list of kinds is fixed, an enum with a match is the simplest of all."
+lesson = "traits"
+manner = "idea"
+see = ["structs", "methods", "traits", "enums"]
+
+[[note]]
+id = "light-or-deep-sleep"
+title = "Light sleep or deep sleep?"
+ask = "light sleep|light sleep vs deep sleep|difference between sleep modes|modem sleep|which sleep mode|keep ram while sleeping"
+points = [
+    "What is the difference between light sleep and deep sleep?",
+    "Does the RAM survive deep sleep?",
+    "Which sleep mode should I use?",
+]
+say = "Light sleep is a pause: the RAM and the pins stay as they are, and the program goes on with the next line about a millisecond after it is woken. Deep sleep switches nearly everything off: the program starts again from the beginning, and only a small memory of the clock part is kept. Light sleep takes a fraction of a milliamp, and deep sleep a few microamps. Take the first for pauses of seconds, and the second for minutes and hours."
+lesson = "lab-light-sleep"
+manner = "time"
+see = ["sleep", "battery", "wifi-power", "rtc"]
+
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 takes about 130 microamps in light sleep and about 5 in deep sleep. The board around it can take much more."
+source = "Espressif, ESP32-C3 Series Datasheet, current consumption in low-power modes (light-sleep 130 uA, deep-sleep 5 uA)"
+
+[[note]]
+id = "watchdog-feed"
+title = "Where to feed the watchdog"
+ask = "feed the watchdog|kick the watchdog|watchdog timeout value|watchdog in several tasks|pet the watchdog|where to feed watchdog"
+points = [
+    "Where should I feed the watchdog?",
+    "Why should I not feed the watchdog from a timer interrupt?",
+    "How long should the time of a watchdog be?",
+    "How do I use one watchdog with several tasks?",
+]
+say = "Feed it in one place: at the end of the main loop, when the real work of a turn has been done. Never feed it from a timer interrupt, because that goes on even when the main program hangs, and then the watchdog is blind. Set its time to several times the longest turn you have measured. With several tasks, let each one raise a flag, and feed only when all the flags are up."
+lesson = "lab-watchdog-health"
+manner = "warn"
+see = ["watchdog", "led-stops", "interrupts"]
+
+[[note]]
+id = "serial-settings"
+title = "Strange characters in the Serial tab"
+ask = "garbage in serial|strange characters|gibberish serial|question marks in serial monitor|serial shows garbage|wrong baud rate|8n1|baud rate of the serial tab"
+points = [
+    "Why do I see strange characters in the Serial tab?",
+    "Which baud rate does the Serial tab of Liyab use?",
+    "What does 8N1 mean?",
+]
+say = "The two sides speak at different speeds. The Serial tab of Liyab listens at 115,200 baud, with 8 data bits, no parity and one stop bit, which is written 8N1. So let your program send at that speed. If only the first lines after a reset look strange, that is the loader of the chip: on some boards it speaks at a speed of its own. A chip with USB inside has no such speed at all."
+lesson = "the-serial-monitor"
+manner = "fix"
+see = ["serial", "baud-rates", "uart", "ports"]
+
+[[note]]
+id = "page-in-program"
+title = "A web page inside the program"
+ask = "progmem|html in rust|web page in flash|include_str|raw string html|store a web page|html in the sketch"
+points = [
+    "How do I put a web page into my program?",
+    "What is the Rust way of PROGMEM?",
+    "How do I write quotes inside a long text?",
+    "What does include_str do?",
+]
+say = "Give the page a file of its own. The small plus beside the name of the sketch makes index.html, and a button writes the line that takes it in. include_str brings the file into the program as a text while it is built. It stays in the flash by itself: Rust needs no word like PROGMEM. A short page can stand in the sketch. With an r and a hash before the quotes, the text may hold quotes and line breaks as they are."
+more = '''
+const INDEX_HTML: &str = include_str!("../data/index.html");
+
+// Or a short page in the sketch itself.
+const PAGE: &str = r#"<!doctype html>
+<h1 style="color:tomato">Hello</h1>
+<button onclick="fetch('/on')">Light on</button>"#;
+'''
+lesson = "a-page-of-its-own"
+manner = "code"
+see = ["data-files", "web-server", "strings", "flash-files"]

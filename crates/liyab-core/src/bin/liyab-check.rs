@@ -15,6 +15,9 @@
 //! liyab-check lessons --board ID         builds every program of every lesson for the board
 //! liyab-check libraries --board ID       builds the lines of every Liyab library, and the
 //!                                        imports and snippets of the crates, each together
+//! liyab-check notes --board ID [--only NAME] [--to FOLDER]
+//!                                        the lines every other note of Lia's shows, built
+//!                                        for a board
 //! liyab-check recipes --board ID [--to FILE]
 //!                                        builds every recipe of Lia's notes for the board:
 //!                                        the lines she offers to put into a sketch
@@ -65,6 +68,7 @@
 //! port is never chosen for them. Neither opens a port that is locked in Liyab.
 
 use liyab_core::boards::{self, Board};
+use liyab_core::data::{self, Files};
 use liyab_core::paths::Paths;
 use liyab_core::runner::{self, Event, Level, Outcome};
 use liyab_core::toolchain::{self, Found};
@@ -88,7 +92,20 @@ fn build(
     source: &str,
     loud: bool,
 ) -> Result<Built, String> {
-    let project = project::write(paths, board, name, source, found)?;
+    build_with(paths, board, found, name, source, &Files::None, loud)
+}
+
+/// The same for a program that has other files beside it.
+fn build_with(
+    paths: &Paths,
+    board: &Board,
+    found: &Found,
+    name: &str,
+    source: &str,
+    files: &Files,
+    loud: bool,
+) -> Result<Built, String> {
+    let project = project::write_with(paths, board, name, source, files, found)?;
     let job = runner::build(&project, found)?;
     let mut built = Built {
         outcome: Outcome {
@@ -387,7 +404,15 @@ fn inventory() -> Result<serde_json::Value, String> {
         {
             return Err(format!("{}: target differs from board", board.id));
         }
+        let mut note_lines = BTreeMap::new();
+        for sketch in liyab_core::note_lines::sketches(board) {
+            audit(board, &sketch.name, &sketch.source)?;
+            if sketch.wrong.is_none() {
+                note_lines.insert(sketch.name, sketch.notes.len());
+            }
+        }
         let profile = json!({
+            "note_lines": note_lines,
             "name": board.name, "family": board.family.key(), "target": board.target,
             "channel": board.channel, "pack": pack, "examples": offered, "programs": programs,
             "lessons": covered, "focused": lit, "marked": marked,
@@ -487,12 +512,13 @@ fn check_examples(args: &[String], paths: &Paths) -> Result<bool, String> {
             continue;
         }
         selected.insert(example.id.to_string());
-        let built = build(
+        let built = build_with(
             paths,
             board,
             &found,
             &format!("example-{}", example.id),
             &example.for_board(board),
+            &examples::files_of(board.family, example.id),
             loud,
         )?;
         all_well &= built.warnings == 0;
@@ -567,6 +593,17 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
             samples.push_str(&format!("    {{ {} }}\n", lib.sample));
             count += 1;
         }
+        // The crates a sketch gets by naming them have no card and no lines. A note of Lia's
+        // may show any of them on any board, so each has to be there and to build.
+        let mut named = Vec::new();
+        if only.is_none() {
+            for symbol in project::pack_of(board).into_iter().flat_map(project::named_crates) {
+                if !project::names(&source, symbol) {
+                    source = source.replacen("use ", &format!("use {symbol} as _;\nuse "), 1);
+                    named.push(symbol);
+                }
+            }
+        }
         if count > 0 {
             checked = true;
             if !source.contains(anchor) {
@@ -578,6 +615,9 @@ fn check_libraries(args: &[String], paths: &Paths) -> Result<bool, String> {
                 "{}: {count} library samples, {} warnings, ok={}",
                 board.name, built.warnings, built.outcome.ok
             );
+            if !named.is_empty() {
+                println!("  with the crates a sketch gets by naming them: {}", named.join(", "));
+            }
             say_what_went_wrong(&built);
             all_well &= built.outcome.ok && built.warnings == 0;
         }
@@ -639,12 +679,13 @@ fn check_lessons(args: &[String], paths: &Paths) -> Result<bool, String> {
             };
             let wrong_on_purpose = meant_to_fail.contains(&name.as_str());
             selected.insert(lesson.id.to_string());
-            let built = build(
+            let built = build_with(
                 paths,
                 board,
                 &found,
                 &format!("lesson-{}-{name}", lesson.id),
                 &source,
+                &lesson.files_of(name, board),
                 loud,
             )?;
             let label = format!("{} / {name}", lesson.id);
@@ -784,7 +825,9 @@ fn build_file(args: &[String], paths: &Paths) -> Result<bool, String> {
         .file_stem()
         .map(|stem| stem.to_string_lossy().to_string())
         .unwrap_or_else(|| "sketch".to_string());
-    let built = build(paths, board, &found, &name, &board.fill(&source), true)?;
+    // The files beside the sketch, as the window takes them along.
+    let files = Files::In(data::folder_of(std::path::Path::new(file)));
+    let built = build_with(paths, board, &found, &name, &board.fill(&source), &files, true)?;
     for error in &built.errors {
         say_error(error);
     }
@@ -875,7 +918,8 @@ fn upload_file(args: &[String], paths: &Paths) -> Result<bool, String> {
         .file_stem()
         .map(|stem| stem.to_string_lossy().to_string())
         .unwrap_or_else(|| "sketch".to_string());
-    let built = build(paths, board, &found, &name, &board.fill(&source), false)?;
+    let files = Files::In(data::folder_of(std::path::Path::new(file)));
+    let built = build_with(paths, board, &found, &name, &board.fill(&source), &files, false)?;
     for error in &built.errors {
         say_error(error);
     }
@@ -1074,6 +1118,59 @@ fn check_recipes(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(built.outcome.ok && built.warnings == 0)
 }
 
+/// Builds the lines every other note of Lia's shows, for a board. A student copies them, so
+/// they are held to what the recipes are held to. A note that shows a mistake has to fail, and
+/// with the error it is about.
+fn check_notes(args: &[String], paths: &Paths) -> Result<bool, String> {
+    use liyab_core::note_lines;
+    let board = board_named(args)?;
+    let loud = args.iter().any(|s| s == "--loud");
+    let only = argument(args, "--only");
+    let found = toolchain::look(paths);
+    let mut all_well = true;
+    let mut checked = false;
+    for sketch in note_lines::sketches(board) {
+        if only.as_deref().is_some_and(|name| name != sketch.name) {
+            continue;
+        }
+        checked = true;
+        if let Some(folder) = argument(args, "--to") {
+            let file = std::path::Path::new(&folder).join(format!("{}.rs", sketch.name));
+            std::fs::write(&file, &sketch.source).map_err(|error| format!("{}: {error}", file.display()))?;
+        }
+        let built = build_with(paths, board, &found, &sketch.name, &sketch.source, &sketch.files(), loud)?;
+        if let Some(wanted) = sketch.wrong {
+            let codes: Vec<&str> = built.errors.iter().filter_map(|error| error.code.as_deref()).collect();
+            let is_right = !built.outcome.ok && codes == [wanted];
+            if is_right {
+                println!("  {} fails as it should, with {wanted}", sketch.name);
+            } else {
+                println!("  WRONG {} shows {wanted}, and the compiler says: {}", sketch.name, codes.join(", "));
+                say_what_went_wrong(&built);
+            }
+            all_well &= is_right;
+            continue;
+        }
+        println!(
+            "{}: {} {} samples, {} warnings, ok={}",
+            board.name,
+            sketch.notes.len(),
+            sketch.name,
+            built.warnings,
+            built.outcome.ok
+        );
+        say_what_went_wrong(&built);
+        for warning in &built.warned {
+            say_error(warning);
+        }
+        all_well &= built.outcome.ok && built.warnings == 0;
+    }
+    if !checked {
+        return Err("No lines of a note are for this board.".to_string());
+    }
+    Ok(all_well)
+}
+
 /// Only built-in, reviewed examples. This command cannot read a sketch, user
 /// history or an externally supplied data set. Test labels never enter fit().
 fn routes() -> Result<bool, String> {
@@ -1197,6 +1294,26 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
+/// Round 20: what the words of a question say of some notes, for the study in which the
+/// decision rule is fitted. The file has one JSON object a line: `question`, and `notes` by id.
+fn study(args: &[String]) -> Result<bool, String> {
+    let file = args.get(1).ok_or("study wants a file")?;
+    let board = boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?;
+    let rows = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    for row in rows.lines().filter(|row| !row.trim().is_empty()) {
+        let row: serde_json::Value = serde_json::from_str(row).map_err(|error| error.to_string())?;
+        let question = row["question"].as_str().ok_or("a row without a question")?;
+        let notes: Vec<String> = row["notes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|id| id.as_str().map(str::to_string))
+            .collect();
+        println!("{}", liyab_core::tutor::study(question, &notes, board));
+    }
+    Ok(true)
+}
+
 /// Round 14: how near a question comes to what each thing she answers with declares it
 /// answers, the nearest first, with the declared question that comes nearest.
 fn sense(args: &[String]) -> Result<bool, String> {
@@ -1252,6 +1369,29 @@ fn declared(args: &[String]) -> Result<bool, String> {
         bytes.len(),
         started.elapsed().as_secs_f64(),
         sense::texts_sha256(&texts)
+    );
+    Ok(true)
+}
+
+/// Round 20: works out the numbers of the notes and of the graded questions with the encoder and
+/// writes them to a file: `answers/taught.bin`, which the program is built with.
+fn taught(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("taught wants the file to write: liyab-check taught crates\\liyab-core\\answers\\taught.bin")?;
+    let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
+    let (notes, graded) = liyab_core::tutor::taught_texts();
+    let started = std::time::Instant::now();
+    let bytes = sense::Taught::write(encoder, &notes, &graded);
+    std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
+    println!(
+        "{file}: {} notes and {} graded questions, {} bytes, in {:.1} s",
+        notes.len(),
+        graded.len(),
+        bytes.len(),
+        started.elapsed().as_secs_f64()
     );
     Ok(true)
 }
@@ -1440,10 +1580,13 @@ fn main() -> ExitCode {
         Some("ask") => ask(&args),
         Some("ask-each") => ask_each(&args),
         Some("sense") => sense(&args),
+        Some("study") => study(&args),
         Some("declared") => declared(&args),
+        Some("taught") => taught(&args),
         Some("gate") => gate(),
         Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
+        Some("notes") => check_notes(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
         Some("seed-locks") => seed_locks(&args),
@@ -1458,7 +1601,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

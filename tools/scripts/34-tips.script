@@ -1,0 +1,38 @@
+# What builds and would still go wrong on the board: Lia says it before the upload, in amber, with
+# the change that mends it.
+# It builds three times, and opens no port.
+board esp32-c3-supermini
+wait 0.5
+new-sketch
+wait 0.5
+# A servo that is made in every round: the board would stop in the second.
+replace // What you write here runs again and again. => let mut servo = Servo::new(PIN_A);\n        servo.turn_to(90, 700);
+wait 0.4
+verify
+wait-build
+wait 4.5
+expect output It builds, in
+expect output look at line
+expect card This part is made anew in every round of the loop
+expect card Lia proposes
+expect marks warning on line
+shot scratch\shots\34-made-in-every-round.png
+do fix
+wait 0.5
+expect editor let mut servo = Servo::new(PIN_A);
+verify
+wait-build
+wait 0.8
+expect output It builds, in
+expect marks nothing is underlined
+shot scratch\shots\34-and-now-it-is-right.png
+# One pin for two parts.
+replace let mut servo = Servo::new(PIN_A); => let mut servo = Servo::new(PIN_A);\n    let mut lamp = board.output(PIN_A);\n    lamp.high();
+wait 0.3
+verify
+wait-build
+wait 4.5
+expect card One pin cannot be given to two parts
+expect card has this pin
+shot scratch\shots\34-one-pin-for-two.png
+quit

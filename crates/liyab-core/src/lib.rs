@@ -12,6 +12,7 @@
 
 pub mod answers;
 pub mod boards;
+pub mod data;
 pub mod debug;
 pub mod edit;
 pub mod examples;
@@ -21,6 +22,7 @@ pub mod flat;
 pub mod kit_guide;
 pub mod lessons;
 pub mod locks;
+pub mod note_lines;
 pub mod paths;
 pub mod peek;
 pub mod placeholders;

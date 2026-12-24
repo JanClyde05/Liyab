@@ -56,9 +56,30 @@ pub(super) fn given_out_once(mend: Mend, known: &Known) -> Mend {
     }
 }
 
+/// A line that makes one thing with a name, taken out of its loop and put in above it. Nothing when
+/// it takes a value that is only made inside the loop.
+pub(super) fn above_its_loop(sheet: &Sheet, line: usize) -> Option<Fix> {
+    let code = sheet.bare(line).trim();
+    let value = code
+        .strip_prefix("let ")
+        .filter(|code| code.ends_with(';') && code.matches(';').count() == 1)?
+        .split_once('=')?
+        .1;
+    let place = sheet.loop_around(line)?;
+    if names_in(value).iter().any(|name| sheet.is_made_inside(name, place, line)) {
+        return None;
+    }
+    let above = format!("{}{}", set_in_of(sheet.line(place)), sheet.line(line).trim());
+    Some(Fix {
+        changes: vec![sheet.before_line(place, &above), sheet.line_out(line)],
+        says: SAYS.to_string(),
+        by: By::Lia,
+    })
+}
+
 /// Whether a line is done a second time with the same pin. In `for spot in [5, 6, 7]` it is
 /// another pin each time, when the line takes `spot` or something made of it.
-fn is_done_again(sheet: &Sheet, line: usize) -> bool {
+pub(super) fn is_done_again(sheet: &Sheet, line: usize) -> bool {
     let around = sheet.loops_around(line);
     let Some(outermost) = around.first() else {
         return false;

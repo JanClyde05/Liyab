@@ -31,7 +31,7 @@ see = ["flash-ram", "gpio", "registers"]
 [[note]]
 id = "flash-ram"
 title = "Flash and RAM"
-ask = "flash|ram|memory|rom|storage|how much memory|program memory|where is my program stored|how much ram|how much flash|how much ram does my chip have|size of the flash"
+ask = "flash|ram|memory|rom|storage|how much memory|program memory|where is my program stored|how much ram|how much flash|size of the flash"
 points = [
     "What is the difference between flash and RAM?",
     "Where is my program stored on a microcontroller?",
@@ -110,8 +110,9 @@ points = [
     "Why do small embedded programs avoid a heap?",
     "Does the ESP32 radio need a heap?",
     "What is heap fragmentation?",
+    "Is it all right to use a heap on a microcontroller?",
 ]
-say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out or break into pieces too small to use, hours into a run. So small programs do without one. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
+say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out, or break into pieces too small to use, hours into a run. So small programs do without one. Where one is needed, it is all right to use it: take what you need at the start and keep it. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
 lesson = "heapless"
 manner = "chip"
 see = ["stack", "vec", "heapless"]
@@ -162,14 +163,13 @@ see = ["registers", "unsafe", "bits"]
 [[note]]
 id = "hal-pac"
 title = "HAL, PAC and board crates"
-ask = "hal|pac|bsp|esp-hal|embassy-rp|embassy-stm32|peripheral access crate|svd|svd2rust|layers"
+ask = "hal|pac|bsp|esp-hal|embassy-rp|embassy-stm32|peripheral access crate|layers"
 points = [
     "What is the difference between a HAL and a PAC?",
     "What is a HAL in embedded Rust?",
     "What is a PAC?",
     "What is a board support crate?",
     "What does PAC stand for?",
-    "What is svd2rust?",
 ]
 say = "Three layers sit between a sketch and the chip. A PAC, short for peripheral access crate, names every register. It is made by a tool, svd2rust, from the maker's description of the chip, which is called an SVD file. A HAL, a hardware abstraction layer, is written on top of it and gives pins, buses and timers that are safe to use. A board crate, also called a BSP, or the Liyab libraries, add the names of one board and its parts."
 lesson = "what-the-kit-does-for-you"
@@ -424,7 +424,7 @@ points = [
 ]
 say = "An ADC turns a voltage on a pin into a number. With twelve bits it counts from 0 to 4,095 across its range. Only some pins have one. The Liyab libraries give the answer in millivolts, or as a share of the range in thousandths, so the same sketch works on every chip."
 more = '''
-let knob = board.analog(PIN_A);
+let mut knob = board.analog(ANALOG);
 println!("{} mV", knob.milVolts());
 '''
 lesson = "analog-input"
@@ -491,7 +491,7 @@ see = ["pwm", "adc"]
 [[note]]
 id = "pwm"
 title = "PWM"
-ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|motor speed|analogWrite pwm|frequency|analogwrite|analog write"
+ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|analogWrite pwm|frequency|analogwrite|analog write"
 points = [
     "What is PWM?",
     "What is the duty cycle of PWM?",
@@ -595,7 +595,7 @@ see = ["button", "noise", "interrupts"]
 [[note]]
 id = "interrupts"
 title = "Interrupts"
-ask = "interrupt|interrupts|isr|interrupt handler|attachInterrupt|external interrupt|rising edge|falling edge|react immediately|interrupt service routine|trigger an interrupt from a pin|gpio interrupt|interrupt on a button press|pin change interrupt"
+ask = "interrupt|interrupts|isr|interrupt handler|external interrupt|rising edge|falling edge|react immediately|interrupt service routine|trigger an interrupt from a pin|interrupt on a button press|pin change interrupt"
 points = [
     "What is an interrupt?",
     "How do interrupts work on a microcontroller?",
@@ -641,7 +641,7 @@ see = ["interrupts", "async", "millis-pattern"]
 [[note]]
 id = "timers"
 title = "Timers"
-ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|timer interrupt|measure time|stopwatch"
+ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|measure time|stopwatch"
 points = [
     "What is a timer in a microcontroller?",
     "How do I measure how long something takes?",
@@ -728,7 +728,7 @@ see = ["timers", "sleep"]
 [[note]]
 id = "sleep"
 title = "Sleep and saving power"
-ask = "sleep|deep sleep|low power|battery life|power saving|wake up|light sleep|save battery|current consumption|microamps|put the board into deep sleep|go to sleep to save battery"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|current consumption|microamps|put the board into deep sleep|go to sleep to save battery"
 points = [
     "How do I save power on a microcontroller?",
     "Does a chip that waits in a loop use power?",
@@ -883,7 +883,6 @@ see = ["i2c", "common-ground"]
 id = "spi"
 title = "SPI"
 ask = "spi|mosi|miso|sck|chip select|cs pin|spi mode|clock polarity|fast bus|four wire"
-find = "sd card"
 points = [
     "What is SPI?",
     "How does SPI select a device?",
@@ -934,7 +933,7 @@ see = ["spi", "i2c", "multiplexing"]
 [[note]]
 id = "multiplexing"
 title = "Multiplexing"
-ask = "multiplex|multiplexing|led matrix|seven segment|keypad scanning|rows and columns|charlieplexing|scan a matrix"
+ask = "multiplex|multiplexing|seven segment|keypad scanning|rows and columns|charlieplexing|scan a matrix"
 points = [
     "What is multiplexing?",
     "How is a keypad read with few pins?",
@@ -1022,7 +1021,7 @@ source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, flas
 [[note]]
 id = "watchdog"
 title = "The watchdog"
-ask = "watchdog|wdt|watchdog reset|keeps resetting|feed the watchdog|program hangs recover|task watchdog"
+ask = "watchdog|wdt|watchdog reset|keeps resetting|program hangs recover|task watchdog"
 points = [
     "What is a watchdog timer?",
     "How does a watchdog recover a hung program?",
@@ -1067,7 +1066,7 @@ see = ["upload", "usb", "strapping-pins"]
 [[note]]
 id = "strapping-pins"
 title = "Pins with a job at start"
-ask = "strapping|strapping pins|pins i should not use|gpio0|gpio9|gpio2|boot fails with sensor|which pins are safe|reserved pins|flash pins|which pins are reserved|strapping and flash pins"
+ask = "strapping|strapping pins|pins i should not use|gpio0|gpio9|gpio2|boot fails with sensor|flash pins|which pins are reserved|strapping and flash pins"
 points = [
     "What are strapping pins?",
     "Why does my board not start when a part is connected?",
@@ -1102,11 +1101,12 @@ source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
 [[note]]
 id = "upload"
 title = "Verify and Upload"
-ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board"
+ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board"
 points = [
     "What is the difference between Verify and Upload?",
     "What does Upload do?",
     "Why does my program build but not work on the board?",
+    "How do I run my code on the board?",
 ]
 say = "Verify builds the program for the board you chose and touches nothing: it tells you whether the Rust is right. Upload builds it and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test."
 lesson = "what-liyab-is"
@@ -1116,7 +1116,7 @@ see = ["boot-mode", "first-build", "ports"]
 [[note]]
 id = "debugging"
 title = "Finding a mistake"
-ask = "debug|debugging|find a bug|not working|why doesn't it work|troubleshoot|program does nothing|how to debug"
+ask = "debug|debugging|find a bug|not working|why doesn't it work|troubleshoot|how to debug"
 points = [
     "How do I find a mistake in my program?",
     "How do I debug my sketch?",
@@ -1160,7 +1160,7 @@ see = ["common-ground", "led"]
 [[note]]
 id = "analog-sensors"
 title = "Sensors that give a voltage"
-ask = "ldr|photoresistor|thermistor|potentiometer|soil moisture|gas sensor|mq2|analog sensor|light sensor|knob"
+ask = "thermistor|potentiometer|soil moisture|gas sensor|mq2|analog sensor|light sensor|knob"
 points = [
     "How do I read a sensor that changes resistance?",
     "How do I use a light-dependent resistor?",
@@ -1168,7 +1168,7 @@ points = [
 ]
 say = "Many simple sensors are a resistor that changes: with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply, and a little arithmetic or a table turns it into the thing measured."
 more = '''
-let knob = board.analog(PIN_A);
+let mut knob = board.analog(ANALOG);
 let share = knob.kilo(); // 0 to 1000
 '''
 lesson = "a-knob"
@@ -1263,14 +1263,15 @@ see = ["upload", "crates"]
 [[note]]
 id = "ports"
 title = "Ports"
-ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognized|not recognized|computer does not see the board|no board shows"
+ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognized|not recognized|computer does not see the board|no board shows|board not showing up|board does not show up|board is not in the list"
 points = [
     "What is a COM port?",
     "Why is the port busy when I upload?",
     "Why does no port show up?",
     "Which port is my board on?",
+    "Why is my board not showing up in the list?",
 ]
-say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it. No port at all usually means the cable."
+say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. If your board is not there, try another cable first: many carry power and no data. Then hold BOOT while you plug it in: a Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it."
 lesson = "the-bar-at-the-top"
 manner = "tool"
 see = ["usb", "serial", "upload"]
@@ -1326,13 +1327,14 @@ see = ["interrupts", "spi", "hal-pac"]
 [[note]]
 id = "temperature"
 title = "Measuring temperature"
-ask = "temperature sensor|read a temperature|read a temperature sensor|thermometer|how warm|how hot|measure temperature|celsius"
+ask = "temperature sensor|read a temperature|read a temperature sensor|thermometer|how warm|how hot|measure temperature|celsius|room temperature"
 points = [
     "How do I measure temperature?",
     "Which temperature sensor should I use?",
     "Which sensors measure temperature and humidity?",
+    "Which temperature sensor is best for a room?",
 ]
-say = "There are many ways to measure temperature, and the Liyab libraries have six parts for it. A DS18B20 is on one wire and can go on a long cable. A DHT22 gives humidity too. On the two wires of the bus there are the LM75, the AHT20, the SHT31 and the BME280, which also gives the pressure of the air. Each has a card in the Libraries list, with its wiring and its lines."
+say = "For a room, take the AHT20 or the SHT31: they are right to a few tenths of a degree and give the humidity too. A DS18B20 is on one wire and can go on a long cable, or into water in its steel tube. A DHT22 gives humidity as well, once in two seconds. The BME280 adds the pressure of the air, and the LM75 is right to about two degrees. The Liyab libraries have all six: each has a card in the Libraries list, with its wiring and its lines."
 lesson = "a-sensor-in-three-lines"
 manner = "wire"
 see = ["sensor-nothing", "one-wire", "i2c"]
@@ -1587,7 +1589,7 @@ see = ["flash-ram", "optimization", "linker-memory"]
 [[note]]
 id = "linker-memory"
 title = "memory.x: where flash and RAM are"
-ask = "linker script|memory.x|tell the compiler where flash and ram are|define where flash and ram are|where is my memory.x file|memory layout file|memory regions|memory map"
+ask = "linker script|memory.x|tell the compiler where flash and ram are|define where flash and ram are|where is my memory.x file|memory layout file|memory regions|memory map|what a linker script does"
 find = "link.x"
 points = [
     "What is memory.x?",
@@ -1595,8 +1597,9 @@ points = [
     "What is a linker script?",
     "Where is my memory.x file in Liyab?",
     "What is a memory map?",
+    "Why does the memory map matter?",
 ]
-say = "The linker has to know where the flash and the RAM of the chip begin, and how long each is: that list is the memory map. For an ARM chip that is written in a small file named memory dot x, one line for each region. A wrong length there gives a program that does not fit, or one that crashes at once. The library of an ESP32 brings its own. Liyab writes the file from the board you chose and keeps it in the project around your sketch, so you never write it."
+say = "A linker script tells the linker where everything goes: where the flash and the RAM of the chip begin, and how long each is. That list is the memory map. For an ARM chip it is a small file named memory dot x, one line for each region. A wrong length there gives a program that does not fit, or one that crashes at once. In a sketch you never write it: Liyab makes it for an RP2040, and the libraries of the ESP32 and the STM32 bring their own."
 more = '''
 /* memory.x of a blue pill (STM32F103C8) */
 MEMORY
@@ -1609,18 +1612,38 @@ lesson = "lab-memory-map"
 manner = "chip"
 see = ["flash-ram", "flash-overflow", "chip-starts"]
 
+[[note.figures]]
+chip = "ESP32-C3"
+text = "An ESP32-C3 sees its flash at 0x42000000 for code and at 0x3C000000 for data, and its RAM from 0x3FC80000."
+source = "Espressif, ESP32-C3 Technical Reference Manual, System and Memory"
+
+[[note.figures]]
+chip = "RP2040"
+text = "An RP2040 has its flash at 0x10000000, where the first 256 bytes hold a small loader, and 264 KB of RAM from 0x20000000."
+source = "Raspberry Pi, RP2040 Datasheet, Address Map and Second Stage Boot"
+
+[[note.figures]]
+chip = "STM32F103"
+text = "An STM32F103C8 has 64 KB of flash from 0x08000000 and 20 KB of RAM from 0x20000000."
+source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, Memory mapping"
+
+[[note.figures]]
+chip = "STM32F411"
+text = "An STM32F411CE has 512 KB of flash from 0x08000000 and 128 KB of RAM from 0x20000000."
+source = "STMicroelectronics, STM32F411xC and STM32F411xE datasheet DS10314, Memory mapping"
+
 [[note]]
 id = "chip-starts"
 title = "What happens before main"
-ask = "vector table|reset vector|what happens before main|how does the chip know where to start|data copied from flash to ram|reset handler|before main runs|code that runs before main"
-find = "bss"
+ask = "vector table|reset vector|what happens before main|how does the chip know where to start|data copied from flash to ram|before main runs|code that runs before main"
 points = [
     "What happens before main runs?",
     "How does the chip know where to start?",
     "What is the vector table?",
     "How do the starting values of statics get into RAM?",
+    "How do I write a reset handler myself?",
 ]
-say = "When power comes on, an ARM chip reads two numbers from the start of its flash, the top of the vector table: where the stack begins, and where the first code is. The runtime crate writes that table and that first code, so you do not. The code copies the starting values of your statics from flash into RAM, fills the rest with zeros, and then calls main. The same table holds the function for each interrupt. An ESP32 goes through its bootloader first."
+say = "When power comes on, an STM32 reads two numbers from the start of its flash, the top of the vector table: where the stack begins, and where the first code is. That code is the reset handler: it copies the starting values of your statics from flash into RAM, fills the rest with zeros, and calls main. The crate cortex-m-rt brings it. To write your own, leave that crate out and put its address in the table. An RP2040 and an ESP32 run a small loader first."
 lesson = "lab-vectors"
 manner = "chip"
 see = ["entry", "linker-memory", "interrupts"]
@@ -1643,7 +1666,7 @@ see = ["stack", "panic", "debug-probe"]
 [[note]]
 id = "debug-probe"
 title = "A debug probe"
-ask = "debug probe|do i need a debug probe|st-link|stlink|debugger probe|why a probe if i have usb"
+ask = "debug probe|do i need a debug probe|debugger probe|why a probe if i have usb"
 find = "jtag|swd|probe-rs|picoprobe"
 points = [
     "What is a debug probe?",
@@ -1695,7 +1718,7 @@ points = [
     "Is an RP2040 better than an STM32?",
     "Which chip has Wi-Fi built in?",
 ]
-say = "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with: it shows up as a drive, and has two cores and no radio. An STM32 comes in hundreds of kinds, with many timers and buses, and wants a probe to program it. None is better in everything. With the Liyab libraries, the same sketch builds for all three."
+say = "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with: it shows up as a drive, and has two cores and no radio. An STM32 comes in hundreds of kinds, with many timers and buses. Liyab builds for it, and a small probe with its own tool puts the file on. The same sketch builds for all three."
 lesson = "lab-board-budget"
 manner = "chip"
 see = ["chip-and-board", "esp32-kinds", "boards-supported"]
@@ -1782,7 +1805,7 @@ see = ["how-beep", "pwm", "transistor"]
 [[note]]
 id = "i2c-limits"
 title = "How many parts, and how fast, on I2C"
-ask = "how many i2c devices|how many devices on one i2c bus|i2c speed|how fast is i2c|i2c 400 khz|two sensors with the same address|same i2c address|i2c address conflict|tca9548a|i2c multiplexer"
+ask = "how many i2c devices|how many devices on one i2c bus|i2c speed|how fast is i2c|i2c 400 khz|same i2c address|i2c multiplexer"
 points = [
     "How many devices can share one I2C bus?",
     "How fast is I2C?",

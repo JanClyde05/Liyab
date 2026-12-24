@@ -76,7 +76,7 @@ see = ["wifi", "web-server"]
 [[note]]
 id = "ip-address"
 title = "IP addresses and DHCP"
-ask = "ip|ip address|dhcp|static ip|address of the board|192.168|find the board on the network"
+ask = "ip|ip address|dhcp|address of the board|192.168|find the board on the network"
 find = "gateway|subnet"
 points = [
     "What is an IP address?",
@@ -205,14 +205,14 @@ points = [
     "How can a board push readings to a web page?",
 ]
 say = "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment: a board can push each new reading to a page with no asking. It begins as an HTTP request that asks for an upgrade, and after that carries messages in small frames. The lessons on WebSocket build one, and draw a live graph with it."
-lesson = "lab-ws-open"
+lesson = "a-live-page"
 manner = "radio"
 see = ["http", "web-server", "mqtt"]
 
 [[note]]
 id = "mqtt"
 title = "MQTT"
-ask = "mqtt|broker|publish|subscribe|topic|iot protocol|send sensor data to cloud|home assistant|send data with mqtt|mqtt from esp32|mqtt client|mqtt broker vs server|is a broker a server"
+ask = "mqtt|broker|publish|subscribe|topic|iot protocol|send sensor data to cloud|send data with mqtt|mqtt from esp32|mqtt client|mqtt broker vs server|is a broker a server"
 find = "mosquitto|aws iot"
 points = [
     "What is MQTT?",
@@ -228,7 +228,7 @@ see = ["tcp-udp", "outside", "json", "security"]
 [[note]]
 id = "json"
 title = "JSON"
-ask = "json|parse json|serde|serialize|deserialize|format data|send data as text|key value|serde_json"
+ask = "json|parse json|serialize|deserialize|format data|send data as text|key value|serde_json"
 points = [
     "What is JSON?",
     "How do I write JSON on a microcontroller?",
@@ -259,13 +259,12 @@ see = ["timers", "wifi"]
 [[note]]
 id = "esp-now"
 title = "ESP-NOW"
-ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link|esp-now with wifi|esp-now range|esp-now and wifi at the same time"
+ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link|esp-now with wifi|esp-now and wifi at the same time"
 points = [
     "What is ESP-NOW?",
     "How do two ESP32 boards talk without a router?",
     "How long can an ESP-NOW message be?",
     "Can ESP-NOW run together with Wi-Fi?",
-    "How far does ESP-NOW reach?",
 ]
 say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel: a board that is also joined to Wi-Fi sends on the channel of its router, so its partners must use that one. It reaches about as far as Wi-Fi does. It suits sensors that report to one hub."
 lesson = "boards-that-talk"
@@ -339,7 +338,6 @@ see = ["wifi-fails", "wifi"]
 id = "wifi-power"
 title = "Wi-Fi and the battery"
 ask = "wifi power consumption|wifi battery|radio current|esp32 battery life wifi|turn off wifi"
-find = "modem sleep"
 points = [
     "How much power does Wi-Fi use?",
     "How do I run a Wi-Fi board on a battery?",
@@ -414,9 +412,24 @@ points = [
     "Why does no setup page open when I join the board's network?",
 ]
 say = "A captive portal is the page that opens by itself when a phone joins a network. On joining, the phone asks for a test page on the internet. A board that is an access point answers every name the phone looks up with its own address, so the test lands on the board, which sends back its own page. The phone sees that this is not the internet, and shows the page as a sign-in window. If no window opens, type the address of the board."
-lesson = "lab-portal-flow"
+lesson = "a-setup-page"
 manner = "radio"
-see = ["access-point", "dns", "wifi-credentials"]
+see = ["setup-page", "access-point", "dns"]
+
+[[note]]
+id = "setup-page"
+title = "A page that asks for the Wi-Fi password"
+ask = "wifi manager|wifimanager|wifi setup page|choose a wifi network on a page|type the wifi password on the phone|page that lists wifi networks|show the networks found on a page|let the user enter the wifi password|wifi provisioning|connect to wifi without writing the password in the code"
+points = [
+    "How can somebody choose a Wi-Fi network and type its password on a phone?",
+    "What is the Rust way of WiFiManager?",
+    "How do I show the networks my board finds on a web page?",
+    "How do I join a network without its password in the program?",
+]
+say = "Let the board ask on a page. The example, a setup page that opens by itself, shows how on an ESP32. The board makes a network of its own and lists the networks it hears. You join it with a phone, tap your network and type the password, and the board joins. The page is in a file beside the sketch. The board forgets the password when its power goes. To keep it, write it into the flash once the board has joined."
+lesson = "a-setup-page"
+manner = "radio"
+see = ["captive-portal", "wifi-credentials", "access-point"]
 
 [[note]]
 id = "wifi-credentials"
@@ -430,7 +443,7 @@ points = [
 say = "A sketch with the name and the password written in it works, and must never be shared as it is. A finished device keeps them in the part of its flash that is set aside for settings. The first time, or when joining fails, it starts as an access point with a small page where you type them in from a phone. It saves them, restarts, and joins. They stay through resets and power cuts, until a new program erases that part of the flash."
 lesson = "lab-settings-nvs"
 manner = "radio"
-see = ["ssid-password", "captive-portal", "eeprom"]
+see = ["setup-page", "ssid-password", "eeprom"]
 
 [[note]]
 id = "mqtt-more"
@@ -465,7 +478,7 @@ see = ["dns", "ip-address", "web-server"]
 [[note]]
 id = "ble-gap-gatt"
 title = "BLE: who advertises, who connects, and GATT"
-ask = "gap and gatt|gatt|peripheral role|central and peripheral|ble service|uuid|ble notify|ble roles|read a characteristic|ble central"
+ask = "gap and gatt|gatt|peripheral role|central and peripheral|ble service|ble roles|read a characteristic|ble central"
 points = [
     "What are GAP and GATT?",
     "What is the difference between a central and a peripheral in BLE?",
@@ -480,7 +493,7 @@ see = ["ble", "ble-nothing", "coexist"]
 [[note]]
 id = "ble-nothing"
 title = "When the phone does not find the board"
-ask = "phone cannot find the board|phone does not see the board bluetooth|ble device not showing|advertising not showing up on my phone|bluetooth not found|board not in bluetooth list|cannot see my ble device|nrf connect"
+ask = "phone cannot find the board|phone does not see the board bluetooth|ble device not showing|advertising not showing up on my phone|bluetooth not found|board not in bluetooth list|cannot see my ble device"
 points = [
     "Why does my phone not see my BLE board?",
     "Why is my BLE advertising not showing up?",

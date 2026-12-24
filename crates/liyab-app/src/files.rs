@@ -59,11 +59,11 @@ pub fn open_folder(folder: &Path) -> Result<(), String> {
     os::show(folder, false)
 }
 
-/// Puts a file in the Recycle Bin of Windows, from where it can be taken back. Nothing
-/// is asked by Windows: Liyab has asked already, in its own words.
+/// Puts a file, or a folder with what is in it, in the Recycle Bin of Windows, from where it
+/// can be taken back. Nothing is asked by Windows: Liyab has asked already, in its own words.
 pub fn recycle(file: &Path) -> Result<(), String> {
     let whole = std::path::absolute(file).unwrap_or_else(|_| file.to_path_buf());
-    if !whole.is_file() {
+    if !whole.exists() {
         return Err(format!("{} is not there any more.", whole.display()));
     }
     os::recycle(OWNER.load(Ordering::Relaxed), &whole)

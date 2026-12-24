@@ -30,6 +30,9 @@ static BUILT_IN: &[u8] = include_bytes!(env!("LIA_SENSE"));
 /// The numbers of every declared question, made by `liyab-check declared`.
 static DECLARED: &[u8] = include_bytes!("../answers/declared.bin");
 
+/// Round 20: the numbers of the notes and of the graded questions, made by `liyab-check taught`.
+static TAUGHT: &[u8] = include_bytes!("../answers/taught.bin");
+
 /// How many numbers the encoder gives for a sentence.
 pub const WIDTH: usize = 384;
 
@@ -604,6 +607,11 @@ impl Encoder {
         })
     }
 
+    /// The words it has a number of their own for. The others it reads in pieces.
+    pub fn whole_words(&self) -> impl Iterator<Item = &str> {
+        self.vocab.keys().map(String::as_str).filter(|word| !word.starts_with(['#', '[']))
+    }
+
     /// The word pieces of a text, as BERT's uncased tokenizer cuts them, without the marks.
     fn word_pieces(&self, text: &str, most: usize) -> Vec<u32> {
         let mut ids = Vec::new();
@@ -967,6 +975,11 @@ impl Declared {
         best
     }
 
+    /// Round 20: how near every declared question is to the one whose numbers are given, in order.
+    pub fn nearness_of_each(&self, asked: &[f32]) -> Vec<f32> {
+        self.vectors.chunks_exact(WIDTH).map(|numbers| dot(asked, numbers)).collect()
+    }
+
     /// The numbers of one declared question.
     pub fn vector(&self, index: usize) -> &[f32] {
         &self.vectors[index * WIDTH..(index + 1) * WIDTH]
@@ -982,6 +995,225 @@ impl Declared {
 pub fn declared() -> Option<&'static Declared> {
     static READ: OnceLock<Option<Declared>> = OnceLock::new();
     READ.get_or_init(|| Declared::read(DECLARED)).as_ref()
+}
+
+/// Round 20: what was learned from questions that were graded. For every note what it says, and
+/// for every question that was asked in a study which notes help with it, all in the numbers of the
+/// encoder.
+///
+/// The questions and the grades are `training/taught.tsv`. `liyab-check taught` works out their
+/// numbers into `answers/taught.bin`, and a test holds that file to the notes and the grades as they
+/// are now.
+pub struct Taught {
+    /// The SHA-256 of the weights of the encoder that made the numbers.
+    pub model: String,
+    /// The SHA-256 of what they were made from: see [`taught_sha256`].
+    pub texts: String,
+    /// The notes by their ids, in the order of `says`.
+    pub notes: Vec<String>,
+    says: Rounded,
+    asked: Rounded,
+    /// For each note the questions it was graded for: which one, and how surely it helps.
+    graded: Vec<Vec<(usize, f32)>>,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+struct TaughtHeader {
+    model: String,
+    texts: String,
+    notes: Vec<String>,
+    asked: usize,
+    /// The grades, one after the other: of which note, for which question, and the value in
+    /// hundredths.
+    of: Vec<u16>,
+    for_question: Vec<u16>,
+    hundredths: Vec<u8>,
+}
+
+/// Many rows of numbers of the encoder, each number rounded to one of 255 steps. A row takes 388
+/// bytes and not 1,536, and how near two rows are moves by less than two in a thousand.
+struct Rounded {
+    steps: Vec<i8>,
+    /// How large a step of each row is.
+    step: Vec<f32>,
+}
+
+impl Rounded {
+    /// Adds the bytes of one row: its step and then its numbers.
+    fn write(row: &[f32], file: &mut Vec<u8>) {
+        let most = row.iter().fold(0.0f32, |most, number| most.max(number.abs()));
+        let step = if most > 0.0 { most / 127.0 } else { 1.0 };
+        file.extend_from_slice(&step.to_le_bytes());
+        file.extend(row.iter().map(|number| (number / step).round() as i8).map(i8::cast_unsigned));
+    }
+
+    fn read(bytes: &[u8]) -> Self {
+        let mut rows = Self { steps: Vec::with_capacity(bytes.len()), step: Vec::new() };
+        for row in bytes.chunks_exact(Self::BYTES) {
+            let (step, numbers) = row.split_at(4);
+            rows.step.push(f32::from_le_bytes(step.try_into().expect("four bytes")));
+            rows.steps.extend(numbers.iter().map(|byte| byte.cast_signed()));
+        }
+        rows
+    }
+
+    /// The bytes of a row in the file.
+    const BYTES: usize = 4 + WIDTH;
+
+    fn len(&self) -> usize {
+        self.step.len()
+    }
+
+    /// How near each row is to one whose numbers are given.
+    fn nearness(&self, asked: &[f32]) -> Vec<f32> {
+        // The other side in finer steps, small enough that the sum of a row stays in 32 bits.
+        let most = asked.iter().fold(1e-9f32, |most, number| most.max(number.abs()));
+        let fine = most / 8191.0;
+        let asked: Vec<i16> = asked.iter().map(|number| (number / fine).round() as i16).collect();
+        self.steps
+            .chunks_exact(WIDTH)
+            .zip(&self.step)
+            .map(|(row, step)| {
+                let sum: i32 = row.iter().zip(&asked).map(|(one, other)| i32::from(*one) * i32::from(*other)).sum();
+                sum as f32 * step * fine
+            })
+            .collect()
+    }
+}
+
+/// One question of a study, and the notes it was graded with.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Graded {
+    pub question: String,
+    pub grades: Vec<(String, f32)>,
+}
+
+/// The questions of `training/taught.tsv`: a question, a tab, and `note=0.96` for each grade.
+pub fn graded_of(file: &str) -> Vec<Graded> {
+    file.lines()
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .filter_map(|line| {
+            let (question, grades) = line.split_once('\t')?;
+            let grades = grades
+                .split(',')
+                .filter_map(|grade| {
+                    let (note, value) = grade.split_once('=')?;
+                    Some((note.to_string(), value.parse().ok()?))
+                })
+                .collect();
+            Some(Graded { question: question.to_string(), grades })
+        })
+        .collect()
+}
+
+/// The SHA-256 of what the numbers are made from: every note with what it says, and every question
+/// with its grades.
+pub fn taught_sha256(notes: &[(String, String)], graded: &[Graded]) -> String {
+    let mut hash = Sha256::new();
+    for (id, says) in notes {
+        hash.update(format!("{id}\t{says}\n"));
+    }
+    for one in graded {
+        hash.update(format!("{}\t{:?}\n", one.question, one.grades));
+    }
+    format!("{:x}", hash.finalize())
+}
+
+impl Taught {
+    fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LTAU0002") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: TaughtHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let numbers = bytes.get(12 + length..)?;
+        let says = header.notes.len() * Rounded::BYTES;
+        if numbers.len() != says + header.asked * Rounded::BYTES || header.of.len() != header.for_question.len() {
+            return None;
+        }
+        let mut graded = vec![Vec::new(); header.notes.len()];
+        for ((note, question), value) in header.of.iter().zip(&header.for_question).zip(&header.hundredths) {
+            if usize::from(*question) >= header.asked {
+                return None;
+            }
+            graded
+                .get_mut(usize::from(*note))?
+                .push((usize::from(*question), f32::from(*value) / 100.0));
+        }
+        Some(Self {
+            model: header.model,
+            texts: header.texts,
+            notes: header.notes,
+            asked: Rounded::read(&numbers[says..]),
+            says: Rounded::read(&numbers[..says]),
+            graded,
+        })
+    }
+
+    /// The file for these notes, each with what it says, and these questions, as `encoder` reads
+    /// them. A grade of a note that is not there any more is left out.
+    pub fn write(encoder: &Encoder, notes: &[(String, String)], graded: &[Graded]) -> Vec<u8> {
+        let mut numbers = Vec::new();
+        let texts = notes.iter().map(|(_, says)| says).chain(graded.iter().map(|one| &one.question));
+        for text in texts {
+            Rounded::write(&encoder.embed(text), &mut numbers);
+        }
+        let small = |number: usize| u16::try_from(number).expect("fewer than 65536");
+        let (mut of, mut for_question, mut hundredths) = (Vec::new(), Vec::new(), Vec::new());
+        for (question, one) in graded.iter().enumerate() {
+            for (note, value) in &one.grades {
+                let Some(at) = notes.iter().position(|(id, _)| id == note) else {
+                    continue;
+                };
+                of.push(small(at));
+                for_question.push(small(question));
+                hundredths.push((value * 100.0).round() as u8);
+            }
+        }
+        let header = TaughtHeader {
+            model: encoder.weights_sha256.clone(),
+            texts: taught_sha256(notes, graded),
+            notes: notes.iter().map(|(id, _)| id.clone()).collect(),
+            asked: graded.len(),
+            of,
+            for_question,
+            hundredths,
+        };
+        let encoded = serde_json::to_vec(&header).expect("a header is JSON");
+        let mut file = b"LTAU0002".to_vec();
+        file.extend_from_slice(&u32::try_from(encoded.len()).unwrap().to_le_bytes());
+        file.extend_from_slice(&encoded);
+        file.extend_from_slice(&numbers);
+        file
+    }
+
+    /// How near what each note says is to a question whose numbers are given.
+    pub fn nearness_of_notes(&self, asked: &[f32]) -> Vec<f32> {
+        self.says.nearness(asked)
+    }
+
+    /// How near each graded question is to one whose numbers are given.
+    pub fn nearness_of_questions(&self, asked: &[f32]) -> Vec<f32> {
+        self.asked.nearness(asked)
+    }
+
+    /// The questions a note was graded for.
+    pub fn grades(&self, note: usize) -> &[(usize, f32)] {
+        &self.graded[note]
+    }
+
+    /// How many questions were graded.
+    pub fn questions(&self) -> usize {
+        self.asked.len()
+    }
+}
+
+/// What was learned from graded questions, when the file reads and the encoder made it.
+pub fn taught() -> Option<&'static Taught> {
+    static READ: OnceLock<Option<Taught>> = OnceLock::new();
+    READ.get_or_init(|| Taught::read(TAUGHT))
+        .as_ref()
+        .filter(|taught| encoder().is_some_and(|encoder| encoder.weights_sha256 == taught.model))
 }
 
 /// Both halves, when this Liyab has an encoder and declared questions made by it.
@@ -1009,6 +1241,30 @@ mod tests {
         assert_eq!(to_half(1.0 + 3.0 / 2048.0), 0x3c02);
         assert_eq!(half(0x0001), 5.960_464_5e-8);
         assert_eq!(to_half(f32::INFINITY), 0x7c00);
+    }
+
+    #[test]
+    fn numbers_in_steps_are_as_near_as_the_numbers_themselves() {
+        // Rows as the encoder makes them: many small numbers, and one length for all.
+        let row = |seed: usize| -> Vec<f32> {
+            let numbers: Vec<f32> = (0..WIDTH).map(|at| ((at * 37 + seed * 101) as f32 * 0.7).sin()).collect();
+            let length = dot(&numbers, &numbers).sqrt();
+            numbers.iter().map(|number| number / length).collect()
+        };
+        let rows: Vec<Vec<f32>> = (0..12).map(row).collect();
+        let mut file = Vec::new();
+        for one in &rows {
+            Rounded::write(one, &mut file);
+        }
+        assert_eq!(file.len(), rows.len() * Rounded::BYTES);
+        let rounded = Rounded::read(&file);
+        assert_eq!(rounded.len(), rows.len());
+        for asked in &rows {
+            for (near, one) in rounded.nearness(asked).iter().zip(&rows) {
+                assert!((near - dot(asked, one)).abs() < 2e-3, "{near}: {}", dot(asked, one));
+            }
+        }
+        assert_eq!(Rounded::read(&[]).len(), 0);
     }
 
     #[test]

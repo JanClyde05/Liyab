@@ -1,0 +1,29 @@
+/* How the page looks. Change a color, build, upload, and load the page again. */
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #14151a;
+    color: #ededef;
+}
+
+main {
+    max-width: 22rem;
+    margin: 4rem auto;
+    padding: 2rem;
+    text-align: center;
+    background: #1e2027;
+    border-radius: 1rem;
+}
+
+button {
+    padding: 0.8rem 1.6rem;
+    font-size: 1.1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #ff6b2c;
+    color: #14151a;
+}
+
+.small {
+    color: #abafbe;
+}

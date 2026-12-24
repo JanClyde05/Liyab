@@ -86,7 +86,7 @@ see = ["debugging", "peek"]
 [[note]]
 id = "boards-supported"
 title = "Which boards Liyab programs"
-ask = "which boards|supported boards|does liyab support|arduino uno|attiny|pic|avr|stm32|raspberry pi pico|esp8266|what chips"
+ask = "which boards|supported boards|does liyab support|arduino uno|pic|avr|stm32|raspberry pi pico|esp8266|what chips"
 points = [
     "Which boards does Liyab support?",
     "Can Liyab program a PIC?",
@@ -121,10 +121,33 @@ points = [
     "How do I save my sketch under another name?",
     "How do I open a sketch from another folder?",
 ]
-say = "A sketch is one file. File, at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liyab folder inside your documents, and listed under Sketches at the left. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
+say = "A sketch is one file of Rust. File, at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liyab folder inside your documents, and listed under Sketches at the left. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
 lesson = "your-sketches"
 manner = "tool"
-see = ["examples-list", "shortcuts"]
+see = ["data-files", "examples-list", "shortcuts"]
+
+[[note]]
+id = "data-files"
+title = "Files beside the sketch"
+ask = "data folder|where is the data folder|upload the data folder|add a file to my sketch|html file in my sketch|css file|javascript file|second file in my sketch|csv file in my program|picture in my sketch|image in my program|include a file|import a file|sketch data upload"
+points = [
+    "How do I add a web page as a file of its own?",
+    "Where is the data folder of my sketch?",
+    "Can a sketch have an HTML, CSS or JavaScript file beside it?",
+    "Do I have to upload the data folder to the board?",
+    "How do I put a picture or a table into my program?",
+]
+say = "A sketch can have other files beside it: a page, a style, a script, a table, a picture. Press the small plus beside the name of the sketch, choose what it is, and write in it. A button puts the line into the sketch that takes it in. The files lie in a folder named after the sketch: blink has blink-data. They are built into the program, so there is no second upload, and Verify tells you when a name is wrong."
+more = '''
+// A text, such as a page, a style or a table.
+const INDEX_HTML: &str = include_str!("../data/index.html");
+
+// Anything else as its bytes, such as a picture.
+const LOGO_PNG: &[u8] = include_bytes!("../data/logo.png");
+'''
+lesson = "files-beside-the-sketch"
+manner = "tool"
+see = ["page-in-program", "save-sketch", "flash-files"]
 
 [[note]]
 id = "examples-list"
@@ -232,13 +255,15 @@ points = [
 subject = ["digitalwrite", "digitalread", "pinmode", "analogread", "analogwrite", "millis", "delay", "serial", "println", "arduino", "begin"]
 say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is milsec, short for milliseconds. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
 more = '''
-let mut pin = board.output(PIN_A);  // pinMode(A, OUTPUT)
-pin.high();                         // digitalWrite(A, HIGH)
-let down = board.input_pullup(PIN_B).is_low();
-wait_ms(500);                       // delay(500)
-let now = milsec();
-let millivolts = board.analog(ANALOG).milVolts();
-println!("{}", volts);             // Serial.println(volts)
+let mut pin = board.output(PIN_A);     // pinMode(A, OUTPUT)
+pin.high();                            // digitalWrite(A, HIGH)
+let door = board.input_pullup(PIN_B);  // pinMode(B, INPUT_PULLUP)
+let down = door.is_low();              // digitalRead(B) == LOW
+wait_ms(500);                          // delay(500)
+let now = milsec();                    // millis()
+let mut knob = board.analog(ANALOG);
+let millivolts = knob.milVolts();      // analogRead, in millivolts
+println!("{}", millivolts);            // Serial.println(millivolts)
 '''
 lesson = "pins-by-number"
 manner = "code"
@@ -414,13 +439,14 @@ see = ["did-you-mean", "liyab-libraries", "peek"]
 
 [[note]]
 id = "did-you-mean"
-title = "Did you mean: a change the compiler proposes"
-ask = "quick fix|fix my error for me|apply the fix|put it in button|the compiler suggests a word|correct it automatically|did you mean another word"
+title = "The line that mends an error"
+ask = "quick fix|fix my error for me|apply the fix|put it in button|lia proposes|the compiler proposes|the compiler suggests a word|correct it automatically|did you mean another word"
 points = [
-    "What does did you mean do?",
+    "What does the button Put it in do?",
     "How do I apply the compiler's suggested fix?",
+    "Can Lia write the line that mends my error?",
 ]
-say = "When a build fails and the compiler knows what you most likely meant, the card about the error shows it: did you mean this word? The button beside it puts that change into your sketch, at the place of the error, and nothing else is touched. Verify again afterwards. Control and Z takes it back, like anything else you change."
+say = "When a build fails, the card about the error often shows the line that mends it, with what changes in color. It says who proposes it: the compiler, or me. Put it in writes that line into your sketch, at the place of the error, and nothing else is touched. Verify again afterwards. Control and Z takes it back. Where no line is shown, I was not sure enough to write one, and the words say what to do."
 lesson = "words-that-are-offered"
 manner = "fix"
 see = ["suggestions", "errors", "edit-keys"]

@@ -3148,7 +3148,7 @@
         "code": "model"
       },
       {
-        "say": "In a Cargo project the path is relative to the source file containing the macro. A page beside main.rs can be included as index.html and served as text/html.",
+        "say": "The path is counted from the file that holds the macro. In Liyab a page lies in the data folder beside the sketch, so its path begins with two dots, a slash and data. It is served as text/html.",
         "focus": [
           11,
           12
@@ -3168,7 +3168,7 @@
         }
       },
       {
-        "say": "Compare the byte length of a page containing accented text with its character count. Rebuild after changing the asset. A standalone sketch needs the asset copied too.",
+        "say": "Compare the byte length of a page containing accented text with its character count. A page that was changed goes to the board with the next upload. Liyab copies the data folder at every build.",
         "focus": [
           11,
           12

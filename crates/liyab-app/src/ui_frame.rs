@@ -1968,9 +1968,10 @@ impl App {
             ("open", Icon::Sketch, "Open", "Puts this sketch in the editor."),
             ("rename", Icon::Rename, "Rename\u{2026}", "Gives the sketch and its file another name."),
             ("duplicate", Icon::Copy, "Duplicate", "Makes a copy of it beside it, to try something in without losing this one."),
+            ("data-new", Icon::Plus, "New data file\u{2026}", "Makes a file beside this sketch: a web page, a style, a table. One line takes it into the program."),
             ("folder", Icon::Search, "Show in its folder", "Opens the sketchbook in File Explorer, with this sketch marked."),
             ("", Icon::Minus, "", ""),
-            ("delete", Icon::Trash, "Delete\u{2026}", "Puts it in the Recycle Bin of Windows, after asking. It can be taken back from there."),
+            ("delete", Icon::Trash, "Delete\u{2026}", "Puts it in the Recycle Bin of Windows, after asking, with the files beside it. It can be taken back from there."),
         ] {
             if key.is_empty() {
                 widgets::menu_gap(ui);
@@ -2072,17 +2073,28 @@ impl App {
             let saved = row
                 .saved
                 .and_then(|saved| today.duration_since(saved).ok())
-                .map(|since| format!(" \u{b7} saved {}", crate::ui_find::ago(since.as_secs())))
+                .map(|since| format!(" \u{b7} {}", crate::ui_find::ago(since.as_secs())))
                 .unwrap_or_default();
-            let under = format!(
-                "{}{saved}",
-                if row.lines == 1 { "1 line".to_string() } else { format!("{} lines", row.lines) }
-            );
-            let marks: Vec<(&str, Color32, Option<Icon>)> = if open && self.buffer.changed() {
-                vec![("changed, not saved yet", theme::EMBER, None)]
+            let lines = if row.lines == 1 { "1 line".to_string() } else { format!("{} lines", row.lines) };
+            // In a narrow list "ago" goes before a part of the number does.
+            let whole = format!("{lines}{saved}");
+            let under = if widgets::fits_in_an_entry(ui, &whole, 28.0) {
+                whole
             } else {
-                Vec::new()
+                whole.trim_end_matches(" ago").to_string()
             };
+            let beside = match row.files {
+                0 => String::new(),
+                1 => "1 data file".to_string(),
+                more => format!("{more} data files"),
+            };
+            let mut marks: Vec<(&str, Color32, Option<Icon>)> = Vec::new();
+            if open && self.buffer.changed() {
+                marks.push(("not saved yet", theme::EMBER, None));
+            }
+            if row.files > 0 {
+                marks.push((beside.as_str(), theme::BLUE, Some(Icon::Archive)));
+            }
             let entry = Entry {
                 picture: Picture::Icon(Icon::Sketch),
                 tint: if open { theme::EMBER } else { theme::BLUE },
@@ -2152,6 +2164,15 @@ impl App {
                 "duplicate" => {
                     if let Err(error) = self.sketch_duplicate(&path) {
                         self.warn(error);
+                    }
+                }
+                "data-new" => {
+                    let is_open = |app: &App| matches!(&app.buffer.origin, Origin::Sketch(open) if *open == path);
+                    if !is_open(self) {
+                        self.open_sketch_asked(&path);
+                    }
+                    if is_open(self) {
+                        self.data_new();
                     }
                 }
                 "folder" => {

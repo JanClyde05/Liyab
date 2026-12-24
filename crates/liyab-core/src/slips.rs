@@ -25,11 +25,13 @@ mod bus;
 mod by_hand;
 mod calls;
 mod cases;
+mod files;
 mod kinds;
 mod lending;
 mod names;
 mod once;
 mod pins;
+pub mod put_in;
 mod shape;
 mod shelf;
 mod signs;
@@ -39,6 +41,7 @@ mod sums;
 mod takes;
 mod texts;
 mod things;
+pub mod tips;
 mod unset;
 mod wants;
 pub(crate) mod words;
@@ -187,7 +190,7 @@ impl<'a> Slip<'a> {
     }
 
     fn found(&self) -> Option<Found> {
-        if let Some(found) = written::with_a_number(self) {
+        if let Some(found) = written::with_a_number(self).or_else(|| files::found(self)) {
             return Some(found);
         }
         if let Some(found) = shape::zeros_behind_a_comma(self).or_else(|| shape::a_mark_left_out(self)) {
@@ -616,6 +619,8 @@ mod tests {
         code: String,
         /// The message as cargo writes it with `--message-format=json`.
         says: serde_json::Value,
+        /// The files that lay beside the sketch.
+        files: Vec<String>,
         title: String,
         lesson: String,
         /// The lines that go in with one press, as they stand afterwards, each with its number.
@@ -651,10 +656,11 @@ mod tests {
         rows.lines().map(|row| serde_json::from_str(row).unwrap()).collect()
     }
 
-    fn read(says: &serde_json::Value, sketch: &str) -> Diagnostic {
-        match read_message(&says.to_string(), &Known::of(sketch)) {
+    fn read(tried: &Tried) -> Diagnostic {
+        let known = Known::of(&tried.code).with_files(tried.files.clone());
+        match read_message(&tried.says.to_string(), &known) {
             Message::Diagnostic(diagnostic) => diagnostic,
-            _ => panic!("no message of the compiler: {says}"),
+            _ => panic!("no message of the compiler: {}", tried.says),
         }
     }
 
@@ -674,7 +680,7 @@ mod tests {
     }
 
     fn said(tried: &Tried) -> Said {
-        let diagnostic = read(&tried.says, &tried.code);
+        let diagnostic = read(tried);
         let mut said = Said {
             id: tried.id.clone(),
             ..Said::default()
@@ -816,9 +822,10 @@ mod tests {
             others.push(row.code.replace('\n', "\r\n"));
             others.push(row.code.replace(['(', ')'], ""));
             for sketch in others {
-                let diagnostic = read(&row.says, &sketch);
+                let row = Tried { code: sketch, ..row.clone() };
+                let diagnostic = read(&row);
                 if let Some(fix) = &diagnostic.fix {
-                    fix.shown(&sketch);
+                    fix.shown(&row.code);
                 }
             }
         }

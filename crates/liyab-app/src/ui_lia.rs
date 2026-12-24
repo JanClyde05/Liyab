@@ -12,9 +12,10 @@ use crate::theme;
 use crate::ui_frame::standing_colour;
 use crate::widgets::{self, Look};
 use egui::{pos2, vec2, Align2, Color32, CursorIcon, Rect, Sense, Stroke, Ui};
+use liyab_core::answers::{self, Manner};
 use liyab_core::boards::{Pin, PinKind, Upload};
 use liyab_core::lessons;
-use liyab_core::runner::{By, Does, Fix, Level};
+use liyab_core::runner::{By, Diagnostic, Does, Fix, Level};
 
 /// How high the foot of the panel is while a lesson is open: Back, Skip and Next.
 const NAV_HEIGHT: f32 = 46.0;
@@ -51,6 +52,26 @@ pub(crate) fn proposed_in_words(fix: &Fix, sketch: &str) -> String {
     words.push('\n');
     words.push_str(&what_is_said_of(fix));
     words
+}
+
+/// The picture that stands before a note where a few are offered, and its color: what kind of
+/// thing it is about.
+fn look_of_a_note(title: &str) -> (Icon, Color32) {
+    let note = answers::all().iter().find(|note| note.title == title);
+    match note.map(|note| note.manner) {
+        Some(Manner::Idea) => (Icon::Bulb, theme::AMBER),
+        Some(Manner::Code) => (Icon::Code, theme::EMBER),
+        Some(Manner::Chip) => (Icon::Boards, theme::BLUE),
+        Some(Manner::Wire) => (Icon::Breadboard, theme::GREEN),
+        Some(Manner::Radio) => (Icon::Wifi, theme::BLUE),
+        Some(Manner::Tool) => (Icon::Tools, theme::VIOLET),
+        Some(Manner::Fix) => (Icon::Debug, theme::GREEN),
+        Some(Manner::Count) => (Icon::Symbols, theme::VIOLET),
+        Some(Manner::Time) => (Icon::Clock, theme::GREEN),
+        Some(Manner::Warn) => (Icon::Warning, theme::AMBER),
+        Some(Manner::Crate) => (Icon::Crate, theme::EMBER),
+        Some(Manner::Look | Manner::Choose | Manner::Unknown) | None => (Icon::Chat, theme::TEXT_DIM),
+    }
 }
 
 fn pin_colour(kind: PinKind) -> Color32 {
@@ -905,7 +926,20 @@ impl App {
             });
             ui.add_space(4.0);
         }
+        // Which of these is meant? They stand right under the question and above her words, so that
+        // all of them are seen on a short screen. What is only near to it comes after her words, for
+        // those say that she has no note.
+        if reply.manner == Manner::Choose && self.notes_to_pick(ui, &reply) {
+            return;
+        }
         self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
+        if reply.manner == Manner::Unknown && !reply.related.is_empty() {
+            ui.add_space(8.0);
+            ui.label(egui::RichText::new("Nearest to it").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
+            if self.notes_to_pick(ui, &reply) {
+                return;
+            }
+        }
         if !reply.also.is_empty() {
             ui.add_space(6.0);
             widgets::words(ui, &reply.also, theme::body(12.5), theme::TEXT);
@@ -996,17 +1030,9 @@ impl App {
             }
         });
         // What stands beside this answer: each is a question, asked by a press.
-        if !reply.related.is_empty() {
+        if !reply.related.is_empty() && !matches!(reply.manner, Manner::Choose | Manner::Unknown) {
             ui.add_space(8.0);
-            ui.label(
-                egui::RichText::new(if reply.manner == liyab_core::answers::Manner::Unknown {
-                    "Nearest to it"
-                } else {
-                    "Ask next"
-                })
-                .font(theme::medium(11.0))
-                .color(theme::TEXT_FAINT),
-            );
+            ui.label(egui::RichText::new("Ask next").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
             let mut next = None;
             ui.horizontal_wrapped(|ui| {
                 for (label, asks) in &reply.related {
@@ -1019,6 +1045,41 @@ impl App {
                 self.ask_lia(&asks);
             }
         }
+    }
+
+    /// What she is not sure of, or has only something near to: each note as a row that says by its
+    /// picture what kind of thing it is about. Says whether one of them was pressed.
+    fn notes_to_pick(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) -> bool {
+        let is_a_choice = reply.manner == Manner::Choose;
+        let mut next = None;
+        for (at, (label, asks)) in reply.related.iter().enumerate() {
+            let (icon, tint) = look_of_a_note(label);
+            let row = widgets::pick_row(ui, icon, tint, label);
+            if at == 0 {
+                self.places.insert("lia.choice", row.rect);
+            }
+            if row.clicked() {
+                next = Some(asks.clone());
+            }
+            ui.add_space(1.0);
+        }
+        let mut is_none = false;
+        if is_a_choice {
+            let none = widgets::button(ui, Some(Icon::Cross), "None of these", Look::Bare, true)
+                .on_hover_text("Then I have no note on it. The question is kept on this computer, so that one can be written.");
+            self.places.insert("lia.none", none.rect);
+            is_none = none.clicked();
+            // A short window shows all there is to choose from as soon as she asks.
+            if self.studio.has_just_answered(self.now()) {
+                none.scroll_to_me(Some(egui::Align::BOTTOM));
+            }
+        }
+        if let Some(asks) = &next {
+            self.ask_lia(asks);
+        } else if is_none {
+            self.none_of_these();
+        }
+        next.is_some() || is_none
     }
 
     /// Opens a page to report an answer, as an issue on GitHub, with the question, the
@@ -1456,6 +1517,11 @@ impl App {
                     None => "It did not work".to_string(),
                 };
                 ui.label(egui::RichText::new(place).font(theme::medium(12.0)).color(tint));
+                if trouble.diagnostic.as_ref().is_some_and(Diagnostic::is_a_tip) {
+                    // Nothing failed: this is said before the board shows it.
+                    widgets::tag(ui, "it builds", theme::GREEN)
+                        .on_hover_text("The compiler has nothing against this sketch. What is below would go wrong on the board.");
+                }
                 if let Some(code) = trouble.diagnostic.as_ref().and_then(|error| error.code.as_deref()) {
                     widgets::tag(ui, code, tint).on_hover_text("The number the Rust compiler gives this kind of error. Searching for it finds the compiler's own explanation.");
                 }
@@ -1615,7 +1681,7 @@ impl App {
             if let Some(error) = trouble.diagnostic.as_ref().filter(|_| whole) {
                 ui.add_space(8.0);
                 ui.label(
-                    egui::RichText::new("The compiler says")
+                    egui::RichText::new(if error.is_a_tip() { "On the board" } else { "The compiler says" })
                         .font(theme::medium(11.0))
                         .color(theme::TEXT_FAINT),
                 );

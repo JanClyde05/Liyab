@@ -1,0 +1,64 @@
+id = "a-page-of-its-own"
+title = "A web page from files of its own"
+shelf = "esp"
+minutes = 10
+about = "What is on a page, how it looks and what it does are three files beside the sketch. How they get into the program, how the browser asks for them, and how the page stays while its numbers change."
+sources = ["The Rust Reference and the standard library: include_str", "RFC 9110: HTTP, Content-Type and Content-Length", "MDN: fetch, setInterval, the document", "RFC 8259: JSON", "embassy-net 0.9 documentation: tcp::TcpSocket"]
+families = ["esp"]
+
+[[step]]
+say = "The last two servers wrote their page between quotation marks, in the middle of the program. That is fine for four lines. A real page has three parts, and each has a language of its own. HTML says what is there, CSS says how it looks, and JavaScript says what it does."
+code = "main"
+
+[[step]]
+say = "Here they are three files beside the sketch. Their tabs stand over the editor: the page, its style, and its script. Click on one to read it, and on the name of the sketch to come back."
+show = "data.tabs"
+
+[[step]]
+say = "Three lines take them into the program. include_str is read while the sketch is built: the compiler opens the file and puts its text there. The text stays in the flash memory of the chip and takes no RAM. In an Arduino sketch you may have seen the same thing as PROGMEM, with the page in a file of its own."
+focus = [36, 38]
+
+[[step]]
+say = "The browser asks for one thing at a time. First for the page, with a single slash. The page names its style and its script, so the browser comes back two times more. The middle word of the first line says what it wants."
+focus = [93, 98]
+
+[[step]]
+say = "match gives every path its text. Beside it stands the type, because a browser believes what it is told and not the end of the name. A style that is sent as plain text is not used at all, and the page stays bare."
+focus = [110, 116]
+
+[[step]]
+say = "The head of the answer says how long the rest is. With Content-Length the browser knows when it has everything, in however many pieces it comes. A path that nobody knows gets the famous number 404."
+focus = [117, 124]
+mark = ["Content-Length", "404 Not Found"]
+
+[[step]]
+say = "One path is no file at all. The state is put together at that moment: two values with their names, between curly braces. That is JSON, the form in which programs hand values to each other. In a text for write, a brace that is meant as a brace is written twice."
+focus = [105, 107]
+
+[[step]]
+say = "Now look into app.js. It runs in the browser, not on the board. fetch asks the board for a path, json reads the answer, and the two values go into the page, at the places with those names. setInterval does it again every second. So the page stays, and only its numbers change."
+show = "data.tabs"
+
+[[step]]
+say = "The button asks for the path light. The board switches its light first and answers then, so what comes back is the new state, and the page shows it at once."
+focus = [100, 102]
+
+[[step]]
+say = "Verify it. With a board, first put the name and the password of your network into the two lines at the top. Then upload it, and type the address that the serial monitor shows into a browser."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "Then change something that is not Rust. Save a copy of this program, so that its files are yours. In style.css give the button another color, upload it again, and load the page again. Not one line of the program had to change for that. This is what files of their own are good for."
+
+[[step]]
+say = "The page, its style and its script are read once, when the sketch is built. The state is made anew for every question."
+
+[step.quiz]
+ask = "The board sends the style with the type text/plain. What happens?"
+choices = ["The page shows without its style", "The page does not open", "The browser looks at the end of the name"]
+right = 0
+why = "A browser goes by the type it is told. A style that is announced as plain text is not used."
+
+[code.main]
+esp = "@web-page"

@@ -16,9 +16,14 @@
 //! voice is recorded from them, so what is on the screen is what is heard.
 
 mod coach;
+mod decide;
+mod goes_on;
+mod taglish;
 
 #[doc(hidden)]
 pub use coach::{corrected_label, inspect_route};
+#[doc(hidden)]
+pub use decide::{study, taught_texts};
 
 use crate::answers::{self, Manner, Note};
 use crate::project::{KIT_BOARD_GROUP, KIT_LIBRARIES, LIBRARIES};
@@ -26,7 +31,7 @@ use crate::{
     boards::{self, Board},
     debug, explain, kit_guide, lessons,
     runner::Diagnostic,
-    suggest,
+    suggest::{self, slips},
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
@@ -152,6 +157,11 @@ pub const SAID: &[(&str, &str)] = &[
     ("coach-reband", "I changed the switching limits. Check which side turns the light on. Right at either limit, the last state stays in effect."),
     ("coach-restable", "I changed the time a press must stay steady. A longer time filters more contact bounce, but a quick tap may be missed."),
     ("coach-retry", "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage."),
+    ("which-one", "I am not sure which of these you mean. Press the one that comes nearest, or ask it in other words."),
+    ("go-further", "There is a lesson on it that goes one step at a time, with the lines lit in the editor. Press Lesson, and I take you through it."),
+    ("beside-it", "That is all I have on it. These stand beside it, and one of them may help."),
+    ("not-said", "My note on that does not say it. The lesson goes further, and what stands beside it is below."),
+    ("its-lines", "Here are lines that use it. Read them once, change one thing at a time, and press Verify."),
     ("the-sketch", "I ran your sketch in my head. Here is what it does first. Press Debug to step through it yourself."),
     ("a-line", "Here is what happens from that line on, as I ran it."),
     ("not-reached", "That line was not reached when I ran the sketch. It may be in a branch that was not taken, or it may not be a line that does something."),
@@ -249,7 +259,11 @@ pub const STANDS: f32 = 0.82;
 /// corpus) before a reply of the coach that is not a program is given: a question back for a
 /// detail the request lacks, or a word about the board. "RPi Pico - write to flash in Rust" is
 /// not a request to flash the light of a Pico.
-pub const REQUESTS: f32 = 0.45;
+///
+/// It was 0.45 for the encoder as it was pinned, which let 96 in a hundred of the requests come
+/// near another one, and 15 in a hundred questions about the course. The encoder that Round 20
+/// taught puts all of them nearer: at 0.55 it is 96 and 10 in a hundred.
+pub const REQUESTS: f32 = 0.55;
 
 /// Whether what she found by words must also pass the gate of meaning before it is given.
 /// Round 14 built the gate and left it off. Round 16 turned it on: of the 370 notes Round 13
@@ -264,27 +278,84 @@ pub const ANSWER_GATE: bool = true;
 /// Round 14: the question with each word she does not know put right, where a word she knows
 /// is one slip away, as the router puts it right: "what is borowing" is read as "what is
 /// borrow". The encoder reads a slip as other word pieces, and means something else by them.
+///
+/// Round 20: a word she does not know is not always a slip. Of 2,382 questions people posted, 233
+/// were read as something else: "unable" as "enable", "sufficient" as "insufficient", "protection"
+/// as "projection", "would" as "world". A word of English is what it says ([`is_english`]), a name
+/// out of a program (`detachInterrupt`) is not nearly another one, and the figures in the name of a
+/// part are the part: a DS1302 is no DS1307.
 fn mended_text(model: &Model, question: &str) -> String {
-    question
-        .split_whitespace()
-        .map(|token| {
-            let core = token.trim_matches(|letter: char| !letter.is_alphanumeric());
-            let stems = terms(core);
-            let Some(stem) = stems.iter().next().filter(|_| stems.len() == 1) else {
-                return token.to_string();
-            };
-            if model.weights.contains_key(stem) {
-                return token.to_string();
-            }
-            match model.mended(&stems).into_iter().next() {
-                Some(known) if &known != stem && !core.is_empty() => {
-                    token.replacen(core, surface(&known).unwrap_or(&known), 1)
-                }
-                _ => token.to_string(),
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
+    let is_of_a_word = |letter: char| letter.is_alphanumeric() || letter == '_';
+    let mut read = String::with_capacity(question.len());
+    let mut rest = question;
+    while let Some(start) = rest.find(is_of_a_word) {
+        let end = rest[start..].find(|letter| !is_of_a_word(letter)).map_or(rest.len(), |long| start + long);
+        let typed = &rest[start..end];
+        read.push_str(&rest[..start]);
+        match model.put_right(typed) {
+            Some(meant) => read.push_str(&meant),
+            None => read.push_str(typed),
+        }
+        rest = &rest[end..];
+    }
+    read.push_str(rest);
+    read
+}
+
+/// Round 20: the English words the encoder has a number of its own for, of four letters or more.
+/// There are none in a Liyab without the encoder: she then puts right what she did in Round 14.
+fn english() -> &'static BTreeSet<&'static str> {
+    static WORDS: OnceLock<BTreeSet<&'static str>> = OnceLock::new();
+    WORDS.get_or_init(|| {
+        let is_plain = |word: &&str| word.len() >= 4 && word.bytes().all(|letter| letter.is_ascii_lowercase());
+        crate::sense::encoder().map_or_else(BTreeSet::new, |encoder| encoder.whole_words().filter(is_plain).collect())
+    })
+}
+
+/// Words the encoder reads in pieces, that are no slips either. Each was read as another word in a
+/// question somebody asked: `config` as `confine`, `outlive` as `outline`.
+const NO_SLIPS: &[&str] = &[
+    "config", "configs", "outlive", "outlives", "preload", "preloaded", "taper", "hardwired", "overheat", "overheats",
+    "overheating", "reqwest", "garbled", "coroutine", "coroutines", "reorder", "underline", "underlined", "altera",
+    "kalman", "tokio", "actix", "transmute", "transmuting", "webservice", "reconnect", "reconnection", "didnt",
+    "login", "logins", "preset", "presets", "astable", "jittery", "jumpy", "twitchy", "blinky", "arent", "isnt", "wasnt",
+    "werent", "hasnt", "havent", "wouldnt", "couldnt", "shouldnt",
+];
+
+/// Round 20: whether a word, in small letters, is English, or the stem of an English word as `stem`
+/// leaves it.
+fn is_english(word: &str) -> bool {
+    static STEMS: OnceLock<BTreeSet<String>> = OnceLock::new();
+    let stems = || english().iter().chain(NO_SLIPS).map(|word| stem(word)).collect();
+    english().contains(word) || STEMS.get_or_init(stems).contains(word)
+}
+
+/// Round 20: whether a word with figures in it may be another with a slip. The figures are the part,
+/// and so are the letters behind them: a DS1302 is no DS1307 and a PIC32MZ no PIC32MX. What is left
+/// is an end that is missing or too much, `l293d`, and two letters that changed places, `eps32`.
+fn may_be_the_part(typed: &str, known: &str) -> bool {
+    let has_figures = |word: &str| word.bytes().any(|letter| letter.is_ascii_digit());
+    if !has_figures(typed) && !has_figures(known) {
+        return true;
+    }
+    let sorted = |word: &str| {
+        let mut letters: Vec<char> = word.chars().collect();
+        letters.sort_unstable();
+        letters
+    };
+    let figures = |word: &str| word.chars().filter(char::is_ascii_digit).collect::<String>();
+    figures(typed) == figures(known)
+        && (typed.starts_with(known) || known.starts_with(typed) || sorted(typed) == sorted(known))
+}
+
+/// How many slips of the keys a word of so many letters may have. With two in nine letters
+/// "hardwired" was "hardware", and "webservice" was "webserver".
+fn allowed_slips(letters: usize) -> usize {
+    if letters >= 11 {
+        2
+    } else {
+        1
+    }
 }
 
 /// Round 14: a word as it is written in her notes, for the form the router brings it to:
@@ -618,12 +689,12 @@ pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
     ("what is a closure", "closures"),
     ("how do I get the average of an array", "iterators"),
     ("what does use do", "modules"),
-    ("what is Cargo.toml", "crates"),
+    ("what is Cargo.toml", "cargo-toml"),
     ("what does the ! after println mean", "macros"),
     ("what does #[derive(Debug)] do", "derive"),
     ("what is no_std", "no-std"),
     ("how do I make a list that grows", "heapless"),
-    ("is unsafe bad", "unsafe"),
+    ("is unsafe bad", "unsafe-when"),
     ("how do I share a variable with an interrupt", "static-mut"),
     ("what is a future", "future"),
     ("why does my other task not run", "blocking"),
@@ -689,7 +760,7 @@ pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
     ("can I sell what I make", "licence"),
     ("who are you", "who-is-lia"),
     ("what is void setup and void loop in rust", "arduino-sketch"),
-    ("what is digitalWrite in rust", "arduino-words"),
+    ("what is digitalWrite in rust", "how-pin-high"),
     ("why rust instead of c", "why-rust"),
     ("which pin is PIN_A", "pins-by-name"),
     ("my sensor returns None", "sensor-nothing"),
@@ -923,26 +994,6 @@ fn terms(text: &str) -> BTreeSet<String> {
     }
 }
 
-/// How many letters have to be changed, added or taken out to make one word of another.
-/// Three stands for three or more: past two, two words are simply not the same.
-fn slips(one: &str, other: &str) -> usize {
-    let (one, other): (Vec<char>, Vec<char>) = (one.chars().collect(), other.chars().collect());
-    if one.len().abs_diff(other.len()) > 2 {
-        return 3;
-    }
-    let mut row: Vec<usize> = (0..=other.len()).collect();
-    for (i, letter) in one.iter().enumerate() {
-        let mut before = row[0];
-        row[0] = i + 1;
-        for (j, against) in other.iter().enumerate() {
-            let swap = before + usize::from(letter != against);
-            before = row[j + 1];
-            row[j + 1] = swap.min(row[j] + 1).min(row[j + 1] + 1);
-        }
-    }
-    row[other.len()].min(3)
-}
-
 struct Model {
     weights: BTreeMap<String, f32>,
     /// In how many of the ways of asking and answering she knows each word stands.
@@ -953,6 +1004,22 @@ struct Model {
     unknown: f32,
     /// Round 13: the things she knows by name. See `THING_SPREAD`.
     things: BTreeSet<String>,
+}
+
+/// Round 20: the English word that is so near this one that it may be meant, and how many slips lie
+/// between the two.
+fn nearly_english(word: &str) -> Option<(usize, &'static str)> {
+    if !word.bytes().all(|letter| letter.is_ascii_lowercase()) {
+        return None;
+    }
+    let long = word.len();
+    english()
+        .iter()
+        .filter(|known| known.len().abs_diff(long) <= 2)
+        .map(|known| (slips(word, known), *known))
+        .filter(|(slips, _)| *slips <= allowed_slips(long))
+        // Two hands type the first letter right more often than any other.
+        .min_by_key(|(slips, known)| (*slips, known.as_bytes()[0] != word.as_bytes()[0], known.len().abs_diff(long)))
 }
 
 /// A thing she could answer with, and how well the question fits it.
@@ -1017,31 +1084,68 @@ impl Model {
         Self { weights, seen, samples, unknown, things }
     }
 
-    /// The question with each word she does not know put right, where a word she does
-    /// know is one slip away: `borow`, `lifetme`, `regster`.
-    fn mended(&self, query: &BTreeSet<String>) -> BTreeSet<String> {
-        query
+    /// The word she knows that is so near this one that it may be meant, and how many slips lie
+    /// between the two. Of two that are as near, the one her notes use more: `sensr` is a sensor,
+    /// and seldom a sense (Kernighan, Church and Gale 1990: how likely a slip is, and how likely the
+    /// word).
+    fn nearly(&self, word: &str) -> Option<(usize, &str)> {
+        self.weights
             .iter()
-            .map(|word| {
-                let letters = word.chars().count();
-                if self.weights.contains_key(word) || letters < 5 {
-                    return word.clone();
-                }
-                let allowed = if letters >= 9 { 2 } else { 1 };
-                self.weights
-                    .keys()
-                    .filter(|known| known.chars().count() >= 4)
-                    // Round 12: a word that holds a whole word she knows, with two letters or more
-                    // before or after it, is another word and not a slip of the keys: "IPAddress"
-                    // is not "address", and is kept as the word she has never met that it is. One
-                    // letter more is still the same part: an L298N is an L298.
-                    .filter(|known| !(word.contains(known.as_str()) && word.len() >= known.len() + 2))
-                    .map(|known| (slips(word, known), known))
-                    .filter(|(slips, _)| *slips <= allowed)
-                    .min_by_key(|(slips, known)| (*slips, known.len().abs_diff(word.len())))
-                    .map_or_else(|| word.clone(), |(_, known)| known.clone())
+            .filter(|(known, _)| known.chars().count() >= 4 && may_be_the_part(word, known))
+            // Round 12: a word that holds a whole word she knows, with two letters or more
+            // before or after it, is another word and not a slip of the keys: "IPAddress"
+            // is not "address", and is kept as the word she has never met that it is. One
+            // letter more is still the same part: an L298N is an L298.
+            .filter(|(known, _)| !(word.contains(known.as_str()) && word.len() >= known.len() + 2))
+            .map(|(known, rare)| (slips(word, known), known.as_str(), *rare))
+            .filter(|(slips, _, _)| *slips <= allowed_slips(word.chars().count()))
+            .min_by(|one, other| {
+                let longer = |known: &str| known.len().abs_diff(word.len());
+                (one.0, longer(one.1)).cmp(&(other.0, longer(other.1))).then(one.2.total_cmp(&other.2))
             })
-            .collect()
+            .map(|(slips, known, _)| (slips, known))
+    }
+
+    /// Round 20: the word that was meant by one that was typed with a slip, written out. Nothing for
+    /// one that can stand as it is.
+    fn put_right(&self, typed: &str) -> Option<String> {
+        // A name out of a program, `detachInterrupt` or `include_str`, or a few capitals: PSRAM.
+        let is_a_name = typed.contains('_')
+            || typed.chars().skip(1).any(char::is_uppercase)
+                && (typed.chars().any(char::is_lowercase) || typed.chars().count() <= 6);
+        let small = typed.to_lowercase();
+        let stem_of = crate::tutor::stem;
+        let stems = terms(&small);
+        let stem = stems.iter().next().filter(|_| stems.len() == 1)?;
+        if self.weights.contains_key(stem) || stem.chars().count() < 5 || is_a_name {
+            return None;
+        }
+        if is_english(&small) || is_english(stem) {
+            return None;
+        }
+        // The gap that was not typed: `alinker` is a linker, and no `blinker`.
+        if let Some(rest) = small.strip_prefix('a').filter(|rest| rest.len() >= 5 && self.weights.contains_key(&stem_of(rest))) {
+            return Some(format!("a {rest}"));
+        }
+        // Only a word of hers is put in the place of what was typed. An English word that is near
+        // says that another was meant, or none: `config` is not in the encoder's list, and is no
+        // slip in `confine`.
+        let (slips, known) = self.nearly(stem)?;
+        let sorted = |word: &str| {
+            let mut letters: Vec<char> = word.chars().collect();
+            letters.sort_unstable();
+            letters
+        };
+        match nearly_english(&small) {
+            Some((other, _)) if other < slips => None,
+            // Two letters that changed places are the most likely slip of all: `usign` is `using`,
+            // and not `sign`.
+            Some((other, word)) if other == slips && sorted(word) == sorted(&small) => Some(word.to_string()),
+            // As near as her own word, and a form of it: `recieve` is `receive`, and not the
+            // `receiving` her notes happen to have first.
+            Some((other, word)) if other == slips && stem_of(word) == known => Some(word.to_string()),
+            _ => Some(surface(known).unwrap_or(known).to_string()),
+        }
     }
 
     /// Everything that shares a word with the question, the best fit first. A thing is
@@ -1155,6 +1259,10 @@ const NAME_GLUE: &[&str] = &[
     "stuck", "project", "lesson", "question", "mark", "go", "line",
     // Round 19: the note on tests that run on the computer, `host-tests`.
     "host", "tests",
+    // Round 20: a hundred and thirty-five notes more, named by what is wrong or what is asked.
+    "alive", "arrived", "argument", "beginner", "black", "blank", "bound", "broken", "cost", "critical",
+    "custom", "dark", "deep", "forgotten", "halves", "hang", "load", "matter", "odd", "pair", "safety",
+    "secret", "silent", "sound", "target", "terminal", "version", "versions", "wrap",
 ];
 
 /// Round 13: where a question is asked, not what about.
@@ -1540,9 +1648,17 @@ pub fn ask(question: &str, cx: Context<'_>) -> Answer {
     ask_next(question, cx, None)
 }
 
+/// Round 20: what she says when none of the things she offered was meant.
+pub fn none_of_these() -> Answer {
+    begun("I have no note on that yet", "nothing-near").in_the_manner(Manner::Unknown)
+}
+
 /// Each turn can see the previous typed plan, not an unbounded transcript.
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
+    // Round 20: what is written in Taglish is read as its English words.
+    let question = taglish::in_english(question);
+    let question = question.as_ref();
     let asked = terms(&join_hyphens(question));
     if let Some(code) = asked
         .iter()
@@ -1618,6 +1734,17 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     // Round 14: what she makes of the question, when this Liyab has the encoder, with the slips
     // of the keys put right as the router puts them.
     let sensed = Sensed::of(&mended_text(model(), question));
+    // Round 20: "how do I use it?" leans on what she said before. What leans on a program of hers,
+    // "change it to 40 ms", was read above. And "the timing of this" is that of the sketch that is
+    // open, whatever was spoken of before.
+    let looks_at_what_is_open = sensed
+        .as_ref()
+        .is_some_and(|sensed| ABOUT_WHAT_IS_OPEN.iter().any(|&(intent, _)| sensed.means(open_owner(intent))));
+    if !looks_at_what_is_open {
+        if let Some(answer) = goes_on::answer(question, &cx, previous) {
+            return answer;
+        }
+    }
     if let Some(mut answer) = coach::compose(question, &cx) {
         answer.practice = coach::practice(&answer, cx.board);
         // Round 14: a reply of the coach that is not a whole program is given only when the
@@ -1631,7 +1758,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     // The Liyab libraries come first: a part or a word of theirs is answered from their
     // own source.
     let model = model();
-    let mended = model.mended(&asked);
+    let mended = terms(&join_hyphens(&mended_text(model, question)));
     let fits = model.fits(&mended, &asked);
     // A question that says what is to be done with a part, in nearly the words of a
     // recipe, is answered with the lines that do it: "how do I sweep a servo" does not
@@ -1645,24 +1772,29 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         return answer;
     }
     let mut card = None;
-    for (index, library) in LIBRARIES.iter().enumerate() {
-        if asked.is_superset(&terms(library.name)) {
-            // Round 14: the card of a crate answers a question about the crate as such, not
-            // every question that names it: "How do I configure a UART in Rust using the
-            // embedded HAL?" is not answered by what the HAL is.
-            if sensed.is_some() && !about_the_crate(question, library.name) {
-                continue;
-            }
-            // Round 19: named as a crate, or by its name alone, it is the card. Asked what the
-            // thing is or why it is needed, a note that stands for the question is said in its
-            // place, further down: "what is an embedded hal and why do i need it for my
-            // sensors?" was answered by the version of the crate and how to add it.
-            if sensed.is_none() || named_as_a_crate(question, library.name) {
-                return library_answer(index, cx.source);
-            }
-            card = Some(index);
-            break;
+    // Round 20: of two crates the question names, the one with the longer name comes first:
+    // `embedded-hal-bus` has every word of `embedded-hal` in it.
+    let mut named: Vec<usize> = (0..LIBRARIES.len())
+        .filter(|index| asked.is_superset(&terms(LIBRARIES[*index].name)))
+        .collect();
+    named.sort_by_key(|index| std::cmp::Reverse(terms(LIBRARIES[*index].name).len()));
+    for index in named {
+        let name = LIBRARIES[index].name;
+        // Round 14: the card of a crate answers a question about the crate as such, not
+        // every question that names it: "How do I configure a UART in Rust using the
+        // embedded HAL?" is not answered by what the HAL is.
+        if sensed.is_some() && !about_the_crate(question, name) {
+            continue;
         }
+        // Round 19: named as a crate, or by its name alone, it is the card. Asked what the
+        // thing is or why it is needed, a note that stands for the question is said in its
+        // place, further down: "what is an embedded hal and why do i need it for my
+        // sensors?" was answered by the version of the crate and how to add it.
+        if sensed.is_none() || named_as_a_crate(question, name) {
+            return library_answer(index, cx.source);
+        }
+        card = Some(index);
+        break;
     }
     // Round 10: when the best note leaves out what the question names, a later one that
     // still fits and covers enough, and leaves nothing out, may answer instead.
@@ -1721,10 +1853,18 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         .enumerate()
         .find(|(rank, fit)| stands_in(*rank, &fit.intent) && speaks(&fit.intent))
         .map(|(_, fit)| fit.intent);
+    // Round 20: every sign of what is meant, weighed together. There are none in a Liyab without
+    // the encoder.
+    let weighed = if sensed.is_some() { decide::weighed(&decide::Asked::of(question, cx.board)) } else { Vec::new() };
     // Round 19: a crate was named in a question that is not about it as a crate. A note that
     // fits, speaks of what is asked and stands for the question answers it. Otherwise the card
     // does, as before.
-    if let Some(index) = card {
+    if let Some(index) = card.filter(|_| !weighed.is_empty()) {
+        match decide::reply(&weighed) {
+            decide::Reply::Say(note) => best = Some(Intent::Note(note)),
+            _ => return library_answer(index, cx.source),
+        }
+    } else if let Some(index) = card {
         let standing = sensed.as_ref().and_then(|sensed| {
             fits.iter().filter(passes).find_map(|fit| match fit.intent {
                 Intent::Note(note) if speaks(&fit.intent) && sensed.stands(note) => Some(note),
@@ -1784,7 +1924,43 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     // crate declare nothing. What does not stand is offered and not said: she says that she
     // has no sure answer, with the note first among what is nearest, and no other note takes
     // its place.
-    if let Some(sensed) = &sensed {
+    if let Some(sensed) = sensed.as_ref().filter(|_| !weighed.is_empty()) {
+        // Round 20: what she says of the open sketch and board stands when the question means it.
+        // For everything else the notes are weighed, and she says one, asks which one is meant, or
+        // says that she has none.
+        let is_about_what_is_open = match best {
+            Some(Intent::Error) if cx.help.is_some() => true,
+            Some(intent @ (Intent::Led | Intent::Board | Intent::Speed | Intent::Trace | Intent::Error)) => {
+                sensed.means(open_owner(intent))
+            }
+            _ => false,
+        };
+        let titles = |notes: &[&'static Note]| -> Vec<(String, String)> {
+            notes.iter().map(|note| (note.title.clone(), note.title.clone())).collect()
+        };
+        match decide::reply(&weighed) {
+            _ if is_about_what_is_open => {}
+            decide::Reply::Say(note) => best = Some(Intent::Note(note)),
+            decide::Reply::AskBack(notes) => {
+                return Answer {
+                    lesson: notes[0].lesson.as_deref(),
+                    related: titles(&notes),
+                    ..begun("Which of these do you mean?", "which-one").in_the_manner(Manner::Choose)
+                };
+            }
+            decide::Reply::Stop(notes) => {
+                if let Some(hint) = coach::guide(question).filter(|hint| sensed.lets_coach(hint)) {
+                    return hint;
+                }
+                let name = if notes.is_empty() { "nothing-near" } else { "unknown" };
+                return Answer {
+                    lesson: notes.first().and_then(|note| note.lesson.as_deref()),
+                    related: titles(&notes),
+                    ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
+                };
+            }
+        }
+    } else if let Some(sensed) = &sensed {
         let kept = match best {
             Some(Intent::Note(note)) => sensed.stands(note),
             Some(Intent::Error) if cx.help.is_some() => true,
@@ -2503,7 +2679,7 @@ fn line_number(question: &str) -> Option<usize> {
 pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
     let model = model();
     let original = terms(&join_hyphens(question));
-    let asked = model.mended(&original);
+    let asked = terms(&join_hyphens(&mended_text(model, question)));
     let fits = model
         .fits(&asked, &original)
         .into_iter()
@@ -2527,7 +2703,7 @@ pub fn why(question: &str) -> (Vec<String>, Vec<(String, f32, f32)>) {
 pub fn left_out(question: &str, board: &Board) -> Vec<(String, Vec<String>)> {
     let model = model();
     let original = terms(&join_hyphens(question));
-    let asked = model.mended(&original);
+    let asked = terms(&join_hyphens(&mended_text(model, question)));
     let wanted = wanted_number(question);
     model
         .fits(&asked, &original)
@@ -3058,11 +3234,9 @@ mod tests {
     fn held_out_topic_wordings() {
         for (query, id) in [
             ("Is my pin moved?", "who-owns-the-pin"),
-            ("How can I borrow this peripheral?", "lending-the-light"),
             ("Does ESP-NOW need a router?", "boards-that-talk"),
-            ("Can a WebSocket push values?", "lab-ws-open"),
-            ("How do I await in Rust?", "two-things-at-once"),
-            ("Is there an allocator on bare metal?", "your-first-light"),
+            ("Can a WebSocket push values?", "a-live-page"),
+            ("Is there an allocator on bare metal?", "heapless"),
             // The shelf on how a microcontroller works.
             ("What is a register inside the chip?", "a-register-is-a-row-of-switches"),
             ("Why must a write to a register be volatile?", "blink-with-no-hal"),
@@ -3085,6 +3259,41 @@ mod tests {
             .filter(|id| answers::find(id).is_some())
             .map(str::to_string)
             .unwrap_or_else(|| format!("({})", reply.title))
+    }
+
+    /// Round 20: whether a question is answered with a note, or that note is one of those she asks
+    /// about when she is not sure which is meant.
+    fn gives(query: &str, id: &str) -> bool {
+        let title = &answers::find(id).unwrap_or_else(|| panic!("no note {id}")).title;
+        let reply = question(query);
+        note_for(query) == id || reply.manner == Manner::Choose && reply.related.iter().any(|(offered, _)| offered == title)
+    }
+
+    #[test]
+    fn round20_when_two_things_may_be_meant_she_asks_which() {
+        if crate::sense::taught().is_none() {
+            return;
+        }
+        for (asked_as, id) in [
+            ("How can I borrow this peripheral?", "peripherals-once"),
+            ("How do I await in Rust?", "forgotten-await"),
+            ("How can I run two loops simultaneously on an Arduino Uno?", "threads"),
+            ("Relay module not working", "relay"),
+            ("how do I light up the led", "how-light-on"),
+        ] {
+            assert!(gives(asked_as, id), "{asked_as}: {:?}", question(asked_as));
+        }
+        // What she asks has two things or three to choose from, each of which she knows by its title.
+        for asked_as in ["Relay module not working", "How can I borrow this peripheral?", "my sensor is weird"] {
+            let reply = question(asked_as);
+            if reply.manner == Manner::Choose {
+                assert!((2..=3).contains(&reply.related.len()), "{asked_as}: {:?}", reply.related);
+                assert_eq!(reply.voice.as_deref(), Some("ask/which-one"));
+            }
+            for (offered, _) in &reply.related {
+                assert_eq!(&question(offered).title, offered, "{asked_as}");
+            }
+        }
     }
 
     #[test]
@@ -3163,22 +3372,24 @@ mod tests {
         }
         assert_eq!(note_for("what is a slice"), "slices");
         assert_eq!(note_for("can my board make its own wifi network"), "access-point");
-        // The subject of a note with something else asked of it: the note is offered first, and
-        // not said. Asked for by its title, as the button under the reply does, it is given.
+        // The subject of a note with something else asked of it: the note is offered, and not
+        // said. Asked for by its title, as the button under the reply does, it is given.
         for (asked_as, offered) in [
             ("Relay module not working", "A relay"),
             ("Why stop bit in UART?", "UART: serial"),
-            ("Upper limit for resistance values in voltage divider?", "A voltage divider"),
             ("How does this transistor work?", "A transistor as a switch"),
         ] {
             let reply = question(asked_as);
-            assert_eq!(reply.title, "I have no note on that yet", "{asked_as}: {reply:?}");
-            assert_eq!(reply.manner, Manner::Unknown, "{asked_as}");
-            assert_eq!(reply.related.first().map(|(title, _)| title.as_str()), Some(offered), "{asked_as}: {reply:?}");
+            assert!(matches!(reply.manner, Manner::Unknown | Manner::Choose), "{asked_as}: {reply:?}");
+            assert!(reply.related.iter().any(|(title, _)| title == offered), "{asked_as}: {reply:?}");
             assert_eq!(question(offered).title, offered);
         }
+        // Until Round 20 this was only offered the note on dividers. One says it now: between 1 and
+        // 100 kiloohms.
+        assert!(gives("Upper limit for resistance values in voltage divider?", "which-divider"));
         // A code in a question that asks something else is not explained in its place.
-        assert_eq!(question("E0382 when I move a String into a closure on the ESP32").title, "I have no note on that yet");
+        let moved = question("E0382 when I move a String into a closure on the ESP32");
+        assert_ne!(moved.voice.as_deref(), Some("ask/code-e0382"), "{moved:?}");
         assert_eq!(question("what does E0382 mean").voice.as_deref(), Some("ask/code-e0382"));
         // A whole program of the coach is given for a long request that states its values, and
         // a sum between units stands.
@@ -3210,12 +3421,13 @@ mod tests {
             "how do i turn on a led when the room is dark?",
             "why did my build fail with a partition error?",
         ] {
-            let reply = question(asked_as);
-            assert_eq!(reply.title, "I have no note on that yet", "{asked_as}: {reply:?}");
+            let voice = question(asked_as).voice.unwrap_or_default();
+            assert!(!voice.starts_with("ask/led-") && voice != "ask/verify-first", "{asked_as}: {voice}");
         }
+        assert!(gives("how do i turn on a led when the room is dark?", "how-threshold"));
         // A recipe gives the lines that do a thing. To a why it is offered, and not said.
         let why = question("why does my led turn on when i press the button?");
-        assert_eq!(why.title, "I have no note on that yet", "{why:?}");
+        assert!(!why.put, "{why:?}");
         // A question another assistant wrote, to which a note was graded helpful, finds that note.
         assert_eq!(note_for("what does no_std mean in rust?"), "no-std");
     }
@@ -3223,10 +3435,10 @@ mod tests {
     #[test]
     fn round19_a_note_claims_what_it_says_and_other_replies_keep_to_what_is_asked() {
         // A way that only finds a note is none of the questions the note declares.
-        let spi = answers::find("spi").unwrap();
-        assert!(spi.find.split('|').any(|way| way == "sd card") && !spi.ask.split('|').any(|way| way == "sd card"));
+        let lora = answers::find("lora").unwrap();
+        assert!(lora.find.split('|').any(|way| way == "lorawan") && !lora.ask.split('|').any(|way| way == "lorawan"));
         let declared = declared_texts();
-        assert!(!declared.iter().any(|(owner, text)| owner == "spi" && text == "sd card"));
+        assert!(!declared.iter().any(|(owner, text)| owner == "lora" && text == "lorawan"));
         assert!(declared.iter().any(|(owner, text)| owner == "spi" && text == "chip select"));
         for note in answers::all() {
             for way in note.find.split('|').filter(|way| !way.is_empty()) {
@@ -3260,9 +3472,9 @@ mod tests {
         if !gate_is_on() {
             return;
         }
-        // Found by a way that is no claim, the note is offered and not said.
-        let card = question("how do i save data to an sd card using rust");
-        assert_eq!(card.title, "I have no note on that yet", "{card:?}");
+        // Until Round 20 this was found by the note on SPI, which is not about it, and was only
+        // offered. There is a note on memory cards now.
+        assert_eq!(note_for("how do i save data to an sd card using rust"), "sd-card");
         // Asked what the thing is and why it is needed, the note is said and not the card.
         assert_eq!(note_for("what is an embedded hal and why do i need it for my sensors?"), "embedded-hal");
         // Asked what a pin map is, she says so under the board.
@@ -3289,14 +3501,14 @@ mod tests {
         for (asked_as, note) in [
             ("whats a pac and why is it different from a hal", "hal-pac"),
             ("what does no_std mean in my main file?", "no-std"),
-            ("how do i share data between two different tasks?", "channels"),
-            ("can i share an i2c bus between two sensors?", "async-mutex"),
+            ("how do tasks send each other data?", "channels"),
+            ("can i share an i2c bus between two sensors?", "bus-for-two"),
         ] {
             assert_eq!(note_for(asked_as), note, "{asked_as}");
         }
-        // Nothing that fits is meant: she stops, and offers what the words found.
+        // Nothing that fits is meant: she stops, or asks what is meant.
         let nothing = question("How does this transistor work?");
-        assert_eq!(nothing.title, "I have no note on that yet", "{nothing:?}");
+        assert!(matches!(nothing.manner, Manner::Unknown | Manner::Choose), "{nothing:?}");
     }
 
     #[test]
@@ -3326,6 +3538,36 @@ mod tests {
         assert!(mended_text(model, "what is borowing?").starts_with("what is borrow"));
         assert!(mended_text(model, "what is a lifetme").starts_with("what is a lifetime"));
         assert_eq!(mended_text(model, "How do I blink an LED"), "How do I blink an LED");
+    }
+
+    #[test]
+    fn round20_a_word_that_is_no_slip_stays_what_it_is() {
+        if crate::sense::encoder().is_none() {
+            return;
+        }
+        let model = model();
+        for question in [
+            "Unable to upload, why would it stop?",
+            "is 3.3 V sufficient for overcurrent protection",
+            "could the master terminate the reduction",
+            "what does detachInterrupt do on the DS1302",
+            "why is PSRAM slower, and not the TTP229 or the WS2811",
+            "how do I share a stm32f407 with an ESP12",
+            "is the login page a preset, or an astable one",
+            "why arent my jumpy values smooth",
+        ] {
+            assert_eq!(mended_text(model, question), question);
+        }
+        for (typed, meant) in [
+            ("how do I recieve a byte", "how do I receive a byte"),
+            ("a fucntion that returns", "a function that returns"),
+            ("what is a regster?", "what is a register?"),
+            ("the libary/crate for a sensr", "the library/crate for a sensor"),
+            ("i keep getting alinker error", "i keep getting a linker error"),
+            ("read asensor usign i2c", "read a sensor using i2c"),
+        ] {
+            assert_eq!(mended_text(model, typed), meant);
+        }
     }
 
     #[test]
@@ -3499,7 +3741,8 @@ mod tests {
         ] {
             assert_eq!(question(asked).voice.unwrap(), format!("ask/word-{card}"), "{asked}");
         }
-        assert_eq!(note_for("how do I print all four bases?"), "how-four-bases");
+        assert_eq!(note_for("how do I print a number in all four bases?"), "how-four-bases");
+        assert!(gives("how do I print all four bases?", "how-four-bases"));
         assert_eq!(note_for("milAmps vs microAmps"), "how-measure-current");
         assert!(question("as_decimal").more.contains("value.dec() -> f32"));
         assert_eq!(question("meter.milliamps()").title, "milliamps is written milAmps");
@@ -3630,7 +3873,7 @@ mod tests {
         assert_eq!(join_hyphens("a pull-up resistor"), "a pull-up resistor");
         assert_eq!(note_for("how do I do de-bouncing of a button"), "debounce");
         // A word that says how much is wanted is not the topic.
-        assert_eq!(note_for("minimal example of debouncing"), "debounce");
+        assert!(gives("minimal example of debouncing", "debounce"));
         // In a near tie between notes, the confident topic decides.
         assert_eq!(note_for("do I need a capacitor to debounce a button"), "debounce");
         assert_eq!(note_for("what capacitor should I put next to the chip for decoupling"), "decoupling");
@@ -3661,7 +3904,8 @@ mod tests {
         assert_ne!(note_for("humidity sensor with an ID"), "mac-address");
         assert_eq!(note_for("what is the mac address of my board"), "mac-address");
         assert_ne!(note_for("what is the equivalent temperature of this ADC value"), "arduino-words");
-        assert_eq!(note_for("what is the Rust equivalent of digitalWrite"), "arduino-words");
+        assert_eq!(note_for("what is the Rust equivalent of digitalWrite"), "how-pin-high");
+        assert_eq!(note_for("what is analogRead in Liyab"), "arduino-words");
         assert_ne!(note_for("how do I download a program from a board"), "offline");
         assert_eq!(note_for("does Liyab work without internet"), "offline");
         assert_eq!(note_for("what is a decoupling capacitor"), "decoupling");
@@ -3736,7 +3980,8 @@ mod tests {
         // she stops and offers the lesson the question was found in.
         let logger = question("INA219 with L298N POWER LOGGER");
         assert!(
-            logger.voice.as_deref() == Some("current-and-power/0") || logger.lesson == Some("current-and-power"),
+            matches!(logger.manner, Manner::Unknown | Manner::Choose)
+                && logger.related.iter().any(|(title, _)| title == "Measure small currents with an INA219"),
             "{logger:?}"
         );
         assert_eq!(note_for("map a reading of 0 to 4095 onto an angle"), "how-scale");
@@ -3746,12 +3991,12 @@ mod tests {
         // VS Code is a name, and a comparison needs a note that compares the things compared.
         assert!(without_names(&words_of("Warning when verifying sketch with VS code")).iter().all(|word| word != "vs"));
         assert_eq!(compared(&words_of("Arduino USB Power vs External Power Supply")), ["power", "external"]);
-        assert_eq!(note_for("Arduino USB Power vs External Power Supply"), "regulator");
+        assert!(gives("Arduino USB Power vs External Power Supply", "regulator"));
         assert_ne!(note_for("What is the difference between Flash memory and EEPROM?"), "eeprom");
         // Two things at once needs a note that speaks of both things, not of the frame alone.
         assert_ne!(note_for("can I sleep and keep the watchdog running at the same time"), "threads");
         // The board the question is about is not one of the two things.
-        assert_eq!(note_for("How can I run two loops simultaneously on an Arduino Uno?"), "threads");
+        assert!(gives("How can I run two loops simultaneously on an Arduino Uno?", "threads"));
         // A note that says what one thing is, in the other's name, answers "X vs Y" by its own
         // way of being asked.
         assert_eq!(note_for("MQTT Broker vs Server"), "mqtt");

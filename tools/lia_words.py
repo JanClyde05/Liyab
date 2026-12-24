@@ -38,6 +38,11 @@ CLIPS = {
     'ok3': 'High five! Rust says yes!',
     'ok4': 'Zero errors! Clean as a whistle!',
     'ok5': 'The compiler is happy, and so am I!',
+    # It builds, and the compiler has something to say: none of these may say that all is clear.
+    'tip1': 'It builds! Rust has a tip for you in Problems.',
+    'tip2': 'It builds, with a small note from the compiler.',
+    'tip3': 'It works! One line could be tidier.',
+    'tip4': 'Good to go! Have a look at the yellow mark.',
     'up1': 'Rust up! Sending your sketch.',
     'up2': 'Off to the chip we go!',
     'up3': 'Here comes the firmware!',

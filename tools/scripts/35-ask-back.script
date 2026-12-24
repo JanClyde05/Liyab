@@ -1,0 +1,56 @@
+# A question that may mean two things: she asks which one, and one press answers it. None of
+# these, a question in Taglish, and questions that lean on the answer before them.
+# Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+rail none
+think 0
+side ask
+# What a relay is does not say why this one fails, so she asks.
+ask Relay module not working
+wait 0.6
+expect ask Which of these do you mean?
+expect ask offered: A relay
+shot scratch\shots\35-which-of-these.png
+# The pointer on the first of them, and a press: the note is said.
+point-lia choice
+wait 0.4
+shot scratch\shots\35-the-first-one.png
+click
+wait 0.6
+expect ask A relay is a switch worked by a small coil
+shot scratch\shots\35-the-one-that-was-meant.png
+# None of them: she says that she has no note, and no longer offers anything.
+ask Relay module not working
+wait 0.4
+expect ask Which of these do you mean?
+point-lia none
+wait 0.3
+click
+wait 0.6
+expect ask I have no note on that yet
+shot scratch\shots\35-none-of-these.png
+# The way a student in the Philippines texts.
+ask bakit kailangan ng resistor sa led?
+wait 0.6
+expect ask Why an LED needs a resistor
+expect ask.box bakit kailangan ng resistor sa led?
+shot scratch\shots\35-taglish.png
+# "It" is what was spoken of.
+ask what is PWM?
+wait 0.4
+expect ask PWM switches a pin on and off
+ask show me an example
+wait 0.5
+expect ask Here are lines that use it
+expect ask (these lines can be put in)
+shot scratch\shots\35-an-example-of-it.png
+ask what is PWM?
+wait 0.4
+ask I don't get it
+wait 0.5
+expect ask There is a lesson on it
+shot scratch\shots\35-the-lesson-on-it.png
+quit

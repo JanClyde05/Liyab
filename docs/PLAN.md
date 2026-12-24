@@ -383,13 +383,17 @@ Left:
    program when it is built, with `include_str!`, so nothing has to be uploaded beside the
    program. What it takes: a folder beside the sketch, a line of the Sketch menu that makes
    it and a first file in it, the project writer copying it beside the sketch as `data`, and
-   the Sketches list, Archive, rename and delete carrying it along. Not begun.
+   the Sketches list, Archive, rename and delete carrying it along. *Done on 24 December:
+   `docs/DESIGN.md`, "Files beside a sketch".*
 2. **The Wi-Fi lessons he named.** A portal that opens when a phone joins the board's own
    network, lists the networks around and takes the password of the one that is chosen. A
    web server whose page is kept in the program. WebSocket. They are titles on the shelf of
    the ESP32. Each needs a board that is free and something that joins it, a phone or a
    laptop, to be run before it counts. He will try Wi-Fi himself, so they can be written to
-   build, and be said to have been built and not run.
+   build, and be said to have been built and not run. *Written on 24 December, each with files
+   beside the sketch: a page of its own, a live page, a setup page. They build for the six
+   boards with Wi-Fi. What they say on the network was tried on this computer. None has run
+   on a board.*
 3. **The PICkit 3 and a USB to serial adapter.** Neither was plugged in. Rust has no
    compiler for the 8-bit PICs or for the PIC24 and dsPIC, so a PICkit 3 can serve Liyab
    only for a PIC32, with the tools of Microchip, which are on this computer. An adapter

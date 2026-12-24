@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live from my board</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #14151a; color: #ededef; }
+        main { max-width: 22rem; margin: 3rem auto; padding: 2rem; text-align: center; background: #1e2027; border-radius: 1rem; }
+        .dot { width: 6rem; height: 6rem; margin: 1.5rem auto; border-radius: 50%; background: #2a2c36; transition: background 0.1s; }
+        .held .dot { background: #ff6b2c; }
+        button { padding: 0.8rem 1.6rem; font-size: 1.1rem; border: 0; border-radius: 0.6rem; background: #ff6b2c; color: #14151a; }
+        button:disabled { opacity: 0.4; }
+        .small { color: #abafbe; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Live</h1>
+        <div class="dot"></div>
+        <p>Hold BOOT on the board, and this lights up.</p>
+        <button id="switch" disabled>Switch the light</button>
+        <p class="small" id="words">Connecting...</p>
+    </main>
+    <script>
+        const words = document.getElementById("words");
+        const button = document.getElementById("switch");
+        let live;
+
+        function connect() {
+            live = new WebSocket("ws://" + location.host + "/live");
+            live.onopen = () => { button.disabled = false; };
+            // The board has said something: one text with three values in it.
+            live.onmessage = (event) => {
+                const state = JSON.parse(event.data);
+                document.body.className = state.held ? "held" : "";
+                words.textContent = "The light is " + (state.lit ? "on" : "off") + ". Up for " + state.seconds + " seconds.";
+            };
+            // Lost: the board was reset, or is out of reach. Try again in a second.
+            live.onclose = () => {
+                button.disabled = true;
+                words.textContent = "The board is gone. Trying again...";
+                setTimeout(connect, 1000);
+            };
+        }
+
+        button.onclick = () => live.send("switch");
+        connect();
+    </script>
+</body>
+</html>

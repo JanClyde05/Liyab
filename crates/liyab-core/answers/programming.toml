@@ -277,7 +277,7 @@ see = ["examples-list", "iot", "analog-sensors"]
 [[note]]
 id = "ask-well"
 title = "Asking a good question"
-ask = "how to ask|ask for help|stack overflow|forum|get help|describe my problem"
+ask = "how to ask|ask for help|forum|get help|describe my problem|stackoverflow"
 points = [
     "How do I ask a good question?",
     "What should I include when I ask for help?",

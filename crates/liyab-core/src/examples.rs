@@ -6,6 +6,7 @@
 //! out (`liyab-check examples`): an example that does not compile teaches the wrong thing.
 
 use crate::boards::{Board, Family};
+use crate::data::Files;
 
 pub struct Example {
     pub id: &'static str,
@@ -263,9 +264,6 @@ static STM: &[Example] = &[
         "stm_blink"),
 ];
 
-/// The heading under which a first program for a board of the ESP32 family stands. The
-/// kit comes after it in the list, and everything else after the kit.
-
 /// The examples for the ESP32 family, in the order of the list: heading by heading.
 static ESP: &[Example] = &[
     example!("Without the libraries: first steps", "blink", "Blink",
@@ -499,6 +497,15 @@ static ESP: &[Example] = &[
     example!("The internet of things", "web-led", "A light switched from a phone",
         "The board serves a page with two links, and the links switch its light.",
         true, "web_led"),
+    example!("The internet of things", "web-page", "A web page from files of its own",
+        "What is on the page, how it looks and what it does are three files beside the sketch.",
+        true, "web_page"),
+    example!("The internet of things", "web-socket", "A live page: WebSocket",
+        "One open connection, both ways: the page changes in the moment a button is pressed.",
+        true, "web_socket"),
+    example!("The internet of things", "wifi-portal", "A setup page that opens by itself",
+        "The board makes a network, a phone opens its page, and you choose which network it joins.",
+        true, "wifi_portal"),
     example!("The internet of things", "udp-messages", "Messages by UDP",
         "The board calls out to everybody on the network, and prints what it hears.",
         true, "udp_messages"),
@@ -544,6 +551,29 @@ pub fn find(family: Family, id: &str) -> Option<&'static Example> {
     for_family(family).into_iter().find(|example| example.id == id)
 }
 
+/// The other files of an example, by its name: a page lies beside the program that serves it, in
+/// a folder named as the folder of a sketch is (`data::folder_of`).
+const FILES: &[(&str, &[(&str, &str)])] = &[
+    (
+        "web-page",
+        &[
+            ("index.html", include_str!("../examples-for-boards/esp/web_page-data/index.html")),
+            ("style.css", include_str!("../examples-for-boards/esp/web_page-data/style.css")),
+            ("app.js", include_str!("../examples-for-boards/esp/web_page-data/app.js")),
+        ],
+    ),
+    ("web-socket", &[("index.html", include_str!("../examples-for-boards/esp/web_socket-data/index.html"))]),
+    ("wifi-portal", &[("index.html", include_str!("../examples-for-boards/esp/wifi_portal-data/index.html"))]),
+];
+
+/// The files that come with an example, as the data folder of a sketch would hold them.
+pub fn files_of(family: Family, id: &str) -> Files {
+    let files = FILES.iter().find(|(name, _)| *name == id && find(family, id).is_some());
+    files.map_or(Files::None, |(_, files)| {
+        Files::With(files.iter().map(|(name, holds)| (name.to_string(), holds.to_string())).collect())
+    })
+}
+
 /// The headings of the list for a family, in order, each with its examples.
 pub fn groups(family: Family) -> Vec<(&'static str, Vec<&'static Example>)> {
     let mut found: Vec<(&'static str, Vec<&'static Example>)> = Vec::new();
@@ -576,12 +606,8 @@ mod tests {
         {
             for example in for_family(board.family) {
                 let text = example.for_board(board);
-                assert!(
-                    !text.contains("{{"),
-                    "{} for {} still has a gap",
-                    example.id,
-                    board.id
-                );
+                let gap = crate::boards::gap_in(&text);
+                assert_eq!(gap, None, "{} for {} still has a gap", example.id, board.id);
                 assert!(
                     text.starts_with("//!"),
                     "{} does not begin by saying what it is",

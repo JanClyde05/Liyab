@@ -992,6 +992,7 @@ ask = "is a pin high|read a pin as high or low|read a switch on a pin|input on a
 points = [
     "How do I read whether a pin is high or low?",
     "What is digitalRead in Rust?",
+    "How do I make a pin an input with its pull-up?",
 ]
 say = "Ask the board for a pin as an input with its pull-up, and ask the pin whether it is low. The pull-up holds the pin high while nothing is joined to it, so a switch between the pin and ground reads as low when it is closed. It is what digitalRead does in the Arduino IDE."
 more = '''
@@ -1042,10 +1043,11 @@ see = ["entry", "no-std", "arduino-sketch"]
 [[note]]
 id = "how-four-bases"
 title = "One number, four calculator keys"
-ask = "calculator keys|number bases|four bases|print all bases|print decimal hex binary octal|dec hex bin oct|show a byte in four bases|calculator display"
+ask = "calculator keys|number bases|print all four bases|four bases|print all bases|print decimal hex binary octal|dec hex bin oct|show a byte in four bases|calculator display"
 points = [
     "How do I print a number in hexadecimal, binary or octal?",
     "What do dec, hex, bin and oct do?",
+    "How do I print a number in all four bases?",
 ]
 say = "These four words change how a number prints. They do not change the number. Try forty two, then change it to fifteen. In hexadecimal, fifteen takes just one digit, the letter F."
 more = '''

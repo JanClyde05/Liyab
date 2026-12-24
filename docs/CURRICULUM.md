@@ -3,7 +3,7 @@
 Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change
 `shelves.toml` or a lesson file and run the tool again.
 
-**401 lessons are written. 401 are planned in all.** Written means authored, not hardware-tested or fully narrated.
+**405 lessons are written. 405 are planned in all.** Written means authored, not hardware-tested or fully narrated.
 A workshop includes a worked case, quiz, feedback and practice. Its optional model is a small calculation,
 not an implementation of a peripheral. See the verification report for separate build and audio evidence.
 
@@ -12,12 +12,12 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 | Shelf | Written | Still to come |
 |---|---|---|
 | Start here | 10 | 0 |
-| The window, part by part | 21 | 0 |
+| The window, part by part | 22 | 0 |
 | The Liyab libraries | 18 | 0 |
 | Rust from nothing, on a chip | 35 | 0 |
 | How a microcontroller works | 30 | 0 |
 | Pins, buses and parts, one by one | 71 | 0 |
-| The ESP32 and the internet of things | 85 | 0 |
+| The ESP32 and the internet of things | 88 | 0 |
 | Async and Embassy | 25 | 0 |
 | Board by board | 43 | 0 |
 | Tools, and finding what is wrong | 22 | 0 |
@@ -63,6 +63,7 @@ A lesson for every part of Liyab: what it is for, where it is, and the key that 
 - **The right mouse button: a menu for one word** (7 min, lesson). What the right mouse button opens on a word of a sketch: where the word is written, another name for it in every place, tidying a selection, asking Lia, and in debug mode the lines that stop the program where you point. *Draws on: Arduino IDE 2: the context menu of the editor (docs.arduino.cc); Visual Studio Code: Go to Definition, Peek, Rename Symbol and Change All Occurrences; rust-analyzer manual: Rename, and why a rename follows the name and not the letters; docs/research/04-teaching-the-debugger.md.*
 - **Debug mode: stop where you choose** (9 min, lesson). Debug mode from opening it to a mended mistake: the controls, the values, a breakpoint and Play, Run to this line, what a name holds at a step, and how to leave. *Draws on: Arduino IDE 2: debugging fundamentals, breakpoints and stepping (docs.arduino.cc); Visual Studio Code: debugging, breakpoints and Run to Cursor; Agans: Debugging, the nine rules (quit thinking and look); docs/research/04-teaching-the-debugger.md.*
 - **Words that are offered, and slips that are mended** (8 min, lesson). The list of words that opens as you type, what it holds after a dot and on an empty line, the word that was meant when one is written another way, the change the compiler proposes, and lines of a program from Ask. *Draws on: Visual Studio Code: IntelliSense, how completion lists are shown and taken; rust-analyzer manual: completion, and postfix snippets; rustc: suggestions that can be applied by a tool (rustc-dev-guide, diagnostics); Research on novices and compiler messages (docs/RESEARCH.md, section 9).*
+- **Files beside the sketch: the data folder** (7 min, lesson). A web page, a long text or a table of numbers in a file of its own: how one is made, how the sketch takes it in with one line, and where it is when the board runs. *Draws on: The Rust Reference and the standard library: include_str and include_bytes; Arduino core for the ESP32: the data folder of a sketch; docs/DESIGN.md: files beside a sketch.*
 - **Liyab on a second screen, and at other sizes of text** (5 min, workshop). Editor zoom changes code text. Windows display scale changes the whole interface. Check which problem you are solving before changing both. *Draws on: Liyab IDE: README.md and docs/VERIFICATION.md.*
 
 ## The Liyab libraries
@@ -256,6 +257,9 @@ From the first pin to a device on the internet: Wi-Fi, web servers, WebSockets, 
 - **HTTP, read as text: a GET request by hand** (9 min, lesson). The language of the web is plain text. A request is a few lines, and so is the start of every answer. *Draws on: embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns; RFC 1945 and RFC 9110: HTTP; RFC 1035: Domain names.*
 - **A web server: the board serves a page** (9 min, lesson). The board waits for a browser on your network, and answers it with a page made at that moment. *Draws on: embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns; RFC 1945 and RFC 9110: HTTP; RFC 1035: Domain names; esp-hal examples: wifi embassy access point and server.*
 - **A web server: switching an LED from a phone** (8 min, lesson). Two links on a page, and the path of each request tells the board what to do. *Draws on: embassy-net 0.9 documentation: Stack, tcp::TcpSocket, dns; RFC 1945 and RFC 9110: HTTP; RFC 1035: Domain names.*
+- **A web page from files of its own** (10 min, lesson). What is on a page, how it looks and what it does are three files beside the sketch. How they get into the program, how the browser asks for them, and how the page stays while its numbers change. *Draws on: The Rust Reference and the standard library: include_str; RFC 9110: HTTP, Content-Type and Content-Length; MDN: fetch, setInterval, the document; RFC 8259: JSON; embassy-net 0.9 documentation: tcp::TcpSocket.*
+- **A live page: WebSocket** (12 min, lesson). One connection that stays open, and either side speaks when it has something to say. The handshake, the hash, the frames, and what a stream does to messages. *Draws on: RFC 6455: The WebSocket Protocol; FIPS 180-4: Secure Hash Standard (SHA-1); RFC 4648: Base64; MDN: the WebSocket object; embassy-futures 0.1 documentation: select.*
+- **A setup page that opens by itself** (14 min, lesson). The board makes a network of its own, a phone joins it, and a page opens where you tap your network and type its password. What a phone asks when it joins, and what the board answers. *Draws on: RFC 2131: Dynamic Host Configuration Protocol; RFC 1035: Domain names; RFC 8952: Captive Portal Architecture; esp-radio 1.0 documentation: wifi::Config::AccessPointStation, scan; embassy-sync 0.8 documentation: Signal; URL Standard: application/x-www-form-urlencoded.*
 - **UDP: messages with no connection** (8 min, lesson). Short messages sent to an address, or to everybody at once, with no connection and no promises. *Draws on: embassy-net 0.9 documentation: udp::UdpSocket; RFC 768: User Datagram Protocol.*
 - **The time, from the internet (SNTP)** (10 min, lesson). One question of 48 bytes to a time server, and the board knows the date and the time of day. *Draws on: RFC 4330: Simple Network Time Protocol; embassy-net 0.9 documentation: udp::UdpSocket; Howard Hinnant: chrono-Compatible Low-Level Date Algorithms.*
 - **MQTT: brokers, topics, publish and subscribe** (7 min, lesson). The post office of the internet of things: how a sensor and a phone reach each other without ever connecting to each other. *Draws on: MQTT Version 3.1.1, OASIS Standard; HiveMQ: MQTT Essentials.*

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set up my board</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #14151a; color: #ededef; }
+        main { max-width: 24rem; margin: 0 auto; padding: 1.5rem; }
+        h1 { font-size: 1.4rem; }
+        #words { min-height: 2.6rem; color: #abafbe; }
+        .joined #words { color: #10b981; }
+        .network { display: flex; width: 100%; gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; margin: 0.4rem 0;
+            border: 1px solid #2b2d35; border-radius: 0.7rem; background: #1e2027; color: inherit; font: inherit; text-align: left; }
+        .network.chosen { border-color: #ff6b2c; }
+        .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bars { display: flex; align-items: flex-end; gap: 2px; height: 1rem; }
+        .bars i { width: 3px; background: #3c3f4a; }
+        .bars i.on { background: #ff6b2c; }
+        form { margin: 0.2rem 0 1rem; padding: 1rem; border-radius: 0.7rem; background: #1e2027; }
+        input[type=password], input[type=text] { width: 100%; box-sizing: border-box; padding: 0.8rem; margin: 0.4rem 0;
+            border: 1px solid #3c3f4a; border-radius: 0.5rem; background: #14151a; color: inherit; font-size: 1rem; }
+        .do { width: 100%; padding: 0.9rem; margin-top: 0.6rem; border: 0; border-radius: 0.6rem; background: #ff6b2c; color: #14151a; font-size: 1rem; }
+        .again { border: 0; background: none; color: #60a5fa; font-size: 0.95rem; padding: 0.6rem 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Which network shall I join?</h1>
+        <p id="words">One moment...</p>
+        <div id="networks"></div>
+        <button class="again" id="again">Listen again</button>
+    </main>
+    <script>
+        const words = document.getElementById("words");
+        const list = document.getElementById("networks");
+        let chosen = null;
+
+        // Bars instead of a number: -50 is close by, -90 is hardly there.
+        function bars(strength) {
+            const box = document.createElement("span");
+            box.className = "bars";
+            [-85, -75, -65, -55].forEach((least, at) => {
+                const bar = document.createElement("i");
+                bar.style.height = (at + 1) * 25 + "%";
+                if (strength >= least) bar.className = "on";
+                box.append(bar);
+            });
+            return box;
+        }
+
+        // The form opens under the network that was tapped.
+        function choose(network, button) {
+            document.querySelectorAll("form").forEach((form) => form.remove());
+            document.querySelectorAll(".chosen").forEach((other) => other.classList.remove("chosen"));
+            chosen = network.name;
+            button.classList.add("chosen");
+            const form = document.createElement("form");
+            if (!network.open) {
+                form.innerHTML = '<label>Its password<input type="password" name="password" minlength="8" maxlength="63" required autocomplete="off"></label>'
+                    + '<label><input type="checkbox"> Show it</label>';
+                form.querySelector("input[type=checkbox]").onchange = (event) => {
+                    form.elements.password.type = event.target.checked ? "text" : "password";
+                };
+            }
+            const join = document.createElement("button");
+            join.className = "do";
+            join.textContent = "Join " + network.name;
+            form.append(join);
+            form.onsubmit = (event) => {
+                event.preventDefault();
+                const password = network.open ? "" : form.elements.password.value;
+                fetch("/join", {
+                    method: "POST",
+                    body: "name=" + encodeURIComponent(network.name) + "&password=" + encodeURIComponent(password),
+                });
+                words.textContent = "Joining " + network.name + "...";
+            };
+            button.after(form);
+            if (!network.open) form.elements.password.focus();
+        }
+
+        async function show() {
+            const networks = await (await fetch("/networks")).json();
+            list.textContent = "";
+            networks.forEach((network) => {
+                const button = document.createElement("button");
+                button.className = "network";
+                const name = document.createElement("span");
+                name.className = "name";
+                name.textContent = network.name + (network.open ? " (open)" : "");
+                button.append(bars(network.strength), name);
+                button.onclick = () => choose(network, button);
+                list.append(button);
+            });
+        }
+
+        // What the board says, every second. The phone may lose the setup network for a moment
+        // while the radio moves to the channel of yours, so a question without an answer is no
+        // fault.
+        async function look() {
+            try {
+                const state = await (await fetch("/state")).json();
+                words.textContent = state.words;
+                document.body.className = state.joined ? "joined" : "";
+                if (list.childElementCount === 0) await show();
+            } catch (lost) { }
+            setTimeout(look, 1000);
+        }
+
+        document.getElementById("again").onclick = async () => {
+            list.textContent = "";
+            await fetch("/again", { method: "POST" });
+        };
+        look();
+    </script>
+</body>
+</html>

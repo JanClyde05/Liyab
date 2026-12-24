@@ -127,6 +127,12 @@ pub enum Asking {
     SketchName { path: PathBuf, typed: String },
     /// Whether a sketch is to be deleted.
     SketchDelete { path: PathBuf },
+    /// A new file beside the sketch: what it is, and its name.
+    DataNew { kind: liyab_core::data::Kind, typed: String },
+    /// Another name for one of those files.
+    DataName { old: String, typed: String },
+    /// Whether one of them is to be deleted.
+    DataDelete { name: String },
     /// What becomes of changes that are not saved, before something else takes the
     /// editor or Liyab closes.
     Keep { pending: crate::app::Pending },
@@ -163,12 +169,13 @@ pub fn not_a_file_name(name: &str) -> Option<String> {
     None
 }
 
-/// How long ago a moment was, in the words a person uses.
+/// How long ago a moment was, in the words a person uses, and short: they stand in a narrow
+/// list.
 pub fn ago(seconds: u64) -> String {
     match seconds {
         0..=59 => "just now".to_string(),
         60..=119 => "a minute ago".to_string(),
-        120..=3599 => format!("{} minutes ago", seconds / 60),
+        120..=3599 => format!("{} min ago", seconds / 60),
         3600..=7199 => "an hour ago".to_string(),
         7200..=86_399 => format!("{} hours ago", seconds / 3600),
         86_400..=172_799 => "yesterday".to_string(),
@@ -244,7 +251,7 @@ impl App {
 
     /// Puts a text where Paste finds it. A run worked by a script keeps it to itself: the
     /// clipboard of the computer belongs to whoever sits at it.
-    fn to_clipboard(&mut self, ctx: &egui::Context, text: String) {
+    pub(crate) fn to_clipboard(&mut self, ctx: &egui::Context, text: String) {
         if self.scripted {
             self.copied = Some(text);
         } else {
@@ -261,7 +268,8 @@ impl App {
                 None => self.note("Nothing was cut or copied yet."),
             }
         } else {
-            ctx.memory_mut(|memory| memory.request_focus(editor_id()));
+            let into = if self.data.open.is_some() { crate::ui_data::data_editor_id() } else { editor_id() };
+            ctx.memory_mut(|memory| memory.request_focus(into));
             ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste);
         }
     }
@@ -275,37 +283,18 @@ impl App {
             self.note("Click in the sketch first, on the line the new lines should go under. Inside main, for most of them.");
             return;
         };
-        let text = &self.buffer.text;
-        let start = edit::line_start(text, line);
-        let here = text[start..].lines().next().unwrap_or("");
-        let end = start + here.len();
-        let mut indent: String = here.chars().take_while(|letter| *letter == ' ').collect();
-        // Under a line that opens a block, the lines stand one step further in.
-        if here.trim_end().ends_with('{') {
-            indent.push_str("    ");
-        }
-        let block: Vec<String> = lines
-            .trim_matches('\n')
-            .lines()
-            .map(|one| if one.trim().is_empty() { String::new() } else { format!("{indent}{one}") })
-            .collect();
-        let count = block.len();
-        let (from, to, put) = if here.trim().is_empty() {
-            (start, end, block.join("\n"))
-        } else {
-            (end, end, format!("\n{}", block.join("\n")))
+        let done = liyab_core::slips::put_in::lines_put_in(&self.buffer.text, line, lines);
+        let were = |count: usize| if count == 1 { "1 line was".to_string() } else { format!("{count} lines were") };
+        let say = match (done.above, done.under) {
+            (0, 1) => format!("1 line was put in under line {line}. Ctrl+Z takes it out again."),
+            (0, count) => format!("{count} lines were put in under line {line}. Ctrl+Z takes them out again."),
+            (count, 0) => format!("{} put in above the loop, where things are made once. Ctrl+Z takes that back.", were(count)),
+            (above, under) => {
+                let what = if above == 1 { "what is made once".to_string() } else { format!("{above} that make something once") };
+                format!("{} put in, {what} above the loop. Ctrl+Z takes them out again.", were(above + under))
+            }
         };
-        let new_text = format!("{}{}{}", &text[..from], put, &text[to..]);
-        let after = from + put.len();
-        self.edits.push(Edit::Put {
-            text: new_text,
-            select: (after, after),
-            say: format!(
-                "{} put in under line {line}. Ctrl+Z takes {} out again.",
-                if count == 1 { "1 line was".to_string() } else { format!("{count} lines were") },
-                if count == 1 { "it" } else { "them" }
-            ),
-        });
+        self.edits.push(Edit::Put { text: done.text, select: (done.after, done.after), say });
         let now = self.now();
         self.studio.fidget(liyab_mascot::Pose::Note, now, 1.8);
     }
@@ -1062,6 +1051,18 @@ impl App {
                 self.sketch_name_problem(path, typed).map(|why| format!("; {why}")).unwrap_or_default()
             ),
             Some(Asking::SketchDelete { path }) => format!("Delete the sketch {}?", sketch_name(path)),
+            Some(Asking::DataNew { kind, typed }) => format!(
+                "New data file: {}, `{typed}`{}",
+                kind.title(),
+                self.data_name_problem(typed, *kind, None).map(|why| format!("; {why}")).unwrap_or_default()
+            ),
+            Some(Asking::DataName { old, typed }) => format!(
+                "Rename the file {old}: `{typed}`{}",
+                self.data_name_problem(typed, liyab_core::data::Kind::of(old), Some(old))
+                    .map(|why| format!("; {why}"))
+                    .unwrap_or_default()
+            ),
+            Some(Asking::DataDelete { name }) => format!("Delete the file {name}?"),
             Some(Asking::Keep { pending }) => format!(
                 "Save your changes? {} {}",
                 self.what_was_changed(),
@@ -1144,7 +1145,9 @@ impl App {
         match &mut self.asking {
             Some(Asking::Line { typed })
             | Some(Asking::Rename { typed, .. })
-            | Some(Asking::SketchName { typed, .. }) => *typed = text.to_string(),
+            | Some(Asking::SketchName { typed, .. })
+            | Some(Asking::DataNew { typed, .. })
+            | Some(Asking::DataName { typed, .. }) => *typed = text.to_string(),
             Some(Asking::Symbols { filter, chosen }) => {
                 *filter = text.to_string();
                 *chosen = 0;
@@ -1176,17 +1179,21 @@ impl App {
         let screen = ctx.screen_rect();
         let wanted: f32 = match &asking {
             Asking::Symbols { .. } => 400.0,
-            Asking::About => 420.0,
+            Asking::About | Asking::DataNew { .. } => 420.0,
             _ => 356.0,
         };
         let width = wanted.min(screen.width() - 40.0);
         let left = (editor.center().x - width / 2.0).clamp(screen.left() + 8.0, screen.right() - width - 32.0);
-        let at = pos2(left, editor.top() + 46.0);
+        // In a low window a tall one moves up, until its buttons can be seen.
+        let id = egui::Id::new("asking");
+        let high = ctx.memory(|memory| memory.area_rect(id)).map_or(0.0, |rect| rect.height());
+        let top = (editor.top() + 46.0).min(screen.bottom() - high - 10.0).max(screen.top() + 8.0);
+        let at = pos2(left, top);
         let focus = std::mem::take(&mut self.asking_focus);
         let entered = std::mem::take(&mut self.asking_enter) || ctx.input(|input| input.key_pressed(egui::Key::Enter));
         let other = std::mem::take(&mut self.asking_other);
         let mut keep = true;
-        let shown = egui::Area::new(egui::Id::new("asking"))
+        let shown = egui::Area::new(id)
             .order(egui::Order::Foreground)
             .fixed_pos(at)
             .show(ctx, |ui| {
@@ -1562,6 +1569,86 @@ impl App {
                 }
                 true
             }
+            Asking::DataNew { kind, typed } => {
+                if Self::asking_head(ui, Icon::Plus, "A new file beside the sketch") {
+                    return false;
+                }
+                self.data_kinds(ui, kind, typed);
+                ui.add_space(8.0);
+                widgets::words(ui, kind.about(), theme::body(12.0), theme::TEXT_DIM);
+                ui.add_space(8.0);
+                field(ui, typed, "its name", false);
+                let why = self.data_name_problem(typed, *kind, None);
+                problem(ui, &why);
+                if why.is_none() {
+                    let whole = liyab_core::data::with_its_ending(typed, *kind);
+                    ui.add_space(6.0);
+                    widgets::words(ui, "One line takes it into the sketch. A button writes that line for you:", theme::body(11.5), theme::TEXT_DIM);
+                    ui.add_space(4.0);
+                    widgets::code_box(ui, &liyab_core::data::line_for(&whole));
+                }
+                let (does, cancel) = foot(ui, "Make it", "Cancel", why.is_none(), false);
+                if cancel {
+                    return false;
+                }
+                if (does || entered) && why.is_none() {
+                    let (typed, kind) = (typed.clone(), *kind);
+                    self.data_make(&typed, kind);
+                    return false;
+                }
+                true
+            }
+            Asking::DataName { old, typed } => {
+                if Self::asking_head(ui, Icon::Rename, &format!("Rename the file {old}")) {
+                    return false;
+                }
+                field(ui, typed, "the new name", false);
+                let why = self.data_name_problem(typed, liyab_core::data::Kind::of(old), Some(old));
+                let is_new = typed.trim() != liyab_core::data::last_of(old);
+                problem(ui, &why.clone().filter(|_| is_new));
+                if why.is_none() && liyab_core::data::taken_in(&self.buffer.text).iter().any(|(name, _)| name == old) {
+                    ui.add_space(6.0);
+                    widgets::words(
+                        ui,
+                        "The sketch takes this file in. The name in that line is changed with it.",
+                        theme::body(11.5),
+                        theme::TEXT_DIM,
+                    );
+                }
+                let (does, cancel) = foot(ui, "Rename", "Cancel", why.is_none() && is_new, false);
+                if cancel {
+                    return false;
+                }
+                if (does || entered) && why.is_none() {
+                    let (old, typed) = (old.clone(), typed.clone());
+                    if is_new {
+                        self.data_rename(&old, &typed);
+                    }
+                    return false;
+                }
+                true
+            }
+            Asking::DataDelete { name } => {
+                if Self::asking_head(ui, Icon::Trash, &format!("Delete the file {name}?")) {
+                    return false;
+                }
+                widgets::words(
+                    ui,
+                    "It goes to the Recycle Bin of Windows, and can be taken back from there. A sketch that takes it in does not build without it.",
+                    theme::body(12.0),
+                    theme::TEXT_DIM,
+                );
+                let (does, cancel) = foot(ui, "Delete", "Keep it", true, true);
+                if cancel {
+                    return false;
+                }
+                if does || entered {
+                    let name = name.clone();
+                    self.data_delete(&name);
+                    return false;
+                }
+                true
+            }
             Asking::Keep { pending } => {
                 if Self::asking_head(ui, Icon::Save, "Save your changes?") {
                     return false;
@@ -1609,13 +1696,27 @@ impl App {
             self.save()?;
         }
         let to = path.with_file_name(format!("{name}.rs"));
+        let front = self.data.open.clone().filter(|_| open);
+        if open {
+            self.data_close();
+        }
         std::fs::rename(path, &to).map_err(|error| format!("{} could not be renamed: {error}", sketch_name(path)))?;
+        // The folder with its other files is named after it.
+        let (from, into) = (liyab_core::data::folder_of(path), liyab_core::data::folder_of(&to));
+        if from.is_dir() && !into.exists() {
+            if let Err(error) = std::fs::rename(&from, &into) {
+                self.warn(format!("The files beside {} stayed in {}: {error}", sketch_name(path), from.display()));
+            }
+        }
         crate::files::forget(&mut self.settings.recent, path);
         self.sketches_changed();
         if open {
             self.buffer.name = name.to_string();
             self.buffer.origin = Origin::Sketch(to.clone());
             self.remember_sketch(&to);
+            if let Some(file) = front {
+                self.data_open(&file);
+            }
         }
         self.note(format!("{} is called {name} now.", sketch_name(path)));
         let now = self.now();
@@ -1639,6 +1740,10 @@ impl App {
         };
         let to = self.free_name(&base);
         Self::write_sketch(&to, &text)?;
+        if open {
+            self.data_save();
+        }
+        liyab_core::data::give(&liyab_core::data::Files::In(liyab_core::data::folder_of(path)), &to)?;
         self.sketches_changed();
         self.note(format!("A copy of {name} is kept as {}.", sketch_name(&to)));
         let now = self.now();
@@ -1654,6 +1759,19 @@ impl App {
         let others: Vec<PathBuf> = self.sketches().into_iter().filter(|other| other != path).collect();
         // A run worked by a script deletes its own files for good: the Recycle Bin
         // belongs to whoever sits at the computer. `liyab --recycle` tries the bin.
+        // The files beside it go with it, and what was typed into one of them last.
+        if open {
+            self.data = Default::default();
+        }
+        let beside = liyab_core::data::folder_of(path);
+        if beside.is_dir() {
+            let gone = if self.scripted {
+                std::fs::remove_dir_all(&beside).map_err(|error| error.to_string())
+            } else {
+                crate::files::recycle(&beside)
+            };
+            gone.map_err(|error| format!("The files beside {name} could not be deleted, so {name} is still there: {error}"))?;
+        }
         let said = if self.scripted {
             std::fs::remove_file(path).map_err(|error| format!("{name} could not be deleted: {error}"))?;
             format!("{name} was deleted. A run worked by a script does not fill the Recycle Bin.")
@@ -1839,7 +1957,7 @@ mod tests {
     fn a_moment_ago_is_said_in_the_words_a_person_uses() {
         assert_eq!(ago(5), "just now");
         assert_eq!(ago(75), "a minute ago");
-        assert_eq!(ago(12 * 60), "12 minutes ago");
+        assert_eq!(ago(12 * 60), "12 min ago");
         assert_eq!(ago(3700), "an hour ago");
         assert_eq!(ago(5 * 3600), "5 hours ago");
         assert_eq!(ago(30 * 3600), "yesterday");

@@ -4,8 +4,9 @@
 //! wants a resistor, what a broker does. The notes are files of words and no code of the
 //! application, as the lessons are: `answers/*.toml`. There is one file for the language,
 //! one for the chip and what is wired to it, one for networks, one for Liyab itself, one
-//! for programming in general, and one of recipes: how a thing is done, with lines that
-//! can be put into a sketch as they stand.
+//! for programming in general, one of recipes: how a thing is done, with lines that can be
+//! put into a sketch as they stand, one that goes deeper into what students ask next, and
+//! one of what is asked often and had no note.
 //!
 //! Each note is written to be said aloud, because she says it: her voice is recorded from
 //! these words (`tools/make_lia.py`), so a note holds sentences and nothing that cannot be
@@ -50,13 +51,15 @@ pub enum Manner {
     Crate,
     /// She has looked at the student's own sketch.
     Look,
+    /// She asks which of a few things is meant.
+    Choose,
     /// She has no note on it.
     Unknown,
 }
 
 impl Manner {
     /// Every manner, for whoever needs one of each.
-    pub const ALL: [Manner; 13] = [
+    pub const ALL: [Manner; 14] = [
         Manner::Idea,
         Manner::Code,
         Manner::Chip,
@@ -69,6 +72,7 @@ impl Manner {
         Manner::Warn,
         Manner::Crate,
         Manner::Look,
+        Manner::Choose,
         Manner::Unknown,
     ];
 }
@@ -171,6 +175,8 @@ const FILES: &[&str] = &[
     include_str!("../answers/liyab.toml"),
     include_str!("../answers/programming.toml"),
     include_str!("../answers/recipes.toml"),
+    include_str!("../answers/deeper.toml"),
+    include_str!("../answers/often.toml"),
 ];
 
 /// Every note, in the order of the files.
@@ -319,7 +325,7 @@ mod tests {
     fn every_manner_is_used_or_is_for_what_she_works_out() {
         for manner in Manner::ALL {
             let used = all().iter().any(|note| note.manner == manner);
-            let worked_out = matches!(manner, Manner::Look | Manner::Unknown);
+            let worked_out = matches!(manner, Manner::Look | Manner::Choose | Manner::Unknown);
             assert!(used != worked_out, "{manner:?}");
         }
     }

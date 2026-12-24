@@ -1,0 +1,74 @@
+id = "a-setup-page"
+title = "A setup page that opens by itself"
+shelf = "esp"
+minutes = 14
+about = "The board makes a network of its own, a phone joins it, and a page opens where you tap your network and type its password. What a phone asks when it joins, and what the board answers."
+sources = ["RFC 2131: Dynamic Host Configuration Protocol", "RFC 1035: Domain names", "RFC 8952: Captive Portal Architecture", "esp-radio 1.0 documentation: wifi::Config::AccessPointStation, scan", "embassy-sync 0.8 documentation: Signal", "URL Standard: application/x-www-form-urlencoded"]
+families = ["esp"]
+
+[[step]]
+say = "Until now the name and the password of your network stood in the program. Give the board to a friend, and it knows the wrong network. So the things you buy ask you: they make a network of their own, you join it with a phone, and a page opens where you choose. This program is such a thing."
+code = "main"
+
+[[step]]
+say = "One radio plays two parts here. As an access point it makes the network called Liyab setup. As a station it is a guest in yours. AccessPointStation means both at once."
+focus = [84, 88]
+mark = ["AccessPointStation", "access_point", "station"]
+
+[[step]]
+say = "So the board has two addresses as well. In the network it makes, it chooses for itself: 192.168.4.1. In yours, the router gives it one, as it does for every phone."
+focus = [94, 102]
+mark = ["ipv4_static", "dhcpv4"]
+
+[[step]]
+say = "First the board listens. scan_async goes through every channel and gives back what it heard. The strongest is put first. A name that comes twice is kept once, because a house with two stations sends it twice."
+focus = [136, 147]
+
+[[step]]
+say = "A phone that joins a network asks three things. The first: who gives me an address? That is DHCP. It has to call out to everybody, because it knows nobody yet. The board offers an address. The phone says: I take that one. And the board says yes."
+focus = [399, 404]
+
+[[step]]
+say = "The second: where is this name? That is DNS. Whatever name the phone asks for, this board answers: here, at my address. The answer begins with the question, because the phone wants to see what it asked."
+focus = [512, 515]
+
+[[step]]
+say = "The third is a small page of the phone's maker. The phone asks for it in every new network, to see whether the internet is there, and it knows exactly what must come back. Here something else comes back: go to 192.168.4.1. So the phone knows that a page wants to be opened first, and opens it. That is all the magic of a captive portal."
+focus = [266, 268]
+
+[[step]]
+say = "The page draws the list and sends back what you chose: the name and the password, in one line. A browser writes some letters as a percent sign and two digits, a space or an ampersand for example. field turns them back into letters."
+focus = [341, 360]
+mark = ["b'%'", "to_digit"]
+
+[[step]]
+say = "One task serves the page, and another has the radio. They do not call each other. CHOSEN is a signal between them: the page puts in what was chosen, and the radio waits for it. Until then it sleeps and costs nothing."
+focus = [63, 66]
+mark = ["CHOSEN", "Signal"]
+
+[[step]]
+say = "join sets the station to that name and that password, connects, and waits for an address. A wrong password is no disaster: the page says so, the setup network is still there, and you try again."
+focus = [188, 193]
+
+[[step]]
+say = "Verify it. This program has nothing to fill in, so with a board you can upload it as it is. Then look for the network Liyab setup on your phone."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "The phone may lose the setup network for a moment when the board joins yours. A radio is on one channel at a time, so both networks move to the channel of your router. The page keeps asking, and goes on when the phone is back."
+
+[[step]]
+say = "Know what this does not do. The setup network is open, so what you type there goes through the air without protection. Do it at home, and not in a crowd. And after a reset the board asks again. To remember the choice, a program writes it into flash memory, and that is a lesson of its own."
+
+[[step]]
+say = "An address, a name, and a page that is not the one expected. The phone does the rest."
+
+[step.quiz]
+ask = "Why does the phone open the page by itself?"
+choices = ["Its question for the internet got another answer than it expects", "The board tells it to open a browser", "Every open network has a page"]
+right = 0
+why = "The phone asks for a small page it knows. When something else comes back, it takes that for a sign that a page has to be opened first."
+
+[code.main]
+esp = "@wifi-portal"

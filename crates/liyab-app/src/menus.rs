@@ -111,6 +111,8 @@ pub const LINES: &[Line] = &[
     line("save", "m.save", Icon::Save, "Save", "Ctrl+S", "Writes what you changed into the file of this sketch. A program that came with Liyab is kept in your sketchbook, as a sketch of your own."),
     line("save-as", "m.save-as", Icon::Save, "Save as\u{2026}", "Ctrl+Shift+S", "Saves it under a name and in a folder you choose. From then on you work on that file."),
     line("folder", "m.folder", Icon::Search, "Show it in its folder", "", "Opens the folder of this sketch in File Explorer, with the sketch marked. For a program that came with Liyab, the sketchbook."),
+    line("data-new", "m.data-new", Icon::Plus, "New data file\u{2026}", "", "Makes a file beside the sketch: a web page, a style, a script, a table. One line takes it into the program, and it goes to the board with it."),
+    line("data-folder", "m.data-folder", Icon::Archive, "Show the data folder", "", "Opens the folder of those files in File Explorer. A picture, or a file you have already, is put there."),
     line("close", "m.close", Icon::Door, "Close Liyab", "Alt+F4", "Closes the window. Where the sketch has changes that are not saved, it asks first what becomes of them."),
     // Edit.
     line("undo", "m.undo", Icon::Undo, "Undo", "Ctrl+Z", "Takes back the last thing that was changed in the editor."),
@@ -171,6 +173,11 @@ pub const LINES: &[Line] = &[
     line("breakpoint", "m.breakpoint", Icon::Breakpoint, "Break here", "F9", "Marks this line with a red dot: Play stops when the program comes to it. The same again takes the mark off."),
 ];
 
+/// What is done in the window with a button that is no line of a menu, by the name a step of a
+/// lesson asks for it with `did:chose`: a file made beside the sketch, and its line put in.
+#[cfg(test)]
+pub const ALSO_DONE: &[&str] = &["data-made", "data-put-in"];
+
 /// A line by its name.
 pub fn line_named(key: &str) -> Option<&'static Line> {
     LINES.iter().find(|line| line.key == key)
@@ -180,7 +187,10 @@ pub fn line_named(key: &str) -> Option<&'static Line> {
 /// thin line between two groups.
 pub fn lines_of(menu: Menu) -> &'static [&'static str] {
     match menu {
-        Menu::File => &["new", "open", "sketchbook", "examples", "", "save", "save-as", "recent", "", "folder", "close"],
+        Menu::File => &[
+            "new", "open", "sketchbook", "examples", "", "save", "save-as", "recent", "", "data-new", "data-folder", "",
+            "folder", "close",
+        ],
         Menu::Edit => &[
             "undo", "redo", "", "cut", "copy", "copy-markdown", "paste", "select-all", "", "go-to-line", "comment",
             "indent", "outdent", "format", "", "find", "find-next", "find-previous", "find-selection", "replace", "",
@@ -688,7 +698,9 @@ impl App {
                 .is_some()
         };
         match key {
-            "save" => something && (!is_sketch || self.buffer.changed()),
+            "save" => something && (!is_sketch || self.buffer.changed() || self.data.changed()),
+            "data-new" | "data-folder" => something,
+            "undo" | "redo" | "cut" | "copy" if self.data.open.is_some() => true,
             "save-as" | "select-all" | "go-to-line" | "comment" | "indent" | "outdent" | "format" | "find"
             | "replace" | "copy-markdown" | "paste" | "symbols" | "step-through" | "verify" | "upload"
             | "archive" => something,
@@ -719,6 +731,10 @@ impl App {
             return true;
         }
         self.studio.touch(line.icon, self.now());
+        // What is about the sketch puts the sketch in front.
+        if self.data.open.is_some() && Self::about_the_sketch(key) {
+            self.data_close();
+        }
         match key {
             "new" => self.new_sketch(),
             "open" => self.file_wanted = Some(FileWanted::Open),
@@ -730,6 +746,8 @@ impl App {
             "save" => self.save_and_say(),
             "save-as" => self.file_wanted = Some(FileWanted::SaveAs),
             "folder" => self.show_where_it_is_kept(),
+            "data-new" => self.data_new(),
+            "data-folder" => self.data_show_folder(),
             "close" => self.leave(ctx),
             "undo" => self.edits.push(Edit::Undo),
             "redo" => self.edits.push(Edit::Redo),
@@ -924,12 +942,20 @@ impl App {
             format!("{name}/{name}.rs"),
             self.buffer.text.as_bytes().to_vec(),
         )];
+        // The files beside the sketch, in the folder a sketch looks for them in.
+        self.data_save();
+        let beside = self.other_files();
+        for (file, holds) in liyab_core::data::read_all(&beside) {
+            files.push((format!("{name}/{name}-data/{file}"), holds.clone()));
+            files.push((format!("{name}/project-for-{}/data/{file}", self.board.id), holds));
+        }
         // The project is the one Verify builds, written for the board that is chosen.
-        let with_project = match liyab_core::project::write(
+        let with_project = match liyab_core::project::write_with(
             &self.paths,
             self.board,
             &self.buffer.project_name(),
             &self.buffer.text,
+            &beside,
             &self.found,
         ) {
             Ok(project) => {

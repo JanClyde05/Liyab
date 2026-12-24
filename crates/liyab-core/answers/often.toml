@@ -1,0 +1,1706 @@
+# What is asked often and had no note.
+#
+# Round 20: 10,500 questions were gathered in the words of students of every kind, and a
+# judge read each of them against the notes that lay nearest. For about one in four no
+# note was a good answer. These notes are for the subjects that came up again and again
+# among those. The form is that of the other files (see network.toml). The points are
+# written from the words of each note, never from a question somebody asked.
+
+# ---- parts and what is wired to them ----
+
+[[note]]
+id = "adc-off"
+title = "When an analog reading is wrong"
+ask = "adc reading wrong|adc reading weird|adc always 0|adc always 4095|analog value does not match the real voltage|adc is inaccurate|analog reading too high|more precise adc"
+points = [
+    "Why is my ADC reading wrong?",
+    "Why does the ADC always give 0 or 4095?",
+    "Why does the reading not match the real voltage?",
+    "How do I make an analog reading more precise?",
+]
+say = "First see how it is wrong. Always 0 or always the highest number: the wire is loose, the pin cannot measure, or the voltage is above what the pin takes. A little off: the converter in a chip is not exact, and an ESP32 is worst near both ends. Compare with a multimeter and correct with two known voltages. Jumping about: take the middle of many readings. And the ground of the sensor has to be the ground of the board."
+lesson = "measuring-a-voltage"
+manner = "fix"
+see = ["adc", "noise", "multimeter", "common-ground"]
+
+[[note]]
+id = "rfid"
+title = "RFID: cards and tags"
+ask = "what is rfid|rfid|how does a card reader work|rfid tag|uid of a card|door lock with a card"
+points = [
+    "What is RFID?",
+    "How does an RFID card work without a battery?",
+    "Is the number of a card enough to open a door?",
+]
+say = "A tag is a chip with a coil and no battery. The reader makes a field, the tag lives on it and sends its number back over a few centimeters. With an RC522 on the SPI pins your board reads that number, the UID, and compares it with a list. A number can be copied, so it is good for a cupboard and not for a bank. Some cards also hold small blocks that can be read and written with a key."
+manner = "wire"
+see = ["rc522", "spi", "security"]
+
+[[note]]
+id = "sensor-on-screen"
+title = "A reading on a display"
+ask = "show the sensor on the display|sensor and display together|send sensor data to the oled|temperature on the screen|use a display with my sensor|print a reading on the lcd|wire a sensor and a display"
+points = [
+    "How do I show a sensor reading on a display?",
+    "How do I use a display and a sensor together?",
+    "Can a sensor and a display share two wires?",
+]
+say = "Read the sensor, write the number to the screen, wait, and begin again. An I2C sensor and an I2C screen can hang on the same two wires, because each has an address of its own: make the bus once and lend it to both. Write all of a picture first and send it in one go, so that nothing flickers. Twice a second is enough for an eye. The recipe for a small screen has the lines: put your reading where its number stands."
+manner = "wire"
+see = ["how-screen", "bus-for-two", "i2c", "slow-screen"]
+
+[[note]]
+id = "sensor-needs-time"
+title = "A sensor that needs a moment"
+ask = "how long to wait for a sensor|sensor not ready|wait for the measurement|sensor gives the old value|delay after starting a sensor|sensor conversion time|sensor needs warm up"
+points = [
+    "How long do I wait for a sensor to finish?",
+    "Why does my sensor give the old value?",
+    "How do I read a sensor that needs time to measure?",
+]
+say = "Many sensors measure when they are told to, and that takes a moment. The datasheet says how long: a BME280 about 10 milliseconds, an AHT20 about 80, a DS18B20 up to 750. Start the reading, wait that long, then fetch it. Fetch it too early and you get the old value or an error. Some also want a little time after power comes on. While it measures the program may do something else: note the time and come back."
+manner = "time"
+see = ["sensor-nothing", "millis-pattern", "datasheet", "temperature"]
+
+[[note]]
+id = "slow-screen"
+title = "A screen that updates slowly"
+ask = "display update slow|screen is slow|oled refresh rate|make the screen faster|screen takes long to update|slow lcd|display lag"
+points = [
+    "Why does my screen take so long to update?",
+    "How do I make a display faster?",
+    "How long does it take to send a picture to an OLED?",
+]
+say = "Every dot goes over the wires. A small OLED holds 1024 bytes, and on I2C at 100 kilohertz that takes about a tenth of a second. Run the bus at 400 kilohertz if the screen allows it. Send only when something has changed, and only the part that did. A color screen holds more than a hundred times as much: it wants SPI at some ten megahertz. And do not wait for a slow sensor in the same loop."
+manner = "time"
+see = ["blank-screen", "draw-target", "spi-or-i2c", "sensor-on-screen"]
+
+[[note]]
+id = "battery-life"
+title = "How long will the battery last?"
+ask = "how long does a battery last|battery life calculation|calculate battery life|average current|mah and hours|how many days on a battery|power budget"
+points = [
+    "How do I work out how long a battery lasts?",
+    "How long does a board run on 1000 mAh?",
+    "What is the average current of a board that sleeps?",
+]
+say = "Divide what the battery holds by what the board draws. 1000 milliamp hours at 50 milliamps are 20 hours at most. A board that sleeps most of the time draws little on average: 2 seconds awake at 80 milliamps in every 10 minutes, and asleep at 0.02, make about 0.3, and that is months. Measure the current with a multimeter in the wire of the battery. In the cold, and with an old battery, count on less."
+manner = "count"
+see = ["battery", "sleep", "wifi-power", "multimeter"]
+
+[[note]]
+id = "sd-fails"
+title = "When the SD card is not found"
+ask = "sd card not working|sd card init fails|card not found|cannot mount the sd card|sd card error|format the sd card|sd card read error"
+points = [
+    "Why is my SD card not found?",
+    "How do I format an SD card for a microcontroller?",
+    "Why does the SD card give an error at the start?",
+]
+say = "Mostly it is the power, the format or the wires. A card wants 3.3 volts and up to 200 milliamps for a moment. A module with a regulator on it wants 5 volts at its input. Format the card as FAT32: larger ones come as exFAT, which small programs cannot read. Begin slowly, with 400 kilohertz on the bus. Keep the wires short, and check that chip select is on the pin you named. Then try another card."
+manner = "fix"
+see = ["sd-card", "spi", "regulator"]
+
+[[note]]
+id = "motor-speed"
+title = "How fast a motor turns"
+ask = "motor speed|make the motor faster|motor slower|control motor speed with a knob|motor has no strength when slow|stepper speed|speed of a servo"
+points = [
+    "How do I change the speed of a motor?",
+    "Why does my motor only hum when it should turn slowly?",
+    "How do I make a stepper faster?",
+]
+say = "A small DC motor turns as fast as its voltage and its load let it. The program sets that with PWM: longer on, faster. Below about a third it often only hums. For strength at low speed use gears, not less PWM. A stepper turns as fast as you send its steps: begin slowly and get faster, or it stands and buzzes. A servo has no speed of its own: send it there in small steps, with a short wait after each."
+manner = "wire"
+see = ["motor", "stepper", "servo", "pwm"]
+
+[[note]]
+id = "led-brightness"
+title = "How bright an LED is"
+ask = "led brightness|led too dim|led too bright|make the led brighter|brightness with pwm|fade a led"
+points = [
+    "How do I change the brightness of an LED?",
+    "Why is my LED so dim?",
+    "Why does half the time on look brighter than half?",
+]
+say = "Two things set it. The resistor sets the most there can be: with 220 ohms on 3.3 volts most LEDs are bright, with 10 kiloohms they only glow. The program sets the rest with PWM, switching faster than an eye can follow. The eye is not even: half of the time on looks much brighter than half. If it is too dim, look at the value of the resistor first, then at the ground, and whether the pin is really an output."
+lesson = "pwm"
+manner = "wire"
+see = ["led", "pwm", "led-why-resistor", "output-current"]
+
+[[note]]
+id = "which-divider"
+title = "Which resistors for a divider?"
+ask = "voltage divider resistor values|best resistor for a voltage divider|calculate a voltage divider|resistor for an ldr|5v to 3.3v resistors|divider for a battery|which resistor for my sensor"
+points = [
+    "Which resistors do I take for a voltage divider?",
+    "Which resistor goes with an LDR?",
+    "Which two resistors make 3.3 volts of 5?",
+]
+say = "What comes out is the input, times the lower resistor, divided by both together. For 5 volts take 10 kiloohms above and 20 below: that makes 3.3. Keep both between 1 and 100 kiloohms. Smaller ones waste current, and with larger ones the pin measures less well. With an LDR take a fixed one as large as the LDR is in the light you care about, often 10 kiloohms. For a battery take large ones, or they drain it."
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["voltage-divider", "ohms-law", "analog-sensors", "levels"]
+
+[[note]]
+id = "touch-pins"
+title = "Touch pins"
+ask = "touch pin|capacitive touch|touch sensor on the esp32|detect a finger|touch pin not working|calibrate touch|touch button without a button"
+points = [
+    "How do the touch pins of an ESP32 work?",
+    "Which chips have touch pins?",
+    "How do I choose the limit for a touch pin?",
+]
+say = "Some pins feel a finger, also through paint or thin plastic. The older ESP32, the S2 and the S3 have them, the C3 has none: there a small module such as the TTP223 does it. The reading changes when a finger is near. On the older ESP32 it falls, on the S2 and the S3 it rises. Read it a few times untouched when the program starts, and take a limit between the two. Damp, long wires and a noisy supply move it."
+manner = "wire"
+see = ["button", "pin-map", "noise"]
+
+[[note]]
+id = "can-off"
+title = "When the CAN bus goes quiet"
+ask = "can bus off|bus off error|can bus not working|can messages do not arrive|can bit rate wrong|can bus termination|no acknowledge on can"
+points = [
+    "What does bus off mean on a CAN bus?",
+    "Why does my CAN bus not work?",
+    "Why do my CAN messages never arrive?",
+]
+say = "Each node on a CAN bus counts its errors. With too many it takes itself off the bus, so that it does not disturb the others: that is bus off. A quiet bus has few causes. The bit rate is another than that of the others, the two wires are swapped, the resistors of 120 ohms at both ends are missing, or there is only one node, and then nobody confirms a message. Mend that and start the controller again."
+manner = "fix"
+see = ["can-bus", "oscilloscope", "ohms-law"]
+
+# ---- the chip and its board ----
+
+[[note]]
+id = "input-only"
+title = "Pins that only listen"
+ask = "input only pins|gpio 34 output|gpio 35 not working|pin cannot be an output|led on gpio 34|which pins are input only|gpio 36 and 39"
+points = [
+    "Which pins of an ESP32 are input only?",
+    "Why does my LED not work on GPIO34?",
+    "Why has my pin no pull-up?",
+]
+say = "On the older ESP32 the pins 34, 35, 36 and 39 can only read. They have nothing inside that drives a wire, and no pull-up: a button there needs a resistor of its own, 10 kiloohms to 3.3 volts. An LED on one of them stays dark, and nothing is broken. They are good for sensors. Of the newer chips the ESP32-S2 has one such pin, GPIO46. Every other pin may be an output now and an input a moment later."
+lesson = "pins-that-are-not-free"
+manner = "chip"
+see = ["pin-check", "pin-modes", "pull-up", "pin-map"]
+
+[[note]]
+id = "timer-or-pwm"
+title = "A timer or PWM?"
+ask = "timer or pwm|difference between a timer and pwm|when to use pwm instead of a timer|timer vs pwm|pwm or timer for a buzzer|how many timers do i have"
+points = [
+    "What is the difference between a timer and PWM?",
+    "Should I use a timer or PWM?",
+    "When does a counter work a pin by itself?",
+]
+say = "Both count the clock of the chip. A timer tells your program that a time is over, and the program then does something. With PWM the counter switches a pin on and off by itself, with no program in between. Take PWM for what repeats evenly on a pin: how bright a light is, a tone, a servo. Take a timer for what the program does now and then: read a sensor, change a screen."
+lesson = "pwm"
+manner = "time"
+see = ["timers", "pwm", "pwm-pins", "timer-interrupt"]
+
+[[note]]
+id = "more-uarts"
+title = "More than one serial port"
+ask = "more serial ports|second uart|two serial devices|how many uarts|run out of serial ports|gps and another serial device|extra uart"
+points = [
+    "How many serial ports does my board have?",
+    "How do I use two serial devices at once?",
+    "What if I need more UARTs than the chip has?",
+]
+say = "The port to your computer is often a USB one of its own, so the UARTs inside the chip are free: two in an RP2040 and an ESP32-C3, three in the older ESP32 and the S3. On an ESP32 a UART can go to nearly any pin. On the others the pin map says which pins belong to it. When they run out, small programs in the PIO of an RP2040 make more, and there are chips that add one over I2C or SPI."
+lesson = "uart"
+manner = "chip"
+see = ["uart", "uart-two-halves", "pio", "serial"]
+
+[[note]]
+id = "usb-device"
+title = "The board as a USB device"
+ask = "usb device in rust|embassy usb|usb serial port of my own|does my board have native usb|composite usb device|usb mouse or keyboard|usb otg"
+points = [
+    "Which boards can be a USB device?",
+    "How do I use USB from my own program?",
+    "Can one board be a keyboard and a serial port at once?",
+]
+say = "Some chips have USB inside that a program may use: the RP2040, the ESP32-S2 and S3, and many STM32. With the crate embassy-usb such a board can be a keyboard, a mouse, a serial port, or several at once. The ESP32-C3 and C6 have USB for the serial port and the debugger only. The older ESP32 has none, and a second chip on the board does it. Then your program sees a serial port and nothing of USB."
+manner = "chip"
+see = ["usb", "usb-keyboard", "which-chip", "uf2"]
+
+[[note]]
+id = "own-reset"
+title = "The reset handler"
+ask = "reset handler|write my own reset handler|what runs before main|reset handler never returns|cortex-m-rt reset|pre_init|first code that runs"
+points = [
+    "What is the reset handler?",
+    "Why does the reset handler never return?",
+    "How do I run something before main?",
+]
+say = "It is the first code that runs after a reset. It copies the starting values into RAM, sets the rest to zero, and calls main. The crate cortex-m-rt or its sister for RISC-V brings it, so you seldom write one. It never returns, because there is nobody to return to, and an exclamation mark as its type says so. If something has to happen before RAM is ready, such as switching on a memory, those crates have a place for it."
+manner = "chip"
+see = ["chip-starts", "vector-table", "entry", "never"]
+
+[[note]]
+id = "boot-jumpers"
+title = "The two jumpers of a Blue Pill"
+ask = "blue pill jumpers|boot0 and boot1|what are the jumpers for|boot0 jumper|stm32 bootloader mode|upload to a blue pill over serial|jumper on the stm32"
+points = [
+    "What are the two jumpers on a Blue Pill for?",
+    "How do I set BOOT0 and BOOT1?",
+    "Why does my Blue Pill not start its program?",
+]
+say = "They say where the chip starts from. With both at 0 it runs your program from the flash. With BOOT0 at 1 and BOOT1 at 0 it starts a loader that is built into the chip and takes a program over the serial pins A9 and A10. Afterwards put BOOT0 back to 0 and press reset, or your program does not start. With an ST-Link on its four pins both jumpers can stay at 0."
+manner = "chip"
+see = ["black-pill", "st-link", "boot-mode", "bootloader"]
+
+[[note]]
+id = "power-lost"
+title = "When the power goes while writing"
+ask = "lose power while writing|power cut during save|settings corrupted after power loss|write interrupted|save safely|flash write interrupted|data lost when unplugged"
+points = [
+    "What happens when the power goes while the board writes?",
+    "How do I save a setting so that a power cut does no harm?",
+    "Why are my settings gone after I pulled the plug?",
+]
+say = "What was being written is lost or half there. What stood there before can be gone as well, since flash is erased in whole blocks before it is written. So write the new value beside the old one, with a number and a checksum, and only then let the old one go. The crate sequential-storage and the file system LittleFS do that for you. Write seldom. A large capacitor can feed the board through the last write."
+manner = "warn"
+see = ["eeprom", "flash-wear", "flash-files", "checksum"]
+
+[[note]]
+id = "only-with-probe"
+title = "It only runs with the debugger"
+ask = "stops when i unplug the debugger|works only with the probe connected|board does nothing without the debugger|freezes without the probe|semihosting|program runs only in the debugger"
+points = [
+    "Why does my program stop when I unplug the debugger?",
+    "Why does my board only run with the probe connected?",
+    "What is wrong with semihosting?",
+]
+say = "The program talks to the probe, and nobody is there. With semihosting the chip stops at the first line it prints without a debugger. With RTT set to wait it stops when its buffer is full. So leave semihosting out, and let RTT or defmt drop what nobody reads. Or the probe gave the power: then the board needs its own. A board that prints over USB may also wait until somebody opens the port."
+manner = "fix"
+see = ["rtt-defmt", "debug-probe", "print-no-std", "regulator"]
+
+# ---- how a program is written and built ----
+
+[[note]]
+id = "module-or-crate"
+title = "A module or a crate?"
+ask = "module or crate|difference between mod and crate|mod vs crate|what is a crate and a module|split my program into files|when to make a crate|crate vs module vs package"
+points = [
+    "What is the difference between a module and a crate?",
+    "When do I make a crate of my own?",
+    "How do I keep a larger program in order?",
+]
+say = "A crate is a whole package of Rust that is built in one go. Your sketch is one, and so is each library from crates.io. A module is a drawer inside a crate: the word mod opens it, it keeps names apart, and it hides what others need not see. You reach into both with two colons. For order in your own program make modules. A crate of its own is worth it when another project shall use it too."
+more = '''
+mod light {
+    /// What others may use.
+    pub fn every_ms() -> u32 {
+        quick() * 2
+    }
+
+    // Only seen in this drawer.
+    fn quick() -> u32 {
+        250
+    }
+}
+
+fn how_long() -> u32 {
+    light::every_ms()
+}
+'''
+manner = "code"
+see = ["modules", "crates", "visibility", "publish-crate"]
+
+[[note]]
+id = "struct-change"
+title = "Changing a field of a struct"
+ask = "change a value in a struct|cannot assign to a field|modify struct field|update a struct in a function|change one field|struct field not changing|make a field mutable"
+points = [
+    "How do I change one field of a struct?",
+    "Why can I not change the value in my struct?",
+    "How does a function change something in my struct?",
+]
+say = "Make the whole value with let mut. In Rust one field cannot be changeable on its own: all of it is, or none. A function that is to change it asks for it with an ampersand and mut, and gets it lent with the same two. Then you write the field with a dot and give it its new value. In a method the first word is self with the ampersand and mut before it. When the compiler complains, one of these is missing."
+more = '''
+struct Lamp {
+    level: u8,
+}
+
+fn brighter(lamp: &mut Lamp) {
+    lamp.level += 10;
+}
+
+fn show() {
+    let mut lamp = Lamp { level: 20 };
+    lamp.level = 40;
+    brighter(&mut lamp);
+    println!("{}", lamp.level); // 50
+}
+'''
+lesson = "structs"
+manner = "code"
+see = ["structs", "borrowing", "self", "mutability"]
+
+[[note]]
+id = "macro-expand"
+title = "What a macro writes"
+ask = "expand a macro|see what a macro does|macro expansion|cargo expand|what does this macro write|look inside a macro|read a macro"
+points = [
+    "How do I see what a macro does?",
+    "How do I expand a macro?",
+    "Where do I find what a macro takes?",
+]
+say = "A macro writes Rust for you while the program is built. Its page in the documentation shows what it takes and an example, and that is mostly enough. To see all it wrote, there is a tool for the terminal, cargo expand: it prints the program as the compiler gets it. Do it for one small file, since the result is long. When an error points into a macro, look at what you handed it: the mistake is nearly always there."
+manner = "tool"
+see = ["macros", "derive", "docs", "cargo-terminal"]
+
+[[note]]
+id = "outside-main"
+title = "What may stand outside main"
+ask = "code outside main|outside a function|where do i declare variables|global code in rust|let outside main|main function not found|where does my code go"
+points = [
+    "What may stand outside of main?",
+    "Why can I not write let above main?",
+    "Where does the program begin?",
+]
+say = "Outside of every function stands only what is there before the program runs: use lines, constants, functions, structs and other kinds of your own. What is done step by step, a let, a call, a loop, stands inside a function, and main is the one where the program begins. In Arduino a variable above setup is seen by all. Here a value that never changes is a constant, and one that changes is made in main and handed on."
+lesson = "functions"
+manner = "code"
+see = ["entry", "constants", "globals", "arduino-sketch"]
+
+[[note]]
+id = "delay-trait"
+title = "What DelayNs is for"
+ask = "delayns|delay trait|what is a delay object|driver wants a delay|embedded-hal delay|pass a delay to a driver|delay without async"
+points = [
+    "What is DelayNs?",
+    "Why does a driver ask for a delay?",
+    "Which delay do I hand to a driver?",
+]
+say = "DelayNs is a promise from embedded-hal: whoever makes it can wait for so many nanoseconds, microseconds or milliseconds. A driver asks for such a thing, so that it works on every chip. The crate of your chip has one: Delay in esp-hal, or Delay in embassy-time. Hand it over when you make the driver or when it asks. With the Liyab libraries you write wait_ms, and their parts bring what they need."
+manner = "code"
+see = ["embedded-hal", "blocking-or-async", "driver-lifetime", "timers"]
+
+[[note]]
+id = "debug-not-release"
+title = "Works in debug, fails in release"
+ask = "works in debug but not in release|release build broken|debug vs release|optimized build fails|code breaks when optimized|release mode different|works only without release"
+points = [
+    "Why does my program work in debug and fail in release?",
+    "What changes in a release build?",
+    "Why does my delay loop vanish in release?",
+]
+say = "A release build is faster and leaves out whatever seems to do nothing. So three things come to light. A wait made of an empty loop is gone: use a timer. A register that is read without volatile is read once: go through the library. And a part that was slow enough before gets its orders too early now: give it the time its datasheet names. A sum that runs over stops a debug build, and starts again at zero in release."
+manner = "fix"
+see = ["optimization", "volatile", "overflow", "sensor-needs-time"]
+
+[[note]]
+id = "hal-or-idf"
+title = "esp-hal or ESP-IDF?"
+ask = "esp-idf-svc or no_std|esp-idf-svc|esp-hal or esp-idf|std or no_std on the esp32|when to use esp-idf|espressif idf with rust|bare metal or idf"
+points = [
+    "Should I use esp-hal or esp-idf-svc?",
+    "What does ESP-IDF give me that esp-hal does not?",
+    "Which way of writing Rust for an ESP32 is easier?",
+]
+say = "There are two ways. esp-hal is Rust down to the registers, small and quick to build, with no operating system below it. Liyab uses it. esp-idf-svc stands on Espressif's own system in C. It brings the standard library, threads, files, and a finished web server with HTTPS, and its programs are larger and take longer to build. Begin with esp-hal. Take the other when you need something that only it has."
+manner = "crate"
+see = ["std-or-no-std", "which-hal", "rust-os", "https"]
+
+[[note]]
+id = "tests-on-chip"
+title = "Tests that run on the chip"
+ask = "test on the real chip|run tests on hardware|embedded-test|unit test on the board|automatic hardware test|test my firmware|cargo test on the microcontroller"
+points = [
+    "How do I write a test that runs on the chip?",
+    "How do I test firmware on the real hardware?",
+    "What is the crate embedded-test for?",
+]
+say = "Whatever touches no pin is tested on the computer, which is quick. For the rest there is the crate embedded-test together with probe-rs: cargo test builds the tests, a probe puts them on the chip, and the results come back into the terminal, a line for each. It needs a debug probe, or a chip with one inside, such as the ESP32-C3. Test there what only the real thing can show: that a pin changes, that the sensor answers."
+manner = "tool"
+see = ["host-tests", "fake-bus", "debug-probe", "st-link"]
+
+# ---- interrupts and tasks ----
+
+[[note]]
+id = "interrupt-care"
+title = "Why an interrupt needs care"
+ask = "are interrupts dangerous|why are interrupts unsafe|interrupt corrupts my data|what if an interrupt takes too long|interrupt and main use the same variable|slow interrupt handler"
+points = [
+    "Why does an interrupt need so much care?",
+    "What happens when an interrupt handler takes too long?",
+    "Can an interrupt damage a value I am working on?",
+]
+say = "It can come between any two steps of the program, also in the middle of a sum. If both use the same value, one of them may see it half changed. So Rust does not let you share it just like that: make it an atomic, or put it behind a critical section. And keep the handler short, because the others wait while it runs. Set a flag or send a value, and do the work in the main loop."
+lesson = "a-button-by-interrupt"
+manner = "warn"
+see = ["interrupts", "critical-or-atomic", "interrupt-write", "priorities"]
+
+[[note]]
+id = "which-mutex"
+title = "Which Mutex to take"
+ask = "async mutex or blocking mutex|difference between async mutex and mutex|which mutex|hold a mutex across await|embassy mutex kinds|critical section mutex or async mutex"
+points = [
+    "Which Mutex should I use?",
+    "What is the difference between an async Mutex and a blocking one?",
+    "May I hold a Mutex over an await?",
+]
+say = "There are two kinds. The blocking one switches interrupts off for a moment. It is for a short look or a short change, also from an interrupt, and it must never be held over an await. The async one waits: a task that comes second gives way until the first is done. So it may be held over an await, for a whole talk on a bus, and an interrupt cannot use it. The crate embassy-sync has both."
+manner = "code"
+see = ["async-mutex", "critical-or-atomic", "mutex-hang", "bus-for-two"]
+
+[[note]]
+id = "task-priority"
+title = "A task that has to go first"
+ask = "task priority|high priority task|priority of a task in embassy|run one task first|more important task|interruptexecutor|rtic priority of a task"
+points = [
+    "How do I give a task a higher priority?",
+    "How do I make one task go before the others?",
+    "What is an InterruptExecutor?",
+]
+say = "In one Embassy executor all tasks are equal: each runs until it waits. For one that must go first, start a second executor inside an interrupt of a higher priority, an InterruptExecutor, and its tasks cut into the others. In RTIC each task has a number, and the higher one goes first. Give that place to what is short and urgent. Most programs never need it: it is enough that no task works long between two awaits."
+manner = "time"
+see = ["executor", "priorities", "cooperative", "rtic"]
+
+[[note]]
+id = "critical-long"
+title = "How long may a critical section be?"
+ask = "how long can a critical section be|critical section too long|nest critical sections|cycles of a critical section|what is the critical section token|cs token"
+points = [
+    "How long may a critical section last?",
+    "May one critical section stand in another?",
+    "What is the token of a critical section for?",
+]
+say = "As short as you can make it: read a value, write a value, out again. While it lasts no interrupt is heard. At 115200 baud a byte comes every 87 microseconds, and a radio waits even less gladly. One inside another is allowed and changes nothing: the interrupts come back when the outer one ends. The token you get proves that you are inside, and a Mutex asks for it. Printing or waiting does not belong there."
+manner = "warn"
+see = ["critical-or-atomic", "interrupts-held-off", "interrupt-care", "lock-free"]
+
+[[note]]
+id = "one-more-task"
+title = "It stops since I added a task"
+ask = "stopped working after adding a task|program stops with more tasks|two tasks and one hangs|adding code breaks it|new function breaks my program|task never runs|works alone but not together"
+points = [
+    "Why did my program stop working after I added a task?",
+    "Why does one of my tasks never run?",
+    "Each part works alone, so why not together?",
+]
+say = "Look at three things. A task that never waits keeps the others from running: each loop in it needs an await. Memory: each task has its own, and a large buffer in one of them can run over the stack. And what two of them share: a pin has one owner, and two locks taken in another order wait for each other for ever. Take the new part out, see that the old one runs, and put it back piece by piece."
+manner = "fix"
+see = ["mutex-hang", "task-memory", "forgotten-await", "stack-size"]
+
+# ---- the radio and the network ----
+
+[[note]]
+id = "mqtt-or-http"
+title = "MQTT or HTTP?"
+ask = "mqtt or http|mqtt vs http|is mqtt better than http|http or mqtt for sensors|difference between mqtt and http|send data with http or mqtt|when to use mqtt"
+points = [
+    "Should I use MQTT or HTTP?",
+    "Is MQTT better than HTTP for a sensor?",
+    "What is the difference between MQTT and HTTP?",
+]
+say = "HTTP asks and gets one answer, and makes the connection anew each time. MQTT keeps one connection open to a broker, and small messages go both ways the moment they happen. For a reading every few minutes, or for a page in a browser, HTTP is simple. For many small readings, for several boards, or when the board has to hear a command at once, take MQTT. It needs a broker that runs all the time."
+lesson = "a-web-server"
+manner = "radio"
+see = ["mqtt", "http", "websocket", "mqtt-crate"]
+
+[[note]]
+id = "wifi-is-it-on"
+title = "Is the board on the Wi-Fi?"
+ask = "how do i know if my board is connected to wifi|check wifi connection|wifi connected or not|is my esp32 connected|show the wifi state|see if the board is on the network|wifi status"
+points = [
+    "How do I know whether my board is connected to the Wi-Fi?",
+    "How do I see that the board has an address?",
+    "How can a light show that the Wi-Fi is on?",
+]
+say = "Let the board say it. The library of the radio tells when it is connected, and the part for the network tells when it has an address: print both. Without an address nothing works, even while the radio is connected. The list of devices in your router shows the board too. A light that goes on when there is an address, and goes off when the connection is lost, tells you without a cable."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["wifi", "ip-address", "wifi-fails", "rssi"]
+
+[[note]]
+id = "wifi-and-sensor"
+title = "Wi-Fi and a sensor at the same time"
+ask = "wifi and sensor at the same time|read a sensor while connected|sensor stops when wifi is on|wifi and sensors together|do i lose wifi while reading|adc with wifi"
+points = [
+    "How do I read a sensor while the Wi-Fi is running?",
+    "Why does my sensor behave oddly when the Wi-Fi is on?",
+    "Do I need two boards for Wi-Fi and sensors?",
+]
+say = "One board does both. With Embassy each job is a task: one keeps the connection, one reads the sensor and hands the value on through a channel. Never wait with a delay that holds the processor, or the connection starves. On the older ESP32 the second converter cannot measure while Wi-Fi is on, so take a pin from 32 to 39. And readings may jump when the radio sends: take the middle of several."
+lesson = "channels"
+manner = "radio"
+see = ["adc-wifi", "executor", "channels", "noise"]
+
+[[note]]
+id = "fixed-address"
+title = "A fixed address for the board"
+ask = "static ip|static ip or dhcp|fixed ip address|same address every time|address changes every time|reserve an ip address|dhcp or static"
+points = [
+    "How do I give my board a fixed address?",
+    "Is a static address better than DHCP?",
+    "Why does my board get another address each time?",
+]
+say = "The router hands out an address, and next week it may be another. There are three ways to find the board at the same place. The best is in the router: tie an address to the MAC address of the board. Or write it into the program, with the mask and the gateway, and take one outside the range the router hands out. Or ask for the board by name, with mDNS. Two devices with one address disturb each other."
+manner = "radio"
+see = ["ip-address", "mdns", "mac-address", "web-server"]
+
+[[note]]
+id = "how-many-clients"
+title = "How many can connect at once?"
+ask = "how many clients can connect|maximum connections|several browsers at once|web server multiple clients|how many websocket clients|how many phones on the access point|two people open the page"
+points = [
+    "How many clients can connect to my board at once?",
+    "Why does a second browser get no answer?",
+    "How many phones can join the board's own network?",
+]
+say = "Each connection needs a socket with its own memory, often some kilobytes, and your program decides how many it makes. When all are in use, the next browser waits or is turned away. Three to five are usual on such a chip. A browser opens several by itself, so close each answer when it is done. For live numbers keep one WebSocket for each page. As an access point an ESP32 takes ten to fifteen phones."
+lesson = "a-web-server"
+manner = "radio"
+see = ["web-server", "websocket", "access-point", "ws-alive"]
+
+[[note]]
+id = "update-whole"
+title = "Is the update whole?"
+ask = "verify a firmware update|update corrupted|check the update|firmware signature|update failed or bricked|roll back an update|is my ota update complete"
+points = [
+    "How do I know that an update arrived whole?",
+    "How do I make sure that an update is really mine?",
+    "What if an update does not start?",
+]
+say = "The board writes the new program beside the old one, and starts it only when all of it is there. A checksum over the bytes finds one that was damaged on the way. A signature says who made it: the board holds a public key, and only you hold the other. After the restart the new program has to report that all is well, or the board goes back to the old one. So a bad update leaves a board that still works."
+manner = "radio"
+see = ["ota", "checksum", "secure-boot", "partitions"]
+
+[[note]]
+id = "lorawan"
+title = "LoRa and LoRaWAN"
+ask = "lorawan|lora vs lorawan|difference between lora and lorawan|the things network|lorawan gateway|does lora need a gateway|lorawan in rust"
+points = [
+    "What is the difference between LoRa and LoRaWAN?",
+    "Do I need a gateway for LoRa?",
+    "Which crate is there for LoRaWAN?",
+]
+say = "LoRa is the radio: two modules talk over kilometers, with nobody in between. LoRaWAN is a network on top of it, with rules for addresses, for secrecy and for how often one may send. Its devices talk to a gateway, which passes the messages on to the internet. For two boards of your own take LoRa alone. Where a public network such as The Things Network reaches, take LoRaWAN, with the crate lorawan-device."
+manner = "radio"
+see = ["lora", "lora-range", "iot", "thread-matter"]
+
+[[note]]
+id = "not-found"
+title = "404 from your own board"
+ask = "404 from my esp32|web server returns 404|page not found on my board|404 when i open the ip address|browser says not found|favicon request|wrong path on my web server"
+points = [
+    "Why does my own web server answer 404?",
+    "What does 404 mean when I open my board's address?",
+    "Why does the browser ask for favicon.ico?",
+]
+say = "The network is fine: the board answered, and says that it has nothing at that address. So look at the path. The first line of a request says what the browser wants, and your program compares it with the paths it knows. A slash alone is the front page, and capital letters count. Print the path the board gets, and you see what is missing. A browser also asks for favicon.ico by itself: there a 404 is right."
+lesson = "a-web-server"
+manner = "fix"
+see = ["web-server", "http", "page-in-program"]
+
+[[note]]
+id = "read-a-form"
+title = "Reading what a form sends"
+ask = "read a post request|handle a form|post request from a browser|get the form data|post body empty|content-length|html form to esp32"
+points = [
+    "How do I read what a web form sends to my board?",
+    "Where is the text of a POST request?",
+    "Why is the body of my POST empty?",
+]
+say = "A form that is sent with POST puts what was typed behind the empty line that ends the headers. The header Content-Length says how many bytes come, so read on until you have them all: they often arrive in a second piece. A form writes name, equals sign, value, with an ampersand between two of them. A space comes as a plus, other signs as a percent sign and two digits. Turn them back before you use them."
+lesson = "a-setup-page"
+manner = "radio"
+see = ["http", "web-server", "setup-page", "page-in-program"]
+
+[[note]]
+id = "espnow-internet"
+title = "ESP-NOW and the internet"
+ask = "esp-now to the internet|esp-now and wifi together|esp-now gateway|esp-now to a phone|bridge esp-now to wifi|can a phone receive esp-now|esp-now with router"
+points = [
+    "Can ESP-NOW reach the internet?",
+    "Can a phone hear ESP-NOW?",
+    "How do I use ESP-NOW and Wi-Fi on one board?",
+]
+say = "ESP-NOW goes from board to board and past the router, so nothing of it reaches the internet by itself, and no phone hears it. One board can be the bridge: it hears the others by ESP-NOW and passes on over Wi-Fi what they say. Both use the same radio, so all of them have to be on the same channel, and that is the one your router chose. The boards far out then need no password and little power."
+lesson = "boards-that-talk"
+manner = "radio"
+see = ["esp-now", "espnow-range", "wifi", "now-ble-wifi"]
+
+[[note]]
+id = "fetch-data"
+title = "Getting data from a website"
+ask = "get data from a website|fetch a website in rust|weather data on my board|read a web page|call a web api from the esp32|download text|http get json"
+points = [
+    "How do I get data from a website?",
+    "How does my board read the weather from the internet?",
+    "Why can my board not open an ordinary website?",
+]
+say = "The board sends a GET request and gets text back. Many sites offer their data for programs, an API, mostly as JSON: take that, and not the page for people, which is large and changes. Nearly all want HTTPS, and that needs much memory. Read only what you need, into a buffer that is large enough, and close the connection. Ask seldom, since most sites limit how often you may, and some want a key."
+manner = "radio"
+see = ["http", "https", "json", "https-memory"]
+
+# ---- again and again: parts and wires ----
+
+[[note]]
+id = "use-spi"
+title = "The steps to use SPI"
+ask = "how to use spi|set up spi|spi example|spi in rust|connect a part with spi|spi wiring|spi speed and mode"
+points = [
+    "How do I use SPI?",
+    "How do I set up SPI on an ESP32?",
+    "Which wires does an SPI part need?",
+]
+say = "Wire clock, data out, data in and the select pin, and join the grounds. Make the bus once, with the speed and the mode from the datasheet of the part: mode 0 and one megahertz are a good start. Pull select low, hand over the bytes, and pull it high again. While a byte goes out another one comes in, so reading means sending as well, often zeros. A driver crate does all this for you once it has the bus and the select pin. The lines below are for an ESP32."
+more = '''
+// ESP32-C3. Any free pins will do.
+let config = Config::default()
+    .with_frequency(Rate::from_mhz(1))
+    .with_mode(Mode::_0);
+let mut spi = Spi::new(peripherals.SPI2, config)
+    .unwrap()
+    .with_sck(peripherals.GPIO4)
+    .with_mosi(peripherals.GPIO6)
+    .with_miso(peripherals.GPIO5);
+let mut select = Output::new(peripherals.GPIO7, Level::High, OutputConfig::default());
+
+let mut bytes = [0x9F, 0, 0, 0];
+select.set_low();
+spi.transfer(&mut bytes).unwrap();
+select.set_high();
+'''
+lesson = "spi"
+manner = "code"
+see = ["spi", "spi-device", "spi-wrong", "bus-pins"]
+
+[[note]]
+id = "spi-wrong"
+title = "When SPI gives wrong bytes"
+ask = "spi data is wrong|spi returns garbage|spi reads only zeros|spi reads 255|spi not working|spi all ff|wrong bytes from spi"
+points = [
+    "Why does my SPI give wrong data?",
+    "Why does SPI read only zeros or only 255?",
+    "Why does my SPI part not answer?",
+]
+say = "Look at what comes. Only 255 or only zeros: nobody answers, so check power, ground, the select pin, and whether the two data wires are swapped. The right bits, but moved by one: the mode is wrong, try 0 and 3. Right when slow and wrong when fast: the wires are too long, or the speed is above what the part can do. With several parts on one bus every select pin has to be high before the first byte goes out, also those of parts you do not use yet."
+lesson = "spi"
+manner = "fix"
+see = ["spi", "use-spi", "spi-many", "oscilloscope"]
+
+[[note]]
+id = "spi-and-i2c"
+title = "SPI and I2C in one program"
+ask = "spi and i2c at the same time|use both spi and i2c|can i use spi instead of i2c|screen on spi and sensor on i2c|two different buses|mix i2c and spi"
+points = [
+    "Can I use SPI and I2C at the same time?",
+    "Can I use SPI in the place of I2C?",
+    "How do I put a screen on SPI and a sensor on I2C?",
+]
+say = "Yes. They are two parts of the chip, each with pins of its own, and each is made once at the start. A screen on SPI and a sensor on I2C do not disturb each other. Whether a part can do the one or the other is decided by the part: many small screens and the BME280 come with either, and then the wiring and the line that makes the driver change, and the rest stays. Some modules have a jumper that chooses between them. UART can run beside both."
+lesson = "many-parts-one-bus"
+manner = "wire"
+see = ["spi-or-i2c", "use-spi", "i2c", "bus-for-two"]
+
+[[note]]
+id = "wire-a-sensor"
+title = "Wiring a sensor: read its pins"
+ask = "how to wire a sensor|connect a sensor to the board|which wires do i use|which pin does the sensor go to|sensor pins vcc gnd|wiring help|hook up a sensor"
+points = [
+    "How do I wire a sensor to my board?",
+    "What do the names at the pins of a sensor mean?",
+    "Which pin does the data wire go to?",
+]
+say = "Read the names printed at its pins. GND goes to ground. VCC or VIN is the power: 3.3 volts, unless its page says 5. SDA and SCL are I2C, and go to the two pins your sketch names. DO or OUT is a signal that is high or low, and any free pin takes it. AO is a voltage and needs a pin that can measure. One data leg, as on a DHT22 or a DS18B20, wants a resistor from it to 3.3 volts. Any wire will do. Wire it with the board unplugged, and look twice at the power."
+lesson = "a-sensor-in-three-lines"
+manner = "wire"
+see = ["breadboard", "common-ground", "levels", "sensor-nothing"]
+
+[[note]]
+id = "sensor-address"
+title = "When two parts have one address"
+ask = "change the address of a sensor|two sensors with the same address|i2c address conflict|wrong i2c address|addr pin|two same sensors on i2c|tca9548a"
+points = [
+    "How do I change the I2C address of a sensor?",
+    "How do I use two sensors with the same address?",
+    "What happens with the wrong address?",
+]
+say = "With a wrong address nobody answers, and you get an error or None. Many parts have a pin, named ADDR, AD0 or SDO, that picks one of two addresses: tie it to ground for one and to 3.3 volts for the other. Some modules have solder pads for it. If both have the same address and no such pin, there are two ways: a second I2C bus on other pins, or a TCA9548A, a switch that puts one of eight buses through at a time. A scan shows which address is really there."
+lesson = "scanning-the-bus"
+manner = "wire"
+see = ["i2c-limits", "i2c-scan", "i2c", "init-fails"]
+
+[[note]]
+id = "init-fails"
+title = "When a part does not start"
+ask = "init failed|sensor init error|failed to initialize|bme280 init fails|begin returns false|driver new returns an error|cannot initialize the display"
+points = [
+    "Why does starting my sensor fail?",
+    "What do I do when init returns an error?",
+    "Why does it fail at the start and work after a reset?",
+]
+say = "At the start a driver asks the part who it is, and no answer or a wrong one is an error. Print that error, it says which. No acknowledge means that nobody is at this address: look at power, ground and the two data wires. A wrong number of the chip means that another part is on the module: a BMP280 is often sold as a BME280. If it works after a reset, the part needed longer to wake up: wait 100 milliseconds first. And try a few times before you give up."
+lesson = "scanning-the-bus"
+manner = "fix"
+see = ["sensor-nothing", "i2c-scan", "sensor-address", "driver-errors"]
+
+[[note]]
+id = "sensor-limit"
+title = "Which limit for my sensor?"
+ask = "threshold for a gas sensor|how do i set a threshold|which value is dark|limit for a light sensor|when should the alarm go off|threshold for my sensor|calibrate a gas sensor"
+points = [
+    "How do I find the threshold for my gas sensor?",
+    "From which value on is it dark?",
+    "How do I choose the limit for an alarm?",
+]
+say = "Measure it instead of guessing. Print the reading, and write down two numbers: one when all is normal, and one when the thing has happened, with your hand over the light sensor or a little alcohol near the gas sensor. Put the limit between them, nearer to the normal one if you want to hear of it early. An MQ gas sensor has to warm up first, a day for the first time and some minutes after that. Its number is no measure of a dose, so trust no life to it."
+lesson = "modules-with-a-threshold"
+manner = "count"
+see = ["how-threshold", "analog-sensors", "soil-calibrate", "noise"]
+
+[[note]]
+id = "ldr"
+title = "A light sensor (LDR)"
+ask = "ldr|light dependent resistor|connect an ldr|ldr to ground or 3.3v|photoresistor|turn on a light when it gets dark|ldr with a resistor"
+points = [
+    "How do I connect an LDR?",
+    "Does an LDR go to ground or to 3.3 volts?",
+    "How do I switch a light on when it gets dark?",
+]
+say = "An LDR is a resistor that falls when light hits it, and it has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kiloohms goes to ground. Then the number rises with the light. With the LDR at ground and the resistor at 3.3 volts it falls with the light: both are right. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk."
+lesson = "a-light-sensor"
+manner = "wire"
+see = ["analog-sensors", "how-threshold", "which-divider", "sensor-limit"]
+
+[[note]]
+id = "thermistor-read"
+title = "A thermistor: heat as resistance"
+ask = "what is a thermistor|ntc thermistor|read a thermistor|ntc or ptc|connect a thermistor|thermistor formula|10k thermistor"
+points = [
+    "What is a thermistor?",
+    "How do I connect a thermistor?",
+    "How does a resistance become a temperature?",
+]
+say = "It is a resistor that changes with heat. An NTC has less resistance the warmer it gets, a PTC more. The common one has 10 kiloohms at 25 degrees. Put a fixed resistor of 10 kiloohms in a row with it, between 3.3 volts and ground, and measure the point between them. If you swap the two, the number only runs the other way. A formula with a logarithm gives the degrees, and the lesson has it. It is cheap, and good to about one degree."
+lesson = "a-thermistor"
+manner = "wire"
+see = ["analog-sensors", "voltage-divider", "temperature", "adc"]
+
+[[note]]
+id = "pir"
+title = "A motion sensor (PIR)"
+ask = "pir sensor|motion sensor|hc-sr501|pir always on|pir always detects motion|jumper on the pir sensor|pir stays high|connect a pir"
+points = [
+    "Why does my PIR sensor always see motion?",
+    "What are the jumper and the two knobs on a PIR sensor for?",
+    "How do I connect a motion sensor?",
+]
+say = "A PIR sees warmth that moves. The HC-SR501 takes 5 volts and gives 3.3 to a pin: high means motion. After power on it needs about a minute, and reports nonsense until then. One knob sets how far it sees, the other how long it stays high, from some seconds to five minutes: turn that one all the way down first. With the jumper at H each motion starts this time anew, at L it does not. Sun, warm air and a radio close by wake it for nothing."
+lesson = "a-motion-sensor"
+manner = "wire"
+see = ["wire-a-sensor", "levels", "sensor-needs-time", "interrupts"]
+
+[[note]]
+id = "many-buttons"
+title = "Several buttons"
+ask = "several buttons|two buttons at the same time|multiple buttons|more than one button|press two buttons at once|handle many buttons"
+points = [
+    "How do I read several buttons?",
+    "What happens when two buttons are pressed at the same time?",
+    "How do I ask whether two buttons are held together?",
+]
+say = "Give each button a pin and a name of its own, and ask each of them in every round of the loop. Two at the same time are no trouble: each one is asked by itself, and nothing is lost as long as the loop does not wait for long. To do something only when both are held, ask both and join the questions with two ampersands. From about eight buttons on a keypad in rows and columns saves pins, or a chip such as the MCP23017 that adds some."
+more = '''
+let mut up = Button::at(board.pin(PIN_A));
+let mut down = Button::at(board.pin(PIN_B));
+let mut level = 0;
+loop {
+    if up.is_pressed() && down.is_pressed() {
+        level = 0;
+    } else if up.was_pressed() {
+        level += 1;
+    } else if down.was_pressed() {
+        level -= 1;
+    }
+    println!("{}", level);
+    wait_ms(20);
+}
+'''
+lesson = "the-button"
+manner = "wire"
+see = ["button", "how-own-button", "keypad", "debounce"]
+
+[[note]]
+id = "battery-level"
+title = "How full is the battery?"
+ask = "battery level|read the battery voltage|battery percentage|how do i know if my battery is low|battery monitor|measure a lipo battery|battery running low"
+points = [
+    "How do I measure how full my battery is?",
+    "At which voltage is a lithium battery empty?",
+    "How do I turn the voltage into percent?",
+]
+say = "Its voltage tells. Two equal resistors of 100 kiloohms halve it, so that the pin gets no more than it takes, and your program doubles the reading. A lithium cell has 4.2 volts when full and about 3.7 in the middle, and at 3.3 you should stop. In between the curve is nearly flat, so percent from a voltage is a rough guess. Measure while the radio is off, as the voltage sinks under load. For a better number take a chip made for it, such as the MAX17048."
+lesson = "reading-a-battery"
+manner = "count"
+see = ["battery", "battery-life", "which-divider", "adc-bits"]
+
+[[note]]
+id = "rfid-key"
+title = "When a card cannot be read"
+ask = "rfid authentication failed|mifare key|default key rfid|cannot read a block|rfid auth error|read a block of a card|rfid card not detected|write to an rfid card"
+points = [
+    "Why does the authentication of my RFID card fail?",
+    "Which key has a new card?",
+    "Why can I read the number of a card and not its blocks?",
+]
+say = "The number of a card can be read by anybody. Its blocks are locked: a MIFARE Classic card has 16 sectors of four blocks, and each sector wants its key before you read or write it. The key of a new card is six bytes of 255. After a wrong key the card falls silent, so find and choose it again before you try once more. The last block of each sector holds the keys: write there by accident, and that sector is lost. Hold the card flat, within two centimeters."
+lesson = "an-rfid-reader"
+manner = "fix"
+see = ["rfid", "rc522", "spi-wrong", "security"]
+
+[[note]]
+id = "ir-remote"
+title = "Sending and reading a remote"
+ask = "infrared remote|send an ir signal|control a tv with ir|decode an ir remote|ir receiver|ir led|nec protocol|38 khz"
+points = [
+    "How do I send an infrared signal?",
+    "How do I read the codes of a remote control?",
+    "Can my board switch a television?",
+]
+say = "A remote blinks its infrared LED 38,000 times a second, in long and short groups, and the lengths of the groups are the code. To read one take a receiver such as the VS1838B: it takes the fast blinking out and gives clean pulses, and the crate infrared turns them into numbers. To send, drive an infrared LED through a transistor in the same pattern: on an ESP32 the RMT does that. A television knows only its own codes, so read them from its remote first."
+lesson = "an-infrared-remote"
+manner = "radio"
+see = ["rmt", "transistor", "how-many-pulses", "timers"]
+
+[[note]]
+id = "lora-silent"
+title = "When a LoRa module does not start"
+ask = "lora module not working|lora init failed|lora not found|sx1278 not working|lora wiring|lora version register|lora antenna"
+points = [
+    "Why does my LoRa module not start?",
+    "How do I test whether my LoRa module answers?",
+    "Do I need an antenna for a test?",
+]
+say = "First ask it who it is. An SX1276 or SX1278 gives the number 18 from its version register: if you read 0 or 255, the wiring is at fault, so check power, the select pin, the reset pin and the two data wires. An SX1262 is another chip, with a busy pin that must be wired, and a driver for the one does not fit the other. Give it 3.3 volts and never 5. Screw the antenna on before you send anything, even for a test: without one the radio can harm itself."
+manner = "fix"
+see = ["lora", "lora-range", "spi-wrong", "lorawan"]
+
+[[note]]
+id = "which-driver"
+title = "Finding a driver for a part"
+ask = "find a driver|driver crate for my sensor|is there a crate for my sensor|is this driver compatible|where do i get drivers|no driver for my part|which crate for this sensor"
+points = [
+    "How do I find a driver for my sensor?",
+    "How do I know whether a driver fits my board?",
+    "What if there is no driver for my part?",
+]
+say = "Look in the Libraries list first, then search crates.io for the name of the chip on the module, not the name of the shop. A driver that names embedded-hal in version 1 fits every board. One for version 0.2 is older and needs an adapter in between. Look when it was last changed, and whether it has an example. If there is none, read the few registers from the datasheet yourself: a simple sensor takes about twenty lines, and a lesson shows how."
+lesson = "reading-a-register"
+manner = "crate"
+see = ["embedded-hal", "add-library", "sensor-register", "docs"]
+
+# ---- again and again: what a chip has ----
+
+[[note]]
+id = "chip-memory"
+title = "How much memory a chip has"
+ask = "how much ram does my chip have|how much flash does my board have|flash size|ram size|memory of the esp32|memory of the pico|how big is the flash|is 4 mb the maximum"
+points = [
+    "How much RAM does my board have?",
+    "How much flash memory does an ESP32 have?",
+    "How much memory has a Pico or a Blue Pill?",
+]
+say = "RAM is inside the chip: 520 kilobytes in the older ESP32, 512 in the S3, 400 in the C3, 264 in an RP2040, 128 in an STM32F411 and only 20 in a Blue Pill. Flash lies beside an ESP32 or an RP2040 as a chip of its own: mostly 4 megabytes on an ESP32 board and 2 on a Pico, and there are boards with 16. An STM32 has it inside: 64 kilobytes in a Blue Pill, 512 in the F411. The bar under the editor shows how much a program takes."
+lesson = "the-memory-map"
+manner = "count"
+see = ["flash-ram", "memory-left", "flash-overflow", "which-chip"]
+
+[[note]]
+id = "how-many-pins"
+title = "How many pins can I use?"
+ask = "how many pins can i use|how many gpio does my board have|number of pins|run out of pins|i need more pins|free pins on my board"
+points = [
+    "How many pins can I use on my board?",
+    "What do I do when I run out of pins?",
+    "How many pins does an ESP32-C3 SuperMini have?",
+]
+say = "Fewer than the chip has. Some belong to the flash, to USB or to the start, so count the pins the board brings out, and keep those the Board tab marks for last. An ESP32-C3 SuperMini brings out 13 and a Pico 26. When they run out, let parts share: many sensors hang on the two wires of I2C, and a keypad shares its rows. An MCP23017 adds 16 pins on I2C, and a shift register makes eight outputs out of three pins."
+lesson = "pins-that-are-not-free"
+manner = "chip"
+see = ["pin-check", "strapping-pins", "shift-register", "keypad"]
+
+[[note]]
+id = "start-pins-c3"
+title = "GPIO 2, 8 and 9 of an ESP32-C3"
+ask = "can i use gpio 9|gpio 8 on the c3|gpio 2 on the esp32-c3|gpio 6 to 11|can i use gpio 0|is gpio 9 the boot button|which gpio are safe"
+points = [
+    "Can I use GPIO 2, 8 and 9 of an ESP32-C3?",
+    "Why can I not use GPIO 6 to 11 of an ESP32?",
+    "Which pins of an ESP32-C3 are safe?",
+]
+say = "On the C3 the chip reads 2, 8 and 9 while it starts. 9 is the BOOT button: held low, the chip waits for an upload. 8 drives the light of a SuperMini, and 2 should not be pulled low. Once the program runs all three are ordinary pins, so use them for something that leaves them alone at the start. 18 and 19 are USB. Safe from the beginning are 0, 1, 3 to 7 and 10. On the older ESP32 the pins 6 to 11 lead to the flash: use one, and the program stops."
+lesson = "pins-that-are-not-free"
+manner = "chip"
+see = ["strapping-pins", "pin-check", "input-only", "boot-mode"]
+
+[[note]]
+id = "bus-pins"
+title = "Which pins for I2C and SPI?"
+ask = "can i use any pin for i2c|any gpio for spi|which pins for i2c|which pins for spi|default i2c pins|change the i2c pins|sda and scl on other pins|spi pins"
+points = [
+    "Can I use any pin for I2C or SPI?",
+    "Which pins are SDA and SCL on my board?",
+    "Which pins do I take for an SD card?",
+]
+say = "On an ESP32 nearly any free pin, because the chip can lead its signals where you want. What is printed on the board as SDA is only a proposal. On an RP2040 each pin has fixed roles: its pin map shows which can be SDA and which SCL, and the two must belong to the same bus. On an STM32 a table in the datasheet says it. The I2C of the Liyab libraries takes any two pins on every board. Stay away from the pins the Board tab marks."
+lesson = "pins-that-are-not-free"
+manner = "chip"
+see = ["pin-map", "strapping-pins", "i2c", "use-spi"]
+
+[[note]]
+id = "how-many-timers"
+title = "How many timers does a chip have?"
+ask = "how many timers|number of timers|timers on the esp32|timers of the blue pill|run out of timers|which timer should i use|timer or alarm"
+points = [
+    "How many timers does my chip have?",
+    "How many things can I time at once?",
+    "What is the difference between a timer and an alarm?",
+]
+say = "The older ESP32 and the S3 have four for general use, the C3 has two, and a Blue Pill four. An RP2040 has one that counts microseconds, with four alarms: an alarm is a time at which that timer calls. PWM has counters of its own on an ESP32 and an RP2040, while an STM32 takes its timers for it. You seldom run out, because one timer serves many waits: with milsec you compare as many times as you like, and with Embassy every task waits on the same one."
+lesson = "timers-and-tickers"
+manner = "count"
+see = ["timers", "timer-or-pwm", "timer-interrupt", "millis-pattern"]
+
+[[note]]
+id = "how-many-interrupts"
+title = "How many interrupts can there be?"
+ask = "how many interrupts can i have|number of interrupts|interrupt limit|two interrupts at once|several interrupts at the same time|is there a limit to interrupts"
+points = [
+    "How many interrupts can I have?",
+    "What happens when two interrupts come at once?",
+    "Is there a limit to the number of interrupts?",
+]
+say = "More than you will need: an RP2040 has 26 sources, an STM32F103 has 43, and an ESP32-C3 has dozens. All pins together are often one source, and the driver looks which pin it was. When two come at once, the one with the higher priority goes first and the other waits. Each source is remembered once, so if the same thing happens twice before its handler runs, you hear of one. What sets the limit is time: keep each handler short, or the others come too late."
+lesson = "a-button-by-interrupt"
+manner = "count"
+see = ["interrupts", "priorities", "interrupt-care", "interrupt-write"]
+
+[[note]]
+id = "how-many-pulses"
+title = "How many pulses RMT can send"
+ask = "how many pulses can rmt send|rmt memory|how many rmt channels|rmt limit|rmt buffer too small|how many leds with rmt|how many pulses with the ir transmitter"
+points = [
+    "How many pulses can RMT send at once?",
+    "How many RMT channels does an ESP32 have?",
+    "What if my signal is longer than the memory of RMT?",
+]
+say = "Each channel has a small memory: 64 entries in the older ESP32 and the S2, and 48 in the S3, the C3, the C6 and the H2. An entry is a high and a low. A longer signal still goes out, because the driver fills the memory again while it is being sent, as long as nothing holds it up. A channel can also take the memory of its neighbor. The older ESP32 has eight channels, the S3 four that send and four that receive, the C3 and the C6 two of each."
+manner = "count"
+see = ["rmt", "neopixel", "ir-remote", "pio"]
+
+[[note]]
+id = "adc-bits"
+title = "What the bits of an ADC mean"
+ask = "what does 12 bit adc mean|adc resolution|why does the adc go to 4095|adc 65535|adc steps|adc reference voltage|10 bit or 12 bit"
+points = [
+    "What does 12 bits mean for an ADC?",
+    "Why does my ADC count up to 4095 or 65535?",
+    "What is the reference voltage of an ADC?",
+]
+say = "An ADC cuts a voltage into steps and tells which step it is on. Twelve bits are 4096 steps, so with 3.3 volts each one is about 0.8 millivolts. An Arduino Uno has ten bits, that is 1024 steps. Some libraries stretch the number, so that the top is 65535 on every chip, and it gets no finer by that. What the top stands for is the reference voltage, and if that wanders, every reading wanders with it. The last few steps always tremble a little."
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["adc", "adc-off", "noise", "how-scale"]
+
+[[note]]
+id = "clock-speed"
+title = "Making the chip run faster or slower"
+ask = "change the clock speed|set the cpu frequency|run at 160 mhz|overclock|slow down the clock|cpu clock|stm32 clock config|clock tree settings"
+points = [
+    "How do I change the clock speed?",
+    "Does a faster clock make my light blink faster?",
+    "How do I set the clock of an STM32?",
+]
+say = "The speed is set once, at the start. In esp-hal it is part of the config you hand to init: 80 or 160 megahertz on a C3, up to 240 on an S3. An STM32 begins slowly, at 8 megahertz on a Blue Pill, and the config of embassy-stm32 has the settings to go higher. An RP2040 runs at 125 by itself. A light does not blink faster by it, because waiting is counted in time and not in steps. A slower clock saves current, and that is the best reason to touch it."
+more = '''
+// ESP32-C3: 80 megahertz are enough for most sketches, and save current.
+let config = esp_hal::Config::default().with_cpu_clock(CpuClock::_80MHz);
+let peripherals = esp_hal::init(config);
+'''
+manner = "time"
+see = ["clock", "timers", "sleep", "baud-rates"]
+
+[[note]]
+id = "riscv-or-arm"
+title = "RISC-V, ARM and Xtensa"
+ask = "what is risc-v|risc-v vs arm|xtensa|difference between risc-v and arm|is the esp32 arm|riscv core|which processor is in my chip"
+points = [
+    "What is RISC-V?",
+    "What is the difference between RISC-V and ARM?",
+    "Which kind of processor is in my chip?",
+]
+say = "They are three languages that processors understand. ARM is in an RP2040 and in every STM32. RISC-V, which anyone may build without a fee, is in the ESP32-C3, the C6 and the H2. Xtensa is in the older ESP32, the S2 and the S3, and needs a compiler from Espressif. In your Rust nothing changes: the compiler translates, and the libraries know the chip. You notice it in assembly, in how faults are named, and in the target. The RP2350 has ARM and RISC-V inside."
+lesson = "the-esp32-family"
+manner = "chip"
+see = ["esp32-kinds", "which-chip", "target-names", "inline-assembly"]
+
+[[note]]
+id = "target-names"
+title = "What thumbv6m-none-eabi means"
+ask = "thumbv6m-none-eabi|thumbv7em-none-eabihf|thumbv7m-none-eabi|riscv32imc-unknown-none-elf|what does the target name mean|which target for my board|can't find crate for core"
+points = [
+    "What does thumbv6m-none-eabi mean?",
+    "Which target belongs to my board?",
+    "Why can the compiler not find the crate core?",
+]
+say = "It is the name of what the compiler builds for. The first word is the processor: thumbv6m is the one in an RP2040, thumbv7m that of a Blue Pill, thumbv7em with hf at the end that of a Black Pill, riscv32imc that of an ESP32-C3. None says that no operating system is there, and eabi how functions hand over their values. If the crate core is not found, that target is not installed: rustup target add and its name. Liyab chooses the target from your board."
+manner = "chip"
+see = ["for-which-processor", "custom-target", "riscv-or-arm", "cargo-terminal"]
+
+[[note]]
+id = "board-for-project"
+title = "Which board for which project?"
+ask = "which board for my project|how do i choose a board|pick a board|which chip should i use|board for sensors and wifi|best board for a thesis"
+points = [
+    "Which board do I take for my project?",
+    "Which chip is right for sensors and Wi-Fi?",
+    "What do I look at when I choose a board?",
+]
+say = "Ask three things: does it need a radio, how many pins, and how long must a battery last? For Wi-Fi, a web page or Bluetooth take an ESP32-C3, and an ESP32-S3 when a large screen or a camera comes with it. For many lights, exact signals and no radio take an RP2040. For motors, CAN and learning with a debugger take an STM32. Then look whether each of your parts has a driver crate. The best first board may well be the one you have."
+lesson = "the-esp32-family"
+manner = "chip"
+see = ["which-chip", "beginner-board", "chip-and-board", "boards-supported"]
+
+[[note]]
+id = "vbus"
+title = "VBUS: is a USB cable plugged in?"
+ask = "vbus detection|vbus error|usb not recognized on stm32|black pill usb|vbus sensing|enable vbus|pa9 vbus"
+points = [
+    "What is VBUS detection?",
+    "Why is USB not recognized on my Black Pill?",
+    "Do I need VBUS detection?",
+]
+say = "VBUS is the 5 volts that come over the USB cable. A device with a battery looks at them to know whether a cable is plugged in. On an STM32F4 that is pin A9, and many small boards do not lead the 5 volts there. If the chip waits for them, the computer never sees it. So switch the detection off in the config of the USB driver: the field is named vbus detection. A board that gets its power from the cable does not need it, since without a cable it is off."
+manner = "chip"
+see = ["usb-device", "black-pill", "usb", "ports"]
+
+[[note]]
+id = "exceptions"
+title = "Exception or interrupt?"
+ask = "exception vs interrupt|what is an exception|cortex-m exception|systick exception|call an exception handler|which exception happened"
+points = [
+    "What is the difference between an exception and an interrupt?",
+    "Can I call an exception handler myself?",
+    "How do I know which exception came?",
+]
+say = "On an ARM chip an interrupt comes from a peripheral: a timer, a pin, a serial port. An exception comes from the processor itself: a reset, a fault, the tick of its own timer. Both run a handler, a function that you write and the hardware calls. So you never call one from main, and cortex-m-rt does not allow it. The handler named DefaultHandler hears of all that have none of their own, and gets the number of what came: below zero it is an exception."
+manner = "chip"
+see = ["interrupts", "fault-handler", "vector-table", "hardfault"]
+
+[[note]]
+id = "reset-from-code"
+title = "Restarting from the program"
+ask = "restart from code|reset the board from the program|software reset|reboot the esp32 in rust|esp.restart|reset when the wifi fails|factory reset"
+points = [
+    "How do I restart the board from the program?",
+    "How do I reset the board when the Wi-Fi is gone?",
+    "How do I make a factory reset?",
+]
+say = "One call does it: software reset in esp-hal, and sys reset of the crate cortex-m on an ARM chip. The program begins again at the top, and what was in RAM is lost. Do not restart for every small fault: try the Wi-Fi again a few times, with longer waits, and restart only when minutes have passed. For a factory reset let the user hold a button for ten seconds, erase the saved settings, and then restart. Print why before you do it, or you will wonder later."
+more = '''
+// ESP32. On an RP2040 or an STM32: cortex_m::peripheral::SCB::sys_reset();
+esp_hal::system::software_reset();
+'''
+manner = "chip"
+see = ["reset", "watchdog", "flash-files", "wifi-fails"]
+
+[[note]]
+id = "encrypt-flash"
+title = "Secure boot and encrypted flash"
+ask = "flash encryption|secure boot or flash encryption|protect my firmware|stop someone from copying my program|hide keys in flash|is secure boot enough|read protection"
+points = [
+    "What is the difference between secure boot and flash encryption?",
+    "How do I keep somebody from copying my program?",
+    "Are my keys safe with secure boot?",
+]
+say = "They guard two different things. Secure boot starts only programs signed by you, and hides nothing: whoever reads the flash sees all of it. Flash encryption hides the program and the keys in it, and does not say who wrote them. To keep a secret safe you need both. On an ESP32 both burn fuses, and a mistake can never be undone. An STM32 has read protection, which is simpler. For a school project leave them off, and give each device a password of its own."
+manner = "warn"
+see = ["secure-boot", "security", "update-whole", "wifi-credentials"]
+
+[[note]]
+id = "partition-fit"
+title = "When the program does not fit its part"
+ask = "program too big for the partition|partition table error|app partition too small|change the partition table|more room for files|partition does not fit|custom partition table espflash"
+points = [
+    "Why does the upload say that the partition is too small?",
+    "How do I give my program more room in the flash?",
+    "How do I change the partition table?",
+]
+say = "The flash of an ESP32 is cut into parts, and the program has to fit into the part for programs, whatever is free elsewhere. With two places for updates over the air each has less than half. Write a table of your own: make the program part larger and the part for files smaller, and begin each program part at a multiple of 65,536. espflash takes it with the option partition-table. An update over the air leaves the table as it is, so send this one by cable."
+manner = "fix"
+see = ["partitions", "flash-overflow", "ota", "chip-memory"]
+
+[[note]]
+id = "memory-x-numbers"
+title = "The numbers in memory.x"
+ask = "memory.x address|where do i find the memory addresses|origin and length|flash start address|ram start address|wrong memory address|what do i write in memory.x"
+points = [
+    "Where do I find the addresses for memory.x?",
+    "What do ORIGIN and LENGTH mean?",
+    "How do I know that memory.x is right?",
+]
+say = "They stand in the datasheet of the chip, in the chapter on the memory map. ORIGIN is the address where a memory begins, and LENGTH is how much of it there is. The beginning is the same for a whole family, and the length is that of your very chip: in STM32F103C8 the 8 stands for 64 kilobytes. With a length that is too large the program builds and then crashes. Many crates bring the file for their chip, so look there first. Below is the one of a Blue Pill."
+more = '''
+MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 20K
+}
+'''
+lesson = "the-memory-map"
+manner = "chip"
+see = ["linker-memory", "custom-target", "vector-table", "chip-memory"]
+
+[[note]]
+id = "stack-place"
+title = "Where the stack lies"
+ask = "where is the stack|where does the stack start|stack location|move the stack|set the stack pointer|stack in memory.x|how big is the stack"
+points = [
+    "Where in RAM does the stack lie?",
+    "How do I move the stack?",
+    "How large is the stack of my program?",
+]
+say = "On an ARM chip it begins at the end of the RAM and grows down towards your static values. So its size is whatever they leave free, and nobody writes it down. cortex-m-rt takes the end from memory.x, and one line there, named stack start, can put it elsewhere, for instance into a second RAM. On an ESP32 the crates place it for you, and you never set the stack pointer by hand. A second core or a thread gets a stack as a static, and there you choose the size."
+manner = "chip"
+see = ["stack", "stack-size", "stack-pointer", "linker-memory"]
+
+[[note]]
+id = "second-core-start"
+title = "Starting work on the second core"
+ask = "how do i use the second core|use both cores|start core 1|run a task on the other core|spawn_core1|two cores at the same time|is my board using both cores"
+points = [
+    "How do I start something on the second core?",
+    "How do I know whether both cores are used?",
+    "How does a task run on the other core?",
+]
+say = "The second core sleeps until you start it. You give it a stack of its own, as a static, and a function that never ends, and from then on it runs beside the first. The lines below do it on an RP2040 with the crate embassy-rp. Each core can have an executor of its own, so that tasks run on both. On an ESP32 the crate esp-rtos starts the second core. If you never start it, your program uses one. What both use goes through a Mutex, a Channel or an atomic."
+more = '''
+// RP2040, with the crate embassy-rp.
+static mut STACK: Stack<4096> = Stack::new();
+
+fn start_the_other(core: Peri<'static, CORE1>) {
+    let stack = unsafe { &mut *addr_of_mut!(STACK) };
+    spawn_core1(core, stack, || loop {
+        // This runs on the second core.
+        nop();
+    });
+}
+'''
+manner = "code"
+see = ["second-core", "critical-or-atomic", "channels", "executor"]
+
+# ---- again and again: the language ----
+
+[[note]]
+id = "begin-rust"
+title = "How to begin with Rust"
+ask = "rust for beginners|how do i start with rust|learn embedded rust|is rust hard|best book for rust|resources for embedded rust|no experience with rust|coming from arduino to rust"
+points = [
+    "How do I begin with Rust on a microcontroller?",
+    "Is Rust too hard for a beginner?",
+    "Which books are there for embedded Rust?",
+]
+say = "You need nothing beforehand. The first lessons take you from a light that goes on to a button and a sensor, with short words like those of Arduino. Then come the lessons under Rust. What is new there is ownership, and nearly everybody finds it odd for a week or two: the compiler says no, and says why. Beside the lessons there are three free books: The Rust Programming Language, The Embedded Rust Book, and for the ESP32 The Rust on ESP Book."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["learn", "why-rust", "ownership", "arduino-sketch"]
+
+[[note]]
+id = "which-loop"
+title = "loop, while or for?"
+ask = "loop or while|difference between loop and while|for or while|which loop should i use|loop vs while vs for|is for faster than while"
+points = [
+    "What is the difference between loop and while?",
+    "Is for better than while for a list?",
+    "Which of the three loops do I take?",
+]
+say = "loop goes round for ever, until a break ends it: the main loop of a sketch is one. while looks at its condition before every round, so it may not run at all: take it when you do not know how many rounds it will be. for goes through a range or a list, once for each item: take it whenever you can count them. On an array for is the safest and also the fastest, since it cannot run past the end. And only loop can hand out a value, written behind its break."
+more = '''
+let six = loop {
+    let number = random(6) + 1;
+    if number == 6 {
+        break number;
+    }
+};
+let mut left = 3;
+while left > 0 {
+    left -= 1;
+}
+for round in 0..3 {
+    println!("{} {} {}", six, left, round);
+}
+'''
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["loop", "while", "for", "break"]
+
+[[note]]
+id = "tuple-or-array"
+title = "A tuple or an array?"
+ask = "tuple or array|difference between tuple and array|tuple vs array|array of different types|mixed types in an array|get a value out of a tuple"
+points = [
+    "What is the difference between a tuple and an array?",
+    "Can an array hold different types?",
+    "What is the empty tuple?",
+]
+say = "An array holds many values of one kind, and you reach them by a number in square brackets that the program can work out. A tuple holds a few values that may be of different kinds, and you reach them with a dot and a number you write down. So a row of readings is an array, and a temperature together with its name is a tuple. When places need names, make a struct. The empty tuple is what a function gives back when it gives nothing."
+more = '''
+let readings = [21, 22, 24];
+let named = ("kitchen", 21.5);
+for reading in readings {
+    println!("{}", reading);
+}
+println!("{} {}", named.0, named.1);
+'''
+lesson = "tuples-and-arrays"
+manner = "code"
+see = ["tuples", "arrays", "structs", "unit"]
+
+[[note]]
+id = "array-or-slice"
+title = "An array or a slice?"
+ask = "array or slice|difference between array and slice|array to slice|slice vs array|turn an array into a slice|is a slice a pointer|index into a slice"
+points = [
+    "What is the difference between an array and a slice?",
+    "How do I turn an array into a slice?",
+    "Is a slice a pointer?",
+]
+say = "An array owns its values, and its length is part of its type. A slice is a loan of some of them: an address and a length, which is found out while the program runs. An ampersand before the array makes a slice of all of it, and a range in square brackets a slice of a part. So let a function take a slice, and it works with every array. A number past the end stops the program, while the method get answers with None instead."
+more = '''
+fn largest(values: &[i32]) -> i32 {
+    values.iter().copied().max().unwrap_or(0)
+}
+
+fn show() {
+    let all = [3, 9, 4, 7];
+    println!("{}", largest(&all));       // 9
+    println!("{}", largest(&all[2..4])); // 7
+}
+'''
+lesson = "slices"
+manner = "code"
+see = ["arrays", "slices", "borrowing", "string-length"]
+
+[[note]]
+id = "bytes-in-types"
+title = "How many bytes a value takes"
+ask = "how many bytes is a u8|size of a type|size_of|how many bytes does a struct take|how big is an f32|bytes in a u32|size of usize"
+points = [
+    "How many bytes does a u8 or a u32 take?",
+    "How do I find the size of a struct?",
+    "How large is a usize on a microcontroller?",
+]
+say = "The number in the name counts the bits, and eight bits are a byte: a u8 takes one byte, a u16 two, a u32 and an f32 four, a u64 eight. A bool takes one and a char four. A usize is as wide as an address, four bytes on these chips. A struct is the sum of its fields, and sometimes a little more, so that each field lies at a fitting address. An array is one item times how many. The function size_of tells you the size of anything."
+more = '''
+struct Reading {
+    millivolts: u16,
+    at: u32,
+}
+
+println!("{}", size_of::<u32>());     // 4
+println!("{}", size_of::<Reading>()); // 8
+'''
+lesson = "numbers-have-sizes"
+manner = "count"
+see = ["integers", "bytes", "structs", "repr-c"]
+
+[[note]]
+id = "set-bits"
+title = "Which bits do I set?"
+ask = "which bit in the register|how do i know which bits to set|what do the bits mean|bit field|shift a value into a register|read modify write|register bits table"
+points = [
+    "How do I know which bits of a register to set?",
+    "How do I change some bits and keep the others?",
+    "How do I put a value of several bits into a register?",
+]
+say = "The reference manual has a table for every register: the number of each bit, its short name, and what 0 and 1 do. A setting of several bits is named with two numbers, such as 5 to 4. To change it read the register, clear those bits, put your value in, shifted to its place, and write all of it back: so the others stay as they are. Leave bits marked reserved alone. The crate made from the maker's file has a word for each bit, and with it you count nothing."
+more = '''
+// Bits 5 and 4 of `old` become 0b10, and the others stay.
+let new = (old & !(0b11 << 4)) | (0b10 << 4);
+'''
+lesson = "one-bit-at-a-time"
+manner = "count"
+see = ["bits", "registers", "register-written", "svd"]
+
+[[note]]
+id = "iter-kinds"
+title = "iter, iter_mut or into_iter?"
+ask = "iter or into_iter|iter_mut|difference between iter and into_iter|change values while iterating|iterator does nothing|iterators are lazy|unused map that must be used"
+points = [
+    "What is the difference between iter and into_iter?",
+    "How do I change each value of an array in a loop?",
+    "Why does my iterator do nothing?",
+]
+say = "They differ in what you get. iter lends each value to look at, iter_mut lends it to change, and into_iter hands the values over and uses the row up. A for over a name alone does the last, and with an ampersand before the name it does the first. A chain of map and filter does nothing by itself: it waits until something asks for its values, such as a for, a sum or a collect. The compiler warns about a chain that nobody asks."
+more = '''
+let mut levels = [10, 20, 30];
+for level in levels.iter_mut() {
+    *level += 5;
+}
+let sum: i32 = levels.iter().sum();
+println!("{}", sum); // 75
+'''
+lesson = "iterators"
+manner = "code"
+see = ["iterators", "for", "borrowing", "vec"]
+
+[[note]]
+id = "closure-changes"
+title = "A closure that changes something"
+ask = "closure cannot mutate a variable|closure changes a variable|cannot borrow as mutable in a closure|fnmut|closure captures a variable|closure may outlive the function"
+points = [
+    "How does a closure change a value outside of it?",
+    "Why does my closure have to be mut?",
+]
+say = "A closure that changes something outside has to be let mut itself, because calling it changes what it holds. While you still use the closure, the value is lent to it. With move in front it takes the values along and keeps them: a number is copied, so the one outside stays as it was. A closure for a task or an interrupt needs move, since it lives on after the function ends. To read the value outside, finish with the closure first."
+more = '''
+let mut count = 0;
+let mut add = || count += 1;
+add();
+add();
+println!("{}", count); // 2
+'''
+lesson = "closures"
+manner = "code"
+see = ["closures", "borrowing", "mutability", "function-argument"]
+
+[[note]]
+id = "function-argument"
+title = "Handing a function to a function"
+ask = "pass a function as an argument|function as a parameter|callback in rust|function pointer|function inside a function|store a function in a variable|fn as a type"
+points = [
+    "Can I pass a function to another function?",
+    "How do I write a callback in Rust?",
+    "Can a function stand inside another function?",
+]
+say = "Yes. Write the parameter with the type fn, with what goes in and what comes out, and hand over the name of the function without the brackets behind it. A closure that uses nothing from outside fits there too. If it does use something, let the parameter be impl Fn, or impl FnMut when it changes what it uses. A function can also be kept in a let or in an array, which makes a small menu. And one may stand inside another: then only that one can call it."
+more = '''
+fn twice(work: fn(i32) -> i32, number: i32) -> i32 {
+    work(work(number))
+}
+
+fn add_ten(number: i32) -> i32 {
+    number + 10
+}
+
+fn show() {
+    println!("{}", twice(add_ten, 1)); // 21
+}
+'''
+lesson = "closures"
+manner = "code"
+see = ["closures", "functions", "closure-changes", "generics"]
+
+[[note]]
+id = "asks-for-unsafe"
+title = "When the compiler asks for unsafe"
+ask = "call to unsafe function|requires unsafe|e0133|why do i have to write unsafe|unsafe error|use of mutable static is unsafe|this needs an unsafe block"
+points = [
+    "Why do I have to write unsafe here?",
+    "What does error E0133 mean?",
+    "How do I get rid of unsafe?",
+]
+say = "The error E0133 says that this line does something the compiler cannot check: it reads a static that can change, calls C, follows a raw pointer or writes a register by hand. Look for the safe way first: an atomic or a Mutex for a value that is shared, the driver of your chip for a register. If there is none, put only that line into an unsafe block, and be sure that it is right, because nobody checks it for you. The rest stays as safe as before."
+manner = "code"
+see = ["unsafe", "unsafe-when", "static-mut", "critical-or-atomic"]
+
+[[note]]
+id = "both-ways-pin"
+title = "One pin, first output and then input"
+ask = "change the pin mode|switch a pin from input to output|pin as input and output|flex pin|one pin both ways|pinmode at runtime|turn an input into an output"
+points = [
+    "Can I change the mode of a pin while the program runs?",
+    "How does one pin read and write?",
+    "What is a Flex pin?",
+]
+say = "Yes. A pin of the Liyab libraries changes with a word: as output, as input, or as input with its pull-up, whenever you like. In esp-hal and in Embassy the type says what a pin is, so an Output stays an output. There you take the type Flex, which can be either, and set its direction as you go. A sensor such as the DHT22 needs that: the board pulls the wire low, lets go, and listens on the same wire. Two sides must never drive one wire against each other."
+more = '''
+let mut pin = board.pin(PIN_A);
+pin.as_output();
+pin.low();
+wait_ms(20);
+pin.as_input_pullup();
+if pin.is_low() {
+    println!("somebody answers");
+}
+'''
+manner = "code"
+see = ["typestate", "pin-modes", "dht-bits", "gpio"]
+
+[[note]]
+id = "how-many-libraries"
+title = "How many libraries may I add?"
+ask = "how many libraries can i add|too many libraries|limit of libraries|do libraries make my program bigger|is there a limit to crates|unused library|library size"
+points = [
+    "How many libraries can I add?",
+    "Does every library make my program larger?",
+    "What if two libraries do not fit together?",
+]
+say = "As many as you need. Only what you call ends up in the program, and the rest is left out when it is put together. So a library you added and do not use costs nothing on the chip, only time in the first build. What sets a limit is the flash: the bar under the editor shows how full it is. Sometimes two libraries want different versions of a third, and then one of them has to be newer or older. Take out what you no longer use, for the sake of order."
+lesson = "the-libraries-list"
+manner = "crate"
+see = ["add-library", "crates", "crate-versions", "flash-overflow"]
+
+[[note]]
+id = "which-panic"
+title = "Which panic handler to take"
+ask = "panic-halt or panic-probe|which panic handler|panic handler for production|panic-halt|panic-probe|restart after a panic|panic handler that resets"
+points = [
+    "Which panic handler should I use?",
+    "What is the difference between panic-halt and panic-probe?",
+    "How does a finished device come back after a panic?",
+]
+say = "While you write the program take one that tells you what happened: panic-probe with a debug probe, esp-backtrace on an ESP32. panic-halt says nothing and stands still, which is small and safe for a first try. A finished device has nobody to read a message: there let the panic restart the chip, and let a watchdog do it when even that fails. Switch off motors and heaters first. There can be one handler only, and a line of use brings it in."
+lesson = "panic"
+manner = "crate"
+see = ["panic-handler", "panic", "backtrace", "watchdog"]
+
+[[note]]
+id = "mock-or-fake"
+title = "A mock or a fake?"
+ask = "mock or fake|difference between a mock and a fake|mock vs fake|what is a mock|embedded-hal-mock transaction|fake or mock for tests|test without the real sensor"
+points = [
+    "What is the difference between a mock and a fake?",
+    "Should I test with a mock or a fake?",
+    "What is a transaction in embedded-hal-mock?",
+]
+say = "Both take the place of the real part in a test. A fake really works, in a simple way: a bus that keeps its bytes in a list, a clock you set by hand. A mock is told beforehand which calls must come, each one called a transaction, and the test fails when another comes. Take a fake to see what your program does with values, and a mock to see that a driver sends the right bytes. Neither knows the noise and the timing of the real part, so try that on the board."
+manner = "tool"
+see = ["fake-bus", "host-tests", "tests-on-chip", "embedded-hal"]
+
+# ---- again and again: tasks, signals and the network ----
+
+[[note]]
+id = "both-frameworks"
+title = "RTIC or Embassy, both or neither"
+ask = "rtic or embassy|rtic and embassy together|can i use both rtic and embassy|is rtic better than embassy|without embassy or rtic|mix embassy and rtic|do i need a framework"
+points = [
+    "Should I use RTIC or Embassy?",
+    "Can I use RTIC and Embassy in one project?",
+    "What if I use neither Embassy nor RTIC?",
+]
+say = "For a screen, a network or several slow things at once take Embassy. For something that has to answer within microseconds, such as a motor, take RTIC. One of the two runs the tasks, so you do not start both. But a task in RTIC 2 may use the drivers, the channels and the timers of Embassy. And a program with one or two things to do needs neither: a loop that looks at the time is enough, and it is easier to follow."
+manner = "crate"
+see = ["rtic", "embassy-or-hal", "millis-pattern", "rust-os"]
+
+[[note]]
+id = "dma-use"
+title = "Using DMA in a program"
+ask = "how to use dma|set up dma|dma for spi|dma for adc readings|start a dma transfer|dma with a sensor|dma not working"
+points = [
+    "How do I use DMA?",
+    "How do I set up DMA for SPI?",
+    "When is DMA worth it?",
+]
+say = "You ask the driver for it. In esp-hal an SPI takes a DMA channel with the method with_dma, and then sends a buffer made by its own macro. In Embassy you hand the driver a channel when you make it, and await the transfer. The buffer comes back when the transfer is over, and only then may you read it. For a few bytes now and then leave it: setting it up takes longer than sending them. It pays for sound, screens and long rows of readings."
+manner = "crate"
+see = ["dma", "dma-safe", "i2s-sound", "use-spi"]
+
+[[note]]
+id = "pwm-silent"
+title = "When PWM does nothing"
+ask = "pwm not working|no pwm signal|pwm pin does nothing|pwm output dead|servo does not move with pwm|led does not fade|pwm not reaching the pin"
+points = [
+    "Why does my PWM not work?",
+    "Why does no signal come out of my PWM pin?",
+    "How do I measure whether PWM runs?",
+]
+say = "Go along the way of the signal. Is the timer set up and started, and does the channel know its pin? Is the share of time on above zero, and counted in the right measure: percent, or steps up to the top? Can this pin do PWM: on an ESP32 every pin that can be an output, on an STM32 only some. Then measure the pin with a multimeter: at half the time on it shows half the voltage, 1.65 volts. If it does, the fault is in the wires or in the part behind them."
+lesson = "pwm"
+manner = "fix"
+see = ["pwm", "pwm-pins", "pwm-wrap", "led-brightness"]
+
+[[note]]
+id = "bitbang"
+title = "PIO, or by hand in a loop?"
+ask = "bit banging|bitbang|pio or bit bang|make a signal by hand|bit bang a protocol|software spi|toggle a pin fast enough"
+points = [
+    "What is bit banging?",
+    "Do I need PIO, or can I make the signal in a loop?",
+    "Why does my hand-made signal have gaps?",
+]
+say = "Bit banging means that the program itself switches the pin for every bit. It works on any pin and any chip, and for slow things such as I2C at 100 kilohertz it is fine. But the processor can do nothing else meanwhile, and every interrupt makes a gap. From about a megahertz on, or when each pulse has to be exact, let hardware do it: PIO on an RP2040, RMT on an ESP32, or SPI where the signal is a plain row of bits. A part made for it is better still."
+manner = "time"
+see = ["pio", "rmt", "jitter", "spi"]
+
+[[note]]
+id = "mqtt-start"
+title = "The first steps with MQTT"
+ask = "how do i start with mqtt|mqtt setup|getting started with mqtt|connect to a broker|which mqtt broker|mosquitto|mqtt client in rust"
+points = [
+    "How do I get started with MQTT?",
+    "Which broker do I take for a first trial?",
+    "What does a board do to publish a value?",
+]
+say = "First a broker: Mosquitto on your own computer, or a public one for a trial. Then the board joins the Wi-Fi, opens a connection to the broker on port 1883, says who it is, and publishes a text under a topic. Watch that topic on the computer, with MQTT Explorer for example, and you see it arrive. Give each device a name of its own, or the broker puts the older one out. The example for MQTT in Liyab goes these steps one by one."
+lesson = "mqtt"
+manner = "radio"
+see = ["mqtt", "mqtt-fails", "mqtt-crate", "mqtt-or-http"]
+
+[[note]]
+id = "home-assistant"
+title = "A board in Home Assistant"
+ask = "home assistant|connect my board to home assistant|esphome or rust|mqtt discovery|smart home with rust|show my sensor in home assistant"
+points = [
+    "How does Home Assistant see my board?",
+    "How do I show my sensor in Home Assistant?",
+    "Is ESPHome better than a program of my own?",
+]
+say = "The shortest way is MQTT. Home Assistant has an add-on that is a broker, Mosquitto. Your board publishes its reading under a topic, and once at the start it publishes a small JSON text under a topic that begins with homeassistant: it holds the name, the unit, and where the readings come. Then the sensor shows up by itself. For a switch the board listens to a topic as well. ESPHome does all this without a program of your own, and it does only what it knows."
+lesson = "mqtt-a-sensor-that-reports"
+manner = "radio"
+see = ["mqtt", "mqtt-start", "thread-matter", "json"]
+
+[[note]]
+id = "ble-or-wifi"
+title = "Bluetooth or Wi-Fi?"
+ask = "ble or wifi|bluetooth vs wifi|difference between ble and wifi|does ble save power|ble range|is bluetooth better than wifi|ble between two esp32"
+points = [
+    "What is the difference between BLE and Wi-Fi?",
+    "Does Bluetooth Low Energy save power against Wi-Fi?",
+    "How far does BLE reach?",
+]
+say = "Bluetooth Low Energy sends a few bytes now and then to something nearby, such as a phone, and sleeps in between, so a small battery lasts for months. Wi-Fi carries whole pages and reaches the internet through a router, and it draws 100 milliamps and more while it is on. Both reach some ten meters through a house, Wi-Fi a little more. Two ESP32 can talk over BLE as well, but for that ESP-NOW is simpler. One chip can do both, and they share the antenna."
+manner = "radio"
+see = ["ble", "wifi", "now-ble-wifi", "coexist"]
+
+[[note]]
+id = "no-address"
+title = "When the board gets no address"
+ask = "no ip address|dhcp fails|dhcp timeout|stuck waiting for dhcp|board does not get an ip|waiting for an address|wifi connected but no ip"
+points = [
+    "Why does my board get no IP address?",
+    "Why does my board wait for DHCP for ever?",
+    "What is DHCP waiting for?",
+]
+say = "The board asks for an address once the radio is connected, and the router answers within a second or two. If it waits for ever, look first whether it is really connected: a wrong password shows up here. With Embassy the task that runs the network has to be started, or no packet goes out. Then the router: some let in only devices they know. To go on without DHCP write a fixed address, with the mask and the gateway, into the config."
+lesson = "joining-wifi"
+manner = "fix"
+see = ["ip-address", "fixed-address", "wifi-is-it-on", "wifi-fails"]
+
+[[note]]
+id = "no-connection"
+title = "Connection refused, or no answer"
+ask = "connection refused|connection timed out|cannot connect to the server|socket does not connect|tcp connect fails|server not reachable|udp message not arriving"
+points = [
+    "What does connection refused mean?",
+    "Why does my connection time out?",
+    "Why does my UDP message not arrive?",
+]
+say = "Refused means that the machine is there and no program listens on that port: the port is wrong, or the server does not run. No answer at all means that nobody is at the address, or a firewall swallows it: Windows does that with programs it does not know. The address localhost is the board itself, so write the one of your computer in the same network. A guest network keeps its devices apart. UDP never tells whether anything arrived: send an answer back."
+lesson = "tcp-by-hand"
+manner = "fix"
+see = ["tcp-udp", "ports-network", "http", "outside"]
+
+# ---- what the last look at her mistakes asked for ----
+
+[[note]]
+id = "pio-use"
+title = "Using PIO on an RP2040"
+ask = "how do i use pio|pio example|write a pio program|pio_asm|set up a state machine|pio in rust|first pio program"
+points = [
+    "How do I use PIO on an RP2040?",
+    "How do I write a PIO program in Rust?",
+    "Is there a ready PIO program for my part?",
+]
+say = "Look first for a ready one: embassy-rp brings PIO programs for colored lights, serial ports, sound and more. For your own you write a few lines in the macro pio_asm, load them into a block, say which pins they work, and start the state machine. From then on it runs by itself. The number in brackets behind an instruction makes it wait so many cycles more. Lines like the ones below switch a pin on and off as fast as you set the divider of the clock."
+more = '''
+// RP2040, with the crate embassy-rp.
+fn start(block: Peri<'static, PIO0>, pin: Peri<'static, PIN_2>) {
+    let Pio { mut common, mut sm0, .. } = Pio::new(block, Irqs);
+    let program = pio_asm!(
+        ".wrap_target",
+        "set pins, 1 [31]",
+        "set pins, 0 [31]",
+        ".wrap",
+    );
+    let pin = common.make_pio_pin(pin);
+    let mut config = Config::default();
+    config.use_program(&common.load_program(&program.program), &[]);
+    config.set_set_pins(&[&pin]);
+    sm0.set_pin_dirs(Direction::Out, &[&pin]);
+    sm0.set_config(&config);
+    sm0.set_enable(true);
+}
+'''
+manner = "code"
+see = ["pio", "bitbang", "neopixel", "more-uarts"]
+
+[[note]]
+id = "atomic-use"
+title = "Using an atomic"
+ask = "how to use atomics|atomicbool|atomicu32|atomic variable|ordering relaxed|share a flag with an interrupt|store and load an atomic"
+points = [
+    "How do I use an atomic?",
+    "How do I share a flag between an interrupt and main?",
+    "What does Ordering mean?",
+]
+say = "An atomic is a number or a flag that lives in a static and may be changed from anywhere, also from an interrupt. You store a value and load it, and it is never seen half changed. Ordering says how strictly the steps around it keep their order. Relaxed is enough for a counter. For a flag that says that data is ready, store with Release and load with Acquire. An RP2040 and an ESP32-C3 cannot add in one step: for them the crate portable-atomic has the rest."
+more = '''
+use core::sync::atomic::{AtomicBool, Ordering};
+
+static PRESSED: AtomicBool = AtomicBool::new(false);
+
+// In the interrupt, or anywhere else:
+fn say_so() {
+    PRESSED.store(true, Ordering::Release);
+}
+
+// In main:
+fn look() {
+    if PRESSED.load(Ordering::Acquire) {
+        PRESSED.store(false, Ordering::Relaxed);
+        println!("pressed");
+    }
+}
+'''
+manner = "code"
+see = ["critical-or-atomic", "interrupt-care", "lock-free", "globals"]
+
+[[note]]
+id = "i2c-pull-ups"
+title = "The pull-up resistors of I2C"
+ask = "i2c pull up resistor value|i2c pullup calculation|why pull-up on i2c|which resistor for sda and scl|internal pull-up for i2c|4.7k i2c|two modules with pull-ups"
+points = [
+    "Which pull-up resistors does I2C need?",
+    "Why does I2C use pull-ups and not pull-downs?",
+    "Are the pull-ups inside the chip enough for I2C?",
+]
+say = "Every part on the bus only pulls a wire low and never drives it high, so that two that talk at once do no harm. Something else has to bring the wire back up: a resistor to 3.3 volts on SDA and one on SCL. 4.7 kiloohms suit most buses, 2.2 a fast or a long one. Most modules have them on board. The ones inside a chip have some 45: enough for one part on short wires, slowly. Many modules together make a small resistor: with five or more, take some off."
+lesson = "i2c"
+manner = "wire"
+see = ["i2c", "pull-up", "i2c-limits", "pin-modes"]
+
+[[note]]
+id = "resistor-rings"
+title = "Which resistor is this?"
+ask = "resistor color code|read a resistor|how many ohms is my resistor|resistor rings|color bands|resistor stripes|which resistor do i have"
+points = [
+    "How do I know how many ohms my resistor has?",
+    "How do I read the colored rings of a resistor?",
+    "What do the colors on a resistor mean?",
+]
+say = "Measure it with a multimeter set to ohms, out of the circuit. Or read the rings from the end where they stand closer together. Black is 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, gray 8 and white 9. With four rings the first two are figures, and the third says how many zeros follow: orange, orange, brown is 330 ohms, and brown, black, orange is 10,000. With five rings three are figures. The last ring says how exact it is."
+manner = "wire"
+see = ["ohms-law", "multimeter", "led-why-resistor", "breadboard"]
+
+[[note]]
+id = "sensor-wrong"
+title = "When a sensor gives wrong numbers"
+ask = "sensor gives wrong numbers|wrong sensor values|sensor reading is off|sensor values make no sense|sensor shows 65535|sensor shows 85 degrees|sensor values too high"
+points = [
+    "Why does my sensor give wrong numbers?",
+    "Why does my sensor show a huge number?",
+    "What do I do when a sensor is off by the same amount?",
+]
+say = "See how it is wrong. Always off by the same amount: compare with one you trust and take the difference away. A huge number near 65,000 where it should be a little below zero: the value has a sign, so read it as i16. Ten or a hundred times too large: the library gives tenths or hundredths. Jumping: average several, and shorten the wires. Never changing: it was not told to measure again. A DS18B20 says 85 degrees until its first measurement is done."
+lesson = "a-sensor-in-three-lines"
+manner = "fix"
+see = ["sensor-nothing", "twos-complement", "noise", "sensor-needs-time"]

@@ -2668,6 +2668,208 @@ pub(super) const BACKSLASH_IN_TEXT: Help = help(
     Some("text-on-a-chip"),
 );
 
+pub(super) const FILE_NOT_THERE: Help = help(
+    "This file is not beside the sketch",
+    "The files of a sketch lie in the folder beside it. The compiler looks there for this name, letter for letter, and finds none.",
+    &[
+        "Look at the tabs over the sketch: every file that is there has one.",
+        "The plus beside them makes a new file. One from somewhere else goes into the folder: File, Show the data folder.",
+        "The name in the line is the whole name, with its end: `index.html`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const NO_FILES_YET: Help = help(
+    "This sketch has no file beside it yet",
+    "The files of a sketch lie in the folder beside it. The compiler looks there for this name, and there is none.",
+    &[
+        "The small plus beside the name of the sketch makes one. Its button \"Put it into the sketch\" writes this line.",
+        "One from somewhere else goes into the folder: File, Show the data folder.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_AS_A_CONSTANT: Help = help(
+    "A file gets its name with `const`, and says its type",
+    "It is there before the program starts, and the whole sketch can use it. A text is a `&str`, and bytes are a `&[u8]`.",
+    &[
+        "Write `const INDEX_HTML: &str = include_str!(\"../data/index.html\");`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_HAS_ANOTHER_NAME: Help = help(
+    "The file has another name",
+    "The compiler looks for the name in the line, letter for letter and with its end. The folder beside the sketch has one that is nearly the same.",
+    &[
+        "Write the name the tab over the sketch shows.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_BY_ITS_PATH: Help = help(
+    "The path of a file begins with `../data/`",
+    "Liyab builds the program in a folder of its own. The files beside the sketch are copied there, into a folder called `data`, whatever the sketch is called.",
+    &[
+        "Write `include_str!(\"../data/index.html\")`.",
+        "The button \"Put it into the sketch\", over a file, writes the whole line.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_NO_TEXT: Help = help(
+    "This file is no text",
+    "`include_str!` takes in a text: a page, a style, a table. A picture or a sound comes in as its bytes, one number after the other.",
+    &[
+        "Write `const LOGO_PNG: &[u8] = include_bytes!(\"../data/logo.png\");`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_AS_TEXT: Help = help(
+    "`include_bytes!` gives bytes, and a text is wanted",
+    "It takes a file in as it is, one number after the other. For a page, a style or a table there is `include_str!`, which gives the text.",
+    &[
+        "Write `include_str!` where the file is a text.",
+        "For a picture the type is `&[u8]`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_AS_BYTES: Help = help(
+    "`include_str!` gives a text, and bytes are wanted",
+    "A text says `&str` as its type. `&[u8]` is a row of bytes, as a picture has them, and `include_bytes!` gives those.",
+    &[
+        "Write `&str` for a text.",
+        "For a picture take it in with `include_bytes!`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_IS_LENT: Help = help(
+    "A file comes in as `&str`",
+    "The text goes into the flash of the chip together with the program, and stays there. `&str` lends it to whoever reads it, so no memory has to be found for it.",
+    &[
+        "Write `const INDEX_HTML: &str = include_str!(\"../data/index.html\");`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const PATH_WITH_SLASHES: Help = help(
+    "A path is written with `/`",
+    "Windows shows `\\` between two folders. In a text of Rust that sign begins a special letter. `/` works on every computer.",
+    &[
+        "Write `\"../data/index.html\"`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const PATH_IN_MARKS: Help = help(
+    "The path stands between quotation marks",
+    "It is a text for the compiler to read. Without the marks its letters are taken for names and signs of the program.",
+    &[
+        "Write `include_str!(\"../data/index.html\")`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+pub(super) const FILE_WITH_A_NAME: Help = help(
+    "A file is taken in with `include_str!`",
+    "In C, `#include` pastes a file into the program as if it were code. A page or a table comes in as a text here, and gets a name.",
+    &[
+        "Write `const INDEX_HTML: &str = include_str!(\"../data/index.html\");`.",
+    ],
+    Some("files-beside-the-sketch"),
+);
+
+// What builds, and still goes wrong: `tips.rs`. Each is said before the program is on the board.
+
+pub(super) const PIN_NOT_FREE: Help = help(
+    "This board has no such pin for a program",
+    "Some numbers belong to the flash memory or to the USB, and some lead nowhere. The program builds, and stops at this line when it runs.",
+    &[
+        "The Board tab shows every pin and which ones are free.",
+        "`PIN_A`, `PIN_B`, `PIN_C` and `PIN_D` are free pins on every board.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const CANNOT_MEASURE: Help = help(
+    "This pin cannot measure a voltage",
+    "Only a few pins of a chip lead to the part that measures. The program builds, and stops at this line when it runs.",
+    &[
+        "Write `ANALOG`: on every board it is a pin that can.",
+        "The Board tab shows which others can.",
+    ],
+    Some("analog-input"),
+);
+
+pub(super) const MADE_IN_EVERY_ROUND: Help = help(
+    "This part is made anew in every round of the loop",
+    "In the second round its pin is taken already, by the part of the first. The program stops there, and says so in the serial monitor.",
+    &[
+        "Make it once, above the `loop`, and use it inside.",
+    ],
+    Some("the-board"),
+);
+
+pub(super) const PIN_TAKEN_TWICE: Help = help(
+    "One pin cannot be given to two parts",
+    "The program builds, and stops when it comes to the second one.",
+    &[
+        "Give the second part a pin of its own, on the board and in the sketch.",
+        "Where one part is meant, make it once and use the same name again.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const PIN_OF_THE_LIGHT: Help = help(
+    "The light on the board has this pin already",
+    "`Board::start()` takes the pin of its own light. The program builds, and stops at this line when it runs.",
+    &[
+        "Use the light by its name: `board.led.on();`.",
+        "For an LED of your own take another pin, such as `PIN_A`.",
+    ],
+    Some("the-light"),
+);
+
+pub(super) const PIN_OF_THE_BUTTON: Help = help(
+    "The button on the board has this pin already",
+    "`Board::start()` takes the pin of its own button. The program builds, and stops at this line when it runs.",
+    &[
+        "Ask the button by its name: `board.button.is_pressed()`.",
+        "For a button of your own take another pin, such as `PIN_A`.",
+    ],
+    Some("the-button"),
+);
+
+pub(super) const STARTED_AGAIN: Help = help(
+    "The board is started a second time",
+    "`Board::start()` hands out the board once. The program builds, and stops when it comes to this line.",
+    &[
+        "Keep the first `let mut board = Board::start();` and take this one out.",
+    ],
+    Some("the-board"),
+);
+
+pub(super) const SIGN_BEFORE_EQUALS: Help = help(
+    "The sign stands before the `=`",
+    "`count =- 1` makes count minus one, whatever it was before. `count -= 1` takes one away from it.",
+    &[
+        "Write `count -= 1;` to take one away, and `count += 1;` to add one.",
+    ],
+    Some("names-for-values"),
+);
+
+pub(super) const TOO_FAST_TO_SEE: Help = help(
+    "This goes too fast for an eye",
+    "A chip runs through these lines in a few millionths of a second. Without a wait the light looks as if it were always on, or always off.",
+    &[
+        "Put `wait_ms(500);` behind each change of the light.",
+    ],
+    Some("time-and-printing"),
+);
+
 pub(super) const LETTER_BEFORE_TEXT: Help = help(
     "No letter stands before the text",
     "Python writes `f\"...\"` to put values into a text. `println!` looks into the braces of every text by itself.",
@@ -3657,6 +3859,27 @@ pub(super) const EVERY: &[Help] = &[
     LET_ONE_NAME,
     QUOTE_IN_TEXT,
     BACKSLASH_IN_TEXT,
+    PIN_NOT_FREE,
+    CANNOT_MEASURE,
+    MADE_IN_EVERY_ROUND,
+    PIN_TAKEN_TWICE,
+    PIN_OF_THE_LIGHT,
+    PIN_OF_THE_BUTTON,
+    STARTED_AGAIN,
+    SIGN_BEFORE_EQUALS,
+    TOO_FAST_TO_SEE,
+    FILE_NOT_THERE,
+    NO_FILES_YET,
+    FILE_AS_A_CONSTANT,
+    FILE_HAS_ANOTHER_NAME,
+    FILE_BY_ITS_PATH,
+    FILE_NO_TEXT,
+    FILE_AS_TEXT,
+    FILE_AS_BYTES,
+    FILE_IS_LENT,
+    PATH_WITH_SLASHES,
+    PATH_IN_MARKS,
+    FILE_WITH_A_NAME,
     LETTER_BEFORE_TEXT,
     CODE_IN_BRACES,
     BRACES_SHOWN,

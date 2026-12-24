@@ -42,7 +42,8 @@
 //!                         Alt+F12 does, and put the panel away again
 //! definition WORD         go to where a word is written, as F12 does
 //! go-back                 back to where the cursor was before that, as Alt+Left does
-//! point-lia ITEM          move to view, spark, camera, lamp, borrow or report in the Lia panel
+//! point-lia ITEM          move to view, spark, camera, lamp, borrow or report in the Lia panel, or
+//!                         to choice or none under an answer that asks which note is meant
 //! point WORD | point away the pointer of the mouse put on a word of the sketch, where it
 //!                         first stands from the line of the cursor on, and taken away.
 //!                         The window takes it as it takes the mouse itself
@@ -72,7 +73,7 @@
 //! send TEXT               type a line in the box of the serial monitor and send it to
 //!                         the board, as the Send button does. Only while the monitor
 //!                         is open: without it the run ends there, with exit code 3
-//! replace OLD => NEW      change text in the editor
+//! replace OLD => NEW      change text in the editor. `\n` in NEW is the end of a line
 //! type TEXT               type it at the end of the program, a key at a time
 //! type-here TEXT          type it where the cursor is, at once. The editor then offers
 //!                         the words that can be written there, as it does to a hand
@@ -108,6 +109,11 @@
 //!                         and `delete` (each of the two opens its small window, as the
 //!                         menu of the right button does), `duplicate`, and `menu`, which
 //!                         opens that menu on its row in the Sketches list
+//! data DO NAME            a file beside the sketch: `make` and `open` it, `put-in` the line
+//!                         that takes it into the sketch, `rename OLD > NEW` and `delete`
+//!                         it, `ask-rename` and `ask-delete` for the small windows the
+//!                         right button opens. `data type TEXT` types at the end of the
+//!                         one in front, and `data sketch` puts the sketch back in front
 //! break LINE              mark a line for the simulator to stop at, or take the mark
 //!                         off, as a click beside its number does
 //! run-to LINE             run the simulator on until the program comes to a line
@@ -128,7 +134,9 @@
 //!                         WHERE is bar | lia | card | output | editor | ask | ask.box |
 //!                         debug | zoom | window | light | port | serial | file | menu |
 //!                         find | box | selection | copied | stops | sketches | archive |
-//!                         offer (the words the editor offers at the cursor).
+//!                         offer (the words the editor offers at the cursor) | data (the
+//!                         files beside the sketch and the one in front) | marks (what is
+//!                         underlined in the editor: `error on line 11, columns 26 to 51`).
 //!                         `menu` is the menu that is open and every line of it, `find`
 //!                         the bar that finds, `box` the small window that asks for one
 //!                         thing, `selection` what is selected in the editor, `copied`
@@ -265,6 +273,8 @@ pub enum Command {
     OfferTake(String),
     /// A sketch of the sketchbook: what is done with it, and its name.
     Sketch(String, String),
+    /// A file beside the sketch: what is done with it, and its name or the text.
+    Data(String, String),
     /// Marks a line for the simulator to stop at, or takes the mark off.
     Break(usize),
     /// Marks a line for the simulator to stop at, and leaves a line that is marked as
@@ -313,7 +323,7 @@ pub enum Command {
 pub const PLACES: &[&str] = &[
     "bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom",
     "window", "light", "port", "serial", "file", "menu", "find", "box", "selection", "copied", "stops",
-    "sketches", "archive", "offer", "lesson", "scene",
+    "sketches", "archive", "offer", "lesson", "scene", "data", "marks",
 ];
 
 /// Whether a script may open a port or send a program to it: only when whoever started
@@ -401,7 +411,9 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             "lamp" => "lia.lamp",
             "borrow" => "lia.borrow",
             "report" => "lia.report",
-            _ => return Err("point-lia expects view, spark, camera, lamp, borrow or report".into()),
+            "choice" => "lia.choice",
+            "none" => "lia.none",
+            _ => return Err("point-lia expects view, spark, camera, lamp, borrow, report, choice or none".into()),
         }),
         "point" => Command::Point(needs("a word of the sketch, or `away`")?),
         "click" => match rest {
@@ -475,6 +487,20 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
                 return Err(format!("`sketch {what}`: a sketch is opened, renamed, duplicated or deleted, or its menu is opened"));
             }
             Command::Sketch(what.to_string(), name.trim().to_string())
+        }
+        "data" => {
+            let (what, name) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
+            let wants_more =
+                ["open", "make", "type", "put-in", "rename", "delete", "ask-rename", "ask-delete"].contains(&what);
+            let has_both = what != "rename" || name.contains('>');
+            if !wants_more && what != "sketch" || wants_more && name.trim().is_empty() || !has_both {
+                return Err(
+                    "`data` is written as: data open|make|put-in|delete|ask-rename|ask-delete NAME, \
+                     data rename OLD > NEW, data type TEXT, or data sketch"
+                        .to_string(),
+                );
+            }
+            Command::Data(what.to_string(), name.to_string())
         }
         "break" => Command::Break(number("the line")?),
         "break-at" => Command::BreakAt(number("the line")?),
