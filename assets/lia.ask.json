@@ -522,7 +522,7 @@
  "ask/word-board-led": "The light on the board. Where a board has no light of its own, an LED you put on the pin `LED`.",
  "ask/word-board-button": "The button on the board: the one marked BOOT on most.",
  "ask/word-board-start": "Starts the chip and hands over the board. Call it once, first thing in `main`.",
- "ask/word-board-pin": "Takes a pin by its number. A pin can be taken once: two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once.",
+ "ask/word-board-pin": "Takes a pin by its number. A pin can be taken once: two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once. A part takes the number as well: `Servo::new(PIN_A)` is `Servo::new(board.pin(PIN_A))`.",
  "ask/word-board-output": "A pin that drives its wire, low to begin with.",
  "ask/word-board-input": "A pin that listens.",
  "ask/word-board-inputpullup": "A pin that listens and is held high from inside the chip: for a button to ground.",

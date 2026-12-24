@@ -4113,9 +4113,10 @@ pub fn sentences(text: &str) -> Vec<String> {
     found
 }
 
+/// How long something took, in words. Nothing takes no time at all, so the least is a second.
 pub fn seconds(seconds: f32) -> String {
     if seconds < 90.0 {
-        format!("{seconds:.0} s")
+        format!("{:.0} s", seconds.max(1.0))
     } else {
         format!(
             "{} min {:02} s",

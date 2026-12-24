@@ -1017,9 +1017,11 @@ mod tests {
         assert!(unknown.applied(TOGLE).is_some());
     }
 
-    /// A text in single quotation marks: the compiler proposes two changes that belong
-    /// together. `{PARTS}` stands for them.
-    const QUOTES: &str = r#"{"reason":"compiler-message","message":{"rendered":"","children":[{"children":[],"code":null,"level":"help","message":"use double quotes","rendered":null,"spans":[{PARTS}]}],"level":"error","message":"character literal may only contain one codepoint","spans":[],"code":null}}"#;
+    /// What the compiler proposes in one hint with these parts, before Lia looks at it.
+    fn theirs(parts: &str, sketch: &str) -> Option<Fix> {
+        let hint = format!(r#"{{"level":"help","message":"use double quotes","spans":[{parts}]}}"#);
+        proposed(&serde_json::from_str(&hint).unwrap(), &Known::of(sketch))
+    }
 
     fn part(from: usize, to: usize, put: &str) -> String {
         format!(
@@ -1031,16 +1033,16 @@ mod tests {
     fn the_parts_of_a_change_go_in_together_and_a_choice_is_left_to_the_person() {
         let sketch = "println!('hello');\n";
         let both = format!("{},{}", part(10, 11, "\\\""), part(16, 17, "\\\""));
-        let fix = read(&QUOTES.replace("{PARTS}", &both), sketch).fix.expect("two parts");
+        let fix = theirs(&both, sketch).expect("two parts");
         assert_eq!(fix.changes.len(), 2);
         let (mended, cursor) = fix.applied(sketch).unwrap();
         assert_eq!(mended, "println!(\"hello\");\n");
         assert_eq!(cursor, "println!(\"hello\"".len());
         let choice = format!("{},{}", part(1, 3, "a"), part(1, 3, "b"));
-        assert_eq!(read(&QUOTES.replace("{PARTS}", &choice), sketch).fix, None);
+        assert_eq!(theirs(&choice, sketch), None);
         // What would stop the chip, or leaves a hole, is not offered.
         for never in ["unwrap().", "unsafe { ", ": /* Type */"] {
-            assert_eq!(read(&QUOTES.replace("{PARTS}", &part(1, 1, never)), sketch).fix, None);
+            assert_eq!(theirs(&part(1, 1, never), sketch), None);
         }
     }
 

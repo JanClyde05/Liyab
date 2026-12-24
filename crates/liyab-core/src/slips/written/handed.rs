@@ -18,7 +18,10 @@ fn is_side_by_side(line: &Written, at: usize) -> bool {
     let next = at + 1;
     let is_a_name = line.is(next, Is::Word) && !line.is_a_word_of_rust(next);
     let begins = line.is(next, Is::Number) || line.is(next, Is::Text) || is_a_name;
-    line.ends_a_value(at) && begins && !line.is_one_of(at, &LINKS) && !line.is_one_of(next, &LINKS)
+    // `knob.kilo() as i32 (0, 1000)` and `(0, 1000) (0, 180)`: a pair follows, and no call.
+    let ends_apart = line.is(at, Is::Number) || line.word(at) == ")" || at > 0 && line.word(at - 1) == "as";
+    let is_a_pair = line.word(next) == "(" && line.stands_apart(next) && ends_apart;
+    line.ends_a_value(at) && (begins || is_a_pair) && !line.is_one_of(at, &LINKS) && !line.is_one_of(next, &LINKS)
 }
 
 /// Values with or without a comma between them: the first piece of each and the one behind it.
@@ -100,31 +103,6 @@ pub(super) fn commas_between_names(line: &Written) -> Option<Anew> {
 
 // ---------------------------------------------------------------------------------- printing
 
-/// How many values a text has places for.
-fn places_in(said: &str) -> usize {
-    let mut in_order = 0;
-    let mut by_number = 0;
-    let mut rest = said;
-    while let Some(open) = rest.find('{') {
-        rest = &rest[open + 1..];
-        if let Some(behind) = rest.strip_prefix('{') {
-            rest = behind;
-            continue;
-        }
-        let Some(close) = rest.find('}') else {
-            break;
-        };
-        let name = rest[..close].split(':').next().unwrap_or_default().trim();
-        if name.is_empty() {
-            in_order += 1;
-        } else if let Ok(number) = name.parse::<usize>() {
-            by_number = by_number.max(number + 1);
-        }
-        rest = &rest[close + 1..];
-    }
-    in_order.max(by_number)
-}
-
 /// `println!("Count: " count);`, `println!("Count: %d" % count);`, `println!("{}".format(count));`.
 pub(super) fn printed_values(line: &Written) -> Option<Anew> {
     let is_a_print =
@@ -158,7 +136,7 @@ pub(super) fn printed_values(line: &Written) -> Option<Anew> {
         let values = line.split(from, behind, &[","]);
         let values: Vec<String> = values.iter().map(|(from, behind)| line.raw(*from, *behind)).collect();
         // `println!("Count: {}" % count);` has its places already.
-        let as_it_is = (places_in(inside) == values.len()).then(|| inside.to_string());
+        let as_it_is = (elsewhere::places_in(inside) == values.len()).then(|| inside.to_string());
         return match as_it_is.or_else(|| elsewhere::with_marks_of_rust(inside, values.len())) {
             Some(said) => with(&said, &values),
             None => only_words(words::PRINT_COMMA),
@@ -170,7 +148,7 @@ pub(super) fn printed_values(line: &Written) -> Option<Anew> {
         (next + 3, close - 1)
     } else if line.word(next) == ";" {
         (next + 1, close)
-    } else if line.begins_a_value(next) && line.word(next) != "[" {
+    } else if line.begins_a_value(next) && line.word(next) != "[" || matches!(line.word(next), "if" | "match") {
         (next, close)
     } else {
         return None;
@@ -193,7 +171,7 @@ pub(super) fn printed_values(line: &Written) -> Option<Anew> {
             has_marks = true;
             continue;
         }
-        if places_in(&said) <= values.len() {
+        if elsewhere::places_in(&said) <= values.len() {
             let is_apart = is_in_pieces || said.is_empty() || said.ends_with(' ');
             said.push_str(if is_apart { "{}" } else { " {}" });
         }
@@ -272,8 +250,8 @@ fn callable(line: &Written, at: usize) -> Option<usize> {
     } else {
         let made = line.sheet.function_line(word).filter(|made| *made != line.line)?;
         let bare = line.sheet.bare(made);
-        let (inside, _) = sketch::bracketed(&bare[bare.find('(')?..])?;
-        Some(sketch::arguments(&inside).len())
+        let (inside, _) = sketch::bracketed_bare(&bare[bare.find('(')?..])?;
+        Some(sketch::arguments_bare(&inside).len())
     };
     many.filter(|many| *many > 0)
 }

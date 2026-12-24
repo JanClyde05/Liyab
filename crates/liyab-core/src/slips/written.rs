@@ -379,6 +379,33 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
     say(half_way.or(in_words)?, Mend::Drop)
 }
 
+/// Whether the parser comes further through a sketch with this change in it. It can only be asked
+/// about a change to the place where it stops now, or to one above it.
+pub(super) fn reads_further(fix: &Fix, known: &Known) -> bool {
+    let sketch = known.text();
+    if sketch.len() > LONGEST {
+        return true;
+    }
+    let Some(stop) = stops_at(sketch) else {
+        return true;
+    };
+    let is_below = fix.changes.iter().all(|change| change.line > stop.line);
+    if is_below && stop.is_read {
+        return true;
+    }
+    let Some((anew, _)) = fix.applied(sketch) else {
+        return false;
+    };
+    let is_above = |change: &&Change| change.line <= stop.line;
+    let added: usize = fix
+        .changes
+        .iter()
+        .filter(is_above)
+        .map(|change| change.put.matches('\n').count())
+        .sum();
+    comes_further((&stop, sketch), (stops_at(&anew).as_ref(), &anew), added)
+}
+
 /// The sketch with a rule's lines in it, when the parser comes further through it.
 fn tried(draft: &Draft, sketch: &str, stop: &Stop, anew: &Anew) -> Option<(Draft, Option<Stop>)> {
     let next = draft.with(anew);
@@ -431,6 +458,7 @@ fn from_elsewhere(line: &Written) -> Option<Anew> {
     let anew = said
         .line
         .filter(|anew| !anew.trim().is_empty() && line.slip.brings_only_what_is_there(anew))?;
+    let anew = names::with_its_mut(line.sheet, line.line, anew);
     one(line, said.help, anew, "")
 }
 

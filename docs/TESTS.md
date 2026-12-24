@@ -11,6 +11,43 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 20, first part: words for an error, 22 to 24 December 2026
+
+What changed in the program, in two commits: Lia names the slip behind an error of the compiler and writes the whole
+line that mends it (`slips`, `926f509`), and then the libraries take the number of a pin as well as the pin, with the
+rules that go with it, and many more that broken examples asked for. What was measured, and what the numbers do not
+say, is in [study 30](research/30-what-goes-wrong-and-how-it-is-said.md). Still not a release: the window and firmware
+stages of the verification were not run again, and the package of 22 December stays the candidate.
+
+- **Workspace tests 591 of 591** (`cargo test --workspace`, 24 December): 129 of the window, 439
+  of the core, 6 of the checker, 17 of Lia's drawing. Kit tests 30 of 30.
+- **The run before it found eight that failed**, all of them hidden from the shorter runs of the day, which had asked
+  only for the tests of `slips`. Five were real:
+  - *Peek and the suggestions knew no part any more.* A sketch is read as Rust only when it is no longer than 64 KB, so
+    that no file can end Liyab (21 December). The same limit held for the libraries' own files, and with the new words
+    `parts.rs` had grown to 65,798 bytes, 262 too many. It was left out without a word. Liyab's own files are read as
+    long as they are now (`room::read_our_own`), and the tests that ask for `Servo` and `turn_to` stand guard.
+  - *A text was cut in the wrong place.* `println!("the" lamp is {}, ...)` was offered for a missing mark further on.
+    Two such lines stood in the test set as right. The text and every value of a print are read by themselves now, a text
+    may not run into a word, and of two places the one without a space inside the text is taken.
+  - *Commas behind a text of an odd length were not seen.* The rules look at a sketch with its texts blanked out, and in
+    fourteen places blanked a second time what was blank already. A row of five marks then reads as two empty texts and the
+    beginning of a third. There are functions for bare letters now, and a test with texts of odd and even length.
+  - *`let` where `let mut` was needed* for a part whose card in the libraries is more than one line.
+  - The guide of the libraries and one line of Ask had not been written anew. That line was recorded and heard (1.00).
+
+  The other three were tests that no longer asked what they were meant to ask.
+- **1,635 wrong sketches with the answer that was read and judged** (`slips/tried.jsonl`): 1,398 have a line. Any
+  change in any answer fails the build.
+- **241 sketches around the change of the libraries** were pressed and built again with the real compiler: 204 lines,
+  197 build, seven hold a second mistake, none is worse.
+- **Broken examples:** 1,110 for development, of which 1,022 come back letter for letter, and 534 sealed ones that were
+  judged once: 476 lines, 442 back, 468 build after one press, 472 after at most three, two are worse.
+- **Red marks move with their lines.** A line put in above an error left the mark one line too high until the next
+  build. The marks and the list of problems follow their lines now (`edit::Moved`, one test). It was not looked at in
+  the window yet: that is for the next full verification.
+- **Not run:** the window and firmware stages, a new package, the tests on a clean Windows.
+
 ## A Windows set to light, and what Get ready says with no network, 22 December 2026, morning: two faults a clean Windows showed, and a full verification of their mends
 
 At 03:27 the owner's own jobs had gone quiet, and the three tests on a clean Windows that the section below leaves owed

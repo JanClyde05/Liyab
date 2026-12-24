@@ -354,9 +354,10 @@ impl Reader<'_> {
 /// that can be read as it is: a sketch in the middle of being typed.
 ///
 /// It is read where there is room for it (`room`): a sketch nested deeper than is read
-/// there counts as one that cannot be read, and is looked into by its lines.
+/// there counts as one that cannot be read, and is looked into by its lines. A file of the
+/// libraries is read as long as it is.
 fn read(file: &str, source: &str) -> Option<Vec<Definition>> {
-    crate::room::read(source, |parsed| {
+    let everything = |parsed: &syn::File| {
         let mut reader = Reader {
             file,
             source,
@@ -366,7 +367,12 @@ fn read(file: &str, source: &str) -> Option<Vec<Definition>> {
             reader.item(item);
         }
         reader.found
-    })
+    };
+    if file == SKETCH {
+        crate::room::read(source, everything)
+    } else {
+        crate::room::read_our_own(source, everything)
+    }
 }
 
 /// What can be found by reading lines alone, for a sketch that does not read as Rust at
@@ -1062,6 +1068,21 @@ mod tests {
     fn one(found: &Found) -> &Definition {
         assert_eq!(found.definitions.len(), 1, "{}: {:#?}", found.word, found.definitions);
         &found.definitions[0]
+    }
+
+    /// A file that is left out is left out without a word: the parts were, for half a day.
+    #[test]
+    fn every_file_of_the_libraries_is_read() {
+        let mut read = 0;
+        for board in boards::all().iter().filter(|board| project::has_kit(board)) {
+            let libraries = libraries_for(board);
+            for (name, _) in &libraries.0 {
+                let is_there = libraries.1.iter().any(|found| &found.file == name);
+                assert!(is_there, "{}: nothing of {name} is known", board.name);
+                read += 1;
+            }
+        }
+        assert!(read > 0);
     }
 
     #[test]

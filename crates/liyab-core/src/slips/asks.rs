@@ -13,7 +13,7 @@ use super::kinds::{
     brackets_missing, inner, is_readable, name_for, short, sort_of, still_inside, thing_of, truth_in, unquoted,
     whole_of, Sort,
 };
-use super::names::{how_it_is_made, making, plan_and_thing, proposed_name, proposes_a_similar_one};
+use super::names::{how_it_is_made, makers_of, making, plan_and_thing, proposed_name, proposes_a_similar_one};
 use super::sketch::{
     arguments, bracket_around, bracketed, is_a_name, is_one_piece, places_of, set_in_of, titled, value_before,
 };
@@ -40,6 +40,9 @@ const NAMED_ABOVE: &str = "The pin gets its name once, above the loop.";
 const LIT_BY_A_LOW_PIN: &str = "The light on many boards is lit by a low pin. There `set_low()` turns it on.";
 
 pub(super) fn found(slip: &Slip) -> Option<Found> {
+    if let Some(found) = pins::asked_of_the_plan(slip) {
+        return Some(found);
+    }
     let asks = Question::of(slip)?;
     // Each looks for one kind of thing that is asked, and the first that finds its own speaks.
     let rules: [&dyn Fn() -> Option<Found>; 18] = [
@@ -531,7 +534,33 @@ impl<'s, 'a> Question<'s, 'a> {
         if !matches!(sort, Sort::Maybe | Sort::Outcome) {
             return None;
         }
+        const ITS_WORDS: [&str; 14] = [
+            "as_mut",
+            "as_ref",
+            "is_some",
+            "is_none",
+            "is_some_and",
+            "is_none_or",
+            "is_ok",
+            "is_err",
+            "unwrap_or",
+            "unwrap_or_default",
+            "map_or",
+            "and_then",
+            "or_else",
+            "ok_or",
+        ];
         let held = inner(self.kind);
+        // `screen.asMut()`: a word of the `Option` itself, written like those of other languages.
+        let small = names::begun_small(&self.word);
+        if small != self.word && ITS_WORDS.contains(&small.as_str()) {
+            let help = Help {
+                title: titled(format!("`{}` is written `{small}`", self.word), words::SPELLED.title),
+                ..words::SPELLED
+            };
+            let mend = own(vec![slip.at_mark(small)], "The words of a name are joined with `_`.");
+            return say_with_line(slip, help, mend);
+        }
         if proposes_a_similar_one(slip) && !self.is_known_to(short(held)) {
             return say(words::SPELLED, Mend::Keep);
         }
@@ -658,6 +687,28 @@ impl<'s, 'a> Question<'s, 'a> {
         if sort_of(self.kind) != Sort::Function {
             return None;
         }
+        // `let mut board = Board::start;`: the brackets are missing where it is made.
+        let sheet = &self.slip.sheet;
+        // `scale.tare()` above `let mut scale = Hx711::new(...)`: up to there `scale` is a word of the
+        // libraries.
+        let below = sheet
+            .every_made(&self.of)
+            .into_iter()
+            .find(|made| made.word == "let" && made.line > self.slip.line);
+        if let Some(made) = below.filter(|_| sheet.made(&self.of, self.slip.line).is_none()) {
+            return names::made_below(self.slip, &made);
+        }
+        let made = sheet.made(&self.of, self.slip.line).filter(|made| made.word == "let");
+        if let Some(made) = made.filter(|made| made.value.contains("::") && !made.value.ends_with(')')) {
+            let bare = sheet.bare(made.line);
+            let place = bare.rfind(made.value.as_str()).map(|at| bare[..at].chars().count() + 1);
+            let change = place.map(|at| {
+                let behind = at + made.value.chars().count();
+                sheet.change(made.line, behind, behind, "()")
+            });
+            let mend = own_if(change, "With its brackets it is called, and gives something back.");
+            return say_with_line(self.slip, brackets_missing(&made.value), mend);
+        }
         let fits = self.asked.inside.is_some() && stands_alone_with(&self.of, self.handed().len());
         let change = fits.then(|| self.anew(format!("{}({})", self.of, self.inside())));
         say_with_line(
@@ -676,7 +727,8 @@ impl<'s, 'a> Question<'s, 'a> {
         if self.is_asked_of_the_type() {
             return self.the_plan_of_the_board();
         }
-        let rules: [&dyn Fn() -> Option<Found>; 8] = [
+        let rules: [&dyn Fn() -> Option<Found>; 9] = [
+            &|| self.a_word_of_another("Board"),
             &|| self.what_stands_alone(),
             &|| self.printed(),
             &|| self.light_or_button(),
@@ -957,13 +1009,33 @@ impl<'s, 'a> Question<'s, 'a> {
         if let Some(found) = things::ready_once_made(self.slip, &self.asked) {
             return Some(found);
         }
-        let call = calls::in_its_words(part, &self.asked);
+        // `blink.isDue()`: its own word, written like those of other languages.
+        let small = names::begun_small(&self.word);
+        if small != self.word && calls::does(part, &small).is_some() {
+            let help = Help {
+                title: titled(format!("`{}` is written `{small}`", self.word), words::SPELLED.title),
+                lesson: Some(lesson_of(part)),
+                ..words::SPELLED
+            };
+            let mend = own(
+                vec![self.slip.at_mark(small)],
+                "The words of a name are joined with `_`.",
+            );
+            return say_with_line(self.slip, help, mend);
+        }
+        // `getDistance` is known as `get_distance`.
+        let in_small = Asked {
+            word: small,
+            inside: self.asked.inside.clone(),
+            ..self.asked
+        };
+        let call = calls::in_its_words(part, &self.asked).or_else(|| calls::in_its_words(part, &in_small));
         let here = call
             .as_deref()
             .and_then(|call| call.split('(').next())
             .or(calls::known_here_as(part, &self.word));
         let Some(here) = here else {
-            return self.nearly_or_its_words(part);
+            return self.a_word_of_another(part).or_else(|| self.nearly_or_its_words(part));
         };
         let help = Help {
             lesson: Some(lesson_of(part)),
@@ -971,6 +1043,62 @@ impl<'s, 'a> Question<'s, 'a> {
         };
         let change = call.as_ref().map(|call| self.word_anew(call.as_str()));
         say_with_line(self.slip, help, own_if(change, SAME_HERE))
+    }
+
+    /// `board.tone(440, 200)` where the sketch has a `buzzer`, and `servo.turn_to(90, 500)` where the
+    /// line that makes `servo` makes something else.
+    fn a_word_of_another(&self, part: &'static str) -> Option<Found> {
+        let (slip, word) = (self.slip, self.word.as_str());
+        let owners = things::owners_of(word);
+        let is_a_light = owners.iter().any(|owner| matches!(*owner, "Light" | "Button"));
+        // The light on the board may be meant as well.
+        if owners.is_empty() || self.asked.inside.is_none() || part == "Board" && is_a_light {
+            return None;
+        }
+        let general = words::WORD_OF_ANOTHER;
+        if let [(thing, _)] = things::things(slip, &owners).as_slice() {
+            let help = Help {
+                title: titled(
+                    format!("`{word}` is asked of `{thing}`, not of `{}`", self.of),
+                    general.title,
+                ),
+                lesson: Some(lesson_of(owners[0])),
+                ..general
+            };
+            let change = self.over(self.from, slip.column, format!("{thing}."));
+            let mend = own(vec![change], format!("It is `{thing}` that has this word."));
+            return say_with_line(slip, help, mend);
+        }
+        let [owner] = owners.as_slice() else {
+            return None;
+        };
+        let sheet = &slip.sheet;
+        let made = sheet.made(&self.of, slip.line).filter(|made| made.word == "let")?;
+        let maker = made.value.strip_prefix(part)?.strip_prefix("::")?;
+        let maker = &maker[..maker.find('(')?];
+        let old = makers_of(part).into_iter().find(|known| known.name == maker)?;
+        let new = *makers_of(owner).first()?;
+        let bare = sheet.bare(made.line);
+        let at = bare
+            .find(made.value.as_str())
+            .map(|at| bare[..at].chars().count() + 1)?;
+        let long = part.len() + "::".len() + maker.chars().count();
+        // A `lamp` that is asked whether it is pressed stays a lamp.
+        let may_be_one = things::may_be_for(&self.of, owner);
+        let is_alike = pins::pins_of(old) == pins::pins_of(new) && !pins::pins_of(new).contains(&0) && may_be_one;
+        let change = is_alike.then(|| sheet.change(made.line, at, at + long, format!("{owner}::{}", new.name)));
+        let help = Help {
+            title: titled(
+                format!(
+                    "`{word}` is a word of `{owner}`, and `{}` was made as a `{part}`",
+                    self.of
+                ),
+                general.title,
+            ),
+            lesson: Some(lesson_of(owner)),
+            ..general
+        };
+        say_with_line(slip, help, own_if(change, "Made as the part that has this word."))
     }
 
     /// `Servo::attach(9)` and `Every::seconds(5)`: made with a word it does not have.
@@ -986,6 +1114,8 @@ impl<'s, 'a> Question<'s, 'a> {
                 .filter(|count| (1..=1_000).contains(count))
                 .map(|count| format!("Every::ms({})", count * each)),
             ("Every", Some(_), _) => None,
+            // `true` says elsewhere that the button pulls its pin low. Here every one does.
+            ("Button", _, [pin, truth]) if truth == "true" => making(self.slip, part, std::slice::from_ref(pin)),
             _ => making(self.slip, part, &handed),
         };
         say_with_line(
@@ -1539,6 +1669,82 @@ mod tests {
     }
 
     /// `dht.read().«temperature»`, though `read` may have nothing to give.
+    #[test]
+    fn a_word_in_the_letters_of_another_language_is_the_same_word() {
+        let asked = |kind: &str, lines: &str| {
+            let word = lines.split(['«', '»']).nth(1).unwrap_or("");
+            let message = format!("no method named `{word}` found for {kind} in the current scope");
+            error("E0599", &message, &in_the_loop(lines))
+        };
+        lead_to(&[
+            (
+                asked("struct `liyab::Every`", "if blink.«isDue»() {}"),
+                &["if blink.is_due() {}"],
+            ),
+            (
+                asked(
+                    "enum `Option<T>`",
+                    "let Some(screen) = screen.«asMut»() else { continue };",
+                ),
+                &["let Some(screen) = screen.as_mut() else { continue };"],
+            ),
+        ]);
+        // The brackets are missing where the board is made.
+        let sketch = in_the_loop("let bus = board.«i2c»(SDA, SCL);").replace("Board::start()", "Board::start");
+        let message =
+            "no method named `i2c` found for fn item `fn() -> liyab::Board {liyab::Board::start}` in the current scope";
+        assert_eq!(
+            error("E0599", message, &sketch).lines(),
+            ["let mut board = Board::start();"]
+        );
+    }
+
+    #[test]
+    fn a_word_of_another_part_is_asked_of_that_part() {
+        let asked = |kind: &str, lines: &str| {
+            let word = lines.split(['«', '»']).nth(1).unwrap_or("");
+            let message = format!("no method named `{word}` found for struct `{kind}` in the current scope");
+            error("E0599", &message, &in_the_loop(lines))
+        };
+        lead_to(&[
+            (
+                asked(
+                    "liyab::Board",
+                    "let mut buzzer = Buzzer::new(5);\nboard.«tone»(440, 200);",
+                ),
+                &["buzzer.tone(440, 200);"],
+            ),
+            // Made as something else, although its name says what it is.
+            (
+                asked(
+                    "liyab::parts::Buzzer",
+                    "let mut servo = Buzzer::new(5);\nservo.«turn_to»(90, 500);",
+                ),
+                &["let mut servo = Servo::new(5);"],
+            ),
+            // A lamp stays a lamp.
+            (
+                asked(
+                    "liyab::Light",
+                    "let mut lamp = Light::at(5);\nif lamp.«is_pressed»() {}",
+                ),
+                &[],
+            ),
+            // The light on the board may be meant as well.
+            (
+                asked("liyab::Board", "let mut lamp = Light::at(5);\nboard.«toggle»();"),
+                &["board.led.toggle();"],
+            ),
+            (
+                asked(
+                    "liyab::parts::Ultrasonic",
+                    "let mut far = Ultrasonic::new(5, 6);\nfar.«getDistance»();",
+                ),
+                &["far.distance_cm();"],
+            ),
+        ]);
+    }
+
     fn asked_of_a_reading(sketch: &str) -> ByHand {
         error("E0609", "no field `temperature` on type `Option<Climate>`", sketch).labels(&["unknown field"])
     }

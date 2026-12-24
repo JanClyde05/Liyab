@@ -12,6 +12,7 @@ use crate::widgets::{self, Look};
 use egui::text::{CCursor, CCursorRange};
 use egui::{pos2, vec2, Align, Align2, Color32, CursorIcon, Pos2, Rect, Sense, Shape, Stroke, Ui};
 use liyab_core::boards::Standing;
+use liyab_core::edit;
 use liyab_core::explain;
 use liyab_core::runner::{Diagnostic, Level};
 
@@ -197,12 +198,7 @@ impl App {
         let id = egui::Id::new("code");
         let row_height = ui.fonts(|fonts| fonts.row_height(&font));
         let rows_to_fill = ((area.height() - 16.0) / row_height).floor().max(4.0) as usize;
-        let errors: Vec<Diagnostic> = self
-            .problems
-            .iter()
-            .filter(|problem| problem.in_sketch && problem.line > 0)
-            .cloned()
-            .collect();
+        let errors = self.problems_as_they_stand();
         let jump = self.jump_to.take();
 
         egui::ScrollArea::both()
@@ -1056,6 +1052,31 @@ impl App {
         self.studio.debug.stops = stops;
     }
 
+    /// How the lines of the sketch have moved since it was built. Nothing when they stand as they
+    /// were.
+    fn moved_since_the_build(&self) -> Option<edit::Moved> {
+        let built = self.built_text.as_ref().filter(|built| **built != self.buffer.text)?;
+        Some(edit::Moved::between(built, &self.buffer.text))
+    }
+
+    /// The problems of the sketch with the lines they are on now. One whose line was changed is
+    /// left out: whether it is still there, the next build says.
+    fn problems_as_they_stand(&self) -> Vec<Diagnostic> {
+        let moved = self.moved_since_the_build();
+        let in_the_sketch = self.problems.iter().filter(|problem| problem.in_sketch && problem.line > 0);
+        in_the_sketch
+            .filter_map(|problem| {
+                let line = moved.map_or(Some(problem.line), |moved| moved.line(problem.line))?;
+                let long = problem.end_line.saturating_sub(problem.line);
+                Some(Diagnostic {
+                    line,
+                    end_line: line + long,
+                    ..problem.clone()
+                })
+            })
+            .collect()
+    }
+
     /// Lines were put in or taken out by typing: the marks below the cursor move with
     /// their lines.
     fn stops_follow_their_lines(&mut self) {
@@ -1634,11 +1655,13 @@ impl App {
             .min_scrolled_height(0.0)
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
+                let moved = self.moved_since_the_build();
                 for (index, problem) in self.problems.iter().enumerate() {
                     let is_error = problem.level == Level::Error;
                     let colour = if is_error { theme::RED } else { theme::AMBER };
                     let place = if problem.in_sketch && problem.line > 0 {
-                        format!("Line {}", problem.line)
+                        let now = moved.map_or(Some(problem.line), |moved| moved.line(problem.line));
+                        format!("Line {}", now.unwrap_or(problem.line))
                     } else {
                         "Not in the sketch".to_string()
                     };
@@ -1698,7 +1721,8 @@ impl App {
         if let Some(index) = go_to {
             let problem = self.problems[index].clone();
             if problem.in_sketch && problem.line > 0 {
-                self.jump_to = Some(problem.line);
+                let moved = self.moved_since_the_build();
+                self.jump_to = Some(moved.map_or(Some(problem.line), |moved| moved.line(problem.line)).unwrap_or(problem.line));
             }
             self.trouble = Some(crate::app::Trouble {
                 help: explain::of(&problem),

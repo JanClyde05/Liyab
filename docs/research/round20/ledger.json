@@ -1,0 +1,238 @@
+{
+ "round": 20,
+ "written": "2026-12-22T13:47:46",
+ "entries": [
+  {
+   "what": "guide",
+   "file": "GUIDE.md",
+   "sha256": "4bfd23f2c640328e7b097fe8e15b7d78b6d8a82d62077cdce81dffb75e1796ae"
+  },
+  {
+   "what": "teacher wording",
+   "file": "lab/teacher.py",
+   "sha256": "db3268aeeae6e3dae267eaec8edd055f6ece5c939c66c1678c58780d6aa7d211"
+  },
+  {
+   "what": "course questions",
+   "file": "data/course-questions.json",
+   "sha256": "cfb46e596e919c78e0b720418674a505219ce0908009dcb47c7472759019a2fe"
+  }
+ ],
+ "steps": [
+  {
+   "step": "what Lia says to slips is frozen before the hold-out is read",
+   "at": "2026-12-23T22:58:35",
+   "holdout": {
+    "file": "mistakes/holdout.json",
+    "sha256": "03db5fd84be397ca54cac36710a457839867ba3fd6090615af6cd436e79c9768",
+    "rows": 116
+   },
+   "how it is judged": [
+    "drop doubles of one code, sketches that build, and errors outside the sketch",
+    "title right: it names the slip that was made, or a true statement of the same place that leads to the mend",
+    "line right: after the press the wrong line says what the right sketch says, or the first of several slips is mended and nothing is lost",
+    "line harmful: a line is offered that builds and does another thing, or takes something away, or leads away from the mend",
+    "HEAD (0ed7905) is asked the same rows"
+   ],
+   "files": {
+    "crates/liyab-core/src/runner.rs": "9aab43ecfd2f82c5595a5cc6d44fd49163f519f54ba0de36b4a4b91bd8a1b65a",
+    "crates/liyab-core/src/explain.rs": "2759f7c86d45228a2e7222a9f6b12a4258765556712beb72f7e4e88fc0500ed9",
+    "crates/liyab-core/src/suggest.rs": "76bacc8184051e0cf2de51c0aed6b71423c8783189a72d6e0d86eb68a27eaf8c",
+    "crates/liyab-core/src/elsewhere.rs": "e1d9ca6e31d841264ea0ed3212b1c80e6624f333a5ee519edacf2c0d9fc06de2",
+    "crates/liyab-core/src/elsewhere/line.rs": "d55633abb3a348edd90726b68cf1cfb03dcb44a53604c7f5e5da001091c5e11b",
+    "crates/liyab-core/src/slips.rs": "e072a344469c82e7e07c8a2e214539a08e59d5738f3362eba2feb6061f84cf1d",
+    "crates/liyab-core/src/kit_guide.rs": "8d151567cb632aad6294fd23a60ea5bc1821260b8bca6b4d83362c301075827b",
+    "crates/liyab-core/src/project.rs": "33cc892034bbfd58c236b3ca2a79981e966aaabf120c7092711197bdc01693a4",
+    "crates/liyab-core/slips/tried.jsonl": "1821a8ecfd3acc41626b8d866f8d1ad5262519d2ffc70eab6e81bd4ae9ba6ebc",
+    "crates/liyab-core/src/slips/asks/plain.rs": "758512757261346bbdb21407e24d683fdfb4899ea9f0213251be20852129f9b9",
+    "crates/liyab-core/src/slips/asks.rs": "915076a0cb99074b04378fb2beb173781fb4cc7f7d8d9b47a4139d8ffc8758e4",
+    "crates/liyab-core/src/slips/beginning.rs": "be3656b2e6e71160ce5049529e0d5fe1511b1e52d2d0b6e289ae184de2f15655",
+    "crates/liyab-core/src/slips/big_library.rs": "5714adc9eb494d4034983eb031caff6c7eb76fcf0500b6834d5c2f051cc225b7",
+    "crates/liyab-core/src/slips/by_hand.rs": "bea813e713ba50e9c04cd170eb8853be297e55042170b872defbebabd85cbaa1",
+    "crates/liyab-core/src/slips/calls.rs": "c124c8a5d0080fa21af4ca749db801c0a74d385765f86e80fe0aace7f607ebcc",
+    "crates/liyab-core/src/slips/cases.rs": "d4af115cb4ab0914e156f15d0f8e145858b52bd3bfff9a5edbabc74b7ef817a8",
+    "crates/liyab-core/src/slips/kinds.rs": "f971e2087caf966066209ec6222991b9cbe509aee2d59908855ca5cc4c7769c9",
+    "crates/liyab-core/src/slips/lending.rs": "4f225b54501bdd5d346f929e82451a25dc5b06573bc69ff00cfe15a4b846d164",
+    "crates/liyab-core/src/slips/names.rs": "593ee79887419e3d26d20259ebde746eafb6ef41e0673b5c2df030aa0fb47c1b",
+    "crates/liyab-core/src/slips/once.rs": "4e3c32744e977ccc51bb4673cfd16a4c616316f24d2e2daa47b4be4e58635426",
+    "crates/liyab-core/src/slips/shape.rs": "d691fe62c45419cc101053b7b64b4f0f9d81672c319071e3f5a422c28bdb13ec",
+    "crates/liyab-core/src/slips/shelf.rs": "76111afff1ed04e84d78826e4bf238078cb1436ca3efc226fd4d1876a6132702",
+    "crates/liyab-core/src/slips/signs.rs": "baaabab94aed0bcfc80d32bff8e8a0b722f2f32fab8140dd338e664598989d23",
+    "crates/liyab-core/src/slips/sketch.rs": "dbb7aeaaf44740dd2a20729a28cfef213a179fde0a597fd7f99f2fc7039eeccb",
+    "crates/liyab-core/src/slips/structs.rs": "c992aeeb46651d8286c4d8b143be9f8abc5d095cbcc598eae9026746895c8842",
+    "crates/liyab-core/src/slips/sums.rs": "721654d0533f6529cc752a41af050db756ac61273daf5667072bf1fcd3aa8722",
+    "crates/liyab-core/src/slips/takes.rs": "89aebd434135d45018d14be902c6d244f7d750a8fe406567fa3bcca369951b41",
+    "crates/liyab-core/src/slips/texts.rs": "9fb2880ac15a0912200e69d0cbad431e4edb028bfc811c35df791df8d92e3140",
+    "crates/liyab-core/src/slips/things.rs": "13505d386d6173c23b6f8a4ee8fb417f1f8688e4688ff2dd9a13fab6a830dc5a",
+    "crates/liyab-core/src/slips/wants.rs": "845d82514fa3bc2d3e338563bf8a9cef468eeec3f8106d1631105ed608302827",
+    "crates/liyab-core/src/slips/words.rs": "f15cc9e51694d8af7660bf6c9b7c66c571f8d061d4e7a76f6a3d39f116d3e2a1",
+    "crates/liyab-core/src/slips/written/asked.rs": "18b776743427972e945ef0aa267eea5b27d09dbd13b4e72048c654c7821b7da3",
+    "crates/liyab-core/src/slips/written/blocks.rs": "802ded91ba7f96fbb0e5bec382d8c82731ac1d20f882e05d1a506970ee32ba5b",
+    "crates/liyab-core/src/slips/written/given.rs": "b7f86cf3ca5504bd5a058bb81845c65e066e9a9ac06056b155ecc62d9f984bfb",
+    "crates/liyab-core/src/slips/written/handed.rs": "79d35c7d68d44e789d859632bf03c1ecaa8752ca359d14c3b77a74a25d7e8654",
+    "crates/liyab-core/src/slips/written/listed.rs": "314f6ec31e90029b7f70a9c5cb6b957cf251e86541ac7ce28668314c588e7716",
+    "crates/liyab-core/src/slips/written/pieces.rs": "e77fb73696b110ef0f9a58a180c41e837a859c3af92122c0b9a4f3e52ce0f860",
+    "crates/liyab-core/src/slips/written/rules.rs": "d638ff3ac40cfdad0f06c585b0b7b5d3524db0b5a87b240bc172ef9d525c6fc9",
+    "crates/liyab-core/src/slips/written/tests.rs": "18b20ba3b5d498b1fa99c2d2f6ba9a70cc5583c5adc45a7b31a0a0ec48130803",
+    "crates/liyab-core/src/slips/written/units.rs": "566e0aa3191d07533f3a60530c34e0c94b3a6a6a3b5fa0f1a968dbf3557c7893",
+    "crates/liyab-core/src/slips/written.rs": "dde4c0f5617d433da40f646cf8a5bba7a105c6f82637dd2bb971123990a9e1bd"
+   }
+  },
+  {
+   "step": "the first hold-out is read and judged",
+   "at": "2026-12-23T23:15:54",
+   "rows": {
+    "written": 116,
+    "build after all": 15,
+    "give a message": 101,
+    "doubles": 3,
+    "judged": 98
+   },
+   "now": {
+    "words given": 98,
+    "words right": 96,
+    "lines offered": 89,
+    "lines that lead away": 0,
+    "first slip mended by the line": 89,
+    "build after one press": 51,
+    "build after at most three presses": 86,
+    "why the others do not": "38 sketches hold a second slip; 3 of these end without a line (h-first-1-2, h-first-1-5, h-sensors-1-8)"
+   },
+   "head": {
+    "words right or good enough": 30,
+    "which": {
+     "E0596 not declared as something that changes": 11,
+     "a semicolon is missing": 5,
+     "too many or too few arguments (says so, not which)": 8,
+     "number too big": 2,
+     "panic at run time": 1,
+     "a constant is assigned": 1,
+     "a match leaves a case out": 1,
+     "moved value": 1
+    },
+    "nothing said": 11,
+    "vague": "44 times 'a value of one kind is used where another kind is wanted' for a pin's number handed to a part"
+   },
+   "weak_points": [
+    "Board::Start() is not seen as start()",
+    "pin.is_pressed() on board.input(...) gets words with another name (door) and no line",
+    "let val: u8 = 500 gets no line",
+    "print!(x) is titled println!",
+    "Line::new() lists the words of a line and does not say where a line comes from",
+    "servo.turn(90, 100) gets no line although turn_to(90, 100) fits",
+    "a value too many is not taken out",
+    "led = board.led a second time gets general words",
+    "let temp = sensor.read().temperature gets no line"
+   ],
+   "caveat": "44 of 98 rows are one slip (a pin's number handed to a part); the writer had the kit's words in its prompt; far easier than the waves written by hand. A harder hold-out follows."
+  },
+  {
+   "step": "the ten mends from hold-out 1 are written, and its rows become development rows",
+   "at": "2026-12-24T00:07:03",
+   "hand_tests": "asks.rs 6, takes.rs 3, signs.rs 1, shape.rs 1, calls.rs more asserts",
+   "rows_of_the_fixture": 1216,
+   "note": "from here on the 98 rows and the 38 second ones say nothing about new sketches any more"
+  },
+  {
+   "step": "committed_slips",
+   "at": "2026-12-24T02:17:56",
+   "commit": "926f509",
+   "tests": 527
+  },
+  {
+   "step": "mutants-made",
+   "at": "2026-12-24T07:05:42",
+   "bases": "the 49 examples of the app that use the Liyab libraries",
+   "generator": "lab/mutants.py",
+   "seed": 20261224,
+   "each_operator_at_most": 12,
+   "operators": 48,
+   "could_be_made": 6347,
+   "development": {
+    "rows": 240,
+    "sha256": "4e9a1ea16e146824"
+   },
+   "sealed": {
+    "rows": 278,
+    "sha256": "8758ed8126b16f2d"
+   },
+   "rule": "The sealed half is built, but none of its rows is read before the rules are settled. It is judged once.",
+   "main_measure": "of the sealed mutants that do not build, the share that builds after at most three presses of Lia's line",
+   "other_measures": [
+    "after one press",
+    "the same as the example, but for spaces",
+    "words of her own for the first error",
+    "a line is offered",
+    "more errors after the press than before"
+   ]
+  },
+  {
+   "step": "mutants-development-before",
+   "at": "2026-12-24T07:20:17",
+   "broken": 226,
+   "build_all_the_same": 14,
+   "a_line": 199,
+   "restored_letter_for_letter": 172,
+   "builds_after_one_press": 185,
+   "fewer_errors": 5,
+   "same_number": 8,
+   "more_errors": 1
+  },
+  {
+   "step": "mutants-second-family",
+   "at": "2026-12-24T07:52:39",
+   "generator": "lab/mutants.py, family two",
+   "seed": 20261225,
+   "each_operator_at_most": 16,
+   "operators": 45,
+   "could_be_made": 3770,
+   "development": {
+    "rows": 319,
+    "sha256": "8aef7092e908b22f"
+   },
+   "sealed": {
+    "rows": 280,
+    "sha256": "60fec327a0472ce7"
+   },
+   "rule": "As for the first family: the sealed half is not read before the rules are settled, and judged once."
+  },
+  {
+   "step": "rules-frozen-for-the-sealed-mutants",
+   "at": "2026-12-24T08:07:14",
+   "files": 39,
+   "sha256": "fd67182c03ef1e6d",
+   "development": {
+    "broken": 1110,
+    "a_line": 1064,
+    "back_letter_for_letter": 1021,
+    "build_after_one_press": 1056
+   }
+  },
+  {
+   "step": "sealed-mutants-judged",
+   "at": "2026-12-24T08:15:51",
+   "rules": "fd67182c03ef1e6d",
+   "broken": 534,
+   "a_line": 476,
+   "back_letter_for_letter": 442,
+   "build_after_one_press": 468,
+   "build_after_three_presses": 472,
+   "worse": 2,
+   "without_words": 1,
+   "family_one": {
+    "broken": 261,
+    "a_line": 245,
+    "back": 231
+   },
+   "family_two": {
+    "broken": 273,
+    "a_line": 231,
+    "back": 211
+   },
+   "the_compiler_alone": {
+    "proposals": 242,
+    "back": 153
+   }
+  }
+ ]
+}

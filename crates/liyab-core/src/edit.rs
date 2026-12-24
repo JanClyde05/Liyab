@@ -254,6 +254,43 @@ pub fn lines_touched(source: &str, from: usize, to: usize) -> (usize, usize) {
     (first, last)
 }
 
+/// Where the lines of a text stand after it was edited. What the compiler said of a sketch names
+/// the lines as they were when it was built.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Moved {
+    /// So many lines at the beginning are the same, and so many at the end.
+    above: usize,
+    below: usize,
+    before: usize,
+    after: usize,
+}
+
+impl Moved {
+    pub fn between(before: &str, after: &str) -> Moved {
+        let (old, new): (Vec<&str>, Vec<&str>) = (before.lines().collect(), after.lines().collect());
+        let above = old.iter().zip(&new).take_while(|(one, other)| one == other).count();
+        let most = old.len().min(new.len()) - above;
+        let from_below = old.iter().rev().zip(new.iter().rev()).take(most);
+        Moved {
+            above,
+            below: from_below.take_while(|(one, other)| one == other).count(),
+            before: old.len(),
+            after: new.len(),
+        }
+    }
+
+    /// The number a line has now, counted from one. Nothing for one that was changed or taken out.
+    pub fn line(&self, line: usize) -> Option<usize> {
+        if line <= self.above {
+            Some(line)
+        } else if line > self.before - self.below && line <= self.before {
+            Some(line + self.after - self.before)
+        } else {
+            None
+        }
+    }
+}
+
 /// A text after something was done to it, and what is selected in it then.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Change {
@@ -935,6 +972,25 @@ mod tests {
         assert_eq!(of(Region::Comment), ["// three \"four\"", "/* seven /* eight */ nine */"]);
         assert_eq!(of(Region::Letter), ["'x'", "'\\n'"]);
         assert!(of(Region::Code).iter().any(|code| code.contains("&'static str")));
+    }
+
+    #[test]
+    fn a_line_is_found_again_after_the_text_around_it_was_edited() {
+        let before = "one\ntwo\nthree\nfour\n";
+        for (after, places) in [
+            (before, [Some(1), Some(2), Some(3), Some(4)]),
+            // Two lines put in, one taken out, one changed.
+            ("one\nnew\nnew\ntwo\nthree\nfour\n", [Some(1), Some(4), Some(5), Some(6)]),
+            ("one\nthree\nfour\n", [Some(1), None, Some(2), Some(3)]),
+            ("one\ntwo\nTHREE\nfour\n", [Some(1), Some(2), None, Some(4)]),
+            ("", [None, None, None, None]),
+        ] {
+            let moved = Moved::between(before, after);
+            assert_eq!([1, 2, 3, 4].map(|line| moved.line(line)), places, "{after:?}");
+        }
+        // Of two alike it does not matter which was put in.
+        let moved = Moved::between("a\na\n", "a\na\na\n");
+        assert_eq!((moved.line(1), moved.line(2), moved.line(3)), (Some(1), Some(2), None));
     }
 
     #[test]

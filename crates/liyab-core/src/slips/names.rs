@@ -9,10 +9,11 @@
 use super::big_library::{self, flatten};
 use super::calls::{self, Asked};
 use super::sketch::{
-    arguments, bracket_around, bracketed, is_a_name, names_in, places_of, set_in_of, titled, value_before, Made,
+    arguments, bracket_around, bracketed, bracketed_bare, is_a_name, names_in, places_of, set_in_of, titled,
+    value_before, Made,
 };
 use super::*;
-use crate::elsewhere::{help_of_part, kept, kept_steps, maker_of, part_of, simple_type, word_of};
+use crate::elsewhere::{help_of_part, is_made_to_change, kept, kept_steps, maker_of, part_of, simple_type, word_of};
 use crate::explain;
 use crate::kit_guide::{Kind, Word};
 use crate::project::{KitLibrary, KIT_LIBRARIES};
@@ -27,7 +28,8 @@ const ITS_NAME: &str = "The name the sketch gave it.";
 
 pub(super) fn found(slip: &Slip) -> Option<Found> {
     match slip.code {
-        // A trait that is not there: the words for the number are right.
+        // A trait that is not there: the words for the number are right for all but one.
+        "E0405" if slip.marked() == "PinOrNumber" => return pins::the_libraries_own_word(slip),
         "E0405" => return None,
         "E0424" => return itself(slip),
         _ => {}
@@ -38,9 +40,11 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
     }
     let asked = Asked::of(&slip.behind());
     let asked = asked.as_ref();
-    let rules: [&dyn Fn() -> Option<Found>; 25] = [
+    let rules: [&dyn Fn() -> Option<Found>; 30] = [
         &|| slip.without_the_kit(name),
         &|| the_libraries(slip, name),
+        &|| pins::by_name(slip, name),
+        &|| bus::by_name(slip, name),
         &|| a_button_and_a_level(slip, name),
         &|| a_climate_sensor(slip, name),
         &|| of_the_chips_own_crate(slip, name),
@@ -49,8 +53,11 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         &|| of_another_library(slip, name),
         &|| structs::a_part_in_a_text(slip),
         &|| its_own_part(slip),
+        &|| a_let_left_out(slip),
         &|| made_elsewhere(slip, name, asked),
         &|| a_case_alone(slip, name),
+        &|| without_its_let(slip, name),
+        &|| given_a_value_below(slip, name),
         &|| counting(slip, name),
         &|| nearly_one_of_the_sketch(slip, name),
         &|| things::found(slip, name, asked),
@@ -128,8 +135,32 @@ pub(super) fn over_the_call(slip: &Slip, name: &str, put: impl Into<String>) -> 
 pub(super) fn as_in_this_sketch(slip: &Slip, line: &str) -> String {
     match slip.board() {
         Some(board) if board != "board" => line.replace("board.", &format!("{board}.")),
-        _ => line.to_string(),
+        Some(_) => line.to_string(),
+        None => by_its_number(line),
     }
+}
+
+/// A line of an example for a sketch that has no name for its board: a part takes the number of
+/// its pin by itself, so `Servo::new(board.pin(PIN_A))` is `Servo::new(PIN_A)`.
+pub(super) fn by_its_number(line: &str) -> String {
+    const ASKED: &str = "board.pin";
+    let mut short = String::new();
+    let mut rest = line;
+    while let Some((before, behind)) = rest.split_once(ASKED) {
+        short.push_str(before);
+        rest = match bracketed(behind).filter(|_| behind.starts_with('(')) {
+            Some((inside, long)) => {
+                short.push_str(&inside);
+                behind.char_indices().nth(long).map_or("", |(at, _)| &behind[at..])
+            }
+            None => {
+                short.push_str(ASKED);
+                behind
+            }
+        };
+    }
+    short.push_str(rest);
+    short
 }
 
 // ------------------------------------------------------------------------------ the first line
@@ -211,6 +242,11 @@ fn the_libraries(slip: &Slip, name: &str) -> Option<Found> {
 /// A word of Arduino, C or Python: `digitalWrite`, `HIGH`, `NULL`.
 fn another_language(slip: &Slip, name: &str) -> Option<Found> {
     if slip.sheet.known.makes(name) {
+        return None;
+    }
+    // `cout += 1;` where the sketch has a `count`. C++ prints with it, and then `<<` follows.
+    let is_one_of_the_sketch = proposed_name(slip).is_some_and(|proposed| slip.sheet.known.makes(proposed));
+    if name == "cout" && is_one_of_the_sketch && !slip.behind().trim_start().starts_with("<<") {
         return None;
     }
     if matches!(name, "min" | "max") {
@@ -418,7 +454,7 @@ pub(super) fn making(slip: &Slip, kind: &str, handed: &[String]) -> Option<Strin
     let pins = maker_of(kind).map_or(0, |line| line.matches("board.pin(").count());
     let values: Option<Vec<String>> = match pins {
         0 if kind == "Every" || handed.iter().all(|value| value.starts_with('&')) => Some(handed.to_vec()),
-        pins if pins == handed.len() => handed.iter().map(|value| as_a_pin_of_the_board(slip, value)).collect(),
+        pins if pins == handed.len() => handed.iter().map(|value| as_a_pin_of_a_part(slip, value)).collect(),
         _ => None,
     };
     Some(format!("{kind}::{}({})", maker.name, values?.join(", ")))
@@ -428,23 +464,39 @@ pub(super) fn making(slip: &Slip, kind: &str, handed: &[String]) -> Option<Strin
 /// light or the button on a board: that one is taken from the start.
 pub(super) fn as_a_pin_of_the_board(slip: &Slip, value: &str) -> Option<String> {
     let value = value.trim();
-    let is_a_pin = || {
-        slip.sheet
-            .things_of("Pin", slip.line)
-            .iter()
-            .any(|(name, _)| name == value)
-    };
-    if value.contains(".pin(") || is_a_pin() {
+    if is_a_pin_itself(slip, value) {
         return Some(value.to_string());
     }
+    let board = slip.board().filter(|_| names_a_pin(slip, value))?;
+    Some(format!("{board}.pin({})", things::as_a_pin(slip, value)))
+}
+
+/// What stands where a part takes its pin. In a sketch that has no name for its board that is
+/// the number alone, as long as the board was started somewhere: without that no part runs.
+pub(super) fn as_a_pin_of_a_part(slip: &Slip, value: &str) -> Option<String> {
+    let value = value.trim();
+    if slip.board().is_some() || !slip.is_started() || is_a_pin_itself(slip, value) {
+        return as_a_pin_of_the_board(slip, value);
+    }
+    names_a_pin(slip, value).then(|| things::as_a_pin(slip, value))
+}
+
+/// `board.pin(5)`, or the name of a pin that was handed out.
+fn is_a_pin_itself(slip: &Slip, value: &str) -> bool {
+    let pins = slip.sheet.things_of("Pin", slip.line);
+    value.contains(".pin(") || pins.iter().any(|(name, _)| name == value)
+}
+
+/// Whether a value is the number of a pin or a name for one. Not that of the light or the button
+/// on a board.
+fn names_a_pin(slip: &Slip, value: &str) -> bool {
     let has_a_number = value.parse::<u8>().is_ok()
         || PINS.contains(&value) && !matches!(value, "LED" | "BUTTON")
         || slip.sheet.numbers(slip.line).iter().any(|name| name == value);
     let is_taken = ["led", "button"]
         .iter()
         .any(|part| things::is_on_a_board(part, slip, value));
-    let board = slip.board().filter(|_| has_a_number && !is_taken)?;
-    Some(format!("{board}.pin({})", things::as_a_pin(slip, value)))
+    has_a_number && !is_taken
 }
 
 pub(super) fn plan_and_thing(name: &str, thing: &str) -> Help {
@@ -563,7 +615,7 @@ fn a_climate_sensor(slip: &Slip, name: &str) -> Option<Found> {
     let (inside, to) = brackets_at(slip, open)?;
     let pin = arguments(&inside)
         .iter()
-        .find_map(|value| as_a_pin_of_the_board(slip, value));
+        .find_map(|value| as_a_pin_of_a_part(slip, value));
     let change = pin.map(|pin| slip.sheet.change(slip.line, from, to, format!("Dht::{made}({pin})")));
     say_with_line(
         slip,
@@ -663,7 +715,7 @@ fn in_small_letters(slip: &Slip) -> Option<Found> {
 }
 
 /// `is_pressed` for `IsPressed`, `led` for `LED`.
-fn begun_small(word: &str) -> String {
+pub(super) fn begun_small(word: &str) -> String {
     if !word.chars().any(char::is_lowercase) {
         return word.to_lowercase();
     }
@@ -758,7 +810,7 @@ pub(super) fn is_asked_of_the_type(slip: &Slip, word: &str) -> bool {
         let Some(at) = bare.find(&begins).filter(|_| bare.starts_with([' ', '\t'])) else {
             return false;
         };
-        let takes = bracketed(&bare[at + begins.len() - 1..]);
+        let takes = bracketed_bare(&bare[at + begins.len() - 1..]);
         !takes.is_some_and(|(inside, _)| inside.contains("self"))
     })
 }
@@ -847,6 +899,29 @@ fn parts_without_self(slip: &Slip) -> Option<Vec<Change>> {
     Some(changes)
 }
 
+/// `} else if Some(pause) = line.number() {`: the name in the brackets is a new one, and further down
+/// there may be another of it.
+fn a_let_left_out(slip: &Slip) -> Option<Found> {
+    let before = slip.before();
+    let taken_out = ["Some(", "Ok("].iter().find_map(|case| before.strip_suffix(case))?;
+    let is_a_question = ["if", "while"].iter().any(|word| taken_out.trim_end().ends_with(word));
+    let is_set = slip
+        .behind()
+        .trim_start()
+        .strip_prefix(')')?
+        .trim_start()
+        .starts_with("= ");
+    if !is_a_question || !is_set {
+        return None;
+    }
+    let at = taken_out.chars().count() + 1;
+    let mend = own(
+        vec![slip.sheet.change(slip.line, at, at, "let ")],
+        "With `let` it takes the value out.",
+    );
+    say_with_line(slip, words::LET_IN_IF, mend)
+}
+
 /// The sketch makes this name with `let`, but where this line cannot see it.
 fn made_elsewhere(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Found> {
     if !slip.begins("cannot find value") {
@@ -862,7 +937,10 @@ fn made_elsewhere(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Foun
         .iter()
         .find(|made| made.line == slip.line && slip.column >= made.behind)
     {
-        return of_its_own_value(slip, name, same);
+        return asked_of_the_board(slip, name, asked).or_else(|| of_its_own_value(slip, name, same));
+    }
+    if let Some(found) = asked_of_the_board(slip, name, asked) {
+        return Some(found);
     }
     let here = sheet.function_of(slip.line);
     let is_of_this_function = |made: &&Made| made.word == "let" && sheet.function_of(made.line) == here;
@@ -874,6 +952,23 @@ fn made_elsewhere(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Foun
         return made_below(slip, below);
     }
     in_another_function(slip, name, every.first()?, asked)
+}
+
+/// `let mut buzzer = Buzzer::new(buzzer.pin(5));`: a pin is asked of the board.
+fn asked_of_the_board(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Found> {
+    let word = asked?.word.as_str();
+    let is_the_boards = calls::does("Board", word).is_some() && things::owners_of(word).is_empty();
+    let board = slip.board().filter(|board| is_the_boards && board != name)?;
+    let help = Help {
+        title: titled(
+            format!("`{word}` is asked of `{board}`, not of `{name}`"),
+            words::WORD_OF_ANOTHER.title,
+        ),
+        lesson: Some("the-board"),
+        ..words::WORD_OF_ANOTHER
+    };
+    let mend = own(vec![slip.at_mark(board)], "It is the board that has the pins.");
+    say_with_line(slip, help, mend)
 }
 
 /// `let count = count + 1;` inside the loop: the value from before is missing.
@@ -917,7 +1012,7 @@ fn first_value(right: &str) -> Option<&'static str> {
 }
 
 /// The `let` stands below the line that needs it.
-fn made_below(slip: &Slip, made: &Made) -> Option<Found> {
+pub(super) fn made_below(slip: &Slip, made: &Made) -> Option<Found> {
     let sheet = &slip.sheet;
     let value = made.value.as_str();
     let is_plain = value.parse::<f64>().is_ok()
@@ -925,7 +1020,18 @@ fn made_below(slip: &Slip, made: &Made) -> Option<Found> {
         || value.len() > 1 && value.starts_with('"') && sketch::bare(value).chars().all(|letter| letter == '"');
     let line = sheet.line(made.line).trim();
     let is_the_whole_line = sheet.bare(made.line).trim_start().starts_with("let ") && line.ends_with(';');
+    // Right below it, the two lines change places. What the upper one makes, the lower must not need.
+    let is_next = (slip.line + 1..made.line).all(|line| sheet.bare(line).trim().is_empty())
+        && sheet.function_of(made.line) == sheet.function_of(slip.line);
+    let upper = sheet.bare(slip.line).trim();
+    let own_names = upper.split_once("let ").and_then(|(_, code)| code.split_once(" = "));
+    let needs_it =
+        own_names.is_some_and(|(names, _)| names_in(names).iter().any(|name| !places_of(value, name).is_empty()));
     let mend = || {
+        if is_next && is_the_whole_line && !needs_it && upper.ends_with([';', '{']) {
+            let line = sheet.line(made.line);
+            return Some(vec![sheet.before_line(slip.line, line), sheet.line_out(made.line)]);
+        }
         if !is_plain || !is_the_whole_line {
             return None;
         }
@@ -1036,6 +1142,160 @@ fn given_back(slip: &Slip, name: &str, made: usize, kind: Option<&str>) -> Help 
     }
 }
 
+/// The value that a statement gives to a name: `true` in `is_on = true;`. Nothing when the line
+/// does something else, or makes the new value of the old one.
+fn value_given(sheet: &Sheet, line: usize, name: &str) -> Option<String> {
+    let bare = sheet.bare(line);
+    let rest = bare.trim_start().strip_prefix(name)?.trim_start();
+    let right = rest.strip_prefix('=').filter(|right| !right.starts_with(['=', '>']))?;
+    let column = bare.chars().count() - right.chars().count() + 1;
+    let value = cut(sheet.line(line), column, usize::MAX);
+    let value = value.split("//").next()?.trim().strip_suffix(';')?.trim().to_string();
+    places_of(&value, name).is_empty().then_some(value)
+}
+
+/// Whether the thing under a name is told to change on a line: `count += 1;`, `list[0] = 5;`.
+fn is_changed_on(sheet: &Sheet, line: usize, name: &str) -> bool {
+    let bare = sheet.bare(line).trim_start();
+    let Some(mut rest) = bare.strip_prefix(name).map(str::trim_start) else {
+        return false;
+    };
+    if rest.starts_with('[') {
+        let long: usize = bracketed_bare(rest).map_or(0, |(_, long)| rest.chars().take(long).map(char::len_utf8).sum());
+        rest = rest[long..].trim_start();
+    }
+    let counts = ["+=", "-=", "*=", "/=", "%=", "|=", "&=", "^="]
+        .iter()
+        .any(|sign| rest.starts_with(sign));
+    counts || rest.starts_with('=') && !rest.starts_with("==") && !rest.starts_with("=>")
+}
+
+/// Whether what is made on a line changes later: it is counted on, taken to be changed, or it is a
+/// part that is told what to do.
+fn changes_later(sheet: &Sheet, line: usize, name: &str, value: &str) -> bool {
+    let kind = things::kind_of(value).filter(|_| !value.contains(".input"));
+    let is_told_what_to_do = matches!(kind, Some("Pin" | "Analog")) || kind.is_some_and(is_made_to_change);
+    let is_lent = ["", "("]
+        .iter()
+        .any(|before| sheet.has(&format!("{before}&mut {name}")));
+    is_told_what_to_do
+        || is_lent
+        || sheet.has(&format!("{name}.as_mut()"))
+        || (line + 1..=sheet.count()).any(|other| is_changed_on(sheet, other, name))
+}
+
+/// `let mut count = 0;` for `let count = 0;`, when the sketch counts on further down. For a line that
+/// comes from another language, where no word says so.
+pub(super) fn with_its_mut(sheet: &Sheet, line: usize, anew: String) -> String {
+    let made = anew
+        .trim_start()
+        .strip_prefix("let ")
+        .and_then(|code| code.split_once(" = "));
+    let Some((name, value)) = made.map(|(name, value)| (name.split(':').next().unwrap_or(name).trim(), value)) else {
+        return anew;
+    };
+    if anew.contains('\n') || !is_a_name(name) || !changes_later(sheet, line, name, value) {
+        return anew;
+    }
+    anew.replacen("let ", "let mut ", 1)
+}
+
+/// `key = keys.wait_for_key();` where `key` is only used further down: the `let` is missing. A name
+/// that looks like it has nothing to do with it.
+fn without_its_let(slip: &Slip, name: &str) -> Option<Found> {
+    let sheet = &slip.sheet;
+    if !slip.begins("cannot find value") || !sheet.every_made(name).is_empty() {
+        return None;
+    }
+    let value = value_given(sheet, slip.line, name)?;
+    let others: Vec<usize> = sheet.places_of(name).into_iter().map(|(line, _)| line).collect();
+    let others: Vec<usize> = others.into_iter().filter(|line| *line != slip.line).collect();
+    let is_seen_by_all = others.iter().all(|line| sheet.reaches(slip.line, *line));
+    if others.is_empty() || !is_seen_by_all {
+        return None;
+    }
+    let changes = changes_later(sheet, slip.line, name, &value);
+    let word = if changes { "let mut " } else { "let " };
+    let mend = own(vec![slip.before_mark(word)], "Here the name begins.");
+    say_with_line(slip, words::LET, mend)
+}
+
+/// `if moving != was_moving {` and further down `was_moving = moving;`: the name was never made. It
+/// has to be there before the first round.
+fn given_a_value_below(slip: &Slip, name: &str) -> Option<Found> {
+    let sheet = &slip.sheet;
+    if !slip.begins("cannot find value") || !sheet.every_made(name).is_empty() {
+        return None;
+    }
+    // Where it stands on one line alone, it may as well be a slip in spelling.
+    if sheet.places_of(name).iter().all(|(line, _)| *line == slip.line) {
+        return None;
+    }
+    let function = sheet.function_of(slip.line);
+    let mut lines = (1..=sheet.count()).filter(|line| sheet.function_of(*line) == function);
+    let given = |line: usize| value_given(sheet, line, name);
+    let counted = |line: usize| {
+        let bare = sheet.bare(line).trim_start();
+        let right = bare
+            .strip_prefix(name)?
+            .trim_start()
+            .strip_prefix(['+', '-'])?
+            .strip_prefix('=')?;
+        first_value(right)
+    };
+    let first = match lines.clone().find_map(given) {
+        Some(value) => before_the_first_round(sheet, &value, slip.line),
+        // `seconds += 1;` further down.
+        None => Some(lines.find_map(counted)?),
+    };
+    let line = first.map(|first| format!("let mut {name} = {first};"));
+    let step = line.as_ref().map(|line| {
+        kept(format!(
+            "Write `{line}` above the `loop`. The word `mut` says that it will change."
+        ))
+    });
+    let help = Help {
+        try_this: step.map_or(words::GIVEN_BUT_NOT_MADE.try_this, |step| kept_steps(vec![step])),
+        ..words::GIVEN_BUT_NOT_MADE
+    };
+    let above = line.and_then(|line| sheet.above_the_loop(slip.line, &[line]));
+    say(
+        help,
+        own_if(above, "It is there before the first round, and keeps its value."),
+    )
+}
+
+/// What a name holds before it gets such a value: `false` where it is given an answer, and 0 where
+/// it is given a number.
+fn before_the_first_round(sheet: &Sheet, value: &str, line: usize) -> Option<&'static str> {
+    const ASKS: [&str; 6] = [" == ", " != ", " < ", " > ", " && ", " || "];
+    const COUNTS: [&str; 6] = [
+        "milsec()",
+        "microsec()",
+        ".kilo()",
+        ".milVolts()",
+        "random(",
+        ".number()",
+    ];
+    let made = sheet.made(value, line).map(|made| made.value);
+    let value = made.as_deref().unwrap_or(value).trim();
+    let last = value.rsplit('.').next().unwrap_or("");
+    let is_an_answer = matches!(value, "true" | "false")
+        || value.starts_with('!')
+        || ASKS.iter().any(|sign| value.contains(sign))
+        || (last.starts_with("is_") || last.starts_with("was_")) && last.ends_with(')');
+    if is_an_answer {
+        return Some("false");
+    }
+    let is_a_number = value.parse::<i64>().is_ok() || COUNTS.iter().any(|word| value.contains(word));
+    let is_a_fraction = value.contains('.') && value.parse::<f64>().is_ok();
+    match (is_a_number, is_a_fraction) {
+        (true, _) => Some("0"),
+        (_, true) => Some("0.0"),
+        _ => None,
+    }
+}
+
 /// `count += 1;` where no `count` was made, and `count = 5;` without its `let`.
 fn counting(slip: &Slip, name: &str) -> Option<Found> {
     if !slip.begins("cannot find value") {
@@ -1045,6 +1305,11 @@ fn counting(slip: &Slip, name: &str) -> Option<Found> {
     let begins_with_it = places_of(&bare, name).first() == Some(&(set_in_of(&bare).chars().count() + 1));
     let behind = cut(&bare, slip.column + name.chars().count(), usize::MAX);
     let behind = behind.trim_start();
+    // It stands nowhere else, and the sketch has a name that is nearly the same.
+    let stands_alone = slip.sheet.places_of(name).len() == 1;
+    if stands_alone && proposed_name(slip).is_some_and(|proposed| slip.sheet.known.makes(proposed)) {
+        return None;
+    }
     let counts = |sign: &str| behind.starts_with(sign);
     let goes_on_from_itself = behind
         .strip_prefix('=')
@@ -1149,9 +1414,29 @@ fn nearly_one_of_the_sketch(slip: &Slip, name: &str) -> Option<Found> {
         _ => 2,
     };
     let is_near = is_the_same_but_for_capitals(name, proposed) || suggest::slips(name, proposed) <= most;
-    (is_near && !is_a_number_asked(slip, proposed))
-        .then(|| say(words::SPELLED, Mend::Keep))
-        .flatten()
+    if !is_near || is_a_number_asked(slip, proposed) {
+        return None;
+    }
+    let lines_with = |name: &str| {
+        let mut lines: Vec<usize> = slip.sheet.places_of(name).into_iter().map(|(line, _)| line).collect();
+        lines.dedup();
+        lines.len()
+    };
+    // `key` on two lines beside a `keys`: perhaps two names, and a line is missing. Nobody can tell.
+    if !is_the_same_but_for_capitals(name, proposed) && lines_with(name) > 1 {
+        let steps = vec![
+            kept(format!("If you mean `{proposed}`, write that name.")),
+            kept(format!(
+                "If `{name}` is another one, the line that makes it is missing: `let {name} = ...;`."
+            )),
+        ];
+        let help = Help {
+            try_this: kept_steps(steps),
+            ..words::SPELLED
+        };
+        return say(help, Mend::Drop);
+    }
+    say(words::SPELLED, Mend::Keep)
 }
 
 /// `servo::turn_to(90, 500)` where a `servo` was made: a thing is asked with a dot.
@@ -1160,8 +1445,7 @@ fn a_thing_with_colons(slip: &Slip, name: &str) -> Option<Found> {
         return None;
     }
     let sheet = &slip.sheet;
-    let made = sheet.made(name, slip.line)?;
-    if made.line >= slip.line || !sheet.reaches(made.line, slip.line) {
+    if !sheet.holds(name, slip.line) {
         return None;
     }
     let bare: Vec<char> = slip.bare().chars().collect();
@@ -1505,12 +1789,170 @@ fn nowhere(slip: &Slip, name: &str) -> Option<Found> {
         return None;
     }
     let is_taken = slip.sheet.every_made(name).iter().any(|made| made.word == "fn");
-    say(
-        if is_taken {
-            words::OTHER_FUNCTION
-        } else {
-            words::NO_NAME
-        },
-        Mend::Drop,
-    )
+    if is_taken {
+        return say(words::OTHER_FUNCTION, Mend::Drop);
+    }
+    // `if far < NEAR {`: a number with a fixed name, and the line that says which.
+    let is_fixed = name.chars().count() > 1 && !name.contains(char::is_lowercase);
+    if !is_fixed {
+        return say(words::NO_NAME, Mend::Drop);
+    }
+    let line = format!("const {name}: u32 = 5;");
+    let line = shape::as_it_is_used(slip, &line).unwrap_or(line);
+    let line = line.trim_end_matches(';');
+    let steps = vec![
+        kept(format!("Write `{line};` above `main`, with the number you mean.")),
+        "Or check the spelling, letter by letter. The editor offers the names it knows as you type.",
+    ];
+    let help = Help {
+        title: titled(format!("`{name}` has no value yet"), words::NO_NAME.title),
+        try_this: kept_steps(steps),
+        lesson: Some("const-and-static"),
+        ..words::NO_NAME
+    };
+    say(help, Mend::Drop)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::by_hand::{error, in_main, in_the_loop, lead_to, ByHand};
+
+    /// A name that is made nowhere, marked in the loop.
+    fn unknown(lines: &str) -> ByHand {
+        let name = lines.split(['«', '»']).nth(1).unwrap_or("");
+        let message = format!("cannot find value `{name}` in this scope");
+        error("E0425", &message, &in_the_loop(lines))
+    }
+
+    #[test]
+    fn a_name_that_is_used_further_down_lacks_only_its_let() {
+        lead_to(&[
+            (
+                unknown("«far» = sonar.distance_cm();\nprintln!(\"{:?}\", far);"),
+                &["let far = sonar.distance_cm();"],
+            ),
+            // Counted on later, or a part that is told what to do: it changes.
+            (unknown("«found» = 0;\nfound += 1;"), &["let mut found = 0;"]),
+            (
+                unknown("«servo» = Servo::new(5);\nservo.turn_to(90, 500);"),
+                &["let mut servo = Servo::new(5);"],
+            ),
+            // The compiler finds a name that looks like it, on the same line.
+            (
+                unknown("let mut keys = 5;\n«key» = keys;\nprintln!(\"{}\", key);").proposes_instead("keys"),
+                &["let key = keys;"],
+            ),
+            // Used nowhere else, it may as well be a slip in spelling.
+            (unknown("let mut count = 5;\n«conut» = 6;"), &[]),
+        ]);
+    }
+
+    #[test]
+    fn a_name_that_gets_its_value_further_down_is_made_above_the_loop() {
+        lead_to(&[
+            (
+                unknown("let moving = door.is_high();\nif moving != «was_moving» {}\nwas_moving = moving;"),
+                &["let mut was_moving = false;"],
+            ),
+            (
+                unknown("if milsec() - «last» > 500 {}\nlast = milsec();"),
+                &["let mut last = 0;"],
+            ),
+            // What it holds before the first round, nobody can tell.
+            (unknown("println!(\"{}\", «state»);\nstate = next_one(5);"), &[]),
+        ]);
+        let slip = unknown("if «is_on» {}\nis_on = true;");
+        assert_eq!(slip.title(), "This name gets a value further down, but was never made");
+    }
+
+    #[test]
+    fn a_name_out_of_a_pattern_is_a_thing_too() {
+        let colons = |lines: &str| {
+            let message = "cannot find module or crate `climate` in this scope";
+            error("E0433", message, &in_the_loop(lines))
+        };
+        lead_to(&[
+            (
+                colons("if let Some(climate) = dht.read() {\n    println!(\"{}\", «climate»::humidity);\n}"),
+                &["println!(\"{}\", climate.humidity);"],
+            ),
+            (
+                colons("match dht.read() {\n    Some(climate) => println!(\"{}\", «climate»::humidity),\n    None => {}\n}"),
+                &["Some(climate) => println!(\"{}\", climate.humidity),"],
+            ),
+            // Out of reach, it is no thing of this line.
+            (
+                colons("if let Some(climate) = dht.read() {}\nprintln!(\"{}\", «climate»::humidity);"),
+                &[],
+            ),
+        ]);
+    }
+
+    #[test]
+    fn a_name_used_again_and_again_is_no_slip_of_the_keys() {
+        let slip = unknown("let mut keys = 5;\nprintln!(\"{}\", «key»);\nwait_ms(key);").proposes_instead("keys");
+        assert!(slip.lines().is_empty(), "{:?}", slip.lines());
+        let slip = unknown("let mut count = 5;\nwait_ms(«conut»);").proposes_instead("count");
+        assert_eq!(slip.lines(), ["wait_ms(count);"]);
+        // C++ prints with `cout`, and the sketch counts.
+        let slip = unknown("let mut count = 5;\n«cout» += 1;").proposes_instead("count");
+        assert_eq!(slip.lines(), ["count += 1;"]);
+    }
+
+    #[test]
+    fn a_line_that_stands_too_late_goes_above_the_one_that_needs_it() {
+        let late = |lines: &str| {
+            let name = lines.split(['«', '»']).nth(1).unwrap_or("");
+            error(
+                "E0425",
+                &format!("cannot find value `{name}` in this scope"),
+                &in_the_loop(lines),
+            )
+        };
+        let slip =
+            late("let share = scale(«level», (0, 1000), (0, 100));\nlet level = knob.kilo() as i32;\nwait_ms(5);");
+        let wanted = "        let level = knob.kilo() as i32;\n        let share = scale(level, (0, 1000), (0, 100));\n        wait_ms(5);\n";
+        assert!(slip.after().contains(wanted), "{}", slip.after());
+        // Each of the two needs the other.
+        let slip = late("let share = «level» + 1;\nlet level = share * 2;");
+        assert!(slip.lines().is_empty(), "{:?}", slip.lines());
+    }
+
+    #[test]
+    fn a_question_without_its_let_is_not_about_a_name_further_down() {
+        let slip = unknown("if Some(«pause») = line.number() {\n    let pause = pause * 2;\n}");
+        assert_eq!(slip.lines(), ["if let Some(pause) = line.number() {"]);
+    }
+
+    #[test]
+    fn a_pin_is_asked_of_the_board_and_of_nothing_else() {
+        let slip = error(
+            "E0425",
+            "cannot find value `buzzer` in this scope",
+            &in_main("    let mut buzzer = Buzzer::new(«buzzer».pin(5));\n    loop {}\n"),
+        );
+        assert_eq!(slip.lines(), ["let mut buzzer = Buzzer::new(board.pin(5));"]);
+        assert_eq!(slip.title(), "`pin` is asked of `board`, not of `buzzer`");
+    }
+
+    #[test]
+    fn the_name_of_a_pin_with_a_letter_less_is_that_pin() {
+        let pin = |line: &str| {
+            let name = line.split(['«', '»']).nth(1).unwrap_or("");
+            let message = format!("cannot find value `{name}` in this scope");
+            error("E0425", &message, &in_main(&format!("    {line}\n    loop {{}}\n")))
+        };
+        lead_to(&[
+            (
+                pin("let mut servo = Servo::new(«PI_C»);"),
+                &["let mut servo = Servo::new(PIN_C);"],
+            ),
+            (
+                pin("let mut knob = board.analog(«ANALO»);"),
+                &["let mut knob = board.analog(ANALOG);"],
+            ),
+            // `MOSI` or `MISO`, nobody can tell: it gets a pin of its own.
+            (pin("let mut lamp = Light::at(«MISI»);"), &["const MISI: u8 = PIN_A;"]),
+        ]);
+    }
 }

@@ -4,17 +4,22 @@ use super::*;
 
 /// Each knows one habit. The first whose line a parser of Rust can read further is the one that is
 /// offered, so those that touch less of a line stand before those that touch more.
-pub(super) const RULES: [Rule; 32] = [
+pub(super) const RULES: [Rule; 38] = [
     invisible_letters,
     signs_of_paper,
+    text_in_single_marks,
+    remark_with_one_slash,
     small_letters,
     twice,
+    given::goes_on_below,
     given::let_before_mut,
     given::with_equals,
     given::type_behind,
     given::list_in_square_brackets,
     blocks::all_held_by_the_margin,
     blocks::held_by_the_margin,
+    blocks::brace_left_out,
+    blocks::loop_by_itself,
     blocks::no_then,
     blocks::semicolon_before_brace,
     blocks::else_if,
@@ -32,6 +37,7 @@ pub(super) const RULES: [Rule; 32] = [
     handed::call_brackets,
     handed::semicolon_outside,
     handed::one_dot,
+    asked::dot_not_colons,
     listed::lines_of_a_list,
     listed::field_with_colon,
     handed::commas_between,
@@ -83,6 +89,67 @@ pub(super) fn signs_of_paper(line: &Written) -> Option<Anew> {
         }
     }
     on_many_lines(words::OTHER_SIGN, lines, "The signs of the keyboard stand there now.")
+}
+
+/// `/ On its pin.`: a remark begins with two.
+pub(super) fn remark_with_one_slash(line: &Written) -> Option<Anew> {
+    let whole = line.whole();
+    let code = whole.trim_start();
+    // `a` and below it `/ b` is a sum over two lines.
+    let above = code_above(line.sheet, line.line).map_or("", |above| line.sheet.bare(above).trim_end());
+    let begins_anew = above.is_empty() || above.ends_with([';', '{', '}', ',', ']']);
+    if !code.starts_with('/') || code.starts_with("//") || code.starts_with("/*") || !begins_anew {
+        return None;
+    }
+    let margin = &whole[..whole.len() - code.len()];
+    let anew = format!("{margin}/{code}");
+    one(line, elsewhere::REMARK, anew, "A remark, for people only.")
+}
+
+/// `println!('hello')`: a text stands between double marks, a single letter between single ones.
+pub(super) fn text_in_single_marks(line: &Written) -> Option<Anew> {
+    let letters: Vec<char> = line.whole().chars().collect();
+    let mut anew = String::new();
+    let mut at = 0;
+    let mut is_another = false;
+    while let Some(letter) = letters.get(at).copied() {
+        let end = |mark: char| (at + 1..letters.len()).find(|to| letters[*to] == mark && letters[*to - 1] != '\\');
+        let (put, next) = match letter {
+            '"' => {
+                let end = end('"')?;
+                (letters[at..=end].iter().collect::<String>(), end + 1)
+            }
+            '/' if letters.get(at + 1) == Some(&'/') => (letters[at..].iter().collect(), letters.len()),
+            '\'' => {
+                let end = end('\'')?;
+                let inside: String = letters[at + 1..end].iter().collect();
+                let is_one_letter = inside.chars().count() == 1 || inside.starts_with('\\') && !inside.contains(' ');
+                let before = letters[..at].iter().rev().find(|letter| **letter != ' ');
+                let begins_a_value = before.is_none_or(|before| "(,=[{>+&".contains(*before));
+                if is_one_letter {
+                    (format!("'{inside}'"), end + 1)
+                } else if begins_a_value {
+                    is_another = true;
+                    (format!("\"{}\"", inside.replace('"', "\\\"")), end + 1)
+                } else {
+                    return None;
+                }
+            }
+            other => (other.to_string(), at + 1),
+        };
+        anew.push_str(&put);
+        at = next;
+    }
+    is_another
+        .then(|| {
+            one(
+                line,
+                words::TWO_MARKS,
+                anew,
+                "The text stands between double marks now.",
+            )
+        })
+        .flatten()
 }
 
 fn on_many_lines(help: Help, lines: Vec<(usize, String)>, says: &'static str) -> Option<Anew> {

@@ -8,7 +8,7 @@ use super::kinds::{
     fraction_of, holds_number, inner, is_readable, size_of, sort_of, still_inside, text_of, turned, unquoted, whole_of,
     Sort,
 };
-use super::names::{as_a_pin_of_the_board, brackets_at, how_it_is_made, plan_and_thing};
+use super::names::{as_a_pin_of_a_part, brackets_at, how_it_is_made, plan_and_thing};
 use super::signs::is_of_a_word;
 use super::sketch::{
     arguments, bracket_around, bracketed, is_a_name, is_one_piece, names_in, places_of, set_in_of, titled, value_before,
@@ -19,7 +19,7 @@ use crate::kit_guide::{handle, Kind, Word};
 
 /// Values to begin with where some are missing: the part, its word, all that it takes, and what
 /// is said about them.
-const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 7] = [
+const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 32] = [
     ("", "wait_ms", &["500"], "Half a second. Change it to what suits you."),
     (
         "",
@@ -57,6 +57,101 @@ const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 7] = [
         &["255", "0", "0"],
         "Red, green and blue, each from 0 to 255.",
     ),
+    ("Light", "set", &["true"], "`true` is on, `false` is off."),
+    ("Pin", "set", &["true"], "`true` is high, `false` is low."),
+    (
+        "Pin",
+        "wait_for",
+        &["true", "1000"],
+        "It waits for a high pin, here for at most a thousandth of a second.",
+    ),
+    (
+        "Pin",
+        "pulse_us",
+        &["true", "30000"],
+        "How long the pin is high. It waits for at most 30 thousandths of a second.",
+    ),
+    (
+        "Every",
+        "set_ms",
+        &["500"],
+        "Every half second from now on. Change it to what suits you.",
+    ),
+    ("I2c", "speed", &["100"], "In kilohertz. Every part can follow 100."),
+    ("Ds3231", "set_time", &["12", "0", "0"], "Hour, minute and second."),
+    ("Ds3231", "set_date", &["2026", "1", "31"], "Year, month and day."),
+    (
+        "Hx711",
+        "grams",
+        &["420"],
+        "How many counts are one gram. Find yours once, with a weight you know.",
+    ),
+    (
+        "IrRemote",
+        "code",
+        &["200"],
+        "How long it waits for a button, in thousandths of a second.",
+    ),
+    ("Ads1115", "milVolts", &["0"], "The input, from 0 to 3."),
+    ("Ads1115", "microVolts", &["0"], "The input, from 0 to 3."),
+    (
+        "Oled",
+        "go_to",
+        &["0", "0"],
+        "The column from 0 to 20, and the row from 0 to 7.",
+    ),
+    (
+        "Oled",
+        "print",
+        &["\"Hello\""],
+        "Your text goes between the quotation marks.",
+    ),
+    (
+        "Lcd",
+        "go_to",
+        &["0", "0"],
+        "The column and the row, both counted from 0.",
+    ),
+    (
+        "Lcd",
+        "print",
+        &["\"Hello\""],
+        "Your text goes between the quotation marks.",
+    ),
+    ("Lcd", "backlight", &["true"], "`true` is on, `false` is off."),
+    ("Tm1637", "show_number", &["42"], "A number from -999 to 9999."),
+    (
+        "Tm1637",
+        "show_time",
+        &["12", "30", "true"],
+        "The two on the left, the two on the right, and whether the colon shines.",
+    ),
+    ("Tm1637", "brightness", &["4"], "From 0 to 7."),
+    (
+        "Max7219",
+        "row",
+        &["0", "0xFF"],
+        "The row from 0 to 7, and one bit for each light in it.",
+    ),
+    ("Max7219", "brightness", &["8"], "From 0 to 15."),
+    (
+        "Stepper",
+        "turn",
+        &["90"],
+        "In degrees. A number below zero turns it the other way.",
+    ),
+    (
+        "Stepper",
+        "step",
+        &["100", "2000"],
+        "How many steps, and how long each one takes, in millionths of a second.",
+    ),
+    (
+        "ShiftRegister",
+        "write",
+        &["0xFF"],
+        "One bit for each of its eight outputs.",
+    ),
 ];
 
 pub(super) fn found(slip: &Slip) -> Option<Found> {
@@ -67,7 +162,7 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         "E0023" => two_names_for_one(slip),
         "E0061" => Call::of(slip)?.found(),
         "E0063" => parts_without_a_value(slip),
-        "E0067" | "E0070" => a_constant_changed(slip),
+        "E0067" | "E0070" => a_question_with_one_sign(slip).or_else(|| a_constant_changed(slip)),
         "E0069" => beginning::nowhere_to_return(slip),
         "E0106" => a_text_for_good(slip),
         "E0133" | "static_mut_refs" => a_static_that_changes(slip),
@@ -76,12 +171,17 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         "E0282" | "E0283" | "E0284" => which_kind(slip),
         "E0317" => say(words::IF_GIVES, Mend::Drop),
         "E0381" => still_empty(slip),
-        "E0382" => used_up(slip).or_else(|| lending::given_away(slip)),
+        "E0382" => used_up(slip)
+            .or_else(|| bus::given_away(slip))
+            .or_else(|| lending::a_pin_that_is_gone(slip))
+            .or_else(|| lending::given_away(slip)),
+        "E0499" | "E0505" => bus::given_away(slip),
+        "E0716" => bus::gone_at_once(slip),
         "E0384" => lending::changed_in_a_for(slip)
             .or_else(|| lending::set_in_self(slip))
             .or_else(|| lending::changes_a_copy(slip)),
         "E0435" => the_length_of_a_list(slip),
-        "E0508" => out_of_a_list(slip),
+        "E0508" => pins::out_of_a_list(slip).or_else(|| out_of_a_list(slip)),
         "E0530" => a_constants_name(slip),
         "E0594" | "E0596" => borrowed_to_change(slip).or_else(|| lending::changes_a_copy(slip)),
         "E0604" | "E0605" | "E0606" => turned_with_as(slip),
@@ -90,7 +190,7 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         "E0624" => a_bus_of_its_own(slip),
         "E0728" => waits_by_itself(slip),
         "arithmetic_overflow" => too_big(slip),
-        "overflowing_literals" => a_number_too_big(slip),
+        "overflowing_literals" => pins::no_such_pin(slip, slip.marked().trim()).or_else(|| a_number_too_big(slip)),
         "unconditional_panic" if slip.label.contains("zero") => say(words::DIVIDE_BY_ZERO, Mend::Drop),
         _ => None,
     }
@@ -218,6 +318,18 @@ fn made_in_main(slip: &Slip, name: &str) -> Option<Vec<Change>> {
     let elsewhere = |change: &Change| change.line != made.line;
     changes.extend(slip.sheet.renamed(name, &small).into_iter().filter(elsewhere));
     Some(changes)
+}
+
+/// `let is_down = level = 0;`: the second `=` is meant to ask.
+fn a_question_with_one_sign(slip: &Slip) -> Option<Found> {
+    let before = cut(&slip.bare(), 1, slip.column);
+    let has_one = before.trim_start().starts_with("let ") && before.contains(" = ");
+    (slip.marked() == "=" && has_one)
+        .then(|| {
+            let mend = own(vec![slip.at_mark("==")], "Two signs ask whether both are the same.");
+            say_with_line(slip, words::ONE_EQUALS, mend)
+        })
+        .flatten()
 }
 
 /// `SPEED = 20;` and `COUNT += 1;` with a `const`.
@@ -1096,7 +1208,9 @@ impl<'s, 'a> Call<'s, 'a> {
         if self.of.is_empty() && !self.name.contains("::") && self.slip.sheet.function_line(&self.word).is_some() {
             return self.a_function_of_the_sketch();
         }
-        let rules: [&dyn Fn() -> Option<Found>; 17] = [
+        let rules: [&dyn Fn() -> Option<Found>; 20] = [
+            &|| bus::with_other_values(self.slip),
+            &|| self.a_pin_of_the_board(),
             &|| self.the_settings_too(),
             &|| self.a_random_number(),
             &|| self.two_ranges(),
@@ -1110,6 +1224,7 @@ impl<'s, 'a> Call<'s, 'a> {
             &|| self.a_part_from_a_pin(),
             &|| self.a_text_with_places(),
             &|| self.the_biggest_of_a_list(),
+            &|| self.pins_into_a_list(),
             &|| self.a_part_takes_its_pin(),
             &|| self.too_many_at_the_end(),
             &|| self.a_word_of_the_libraries(),
@@ -1135,7 +1250,19 @@ impl<'s, 'a> Call<'s, 'a> {
         if self.slip.board().is_some_and(|board| board == self.of) {
             return Some("Board");
         }
-        things::kind_of(&self.slip.sheet.made(&self.of, self.slip.line)?.value)
+        let sheet = &self.slip.sheet;
+        let made = sheet
+            .made(&self.of, self.slip.line)
+            .and_then(|made| things::kind_of(&made.value));
+        // `let Some(mut screen) = Oled::new(&bus) else {`
+        let is_one = |kind: &&'static str| {
+            sheet
+                .things_of(kind, self.slip.line)
+                .iter()
+                .any(|(name, _)| *name == self.of)
+        };
+        let mut kinds = project::KIT_LIBRARIES.iter().map(|library| library.word);
+        made.or_else(|| kinds.find(is_one))
     }
 
     /// The word of the libraries that is called here.
@@ -1229,6 +1356,10 @@ impl<'s, 'a> Call<'s, 'a> {
                     format!("({to_low}, {to_high})"),
                 ];
                 Some(self.brackets_anew(&pairs))
+            }
+            // The two pairs are there, and something behind them.
+            [value, from, to, ..] if from.starts_with('(') && to.starts_with('(') => {
+                Some(self.brackets_anew(&[value.clone(), from.clone(), to.clone()]))
             }
             _ => None,
         };
@@ -1335,7 +1466,31 @@ impl<'s, 'a> Call<'s, 'a> {
         say_with_line(self.slip, help, mend)
     }
 
-    /// `Servo::new(board.output(5), 50)`, `Button::at(board, 5)`: the pin is all it takes.
+    /// `Stepper::new(PIN_A, PIN_B, PIN_C, PIN_D)`: a motor takes its four pins as one list, and a
+    /// keypad takes two of them.
+    fn pins_into_a_list(&self) -> Option<Found> {
+        let known = self.of_the_kit().filter(|known| known.kind == Kind::Makes)?;
+        if !known.written.contains("[Pin; ") {
+            return None;
+        }
+        let lists = pins::in_its_lists(known, &self.handed);
+        let mend = lists.map_or(Mend::Drop, |lists| {
+            own(
+                vec![self.brackets_anew(&lists)],
+                "The same pins, in the lists it takes.",
+            )
+        });
+        let has_a_list = self.handed.iter().any(|value| value.starts_with('['));
+        let help = if has_a_list {
+            self.called_like_this(known)
+        } else {
+            pins::a_list_for(&known.owner, words::LIST_IN_SQUARE_BRACKETS)
+        };
+        say_with_line(self.slip, help, mend)
+    }
+
+    /// `Servo::new(board.output(5), 50)`, `Button::at(board, 5)`: the pin is all it takes. Of two
+    /// pins with names nobody can tell which one is meant.
     fn a_part_takes_its_pin(&self) -> Option<Found> {
         let known = self
             .of_the_kit()
@@ -1343,13 +1498,17 @@ impl<'s, 'a> Call<'s, 'a> {
         if !known.written.contains("(pin: Pin)") {
             return None;
         }
-        let pin = self.handed.iter().find_map(|value| {
-            let asked = [".output(", ".input(", ".input_pullup(", ".pin("]
-                .iter()
-                .find_map(|word| value.split_once(word));
-            let number = asked.and_then(|(_, rest)| rest.strip_suffix(')')).unwrap_or(value);
-            as_a_pin_of_the_board(self.slip, number)
-        })?;
+        let named = self
+            .handed
+            .iter()
+            .filter(|value| things::is_a_pins_name(self.slip, value));
+        if named.count() > 1 {
+            return say(self.called_like_this(known), Mend::Drop);
+        }
+        let pin = self
+            .handed
+            .iter()
+            .find_map(|value| as_a_pin_of_a_part(self.slip, pins::number_asked_for(value).unwrap_or(value)))?;
         let mend = own(vec![self.brackets_anew(&[pin])], "The pin it hangs on is all it takes.");
         say_with_line(self.slip, self.called_like_this(known), mend)
     }
@@ -1380,9 +1539,15 @@ impl<'s, 'a> Call<'s, 'a> {
         if self.takes != 0 {
             return None;
         }
-        let known = self.of_the_kit()?;
-        if known.owner == "Board" && self.word == "start" && self.slip.board().is_some() {
+        let known = self.of_the_kit();
+        let is_the_start = known.is_some_and(|known| known.owner == "Board") && self.word == "start";
+        if is_the_start && self.slip.board().is_some() {
             return say(words::STARTED_ALREADY, Mend::Drop);
+        }
+        // `far.abs(1)`: a word of Rust itself, behind a dot.
+        let is_of_rust = !self.of.is_empty() && self.slip.sheet.function_line(&self.word).is_none();
+        if known.is_none() && !is_of_rust {
+            return None;
         }
         let general = words::TAKES_NOTHING;
         let title = format!("`{}` takes nothing between its brackets", self.word);
@@ -1459,36 +1624,113 @@ impl<'s, 'a> Call<'s, 'a> {
         )
     }
 
-    /// `Servo::new()`: the pin it hangs on is missing.
+    /// `board.output()`: which pin that shall be, nothing says.
+    fn a_pin_of_the_board(&self) -> Option<Found> {
+        let known = self.of_the_kit().filter(|known| known.owner == "Board")?;
+        let measures = self.word == "analog";
+        let is_one = measures || matches!(self.word.as_str(), "pin" | "output" | "input" | "input_pullup");
+        if !is_one || !self.handed.is_empty() {
+            return None;
+        }
+        let pin = things::free_pins(self.slip, measures, 1, |_| true);
+        let mend = pin.map_or(Mend::Drop, |pin| {
+            let says = "That pin is free on every board. Change it to where yours hangs.";
+            own(vec![self.brackets_anew(&pin)], says)
+        });
+        say_with_line(self.slip, self.called_like_this(known), mend)
+    }
+
+    /// `Servo::new()` and `Ultrasonic::new(TRIG)`: the pin it hangs on is missing, or one of them.
     fn a_part_from_a_pin(&self) -> Option<Found> {
-        let known = self.of_the_kit()?;
-        if known.kind != Kind::Makes || !self.handed.is_empty() {
+        let known = self.of_the_kit().filter(|known| known.kind == Kind::Makes)?;
+        let taken = pins::pins_of(known);
+        let goes_on_pins = !taken.is_empty() && taken.iter().all(|pins| *pins == 1);
+        let is_one_missing = self.handed.is_empty() || goes_on_pins && self.handed.len() < taken.len();
+        if !is_one_missing {
             return None;
         }
         let slip = self.slip;
-        let (_, call) = elsewhere::maker_of(&known.owner)?.split_once("::")?;
-        let (inside, _) = bracketed(&call[call.find('(')?..])?;
-        let board = slip.board()?;
-        let buses = slip.sheet.things_of("I2c", slip.line);
-        let value_here = |value: &String| {
-            if value == "&bus" {
-                return match buses.as_slice() {
-                    [(bus, _)] => Some(format!("&{bus}")),
-                    _ => None,
-                };
+        let mend = if goes_on_pins {
+            self.the_missing_pins(known, taken.len())
+                .map(|(values, says)| (self.brackets_anew(&values), says))
+        } else {
+            let hangs_on_a_bus = known.written.contains("(bus: ");
+            let buses = slip.sheet.things_of("I2c", slip.line);
+            match buses.as_slice() {
+                [(bus, _)] if hangs_on_a_bus && self.takes == 1 => Some((
+                    self.brackets_anew(&[format!("&{bus}")]),
+                    "It hangs on the wires of the bus.",
+                )),
+                _ => None,
             }
-            let pin = value.strip_prefix("board.pin(")?.strip_suffix(')')?;
-            things::is_free_everywhere(slip, pin).then(|| format!("{board}.pin({pin})"))
         };
-        let parts = arguments(&inside);
-        let values: Option<Vec<String>> = parts.iter().map(value_here).collect();
-        let says = match parts.as_slice() {
-            [only] if only == "&bus" => "It hangs on the wires of the bus.",
-            [_] => "That pin is free on every board. Change it to where yours hangs.",
-            _ => "Those pins are free on every board. Change them to where yours hang.",
+        let mend = mend.map_or(Mend::Drop, |(change, says)| own(vec![change], says));
+        say_with_line(slip, self.called_like_this(known), mend)
+    }
+
+    /// The pins of a part, with those that are missing: first the ones the sketch has names for,
+    /// and only when no such name is left the ones that are free on every board.
+    fn the_missing_pins(&self, known: &Word, wanted: usize) -> Option<(Vec<String>, &'static str)> {
+        let slip = self.slip;
+        let handed = &self.handed;
+        let missing = wanted - handed.len();
+        let is_a_pins_number = |value: &String| value.parse::<u8>().is_ok_and(|number| number <= things::LAST_PIN);
+        if !handed
+            .iter()
+            .all(|value| is_a_pins_number(value) || things::is_a_pins_name(slip, value))
+        {
+            return None;
+        }
+        // Written like the ones that stand there.
+        let by_the_board = match handed.first() {
+            Some(first) => first.contains(".pin("),
+            None => slip.board().is_some(),
         };
-        let change = values.map(|values| self.brackets_anew(&values));
-        say_with_line(slip, self.called_like_this(known), own_if(change, says))
+        let as_there = |pin: &String| match slip.board() {
+            Some(board) if by_the_board => Some(format!("{board}.pin({pin})")),
+            _ => (!by_the_board && slip.is_started()).then(|| pin.clone()),
+        };
+        let with = |others: &[String]| {
+            let others: Option<Vec<String>> = others.iter().map(as_there).collect();
+            Some(handed.iter().cloned().chain(others?).collect::<Vec<String>>())
+        };
+        let waiting = things::pins_waiting(slip);
+        if waiting.is_empty() {
+            let free = |pin: &&&str| {
+                things::is_free_everywhere(slip, pin) && !handed.iter().any(|value| value.contains(**pin))
+            };
+            let four = ["PIN_A", "PIN_B", "PIN_C", "PIN_D"];
+            let others: Vec<String> = four
+                .iter()
+                .filter(free)
+                .take(missing)
+                .map(|pin| pin.to_string())
+                .collect();
+            let says = if missing == 1 {
+                "That pin is free on every board. Change it to where yours hangs."
+            } else {
+                "Those pins are free on every board. Change them to where yours hang."
+            };
+            return with(&others)
+                .filter(|values| values.len() == wanted)
+                .map(|values| (values, says));
+        }
+        // The names say which leg each is for, or only one is left.
+        let by_its_leg = || {
+            let named = things::pins_for_its_legs(slip, &known.owner, wanted)?;
+            let (first, others) = named.split_at(handed.len());
+            let number = |value: &String| pins::number_asked_for(value).unwrap_or(value).to_string();
+            let agrees = first.iter().zip(handed).all(|(named, handed)| *named == number(handed));
+            (agrees && others.iter().all(|pin| waiting.contains(pin))).then(|| others.to_vec())
+        };
+        let the_only_one = || {
+            let [pin] = waiting.as_slice() else {
+                return None;
+            };
+            (missing == 1 && things::may_be_for(pin, &known.owner)).then(|| vec![pin.clone()])
+        };
+        let others = by_its_leg().or_else(the_only_one)?;
+        with(&others).map(|values| (values, "The sketch has a name for it already."))
     }
 
     /// `screen.print("{} cm", far)`: a display takes a text that is finished.
@@ -1630,6 +1872,58 @@ mod tests {
                 &[],
             ),
         ]);
+    }
+
+    /// Every word in the table is one of the libraries, and gets as many values as it takes.
+    #[test]
+    fn what_a_word_begins_with_fits_the_word() {
+        for (owner, word, values, says) in super::TO_BEGIN_WITH {
+            let known = super::kit_guide::named(word)
+                .into_iter()
+                .find(|known| known.owner == *owner);
+            let known = known.unwrap_or_else(|| panic!("{owner} has no {word}"));
+            assert_eq!(super::calls::takes(known), values.len(), "{owner} {word}");
+            assert!(says.ends_with('.'), "{owner} {word}: {says}");
+        }
+        let missing = |line: &str| a_call("this method takes 2 arguments but 1 argument was supplied", &[], line);
+        let line = "if let Some(mut screen) = Lcd::new(&bus) {\n    screen.«go_to»(0);\n}";
+        assert_eq!(missing(line).lines(), ["screen.go_to(0, 0);"]);
+    }
+
+    #[test]
+    fn what_a_word_cannot_take_goes() {
+        let much = |line: &str| a_call("this method takes 0 arguments but 1 argument was supplied", &[], line);
+        assert_eq!(much("if far.«abs»(1) < 500 {}").lines(), ["if far.abs() < 500 {}"]);
+        let message = "this function takes 3 arguments but 4 arguments were supplied";
+        assert_eq!(
+            a_call(message, &[], "let far = «scale»(5, (0, 1000), (0, 180), 1);").lines(),
+            ["let far = scale(5, (0, 1000), (0, 180));"]
+        );
+    }
+
+    #[test]
+    fn the_board_is_told_which_pin() {
+        let empty = |line: &str| a_call("this method takes 1 argument but 0 arguments were supplied", &[], line);
+        lead_to(&[
+            (
+                empty("let mut relay = board.«output»();"),
+                &["let mut relay = board.output(PIN_A);"],
+            ),
+            (
+                empty("let mut knob = board.«analog»();"),
+                &["let mut knob = board.analog(ANALOG);"],
+            ),
+        ]);
+    }
+
+    #[test]
+    fn one_sign_gives_a_value_and_two_ask() {
+        let slip = error(
+            "E0070",
+            "invalid left-hand side of assignment",
+            &in_the_loop("let is_down = level «=» 0;"),
+        );
+        assert_eq!(slip.lines(), ["let is_down = level == 0;"]);
     }
 
     #[test]

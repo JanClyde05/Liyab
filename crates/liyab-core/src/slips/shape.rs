@@ -14,9 +14,11 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         .or_else(|| cases::written_otherwise(slip))
         .or_else(|| texts::between_the_marks(slip))
         .or_else(|| one_sign(slip))
+        .or_else(|| beginning::a_sentence(slip))
         .or_else(|| written::found(slip))
         .or_else(|| beginning::words_alone(slip))
         .or_else(|| delimiters(slip))
+        .or_else(|| marks_of_c(slip))
         .or_else(|| another_language(slip))
         .or_else(|| macros(slip))
         .or_else(|| printing(slip))
@@ -236,6 +238,134 @@ fn delimiters(slip: &Slip) -> Option<Found> {
     theirs.then(|| only(Mend::Keep)).flatten()
 }
 
+/// `(0, 1,000)`: in Rust the comma ends the number, whatever the compiler says of what follows.
+pub(super) fn zeros_behind_a_comma(slip: &Slip) -> Option<Found> {
+    if !matches!(slip.code, "E0308" | "E0605" | "E0061" | "E0277") {
+        return None;
+    }
+    let bare: Vec<char> = slip.bare().chars().collect();
+    let is_one = |at: &usize| {
+        let digits_before = *at > 0 && bare[at - 1].is_ascii_digit();
+        let zeros = bare[at + 1..].starts_with(&['0', '0', '0']);
+        let ends = bare.get(at + 4).is_none_or(|letter| !letter.is_alphanumeric());
+        bare[*at] == ',' && digits_before && zeros && ends
+    };
+    let commas: Vec<Change> = (0..bare.len())
+        .filter(is_one)
+        .map(|at| slip.sheet.change(slip.line, at + 1, at + 2, ""))
+        .collect();
+    (!commas.is_empty())
+        .then(|| say_with_line(slip, words::NO_COMMA, own(commas, "The number in one piece.")))
+        .flatten()
+}
+
+/// A line with one quotation mark too few throws the reading off, and the compiler stumbles wherever
+/// it happens to be. When the sketch cannot be told apart into its pieces, and one line alone has an
+/// odd number of marks, that is the one.
+pub(super) fn a_mark_left_out(slip: &Slip) -> Option<Found> {
+    let sheet = &slip.sheet;
+    let is_about_letters = matches!(slip.code, "E0762" | "E0763" | "E0765" | "E0766" | "E0768")
+        || ["prefix `", "unknown start of token", "invalid suffix"]
+            .iter()
+            .any(|says| slip.begins(says));
+    if !is_about_letters {
+        return None;
+    }
+    let mut open = (1..=sheet.count()).filter(|line| sketch::open_text(sheet.line(*line)).is_some());
+    let (line, None) = (open.next()?, open.next()) else {
+        return None;
+    };
+    let by_its_form = quotation_mark(slip);
+    let mend = match by_its_form {
+        Mend::Own(fix) if written::reads_further(&fix, sheet.known) => Mend::Own(fix),
+        _ => own_if(
+            a_mark_that_fits(sheet, line),
+            "The text ends and begins with its marks.",
+        ),
+    };
+    if slip.code == "E0765" {
+        return only(mend);
+    }
+    say_with_line(slip, words::MARK_MISSING, mend)
+}
+
+/// The place on a line where a quotation mark makes the sketch readable. Where a text is printed, it
+/// has to have a place for each value behind it. Of several such places it is the first.
+fn a_mark_that_fits(sheet: &Sheet, line: usize) -> Option<Change> {
+    let source = sheet.line(line);
+    let letters: Vec<char> = source.chars().collect();
+    let stands_well = |at: &usize| {
+        let before = at.checked_sub(1).map_or(' ', |at| letters[at]);
+        let next = letters.get(*at).copied().unwrap_or('\n');
+        let ends = matches!(next, ',' | ')' | ';' | ' ' | '\n' | '}') && !matches!(before, ' ' | '(' | '{' | '[' | ',');
+        let begins = matches!(before, ' ' | '(' | '{' | '[') && !matches!(next, ' ' | '\n');
+        ends || begins
+    };
+    let reads = |at: usize| -> Option<Change> {
+        let change = sheet.change(line, at + 1, at + 1, "\"");
+        let fix = Fix {
+            changes: vec![change.clone()],
+            says: String::new(),
+            by: By::Lia,
+        };
+        let (anew, _) = fix.applied(sheet.known.text())?;
+        let written = anew.lines().nth(line - 1)?.to_string();
+        let is_fine = !runs_into_a_word(&written) && has_a_place_for_each(&written);
+        (is_fine && syn::parse_file(&anew).is_ok()).then_some(change)
+    };
+    (0..=letters.len()).filter(stands_well).find_map(reads)
+}
+
+/// Whether a letter stands right behind the end of a text, as in `"near "by`. The parser takes the
+/// two for one piece and says nothing.
+fn runs_into_a_word(line: &str) -> bool {
+    let letters: Vec<char> = line.chars().collect();
+    let mut is_inside = false;
+    let mut at = 0;
+    while at < letters.len() {
+        match letters[at] {
+            '\\' if is_inside => at += 1,
+            '"' => {
+                is_inside = !is_inside;
+                let next = letters.get(at + 1);
+                if !is_inside && next.is_some_and(|letter| letter.is_alphanumeric() || *letter == '_') {
+                    return true;
+                }
+            }
+            _ => {}
+        }
+        at += 1;
+    }
+    false
+}
+
+/// Whether the text of a print on this line has as many places as values stand behind it. A line
+/// that prints nothing passes.
+fn has_a_place_for_each(line: &str) -> bool {
+    let bare = sketch::bare(line);
+    let Some(at) = ["println!(", "print!(", "write!(", "writeln!("]
+        .iter()
+        .filter_map(|word| bare.find(word))
+        .min()
+    else {
+        return true;
+    };
+    let open = at + bare[at..].find('(').unwrap_or(0);
+    let Some((_, long)) = sketch::bracketed(&line[open..]) else {
+        return false;
+    };
+    let values = sketch::arguments(&line[open + 1..open + long - 1]);
+    let text = values.iter().position(|value| value.trim_start().starts_with('"'));
+    // `"it "is {}` is no text, and `if far {" "far off" }` no value. Between the brackets of a print
+    // the parser only tells the pieces apart, so each value is read by itself.
+    text.is_some_and(|text| {
+        let (said, shown) = (&values[text], &values[text + 1..]);
+        said.ends_with('"')
+            && elsewhere::places_in(said) == shown.len()
+            && shown.iter().all(|value| syn::parse_str::<syn::Expr>(value).is_ok())
+    })
+}
+
 /// How many more of one letter a line has than of another.
 fn more(bare: &str, of: char, than: char) -> isize {
     bare.chars().fold(0, |more, letter| {
@@ -255,11 +385,30 @@ fn bracket(slip: &Slip) -> Mend {
     };
     if let Some((open, close)) = pair(&slip.marked()) {
         let too_many = more(&slip.bare(), close, open) == 1 && !matches!(opened_with, Some('(' | '['));
-        return if too_many {
-            own(vec![slip.at_mark("")], "This bracket closes nothing.")
-        } else {
-            Mend::Drop
+        if too_many {
+            return own(vec![slip.at_mark("")], "This bracket closes nothing.");
+        }
+        // `Board::start(];`: one kind opens, another closes.
+        let partner = match opened_with {
+            Some('(') => ")",
+            Some('[') => "]",
+            _ => "",
         };
+        let is_on_one_line = opened.is_some_and(|mark| mark.line == slip.line);
+        // Over a few lines: the call opens at the end of its line, and the last one only closes.
+        let ends_its_line = opened.is_some_and(|mark| {
+            let bare = sheet.bare(mark.line).trim_end();
+            bare.chars().count() == mark.column
+        });
+        let is_the_last_line = ends_its_line && slip.before().trim().is_empty();
+        if !partner.is_empty() && opened_with != Some(open) && (is_on_one_line || is_the_last_line) {
+            let change = slip.at_mark(partner);
+            return own(vec![change], "It closes with the partner of the one that opens.");
+        }
+        // `(60, 0, 0,` in a list: the `]` further down meets a bracket that was never closed.
+        if !matches!(opened_with, Some('(' | '[')) || opened_with == Some(open) {
+            return Mend::Drop;
+        }
     }
     if let (Some(mark), Some(open @ ('(' | '['))) = (opened, opened_with) {
         let close = if open == '(' { ')' } else { ']' };
@@ -269,7 +418,11 @@ fn bracket(slip: &Slip) -> Mend {
         );
     }
     if slip.begins("unexpected closing delimiter") {
-        return own_if(sheet.brace_too_many(), "This closing brace has no partner.");
+        if let Some(change) = bracket_too_many(sheet) {
+            return own(vec![change], "This bracket closes nothing.");
+        }
+        let brace = sheet.brace_too_many().or_else(|| brace_behind_a_statement(slip));
+        return own_if(brace, "This closing brace has no partner.");
     }
     match sheet.missing_brace() {
         Some((change, closes)) => own(vec![change], format!("A closing brace for the one in line {closes}.")),
@@ -277,13 +430,88 @@ fn bracket(slip: &Slip) -> Mend {
     }
 }
 
+/// `wait_ms(500));`: the first line on which more round brackets close than are open.
+fn bracket_too_many(sheet: &Sheet) -> Option<Change> {
+    let mut open = 0isize;
+    for line in 1..=sheet.count() {
+        for (at, letter) in sheet.bare(line).chars().enumerate() {
+            open += isize::from(letter == '(') - isize::from(letter == ')');
+            if open < 0 {
+                return Some(sheet.change(line, at + 1, at + 2, ""));
+            }
+        }
+    }
+    None
+}
+
+/// `count += 1; }`: the only brace behind a statement on its line whose going makes the sketch
+/// readable.
+fn brace_behind_a_statement(slip: &Slip) -> Option<Change> {
+    let sheet = &slip.sheet;
+    let taken_out = |line: usize| {
+        let bare = sheet.bare(line).trim_end();
+        let code = bare
+            .strip_suffix('}')
+            .filter(|code| !code.contains('{') && code.contains(';'))?;
+        let from = code.trim_end().chars().count() + 1;
+        Some(sheet.change(line, from, bare.chars().count() + 1, ""))
+    };
+    let reads = |change: &Change| {
+        let fix = Fix {
+            changes: vec![change.clone()],
+            says: String::new(),
+            by: By::Lia,
+        };
+        holds(&fix, sheet.known) && written::reads_further(&fix, sheet.known)
+    };
+    let mut lines = (1..=sheet.count()).filter_map(taken_out).filter(reads);
+    lines.next().filter(|_| lines.next().is_none())
+}
+
 /// The closing bracket for one that is opened on a line and missing at the end of it.
 fn its_partner(sheet: &Sheet, mark: &Mark, open: char, close: char) -> Option<Change> {
     let bare = sheet.bare(mark.line).trim_end();
     let inside: String = bare.chars().skip(mark.column).collect();
-    let whole = bare.strip_suffix(';').or_else(|| bare.strip_suffix('{'))?.trim_end();
+    // `Some(far => {`, `fn main( -> ! {` and `sonar.distance_cm( else {`: it closes before what
+    // cannot stand in brackets.
+    let words: &[&str] = if inside.contains("if ") {
+        &["=>", "->"]
+    } else {
+        &["=>", "->", "else"]
+    };
+    let ends = words.iter().filter_map(|word| inside.find(word));
+    if let Some(at) = ends.min().filter(|_| more(bare, open, close) == 1) {
+        let before = inside[..at].trim_end();
+        let is_open = more(before, open, close) == 0;
+        let behind = mark.column + 1 + before.chars().count();
+        return is_open.then(|| sheet.change(mark.line, behind, behind, close.to_string()));
+    }
+    // `Keypad::new(` over a few lines, and the last one has only its semicolon.
+    if inside.trim().is_empty() {
+        let below = (mark.line + 1..=sheet.count())
+            .take(12)
+            .find(|line| sheet.bare(*line).trim() == ";")?;
+        let column = sheet.bare(below).chars().take_while(|letter| *letter == ' ').count() + 1;
+        return Some(sheet.change(below, column, column, close.to_string()));
+    }
+    // Behind the last value of a call stands no comma, but behind a case of a `match` does.
+    let next = (mark.line + 1..=sheet.count())
+        .map(|line| sheet.bare(line).trim())
+        .find(|code| !code.is_empty());
+    let is_over = next.is_some_and(|next| next.starts_with('}') || next.contains("=>"));
+    // `(60, 0, 0,` among other pairs of a list.
+    let is_one_of_a_list =
+        bare.trim_start().starts_with(open) && next.is_some_and(|next| next.starts_with([open, ']']));
+    let whole = bare
+        .strip_suffix([';', '{'])
+        .or_else(|| {
+            let ends_here = is_over && bare.contains("=>") || is_one_of_a_list;
+            bare.strip_suffix(',').filter(|_| ends_here)
+        })?
+        .trim_end();
     // Behind `=` begins something else: `let list: [u8; 3 = ...`.
-    let goes_on = inside.contains(" = ") || inside.contains("{ ");
+    let up_to_its_brace = inside.trim_end().strip_suffix('{').unwrap_or(&inside);
+    let goes_on = inside.contains(" = ") || more(up_to_its_brace, '{', '}') != 0;
     if more(bare, open, close) != 1 || goes_on {
         return None;
     }
@@ -292,7 +520,7 @@ fn its_partner(sheet: &Sheet, mark: &Mark, open: char, close: char) -> Option<Ch
 }
 
 /// The one line of the sketch with a text that does not end, or does not begin.
-fn quotation_mark(slip: &Slip) -> Mend {
+pub(super) fn quotation_mark(slip: &Slip) -> Mend {
     let sheet = &slip.sheet;
     let mut open = (1..=sheet.count()).filter_map(|line| Some((line, sketch::open_text(sheet.line(line))?)));
     let (Some((line, column)), None) = (open.next(), open.next()) else {
@@ -323,7 +551,12 @@ fn where_it_begins(source: &str, end: usize) -> Option<usize> {
             .find(part)
             .map(|at| before[..at].chars().count() + part.chars().count() + 1)
     };
-    let begins = behind("!(")
+    // `write!(screen, ` names first where the text goes.
+    let first = before.find("write!(").or(before.find("writeln!("));
+    let behind_the_first = first.and_then(|at| before[at..].find(", ").map(|long| at + long + ", ".len()));
+    let begins = behind_the_first
+        .map(|at| before[..at].chars().count() + 1)
+        .or_else(|| behind("!("))
         .or_else(|| behind("("))
         .or_else(|| behind("= ").filter(|_| !before.contains("== ")))?;
     let inside = cut(source, begins, end);
@@ -339,6 +572,15 @@ fn where_it_ends(source: &str, begin: usize) -> Option<usize> {
         .find("; //")
         .map_or(inside.as_str(), |at| &inside[..=at])
         .trim_end();
+    // A text on a line of its own: the values stand below it.
+    let is_alone = ahead.trim().is_empty();
+    if let Some(text) = code
+        .strip_suffix(',')
+        .filter(|text| is_alone && !text.trim().is_empty())
+    {
+        return Some(begin + 1 + text.chars().count());
+    }
+    let code = code.strip_suffix('{').map_or(code, str::trim_end);
     let mut text = code.strip_suffix([';', ',']).unwrap_or(code).trim_end();
     let mut open: Vec<char> = Vec::new();
     for letter in ahead.chars() {
@@ -422,6 +664,12 @@ fn macros(slip: &Slip) -> Option<Found> {
         }
         _ => {}
     }
+    // `printn!` is a letter from `println!` and one from `print!`. The first is what sketches have.
+    let far = |word: &str| crate::suggest::slips(name, word);
+    if !attribute && name != "print" && far("println") <= 2 && far("println") <= far("print") {
+        let mend = own(vec![slip.at_mark("println")], "It prints a line.");
+        return say_with_line(slip, words::SPELLED, mend);
+    }
     if slip.advises("similar name") {
         return say(words::SPELLED, Mend::Keep);
     }
@@ -463,13 +711,27 @@ fn printing(slip: &Slip) -> Option<Found> {
     if slip.begins(unused) || slip.has("unused formatting arguments") {
         let text = slip.mark_saying("formatting specifier missing");
         let shown = text.map(|mark| cut(&mark.source, mark.column + 1, mark.end_column.saturating_sub(1)));
+        let more = slip.marks.iter().filter(|mark| mark.label.contains(unused)).count();
         if slip.source.contains('%') && shown.is_none_or(|shown| shown.contains('%')) {
             return match slip.read() {
                 Some(said) if said.line.is_some() => slip.in_rust(said),
                 _ => say(elsewhere::PRINTF, Mend::Keep),
             };
         }
-        let more = slip.marks.iter().filter(|mark| mark.label.contains(unused)).count();
+        // `milsec() / 1,000`: the comma ends the value, and the zeros are one more.
+        let zeros = slip
+            .marks
+            .iter()
+            .find(|mark| mark.label.contains(unused) && mark.column > 2);
+        let comma = zeros.filter(|mark| {
+            let before = cut(&mark.source, mark.column - 2, mark.column);
+            let is_a_thousand = kinds::text_of(mark).len() == 3 && kinds::whole_of(&kinds::text_of(mark)).is_some();
+            is_a_thousand && before.ends_with(',') && before.starts_with(|letter: char| letter.is_ascii_digit())
+        });
+        if let Some(mark) = comma {
+            let change = slip.sheet.change(mark.line, mark.column - 1, mark.column, "");
+            return say_with_line(slip, words::NO_COMMA, own(vec![change], "The number in one piece."));
+        }
         let places = text.zip(more.checked_sub(1)).map(|(mark, others)| {
             let gap = if shown_ends_apart(mark) { "" } else { " " };
             let put = format!("{gap}{{}}{}", " {}".repeat(others));
@@ -510,6 +772,41 @@ pub(super) fn each_in_its_place(slip: &Slip) -> Mend {
         .filter(|line| !line.is_empty() && !line.contains("Serial"))
         .map(|line| slip.sheet.line_anew(slip.line, &line));
     own_if(change, "Each value has its place in the text.")
+}
+
+/// `"%d C, {} %"`, wherever the text stands: in a `write!`, or on a line of its own.
+fn marks_of_c(slip: &Slip) -> Option<Found> {
+    const UNUSED: &str = "argument never used";
+    let text = slip
+        .mark_saying("formatting specifier missing")
+        .filter(|_| slip.begins(UNUSED))?;
+    let shown = cut(&text.source, text.column + 1, text.end_column.saturating_sub(1));
+    let more = slip.marks.iter().filter(|mark| mark.label.contains(UNUSED)).count();
+    let change = places_for_marks(slip, text, &shown, more)?;
+    let mend = own(vec![change], "Rust has `{}` for every kind of value.");
+    say_with_line(slip, elsewhere::PRINTF, mend)
+}
+
+/// `"%d C, {} %"` with a value too many: the marks of C become places of Rust. Only when there are
+/// as many of them as values that have none.
+fn places_for_marks(slip: &Slip, mark: &Mark, shown: &str, values: usize) -> Option<Change> {
+    const MARKS: [&str; 9] = ["%d", "%i", "%u", "%s", "%f", "%c", "%x", "%ld", "%lu"];
+    let found = |text: &str| {
+        MARKS
+            .iter()
+            .filter_map(|mark| text.find(mark).map(|at| (at, *mark)))
+            .min()
+    };
+    let many: usize = MARKS.iter().map(|mark| shown.matches(mark).count()).sum();
+    if many == 0 || many != values || mark.line != mark.end_line {
+        return None;
+    }
+    let mut anew = shown.to_string();
+    while let Some((at, mark)) = found(&anew) {
+        let place = if mark == "%x" { "{:x}" } else { "{}" };
+        anew.replace_range(at..at + mark.len(), place);
+    }
+    Some(slip.sheet.change(mark.line, mark.column + 1, mark.end_column - 1, anew))
 }
 
 /// Whether a place put in at the end of a text needs no space before it.
@@ -748,7 +1045,7 @@ fn types_of_what_it_takes(slip: &Slip) -> Option<Vec<Change>> {
         return None;
     }
     let open = bare.find('(')?;
-    let (inside, _) = sketch::bracketed(&bare[open..])?;
+    let (inside, _) = sketch::bracketed_bare(&bare[open..])?;
     let mut column = bare[..open].chars().count() + 2;
     let mut changes = Vec::new();
     for part in inside.split(',') {
@@ -828,6 +1125,7 @@ fn ends(slip: &Slip) -> Option<Found> {
     if slip.has("missing type for `const` item") || slip.has("missing type for `static` item") {
         let line = slip.read().and_then(|said| said.line).filter(|line| !line.is_empty());
         let mend = line.map_or(Mend::Keep, |line| {
+            let line = as_it_is_used(slip, &line).unwrap_or(line);
             own(
                 vec![slip.sheet.line_anew(slip.line, &line)],
                 "A constant says its type.",
@@ -836,11 +1134,51 @@ fn ends(slip: &Slip) -> Option<Found> {
         return say(elsewhere::CONSTANT, mend);
     }
     if slip.begins("invalid suffix") {
+        // `5OO`: the letter for the digit that looks like it.
+        let as_digits = |letter: char| match letter {
+            'O' | 'o' => '0',
+            'I' | 'l' => '1',
+            other => other,
+        };
+        let marked = slip.marked();
+        let anew: String = marked.chars().map(as_digits).collect();
+        if marked.contains(['O', 'o']) && kinds::whole_of(&anew).is_some() {
+            let mend = own(vec![slip.at_mark(anew)], "The digits as they were meant.");
+            return say_with_line(slip, words::LETTER_IN_NUMBER, mend);
+        }
         let line = slip.read().and_then(|said| said.line).filter(|line| !line.is_empty());
         let change = line.map(|line| slip.sheet.line_anew(slip.line, &line));
         return say(elsewhere::SUFFIX, own_if(change, "The number alone."));
     }
     line_before(slip)
+}
+
+/// `const DRY: i32 = 2400;` for a `u32`, where `scale` takes the number, or where the constant beside
+/// it is an `i32`. A number with no type of its own could be either.
+pub(super) fn as_it_is_used(slip: &Slip, line: &str) -> Option<String> {
+    let sheet = &slip.sheet;
+    let is_a_constant = line.trim_start().starts_with("const ");
+    let (before, value) = [": u32 = ", ": i32 = "]
+        .iter()
+        .find_map(|kind| line.split_once(kind))
+        .filter(|_| is_a_constant)?;
+    let number = kinds::whole_of(value.trim_end().strip_suffix(';')?)?;
+    let name = before.rsplit(' ').next()?;
+    let is_scaled = |(line, column): (usize, usize)| {
+        let ahead = cut(sheet.bare(line), 1, column);
+        ahead.rfind("scale(").is_some_and(|at| more(&ahead[at..], '(', ')') > 0)
+    };
+    let kind_on = |line: usize| {
+        let code = sheet.bare(line).trim_start().strip_prefix("const ")?;
+        let (kind, _) = code.split_once(':')?.1.split_once('=')?;
+        Some(kind.trim().to_string()).filter(|kind| kinds::size_of(kind).is_some())
+    };
+    let kind = if sheet.places_of(name).into_iter().any(is_scaled) {
+        "i32".to_string()
+    } else {
+        kind_on(slip.line - 1).or_else(|| kind_on(slip.line + 1))?
+    };
+    kinds::holds_number(&kind, number).then(|| format!("{before}: {kind} = {value}"))
 }
 
 /// `3,3` and `1,000`.
@@ -925,6 +1263,190 @@ fn any_other(slip: &Slip) -> Option<Found> {
 #[cfg(test)]
 mod tests {
     use super::super::by_hand::{error, in_the_loop};
+
+    #[test]
+    fn a_constant_gets_the_type_it_is_used_with() {
+        let without = |lines: &str| {
+            let sketch = super::super::by_hand::above_main(lines, "println!(\"{}\", scale(5, (DRY, 0), (0, 100)));");
+            error("", "missing type for `const` item", &sketch)
+        };
+        assert_eq!(without("const DRY«» = 2400;").lines(), ["const DRY: i32 = 2400;"]);
+        assert_eq!(
+            without("const LOW: u8 = 1;\nconst HIGH«» = 200;").lines(),
+            ["const HIGH: u8 = 200;"]
+        );
+        // The one beside it has no room for it.
+        assert_eq!(
+            without("const LOW: u8 = 1;\nconst HIGH«» = 2000;").lines(),
+            ["const HIGH: u32 = 2000;"]
+        );
+    }
+
+    /// What the compiler says where one kind of bracket meets another: the marks are the one that
+    /// closes and the one that was never closed.
+    fn never_closed(lines: &str) -> super::super::by_hand::ByHand {
+        let sketch = in_the_loop(lines) + "»";
+        let at = sketch.rfind("}\n»").expect("the last brace");
+        let sketch = format!("{}«}}»\n", &sketch[..at]);
+        error("", "mismatched closing delimiter: `}`", &sketch)
+            .labels(&["mismatched closing delimiter", "unclosed delimiter"])
+    }
+
+    #[test]
+    fn a_bracket_closes_before_what_cannot_stand_in_it() {
+        for (line, wanted) in [
+            (
+                "let Some(far) = sonar.distance_cm‹(› else { continue };",
+                "let Some(far) = sonar.distance_cm() else { continue };",
+            ),
+            ("if board.button.is_pressed‹(› {\n}", "if board.button.is_pressed() {"),
+            ("let far = random‹(›6 + 1;", "let far = random(6 + 1);"),
+            (
+                "blink.set_ms‹(›if on { 120 } else { 500 };",
+                "blink.set_ms(if on { 120 } else { 500 });",
+            ),
+        ] {
+            assert_eq!(never_closed(line).lines(), [wanted], "{line}");
+        }
+        let arm = "match far {\n    Some‹(›near => {}\n    None => {}\n}";
+        assert_eq!(never_closed(arm).lines(), ["Some(near) => {}"]);
+        let last = "match far {\n    Some(near) => {}\n    None => println!‹(›\"nothing\",\n}";
+        assert_eq!(never_closed(last).lines(), ["None => println!(\"nothing\"),"]);
+        let call = "let mut keys = Keypad::new‹(›\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n;";
+        assert_eq!(never_closed(call).lines(), [");"]);
+    }
+
+    #[test]
+    fn a_mark_that_is_missing_is_found_on_its_own_line() {
+        let answer = "\nprintln!(\"no answer\");";
+        let further_on = |line: &str| {
+            let sketch = in_the_loop(&format!("{line}{answer}")).replace("answer", "«answer»");
+            error("", "prefix `answer` is unknown", &sketch)
+        };
+        for (line, wanted) in [
+            ("println!(\"far);", "println!(\"far\");"),
+            ("println!(far\");", "println!(\"far\");"),
+            ("if line.is(\"on) {\n}", "if line.is(\"on\") {"),
+            ("println!(\n    \"{} of {},\n    done,\n    all\n);", "\"{} of {}\","),
+            (
+                "let _ = write!(screen, {} s\", seconds);",
+                "let _ = write!(screen, \"{} s\", seconds);",
+            ),
+        ] {
+            assert_eq!(further_on(line).lines(), [wanted], "{line}");
+        }
+    }
+
+    #[test]
+    fn a_mark_goes_where_the_sketch_can_be_read_with_it() {
+        for (code, line, wanted) in [
+            (
+                "E0765",
+                "println!(\"it is {}, if far > 5 { \"far\" } else { «\"near\" });»",
+                "println!(\"it is {}\", if far > 5 { \"far\" } else { \"near\" });",
+            ),
+            (
+                "E0765",
+                "println!(\"{}\", if far > 5 { \"far off\" } else { «\"near by });»",
+                "println!(\"{}\", if far > 5 { \"far off\" } else { \"near by\" });",
+            ),
+            (
+                "E0768",
+                "println!(at «0x»{:02X}\", place);",
+                "println!(\"at 0x{:02X}\", place);",
+            ),
+        ] {
+            let slip = error(code, "unterminated double quote string", &in_the_loop(line));
+            assert_eq!(slip.lines(), [wanted], "{line}");
+        }
+    }
+
+    #[test]
+    fn a_thousand_has_no_comma_wherever_it_stands() {
+        for (code, message, line, wanted) in [
+            (
+                "E0308",
+                "mismatched types",
+                "let far = scale(5, «(0, 1,000)», (0, 180));",
+                "let far = scale(5, (0, 1000), (0, 180));",
+            ),
+            (
+                "E0605",
+                "non-primitive cast: `(u64, i32)` as `u32`",
+                "let far = «(milsec() / 1,000) as u32»;",
+                "let far = (milsec() / 1000) as u32;",
+            ),
+        ] {
+            assert_eq!(error(code, message, &in_the_loop(line)).lines(), [wanted]);
+        }
+        // Two numbers of a pair stay two.
+        let slip = error(
+            "E0308",
+            "mismatched types",
+            &in_the_loop("let far = scale(5, «(0,100)», (0, 180));"),
+        );
+        assert_ne!(slip.title(), "A number has no comma in it");
+    }
+
+    #[test]
+    fn a_bracket_too_many_and_one_of_the_wrong_kind_are_mended() {
+        let at_the_end = |lines: &str| {
+            let sketch = in_the_loop(lines) + "»";
+            let at = sketch.rfind("}\n»").expect("the last brace");
+            error(
+                "",
+                "unexpected closing delimiter: `}`",
+                &format!("{}«}}»\n", &sketch[..at]),
+            )
+        };
+        assert_eq!(at_the_end("wait_ms(500));").lines(), ["wait_ms(500);"]);
+        assert_eq!(at_the_end("count += 1; }\nwait_ms(5);").lines(), ["count += 1;"]);
+        let other = |line: &str| {
+            error("", "mismatched closing delimiter: `]`", &in_the_loop(line))
+                .labels(&["mismatched closing delimiter", "unclosed delimiter"])
+        };
+        assert_eq!(other("wait_ms‹(›500«]»;").lines(), ["wait_ms(500);"]);
+    }
+
+    #[test]
+    fn digits_are_told_from_the_letters_that_look_like_them() {
+        let slip = error(
+            "",
+            "invalid suffix `OO` for number literal",
+            &in_the_loop("wait_ms(«5OO»);"),
+        );
+        assert_eq!(slip.lines(), ["wait_ms(500);"]);
+        let sketch = in_the_loop("println!(‹\"{} s\"›, milsec() / 1,«000»);");
+        let slip =
+            error("", "argument never used", &sketch).labels(&["argument never used", "formatting specifier missing"]);
+        assert_eq!(slip.lines(), ["println!(\"{} s\", milsec() / 1000);"]);
+    }
+
+    #[test]
+    fn marks_of_c_become_places_where_a_value_has_none() {
+        let unused = |lines: &str| {
+            error("", "argument never used", &in_the_loop(lines))
+                .labels(&["argument never used", "formatting specifier missing"])
+        };
+        assert_eq!(
+            unused("println!(\n    ‹\"%d C, {} %\"›,\n    warm, «damp»\n);").lines(),
+            ["\"{} C, {} %\","]
+        );
+        // A percent sign that shows itself, and a value without a place.
+        assert_eq!(
+            unused("println!(\n    ‹\"{} % wet \"›,\n    damp, «dry»\n);").lines(),
+            ["\"{} % wet {}\","]
+        );
+    }
+
+    #[test]
+    fn a_print_that_is_a_letter_short_prints_a_line() {
+        for (typed, wanted) in [("printn", "println"), ("prntln", "println"), ("prinln", "println")] {
+            let message = format!("cannot find macro `{typed}` in this scope");
+            let slip = error("", &message, &in_the_loop(&format!("«{typed}»!(\"on\");")));
+            assert_eq!(slip.lines(), [format!("{wanted}!(\"on\");")]);
+        }
+    }
 
     #[test]
     fn whatever_prints_wants_a_text_first() {

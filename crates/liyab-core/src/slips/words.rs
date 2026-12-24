@@ -373,6 +373,56 @@ pub(super) const LET: Help = help(
     Some("names-for-values"),
 );
 
+/// Its title is made with the names: "`tone` is asked of `buzzer`, not of `board`".
+pub(super) const WORD_OF_ANOTHER: Help = help(
+    "This word belongs to another part",
+    "Each part has its own words, and only that part understands them. The Libraries list shows on every card what a part can do.",
+    &["Ask the part that has the word: `buzzer.tone(440, 200);`."],
+    Some("methods"),
+);
+
+pub(super) const MARK_MISSING: Help = help(
+    "A quotation mark is missing",
+    "A text begins and ends with `\"`. Where one of the two is missing, Rust takes the text for code and the code for text, from there to the next mark. So it stumbles over a word further on.",
+    &["Look for the line that has only one mark, and put in the other one."],
+    Some("text-on-a-chip"),
+);
+
+pub(super) const LETTER_IN_NUMBER: Help = help(
+    "A letter stands where a digit belongs",
+    "The letter `O` and the digit `0` look almost alike. Rust reads letters behind a number as the name of a type, and no type is called so.",
+    &["Write the number with digits alone: `500`."],
+    Some("numbers-have-sizes"),
+);
+
+pub(super) const NO_QUESTION_MARK: Help = help(
+    "This line looks at both cases itself, so it needs no `?`",
+    "`?` hands a failure on to whoever called the function, and nobody called `main`. A `match`, an `if let` and a `let ... else` deal with the missing value right where they stand.",
+    &["Take the `?` out."],
+    Some("option"),
+);
+
+pub(super) const GIVEN_BUT_NOT_MADE: Help = help(
+    "This name gets a value further down, but was never made",
+    "A name begins with `let`. In this sketch it is asked for and given a new value, and no line makes it. It has to be there before the first round, and it has to keep what it holds from one round to the next.",
+    &["Make it once, above the `loop`: `let mut was_on = false;`. The word `mut` says that it will change."],
+    Some("names-for-values"),
+);
+
+pub(super) const LOOP_IS_ONE_WORD: Help = help(
+    "Inside `main`, `loop` is one word and no function",
+    "Arduino calls a function named `loop` over and over. Rust has the word `loop` for that: what stands between its braces is done again and again, right where it stands.",
+    &["Write `loop {`."],
+    Some("choosing-and-repeating"),
+);
+
+pub(super) const BRACE_OPENS: Help = help(
+    "The brace that opens this block is missing",
+    "What belongs together stands between `{` and `}`. The one that closes is there, further down. Because nothing opened it, the compiler only sees one too many.",
+    &["Write `{` at the end of the line that begins the block."],
+    Some("choosing-and-repeating"),
+);
+
 pub(super) const LET_BEFORE_COUNTING: Help = help(
     "This name has no value yet that could change",
     "The line takes the old value and makes a new one of it. Nothing in the sketch gave the name its first value, so there is no old one to begin from.",
@@ -387,6 +437,13 @@ pub(super) const BOARD_MISSING: Help = help(
     "The board has not been started yet",
     "`board` is a name this sketch has to make itself. `Board::start()` sets the chip up and hands you the board: its light, its button and its pins.",
     &["Write `let mut board = Board::start();` as the first line of `main`, above the `loop`."],
+    Some("the-board"),
+);
+
+pub(super) const BOARD_WITHOUT_A_NAME: Help = help(
+    "The board was started, but has no name yet",
+    "`Board::start()` sets the chip up and hands you the board. Nothing keeps it here, so later lines have no word by which to ask it for its light, its button or its pins.",
+    &["Give it one where it is started: `let mut board = Board::start();`."],
     Some("the-board"),
 );
 
@@ -1976,10 +2033,230 @@ pub(super) const OWN_PANIC: Help = help(
     Some("panic"),
 );
 pub(super) const PIN_NOT_NUMBER: Help = help(
-    "A part takes a pin, not its number",
-    "The board hands out each of its pins once, so that two parts never pull at the same one. So a part is given the pin itself, and `board.pin(5)` is how you ask for it.",
-    &["Write `Servo::new(board.pin(5))`."],
+    "This wants the pin itself, not its number",
+    "`Pin` is a pin that the board has handed out. It is given to one place only, so that two parts never pull at the same pin. `board.pin(5)` is how you ask for it.",
+    &[
+        "Write `make_lamp(board.pin(5))`.",
+        "Or let the function take the number: `fn make_lamp(pin: u8) -> Light {`. Every part goes on a number too.",
+    ],
     Some("pins-by-number"),
+);
+
+pub(super) const PIN_WANTED: Help = help(
+    "A part goes on a pin: its name, or its number",
+    "A part of the libraries has to know which pin of the board it is connected to. `PIN_A` to `PIN_D` are names for free pins on every board, and each pin has a number, a whole one.",
+    &[
+        "Write the name: `Servo::new(PIN_A)`. Or the number: `Servo::new(5)`.",
+        "The Board tab shows which pins your board has, and what each can do.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const PIN_IN_CAPITALS: Help = help(
+    "The name of a pin is written in capitals",
+    "`PIN_A` is a fixed name for a number. Rust programmers write fixed names in capital letters, with `_` between the words, and for Rust `pin_a` and `PIN_A` are two different names.",
+    &["Write `Servo::new(PIN_A)`."],
+    Some("pins-by-number"),
+);
+
+pub(super) const PIN_IS_U8: Help = help(
+    "The number of a pin is a `u8`",
+    "A chip has fewer than 256 pins, so the libraries take their numbers as `u8`, the smallest of the whole numbers. Rust does not turn a `u32` or a `usize` into one by itself.",
+    &[
+        "Give the number that type where it gets its name: `const SERVO: u8 = 5;`.",
+        "Or turn it at this place: `pin as u8`.",
+    ],
+    Some("numbers-have-sizes"),
+);
+
+pub(super) const PIN_FOR_GOOD: Help = help(
+    "A part keeps its pin, so the pin is given, not lent",
+    "With `&` a pin is only lent for a moment. A part needs it for as long as it exists, so that nothing else can pull at the same pin.",
+    &[
+        "Hand over the pin itself, without `&`: `Servo::new(pin)`.",
+        "Let a function that makes a part take the pin itself too: `fn make_lamp(pin: Pin) -> Light {`.",
+    ],
+    Some("who-owns-the-pin"),
+);
+
+pub(super) const WHOLE_BOARD: Help = help(
+    "A part goes on one pin, not on the whole board",
+    "`board` stands for everything on it: the light, the button and all the pins. A part has to know which of the pins it is connected to.",
+    &[
+        "Write the name of a pin: `Servo::new(PIN_A)`. Or its number: `Servo::new(5)`.",
+        "The Board tab shows which pins your board has.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const PART_OF_THE_BOARD: Help = help(
+    "The board has made this one already",
+    "`Board::start()` sets up the light and the button that sit on the board. `board.led` and `board.button` are those parts themselves, ready to use, not the pins they sit on.",
+    &[
+        "Give it a name of its own: `let mut lamp = board.led;`.",
+        "Or use it as it is: `board.led.toggle();` and `board.button.is_pressed()`.",
+    ],
+    Some("the-board"),
+);
+
+pub(super) const PART_IS_NO_PIN: Help = help(
+    "This is a part itself, and a pin is wanted here",
+    "Each part sits on pins of its own and keeps them. It cannot be handed on in place of a pin.",
+    &["Write the pin the new part is connected to, by its name or its number: `Servo::new(PIN_B)`."],
+    Some("who-owns-the-pin"),
+);
+
+pub(super) const CHIPS_PIN: Help = help(
+    "The Liyab libraries take a pin by its number",
+    "`peripherals.GPIO5` is a pin as the chip's own crate hands it out. The Liyab libraries start the chip themselves and hold its pins, so a part is only told which one it goes on.",
+    &[
+        "Write the number: `Servo::new(5)`.",
+        "Take the line with `esp_hal::init` out: `Board::start()` has started the chip, and a second start stops the program.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const PINS_ONE_BY_ONE: Help = help(
+    "The pins are handed over one by one",
+    "This part has a place of its own for each of its pins, so that none is mixed up with another. A list or a pair in brackets counts as one value.",
+    &["Write them with commas between them: `Ultrasonic::new(PIN_A, PIN_B)`."],
+    Some("functions"),
+);
+
+pub(super) const PIN_IN_QUOTES: Help = help(
+    "A pin stands without quotation marks",
+    "What stands between quotation marks is a text. A part has to know which pin it goes on: `PIN_A` is the name of one, and `5` is the number of one.",
+    &["Write `Servo::new(PIN_A)`, or `Servo::new(5)`."],
+    Some("pins-by-number"),
+);
+
+pub(super) const LIST_IN_SQUARE_BRACKETS: Help = help(
+    "A list stands in square brackets",
+    "`[a, b, c, d]` is a list: values of one kind, one behind the other. A motor with four coils takes its pins as such a list, and a keypad takes two: its rows and its columns.",
+    &[
+        "Write `Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D])`.",
+        "A keypad: `Keypad::new([5, 6, 7, 8], [9, 10, 11, 12])`, first its rows, then its columns.",
+    ],
+    Some("tuples-and-arrays"),
+);
+
+pub(super) const LIST_OF_FOUR: Help = help(
+    "Four pins belong in this list",
+    "A stepper motor has four coils, and a keypad has four rows and four columns. Each of them hangs on a pin of its own, and the list names all four.",
+    &[
+        "Write all four, with commas between them: `[PIN_A, PIN_B, PIN_C, PIN_D]`.",
+        "A keypad with three columns gets a free pin as the fourth. Nothing is connected to it, so nothing is ever pressed there.",
+    ],
+    Some("tuples-and-arrays"),
+);
+
+pub(super) const FOUR_LETTERS: Help = help(
+    "The pins with a letter go from `PIN_A` to `PIN_D`",
+    "Every board has these four names for free pins, so that a sketch runs on each of them. Further pins are taken by their number, which differs from board to board.",
+    &["Look up a free pin in the Board tab and write its number: `Servo::new(5)`."],
+    Some("pins-by-number"),
+);
+
+/// Its title is made with the names: "`TRIG` and `ECHO` have no numbers yet".
+pub(super) const PIN_WITHOUT_NUMBER: Help = help(
+    "This pin has no number yet",
+    "A name stands for a pin once a line of the sketch says which one. No line does so here, and from the word alone Rust cannot tell where your wire is.",
+    &[
+        "Write `const SERVO: u8 = 5;` above `main`, with the number of your pin.",
+        "The number can also stand in the brackets by itself: `Servo::new(5)`.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const I2C_PINS: Help = help(
+    "The pins of the I2C bus are called `SDA` and `SCL`",
+    "Every board has two pins set aside for the parts that share their wires. The libraries name them in capital letters, so that one line works on all boards.",
+    &[
+        "Write `let bus = board.i2c(SDA, SCL);`.",
+        "If your parts hang on two other pins, write their numbers: `board.i2c(8, 9)`.",
+    ],
+    Some("many-parts-one-bus"),
+);
+
+/// Its title is made with the part: "This pin belongs to the `Light` that was made on it".
+pub(super) const PIN_IS_GONE: Help = help(
+    "This pin belongs to the part that was made on it",
+    "A part keeps its pin for as long as it exists, so that nothing else can pull at it. After the line that hands the pin over, the name of the pin holds nothing any more.",
+    &["Give each part a pin of its own: `Light::at(PIN_B)`."],
+    Some("who-owns-the-pin"),
+);
+
+pub(super) const ONE_PIN_FOR_EACH: Help = help(
+    "Each wire of a part needs a pin of its own",
+    "A pin is handed over for good. The first place in the brackets has it, so nothing is left for the second. And two wires on one pin would talk at the same time.",
+    &["One for each wire: `Ultrasonic::new(PIN_A, PIN_B)`."],
+    Some("pins-by-number"),
+);
+
+pub(super) const NUMBERS_IN_THE_LIST: Help = help(
+    "A pin cannot be taken out of a list, but its number can",
+    "The list would have a hole where the pin was, and Rust allows no holes. A number is copied when it is used, so a list of numbers stays whole, and a part takes the number as well.",
+    &["Keep the numbers in the list: `let pins = [5, 6, 7];`."],
+    Some("tuples-and-arrays"),
+);
+
+pub(super) const PART_MADE_EACH_ROUND: Help = help(
+    "The part is made anew in every round, and has its pin already",
+    "The first round hands the pin over for good, so for the second there is none left. A part is made once, and then used in every round.",
+    &["Move the line that makes it above the `loop`. Inside the loop its name is all you need."],
+    Some("who-owns-the-pin"),
+);
+
+/// Its title is made with the part: "`Oled` hangs on the I2C bus: `Oled::new(&bus)`".
+pub(super) const ON_THE_BUS: Help = help(
+    "This part hangs on the I2C bus: `Oled::new(&bus)`",
+    "A part on the bus has no pins of its own. It shares the two wires of the bus with others, so it only borrows the bus, and that is what the `&` says. What kind of part it is, the libraries know.",
+    &[
+        "Make the bus once: `let bus = board.i2c(SDA, SCL);`.",
+        "Then every part on it takes `&bus`: `Oled::new(&bus)`.",
+    ],
+    Some("many-parts-one-bus"),
+);
+
+pub(super) const BUS_IS_LENT: Help = help(
+    "The bus is lent to every part on it: `&bus`",
+    "Several parts share the two wires, so none of them may keep the bus for itself. With the `&` each one only borrows it. Without it the first part takes the bus along, and for the next one nothing is left.",
+    &["Write `&bus` wherever a part takes the bus: `Oled::new(&bus)`, `Bh1750::new(&bus)`."],
+    Some("many-parts-one-bus"),
+);
+
+pub(super) const BUS_WITHOUT_A_NAME: Help = help(
+    "The bus needs a name, or it is gone at the end of the line",
+    "What is made inside the brackets of a call lives only as long as that line. The part would borrow something that is no longer there. With a name of its own the bus stays, and other parts can share it.",
+    &[
+        "Make it above this line: `let bus = board.i2c(SDA, SCL);`.",
+        "Then lend it by its name: `Oled::new(&bus)`.",
+    ],
+    Some("many-parts-one-bus"),
+);
+
+pub(super) const SAME_WAY_IN_A_LIST: Help = help(
+    "The pins of a list are all written the same way",
+    "A list holds values of one kind. `board.pin(5)` is a pin that the board has handed out, and `5` is only the number of one. Both work, but not in one list.",
+    &["Write the names or the numbers alone: `[PIN_A, PIN_B, PIN_C, PIN_D]`."],
+    Some("tuples-and-arrays"),
+);
+
+pub(super) const NO_PIN_WITH_NUMBER: Help = help(
+    "No board has a pin with this number",
+    "Every pin of a chip has a number, from 0 up to 48 on the biggest one here. Which of them a board leads out to its edge differs from board to board.",
+    &["Look up yours in the Board tab and write its number: `Servo::new(5)`."],
+    Some("pins-by-number"),
+);
+
+pub(super) const NUMBER_IN_A_FUNCTION: Help = help(
+    "A function of your own takes the number: `pin: u8`",
+    "`PinOrNumber` is how the libraries themselves say that a part goes on a pin or on its number. Your own function needs only one of the two, and the number is the simpler one.",
+    &[
+        "Write `fn make_lamp(pin: u8) -> Light {`.",
+        "Or let it take the pin itself, `pin: Pin`, and call it with `make_lamp(board.pin(5))`.",
+    ],
+    Some("functions"),
 );
 
 pub(super) const PIN_BY_NUMBER: Help = help(
@@ -1990,6 +2267,13 @@ pub(super) const PIN_BY_NUMBER: Help = help(
         "`let button = board.input_pullup(5);` for a button between the pin and ground.",
         "`let mut knob = board.analog(ANALOG);` for a voltage.",
     ],
+    Some("pins-by-number"),
+);
+
+pub(super) const NUMBER_FOR_THE_BOARD: Help = help(
+    "The board takes the number of the pin, not the pin",
+    "`board.pin(5)` hands a pin out for good. Where the board sets a pin up itself, as with `board.output(5)` or `board.i2c(8, 9)`, it only wants to know which one, and a pin that was handed out before cannot be taken again.",
+    &["Write the number alone: `board.output(5)`, `board.i2c(8, 9)`."],
     Some("pins-by-number"),
 );
 
@@ -3094,8 +3378,16 @@ pub(super) const EVERY: &[Help] = &[
     SEVERAL_HOMES,
     OTHER_SCOPE,
     LET,
+    WORD_OF_ANOTHER,
+    MARK_MISSING,
+    LETTER_IN_NUMBER,
+    NO_QUESTION_MARK,
+    GIVEN_BUT_NOT_MADE,
+    LOOP_IS_ONE_WORD,
+    BRACE_OPENS,
     LET_BEFORE_COUNTING,
     BOARD_MISSING,
+    BOARD_WITHOUT_A_NAME,
     LIGHT_ON_THE_BOARD,
     BUTTON_ON_THE_BOARD,
     NO_NAME,
@@ -3144,7 +3436,33 @@ pub(super) const EVERY: &[Help] = &[
     OWN_TYPE_COMPARED,
     LINE_IS,
     PIN_NOT_NUMBER,
+    PIN_WANTED,
+    PIN_IN_CAPITALS,
+    PIN_IS_U8,
+    PIN_FOR_GOOD,
+    WHOLE_BOARD,
+    PART_OF_THE_BOARD,
+    PART_IS_NO_PIN,
+    CHIPS_PIN,
+    PINS_ONE_BY_ONE,
+    PIN_IN_QUOTES,
+    LIST_IN_SQUARE_BRACKETS,
+    LIST_OF_FOUR,
+    FOUR_LETTERS,
+    PIN_WITHOUT_NUMBER,
+    I2C_PINS,
+    PIN_IS_GONE,
+    ONE_PIN_FOR_EACH,
+    NUMBERS_IN_THE_LIST,
+    PART_MADE_EACH_ROUND,
+    ON_THE_BUS,
+    BUS_IS_LENT,
+    BUS_WITHOUT_A_NAME,
+    SAME_WAY_IN_A_LIST,
+    NO_PIN_WITH_NUMBER,
+    NUMBER_IN_A_FUNCTION,
     PIN_BY_NUMBER,
+    NUMBER_FOR_THE_BOARD,
     NO_SUCH_PIN,
     READY_ONCE_MADE,
     BOARD_START,

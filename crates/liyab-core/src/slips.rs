@@ -20,6 +20,7 @@
 mod asks;
 mod beginning;
 mod big_library;
+mod bus;
 #[cfg(test)]
 mod by_hand;
 mod calls;
@@ -28,6 +29,7 @@ mod kinds;
 mod lending;
 mod names;
 mod once;
+mod pins;
 mod shape;
 mod shelf;
 mod signs;
@@ -37,6 +39,7 @@ mod sums;
 mod takes;
 mod texts;
 mod things;
+mod unset;
 mod wants;
 pub(crate) mod words;
 mod written;
@@ -87,7 +90,23 @@ pub fn found(diagnostic: &Diagnostic, marks: &[Mark], known: &Known) -> Option<F
     if diagnostic.level != Level::Error {
         return None;
     }
-    let mut found = Slip::of(diagnostic, marks, known).found()?;
+    // Where the compiler cannot read a line, its proposal is a guess at one letter.
+    let theirs = diagnostic.fix.as_ref();
+    let leads_nowhere = theirs.is_some_and(|fix| !written::reads_further(fix, known));
+    let Some(mut found) = Slip::of(diagnostic, marks, known).found() else {
+        return leads_nowhere.then_some(Found {
+            help: None,
+            mend: Mend::Drop,
+        });
+    };
+    let is_no_help = match &found.mend {
+        Mend::Own(fix) => !written::reads_further(fix, known),
+        Mend::Keep => leads_nowhere,
+        Mend::Drop => false,
+    };
+    if is_no_help {
+        found.mend = Mend::Drop;
+    }
     found.mend = once::given_out_once(shape::below_the_first_lines(found.mend, known), known);
     if matches!(&found.mend, Mend::Own(fix) if !holds(fix, known)) {
         found.mend = Mend::Drop;
@@ -171,13 +190,19 @@ impl<'a> Slip<'a> {
         if let Some(found) = written::with_a_number(self) {
             return Some(found);
         }
+        if let Some(found) = shape::zeros_behind_a_comma(self).or_else(|| shape::a_mark_left_out(self)) {
+            return Some(found);
+        }
         let found = match self.code {
             "" | "E0463" | "E0601" | "E0758" | "E0762" | "E0763" | "E0765" => shape::found(self),
             "E0405" | "E0412" | "E0422" | "E0423" | "E0424" | "E0425" | "E0432" | "E0433" | "E0531" => {
                 names::found(self)
             }
             "E0308" => lending::from_a_list(self).or_else(|| kinds::found(self)),
-            "E0277" => signs::found(self).or_else(|| wants::found(self)),
+            "E0277" => pins::found(self)
+                .or_else(|| bus::found(self))
+                .or_else(|| signs::found(self))
+                .or_else(|| wants::found(self)),
             "E0368" | "E0369" | "E0600" => texts::repeated(self).or_else(|| signs::found(self)),
             "E0608" => texts::a_letter_by_its_number(self).or_else(|| asks::found(self)),
             "E0560" | "E0599" | "E0609" | "E0610" | "E0615" | "E0616" | "E0689" => asks::found(self),
@@ -277,8 +302,9 @@ impl<'a> Slip<'a> {
     /// long to be read in a sentence.
     fn line_after(&self, mend: &Mend) -> Option<String> {
         const READABLE: usize = 72;
+        let is_sound = |fix: &Fix| holds(fix, self.sheet.known) && written::reads_further(fix, self.sheet.known);
         let fix = match mend {
-            Mend::Own(fix) if holds(fix, self.sheet.known) => fix,
+            Mend::Own(fix) if is_sound(fix) => fix,
             Mend::Keep => self.fix?,
             _ => return None,
         };
@@ -336,6 +362,8 @@ impl<'a> Slip<'a> {
     /// The words about another language, and the line as it is written here.
     fn in_rust(&self, said: Said) -> Option<Found> {
         let line = said.line.map(|line| self.in_the_words_of_each(&line));
+        let line = line.map(|line| shape::as_it_is_used(self, &line).unwrap_or(line));
+        let line = line.map(|line| names::with_its_mut(&self.sheet, self.line, line));
         let mend = match line.as_deref() {
             Some("") => own(vec![self.sheet.line_out(self.line)], "This line is not needed here."),
             Some(line) if self.brings_only_what_is_there(line) => own(
@@ -428,7 +456,12 @@ impl<'a> Slip<'a> {
             bare.starts_with("use liyab::") && bare.ends_with(';')
         };
         let lines: Vec<usize> = (1..=self.sheet.count()).filter(of_the_libraries).collect();
-        let (first, others) = lines.split_first()?;
+        let Some((first, others)) = lines.split_first() else {
+            // Named only by its path: `liyab::BOARD`.
+            let line = self.sheet.use_line(project::KIT_LINE);
+            let mend = own(vec![line], "This line brings in all of Liyab's words.");
+            return say(words::PRELUDE, mend);
+        };
         let mut changes = vec![self.sheet.line_anew(*first, project::KIT_LINE)];
         changes.extend(others.iter().map(|line| self.sheet.line_out(*line)));
         say(
@@ -470,6 +503,15 @@ impl<'a> Slip<'a> {
         let (name, line) = self.sheet.board()?;
         let is_seen = line < self.line && self.sheet.function_of(line) == self.sheet.function_of(self.line);
         is_seen.then_some(name)
+    }
+
+    /// Whether the board is started before the place is reached, with a name for it or without:
+    /// further up, or in another function.
+    fn is_started(&self) -> bool {
+        let sheet = &self.sheet;
+        let starts_it = |line: &usize| sheet.bare(*line).contains("Board::start(");
+        let is_before = |line: usize| line < self.line || sheet.function_of(line) != sheet.function_of(self.line);
+        (1..=sheet.count()).filter(starts_it).any(is_before)
     }
 }
 

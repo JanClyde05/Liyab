@@ -115,7 +115,7 @@ The board: its light, its button, and its pins.
 | `board.led: Light` | The light on the board. Where a board has no light of its own, an LED you put on the pin `LED`. |
 | `board.button: Button` | The button on the board: the one marked BOOT on most. |
 | `Board::start() -> Board` | Starts the chip and hands over the board. Call it once, first thing in `main`. |
-| `board.pin(number: u8) -> Pin` | Takes a pin by its number. A pin can be taken once: two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once. |
+| `board.pin(number: u8) -> Pin` | Takes a pin by its number. A pin can be taken once: two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once. A part takes the number as well: `Servo::new(PIN_A)` is `Servo::new(board.pin(PIN_A))`. |
 | `board.output(number: u8) -> Pin` | A pin that drives its wire, low to begin with. |
 | `board.input(number: u8) -> Pin` | A pin that listens. |
 | `board.input_pullup(number: u8) -> Pin` | A pin that listens and is held high from inside the chip: for a button to ground. |
@@ -999,6 +999,11 @@ On a small board some names share a pin, and no example uses two names that shar
 of your own choice is taken by its number: `board.pin(4)`, `board.output(4)`,
 `board.analog(26)`. On an STM32 a pin has a letter and a number, and is written that way:
 `board.output(PA5)`.
+
+A part takes the number itself as well. `Servo::new(PIN_A)` and
+`Servo::new(board.pin(PIN_A))` do the same, so use the one you find easier to read. The board
+has to be started before the first part, with `Board::start()`, and one pin holds one part: the
+second part on the same pin stops the program and says which pin it is.
 
 ## 6. When a part says nothing
 

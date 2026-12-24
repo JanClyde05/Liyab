@@ -355,48 +355,161 @@ impl<'a> Sheet<'a> {
         })
     }
 
-    /// The first `loop` of `main` that begins above a line.
-    fn loop_above(&self, line: usize) -> Option<usize> {
-        let (first, last) = self.main()?;
-        (first + 1..line.min(last + 1)).find(|number| {
-            let code = self.bare(*number).trim_start();
-            code.strip_prefix("loop").is_some_and(|rest| !rest.starts_with(joins))
-        })
+    /// The word that a line repeats things with: `loop`, `while` or `for`, behind a label or not.
+    pub(super) fn repeats(&self, line: usize) -> Option<&'static str> {
+        let code = self.line(line).trim_start();
+        let labelled = code.strip_prefix('\'').and_then(|code| code.split_once(':'));
+        let code = match labelled {
+            Some((label, code)) if is_a_name(label.trim_end()) => code.trim_start(),
+            _ => self.bare(line).trim_start(),
+        };
+        let begins = |word: &&str| code.strip_prefix(*word).is_some_and(|rest| !rest.starts_with(joins));
+        ["loop", "while", "for"].into_iter().find(begins)
     }
 
-    /// The `loop` of `main` that a line stands in.
+    /// Every `loop`, `while` and `for` of `main` that a line stands in, the outermost first.
+    pub(super) fn loops_around(&self, line: usize) -> Vec<usize> {
+        let Some((first, _)) = self.main() else {
+            return Vec::new();
+        };
+        let is_around = |number: &usize| self.repeats(*number).is_some() && line <= self.last_of(*number);
+        (first + 1..line).filter(is_around).collect()
+    }
+
+    /// The outermost of them.
     pub(super) fn loop_around(&self, line: usize) -> Option<usize> {
-        self.loop_above(line).filter(|first| line <= self.last_of(*first))
+        self.loops_around(line).first().copied()
     }
 
-    /// Lines that make something once, put in above the `loop` of `main`, or above the line
-    /// itself when that stands before the `loop`. Whoever writes them may call the board `board`
-    /// or by the name it has in the sketch.
-    ///
-    /// Nothing when the line is not in `main`, or when the lines need the board and it is not
-    /// started above them.
-    pub(super) fn above_the_loop(&self, line: usize, made: &[String]) -> Option<Change> {
+    /// Where `above_the_loop` puts its lines, in words.
+    pub(super) fn above_what(&self, line: usize) -> &'static str {
+        let is_in_main = self.main().is_some_and(|(first, last)| first < line && line <= last);
+        match self.loop_around(line).and_then(|around| self.repeats(around)) {
+            Some("while") => "above the `while`",
+            Some("for") => "above the `for`",
+            None if is_in_main => "above this line",
+            _ => "above the `loop`",
+        }
+    }
+
+    /// Whether a name gets its value anew inside a block that repeats: with a `let` between the
+    /// two lines, or from a `for` around the lower one.
+    pub(super) fn is_made_inside(&self, name: &str, around: usize, line: usize) -> bool {
+        let by_a_let = self
+            .made(name, line.saturating_sub(1))
+            .is_some_and(|made| made.word == "let" && made.line >= around);
+        let by_a_for = |number: usize| {
+            let code = self.bare(number);
+            let pattern = code.split_once("for ").and_then(|(_, code)| code.split_once(" in "));
+            number >= around
+                && self.repeats(number) == Some("for")
+                && pattern.is_some_and(|(pattern, _)| names_in(pattern).iter().any(|made| made == name))
+        };
+        by_a_let || self.loops_around(line).into_iter().any(by_a_for)
+    }
+
+    /// The first line of the statement of `main` that a line is part of: that of the `loop` for
+    /// all that stands in it.
+    fn statement_around(&self, main: usize, line: usize) -> usize {
+        let mut open = 0usize;
+        let mut begins = main + 1;
+        let mut is_over = false;
+        for number in main..=line {
+            let code = self.bare(number).trim();
+            if code.is_empty() {
+                continue;
+            }
+            // `else` and `.unwrap()` go on with what stands above them.
+            let goes_on = code.starts_with('.') || code.starts_with("else");
+            if open == 1 && is_over && !goes_on {
+                begins = number;
+                is_over = false;
+            }
+            for letter in code.chars() {
+                match letter {
+                    '{' | '(' | '[' => open += 1,
+                    '}' | ')' | ']' => open = open.saturating_sub(1),
+                    _ => {}
+                }
+            }
+            // The brace is that of `main` itself.
+            is_over |= open == 1 && code.ends_with([';', '}', '{']);
+        }
+        begins
+    }
+
+    /// The first line of the statement that a line is part of, in whichever block it stands.
+    pub(super) fn statement_of(&self, line: usize) -> usize {
+        let goes_on = |above: &usize| {
+            let code = self.bare(*above).trim();
+            !code.is_empty() && !code.ends_with([';', '{', '}'])
+        };
+        let above = (1..line).rev().take_while(goes_on).count();
+        line - above
+    }
+
+    /// Where lines go in above a statement: above the remark that belongs to it, and above the
+    /// empty line before that, so that they stand with what is made there already.
+    pub(super) fn room_above(&self, statement: usize) -> usize {
+        let is_a_remark = |line: usize| self.bare(line).trim().is_empty() && !self.line(line).trim().is_empty();
+        let mut place = statement;
+        while place > 1 && is_a_remark(place - 1) {
+            place -= 1;
+            // `*/` ends a remark over a few lines, and an empty line may be one of them.
+            let is_its_end = |line: usize| self.line(line).contains("*/") && !self.line(line).contains("/*");
+            if is_its_end(place) {
+                place = (1..place)
+                    .rev()
+                    .find(|line| self.line(*line).contains("/*"))
+                    .unwrap_or(place);
+            }
+        }
+        while place > 1 && self.line(place - 1).trim().is_empty() {
+            place -= 1;
+        }
+        place
+    }
+
+    /// Where a line goes in that makes something once: above the `loop` of `main`, or above the
+    /// line itself when that stands before the `loop`. With the place, the spaces such a line
+    /// begins with. Nothing when the line is not in `main`.
+    fn place_above_the_loop(&self, line: usize) -> Option<(usize, &'a str)> {
         let (first, last) = self.main()?;
         if line <= first || line > last {
             return None;
         }
-        let place = self.loop_above(line).unwrap_or(line);
+        let statement = self.statement_around(first, line);
+        Some((self.room_above(statement), set_in_of(self.line(statement))))
+    }
+
+    /// Lines put in there as they are. Whether the board they ask is started above them is for
+    /// the caller to know.
+    pub(super) fn right_above_the_loop(&self, line: usize, made: &[String]) -> Option<Change> {
+        let (place, set_in) = self.place_above_the_loop(line)?;
+        let lines: Vec<String> = made.iter().map(|text| format!("{set_in}{text}")).collect();
+        Some(self.before_line(place, &lines.join("\n")))
+    }
+
+    /// The same for lines that may ask the board for something. Whoever writes them may call it
+    /// `board` or by the name it has in the sketch. Nothing when it is not started above them.
+    pub(super) fn above_the_loop(&self, line: usize, made: &[String]) -> Option<Change> {
         let board = self.board();
         let its_name = board.as_ref().map_or("board", |(name, _)| name.as_str());
         let is_asked = |text: &String| ["board", its_name].iter().any(|name| is_asked_of(text, name));
-        let mut lines = made.to_vec();
-        if made.iter().any(is_asked) {
-            let (name, started) = board?;
-            if !(first..place).contains(&started) {
-                return None;
-            }
-            for text in &mut lines {
-                *text = with_another_name(text, "board", &name);
-            }
+        if !made.iter().any(is_asked) {
+            return self.right_above_the_loop(line, made);
         }
-        let set_in = set_in_of(self.line(place));
-        let text: Vec<String> = lines.iter().map(|text| format!("{set_in}{text}")).collect();
-        Some(self.before_line(place, &text.join("\n")))
+        let (name, started) = board?;
+        let (first, _) = self.main()?;
+        let (place, _) = self.place_above_the_loop(line)?;
+        if !(first..place).contains(&started) {
+            return None;
+        }
+        let lines: Vec<String> = made
+            .iter()
+            .map(|text| with_another_name(text, "board", &name))
+            .collect();
+        self.right_above_the_loop(line, &lines)
     }
 
     /// Where a name is made: the nearest place above a line, and for a constant any place.
@@ -410,6 +523,42 @@ impl<'a> Sheet<'a> {
                     .filter(|made| matches!(made.word, "const" | "static"))
             }))
             .next()
+    }
+
+    /// The names that a line binds with a pattern: `weather` in `Some(weather) => {`, in
+    /// `if let Some(weather) = ... {`, in `for weather in ... {` and in `|weather|`.
+    fn bound_on(&self, line: usize) -> Vec<String> {
+        let bare = self.bare(line);
+        let mut patterns: Vec<&str> = Vec::new();
+        patterns.extend(bare.split_once("=>").map(|(pattern, _)| pattern));
+        let behind_let = bare.split_once("let ").and_then(|(_, code)| code.split_once(" = "));
+        patterns.extend(behind_let.map(|(pattern, _)| pattern));
+        let behind_for = bare.split_once("for ").and_then(|(_, code)| code.split_once(" in "));
+        patterns.extend(behind_for.map(|(pattern, _)| pattern));
+        if let [_, pattern, _] = bare.split('|').collect::<Vec<&str>>()[..] {
+            patterns.push(pattern);
+        }
+        let begins_small = |name: &String| name.starts_with(|letter: char| letter.is_lowercase());
+        let names = patterns.into_iter().flat_map(names_in);
+        names
+            .filter(|name| begins_small(name) && name != "mut" && name != "ref")
+            .collect()
+    }
+
+    /// Whether a name stands for a thing on a line: made further up, or taken out of something by a
+    /// pattern.
+    pub(super) fn holds(&self, name: &str, line: usize) -> bool {
+        let is_made = self
+            .made(name, line)
+            .is_some_and(|made| made.line < line && self.reaches(made.line, line));
+        // In `if let Some(far) = near {}` the name is gone at the end of the line.
+        let goes_on = |number: usize| {
+            let bare = self.bare(number).trim();
+            bare.starts_with("let ") || bare.ends_with(['{', '(', '['])
+        };
+        let is_seen = |number: &usize| *number == line || goes_on(*number) && self.reaches(*number, line);
+        let mut lines = (1..=line).filter(is_seen);
+        is_made || lines.any(|number| self.bound_on(number).iter().any(|bound| bound == name))
     }
 
     /// Every place in the sketch where a name is made.
@@ -500,8 +649,8 @@ impl<'a> Sheet<'a> {
                 }
             }
             if begins_a_function(bare) {
-                let taken = bare.find('(').and_then(|at| bracketed(&bare[at..]));
-                for one in taken.map_or_else(Vec::new, |(inside, _)| arguments(&inside)) {
+                let taken = bare.find('(').and_then(|at| bracketed_bare(&bare[at..]));
+                for one in taken.map_or_else(Vec::new, |(inside, _)| arguments_bare(&inside)) {
                     let Some((name, of)) = one.split_once(':') else {
                         continue;
                     };
@@ -1023,7 +1172,7 @@ pub(super) fn places_of(bare: &str, name: &str) -> Vec<usize> {
 }
 
 /// Whether something is asked of a name in a line: `board.pin(5)`.
-fn is_asked_of(line: &str, name: &str) -> bool {
+pub(super) fn is_asked_of(line: &str, name: &str) -> bool {
     let bare = bare(line);
     let long = name.chars().count();
     places_of(&bare, name)
@@ -1140,7 +1289,17 @@ pub(super) fn open_text(line: &str) -> Option<usize> {
 
 /// What stands in the brackets a text begins with, and how many letters they take with it.
 pub(super) fn bracketed(text: &str) -> Option<(String, usize)> {
-    let code: Vec<char> = bare(text).chars().collect();
+    bracketed_by(text, &bare(text))
+}
+
+/// The same for letters that are bare already. A text is a row of marks in them, and an odd one would
+/// be read as the beginning of another if they were bared once more.
+pub(super) fn bracketed_bare(code: &str) -> Option<(String, usize)> {
+    bracketed_by(code, code)
+}
+
+fn bracketed_by(text: &str, code: &str) -> Option<(String, usize)> {
+    let code: Vec<char> = code.chars().collect();
     if !matches!(code.first(), Some('(' | '[' | '{')) {
         return None;
     }
@@ -1162,9 +1321,18 @@ pub(super) fn bracketed(text: &str) -> Option<(String, usize)> {
 
 /// What stands between the commas of a call.
 pub(super) fn arguments(inside: &str) -> Vec<String> {
+    arguments_by(inside, &bare(inside))
+}
+
+/// The same for letters that are bare already.
+pub(super) fn arguments_bare(code: &str) -> Vec<String> {
+    arguments_by(code, code)
+}
+
+fn arguments_by(inside: &str, code: &str) -> Vec<String> {
     let mut all = vec![String::new()];
     let mut open = 0usize;
-    for (letter, code) in inside.chars().zip(bare(inside).chars()) {
+    for (letter, code) in inside.chars().zip(code.chars()) {
         match code {
             '(' | '[' | '{' => open += 1,
             ')' | ']' | '}' => open = open.saturating_sub(1),
@@ -1604,6 +1772,62 @@ fn main() -> ! {
         assert!(Sheet::of(&known).above_the_loop(13, &free).is_some());
     }
 
+    /// The sketch with `new;` put in for the line on which `here` stands.
+    fn with_a_new_line(sketch: &str) -> String {
+        let known = Known::of(sketch);
+        let sheet = Sheet::of(&known);
+        let (line, _) = sheet.places_of("here").pop().expect("a place");
+        let change = sheet.right_above_the_loop(line, &["new;".to_string()]);
+        put_in(sketch, vec![change.expect("a place above it")])
+    }
+
+    #[test]
+    fn a_line_goes_above_whatever_repeats_and_above_its_remark() {
+        for (body, wanted) in [
+            ("    a;\n    while true {\n        here;\n    }\n", "    a;\n    new;\n    while true {\n"),
+            (
+                "    a;\n    'outer: loop {\n        here;\n    }\n",
+                "    a;\n    new;\n    'outer: loop {\n",
+            ),
+            // The `for` stands before the `loop`, and it is the one the place is in.
+            (
+                "    for x in 0..3 {\n        here;\n    }\n    loop {}\n",
+                "    new;\n    for x in 0..3 {\n",
+            ),
+            (
+                "    a;\n\n    // Again and again.\n    loop {\n        here;\n    }\n",
+                "    a;\n    new;\n\n    // Again and again.\n    loop {\n",
+            ),
+            (
+                "    a;\n    /* Again\n       and again. */\n    loop {\n        here;\n    }\n",
+                "    a;\n    new;\n    /* Again\n",
+            ),
+            // The frame of a new sketch.
+            (
+                "    // Put your setup code here.\n\n    loop {\n        // Put your main code here.\n        here;\n    }\n",
+                "    // Put your setup code here.\n    new;\n\n    loop {\n",
+            ),
+            // Before the `loop` it is the statement itself, from its first line.
+            (
+                "    a;\n    let b = c(\n        here,\n    );\n    loop {}\n",
+                "    a;\n    new;\n    let b = c(\n",
+            ),
+        ] {
+            let after = with_a_new_line(&format!("fn main() -> ! {{\n{body}}}\n"));
+            assert!(after.contains(wanted), "{after}");
+        }
+    }
+
+    #[test]
+    fn the_first_line_of_a_statement_is_found_in_any_block() {
+        let sketch = "fn f() {\n    a;\n    let b = c(\n        d,\n    );\n    if e {\n        // Why.\n        g\n            .h();\n    }\n}\n";
+        let known = Known::of(sketch);
+        let sheet = Sheet::of(&known);
+        for (line, first) in [(2, 2), (3, 3), (4, 3), (6, 6), (8, 8), (9, 8)] {
+            assert_eq!(sheet.statement_of(line), first, "line {line}");
+        }
+    }
+
     #[test]
     fn a_use_line_goes_where_such_lines_stand() {
         for (sketch, anew) in [
@@ -1733,6 +1957,15 @@ fn main() -> ! {
         assert_eq!(bracketed("1"), None);
         assert_eq!(arguments("1, f(2, 3), \"a, b\""), ["1", "f(2, 3)", "\"a, b\""]);
         assert_eq!(arguments("  "), Vec::<String>::new());
+        // In bare letters a text is a row of marks. One with an odd number of them hides nothing.
+        for text in ["\"on\"", "\"far\"", "\"near by, and so on\"", "\"\""] {
+            let call = format!("({text}, PIN_A, f({text})) + 3");
+            let code = bare(&call);
+            let (inside, taken) = bracketed_bare(&code).expect("the brackets close");
+            assert_eq!(taken, call.chars().count() - " + 3".len());
+            assert_eq!(arguments_bare(&inside).len(), 3, "{text}");
+            assert_eq!(arguments_bare(&inside)[1], "PIN_A", "{text}");
+        }
         assert_eq!(plain_type("&mut liyab::Light"), "Light");
         assert_eq!(plain_type("Option<Weather>"), "Option");
     }

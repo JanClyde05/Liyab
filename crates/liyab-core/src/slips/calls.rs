@@ -183,6 +183,8 @@ const CALLS: &[Call] = &[
             "is_set_low",
             "read",
             "get",
+            "getState",
+            "get_state",
             "state",
             "down",
         ],
@@ -210,6 +212,8 @@ const CALLS: &[Call] = &[
         &[
             "read",
             "get",
+            "getValue",
+            "get_value",
             "value",
             "read_value",
             "raw",

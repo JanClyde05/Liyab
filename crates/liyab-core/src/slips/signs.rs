@@ -7,7 +7,9 @@
 //! multiplied, and of `a * b < 2.5` the whole of `a * b` that is compared.
 
 use super::kinds::*;
-use super::sketch::{arguments, bracket_around, is_a_name, is_one_piece, names_in, value_before, value_behind};
+use super::sketch::{
+    arguments, arguments_bare, bracket_around, is_a_name, is_one_piece, names_in, value_before, value_behind,
+};
 use super::sums::{self, Sum};
 use super::*;
 use crate::elsewhere::{kept, kept_steps};
@@ -888,7 +890,7 @@ impl<'s, 'a> Sides<'s, 'a> {
         if !behind.starts_with([',', ')']) || !before.trim_end().ends_with(['(', ',']) {
             return None;
         }
-        let place = arguments(&format!("{}x", cut(&bare, open + 1, from)))
+        let place = arguments_bare(&format!("{}x", cut(&bare, open + 1, from)))
             .len()
             .checked_sub(1)?;
         let called = cut(&bare, 1, open);
@@ -1024,7 +1026,14 @@ fn below_zero(slip: &Slip, value: &str, kind: &str) -> Option<Found> {
                 try_this: kept_steps(vec![kept(step)]),
                 ..words::NO_MINUS
             };
-            return say(help, Mend::Drop);
+            // `wait_ms(-500)`: nobody waits backwards. Where a servo turns, the sign may mean a side.
+            let marked = slip.marked();
+            let number = marked
+                .strip_prefix('-')
+                .map(str::trim)
+                .filter(|number| whole_of(number).is_some());
+            let change = number.filter(|_| word != "turn_to").map(|number| slip.at_mark(number));
+            return say(help, own_if(change, "The same number, without the minus."));
         }
     }
     let is_shown_or_new = before.contains("println!(") || made.is_some_and(|made| !made.contains(':'));

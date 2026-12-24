@@ -123,6 +123,14 @@ pub fn read<R: Send>(text: &str, work: impl FnOnce(&syn::File) -> R + Send) -> O
     with_room(|| syn::parse_file(text).ok().map(|file| work(&file)))?
 }
 
+/// Reads a file of Liyab's own as Rust, however long it is. The limits above are for what
+/// somebody else may have written. A file of the libraries is what it was when Liyab was built:
+/// long, and nowhere deep. On 24 December 2026 `parts.rs` grew past `LONGEST` by 262 bytes, and
+/// Peek and the list of suggestions knew no part any more, without a word.
+pub fn read_our_own<R: Send>(text: &str, work: impl FnOnce(&syn::File) -> R + Send) -> Option<R> {
+    with_room(|| syn::parse_file(text).ok().map(|file| work(&file)))?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

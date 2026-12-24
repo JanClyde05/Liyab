@@ -9624,10 +9624,10 @@
   "alike": 0.992
  },
  "ask/word-board-pin": {
-  "mark": "e8c415621a1080eb84c7",
-  "heard": "takes a pin by its number. A pin can be taken once. Two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once.",
+  "mark": "9e3e094434856848e899",
+  "heard": "takes a pin by its number. A pin can be taken once. Two parts on one pin is a mistake in the wiring or in the program, and it is better to hear of it at once. A part takes the number as well. Servo new pin is servo new board pin pin A.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.997
  },
  "ask/word-board-output": {
   "mark": "ea9dd0fab573a93e20fb",

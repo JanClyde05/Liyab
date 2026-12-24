@@ -1,7 +1,7 @@
 //! What a function is handed: a copy, the thing itself, or a loan of it. And the copies that a
 //! `for` hands out of a list.
 
-use super::sketch::{arguments, bracket_around, bracketed, is_a_name, names_in, places_of, value_before};
+use super::sketch::{arguments_bare, bracket_around, bracketed_bare, is_a_name, names_in, places_of, value_before};
 use super::takes::{beginnings, made_to_change};
 use super::*;
 
@@ -26,8 +26,8 @@ impl Given {
     fn of(sheet: &Sheet, line: usize, function: &str, which: usize) -> Option<Given> {
         let bare = sheet.bare(line);
         let open = places_of(bare, function).first()? + function.chars().count();
-        let (inside, taken) = bracketed(&cut(bare, open, usize::MAX))?;
-        let all = arguments(&inside);
+        let (inside, taken) = bracketed_bare(&cut(bare, open, usize::MAX))?;
+        let all = arguments_bare(&inside);
         let written = all.get(which)?;
         let (name, kind) = written.split_once(':')?;
         let name = name.trim();
@@ -119,6 +119,85 @@ impl Given {
     }
 }
 
+/// `Light::at(spot)` for the second time, `spot.high()` after a part was made on it: a part keeps
+/// its pin.
+pub(super) fn a_pin_that_is_gone(slip: &Slip) -> Option<Found> {
+    let kind = slip.mark_saying("move occurs because")?.label.split('`').nth(3)?;
+    let mark = slip.mark_saying("value moved here")?;
+    if super::kinds::thing_of(slip, kind) != Some("Pin") {
+        return None;
+    }
+    let its_word = pins::leg(&slip.sheet, mark.line, mark.column)?.word;
+    let owner = its_word.owner.as_str();
+    if mark.label.contains("previous iteration") {
+        return say(words::PART_MADE_EACH_ROUND, Mend::Drop);
+    }
+    let another = pins::leg(&slip.sheet, slip.line, slip.column);
+    let between = cut(slip.sheet.bare(slip.line), mark.end_column, slip.column);
+    if another.is_some() && mark.line == slip.line && !between.contains("::") {
+        return say(pins::a_pin_for_each(its_word, words::ONE_PIN_FOR_EACH), Mend::Drop);
+    }
+    // The name behind the `let` of the first part.
+    let line = slip.sheet.bare(mark.line);
+    let made = line.split_once("let ").and_then(|(_, made)| made.split_once('='));
+    let part = made.map(|(name, _)| name.trim().trim_start_matches("mut ").trim());
+    let part = part.filter(|name| is_a_name(name));
+    let title = sketch::titled(
+        format!("This pin belongs to the `{owner}` that was made on it"),
+        words::PIN_IS_GONE.title,
+    );
+    // `relay.high()` once `lamp` was made on it is `lamp.on()`.
+    let asked = calls::Asked::of(&slip.behind());
+    let is_there = |part: &&str| {
+        slip.sheet
+            .things_of(owner, slip.line)
+            .iter()
+            .any(|(name, _)| name == part)
+    };
+    if let (Some(part), Some(asked)) = (part.filter(is_there), &asked) {
+        if calls::does(owner, &asked.word).is_some() || calls::in_its_words(owner, asked).is_some() {
+            let change = things::asked_of(slip, part, owner, Some(asked));
+            let help = Help {
+                title,
+                ..words::PIN_IS_GONE
+            };
+            let mend = own(vec![change], "The part has the pin now, so it is the one to ask.");
+            return say_with_line(slip, help, mend);
+        }
+    }
+    let mut steps = Vec::new();
+    if let Some(leg) = &another {
+        let other = things::free_pins(slip, false, 1, |_| true).map_or("6".to_string(), |pins| pins.concat());
+        if super::pins::pins_of(leg.word) == [1] {
+            steps.push(format!(
+                "Give this one a pin of its own: `{}::{}({other})`.",
+                leg.word.owner, leg.word.name
+            ));
+        } else {
+            steps.push(format!("Give this one pins of its own, such as `{other}`."));
+        }
+    }
+    if let Some(part) = part {
+        steps.push(if another.is_some() {
+            format!("If both are meant to be one and the same, `{part}` is there already: use that.")
+        } else {
+            format!("Ask the part that has it: `{part}`. Its card in the Libraries list shows its words.")
+        });
+    }
+    let help = Help {
+        title,
+        ..words::PIN_IS_GONE
+    };
+    if steps.is_empty() {
+        return say(help, Mend::Drop);
+    }
+    let help = Help {
+        try_this: kept_steps(steps.into_iter().map(kept).collect()),
+        ..help
+    };
+    say(help, Mend::Drop)
+}
+
 /// A value handed to a function in one round of the loop, and gone in the next.
 pub(super) fn given_away(slip: &Slip) -> Option<Found> {
     let sheet = &slip.sheet;
@@ -160,9 +239,9 @@ pub(super) fn changes_a_copy(slip: &Slip) -> Option<Found> {
     let header = sheet.bare(line);
     let function = names_in(header).into_iter().skip_while(|word| word != "fn").nth(1)?;
     let open = places_of(header, &function).first()? + function.chars().count();
-    let (inside, _) = bracketed(&cut(header, open, usize::MAX))?;
+    let (inside, _) = bracketed_bare(&cut(header, open, usize::MAX))?;
     let is_it = |one: &String| names_in(one).first().is_some_and(|first| first == name);
-    let which = arguments(&inside).iter().position(is_it)?;
+    let which = arguments_bare(&inside).iter().position(is_it)?;
     let given = Given::of(sheet, line, &function, which)?;
     if header.contains("->") {
         return None;
@@ -178,7 +257,7 @@ pub(super) fn changes_a_copy(slip: &Slip) -> Option<Found> {
         // Used in any other way it is a copy on purpose.
         let mut behind = bare.trim_start().strip_prefix(name)?;
         if behind.starts_with('[') {
-            let long: usize = behind.chars().take(bracketed(behind)?.1).map(char::len_utf8).sum();
+            let long: usize = behind.chars().take(bracketed_bare(behind)?.1).map(char::len_utf8).sum();
             behind = &behind[long..];
         } else if let Some(rest) = behind.strip_prefix('.') {
             behind = rest.trim_start_matches(|letter: char| letter.is_alphanumeric() || letter == '_');
@@ -272,8 +351,8 @@ fn the_pair_turned(slip: &Slip) -> Option<Found> {
     let line = (1..slip.line).rev().find(is_around)?;
     let bare = sheet.bare(line);
     let open = bare.chars().position(|letter| letter == '(')? + 1;
-    let (inside, taken) = bracketed(&cut(bare, open, usize::MAX))?;
-    let [first, second] = <[String; 2]>::try_from(arguments(&inside)).ok()?;
+    let (inside, taken) = bracketed_bare(&cut(bare, open, usize::MAX))?;
+    let [first, second] = <[String; 2]>::try_from(arguments_bare(&inside)).ok()?;
     if first != name || !is_a_name(&second) {
         return None;
     }
@@ -377,4 +456,70 @@ pub(super) fn texts_held(sheet: &Sheet) -> Vec<Change> {
         changes.push(sheet.change(line, column, column, put));
     }
     changes
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::by_hand::{error, in_main, in_the_loop, ByHand};
+
+    const GONE: &str = "move occurs because `spot` has type `liyab::Pin`, which does not implement the `Copy` trait";
+
+    /// `spot` is made, handed over and wanted once more, in this order.
+    fn wanted_again(lines: &str) -> ByHand {
+        let lines: String = lines.lines().map(|line| format!("    {line}\n")).collect();
+        let sketch = in_main(&format!("    let ‹spot› = board.pin(5);\n{lines}    loop {{}}\n"));
+        error("E0382", "use of moved value: `spot`", &sketch).labels(&[
+            "value used here after move",
+            GONE,
+            "value moved here",
+        ])
+    }
+
+    fn steps(slip: &ByHand) -> String {
+        let help = slip.found().and_then(|found| found.help).expect("words");
+        help.try_this.join("\n")
+    }
+
+    #[test]
+    fn a_pin_stays_with_the_part_that_was_made_on_it() {
+        // Two parts: the second needs a pin of its own, and which one that is, is not known.
+        let slip = wanted_again("let mut lamp = Light::at(‹spot›);\nlet mut door = Button::at(«spot»);");
+        assert_eq!(slip.title(), "This pin belongs to the `Light` that was made on it");
+        assert!(steps(&slip).contains("`Button::at(PIN_B)`"), "{}", steps(&slip));
+        assert!(steps(&slip).contains("`lamp` is there already"), "{}", steps(&slip));
+        assert!(slip.lines().is_empty(), "{:?}", slip.lines());
+        // The pin itself: what is asked of it, the part can do.
+        let slip = wanted_again("let mut lamp = Light::at(‹spot›);\n«spot».high();");
+        assert_eq!(slip.lines(), ["lamp.on();"]);
+        // A servo is turned, and knows no high.
+        let slip = wanted_again("let mut servo = Servo::new(‹spot›);\n«spot».high();");
+        assert!(slip.lines().is_empty(), "{:?}", slip.lines());
+        assert!(steps(&slip).contains("`servo`"), "{}", steps(&slip));
+    }
+
+    #[test]
+    fn two_wires_of_a_part_do_not_share_a_pin() {
+        let slip = wanted_again("let mut far = Ultrasonic::new(‹spot›, «spot»);");
+        assert_eq!(slip.title(), "Each wire of a part needs a pin of its own");
+        assert!(
+            steps(&slip).contains("`Ultrasonic::new(PIN_A, PIN_B)`"),
+            "{}",
+            steps(&slip)
+        );
+        // Two calls on one line are two parts.
+        let slip = wanted_again("let lamps = [Light::at(‹spot›), Light::at(«spot»)];");
+        assert_eq!(slip.title(), "This pin belongs to the `Light` that was made on it");
+    }
+
+    #[test]
+    fn a_part_that_is_made_in_every_round_is_told_from_two_parts() {
+        let sketch = in_the_loop("let mut lamp = Light::at(«spot»);")
+            .replace("    loop {", "    let ‹spot› = board.pin(5);\n    loop {");
+        let slip = error("E0382", "use of moved value: `spot`", &sketch)
+            .labels(&["value moved here, in previous iteration of loop", GONE]);
+        assert_eq!(
+            slip.title(),
+            "The part is made anew in every round, and has its pin already"
+        );
+    }
 }

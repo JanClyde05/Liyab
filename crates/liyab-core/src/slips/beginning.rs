@@ -1,7 +1,7 @@
 //! The lines every sketch begins with: the mark above `main`, the line of `main` itself, and
 //! what is brought along from elsewhere: `setup` and `loop`, `return`, `exit`.
 
-use super::sketch::{bracketed, names_in, set_in_of};
+use super::sketch::{bracketed, bracketed_bare, names_in, set_in_of};
 use super::written::RUST;
 use super::*;
 
@@ -97,7 +97,7 @@ fn the_board_comes_inside(slip: &Slip) -> Option<Found> {
     let (line, _) = sheet.main()?;
     let bare = sheet.bare(line);
     let behind = &bare[bare.find("fn main")? + "fn main".len()..];
-    let (inside, _) = bracketed(behind.trim_start())?;
+    let (inside, _) = bracketed_bare(behind.trim_start())?;
     if inside.trim().is_empty() || !bare.trim_end().ends_with('{') {
         return None;
     }
@@ -268,6 +268,19 @@ fn a_remark_left_open(slip: &Slip) -> Option<Found> {
     )
 }
 
+/// Whether a line is a whole sentence, with a colon or a point in it. Code has other signs.
+fn is_a_sentence(line: &str) -> bool {
+    line.split_whitespace().count() >= 6
+        && !line.contains([
+            '(', ')', '{', '}', '[', ']', ';', '=', '"', '<', '>', '/', '*', '+', '|', '&',
+        ])
+}
+
+/// A sentence without its two slashes. The words in it, such as `and`, are no slips of their own.
+pub(super) fn a_sentence(slip: &Slip) -> Option<Found> {
+    is_a_sentence(slip.source.trim()).then(|| words_alone(slip)).flatten()
+}
+
 /// A line of plain words that was meant as a remark: `My first sketch`.
 pub(super) fn words_alone(slip: &Slip) -> Option<Found> {
     const TELLS_TO_DO: [&str; 25] = [
@@ -293,10 +306,15 @@ pub(super) fn words_alone(slip: &Slip) -> Option<Found> {
     };
     let fewest = if is_outside { 2 } else { 3 };
     let begins_with_a_letter = first.starts_with(|letter: char| letter.is_alphabetic());
-    if here.len() < fewest || !here.iter().all(is_plain) || !begins_with_a_letter || is_code {
+    let is_a_sentence = is_a_sentence(line);
+    // `Use the inner one.`: with a capital at its beginning and a point at its end it tells people.
+    let begins_large = first.starts_with(|letter: char| letter.is_uppercase());
+    let is_for_people = is_a_sentence && begins_large && slip.source.trim_end().ends_with('.');
+    let is_code = is_code && !is_for_people;
+    if here.len() < fewest || !(is_a_sentence || here.iter().all(is_plain)) || !begins_with_a_letter || is_code {
         return None;
     }
-    if !is_outside && here.iter().any(belongs_to_code) {
+    if !is_outside && !is_a_sentence && here.iter().any(belongs_to_code) {
         return None;
     }
     let from = set_in_of(slip.source).chars().count() + 1;
@@ -312,6 +330,7 @@ pub(super) fn nowhere_to_return(slip: &Slip) -> Option<Found> {
         return None;
     }
     let mend = match sheet.loop_around(slip.line) {
+        Some(line) if sheet.repeats(line) != Some("loop") => Mend::Drop,
         Some(line) if repeats_inside(sheet, line, slip) => Mend::Drop,
         Some(_) => own(vec![slip.at_mark("continue")], "On to the next round of the `loop`."),
         None => {

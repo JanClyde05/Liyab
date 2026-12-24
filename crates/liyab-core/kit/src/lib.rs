@@ -66,6 +66,8 @@ pub mod prelude {
 pub const BOARD: &str = board::NAME;
 
 static STARTED: Mutex<Cell<bool>> = Mutex::new(Cell::new(false));
+/// The pins that are in use, one bit for each number.
+static TAKEN: Mutex<Cell<u64>> = Mutex::new(Cell::new(0));
 static SEED: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
 
 /// A number with one digit after the point, kept as a whole number of tenths: 23.4 is
@@ -342,6 +344,72 @@ impl Pin {
     }
 }
 
+/// The pin a part goes on: its number, or a pin you already took from the board.
+///
+/// `Servo::new(PIN_A)` and `Servo::new(board.pin(PIN_A))` do the same. The board has to be
+/// started first, and a pin can be taken once.
+#[diagnostic::on_unimplemented(
+    message = "a part goes on a pin, and `{Self}` is neither a pin nor the number of one",
+    label = "a pin's number goes here, like `PIN_A`",
+    note = "the number of a pin is a `u8`"
+)]
+pub trait PinOrNumber {
+    /// The pin itself, for the part that asked for it.
+    #[doc(hidden)]
+    #[track_caller]
+    fn taken(self) -> Pin;
+}
+
+impl PinOrNumber for Pin {
+    fn taken(self) -> Pin {
+        self
+    }
+}
+
+impl PinOrNumber for u8 {
+    #[track_caller]
+    fn taken(self) -> Pin {
+        take(self)
+    }
+}
+
+/// The pins a part with four wires goes on.
+#[track_caller]
+pub(crate) fn four(pins: [impl PinOrNumber; 4]) -> [Pin; 4] {
+    let [first, second, third, fourth] = pins;
+    [first.taken(), second.taken(), third.taken(), fourth.taken()]
+}
+
+/// The place of a pin among those that are in use. Nothing for a number no chip has.
+fn place_of(number: u8) -> u64 {
+    1_u64.checked_shl(u32::from(number)).unwrap_or(0)
+}
+
+/// Writes down that a pin is in use, and stops the program if it was already.
+#[track_caller]
+fn claim(number: u8) {
+    let before = critical_section::with(|cs| {
+        let taken = TAKEN.borrow(cs);
+        taken.replace(taken.get() | place_of(number))
+    });
+    if before & place_of(number) != 0 {
+        panic!("Pin {} is already in use by another part of the program.", number);
+    }
+}
+
+/// Takes a pin by its number, for the board's own words and for the parts.
+#[track_caller]
+fn take(number: u8) -> Pin {
+    if !critical_section::with(|cs| STARTED.borrow(cs).get()) {
+        panic!("The board was not started. Write `let mut board = Board::start();` before the first part.");
+    }
+    if !board::PINS.contains(&number) {
+        panic!("The {} has no pin {} for a program to use.", board::NAME, number);
+    }
+    claim(number);
+    Pin::take(number)
+}
+
 /// A light: the one on the board, or an LED of your own on a pin. On a board whose
 /// light is a colored one, it can show colors.
 pub struct Light {
@@ -354,7 +422,9 @@ pub struct Light {
 
 impl Light {
     /// An LED of your own: from the pin, through a resistor of 220 to 1000 ohm, to ground.
-    pub fn at(mut pin: Pin) -> Light {
+    #[track_caller]
+    pub fn at(pin: impl PinOrNumber) -> Light {
+        let mut pin = pin.taken();
         pin.low();
         pin.as_output();
         Light { plain: Some(pin), low_is_on: false, pixel: None, lit: false, color: (40, 12, 0) }
@@ -432,7 +502,9 @@ pub struct Button {
 impl Button {
     /// A button of your own, from the pin to ground. The pin is held high from inside the
     /// chip, so it reads low while the button is down, and no resistor is needed.
-    pub fn at(mut pin: Pin) -> Button {
+    #[track_caller]
+    pub fn at(pin: impl PinOrNumber) -> Button {
+        let mut pin = pin.taken();
         pin.as_input_pullup();
         Button { pin: Some(pin), was_down: false }
     }
@@ -652,7 +724,8 @@ pub struct Board {
     pub led: Light,
     /// The button on the board: the one marked BOOT on most.
     pub button: Button,
-    taken: u64,
+    /// Nothing but `start` makes a board.
+    _started: (),
 }
 
 impl Board {
@@ -673,19 +746,21 @@ impl Board {
                 color: (40, 12, 0),
             },
             button: Button { pin: None, was_down: false },
-            taken: 0,
+            _started: (),
         };
         if board::LED_IS_PIXEL {
             board.led.pixel = pixel;
-            board.taken |= 1 << board::LED;
+            claim(board::LED);
         } else if board::HAS_LED {
-            let mut pin = board.claim(board::LED);
+            claim(board::LED);
+            let mut pin = Pin::take(board::LED);
             pin.set(board::LED_LIT_WHEN_LOW);
             pin.as_output();
             board.led.plain = Some(pin);
         }
         if board::BUTTON_IS_A_PIN {
-            let mut pin = board.claim(board::BUTTON);
+            claim(board::BUTTON);
+            let mut pin = Pin::take(board::BUTTON);
             pin.as_input_pullup();
             board.button.pin = Some(pin);
         }
@@ -693,24 +768,12 @@ impl Board {
         board
     }
 
-    /// Takes a pin that is known to be there.
-    #[track_caller]
-    fn claim(&mut self, number: u8) -> Pin {
-        if self.taken & (1 << number) != 0 {
-            panic!("Pin {} is already in use by another part of the program.", number);
-        }
-        self.taken |= 1 << number;
-        Pin::take(number)
-    }
-
     /// Takes a pin by its number. A pin can be taken once: two parts on one pin is a
     /// mistake in the wiring or in the program, and it is better to hear of it at once.
+    /// A part takes the number as well: `Servo::new(PIN_A)` is `Servo::new(board.pin(PIN_A))`.
     #[track_caller]
     pub fn pin(&mut self, number: u8) -> Pin {
-        if !board::PINS.contains(&number) {
-            panic!("The {} has no pin {} for a program to use.", board::NAME, number);
-        }
-        self.claim(number)
+        take(number)
     }
 
     /// A pin that drives its wire, low to begin with.
@@ -740,12 +803,13 @@ impl Board {
     /// A pin that measures a voltage. Only some pins of a chip can.
     #[track_caller]
     pub fn analog(&mut self, number: u8) -> Analog {
-        if self.taken & (1 << number) != 0 {
+        let in_use = critical_section::with(|cs| TAKEN.borrow(cs).get()) & place_of(number) != 0;
+        if in_use {
             panic!("Pin {} is already in use by another part of the program.", number);
         }
         match sys::RawAnalog::take(number) {
             Some(raw) => {
-                self.taken |= 1 << number;
+                claim(number);
                 Analog { raw }
             }
             None => panic!("Pin {} of this board cannot measure a voltage.", number),
@@ -766,8 +830,28 @@ mod tests {
 
     use std::format;
 
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+    use std::string::String;
+
     use super::*;
-    use crate::parts::{Bh1750, Ds3231};
+    use crate::parts::{Bh1750, Buzzer, Ds3231, Keypad, Servo, Stepper, Ultrasonic};
+
+    /// A board that was started, without the light and the button that `start` puts on pins.
+    fn a_board() -> Board {
+        critical_section::with(|cs| STARTED.borrow(cs).set(true));
+        Board { led: Light::at(Pin::take(63)), button: Button::at(Pin::take(62)), _started: () }
+    }
+
+    /// The words a program stops with.
+    fn stopped_with<T>(what: impl FnOnce() -> T) -> String {
+        let Err(stop) = catch_unwind(AssertUnwindSafe(what)) else {
+            panic!("it went on where it had to stop");
+        };
+        match stop.downcast::<String>() {
+            Ok(words) => *words,
+            Err(stop) => String::from(*stop.downcast::<&str>().unwrap()),
+        }
+    }
 
     #[test]
     fn tenths_print_with_one_digit_after_the_point() {
@@ -884,18 +968,53 @@ mod tests {
 
     #[test]
     fn a_pin_is_handed_out_once() {
-        // The board of these tests has the pins 0 to 29.
-        let mut board = Board { led: Light::at(Pin::take(63)), button: Button::at(Pin::take(62)), taken: 0 };
-        let _first = board.pin(4);
-        let again = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| board.pin(4)));
-        assert!(again.is_err(), "the same pin was handed out twice");
-        let missing = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| board.pin(40)));
-        assert!(missing.is_err(), "a pin the board does not have was handed out");
+        // The board of these tests has the pins 0 to 29. The table of pins in use is one for
+        // the whole program, so each test keeps to pins of its own.
+        let mut board = a_board();
+        let _first = board.pin(6);
+        assert_eq!(stopped_with(|| board.pin(6)), "Pin 6 is already in use by another part of the program.");
+        assert_eq!(
+            stopped_with(|| board.pin(40)),
+            "The board of the tests has no pin 40 for a program to use."
+        );
+        assert_eq!(
+            stopped_with(|| board.pin(200)),
+            "The board of the tests has no pin 200 for a program to use."
+        );
+        // A pin that measures is in use like any other, and a number no chip has is no pin.
+        let _knob = board.analog(26);
+        assert_eq!(stopped_with(|| board.pin(26)), "Pin 26 is already in use by another part of the program.");
+        assert_eq!(stopped_with(|| board.analog(26)), "Pin 26 is already in use by another part of the program.");
+        assert_eq!((place_of(63), place_of(64), place_of(255)), (1 << 63, 0, 0));
+    }
+
+    #[test]
+    fn a_part_takes_the_number_of_a_pin_or_the_pin() {
+        let mut board = a_board();
+        let _by_number = Servo::new(10);
+        let _by_name = Buzzer::new(crate::pins::MOSI);
+        let _by_pin = Servo::new(board.pin(12));
+        for number in [10, 11, 12] {
+            assert_eq!(
+                stopped_with(|| Light::at(number)),
+                format!("Pin {number} is already in use by another part of the program.")
+            );
+        }
+        assert_eq!(
+            stopped_with(|| Button::at(77)),
+            "The board of the tests has no pin 77 for a program to use."
+        );
+        // Several at once: all numbers, or all pins, or one of each.
+        let _distance = Ultrasonic::new(13, board.pin(14));
+        let _motor = Stepper::new([15, 16, 17, 18]);
+        let _keys = Keypad::new([board.pin(19), board.pin(20), board.pin(21), board.pin(22)], [0, 1, 2, 3]);
+        assert_eq!(stopped_with(|| board.pin(18)), "Pin 18 is already in use by another part of the program.");
+        assert_eq!(stopped_with(|| board.pin(3)), "Pin 3 is already in use by another part of the program.");
     }
 
     #[test]
     fn nobody_answers_on_a_bus_with_nothing_on_it() {
-        let mut board = Board { led: Light::at(Pin::take(63)), button: Button::at(Pin::take(62)), taken: 0 };
+        let mut board = a_board();
         let bus = board.i2c(4, 5);
         // On the pins of these tests a wire reads what was last written to it, so the
         // "heard" bit is never pulled low: no part is there.

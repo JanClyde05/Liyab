@@ -36,10 +36,30 @@ fn each_argument(slip: &Slip) -> Option<Found> {
     }
     let is_all_of_it = said.len() == wrong().count() && said.iter().all(|one| matches!(one.mend, Mend::Own(_)));
     let mend = if is_all_of_it { own(changes, says) } else { Mend::Drop };
-    match first.help {
-        Some(help) => say_with_line(slip, help, mend),
-        None => only(mend),
+    let Some(help) = first.help else {
+        return only(mend);
+    };
+    // The first of them wrote its own line into its words. Here every line counts.
+    let lines: Vec<String> = match &mend {
+        Mend::Own(fix) => fix
+            .shown(slip.sheet.known.text())
+            .into_iter()
+            .map(|(_, line)| line)
+            .collect(),
+        _ => Vec::new(),
+    };
+    let lines: Vec<String> = lines.iter().map(|line| line.trim().to_string()).collect();
+    let can_be_read = |line: &String| is_readable(line) && !line.contains('`');
+    if (2..=3).contains(&lines.len()) && lines.iter().all(can_be_read) {
+        let mut steps = help.try_this.to_vec();
+        steps[0] = kept(format!("Write {}.", things::in_a_row(&lines)));
+        let help = Help {
+            try_this: kept_steps(steps),
+            ..help
+        };
+        return say(help, mend);
     }
+    say_with_line(slip, help, mend)
 }
 
 fn at_one_place(slip: &Slip) -> Option<Found> {
@@ -53,8 +73,11 @@ fn at_one_place(slip: &Slip) -> Option<Found> {
         because: because(slip),
     };
     // Each looks for one kind of slip, and the first that finds its own speaks.
-    let rules: [&dyn Fn() -> Option<Found>; 20] = [
+    let rules: [&dyn Fn() -> Option<Found>; 23] = [
         &|| takes::a_constants_name(slip),
+        &|| pins::for_the_board(slip, wanted, found),
+        &|| pins::a_list_wanted(slip, found),
+        &|| pins::both_in_a_list(slip, wanted, found),
         &|| in_another_language(slip),
         &|| kinds.a_range_to_random(),
         &|| kinds.one_of_a_list_by_chance(),
@@ -1613,6 +1636,15 @@ impl<'a> Kinds<'_, 'a> {
         let value = self.value();
         if size_of(self.wanted).is_none() || size_of(self.found).is_none() {
             return None;
+        }
+        // `board.output(5u32)`: a number without a kind is of the one that is wanted.
+        let alone = pins::without_its_kind(&value);
+        if alone != value && whole_of(alone).is_some_and(|number| holds_number(self.wanted, number)) {
+            let mend = own(
+                vec![slip.at_mark(alone)],
+                "Without a kind behind it, the number is of the one that is wanted here.",
+            );
+            return say_with_line(slip, words::TWO_SIZES, mend);
         }
         if let Because::Written(mark) = self.because {
             let is_a_time = ["milsec(", "microsec("].iter().any(|clock| value.contains(clock));

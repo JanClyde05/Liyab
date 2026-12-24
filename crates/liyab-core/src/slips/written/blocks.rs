@@ -77,9 +77,74 @@ fn words_for(line: &Written, mark: usize) -> Help {
 
 /// Whether a line begins a block and no brace opens it.
 pub(super) fn begins_without_a_brace(slip: &Slip, line: usize) -> bool {
-    Written::of(slip, &slip.sheet, line).is_some_and(|line| {
-        line.is_one_of(line.head(), &HEADS) && line.opens() == line.count() && !line.a_brace_follows()
-    })
+    Written::of(slip, &slip.sheet, line).is_some_and(|line| lacks_its_brace(&line))
+}
+
+/// The same for a line that is read already. Beside those that begin with the word, it is the
+/// `else` at the end of a `let`, and a `match` whose value is kept.
+fn lacks_its_brace(line: &Written) -> bool {
+    let last = line.count() - 1;
+    let ends_with_else = |at: usize| line.is_one_of(at, &["else"]);
+    let is_a_match = line.find(0, line.count(), |word| word == "match").is_some();
+    // A case of a `match` whose lines stand below it.
+    let next = next_code(line.sheet, line.line).map_or("", |next| line.sheet.bare(next));
+    let is_a_case = line.word(last) == "=>" && margin_of(next) > margin_of(line.sheet.bare(line.line));
+    let begins_one = line.is_one_of(line.head(), &HEADS)
+        || ends_with_else(last)
+        || last > 0 && line.word(last) == ":" && ends_with_else(last - 1)
+        || is_a_match
+        || is_a_case;
+    begins_one && line.word(last) != "{" && line.opens() == line.count() && !line.a_brace_follows()
+}
+
+/// `match count` and `let Some(far) = sonar.distance_cm() else:`. The block ends with its brace
+/// further down, and only the one that opens it is missing.
+pub(super) fn brace_left_out(line: &Written) -> Option<Anew> {
+    let last = line.count() - 1;
+    let has_a_colon = line.word(last) == ":";
+    // `fn main() -> !` ends with a sign that is a type.
+    let is_a_function = line.is_one_of(line.head(), &FUNCTIONS);
+    let may_end_there =
+        line.ends_a_value(last) || line.is_one_of(last, &["else", "loop"]) || line.word(last) == "=>" || is_a_function;
+    let has_one = (0..line.count()).any(|at| line.word(at) == "{");
+    if has_one || !lacks_its_brace(line) || !has_a_colon && !may_end_there {
+        return None;
+    }
+    let put = match has_a_colon {
+        true if line.stands_apart(last) => line.put(last, last + 1, "{"),
+        true => line.put(last, last + 1, " {"),
+        false => line.behind(last, " {"),
+    };
+    let help = if has_a_colon {
+        elsewhere::COLON
+    } else {
+        words::BRACE_OPENS
+    };
+    several(
+        line,
+        help,
+        vec![put],
+        "The brace that opens the block stands there now.",
+    )
+}
+
+/// `void loop() {` and `fn loop() {` inside `main`: here it is one word that repeats what stands
+/// between its braces.
+pub(super) fn loop_by_itself(line: &Written) -> Option<Anew> {
+    let head = line.head();
+    let from_c = line.is_one_of(head, &["void", "fn", "def"]);
+    let at = head + usize::from(from_c);
+    let is_it = line.word(at) == "loop" && line.word(at + 1) == "(" && line.word(at + 2) == ")";
+    if !is_it || line.stands_in().is_none() {
+        return None;
+    }
+    let put = line.put(head, at + 3, "loop");
+    several(
+        line,
+        words::LOOP_IS_ONE_WORD,
+        vec![put],
+        "The word alone begins what is repeated.",
+    )
 }
 
 // ------------------------------------------------------------------------ blocks held by their margin

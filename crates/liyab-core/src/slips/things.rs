@@ -9,7 +9,7 @@
 //! when one kind of thing fits; otherwise the words name what could be meant.
 
 use super::calls::{self, Asked};
-use super::sketch::{self, arguments, bracketed, is_a_name, set_in_of, titled};
+use super::sketch::{self, arguments, arguments_bare, bracketed, bracketed_bare, is_a_name, set_in_of, titled};
 use super::*;
 use crate::boards::{self, Board};
 use crate::elsewhere::{handle_of, kept, kept_steps, maker_of, PARTS};
@@ -87,7 +87,8 @@ const NO_PINS: [&str; 36] = [
 ];
 
 /// Names students give to things that the libraries are not looked for under.
-const SPOKEN: [(&str, &[&str]); 2] = [
+const SPOKEN: [(&str, &[&str]); 3] = [
+    ("Light", &["red", "yellow", "green", "blue", "white", "orange"]),
     (
         "Analog",
         &["pot", "ldr", "photoresistor", "moisture", "mic", "joystick"],
@@ -106,7 +107,7 @@ const LEGS: [(&str, &[&str]); 6] = [
 ];
 
 /// No chip here has a pin of a higher number.
-const LAST_PIN: u8 = 48;
+pub(super) const LAST_PIN: u8 = 48;
 
 /// What a thing is called in the sketch, and of which kind it is.
 pub(super) type Thing = (String, &'static str);
@@ -125,7 +126,8 @@ pub(super) fn found(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Fo
     if name == "board" {
         return the_board(slip);
     }
-    a_pin_by_name(slip, name, asked)
+    let a_pin = asked.is_none().then(|| unset::found(slip, name)).flatten();
+    a_pin
         .or_else(|| the_boards_own(slip, name, asked?))
         .or_else(|| not_made_yet(slip, name, asked))
 }
@@ -176,7 +178,7 @@ pub(super) fn kind_of(value: &str) -> Option<&'static str> {
 // ------------------------------------------------------------------------- what is there
 
 /// What the sketch has of these kinds at the place of the error.
-fn things(slip: &Slip, kinds: &[&'static str]) -> Vec<Thing> {
+pub(super) fn things(slip: &Slip, kinds: &[&'static str]) -> Vec<Thing> {
     let of_a_kind = |kind: &&'static str| {
         let kind = *kind;
         slip.sheet
@@ -189,7 +191,7 @@ fn things(slip: &Slip, kinds: &[&'static str]) -> Vec<Thing> {
 }
 
 /// The things of the libraries that have this word: `Pin` and `Light` for `toggle`.
-fn owners_of(word: &str) -> Vec<&'static str> {
+pub(super) fn owners_of(word: &str) -> Vec<&'static str> {
     let mut owners: Vec<&'static str> = Vec::new();
     for known in kit_guide::named(word) {
         let library = KIT_LIBRARIES.iter().find(|library| library.word == known.owner);
@@ -286,43 +288,132 @@ pub(super) fn the_board(slip: &Slip) -> Option<Found> {
     if sheet.function_of(started) != sheet.function_of(slip.line) {
         return say(handed_over(slip, "board", "&mut Board", "&mut board"), Mend::Drop);
     }
-    if started < slip.line && sheet.bare(started).trim() == "Board::start();" {
-        let line = format!("{}let mut board = Board::start();", set_in_of(sheet.line(started)));
-        let change = sheet.line_anew(started, &line);
-        return say(
-            words::BOARD_MISSING,
-            own(vec![change], "What it gives back needs a name."),
-        );
+    if let Some(change) = named_where_it_is_started(slip) {
+        const SAYS: &str = "What it gives back needs a name.";
+        if slip.marked() != "Board" {
+            return say(words::BOARD_WITHOUT_A_NAME, own(vec![change], SAYS));
+        }
+        // `Board.pin(5)`: the name begins small.
+        let mut steps = words::BOARD_WITHOUT_A_NAME.try_this.to_vec();
+        steps.push("Then ask it by that name, which begins small: `board`.");
+        let help = Help {
+            try_this: kept_steps(steps),
+            ..words::BOARD_WITHOUT_A_NAME
+        };
+        return say(help, own(vec![change, slip.at_mark("board")], SAYS));
     }
     say(words::BOARD_MISSING, Mend::Drop)
 }
 
 /// The line that starts the board, as the first one of `main`.
 fn started_first(slip: &Slip) -> Mend {
-    let sheet = &slip.sheet;
-    let Some((first, _)) = sheet.main().filter(|_| is_in_main(slip)) else {
-        return Mend::Drop;
+    own_if(
+        first_in_main(slip, STARTS_IT_NAMED),
+        "The first line of every program: it sets the chip up.",
+    )
+}
+
+/// The line that starts the board of a sketch whose parts take their pins by number.
+const STARTS_IT: &str = "Board::start();";
+
+/// The one for a sketch that asks the board for something.
+const STARTS_IT_NAMED: &str = "let mut board = Board::start();";
+
+/// The line of `main` that starts the board without a name for it. For a slip in `main` one
+/// above it.
+fn nameless_start(slip: &Slip) -> Option<usize> {
+    let (first, last) = slip.sheet.main()?;
+    let last = if is_in_main(slip) { slip.line - 1 } else { last };
+    (first + 1..=last).find(|line| slip.sheet.bare(*line).trim() == STARTS_IT)
+}
+
+/// The change that gives the board its name on that line. A remark behind it stays.
+fn named_where_it_is_started(slip: &Slip) -> Option<Change> {
+    let line = nameless_start(slip)?;
+    let column = set_in_of(slip.sheet.line(line)).chars().count() + 1;
+    let name = STARTS_IT_NAMED.strip_suffix(STARTS_IT)?;
+    Some(slip.sheet.change(line, column, column, name))
+}
+
+/// The line that has to stand before these: it starts the board, with a name for it when they
+/// ask it for something. Nothing when the sketch has such a line, or runs without the board.
+fn its_start(slip: &Slip, lines: &[String]) -> Option<&'static str> {
+    slip.sheet.main()?;
+    let has_a_name = if is_in_main(slip) {
+        slip.board().is_some()
+    } else {
+        slip.sheet.board().is_some()
     };
-    if !sheet.bare(first).trim_end().ends_with('{') {
-        return Mend::Drop;
+    if has_a_name || slip.is_written_with_the_chips_crate() {
+        return None;
     }
-    let line = format!("{}    let mut board = Board::start();", set_in_of(sheet.line(first)));
-    let change = sheet.before_line(first + 1, &line);
-    own(vec![change], "The first line of every program: it sets the chip up.")
+    let is_asked = lines.iter().any(|line| sketch::is_asked_of(line, "board"));
+    let is_started = slip.sheet.has("Board::start(");
+    match (is_asked, is_started) {
+        (true, true) => nameless_start(slip).map(|_| STARTS_IT_NAMED),
+        (true, false) => Some(STARTS_IT_NAMED),
+        (false, true) => None,
+        (false, false) => Some(STARTS_IT),
+    }
+}
+
+/// These lines, behind the one that starts the board when they need it.
+pub(super) fn with_its_start(slip: &Slip, mut lines: Vec<String>) -> Vec<String> {
+    if let Some(start) = its_start(slip, &lines) {
+        lines.insert(0, start.to_string());
+    }
+    lines
+}
+
+/// The steps for lines that make something: `begins` says what they are for, "Make it".
+pub(super) fn said_in_steps(slip: &Slip, begins: &str, lines: &[String]) -> Vec<String> {
+    let place = if is_in_main(slip) {
+        slip.sheet.above_what(slip.line)
+    } else {
+        "in `main`, above the `loop`"
+    };
+    let says = |lines: &[String]| format!("{begins} {place}: {}.", in_a_row(lines));
+    match lines.split_first() {
+        Some((start, others)) if start == STARTS_IT_NAMED && nameless_start(slip).is_some() => vec![
+            format!("Give the board a name where it is started: `{start}`."),
+            says(others),
+        ],
+        _ => vec![says(lines)],
+    }
+}
+
+/// The change that puts a line in as the first one of `main`. Nothing for a slip in another
+/// function.
+fn first_in_main(slip: &Slip, line: &str) -> Option<Change> {
+    let sheet = &slip.sheet;
+    let (first, _) = sheet.main().filter(|_| is_in_main(slip))?;
+    if !sheet.bare(first).trim_end().ends_with('{') {
+        return None;
+    }
+    let line = format!("{}    {line}", set_in_of(sheet.line(first)));
+    Some(sheet.before_line(first + 1, &line))
 }
 
 /// The words for a thing that lives in another function, with the first line of this one as it
 /// is when the thing is handed to it.
 pub(super) fn handed_over(slip: &Slip, name: &str, kind: &str, lent: &str) -> Help {
+    match steps_to_hand_it_over(slip, name, kind, lent) {
+        Some(steps) => Help {
+            try_this: kept_steps(steps.into_iter().map(kept).collect()),
+            ..words::OTHER_FUNCTION
+        },
+        None => words::OTHER_FUNCTION,
+    }
+}
+
+/// The two steps for that. Nothing when the function's first line is not one to show.
+fn steps_to_hand_it_over(slip: &Slip, name: &str, kind: &str, lent: &str) -> Option<Vec<String>> {
     /// A first line longer than this is no easy reading in a step.
     const LONGEST: usize = 100;
-    let first = slip.sheet.function_of(slip.line);
-    let first = first.map_or("", |line| slip.sheet.bare(line).trim());
-    let Some((function, takes, behind)) = head_of(first) else {
-        return words::OTHER_FUNCTION;
-    };
+    let first = slip.sheet.bare(slip.sheet.function_of(slip.line)?).trim();
+    let (function, takes, behind) = head_of(first)?;
     if function == "main" || first.chars().count() > LONGEST {
-        return words::OTHER_FUNCTION;
+        return None;
     }
     let (head, call) = if takes.trim().is_empty() {
         (
@@ -335,10 +426,7 @@ pub(super) fn handed_over(slip: &Slip, name: &str, kind: &str, lent: &str) -> He
             format!("Where it is called, hand it in as well: `{lent}`."),
         )
     };
-    Help {
-        try_this: kept_steps(vec![kept(format!("Let the function take it: `{head}`.")), kept(call)]),
-        ..words::OTHER_FUNCTION
-    }
+    Some(vec![format!("Let the function take it: `{head}`."), call])
 }
 
 /// A function's first line in parts: its name, what it takes, and what follows the brackets.
@@ -381,9 +469,15 @@ fn the_boards_own(slip: &Slip, name: &str, asked: &Asked) -> Option<Found> {
             name.to_lowercase(),
             as_a_pin(slip, &pin)
         );
+        let made = if slip.board().is_some() {
+            made
+        } else {
+            names::by_its_number(&made)
+        };
+        let place = slip.sheet.above_what(slip.line);
         let steps = vec![
             kept(format!("For the one on the board write `{its_own}.{written}`.")),
-            kept(format!("For one of your own on that pin, above the `loop`: `{made}`.")),
+            kept(format!("For one of your own on that pin, {place}: `{made}`.")),
         ];
         let help = Help {
             try_this: kept_steps(steps),
@@ -446,7 +540,8 @@ pub(super) fn is_on_a_board(part: &str, slip: &Slip, pin: &str) -> bool {
         .any(|name| boards::pin_number(name) == Some(number))
 }
 
-/// Whether the sketch asks its board for a pin somewhere, by its number or by a name for it.
+/// Whether the sketch asks its board for a pin somewhere, or makes a part with it: by its number
+/// or by a name for it.
 fn is_asked_for(slip: &Slip, pin: &str) -> bool {
     const GIVES: [&str; 5] = ["pin", "output", "input", "input_pullup", "analog"];
     let number = pin.parse::<u8>().ok();
@@ -454,9 +549,11 @@ fn is_asked_for(slip: &Slip, pin: &str) -> bool {
         .into_iter()
         .filter(|(_, its)| Some(*its) == number)
         .map(|(name, _)| name);
-    std::iter::once(pin.to_string())
-        .chain(named)
-        .any(|pin| GIVES.iter().any(|word| slip.sheet.has(&format!(".{word}({pin})"))))
+    let of_the_parts = pins::handed_to_parts(&slip.sheet);
+    std::iter::once(pin.to_string()).chain(named).any(|pin| {
+        let by_the_board = GIVES.iter().any(|word| slip.sheet.has(&format!(".{word}({pin})")));
+        by_the_board || of_the_parts.iter().any(|(_, handed)| *handed == pin)
+    })
 }
 
 /// Whether the sketch or the board has a pin in use. A pin is given out once.
@@ -516,6 +613,13 @@ fn telling(name: &str) -> (Vec<String>, String) {
     (words, name.chars().filter(char::is_ascii_digit).collect())
 }
 
+/// Whether a name says no more than that it is one of these: `led` and `LED_PIN` do, `RED_LED`
+/// and `led2` say which.
+pub(super) fn says_only(name: &str, words: &[&str]) -> bool {
+    let (telling, number) = telling(name);
+    number.is_empty() && words.contains(&telling.join("_").as_str())
+}
+
 /// Whether two names can be of one thing: `led` and `red_led`, `servoMotor` and `servo`. Not
 /// `servo2` and `servo`; but `dht22` and `dht`, where the number is that of the part.
 fn are_related(asked: &str, thing: &str) -> bool {
@@ -531,7 +635,7 @@ fn numbers_agree(asked: &str, its: &str) -> bool {
 
 /// The pin a name speaks of: 5 for `GPIO5`, `D5` and `pin_5`.
 pub(super) fn pin_in(name: &str) -> Option<u8> {
-    const SAID: [&str; 7] = ["pin", "gpio", "d", "io", "gp", "dio", "p"];
+    const SAID: [&str; 8] = ["pin", "gpio", "gpionum", "d", "io", "gp", "dio", "p"];
     let small = name.replace('_', "").to_lowercase();
     let at = small.find(|letter: char| letter.is_ascii_digit())?;
     let (word, number) = small.split_at(at);
@@ -589,16 +693,47 @@ fn made_with(slip: &Slip, pin: &str) -> Option<Thing> {
     })
 }
 
+/// Whether a value stands for a pin by a name: one that every board has, one that the board
+/// handed out, or a number the sketch has a name for.
+pub(super) fn is_a_pins_name(slip: &Slip, value: &str) -> bool {
+    let name = value.trim().trim_end_matches(" as u8");
+    PINS.contains(&name)
+        || pins::is_handed_out(&slip.sheet, value.trim(), slip.line)
+        || numbers_for_pins(slip).iter().any(|(known, _)| known == name)
+}
+
+/// The pins that have a name in the sketch and stand at no other place yet: `ECHO` where only
+/// `Ultrasonic::new(TRIG)` is written.
+pub(super) fn pins_waiting(slip: &Slip) -> Vec<String> {
+    let waits = |name: &String| slip.sheet.places_of(name).len() == 1;
+    let names = numbers_for_pins(slip).into_iter().map(|(name, _)| name);
+    names.filter(waits).map(|name| as_a_pin(slip, &name)).collect()
+}
+
+/// The pins of the sketch for a part that goes on several, when their names say which leg each
+/// is for: `TRIG` and `ECHO` for an `Ultrasonic`.
+pub(super) fn pins_for_its_legs(slip: &Slip, owner: &str, wanted: usize) -> Option<Vec<String>> {
+    (wanted > 1).then(|| named_pins(slip, "", owner, wanted)).flatten()
+}
+
+/// Whether a pin with a name can be meant for a part: `SERVO_PIN` and `SIGNAL` for a servo, and
+/// not `BUZZER`.
+pub(super) fn may_be_for(pin: &str, owner: &str) -> bool {
+    meant(pin.trim_end_matches(" as u8"), None).is_none_or(|meant| meant.kind == owner)
+}
+
 /// The pins the sketch asks for by number, and every number with a name that may be one.
-fn pins_by_number(slip: &Slip) -> Vec<u8> {
+pub(super) fn pins_by_number(slip: &Slip) -> Vec<u8> {
     const ASKED_FOR: [&str; 6] = [".pin(", ".output(", ".input(", ".input_pullup(", ".analog(", ".i2c("];
     let mut pins: Vec<u8> = numbers_for_pins(slip).into_iter().map(|(_, pin)| pin).collect();
+    let of_the_parts = pins::handed_to_parts(&slip.sheet);
+    pins.extend(of_the_parts.iter().filter_map(|(_, pin)| pin.parse::<u8>().ok()));
     for line in 1..=slip.sheet.count() {
         let bare = slip.sheet.bare(line);
         for call in ASKED_FOR {
             for (at, _) in bare.match_indices(call) {
-                let handed = bracketed(&bare[at + call.len() - 1..]);
-                let handed = handed.map_or_else(Vec::new, |(inside, _)| arguments(&inside));
+                let handed = bracketed_bare(&bare[at + call.len() - 1..]);
+                let handed = handed.map_or_else(Vec::new, |(inside, _)| arguments_bare(&inside));
                 pins.extend(handed.iter().filter_map(|value| value.trim().parse::<u8>().ok()));
             }
         }
@@ -606,10 +741,16 @@ fn pins_by_number(slip: &Slip) -> Vec<u8> {
     pins
 }
 
-/// Whether nothing else in the sketch sits on a pin with a name, whichever board it is for.
-fn is_free(slip: &Slip, pin: &str) -> bool {
+/// Whether nothing else in the sketch sits on a pin with a name, whichever board it is for. What
+/// stands on the line of the slip is not looked at.
+pub(super) fn is_free(slip: &Slip, pin: &str) -> bool {
+    is_free_on(slip, pin, |line| line != slip.line)
+}
+
+/// The same, with the lines on which a name of a pin counts.
+fn is_free_on(slip: &Slip, pin: &str, counts: impl Fn(usize) -> bool) -> bool {
     let taken = pins_by_number(slip);
-    let stands_there = |job: &str| slip.sheet.places_of(job).iter().any(|(line, _)| *line != slip.line);
+    let stands_there = |job: &str| slip.sheet.places_of(job).iter().any(|(line, _)| counts(*line));
     let is_free_on = |wires: &boards::Wires| {
         let list = wires.list();
         let number = list.iter().find(|(job, _)| *job == pin);
@@ -624,6 +765,37 @@ fn is_free(slip: &Slip, pin: &str) -> bool {
         .filter(|board| board.can_build())
         .filter_map(Board::wires)
         .all(is_free_on)
+}
+
+/// Pins with a name that are still free, as many as are wanted. Only two of them can measure a
+/// voltage. `counts` says on which lines a name of a pin counts.
+pub(super) fn free_pins(
+    slip: &Slip,
+    measures: bool,
+    wanted: usize,
+    counts: impl Fn(usize) -> bool,
+) -> Option<Vec<String>> {
+    let every: &[&str] = if measures {
+        &["ANALOG", "ANALOG_B"]
+    } else {
+        &["PIN_A", "PIN_B", "PIN_C", "PIN_D"]
+    };
+    let is_free = |pin: &&&str| is_free_on(slip, pin, &counts);
+    let free: Vec<String> = every
+        .iter()
+        .filter(is_free)
+        .take(wanted)
+        .map(|pin| pin.to_string())
+        .collect();
+    (free.len() == wanted).then_some(free)
+}
+
+/// What is said of a line with pins that were only free.
+pub(super) fn change_them(pins: &[String]) -> String {
+    match pins {
+        [pin] => format!("The pin is `{pin}`: change it if yours hangs on another."),
+        _ => format!("The pins are {}: change them if yours are others.", in_a_row(pins)),
+    }
 }
 
 // --------------------------------------------------------------------- what kind it should be
@@ -746,7 +918,7 @@ fn by_what_is_asked(asked: &Asked) -> Option<Meant> {
     };
     Some(Meant {
         kind,
-        sure: SIMPLE.contains(&kind),
+        sure: SIMPLE.contains(&kind) || owners == [kind],
     })
 }
 
@@ -783,10 +955,15 @@ fn named_anew(line: &str, name: &str) -> Option<String> {
     Some(format!("let {mutable}{name} = {value}"))
 }
 
+/// The line that makes the bus for the parts that hang on it.
+const BUS: &str = "let bus = board.i2c(SDA, SCL);";
+
 /// The lines that make such a thing, and one short sentence about them. Nothing when there is
 /// no pin left for it, or when it may not be there at all and is made in an `if let`.
+///
+/// A part takes the number of its pin by itself, so a sketch without a name for its board needs
+/// none. But started it has to be: when nothing does that, the line for it comes first.
 fn lines_that_make(slip: &Slip, name: &str, kind: &str, asked: Option<&Asked>) -> Option<(Vec<String>, String)> {
-    const BUS: &str = "let bus = board.i2c(SDA, SCL);";
     const ON_THE_BUS: &str = "It hangs on the I2C pins of the board.";
     let line = match kind {
         "Pin" => {
@@ -808,19 +985,20 @@ fn lines_that_make(slip: &Slip, name: &str, kind: &str, asked: Option<&Asked>) -
         _ => named_anew(maker_of(kind)?, name)?,
     };
     let bus_is_free = || is_free(slip, "SDA") && is_free(slip, "SCL");
+    let on_the_bus = |lines: Vec<String>| (with_its_start(slip, lines), ON_THE_BUS.to_string());
     if kind == "I2c" {
-        return bus_is_free().then(|| (vec![line], ON_THE_BUS.to_string()));
+        return bus_is_free().then(|| on_the_bus(vec![line]));
     }
     if line.contains("&bus") {
         if let Some((bus, _)) = things(slip, &["I2c"]).pop() {
             let line = line.replace("&bus", &format!("&{bus}"));
             return Some((vec![line], ON_THE_BUS.to_string()));
         }
-        return bus_is_free().then(|| (vec![BUS.to_string(), line], ON_THE_BUS.to_string()));
+        return bus_is_free().then(|| on_the_bus(vec![BUS.to_string(), line]));
     }
     if kind == "Every" {
         let says = "It is due every half second: change the number as you like.";
-        return Some((vec![line], says.to_string()));
+        return Some((with_its_start(slip, vec![line]), says.to_string()));
     }
     let line = if kind == "Dht" && name.contains("11") {
         line.replace("dht22(", "dht11(")
@@ -828,7 +1006,12 @@ fn lines_that_make(slip: &Slip, name: &str, kind: &str, asked: Option<&Asked>) -
         line
     };
     let (line, says) = with_its_pins(slip, name, kind, &line)?;
-    Some((vec![line], says))
+    let line = if slip.board().is_some() || matches!(kind, "Pin" | "Analog") {
+        line
+    } else {
+        names::by_its_number(&line)
+    };
+    Some((with_its_start(slip, vec![line]), says))
 }
 
 /// The line with the pins the sketch means set in for the names that stand in it: first those
@@ -859,20 +1042,8 @@ fn with_its_pins(slip: &Slip, name: &str, kind: &str, line: &str) -> Option<(Str
     if let Some(pin) = pin_in(name).filter(|_| places.len() == 1 && kind != "Analog") {
         return Some((set_in(&[pin.to_string()]), format!("Pin {pin}, as the name says.")));
     }
-    let free: Vec<String> = every
-        .iter()
-        .filter(|pin| is_free(slip, pin))
-        .take(places.len())
-        .map(|pin| pin.to_string())
-        .collect();
-    if free.len() < places.len() {
-        return None;
-    }
-    let says = match free.as_slice() {
-        [pin] => format!("The pin is `{pin}`: change it if yours hangs on another."),
-        _ => format!("The pins are {}: change them if yours are others.", in_a_row(&free)),
-    };
-    Some((set_in(&free), says))
+    let free = free_pins(slip, kind == "Analog", places.len(), |line| line != slip.line)?;
+    Some((set_in(&free), change_them(&free)))
 }
 
 /// The pins that have names in the sketch already, one for every leg of the part.
@@ -914,13 +1085,20 @@ fn not_made(slip: &Slip, name: &str, kind: &str, lines: Option<&[String]>, other
             } else {
                 "If it is new, make it"
             };
-            let lines: Vec<String> = lines.iter().map(|line| format!("`{line}`")).collect();
-            steps.push(format!("{begins} above the `loop`: {}.", lines.join(" and ")));
-            steps.push("Its card in the Libraries list shows what it can do.".to_string());
+            steps.extend(said_in_steps(slip, begins, lines));
+            if is_in_main(slip) {
+                steps.push("Its card in the Libraries list shows what it can do.".to_string());
+            } else {
+                let changes = lines.iter().any(|line| line.starts_with(&format!("let mut {name} ")));
+                let lent = if changes { "&mut " } else { "&" };
+                let handed = steps_to_hand_it_over(slip, name, &format!("{lent}{kind}"), &format!("{lent}{name}"));
+                steps.extend(handed.unwrap_or_else(|| vec![words::OTHER_FUNCTION.try_this[0].to_string()]));
+            }
         }
         (None, "Oled" | "Lcd" | "Bme280") => {
             if things(slip, &["I2c"]).is_empty() {
-                steps.push("Once, above the `loop`: `let bus = board.i2c(SDA, SCL);`.".to_string());
+                let bus = with_its_start(slip, vec![BUS.to_string()]);
+                steps.extend(said_in_steps(slip, "Make the bus", &bus));
             }
             steps.push(format!(
                 "Then `if let Some(mut {name}) = {kind}::new(&bus) {{ ... }}` around what uses it, because it \
@@ -928,7 +1106,14 @@ fn not_made(slip: &Slip, name: &str, kind: &str, lines: Option<&[String]>, other
             ));
         }
         (None, _) => {
-            steps.push("Make it above the `loop`. Its card in the Libraries list shows the lines.".to_string());
+            let place = if is_in_main(slip) {
+                slip.sheet.above_what(slip.line)
+            } else {
+                "in `main`, above the `loop`"
+            };
+            steps.push(format!(
+                "Make it {place}. Its card in the Libraries list shows the lines."
+            ));
         }
     }
     Help {
@@ -965,8 +1150,16 @@ fn not_made_yet(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Found>
     if let Some((thing, kind)) = its_pin.as_deref().and_then(|pin| made_with(slip, pin)) {
         return called_here(slip, &thing, kind, asked);
     }
-    // One with a pin of its own is a new one, however many are there.
-    let others = if its_pin.is_some() {
+    // One with a pin of its own is a new one, however many are there. So is a `green` beside a
+    // `red` and a `yellow`.
+    let is_a_color = |name: &str| {
+        SPOKEN[0]
+            .1
+            .iter()
+            .any(|color| pieces(name).iter().any(|piece| piece == color))
+    };
+    let are_colors = is_a_color(name) && things(slip, &[kind]).iter().all(|(thing, _)| is_a_color(thing));
+    let others = if its_pin.is_some() || are_colors {
         Vec::new()
     } else {
         things(slip, &[kind])
@@ -977,15 +1170,34 @@ fn not_made_yet(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Found>
     let Some((lines, says)) = made.filter(|_| sure && others.is_empty()) else {
         return say(help, Mend::Drop);
     };
-    let Some(above) = slip.sheet.above_the_loop(slip.line, &lines) else {
+    let Some(mut changes) = put_in(slip, &lines) else {
         return say(help, Mend::Drop);
     };
-    let mut changes = vec![above];
     let call = asked_of(slip, name, kind, asked);
     if call.put != name {
         changes.push(call);
     }
     say(help, own(changes, says))
+}
+
+/// The changes that put such lines in: above the `loop`, and the one that starts the board as
+/// the first of `main`, or gives it a name where it is started already.
+pub(super) fn put_in(slip: &Slip, lines: &[String]) -> Option<Vec<Change>> {
+    let is_a_start = |line: &str| line == STARTS_IT || line == STARTS_IT_NAMED;
+    let Some((start, others)) = lines.split_first().filter(|(first, _)| is_a_start(first)) else {
+        return Some(vec![slip.sheet.above_the_loop(slip.line, lines)?]);
+    };
+    let mut above = slip.sheet.right_above_the_loop(slip.line, others)?;
+    if let Some(named) = named_where_it_is_started(slip) {
+        return (named.line < above.line).then(|| vec![named, above]);
+    }
+    let start = first_in_main(slip, start)?;
+    if start.line < above.line {
+        return Some(vec![start, above]);
+    }
+    // The `loop` is the first thing in `main`: both go in at one place.
+    above.put.insert_str(0, &start.put);
+    Some(vec![above])
 }
 
 /// `line.is("on")` and `climate.temperature`: both live only between the braces of an `if let`.
@@ -1021,9 +1233,17 @@ fn a_line_or_a_reading(name: &str, asked: Option<&Asked>) -> Option<Found> {
 
 /// A name that says nothing, asked for something that several things can do.
 fn of_an_unknown_kind(slip: &Slip, name: &str, asked: &Asked) -> Option<Found> {
-    let owners = owners_of(&asked.word);
+    let mut owners = owners_of(&asked.word);
     if owners.is_empty() || asked.inside.is_none() {
         return None;
+    }
+    // Several things can be cleared. Of a `screen` the name says that it is a display.
+    let is_named_so = |owner: &&'static str| {
+        let library = KIT_LIBRARIES.iter().find(|library| library.word == *owner);
+        library.is_some_and(|library| rank(library, name) > 0)
+    };
+    if owners.iter().any(is_named_so) {
+        owners.retain(is_named_so);
     }
     already_there(slip, name, Some(asked), &owners).or_else(|| {
         let writes = owners.iter().all(|owner| matches!(*owner, "Oled" | "Lcd"));
@@ -1031,36 +1251,6 @@ fn of_an_unknown_kind(slip: &Slip, name: &str, asked: &Asked) -> Option<Found> {
         let help = not_made(slip, name, kind, None, &things(slip, &owners));
         say(help, Mend::Drop)
     })
-}
-
-/// `board.output(GPIO5)`, and `board.output(LED_PIN)` without a `LED_PIN`.
-fn a_pin_by_name(slip: &Slip, name: &str, asked: Option<&Asked>) -> Option<Found> {
-    const TAKES_A_NUMBER: [&str; 5] = [".pin(", ".output(", ".input(", ".input_pullup(", ".analog("];
-    let before = slip.before();
-    let call = TAKES_A_NUMBER.iter().find(|call| before.trim_end().ends_with(*call))?;
-    if asked.is_some() {
-        return None;
-    }
-    if let Some(pin) = pin_in(name) {
-        let change = slip.at_mark(pin.to_string());
-        return say(
-            words::PIN_BY_NUMBER,
-            own(vec![change], "The number of the pin, by itself."),
-        );
-    }
-    let makes = if name.contains(char::is_lowercase) {
-        format!("Make it above this line: `let {name} = 5;`, with the number of your pin.")
-    } else {
-        format!("Write `const {name}: u8 = 5;` above `main`, with the number of your pin.")
-    };
-    let number = format!("Or write the number itself in the brackets: `board{call}5)`.");
-    let help = Help {
-        title: titled(format!("`{name}` has no number yet"), words::NO_NAME.title),
-        try_this: kept_steps(vec![kept(makes), kept(number)]),
-        lesson: Some("pins-by-number"),
-        ..words::NO_NAME
-    };
-    say(help, Mend::Drop)
 }
 
 // ------------------------------------------------------------------ functions that are not there
@@ -1144,6 +1334,22 @@ fn asked_of_nothing(slip: &Slip, name: &str) -> Option<Found> {
         if let Some(board) = board.as_ref().filter(|_| owners.contains(&kind)) {
             there.push((format!("{board}.{part}"), kind));
         }
+    }
+    // `color(board.led, 40, 0, 0)`: the thing stands among the values, where it is handed over to a
+    // function.
+    let inside = asked.inside.as_deref().unwrap_or("");
+    let handed = arguments(inside);
+    let first = handed.first().map_or("", |first| first.trim_start_matches('&'));
+    let first = first.strip_prefix("mut ").unwrap_or(first).trim();
+    if let Some((thing, _)) = there.iter().find(|(thing, _)| thing == first) {
+        let call = format!("{thing}.{name}({})", handed[1..].join(", "));
+        let to = slip.column + asked.long - 1;
+        let change = slip.sheet.change(slip.line, slip.column, to, call.clone());
+        let mend = own(
+            vec![change],
+            format!("`{thing}` stands before the dot, and the rest in the brackets."),
+        );
+        return say_with_line(slip, named(call), mend);
     }
     match there.as_slice() {
         [] if owners.is_empty() => said_of_the_board(slip, name, &asked, board.as_deref()?),
@@ -1230,7 +1436,7 @@ pub(super) fn ready_once_made(slip: &Slip, asked: &Asked) -> Option<Found> {
     let bare = slip.bare();
     let is_all_of_the_line = || {
         let at = bare.find(&format!(".{}(", asked.word))?;
-        let (_, taken) = bracketed(&bare[at + 1 + asked.word.len()..])?;
+        let (_, taken) = bracketed_bare(&bare[at + 1 + asked.word.len()..])?;
         let behind: String = bare[at + 1 + asked.word.len()..].chars().skip(taken).collect();
         let before = bare[..at].trim();
         let is_a_path = |letter: char| letter.is_alphanumeric() || matches!(letter, '_' | '.');
@@ -1273,36 +1479,32 @@ pub(super) fn a_number_asked_like_a_pin(slip: &Slip) -> Option<Found> {
     let name = handle_of(&number)?;
     let Meant { kind, .. } = meant(&name, Some(&asked))
         .filter(|meant| matches!(meant.kind, "Pin" | "Light" | "Button" | "Analog" | "Buzzer" | "Servo"))?;
-    let mut lines = lines_that_make(slip, &name, kind, Some(&asked)).map(|(lines, _)| lines)?;
-    if lines.iter().all(|line| sketch::places_of(line, &number).is_empty()) {
-        lines.clear();
-    }
-    let step = lines.first().map(|line| kept(format!("Above the `loop`: `{line}`.")));
-    let then = kept(format!("Then it is asked by that name: `{name}.{}`.", written(kind)));
+    let (lines, _) = lines_that_make(slip, &name, kind, Some(&asked))?;
+    let is_made_of_it = lines.iter().any(|line| !sketch::places_of(line, &number).is_empty());
+    let mut steps = if is_made_of_it {
+        said_in_steps(slip, "Make the thing itself", &lines)
+    } else {
+        Vec::new()
+    };
+    steps.push(format!("Then it is asked by that name: `{name}.{}`.", written(kind)));
     let help = Help {
         title: titled(format!("`{number}` is only a number"), words::NUMBER_HAS_NO_PARTS.title),
-        try_this: kept_steps(step.into_iter().chain([then]).collect()),
+        try_this: kept_steps(steps.into_iter().map(kept).collect()),
         lesson: Some(lesson_of(kind)),
         ..words::NUMBER_HAS_NO_PARTS
     };
-    let above = slip
-        .sheet
-        .above_the_loop(slip.line, &lines)
-        .filter(|_| !lines.is_empty());
-    let mend = above.map_or(Mend::Drop, |above| {
-        let call = slip
-            .sheet
-            .change(slip.line, from, to, format!("{name}.{}", written(kind)));
-        own(
-            vec![above, call],
-            format!("The pin itself, made of the number `{number}`."),
-        )
+    let made = put_in(slip, &lines).filter(|_| is_made_of_it);
+    let mend = made.map_or(Mend::Drop, |mut changes| {
+        let call = format!("{name}.{}", written(kind));
+        changes.push(slip.sheet.change(slip.line, from, to, call));
+        own(changes, format!("The pin itself, made of the number `{number}`."))
     });
     say(help, mend)
 }
 
 #[cfg(test)]
 mod tests {
+    use super::super::by_hand::{error, in_the_loop, lead_to};
     use super::*;
     use crate::lessons;
 
@@ -1429,7 +1631,7 @@ mod tests {
             ("bme.read()", "Bme280", true),
             ("door.is_low()", "Pin", true),
             ("x.wait_for_press()", "Button", true),
-            ("x.distance_cm()", "Ultrasonic", false),
+            ("x.distance_cm()", "Ultrasonic", true),
         ] {
             let at = line.find('.').expect(line);
             let asked = Asked::of(&line[at..]).expect(line);
@@ -1506,6 +1708,47 @@ mod tests {
             let wanted = format!("    let mut board = Board::start();\n    {made}\n    loop {{\n        {call}\n");
             assert!(text.contains(&wanted), "{line}\n{text}");
         }
+    }
+
+    #[test]
+    fn what_was_handed_to_a_function_stands_before_the_dot() {
+        let alone = |line: &str| {
+            let name = line.split(['«', '»']).nth(1).unwrap_or("");
+            let message = format!("cannot find function `{name}` in this scope");
+            error("E0425", &message, &in_the_loop(line))
+        };
+        lead_to(&[
+            (alone("«toggle»(board.led);"), &["board.led.toggle();"]),
+            (
+                alone("«color»(&mut board.led, 40, 0, 0);"),
+                &["board.led.color(40, 0, 0);"],
+            ),
+            (
+                alone("let mut servo = Servo::new(5);\n«turn_to»(servo, 90, 500);"),
+                &["servo.turn_to(90, 500);"],
+            ),
+        ]);
+    }
+
+    #[test]
+    fn a_light_with_a_color_for_its_name_is_a_new_one() {
+        let text = after(&sketch("", "green.off();"), "green").expect("a line is offered");
+        assert!(
+            text.contains("    let mut green = Light::at(board.pin(PIN_A));\n"),
+            "{text}"
+        );
+        let others = sketch("", "green.off();").replace(
+            "    loop {",
+            "    let mut red = Light::at(board.pin(PIN_A));\n    loop {",
+        );
+        let text = after(&others, "green").expect("a line is offered");
+        assert!(
+            text.contains("    let mut green = Light::at(board.pin(PIN_B));\n"),
+            "{text}"
+        );
+        // Beside a `lamp` it may be that one.
+        let lamp = others.replace("red", "lamp");
+        assert_eq!(after(&lamp, "green"), None);
     }
 
     #[test]

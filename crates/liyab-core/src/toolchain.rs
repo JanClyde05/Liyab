@@ -485,7 +485,7 @@ pub fn needs(board: &Board, found: &Found) -> Vec<Need> {
             (None, Some(_)) => "Liyab's own, in its folder.".to_string(),
             (None, None) => "Rust is not installed on this computer.".to_string(),
         },
-        Some("Get rustup from https://rustup.rs and run it."),
+        Some("Press Get ready. Liyab fetches Rust and sets it up in a folder of its own."),
     ));
 
     let (major, minor) = ESP_NEEDS_RUST;

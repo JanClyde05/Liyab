@@ -67,9 +67,10 @@ fn source<T: Spanned + ?Sized>(piece: &T) -> String {
 }
 
 /// A type as a sketch meets it. A part on the bus is written for any bus (`Bh1750<B>`),
-/// and a sketch hands it `&bus`.
+/// and a sketch hands it `&bus`. A part on a pin takes the pin or its number, and is shown
+/// with the pin.
 fn tidy(kind: &str) -> String {
-    let kind = kind.replace("<B>", "").replace(" + '_", "");
+    let kind = kind.replace("<B>", "").replace(" + '_", "").replace("impl PinOrNumber", "Pin");
     if kind == "B" {
         "&I2c".to_string()
     } else {
@@ -567,6 +568,7 @@ pub fn as_document() -> String {
         text += "\n";
     }
     text += "\nOn a small board some names share a pin, and no example uses two names that share. A pin\nof your own choice is taken by its number: `board.pin(4)`, `board.output(4)`,\n`board.analog(26)`. On an STM32 a pin has a letter and a number, and is written that way:\n`board.output(PA5)`.\n\n";
+    text += "A part takes the number itself as well. `Servo::new(PIN_A)` and\n`Servo::new(board.pin(PIN_A))` do the same, so use the one you find easier to read. The board\nhas to be started before the first part, with `Board::start()`, and one pin holds one part: the\nsecond part on the same pin stops the program and says which pin it is.\n\n";
 
     text += "## 6. When a part says nothing\n\n";
     text += "A word that reads a part gives `Option`: either `Some` with the reading in it, or `None`,\nwhich is nothing. Nothing means the part did not answer, or what it sent did not add up. A\nsketch says what to do in both cases:\n\n";
@@ -628,7 +630,11 @@ mod tests {
 
     #[test]
     fn a_word_is_shown_as_a_sketch_writes_it() {
+        // A part takes a pin or its number, and is shown with the pin.
         assert_eq!(written("Servo", "new"), "Servo::new(pin: Pin) -> Servo");
+        assert_eq!(written("Stepper", "new"), "Stepper::new(coils: [Pin; 4]) -> Stepper");
+        assert_eq!(written("ShiftRegister", "new"), "ShiftRegister::new(data: Pin, clock: Pin, latch: Pin) -> ShiftRegister");
+        assert!(part("PinOrNumber").is_none() && named("taken").is_empty());
         assert_eq!(written("Servo", "turn_to"), "servo.turn_to(degrees: u32, hold_ms: u32)");
         assert_eq!(written("Bh1750", "new"), "Bh1750::new(bus: &I2c) -> Bh1750");
         assert_eq!(written("Lcd", "new"), "Lcd::new(bus: &I2c) -> Option<Lcd>");

@@ -359,6 +359,111 @@ fn a_line_that_can_be_read_is_known_by_its_error() {
     assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
 }
 
+/// The block ends with its brace further down. Only the one that opens it is missing, or stands as
+/// a colon.
+#[test]
+fn a_brace_that_opens_a_block_is_put_in() {
+    let cases = [
+        (
+            "match count\n    0 => board.led.on(),\n    _ => board.led.off(),\n}",
+            "match count {\n    0 => board.led.on(),\n    _ => board.led.off(),\n}",
+        ),
+        (
+            "let far = match count:\n    0 => 1,\n    _ => 2,\n};",
+            "let far = match count {\n    0 => 1,\n    _ => 2,\n};",
+        ),
+        (
+            "let Some(far) = sonar.distance_cm() else\n    continue;\n};",
+            "let Some(far) = sonar.distance_cm() else {\n    continue;\n};",
+        ),
+        (
+            "let Some(far) = sonar.distance_cm() else:\n    continue;\n};",
+            "let Some(far) = sonar.distance_cm() else {\n    continue;\n};",
+        ),
+        (
+            "void loop() {\n    board.led.toggle();\n}",
+            "loop {\n    board.led.toggle();\n}",
+        ),
+        (
+            "fn loop() {\n    board.led.toggle();\n}",
+            "loop {\n    board.led.toggle();\n}",
+        ),
+    ];
+    let wrong = wrong(&cases, in_the_loop, by_the_parser);
+    assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
+}
+
+#[test]
+fn a_thing_is_asked_with_a_dot() {
+    let cases = [
+        ("board.led::off();", "board.led.off();"),
+        (
+            "while !board.button::is_pressed() {}",
+            "while !board.button.is_pressed() {}",
+        ),
+        (
+            "println!(\"{}\", board.led::is_on());",
+            "println!(\"{}\", board.led.is_on());",
+        ),
+    ];
+    let wrong = wrong(&cases, in_the_loop, by_the_parser);
+    assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
+}
+
+#[test]
+fn a_text_stands_between_double_marks() {
+    let cases = [
+        ("println!('hello there');", "println!(\"hello there\");"),
+        (
+            "println!('{} of {}', count, 'a');",
+            "println!(\"{} of {}\", count, 'a');",
+        ),
+        (
+            "println!('say \"on\" now'); // it's a test",
+            "println!(\"say \\\"on\\\" now\"); // it's a test",
+        ),
+        (
+            "println!(\"it's {}\", if count > 5 { 'far off' } else { 'near by' });",
+            "println!(\"it's {}\", if count > 5 { \"far off\" } else { \"near by\" });",
+        ),
+    ];
+    let wrong = wrong(&cases, in_the_loop, by_the_parser);
+    assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
+}
+
+/// The first line of a call that goes on below. A part that is told what to do is `mut`.
+#[test]
+fn a_line_that_goes_on_below_is_written_as_rust_does() {
+    let cases = [
+        ("auto list = [\n    1,\n    2,\n];", "let list = [\n    1,\n    2,\n];"),
+        (
+            "auto keys = Keypad::new(\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n);\nlet key = keys.wait_for_key();",
+            "let mut keys = Keypad::new(\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n);\nlet key = keys.wait_for_key();",
+        ),
+    ];
+    let wrong = wrong(&cases, in_the_loop, by_the_parser);
+    assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
+}
+
+/// What the compiler proposes for a line it cannot read is only as good as the reading that follows.
+#[test]
+fn a_proposal_has_to_bring_the_reading_further() {
+    let sketch = in_the_loop("board.led::off();\nprintln!(\"off\");");
+    let known = Known::of(&sketch);
+    let (line, column) = Sheet::of(&known).places_of("off").first().copied().expect("the word");
+    let with = |from: usize, to: usize, put: &str| Fix {
+        changes: vec![Sheet::of(&known).change(line, from, to, put)],
+        says: String::new(),
+        by: By::Compiler,
+    };
+    // `board.led::off(), println!(...)`: another line that cannot be read.
+    assert!(!reads_further(&with(column + 5, column + 6, ","), &known));
+    assert!(reads_further(&with(column - 2, column, "."), &known));
+    // A sketch that can be read is not judged here.
+    let readable = Known::of(&in_the_loop("board.led.off();"));
+    assert!(reads_further(&with(column - 2, column, "."), &readable));
+}
+
 /// What nobody can tell from the line alone gets no line: a wrong one that goes in with one press is
 /// worse than none.
 #[test]

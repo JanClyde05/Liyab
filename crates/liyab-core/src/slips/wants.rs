@@ -17,8 +17,9 @@ use super::*;
 use crate::kit_guide::Kind;
 
 pub(super) fn found(slip: &Slip) -> Option<Found> {
-    const RULES: [fn(&Slip) -> Option<Found>; 14] = [
+    const RULES: [fn(&Slip) -> Option<Found>; 15] = [
         nothing_can_fail,
+        looked_at_right_here,
         another_kind,
         a_place,
         shown,
@@ -164,6 +165,29 @@ fn nothing_can_fail(slip: &Slip) -> Option<Found> {
         Mend::Drop
     };
     say(words::NOTHING_CAN_FAIL, mend)
+}
+
+/// `match sensor.read()? {` in `main`: the line deals with a missing value itself.
+fn looked_at_right_here(slip: &Slip) -> Option<Found> {
+    if !slip.begins("the `?` operator can only be used in a function") {
+        return None;
+    }
+    let bare = slip.bare();
+    let last = slip.end_column - 1;
+    let before = cut(&bare, 1, last);
+    let behind = cut(&bare, slip.end_column, usize::MAX);
+    let code = before.trim_start();
+    let takes_it_apart = ["let Some(", "let Ok(", "if let ", "while let "]
+        .iter()
+        .any(|word| code.starts_with(word));
+    let looks_at_it = code.starts_with("match ") || code.contains("= match ");
+    let ends_there = matches!(behind.trim(), "{" | "else {") || behind.trim_start().starts_with("else {");
+    if cut(&bare, last, slip.end_column) != "?" || !ends_there || !(takes_it_apart || looks_at_it) {
+        return None;
+    }
+    let change = slip.sheet.change(slip.line, last, slip.end_column, "");
+    let mend = own(vec![change], "The line looks at both cases itself.");
+    say_with_line(slip, words::NO_QUESTION_MARK, mend)
 }
 
 /// What is turned into another kind here, and the columns the turning is written in:

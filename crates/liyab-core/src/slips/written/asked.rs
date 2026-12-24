@@ -532,3 +532,23 @@ pub(super) fn each_with_its_own_side(line: &Written) -> Option<Anew> {
     }
     several(line, BOTH.0, puts, BOTH.1)
 }
+
+/// `board.led::off();` and `servo::turn_to(90, 500);`: two colons belong to a kind of thing, and
+/// this is a thing.
+pub(super) fn dot_not_colons(line: &Written) -> Option<Anew> {
+    let begins_small = |at: usize| line.word(at).starts_with(|letter: char| letter.is_lowercase());
+    let is_a_thing = |at: usize| {
+        let is_part_of_one = at > 0 && line.word(at - 1) == ".";
+        line.is(at, Is::Word) && begins_small(at) && (is_part_of_one || line.has_name(line.word(at)))
+    };
+    let is_asked =
+        |at: &usize| line.word(*at) == "::" && is_a_thing(at - 1) && line.is(at + 1, Is::Word) && begins_small(at + 1);
+    let puts = (1..line.count()).filter(is_asked);
+    let puts = puts.map(|at| line.put(at, at + 1, ".")).collect();
+    several(
+        line,
+        words::DOT_NOT_COLONS,
+        puts,
+        "A thing that is there is asked with a dot.",
+    )
+}

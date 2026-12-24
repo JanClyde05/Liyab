@@ -193,6 +193,27 @@ fn from_c(line: &Written) -> Option<String> {
     elsewhere::read(&as_in_c, line.sheet.known, line.line)?.line
 }
 
+/// `auto keys = Keypad::new(` and `Serial.println(`: a line of another language that goes on below.
+pub(super) fn goes_on_below(line: &Written) -> Option<Anew> {
+    let head = line.head();
+    let last = line.count() - 1;
+    if !matches!(line.word(last), "(" | "[") {
+        return None;
+    }
+    let prints = line.word(head) == "Serial" && line.word(head + 1) == "." && head + 3 == last;
+    if prints && matches!(line.word(head + 2), "println" | "print") {
+        let put = line.put(head, last, format!("{}!", line.word(head + 2)));
+        return several(line, elsewhere::SERIAL_PRINT, vec![put], "The same, by its name here.");
+    }
+    let makes_a_name = line.is(head + 1, Is::Word) && line.word(head + 2) == "=";
+    if !line.is_one_of(head, &["auto", "var", "val"]) || !makes_a_name {
+        return None;
+    }
+    let anew = line.with(vec![line.put(head, head + 1, "let")]);
+    let anew = names::with_its_mut(line.sheet, line.line, anew);
+    one(line, words::LET, anew, "A new name begins with `let`.")
+}
+
 // ------------------------------------------------------------------------------------- lists
 
 /// `let list = {1, 2, 3};`, `let list[3] = [1, 2, 3];`, `let list: i32[3] = [1, 2, 3];`.

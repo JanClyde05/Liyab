@@ -1899,3 +1899,67 @@ hours of packaging, certifying and verifying it.
 - **The test waits for a quiet computer, and the quiet comes.** The sandbox was refused at 02:57 beside the owner's
   work. At 03:27 his jobs had gone quiet (19 to 32 %), and the kit and the clean-PC test ran then, and passed. Waiting
   half an hour cost nothing; opening the sandbox beside his work cost a refused sandbox and his processors.
+
+## From the twentieth round, first part, 22 to 24 December 2026: words for an error, and what a measure of one's own work hides
+
+- **What had never been measured was the weakest.** Nineteen rounds had measured her answers to questions. Her words for
+  an error had been tried on 27 planted mistakes and 17 messages, and passed. On 131 wrong sketches written the way
+  beginners write them, the frozen release helped on 30. *Rule: ask of every part a user meets when it was last
+  measured on something nobody here had planned, and begin with the part that has no answer.*
+- **A rule judged on the rows it was planned from is always right.** Each new wave of wrong sketches came out at one
+  third to two thirds right, although all the waves before it stood at 100%. *Rule: a new wave is judged before
+  anything is mended, and the number of that first look is the one that is told.*
+- **At 100% where one has looked, and at one third where one has not.** All eight waves were answered well, and the
+  answers about displays and sensors on the I2C bus were weak in 27 of 40 sketches, because no wave had a mistake
+  there. *Rule: write down which parts, which lessons and which kinds of line the test set touches, and look at what is
+  missing from that list. For every new rule write the sketches next to it: the other name, the small letters, the
+  function of its own, the call over three lines, the half that is right.*
+- **Break the good examples by a program.** 49 examples, 93 habits of beginners, one place each: 1,644 broken sketches in
+  an afternoon, with the right answer known, because it is the example. It found what no wave had: a text with its
+  quotation mark lost, `1,000`, a remark with one slash. *Rule: where a right answer exists already, make the wrong
+  ones from it, seal half before looking, and let the compiler and a comparison judge.*
+- **A set by another author can still be uniform.** Of 116 sketches that a language model wrote as students of
+  different kinds, 15 had no mistake at all and 44 of 98 were one and the same slip. It had the list of the kit's words
+  in its prompt. *Rule: a test set is varied by what it starts from, not by how many writers it has. The compiler
+  checks the rows before they count.*
+- **What a writer takes for granted shows how people expect the thing to work.** Those 44 wrote `Servo::new(PIN_A)`.
+  Explaining it better was the first plan. The libraries take the number of a pin now, and the slip is gone. *Rule:
+  when many make the same mistake, change the thing, not the words about the mistake.*
+- **A line that has been read as right for a day can be wrong.** `println!("{{}} of {{}} {} {}")` stood in the tried set
+  as the answer to a print that lacked nothing but its name. Reading many answers in a row makes the eye kind. *Rule:
+  every line that goes in with one press passes a judge that does not tire: a parser that must get further with it, the
+  compiler, and a comparison where the right answer is known.*
+- **Building is not the same as right.** Seven lines built and were wrong: a sum that is always 0, a button's question
+  turned round. Others built and would have stopped the board: a part made inside the loop meets its own pin in use in
+  the second round, and a step that named `LED` led to a second owner of the light's pin. *Rule: after "it builds" ask
+  what it does in the second round of the loop, and what the board's own parts hold already.*
+- **A sketch that still fails after the press is not a wrong mend.** All 38 that failed again held a second slip.
+  *Rule: judge a mend by the first error, and count the presses until it builds.*
+- **"Put it in" did half of what it showed.** A proposal of the compiler can have several changes, and only the first was
+  made. A proposal the compiler calls safe can still be wrong for what was meant: `in` for `int`, `Lcd` for `Led`.
+  *Rule: a button does everything the card shows or nothing, and "the compiler is sure" is about the grammar, not about
+  the student.*
+- **The marks of a build stayed where they were while the lines moved on.** A line put in above an error left the red
+  mark one line too high. *Rule: what a build says belongs to a line, not to a number: when the sketch is edited,
+  the marks move with their lines, and one whose line has changed goes.*
+- **A first version of a rule takes good lines from the others.** Asking every row again after each change and listing
+  exactly what is different takes seconds and showed each time. *Rule: no change of a rule without the list of answers
+  it changed, read one by one.*
+- **A test can be wrong too.** Of twelve failing tests of one evening one showed a gap in a rule. The others had a
+  miscounted quotation mark, the wrong crate for the chip, a step that nobody would write. *Rule: decide who is right
+  before changing either side, and give a test a sketch of the shape people write.*
+- **A limit made for what others write was held against a file of our own.** A sketch longer than 64 KB is not read as
+  Rust, so that no file can end Liyab. The libraries' own `parts.rs` grew past it by 262 bytes, and Peek and the
+  suggestions knew no part any more, without a word anywhere. *Rule: a limit says for whom it is. Where something is
+  left out because of one, a test asks that nothing of ours ever is.*
+- **The short runs of the day hid eight failing tests.** Each change was followed by the tests of its own module, which
+  take a minute, and all of them passed. The whole suite takes fourteen, was run at the end, and found three places
+  that nobody had connected with the change. *Rule: the whole suite runs before every commit, and once in the middle of
+  a long day.*
+- **Blanking what is blank already.** The rules look at lines with their texts blanked to a row of marks. Fourteen places
+  blanked such a line once more: a row of five marks was then read as two empty texts and the beginning of a third, and
+  every comma behind it was gone. Texts of an even length worked, so most tries did. *Rule: a function that prepares a
+  text gives back a kind of its own, or can be used twice without harm; and a test has a text of each length.*
+- **What is kept only in a running interpreter is lost with it.** Helpers, lists and an unsaved edit went when the
+  session was restarted, and the files were read all over again. *Rule: a helper that is used twice goes into a
+  file, an edit goes to the disk at once, and what was learned is written down the same day.*

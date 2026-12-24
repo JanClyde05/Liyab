@@ -1828,7 +1828,12 @@ impl Reading<'_> {
                         at = end;
                         continue;
                     }
-                    let text = if piece.is("{") {
+                    // `{ "on" }` behind an `if` is a value, and no statement that lacks its end.
+                    let is_a_value =
+                        !inside.is_empty() && at_top(inside, ";").is_none() && !inside.iter().any(|one| one.is("{"));
+                    let text = if piece.is("{") && is_a_value {
+                        format!("{{ {} }}", self.expression(inside))
+                    } else if piece.is("{") {
                         match self.statements(inside).as_str() {
                             "" => "{}".to_string(),
                             inner => format!("{{ {inner} }}"),
@@ -2160,11 +2165,15 @@ impl Reading<'_> {
                 loose(format!("{value} as {}", simple_type(path)?))
             }
             ("println!" | "print!", [[text]]) if text.sort != Sort::Text => None,
-            ("println!" | "print!", [sum])
+            ("println!" | "print!", [sum, others @ ..])
                 if at_top(sum, "+").is_some() && sum.iter().any(|one| one.sort == Sort::Text) =>
             {
+                let shown = match self.with_its_marks(&given) {
+                    Some(shown) => shown,
+                    None if others.is_empty() => self.shown(sum)?,
+                    None => return None,
+                };
                 self.shaped(IN_TEXT);
-                let shown = self.shown(sum)?;
                 done(written_out(shown, path == "println!"))
             }
             _ if PRINTS.contains(&path) => {
@@ -2494,6 +2503,9 @@ impl Reading<'_> {
         };
         self.heard_of(path, help);
         let ends_line = matches!(path, "Serial.println" | "puts" | "System.out.println" | "console.log");
+        if let Some(parts) = self.with_its_marks(given) {
+            return written_out(parts, ends_line || path == "print");
+        }
         let parts = match path {
             "print" => return self.print_of_python(given),
             "printf" | "Serial.printf" => self.printed_with_marks(given),
@@ -2532,6 +2544,40 @@ impl Reading<'_> {
                 String::new()
             }
         }
+    }
+
+    /// `"{} of {}", count, all` and `"{} of {}" + count, all`: the text has a place for each value
+    /// already, the way Rust wants it.
+    fn with_its_marks(&mut self, given: &[&[Piece]]) -> Option<Vec<Shown>> {
+        let (first, others) = given.split_first()?;
+        let mut parts = Vec::new();
+        let mut values: Vec<&[Piece]> = Vec::new();
+        let mut places = 0;
+        for part in split_at(without_brackets(first), "+") {
+            match part {
+                [one] if one.sort == Sort::Text => {
+                    let (words, _) = words_of(one).filter(|(_, of_python)| !of_python)?;
+                    // `"{" + a + "}"` is no place, and shows two braces.
+                    places += places_in(&words);
+                    parts.push(Shown::Words(words));
+                }
+                _ => values.push(part),
+            }
+        }
+        values.extend(others);
+        // `end=""` tells Python how to print, and is not shown.
+        let is_named = |value: &&[Piece]| value.get(1).is_some_and(|sign| sign.is("="));
+        if places == 0 || places != values.len() || values.iter().any(is_named) {
+            return None;
+        }
+        for value in values {
+            let value = match whole_call(value) {
+                Some((path, inner)) if matches!(path.as_str(), "String" | "str") && inner.len() == 1 => inner[0],
+                _ => value,
+            };
+            parts.push(Shown::Value(String::new(), self.expression(value)));
+        }
+        Some(parts)
     }
 
     /// `printf("count %d\n", count)`
@@ -2941,6 +2987,31 @@ fn braces_doubled(words: &str) -> String {
     words.replace('{', "{{").replace('}', "}}")
 }
 
+/// How many values a text of Rust has places for.
+pub(crate) fn places_in(said: &str) -> usize {
+    let mut in_order = 0;
+    let mut by_number = 0;
+    let mut rest = said;
+    while let Some(open) = rest.find('{') {
+        rest = &rest[open + 1..];
+        if let Some(behind) = rest.strip_prefix('{') {
+            rest = behind;
+            continue;
+        }
+        let Some(close) = rest.find('}') else {
+            break;
+        };
+        let name = rest[..close].split(':').next().unwrap_or_default().trim();
+        if name.is_empty() {
+            in_order += 1;
+        } else if let Ok(number) = name.parse::<usize>() {
+            by_number = by_number.max(number + 1);
+        }
+        rest = &rest[close + 1..];
+    }
+    in_order.max(by_number)
+}
+
 /// A `println!` with these parts, or a `print!` when the line goes on.
 fn written_out(parts: Vec<Shown>, mut ends_line: bool) -> String {
     let mut text = String::new();
@@ -3144,6 +3215,15 @@ mod tests {
                 ("pinMode(BUTTON_PIN, INPUT);", "let button = board.input(BUTTON_PIN);"),
                 ("Serial.begin(9600);", ""),
                 ("Serial.println(\"hello\");", "println!(\"hello\");"),
+                // The text is written for Rust already, but for the word before it.
+                (
+                    "Serial.println(\"{} of {}\", count, all);",
+                    "println!(\"{} of {}\", count, all);",
+                ),
+                (
+                    "Serial.println(\"{:.1} C\" + String(degrees));",
+                    "println!(\"{:.1} C\", degrees);",
+                ),
                 ("Serial.print(\"count \");", "print!(\"count \");"),
                 ("Serial.println(count);", "println!(\"{}\", count);"),
                 (

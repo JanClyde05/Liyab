@@ -10,7 +10,7 @@ use core::fmt;
 
 use embedded_hal::i2c::I2c as Bus;
 
-use crate::{microsec, wait_ms, wait_us, Pin, Tenths};
+use crate::{four, microsec, wait_ms, wait_us, Pin, PinOrNumber, Tenths};
 
 /// Divides and rounds to the nearest whole number.
 fn round_div(number: i64, by: i64) -> i64 {
@@ -52,7 +52,9 @@ pub struct Ultrasonic {
 impl Ultrasonic {
     /// The sensor on two pins: the one that starts a ping (Trig), and the one the echo
     /// comes back on (Echo).
-    pub fn new(mut trigger: Pin, mut echo: Pin) -> Ultrasonic {
+    #[track_caller]
+    pub fn new(trigger: impl PinOrNumber, echo: impl PinOrNumber) -> Ultrasonic {
+        let (mut trigger, mut echo) = (trigger.taken(), echo.taken());
         trigger.low();
         trigger.as_output();
         echo.as_input();
@@ -91,13 +93,17 @@ pub struct Dht {
 
 impl Dht {
     /// A DHT22 on a pin: the white one, also sold as AM2302.
-    pub fn dht22(mut pin: Pin) -> Dht {
+    #[track_caller]
+    pub fn dht22(pin: impl PinOrNumber) -> Dht {
+        let mut pin = pin.taken();
         pin.as_open_drain();
         Dht { pin, eleven: false }
     }
 
     /// A DHT11 on a pin: the blue one, which measures to a whole degree.
-    pub fn dht11(mut pin: Pin) -> Dht {
+    #[track_caller]
+    pub fn dht11(pin: impl PinOrNumber) -> Dht {
+        let mut pin = pin.taken();
         pin.as_open_drain();
         Dht { pin, eleven: true }
     }
@@ -187,7 +193,9 @@ pub struct Ds18b20 {
 
 impl Ds18b20 {
     /// The sensor, with its data leg on a pin.
-    pub fn new(mut pin: Pin) -> Ds18b20 {
+    #[track_caller]
+    pub fn new(pin: impl PinOrNumber) -> Ds18b20 {
+        let mut pin = pin.taken();
         pin.as_open_drain();
         Ds18b20 { pin }
     }
@@ -293,7 +301,9 @@ pub struct Buzzer {
 
 impl Buzzer {
     /// The buzzer on a pin.
-    pub fn new(mut pin: Pin) -> Buzzer {
+    #[track_caller]
+    pub fn new(pin: impl PinOrNumber) -> Buzzer {
+        let mut pin = pin.taken();
         pin.low();
         pin.as_output();
         Buzzer { pin }
@@ -329,7 +339,9 @@ pub struct Servo {
 
 impl Servo {
     /// The servo, with its signal wire on a pin.
-    pub fn new(mut pin: Pin) -> Servo {
+    #[track_caller]
+    pub fn new(pin: impl PinOrNumber) -> Servo {
+        let mut pin = pin.taken();
         pin.low();
         pin.as_output();
         Servo { pin, shortest_us: 500, longest_us: 2400 }
@@ -387,7 +399,9 @@ pub struct Tm1637 {
 
 impl Tm1637 {
     /// The display on two pins: clock (CLK) and data (DIO).
-    pub fn new(mut clock: Pin, mut data: Pin) -> Tm1637 {
+    #[track_caller]
+    pub fn new(clock: impl PinOrNumber, data: impl PinOrNumber) -> Tm1637 {
+        let (mut clock, mut data) = (clock.taken(), data.taken());
         clock.as_open_drain();
         data.as_open_drain();
         Tm1637 { clock, data, level: 4 }
@@ -488,7 +502,9 @@ pub struct Hx711 {
 
 impl Hx711 {
     /// The amplifier on two pins: data (DT) and clock (SCK).
-    pub fn new(mut data: Pin, mut clock: Pin) -> Hx711 {
+    #[track_caller]
+    pub fn new(data: impl PinOrNumber, clock: impl PinOrNumber) -> Hx711 {
+        let (mut data, mut clock) = (data.taken(), clock.taken());
         clock.low();
         clock.as_output();
         data.as_input();
@@ -553,7 +569,13 @@ pub struct ShiftRegister {
 
 impl ShiftRegister {
     /// The chip on three pins: data (SER), clock (SRCLK) and latch (RCLK).
-    pub fn new(mut data: Pin, mut clock: Pin, mut latch: Pin) -> ShiftRegister {
+    #[track_caller]
+    pub fn new(
+        data: impl PinOrNumber,
+        clock: impl PinOrNumber,
+        latch: impl PinOrNumber,
+    ) -> ShiftRegister {
+        let (mut data, mut clock, mut latch) = (data.taken(), clock.taken(), latch.taken());
         for pin in [&mut data, &mut clock, &mut latch] {
             pin.low();
             pin.as_output();
@@ -603,7 +625,9 @@ impl Stepper {
     pub const STEPS_PER_TURN: i32 = 4096;
 
     /// The driver board on four pins: IN1 to IN4, in that order.
-    pub fn new(mut coils: [Pin; 4]) -> Stepper {
+    #[track_caller]
+    pub fn new(coils: [impl PinOrNumber; 4]) -> Stepper {
+        let mut coils = four(coils);
         for coil in coils.iter_mut() {
             coil.low();
             coil.as_output();
@@ -647,7 +671,9 @@ pub struct RotaryEncoder {
 
 impl RotaryEncoder {
     /// The knob on two pins: CLK and DT.
-    pub fn new(mut clock: Pin, mut data: Pin) -> RotaryEncoder {
+    #[track_caller]
+    pub fn new(clock: impl PinOrNumber, data: impl PinOrNumber) -> RotaryEncoder {
+        let (mut clock, mut data) = (clock.taken(), data.taken());
         clock.as_input_pullup();
         data.as_input_pullup();
         let was_high = clock.is_high();
@@ -685,7 +711,9 @@ pub struct Keypad {
 
 impl Keypad {
     /// The keypad on eight pins: its four rows, then its four columns.
-    pub fn new(mut rows: [Pin; 4], mut columns: [Pin; 4]) -> Keypad {
+    #[track_caller]
+    pub fn new(rows: [impl PinOrNumber; 4], columns: [impl PinOrNumber; 4]) -> Keypad {
+        let (mut rows, mut columns) = (four(rows), four(columns));
         for row in rows.iter_mut() {
             row.as_open_drain();
         }
@@ -736,7 +764,13 @@ pub struct Max7219 {
 
 impl Max7219 {
     /// The module on three pins: data (DIN), clock (CLK) and load (CS).
-    pub fn new(mut data: Pin, mut clock: Pin, mut load: Pin) -> Max7219 {
+    #[track_caller]
+    pub fn new(
+        data: impl PinOrNumber,
+        clock: impl PinOrNumber,
+        load: impl PinOrNumber,
+    ) -> Max7219 {
+        let (mut data, mut clock, mut load) = (data.taken(), clock.taken(), load.taken());
         data.low();
         clock.low();
         load.high();
@@ -814,7 +848,9 @@ pub struct IrRemote {
 
 impl IrRemote {
     /// The receiver, with its output leg on a pin.
-    pub fn new(mut pin: Pin) -> IrRemote {
+    #[track_caller]
+    pub fn new(pin: impl PinOrNumber) -> IrRemote {
+        let mut pin = pin.taken();
         pin.as_input_pullup();
         IrRemote { pin }
     }

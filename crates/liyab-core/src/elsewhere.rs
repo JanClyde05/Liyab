@@ -20,7 +20,7 @@
 
 mod line;
 
-pub(crate) use line::{from_and_below, simple_type, with_marks_of_rust};
+pub(crate) use line::{from_and_below, places_in, simple_type, with_marks_of_rust};
 pub use line::{handle_of, read, Known, Said};
 
 use crate::explain::{help, Help};
@@ -1333,6 +1333,18 @@ pub fn maker_of(word: &str) -> Option<&'static str> {
         .sample
         .lines()
         .find(|line| line.starts_with("let ") && line.contains(&made) && line.ends_with(';'))
+}
+
+/// Whether a part of the Liyab libraries is made to be changed: its card makes it with `mut`.
+pub fn is_made_to_change(word: &str) -> bool {
+    let made = format!(" = {word}::");
+    let library = KIT_LIBRARIES.iter().find(|library| library.word == word);
+    library.is_some_and(|library| {
+        library
+            .sample
+            .lines()
+            .any(|line| line.contains(&made) && line.contains("mut "))
+    })
 }
 
 /// What is said of a part of another library: how it is called and made here.

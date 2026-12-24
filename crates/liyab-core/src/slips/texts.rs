@@ -18,6 +18,13 @@ pub(super) fn between_the_marks(slip: &Slip) -> Option<Found> {
         let mend = own_if(change, "Written twice, it is one backslash in the text.");
         return say_with_line(slip, words::BACKSLASH_IN_TEXT, mend);
     }
+    if slip.begins("prefix `") && slip.has("` is unknown") {
+        // `print(f"count {count}")`: the whole line is Python.
+        let said = slip.read().filter(|said| said.line.is_some());
+        if let Some(said) = said.filter(|_| matches!(slip.marked().as_str(), "f" | "F")) {
+            return slip.in_rust(said);
+        }
+    }
     if slip.begins("prefix `") && slip.has("` is unknown") && slip.behind().starts_with('"') {
         let mend = own(vec![slip.at_mark("")], "The braces in the text are looked at anyway.");
         return say_with_line(slip, words::LETTER_BEFORE_TEXT, mend);

@@ -288,7 +288,7 @@ def host(run: Path, release: Path, env: dict) -> dict:
     counts['contrast'] = palette_contrast()
     for name, args, floor in (
         ('kit', ['test', '--manifest-path', CORE / 'kit' / 'Cargo.toml',
-                 '--target-dir', SCRATCH / 'kit-target'], 29),
+                 '--target-dir', SCRATCH / 'kit-target'], 30),
         ('build', ['build', '--release', '--workspace', '-j', '3'], 0),
         ('workspace', ['test', '--release', '--workspace', '--no-fail-fast', '-j', '3'], 346),
     ):

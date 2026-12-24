@@ -199,7 +199,7 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
             ],
             Some("names-for-values"),
         ),
-        "E0432" | "E0433" if message.contains("std") => help(
+        "E0432" | "E0433" if message.contains("`std`") || message.contains("`std::") => help(
             "There is no `std` on a microcontroller",
             "`std` is the part of Rust that needs an operating system: files, threads, the clock of a PC. A chip has none of that. The part that needs nothing is called `core`, and most of what you want is there under the same name.",
             &["Write `core::` where it says `std::`.", "What grows, like `Vec` and `String`, needs a heap. Until then, use arrays, or the `heapless` crate."],
@@ -507,6 +507,7 @@ pub fn of_text(text: &str) -> Option<Help> {
         "expected identifier",
         "expected pattern",
         "expected `",
+        "expected type, found `",
     ]
     .iter()
     .any(|start| begins(start))
@@ -750,9 +751,29 @@ pub fn of(diagnostic: &Diagnostic) -> Option<Help> {
     diagnostic
         .said
         .or_else(|| of_code(diagnostic.code.as_deref()?, &diagnostic.message))
+        .or_else(|| of_a_board_nobody_asks(diagnostic))
         .or_else(|| of_the_linker(diagnostic))
         .or_else(|| of_text(&diagnostic.message))
         .or_else(|| of_text(&diagnostic.rendered))
+}
+
+/// The help for `let mut board = Board::start();` in a sketch whose parts take their pins by
+/// number. The name is not used, and the line is needed all the same: whoever takes it out has a
+/// program that stops at its first part. So "remove it" is the wrong word here.
+fn of_a_board_nobody_asks(diagnostic: &Diagnostic) -> Option<Help> {
+    let name = diagnostic.message.strip_prefix("unused variable: `")?.strip_suffix('`')?;
+    if !diagnostic.rendered.contains(&format!(" {name} = Board::start(")) {
+        return None;
+    }
+    Some(help(
+        "The board has a name here, and nothing asks for it",
+        "Not an error. The line itself is needed, because `Board::start()` sets the chip up. Only the name is spare: a part takes the number of its pin by itself, so a sketch may well do without that name.",
+        &[
+            "Leave it as it is while you are still writing: the light and the button of the board are asked by that name.",
+            "Or start the board without a name: `Board::start();`.",
+        ],
+        Some("the-board"),
+    ))
 }
 
 /// The help for what a linker said, when the last step of a build failed.
@@ -953,6 +974,29 @@ mod tests {
                 "{text}"
             );
         }
+    }
+
+    /// `Servo::new(5)` asks no board, and "remove it" would take away the line that starts it.
+    #[test]
+    fn a_board_that_nothing_asks_for_is_not_to_be_removed() {
+        let warned = |name: &str, line: &str| {
+            let message = format!("unused variable: `{name}`");
+            let rendered = format!("warning: {message}\n --> src/main.rs:8:13\n  |\n8 |     {line}\n  |         ^^^^^\n");
+            of(&diagnostic(Some("unused_variables"), &message, &rendered)).expect("words for a warning")
+        };
+        for (name, line) in [
+            ("board", "let mut board = Board::start();"),
+            ("b", "let b = Board::start();"),
+        ] {
+            let help = warned(name, line);
+            assert_eq!(help.lesson, Some("the-board"), "{line}");
+            assert!(help.means.starts_with("Not an error."), "{line}");
+            assert!(help.try_this.iter().any(|step| step.contains("`Board::start();`")), "{line}");
+        }
+        // Any other name is one that may go.
+        let other = warned("count", "let count = 0;");
+        assert_eq!(other.title, "This name is never used");
+        assert_eq!(warned("oard", "let mut board = Board::start();").title, other.title);
     }
 
     #[test]
