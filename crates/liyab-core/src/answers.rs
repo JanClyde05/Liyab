@@ -55,11 +55,19 @@ pub enum Manner {
     Choose,
     /// She has no note on it.
     Unknown,
+    /// Round 20: a hello, and all that is said between two people and not about a board.
+    Hello,
+    /// Something to be glad about: a thank you, a light that blinks.
+    Glad,
+    /// Somebody is tired, afraid or sad, or needs a hand.
+    Care,
+    /// A joke.
+    Play,
 }
 
 impl Manner {
     /// Every manner, for whoever needs one of each.
-    pub const ALL: [Manner; 14] = [
+    pub const ALL: [Manner; 18] = [
         Manner::Idea,
         Manner::Code,
         Manner::Chip,
@@ -74,6 +82,10 @@ impl Manner {
         Manner::Look,
         Manner::Choose,
         Manner::Unknown,
+        Manner::Hello,
+        Manner::Glad,
+        Manner::Care,
+        Manner::Play,
     ];
 }
 
@@ -325,7 +337,8 @@ mod tests {
     fn every_manner_is_used_or_is_for_what_she_works_out() {
         for manner in Manner::ALL {
             let used = all().iter().any(|note| note.manner == manner);
-            let worked_out = matches!(manner, Manner::Look | Manner::Choose | Manner::Unknown);
+            let small_talk = matches!(manner, Manner::Hello | Manner::Glad | Manner::Care | Manner::Play);
+            let worked_out = small_talk || matches!(manner, Manner::Look | Manner::Choose | Manner::Unknown);
             assert!(used != worked_out, "{manner:?}");
         }
     }

@@ -941,6 +941,22 @@ everywhere."
   looks at it (`tutor/taglish.rs`). She answers in English: her voice and her notes are.
 - **A word is not put right unless it is wrong.** A word of English, the name of a part and a name
   out of a program are what they say.
+- **What no note says may be in a lesson.** She has 405 lessons, and until now she only named one when a note pointed to it. Now
+  the lesson that speaks of the thing stands beside the notes she offers, as a row with the picture of the lessons, and opens at
+  the step that does. When no note is near, she says so and names the lesson: "I have no note of my own on that, but one of the
+  lessons speaks of it." The step is not read out as an answer: it is a piece of a demonstration, and by itself it gives what was
+  asked in 28 of 100 (`tutor/in_lessons.rs`, study 31).
+- **Who asks to be taught is offered lessons,** up to three of them: "teach me interrupts", "a lesson on MQTT".
+- **What is said to her and asks nothing is answered in kind.** "Hello", "thank you po", "it works!", "pagod na ako", "tell me a joke":
+  she said that she had no note on it. Now there are 41 occasions with 60 things she says, each recorded, never the same one
+  twice running, and four manners for them: greeting, glad, caring, playful (`tutor/small_talk.rs`). It is matched whole, so that
+  no question is taken for small talk; of 28,770 gathered questions ten were, and rightly.
+- **A question keeps its answer, however politely it is put.** "Hi Lia, how do I blink a light? thank you po" is read without the
+  manners round it.
+- **A sum is worked out.** "3.3 V / 10 mA", "0x1F in decimal", "how many ms in 2 minutes", and "7 / 2" with the word that in a program
+  it is 3 (`tutor/sums.rs`). Only what is a sum and nothing else.
+- **The compiler's own line is known without its number,** for whoever copies an error and leaves the number out
+  (`explain::code_of`, held against what the compiler wrote for 1,658 wrong sketches).
 
 ## What builds and still goes wrong (24 December)
 

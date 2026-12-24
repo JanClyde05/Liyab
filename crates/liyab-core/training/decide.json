@@ -89,6 +89,6 @@
  "bias": -0.33556,
  "kernel": 0.04,
  "sure": 0.74,
- "fair": 0.45,
- "offered": 0.35
+ "fair": 0.35,
+ "offered": 0.3
 }

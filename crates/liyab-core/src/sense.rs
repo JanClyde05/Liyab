@@ -32,6 +32,8 @@ static DECLARED: &[u8] = include_bytes!("../answers/declared.bin");
 
 /// Round 20: the numbers of the notes and of the graded questions, made by `liyab-check taught`.
 static TAUGHT: &[u8] = include_bytes!("../answers/taught.bin");
+/// Round 20: the numbers of what every step of the lessons says, worked out by `liyab-check steps`.
+static IN_LESSONS: &[u8] = include_bytes!("../answers/in-lessons.bin");
 
 /// How many numbers the encoder gives for a sentence.
 pub const WIDTH: usize = 384;
@@ -1214,6 +1216,86 @@ pub fn taught() -> Option<&'static Taught> {
     READ.get_or_init(|| Taught::read(TAUGHT))
         .as_ref()
         .filter(|taught| encoder().is_some_and(|encoder| encoder.weights_sha256 == taught.model))
+}
+
+/// Round 20: what every step of the lessons says, in the numbers of the encoder.
+///
+/// A row is what the step says, and the same with the title of its lesson before it, half and half:
+/// the first tells what is said there, the second what it is said of. `liyab-check steps` writes the
+/// file, and a test holds it to the lessons as they are now.
+pub struct Spoken {
+    /// The SHA-256 of the weights of the encoder that made the numbers.
+    pub model: String,
+    /// The SHA-256 of the titles and the steps, in order.
+    pub texts: String,
+    rows: Rounded,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+struct SpokenHeader {
+    model: String,
+    texts: String,
+}
+
+impl Spoken {
+    fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LSTE0001") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: SpokenHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let numbers = bytes.get(12 + length..)?;
+        if numbers.len() % Rounded::BYTES != 0 {
+            return None;
+        }
+        Some(Self { model: header.model, texts: header.texts, rows: Rounded::read(numbers) })
+    }
+
+    /// The numbers of one step: `title` is that of its lesson.
+    pub fn row(encoder: &Encoder, title: &str, says: &str) -> Vec<f32> {
+        let mut row = encoder.embed(says);
+        for (one, other) in row.iter_mut().zip(encoder.embed(&format!("{title}. {says}"))) {
+            *one += other;
+        }
+        let long = row.iter().map(|number| number * number).sum::<f32>().sqrt().max(1e-9);
+        row.iter_mut().for_each(|number| *number /= long);
+        row
+    }
+
+    /// The file for these steps, each with the title of its lesson, as `encoder` reads them.
+    pub fn write(encoder: &Encoder, steps: &[(String, String)]) -> Vec<u8> {
+        let header = SpokenHeader { model: encoder.weights_sha256.clone(), texts: texts_sha256(steps) };
+        let encoded = serde_json::to_vec(&header).expect("a header is JSON");
+        let mut file = b"LSTE0001".to_vec();
+        file.extend_from_slice(&u32::try_from(encoded.len()).unwrap().to_le_bytes());
+        file.extend_from_slice(&encoded);
+        for (title, says) in steps {
+            Rounded::write(&Self::row(encoder, title, says), &mut file);
+        }
+        file
+    }
+
+    /// How near what each step says is to a question whose numbers are given.
+    pub fn nearness(&self, asked: &[f32]) -> Vec<f32> {
+        self.rows.nearness(asked)
+    }
+
+    /// How many steps there are.
+    pub fn len(&self) -> usize {
+        self.rows.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+}
+
+/// What the lessons say, when the file reads and the encoder made it.
+pub fn in_lessons() -> Option<&'static Spoken> {
+    static READ: OnceLock<Option<Spoken>> = OnceLock::new();
+    READ.get_or_init(|| Spoken::read(IN_LESSONS))
+        .as_ref()
+        .filter(|spoken| encoder().is_some_and(|encoder| encoder.weights_sha256 == spoken.model))
 }
 
 /// Both halves, when this Liyab has an encoder and declared questions made by it.

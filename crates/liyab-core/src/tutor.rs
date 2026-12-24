@@ -18,12 +18,18 @@
 mod coach;
 mod decide;
 mod goes_on;
+mod in_lessons;
+mod small_talk;
+mod sums;
 mod taglish;
 
 #[doc(hidden)]
 pub use coach::{corrected_label, inspect_route};
 #[doc(hidden)]
 pub use decide::{study, taught_texts};
+pub use in_lessons::InLesson;
+#[doc(hidden)]
+pub use in_lessons::step_texts;
 
 use crate::answers::{self, Manner, Note};
 use crate::project::{KIT_BOARD_GROUP, KIT_LIBRARIES, LIBRARIES};
@@ -64,6 +70,9 @@ pub struct Answer {
     pub more: String,
     pub line: Option<usize>,
     pub lesson: Option<&'static str>,
+    /// Round 20: the lessons that speak of what was asked, the most probable first, each with the
+    /// step it is opened at. Named where no note of hers is a sure answer.
+    pub lessons: Vec<InLesson>,
     pub library: Option<usize>,
     /// The Liyab library the answer is about, counted as the Libraries list counts them.
     pub kit: Option<usize>,
@@ -158,6 +167,9 @@ pub const SAID: &[(&str, &str)] = &[
     ("coach-restable", "I changed the time a press must stay steady. A longer time filters more contact bounce, but a quick tap may be missed."),
     ("coach-retry", "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage."),
     ("which-one", "I am not sure which of these you mean. Press the one that comes nearest, or ask it in other words."),
+    ("in-a-lesson", "I have no note of my own on that, but one of the lessons speaks of it. Press it, and I open it at the step that does."),
+    ("the-lessons", "These lessons speak of it. Press one, and I take you through it a step at a time."),
+    ("a-sum", "Here is what that comes to. I worked it out myself, and this once I am quite sure."),
     ("go-further", "There is a lesson on it that goes one step at a time, with the lines lit in the editor. Press Lesson, and I take you through it."),
     ("beside-it", "That is all I have on it. These stand beside it, and one of them may help."),
     ("not-said", "My note on that does not say it. The lesson goes further, and what stands beside it is below."),
@@ -784,7 +796,7 @@ pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
     ("what is a thread", "threads"),
     ("what is DMA", "dma"),
     ("why is rust safe", "why-rust"),
-    ("how to convert an integer to a float", "casting"),
+    ("how to convert an integer to a float", "whole-to-fraction"),
     ("what is voltage", "ohms-law"),
     ("how do I read a temperature sensor", "temperature"),
     ("what is an RTC", "rtc"),
@@ -1656,6 +1668,22 @@ pub fn none_of_these() -> Answer {
 /// Each turn can see the previous typed plan, not an unbounded transcript.
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
+    // Round 20: a hello, a thank you and a sigh are answered in kind, unless she has just asked for a
+    // detail and waits for it. And a question is read without the manners round it.
+    let awaits_a_detail = previous.is_some_and(|answer| answer.clarification_hint().is_some());
+    let without_manners = small_talk::without_manners(question);
+    if let Some(answer) = [question, without_manners.as_str()]
+        .into_iter()
+        .filter(|_| !awaits_a_detail)
+        .find_map(|said| small_talk::reply(said, previous))
+    {
+        return answer;
+    }
+    let question = without_manners.as_str();
+    // A sum is worked out, and nothing else is.
+    if let Some(answer) = sums::reply(question).filter(|_| !awaits_a_detail) {
+        return answer;
+    }
     // Round 20: what is written in Taglish is read as its English words.
     let question = taglish::in_english(question);
     let question = question.as_ref();
@@ -1687,6 +1715,25 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
                 }
                 None => begun("Unknown diagnostic", "no-code").in_the_manner(Manner::Unknown),
             };
+        }
+    }
+    // Round 20: the compiler's own line, copied without its number. It has its marks round a name, or
+    // the word error before it: "why do I get mismatched types" is a question like any other.
+    let pasted = question.trim().trim_start_matches("error: ").trim_start_matches("Error: ");
+    if question.contains('`') || pasted.len() < question.trim().len() {
+        let code = explain::code_of(pasted);
+        let help = match code {
+            Some(code) => explain::of_code(code, pasted),
+            None => explain::of_text(pasted),
+        };
+        if let Some(help) = help {
+            let mut answer = for_help(&help, None);
+            // Where it is the help that number always has, she says its own line.
+            if let Some(code) = code.filter(|code| explain::of_code(code, "").as_ref() == Some(&help)) {
+                answer.text = help_words(&help);
+                answer.voice = Some(format!("ask/code-{}", code.to_ascii_lowercase()));
+            }
+            return answer;
         }
     }
     if has(&asked, "line") {
@@ -1855,7 +1902,8 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         .map(|(_, fit)| fit.intent);
     // Round 20: every sign of what is meant, weighed together. There are none in a Liyab without
     // the encoder.
-    let weighed = if sensed.is_some() { decide::weighed(&decide::Asked::of(question, cx.board)) } else { Vec::new() };
+    let read = decide::Asked::of(question, cx.board);
+    let weighed = if sensed.is_some() { decide::weighed(&read) } else { Vec::new() };
     // Round 19: a crate was named in a question that is not about it as a crate. A note that
     // fits, speaks of what is asked and stands for the question answers it. Otherwise the card
     // does, as before.
@@ -1938,12 +1986,31 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         let titles = |notes: &[&'static Note]| -> Vec<(String, String)> {
             notes.iter().map(|note| (note.title.clone(), note.title.clone())).collect()
         };
+        // What no note of hers answers may be in a lesson.
+        let wants_a_lesson = in_lessons::wants_a_lesson(&read.words);
+        let subject = wants_a_lesson.then(|| in_lessons::subject_of(question));
+        let on_the_subject = subject.as_deref().map(|subject| decide::Asked::of(subject, cx.board));
+        let lessons = in_lessons::found(on_the_subject.as_ref().unwrap_or(&read), weighed[0].helps);
+        let named = in_lessons::to_name(&lessons, wants_a_lesson);
+        let first_named = || named.first().copied().into_iter().collect::<Vec<_>>();
+        // The lesson of the first note, where none was found that is sure enough to be named.
+        let of_a_note = |notes: &[&'static Note]| {
+            notes.first().filter(|_| named.is_empty()).and_then(|note| note.lesson.as_deref())
+        };
         match decide::reply(&weighed) {
             _ if is_about_what_is_open => {}
             decide::Reply::Say(note) => best = Some(Intent::Note(note)),
+            decide::Reply::AskBack(notes) | decide::Reply::Stop(notes) if wants_a_lesson && !named.is_empty() => {
+                return Answer {
+                    lessons: named,
+                    related: titles(&notes),
+                    ..begun("These lessons speak of it", "the-lessons").in_the_manner(Manner::Idea)
+                };
+            }
             decide::Reply::AskBack(notes) => {
                 return Answer {
-                    lesson: notes[0].lesson.as_deref(),
+                    lesson: of_a_note(&notes),
+                    lessons: first_named(),
                     related: titles(&notes),
                     ..begun("Which of these do you mean?", "which-one").in_the_manner(Manner::Choose)
                 };
@@ -1952,9 +2019,17 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
                 if let Some(hint) = coach::guide(question).filter(|hint| sensed.lets_coach(hint)) {
                     return hint;
                 }
+                if in_lessons::speaks(&lessons) {
+                    return Answer {
+                        lessons: named,
+                        related: titles(&notes),
+                        ..begun("A lesson speaks of that", "in-a-lesson").in_the_manner(Manner::Idea)
+                    };
+                }
                 let name = if notes.is_empty() { "nothing-near" } else { "unknown" };
                 return Answer {
-                    lesson: notes.first().and_then(|note| note.lesson.as_deref()),
+                    lesson: of_a_note(&notes),
+                    lessons: first_named(),
                     related: titles(&notes),
                     ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
                 };
@@ -3099,6 +3174,7 @@ pub fn spoken_lines() -> Vec<(String, String)> {
     for (name, words) in SAID {
         lines.push((format!("ask/{name}"), words.to_string()));
     }
+    lines.extend(small_talk::spoken());
     for note in answers::all() {
         lines.push((note.voice(), note.say.clone()));
     }
@@ -3245,7 +3321,9 @@ mod tests {
             ("How do I clear one bit?", "one-bit-at-a-time"),
         ] {
             let reply = question(query);
-            assert_eq!(reply.lesson, Some(id), "{query}: {reply:?}");
+            // Round 20: by the note that was found, or named because the lesson speaks of it.
+            let named = reply.lessons.iter().any(|one| one.lesson.id == id);
+            assert!(reply.lesson == Some(id) || named, "{query}: {reply:?}");
         }
     }
 
@@ -3294,6 +3372,46 @@ mod tests {
                 assert_eq!(&question(offered).title, offered, "{asked_as}");
             }
         }
+    }
+
+    #[test]
+    fn round20_a_lesson_is_named_where_no_note_is_sure() {
+        if crate::sense::in_lessons().is_none() {
+            return;
+        }
+        // No note is near, and a lesson speaks of it: she says so, and shows which.
+        for (asked_as, id) in [
+            ("what does tapping on the shoulder mean", "a-button-by-interrupt"),
+            ("my e-paper display library", "lab-epaper"),
+            ("is hx711 load cell hard", "a-load-cell"),
+        ] {
+            let reply = question(asked_as);
+            let named = reply.lessons.first().map(|one| one.lesson.id.as_str());
+            assert!(named == Some(id) || note_for(asked_as) != format!("({})", reply.title), "{asked_as}: {reply:?}");
+        }
+        let told = question("what does tapping on the shoulder mean");
+        assert_eq!((told.voice.as_deref(), told.manner), (Some("ask/in-a-lesson"), Manner::Idea));
+        assert_eq!(told.lessons[0].step, 10, "it is opened where the words are: {told:?}");
+        // Beside the notes she asks about, one lesson and no more.
+        let asks = question("Relay module not working");
+        assert_eq!((asks.manner, asks.lessons.len()), (Manner::Choose, 1), "{asks:?}");
+        // Who asks to be taught is offered lessons, up to three.
+        let taught = question("a lesson on MQTT");
+        assert_eq!(taught.voice.as_deref(), Some("ask/the-lessons"));
+        assert!((2..=3).contains(&taught.lessons.len()), "{taught:?}");
+        assert!(taught.lessons.iter().all(|one| one.lesson.title.contains("MQTT")), "{taught:?}");
+    }
+
+    #[test]
+    fn round20_what_asks_nothing_is_answered_in_kind() {
+        let talk = |said: &str| question(said).voice.unwrap_or_default();
+        assert!(talk("Hello Lia!").starts_with("ask/talk-hello-"));
+        assert!(talk("hi lia how are you?").starts_with("ask/talk-how-"));
+        assert!(talk("it works!!").starts_with("ask/talk-works-"));
+        // A question keeps its answer, however politely it is put.
+        assert_eq!(note_for("hi Lia, what is a slice? thank you po"), "slices");
+        assert_eq!(note_for("Good evening. what is PWM please"), "pwm");
+        assert_eq!(note_for("who are you"), "who-is-lia");
     }
 
     #[test]

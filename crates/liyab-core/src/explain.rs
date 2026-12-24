@@ -346,6 +346,86 @@ const CRASHES: [&str; 5] = [
     "STATUS_STACK_OVERFLOW",
 ];
 
+/// Round 20: what the compiler writes for each number, as pieces that all have to stand in its line. A
+/// student who asks about an error often copies the line and leaves the number out.
+const WORDS_OF_CODES: &[(&[&str], &str)] = &[
+    (&["use of moved value"], "E0382"),
+    (&["borrow of moved value"], "E0382"),
+    (&["borrow of partially moved value"], "E0382"),
+    (&["as mutable more than once at a time"], "E0499"),
+    (&["because it is also borrowed as"], "E0502"),
+    (&["cannot move out of", "because it is borrowed"], "E0505"),
+    (&["cannot move out of", "which is behind"], "E0507"),
+    (&["cannot move out of", "of a borrowed"], "E0507"),
+    (&["cannot borrow", "as mutable, as"], "E0596"),
+    (&["cannot assign twice to immutable variable"], "E0384"),
+    (&["cannot assign to immutable argument"], "E0384"),
+    (&["cannot assign to `"], "E0594"),
+    (&["mismatched types"], "E0308"),
+    (&["the trait bound", "is not satisfied"], "E0277"),
+    (&["doesn't implement `"], "E0277"),
+    (&["is not an iterator"], "E0277"),
+    (&["the `?` operator can only be used"], "E0277"),
+    (&["cannot be indexed by `"], "E0277"),
+    (&["cannot calculate the remainder of `"], "E0277"),
+    (&["cannot subtract `"], "E0277"),
+    (&["cannot add-assign `"], "E0277"),
+    (&["can't compare `"], "E0277"),
+    (&["cannot divide `"], "E0277"),
+    (&["cannot multiply `"], "E0277"),
+    (&["cannot find value"], "E0425"),
+    (&["cannot find function"], "E0425"),
+    (&["cannot find type"], "E0412"),
+    (&["unresolved import"], "E0432"),
+    (&["failed to resolve"], "E0433"),
+    (&["cannot find module or crate"], "E0433"),
+    (&["can't find crate for"], "E0463"),
+    (&["no method named"], "E0599"),
+    (&["no function or associated item named"], "E0599"),
+    (&["no variant or associated item named"], "E0599"),
+    (&["expected function, found macro"], "E0423"),
+    (&["expected function, tuple struct or tuple variant, found"], "E0423"),
+    (&["expected value, found struct"], "E0423"),
+    (&["expected value, found macro"], "E0423"),
+    (&["expected value, found enum"], "E0423"),
+    (&["expected value, found module"], "E0424"),
+    (&["argument", "supplied"], "E0061"),
+    (&["binary operation", "cannot be applied to type"], "E0369"),
+    (&["binary assignment operation", "cannot be applied to type"], "E0368"),
+    (&["type annotations needed"], "E0282"),
+    (&["missing lifetime specifier"], "E0106"),
+    (&["does not live long enough"], "E0597"),
+    (&["cannot return reference to"], "E0515"),
+    (&["cannot return value referencing"], "E0515"),
+    (&["temporary value dropped while borrowed"], "E0716"),
+    (&["may outlive the current function"], "E0373"),
+    (&["is unsafe and requires unsafe"], "E0133"),
+    (&["cannot call non-const"], "E0015"),
+    (&["use of unstable"], "E0658"),
+    (&["may not be used on the stable release channel"], "E0554"),
+    (&["`main` function not found"], "E0601"),
+    (&["found duplicate lang item"], "E0152"),
+    (&["is only allowed inside `async`"], "E0728"),
+    (&["field `", "is private"], "E0616"),
+    (&["is private"], "E0603"),
+    (&["non-primitive cast"], "E0605"),
+    (&["casting `", "is invalid"], "E0606"),
+    (&["can be cast as `char`"], "E0604"),
+    (&["cannot index into a value of type"], "E0608"),
+    (&["non-exhaustive patterns"], "E0004"),
+    (&["not all trait items implemented"], "E0046"),
+    (&["invalid left-hand side of assignment"], "E0070"),
+];
+
+/// The number of an error by the words of the compiler alone: `E0499` for "cannot borrow `x` as mutable
+/// more than once at a time".
+pub fn code_of(text: &str) -> Option<&'static str> {
+    WORDS_OF_CODES
+        .iter()
+        .find(|(pieces, _)| pieces.iter().all(|piece| text.contains(piece)))
+        .map(|(_, code)| *code)
+}
+
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
 pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
@@ -871,6 +951,34 @@ mod tests {
                 assert!(step.ends_with('.'), "{code}: '{step}' is not a sentence");
             }
         }
+    }
+
+    #[test]
+    fn round20_an_error_is_known_by_its_words_without_its_number() {
+        assert_eq!(code_of("cannot borrow `x` as mutable more than once at a time"), Some("E0499"));
+        assert_eq!(code_of("error: mismatched types"), Some("E0308"));
+        assert_eq!(code_of("expected `;`, found `}`"), None);
+        assert_eq!(code_of("how do I borrow a value"), None);
+        for (_, code) in WORDS_OF_CODES {
+            assert!(CODES.contains(code), "{code} has no help");
+        }
+        // Held against what the compiler wrote for every wrong sketch that was tried. Some numbers are
+        // the sisters of one that has help, and say the same.
+        let sisters = [("E0425", "E0412"), ("E0433", "E0412"), ("E0283", "E0282"), ("E0284", "E0282"), ("E0067", "E0070"), ("E0624", "E0603"), ("E0369", "E0277")];
+        let mut known = 0;
+        for row in include_str!("../slips/tried.jsonl").lines() {
+            let row: serde_json::Value = serde_json::from_str(row).unwrap();
+            let message = &row["says"]["message"];
+            let code = message["code"].as_str().or_else(|| message["code"]["code"].as_str());
+            let Some(found) = code_of(message["message"].as_str().unwrap()) else { continue };
+            known += 1;
+            assert!(
+                code == Some(found) || code.is_some_and(|code| sisters.contains(&(code, found))),
+                "{}: {found}, and it is {code:?}",
+                message["message"]
+            );
+        }
+        assert!(known > 1000, "only {known}");
     }
 
     #[test]

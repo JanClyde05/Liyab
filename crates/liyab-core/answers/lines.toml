@@ -1149,3 +1149,48 @@ bind_interrupts!(struct Irqs {
 note = "atomic-use"
 for = "kit"
 around = "@@"
+
+# ---- the notes of 24 December, evening ----
+
+[[lines]]
+note = "plotter"
+for = "kit"
+around = '''
+fn lines(warm: i32, damp: i32) {
+@@
+}
+'''
+
+[[lines]]
+note = "reed-tilt"
+for = "kit"
+
+[[lines]]
+note = "door-sensor"
+for = "kit"
+
+[[lines]]
+note = "defmt-start"
+for = "text"
+why = "defmt needs a debug probe and a linker script of its own, which a sketch of Liyab does not have"
+
+[[lines]]
+note = "whole-to-fraction"
+for = "kit"
+
+[[lines]]
+note = "embassy-start"
+for = "esp"
+around = '''
+use embassy_time::{Duration, Timer};
+use esp_println::println;
+@@
+'''
+
+[[lines]]
+note = "own-driver"
+for = "kit"
+around = '''
+use embedded_hal::i2c::I2c;
+@@
+'''

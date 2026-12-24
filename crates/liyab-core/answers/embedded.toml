@@ -810,12 +810,13 @@ see = ["serial", "usb", "common-ground"]
 [[note]]
 id = "serial"
 title = "The serial monitor"
-ask = "serial monitor|monitor|see output|print to computer|where does println go|nothing in serial monitor|serial empty|com port output"
+ask = "serial monitor|monitor|see output|print to computer|where does println go|nothing in serial monitor|serial empty|com port output|open the serial monitor"
 points = [
     "How do I print to the serial monitor?",
     "What is the serial monitor for?",
     "Why does nothing show in the serial monitor?",
     "How do I print a value to debug my program?",
+    "How do I open the serial monitor?",
 ]
 say = "println! sends a line of text from the chip to the computer over the USB cable, and the Serial tab under the editor shows it. It is the first tool for finding a mistake: print the value you are unsure of. If nothing comes, check that the port at the top is this board's and that no other program has it open."
 more = '''
@@ -1101,12 +1102,13 @@ source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
 [[note]]
 id = "upload"
 title = "Verify and Upload"
-ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board"
+ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board|verify my code|upload my code|upload it|how do i run it|run it"
 points = [
     "What is the difference between Verify and Upload?",
     "What does Upload do?",
     "Why does my program build but not work on the board?",
     "How do I run my code on the board?",
+    "How do I verify my code?",
 ]
 say = "Verify builds the program for the board you chose and touches nothing: it tells you whether the Rust is right. Upload builds it and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test."
 lesson = "what-liyab-is"

@@ -1704,3 +1704,899 @@ say = "See how it is wrong. Always off by the same amount: compare with one you 
 lesson = "a-sensor-in-three-lines"
 manner = "fix"
 see = ["sensor-nothing", "twos-complement", "noise", "sensor-needs-time"]
+
+# ---- what the sealed questions of 24 December asked for in vain ----
+
+[[note]]
+id = "plotter"
+title = "The serial plotter: numbers as lines"
+ask = "serial plotter|how to use the plotter|plot my readings|graph of the sensor|draw a graph|show the values as a graph|live graph in the serial tab|plot two values"
+points = [
+    "How do I use the serial plotter?",
+    "How do I draw my readings as a graph?",
+    "Why does the plotter show nothing?",
+    "How do I plot two values at once?",
+]
+say = "The plotter draws the numbers your board prints as lines over time. Give each one a name, an equals sign and the number, with a space between two of them, and print them on a line of their own: each name gets a line in its own color. A sentence with a number in it is not drawn. It stands in the Serial tab as soon as numbers come, and Tools, Serial plotter makes it wide. Print about ten times a second for a smooth line."
+more = """
+println!("temperature={} humidity={}", warm, damp);
+"""
+lesson = "the-tools-menu"
+manner = "tool"
+see = ["serial", "how-hello", "noise", "menus"]
+
+[[note]]
+id = "reed-tilt"
+title = "Reed, tilt and hall switches"
+ask = "what is a reed switch|reed switch|tilt switch|ball switch|hall sensor|hall effect sensor|magnetic switch|how to use a tilt switch|magnet sensor"
+points = [
+    "What is a reed switch?",
+    "How do I use a tilt switch?",
+    "What is a hall effect sensor?",
+    "How do I read a reed switch in Rust?",
+]
+say = "A reed switch is two thin strips of metal in a glass tube, and a magnet near it closes them. A tilt switch holds a small ball that rolls onto two contacts. To the chip both are a button: one leg to a pin with a pull-up, the other to ground, and the pin reads low when it is closed. They bounce as a button does. A hall sensor has no moving part: it is a chip that feels a magnet and pulls its output low, so it needs power as well."
+more = """
+let magnet = board.input_pullup(PIN_A);
+if magnet.is_low() {
+    println!("A magnet is near");
+}
+"""
+lesson = "switches-of-other-kinds"
+manner = "wire"
+see = ["door-sensor", "button", "debounce", "pull-up"]
+
+[[note]]
+id = "door-sensor"
+title = "A door that reports"
+ask = "door sensor|how to make a door sensor|door sensor code|window sensor|alarm when the door opens|detect an open door|magnet on a door"
+points = [
+    "How do I make a door sensor?",
+    "How do I know when a door opens?",
+    "How do I print only when something changes?",
+]
+say = "Put a reed switch on the frame and a magnet on the door. One leg goes to a pin with a pull-up, the other to ground: low means that the magnet is near and the door is shut. Keep what it was the last time round, and act only when it is different now. That way you get one message for each opening, and not a thousand. Look every twenty milliseconds, and the bouncing of the contact passes unseen. From there it is a step to a message over MQTT."
+more = """
+let door = board.input_pullup(PIN_A);
+let mut was_open = door.is_high();
+loop {
+    let open = door.is_high();
+    if open != was_open {
+        println!("{}", if open { "The door is open" } else { "The door is shut" });
+        was_open = open;
+    }
+    wait_ms(20);
+}
+"""
+lesson = "switches-of-other-kinds"
+manner = "wire"
+see = ["reed-tilt", "mqtt-start", "state-machine", "debounce"]
+
+[[note]]
+id = "threshold-modules"
+title = "Modules with a blue screw"
+ask = "flame sensor module|rain sensor module|sound sensor module|obstacle sensor|line sensor module|digital output of a sensor module|what is the blue screw|threshold of a sensor module|d0 and a0"
+points = [
+    "How does a flame or rain sensor module work?",
+    "What is the blue screw on a sensor module for?",
+    "What are DO and AO on a sensor module?",
+]
+say = "Flame, rain, sound, obstacle, line: these cheap modules are all built alike. A sensing part gives a voltage, and a small chip compares it with a limit that you set with the blue screw. DO says on which side of the limit it is, so read it like a button. On most it goes low when there is something. AO gives the voltage itself, for a pin that can measure. Turn the screw until the second light just goes out in the calm state."
+lesson = "modules-with-a-threshold"
+manner = "wire"
+see = ["wire-a-sensor", "analog-sensors", "adc", "reed-tilt"]
+
+[[note]]
+id = "dust-sensor"
+title = "Dust in the air: PMS5003"
+ask = "pms5003|dust sensor|air quality sensor|pm2.5 sensor|particle sensor|how to connect a pms5003|read a pms5003"
+points = [
+    "What is a PMS5003?",
+    "How do I read a PMS5003 dust sensor?",
+    "What does PM2.5 mean?",
+]
+say = "A small fan draws air past a laser, and the sensor counts the dust by the light it throws back. It wants 5 volts for the fan, and its data wires are 3.3 volts. About once a second it sends 32 bytes over UART at 9600 baud, beginning with hexadecimal 42 and 4D. Among them is PM2.5: micrograms of dust in a cubic meter, in grains smaller than two and a half thousandths of a millimeter. Give it half a minute after the start, and check the sum at the end."
+lesson = "dust-in-the-air"
+manner = "wire"
+see = ["uart", "checksum", "sensor-needs-time", "levels"]
+
+[[note]]
+id = "tcp-connection"
+title = "Opening a TCP connection"
+ask = "tcp connection|make a tcp connection|open a tcp socket|connect to a server by hand|tcp connection by hand|tcp connection state|send bytes over tcp"
+points = [
+    "How do I open a TCP connection?",
+    "What do I need to connect to a server?",
+    "How do I know that the other side has closed?",
+]
+say = "It takes two numbers: the address of the other side and its port, 80 for a web page and 1883 for MQTT. A name is looked up first, by DNS. The two then greet each other with three short packets, and from there on what you write arrives whole and in order. A read gives as many bytes as have come, not always all, so read on until you have what you need. A read of nought bytes says that the other side has closed. Put a time limit on every wait."
+lesson = "tcp-by-hand"
+manner = "radio"
+see = ["tcp-udp", "dns", "ports-network", "timeout"]
+
+[[note]]
+id = "mqtt-tls"
+title = "MQTT that nobody can read along"
+ask = "mqtt over tls|mqtt with tls|mqtts|encrypted mqtt|secure mqtt|mqtt port 8883|mqtt certificate"
+points = [
+    "How do I use MQTT over TLS?",
+    "Which port does encrypted MQTT use?",
+    "Why does MQTT over TLS need the right time?",
+]
+say = "Plain MQTT sends your password and every reading in the open. With TLS the same messages go through an encrypted connection, on port 8883 and not 1883. The board has to know whom it can trust: build the certificate of the broker's authority into the program, and get the time from the network first, because a certificate is good only between two dates. It takes tens of kilobytes of RAM and a second or two to connect. Get it running without TLS first."
+lesson = "mqtt"
+manner = "radio"
+see = ["https", "mqtt-start", "ntp", "security"]
+
+[[note]]
+id = "portal-loop"
+title = "A setup page that opens again and again"
+ask = "captive portal loop|captive portal keeps redirecting|portal opens again and again|sign in page does not go away|phone says no internet on my board|captive portal does not close"
+points = [
+    "Why does my captive portal keep coming back?",
+    "How does a phone know that it has signed in?",
+    "Why does my phone leave the network of the board?",
+]
+say = "After you have signed in, the phone asks for its test page again, to see whether the internet is there now. If the board still answers with its own page, the phone believes it has to sign in once more. So once the password is saved, answer the test as the phone hopes for: Android wants an empty reply with the number 204, Apple a page with the word Success. Better still, join the real network then and switch the network of the board off."
+lesson = "a-setup-page"
+manner = "fix"
+see = ["captive-portal", "setup-page", "wifi-credentials"]
+
+[[note]]
+id = "server-sent-events"
+title = "Server-sent events: news for a page"
+ask = "server sent events|sse|eventsource|push data to a web page|event stream|server sent events or websocket"
+points = [
+    "What are server-sent events?",
+    "How does a board push readings to a web page without a WebSocket?",
+    "Should I take server-sent events or a WebSocket?",
+]
+say = "They let a board push news to a web page over plain HTTP. The page opens one request with EventSource, and the board never ends its answer. For each reading it sends a line that begins with data and a colon, and an empty line after it. If the line breaks, the browser joins again by itself. It goes one way, from the board to the page, which is all a live graph needs. When the page has to talk back often, take a WebSocket."
+lesson = "a-live-page"
+manner = "radio"
+see = ["websocket", "web-server", "http"]
+
+[[note]]
+id = "ble-packet"
+title = "What fits into a BLE advertisement"
+ask = "ble advertisement size|ble advertising packet|my ble name is too long|31 bytes ble|scan response|advertising interval|how often does ble advertise"
+points = [
+    "How much fits into a BLE advertisement?",
+    "Why is my Bluetooth name cut off?",
+    "How often should a board advertise?",
+]
+say = "Thirty-one bytes. Each thing in it takes two more for its length and its kind, and the flags take three, so a name has room for 26 letters, and for fewer when a service stands there too. A long service number alone takes 18. What does not fit goes into the scan response, another 31 bytes that a phone asks for. How often it is sent is yours to choose: every tenth of a second is found quickly, and once a second saves the battery."
+lesson = "lab-ble-advertise"
+manner = "radio"
+see = ["ble-gap-gatt", "ble-uuid", "ble-nothing", "gatt-server"]
+
+[[note]]
+id = "defmt-start"
+title = "Setting up defmt"
+ask = "how to use defmt|defmt setup|set up defmt|defmt log setup|defmt logging|defmt level|defmt_log|info! with defmt"
+points = [
+    "How do I set up defmt?",
+    "How do I print with defmt?",
+    "Why does defmt print nothing?",
+    "How do I choose the level of a defmt log?",
+]
+say = "Three parts work together: the crate defmt for the messages, a crate that carries them, mostly defmt-rtt, and probe-rs on the computer, which turns the numbers back into words. Bring defmt-rtt in with one line of use, and print with info, warn or error. The linker needs one more script, called defmt.x. DEFMT_LOG chooses how much is shown, and without it only errors are. All of this needs a debug probe. Sketches in Liyab print with println over USB."
+more = """
+use defmt::info;
+use defmt_rtt as _;
+
+info!("{} degrees after {} ms", warm, now);
+// Started with: DEFMT_LOG=info cargo run
+"""
+lesson = "lab-defmt-symbols"
+manner = "code"
+see = ["rtt-defmt", "debug-probe", "serial", "cargo-embed"]
+
+[[note]]
+id = "cargo-embed"
+title = "probe-rs run and cargo embed"
+ask = "cargo embed|cargo embed command|probe-rs run|cargo flash|embed.toml|flash with a debug probe|what does cargo embed do"
+points = [
+    "What does cargo embed do?",
+    "What is the difference between probe-rs run and cargo embed?",
+    "Do I need a debug probe for cargo embed?",
+]
+say = "Both come with probe-rs, the program that talks to a chip through a debug probe. The command probe-rs run puts a program into the chip, starts it, and shows what it prints. Cargo embed does that by a file called Embed.toml: it can keep several channels of print open and wait for a debugger. They need a probe on the board, or the one that is built into an ESP32-C3, C6 or S3. Upload in Liyab needs neither."
+manner = "tool"
+see = ["debug-probe", "defmt-start", "debug-on-board", "cargo-terminal"]
+
+[[note]]
+id = "cargo-generate"
+title = "Starting a project from a template"
+ask = "cargo generate|esp-generate|project template|start a project from a template|embedded rust template|new embedded project outside liyab"
+points = [
+    "What does cargo generate do?",
+    "What is esp-generate?",
+    "How do I start an embedded project without Liyab?",
+]
+say = "It copies a ready-made project, asks a few things such as the name and the chip, and fills them in. It is a tool of its own, put in with cargo install cargo-generate. For an ESP32 the makers of the library have one for just that, called esp-generate. A template saves you the files round a program: the target, the linker script, the settings of the build. Liyab writes the same files by itself for every sketch, so you need a template only outside it."
+manner = "tool"
+see = ["cargo-terminal", "cargo-toml", "target-names", "new-sketch"]
+
+[[note]]
+id = "semver"
+title = "What the numbers of a version say"
+ask = "semver|semantic versioning|what does version 1.2.3 mean|breaking change|crate versioning rules|caret in cargo.toml|version 0.x"
+points = [
+    "What do the three numbers of a version mean?",
+    "What is semantic versioning?",
+    "Which newer versions does Cargo take by itself?",
+]
+say = "The last number goes up when a mistake was mended, the middle one when something was added, and the first when a change makes old programs fail. While the first is 0, the middle one plays its part, so 0.4 and 0.5 may not fit together. When Cargo.toml says 1.2, Cargo may take 1.2 and anything newer below 2. That is how an update comes in by itself and your program still builds. An equals sign before the number holds it to that very version."
+manner = "tool"
+see = ["cargo-toml", "crate-versions", "publish-crate", "crates"]
+
+[[note]]
+id = "rustup-cargo"
+title = "rustup, cargo and rustc"
+ask = "rustup vs cargo|difference between rustup and cargo|what is rustup|what is rustc|rustc vs cargo|what installs rust"
+points = [
+    "What is the difference between rustup and cargo?",
+    "What is rustup for?",
+    "What is rustc?",
+]
+say = "Three tools. rustup installs Rust and keeps it up to date: the compiler, the tools beside it, and a target for each kind of chip. rustc is the compiler itself, which turns your text into a program. Cargo is the one you meet every day: it fetches the crates, calls rustc for each of them and puts the program together. So rustup once, Cargo always, and rustc hardly ever by hand. Liyab calls them for you, and the Tools list shows which are there."
+manner = "tool"
+see = ["cargo-terminal", "crates", "target-names", "compiler"]
+
+[[note]]
+id = "whole-to-fraction"
+title = "From a whole number to a fraction"
+ask = "int to float|integer to float|convert u32 to f32|as f32|float to int|division gives a whole number|how to change an int to a float|round a float to an integer"
+points = [
+    "How do I turn an integer into a float?",
+    "Why does 7 divided by 2 give 3?",
+    "How do I round a float to a whole number?",
+]
+say = "Write as f32 after the whole number, and do it before you divide: 7 divided by 2 is 3 as long as both are whole, because the rest is dropped. With a point it is 3.5. The way back, as i32, cuts off what stands behind the point, so add one half first if you want it rounded. A u8 or a u16 also goes with f32 from, which the compiler allows only where nothing can be lost. A u32 can lose its last figures, since an f32 keeps about seven."
+more = """
+let counted = 7;
+let half = counted as f32 / 2.0;     // 3.5
+let rounded = (half + 0.5) as i32;   // 4
+let exact = f32::from(200u8);        // 200.0
+"""
+lesson = "converting"
+manner = "count"
+see = ["casting", "floats", "division", "integers"]
+
+[[note]]
+id = "which-integer"
+title = "u8, u16, u32 or i32: which one?"
+ask = "u8 or u32|why use u8|when to use u32|which integer type|i32 or u32|which number type should i use|difference between u8 and u32"
+points = [
+    "When do I use u8 and when u32?",
+    "Which integer type should I use?",
+    "When do I need a signed number?",
+]
+say = "Take u32 when nothing speaks against it: these chips work on 32 bits at a time, and it counts to four thousand million. Take u8 for bytes that go over a bus, and for long arrays, where it needs a quarter of the RAM. Take i32 or i16 for what can fall below zero, as a temperature does. Take usize for places in a list, because an index has to be one. And do not count with a u8: after 255 it has no room."
+lesson = "numbers-have-sizes"
+manner = "count"
+see = ["integers", "bytes-in-types", "overflow", "casting"]
+
+[[note]]
+id = "embassy-start"
+title = "The first lines of Embassy"
+ask = "how to set up embassy|setup embassy|embassy setup|start with embassy|embassy hello world|embassy main function|embassy on the pico|embassy blinky"
+points = [
+    "How do I set up Embassy?",
+    "How does a program with Embassy begin?",
+    "What does an Embassy program need at the top?",
+]
+say = "The quickest way is an async example from the Examples list, which has every line in place. They are few: main becomes an async function with a mark over it, and is handed a spawner. The first line in it starts the chip, and on an ESP32 one more gives Embassy a timer to work with. On an RP2040 the library of the chip does both. Then you spawn a task for each job, and wait with Timer and await in place of a delay."
+more = """
+#[embassy_executor::task]
+async fn beat() {
+    loop {
+        println!("beat");
+        Timer::after(Duration::from_millis(500)).await;
+    }
+}
+// In main, which is async and is handed the spawner:
+// spawner.spawn(beat().unwrap());
+"""
+lesson = "timers-and-tickers"
+manner = "code"
+see = ["async", "executor", "task-argument", "embassy-or-hal"]
+
+[[note]]
+id = "pico-first"
+title = "Your first program on a Pico"
+ask = "how do i start with my pico|first program on the pico|blink on the pico|rust on raspberry pi pico|pico not found|rpi-rp2 does not appear|bootsel on the pico"
+points = [
+    "How do I start with a Raspberry Pi Pico?",
+    "How do I get my first program onto a Pico?",
+    "Why does Liyab not find my Pico?",
+]
+say = "Choose Raspberry Pi Pico at the top, open the first example and press Verify. For the first upload hold the button marked BOOTSEL while you plug the cable in: the board shows up as a drive called RPI-RP2, and Upload copies the program onto it. From then on Liyab asks the board by itself, and you need the button only when a program does not answer. If no drive appears, try another cable first, because many only carry power."
+lesson = "a-board-that-is-a-drive"
+manner = "chip"
+see = ["uf2", "boot-mode", "ports", "pico-light"]
+
+[[note]]
+id = "pico-light"
+title = "The light of a Pico"
+ask = "pico led pin|is pin 25 the onboard led|pico w led pin|onboard led of the pico|rp2040-zero led|gpio 25 led|why does the led of my pico w not blink"
+points = [
+    "Which pin is the LED of a Raspberry Pi Pico?",
+    "Which pin is the LED of a Pico W?",
+    "Where is the light of an RP2040-Zero?",
+]
+say = "On a Raspberry Pi Pico the light hangs on GPIO 25, and is lit when the pin is high. On a Pico W it does not hang on a pin of the chip at all: the Wi-Fi part switches it, so a blink made for a Pico leaves it dark. An RP2040-Zero has one light that takes any color, on GPIO 16. With the Liyab libraries you write board.led on all of them, once the right board is chosen at the top."
+lesson = "the-rp2040"
+manner = "chip"
+see = ["pico-first", "pico-wifi", "neopixel", "pins-by-name"]
+
+[[note]]
+id = "wfi"
+title = "WFI: stop until something happens"
+ask = "wfi|what does wfi mean|wfe instruction|wait for interrupt|wait for event|wfi or wfe|sleep until an interrupt|cortex_m::asm::wfi"
+points = [
+    "What does WFI mean?",
+    "What is the difference between WFI and WFE?",
+    "How does the processor sleep until an interrupt comes?",
+]
+say = "WFI is short for wait for interrupt. It is one instruction that stops the processor until an interrupt comes, while the timers and the rest of the chip go on. In a loop that has nothing to do it saves a good part of the power, and the program goes on at once when it is woken. WFE, its sister, waits for an event, which the other core can send as well. An async executor does this for you whenever no task has work. It is no deep sleep: the RAM stays."
+manner = "chip"
+see = ["sleep", "interrupts", "executor", "light-or-deep-sleep"]
+
+[[note]]
+id = "inline"
+title = "#[inline]: putting a function in place"
+ask = "what does inline do|inline attribute|#[inline]|inline always|inline never|inlining|is a function call slow"
+points = [
+    "What does #[inline] do?",
+    "Is calling a small function slow?",
+    "When do I need #[inline]?",
+]
+say = "To inline a function is to put its lines where it is called, so that nothing has to jump there and back. It is quicker for tiny functions, and the program grows when a large one is copied to many places. The mark inline before a function asks for it, and inline with always insists. You seldom need it: a release build decides that well by itself. It helps with a tiny function in a crate of your own, which other programs could otherwise only call."
+manner = "code"
+see = ["attributes", "optimization", "functions", "machine-code"]
+
+[[note]]
+id = "register-offset"
+title = "Base and offset of a register"
+ask = "register offset|register offsets|base address|base address and offset|address of a register|how to find the address of a register"
+points = [
+    "What is a register offset?",
+    "How do I work out the address of a register?",
+    "What is a base address?",
+]
+say = "Every part of the chip begins at an address of its own, its base, and each of its registers lies so many bytes further on. That distance is the offset. The datasheet names the base once and lists the offsets. Add the two: the pins of an ESP32-C3 begin at hexadecimal 6000 4000, and the register that drives them has the offset 4, so it lies at 6000 4004. A register is four bytes, so the offsets go up in fours. The library of the chip does this sum."
+lesson = "blink-with-no-hal"
+manner = "count"
+see = ["registers", "volatile", "linker-memory", "hex-binary"]
+
+[[note]]
+id = "execute-in-place"
+title = "Running straight from the flash"
+ask = "execute in place|xip|what is xip|run code from flash|flash cache|run code from ram|why does code run from ram"
+points = [
+    "What does execute in place mean?",
+    "Does my program run from flash or from RAM?",
+    "Why should some code run from RAM?",
+]
+say = "The program stays in the flash, and the processor reads each instruction there when its turn comes. That is called execute in place, or XIP, and it leaves the RAM free. Flash is slow, so a small quick memory between them, the cache, keeps what was read last. What is not in it takes longer the first time. And while the flash is being written, nothing can be read from it. So code that must always be quick, or must run during a write, is put into RAM."
+manner = "chip"
+see = ["flash-wear", "linker-memory", "jitter", "stack"]
+
+[[note]]
+id = "attenuation"
+title = "Attenuation: what an ESP32 can measure"
+ask = "adc attenuation|what is attenuation|11db attenuation|esp32 adc range|highest voltage for the adc|measure up to 3.3 volts|attenuation 6db"
+points = [
+    "What is ADC attenuation?",
+    "Which voltage can an ESP32 measure?",
+    "Which attenuation do I take?",
+]
+say = "By itself the converter of an ESP32 measures up to about one volt. For more, the chip makes the voltage smaller first, and that is attenuation. The widest range, 11 decibels, reaches 2.5 volts on an ESP32-C3 and 3.1 on an S3. The wider it is, the coarser the steps, and the least exact near the top. Take the smallest range that your sensor stays in. The Liyab libraries take the widest. And no pin may ever get more than 3.3 volts, whatever the range."
+lesson = "the-adc-of-an-esp32"
+manner = "chip"
+see = ["adc", "adc-off", "voltage-divider", "how-read-knob"]
+
+[[note]]
+id = "adc-speed"
+title = "How often an ADC can measure"
+ask = "adc sample rate|how fast is the adc|adc sampling speed|samples per second|sample audio with the adc|adc sampling frequency"
+points = [
+    "How fast can the ADC measure?",
+    "How often should I read a sensor?",
+    "How often must I sample a sound?",
+]
+say = "Faster than nearly anything you turn or warm. An RP2040 can take 500,000 measurements a second and an ESP32-C3 100,000. In a plain loop you get fewer, since each one is asked for and waited for. For a knob or a light sensor ten a second are plenty. For sound, measure at least twice as often as the highest tone you want to catch, on an even beat, and let DMA put the readings away, so that none is missed while the program works."
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["adc", "dma", "timers", "jitter"]
+
+[[note]]
+id = "can-two-wires"
+title = "Why CAN uses a pair of wires"
+ask = "why is can differential|can differential signal|canh and canl|can high and can low|differential pair|why does can need two wires|rs485 two wires"
+points = [
+    "Why does CAN use two wires?",
+    "What are CANH and CANL?",
+    "What does a differential signal help against?",
+]
+say = "The two wires always do the opposite of each other: for a nought CANH goes up and CANL goes down. The receiver looks only at the difference between them. When a motor or a spark throws noise at the cable, it hits both wires alike, the difference stays the same, and the bit arrives whole. It works best with the two twisted round each other. The transceiver beside the chip makes this pair from the plain signal of a pin. RS485 rests on the same idea."
+lesson = "lab-can-bench"
+manner = "wire"
+see = ["can-bus", "uart", "common-ground", "i2c-limits"]
+
+[[note]]
+id = "capture-compare"
+title = "Capture and compare in a timer"
+ask = "capture compare register|what is a capture compare register|input capture|output compare|measure a pulse with a timer|timer channel|ccr register"
+points = [
+    "What is a capture compare register?",
+    "How does a timer make PWM?",
+    "How does a timer measure a pulse?",
+]
+say = "A timer counts by itself. A compare register holds a number, and when the count reaches it, the chip acts without your program: it switches a pin, which is how PWM is made, or it raises an interrupt. Capture is the other way round: when a pin changes, the timer copies its count into the register. So you know to a step of the clock when it happened, even if the program looks much later. Two captures give the length of a pulse."
+manner = "time"
+see = ["timers", "pwm", "timer-or-pwm", "interrupts"]
+
+[[note]]
+id = "task-arena"
+title = "Where the tasks of Embassy live"
+ask = "what is the arena|task arena|task arena is full|task-arena-size|embassy arena full|where are async tasks stored|how much ram does a task take"
+points = [
+    "What is the task arena of Embassy?",
+    "What does task arena is full mean?",
+    "How much RAM does an async task take?",
+]
+say = "A task keeps whatever it needs over an await in a piece of RAM that is set aside when the program is built. In older versions of Embassy all tasks shared one such piece, the arena. When they did not fit, the program stopped at the start and said that the arena is full, and a larger task-arena-size among the features was the cure. Newer versions give each task its own place and need no size. A task grows most by large arrays that it keeps while it waits."
+manner = "chip"
+see = ["executor", "embassy-start", "stack", "future"]
+
+[[note]]
+id = "lcd-contrast"
+title = "An LCD with blocks or no letters"
+ask = "lcd shows blocks|lcd shows nothing|lcd contrast|character lcd contrast|16x2 lcd not working|lcd 1602 blank|only the backlight is on"
+points = [
+    "Why does my LCD show only dark blocks?",
+    "How do I set the contrast of a character LCD?",
+    "Why does my 16 by 2 LCD show no letters?",
+]
+say = "Mostly it is the contrast. On the small board at its back is a blue screw: turn it slowly until letters come out. One row of dark blocks means that the display has power and was never told anything. Then look at SDA and SCL, and at the address: hexadecimal 27 on most of them, 3F on others, and a scan of the bus tells you which. It also wants 5 volts, for with 3.3 the letters stay faint. If nothing lights up at all, look at the power."
+lesson = "a-character-lcd"
+manner = "fix"
+see = ["i2c-scan", "oled-nothing", "blank-screen", "levels"]
+
+[[note]]
+id = "defense"
+title = "When the defense is tomorrow"
+ask = "project defense|thesis defense|my defense is tomorrow|help me with my defense|capstone defense|demo tomorrow|i have to present my project|nervous about my presentation"
+points = [
+    "My project defense is tomorrow. What do I do now?",
+    "How do I prepare the demonstration of my project?",
+    "What if my board fails during the presentation?",
+]
+say = "Breathe. Nobody in that room knows your project better than you. Freeze what works now: save a copy under another name, and change nothing big tonight. Show it to yourself three times, each time from an unplugged board. Pack a second cable, a second board with the same program, and a short video of it working, in case the hardware sulks. Write down what it does, two things it cannot do yet, and why you chose this way. Then sleep. I am rooting for you."
+manner = "idea"
+see = ["stuck", "save-sketch", "why-rust", "debugging"]
+
+[[note]]
+id = "bored"
+title = "Something small and fun"
+ask = "i am bored|bored|something fun to make|give me a challenge|fun project|what should i do now|surprise me"
+points = [
+    "I am bored. What can I make?",
+    "What is a small thing I can build in a quarter of an hour?",
+    "Do you have a challenge for me?",
+]
+say = "Then let us make something small. Let the light blink your name in Morse code. Measure how quickly you can press the button ten times, and beat it. Let two lights blink at speeds that nearly match, and watch them drift apart and meet again. Or let a buzzer play the first line of a song you like. Each takes about a quarter of an hour. Open the example that is nearest, and change it until it is yours."
+lesson = "two-things-at-once"
+manner = "idea"
+see = ["project-ideas", "how-blink", "how-beep", "how-measure-time"]
+
+[[note]]
+id = "en-pin"
+title = "The EN pin and its button"
+ask = "en pin|what does the en pin do|en button|enable pin of the esp32|rst pin|reset pin of the esp32|chip enable"
+points = [
+    "What does the EN pin of an ESP32 do?",
+    "What is the EN button for?",
+    "Can I reset the board from another board?",
+]
+say = "EN stands for enable, and it is the main switch of an ESP32. While it is low the chip is off, and when it goes high the program starts from the top. A resistor on the board holds it high, and the button marked EN or RST pulls it low. Leave the pin alone, or hang a button or the output of another board on it that pulls it to ground for a moment. Together with BOOT it brings the chip into upload mode, which most boards do by themselves."
+lesson = "lab-esp-download"
+manner = "chip"
+see = ["boot-mode", "reset", "strapping-pins", "own-reset"]
+
+[[note]]
+id = "board-not-listed"
+title = "A board that is not in the list"
+ask = "can i use my own board|my board is not in the list|custom board|unknown board|add my board|board from another maker|clone board"
+points = [
+    "My board is not in the list. Can I still use it?",
+    "Which board do I choose for a board of my own?",
+    "How do I find out which chip is on my board?",
+]
+say = "Read what is printed on the chip or on its metal lid, and choose a board in the list that has the same one. A sketch is built for the chip, so it runs. What may differ is where things are: the light, the button, and the pins that go by a name. So call the pins by their numbers, which stand on the drawing that the seller has. If you cannot read the chip, press Upload for an ESP32: Liyab asks it, and says which one it found."
+lesson = "the-board-tab"
+manner = "chip"
+see = ["choose-board", "boards-supported", "gpio", "pin-map"]
+
+[[note]]
+id = "own-keys"
+title = "Changing the keys"
+ask = "change the keyboard shortcuts|change keybindings|custom shortcuts|remap keys|other keys for upload|set my own shortcuts"
+points = [
+    "Can I change the keyboard shortcuts?",
+    "Can I give Verify another key?",
+    "Which keys does Liyab have?",
+]
+say = "Not yet: the keys are fixed. They are those of the Arduino IDE, so that hands that know it find them. Control and R verifies, Control and U uploads, Control and S saves. Every line of the menus at the top has its key beside it, and Help has a lesson on all of them. If you miss one, the button Report under this answer opens a page where you can ask Liyab's maker for it."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["shortcuts", "edit-keys", "menus"]
+
+[[note]]
+id = "data-logger"
+title = "A data logger"
+ask = "data logger|how to make a data logger|log sensor data|save readings over time|record measurements|csv on an sd card|store sensor values"
+points = [
+    "How do I make a data logger?",
+    "How do I save readings with their time?",
+    "How do I open the readings in a spreadsheet?",
+]
+say = "Three things in a circle: read, write a line, wait. A line is the time and the values with commas between them, which a spreadsheet opens as it is. The time comes from a clock such as the DS3231 or from the network, and without either it is the milliseconds since the start. Put the lines on a memory card. Gather a few and write them together, which is easier on the card and on the battery. Print them as well, so that you see what is being saved."
+manner = "idea"
+see = ["sd-card", "rtc", "json", "sleep"]
+
+[[note]]
+id = "i2c-stuck"
+title = "An I2C bus that is stuck"
+ask = "i2c stuck|i2c bus stuck|sda stuck low|i2c hangs|i2c bus recovery|i2c busy|reset the i2c bus|i2c works only after power off"
+points = [
+    "How do I free a stuck I2C bus?",
+    "Why does SDA stay low?",
+    "Why does my I2C sensor work only after I unplug the board?",
+]
+say = "A part was cut off in the middle of a byte, by a reset of the chip or a loose wire, and still holds SDA low while it waits for the clock. The bus looks busy for ever. Taking the power away frees it. In the program you do it with SCL as a plain output: switch it nine times, let it go high, then let SDA go, and start the bus again. The part finishes its byte and lets go. If it comes back, shorten the wires and look at the pull-ups and the supply."
+lesson = "i2c"
+manner = "fix"
+see = ["i2c", "i2c-pull-ups", "sensor-nothing", "bus-for-two"]
+
+[[note]]
+id = "core-alloc-std"
+title = "core, alloc and std"
+ask = "what is core|libcore|what does libcore do|core vs std|core and alloc|difference between core and std|what is alloc"
+points = [
+    "What is the difference between core, alloc and std?",
+    "What is libcore?",
+    "What does alloc add?",
+]
+say = "Three layers of one library. core is there on every chip: numbers, slices, Option and Result, iterators, everything that asks for no memory. alloc adds Vec, String and Box, and needs an allocator that you bring. std adds what a system gives: files, threads, the network. A program for a small chip uses core, and alloc if it must. Much of what books call std is in core under the same name, so std mem swap is core mem swap here."
+lesson = "lab-nostd-entry"
+manner = "crate"
+see = ["no-std", "std-or-no-std", "heapless", "vec"]
+
+[[note]]
+id = "motor-stopped"
+title = "Knowing that a motor has stopped"
+ask = "wait for the motor to stop|has the motor stopped|motor still turning|brake a motor|motor keeps spinning|how long does the motor run on"
+points = [
+    "How do I wait until a motor has stopped?",
+    "How do I brake a DC motor?",
+    "How do I know that a stepper has arrived?",
+]
+say = "A plain motor does not tell you. With its speed at nought it runs on for a moment: wait a few hundred milliseconds, or brake it by setting both inputs of the driver high. To really know, let something turn with it, an encoder or a disk with slots: when no pulse has come for a tenth of a second, it stands. A stepper is simpler, for it makes only the steps you give it: after the last one and a short rest it is there, as long as it was not overloaded."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["motor", "motor-speed", "stepper", "timeout"]
+
+[[note]]
+id = "own-driver"
+title = "Writing a driver of your own"
+ask = "write a driver|how to write a driver|my own driver|custom driver|driver for a sensor without a crate|make a sensor library"
+points = [
+    "How do I write a driver of my own?",
+    "What does a driver for a sensor look like?",
+    "How do I make a driver that fits every board?",
+]
+say = "A driver is a struct that owns the bus and knows the registers of one part. new takes the bus. A second function asks for the number that says which chip it is, so that a wrong wire is noticed. A third reads the bytes and turns them into a value by the formula in the datasheet, and gives a Result. Written for any bus of embedded-hal, it runs on every board, and on your computer against a fake bus. Begin with one value, and print the raw bytes first."
+more = """
+pub struct Thermometer<I> {
+    i2c: I,
+}
+
+impl<I: I2c> Thermometer<I> {
+    pub fn new(i2c: I) -> Self {
+        Self { i2c }
+    }
+
+    /// Tenths of a degree, from a TMP102 or an LM75.
+    pub fn tenths(&mut self) -> Result<i32, I::Error> {
+        let mut raw = [0u8; 2];
+        self.i2c.write_read(0x48u8, &[0x00], &mut raw)?;
+        Ok(i32::from(i16::from_be_bytes(raw)) * 10 / 256)
+    }
+}
+"""
+lesson = "lab-driver-errors"
+manner = "code"
+see = ["embedded-hal", "driver-errors", "which-driver", "fake-bus"]
+
+[[note]]
+id = "sketch-word"
+title = "What a sketch is"
+ask = "what is a sketch|what are sketches used for|sketch meaning|why is it called a sketch|sketch or program|sketch vs project"
+points = [
+    "What is a sketch?",
+    "Why is a program called a sketch here?",
+    "What is the difference between a sketch and a project?",
+]
+say = "A sketch is a program for your board, by the name that Arduino gave it: something small that you change and try again. It is one file of text. Verify turns it into what the chip understands, and Upload sends it to the board, where it runs from the top each time the board gets power. A Rust project has more files than that, for the crates, the target and the memory, and Liyab writes those around your sketch. The Sketches list at the left has all of yours."
+lesson = "your-sketches"
+manner = "tool"
+see = ["new-sketch", "save-sketch", "arduino-sketch", "data-files"]
+
+# ---- what she stopped at when the opened set was asked again, 25 December ----
+
+[[note]]
+id = "safe-to-touch"
+title = "Can it hurt me?"
+ask = "is it dangerous to touch the wires|is it safe to touch|can i get a shock|electric shock from the board|is electronics dangerous|can the board burn me|is 5 volts dangerous|safety when building"
+points = [
+    "Is it dangerous to touch the wires?",
+    "Can I get a shock from my board?",
+    "What can hurt me when I build with electronics?",
+]
+say = "You cannot feel the 3.3 or 5 volts of a board, so you may touch every wire of it. Three things can hurt. The wall socket: leave a relay on the mains to somebody who has learned it. A lithium battery that is shorted, bent or hot. And a part that gets burning hot because it is wired wrong. Pull the cable before you move a wire. That protects the board more than you, and it is a good habit to have."
+manner = "warn"
+see = ["board-broken", "relay", "battery", "regulator"]
+
+[[note]]
+id = "line-follower"
+title = "A robot that follows a line"
+ask = "line follower|line follower code|how to make a line follower|line following robot|line sensor threshold|reflectance sensor|line follower faster|tcrt5000"
+points = [
+    "How do I make a line follower?",
+    "How do I set the threshold of a line sensor?",
+    "How do I make my line follower faster?",
+]
+say = "Two or more sensors look down, and each says how much light comes back: much from white, little from black. Read one over white and over black, and take the middle as its limit. If the left sensor sees the line, slow the left wheel, and if the right one does, the right wheel. That works but wobbles. For more speed, take the distance from the line as a number and turn by a share of it, a little at a time. Begin slowly, and give the motors their own power."
+lesson = "modules-with-a-threshold"
+manner = "wire"
+see = ["threshold-modules", "motor", "motor-speed", "how-threshold"]
+
+[[note]]
+id = "race-condition"
+title = "A race condition"
+ask = "race condition|data race|what is a race condition|two tasks change the same value|value sometimes wrong|how does rust prevent data races"
+points = [
+    "What is a race condition?",
+    "How does Rust prevent data races?",
+    "Why is my shared value sometimes wrong?",
+]
+say = "Two parts of a program change the same value, and the result depends on who comes first. Both read 5, both add one, both write 6, and one of the two is lost. It happens once in ten thousand times, so it is hard to find. Rust does not build such a program: a value that is shared has to be an atomic, or stand behind a Mutex or a critical section. What it cannot see is a wrong order: ask first whether there is room and send later, and the room may be gone."
+manner = "idea"
+see = ["critical-or-atomic", "interrupt-care", "mutex-or-channel", "atomic-use"]
+
+[[note]]
+id = "monomorphization"
+title = "One copy for each type"
+ask = "monomorphization|generics monomorphization|do generics make the program larger|how does the compiler build generics|cost of generics|generic code size"
+points = [
+    "What is monomorphization?",
+    "Do generics make my program larger?",
+    "Are generics slower than plain functions?",
+]
+say = "The compiler writes a generic function once for each type you use it with, as if you had written every one of them by hand. That long word is the name of it. So generics cost no time when the program runs, and each new type costs a little flash. When a large function is copied for many types, keep the part that does not depend on the type in a plain function of its own, or take a reference to a trait with dyn, which is one copy and a small jump."
+lesson = "generics"
+manner = "code"
+see = ["generics", "zero-cost", "optimization", "traits"]
+
+[[note]]
+id = "try-again-later"
+title = "Trying again, later and later"
+ask = "exponential backoff|backoff|retry delay|how long to wait before trying again|reconnect too often|retry logic|what is exponential backoff"
+points = [
+    "What is exponential backoff?",
+    "How long should I wait before I try to connect again?",
+    "How do I try again without flooding the server?",
+]
+say = "When a connection fails, wait a second and try again, then two, then four, then eight, up to a limit such as a minute. After a success begin with one again. That is called exponential backoff. It saves the battery, and it lets a server breathe that a thousand boards ask at once after a power cut. Add a little chance to each wait, so that they do not all come back in the same second. And never give up for good: a router can be off for hours."
+manner = "radio"
+see = ["wifi-fails", "mqtt-fails", "timeout", "how-random-blink"]
+
+[[note]]
+id = "quantization"
+title = "The steps between two readings"
+ask = "quantization error|quantization|adc step size|how small a change can the adc see|smallest voltage the adc sees|adc rounding"
+points = [
+    "What is quantization error?",
+    "How small a change can an ADC see?",
+    "How many volts is one step of the ADC?",
+]
+say = "A converter does not give every voltage, only steps. With 12 bits there are 4096 of them, so over 3.3 volts one step is about 0.8 millivolts. What lies between two steps is rounded, and that rounding is the quantization error: at most half a step. More bits make smaller steps, but on these chips the noise is larger than a step anyway. So average sixteen readings before you look for a finer converter, such as the ADS1115 with its 16 bits."
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["adc-bits", "noise", "adc-off", "attenuation"]
+
+[[note]]
+id = "camera"
+title = "A camera on a board"
+ask = "camera|connect a camera|ov2640|esp32 cam|take a picture|camera module|can i connect a camera"
+points = [
+    "Can I connect a camera to my board?",
+    "Which board do I need for a camera?",
+    "Why does a camera not fit an ESP32-C3?",
+]
+say = "A camera such as the OV2640 sends eight bits at a time over some fourteen wires, many million times a second, and a picture needs more RAM than most chips have. So take a board that is made for it: an ESP32-CAM, or an ESP32-S3 with a camera connector and PSRAM. An ESP32-C3 has neither the pins nor the memory. The Liyab libraries have no camera yet, and in Rust it is a job for somebody with practice. To see that somebody is there, a motion sensor is enough."
+manner = "wire"
+see = ["pir", "esp32-kinds", "chip-memory", "distance"]
+
+[[note]]
+id = "without-liyab"
+title = "Rust for a board without Liyab"
+ask = "set up rust toolchain|rust toolchain for pico|use vs code|vscode|rust analyzer|install embedded rust|embedded rust in a terminal|leave liyab"
+points = [
+    "How do I set up embedded Rust without Liyab?",
+    "Can I use VS Code for embedded Rust?",
+    "What is rust-analyzer?",
+]
+say = "Four things. rustup, which installs Rust. The target of your chip, added with rustup target add: thumbv6m-none-eabi for a Pico, riscv32imc-unknown-none-elf for an ESP32-C3. A tool that puts the program on the board: picotool or probe-rs for a Pico, espflash for an ESP32. And an editor: VS Code with rust-analyzer, the program that reads your code as you type and offers what fits. A project that Liyab has made builds there too, with cargo build."
+lesson = "lab-terminal-build"
+manner = "tool"
+see = ["rustup-cargo", "target-names", "cargo-generate", "espflash"]
+
+[[note]]
+id = "counter-wraps"
+title = "When the millisecond counter starts again"
+ask = "millis rollover|millis overflow|49 days|counter wraps around|timer rollover|millis after 49 days"
+points = [
+    "What happens when millis rolls over?",
+    "Why does my program stop after 49 days?",
+    "How do I compare times when the counter starts again?",
+]
+say = "A counter of 32 bits that counts milliseconds is full after 49.7 days and begins at zero again. A program that asks whether now is larger than a time it worked out before then waits for another 49 days. Ask the other way round: how long is it since then? In Rust that is now with wrapping_sub and the earlier time, and it stays right over the edge. The Liyab libraries count with 64 bits, and those are full after half a billion years."
+manner = "time"
+see = ["millis-pattern", "timers", "overflow", "how-every"]
+
+[[note]]
+id = "health-gadget"
+title = "A gadget for your health"
+ask = "health gadget|pulse sensor|heart rate sensor|is my health gadget safe|can i trust the pulse sensor|oxygen sensor max30102"
+points = [
+    "Can I build a health gadget?",
+    "Can I trust a pulse sensor?",
+    "Is it safe to wear a sensor on my body?",
+]
+say = "Build it, and learn a lot from it: a pulse sensor such as the MAX30102 shines light into a finger and sees the blood come and go. But it is a thing to learn with, and nobody may decide about a body by what it says. It is easily wrong when the finger moves or is cold. When something touches the skin, run it from a battery or a computer and not from a charger of unknown make, and keep everything that gets warm away. Write that on the thing as well."
+manner = "warn"
+see = ["safe-to-touch", "sensor-wrong", "noise", "project-ideas"]
+
+[[note]]
+id = "kept-in-sleep"
+title = "A value that survives deep sleep"
+ask = "rtc memory|keep a value in deep sleep|variable after deep sleep|count the wake ups|rtc fast memory|data lost after deep sleep"
+points = [
+    "How do I keep a value through deep sleep?",
+    "What is RTC memory?",
+    "How do I count how often my board woke up?",
+]
+say = "In deep sleep the RAM of an ESP32 loses its power, and your variables with it. A small part stays on, the RTC memory: 8 kilobytes on an ESP32-C3. A static that is marked for it, with the attribute ram of esp-hal and rtc_fast, still has its value when the board wakes. It is gone when the power goes altogether, so what matters for months belongs in the flash. Look at the reason for the start first: after a fresh one the value holds nothing yet."
+lesson = "deep-sleep"
+manner = "chip"
+see = ["sleep", "light-or-deep-sleep", "flash-wear", "eeprom"]
+
+[[note]]
+id = "message-ends"
+title = "Where a message ends"
+ask = "message framing|partial reads|half a message|where does a message end|serial protocol design|message boundaries|byte stream|packets over uart|own protocol"
+points = [
+    "How do I know where a message ends on a serial line?",
+    "Why do I get only half a message?",
+    "How do I design a small protocol of my own?",
+]
+say = "A serial line and a TCP connection carry bytes and not messages. A read gives what has come so far: half of one, or one and a half. So the messages have to say where they end. The simplest way is a line of text with a line break at its end. For bytes, send first how many follow, or a mark that can stand nowhere else. Gather what comes until one is whole, use it, and keep the rest. Add a checksum, and a time after which half a message is thrown away."
+lesson = "reading-a-line"
+manner = "code"
+see = ["checksum", "typed-lines", "postcard", "uart"]
+
+[[note]]
+id = "super-loop"
+title = "One loop that does it all"
+ask = "super loop|superloop|what is the super-loop|explain the super loop|main loop pattern|loop or rtos|bare metal loop"
+points = [
+    "What is a super-loop?",
+    "Is one big loop enough for my program?",
+    "When do I need more than one loop?",
+]
+say = "Nearly every small program is built like this: get ready once, then go round for ever, and in each round look at every job in turn. It is easy to read, needs nothing else, and is enough for most gadgets. One rule keeps it alive: no job may hold the others up. So no long waits, but a look at the clock: is it time yet? What cannot wait for its turn goes into an interrupt. When the jobs begin to trip over one another, async tasks are the next step."
+lesson = "every-so-often"
+manner = "idea"
+see = ["millis-pattern", "blocking", "state-machine", "async"]
+
+[[note]]
+id = "http-numbers"
+title = "What the number of a web answer says"
+ask = "http status code|error 400|bad request|http 401|http 500|status code meaning|http error codes|400 bad request"
+points = [
+    "What does error 400 mean?",
+    "What do the numbers of HTTP answers mean?",
+    "Why does the server answer 401 or 403?",
+]
+say = "The first figure tells the kind. 2 is well: 200 says here it is. 3 sends you on: 301 means that it lives at another address now, often at one with https. 4 means that the asker made a mistake: 400 that the request is not written as it should be, 401 and 403 that a key is missing or not allowed, 404 that nothing is there. 5 means that the server has the trouble. For a 400, print what you send: mostly a line break, the Host line or the length is missing."
+lesson = "http-by-hand"
+manner = "radio"
+see = ["http", "not-found", "fetch-data", "tcp-connection"]
+
+[[note]]
+id = "elf-file"
+title = "ELF, BIN and UF2"
+ask = "what is an elf file|elf file|elf vs bin|bin file|difference between elf and uf2|firmware file|where is the file that is uploaded"
+points = [
+    "What is an ELF file?",
+    "What is the difference between ELF, BIN and UF2?",
+    "Which file goes onto the chip?",
+]
+say = "The build makes an ELF file. It holds the program, the addresses it belongs at, and names for a debugger, so it is far larger than what goes onto the chip. A BIN is only the bytes, and whoever writes it has to know where they go. A UF2 has them in small blocks, each with its address, so that it can be copied like a file onto a board that shows up as a drive. Liyab makes the right one when you press Upload, and shows how much of the flash it fills."
+manner = "tool"
+see = ["uf2", "espflash", "optimization", "linker"]
+
+# ---- the window, and one recipe, 25 December ----
+
+[[note]]
+id = "sound-off"
+title = "Turning my voice off"
+ask = "mute|turn off your voice|turn off the sound|stop talking|be quiet lia|no sound please|how do i mute lia|turn on the sound|i cannot hear you|lia does not speak"
+points = [
+    "How do I turn off your voice?",
+    "How do I turn the sound off?",
+    "Why can I not hear you?",
+    "How do I turn your voice on again?",
+]
+say = "Press the loudspeaker at the top right of the window, and I am quiet. Press it again, and I speak. Lia's voice in the Tools menu does the same. What I say stands on the screen either way, so you miss nothing. If the button is on and you hear nothing, look at the volume of Windows, and at which speaker or headset it uses. To still my movements as well, take Reduce motion, one line above it in the menu."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["menus", "sketch-options", "own-keys"]
+
+[[note]]
+id = "look-of-liyab"
+title = "Light or dark"
+ask = "dark mode|light mode|light theme|change the theme|change the colors of the editor|make the background white|is there a dark mode|too dark"
+points = [
+    "Is there a light mode?",
+    "How do I change the theme?",
+    "Can I change the colors of the editor?",
+]
+say = "Liyab has one look so far, and it is dark, because many of you work late. What you can change is the size of the text: Control with plus or minus, or Control with the wheel of the mouse. F11 fills the whole screen, and Focus at the top puts everything away but the editor. If you need a light one, for a bright room or for your eyes, press Report under this answer and tell Liyab's maker. That is how it gets on the list."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["shortcuts", "own-keys", "menus"]
+
+[[note]]
+id = "undo-redo"
+title = "Undo and redo"
+ask = "undo|redo|ctrl z|take back a change|i deleted something by accident|get my code back|go back to before"
+points = [
+    "How do I undo a change?",
+    "I deleted something by accident. How do I get it back?",
+    "How do I redo what I took back?",
+]
+say = "Control and Z takes back the last thing you changed in the editor, and again the one before it. Control and Y puts it back. Both stand in the Edit menu as well. They remember what you did since the sketch was opened, and not what you did yesterday. So save before you try something bold, under another name with Save as, and you can always go back to the one that worked."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["edit-keys", "save-sketch", "git", "unsaved-changes"]
+
+[[note]]
+id = "lessons-list"
+title = "Where the lessons are"
+ask = "next lesson|where are the lessons|open a lesson|go to the next lesson|how many lessons are there|continue the course|list of lessons|which lesson next"
+points = [
+    "Where are the lessons?",
+    "How do I go on to the next lesson?",
+    "How many lessons are there?",
+    "How do I open a lesson?",
+]
+say = "Press Lessons at the left. They stand on shelves, from the first light to the inside of the chip, more than four hundred of them, and a tick shows which you have done. A press opens one. In a lesson, Next leads from step to step, and after the last one to the lesson that follows. You may begin anywhere and leave whenever you like: your sketch comes back. Or tell me what you want to learn, such as teach me interrupts, and I name the ones that fit."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["learn", "leave-lesson", "examples-list"]

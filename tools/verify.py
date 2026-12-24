@@ -178,7 +178,7 @@ def windows(run: Path, release: Path, sizes=SIZES, update=None) -> list[dict]:
     shutil.copy2(release / program.name, program)
     digest = sha(program)
     scripts = sorted((TOOLS / 'scripts').glob('*.script'))
-    check(len(scripts) >= 35, 'missing window scenarios')
+    check(len(scripts) >= 37, 'missing window scenarios')
     plans = [(script, sha(script), *script_plan(script)) for script in scripts]
     total = len(plans) * len(sizes)
     results = []
@@ -367,7 +367,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     check(inventory['schema'] == 1, 'unrecognized inventory')
     write_json(run / 'inventory.json', inventory)
     profiles = inventory['profiles']
-    minimums = dict(lessons=405, steps=2453, examples=141, notes=574, recipes=44, libraries=34)
+    minimums = dict(lessons=405, steps=2453, examples=141, notes=635, recipes=45, libraries=34)
     for name, minimum in minimums.items():
         check(inventory[name] >= minimum, f'{name} dropped below {minimum}')
     check(len(profiles) >= 10, 'missing build profiles')
@@ -380,7 +380,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     for board, info in profiles.items():
         check(info['programs'] and info['examples'], f'{board}: empty program list')
         check(0 < info['marked'] <= info['focused'], f'{board}: no marked lesson steps')
-        check(info['note_lines'].get('notes-kit', 0) >= 113, f'{board}: missing lines of notes')
+        check(info['note_lines'].get('notes-kit', 0) >= 118, f'{board}: missing lines of notes')
     examples = {name for profile in profiles.values() for name in profile['examples']}
     check(len(examples) == inventory['examples'], 'unreachable example')
     lessons = [tomllib.loads(path.read_text(encoding='utf-8'))
@@ -636,7 +636,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
     scripts = {p.stem: (sha(p), *script_plan(p)) for p in sorted((TOOLS / 'scripts').glob('*.script'))}
     wanted = {(size, name) for size in sizes for name in scripts}
     rows = matrix['rows']
-    check(len(scripts) >= 35 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
+    check(len(scripts) >= 37 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
     check({(r['size'], r['name']) for r in rows} == wanted, 'wrong or duplicate scenario')
     timing = {}
     for row in rows:
@@ -656,7 +656,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
             timing[size] = samples
     expectations = sum(row['expectations'] for row in rows)
     pictures = sum(len(row['screenshots']) for row in rows)
-    check(expectations >= 512 * len(sizes) and pictures >= 249 * len(sizes), 'window coverage fell')
+    check(expectations >= 521 * len(sizes) and pictures >= 258 * len(sizes), 'window coverage fell')
     check(set(timing) == set(sizes), 'missing timing check')
     return dict(runs=len(rows), expectations=expectations, screenshots=pictures, timing=timing)
 

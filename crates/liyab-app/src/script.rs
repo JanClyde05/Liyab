@@ -43,7 +43,8 @@
 //! definition WORD         go to where a word is written, as F12 does
 //! go-back                 back to where the cursor was before that, as Alt+Left does
 //! point-lia ITEM          move to view, spark, camera, lamp, borrow or report in the Lia panel, or
-//!                         to choice or none under an answer that asks which note is meant
+//!                         to choice or none under an answer that asks which note is meant, or to
+//!                         lesson, the first lesson that speaks of what was asked
 //! point WORD | point away the pointer of the mouse put on a word of the sketch, where it
 //!                         first stands from the line of the cursor on, and taken away.
 //!                         The window takes it as it takes the mouse itself
@@ -413,7 +414,8 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             "report" => "lia.report",
             "choice" => "lia.choice",
             "none" => "lia.none",
-            _ => return Err("point-lia expects view, spark, camera, lamp, borrow, report, choice or none".into()),
+            "lesson" => "lia.lesson",
+            _ => return Err("point-lia expects view, spark, camera, lamp, borrow, report, choice, none or lesson".into()),
         }),
         "point" => Command::Point(needs("a word of the sketch, or `away`")?),
         "click" => match rest {

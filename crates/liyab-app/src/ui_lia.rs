@@ -70,7 +70,16 @@ fn look_of_a_note(title: &str) -> (Icon, Color32) {
         Some(Manner::Time) => (Icon::Clock, theme::GREEN),
         Some(Manner::Warn) => (Icon::Warning, theme::AMBER),
         Some(Manner::Crate) => (Icon::Crate, theme::EMBER),
-        Some(Manner::Look | Manner::Choose | Manner::Unknown) | None => (Icon::Chat, theme::TEXT_DIM),
+        Some(
+            Manner::Look
+            | Manner::Choose
+            | Manner::Unknown
+            | Manner::Hello
+            | Manner::Glad
+            | Manner::Care
+            | Manner::Play,
+        )
+        | None => (Icon::Chat, theme::TEXT_DIM),
     }
 }
 
@@ -932,11 +941,15 @@ impl App {
         if reply.manner == Manner::Choose && self.notes_to_pick(ui, &reply) {
             return;
         }
+        // Lessons that speak of it stand first where they are the answer.
+        if !matches!(reply.manner, Manner::Choose | Manner::Unknown) && self.lessons_to_open(ui, &reply) {
+            return;
+        }
         self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
-        if reply.manner == Manner::Unknown && !reply.related.is_empty() {
+        if reply.manner == Manner::Unknown && !(reply.related.is_empty() && reply.lessons.is_empty()) {
             ui.add_space(8.0);
             ui.label(egui::RichText::new("Nearest to it").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
-            if self.notes_to_pick(ui, &reply) {
+            if self.lessons_to_open(ui, &reply) || self.notes_to_pick(ui, &reply) {
                 return;
             }
         }
@@ -1063,6 +1076,10 @@ impl App {
             }
             ui.add_space(1.0);
         }
+        // A lesson on it is one more thing to choose, under the notes.
+        if is_a_choice && self.lessons_to_open(ui, reply) {
+            return true;
+        }
         let mut is_none = false;
         if is_a_choice {
             let none = widgets::button(ui, Some(Icon::Cross), "None of these", Look::Bare, true)
@@ -1071,7 +1088,8 @@ impl App {
             is_none = none.clicked();
             // A short window shows all there is to choose from as soon as she asks.
             if self.studio.has_just_answered(self.now()) {
-                none.scroll_to_me(Some(egui::Align::BOTTOM));
+                // A little further than its edge: the panel fades out at its foot.
+                ui.scroll_to_rect(none.rect.translate(vec2(0.0, 24.0)), Some(egui::Align::BOTTOM));
             }
         }
         if let Some(asks) = &next {
@@ -1080,6 +1098,40 @@ impl App {
             self.none_of_these();
         }
         next.is_some() || is_none
+    }
+
+    /// The lessons that speak of what was asked, a row for each. A press opens the lesson at the step
+    /// that does. Says whether one was opened.
+    fn lessons_to_open(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) -> bool {
+        let mut opens = None;
+        let here = self.board.family;
+        for (at, one) in reply.lessons.iter().filter(|one| one.lesson.fits(here)).enumerate() {
+            let lesson = one.lesson;
+            let row = widgets::pick_row(ui, Icon::Lessons, theme::VIOLET, &format!("Lesson: {}", lesson.title))
+                .on_hover_text(format!(
+                    "{}\n\nOpens at step {} of {}. The whole lesson takes about {} minutes.",
+                    lesson.about,
+                    one.step + 1,
+                    lesson.steps.len(),
+                    lesson.minutes
+                ));
+            if at == 0 {
+                self.places.insert("lia.lesson", row.rect);
+            }
+            if row.clicked() {
+                opens = Some((lesson.id.as_str(), one.step));
+            }
+            ui.add_space(1.0);
+        }
+        let Some((id, step)) = opens else {
+            return false;
+        };
+        if self.building() {
+            self.note("A build is running. The lesson can be opened when it is done.");
+            return false;
+        }
+        self.open_lesson_at(id, step);
+        true
     }
 
     /// Opens a page to report an answer, as an issue on GitHub, with the question, the

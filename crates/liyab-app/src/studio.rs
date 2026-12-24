@@ -165,6 +165,10 @@ fn ways(manner: Manner) -> (&'static [Pose], Pose) {
         Manner::Look => (&[Magnify, Inspect, Note, Point], Yes),
         Manner::Choose => (&[Ask, Ponder, Pinch, Point, Look], Wink),
         Manner::Unknown => (&[Shrug, Ponder, Look, Ask], Sorry),
+        Manner::Hello => (&[Wave, Bow, Bye, Listen], Wink),
+        Manner::Glad => (&[Heart, Clap, Cheer, Jump, Star], Thumb),
+        Manner::Care => (&[Heart, Sip, Listen, Stretch], Yes),
+        Manner::Play => (&[Left, Right, Jump, Walk, Peek], Wink),
     }
 }
 

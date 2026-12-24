@@ -68,9 +68,10 @@ ask = "mut|mutable|immutable|cannot assign twice|change a variable|reassign|let 
 points = [
     "What does mut mean in Rust?",
     "Why do I need let mut?",
+    "What is the difference between let and let mut?",
     "How do I make a variable that can change?",
 ]
-say = "In Rust a value does not change unless you allow it. Write let mut when a name will be given a new value later, as a counter is. Leaving mut out is a promise the compiler holds you to, and it catches changes you did not mean."
+say = "With let alone a name keeps its value for good. With let mut the value may be changed later, as a counter is. Rust asks you to say so beforehand, because a change you did not mean is one of the commonest mistakes there is, and this way the compiler catches it. If you forgot the mut, the error shows you the place, and the word goes right after let. If you wrote it and nothing changes, you get a gentle warning to take it out."
 more = '''
 let mut count = 0;
 count += 1;
@@ -173,6 +174,7 @@ points = [
     "How do I add without overflowing?",
     "What is wrapping_add or saturating_add?",
     "Why does my program panic when a number gets too big?",
+    "How do I check that a result still fits its type?",
 ]
 say = "A u8 that holds 255 has no room for 256. In a build for testing, Rust stops the program there with a panic. In a build for speed it wraps round to 0. Say what you want instead: wrapping_add wraps, saturating_add stops at the top, and checked_add gives nothing when it does not fit."
 more = '''
@@ -188,7 +190,7 @@ see = ["integers", "option"]
 [[note]]
 id = "casting"
 title = "Changing one number type to another"
-ask = "cast|casting|as|convert type|convert u8 to u32|type conversion|from and into|try_from|mismatched types number|convert number|convert an integer to a float|int to float|integer to float|float to integer|convert a number|convert between number types"
+ask = "cast|casting|as|convert type|convert u8 to u32|type conversion|from and into|try_from|mismatched types number|convert number|convert a number|convert between number types"
 points = [
     "How do I convert one number type to another?",
     "How do I cast a u32 to a u8?",

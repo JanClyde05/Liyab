@@ -1249,6 +1249,7 @@ fn answer_json(board: &boards::Board, answer: &liyab_core::tutor::Answer) -> ser
         "change": answer.change, "can_revise": answer.can_revise(),
         "practice": answer.practice.as_ref().map(|draft| &draft.code),
         "target": answer.practice.as_ref().map(|draft| draft.board_id),
+        "lessons": answer.lessons.iter().map(|one| (&one.lesson.id, &one.lesson.title, one.step, one.teaches)).collect::<Vec<_>>(),
         "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
     })
 }
@@ -1393,6 +1394,23 @@ fn taught(args: &[String]) -> Result<bool, String> {
         bytes.len(),
         started.elapsed().as_secs_f64()
     );
+    Ok(true)
+}
+
+/// Round 20: works out the numbers of what every step of the lessons says and writes them to a
+/// file: `answers/in-lessons.bin`, which the program is built with.
+fn steps(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    let file = args
+        .get(1)
+        .filter(|word| !word.starts_with("--"))
+        .ok_or("steps wants the file to write: liyab-check steps crates\\liyab-core\\answers\\in-lessons.bin")?;
+    let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
+    let texts = liyab_core::tutor::step_texts();
+    let started = std::time::Instant::now();
+    let bytes = sense::Spoken::write(encoder, &texts);
+    std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
+    println!("{file}: {} steps, {} bytes, in {:.1} s", texts.len(), bytes.len(), started.elapsed().as_secs_f64());
     Ok(true)
 }
 
@@ -1583,6 +1601,7 @@ fn main() -> ExitCode {
         Some("study") => study(&args),
         Some("declared") => declared(&args),
         Some("taught") => taught(&args),
+        Some("steps") => steps(&args),
         Some("gate") => gate(),
         Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
@@ -1601,7 +1620,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

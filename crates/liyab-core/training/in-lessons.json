@@ -1,0 +1,47 @@
+{
+ "what": "how probable it is that a lesson teaches what was asked: a straight line through eight measurements",
+ "fitted_on": "12035 pairs of a question she has no sure note for and a lesson, graded by a language model (Round 20, 24 December 2026)",
+ "names": [
+  "nearness",
+  "margin",
+  "in_lesson",
+  "in_title",
+  "in_step",
+  "best_note",
+  "word_count",
+  "workshop"
+ ],
+ "middle": [
+  0.529046,
+  -0.024742,
+  0.381941,
+  0.170432,
+  0.318012,
+  0.473894,
+  1.628754,
+  0.458745
+ ],
+ "spread": [
+  0.085711,
+  0.084373,
+  0.276038,
+  0.231637,
+  0.262768,
+  0.1915,
+  0.353304,
+  0.498296
+ ],
+ "weight": [
+  0.242831,
+  0.150968,
+  0.376132,
+  0.08441,
+  0.004884,
+  0.277007,
+  -0.037583,
+  -0.058169
+ ],
+ "bias": -1.016436,
+ "speaks": 0.4,
+ "offered": 0.3
+}

@@ -1,0 +1,36 @@
+# What asks nothing about a board: a hello, a thank you, a joke, a sigh, and "it works!". She
+# answers in kind, and never the same way twice running. And a question keeps its answer, however
+# politely it is put.
+# Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+rail none
+think 0
+side ask
+ask Hello Lia!
+wait 0.8
+expect ask Hello!
+shot scratch\shots\37-hello.png
+ask thank you po
+wait 0.8
+expect ask You are welcome
+shot scratch\shots\37-thank-you.png
+ask tell me a joke
+wait 0.8
+expect ask A joke
+shot scratch\shots\37-a-joke.png
+ask it works!!
+wait 1.4
+expect ask It works!
+shot scratch\shots\37-it-works.png
+ask i am so tired
+wait 1.4
+expect ask Take a break
+shot scratch\shots\37-tired.png
+ask hi Lia, what is PWM? salamat po
+wait 0.6
+expect ask PWM switches a pin on and off
+shot scratch\shots\37-a-polite-question.png
+quit

@@ -1082,3 +1082,25 @@ put = true
 lesson = "the-sensors"
 manner = "code"
 see = ["how-read-knob"]
+
+[[note]]
+id = "how-servo-knob"
+title = "Turning a servo with a knob"
+ask = "servo with a potentiometer|control a servo with a knob|servo and potentiometer|potentiometer moves the servo|turn a servo by hand with a pot|servo follows the knob"
+points = [
+    "How do I control a servo with a potentiometer?",
+    "How do I make a servo follow a knob?",
+]
+say = "Read the knob, turn its position into an angle, and tell the servo. kilo gives the position from zero to a thousand: times 180 and divided by a thousand it is an angle in degrees. turn_to then holds the angle for a few hundredths of a second, which is all the waiting this loop needs. If it trembles while your hand is still, change the angle only when it is two degrees or more away from the last one. Feed the servo from 5 volts, with the grounds joined."
+more = '''
+let mut servo = Servo::new(board.pin(PIN_A));
+let mut knob = board.analog(ANALOG);
+loop {
+    let angle = knob.kilo() * 180 / 1000;
+    servo.turn_to(angle, 40);
+}
+'''
+put = true
+lesson = "displays-sound-and-motion"
+manner = "wire"
+see = ["how-servo-sweep", "how-read-knob", "how-scale", "servo"]

@@ -150,8 +150,8 @@ pub enum Pending {
     New(String),
     /// A new, separate practice sketch made by the offline coach.
     Coached(liyab_core::tutor::Practice),
-    /// A lesson to open, by its id.
-    Lesson(String),
+    /// A lesson to open, by its id, and the step to begin at.
+    Lesson(String, usize),
     /// Closing Liyab.
     Leave,
 }
@@ -170,7 +170,7 @@ impl Pending {
                 format!("{} is about to take its place in the editor.", name(path))
             }
             Pending::New(_) | Pending::Coached(_) => "A new sketch is about to take its place in the editor.".to_string(),
-            Pending::Lesson(_) => "A lesson is about to take the editor.".to_string(),
+            Pending::Lesson(..) => "A lesson is about to take the editor.".to_string(),
             Pending::Leave => "Liyab is about to close.".to_string(),
         }
     }
@@ -961,7 +961,7 @@ impl App {
             Pending::File(path) => self.open_from(&path),
             Pending::New(kind) => self.new_sketch_as(&kind),
             Pending::Coached(draft) => self.open_coached_sketch(draft),
-            Pending::Lesson(id) => self.open_lesson(&id),
+            Pending::Lesson(id, step) => self.open_lesson_at(&id, step),
             Pending::Leave => self.leave(ctx),
         }
         // What waited did not come about, and the changes were let go: they are still
@@ -2261,6 +2261,12 @@ impl App {
     }
 
     pub fn open_lesson(&mut self, id: &str) {
+        self.open_lesson_at(id, 0);
+    }
+
+    /// Opens a lesson at one of its steps, counted from nought: Lia opens one at the step that
+    /// speaks of what she was asked.
+    pub fn open_lesson_at(&mut self, id: &str, step: usize) {
         let Some(lesson) = lessons::find(id) else {
             self.note(format!("There is no lesson called {id}."));
             return;
@@ -2272,7 +2278,7 @@ impl App {
             ));
             return;
         }
-        if self.asks_first(Pending::Lesson(id.to_string())) {
+        if self.asks_first(Pending::Lesson(id.to_string(), step)) {
             return;
         }
         // What is in the editor now is kept in mind, and kept: leaving the lesson puts
@@ -2299,7 +2305,7 @@ impl App {
         });
         self.open_shelves.insert(lesson.shelf.clone());
         self.side = Side::Lia;
-        self.show_step(0);
+        self.show_step(step);
     }
 
     /// Leaves the lesson that is open. What was in the editor before it is put back: a
@@ -3665,14 +3671,18 @@ impl App {
                     let titles: Vec<&str> = r.related.iter().map(|(title, _)| title.as_str()).collect();
                     let offers = matches!(r.manner, Manner::Choose | Manner::Unknown) && !titles.is_empty();
                     format!(
-                        "{} {} {} {}{}{}{}",
+                        "{} {} {} {}{}{}{}{}",
                         r.title,
                         r.text,
                         r.also,
                         r.more,
                         if r.put { "\n(these lines can be put in)" } else { "" },
                         r.change.as_ref().map_or(String::new(), |value| format!("\n{value}")),
-                        if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() }
+                        if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() },
+                        r.lessons
+                            .iter()
+                            .map(|one| format!("\nlesson: {}, step {}", one.lesson.title, one.step + 1))
+                            .collect::<String>()
                     )
                 })
                 .unwrap_or_default(),

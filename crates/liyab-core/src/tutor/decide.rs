@@ -40,6 +40,9 @@ const FAR: f32 = 0.2;
 const DECLARED_ITSELF: f32 = 0.985;
 const AS_SURE_AS_CAN_BE: f32 = 0.97;
 
+/// Below this a note is not even near: nothing is shown under "what is the capital of France".
+const STILL_NEAR: f32 = 0.1;
+
 /// What a question is, worked out once for all the notes it is held against.
 pub(super) struct Asked<'a> {
     pub model: &'a Model,
@@ -51,7 +54,9 @@ pub(super) struct Asked<'a> {
     /// The question as it is read, with the slips put right.
     read_as: String,
     wanted: Option<Wanted>,
-    board: &'a Board,
+    pub board: &'a Board,
+    /// The question in the numbers of the encoder, worked out once.
+    vector: OnceLock<Option<Vec<f32>>>,
 }
 
 impl<'a> Asked<'a> {
@@ -69,7 +74,13 @@ impl<'a> Asked<'a> {
             read_as,
             wanted: wanted_number(question),
             board,
+            vector: OnceLock::new(),
         }
+    }
+
+    /// What the encoder makes of the question. Nothing in a Liyab without one.
+    pub fn vector(&self) -> Option<&[f32]> {
+        self.vector.get_or_init(|| sense_ready().map(|(encoder, _)| encoder.embed(&self.read_as))).as_deref()
     }
 
     /// What the rules of the earlier rounds hold against a note: that it leaves out a telling
@@ -331,13 +342,12 @@ fn asked_by_name(words: &[String]) -> &'static [&'static Note] {
 
 /// Every note that may answer, with the measurements of the question and the note.
 fn measured(asked: &Asked) -> Vec<(&'static Note, [f32; MANY])> {
-    let (Some(taught), Some((encoder, declared))) = (sense::taught(), sense_ready()) else {
+    let (Some(taught), Some((_, declared)), Some(vector)) = (sense::taught(), sense_ready(), asked.vector()) else {
         return Vec::new();
     };
-    let vector = encoder.embed(&asked.read_as);
-    let (near, top3) = declared_nearness(taught, declared, &vector);
-    let says = taught.nearness_of_notes(&vector);
-    let to_graded = taught.nearness_of_questions(&vector);
+    let (near, top3) = declared_nearness(taught, declared, vector);
+    let says = taught.nearness_of_notes(vector);
+    let to_graded = taught.nearness_of_questions(vector);
     let ranked: Vec<(&'static Note, f32, f32)> = asked
         .fits
         .iter()
@@ -502,7 +512,7 @@ pub(super) fn reply(found: &[Weighed]) -> Reply {
             let second = others.first().map_or(first.helps, |second| second.helps);
             Reply::AskBack(nearest(rule.offered.min(second)))
         }
-        _ => Reply::Stop(nearest(0.0)),
+        _ => Reply::Stop(nearest(STILL_NEAR)),
     }
 }
 
@@ -562,6 +572,7 @@ pub fn study(question: &str, notes: &[String], board: &Board) -> serde_json::Val
         })
         .collect();
     chosen.sort_by(|one, other| other.0.total_cmp(&one.0));
+    let best_note = chosen.first().map_or(0.0, |one| one.0);
     let chosen: Vec<serde_json::Value> = chosen.into_iter().take(6).map(|(_, row)| row).collect();
     serde_json::json!({
         "question": question,
@@ -572,6 +583,7 @@ pub fn study(question: &str, notes: &[String], board: &Board) -> serde_json::Val
         "why": asks_why(&read_as),
         "notes": rows,
         "chosen": chosen,
+        "lessons": in_lessons::studied(&asked, best_note),
     })
 }
 
