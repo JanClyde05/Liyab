@@ -654,7 +654,9 @@ mod tests {
             .filter(|way| meant(way).is_some())
             .collect();
         for way in &taken {
-            assert!(["help", "help me", "i need help", "lia", "ok", "this is hard", "your name"].contains(&way.as_str()), "{way}");
+            let asks_nothing =
+                ["help", "help me", "i need help", "lia", "ok", "that is not what i asked", "this is hard", "your name"];
+            assert!(asks_nothing.contains(&way.as_str()), "{way}");
         }
     }
 

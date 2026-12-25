@@ -69,3 +69,85 @@ final	stackoverflow	74566785	a45a072165cacb06ba8572702c983e49f927936912cebc2c804
 # rubric, one developer. Regression cases, not evidence.
 final	arduino	4451	612c6f16147ad63af80606f5f551776a3e16969cba3491f6519037c77b273cf1	key	helpful	nyyyy	Interrupts
 final	arduino	781	62382b93e4104c685d93449e34743f2ced1eb6b33bb0b804ec31ad929fd1edf3	key	helpful	nyyyy	Power for the board
+# Rounds 20 and 21: every note is weighed, and she has three replies (docs/research/31-lia-weighs-the-signs.md and
+# 32-what-people-ask.md; the program of 26 December 2026). A question back, a stop and a lesson that is named are
+# stops: something to press is offered, and nothing is claimed. The notes were graded again by reading with the Round 11
+# rubric, one developer. Regression cases, not evidence.
+final	arduino	84016	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	13448	c070f33c1b574f1413c80b9feb34b98454f551dbc89ae96b6c6795030cb2cb69	outside	off-target	nyyny	The pull-up resistors of I2C
+final	electronics	23645	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	1849	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	1784	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	3182	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	210	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	25609	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	242293	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	1983	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4076	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	1321	7eb24a291cd93d1b792aa89711b2f96f5524a4aa2b8a40fddf3240e326a0500f	outside	off-target	nyyny	How a servo is told its angle
+final	electronics	274721	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	118390	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	37814	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	29037	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	439	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	20915	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	18106	1d011ffc3c4c4a6dcd8a4454cf4a8a6743d8e2139c585aa65f1b1fcd6a1bd226	outside	helpful	nyyyy	Strange characters in the Serial tab
+dev	electronics	984	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	electronics	45357	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	13167	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	70284	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	76533	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	7348	beb61525bb755251c0960f004268d5afe04e25fdeee512a8472bb5f56f0ee586	key	helpful	nyyyy	Sleep and saving power
+final	electronics	350158	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	2922	b33d2f5a9ac6408643d35aaab817d9ca752e156aa2c66c08b8ed0c50ef7f963a	key	off-target	nyyny	The watchdog
+dev	arduino	73275	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	1128	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	151865	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	406925	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	69234	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	65503	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	58164	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	9055	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	692	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	305621	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	34054	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	20167	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	70033	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	78768	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	16722	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	28897	213e6a58a13607d95dcc594fd93ebf560097fad208b19f3b7ebbcc80a81c94db	outside	helpful	nyyyy	Which resistors for a divider?
+dev	electronics	106718	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	38287	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	17022	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	22165	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	36330	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	13136	12ebae9ce1175f17f6accf796ae9b418ccfbb47f03344fd088c2f22d202fc0ff	stop	stop	yyyyy	A lesson speaks of that
+final	arduino	8347	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	31483	4ed7fef809398d20973594eb509bf1ef1764d3ac0804a1b28e5edf690150d9d4	outside	helpful	nyyyy	A DHT22 that will not read
+dev	electronics	446658	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	84500	d6f9646a356dd09c42870d4fd82bee3c6eb5e85c08bf7e4fc9f91e2979e21e6f	outside	misleading	nnnny	Weighing with an HX711
+final	arduino	25010	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	781	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	232631	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	10088	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	17382	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	110478	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	10512	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	631386	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	stackoverflow	67627335	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	48956996	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	59127668	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	79775857	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	55521365	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	stackoverflow	54223174	12ebae9ce1175f17f6accf796ae9b418ccfbb47f03344fd088c2f22d202fc0ff	stop	stop	yyyyy	A lesson speaks of that
+final	stackoverflow	79086884	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	stackoverflow	69892019	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	74174211	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	74566785	86ac3147bb8599cfce229a8407e5f52dea922fefd0857bac628ed6baee9fef82	outside	helpful	nyyyy	Why not just a global variable?
+final	stackoverflow	76330918	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	70192753	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	64475200	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	54563	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	78247	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	65429	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	93628	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

@@ -641,12 +641,11 @@ see = ["interrupts", "async", "millis-pattern"]
 [[note]]
 id = "timers"
 title = "Timers"
-ask = "timer|timers|hardware timer|counter|prescaler|periodic|every second|measure time|stopwatch"
+ask = "timer|timers|hardware timer|counter|periodic|every second|measure time|stopwatch"
 points = [
     "What is a timer in a microcontroller?",
     "How do I measure how long something takes?",
     "What are timers used for?",
-    "What is a prescaler?",
 ]
 say = "A timer is a counter inside the chip that is stepped by its clock. Programs use one to wait, to measure how long something took, to do a thing at a steady rate, and to make PWM. A prescaler divides the clock first, so that the counter steps more slowly and can count longer times. milsec and microsec in the Liyab libraries read one that has run since the board started."
 more = '''
@@ -712,13 +711,11 @@ see = ["enums", "match", "millis-pattern"]
 [[note]]
 id = "clock"
 title = "The clock of a chip"
-ask = "clock|clock speed|mhz|crystal|oscillator|cpu frequency|pll|how fast is the chip|clock tree"
+ask = "clock|clock speed|mhz|crystal|oscillator|cpu frequency|pll|how fast is the chip"
 points = [
     "What is the clock speed of the ESP32-C3?",
     "What is the clock speed of the RP2040?",
     "What does the clock of a microcontroller do?",
-    "What is the clock tree?",
-    "Why do I have to freeze the clocks?",
 ]
 say = "Everything in the chip moves in step with a clock: a crystal or an oscillator inside, multiplied up by a part called a PLL to the speed the processor runs at. An ESP32-C3 runs at 160 million steps a second, an RP2040 at 125 million. The path from the crystal to each part is the clock tree. Baud rates and timers are all counted from it, so the libraries set it first, and some make you freeze it: fix the speeds once, so that drivers can rely on them."
 lesson = "what-is-inside-the-chip"
@@ -728,7 +725,7 @@ see = ["timers", "sleep"]
 [[note]]
 id = "sleep"
 title = "Sleep and saving power"
-ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|current consumption|microamps|put the board into deep sleep|go to sleep to save battery"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|microamps|put the board into deep sleep|go to sleep to save battery"
 points = [
     "How do I save power on a microcontroller?",
     "Does a chip that waits in a loop use power?",
@@ -765,13 +762,12 @@ see = ["sleep", "regulator", "voltage-divider"]
 [[note]]
 id = "regulator"
 title = "Power for the board"
-ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|brown out|brownout|board resets|usb power vs external power|usb or external power"
+ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|board resets|usb power vs external power|usb or external power"
 points = [
     "How is the board powered from USB?",
     "How much current can the board's regulator give?",
     "Why does my board reset when a motor switches on?",
     "Can I power a motor from the 3.3 volt pin?",
-    "What is a brownout?",
 ]
 say = "The USB socket gives 5 volts, and a regulator on the board makes the 3.3 the chip runs on. That regulator can spare a little for sensors, and not for motors or long strips of lights. A board that resets when something switches on is short of power: the dip is called a brownout, and the chip restarts itself when it sees one. Give the hungry part a supply of its own."
 manner = "wire"
@@ -1591,15 +1587,13 @@ see = ["flash-ram", "optimization", "linker-memory"]
 [[note]]
 id = "linker-memory"
 title = "memory.x: where flash and RAM are"
-ask = "linker script|memory.x|tell the compiler where flash and ram are|define where flash and ram are|where is my memory.x file|memory layout file|memory regions|memory map|what a linker script does"
+ask = "linker script|memory.x|tell the compiler where flash and ram are|define where flash and ram are|where is my memory.x file|memory layout file|memory regions|what a linker script does"
 find = "link.x"
 points = [
     "What is memory.x?",
     "How does the linker know where flash and RAM are?",
     "What is a linker script?",
     "Where is my memory.x file in Liyab?",
-    "What is a memory map?",
-    "Why does the memory map matter?",
 ]
 say = "A linker script tells the linker where everything goes: where the flash and the RAM of the chip begin, and how long each is. That list is the memory map. For an ARM chip it is a small file named memory dot x, one line for each region. A wrong length there gives a program that does not fit, or one that crashes at once. In a sketch you never write it: Liyab makes it for an RP2040, and the libraries of the ESP32 and the STM32 bring their own."
 more = '''

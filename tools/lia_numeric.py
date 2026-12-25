@@ -221,6 +221,11 @@ def contracts():
 
 
 def judge(spec, reply):
+    if 'equation' in spec and reply['voice'] == 'ask/a-sum':
+        # Round 20: `sums.rs` turns a time into another unit, and the equation is the title of its reply.
+        same = reply['title'] + '.' == spec['equation']
+        plain = not reply['code'].strip() and not reply['put'] and reply['practice'] is None
+        return [] if same and plain else ['different decimal equation']
     errors = study.judge(spec, reply)
     if 'equation' in spec and reply['text'] != spec['equation']:
         errors.append('different decimal equation')

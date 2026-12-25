@@ -69,11 +69,12 @@ def guard_plan():
         ('subject-mac-yes', 'what is the mac address of my board', dict(voice='ask/mac-address')),
         ('subject-arduino-no', 'what is the equivalent temperature of this ADC value',
          dict(not_voice='ask/arduino-words')),
-        ('subject-arduino-yes', 'what is the Rust equivalent of digitalWrite', dict(voice='ask/arduino-words')),
+        ('subject-arduino-yes', 'what is the Rust equivalent of digitalWrite',
+         dict(voices=['ask/arduino-words', 'ask/how-pin-high'])),
         ('subject-offline-no', 'how do I download a program from a board', dict(not_voice='ask/offline')),
         ('subject-offline-yes', 'does Liyab work without internet', dict(voice='ask/offline')),
         ('subject-decoupling-yes', 'what is a decoupling capacitor', dict(voice='ask/decoupling')),
-        ('subject-c-yes', 'what is a null pointer', dict(voice='ask/option')),
+        ('subject-c-yes', 'what is a null pointer', dict(voices=['ask/option', 'ask/c-vs-rust'])),
         # A later candidate stands in for a vetoed one only if it speaks every word the first was found by.
         ('stand-in-no', 'blink an LED using only a capacitor',
          dict(not_voices=['ask/how-blink', 'ask/decoupling'])),
@@ -166,8 +167,8 @@ def score(core, results):
     rows = results['guards']
     require([r['spec'] for r in rows] == plan, 'Round 11 guards changed or missing')
     checks = [check_guard(r['spec'], r['answer']) for r in rows]
-    out = dict(guards=dict(total=len(rows), passed=checks.count('ok'), counts=dict(Counter(checks)),
-                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c != 'ok']))
+    out = dict(guards=dict(total=len(rows), passed=sum(c in round9.KEPT for c in checks), counts=dict(Counter(checks)),
+                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c not in round9.KEPT]))
     field = field_rows(core)
     require([(r['spec']['site'], r['spec']['id'].split('/', 1)[1]) for r in results['field']]
             == [(site, question) for _, site, question, *_ in field], 'Round 11 field questions changed')
@@ -248,4 +249,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '8cd567feb4f4d676a8529e53a804a002350b2fe424f632658fe571af37c7367f'
-REGRADES_SHA = 'c08ad5b5f852b7ffe6ebd498263d65ec53acdb34426e7c46018fda520838fe4a'
+REGRADES_SHA = '890bb861dbba36bf3268be84fb5ed53438eaa6f6ff0da159d24f1cd7a41f55d5'

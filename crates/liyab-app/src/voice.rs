@@ -925,18 +925,21 @@ mod tests {
     #[test]
     fn all_voice_clips_decode_and_have_a_signal() {
         // In a Liyab built without the bank there is nothing to decode: the test of the
-        // written words below then holds what she says.
-        for (key, entry) in &bank().0 {
-            let pcm = decode(key).unwrap();
-            assert!(
-                pcm.len().abs_diff(entry.2) < 2048,
-                "{key} {} vs {}",
-                pcm.len(),
-                entry.2
-            );
-            assert!(pcm.iter().any(|s| s.abs() > 0.036), "{key}");
-            assert!(pcm.iter().all(|s| s.abs() <= 1.0), "{key}");
-        }
+        // written words below then holds what she says. Four threads share the recordings:
+        // one alone took half an hour in a build for tests.
+        let clips: Vec<(&String, usize)> = bank().0.iter().map(|(key, entry)| (key, entry.2)).collect();
+        std::thread::scope(|scope| {
+            for part in clips.chunks(clips.len().div_ceil(4).max(1)) {
+                scope.spawn(move || {
+                    for (key, samples) in part {
+                        let pcm = decode(key).unwrap();
+                        assert!(pcm.len().abs_diff(*samples) < 2048, "{key} {} vs {samples}", pcm.len());
+                        let loudest = pcm.iter().fold(0.0f32, |loudest, sample| loudest.max(sample.abs()));
+                        assert!(loudest > 0.036 && loudest <= 1.0, "{key}: {loudest}");
+                    }
+                });
+            }
+        });
     }
 
     #[test]

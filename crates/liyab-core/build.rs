@@ -2,8 +2,8 @@
 //! `assets/lia-sense.bin`, which `tools/make_sense.py` makes and which is not in the
 //! repository. When it is there it is built into the program, as her voice is. When it is
 //! not, Liyab is built without it, looks for `lia-sense.bin` beside the program and in its
-//! home when it runs, and without one Lia answers as she did before Round 14. The note checker of
-//! Round 15, `assets/lia-check.bin`, is handed over the same way.
+//! home when it runs, and without one Lia answers as she did before Round 14. The judge of
+//! Round 21, `assets/lia-check.bin`, is handed over the same way.
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -18,10 +18,10 @@ fn main() {
 /// the program looks for the file beside itself when it runs. A build without them is quiet: a
 /// build that warns does not pass verification. Round 16 turned `tutor::ANSWER_GATE` on, which
 /// needs the encoder: the verifier refuses a program in which the gate is not at work
-/// (`liyab-check gate`), and `liyab --version` says so. The checker of Round 15 is not used.
+/// (`liyab-check gate`), and `liyab --version` says so. The same holds for the judge since Round 21.
 ///
 /// A file that is not there is not named to cargo as one to watch. Cargo takes a file it
-/// cannot find for one that has changed, so with `lia-check.bin` named, which no build has,
+/// cannot find for one that has changed, so with `lia-check.bin` named, which no build had then,
 /// this script ran at every build, wrote its stand-in again, and with that every program was
 /// compiled and linked once more: two builds of the same source never gave the same file, and
 /// a verification that was taken up again built everything anew. Found on 21 December 2026.

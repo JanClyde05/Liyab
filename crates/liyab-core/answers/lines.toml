@@ -1194,3 +1194,61 @@ around = '''
 use embedded_hal::i2c::I2c;
 @@
 '''
+
+# ---- what people ask, 25 December ----
+
+[[lines]]
+note = "slower-print"
+for = "kit"
+
+[[lines]]
+note = "flash-backup"
+for = "text"
+why = "commands for a terminal"
+
+[[lines]]
+note = "rust-analyzer"
+for = "text"
+why = "a file of settings for VS Code"
+
+[[lines]]
+note = "bit-fields"
+for = "kit"
+around = "@@"
+
+[[lines]]
+note = "print-address"
+for = "kit"
+
+[[lines]]
+note = "struct-default"
+for = "kit"
+
+[[lines]]
+note = "panic-on-purpose"
+for = "kit"
+
+[[lines]]
+note = "average-zero"
+for = "kit"
+
+[[lines]]
+note = "keypad-wiring"
+for = "kit"
+
+[[lines]]
+note = "door-code"
+for = "kit"
+around = '''
+fn lines(mut keys: Keypad, mut lock: Pin) {
+@@
+}
+'''
+
+[[lines]]
+note = "rtc-steps"
+for = "kit"
+
+[[lines]]
+note = "safe-get"
+for = "kit"

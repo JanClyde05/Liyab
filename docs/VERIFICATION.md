@@ -33,9 +33,11 @@ uses Python's standard library, not an API key or a cloud testing service. It se
 uses `--frozen` for the workspace and the standalone kit, and does not install missing tools. The
 bank is deliberately not in Git. See the voice section in the README to prepare it. A checkout
 without it can run the original `tools/check.ps1` developer checks but cannot pass a voiced release.
-The encoder (`assets/lia-sense.bin`, 45 MB) is not in Git either: `python tools/make_sense.py`
-downloads its pinned source and writes it. Liyab builds without it, but Lia then answers without her
-gate of meaning, and no profile passes such a program (see Round 16 below). The desktop may
+Her two networks (`assets/lia-sense.bin`, 45 MB, and since Round 21 `assets/lia-check.bin`, 23 MB) are
+not in Git either: `python tools/make_sense.py` downloads their pinned sources, adds the steps of their
+teaching, which are in Git, and writes them. Liyab builds without them, but Lia then answers without
+her gate of meaning or without reading a note with the question, and no profile passes such a program
+(see Round 16 below). The desktop may
 enumerate available port names; no hardware-test permissions are inherited. Do not run another test
 suite against the same scratch compiler cache at the same time.
 
@@ -131,7 +133,7 @@ The kit has its own build directory when tested directly inside its workspace.
 | File safety | New skeleton, open, save, save as, extension handling, recent files, invalid names, duplicate, archive/delete, canceled save, discard and keep | Use scratch files. A real Windows dialog, permissions and external-file conflict still require a separate pass. |
 | Learning debugger | Breakpoints, step, over, out, run to line, variables, loops, supported expressions, rejected operations, microsecond timing and base displays | The calculator lesson must print `750 us` followed by `42 2A 101010 52` twice on every buildable profile. That is simulated time. |
 | Lia answers | Topic and recipe tests, sources, fallback, selected code, context, spelling, library names, Ask insertion and undo | Run the Rust tutor tests, 24 topic probes, 185 familiar, 93 round 6, 64 paired, 62 earlier audit, 40 ADC boundary and 51 new routing probes, 60 answer, 112 dialogue and 210 numeric/context checks. Keep raw model scores separate from the final answers. |
-| Lia's gate of meaning | `liyab-check gate`: switched on, at work, the SHA-256 of the encoder against `SENSE_WEIGHTS` in `tools/verify.py`, and more than zero declared questions. A core test compares `answers/declared.bin` with the notes and `answers/asked.tsv`. | Checked before any answer is asked for. A program built without `assets/lia-sense.bin` answers as before Round 16 and says so only in `liyab --version`: the verifier stops, and `packaging/make-msix.ps1` refuses to package it. |
+| Lia's gate of meaning, and her judge | `liyab-check gate`: switched on, at work, the name of the encoder and of the judge against the pinned weights in `tools/verify.py` with the steps in `crates/liyab-core/training`, the judge's word weighed, and more than zero declared questions. A core test compares `answers/declared.bin` with the notes and `answers/asked.tsv`. | Checked before any answer is asked for. A program built without `assets/lia-sense.bin` answers as before Round 16, and one without `assets/lia-check.bin` as in Round 20, and each says so only in `liyab --version`: the verifier stops, and `packaging/make-msix.ps1` refuses to package it. |
 | Generated Rust | Check the current checker and all three training hashes. Compile 82 examples, including ten revisions, and 81 starter bodies against the host kit. Run eleven bounded schedules and 62 workshop models. | Do not accept missing, duplicated or stale summaries. The socket adapter is the one deliberately incomplete example. A host check is not a chip link. |
 | Follow-up conversations | Report, sampling, mean size, debounce, LED rate and direction of both thresholds. Compare unrequested settings and reject ambiguous edits. | No code on an invalid revision. Preserve the last valid settings for the next attempt. New sketch and Start fresh must leave unrelated source alone. |
 | Voice | Caption keys and text, lengths, offset continuity, Ogg data and offline decode, cached speech review by recording hash, name clip, silence, cutoffs, pause and resampling | Each clip is over 0.35 s and under 45 s at 24 kHz. Stored recognizer agreement must meet the project's 0.86 rule or have a recording-specific exception. No fresh microphone test or playback. |
@@ -272,6 +274,30 @@ installed. The prompts are project fixtures, not the learner's conversations.
 - The measurement of the round, 2,528 questions an assistant wrote, is not part of a verification. Its record is
   [the ledger](research/round19/ledger.json).
 
+### Rounds 20 and 21: a third reply, a second reader, and one program for all questions
+
+- **She has three replies since Round 20:** she says a note, asks which of up to three is meant, or stops. A guard of
+  Rounds 9 to 13 that wants a note is kept when she says it, and also when it is among the three at most that she offers. The
+  report counts those as `offered`. In the field sets a choice, a stop and a lesson that is named are graded `stop`, because nothing is
+  claimed with them. A note that is said is read and graded, as before.
+- **What decides** is `training/decide.json` (the net over 35 signs, with its bars) and since Round 21 `training/judge.json` (the line that
+  weighs the word of the judge, with the bars that count then). `judge.json` names the judge it was fitted for. With another judge, or
+  none, the net decides alone. The gate check above refuses such a program.
+- **Files that are worked out from others**, each held by a core test that says which command is due:
+
+  | When this changes | run |
+  |---|---|
+  | a note, `answers/asked.tsv`, `training/intents.tsv` | `liyab-check declared crates\liyab-core\answers\declared.bin` |
+  | a title or what a note says, `training/taught.tsv` | `liyab-check taught crates\liyab-core\answers\taught.bin` |
+  | what a lesson step says | `liyab-check steps crates\liyab-core\answers\in-lessons.bin` |
+  | one of the two `.delta` files | `python tools/make_sense.py`, and all three commands above for the encoder |
+
+- **One program answers all of it.** `liyab-check talk` answers a line of JSON with a line. The verifier asks some nine hundred questions
+  that way. A program that starts anew for each reads both networks and the bank every time, and took more than an hour. Twelve
+  of the answers are then asked once more of a fresh program each and have to be the same (`Talk.agrees` in `tools/verify.py`).
+- **The sealed sets are not part of a verification.** They were asked once each, and are open now. How they were judged, and what came
+  out, is in [study 31](research/31-lia-weighs-the-signs.md) and [study 32](research/32-what-people-ask.md).
+
 ### Rounds 14 and 15: the encoder, and a checker that was not adopted
 
 - Round 14 added the sentence encoder in Rust (`crates/liyab-core/src/sense.rs`), the declared
@@ -281,8 +307,8 @@ installed. The prompts are project fixtures, not the learner's conversations.
   The gate stayed off in Rounds 14 and 15, so a verification of those rounds required that Lia
   answer exactly as in Round 13.
 - Round 15 trained a note checker and did not adopt it
-  ([study 25](research/25-lia-note-checker.md)). No checker file ships and no profile reads one.
-  `liyab-check check-each` runs one for a study.
+  ([study 25](research/25-lia-note-checker.md)). None shipped until Round 21 brought a judge that was taught
+  on many more pairs (above). `liyab-check check-each` runs any of them for a study.
 - `tools/raise-tests.ps1` raises the priority of every program the verifier starts, and its own.
   Use it on a PC where other programs run above normal priority; it leaves those alone. Three
   quick runs of Rounds 14 and 15 failed on timing alone before it took its present form (see

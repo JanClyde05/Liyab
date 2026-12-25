@@ -233,6 +233,495 @@
     "proposals": 242,
     "back": 153
    }
+  },
+  {
+   "step": "questions gathered and graded for training",
+   "at": "2026-12-24T13:44:49",
+   "questions": 5760,
+   "pairs": 23298,
+   "questions_sha256": "c50ffb748918d7f6b84e7c49c769ae67652cd9a44f17d340eba99f3ab4010a05",
+   "labels_sha256": "cf1c27719bbaf1cf1bc780f3c84d662d8b3b8e26eb7d5fae70be9ba37c33349f",
+   "public_pairs": 5355,
+   "judge_epoch2_auc": 0.8566,
+   "note": "training material, not a test; the sealed set gets another list of students and another prompt"
+  },
+  {
+   "step": "notes for what had no answer",
+   "at": "2026-12-24T15:45:04",
+   "first": {
+    "notes": 44,
+    "gap_before": 2757,
+    "gap_after": 2345,
+    "pairs": 12167
+   },
+   "second": {
+    "notes": 59,
+    "gap_before": 2345,
+    "gap_after": 1891,
+    "pairs": 13267
+   },
+   "of_questions": 10500,
+   "caveat": "the notes were written from the subjects of the very questions they are counted on"
+  },
+  {
+   "step": "encoder 3 judged, encoder 1 stays; the rule becomes a small net",
+   "at": "2026-12-24T17:16:26",
+   "encoder_3": {
+    "auc": 0.8564,
+    "course_at_90": 0.268
+   },
+   "encoder_1": {
+    "auc": 0.8663,
+    "course_at_90": 0.344
+   },
+   "soup": {
+    "auc": 0.8654,
+    "course_at_90": 0.307
+   },
+   "more_questions": {
+    "gathered_3": 9534,
+    "pairs": 26341,
+    "auc_after": 0.8717
+   },
+   "learning_curve": {
+    "0": 0.8314,
+    "1629": 0.854,
+    "3259": 0.865,
+    "6519": 0.877,
+    "13038": 0.8948,
+    "22572": 0.8968,
+    "of": "AUC on the 1,008 held-out course questions"
+   },
+   "net": {
+    "line_24": 0.8728,
+    "net_24": 0.8785,
+    "net_35": 0.8801,
+    "with_word_pieces": 0.8821
+   },
+   "fitted_on": "81,346 graded pairs of gathered questions; the held-out ones are only measured"
+  },
+  {
+   "step": "frozen before the sealed set",
+   "at": "2026-12-24T20:49:21",
+   "commit": "9504791",
+   "checker_sha256": "bab13bfd92398c5091b489c196195b0bea417f85e3903fb5cf95343087fdd593",
+   "released_checker_sha256": null,
+   "files": {
+    "training/decide.json": "3aa23f8af8618a7f339a2fe99d1d8a5257e7fcffaf1aa82212913bdb53c94203",
+    "training/encoder.delta": "0ffb1c0fa43abfbb13c1ff7f6bf1569f6fc0ddc20bfd0d67667e16f3ef250871",
+    "answers/taught.bin": "d9b0591bdc5e1aca842296b7e0439798d99c730c72a04912bcfd230304631657",
+    "answers/declared.bin": "2f1a09aaff5b090f05a9fb677c13bdfab558063d32c2f33bac52a382c2bfc6f1",
+    "answers/often.toml": "6f95a3be40b3979365394c41bd9bfeab7f1757e4bf39535eaa027087a6355fad",
+    "answers/deeper.toml": "8752fff97bac9de215b8ef417c92082cde9ed2248851564dd543b5cfc5394524",
+    "src/tutor/decide.rs": "51cc17476d5ac048666f8c5cfdbf12c33937cdf6430120471b9645a9a52c2252",
+    "src/tutor.rs": "3239e4e0b9cdf0ff019d96e008ec4a86f64e056b69d7f9b56cc936bc8d1ad1c1",
+    "src/tutor/taglish.rs": "5d15c699e17bc2aed684d903047030fdb7baab321917c1431a8c0f6eca63a582"
+   },
+   "collector_sha256": "741ac1e80c6be634615237053f8af8e5f711cab52975dc5d8149c940db9ec19d",
+   "teacher_sha256": "db3268aeeae6e3dae267eaec8edd055f6ece5c939c66c1678c58780d6aa7d211",
+   "bars": {
+    "sure": 0.74,
+    "fair": 0.45,
+    "offered": 0.35
+   },
+   "how_it_is_judged": [
+    "at least 2,000 questions of ten people that were not used before, by a prompt that was not used before, saved unread; questions that are word for word in what was taught or declared are left out and counted",
+    "every question is asked once, alone, of the frozen program and of the released one",
+    "what is said: a note is graded twice by the teacher, blind to the program; the calibrated scale of the round (two grades to a share that helps, set against 628 grades by hand)",
+    "a random 120 of the said notes are read and graded by hand before the teacher's grades are looked at; the estimate is the teacher's mean on all, corrected by the difference on the 120",
+    "what is asked back: each offered note of a random 300 is graded twice; it counts when one of them helps",
+    "main numbers: the share answered at once, and the share of these that help, with a bootstrap over the questions",
+    "goal: at least 40 of 100 at once, at least 90 % of these help, at least half of the rest one press away. What is not met is written down as not met, and nothing is changed and asked again on this set"
+   ],
+   "caveat": "the questions are a language model's, not real students'; the teacher is a language model as well"
+  },
+  {
+   "step": "sealed questions collected, unread",
+   "at": "2026-12-24T20:50:07",
+   "questions": 2208,
+   "left_out": 430,
+   "sha256": "ba07c96ec22ddec91fd9e1617c8f496de7765221193c7c95e7c620f44675c748"
+  },
+  {
+   "step": "sealed questions asked of both programs",
+   "at": "2026-12-24T20:54:59",
+   "now": {
+    "says a note": 650,
+    "asks back": 947,
+    "stops": 567,
+    "coach": 18,
+    "other: ask/verify-first": 3,
+    "other: ask/the-timing": 3,
+    "other: ask/kit-servo": 1,
+    "other: ask/kit-rotaryencoder": 2,
+    "other: ask/kit-shiftregister": 2,
+    "other: ask/kit-keypad": 2,
+    "other: ask/kit-dht": 2,
+    "other: ask/kit-tm1637": 1,
+    "other: ask/kit-ds18b20": 2,
+    "other: ask/crate-ssd1306": 1,
+    "other: ask/kit-mpu6050": 1,
+    "other: ask/kit-aht20": 1,
+    "other: ask/crate-embeddedhal": 2,
+    "other: ask/kit-pcf8574": 1,
+    "other: ask/led-esp32-c3-supermini": 1,
+    "other: ask/kit-oled": 1
+   },
+   "released": {
+    "stops": 1816,
+    "says a note": 348,
+    "coach": 20,
+    "other: ask/verify-first": 3,
+    "other: ask/board-esp32-c3-supermini": 1,
+    "other: ask/kit-servo": 1,
+    "other: ask/kit-rotaryencoder": 2,
+    "other: ask/kit-shiftregister": 2,
+    "other: ask/kit-keypad": 2,
+    "other: ask/kit-dht": 2,
+    "other: ask/kit-tm1637": 1,
+    "other: ask/kit-ds18b20": 2,
+    "other: ask/kit-mpu6050": 1,
+    "other: ask/kit-aht20": 1,
+    "other: ask/crate-embeddedhal": 2,
+    "other: ask/led-esp32-c3-supermini": 1,
+    "other: ask/the-timing": 2,
+    "other: ask/kit-oled": 1
+   }
+  },
+  {
+   "step": "sealed set judged",
+   "at": "2026-12-24T21:10:20",
+   "questions": 2208,
+   "by_hand": {
+    "read": 120,
+    "gives the thing": 99,
+    "same subject": 18,
+    "something else": 3
+   },
+   "teacher_on_the_same_120": 0.8417,
+   "now": {
+    "at_once": 0.294,
+    "at_once_interval": [
+     0.276,
+     0.313
+    ],
+    "of_these_help": 0.849,
+    "of_these_help_interval": [
+     0.779,
+     0.918
+    ],
+    "a_note_that_helps_at_once_of_all": 0.25,
+    "asks_back": 0.429,
+    "a_choice_that_helps": {
+     "both passes a 2": 0.62,
+     "one pass a 2": 0.773
+    },
+    "stops": 0.257,
+    "nearest_under_a_stop_helps": {
+     "both passes a 2": 0.295,
+     "one pass a 2": 0.505
+    },
+    "both passes 0 among what is said": 0.015
+   },
+   "released": {
+    "at_once": 0.158,
+    "of_these_help": 0.787,
+    "of_these_help_interval": [
+     0.712,
+     0.858
+    ],
+    "a_note_that_helps_at_once_of_all": 0.124,
+    "stops": 0.822,
+    "nearest_under_a_stop_helps": {
+     "both passes a 2": 0.325,
+     "one pass a 2": 0.45
+    }
+   },
+   "at_once_or_one_press_away": {
+    "now": [
+     0.592,
+     0.711
+    ],
+    "released": [
+     0.391,
+     0.494
+    ]
+   },
+   "goal": "not met: 29 of 100 at once instead of 40, 85 % of them help instead of 90, about 43 % of the rest one press away instead of 50",
+   "not_planned_beforehand": "what lies nearest under a stop was graded as well, for 200 stops of each program",
+   "what_it_teaches": "the held-out questions came from the prompts that made the taught ones and gave 90 %; other people and another prompt give 85 %"
+  },
+  {
+   "step": "second sealed set collected, unread",
+   "at": "2026-12-24T23:18:44",
+   "why": "the first one is open and is used to choose the bars and to write notes; what those are worth needs another one",
+   "file": "sealed/questions-21-raw.jsonl",
+   "sha256": "72e898fc4a79476b79fb8c3f48259b84dd60df8359e17a2d81375605d6f82f6c",
+   "questions": 2235,
+   "collector": "lab/sealed_21.py",
+   "collector_sha256": "ddfd4329a73e5d4c1581feabcd8e0248d444b172c0c38988f4905d687d155a9a",
+   "rule": "nobody reads it before the program, its bars and its numbers are frozen and written down here; it is asked once"
+  },
+  {
+   "step": "frozen before the second sealed set",
+   "at": "2026-12-25T04:44:36",
+   "commit": "bc7ba44d1636e9b75026ce9b56fe1774b5721527",
+   "checker_sha256": "c5f6dfd00292935ecf60e2ba115af215df05fc6d0a8b6bbfa82f4d55a6c71f7b",
+   "first_frozen_checker_sha256": "bab13bfd92398c5091b489c196195b0bea417f85e3903fb5cf95343087fdd593",
+   "released_checker_sha256": "8d04f424b53927e141a74a331cca42356205ea888ca371b42e0738eee8becf93",
+   "files": {
+    "training/decide.json": "1fd8b89a134b3e499ad8bcab106a0d780a3780faf8279175bc4e752948609664",
+    "training/in-lessons.json": "8b2e3764b28c84a923d8a7f9f8d38e4b32c9e65f2f986db8173739ccf5a46dce",
+    "training/encoder.delta": "0ffb1c0fa43abfbb13c1ff7f6bf1569f6fc0ddc20bfd0d67667e16f3ef250871",
+    "answers/taught.bin": "3e1c729ee5b133cbc3d0fdf17a2c935a5d59d9c9cf052d37f896f8fe6ce87247",
+    "answers/declared.bin": "2e552582bdcaf239b75e4ecf48660f7d082566a90d3b039b8f6ff810efe0d503",
+    "answers/in-lessons.bin": "316ebaee2be36f6e61e28160bd9cc2284129fd8812dc5fbde8135380085e47f5",
+    "answers/often.toml": "f88e84bc9c93f50f690611012d73c24d3fd6efa6d96479ea59d797a4d91f989c",
+    "answers/rust.toml": "7e3fd1a4b38f681e76107de9f631b543f5f7065cc32f9c58bf213604e0682cba",
+    "answers/recipes.toml": "495b262a250872511465330d69b2ba2cfc6c27d332b98a4ded0dd2eee995b139",
+    "src/tutor.rs": "abe0453e602f1f221833ff7d7b691042da97bbf92d65e9477cedbf41d2ed7cbd",
+    "src/tutor/decide.rs": "bb2ce61a1f8e37cbd6ccd6224326f7f817d42dd70a3372a82763bbabafa89728",
+    "src/tutor/in_lessons.rs": "100dd6d6febc028c181c392d59b1a0ef0ce9a3c719ff5baa2a62296a81c8ba7f",
+    "src/tutor/small_talk.rs": "c04613cc8d2317878e94b0adcfea4592d6af88a93ca2a80eb2554a83f6de84f9",
+    "src/tutor/sums.rs": "d79e3b56639b14e7e0702cb647c6fc93278249afd21fb984b4eef29135bdcd1b",
+    "src/tutor/taglish.rs": "5d15c699e17bc2aed684d903047030fdb7baab321917c1431a8c0f6eca63a582",
+    "src/explain.rs": "fad61f97439670960ff93beea1524ea121fb4b33175a843079585ccb3bd8f5f9"
+   },
+   "questions_sha256": "72e898fc4a79476b79fb8c3f48259b84dd60df8359e17a2d81375605d6f82f6c",
+   "bars": {
+    "sure": 0.74,
+    "fair": 0.35,
+    "offered": 0.3,
+    "a lesson speaks": 0.4,
+    "a lesson is offered": 0.3
+   },
+   "how_it_is_judged": [
+    "questions that are word for word in what was taught or declared are left out and counted; every other is asked once, alone, of three programs: the released one, the one frozen on 24 December, and this one",
+    "a note that is said is graded twice by the teacher; 120 of this program's are read by hand first, blind; the estimate is the teacher's mean corrected by the difference on the 120",
+    "of the questions she asks back about, 300 at random: every note she offers is graded twice, and the lesson she names is graded twice as a whole lesson; one that helps is enough",
+    "of the stops, those with a lesson that speaks among them, 200 at random, the same way; for the other two programs what they show under a stop or a choice, 200 at random each",
+    "replies that are neither a note, a choice nor a stop (sums, small talk, words of the libraries, the coach, errors) are counted, and all or 60 at random are read by hand",
+    "the goal is the one of the first sealed set: at least 40 of 100 at once, at least 90 % of these help, at least half of the rest one press away"
+   ],
+   "expected": "questions that do not start from the names of lessons are further from what was taught: 25 to 30 of 100 at once, 83 to 87 % of them helping, 65 to 75 at once or one press away",
+   "caveat": "the questions are a language model's, not real students'; the teacher is a language model as well"
+  },
+  {
+   "step": "second sealed set opened for the programs",
+   "at": "2026-12-25T04:53:22",
+   "questions": 2069,
+   "left_out": 134,
+   "file": "sealed/questions-21.json",
+   "sha256": "16980d4a2d4c3df5df631aa6b0b18ca440843a894d2af92d0d919bfe29ce106b"
+  },
+  {
+   "step": "second sealed set judged",
+   "at": "2026-12-25T05:38:32",
+   "questions": 2069,
+   "by_hand": {
+    "read": 120,
+    "gives the thing": 105,
+    "same subject": 13,
+    "something else": 2
+   },
+   "teacher_on_the_same_120": 0.898,
+   "kinds": {
+    "new": {
+     "stops": 269,
+     "asks back": 1239,
+     "says a note": 519,
+     "other": 28,
+     "a lesson speaks": 12,
+     "lessons wanted": 1,
+     "small talk": 1
+    },
+    "first": {
+     "stops": 605,
+     "asks back": 966,
+     "says a note": 470,
+     "other": 28
+    },
+    "old": {
+     "stops": 1851,
+     "says a note": 194,
+     "other": 24
+    }
+   },
+   "said": {
+    "new": {
+     "at_once": 0.2508,
+     "at_once_interval": [
+      0.232,
+      0.27
+     ],
+     "teacher_alone": 0.8973,
+     "of_these_help": 0.8743,
+     "of_these_help_interval": [
+      0.815,
+      0.93
+     ],
+     "helps_at_once_of_all": 0.2193,
+     "helps_at_once_of_all_interval": [
+      0.198,
+      0.242
+     ],
+     "both passes 0": 0.0,
+     "both passes 2": 0.7842
+    },
+    "first": {
+     "at_once": 0.2272,
+     "at_once_interval": [
+      0.209,
+      0.245
+     ],
+     "teacher_alone": 0.902,
+     "of_these_help": 0.879,
+     "of_these_help_interval": [
+      0.819,
+      0.936
+     ],
+     "helps_at_once_of_all": 0.1997,
+     "helps_at_once_of_all_interval": [
+      0.179,
+      0.22
+     ],
+     "both passes 0": 0.0,
+     "both passes 2": 0.7915
+    },
+    "old": {
+     "at_once": 0.0938,
+     "at_once_interval": [
+      0.082,
+      0.106
+     ],
+     "teacher_alone": 0.8391,
+     "of_these_help": 0.8161,
+     "of_these_help_interval": [
+      0.747,
+      0.879
+     ],
+     "helps_at_once_of_all": 0.0765,
+     "helps_at_once_of_all_interval": [
+      0.065,
+      0.088
+     ],
+     "both passes 0": 0.0103,
+     "both passes 2": 0.6959
+    }
+   },
+   "shown": {
+    "new asks back": {
+     "rows": 300,
+     "both passes a 2": 0.697,
+     "one pass a 2": 0.863,
+     "calibrated": 0.839,
+     "give or take": [
+      0.052,
+      0.039,
+      0.027
+     ],
+     "without the lesson": [
+      0.6,
+      0.817,
+      0.796
+     ]
+    },
+    "new stops": {
+     "rows": 200,
+     "both passes a 2": 0.32,
+     "one pass a 2": 0.57,
+     "calibrated": 0.599,
+     "give or take": [
+      0.065,
+      0.069,
+      0.048
+     ],
+     "without the lesson": [
+      0.27,
+      0.535,
+      0.566
+     ]
+    },
+    "first shows": {
+     "rows": 200,
+     "both passes a 2": 0.58,
+     "one pass a 2": 0.74,
+     "calibrated": 0.759,
+     "give or take": [
+      0.068,
+      0.061,
+      0.041
+     ],
+     "without the lesson": [
+      0.58,
+      0.74,
+      0.759
+     ]
+    },
+    "old shows": {
+     "rows": 200,
+     "both passes a 2": 0.365,
+     "one pass a 2": 0.545,
+     "calibrated": 0.602,
+     "give or take": [
+      0.067,
+      0.069,
+      0.049
+     ],
+     "without the lesson": [
+      0.365,
+      0.545,
+      0.602
+     ]
+    }
+   },
+   "at_once_or_one_press_away": {
+    "new": [
+     0.68,
+     0.803,
+     0.814
+    ],
+    "first": [
+     0.64,
+     0.776,
+     0.762
+    ],
+    "old": [
+     0.403,
+     0.615,
+     0.564
+    ]
+   },
+   "of_the_rest_one_press_away": [
+    0.615,
+    0.794
+   ],
+   "neither_note_nor_choice": {
+    "replies": 30,
+    "helpful, read by hand": 12,
+    "wrong": "11 times 'error on line 12' got the debugger's words about a line that was not reached; 4 times a blink on a Pico got 'Check the board'; 2 times the coach asked for one more detail without need; once a pinout got the words about the board"
+   },
+   "goal": "at once 25 instead of 40: not met; 87 % of these help instead of 90 (0.815 to 0.93): not shown; 62 to 79 % of the rest one press away instead of 50: met",
+   "against_what_was_expected": "expected 25 to 30 at once, 83 to 87 % helping, 65 to 75 at once or one press away; found 25.1, 87.4 and 68 to 81",
+   "files": [
+    "sealed/hand-grades-21.json",
+    "sealed/samples-21.json",
+    "data/teacher-s21-a.jsonl",
+    "data/teacher-s21-b.jsonl",
+    "data/teacher-s21-lessons-a.jsonl",
+    "data/teacher-s21-lessons-b.jsonl"
+   ]
+  },
+  {
+   "step": "sealed set 22 collected, unread",
+   "at": "2026-12-25T06:24:28",
+   "why": "the second set is open: it is used to mend wrong replies, to write notes, and to measure a judge. What that is worth needs another one",
+   "file": "sealed/questions-22-raw.jsonl",
+   "sha256": "f2a6616ce5dec5af5ca620b4ccfaa07fa5896e429c74fd4d307b51906ed33303",
+   "questions": 2304,
+   "collector": "lab/sealed_22.py",
+   "collector_sha256": "6a52f092167b421cfee69b3d70875d48e7953eae392a4a1827d9c3677fa3f291",
+   "rule": "nobody reads it before the program, its bars and its numbers are frozen and written down here; it is asked once"
   }
  ]
 }

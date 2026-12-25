@@ -702,7 +702,7 @@ see = ["spi-or-i2c", "use-spi", "i2c", "bus-for-two"]
 [[note]]
 id = "wire-a-sensor"
 title = "Wiring a sensor: read its pins"
-ask = "how to wire a sensor|connect a sensor to the board|which wires do i use|which pin does the sensor go to|sensor pins vcc gnd|wiring help|hook up a sensor"
+ask = "how to wire a sensor|connect a sensor to the board|which wires do i use|which pin does the sensor go to|sensor pins vcc gnd|wiring help|hook up a sensor|help me wire a sensor|how do i connect this sensor|is my sensor wired right"
 points = [
     "How do I wire a sensor to my board?",
     "What do the names at the pins of a sensor mean?",
@@ -1057,7 +1057,7 @@ see = ["for-which-processor", "custom-target", "riscv-or-arm", "cargo-terminal"]
 [[note]]
 id = "board-for-project"
 title = "Which board for which project?"
-ask = "which board for my project|how do i choose a board|pick a board|which chip should i use|board for sensors and wifi|best board for a thesis"
+ask = "which board for my project|how do i choose a board|pick a board|which chip should i use|board for sensors and wifi|best board for a thesis|which board for a weather station|which board for watering plants|which board for a robot|what board should i use|which board is good for this"
 points = [
     "Which board do I take for my project?",
     "Which chip is right for sensors and Wi-Fi?",
@@ -1114,7 +1114,7 @@ see = ["reset", "watchdog", "flash-files", "wifi-fails"]
 [[note]]
 id = "encrypt-flash"
 title = "Secure boot and encrypted flash"
-ask = "flash encryption|secure boot or flash encryption|protect my firmware|stop someone from copying my program|hide keys in flash|is secure boot enough|read protection"
+ask = "flash encryption|secure boot or flash encryption|protect my firmware|stop someone from copying my program|hide keys in flash|is secure boot enough"
 points = [
     "What is the difference between secure boot and flash encryption?",
     "How do I keep somebody from copying my program?",
@@ -1201,7 +1201,7 @@ see = ["second-core", "critical-or-atomic", "channels", "executor"]
 [[note]]
 id = "begin-rust"
 title = "How to begin with Rust"
-ask = "rust for beginners|how do i start with rust|learn embedded rust|is rust hard|best book for rust|resources for embedded rust|no experience with rust|coming from arduino to rust"
+ask = "rust for beginners|how do i start with rust|learn embedded rust|is rust hard|best book for rust|resources for embedded rust|no experience with rust|coming from arduino to rust|is rust hard for a beginner|is rust hard for a child|is rust too hard for me|how long does it take to learn rust|is rust difficult"
 points = [
     "How do I begin with Rust on a microcontroller?",
     "Is Rust too hard for a beginner?",
@@ -1694,7 +1694,7 @@ see = ["ohms-law", "multimeter", "led-why-resistor", "breadboard"]
 [[note]]
 id = "sensor-wrong"
 title = "When a sensor gives wrong numbers"
-ask = "sensor gives wrong numbers|wrong sensor values|sensor reading is off|sensor values make no sense|sensor shows 65535|sensor shows 85 degrees|sensor values too high"
+ask = "sensor gives wrong numbers|wrong sensor values|sensor reading is off|sensor values make no sense|sensor shows 65535|sensor shows 85 degrees|sensor values too high|my sensor shows the wrong number|the reading is wrong|the temperature is wrong|is my sensor right"
 points = [
     "Why does my sensor give wrong numbers?",
     "Why does my sensor show a huge number?",
@@ -1714,7 +1714,6 @@ ask = "serial plotter|how to use the plotter|plot my readings|graph of the senso
 points = [
     "How do I use the serial plotter?",
     "How do I draw my readings as a graph?",
-    "Why does the plotter show nothing?",
     "How do I plot two values at once?",
 ]
 say = "The plotter draws the numbers your board prints as lines over time. Give each one a name, an equals sign and the number, with a space between two of them, and print them on a line of their own: each name gets a line in its own color. A sentence with a number in it is not drawn. It stands in the Serial tab as soon as numbers come, and Tools, Serial plotter makes it wide. Print about ten times a second for a smooth line."
@@ -1789,7 +1788,7 @@ see = ["wire-a-sensor", "analog-sensors", "adc", "reed-tilt"]
 [[note]]
 id = "dust-sensor"
 title = "Dust in the air: PMS5003"
-ask = "pms5003|dust sensor|air quality sensor|pm2.5 sensor|particle sensor|how to connect a pms5003|read a pms5003"
+ask = "pms5003|dust sensor|pm2.5 sensor|particle sensor|how to connect a pms5003|read a pms5003"
 points = [
     "What is a PMS5003?",
     "How do I read a PMS5003 dust sensor?",

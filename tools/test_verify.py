@@ -639,10 +639,18 @@ class Guardrails(unittest.TestCase):
                 read(self.path)
             (dest / name).write_bytes(original)
 
-    def test_the_encoder_the_verifier_asks_for_is_the_one_that_is_made(self):
-        # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins.
+    def test_the_networks_the_verifier_asks_for_are_the_ones_that_are_made(self):
+        # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins. Round 21: with the
+        # steps of its teaching, and with the judge.
         made = (v.TOOLS / 'make_sense.py').read_text(encoding='utf-8')
         self.assertIn(f"WEIGHTS_SHA256 = '{v.SENSE_WEIGHTS}'", made)
+        self.assertIn(f"'{v.JUDGE_WEIGHTS}'", made)
+        gate = dict(switched_on=True, at_work=True, declared=3, encoder=v.taught(v.SENSE_WEIGHTS, 'encoder.delta'),
+                    judge_at_work=True, judge=v.taught(v.JUDGE_WEIGHTS, 'judge.delta'))
+        self.assertTrue(v.reads_with_both(gate))
+        # The untaught encoder, no judge, or a judge whose word is not weighed.
+        for name, other in (('encoder', v.SENSE_WEIGHTS), ('judge', None), ('judge_at_work', False), ('at_work', False)):
+            self.assertFalse(v.reads_with_both(dict(gate, **{name: other})), name)
 
     def test_round13_regrades_keep_the_half_and_the_baseline(self):
         first = round13.field_grades(v.CORE)
@@ -1064,6 +1072,35 @@ class Guardrails(unittest.TestCase):
             with self.assertRaises(v.Pause):
                 v.board_matrix(self.path, self.path, {}, lambda *args: None)
             build.assert_not_called()
+
+
+class ThirdReply(unittest.TestCase):
+    """Round 20: she asks which of up to three notes is meant. Round 21: the old contracts know that reply."""
+
+    def asks(self, *titles):
+        return dict(title='Which of these do you mean?', text='', also='', code='', voice='ask/which-one', put=False,
+                    practice=None, unknown=False, related=[[title, title] for title in titles])
+
+    def test_a_guard_is_kept_when_its_note_is_among_the_offers(self):
+        for module, want in ((round9, dict(voice='ask/debounce')), (round10, dict(voices=['ask/floats', 'ask/debounce'])),
+                             (round12, dict(voice='ask/debounce', also_has=['a number']))):
+            spec = dict(id='x', want=want)
+            self.assertEqual(module.check_guard(spec, self.asks('Debouncing', 'Interrupts')), 'offered')
+            self.assertEqual(module.check_guard(spec, self.asks('Interrupts', 'Debouncing')), 'offered')
+            self.assertEqual(module.check_guard(spec, self.asks('Interrupts', 'Timers')), 'missing')
+            self.assertEqual(module.check_guard(spec, self.asks()), 'missing')
+
+    def test_what_must_not_be_said_is_no_offer(self):
+        spec = dict(id='x', want=dict(not_voice='ask/debounce'))
+        self.assertEqual(round9.check_guard(spec, self.asks('Debouncing', 'Interrupts')), 'ok')
+        self.assertEqual(round9.check_guard(spec, dict(self.asks(), voice='ask/debounce')), 'unwanted')
+
+    def test_a_time_in_another_unit_may_be_the_title_of_a_sum(self):
+        spec = next(spec for spec in numeric.contracts() if spec.get('equation') == '5.125 ms = 5125 us.')
+        reply = dict(self.asks(), title='5.125 ms = 5125 us', voice='ask/a-sum')
+        self.assertEqual(numeric.judge(spec, reply), [])
+        self.assertEqual(numeric.judge(spec, dict(reply, title='5.125 ms = 5126 us')), ['different decimal equation'])
+        self.assertEqual(numeric.judge(spec, dict(reply, code='wait_ms(5);')), ['different decimal equation'])
 
 
 class LockFiles(unittest.TestCase):

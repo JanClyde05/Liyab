@@ -72,7 +72,7 @@ expect editor board.led.togle();
 verify
 wait-build
 wait 0.8
-expect card This type has no method of that name
+expect card It is spelled `toggle`
 expect card toggle
 shot scratch\shots\26-did-you-mean.png
 expect bar One error, on line 12. Lia explains it on the right.
@@ -98,7 +98,7 @@ wait 0.3
 verify
 wait-build
 wait 4.5
-expect card This type has no method of that name
+expect card It is spelled `toggle`
 expect card toggle
 shot scratch\shots\26-the-card-proposes-the-word.png
 do fix

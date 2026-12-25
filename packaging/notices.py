@@ -5,10 +5,11 @@ The crates come from `cargo metadata`: every package liyab.exe depends on for Wi
 normal dependency, directly or through another. For each, its name, version, licence and
 repository, and the text of its licence files from Cargo's own copy of the crate (LICENSE*,
 LICENCE*, COPYING*, NOTICE*, COPYRIGHT*). The fonts in assets/fonts carry the SIL Open Font
-Licence, which asks that it go with them. Lia's sentence encoder, all-MiniLM-L6-v2, is built into
-liyab.exe since Round 16 (assets/lia-sense.bin): its notice says where it is from, what was changed,
-and gives its licence and the one of the network it was trained from. Lia's voice was made with
-Kokoro (Apache-2.0), named here as a courtesy. espflash, which ships beside liyab.exe, has its own
+Licence, which asks that it go with them. The two networks Lia reads with are built into liyab.exe:
+the sentence encoder all-MiniLM-L6-v2 since Round 16 (assets/lia-sense.bin) and the judge, from
+ms-marco-MiniLM-L6-v2, since Round 21 (assets/lia-check.bin). Their notices say where they are from,
+what was changed, and give their licence and the one of the network they were trained from. Lia's
+voice was made with Kokoro (Apache-2.0), named here as a courtesy. espflash, which ships beside liyab.exe, has its own
 two licences there.
 
 Usage: python packaging/notices.py OUTPUT
@@ -45,7 +46,7 @@ def shipped(meta):
         for dep in nodes[pid]["deps"]:
             if any(kind["kind"] is None for kind in dep["dep_kinds"]):
                 stack.append(dep["pkg"])
-    ours = {"liyab-app", "liyab-core", "liyab-mascot"}
+    ours = {"liyab-app", "liyab-core", "liyab-mascot", "liyab-sense"}
     return sorted(
         (packages[pid] for pid in seen if packages[pid]["name"] not in ours),
         key=lambda package: (package["name"], package["version"]),
@@ -154,12 +155,33 @@ def main():
         "Source: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
         "Revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
         "Licence: Apache License 2.0, given in full above.",
-        "Changed for Liyab: the weights are stored as 16-bit numbers in a file format of Liyab's own,",
-        "with the vocabulary after them (tools/make_sense.py). Nothing was trained further.",
+        "Changed for Liyab: it was trained further, on questions about Liyab, Rust and electronics and",
+        "the notes that answer them (crates/liyab-core/training/encoder.delta holds what that changed),",
+        "and the weights are stored as 16-bit numbers in a file format of Liyab's own, with the",
+        "vocabulary after them (tools/make_sense.py).",
         "",
         "The network was trained by the sentence-transformers project from",
         "nreimers/MiniLM-L6-H384-uncased, a six-layer version of microsoft/MiniLM-L12-H384-uncased,",
-        "which is under this licence:",
+        "which is under the licence of Microsoft given below.",
+        "",
+    ])
+    lines.append("=" * 78)
+    lines.append("ms-marco-MiniLM-L6-v2 (the judge built into liyab.exe)")
+    lines.append("")
+    lines.extend([
+        "It reads a question and one of Lia's notes together and says how well the note answers. Its",
+        "22.7 million weights and its vocabulary are inside liyab.exe.",
+        "",
+        "Source: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+        "Revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a",
+        "Licence: Apache License 2.0, given in full above.",
+        "Changed for Liyab: it was trained further, on the same questions and notes",
+        "(crates/liyab-core/training/judge.delta holds what that changed), and the larger tables of its",
+        "weights are stored as 8-bit numbers in a file format of Liyab's own (tools/make_sense.py).",
+        "",
+        "The network was trained by the sentence-transformers project, on the MS MARCO passages, from",
+        "cross-encoder/ms-marco-MiniLM-L12-v2, a network of theirs that comes from",
+        "microsoft/MiniLM-L12-H384-uncased, which is under this licence:",
         "",
     ])
     lines.append(read_licence("MiniLM-MIT.txt").strip())

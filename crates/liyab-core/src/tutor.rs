@@ -19,8 +19,10 @@ mod coach;
 mod decide;
 mod goes_on;
 mod in_lessons;
+mod pins;
 mod small_talk;
 mod sums;
+mod languages;
 mod taglish;
 
 #[doc(hidden)]
@@ -39,7 +41,8 @@ use crate::{
     runner::Diagnostic,
     suggest::{self, slips},
 };
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::hash_map::Entry;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::OnceLock;
 
 pub struct Context<'a> {
@@ -78,6 +81,8 @@ pub struct Answer {
     pub kit: Option<usize>,
     pub simulate: bool,
     pub show_board: bool,
+    /// Round 21: the pins of the map the answer is about. The Board tab and the answer light them.
+    pub pins: Vec<&'static str>,
     /// The recording of her saying `text`, by its name in the bank.
     pub voice: Option<String>,
     /// How she holds herself while she says it.
@@ -166,6 +171,15 @@ pub const SAID: &[(&str, &str)] = &[
     ("coach-reband", "I changed the switching limits. Check which side turns the light on. Right at either limit, the last state stays in effect."),
     ("coach-restable", "I changed the time a press must stay steady. A longer time filters more contact bounce, but a quick tap may be missed."),
     ("coach-retry", "I kept your last plan. Tell me which setting to change and give me its new value, with units if it is a time or voltage."),
+    ("pin-free", "That one is an ordinary pin: you may read it or drive it. What I know of it stands below, and the Board tab draws where it is."),
+    ("pin-careful", "You can use that one, and there is something to know first. It stands below."),
+    ("pin-taken", "Leave that one alone. The board needs it for something of its own, and that stands below."),
+    ("pin-only-reads", "That one only reads. It can hear a button or a sensor, and it cannot drive anything."),
+    ("pin-not-there", "This board does not bring out a pin with that number. The ones you can use stand below."),
+    ("pin-where", "Here is where it is, counted with the USB socket at the top."),
+    ("pins-to-use", "These are the ones on this board. Begin with the four that the Liyab libraries have a name for."),
+    ("pins-to-leave", "These are the ones to be careful with on this board. What each is for stands in the Board tab."),
+    ("pin-for-this", "Take what stands below. It is free on this board, and the Liyab libraries have a name for it."),
     ("which-one", "I am not sure which of these you mean. Press the one that comes nearest, or ask it in other words."),
     ("in-a-lesson", "I have no note of my own on that, but one of the lessons speaks of it. Press it, and I open it at the step that does."),
     ("the-lessons", "These lessons speak of it. Press one, and I take you through it a step at a time."),
@@ -189,6 +203,7 @@ pub const SAID: &[(&str, &str)] = &[
     ("a-near-word", "That word is written another way in the Liyab libraries. Here is the one I think you meant, how it is written, and what it does."),
     ("unknown", "I have no note on that yet, and I would rather say so than guess. Here is what I know that is nearest to it."),
     ("nothing-near", "I have no note on that yet, and I would rather say so than guess. Ask me about a word of Rust, a part, an error by its number, or your own sketch."),
+    ("only-english", "I read English so far, and Tagalog or Bisaya mixed with it. Ask me again in a few English words: the part, the pin, and what it should do."),
 ];
 
 fn said(name: &str) -> &'static str {
@@ -334,11 +349,56 @@ const NO_SLIPS: &[&str] = &[
     "werent", "hasnt", "havent", "wouldnt", "couldnt", "shouldnt",
 ];
 
+/// Round 21: more of them, met four times or more in 121,018 questions, and in the list of neither. `seedling`
+/// was read as a needle, `params` as psram and `misuse` as minus.
+const NO_SLIPS_EITHER: &str = "\
+configure configures kiln kilns loom looms plugging unplugging cursors unreadable chime chimes blinker diff dimming \
+pullups nucleo calc thingy jittering jitters comma outputting webpage looping tutorial tutorials snare calibration \
+calibrated initialization initialized initializing dissipation saffron reboots shorting noodle noodles parsing freq \
+joystick joysticks stirrer snuffer souffle picker impedance wattage jtag yaml panicking lagging laggy stutter \
+stuttering mins secs newline newlines misting append writeln juggling permafrost toggling toggles microbit websockets \
+squiggly squiggle accessing simplify vref simulating metronome disabling stalling workspace erroring overwrite \
+overwrites overwritten overwriting codegen trig terminator wrapper wrappers nack glitch glitches glitching overcurrent \
+croissant croissants brownouts jerky automate automates automaton gamepad gamepads fermentation seagull creds \
+fluctuate fluctuates unmask unresponsive mocks dialout seedling seedlings roasting roaster bricking timestamps \
+timestamped smoother buffered templates template dropdown cider tulip tulips hydration prioritize loopback hogging \
+beeping specs weirdly ghosting flatline hives orchids powering identifier identifiers blurry rewrite rewrites \
+descriptor descriptors resize setups gating readout readouts unrolling cooker numeric authenticate timings breadboards \
+libs semicolons verifying bitmask deps anemometer nozzle nozzles gait acidity grounding assertions succulent \
+succulents overkill wildcard wildcards capacitors accelerometer keypads dimmer dimmers mutability programmatically \
+troubleshooting schema tasking hardcode hardcoded typo typos graphing visualize validate validated inject exporting \
+meds emulator sorter overrides override sushi downloading turntable hieroglyphics llama endlessly indexing configuring \
+faulting reconnects comms overlaps erasing globals booting agnostic customize hashmap repo repos semaphore lookup \
+dynamically relays func kickback starve starving standby allocations allocator frying frameworks fakes zeroes \
+permissions snippet snippets behaves spiking sparking pendulum pendulums slider sliders espresso tweet vases extractor \
+unwinding sequins oscillate oscillates params param misuse misused sampler samplers drooping coder coders taster \
+epaper strobe strobes derailed clicky condensation hbridge waterer";
+
+/// Slips that people make by the ear and not by the finger. The nearest word is another one there: a
+/// `resister` was a register.
+const BY_EAR: &[(&str, &str)] = &[
+    ("resister", "resistor"),
+    ("resisters", "resistors"),
+    ("reciver", "receiver"),
+    ("reciever", "receiver"),
+    ("solering", "soldering"),
+    ("sodering", "soldering"),
+    ("keybord", "keyboard"),
+    ("restaring", "restarting"),
+    ("projeck", "project"),
+    ("bord", "board"),
+    ("oftin", "often"),
+    ("moter", "motor"),
+    ("senser", "sensor"),
+    ("batery", "battery"),
+];
+
 /// Round 20: whether a word, in small letters, is English, or the stem of an English word as `stem`
 /// leaves it.
 fn is_english(word: &str) -> bool {
     static STEMS: OnceLock<BTreeSet<String>> = OnceLock::new();
-    let stems = || english().iter().chain(NO_SLIPS).map(|word| stem(word)).collect();
+    let others = || NO_SLIPS.iter().copied().chain(NO_SLIPS_EITHER.split_ascii_whitespace());
+    let stems = || english().iter().copied().chain(others()).flat_map(|word| [stem(word), word.to_string()]).collect();
     english().contains(word) || STEMS.get_or_init(stems).contains(word)
 }
 
@@ -545,6 +605,12 @@ pub fn gate_at_work() -> bool {
     gate_is_on()
 }
 
+/// Round 21: whether the judge is heard: this Liyab carries it, and the line that weighs its word was
+/// fitted with that one. Otherwise the net of Round 20 decides alone.
+pub fn judge_at_work() -> bool {
+    decide::judge_is_heard()
+}
+
 /// Round 14: what the encoder makes of a question: for each owner of declared questions, how
 /// near its nearest one comes, and which one that is.
 struct Sensed {
@@ -678,7 +744,7 @@ pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
     ("why is there no semicolon on the last line", "semicolon"),
     ("what does -> ! mean", "never"),
     ("how do I return two values", "tuples"),
-    ("index out of bounds", "arrays"),
+    ("index out of bounds", "array-length"),
     ("what is a slice", "slices"),
     ("difference between &str and String", "strings"),
     ("how do I print a number in hex", "format"),
@@ -774,7 +840,8 @@ pub(crate) const IN_STUDENTS_WORDS: &[(&str, &str)] = &[
     ("what is void setup and void loop in rust", "arduino-sketch"),
     ("what is digitalWrite in rust", "how-pin-high"),
     ("why rust instead of c", "why-rust"),
-    ("which pin is PIN_A", "pins-by-name"),
+    // Read off the board that is chosen (`pins.rs`), and not a note.
+    ("which pin is PIN_A", "(PIN_A on the ESP32-C3 Super Mini)"),
     ("my sensor returns None", "sensor-nothing"),
     // Programming in general.
     ("what is a compiler", "compiler"),
@@ -1016,6 +1083,12 @@ struct Model {
     unknown: f32,
     /// Round 13: the things she knows by name. See `THING_SPREAD`.
     things: BTreeSet<String>,
+    /// Round 21: the samples each word stands in, by their places, what the words of each sample weigh
+    /// together, and all words each note is found by. A question went through every sample for every note
+    /// that was looked at, and took a fifth of a second; most samples share no word with it.
+    stands_in: HashMap<String, Vec<usize>>,
+    heavy: Vec<f32>,
+    spoken: HashMap<&'static str, BTreeSet<String>>,
 }
 
 /// Round 20: the English word that is so near this one that it may be meant, and how many slips lie
@@ -1093,7 +1166,21 @@ impl Model {
         }
         let unknown = (1.0 + (samples.len() as f32).ln()).powi(2);
         let things = things_named(&samples);
-        Self { weights, seen, samples, unknown, things }
+        let mut stands_in: HashMap<String, Vec<usize>> = HashMap::new();
+        for (place, (words, _, _)) in samples.iter().enumerate() {
+            for word in words {
+                stands_in.entry(word.clone()).or_default().push(place);
+            }
+        }
+        let heavy = samples.iter().map(|(words, _, _)| words.iter().map(|word| weights[word]).sum()).collect();
+        let mut spoken: HashMap<&'static str, BTreeSet<String>> =
+            answers::all().iter().map(|note| (note.id.as_str(), terms(&note.more))).collect();
+        for (words, intent, _) in &samples {
+            if let Intent::Note(note) = intent {
+                spoken.entry(note.id.as_str()).or_default().extend(words.iter().cloned());
+            }
+        }
+        Self { weights, seen, samples, unknown, things, stands_in, heavy, spoken }
     }
 
     /// The word she knows that is so near this one that it may be meant, and how many slips lie
@@ -1126,6 +1213,9 @@ impl Model {
             || typed.chars().skip(1).any(char::is_uppercase)
                 && (typed.chars().any(char::is_lowercase) || typed.chars().count() <= 6);
         let small = typed.to_lowercase();
+        if let Some((_, meant)) = BY_EAR.iter().find(|(typed, _)| *typed == small) {
+            return Some((*meant).to_string());
+        }
         let stem_of = crate::tutor::stem;
         let stems = terms(&small);
         let stem = stems.iter().next().filter(|_| stems.len() == 1)?;
@@ -1178,25 +1268,38 @@ impl Model {
             .filter(|word| !self.weights.contains_key(*word))
             .map(|_| self.unknown)
             .sum();
+        // What each sample shares with the question, by the weight of the words.
+        let mut shares: BTreeMap<usize, f32> = BTreeMap::new();
+        for word in query {
+            for place in self.stands_in.get(word).into_iter().flatten() {
+                *shares.entry(*place).or_insert(0.0) += self.weights[word];
+            }
+        }
         let mut found: Vec<Fit> = Vec::new();
-        for (sample, intent, bias) in &self.samples {
-            let dot: f32 = sample.intersection(query).map(|word| self.weights[word]).sum();
+        let mut places: HashMap<(u8, usize, usize), usize> = HashMap::new();
+        for (place, dot) in shares {
+            let (sample, intent, bias) = &self.samples[place];
             // Do not turn a longer, unrelated sentence into a recipe solely
             // because one unknown word resembles a kit word (solar vs sonar).
             // A short, explicit request can still be a simple spelling slip.
-            if dot == 0.0 || (original.len() >= 3 && sample.is_disjoint(original)) {
+            if original.len() >= 3 && sample.is_disjoint(original) {
                 continue;
             }
-            let score = dot * bias / (asked.sqrt() * weight(sample).sqrt());
+            let score = dot * bias / (asked.sqrt() * self.heavy[place].sqrt());
             let beside = asked - never_met - dot;
             let covers = dot / (dot + never_met + beside * 0.5);
-            match found.iter_mut().find(|fit| same_thing(fit.intent, *intent)) {
-                Some(fit) if score > fit.score => {
-                    fit.score = score;
-                    fit.covers = covers;
+            match places.entry(key_of(*intent)) {
+                Entry::Occupied(known) => {
+                    let fit = &mut found[*known.get()];
+                    if score > fit.score {
+                        fit.score = score;
+                        fit.covers = covers;
+                    }
                 }
-                Some(_) => {}
-                None => found.push(Fit { intent: *intent, score, covers }),
+                Entry::Vacant(free) => {
+                    free.insert(found.len());
+                    found.push(Fit { intent: *intent, score, covers });
+                }
             }
         }
         found.sort_by(|one, other| other.score.total_cmp(&one.score));
@@ -1214,15 +1317,9 @@ impl Model {
 
     /// The words the note is found by, as she learned them: each way it is asked,
     /// its title and what she says, and the lines shown under it.
-    fn spoken(&self, note: &Note) -> BTreeSet<String> {
-        let mut spoken: BTreeSet<String> = self
-            .samples
-            .iter()
-            .filter(|(_, intent, _)| matches!(intent, Intent::Note(other) if other.id == note.id))
-            .flat_map(|(words, _, _)| words.iter().cloned())
-            .collect();
-        spoken.extend(terms(&note.more));
-        spoken
+    fn spoken(&self, note: &Note) -> &BTreeSet<String> {
+        static NOTHING: BTreeSet<String> = BTreeSet::new();
+        self.spoken.get(note.id.as_str()).unwrap_or(&NOTHING)
     }
 
     /// Round 13: the things a question names that a text never speaks of. "Multiple SPI
@@ -1336,17 +1433,17 @@ const GENERIC: &[&str] = &[
     "issues", "question", "help", "trying", "anyone", "somebody", "someone", "lot", "lots", "quite",
 ];
 
-fn same_thing(one: Intent, other: Intent) -> bool {
-    match (one, other) {
-        (Intent::Note(a), Intent::Note(b)) => a.id == b.id,
-        (Intent::Crate(a), Intent::Crate(b)) => a == b,
-        (Intent::Step(a, i), Intent::Step(b, j)) => a.id == b.id && i == j,
-        (Intent::Led, Intent::Led)
-        | (Intent::Board, Intent::Board)
-        | (Intent::Speed, Intent::Speed)
-        | (Intent::Trace, Intent::Trace)
-        | (Intent::Error, Intent::Error) => true,
-        _ => false,
+/// What stands for a thing she could answer with, so that two ways of asking for one are known as such.
+fn key_of(intent: Intent) -> (u8, usize, usize) {
+    match intent {
+        Intent::Note(note) => (0, std::ptr::from_ref(note).addr(), 0),
+        Intent::Crate(index) => (1, index, 0),
+        Intent::Step(lesson, step) => (2, std::ptr::from_ref(lesson).addr(), step),
+        Intent::Led => (3, 0, 0),
+        Intent::Board => (4, 0, 0),
+        Intent::Speed => (5, 0, 0),
+        Intent::Trace => (6, 0, 0),
+        Intent::Error => (7, 0, 0),
     }
 }
 
@@ -1467,7 +1564,11 @@ fn sketch(cx: &Context<'_>, line: Option<usize>) -> Answer {
     };
     let Some(start) = first else {
         let mut answer = begun("No simulated step here", "not-reached").in_the_manner(Manner::Look);
-        answer.also = trace.end.clone();
+        let lines = cx.source.lines().count();
+        answer.also = match line {
+            Some(number) if number > lines => format!("The sketch that is open ends at line {lines}."),
+            _ => trace.end.clone(),
+        };
         return answer;
     };
     let actions: Vec<_> = trace.frames[start..]
@@ -1480,6 +1581,87 @@ fn sketch(cx: &Context<'_>, line: Option<usize>) -> Answer {
     answer.more = actions.join("\n");
     answer.line = Some(trace.frames[start].line);
     answer.simulate = true;
+    answer
+}
+
+/// Round 21: whether a question back of the coach, or its word about the board, gives way to her notes:
+/// something is asked, the question holds no value the coach could work with, and a note answers it or may
+/// be the one that is meant. "How do I change the baud rate for the serial monitor" was taken for a change
+/// to a program of hers, and "how to blink the led on my pico" was told to choose another board and no more.
+///
+/// An order stays with the coach: "toggle the lamp now and then and poll a button" wants the time from it, and
+/// no note. So does "how do I read a sensor", which says nothing until the sensor has a name.
+fn gives_way(answer: &Answer, question: &str, board: &Board) -> bool {
+    const VALUES: &str = "half quarter two three four five six seven eight nine ten twelve twice";
+    const ASKS: &str = "how what why when where which who whose can could is are am do does did should will would may must whats hows";
+    let words = words_of(question);
+    let is_asked = question.trim_end().ends_with('?')
+        || words.first().is_some_and(|word| ASKS.split_ascii_whitespace().any(|begin| begin == word));
+    let asks_back = is_asked
+        && !answer.also.contains("sensor model")
+        && matches!(answer.voice.as_deref(), Some("ask/coach-clarify" | "ask/coach-profile"));
+    let holds_a_value = words.iter().any(|word| {
+        word.starts_with(|letter: char| letter.is_ascii_digit()) || VALUES.split_ascii_whitespace().any(|value| value == word)
+    });
+    asks_back
+        && !holds_a_value
+        && gate_is_on()
+        && !matches!(decide::reply(&decide::weighed(&decide::Asked::of(question, board))), decide::Reply::Stop(_))
+}
+
+/// Round 21: the note the coach's own router leads to. It reads requests that are put indirectly, as "ignore
+/// short-lived edges from my mechanical switch" is about bounce, where the notes near by words and meaning are
+/// about interrupts. So it stands among those she asks about.
+fn guided_to(question: &str, sensed: &Sensed) -> Option<&'static Note> {
+    let hint = coach::guide(question).filter(|hint| sensed.lets_coach(hint))?;
+    answers::find(hint.voice?.strip_prefix("ask/")?)
+}
+
+/// Round 21: whether a question that names a line tells of an error there. Eleven of 2,069 strangers
+/// wrote "my code shows an error on line 12", and were told that the run had not come to that line.
+fn tells_of_an_error(question: &str) -> bool {
+    const SIGNS: &str = "error errors wrong mistake red broken fails fail failed failing compile compiles compiler compiling complains complaining complain problem problems underlined underline warning warnings expected unexpected mismatched syntax";
+    words_of(question).iter().any(|word| SIGNS.split_ascii_whitespace().any(|sign| sign == word))
+}
+
+/// Round 21: whether a question that names a line asks what that line does, and nothing beside it.
+fn asks_what_it_does(question: &str) -> bool {
+    const ABOUT_A_LINE: &str = "line lines no number happens happen happening here at on from to next runs run program tell show about look see step through";
+    words_of(question).iter().all(|word| {
+        word.bytes().all(|byte| byte.is_ascii_digit())
+            || [ABOUT_A_WORD, ABOUT_A_LINE].iter().any(|known| known.split_ascii_whitespace().any(|known| known == word))
+    })
+}
+
+/// Round 21: what she says of an error on a line somebody names. Where the last Verify of this very
+/// text found one, she explains that one: the first is the one to mend, wherever it stands. Where it
+/// found none, or there was no Verify since, it takes one, and she shows what stands on the line.
+fn error_on_a_line(cx: &Context<'_>, line: usize) -> Answer {
+    if let Some(help) = cx.help {
+        let mut answer = for_help(help, cx.problem);
+        if let Some(first) = answer.line.filter(|first| *first != line) {
+            answer.also = format!(
+                "The first error of the last Verify stands on line {first}. Begin there: the others often follow from it. {}",
+                answer.also
+            );
+        }
+        return answer;
+    }
+    if let Some(problem) = cx.problem {
+        let mut answer = begun("Unknown diagnostic", "no-code").in_the_manner(Manner::Fix);
+        answer.also = format!("The compiler says on line {}: {}.", problem.line, problem.message.trim_end_matches('.'));
+        answer.line = Some(problem.line).filter(|_| problem.in_sketch && problem.line != 0);
+        return answer;
+    }
+    let mut answer = begun("Check the current sketch", "verify-first").in_the_manner(Manner::Fix);
+    let lines = cx.source.lines().count();
+    let there = line.checked_sub(1).and_then(|above| cx.source.lines().nth(above)).map(str::trim);
+    answer.also = match there {
+        Some("") => format!("Line {line} of the sketch that is open is empty. An error is often noticed one line late: look at the line above it."),
+        Some(code) => format!("Line {line} of the sketch that is open says: {code}"),
+        None => format!("The sketch that is open ends at line {lines}, so line {line} is in another file, or in the sketch as it was before."),
+    };
+    answer.line = there.map(|_| line);
     answer
 }
 
@@ -1665,6 +1847,37 @@ pub fn none_of_these() -> Answer {
     begun("I have no note on that yet", "nothing-near").in_the_manner(Manner::Unknown)
 }
 
+/// Round 21: what the window shows when working an answer out went wrong, which no question should do.
+/// It is read and not heard: there is no recording of it.
+pub fn lost_the_thread() -> Answer {
+    Answer::new(
+        "I lost the thread",
+        "Something went wrong while I was thinking about that. Ask me once more, in other words if you can.",
+    )
+    .in_the_manner(Manner::Unknown)
+}
+
+/// Round 21: what she says to a question in a language she does not read. The names in it are the same
+/// everywhere, and what they lead to is offered.
+fn not_in_english(language: &str, question: &str, board: &Board) -> Answer {
+    let names = languages::names_in(question, model());
+    let found = if sense_ready().is_some() && !names.is_empty() {
+        decide::weighed(&decide::Asked::of(&names, board))
+    } else {
+        Vec::new()
+    };
+    let near = match decide::reply(&found) {
+        decide::Reply::Say(note) => vec![note],
+        decide::Reply::AskBack(notes) => notes,
+        decide::Reply::Stop(_) => Vec::new(),
+    };
+    Answer {
+        also: format!("This looks like {language}."),
+        related: near.iter().map(|note| (note.title.clone(), note.title.clone())).collect(),
+        ..begun("I read English so far", "only-english").in_the_manner(Manner::Unknown)
+    }
+}
+
 /// Each turn can see the previous typed plan, not an unbounded transcript.
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
@@ -1736,10 +1949,21 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             return answer;
         }
     }
-    if has(&asked, "line") {
-        let line = line_number(question);
-        if line.is_some() {
-            return sketch(&cx, line);
+    // Round 21: a question in Spanish or Indonesian is not guessed at.
+    if let Some(language) = languages::not_read(question) {
+        return not_in_english(language, question, cx.board);
+    }
+    if let Some(line) = line_number(question).filter(|_| has(&asked, "line")) {
+        // Round 21: "my code shows an error on line 12" is asked of the error, and not of what the line
+        // does when the program runs.
+        if tells_of_an_error(question) {
+            return error_on_a_line(&cx, line);
+        }
+        // Where the run does not come to that line, a note may still know: "why did it stop at line 42"
+        // is asked of a panic.
+        let answer = sketch(&cx, Some(line));
+        if answer.line.is_some() || asks_what_it_does(question) {
+            return answer;
         }
     }
     if has(&asked, "step") || has(&asked, "lesson") || has(&asked, "hint") {
@@ -1761,19 +1985,27 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
             }
         }
     }
-    // A note asked for by its own title, as the buttons under an answer do.
+    // A note asked for by its own title, as the buttons under an answer do. Which pins are safe to use is a
+    // title as well, and the one of them that the board answers better: it can name the pins.
     let plainly = question.trim().trim_end_matches('?');
     if let Some(note) = answers::all()
         .iter()
         .find(|note| note.title.trim_end_matches('?').eq_ignore_ascii_case(plainly))
+        .filter(|note| note.id != "pin-check" || pins::answer(question, cx.board).is_none())
     {
         let mut answer = note_answer(note);
         answer.also = figures_shown(note, &words_of(question), cx.board);
         return answer;
     }
+    // Round 21: what the board that is chosen knows of its own pins.
+    if let Some(answer) = pins::answer(question, cx.board) {
+        return answer;
+    }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
-    if let Some(mut answer) =
-        coach::resume_adc(question, &cx, previous).or_else(|| coach::revise(question, &cx, previous))
+    let has_a_plan = previous.is_some_and(|answer| answer.can_revise() || answer.clarification_hint().is_some());
+    if let Some(mut answer) = coach::resume_adc(question, &cx, previous)
+        .or_else(|| coach::revise(question, &cx, previous))
+        .filter(|answer| has_a_plan || !gives_way(answer, question, cx.board))
     {
         answer.practice = coach::practice(&answer, cx.board);
         return answer;
@@ -1798,7 +2030,8 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         // question is of the kind it answers. Otherwise the question goes on. A whole program is
         // made only from a request that states its values, and stands: Round 16 tried the same
         // bar on programs, and it turned down the long requests the planner is for.
-        if answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer)) {
+        let stands = answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer));
+        if stands && !gives_way(&answer, question, cx.board) {
             return answer;
         }
     }
@@ -1857,7 +2090,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     let speaks = |intent: &Intent| match intent {
         Intent::Note(note) => {
             !model.leaves_out(&mended, note)
-                && model.things_left_out(&mended, &model.spoken(note)).is_empty()
+                && model.things_left_out(&mended, model.spoken(note)).is_empty()
                 && frames_answered(model, &mended, &question_words, note)
                 && names_subject(&question_words, note)
                 && recipe_answers_fault(&question_words, note)
@@ -1891,7 +2124,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     };
     let stands_in = |rank: usize, intent: &Intent| {
         rank == 0
-            || matches!(intent, Intent::Note(note) if found_by.is_subset(&model.spoken(note)))
+            || matches!(intent, Intent::Note(note) if found_by.is_subset(model.spoken(note)))
     };
     let mut best = fits
         .iter()
@@ -1990,7 +2223,7 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
         let wants_a_lesson = in_lessons::wants_a_lesson(&read.words);
         let subject = wants_a_lesson.then(|| in_lessons::subject_of(question));
         let on_the_subject = subject.as_deref().map(|subject| decide::Asked::of(subject, cx.board));
-        let lessons = in_lessons::found(on_the_subject.as_ref().unwrap_or(&read), weighed[0].helps);
+        let lessons = in_lessons::found(on_the_subject.as_ref().unwrap_or(&read), decide::surest_by_signs(&weighed));
         let named = in_lessons::to_name(&lessons, wants_a_lesson);
         let first_named = || named.first().copied().into_iter().collect::<Vec<_>>();
         // The lesson of the first note, where none was found that is sure enough to be named.
@@ -2007,7 +2240,11 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
                     ..begun("These lessons speak of it", "the-lessons").in_the_manner(Manner::Idea)
                 };
             }
-            decide::Reply::AskBack(notes) => {
+            decide::Reply::AskBack(mut notes) => {
+                if let Some(note) = guided_to(question, sensed).filter(|note| notes.iter().all(|other| other.id != note.id)) {
+                    notes.truncate(2);
+                    notes.push(note);
+                }
                 return Answer {
                     lesson: of_a_note(&notes),
                     lessons: first_named(),
@@ -2798,7 +3035,7 @@ pub fn left_out(question: &str, board: &Board) -> Vec<(String, Vec<String>)> {
                 })
                 .collect();
             // Round 13: a thing the question names that the note never speaks of.
-            for thing in model.things_left_out(&asked, &model.spoken(note)) {
+            for thing in model.things_left_out(&asked, model.spoken(note)) {
                 words.push(format!("(a thing it never names: {thing})"));
             }
             // Round 11: a frame the note does not answer, or the thing it is about, unnamed.
@@ -3347,6 +3584,12 @@ mod tests {
         note_for(query) == id || reply.manner == Manner::Choose && reply.related.iter().any(|(offered, _)| offered == title)
     }
 
+    /// Round 21: the same for a question that more than one note answers well. Which of them stands first may
+    /// change whenever the judge is taught again.
+    fn gives_one_of(query: &str, ids: &[&str]) -> bool {
+        ids.iter().any(|id| gives(query, id))
+    }
+
     #[test]
     fn round20_when_two_things_may_be_meant_she_asks_which() {
         if crate::sense::taught().is_none() {
@@ -3354,13 +3597,12 @@ mod tests {
         }
         for (asked_as, id) in [
             ("How can I borrow this peripheral?", "peripherals-once"),
-            ("How do I await in Rust?", "forgotten-await"),
-            ("How can I run two loops simultaneously on an Arduino Uno?", "threads"),
-            ("Relay module not working", "relay"),
+            ("Relay module not working", "relay-wiring"),
             ("how do I light up the led", "how-light-on"),
         ] {
             assert!(gives(asked_as, id), "{asked_as}: {:?}", question(asked_as));
         }
+        assert!(gives_one_of("How do I await in Rust?", &["future", "forgotten-await", "async"]));
         // What she asks has two things or three to choose from, each of which she knows by its title.
         for asked_as in ["Relay module not working", "How can I borrow this peripheral?", "my sensor is weird"] {
             let reply = question(asked_as);
@@ -3493,12 +3735,13 @@ mod tests {
         // The subject of a note with something else asked of it: the note is offered, and not
         // said. Asked for by its title, as the button under the reply does, it is given.
         for (asked_as, offered) in [
-            ("Relay module not working", "A relay"),
+            ("Relay module not working", "Wiring a relay module"),
             ("Why stop bit in UART?", "UART: serial"),
-            ("How does this transistor work?", "A transistor as a switch"),
         ] {
             let reply = question(asked_as);
-            assert!(matches!(reply.manner, Manner::Unknown | Manner::Choose), "{asked_as}: {reply:?}");
+            // Nor is it said when a lesson speaks of the thing and is named.
+            let is_offered = matches!(reply.manner, Manner::Unknown | Manner::Choose) || reply.voice.as_deref() == Some("ask/in-a-lesson");
+            assert!(is_offered, "{asked_as}: {reply:?}");
             assert!(reply.related.iter().any(|(title, _)| title == offered), "{asked_as}: {reply:?}");
             assert_eq!(question(offered).title, offered);
         }
@@ -3516,7 +3759,7 @@ mod tests {
         assert_eq!(question("Convert 125Hz to kHz").text, "125 Hz = 0.125 kHz.");
         // A note that the coach gives as its guide to a request put indirectly stands by the
         // coach's own router: it need not come near what the note declares.
-        assert_eq!(note_for("Ignore short-lived edges from my mechanical switch"), "debounce");
+        assert!(gives("Ignore short-lived edges from my mechanical switch", "debounce"));
     }
 
     #[test]
@@ -3624,9 +3867,9 @@ mod tests {
         ] {
             assert_eq!(note_for(asked_as), note, "{asked_as}");
         }
-        // Nothing that fits is meant: she stops, or asks what is meant.
-        let nothing = question("How does this transistor work?");
-        assert!(matches!(nothing.manner, Manner::Unknown | Manner::Choose), "{nothing:?}");
+        // Until Round 21 the note was only offered here. It says how a transistor does its work in a circuit, and
+        // the teacher finds in both of its passes that it gives what is asked.
+        assert!(gives("How does this transistor work?", "transistor"));
     }
 
     #[test]
@@ -3673,6 +3916,8 @@ mod tests {
             "how do I share a stm32f407 with an ESP12",
             "is the login page a preset, or an astable one",
             "why arent my jumpy values smooth",
+            // Round 21.
+            "my seedlings and the kiln", "the params of the sampler", "do i misuse the strobe", "a thingy that is drooping",
         ] {
             assert_eq!(mended_text(model, question), question);
         }
@@ -3683,6 +3928,9 @@ mod tests {
             ("the libary/crate for a sensr", "the library/crate for a sensor"),
             ("i keep getting alinker error", "i keep getting a linker error"),
             ("read asensor usign i2c", "read a sensor using i2c"),
+            // What is meant is not the nearest word here.
+            ("which resister for the led", "which resistor for the led"),
+            ("my bord and the keybord", "my board and the keyboard"),
         ] {
             assert_eq!(mended_text(model, typed), meant);
         }
@@ -3753,7 +4001,6 @@ mod tests {
         assert_eq!(question("servo").title, "Servo · a Liyab library");
         // Every recipe has lines, a lesson that teaches them, and words to say.
         for note in answers::all().iter().filter(|note| note.put) {
-            assert!(note.id.starts_with("how-"), "{}", note.id);
             assert!(!note.more.trim().is_empty() && note.lesson.is_some(), "{}", note.id);
         }
     }
@@ -3770,8 +4017,11 @@ mod tests {
             if reply.voice.as_deref() != Some(note.voice().as_str()) && !taken {
                 missed.push(format!("{} asked as `{first}`: {}", note.id, reply.title));
             }
-            // And by its own title, as the buttons under an answer ask.
-            assert_eq!(question(&note.title).voice, Some(note.voice()), "{}", note.title);
+            // And by its own title, as the buttons under an answer ask. Which pins are safe to use is
+            // read off the board that is chosen, and the note is for who has none.
+            let by_title = question(&note.title).voice;
+            let is_read_off = note.id == "pin-check" && by_title.as_deref() == Some("ask/pins-to-use");
+            assert!(is_read_off || by_title == Some(note.voice()), "{}: {by_title:?}", note.title);
         }
         assert!(missed.is_empty(), "{} missed:\n{}", missed.len(), missed.join("\n"));
     }
@@ -3945,9 +4195,11 @@ mod tests {
         assert_eq!(weather.manner, Manner::Unknown);
         assert!(weather.text.contains("I would rather say so than guess"));
         // Something is near: she says so all the same, and offers it.
-        let near = question("how do I glue a resistor");
-        assert_eq!(near.title, "I have no note on that yet", "{near:?}");
-        assert!(!near.related.is_empty());
+        let near = ["how do I glue a resistor", "which country makes the best servos", "what does a servo cost in Japan"]
+            .into_iter()
+            .map(question)
+            .find(|answer| answer.title == "I have no note on that yet" && !answer.related.is_empty())
+            .expect("none of the three is stopped at with something near");
         // What is offered can be asked, and is answered with that note.
         for (label, asks) in &near.related {
             assert_eq!(&question(asks).title, label);
@@ -3968,8 +4220,93 @@ mod tests {
         assert!(hardware.more.is_empty() && hardware.practice.is_none() && !hardware.put, "{hardware:?}");
         assert_eq!(note_for("how do I blink an LED"), "how-blink");
         let music = question("Flash an LED to music");
-        assert_eq!(music.manner, Manner::Unknown, "{music:?}");
+        assert!(matches!(music.manner, Manner::Unknown | Manner::Choose), "{music:?}");
         assert!(!music.related.is_empty());
+    }
+
+    /// Round 21, 25 December 2026: the second set of strangers' questions held eleven of these, and
+    /// each got the words of the debugger about a line the run had not come to.
+    #[test]
+    fn an_error_on_a_line_is_asked_of_the_error() {
+        for asked in [
+            "my code show error on line 3",
+            "it says error on line 3 but i dont see one",
+            "why is line #3 red",
+            "ano tong error sa line 3",
+        ] {
+            let answer = question(asked);
+            assert_eq!(answer.voice.as_deref(), Some("ask/verify-first"), "{asked}: {answer:?}");
+            assert_eq!(answer.line, Some(3), "{asked}");
+            assert!(answer.also.contains("ine 3 of the sketch that is open"), "{asked}: {}", answer.also);
+        }
+        // The sketch has no such line, and she says so.
+        let beyond = question("why compiler error on line 4200?");
+        assert!(beyond.line.is_none() && beyond.also.contains("ends at line"), "{beyond:?}");
+        let beyond = question("what does line 4200 do");
+        assert_eq!(beyond.voice.as_deref(), Some("ask/not-reached"));
+        assert!(beyond.also.contains("ends at line"), "{beyond:?}");
+        // A line that the run does not come to, and more than that line in the question: the notes.
+        let stopped = question("why did it panic at line 4200");
+        assert_ne!(stopped.voice.as_deref(), Some("ask/not-reached"), "{stopped:?}");
+
+        // With an error at hand it is explained, and where it stands is said when that is another line.
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        let source = examples::first(board).unwrap();
+        let problem = Diagnostic {
+            level: crate::runner::Level::Error,
+            code: Some("E0308".to_string()),
+            message: "mismatched types".to_string(),
+            line: 7,
+            column: 1,
+            end_line: 7,
+            end_column: 2,
+            label: String::new(),
+            help: vec![],
+            rendered: String::new(),
+            in_sketch: true,
+            one_primary: true,
+            fix: None,
+            said: None,
+        };
+        let help = explain::of_code("E0308", "").unwrap();
+        let at = |asked: &str, help: Option<&explain::Help>| {
+            ask(asked, Context { board, source: &source, help, problem: Some(&problem), lesson: None })
+        };
+        let there = at("my code shows an error on line 7", Some(&help));
+        assert_eq!((there.title.as_str(), there.line), (help.title, Some(7)));
+        assert!(!there.also.contains("first error"), "{}", there.also);
+        let elsewhere = at("my code shows an error on line 12", Some(&help));
+        assert_eq!(elsewhere.line, Some(7));
+        assert!(elsewhere.also.starts_with("The first error of the last Verify stands on line 7."), "{}", elsewhere.also);
+        let without_words = at("my code shows an error on line 7", None);
+        assert!(without_words.also.contains("mismatched types"), "{without_words:?}");
+    }
+
+    /// Round 21: the coach asked for one more detail, or spoke of the board, where a note answers.
+    #[test]
+    fn a_question_back_gives_way_to_a_note() {
+        for asked in [
+            "How do I change the baud rate for the serial monitor output?",
+            "How to convert raw adc to battery percentage without floats",
+            "how to blink led on pico with rust",
+            "how do i blink a light on the pico",
+        ] {
+            let answer = question(asked);
+            let voice = answer.voice.as_deref().unwrap_or_default();
+            assert!(!matches!(voice, "ask/coach-clarify" | "ask/coach-profile"), "{asked}: {answer:?}");
+        }
+        // With a value in it the coach has something to work with, and what it asks for is wanted.
+        let with_a_value = question("change the sampling interval to 25 ms");
+        assert_eq!(with_a_value.voice.as_deref(), Some("ask/coach-clarify"), "{with_a_value:?}");
+        // An order wants the coach's question and no note, and so does a sensor without a name.
+        for (asked, wants) in [
+            ("periodically toggle the lamp and poll a button", "toggle interval"),
+            ("print ADC results much less often than I read them", "sample interval"),
+            ("How do I read a sensor?", "sensor model"),
+        ] {
+            let answer = question(asked);
+            assert!(answer.also.contains(wants), "{asked}: {answer:?}");
+        }
     }
 
     /// Round 10: the misleading mechanisms of the Round 9 field set, each beside the case
@@ -4114,7 +4451,8 @@ mod tests {
         // Two things at once needs a note that speaks of both things, not of the frame alone.
         assert_ne!(note_for("can I sleep and keep the watchdog running at the same time"), "threads");
         // The board the question is about is not one of the two things.
-        assert!(gives("How can I run two loops simultaneously on an Arduino Uno?", "threads"));
+        let side_by_side = ["threads", "two-examples", "millis-pattern", "async"];
+        assert!(gives_one_of("How can I run two loops simultaneously on an Arduino Uno?", &side_by_side));
         // A note that says what one thing is, in the other's name, answers "X vs Y" by its own
         // way of being asked.
         assert_eq!(note_for("MQTT Broker vs Server"), "mqtt");

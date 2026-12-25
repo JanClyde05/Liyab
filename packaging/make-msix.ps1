@@ -83,6 +83,7 @@ $said = (& $exe --version | Out-String).Trim()
 "liyab.exe: {0}, SHA-256 {1}" -f $exe, (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($said -match "recordings are not in this program") { throw "This liyab.exe was built without Lia's voice (assets\lia.bank)." }
 if ($said -match "encoder is not in this program") { throw "This liyab.exe was built without Lia's encoder (assets\lia-sense.bin, made by tools\make_sense.py): she would answer without the gate of meaning." }
+if ($said -match "judge is not in this program") { throw "This liyab.exe was built without Lia's judge (assets\lia-check.bin, made by tools\make_sense.py): she would say a note without reading it with the question." }
 if (-not (Test-Path $espflash)) { throw "No $espflash. Make it with packaging\bundled-tools.ps1." }
 $sha = (Get-FileHash $espflash -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($sha -ne $espflashSha) { throw "espflash.exe is not the one that was checked: $sha" }

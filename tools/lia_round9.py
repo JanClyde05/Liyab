@@ -13,10 +13,12 @@ Never execute arbitrary text. Never treat a stop as a correct topic.
 from __future__ import annotations
 
 from collections import Counter
+import functools
 import hashlib
 import json
 from pathlib import Path
 import re
+import tomllib
 
 import lia_study as study
 import lia_numeric as numeric
@@ -198,8 +200,36 @@ def check_numeric(spec, reply):
     return 'context-leak' if leaked else 'solved'
 
 
+# Round 20 gave her a third reply: where two things may be meant she asks which. A guard that wants a note is
+# kept when she says it, and when it is one of the three at most that she offers then. That is counted apart.
+KEPT = ('ok', 'offered')
+ANSWERS = Path(__file__).resolve().parent.parent / 'crates' / 'liyab-core' / 'answers'
+
+
+@functools.cache
+def titles() -> dict[str, str]:
+    """The title of every note by the name its recording has."""
+    found = {}
+    for file in sorted(ANSWERS.glob('*.toml')):
+        for group in tomllib.loads(file.read_text(encoding='utf-8')).values():
+            for note in group if isinstance(group, list) else ():
+                if isinstance(note, dict) and 'id' in note and 'title' in note:
+                    found['ask/' + note['id']] = note['title']
+    return found
+
+
+def offers(reply, *voices) -> bool:
+    """Whether she asks which is meant, and one of these notes is among what she offers."""
+    if reply['voice'] != 'ask/which-one':
+        return False
+    wanted = [titles().get(voice) for voice in voices]
+    return any(row[0] in wanted for row in reply.get('related', ()))
+
+
 def check_guard(spec, reply):
     want = spec['want']
+    if 'voice' in want and offers(reply, want['voice']):
+        return 'offered'
     if 'title' in want and reply['title'] != want['title']:
         return 'missing'
     if 'not_title' in want and reply['title'] == want['not_title']:
@@ -286,7 +316,7 @@ def score(core, results):
         rows = results[name]
         require([r['spec'] for r in rows] == plan, f'{name} cases changed or missing')
         grades = [checker(r['spec'], r['answer']) for r in rows]
-        good = ('ok',) if name == 'guards' else ('solved', 'appropriate-stop')
+        good = KEPT if name == 'guards' else ('solved', 'appropriate-stop')
         out[name] = dict(total=len(rows), passed=sum(g in good for g in grades),
                          counts=dict(Counter(grades)),
                          broken=[r['spec']['id'] for r, g in zip(rows, grades) if g not in good])
@@ -373,4 +403,4 @@ def release_reasons(summary):
 FIELD_SHA = 'a26c9a11a1046ee03af85df6db142460145e47c244531eaf017b81cb59b4ad60'
 FIELD_TOTAL = 104
 GRADES_SHA = 'b54c08a631c1224b911199af9f9ba1806ed9ed04b102887fb532a12657dbe682'
-REGRADES_SHA = '4360d085645892bd7a0778dfcf2b7de2d34dbaf9d26775ce45f3bb2bcafecec9'
+REGRADES_SHA = 'c963735c5a6e0d249ce7d9c1dbc3410b1513be42ee8867c257f7dca8e5df7549'

@@ -11,6 +11,61 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 21: a second reader, 176 notes, and what stands in the serial monitor, 25 and 26 December 2026
+
+What changed in the program, in one commit: a second network reads the question together with each of the first four notes; 176 notes for what
+people ask, 811 in all; pins are looked up on the board that is chosen; Bisaya is read as English; an error by its line gets the error; 81,312
+graded questions lie beside a new one, among them 2,095 the app is not for; the serial monitor holds, times, saves and clears its lines and the
+plotter goes by names; an answer is worked out beside the window. How it was taught and measured is in
+[study 32](research/32-what-people-ask.md). Still not a release: the long verification is owed.
+
+- **Tests:** 541 of the core, the checker, the two networks and Lia's drawing, and 138 of the window, all of them; 69 of the verifier.
+- **The old contracts of Rounds 2 to 13:** all pass. They had not been asked for since 22 December, and guards had moved: seven questions are asked
+  back about, with the note that is wanted among the three; three are answered by another note that answers them as well; a time in another unit
+  is worked out by the sums. Four orders such as "toggle the lamp and poll a button", and "how do I read a sensor", had been taken from the coach,
+  and belong to it again.
+- **Of 628 titles people posted,** the field sets of those rounds, 336 are answered otherwise than when they were last graded: 284 are asked back
+  about, 14 stopped at, 9 name a lesson, and 29 are notes. Read by hand, 19 of the 29 help, 9 are on the subject without the thing asked, and one is
+  about something else. Titles from Stack Exchange are harder for her than students' questions, as before.
+- **The lines of the notes** build without a warning: the 62 recipes for each of the ten boards, the 128 samples of the other notes for an ESP32-C3, a
+  Pico and a Blue Pill.
+- **The 39 scenes** pass at 1024 by 640. Three held words that had changed.
+- **The recordings:** 3,725 clips, 186 of them new, heard by the recognizer: 0.996 alike on average, 0.79 at the least, none to look at.
+- **Found by looking at a picture:** the plotter drew by the place of a number in its line. `t=24.1` and `h=61` on two lines were one line that jumped
+  between them. Since the first build.
+- **Found by a test that failed:** a recipe that names its pins with `const` made its parts inside the loop, where a board stops in the second round.
+- **Not run:** the window and firmware stages in one piece, a new package, the tests on a clean Windows.
+
+## Round 20, second part: what Lia answers, 24 and 25 December 2026
+
+What changed in the program, in two commits (`9504791`, `bc7ba44`): she says a note, asks which of up to three is meant, or
+stops, and how sure she is comes from a small net over 35 signs; she names the lesson that speaks of a thing; she answers a
+hello and works out a sum; files stand beside a sketch; a sketch that builds and would still go wrong gets a card. How it was
+taught and measured is in [study 31](research/31-lia-weighs-the-signs.md). Still not a release: the window and firmware stages
+of the verification were not run again.
+
+- **Two sealed sets of questions**, each asked once, after the program, the bars and the way of judging were written down
+  with their SHA-256 ([ledger](research/round20/ledger.json)):
+
+  | Of 100 questions | Released program | First set (2,208), 24 December | Second set (2,069), 25 December |
+  |---|---|---|---|
+  | a note at once | 15.8 and 9.4 | 29.4 | 25.1 |
+  | of these notes, the share that helps | 79 % and 82 % | 85 % (0.78 to 0.92) | 87 % (0.82 to 0.93) |
+  | she asks which is meant | 0 | 42.9 | 59.9 |
+  | she stops | 82.2 and 89.5 | 25.7 | 13.6 |
+  | help at once or one press away | 39 to 49 and 40 to 56 | 59 to 71 | 68 to 81 |
+
+  Of each set 120 notes were graded by hand, blind, before the teacher's grades were read. The goal, 40 at once with 90 % of
+  them helping, is not met. The questions were written by a language model in the words of students, and are not students'.
+- **What the second set showed**, and no test had: eleven people wrote "my code shows an error on line 12" and got the words of
+  the debugger. Three more kinds of wrong replies stand in study 31. They are mended in Round 21.
+- **Tests:** 500 of the core; 131 of 133 of the window, because two wait for recordings that are not in the repository. The
+  lines of every note build without a warning on the ESP32-C3. The scenes 18, 27, 30 and 32 to 37 pass, 35 to 37 at three sizes.
+- **Of the 590 answers that Rounds 16 to 19 had graded as helpful**, 96 in 100 are still given or one press away.
+- **Of 7,371 questions people posted** in public places, she answers 175, about two thirds of them well. Half a percent of all
+  get an answer that does not help, as before.
+- **Not run:** the window and firmware stages, a new package, the tests on a clean Windows.
+
 ## Round 20, first part: words for an error, 22 to 24 December 2026
 
 What changed in the program, in two commits: Lia names the slip behind an error of the compiler and writes the whole

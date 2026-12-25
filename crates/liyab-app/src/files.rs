@@ -23,6 +23,12 @@ static OWNER: AtomicIsize = AtomicIsize::new(0);
 /// What the window that opens a sketch is called, and the one that saves one.
 pub const TITLE_OPEN: &str = "Open a sketch";
 pub const TITLE_SAVE: &str = "Save the sketch as";
+pub const TITLE_WRITE: &str = "Write what the board said into a file";
+/// The kinds of file each of them shows: a name and a pattern, each ended by a nought, and the list by
+/// one more. The first is the one that is chosen, and its end is put on a name that has none.
+const SKETCHES: (&str, &str) = ("Rust sketches (*.rs)\0*.rs\0All files (*.*)\0*.*\0\0", "rs");
+const WRITTEN: (&str, &str) =
+    ("Text, as it came (*.txt)\0*.txt\0The numbers, as a table (*.csv)\0*.csv\0All files (*.*)\0*.*\0\0", "txt");
 
 /// The largest file Liyab opens as a sketch. A program for a microcontroller is a few
 /// thousand letters, and a file of many millions is something else that ends in `.rs`.
@@ -40,13 +46,18 @@ pub fn belongs_to(window: isize) {
 /// Has a person choose a file to open, beginning in `folder`. Nothing when they close
 /// the window without choosing.
 pub fn choose_to_open(folder: &Path) -> Option<PathBuf> {
-    os::choose(OWNER.load(Ordering::Relaxed), TITLE_OPEN, folder, "", false)
+    os::choose(OWNER.load(Ordering::Relaxed), TITLE_OPEN, folder, "", false, SKETCHES)
 }
 
 /// Has a person say where a sketch is saved and under which name, beginning in `folder`
 /// with `name` offered. Windows asks before a file that is there is written over.
 pub fn choose_to_save(folder: &Path, name: &str) -> Option<PathBuf> {
-    os::choose(OWNER.load(Ordering::Relaxed), TITLE_SAVE, folder, name, true)
+    os::choose(OWNER.load(Ordering::Relaxed), TITLE_SAVE, folder, name, true, SKETCHES)
+}
+
+/// Has a person say where the lines of the serial monitor are written, and as text or as a table.
+pub fn choose_to_write(folder: &Path, name: &str) -> Option<PathBuf> {
+    os::choose(OWNER.load(Ordering::Relaxed), TITLE_WRITE, folder, name, true, WRITTEN)
 }
 
 /// Opens the folder of a file in File Explorer, with the file marked.
@@ -180,15 +191,18 @@ mod os {
         text.encode_wide().chain(Some(0)).collect()
     }
 
-    pub fn choose(owner: isize, title: &str, folder: &Path, name: &str, saving: bool) -> Option<PathBuf> {
-        // The kinds of file to show: a name and a pattern, each ended by a nought, and
-        // the list by one more.
-        let filter: Vec<u16> = "Rust sketches (*.rs)\0*.rs\0All files (*.*)\0*.*\0\0"
-            .encode_utf16()
-            .collect();
+    pub fn choose(
+        owner: isize,
+        title: &str,
+        folder: &Path,
+        name: &str,
+        saving: bool,
+        (kinds, end): (&str, &str),
+    ) -> Option<PathBuf> {
+        let filter: Vec<u16> = kinds.encode_utf16().collect();
         let title = wide(OsStr::new(title));
         let folder = wide(folder.as_os_str());
-        let extension = wide(OsStr::new("rs"));
+        let extension = wide(OsStr::new(end));
         // Where Windows writes the path that was chosen. It begins with the name that is
         // offered, and is far longer than a path can be.
         let mut file = vec![0u16; 4096];
@@ -327,7 +341,14 @@ mod os {
 mod os {
     use std::path::{Path, PathBuf};
 
-    pub fn choose(_owner: isize, _title: &str, _folder: &Path, _name: &str, _saving: bool) -> Option<PathBuf> {
+    pub fn choose(
+        _owner: isize,
+        _title: &str,
+        _folder: &Path,
+        _name: &str,
+        _saving: bool,
+        _kinds: (&str, &str),
+    ) -> Option<PathBuf> {
         None
     }
 

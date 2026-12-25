@@ -59,6 +59,11 @@ wait-build
 wait 0.6
 expect output It builds, in
 shot scratch\shots\22-a-sketch-from-elsewhere-built.png
+# The whole of the Output tab, copied with one press.
+copy-output
+wait 0.3
+expect copied It builds, in
+expect bar of the output are copied. Paste them where you want them.
 # What cannot be a sketch is not opened, and says why.
 open-file scratch\elsewhere\class\notes.txt
 wait 0.3

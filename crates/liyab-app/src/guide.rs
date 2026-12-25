@@ -165,7 +165,15 @@ pub const PARTS: &[&str] = &[
     "tab.debug",
     "dock",
     "output",
+    "output.copy",
     "serial",
+    // The small buttons of the serial monitor, there as soon as a line has come, and the one of the
+    // plotter, there with two names or more.
+    "serial.hold",
+    "serial.times",
+    "serial.save",
+    "serial.clear",
+    "plot.scale",
     "flash",
     "bar",
     // The simulator, in the Debug tab.
@@ -228,6 +236,14 @@ pub fn place_of(command: &Command) -> Option<String> {
         Command::Over => "sim.over".to_string(),
         Command::Out => "sim.out".to_string(),
         Command::Hear(_) => "tab.serial".to_string(),
+        // Its small buttons, each at its place. A lesson writes no file.
+        Command::Serial(what) => match what.as_str() {
+            "hold" | "go" => "serial.hold".to_string(),
+            "times" => "serial.times".to_string(),
+            "scale" => "plot.scale".to_string(),
+            "clear" => "serial.clear".to_string(),
+            _ => return None,
+        },
         _ => return None,
     })
 }

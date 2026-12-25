@@ -500,7 +500,7 @@ see = ["threads", "cooperative", "critical-or-atomic"]
 [[note]]
 id = "blocking-or-async"
 title = "A blocking or an async driver"
-ask = "blocking or async driver|blocking driver in async|embedded-hal-async|async i2c|blocking i2c in embassy|blocking vs async"
+ask = "blocking or async driver|blocking driver in async|embedded-hal-async|async i2c|blocking i2c in embassy|blocking vs async|does this crate work with embassy|does this library work with embassy|can i use a blocking driver with embassy"
 points = [
     "Should I use a blocking or an async driver?",
     "Can I use a blocking driver in an async task?",
@@ -960,7 +960,7 @@ see = ["flash-ram", "stack-size", "heap", "optimization"]
 [[note]]
 id = "flash-files"
 title = "Files in flash"
-ask = "littlefs|spiffs|file system|filesystem|store files in flash|save a file on the esp32|files on a microcontroller"
+ask = "littlefs|spiffs|file system|filesystem|store files in flash|save a file on the esp32|files on a microcontroller|save a file on the board|read a file from the board|how do i read a file i saved on the board"
 points = [
     "Can I store files in the flash of my chip?",
     "What is LittleFS?",
@@ -1254,7 +1254,7 @@ see = ["led", "output-current", "transistor", "shift-register", "strip-wiring"]
 [[note]]
 id = "pin-check"
 title = "Which pins are safe to use"
-ask = "which pins are safe|pins to avoid|which pins can i use|pins i must not use|free pins|safe gpio|reserved pins"
+ask = "which pins are safe|pins to avoid|which pins can i use|pins i must not use|free pins|safe gpio|reserved pins|which pins are reserved|what happens if i use the wrong pin|why is this pin taken"
 points = [
     "Which pins are safe to use on my board?",
     "Which pins should I leave alone?",
@@ -1268,7 +1268,7 @@ see = ["strapping-pins", "pins-by-name", "pin-map", "adc-wifi"]
 [[note]]
 id = "pin-map"
 title = "Reading a pin map"
-ask = "pinout|pin map|gpio number or pin number|what does d4 mean|read a pinout diagram|physical pin number|board label and gpio"
+ask = "pinout|pin map|gpio number or pin number|what does d4 mean|read a pinout diagram|physical pin number|board label and gpio|what is a pinout|show me the pin map|where is the pin map|pinout of my board|what do the pins do|is the pin map right for my board"
 points = [
     "How do I read a pinout diagram?",
     "Is the pin number the same as the GPIO number?",
@@ -1297,7 +1297,7 @@ see = ["boot-mode", "ports", "led-dark", "upload"]
 [[note]]
 id = "beginner-board"
 title = "Which board to buy first"
-ask = "first board|board for beginners|which board should a beginner buy|cheapest board|what do i need to start|starter kit|shopping list"
+ask = "first board|board for beginners|which board should a beginner buy|cheapest board|what do i need to start"
 points = [
     "Which board should a beginner buy?",
     "What do I need to start with Embedded Rust?",
@@ -1693,7 +1693,7 @@ see = ["bits", "i2c", "temperature", "sensor-register"]
 [[note]]
 id = "keypad"
 title = "How a keypad is read"
-ask = "keypad|4x4 keypad|matrix keypad|read a keypad|scan a keypad|ghost keys|keypad wrong key"
+ask = "keypad|4x4 keypad|matrix keypad|read a keypad|scan a keypad|ghost keys"
 points = [
     "How do I read a 4 by 4 keypad?",
     "Why does my keypad report a key that is not pressed?",
@@ -2232,11 +2232,12 @@ see = ["watchdog", "led-stops", "interrupts"]
 [[note]]
 id = "serial-settings"
 title = "Strange characters in the Serial tab"
-ask = "garbage in serial|strange characters|gibberish serial|question marks in serial monitor|serial shows garbage|wrong baud rate|8n1|baud rate of the serial tab"
+ask = "garbage in serial|strange characters|gibberish serial|question marks in serial monitor|serial shows garbage|wrong baud rate|8n1|baud rate of the serial tab|how do i change the baud rate|which baud rate|set the baud rate|what baud rate does the monitor use"
 points = [
     "Why do I see strange characters in the Serial tab?",
     "Which baud rate does the Serial tab of Liyab use?",
     "What does 8N1 mean?",
+    "Which baud rate does the Serial tab use?",
 ]
 say = "The two sides speak at different speeds. The Serial tab of Liyab listens at 115,200 baud, with 8 data bits, no parity and one stop bit, which is written 8N1. So let your program send at that speed. If only the first lines after a reset look strange, that is the loader of the chip: on some boards it speaks at a speed of its own. A chip with USB inside has no such speed at all."
 lesson = "the-serial-monitor"

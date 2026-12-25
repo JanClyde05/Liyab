@@ -1,0 +1,64 @@
+# The four small buttons of the serial monitor and the one in the plotter, which people asked for: hold
+# the lines still, show the time each came at, write them into a file, clear them, and give each name a
+# scale of its own. The lines come from this script: no board is read.
+example hello
+rail none
+tab serial
+wait 0.4
+hear The sensor is ready.
+hear t=24.1 h=61.0
+hear t=24.3 h=60.4
+hear t=24.9 h=59.8
+wait 0.4
+shot scratch\shots\38-the-row-of-buttons.png
+# Held, the tab stands still, and what comes in the meantime is counted and kept.
+serial hold
+hear t=25.6 h=58.1
+hear t=26.2 h=57.5
+wait 0.3
+expect serial held, 2 more since
+expect serial t=24.9 h=59.8
+shot scratch\shots\38-held-still.png
+serial go
+wait 0.3
+expect serial t=26.2 h=57.5
+# The time of day before each line.
+serial times
+wait 0.3
+expect serial with the times
+shot scratch\shots\38-with-the-times.png
+# The numbers as a table, and the lines as they came.
+serial save scratch\elsewhere\readings.csv
+wait 0.3
+expect bar 5 rows of numbers are in readings.csv now.
+serial save scratch\elsewhere\readings.txt
+wait 0.3
+expect bar 6 lines are in readings.txt now.
+serial times off
+serial clear
+wait 0.3
+expect serial not listening
+expect bar 6 lines are in readings.txt now.
+# A temperature beside an air pressure: flat on one scale, and seen on its own.
+hear t=24.1 p=1013.2
+hear t=24.6 p=1012.9
+hear t=25.3 p=1012.1
+hear t=26.0 p=1011.7
+hear t=25.2 p=1011.9
+hear t=24.4 p=1012.6
+wait 0.4
+shot scratch\shots\38-one-scale.png
+serial scale
+wait 0.4
+shot scratch\shots\38-a-scale-each.png
+serial scale off
+# The step of the lesson that shows the first of them.
+lesson the-serial-monitor
+step 7
+wait 17
+expect serial held
+expect light serial.hold, on the screen
+shot scratch\shots\38-the-lesson-holds-it.png
+leave
+wait 0.4
+quit

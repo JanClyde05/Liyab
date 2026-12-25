@@ -1,0 +1,52 @@
+# What she knows of the pins of the board that is chosen: a question about a pin is answered from the
+# board, and its map stands in the answer with that pin lit. The same words get another answer on
+# another board. And she thinks beside the window: the question stands there while the answer is
+# worked out. Nothing here builds or opens a port.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+rail none
+side ask
+# She thinks for a moment, however quick the answer was.
+think 5
+ask what is pin 9
+wait 0.3
+shot scratch\shots\39-she-thinks.png
+wait 5.2
+expect ask GPIO9
+shot scratch\shots\39-a-pin-of-this-board.png
+think 0
+ask where is ground
+wait 0.6
+expect ask G
+shot scratch\shots\39-where-is-ground.png
+ask which pins are safe to use
+wait 0.6
+expect ask GPIO
+shot scratch\shots\39-the-free-pins.png
+ask which pin should i use for the button
+wait 0.6
+expect ask GPIO
+shot scratch\shots\39-a-pin-for-a-button.png
+# Another board, and the same question.
+board pico
+wait 0.6
+ask what is pin 5
+wait 0.6
+expect ask GP5
+shot scratch\shots\39-the-same-on-a-pico.png
+# A board without a drawn map: she says what is known of the pin, and draws none.
+board bluepill
+wait 0.6
+ask can i use PA13
+wait 0.6
+expect ask PA13
+shot scratch\shots\39-a-pin-without-a-map.png
+# Whoever writes that something on a pin does not work asks for something else.
+board esp32-c3-supermini
+wait 0.5
+ask my sensor on pin 5 does not work
+wait 0.6
+shot scratch\shots\39-not-about-the-pin.png
+quit

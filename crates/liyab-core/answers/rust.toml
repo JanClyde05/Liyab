@@ -101,7 +101,7 @@ see = ["variables", "scope"]
 [[note]]
 id = "scope"
 title = "Scope: where a name lives"
-ask = "scope|curly braces|out of scope|lifetime of a variable|where is a variable valid|dropped|braces|code block"
+ask = "scope|out of scope|lifetime of a variable|where is a variable valid|dropped|braces|code block"
 points = [
     "What is scope in Rust?",
     "Why is my variable gone after the loop?",
@@ -613,7 +613,7 @@ see = ["strings", "ascii"]
 [[note]]
 id = "format"
 title = "Printing values: {} and {:?}"
-ask = "print|println|format|curly braces|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding|decimal places|two decimal places|round when printing|print a float with 2 decimals|digits after the point|significant figures"
+ask = "print|println|format|placeholder|print a variable|print a number|{:?}|debug print|print hex|leading zeros|padding|decimal places|two decimal places|round when printing|print a float with 2 decimals|digits after the point|significant figures"
 points = [
     "How do I print a value with println?",
     "How do I print in hexadecimal or binary?",
@@ -837,7 +837,7 @@ see = ["option", "match"]
 [[note]]
 id = "panic"
 title = "A panic: the program stops"
-ask = "panic|panicked|program stopped|crash|what happens on panic|abort"
+ask = "panic|panicked|program stopped|crash|what happens on panic|abort|why did it stop at this line|it stopped and shows a line number|what caused the crash"
 points = [
     "What is a panic in Rust?",
     "What happens on a microcontroller when the program panics?",
@@ -866,7 +866,7 @@ see = ["borrowing", "copy-clone", "scope"]
 [[note]]
 id = "borrowing"
 title = "Borrowing: & and &mut"
-ask = "borrow|borrowing|reference|references|ampersand|&mut|lend|borrow checker|cannot borrow as mutable|E0499|E0502|pass by reference"
+ask = "borrow|borrowing|reference|references|ampersand|&mut|lend|borrow checker|cannot borrow as mutable|E0499|E0502|pass by reference|what is the borrow checker|why does the borrow checker stop me|i am confused by the borrow checker|what does the borrow checker want|difference between a reference and a borrowed value"
 points = [
     "What is borrowing in Rust?",
     "What is the difference between & and &mut?",
@@ -1357,7 +1357,7 @@ see = ["errors"]
 [[note]]
 id = "errors"
 title = "Reading a compiler error"
-ask = "error|errors|compiler error|red|does not compile|wont compile|build failed|how to read an error|error message|fix error"
+ask = "error|errors|compiler error|red|does not compile|wont compile|build failed|how to read an error|error message|fix error|explain this error|what does this error mean|why are there red lines in my code|wiggly lines under my code|red underline|help me fix this error"
 points = [
     "How do I read a Rust compiler error?",
     "What does an error number like E0382 mean?",

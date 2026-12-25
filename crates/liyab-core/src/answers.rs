@@ -5,8 +5,8 @@
 //! application, as the lessons are: `answers/*.toml`. There is one file for the language,
 //! one for the chip and what is wired to it, one for networks, one for Liyab itself, one
 //! for programming in general, one of recipes: how a thing is done, with lines that can be
-//! put into a sketch as they stand, one that goes deeper into what students ask next, and
-//! one of what is asked often and had no note.
+//! put into a sketch as they stand, one that goes deeper into what students ask next, one
+//! of what is asked often and had no note, and one of what people ask who are no students.
 //!
 //! Each note is written to be said aloud, because she says it: her voice is recorded from
 //! these words (`tools/make_lia.py`), so a note holds sentences and nothing that cannot be
@@ -189,6 +189,7 @@ const FILES: &[&str] = &[
     include_str!("../answers/recipes.toml"),
     include_str!("../answers/deeper.toml"),
     include_str!("../answers/often.toml"),
+    include_str!("../answers/people.toml"),
 ];
 
 /// Every note, in the order of the files.
@@ -313,8 +314,10 @@ mod tests {
         assert_eq!(functions, count + 1, "each recipe is a function, and main is one more");
         for note in all().iter().filter(|note| note.put) {
             assert!(!note.more.trim().is_empty(), "{} has no lines to put in", note.id);
-            // A recipe is found by a question that says what is wanted, not by a word.
-            assert!(note.id.starts_with("how-"), "{}", note.id);
+            // A recipe is found by a question that says what is wanted, not by a word: it goes by such a name, or
+            // it declares such a question.
+            let wanted = note.id.starts_with("how-") || note.points.iter().any(|point| point.starts_with("How do I "));
+            assert!(wanted, "{}", note.id);
             // What is put into main does not bring its own main, or the lines at the top.
             assert!(!note.more.contains("fn main") && !note.more.contains("#![no_std]"), "{}", note.id);
         }

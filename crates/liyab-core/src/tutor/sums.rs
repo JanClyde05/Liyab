@@ -276,6 +276,17 @@ fn answer(title: String, also: String, next: &[&str]) -> Answer {
     }
 }
 
+/// An amount with a space between a number and its unit: "5.125ms" is written "5.125 ms".
+fn spaced(amount: &str) -> String {
+    let words = amount.split_whitespace().map(|word| {
+        let end = word.find(|letter: char| letter.is_alphabetic()).unwrap_or(word.len());
+        let (number, unit) = word.split_at(end);
+        let is_both = number.parse::<f64>().is_ok() && unit.chars().all(char::is_alphabetic);
+        if is_both && !unit.is_empty() { format!("{number} {unit}") } else { word.to_string() }
+    });
+    words.collect::<Vec<_>>().join(" ")
+}
+
 /// What a sum comes to. Nothing for whatever is not one.
 pub(super) fn reply(said: &str) -> Option<Answer> {
     // "How many seconds are in a day" has no figure in it.
@@ -322,7 +333,7 @@ pub(super) fn reply(said: &str) -> Option<Answer> {
             return None;
         }
         let comes_to = number(format!("{:.9}", value.value / many).parse().ok()?);
-        return Some(answer(format!("{} = {comes_to} {}", amount.trim(), wanted.trim()), String::new(), &["how-wait", "how-measure-time"]));
+        return Some(answer(format!("{} = {comes_to} {}", spaced(amount), wanted.trim()), String::new(), &["how-wait", "how-measure-time"]));
     }
     let read = tokens(text)?;
     // One number alone, with or without a sign, is no sum.
@@ -432,6 +443,8 @@ mod tests {
             ("how many milliseconds in 2 minutes", "2 minutes = 120000 milliseconds"),
             ("how many seconds are in a day?", "1 day = 86400 seconds"),
             ("1500 ms in seconds", "1500 ms = 1.5 seconds"),
+            // With the space that belongs before a unit, as the coach has written it since Round 7.
+            ("Convert 5.125ms to us", "5.125 ms = 5125 us"),
         ] {
             assert_eq!(title(said).as_deref(), Some(comes_to), "{said}");
         }
@@ -446,10 +459,11 @@ mod tests {
         ] {
             assert_eq!(title(said), None, "{said}");
         }
-        // No question that a note declares is taken for one.
+        // No question that a note declares is taken for one, but for two that ask for the number.
         for note in answers::all() {
             for way in note.points.iter().map(String::as_str).chain(note.ask.split('|')) {
-                assert!(reply(way).is_none() || way == "255 plus 1", "{way}");
+                let wants_the_number = ["255 plus 1", "how many milliseconds in an hour"].contains(&way);
+                assert!(reply(way).is_none() || wants_the_number, "{way}");
             }
         }
     }

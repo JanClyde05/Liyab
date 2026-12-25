@@ -439,6 +439,51 @@ for the first time. It was graded by the developer who wrote the notes, and 29 o
 calls: with half of those counted against her it is 92.5%. No second reader has checked it yet. On questions that
 other people post in public she is where she was. See the [round 19 study](research/29-lia-notes-that-say.md).
 
+## Round 20: she weighs the signs, asks back, and knows her lessons
+
+She had been right when she spoke, and she hardly spoke. This round made three things of that, in three days.
+
+**She has words for an error.** When a sketch does not build she names the slip in plain words and writes the line anew. That is
+[study 30](research/30-what-goes-wrong-and-how-it-is-said.md).
+
+**She has three replies in place of two.** She says a note when she is sure, asks which of up to three is meant when she is fairly
+sure, and says that she has none otherwise. How sure she is comes from 35 signs that a small net weighs. It learned that from the
+grades a large language model gave to more than 120,000 pairs of a question and a note, on this computer and once; no such model
+is in the program. 306 notes were written for what nobody had a note for, and at the end of the round there were 635.
+
+**She knows her lessons.** Where no note is sure, the lesson that speaks of the thing stands beside what she offers, and opens at the
+step that does.
+
+Measured twice on questions of people who had not taken part, each time with the program frozen first:
+
+| Of 100 questions | Released program | First set, 2,208 | Second set, 2,069 |
+|---|---|---|---|
+| a note at once | 16 and 9 | 29 | 25 |
+| of these notes, how many help | 79 % and 82 % | 85 % | 87 % |
+| a note that helps, at once or one press away | 39 to 49, 40 to 56 | 59 to 71 | 68 to 81 |
+
+The goal that had been set, 40 answered at once with 90 % of them helping, was not met. The questions are a language model's and
+not real students'. See the [round 20 study](research/31-lia-weighs-the-signs.md).
+
+## Round 21: a second reader, and what people ask
+
+**She reads the question and the note together before she says it.** The net of Round 20 sees that a note is about the same thing. It does not
+see that the note leaves out what was asked. A second network of 23 MB does. It was taught on half a million of the teacher's grades, on the
+graphics card of the laptop, and a line weighs its word beside the net's. An answer is worked out beside the window, which goes on moving.
+
+**176 more notes, for what people ask and no lesson is called after.** A language model was asked to type as eighty-eight people would: a farmer
+with a fish pond, a girl of eleven, a retired seaman, an engineer who comes from C. One question in four had no good note. The largest groups of
+those were written for: which pin to take, something at a time of day, a scale, a door lock, which kit to buy. She has 811 notes now, 62 of
+them with lines to put into the sketch.
+
+**What the program can look up, she looks up.** "What is pin 5" and "where is ground" are read off the board that is chosen. "An error on line 12"
+gets the error that is open. A question in Bisaya is read as English, as one in Tagalog is.
+
+**She stops at what she is not for.** 2,095 questions that have lost their way (a crate of mangoes, rust on a car, a broken phone) are part of what
+she learned. Of such questions that she had never seen she says a note to 1 in 100, asks which is meant in 18, and stops at 81. Before, it was 2, 28 and 70.
+
+See the [round 21 study](research/32-what-people-ask.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

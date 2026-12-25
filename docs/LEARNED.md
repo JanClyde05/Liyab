@@ -2002,3 +2002,102 @@ hours of packaging, certifying and verifying it.
   point of nearness lay between them. It was found because every measurement was compared between the study and the
   program, on 300 questions, before a number was believed. *Rule: what was fitted in one program and runs in another is
   compared number by number.*
+
+## From the twentieth round, third part, 24 and 25 December 2026: a test from the same source, and what was in the lessons all along
+
+- **A test set from the source of the training set flatters, even when no question is in both.** 1,008 course
+  questions had been kept out from the first day. On them the bar for "sure" gave 90 % that help. On 2,208 questions
+  of other people, asked by another prompt, the same bar gave 85 %. Nothing had leaked: the same writer has the same
+  habits. *Rule: the set that chooses a bar and the set that proves it both come from other people than the one that
+  teaches, and the difference between the two is written down as a number of its own.*
+- **What is not met is written down as not met.** The goal for the sealed set stood in the ledger before it was
+  opened: 40 answered at once, 90 % of them helping, half of the rest one press away. It came to 29, 85 and 43. The
+  set was then opened and learned from, and the next claim needs the next set. *Rule: a goal is written before the
+  test, with its numbers, and the first result is the one that is told.*
+- **Read what she stops at before training her again.** Half a day went into encoders, judges and nets, for a few
+  points each. Reading 200 of her stops took ten minutes and showed that the lessons say it: what a reed switch is,
+  how the plotter is used, what happens when a Vec is full. She had 405 lessons and never named one unless a note
+  pointed to it. *Rule: when a measure stops moving, read a hundred of the failures one after the other, and ask of
+  each where in the program the answer already is.*
+- **An old result was true and was read too widely.** Rounds 14 and 16 had found that a lesson step seldom answers (2
+  of 12, 10 of 20), and since then steps were left out. It is still true: read out as an answer, the nearest step
+  gives the thing in 28 of 100. But the lesson it stands in teaches it in 50, and opening that was never tried. *Rule:
+  write beside a rejected idea exactly what was rejected, and what was not looked at.*
+- **Two hours of training were begun without a trial of ten minutes.** The third encoder was taught in another way
+  than the first, on five times as many questions, and came out worse. The new way had never been held against the old
+  one on the same data. *Rule: change the recipe on a small set first; only what wins there gets the hours.*
+- **The straight line was the bottleneck, not the signs.** Eleven more signs brought nothing through a line and a
+  point and a half through a small net. In the morning products of the signs had brought nothing either, on a seventh
+  of the data. *Rule: a negative result has a size of data written beside it, and is asked again when the data has
+  grown.*
+- **Cheap experiments that failed, and were worth it:** questions written for every lesson step (7,183 of them, ten
+  minutes of the teacher): 0.001. A learned turn of the vectors: worse on lessons that were kept out. Three minutes
+  each to know.
+- **The records had fallen behind, and only the owner noticed.** The open items listed what was long done, and the
+  mind map stood at the morning. *Rule, the owner's: always. And a rule that a person has to remember is kept by a
+  program: the vault fails its check when the journal is more than an hour and a half behind, when a link leads
+  nowhere, when a note hangs on nothing.*
+- **Tests of the core run in the release profile now.** 483 of them take under a minute where the debug profile crawls
+  for half an hour, since most of the time goes into the encoder without the optimizer. *Rule: when a suite is slow,
+  look at which part of it is slow before running less of it.*
+- **The computer is shared, and a build beside the owner's work takes half an hour instead of five minutes.** Six
+  rebuilds an evening are three hours. *Rule: decide in the study what can be decided there (bars, weights, which
+  notes), gather the changes, and build once.*
+- **Twenty rounds of questions, and nobody had said hello.** Every set was about boards, because every prompt that
+  wrote one was. So no number could show that she answered "hello", "thank you" and "it works!" with "I have no note
+  on that yet". It stood in the list of her stops, between two questions about registers. *Rule: beside the questions
+  the thing is made for, try what people type when nobody has told them what it is for: a greeting, a sigh, a sum, a
+  line that was pasted, a wish it cannot fulfil. Forty of them take a minute.*
+- **What follows from the notes is worked out in seconds now, and not in a quarter of an hour.** The vectors of the
+  study lie on the disk already. Writing the two files of the bank from them, held against the program's own hash and
+  rows, took the place of 14 minutes of the program's encoder after every change of a note. *Rule: when a step is
+  repeated for the third time, look whether its result is already there in another place.*
+
+## From the twenty-first round, 25 December 2026: other people, a graphics card, and what stands beside a question
+
+- **Nobody had looked what is in the computer.** Three days of training ran on the processor, fifteen hours were still to go, and
+  the laptop has a GeForce MX110 with 2 GB. The builds of PyTorch for CUDA 11.8 still know it, and it is five times as quick.
+  *Rule: before the first long run, write down the processor, the memory, the graphics card and its driver, and try each for a
+  minute.*
+- **More examples beside a new question brought more than a better reader.** A net four times as large: nothing. A second network
+  of 22 million weights: two to three points. Sixteen thousand graded questions more in the bank: eleven points on people who
+  had never been asked, and four when they also asked in new situations. *Rule: hold out some people of every gathering, and
+  measure what one more gathering is worth before anything is trained longer.*
+- **What is written with a set open flatters on that set.** On the second sealed set, open since the morning, the new notes gave 33 of
+  100 at once. On people whom nobody had read they gave 27. *Rule: bars are chosen on people who were kept out of the notes
+  as well, and not only out of the training.*
+- **A question a program can look up has no place in a bank of notes.** One in twenty-five asks which pin, and twenty rounds had
+  answered with a note that says how to find out. The board that is chosen knows it. *Rule: ask of every group of questions first
+  whether the program holds the answer already.*
+- **Weights are written before anything else is done with them.** A training of 25 minutes was lost because the card gave up while it
+  scored, and the weights were to be written after the scoring. *Rule: at the end of a training save first, and keep a copy
+  every so many steps.*
+- **Four threads for one small piece of work were ten times slower than one,** as soon as the computer had other work: they waited
+  for each other eighteen times a passage. *Rule: give each piece a thread, and not each thread a piece of a piece; and measure
+  on a computer that is busy, for the student's will be.*
+- **A long study was begun with a bank of notes that was about to change,** and was thrown away after an hour. *Rule: before a run of
+  more than ten minutes, say aloud what it depends on, and whether any of that is still being written.*
+- **A model that is asked to find mistakes finds some.** It read 176 notes and had a remark on 99 of them. Four were right, and one of
+  those was worth the hour: a coin cell must not be charged. *Rule: such a list is read by somebody who knows the subject, and
+  every remark is held against the note and a datasheet before a word is changed.*
+- **People type in their own language.** The owner's town texts in Bisaya, and strangers wrote in Spanish and Indonesian. Read as English,
+  "calor" became "color". *Rule: a program that reads one language says so when it meets another, and never puts a word right in a
+  language it does not know.*
+- **A teacher is fooled by a word.** Asked whether the note on crates helps somebody who wants to store mangoes in a crate, the large
+  model said yes, twice. Of 366 such grades 288 were wrong when they were read. *Rule: a teacher that is good within a subject has to be
+  read by hand where a question leaves it.*
+- **Every number was good, and she offered three notes on LEDs to somebody who asked who invented the resistor.** No sealed set had enough
+  of such questions to show it. *Rule: a test set holds questions that have no answer here, written on purpose, and what is to
+  happen with them is said beforehand.*
+- **At some point the bank is full.** The first sixteen thousand questions of other people brought eleven points, the last thirty-nine
+  thousand nothing. *Rule: hold each gathering against the program as it will ship, and leave out what brings nothing, however much it
+  cost.*
+- **A check that takes an hour is not run.** The contracts of eight old rounds had not been asked for since the 22nd, because each of nine hundred
+  questions started a program of its own. With one program for all of them it is a matter of minutes, and twelve guards had moved.
+  *Rule: when a check is put off twice, make it quick before anything else.*
+- **A picture shows what no test had asked.** In a picture of the serial monitor a line of the plot fell from 1,013 to 60. The plotter drew
+  by the place of a number and not by its name, and two values printed on two lines had been one zigzag since the first build.
+  *Rule: look at every picture as if somebody else had made the program.*
+- **A recipe was lines that were right one by one.** Its pins were named with `const`, and the button that puts lines into a sketch lifted only
+  `let` above the loop: in the second round the board would have stopped. *Rule: try what a button does with everything it can be given,
+  and not with the first thing.*

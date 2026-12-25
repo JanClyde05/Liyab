@@ -18,6 +18,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 import zlib
@@ -38,14 +39,29 @@ CORE = ROOT / 'crates' / 'liyab-core'
 SCRATCH = ROOT / 'scratch'
 RUNS = SCRATCH / 'verification'
 SIZES = ('1280x720', '1366x705', '1100x620', '960x540')
-# The weights of the encoder Lia measures questions with, as tools/make_sense.py pins them (Round 14).
+# The weights of the two networks Lia reads with, as tools/make_sense.py pins them: the encoder (Round 14) and the
+# judge (Round 21).
 SENSE_WEIGHTS = '53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db'
+JUDGE_WEIGHTS = '821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae'
 FRAME_MS = 1000 / 60
 
 
 def sha(path: Path) -> str:
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def taught(weights: str, steps: str) -> str:
+    """The name of a network as Liyab carries it: the pinned weights with the steps of its teaching. The program says
+    which one it holds, and it has to be the one that these two make (tools/make_sense.py, with_delta)."""
+    return hashlib.sha256(weights.encode() + (CORE / 'training' / steps).read_bytes()).hexdigest()
+
+
+def reads_with_both(gate: dict) -> bool:
+    """Whether a program weighs what a question means, and reads a note with it before she says the note."""
+    return (gate.get('switched_on') is True and gate.get('at_work') is True and gate.get('declared', 0) > 0
+            and gate.get('encoder') == taught(SENSE_WEIGHTS, 'encoder.delta')
+            and gate.get('judge_at_work') is True and gate.get('judge') == taught(JUDGE_WEIGHTS, 'judge.delta'))
 
 
 def now() -> str:
@@ -178,7 +194,7 @@ def windows(run: Path, release: Path, sizes=SIZES, update=None) -> list[dict]:
     shutil.copy2(release / program.name, program)
     digest = sha(program)
     scripts = sorted((TOOLS / 'scripts').glob('*.script'))
-    check(len(scripts) >= 37, 'missing window scenarios')
+    check(len(scripts) >= 39, 'missing window scenarios')
     plans = [(script, sha(script), *script_plan(script)) for script in scripts]
     total = len(plans) * len(sizes)
     results = []
@@ -367,7 +383,7 @@ def course_audit(run: Path, release: Path, env: dict) -> dict:
     check(inventory['schema'] == 1, 'unrecognized inventory')
     write_json(run / 'inventory.json', inventory)
     profiles = inventory['profiles']
-    minimums = dict(lessons=405, steps=2453, examples=141, notes=635, recipes=45, libraries=34)
+    minimums = dict(lessons=405, steps=2458, examples=141, notes=811, recipes=62, libraries=34)
     for name, minimum in minimums.items():
         check(inventory[name] >= minimum, f'{name} dropped below {minimum}')
     check(len(profiles) >= 10, 'missing build profiles')
@@ -520,21 +536,71 @@ def run_math_host(run: Path, env: dict, results: list[dict]) -> dict:
     return check_math_host(run, results)
 
 
-def study_audit(run: Path, release: Path, env: dict) -> dict:
-    def ask(board, turns):
+class Talk:
+    """One checker for many questions. A program that starts anew for each of some nine hundred reads both of
+    her networks and the bank nine hundred times. What it says is held to what a fresh one says (`agrees`)."""
+
+    def __init__(self, release: Path, env: dict, timeout=120):
+        self.release, self.env, self.timeout = release, env, timeout
+        self.asked = []
+        self.job = subprocess.Popen(
+            [release / 'liyab-check.exe', 'talk'], cwd=ROOT, env=env, stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding='utf-8', errors='replace',
+        )
+
+    def ask(self, board: str, turns) -> dict:
+        turns = list(turns)
+        hung = threading.Timer(self.timeout, self.job.kill)
+        hung.start()
+        try:
+            self.job.stdin.write(json.dumps(dict(board=board, turns=turns), ensure_ascii=False) + '\n')
+            self.job.stdin.flush()
+            line = self.job.stdout.readline()
+        except OSError:
+            line = ''
+        finally:
+            hung.cancel()
+        check(line, f'she did not answer {turns} on {board}')
+        answer = json.loads(line)
+        self.asked.append((board, turns, answer))
+        return answer
+
+    def fresh(self, board: str, turns) -> dict:
         args = ['ask', turns[0], '--board', board, '--json']
         for turn in turns[1:]:
             args.extend(['--then', turn])
-        return json.loads(checked_cli(release, env, args))
+        return json.loads(checked_cli(self.release, self.env, args))
 
+    def agrees(self, most=12) -> int:
+        """A fresh program gives the same answers: what was asked before leaves no trace in the next one."""
+        step = max(1, len(self.asked) // most)
+        for board, turns, answer in self.asked[step // 2::step]:
+            check(self.fresh(board, turns) == answer, f'asked alone, {turns} on {board} is answered otherwise')
+        return len(self.asked[step // 2::step])
+
+    def close(self) -> None:
+        self.job.stdin.close()
+        self.job.wait(timeout=30)
+
+
+def study_audit(run: Path, release: Path, env: dict) -> dict:
+    talk = Talk(release, env)
+    try:
+        return study_with(run, release, env, talk)
+    finally:
+        talk.close()
+
+
+def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
+    ask = talk.ask
     checker = sha(release / 'liyab-check.exe')
     # Round 16: what she finds by words is given only when the question means it. That gate works only
-    # in a program that carries her encoder: without it she would answer as in Round 13, unnoticed.
+    # in a program that carries her encoder: without it she would answer as in Round 13, unnoticed. The
+    # same holds for the judge of Round 21, which reads a note with the question.
     gate = json.loads(checked_cli(release, env, ['gate']))
-    check(gate.get('switched_on') is True and gate.get('at_work') is True and gate.get('encoder') == SENSE_WEIGHTS
-          and gate.get('declared', 0) > 0,
-          'Lia answers without the gate of meaning: make assets/lia-sense.bin with tools/make_sense.py, '
-          'run liyab-check declared, and build again')
+    check(reads_with_both(gate),
+          'Lia answers without the gate of meaning or without her judge: make assets/lia-sense.bin and '
+          'assets/lia-check.bin with tools/make_sense.py, run liyab-check declared, and build again')
     evidence = run / 'lia.json'
     exported = json.loads(checked_cli(release, env, ['routes']))
     routes = lia.routing(CORE, exported)
@@ -547,6 +613,7 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
     newest = round11.evaluate(ask, CORE)
     fresh = round12.evaluate(ask, CORE)
     current = round13.evaluate(ask, CORE)
+    alone = talk.agrees()
     write_json(evidence, dict(schema=10, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
@@ -605,7 +672,7 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
     check(summary['compiled'] == (lia.EXPECTED_KINDS['program'] + reliability.DIALOGUE_KINDS['program']
                                   + numeric.KINDS['program']),
           'incomplete starter type checks')
-    return dict(summary, sha256=sha(evidence), checker=checker, gate=gate)
+    return dict(summary, asked=len(talk.asked), asked_alone_too=alone, sha256=sha(evidence), checker=checker, gate=gate)
 
 
 def offline_audit(run: Path, release: Path, env: dict) -> dict:
@@ -636,7 +703,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
     scripts = {p.stem: (sha(p), *script_plan(p)) for p in sorted((TOOLS / 'scripts').glob('*.script'))}
     wanted = {(size, name) for size in sizes for name in scripts}
     rows = matrix['rows']
-    check(len(scripts) >= 37 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
+    check(len(scripts) >= 39 and len(rows) == len(wanted) == matrix['expected'], 'missing window runs')
     check({(r['size'], r['name']) for r in rows} == wanted, 'wrong or duplicate scenario')
     timing = {}
     for row in rows:
@@ -656,7 +723,7 @@ def validate_windows(run: Path, release: Path, sizes=SIZES) -> dict:
             timing[size] = samples
     expectations = sum(row['expectations'] for row in rows)
     pictures = sum(len(row['screenshots']) for row in rows)
-    check(expectations >= 521 * len(sizes) and pictures >= 258 * len(sizes), 'window coverage fell')
+    check(expectations >= 538 * len(sizes) and pictures >= 272 * len(sizes), 'window coverage fell')
     check(set(timing) == set(sizes), 'missing timing check')
     return dict(runs=len(rows), expectations=expectations, screenshots=pictures, timing=timing)
 
@@ -1108,8 +1175,8 @@ def check_release(run: Path, info: dict, source: str) -> int:
           and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
           and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA,
           'wrong review set')
-    check(data['gate'] == record['gate'] and data['gate']['at_work'] is True
-          and data['gate']['encoder'] == SENSE_WEIGHTS, 'Lia was not verified with the gate of meaning at work')
+    check(data['gate'] == record['gate'] and reads_with_both(data['gate']),
+          'Lia was not verified with the gate of meaning and the judge at work')
     check(data['checker'] == record['checker'] == host_result['liyab-check.exe'], 'checker identity mismatch')
     check(lia.routing(CORE, data['exported']) == data['routing'], 'cannot reproduce the training study')
     check(reliability.round7(CORE, data['exported'], data['routing']) ==

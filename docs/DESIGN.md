@@ -958,6 +958,43 @@ everywhere."
 - **The compiler's own line is known without its number,** for whoever copies an error and leaves the number out
   (`explain::code_of`, held against what the compiler wrote for 1,658 wrong sketches).
 
+## She reads a note with the question, and looks at the board (25 December)
+
+- **Two readings before she speaks.** The signs say that a note is about the same thing. They do not see that it leaves out what was
+  asked. So a second network, the judge, reads the question together with each of the first four notes, and a line weighs its word
+  beside theirs (`tutor/decide.rs`, `hear_the_judge`; [study 32](research/32-what-people-ask.md)). Without its file, or with
+  another judge than the line was fitted with, the net decides alone, and `liyab --version` says so.
+- **She thinks beside the window.** An answer takes a fifth of a second and up to one on a busy laptop. It is worked out in a
+  thread of its own, and the window goes on moving (`Pondering` in `app.rs`). A lesson that is opened meanwhile lets it go.
+- **What is offered shows how it begins.** A row under "Which of these do you mean?" has the first sentence of its note under the
+  title. The whole of it is told at the left of the panel when the pointer rests on the row, and not under the pointer, where it lay over
+  the rows below. In a low window the titles alone stand there.
+- **An order belongs to the coach, a question to the notes.** "Toggle the lamp now and then and poll a button" wants to be asked for the time, and
+  so does "how do I read a sensor" for its name. "How do I change the baud rate" wants a note (`gives_way` in `tutor.rs`).
+- **A question about a pin is answered by the board that is chosen,** and not by a note: "what is pin 5", "where is ground", "which pins
+  can I use", "which pin for the button" (`tutor/pins.rs`). Its map stands in the answer with that pin lit. A question is taken only
+  when every word of it belongs to a question about a pin: "my sensor on pin 5 does not work" goes to the notes.
+- **An error on a line is asked of the error.** "Error on line 12" got the words of the debugger. It gets the error that is open now, or
+  the advice to press Verify first.
+- **Bisaya is read as English,** as Tagalog is (`tutor/taglish.rs`). A sentence decides which of the two it is, for they share many
+  words and give some another meaning.
+- **A language she does not read is said to be one.** Spanish went through as if it were English, and "calor" was read as "color". She
+  names the language, says what she reads, and offers what the names in the question lead to (`tutor/languages.rs`).
+
+## The serial monitor holds still (25 December)
+
+Some 140 of 20,161 gathered questions ask for four things it did not have. They are four small buttons beside the one that opens it
+(`ui_serial.rs`), there as soon as a line has come:
+
+- **Hold** keeps the lines and the graph as they are, to read them. What comes meanwhile is counted and kept.
+- **The time** of day before each line, at which it came.
+- **A file:** the lines as they came, or, when its name ends in `.csv`, the numbers as a table with the time in front.
+- **Clear.**
+
+The graph goes by the names of the numbers, up to six of them, and not by their place in the line: two values that a sketch prints on two lines
+are two lines in it, and one that is no longer written leaves it (`Plotted`). Each name can have a scale of its own, or a temperature beside an
+air pressure is a flat line. The Output tab has a button that copies all of it, for whoever asks somebody else about a build.
+
 ## What builds and still goes wrong (24 December)
 
 The compiler is content with a sketch that gives one pin to two parts, makes a servo anew in every

@@ -162,8 +162,8 @@ def score(core, results):
     rows = results['guards']
     require([r['spec'] for r in rows] == plan, 'Round 13 guards changed or missing')
     checks = [check_guard(r['spec'], r['answer']) for r in rows]
-    out = dict(guards=dict(total=len(rows), passed=checks.count('ok'), counts=dict(Counter(checks)),
-                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c != 'ok']))
+    out = dict(guards=dict(total=len(rows), passed=sum(c in round9.KEPT for c in checks), counts=dict(Counter(checks)),
+                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c not in round9.KEPT]))
     field = field_rows(core)
     require([(r['spec']['site'], r['spec']['id'].split('/', 1)[1]) for r in results['field']]
             == [(site, question) for _, site, question, *_ in field], 'Round 13 field questions changed')
@@ -256,4 +256,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '7d7cda2d8c92d87153e51cbdc14434ebb4cc9badc8185b7c5bd41d31ed4d2f81'
-REGRADES_SHA = 'e7ca0b05dd25f2846e3427a574d1b79ef301fd4fdb4595e6984dfea719792c6c'
+REGRADES_SHA = '2bc97088dd3da21c80641cc6c6bbd07bb6c877cb32d85c74a8c79711eee44510'

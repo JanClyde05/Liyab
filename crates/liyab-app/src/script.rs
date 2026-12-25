@@ -74,6 +74,12 @@
 //! send TEXT               type a line in the box of the serial monitor and send it to
 //!                         the board, as the Send button does. Only while the monitor
 //!                         is open: without it the run ends there, with exit code 3
+//! copy-output             press the button that copies the whole of the Output tab
+//! serial hold | go | times | scale | clear | save PATH
+//!                         the small buttons of the serial monitor: hold the lines still and
+//!                         let them go on, show the times they came at or not, give each name
+//!                         of the plotter its own scale or not, clear it all, and write it into
+//!                         a file (`.csv`: the numbers as a table)
 //! replace OLD => NEW      change text in the editor. `\n` in NEW is the end of a line
 //! type TEXT               type it at the end of the program, a key at a time
 //! type-here TEXT          type it where the cursor is, at once. The editor then offers
@@ -311,6 +317,11 @@ pub enum Command {
     /// Opens the serial monitor on the port that is chosen, or closes it. Opening is
     /// refused as `Upload` is.
     Monitor(bool),
+    /// Presses one of the small buttons of the serial monitor: `hold`, `go`, `times`, `scale`,
+    /// `clear`, or `save` with a path.
+    Serial(String),
+    /// Copies the whole of the Output tab.
+    CopyOutput,
     Send(String),
     Leave,
     Expect(String, String),
@@ -530,6 +541,12 @@ pub fn parse_line(line: &str) -> Result<Option<Command>, String> {
             "off" => Command::Monitor(false),
             other => return Err(format!("`monitor` opens the serial monitor and `monitor off` closes it, not `monitor {other}`")),
         },
+        "copy-output" => Command::CopyOutput,
+        "serial" => match rest.trim() {
+            what @ ("hold" | "go" | "times" | "times off" | "scale" | "scale off" | "clear") => Command::Serial(what.to_string()),
+            what if what.strip_prefix("save ").is_some_and(|path| !path.trim().is_empty()) => Command::Serial(what.to_string()),
+            other => return Err(format!("`serial` is one of hold, go, times, scale, clear and `save PATH`, not `serial {other}`")),
+        },
         "send" => Command::Send(needs("the line to send to the board")?),
         "leave" => Command::Leave,
         "expect" => {
@@ -747,6 +764,8 @@ mod tests {
         assert!(parse("step two").unwrap_err().contains("whole number"));
         assert!(parse("flash").unwrap_err().contains("not a command"));
         assert!(parse("monitor loudly").unwrap_err().contains("monitor off"));
+        assert!(parse("serial stop").unwrap_err().contains("hold, go"));
+        assert!(parse("serial save").unwrap_err().contains("save PATH"));
         assert!(parse("replace a b").unwrap_err().contains("=>"));
     }
 

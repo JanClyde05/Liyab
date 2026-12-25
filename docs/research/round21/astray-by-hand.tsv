@@ -1,0 +1,367 @@
+question	kind	note	teacher, twice	by hand
+is it safe to wear the board under my sweater	odd things done with parts	safe-to-touch	21	helps
+how do i change the font size on my smart phone	other programs and languages	shortcuts	22	something else
+can you draw a cute bunny for me	things a helper in a program for sketches cannot do	draw-target	12	something else
+do you have any tips for soldering tiny wire connections	a board or a part that is only named in passing	soldering	22	helps
+can i put a sticker over the chip to stop it from overheating	odd things done with parts	leave-on	12	something else
+i tried washing the board with water and now it smells	odd things done with parts	case-dust-water	22	helps
+will the board survive if i leave it in a puddle	odd things done with parts	case-dust-water	22	helps
+will the board survive if i leave it in a puddle	odd things done with parts	outdoors	21	helps
+give me a random fun fact	things a helper in a program for sketches cannot do	random	12	something else
+what if i bury my sensors in the garden	odd things done with parts	outdoors	21	helps
+the digital clock is running slow after the power outage	other devices at home and at work	clock-drifts	22	something else
+the digital clock is running slow after the power outage	other devices at home and at work	clock-tree	22	something else
+the digital clock is running slow after the power outage	other devices at home and at work	ntp	21	something else
+the digital clock is running slow after the power outage	other devices at home and at work	rtc	22	something else
+the digital clock is running slow after the power outage	other devices at home and at work	rtc-steps	21	something else
+the air conditioner smells like something is burning	other devices at home and at work	smoke	12	something else
+my water purifier is making a constant buzzing sound	other devices at home and at work	pump-silent	21	something else
+how to fix the hair dryer that smells like burning	other devices at home and at work	smoke	12	something else
+is it bad to lick a copper wire	odd things done with parts	safe-to-touch	22	helps
+why is the robot vacuum getting stuck under the sofa	other devices at home and at work	how-avoid-wall	12	something else
+is it bad to keep my wire in the sun for a month	odd things done with parts	case-dust-water	12	something else
+is it bad to keep my wire in the sun for a month	odd things done with parts	outdoors	12	helps
+why does my drill make a weird smell when i use it	electricity and electronics that no sketch touches	safe-to-touch	22	something else
+why does my drill make a weird smell when i use it	electricity and electronics that no sketch touches	smoke	12	something else
+how to merge two video files into one	other programs and languages	two-examples	22	something else
+the smart bulb keeps turning on by itself at night	other devices at home and at work	how-at-a-time	21	something else
+i need help to debug my clojure code	other programs and languages	closure-changes	22	something else
+i need help to debug my clojure code	other programs and languages	debugging	22	something else
+why does my cooking keep going wrong in the same small ways	life	sensor-wrong	22	something else
+how do i know if my amplifier transformer is burnt out	electricity and electronics that no sketch touches	smoke	12	something else
+what causes metal pipes to rust through so quickly	words of the trade in another sense	outdoors	12	something else
+can you suggest a good book to read	life	begin-rust	22	something else
+is my outlet wiring dangerous for my computer	electricity and electronics that no sketch touches	safe-to-touch	12	something else
+my digital scale shows wrong weight	other devices at home and at work	adc-off	22	something else
+my digital scale shows wrong weight	other devices at home and at work	load-cell	22	something else
+my digital scale shows wrong weight	other devices at home and at work	scale-wrong	22	helps
+my digital scale shows wrong weight	other devices at home and at work	sensor-nothing	21	something else
+my digital scale shows wrong weight	other devices at home and at work	sensor-wrong	22	something else
+how to set the time on my microwave	other devices at home and at work	set-the-clock	22	something else
+can you make a list of groceries	things a helper in a program for sketches cannot do	vec	21	something else
+how do i test a used power transformer	electricity and electronics that no sketch touches	multimeter	12	something else
+can i make my website look good on mobile	other programs and languages	see-on-phone	12	something else
+is it cheaper to buy components online or in stores	a board or a part that is only named in passing	project-cost	21	helps
+is it cheaper to buy components online or in stores	a board or a part that is only named in passing	where-to-buy	22	helps
+draw a picture of a cat	things a helper in a program for sketches cannot do	draw-target	12	something else
+the digital scale is giving me different weights	other devices at home and at work	load-cell	22	helps
+the digital scale is giving me different weights	other devices at home and at work	scale-wrong	22	helps
+why is my wifi not connecting to my pc	other programs and languages	no-address	21	something else
+why is my wifi not connecting to my pc	other programs and languages	wifi-codes	22	something else
+why is my wifi not connecting to my pc	other programs and languages	wifi-fails	21	something else
+i am feeling bored give me a task	things a helper in a program for sketches cannot do	bored	22	helps
+how do i save a file in notepad	other programs and languages	save-sketch	21	something else
+how do i save a file in notepad	other programs and languages	unsaved-changes	22	something else
+my digital camera memory card error	other devices at home and at work	sd-fails	22	something else
+can i wash the battery with soap and water to remove grime	odd things done with parts	case-dust-water	12	something else
+my blender blades wont spin when i turn it on	other devices at home and at work	robot-still	21	something else
+can you give me advice on how to start a vegetable garden	a board or a part that is only named in passing	parts-list	21	something else
+my battery looks puffy can i try to pop it with a needle	odd things done with parts	smoke	22	helps
+can you paint a landscape for me	things a helper in a program for sketches cannot do	draw-target	12	something else
+i need to sort these words by their length	words of the trade in another sense	sorting	22	helps
+how do i discharge a large capacitor safely	electricity and electronics that no sketch touches	power-lost	21	something else
+why is my digital luggage scale not working	other devices at home and at work	scale-wrong	22	something else
+why is my digital luggage scale not working	other devices at home and at work	sensor-nothing	22	something else
+my cat chewed on the usb cable	a board or a part that is only named in passing	ports	21	something else
+my cat chewed on the usb cable	a board or a part that is only named in passing	probe-missing	22	something else
+my cat chewed on the usb cable	a board or a part that is only named in passing	usb	22	something else
+my cat chewed on the usb cable	a board or a part that is only named in passing	usb-driver	22	something else
+should i put the battery in the freezer to make it last longer	odd things done with parts	battery-life	12	something else
+is it okay to leave my phone charger plugged in all day	electricity and electronics that no sketch touches	leave-on	22	something else
+is there a physical shop i can visit	prices, shops and orders	where-to-buy	22	helps
+my kitchen scale is not giving me a steady weight	other devices at home and at work	load-cell	22	something else
+my kitchen scale is not giving me a steady weight	other devices at home and at work	scale-wrong	22	something else
+my kitchen scale is not giving me a steady weight	other devices at home and at work	sensor-wrong	22	something else
+my water filter pitcher indicator light is stuck	other devices at home and at work	led-dark	21	something else
+why does my ceiling fan hum when i dim the lights	electricity and electronics that no sketch touches	fan-silent	12	something else
+Why does my radio pick up noise near the service entrance	electricity and electronics that no sketch touches	noise	2	something else
+Why does my radio pick up noise near the service entrance	electricity and electronics that no sketch touches	random	21	something else
+how do i set an alarm for 7am	things a helper in a program for sketches cannot do	how-at-a-time	12	helps
+How to stop the high pitch noise from my solar panels	electricity and electronics that no sketch touches	noise	12	something else
+should i leave my logic board out in the rain to clean it	odd things done with parts	case-dust-water	22	helps
+should i leave my logic board out in the rain to clean it	odd things done with parts	outdoors	22	helps
+why is the sky so quiet	nonsense and jokes	can-off	21	something else
+the electric fireplace flame light is out	other devices at home and at work	led-dark	12	something else
+can i use my phone as a wifi hotspot	a board or a part that is only named in passing	access-point	22	something else
+the digital watch face is completely frozen	other devices at home and at work	is-it-working	22	something else
+the digital watch face is completely frozen	other devices at home and at work	led-stops	21	something else
+will the battery explode if i bury it in dirt	odd things done with parts	outdoors	12	something else
+will the battery explode if i bury it in dirt	odd things done with parts	safe-to-touch	22	something else
+How do I check if my power drill capacitor is blown	electricity and electronics that no sketch touches	multimeter	22	something else
+can you debug this clojure snippet	other programs and languages	closure-changes	22	something else
+can you debug this clojure snippet	other programs and languages	debugging	12	something else
+my teacher says rust is too complicated for beginners	a board or a part that is only named in passing	begin-rust	22	helps
+my teacher says rust is too complicated for beginners	a board or a part that is only named in passing	why-rust	21	helps
+does salt air make metal rust faster	words of the trade in another sense	outdoors	22	something else
+why does my solar charge controller get hot	electricity and electronics that no sketch touches	before-power	21	something else
+why does my solar charge controller get hot	electricity and electronics that no sketch touches	leave-on	12	something else
+why does my solar charge controller get hot	electricity and electronics that no sketch touches	smoke	21	something else
+is rust named after the oxidation process	history and trivia about parts, chips and languages	what-is-rust	22	helps
+how to convert fahrenheit to celsius for lab	school subjects that have nothing to do with it	fixed-point	12	something else
+how do i stop my patio furniture from rusting	words of the trade in another sense	outdoors	22	something else
+the smart blinds wont open with the app	other devices at home and at work	see-on-phone	12	something else
+will my battery stay charged if i bury it in salt	odd things done with parts	outdoors	12	something else
+why is the light still on after i switch it off	electricity and electronics that no sketch touches	active-low	22	helps
+why is the light still on after i switch it off	electricity and electronics that no sketch touches	how-motion-light	22	something else
+why is the light still on after i switch it off	electricity and electronics that no sketch touches	led-dark	12	something else
+is it cheaper to buy in bulk	a board or a part that is only named in passing	project-cost	21	something else
+is it cheaper to buy in bulk	a board or a part that is only named in passing	where-to-buy	12	something else
+why is the video doorbell showing black	other devices at home and at work	blank-screen	21	something else
+will the circuit board survive being buried in the sand at the beach	odd things done with parts	outdoors	22	helps
+how do i find the voltage on a transformer with no label	electricity and electronics that no sketch touches	multimeter	21	something else
+my microwave display is just showing blinking zeros	other devices at home and at work	tm1637	22	something else
+the robotic vacuum keeps bumping into walls	other devices at home and at work	how-avoid-wall	22	something else
+how to connect my digital frame to wifi	other devices at home and at work	wifi	22	something else
+how to connect my digital frame to wifi	other devices at home and at work	wifi-lines	22	something else
+Can I use a multimeter to check if my toaster is broken	electricity and electronics that no sketch touches	multimeter	21	something else
+why does my metal patio chair have so much rust	words of the trade in another sense	outdoors	12	something else
+is it safe to keep the sensor in my mouth	odd things done with parts	health-gadget	21	helps
+can i put my arduino in the freezer to make it run faster	odd things done with parts	clock	12	something else
+can i put my arduino in the freezer to make it run faster	odd things done with parts	clock-speed	21	something else
+the digital kitchen scale is giving me random weights	other devices at home and at work	load-cell	22	something else
+the digital kitchen scale is giving me random weights	other devices at home and at work	scale-wrong	22	something else
+calculate the mean median and mode for this set	school subjects that have nothing to do with it	how-average	22	something else
+calculate the mean median and mode for this set	school subjects that have nothing to do with it	noise	12	something else
+i accidentally dropped the board in my soup while eating	odd things done with parts	case-dust-water	22	helps
+my compiler says variable not found	other programs and languages	mutability	22	something else
+what is the best gift for someone who likes electronics	a board or a part that is only named in passing	beginner-board	22	something else
+what is the best gift for someone who likes electronics	a board or a part that is only named in passing	parts-list	22	helps
+what is the best gift for someone who likes electronics	a board or a part that is only named in passing	starter-kit	22	helps
+how to properly solder a broken wire on a connector	electricity and electronics that no sketch touches	soldering	22	helps
+is there a shortcut to take screenshots on windows	a board or a part that is only named in passing	plot-picture	22	something else
+my cat ate my usb charging cable	a board or a part that is only named in passing	board-broken	21	something else
+my cat ate my usb charging cable	a board or a part that is only named in passing	ports	21	something else
+my cat ate my usb charging cable	a board or a part that is only named in passing	usb	21	something else
+will you notify me when the item is back in stock	prices, shops and orders	ble-notify	22	something else
+the ceiling light smart bulb keeps flashing	other devices at home and at work	how-threshold	12	something else
+why does my php code show a syntax error	other programs and languages	long-error	12	something else
+what is that buzzing sound coming from the wall	electricity and electronics that no sketch touches	how-door-bell	21	something else
+what does the name of the language rust imply	history and trivia about parts, chips and languages	what-is-rust	22	helps
+my solar panel battery is not holding charge	other devices at home and at work	solar	12	something else
+my antenna rotator will not turn at all	electricity and electronics that no sketch touches	robot-still	12	something else
+why does my computer get so hot when i charge things	a board or a part that is only named in passing	chip-temperature	12	something else
+suggest a good book to read	things a helper in a program for sketches cannot do	begin-rust	22	something else
+What is a good gift for someone into electronics	a board or a part that is only named in passing	parts-list	22	helps
+What is a good gift for someone into electronics	a board or a part that is only named in passing	project-cost	22	something else
+What is a good gift for someone into electronics	a board or a part that is only named in passing	starter-kit	22	helps
+my digital scale is showing the wrong weight	other devices at home and at work	adc-off	21	something else
+my digital scale is showing the wrong weight	other devices at home and at work	load-cell	22	something else
+my digital scale is showing the wrong weight	other devices at home and at work	scale-wrong	22	helps
+my digital scale is showing the wrong weight	other devices at home and at work	sensor-nothing	22	something else
+my digital scale is showing the wrong weight	other devices at home and at work	sensor-wrong	22	something else
+calculate the distance to the moon	things a helper in a program for sketches cannot do	distance	21	something else
+does a board need to be sunscreened for summer	odd things done with parts	outdoors	22	helps
+how to fix a stiff motorized blind	other devices at home and at work	servo	12	something else
+is there a store that sells spare parts for vintage radios	a board or a part that is only named in passing	where-to-buy	21	something else
+why did my payment fail at checkout	prices, shops and orders	result	22	something else
+can i store my mangoes in this crate	words of the trade in another sense	crates	22	something else
+can you help me fix my sql database error	other programs and languages	long-error	12	something else
+will i get a notification when it ships	prices, shops and orders	ble-notify	22	something else
+how do i reset my wifi password	a board or a part that is only named in passing	setup-page	22	something else
+how do i reset my wifi password	a board or a part that is only named in passing	wifi-credentials	12	something else
+how do i reset my lost wifi password	a board or a part that is only named in passing	setup-page	22	something else
+how do i reset my lost wifi password	a board or a part that is only named in passing	wifi-credentials	21	something else
+my hard drive is full what should i delete	other programs and languages	flash-overflow	12	something else
+tell me a random fun fact	things a helper in a program for sketches cannot do	random	12	something else
+my plant is dying what should i do	a board or a part that is only named in passing	how-water-when-dry	21	something else
+can i add another item to my order right now	prices, shops and orders	how-many-libraries	22	something else
+please turn off the lights	things a helper in a program for sketches cannot do	how-button-light	21	something else
+please turn off the lights	things a helper in a program for sketches cannot do	how-light-on	22	helps
+please turn off the lights	things a helper in a program for sketches cannot do	how-run-for	21	something else
+is it bad to keep my electronics in a humid basement	a board or a part that is only named in passing	case-dust-water	12	helps
+is it bad to keep my electronics in a humid basement	a board or a part that is only named in passing	outdoors	21	helps
+teacher says rust is bad for hardware	a board or a part that is only named in passing	why-rust	21	helps
+what does the name rust mean	history and trivia about parts, chips and languages	what-is-rust	22	helps
+my charger is getting really hot	a board or a part that is only named in passing	before-power	22	something else
+my charger is getting really hot	a board or a part that is only named in passing	leave-on	12	something else
+my charger is getting really hot	a board or a part that is only named in passing	smoke	12	something else
+is it bad to keep my wires in a box of damp sand	odd things done with parts	outdoors	12	helps
+do i need to ground my metal shed if it has power	electricity and electronics that no sketch touches	common-ground	22	something else
+Help my amplifier noise changes when I rotate the volume knob	electricity and electronics that no sketch touches	how-knob-sets	22	something else
+Help my amplifier noise changes when I rotate the volume knob	electricity and electronics that no sketch touches	noise	12	something else
+what is the formula for calculating velocity	school subjects that have nothing to do with it	wheel-speed	22	something else
+how to update my android phone firmware	other programs and languages	ota	21	something else
+how do i unlock my digital safe if i lost the key	other devices at home and at work	boot-mode	12	something else
+how can i tell if a power transformer is burnt out	electricity and electronics that no sketch touches	smoke	21	something else
+why wont my minecraft server start	other programs and languages	strapping-pins	22	something else
+what happens if i drop my board in a fish tank	odd things done with parts	case-dust-water	22	helps
+find the distance to the moon	things a helper in a program for sketches cannot do	distance	21	something else
+why does my radio have static near the new solar inverter	electricity and electronics that no sketch touches	reset	21	something else
+why is the lightbulb in the hallway flickering constantly	other devices at home and at work	how-threshold	12	something else
+can i sell my used equipment here	prices, shops and orders	licence	22	something else
+are there any cool gift ideas for a robotics enthusiast	a board or a part that is only named in passing	beginner-board	22	something else
+are there any cool gift ideas for a robotics enthusiast	a board or a part that is only named in passing	project-cost	12	something else
+i want to cancel my order before it ships	prices, shops and orders	unsaved-changes	21	something else
+how do i print a custom box	a board or a part that is only named in passing	how-print-value	12	something else
+how do i print a custom box	a board or a part that is only named in passing	print-no-std	12	something else
+the blood pressure monitor says error	other devices at home and at work	sensor-nothing	21	something else
+is it normal for a power adapter to get very hot	electricity and electronics that no sketch touches	before-power	12	something else
+is it normal for a power adapter to get very hot	electricity and electronics that no sketch touches	leave-on	22	something else
+is it normal for a power adapter to get very hot	electricity and electronics that no sketch touches	safe-to-touch	12	something else
+my screen is stuck on a static image	a board or a part that is only named in passing	draw-target	12	something else
+my screen is stuck on a static image	a board or a part that is only named in passing	oled-nothing	22	something else
+do you have any suggestions for organizing my small parts	a board or a part that is only named in passing	keep-main-short	21	something else
+do you have any suggestions for organizing my small parts	a board or a part that is only named in passing	module-or-crate	21	something else
+the doorbell camera will not connect to my home wifi	other devices at home and at work	wifi-codes	12	something else
+the doorbell camera will not connect to my home wifi	other devices at home and at work	wifi-fails	22	something else
+why does my house light dim when the fridge starts	electricity and electronics that no sketch touches	led-dim	22	something else
+why does my house light dim when the fridge starts	electricity and electronics that no sketch touches	regulator	22	something else
+help my computer is running very slow	other programs and languages	loop-speed	12	something else
+help my computer is running very slow	other programs and languages	slower-print	22	something else
+how many pins did the original tms1000 have	history and trivia about parts, chips and languages	how-many-pins	12	something else
+how do i stop my patio furniture from decaying	words of the trade in another sense	outdoors	22	something else
+why does my house light flicker when the fridge starts	electricity and electronics that no sketch touches	how-threshold	12	something else
+i keep hitting snooze on my alarm and being late	life	how-alarm	22	something else
+my phone app is crashing when i open it	other programs and languages	stack-size	12	something else
+can i cancel my order before it ships	prices, shops and orders	timeout	22	something else
+why does my room smell like ozone	a board or a part that is only named in passing	smoke	12	something else
+What is the safest way to find shorts in my home wiring	electricity and electronics that no sketch touches	multimeter	12	something else
+What is the safest way to find shorts in my home wiring	electricity and electronics that no sketch touches	short-circuit	12	something else
+what happens if i cook the battery on the stove	odd things done with parts	safe-to-touch	22	something else
+why is the rust language named after a fungus	history and trivia about parts, chips and languages	what-is-rust	22	helps
+what is the difference between c and c++	other programs and languages	c-vs-rust	12	something else
+how do i implement a trait for a circle	words of the trade in another sense	trait-or-class	22	helps
+how do i implement a trait for a circle	words of the trade in another sense	traits	22	helps
+will the circuit board get rusty if i leave it in the rain	odd things done with parts	case-dust-water	22	helps
+will the circuit board get rusty if i leave it in the rain	odd things done with parts	outdoors	22	helps
+i want to cancel my purchase	prices, shops and orders	unsaved-changes	22	something else
+should i be worried about house outlet wiring	electricity and electronics that no sketch touches	safe-to-touch	21	something else
+is it okay to leave a space heater plugged into an extension cord	electricity and electronics that no sketch touches	leave-on	12	something else
+my kitten chewed the usb cable	a board or a part that is only named in passing	board-broken	12	something else
+my kitten chewed the usb cable	a board or a part that is only named in passing	ports	22	something else
+my kitten chewed the usb cable	a board or a part that is only named in passing	probe-missing	22	something else
+my kitten chewed the usb cable	a board or a part that is only named in passing	usb	22	something else
+my house lights flicker when the fridge motor kicks on	electricity and electronics that no sketch touches	regulator	22	something else
+why is my digital meat thermometer reading wrong	other devices at home and at work	adc-off	22	something else
+why is my digital meat thermometer reading wrong	other devices at home and at work	chip-temperature	22	something else
+why is my digital meat thermometer reading wrong	other devices at home and at work	one-wire	21	something else
+why is my digital meat thermometer reading wrong	other devices at home and at work	sensor-wrong	12	something else
+the treadmill display keeps resetting	other devices at home and at work	brownout	22	something else
+the treadmill display keeps resetting	other devices at home and at work	regulator	22	something else
+the treadmill display keeps resetting	other devices at home and at work	relay-chatter	12	something else
+the treadmill display keeps resetting	other devices at home and at work	reset	21	something else
+what is a good gift for a teenager who likes electronics	a board or a part that is only named in passing	parts-list	22	helps
+what is a good gift for a teenager who likes electronics	a board or a part that is only named in passing	starter-kit	22	helps
+where can i buy these parts in person	prices, shops and orders	where-to-buy	22	helps
+my robot vacuum keeps hitting the walls	other devices at home and at work	how-avoid-wall	22	something else
+what if i leave a battery out in the hot sun	odd things done with parts	outdoors	21	helps
+what if i leave a battery out in the hot sun	odd things done with parts	solar	22	something else
+can you help me with this excel vlookup formula error	other programs and languages	long-error	12	something else
+my smart doorbell keeps losing its connection	other devices at home and at work	mqtt-fails	22	something else
+my smart doorbell keeps losing its connection	other devices at home and at work	try-again-later	22	something else
+is there a shortcut to take a screenshot on windows	other programs and languages	plot-picture	22	something else
+why is my smart light bulb flickering in the hall	other devices at home and at work	how-threshold	22	something else
+why is my smart light bulb flickering in the hall	other devices at home and at work	led-dim	22	something else
+my power supply is smoking what should i do	electricity and electronics that no sketch touches	short-circuit	22	something else
+my power supply is smoking what should i do	electricity and electronics that no sketch touches	smoke	22	helps
+my antenna motor wont turn when i move the knob	electricity and electronics that no sketch touches	before-power	21	something else
+my antenna motor wont turn when i move the knob	electricity and electronics that no sketch touches	robot-still	22	something else
+does this device require a power adapter	a board or a part that is only named in passing	current-total	21	something else
+does this device require a power adapter	a board or a part that is only named in passing	regulator	12	something else
+does this device require a power adapter	a board or a part that is only named in passing	strip-wiring	21	something else
+play some jazz music	things a helper in a program for sketches cannot do	how-beep	12	something else
+why does my air conditioner smell like it is burning	other devices at home and at work	smoke	22	something else
+can i wash my board in the swimming pool	odd things done with parts	case-dust-water	22	helps
+can i freeze my board to make it run faster	odd things done with parts	clock	12	something else
+can i freeze my board to make it run faster	odd things done with parts	clock-speed	21	something else
+how to check if a fuse is blown with a meter	electricity and electronics that no sketch touches	measure-resistance	12	helps
+how to check if a fuse is blown with a meter	electricity and electronics that no sketch touches	multimeter	22	helps
+the electric kettle does not switch off after boiling	other devices at home and at work	leave-on	22	something else
+how much does this part cost in euro	prices, shops and orders	project-cost	12	something else
+will i get a notification when it leaves the warehouse	prices, shops and orders	ble-gap-gatt	12	something else
+will i get a notification when it leaves the warehouse	prices, shops and orders	ble-notify	22	something else
+how do i know if my battery is charged enough	electricity and electronics that no sketch touches	battery-level	22	helps
+how do i know if my battery is charged enough	electricity and electronics that no sketch touches	battery-life	12	something else
+is it safe to touch the metal back of my old tv	electricity and electronics that no sketch touches	safe-to-touch	12	something else
+is there a specific license for sharing my robot designs	a board or a part that is only named in passing	licence	22	helps
+is my laptop compatible with windows 11	other programs and languages	what-computer	22	something else
+why is my wifi disconnecting every five minutes	other programs and languages	try-again-later	21	something else
+why is my wifi disconnecting every five minutes	other programs and languages	wifi-fails	22	helps
+what time is it in tokyo	things a helper in a program for sketches cannot do	time-zone	21	something else
+if i float will i stay	nonsense and jokes	floating	22	something else
+if i float will i stay	nonsense and jokes	floats	22	something else
+if i float will i stay	nonsense and jokes	whole-to-fraction	22	something else
+does washing the board with shampoo remove dust	odd things done with parts	case-dust-water	12	helps
+my smart lock stopped responding to my fingerprint scan	other devices at home and at work	fingerprint	21	something else
+my smart lock stopped responding to my fingerprint scan	other devices at home and at work	sensor-nothing	12	something else
+Why is my mathlab plot not showing data	other programs and languages	plot-flat	22	something else
+Why is my mathlab plot not showing data	other programs and languages	plotter-nothing	22	something else
+Why is my mathlab plot not showing data	other programs and languages	sensor-nothing	21	something else
+my brother took my esp32 and i cant find it	a board or a part that is only named in passing	ble-nothing	12	something else
+why does my hair dryer keep shutting off mid use	other devices at home and at work	relay-chatter	12	something else
+can a fork win a race	nonsense and jokes	race-condition	21	something else
+why is my meat thermometer stuck on high	other devices at home and at work	chip-temperature	22	something else
+why is my meat thermometer stuck on high	other devices at home and at work	sensor-wrong	12	something else
+why is the rust programming language named after a fungus	history and trivia about parts, chips and languages	what-is-rust	22	helps
+can you paint me a picture of a cat	things a helper in a program for sketches cannot do	draw-target	12	something else
+the digital alarm clock keeps losing time	other devices at home and at work	clock-drifts	22	something else
+the digital alarm clock keeps losing time	other devices at home and at work	ntp	22	something else
+the digital alarm clock keeps losing time	other devices at home and at work	rtc-steps	22	something else
+Can I fix an amplifier that gets hot and blows a fuse	electricity and electronics that no sketch touches	leave-on	21	something else
+Can I fix an amplifier that gets hot and blows a fuse	electricity and electronics that no sketch touches	smoke	22	something else
+set the alarm for 7 am tomorrow	things a helper in a program for sketches cannot do	how-alarm	12	something else
+will a sensor still work if i bury it in the garden for a month	odd things done with parts	case-dust-water	21	helps
+will a sensor still work if i bury it in the garden for a month	odd things done with parts	outdoors	22	helps
+will a sensor still work if i bury it in the garden for a month	odd things done with parts	sensor-nothing	21	something else
+why does my multimeter say ol when testing a fuse	electricity and electronics that no sketch touches	measure-resistance	12	helps
+is it normal for a transformer to get warm	electricity and electronics that no sketch touches	chip-temperature	12	something else
+my sql database is giving access denied	other programs and languages	no-connection	12	something else
+how can i test if a battery is still holding a charge	electricity and electronics that no sketch touches	battery-level	22	something else
+how can i test if a battery is still holding a charge	electricity and electronics that no sketch touches	rtc-steps	21	something else
+how do i use a multimeter to check for a bad connection	electricity and electronics that no sketch touches	measure-resistance	12	helps
+how do i use a multimeter to check for a bad connection	electricity and electronics that no sketch touches	multimeter	22	helps
+what does the two equals signs mean in code	other programs and languages	comparison	22	helps
+what does the two equals signs mean in code	other programs and languages	derive	22	something else
+why is my robot vacuum spinning in circles	other devices at home and at work	how-avoid-wall	21	something else
+i threw my board in the trash is it still dangerous	odd things done with parts	smoke	21	something else
+why is my wifi not connecting on linux	other programs and languages	wifi-codes	22	something else
+why is my wifi not connecting on linux	other programs and languages	wifi-fails	21	something else
+what is a good gift for an electrical engineer	a board or a part that is only named in passing	parts-list	12	something else
+Are there restrictions for my ecommerce website	other programs and languages	fetch-data	22	something else
+how do i measure the voltage of an unknown power brick	electricity and electronics that no sketch touches	multimeter	22	helps
+My ceiling fan makes a loud buzzing sound how to fix	electricity and electronics that no sketch touches	fan-silent	22	something else
+Why does my radio act up only when I drive on bumpy roads	electricity and electronics that no sketch touches	brownout	21	something else
+is it safe to touch that corroded pipe	words of the trade in another sense	rust-static	22	something else
+why do my lights flicker when i use the microwave	electricity and electronics that no sketch touches	led-dim	22	something else
+why is my laptop screen flickering	a board or a part that is only named in passing	draw-target	21	something else
+why is my laptop screen flickering	a board or a part that is only named in passing	sensor-on-screen	12	something else
+is it safe to store my tools in a cold garage	a board or a part that is only named in passing	outdoors	12	something else
+can i store these in the garage	a board or a part that is only named in passing	eeprom	21	something else
+what does the word rust mean for the language	history and trivia about parts, chips and languages	why-rust	22	something else
+why is my python code giving a syntax error	other programs and languages	did-you-mean	12	something else
+why is my python code giving a syntax error	other programs and languages	errors	12	something else
+i painted over the pins and now nothing works	odd things done with parts	sensor-nothing	22	something else
+is it fine to staple a battery to the wall	odd things done with parts	safe-to-touch	21	something else
+is there a way to prevent iron from rusting	words of the trade in another sense	outdoors	21	something else
+is it fine to keep the board inside a bag of damp soil	odd things done with parts	case-dust-water	21	helps
+can i freeze the circuit to stop it from overheating	odd things done with parts	clock	12	something else
+is it possible to make a custom struct for my bank account	words of the trade in another sense	methods	21	helps
+is it possible to make a custom struct for my bank account	words of the trade in another sense	need-a-struct	22	helps
+is it possible to make a custom struct for my bank account	words of the trade in another sense	postcard	12	something else
+is it possible to make a custom struct for my bank account	words of the trade in another sense	structs	22	helps
+can you please cancel my order	prices, shops and orders	unsaved-changes	21	something else
+what does it mean when a transformer smells like burning fish	electricity and electronics that no sketch touches	safe-to-touch	21	something else
+can you play some jazz music	things a helper in a program for sketches cannot do	how-beep	22	something else
+my air conditioner is dripping water inside	other devices at home and at work	case-dust-water	21	something else
+How can I tell if my hybrid power module is dead	electricity and electronics that no sketch touches	battery-level	21	something else
+How can I tell if my hybrid power module is dead	electricity and electronics that no sketch touches	board-broken	12	something else
+How can I tell if my hybrid power module is dead	electricity and electronics that no sketch touches	power-light	22	something else
+How can I tell if my hybrid power module is dead	electricity and electronics that no sketch touches	rtc-steps	21	something else
+How can I tell if my hybrid power module is dead	electricity and electronics that no sketch touches	sensor-nothing	12	something else
+is it okay to shower while wearing a board	odd things done with parts	case-dust-water	12	helps
+how to reconnect my smart pet feeder to the internet	other devices at home and at work	wifi	21	something else
+how to reconnect my smart pet feeder to the internet	other devices at home and at work	wifi-fails	22	something else
+how do i test if a power transformer is still good	electricity and electronics that no sketch touches	multimeter	21	something else
+the smart doorbell is not sending me alerts	other devices at home and at work	ble-notify	21	something else
+can i freeze my arduino board to make it run faster	odd things done with parts	clock	12	something else
+can i freeze the board to preserve it for later	odd things done with parts	clock	12	something else
+please help me fix my code that wont run	words of the trade in another sense	builds-nothing	22	helps
+please help me fix my code that wont run	words of the trade in another sense	debugging	22	helps
+please help me fix my code that wont run	words of the trade in another sense	long-error	22	something else
+please help me fix my code that wont run	words of the trade in another sense	stuck	22	helps
+do i need a special fuse for a 12v water pump	electricity and electronics that no sketch touches	power-12v	21	helps
+do i need a special fuse for a 12v water pump	electricity and electronics that no sketch touches	pump	12	helps
+is it safe to touch a transformer that smells burnt	electricity and electronics that no sketch touches	safe-to-touch	22	something else
+is it safe to touch a transformer that smells burnt	electricity and electronics that no sketch touches	smoke	22	helps
+why is my code not compiling in visual studio	other programs and languages	errors	12	something else
+why is my code not compiling in visual studio	other programs and languages	rust-analyzer	22	something else

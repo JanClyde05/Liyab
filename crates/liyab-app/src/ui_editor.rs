@@ -1668,6 +1668,7 @@ impl App {
         let font = theme::mono(11.5);
         let row_height = ui.fonts(|fonts| fonts.row_height(&font)) + 2.0;
         ui.spacing_mut().item_spacing.y = 2.0;
+        let whole = ui.available_rect_before_wrap();
         egui::ScrollArea::both()
             .id_salt("output")
             .auto_shrink([false, false])
@@ -1691,6 +1692,33 @@ impl App {
                     );
                 }
             });
+        // The whole log, to paste into a message or a file. It stands over the lines, beside
+        // where they scroll.
+        let spot = Rect::from_min_size(pos2(whole.right() - 44.0, whole.top()), vec2(28.0, 26.0));
+        self.places.insert("output.copy", spot);
+        let copy = ui.interact(spot, egui::Id::new("output-copy"), Sense::click());
+        let (fill, ink) = if copy.hovered() { (theme::PANEL_HOVER, theme::TEXT) } else { (theme::PANEL_RAISED, theme::TEXT_DIM) };
+        ui.painter().rect_filled(spot, theme::radius(7), fill);
+        icons::paint(ui.painter(), spot.shrink(7.0), Icon::Copy, ink);
+        if copy
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text("Copy all of it, to paste into a message or a file.")
+            .clicked()
+        {
+            self.copy_output(ui.ctx());
+        }
+    }
+
+    /// Copies every line of the Output tab.
+    pub(crate) fn copy_output(&mut self, ctx: &egui::Context) {
+        let lines: Vec<&str> = self.output.iter().map(|line| line.text.as_str()).collect();
+        let (count, text) = (lines.len(), lines.join("\n"));
+        if self.scripted {
+            self.copied = Some(text);
+        } else {
+            ctx.copy_text(text);
+        }
+        self.note(format!("The {count} lines of the output are copied. Paste them where you want them."));
     }
 
     fn problems_tab(&mut self, ui: &mut Ui) {
@@ -1787,250 +1815,6 @@ impl App {
             });
             self.side = crate::app::Side::Lia;
         }
-    }
-
-    fn serial_tab(&mut self, ui: &mut Ui) {
-        let open = self.monitor.is_some();
-        ui.horizontal(|ui| {
-            let label = if open {
-                "Close the monitor"
-            } else {
-                "Open the monitor"
-            };
-            if widgets::button(ui, Some(Icon::Plug), label, Look::Quiet, true).clicked() {
-                if open {
-                    self.monitor = None;
-                } else {
-                    self.open_monitor();
-                }
-            }
-            let state = match (&self.monitor, self.port.is_empty()) {
-                (Some(monitor), _) => {
-                    format!("Listening on {} at {} baud.", monitor.port, monitor.baud)
-                }
-                (None, true) => "No board is plugged in.".to_string(),
-                (None, false) => format!(
-                    "Shows what the board on {} writes with println!.",
-                    self.port
-                ),
-            };
-            // The row must not grow wider than the panel, because what is under it is laid
-            // out from the width of this row. The field and its button take their room
-            // first. The sentence gets the rest, and ends in "…" when that is not enough.
-            let gap = ui.spacing().item_spacing.x;
-            let field_width = if open {
-                (ui.available_width() * 0.38).clamp(110.0, 200.0)
-            } else {
-                0.0
-            };
-            let send_width = widgets::text_width(ui, "Send", theme::medium(12.5)) + 24.0;
-            let taken = if open {
-                field_width + send_width + 4.0 * gap
-            } else {
-                0.0
-            };
-            let room = ui.available_width() - taken;
-            if room >= 48.0 {
-                let galley =
-                    widgets::one_line(ui, &state, theme::body(12.0), theme::TEXT_DIM, room);
-                let (rect, _) = ui.allocate_exact_size(galley.size(), Sense::hover());
-                ui.painter().galley(rect.min, galley, theme::TEXT_DIM);
-            }
-            if open {
-                // A line typed here goes to the board when Enter or Send is pressed.
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let send =
-                        widgets::button(ui, None, "Send", Look::Quiet, !self.to_send.is_empty())
-                            .clicked();
-                    let field = ui.add(
-                        egui::TextEdit::singleline(&mut self.to_send)
-                            .desired_width(field_width)
-                            .hint_text("a line to send to the board"),
-                    );
-                    let entered =
-                        field.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
-                    if send || entered {
-                        self.send_typed();
-                    }
-                });
-            }
-        });
-        // No space is added under the row: in a window lower than 640 points the four
-        // points that stood here left room for two lines of what the board wrote, one
-        // point short of three.
-        let whole = ui.available_rect_before_wrap();
-        // Tools, Serial plotter gives the plot the wide part of the tab, and shows its
-        // frame before any number has come, so that it is seen where they will be drawn.
-        let wide = self.workspace.plot_wide;
-        let has_numbers = self.plotted.len() >= 2 || wide;
-        let plot_width = if wide {
-            (whole.width() * 0.66).max(160.0)
-        } else if has_numbers {
-            (whole.width() * 0.42).min(360.0)
-        } else {
-            0.0
-        };
-        let mut text_area = Rect::from_min_max(
-            whole.min,
-            pos2(
-                whole.right() - plot_width - if has_numbers { 12.0 } else { 0.0 },
-                whole.bottom(),
-            ),
-        );
-        let font = theme::mono(11.5);
-        let row_height = ui.fonts(|fonts| fonts.row_height(&font));
-        const ROW_GAP: f32 = 2.0;
-        if !self.heard.is_empty() {
-            // The newest line stands at the foot. The room above it is cut to whole
-            // lines, so the oldest line that shows is never half a line.
-            let pitch = row_height + ROW_GAP;
-            let fit = ((text_area.height() + ROW_GAP) / pitch).floor().max(1.0);
-            text_area.min.y = text_area.max.y - (fit * pitch - ROW_GAP).min(text_area.height());
-        }
-        let mut text_ui = ui.new_child(egui::UiBuilder::new().max_rect(text_area));
-        if self.heard.is_empty() {
-            widgets::words(&mut text_ui, "Nothing has arrived yet. A program says something with println!, as the Hello example does.", theme::body(12.5), theme::TEXT_FAINT);
-        } else {
-            text_ui.spacing_mut().item_spacing.y = ROW_GAP;
-            egui::ScrollArea::both()
-                .id_salt("serial")
-                .auto_shrink([false, false])
-                // A list that scrolls is never made lower than 64 points unless it is told
-                // otherwise, and takes them whether they are there or not. In a window
-                // lower than 640 points this one has fewer: it reached under the bar at
-                // the foot of the window, and the line the board wrote last stood there,
-                // where nobody saw it.
-                .min_scrolled_height(0.0)
-                .stick_to_bottom(true)
-                .show_rows(&mut text_ui, row_height, self.heard.len(), |ui, rows| {
-                    for index in rows {
-                        let line = &self.heard[index];
-                        // What the chip said while it started is not the program's: it
-                        // stands back.
-                        let ink = if liyab_core::ports::is_start_up_note(line) {
-                            theme::TEXT_DIM
-                        } else {
-                            theme::TEXT
-                        };
-                        ui.add(
-                            egui::Label::new(
-                                egui::RichText::new(line).font(font.clone()).color(ink),
-                            )
-                            .extend(),
-                        );
-                    }
-                });
-        }
-        if has_numbers {
-            let plot = Rect::from_min_max(pos2(whole.right() - plot_width, whole.top()), whole.max);
-            self.plot(ui, plot);
-        }
-    }
-
-    /// Draws the numbers the board sent as lines over time: one line a number in a row,
-    /// with its name and its newest value above, so it is plain which line is which.
-    fn plot(&self, ui: &Ui, rect: Rect) {
-        let painter = ui.painter().with_clip_rect(rect);
-        painter.rect_filled(rect, theme::radius(8), theme::CANVAS);
-        if self.plotted.len() < 2 {
-            // The plotter was asked for before any number came: it says what it draws.
-            icons::paint(
-                &painter,
-                Rect::from_center_size(rect.center() - vec2(0.0, 26.0), vec2(22.0, 22.0)),
-                Icon::Pulse,
-                theme::TEXT_FAINT,
-            );
-            let words = ui.fonts(|fonts| {
-                fonts.layout(
-                    "The plotter draws the numbers the board writes, as lines over time. A line such as t=24.5 h=61 gives two lines, named t and h.".to_owned(),
-                    theme::body(11.5),
-                    theme::TEXT_DIM,
-                    (rect.width() - 40.0).clamp(80.0, 380.0),
-                )
-            });
-            painter.galley(
-                pos2(rect.center().x - words.size().x / 2.0, rect.center().y - 8.0),
-                words,
-                theme::TEXT_DIM,
-            );
-            return;
-        }
-        let all: Vec<f64> = self.plotted.iter().flatten().copied().collect();
-        let low = all.iter().copied().fold(f64::INFINITY, f64::min);
-        let high = all.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-        let span = if (high - low).abs() < 1e-9 {
-            1.0
-        } else {
-            high - low
-        };
-        let colours = [theme::EMBER, theme::BLUE, theme::GREEN, theme::VIOLET];
-        let series = self
-            .plotted
-            .iter()
-            .map(Vec::len)
-            .max()
-            .unwrap_or(0)
-            .min(colours.len());
-
-        let newest = self.plotted.back();
-        let font = theme::mono(10.5);
-        let mut x = rect.left() + 10.0;
-        let legend = rect.top() + 12.0;
-        for (which, colour) in colours.iter().enumerate().take(series) {
-            let name = match self.plot_names.get(which) {
-                Some(name) if !name.is_empty() => name.clone(),
-                _ => format!("{}", which + 1),
-            };
-            let value = newest
-                .and_then(|row| row.get(which))
-                .map(|value| format!(" {value}"))
-                .unwrap_or_default();
-            let words = format!("{name}{value}");
-            painter.circle_filled(pos2(x + 3.0, legend), 3.0, *colour);
-            painter.text(
-                pos2(x + 10.0, legend),
-                Align2::LEFT_CENTER,
-                &words,
-                font.clone(),
-                theme::TEXT_DIM,
-            );
-            x += 10.0 + widgets::text_width(ui, &words, font.clone()) + 12.0;
-        }
-
-        // The lines, with the top and the bottom of what is drawn at their right.
-        let inner = Rect::from_min_max(
-            pos2(rect.left() + 10.0, rect.top() + 28.0),
-            pos2(rect.right() - 44.0, rect.bottom() - 10.0),
-        );
-        let count = self.plotted.len().max(2) as f32;
-        for (which, colour) in colours.iter().enumerate().take(series) {
-            let points: Vec<Pos2> = self
-                .plotted
-                .iter()
-                .enumerate()
-                .filter_map(|(index, row)| row.get(which).map(|value| (index, value)))
-                .map(|(index, value)| {
-                    let x = inner.left() + inner.width() * index as f32 / (count - 1.0);
-                    let y = inner.bottom() - inner.height() * ((value - low) / span) as f32;
-                    pos2(x, y)
-                })
-                .collect();
-            painter.add(Shape::line(points, Stroke::new(1.6, *colour)));
-        }
-        painter.text(
-            pos2(rect.right() - 8.0, inner.top()),
-            Align2::RIGHT_CENTER,
-            format!("{high:.1}"),
-            font.clone(),
-            theme::TEXT_FAINT,
-        );
-        painter.text(
-            pos2(rect.right() - 8.0, inner.bottom()),
-            Align2::RIGHT_CENTER,
-            format!("{low:.1}"),
-            font,
-            theme::TEXT_FAINT,
-        );
     }
 }
 

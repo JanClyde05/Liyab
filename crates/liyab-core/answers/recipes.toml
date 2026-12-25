@@ -18,11 +18,13 @@
 [[note]]
 id = "how-light-on"
 title = "Switching the light of the board"
-ask = "turn on the led|turn the led on|switch on the light|switch the led on|turn off the led|switch the light off|make the led light up|how to light the led|turn led on and off|turn the light off|switch an led on and off|turn an led on and off with a microcontroller"
+ask = "turn on the led|turn the led on|switch on the light|switch the led on|turn off the led|switch the light off|make the led light up|how to light the led|turn led on and off|turn the light off|switch an led on and off|turn an led on and off with a microcontroller|led on|turn led on|light the led|light up the led|put the led on"
 points = [
     "How do I turn on the LED on my board?",
     "How do I switch the board's light on and off?",
     "How do I toggle the LED?",
+    "How do I turn on the LED?",
+    "How do I light up the LED?",
 ]
 say = "The light on the board is board dot led. Tell it on to light it, off to put it out, and toggle to change it to the other of the two. It is the same on every board, whichever pin the light is on and whichever level lights it: the libraries know both."
 more = '''
@@ -822,7 +824,7 @@ see = ["variables", "mutability", "how-print-value"]
 [[note]]
 id = "how-rainbow"
 title = "Going through the colors"
-ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow|rgb animation|color animation"
+ask = "rainbow|cycle through colors|rainbow on the neopixel|change color every second|color wheel|loop through colors|one color after another|make the neopixel rainbow|rgb animation|color animation|rainbow effect|make the lamps change color one by one|all lights change color together"
 points = [
     "How do I cycle through colors?",
     "How do I make a rainbow on an RGB LED?",
@@ -1048,6 +1050,7 @@ points = [
     "How do I print a number in hexadecimal, binary or octal?",
     "What do dec, hex, bin and oct do?",
     "How do I print a number in all four bases?",
+    "How do I print all four bases?",
 ]
 say = "These four words change how a number prints. They do not change the number. Try forty two, then change it to fifteen. In hexadecimal, fifteen takes just one digit, the letter F."
 more = '''

@@ -304,6 +304,13 @@ pub struct Blocked {
     pub is_the_board: bool,
 }
 
+/// A question to Lia whose answer is not there yet. Her two networks read the question and up to four
+/// notes for it, a fifth of a second on a quick computer and about one on a slow one, so that is done
+/// beside the window, which goes on moving.
+struct Pondering {
+    answer: std::sync::mpsc::Receiver<liyab_core::tutor::Answer>,
+}
+
 /// What Lia explains about the last failure.
 pub struct Trouble {
     /// The error itself, when it is one of the compiler's with a place.
@@ -452,11 +459,13 @@ pub struct App {
     /// Whether the monitor was open when the upload that is running began.
     monitor_was_open: bool,
     pub heard: VecDeque<String>,
+    /// The time of day at which each of those lines came, as the clock of this computer read.
+    pub heard_at: VecDeque<String>,
+    /// How the Serial tab shows them: held still, with the times, each name on its own scale.
+    pub serial: crate::ui_serial::Shown,
     pub to_send: String,
-    /// The numbers the board sent, a row of them a line, for the plot.
-    pub plotted: VecDeque<Vec<f64>>,
-    /// The name each of those numbers came with in the newest row: "t", "h".
-    pub plot_names: Vec<String>,
+    /// The numbers the board sent, by their names, for the plot.
+    pub plotted: crate::ui_serial::Plotted,
 
     /// A message for the bar at the bottom that passes after a while.
     pub notice: Option<(String, f64)>,
@@ -464,6 +473,8 @@ pub struct App {
     pub places: HashMap<&'static str, egui::Rect>,
     /// How many questions Lia has been asked in this run.
     pub asks: u32,
+    /// The question whose answer is being worked out beside the window.
+    pondering: Option<Pondering>,
     /// A script asked for the list of ports to be opened, for a picture of it.
     pub open_port_list: bool,
     /// The menus at the top: which is open, and what a script or a lesson asked of them.
@@ -664,12 +675,14 @@ impl App {
             studio: Studio::new(show_intro),
             monitor: None,
             heard: VecDeque::new(),
+            heard_at: VecDeque::new(),
+            serial: Default::default(),
             to_send: String::new(),
-            plotted: VecDeque::new(),
-            plot_names: Vec::new(),
+            plotted: Default::default(),
             notice: None,
             places: HashMap::new(),
             asks: 0,
+            pondering: None,
             monitor_again: None,
             monitor_tried: 0.0,
             monitor_was_open: false,
@@ -2154,9 +2167,7 @@ impl App {
         }
         match Monitor::open(&self.port, 115_200) {
             Ok(monitor) => {
-                self.heard.clear();
-                self.plotted.clear();
-                self.plot_names.clear();
+                self.clear_serial();
                 self.monitor = Some(monitor);
                 // Headphones on: she listens with the student.
                 let now = self.now();
@@ -2176,28 +2187,8 @@ impl App {
         if let Some(monitor) = &self.monitor {
             monitor.send(&format!("{}\n", self.to_send));
         }
-        self.heard.push_back(format!("> {}", self.to_send));
+        self.keep_line(format!("> {}", self.to_send));
         self.to_send.clear();
-    }
-
-    /// Takes a line a board sent: keeps it to show, and its numbers to plot.
-    pub fn hear(&mut self, line: String) {
-        let readings = ports::readings(&line);
-        if !readings.is_empty() {
-            self.plot_names = readings
-                .iter()
-                .map(|reading| reading.name.clone())
-                .collect();
-            self.plotted
-                .push_back(readings.iter().map(|reading| reading.value).collect());
-            if self.plotted.len() > 240 {
-                self.plotted.pop_front();
-            }
-        }
-        self.heard.push_back(line);
-        if self.heard.len() > 2000 {
-            self.heard.pop_front();
-        }
     }
 
     /// Opens the monitor again after an upload, when it was open before it. The port of
@@ -2225,9 +2216,7 @@ impl App {
             return;
         }
         if let Ok(monitor) = Monitor::open(&self.port, 115_200) {
-            self.heard.clear();
-            self.plotted.clear();
-            self.plot_names.clear();
+            self.clear_serial();
             self.monitor = Some(monitor);
             self.monitor_again = None;
         }
@@ -2624,6 +2613,7 @@ impl App {
     // ----- Lia -----
 
     pub(crate) fn start_fresh(&mut self) {
+        self.pondering = None;
         self.studio.cancel();
         self.studio.reply = None;
         self.studio.asked.clear();
@@ -2659,19 +2649,59 @@ impl App {
         } else {
             None
         };
-        let reply = step_answer.unwrap_or_else(|| {
-            tutor::ask_next(
-                &self.studio.asked,
-                Context {
-                    board: self.board,
-                    source: &self.buffer.text,
-                    help: current.and_then(|t| t.help.as_ref()),
-                    problem: current.and_then(|t| t.diagnostic.as_ref()),
-                    lesson: self.lesson.as_ref().map(|run| (run.lesson, run.step)),
-                },
-                self.studio.reply.as_ref(),
-            )
+        if let Some(reply) = step_answer {
+            self.pondering = None;
+            self.give_an_answer(reply);
+            return;
+        }
+        // What she looks at is as it was when the question was asked, whatever is typed meanwhile.
+        let question = self.studio.asked.clone();
+        let source = self.buffer.text.clone();
+        let help = current.and_then(|trouble| trouble.help.clone());
+        let problem = current.and_then(|trouble| trouble.diagnostic.clone());
+        let lesson = self.lesson.as_ref().map(|run| (run.lesson, run.step));
+        let board = self.board;
+        let last = self.studio.reply.take();
+        let (send, answer) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let context = Context {
+                board,
+                source: &source,
+                help: help.as_ref(),
+                problem: problem.as_ref(),
+                lesson,
+            };
+            // Nobody waits for it any more when another question was asked meanwhile.
+            let _ = send.send(tutor::ask_next(&question, context, last.as_ref()));
         });
+        self.pondering = Some(Pondering { answer });
+        self.side = Side::Ask;
+        self.studio.cancel();
+        self.studio.reset_caption();
+        self.studio.ponder(self.now());
+    }
+
+    /// Takes the answer that was worked out beside the window, as soon as it is there.
+    fn hear_answer(&mut self, ctx: &egui::Context) {
+        use std::sync::mpsc::TryRecvError;
+        let Some(pondering) = &self.pondering else {
+            return;
+        };
+        let reply = match pondering.answer.try_recv() {
+            Ok(reply) => reply,
+            Err(TryRecvError::Empty) => {
+                ctx.request_repaint_after(std::time::Duration::from_millis(16));
+                return;
+            }
+            // Working it out went wrong. The window lives, and she says so.
+            Err(TryRecvError::Disconnected) => liyab_core::tutor::lost_the_thread(),
+        };
+        self.pondering = None;
+        // A lesson was opened meanwhile, or another sketch: nobody wants to hear it any more.
+        if !self.studio.ponders() {
+            self.studio.asked.clear();
+            return;
+        }
         // What she had no note for is written down on this computer, and nowhere else,
         // so that whoever looks after her notes can see what is missing.
         if reply.manner == liyab_core::answers::Manner::Unknown && !self.scripted {
@@ -2690,8 +2720,8 @@ impl App {
     }
 
     /// She thinks for a moment, and then says it: in her voice when the sound is on, and with
-    /// movements that suit what it is about. A run worked by a script hears nothing, and waits only
-    /// as long as the script says.
+    /// movements that suit what it is about. The time it took to work it out counts as thinking. A run
+    /// worked by a script hears nothing, and waits only as long as the script says.
     fn give_an_answer(&mut self, reply: liyab_core::tutor::Answer) {
         let now = self.now();
         let recorded = reply
@@ -2711,7 +2741,9 @@ impl App {
             THINKS_FOR
         };
         self.side = Side::Ask;
-        self.studio.cancel();
+        if !self.studio.ponders() {
+            self.studio.cancel();
+        }
         self.studio.reset_caption();
         self.studio
             .answer(reply.manner, recorded.filter(|_| heard), seconds, thinks_for, now);
@@ -2974,6 +3006,7 @@ impl App {
                 || (self.waiting_for_build && self.building())
                 || (self.waiting_for_ready && self.getting_ready())
                 || (self.waiting_for_format && (self.tidying.is_some() || !self.edits.is_empty()))
+                || self.pondering.is_some()
             {
                 break;
             }
@@ -3419,6 +3452,24 @@ impl App {
                 }
             }
             Command::Hear(line) => self.hear(line),
+            Command::CopyOutput => self.copy_output(ctx),
+            Command::Serial(what) => match what.as_str() {
+                "hold" | "go" => {
+                    if self.serial.held.is_some() != (what == "hold") {
+                        self.hold_serial();
+                    }
+                }
+                // Said twice they stay on: a step of a lesson may be shown again.
+                "times" | "times off" => self.serial.times = what == "times",
+                "scale" | "scale off" => self.serial.own_scale = what == "scale",
+                "clear" => self.clear_serial(),
+                save => {
+                    let path = std::path::PathBuf::from(save.trim_start_matches("save").trim());
+                    if let Err(error) = self.write_serial(&path) {
+                        self.warn(error);
+                    }
+                }
+            },
             Command::Lock(name) => {
                 // The list of ports is read afresh: a script may come before the first look.
                 self.ports = ports::list();
@@ -3637,14 +3688,7 @@ impl App {
                 None => "no cursor".to_string(),
             },
             // What the serial monitor has heard, and whether it is listening.
-            "serial" => format!(
-                "{}\n{}",
-                match &self.monitor {
-                    Some(monitor) => format!("listening on {}", monitor.port),
-                    None => "not listening".to_string(),
-                },
-                self.heard.iter().map(String::as_str).collect::<Vec<_>>().join("\n")
-            ),
+            "serial" => self.serial_says(),
             // The lesson that is open: which, the step it is at, and whether what the
             // step asks of the student has been done.
             "lesson" => match &self.lesson {
@@ -4046,6 +4090,7 @@ impl eframe::App for App {
         self.hear_job();
         self.hear_ready();
         self.hear_monitor();
+        self.hear_answer(ctx);
         self.data_keep(ctx);
         crate::aside::still_behind();
         // While a program is copied onto a board that shows up as a drive, Windows is

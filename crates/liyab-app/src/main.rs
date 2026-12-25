@@ -76,6 +76,7 @@ mod ui_lia;
 mod ui_offer;
 mod ui_peek;
 mod ui_ready;
+mod ui_serial;
 mod voice;
 mod widgets;
 
@@ -223,6 +224,10 @@ fn parse_args() -> (Args, Window) {
                 // without weighing what the question means, as before Round 16.
                 if !liyab_core::tutor::gate_at_work() {
                     println!("Lia's encoder is not in this program. With lia-sense.bin beside it, she weighs what a question means.");
+                }
+                // Or without the second network, which reads a question together with a note.
+                if !liyab_core::tutor::judge_at_work() {
+                    println!("Lia's judge is not in this program. With lia-check.bin beside it, she reads a note with the question before she says it.");
                 }
                 std::process::exit(0);
             }

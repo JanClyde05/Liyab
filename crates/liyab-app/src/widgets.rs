@@ -199,12 +199,21 @@ impl<'a> MenuLine<'a> {
 pub const MENU_LINE: f32 = 27.0;
 
 /// One of a few things to choose from: a row across, with a picture on a tile, its words over as
-/// many lines as they need, and an arrow that says it leads somewhere.
-pub fn pick_row(ui: &mut Ui, icon: Icon, tint: Color32, text: &str) -> Response {
+/// many lines as they need, and an arrow that says it leads somewhere. `begins` is how the thing
+/// itself begins: it stands under its name in small letters, over two lines at the most.
+pub fn pick_row(ui: &mut Ui, icon: Icon, tint: Color32, text: &str, begins: &str) -> Response {
     const LEFT: f32 = 40.0;
+    const BETWEEN: f32 = 2.0;
     let width = ui.available_width();
-    let galley = ui.fonts(|fonts| fonts.layout(text.to_owned(), theme::medium(12.5), theme::TEXT, (width - LEFT - 26.0).max(40.0)));
-    let (rect, response) = ui.allocate_exact_size(vec2(width, (galley.size().y + 16.0).max(36.0)), Sense::click());
+    let room = (width - LEFT - 26.0).max(40.0);
+    let galley = ui.fonts(|fonts| fonts.layout(text.to_owned(), theme::medium(12.5), theme::TEXT, room));
+    let under = (!begins.is_empty()).then(|| {
+        let mut job = egui::text::LayoutJob::simple(begins.to_owned(), theme::body(11.5), theme::TEXT_DIM, room);
+        job.wrap.max_rows = 2;
+        ui.fonts(|fonts| fonts.layout_job(job))
+    });
+    let high = galley.size().y + under.as_ref().map_or(0.0, |under| under.size().y + BETWEEN);
+    let (rect, response) = ui.allocate_exact_size(vec2(width, (high + 16.0).max(36.0)), Sense::click());
     if ui.is_rect_visible(rect) {
         let hot = ui.ctx().animate_bool_with_time(response.id.with("hot"), response.hovered(), 0.1);
         let painter = ui.painter();
@@ -214,7 +223,12 @@ pub fn pick_row(ui: &mut Ui, icon: Icon, tint: Color32, text: &str) -> Response 
         let tile = Rect::from_center_size(pos2(rect.left() + 20.0, rect.center().y), vec2(24.0, 24.0));
         painter.rect_filled(tile, theme::radius(7), theme::with_alpha(tint, 0.13 + 0.07 * hot));
         icons::paint(painter, tile.shrink(6.0), icon, tint);
-        painter.galley(pos2(rect.left() + LEFT, rect.center().y - galley.size().y / 2.0), galley, theme::TEXT);
+        let top = rect.center().y - high / 2.0;
+        let below = top + galley.size().y + BETWEEN;
+        painter.galley(pos2(rect.left() + LEFT, top), galley, theme::TEXT);
+        if let Some(under) = under {
+            painter.galley(pos2(rect.left() + LEFT, below), under, theme::TEXT_DIM);
+        }
         icons::paint(
             painter,
             Rect::from_center_size(pos2(rect.right() - 13.0 + 2.0 * hot, rect.center().y), vec2(11.0, 11.0)),
@@ -223,6 +237,28 @@ pub fn pick_row(ui: &mut Ui, icon: Icon, tint: Color32, text: &str) -> Response 
         );
     }
     response.on_hover_cursor(CursorIcon::PointingHand)
+}
+
+/// What a row of the panel at the right leads to, told at the left of the panel once the pointer rests on the row.
+/// Told under the pointer, as egui does it, it lay over the rows below, which the pointer goes to next.
+pub fn tell_beside(ui: &Ui, row: &Response, text: &str) {
+    const WIDE: f32 = 340.0;
+    const BETWEEN: f32 = 34.0;
+    if text.is_empty() || !row.hovered() {
+        return;
+    }
+    let rested = ui.input(|input| input.pointer.time_since_last_movement());
+    let wait = ui.style().interaction.tooltip_delay;
+    if rested < wait {
+        ui.ctx().request_repaint_after(std::time::Duration::from_secs_f32(wait - rested));
+        return;
+    }
+    let left = row.rect.left() - WIDE - BETWEEN;
+    let at = pos2(left.max(8.0), row.rect.top() - 4.0);
+    egui::show_tooltip_at(ui.ctx(), ui.layer_id(), row.id.with("beside"), at, |ui| {
+        ui.set_max_width(WIDE);
+        ui.label(text);
+    });
 }
 
 pub fn menu_line(ui: &mut Ui, line: MenuLine<'_>) -> Response {

@@ -58,3 +58,60 @@ final	electronics	42784	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079f
 # rubric, one developer. Regression cases, not evidence.
 final	arduino	4458	62382b93e4104c685d93449e34743f2ced1eb6b33bb0b804ec31ad929fd1edf3	helpful	helpful	Power for the board
 final	electronics	1092	41c0f7ae42f6b793895bce1b02c561bb85bf36d790dcc610417ed6d33350adad	helpful	helpful	What a microcontroller is
+# Rounds 20 and 21: every note is weighed, and she has three replies (docs/research/31-lia-weighs-the-signs.md and
+# 32-what-people-ask.md; the program of 26 December 2026). A question back, a stop and a lesson that is named are
+# stops: something to press is offered, and nothing is claimed. The notes were graded again by reading with the Round 11
+# rubric, one developer. Regression cases, not evidence.
+dev	arduino	5291	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	electronics	3734	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	electronics	221894	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	364809	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	arduino	79793	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	12587	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	113	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	134192	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	electronics	24748	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	61496	8d2d9691def532b78cbf01066d98a738412a6024d9bd1ad55705e1d232519e75	stop	off-target	Waiting for two things: join and select
+final	arduino	86702	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	26289	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+final	arduino	76897	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	19535	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+dev	electronics	370885	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	33798	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+final	electronics	30370	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	429595	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	246	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+dev	arduino	93519	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	93179	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+dev	arduino	69456	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	electronics	12312	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+dev	arduino	40041	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	28805	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	55816	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	286949	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	447940	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	80546	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+final	electronics	178084	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	arduino	21340	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	helpful	stop	Which of these do you mean?
+final	electronics	652705	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	38355	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	170310	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	17237	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	18745	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	411383	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	39229	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	39979	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	415559	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	46602	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	electronics	102050	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?
+final	arduino	84645	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	391998	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?
+final	arduino	61	85252f4a9ffe4f3cb8d913d284dc412de1e784c6384859390d804d59e85684f3	stop	helpful	Debug: a board in the window
+final	arduino	13292	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	816	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	348	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	286	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?
+final	arduino	1013	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	682	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	296	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	electronics	3027	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?

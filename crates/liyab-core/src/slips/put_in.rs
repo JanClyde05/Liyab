@@ -66,10 +66,14 @@ pub fn lines_put_in(sketch: &str, line: usize, lines: &str) -> PutIn {
     PutIn { text: whole.concat(), after, under: under.len(), above: above.len() }
 }
 
-/// How many of the first lines make what the rest uses: `let` on one line each, with the remarks and
-/// the empty lines between them.
+/// How many of the first lines make what the rest uses: `let` or `const` on one line each, with the
+/// remarks behind them, and the remarks and the empty lines between them.
 fn first_made(block: &[&str]) -> usize {
-    let is_made = |line: &str| line.starts_with("let ") && line.trim_end().ends_with(';');
+    let is_whole = |line: &str| line.trim_end().ends_with(';');
+    let is_made = |line: &str| {
+        (line.starts_with("let ") || line.starts_with("const "))
+            && (is_whole(line) || line.rsplit_once("//").is_some_and(|(code, _)| is_whole(code)))
+    };
     let is_beside = |line: &str| line.trim().is_empty() || line.starts_with("//");
     let long = block.iter().take_while(|line| is_made(line) || is_beside(line)).count();
     // A remark behind the last of them belongs to what follows.
@@ -102,6 +106,9 @@ mod tests {
         assert!(done.text[..done.after].ends_with("lamp.off();"));
         // On the line of the loop itself, they stand in it too.
         assert_eq!(lines_put_in(FRAME, 12, lines).above, 2);
+        // A pin that gets a name first goes above with the part that wants the name.
+        let named = "const PUMP: u8 = PIN_A;  // or a number\n\nlet mut pump = board.output(PUMP);\npump.high();";
+        assert_eq!((lines_put_in(FRAME, 13, named).above, lines_put_in(FRAME, 13, named).under), (3, 1));
         // Above the loop all of it stays together.
         let once = lines_put_in(FRAME, 10, lines);
         assert_eq!((once.above, once.under), (0, 5));

@@ -1,8 +1,8 @@
 id = "the-serial-monitor"
 title = "The serial monitor: the board talks"
 shelf = "window"
-minutes = 6
-about = "Where the words of a board arrive, how numbers in them become a graph, and why only one program can listen to a port."
+minutes = 8
+about = "Where the words of a board arrive, how numbers in them become a graph, how to hold them still and keep them, and why only one program can listen to a port."
 sources = ["Arduino IDE 2: the Serial Monitor and the Serial Plotter (docs.arduino.cc)", "Discovery: the serial port", "docs/LEARNED.md, entry 9: the plot drew a sentence"]
 families = ["any"]
 
@@ -33,6 +33,31 @@ show = "serial"
 [[step]]
 say = "While the monitor is open there is a box to type a line into. The line is sent to the board, for a program that listens."
 show = "serial"
+
+[[step]]
+say = "As soon as a line has come, four small buttons stand in this row. The first holds the lines still, so that you can read them while the board goes on writing. What comes in the meantime is kept."
+show = "serial.hold"
+act = "tab serial\nhear t=24.9 h=60\nserial hold\nhear t=25.3 h=58\nhear t=25.9 h=57"
+
+[[step]]
+say = "The clock puts the time of day before each line, the time at which it came. So you see how far apart two readings are, or when something went wrong."
+show = "serial.times"
+act = "tab serial\nserial go\nhear t=25.4 h=58\nserial times"
+
+[[step]]
+say = "The third button writes it all into a file. Give the file a name that ends in dot C S V, and the numbers go in as a table, which a spreadsheet opens."
+show = "serial.save"
+act = "tab serial\nhear t=25.1 h=59"
+
+[[step]]
+say = "And the bin clears the lines and the graph. The board does not notice."
+show = "serial.clear"
+act = "tab serial\nhear t=25.0 h=59\nserial clear"
+
+[[step]]
+say = "Here a temperature stands beside an air pressure of a thousand. On one scale the temperature looks flat. This button in the graph gives each name a scale of its own."
+show = "plot.scale"
+act = "tab serial\nhear t=24.5 p=1013\nhear t=24.9 p=1012\nhear t=25.6 p=1012\nhear t=26.1 p=1011\nserial scale"
 
 [[step]]
 say = "What a board prints is the first tool for finding out what a program really does. The lesson called The chip talks back shows how to print."

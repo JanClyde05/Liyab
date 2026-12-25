@@ -1,5 +1,6 @@
 //! Round 20: questions in Taglish, the mix of Tagalog and English in which students in the
-//! Philippines write to each other, and so to Lia.
+//! Philippines write to each other, and so to Lia. Round 21: and in Bisaya, as students in Mindanao
+//! and the Visayas do, from Butuan to Cebu.
 //!
 //! "paano i-connect yung servo sa board" asks what "how do I connect the servo to the board" asks.
 //! Her notes are English, and so are the words of the subject: servo, pin, blink, error. What is
@@ -9,7 +10,8 @@
 //! such a sentence it is one more word of Tagalog and says nothing to a note.
 //!
 //! The words come from 991 questions a language model wrote the way a Filipino student texts, the
-//! most frequent first, and from what belongs beside them.
+//! most frequent first, and from what belongs beside them; those of Bisaya from 1,344 more, each with
+//! its meaning in English beside it.
 
 use super::{is_english, model, stem, Model};
 use std::borrow::Cow;
@@ -221,6 +223,201 @@ distance: agwat
 : mag nag naka pinaka maka ma yung 'yung ung 'ung ang ng nang sa na ba po opo ay si sina mga naman namang nga pala daw raw din rin pa muna sana talaga ho eh ko mo ako akong ka kang ikaw siya niya nya sya kami tayo namin natin nila sila kanila kanya aking akin iyo inyo ito itong nitong nito eto 'to tong yan 'yan yang yun 'yun yon yong iyon iyan yaon nyan niyan nun niyon noon nung noong dito diyan dyan doon dun roon rito may mayroon meron merong nasa parang para-para kahit kahit-ano sarili ganun ganito ganoon ganyan ganitong halip kay kina kong mong dapat-ba mismo mismong talagang agad siguro baka
 : boss sir maam ma'am mam idol paps lods lodi kuya ate bro pre tol master-po guys pogi newbie";
 
+/// The same for Bisaya. What is not in here is looked up among the words of Tagalog: the two share many,
+/// and give some another meaning, such as `palit`, to buy here and to change there.
+const BISAYA: &str = "\
+how: unsaon unsaun unsaonon giunsa gi-unsa ginaunsa giunsang unsaa
+what: unsa unsay unsang unsas nsa usa'y
+why: ngano nganong nganu nganung ngnong ngano'ng nano nanong naunsa nauunsa
+when: kanus-a kanusa inig kanus-ang
+where: asa asang hain diin aha
+who: kinsa kinsay
+how many: pila pilay tagpila
+if: kung kon og-kon kng
+not: dili dli di dile wa
+no: wala walay wla wlay waay
+do not: ayaw ayaw'g bawal
+can: pwede puyde puwede pwde pwd puydi mahimo mahimong pde
+need: kinahanglan kinahanglana kinahanglanon kailangan kilangan kinahanglang
+should: dapat dpat angay
+want: gusto ganahan gustong
+use: gamit gamiton gamita mogamit mugamit gigamit paggamit naggamit gamitan magamit nagamit gina-gamit pagamit
+work: gana mugana mogana migana nigana mugna nagana gagana andar moandar muandar niandar miandar nag-andar paandaron paandara umandar
+run: dagan modagan mudagan nagdagan padagan padaganon padagana mapadagan
+do: buhat buhaton buhata mobuhat mubuhat gibuhat magbuhat pagbuhat
+make: himo himoon himuon himoa mohimo muhimo gihimo maghimo paghimo mahimo'g
+get: kuha kuhaon kuhaa makuha mokuha mukuha pagkuha nakuha
+see: makita makit-an makitan makit-e nakita kita tan-aw tan-awon tan-awa motan-aw makakita makit-ang
+find: pangita pangitaon pangitaa mangita makapangita
+shows: mugawas mogawas migawas nigawas gipakita ipakita pakita nagpakita mopakita mupakita makapakita
+happens: mahitabo nahitabo mahinabo nahinabo nangyari
+read: basa basahon basaha mabasa mobasa mubasa pagbasa mabasahan
+write: sulat isulat sulatan sulata magsulat mosulat pagsulat
+put: butang ibutang butangan butangi gibutang magbutang pagbutang isaksak i-saksak saksak
+connect: sumpay isumpay sumpayon nakasumpay magsumpay pagsumpay ikonek ikonekta ikonekt konekta konek
+remove: tangtang tangtangon tangtanga kuhaan natangtang pagtangtang
+change: ilis ilisan ilisi mailisan pag-ilis usba usbon usbi mausab giusab pag-usab bag-ohon musaka-usab
+turn off: palong palonga palongon mapalong mopalong mupalong napalong mapawong pawong pawnga
+light: suga siga mosiga musiga misiga nisiga masiga pasigaon pasigaa
+light bulb: bombilya
+press: pislit pislita pisliton napislit pagpislit pindot pindota pindoton napindot hikapon
+turn: tuyok motuyok mutuyok nagtuyok patuyokon pagtuyok
+move: lihok molihok mulihok milihok nilihok naglihok palihokon
+send: padala ipadala mopadala mupadala magpadala napadala
+receive: dawat madawat modawat mudawat nadawat makadawat
+stop: hunong mohunong muhunong mihunong nihunong pahunong pahunongon hunongon undang moundang
+start: sugod sugdan sugdi mosugod musugod magsugod misugod pagsugod
+fix: ayo ayohon ayuhon ayoha maayo-pag paayo pag-ayo naayo
+understand: sabot masabtan makasabot nakasabot kasabot makasabut
+confused: libog naglibog nalibog kalibog
+count: ihap ihapon moihap muihap mag-ihap ihapa
+measure: sukod sukdon masukod mosukod sukda pagsukod
+wait: hulat hulaton maghulat mohulat naghulat
+again: usab utro utroha balik balikon balika makaduha pagbalik
+save: tipig tipigan tipigi magtipig
+buy: palit paliton mopalit mupalit makapalit napalit
+choose: pili pilion pilia mopili gi-pili napili pagpili makapili
+erase: papas papason papasa mapapas
+lost: nawala mawala nahanaw
+burn: sunog masunog nasunog mobuto nibuto aso nag-aso
+broken: guba naguba maguba daot daut madaot nadaot naguba-ba
+add: dugang dugangan dugangi idugang magdugang
+less: kulang kuwang gamay-ra
+at the same time: dungan magdungan pagdungan madungan sabay mag-dungan
+control: kontrol kontrola kontrolon kontrolahon controlon
+call: tawag tawagon tawaga motawag
+say: ingon niingon miingon nag-ingon giingon sulti sultihi
+wrong: sayop masayop nasayop sala mali maling lahi
+right: sakto saktong insakto tama husto
+difference: kalainan kalahian kaibahan kalahi-an gikalainan
+other: lain laing uban ubang pikas
+same: parehas parehos pareha susama
+example: pananglitan ehemplo
+name: ngalan
+slow: hinay hinay-hinay mahinay makapahinay nahinay
+fast: paspas paspasan paspasa kapaspas kadagan
+strong: kusog kusgan lig-on
+weak: huyang luya
+noise: saba nagsaba
+sound: tingog motingog mutingog tunog mo-tingog
+hot: init moinit muinit mainit nag-init nainit gainit nainitan
+cold: bugnaw tugnaw
+big: dako dakong dagko daku
+small: gamay gagmay gamayng
+long: dugay kadugay taas-kaayo malungtad molungtad
+high: taas musaka mosaka
+low: ubos ubosan mobaba
+hard: lisod lisud
+easy: sayon dali daling dalion
+many: daghan daghang kadaghan gidaghanon
+all: tanan tanang
+one: usa isa
+two: duha duhang
+three: tulo tulong
+four: upat
+first: una unang mauna una-una
+last: katapusan ulahi
+inside: sulod
+outside: gawas
+beside: tapad kilid
+after: human pagkahuman mahuman nahuman
+before: ayha
+because: tungod tungud
+but: pero apan
+and: og ug
+goes: moadto muadto miadto
+from: gikan
+always: permi pirmi kanunay sige cge sigi
+sometimes: usahay panagsa
+suddenly: kalit
+only: ra puro lamang lang
+instead: imbes
+time: oras higayon
+then: unya dayon
+now: karon ron
+sleep: tulog matulog patulogon
+problem: problema
+reason: rason hinungdan
+meaning: pasabot ipasabot kahulogan kahulugan ipasabut
+explain: saysay isaysay
+help: tabang tabangi tabangan patabang motabang makatabang tabange
+teach: tudlo tudloi tudluan itudlo tudlui
+learn: tuon magtuon makat-on kat-on
+know: kabalo kahibalo nakabalo makabalo kblo kibaw mahibaloan mahibal-an pagkabalo pagkahibalo kahibaw makahibalo
+full: puno mapuno napuno
+too much: sobra sobrahan kapin
+safe: luwas
+dangerous: delikado
+new: bag-o bag-ong
+old: daan karaan
+way: paagi
+directly: diretso diretsong direkta
+ask: mangutana pangutana mag-ask pangutan-on
+answer: tubag tubaga motubag
+every: kada matag
+under: ilalom
+above: ibabaw
+command: sugo
+list: listahan lista
+color: kolor
+red: pula pulang
+green: berde lunhaw
+blue: asul
+white: puti puting
+black: itom
+water: tubig
+flood: baha
+soil: yuta
+air: hangin
+rain: ulan uwan
+plant: tanom
+door: pultahan
+window: bintana
+room: kwarto
+house: balay
+battery: baterya
+electricity: kuryente koryente
+wire: alambre
+night: gabii
+day: adlaw
+month: bulan
+second: segundo
+minute: minuto
+person: tawo tao
+hand: kamot
+part: bahin
+enough: igo igong
+open: abli abrihan ablihan ablihi
+close: sirado sirad-i isira sirhan
+number: numero
+code: kodigo
+empty: blanko blangko
+bright: hayag kahayag
+dark: ngitngit
+price: presyo bili
+cheap: barato
+expensive: mahal
+save power: tipid makadaginot daginot
+or: o
+to: ngadto padulong hangtod
+even: bisan maski maskin bisag
+maybe: basin tingali basig
+or not: ba-kaha
+while: samtang
+good: maayo maayong nindot
+more: mas
+: pag mag nag gi ma maka naka daw buot po akon kabuok silang
+: sa ang nga ni kini kining kani kaning aning ani ana anang kana kanang ning niini nga'g sini tong diri dinhi didto dihay dapit dapita ka ko koy kog ako akong akoa akoang nako nakong nko nato namo namong akng imo imong nimo nimong ikaw siya siyay cya siyag mi mo sila iyang iya kay man ba ra-man raman ra-ba rapud pud sad pod jud gyud gyod gud juy diay bitaw unta kaha beh bi bay bai kaayo na pa pay naa naay nay naang duna dunay may mga si para sa-akong noh oy uy pls lagi nang ron-pa og-unsa gihapon";
+
+/// Words of Bisaya that are nothing else: one of them says that the sentence is.
+const TELLING_BISAYA: &[&str] = &[
+    "unsaon", "unsaun", "giunsa", "gi-unsa", "unsa", "unsay", "unsang", "ngano", "nganong", "nganu", "ngnong", "dili", "dli",
+    "kanus-a", "kanusa", "kinsa", "kinsay", "naay", "walay", "wlay", "nako", "nimo", "akoang", "gamiton", "buhaton", "buhata",
+    "mugana", "mogana", "nigana", "kinahanglan", "kinahanglang", "kaayo", "gihapon", "gyud", "jud", "makit-an", "tabangi",
+    "patabang", "ilisan", "usbon", "musiga", "mosiga", "bisan", "aning", "kining", "ibutang", "asa", "duha", "dungan",
+    "magdungan", "daghan", "karon", "tungod", "gikan", "pag-ayo", "palongon", "mapalong",
+];
+
 /// Words of Tagalog that are neither English nor anything of a program: one of them is enough to
 /// say what kind of sentence it is.
 const TELLING: &[&str] = &[
@@ -229,6 +426,9 @@ const TELLING: &[&str] = &[
     "kasi", "naman", "dapat", "gusto", "itong", "saan", "kailan", "kelan", "ilang", "gaano", "gumana", "gumagana",
     "gamitin", "gagamitin", "ginagamit", "pinagkaiba", "nang", "ng", "meron", "alin", "aling",
 ];
+
+/// The words of [`TELLING`] that Bisaya has as well.
+const SHARED: &[&str] = &["ang", "mga", "pwede", "pede", "puwede", "kung", "dapat", "gusto", "kailangan"];
 
 /// Short words of Tagalog that may be something else when they stand alone, such as the `lang` of a
 /// lang item. Two of them say what kind of sentence it is.
@@ -242,18 +442,40 @@ const BEFORE: &[&str] = &[
     "pang", "mag", "nag", "pag", "ipa", "ma", "na", "pa", "in", "i",
 ];
 
-fn table() -> &'static HashMap<&'static str, &'static str> {
-    static READ: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    READ.get_or_init(|| {
-        let mut words = HashMap::new();
-        for line in WORDS.lines() {
-            let (english, tagalog) = line.split_once(':').expect("a colon behind the English");
-            for word in tagalog.split_whitespace() {
-                words.entry(word).or_insert(english.trim());
-            }
+/// What is put before a word in Bisaya, besides: "mo-run", "gi-press", "mu-blink", "ni-stop".
+const BEFORE_IN_BISAYA: &[&str] = &["gipa", "gina", "paki", "naga", "mo", "mu", "gi", "ni", "mi", "ka", "e"];
+
+/// Which of the two a question is written in.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Tongue {
+    Tagalog,
+    Bisaya,
+}
+
+type Words = HashMap<&'static str, &'static str>;
+
+fn words_of_a_table(table: &'static str) -> Words {
+    let mut words = HashMap::new();
+    for line in table.lines() {
+        let (english, others) = line.split_once(':').expect("a colon behind the English");
+        for word in others.split_whitespace() {
+            words.entry(word).or_insert(english.trim());
         }
-        words
-    })
+    }
+    words
+}
+
+/// The English a word stands for in a sentence of that tongue. Empty for one that says nothing to a note.
+fn stands_for(tongue: Tongue, word: &str) -> Option<&'static str> {
+    static TAGALOG: OnceLock<Words> = OnceLock::new();
+    static IN_BISAYA: OnceLock<Words> = OnceLock::new();
+    let tagalog = || TAGALOG.get_or_init(|| words_of_a_table(WORDS)).get(word);
+    let bisaya = || IN_BISAYA.get_or_init(|| words_of_a_table(BISAYA)).get(word);
+    match tongue {
+        Tongue::Tagalog => tagalog(),
+        Tongue::Bisaya => bisaya().or_else(tagalog),
+    }
+    .copied()
 }
 
 fn is_of_a_word(letter: char) -> bool {
@@ -273,12 +495,26 @@ fn pieces(text: &str) -> Vec<&str> {
     found
 }
 
-/// Whether a question is written in Taglish: it has a word that is nothing but Tagalog, or two of
-/// those that may be.
-pub(super) fn is_taglish(question: &str) -> bool {
+/// Whether a question is written in Taglish or in Bisaya: it has a word that is nothing else, or two of
+/// those that may be Tagalog. The one with more of its own words has it, and Tagalog when they are even.
+fn tongue_of(question: &str) -> Option<Tongue> {
     let words: Vec<String> = pieces(question).iter().map(|piece| piece.to_ascii_lowercase()).collect();
+    let many = |these: &[&str]| words.iter().filter(|word| these.contains(&word.as_str())).count();
     let has = |word: &&&str| words.iter().any(|other| other == **word);
-    TELLING.iter().any(|word| has(&word)) || TOGETHER.iter().filter(has).count() >= 2
+    let (tagalog, bisaya) = (many(TELLING), many(TELLING_BISAYA));
+    // `ang` and `mga` stand in both, and say nothing of which it is.
+    if bisaya > tagalog - many(SHARED) {
+        Some(Tongue::Bisaya)
+    } else if tagalog > 0 || TOGETHER.iter().filter(has).count() >= 2 {
+        Some(Tongue::Tagalog)
+    } else {
+        None
+    }
+}
+
+/// Whether a question is written in one of the two.
+pub(super) fn is_taglish(question: &str) -> bool {
+    tongue_of(question).is_some()
 }
 
 /// Whether a word is one she or the encoder knows. `pull-up` is when both of its parts are.
@@ -292,16 +528,17 @@ fn is_known(model: &Model, word: &str) -> bool {
 
 /// The English word in `mag-connect`, `nagre-reset`, `iconnect` or `nagbiblink`. Tagalog says the
 /// first sound twice where something goes on.
-fn without_what_is_before(model: &Model, word: &str) -> Option<String> {
+fn without_what_is_before(model: &Model, tongue: Tongue, word: &str) -> Option<String> {
+    let of_bisaya: &[&str] = if tongue == Tongue::Bisaya { BEFORE_IN_BISAYA } else { &[] };
     if let Some((begins, last)) = word.split_once('-').map(|(begins, _)| begins).zip(word.rsplit('-').next()) {
         let twice = |before: &&str| begins.strip_prefix(*before).is_some_and(|sound| sound.len() <= 3 && (sound.is_empty() || last.starts_with(&sound[..1])));
-        let is_a_verb = BEFORE.iter().any(twice);
+        let is_a_verb = BEFORE.iter().chain(of_bisaya).any(twice);
         // `nag-eerror`: the first sound stands twice behind the hyphen as well.
         let once = last.get(1..).filter(|once| once.len() >= 4 && once.as_bytes()[0] == last.as_bytes()[0]);
         let named = [Some(last), once].into_iter().flatten().find(|word| word.len() >= 2 && is_known(model, word));
         return named.filter(|_| is_a_verb).map(str::to_string);
     }
-    BEFORE.iter().find_map(|before| {
+    BEFORE.iter().chain(of_bisaya).find_map(|before| {
         let rest = word.strip_prefix(before)?;
         // Two letters begin many a word: `nareset` and `maupload` want a longer rest.
         let least = match before.len() {
@@ -322,9 +559,9 @@ fn without_what_is_before(model: &Model, word: &str) -> Option<String> {
 
 /// The question with its Tagalog read as English, or as it is when there is none in it.
 pub(super) fn in_english(question: &str) -> Cow<'_, str> {
-    if !is_taglish(question) {
+    let Some(tongue) = tongue_of(question) else {
         return Cow::Borrowed(question);
-    }
+    };
     let model = model();
     let mut read = String::with_capacity(question.len());
     let mut before = String::new();
@@ -351,7 +588,7 @@ pub(super) fn in_english(question: &str) -> Cow<'_, str> {
             is_joined &= !has_a_gap;
             continue;
         }
-        let word = in_english_word(model, piece).filter(|word| *word != before);
+        let word = in_english_word(model, tongue, piece).filter(|word| *word != before);
         if let Some(word) = &word {
             if !is_joined && !read.is_empty() {
                 read.push(' ');
@@ -371,15 +608,16 @@ pub(super) fn in_english(question: &str) -> Cow<'_, str> {
 }
 
 /// One word of a question in Taglish as she reads it. Nothing for one that says nothing to a note.
-fn in_english_word(model: &Model, piece: &str) -> Option<String> {
+fn in_english_word(model: &Model, tongue: Tongue, piece: &str) -> Option<String> {
     let small = piece.to_lowercase();
-    if let Some(english) = table().get(small.as_str()) {
-        return (!english.is_empty()).then(|| (*english).to_string());
+    if let Some(english) = stands_for(tongue, &small) {
+        return (!english.is_empty()).then(|| english.to_string());
     }
     // `mag-Rust`, `i-ESP32`: the name keeps its letters, and what makes a verb of it goes.
     if let Some((begins, name)) = piece.split_once('-') {
         let begins = begins.to_lowercase();
-        if BEFORE.contains(&begins.as_str()) && name.len() >= 2 && name.starts_with(|letter: char| letter.is_uppercase()) {
+        let is_a_verb = BEFORE.iter().chain(BEFORE_IN_BISAYA).any(|before| *before == begins);
+        if is_a_verb && name.len() >= 2 && name.starts_with(|letter: char| letter.is_uppercase()) {
             return Some(name.to_string());
         }
     }
@@ -387,7 +625,7 @@ fn in_english_word(model: &Model, piece: &str) -> Option<String> {
     if is_a_name {
         return Some(piece.to_string());
     }
-    if let Some(verb) = without_what_is_before(model, &small).filter(|_| small.contains('-') || !is_known(model, &small)) {
+    if let Some(verb) = without_what_is_before(model, tongue, &small).filter(|_| small.contains('-') || !is_known(model, &small)) {
         return Some(verb);
     }
     if is_known(model, &small) {
@@ -417,17 +655,56 @@ mod tests {
 
     #[test]
     fn no_word_stands_for_two_things() {
-        let mut seen: HashMap<&str, &str> = HashMap::new();
-        for line in WORDS.lines() {
-            let (english, tagalog) = line.split_once(':').unwrap();
-            for word in tagalog.split_whitespace() {
-                if let Some(other) = seen.insert(word, english) {
-                    panic!("{word} stands for `{other}` and for `{english}`");
+        for (table, telling) in [(WORDS, TELLING), (BISAYA, TELLING_BISAYA)] {
+            let mut seen: HashMap<&str, &str> = HashMap::new();
+            for line in table.lines() {
+                let (english, others) = line.split_once(':').unwrap();
+                for word in others.split_whitespace() {
+                    if let Some(other) = seen.insert(word, english) {
+                        panic!("{word} stands for `{other}` and for `{english}`");
+                    }
                 }
             }
+            for word in telling {
+                assert!(seen.contains_key(word), "{word} is telling and has no English");
+            }
         }
-        for word in TELLING {
-            assert!(seen.contains_key(word), "{word} is telling and has no English");
+    }
+
+    #[test]
+    fn a_question_is_read_in_the_tongue_it_is_written_in() {
+        for (question, tongue) in [
+            ("unsaon pag-connect ang servo sa board", Some(Tongue::Bisaya)),
+            ("nganong dili mo-blink ang led", Some(Tongue::Bisaya)),
+            ("asa ang ground", Some(Tongue::Bisaya)),
+            ("bakit hindi gumana ang led ko", Some(Tongue::Tagalog)),
+            ("paano i-connect ang servo sa board", Some(Tongue::Tagalog)),
+            ("how do I connect a servo", None),
+        ] {
+            assert_eq!(tongue_of(question), tongue, "{question}");
+        }
+        // To buy here, and to change there.
+        assert_eq!(stands_for(Tongue::Bisaya, "palit"), Some("buy"));
+        assert_eq!(stands_for(Tongue::Tagalog, "palitan"), Some("change"));
+        assert_eq!(stands_for(Tongue::Bisaya, "gumana"), Some("work"), "what the two share is looked up there");
+    }
+
+    #[test]
+    fn what_a_student_in_butuan_texts_is_read_as_english() {
+        if crate::sense::encoder().is_none() {
+            return;
+        }
+        for (typed, read) in [
+            ("unsaon pag-connect ang servo sa board?", "how connect servo board?"),
+            ("nganong dili mo-blink ang akong led", "why not blink led"),
+            ("Unsay pasabot sa error nga cannot move out", "what meaning error cannot move out"),
+            ("asa ibutang ang ground wire", "where put ground wire"),
+            ("dli mu-upload ang code, unsay buhaton", "not upload code, what do"),
+            ("Pwede ba nga duha ka led ang dungan mo-blink?", "can two led at the same time blink?"),
+            ("Ngano wala may suga ang board pag-plug nako?", "why no light board plug?"),
+            ("unsa ang kalainan sa i2c ug spi", "what difference i2c and spi"),
+        ] {
+            assert_eq!(in_english(typed), read, "{typed}");
         }
     }
 

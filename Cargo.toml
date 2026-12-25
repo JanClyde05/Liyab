@@ -1,6 +1,6 @@
 ﻿[workspace]
 resolver = "3"
-members = ["crates/liyab-core", "crates/liyab-mascot", "crates/liyab-app"]
+members = ["crates/liyab-core", "crates/liyab-sense", "crates/liyab-mascot", "crates/liyab-app"]
 
 [workspace.package]
 version = "0.1.0"
@@ -20,3 +20,14 @@ codegen-units = 16
 incremental = true
 debug = false
 strip = true
+
+# The networks of Lia are multiplications by the million. In a build for tests they are made fast all the
+# same: a question took a third of a second otherwise, and the tests ask her thousands.
+[profile.dev.package.liyab-sense]
+opt-level = 3
+
+# The same for what unpacks her voice: one test listens to every recording, all three and a half thousand.
+[profile.dev.package.lewton]
+opt-level = 3
+[profile.dev.package.ogg]
+opt-level = 3

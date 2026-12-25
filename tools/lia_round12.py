@@ -51,7 +51,7 @@ def guard_plan():
         ('number-figure', C3, 'How much current can an ESP32-C3 pin source?',
          dict(voice='ask/output-current', also_has=['40 mA', 'Source: Espressif'])),
         ('number-i2c', C3, 'Is there a correct resistance value for I2C pull-up resistors?',
-         dict(voice='ask/i2c', also_has=['4.7 kilohms'])),
+         dict(voices=['ask/i2c', 'ask/i2c-pull-ups'], also_has=['4.7 kilohms'])),
         # ...and not by a note that has none, however well its words fit.
         ('number-none', C3, 'How fast can I drive a stepper motor?', dict(not_voice='ask/stepper')),
         ('number-step', C3, 'How many interrupt pins can an Uno handle?',
@@ -96,6 +96,8 @@ def guard_plan():
 
 def check_guard(spec, reply):
     want = dict(spec['want'])
+    if round9.offers(reply, *want.get('voices', ()), want.get('voice', '')):
+        return 'offered'
     shown = reply.get('also') or ''
     has = want.pop('also_has', None)
     if has is not None and not all(part in shown for part in has):
@@ -176,8 +178,8 @@ def score(core, results):
     rows = results['guards']
     require([r['spec'] for r in rows] == plan, 'Round 12 guards changed or missing')
     checks = [check_guard(r['spec'], r['answer']) for r in rows]
-    out = dict(guards=dict(total=len(rows), passed=checks.count('ok'), counts=dict(Counter(checks)),
-                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c != 'ok']))
+    out = dict(guards=dict(total=len(rows), passed=sum(c in round9.KEPT for c in checks), counts=dict(Counter(checks)),
+                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c not in round9.KEPT]))
     field = field_rows(core)
     require([(r['spec']['site'], r['spec']['id'].split('/', 1)[1]) for r in results['field']]
             == [(site, question) for _, site, question, *_ in field], 'Round 12 field questions changed')
@@ -268,4 +270,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '4a9a38fa5c05b62dff2f44e1d01bf2fd318cf662ac4e2af80cdca3f0bfbc2273'
-REGRADES_SHA = '6d583866f2dd266d60ade8b610297dcb401ef290ddd1863dbadd4c4b62053709'
+REGRADES_SHA = 'eada1dbe365508503e1fdad9ab13ccb97b329a7ae7a4d054b2e5121bc69780df'

@@ -604,6 +604,12 @@ const CH9102: Usb = usb(0x1A86, 0x55D4);
 const FOUR_MB: u32 = 4 * 1024 * 1024;
 
 const STRAP: &str = "Decides how the chip starts. Leave it free while the board powers up.";
+const STRAP_AND_ADC1: &str =
+    "Decides how the chip starts. Leave it free while the board powers up. Can measure a voltage (ADC1).";
+/// The converters by the datasheets: on an ESP32-C6 GPIO0 to 6 are on the first, on an ESP32-S3 GPIO1 to
+/// 10 are on the first and 11 to 20 on the second, which the radio of an ESP32 shares.
+const ADC1: &str = "Can measure a voltage (ADC1).";
+const ADC2: &str = "Can measure a voltage while Wi-Fi is off (ADC2).";
 const USB_LINE: &str = "A line of the chip's own USB.";
 
 const C3_SUPERMINI_LEFT: &[Pin] = &[
@@ -643,23 +649,23 @@ const S3_DEVKITC_LEFT: &[Pin] = &[
     pin("3V3", PinKind::Power, ""),
     pin("3V3", PinKind::Power, ""),
     pin("RST", PinKind::Control, "Low restarts the chip."),
-    io("GPIO4"),
-    io("GPIO5"),
-    io("GPIO6"),
-    io("GPIO7"),
-    io("GPIO15"),
-    io("GPIO16"),
-    io("GPIO17"),
-    io("GPIO18"),
-    io("GPIO8"),
-    pin("GPIO3", PinKind::Careful, STRAP),
+    pin("GPIO4", PinKind::Io, ADC1),
+    pin("GPIO5", PinKind::Io, ADC1),
+    pin("GPIO6", PinKind::Io, ADC1),
+    pin("GPIO7", PinKind::Io, ADC1),
+    pin("GPIO15", PinKind::Io, ADC2),
+    pin("GPIO16", PinKind::Io, ADC2),
+    pin("GPIO17", PinKind::Io, ADC2),
+    pin("GPIO18", PinKind::Io, ADC2),
+    pin("GPIO8", PinKind::Io, ADC1),
+    pin("GPIO3", PinKind::Careful, STRAP_AND_ADC1),
     pin("GPIO46", PinKind::Careful, STRAP),
-    io("GPIO9"),
-    io("GPIO10"),
-    io("GPIO11"),
-    io("GPIO12"),
-    io("GPIO13"),
-    io("GPIO14"),
+    pin("GPIO9", PinKind::Io, ADC1),
+    pin("GPIO10", PinKind::Io, ADC1),
+    pin("GPIO11", PinKind::Io, ADC2),
+    pin("GPIO12", PinKind::Io, ADC2),
+    pin("GPIO13", PinKind::Io, ADC2),
+    pin("GPIO14", PinKind::Io, ADC2),
     pin("5V", PinKind::Power, "From the USB socket."),
     pin("GND", PinKind::Ground, ""),
 ];
@@ -675,8 +681,8 @@ const S3_DEVKITC_RIGHT: &[Pin] = &[
         PinKind::Io,
         "RX of the first serial port, which the UART socket uses.",
     ),
-    io("GPIO1"),
-    io("GPIO2"),
+    pin("GPIO1", PinKind::Io, ADC1),
+    pin("GPIO2", PinKind::Io, ADC1),
     io("GPIO42"),
     io("GPIO41"),
     io("GPIO40"),
@@ -723,12 +729,12 @@ const S3_DEVKITC_RIGHT: &[Pin] = &[
 const C6_DEVKITC_LEFT: &[Pin] = &[
     pin("3V3", PinKind::Power, ""),
     pin("RST", PinKind::Control, "Low restarts the chip."),
-    pin("GPIO4", PinKind::Careful, STRAP),
-    pin("GPIO5", PinKind::Careful, STRAP),
-    io("GPIO6"),
+    pin("GPIO4", PinKind::Careful, STRAP_AND_ADC1),
+    pin("GPIO5", PinKind::Careful, STRAP_AND_ADC1),
+    pin("GPIO6", PinKind::Io, ADC1),
     io("GPIO7"),
-    io("GPIO0"),
-    io("GPIO1"),
+    pin("GPIO0", PinKind::Io, ADC1),
+    pin("GPIO1", PinKind::Io, ADC1),
     pin(
         "GPIO8",
         PinKind::Careful,
@@ -736,8 +742,8 @@ const C6_DEVKITC_LEFT: &[Pin] = &[
     ),
     io("GPIO10"),
     io("GPIO11"),
-    io("GPIO2"),
-    io("GPIO3"),
+    pin("GPIO2", PinKind::Io, ADC1),
+    pin("GPIO3", PinKind::Io, ADC1),
     pin("5V", PinKind::Power, "From the USB socket."),
     pin("GND", PinKind::Ground, ""),
     pin("NC", PinKind::NotConnected, ""),

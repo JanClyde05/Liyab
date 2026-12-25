@@ -1,0 +1,2804 @@
+# What people ask who are not students of electronics yet, and had no note.
+#
+# Round 21, 25 December 2026: 20,161 questions were gathered from forty kinds of people in twenty-eight
+# situations, a boy with a new board, a farmer with a fish pond, an engineer who comes from C. For one in four
+# none of the notes was a good answer. The questions without one were put into groups by what they mean, and
+# these notes are for the largest groups. The form is that of the other files (see network.toml). The points are
+# written from the words of each note, never from a question somebody asked.
+
+# ---- the window, and the first hour with it ----
+
+[[note]]
+id = "verify-grey"
+title = "A button that looks grey"
+ask = "why is the verify button grey|the verify button is greyed out|why is the upload button grey|the upload button is grayed out|why is the button grey|the upload button stays grey|what does a grey button mean|why is one button orange"
+points = [
+    "Why is the Verify button grey?",
+    "Why does the Upload button stay grey?",
+    "What does the orange button mean?",
+    "Can I press a button that looks grey?",
+]
+say = "Nothing is locked. Of Verify and Upload, the orange one is the next thing to do, and you may press the other as well: Upload always verifies first. While one of them works, a ring turns on it, and the other waits until it is done. If Upload stays grey after a build that went well, no board is plugged in, or this board is one that Liyab cannot write to yet."
+lesson = "the-bar-at-the-top"
+manner = "tool"
+see = ["upload", "ports", "boards-supported"]
+
+[[note]]
+id = "first-steps"
+title = "From the box to the first light"
+ask = "how do i start|first steps|how to get started with my board|i have a board where do i start|how do i connect my board to the app|how to set up a new board|getting started|i just got my board what now|how to start with a raspberry pi pico|how to start with an esp32"
+points = [
+    "I just got my board. What do I do first?",
+    "How do I connect my board to Liyab?",
+    "How do I get the first light to blink?",
+    "How do I set up a new board?",
+]
+say = "Join the board to the computer with a USB cable that carries data. At the top of the window, choose the board by the name printed on it, and Liyab finds its port. Then open Examples at the left, take Blink, and press Upload. The first build takes minutes, the next ones seconds. When the light blinks, all of it works: board, cable, port and compiler. Then begin with the first lesson, under Help."
+lesson = "your-first-light"
+manner = "tool"
+see = ["choose-board", "board-not-listed", "first-build", "board-for-project"]
+
+[[note]]
+id = "choose-port"
+title = "Choosing the port"
+ask = "what is a port|which port do i choose|how do i pick the port|what does the port list mean|which port is my board|how to refresh the ports|com port number|how do i know which port is my board"
+points = [
+    "Which port do I choose?",
+    "What does the list of ports show?",
+    "How do I refresh the list of ports?",
+    "Which of the ports is my board?",
+]
+say = "A port is the door through which the computer talks to one thing that is plugged in, and Windows calls it COM and a number. The list at the top says what is on each. It is read again every two seconds, so there is nothing to refresh: pull the cable out and put it back, and the line that goes and comes is your board. With one board plugged in, Liyab has chosen its port already. The padlock keeps a port from ever being used."
+lesson = "the-bar-at-the-top"
+manner = "tool"
+see = ["ports", "usb-driver", "board-broken"]
+
+[[note]]
+id = "usb-driver"
+title = "Does the board need a driver?"
+ask = "usb driver|ch340 driver|cp2102 driver|how do i know if the driver is installed|how to install the ch340 driver|do i need a driver|windows does not recognize the board|unknown usb device|do i have to restart the computer"
+points = [
+    "Does my board need a driver?",
+    "How do I know whether the driver is installed?",
+    "Where do I get the driver for a CH340?",
+    "Do I have to restart the computer to see the board?",
+]
+say = "A board with USB inside its chip needs none: an ESP32-C3 Super Mini, a Pico. Others have a small second chip for it, a CH340 or a CP2102, and Windows usually fetches that driver by itself. If the board shows up as a port, the driver is there. If it does not, try another cable first, because many carry power and no data. Only then take the driver from the maker of that small chip. The computer need not be restarted."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["choose-port", "usb", "board-broken"]
+
+[[note]]
+id = "power-light"
+title = "The lights on a board"
+ask = "what does the red light mean|why is there a red light on my board|which light is the power light|blue light on the board|is the red light bad|how do i know the board is on|is the board on|why does a new board blink|what does the blinking light mean|why is the light flashing red|red light blinking on the board"
+points = [
+    "Why is there a red light on my board?",
+    "What does the blinking light on the board mean?",
+    "How do I know that the board has power?",
+    "Which of the lights is mine to switch?",
+]
+say = "A light that glows as soon as the cable is in, often a red one, only says that the board has power. No program can switch it, and red means nothing bad here. The other light, often blue or green, is yours: it does what the program on the board tells it. A new board often brings a program along that makes it blink. No light at all means no power: try another cable."
+lesson = "first-light"
+manner = "chip"
+see = ["power-on", "board-broken", "active-low"]
+
+[[note]]
+id = "power-on"
+title = "Switching a board on and off"
+ask = "how do i turn on the board|turn on the board|is there a power switch|how do i turn off the board|can i just pull the cable out|does the program stay on the board when i unplug it|does it run when i close the app|does the board run without the computer|does it start by itself when i plug it in"
+points = [
+    "How do I turn the board on?",
+    "How do I turn the board off?",
+    "Does the program stay on the board when I pull the cable out?",
+    "Does the board run when Liyab is closed?",
+]
+say = "A board has no switch. It starts the moment it gets power, from the USB cable, a power bank or a battery, and runs the last program you uploaded, with or without the computer. Pull the cable out, and it is off: that harms nothing, unless it is just writing a file. The program stays in its flash for many years. The button marked RESET starts it again from the top."
+lesson = "getting-a-program-onto-a-board"
+manner = "chip"
+see = ["power-lost", "battery", "power-light"]
+
+[[note]]
+id = "debug-or-board"
+title = "It works in Debug and not on the board"
+ask = "works in the simulator but not on the board|the code works on the screen but not on the real board|runs on the computer but not on the board|it only works in debug|works in debug and fails on the board|why does it work on the screen only"
+points = [
+    "Why does it work in Debug and not on the board?",
+    "Why does my code run on the screen but not on the real board?",
+]
+say = "Debug plays the program and knows no wires. It believes that a sensor answers and that the supply is strong. So the program is probably right, and what differs lies outside it: the pin in the sketch against the pin with the wire, the ground, the supply of a motor, or the board that is chosen at the top. Print a word at the start and one before each part. The last word you read shows you the place."
+lesson = "finding-a-mistake"
+manner = "fix"
+see = ["builds-nothing", "simulator", "wire-a-sensor", "debugging"]
+
+[[note]]
+id = "breakpoint-skipped"
+title = "It does not stop at my breakpoint"
+ask = "my breakpoint is skipped|the debugger does not stop at my breakpoint|why is my breakpoint ignored|it runs past the breakpoint|the breakpoint does nothing|the debugger keeps skipping my breakpoint"
+points = [
+    "Why does the debugger not stop at my breakpoint?",
+    "Why is my breakpoint skipped?",
+]
+say = "Play stops only at a line that the program really comes to. Look for three things. The line may stand in an if that is not true this time, or in a function that nobody calls. An empty line, a comment or a closing brace is no place to stop: put the mark on a line that does something. And Debug plays the sketch here in the window, so a breakpoint does not hold a program that runs on the board."
+lesson = "debug-mode"
+manner = "tool"
+see = ["breakpoints", "simulator", "debug-on-board"]
+
+[[note]]
+id = "icons-mean"
+title = "What a button or a picture means"
+ask = "what does this icon mean|what do the icons mean|what does this button do|what is this button for|where is the button for|i do not understand the icons|what do the pictures at the left mean"
+points = [
+    "What do the icons at the left mean?",
+    "How do I find out what a button does?",
+]
+say = "Rest the pointer on it for a moment, and a small note says what it does and which keys do the same. The lines of the menus do that too. The pictures down the left edge open the lists: lessons, examples, libraries, sketches, boards and tools. And under Help there are lessons about this window. They go through it part by part and light up each thing they speak of."
+lesson = "the-lists"
+manner = "tool"
+see = ["menus", "shortcuts", "lessons-list"]
+
+[[note]]
+id = "main-rs"
+title = "main.rs: the file of your program"
+ask = "what is main.rs|why does it say main.rs|where is main.rs|what does main rs mean|can i delete main.rs|where do i put the main.rs file|how do i fix the main.rs file"
+points = [
+    "What is main.rs?",
+    "Where do I find main.rs in Liyab?",
+    "Do I have to make a main.rs myself?",
+]
+say = "Rust looks for a program in a file with the name main.rs, in a folder called src. In Liyab that file is your sketch: what stands in the editor is written there before each build, so you need not make it or look for it. The function called main in it is where the chip starts. There is one of each. To see the file where it lies, take Show the project in the Sketch menu."
+lesson = "what-a-build-says"
+manner = "code"
+see = ["project-files", "how-frame", "modules"]
+
+[[note]]
+id = "project-files"
+title = "Why a project has so many files"
+ask = "why are there so many folders in the project|why so many files|what are all these folders|what is the target folder|can i delete the target folder|what are these files for|project structure|what is in the project folder"
+points = [
+    "Why are there so many folders in my project?",
+    "What is the target folder, and may I delete it?",
+    "What are the files in the project for?",
+]
+say = "You write one of them, the sketch. The others are for the tools. Cargo.toml names the program and its crates, and Cargo.lock keeps their exact versions. The folder .cargo says for which chip to build, and memory.x where things lie in it. Target holds what was built: it grows large, and you may delete it, for the next build makes it anew. Liyab writes all of them around your sketch."
+lesson = "what-a-build-says"
+manner = "tool"
+see = ["cargo-toml", "crates", "main-rs", "linker-memory"]
+
+[[note]]
+id = "where-to-type"
+title = "Where to write the code"
+ask = "where do i type the code|where do i write the code|where do i put the code|where does the code go|do i put it before or after the loop|where to paste the code|can i just copy and paste the code|where do i put the blink code"
+points = [
+    "Where do I type my code?",
+    "Does it go before the loop or inside it?",
+    "Where do I paste lines that I copied?",
+]
+say = "In the editor, the large part in the middle. The program stands inside main, between its braces. What should happen once goes before the word loop: making a servo, saying hello. What should happen again and again goes inside the loop. Lines from one of my answers go to where your cursor is, with the button Put it in the sketch. A whole program from somewhere else takes the place of everything that is there."
+lesson = "your-first-light"
+manner = "tool"
+see = ["how-frame", "new-sketch", "how-once", "how-name-a-pin"]
+
+[[note]]
+id = "share-sketch"
+title = "Giving a sketch to somebody"
+ask = "how do i share my sketch|share this with my teacher|send my code to a friend|how to share my project|export my code|submit my code|hand in my project|email the sketch"
+points = [
+    "How do I give my sketch to my teacher?",
+    "How do I send my code to a friend?",
+    "What do I hand in?",
+]
+say = "For a few lines, take Copy for a forum in the Edit menu and paste it into a message. For the whole thing, take Archive the sketch in the Tools menu: it makes one zip file beside the sketch, with all that a teacher needs to build it. Show it in its folder, in the File menu, finds it for you. Before you send it, put the placeholders back where the name and the password of your Wi-Fi stand."
+lesson = "the-tools-menu"
+manner = "tool"
+see = ["archive", "ssid-password", "git", "report-writing"]
+
+[[note]]
+id = "start-over"
+title = "Starting over"
+ask = "how do i start over|start again from the beginning|i want to begin again|clear the editor|delete all my code|go back to the original example|get a clean sketch|reset everything"
+points = [
+    "How do I start over?",
+    "How do I get the example back as it was?",
+    "How do I empty the board?",
+]
+say = "Control and N gives you a clean sketch, and the old one stays in your list. To have an example as it was, open it again under Examples: what you saved was a copy of your own. To empty the board as well, upload Blink, for an upload always takes the place of what was there. Nothing you write in the editor can harm the board, so begin again as often as you like."
+lesson = "your-sketches"
+manner = "tool"
+see = ["new-sketch", "undo-redo", "save-sketch", "examples-list"]
+
+[[note]]
+id = "two-boards"
+title = "Two boards at the same time"
+ask = "use two boards at once|two boards at the same time|upload to two boards|program two boards|can i connect two boards|can i open liyab twice|watch two boards"
+points = [
+    "Can I use two boards at the same time?",
+    "How do I watch what two boards print?",
+    "Can I open Liyab twice?",
+]
+say = "Both may be plugged in, for each has a port of its own. One window works with one of them: choose its port at the top, upload, and then choose the other. To watch both, open Liyab a second time and choose the other port there, since a port belongs to one program at a time. How the boards talk to each other is another matter: a wire with UART, or ESP-NOW through the air."
+lesson = "boards-that-talk"
+manner = "tool"
+see = ["choose-port", "uart", "esp-now"]
+
+[[note]]
+id = "check-my-code"
+title = "Is my code right?"
+ask = "can you check my code|is my code right|is my code okay|check my sketch|is this code correct|will my code work|did i do it right|look at my code|did it compile right|is this right"
+points = [
+    "Can you check my code?",
+    "Is my code right?",
+    "How do I know whether my program is correct?",
+]
+say = "We look together, in three steps. Verify says whether it is Rust, and I explain the first thing it finds. Debug plays it, so you see whether it does what you meant. The board is the last test, because only there are the wires real. What I cannot know is what you wanted it to do. So ask me to explain your sketch, or name a line of it, and compare what I say with your idea."
+lesson = "finding-a-mistake"
+manner = "tool"
+see = ["upload", "simulator", "bug", "fix-it-for-me"]
+
+[[note]]
+id = "fix-it-for-me"
+title = "Can I mend it for you?"
+ask = "can you fix my code|fix this for me|can you just fix the code|please fix my code|repair my program|write the code for me|can you write the program for me|do it for me|make the code for me"
+points = [
+    "Can you fix my code for me?",
+    "Can you write the program for me?",
+    "How much can Lia do for me?",
+]
+say = "Half of it. Press Verify: where I know the line that mends an error, it stands under my words with a button that puts it in, and Control Z takes it back. And for many small things I have lines that go into your sketch with one press: ask me how to blink, to read a button, to show a number. A whole project I do not write for you. It would work, and you would have learned nothing."
+lesson = "when-it-goes-red"
+manner = "tool"
+see = ["did-you-mean", "examples-list", "who-is-lia", "check-my-code"]
+
+[[note]]
+id = "no-answer"
+title = "When I have no answer"
+ask = "why does lia not answer|the helper does not answer my question|that is not what i asked|you did not understand me|the answer is wrong|why can you not answer|lia gives the wrong answer"
+points = [
+    "Why does Lia not answer my question?",
+    "What do I do when her answer is not what I asked?",
+    "How do I ask so that she understands me?",
+]
+say = "I answer from notes and lessons on this computer, and I would rather say that I have none than guess. Ask again in a few plain words, with the name of the part or the number of the error. Short is fine: read a button, wire a servo. When I offer you a few things, press the nearest one. And if an answer is wrong, the button Report under it tells Liyab's maker, and then I get a better one."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["who-is-lia", "ask-well", "offline"]
+
+[[note]]
+id = "languages-of-lia"
+title = "Which languages I understand"
+ask = "can i ask in tagalog|do you speak filipino|can you speak my language|sprichst du deutsch|do you understand spanish|can i ask in another language|what languages do you speak|marunong ka bang mag tagalog|can i ask in bisaya|do you speak cebuano|puedo preguntar en espanol"
+points = [
+    "Can I ask in Tagalog?",
+    "Which languages does Lia understand?",
+]
+say = "English, and Tagalog or Bisaya mixed with it, the way they are spoken at home. I answer in English, because that is how my voice was recorded. In another language I say so, and catch only the words of the craft. So ask with those, servo, pin, error, and leave the rest out. The compiler speaks English as well, and you will know its thirty words sooner than you think."
+lesson = "lia-and-ask"
+manner = "idea"
+see = ["who-is-lia", "no-answer", "syntax"]
+
+[[note]]
+id = "serial-tools"
+title = "Holding, clearing, saving the monitor"
+ask = "clear the serial monitor|how do i clear the monitor|pause the serial monitor|stop the text from scrolling|save the serial output to a file|log the serial output to a file|export the serial data to csv|show the time in the serial monitor|timestamp on every line"
+points = [
+    "How do I clear the serial monitor?",
+    "How do I stop the monitor from scrolling?",
+    "How do I save what the board wrote to a file?",
+    "How do I get the numbers into a spreadsheet?",
+    "How do I see when each line came?",
+]
+say = "As soon as a line has come, four small buttons stand in the Serial tab. The first holds everything still, so that you can read, and what comes in the meantime is kept. The clock puts the time of day before each line. The disk writes it all into a file: with csv at the end of its name, the numbers go in as a table for a spreadsheet. The bin clears it. The board notices none of this."
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["serial", "plotter", "slower-print", "data-logger"]
+
+[[note]]
+id = "slower-print"
+title = "When the board prints too fast"
+ask = "the output is too fast to read|slow down the serial output|print less often|too many lines in the monitor|it prints too fast|how to print only once a second|the monitor scrolls too fast"
+points = [
+    "Why does the text run by so fast?",
+    "How do I print only once a second?",
+    "How do I make the board print less?",
+]
+say = "Let the program say less. Print once a second and not every time round the loop: make an Every of a thousand milliseconds, and print only when it is due. Or print only when the value has changed. A loop that prints without a pause also slows everything else, because each letter has to go down the cable. To read what has gone by already, hold the monitor still with its first small button."
+more = '''
+let mut report = Every::ms(1000);
+loop {
+    if report.is_due() {
+        println!("t={}", milsec() / 1000);
+    }
+}
+'''
+lesson = "every-so-often"
+manner = "time"
+see = ["how-every", "serial-tools", "loop-speed"]
+
+[[note]]
+id = "plot-flat"
+title = "A flat line in the plotter"
+ask = "why is the plotter flat|the plotter shows a flat line|the graph is a flat line|the plotter shows only zero|the plotter is empty|nothing in the plotter|the plotter does not move|why does the plotter show no line"
+points = [
+    "Why does the plotter show a flat line?",
+    "Why is the plotter empty?",
+    "Why does the plotter show only zeros?",
+]
+say = "Flat means that the same number comes again and again. Read the lines beside it: if they say zero every time, the trouble is before the plot, in the sensor, its pin, or a division of whole numbers. If the numbers do change, one name may be far larger than the others and press them flat: the little scale in the corner of the plot gives each its own height. An empty plot means that no line is made of names and numbers only."
+lesson = "the-serial-monitor"
+manner = "fix"
+see = ["plotter", "sensor-nothing", "average-zero", "serial-tools"]
+
+[[note]]
+id = "find-library"
+title = "Which library for which part?"
+ask = "which library do i need|which library is best for|what library should i use|library for my sensor|which library for servos|is there a library for|which crate should i use for|what crate do i need|best crate for my part"
+points = [
+    "Which library do I need for my sensor?",
+    "Is there a library for my part?",
+    "How do I choose a crate for a part?",
+]
+say = "Look under Libraries at the left, and type the name of the part in its search box. The Liyab libraries come first and need nothing added: sensors, displays, servos, motors, lights and a clock, each in a few plain words, with its wires and an example. For a part that is not there, look on crates.io for its name, and take a crate that says embedded-hal and no std and was changed in the last year or two."
+lesson = "the-libraries-list"
+manner = "crate"
+see = ["liyab-libraries", "add-library", "library-place", "which-driver"]
+
+[[note]]
+id = "library-place"
+title = "Where the libraries are"
+ask = "where is the library on my computer|where are the libraries stored|where does the library go in the file|how do i get the library onto the board|the library i added does not work|is my code missing a library|where do i put the library|do i upload the library too"
+points = [
+    "Where are the libraries on my computer?",
+    "How does a library get onto the board?",
+    "Where does the library go in my file?",
+]
+say = "You never carry one by hand. The Liyab libraries come in with one line at the top of the sketch, use liyab prelude, and their source lies in the project beside it. A crate that you add from the Libraries list is written into Cargo.toml, and it is fetched once and kept. Onto the board goes only what your program really uses, built into it by Verify. There is nothing to upload beside the program."
+lesson = "one-line-at-the-top"
+manner = "crate"
+see = ["liyab-libraries", "add-library", "not-found", "find-library"]
+
+[[note]]
+id = "build-log"
+title = "The log of a build"
+ask = "where is the log|where is the log file|where can i see the build output|show me the last build|build log|see the full error|copy the output of the compiler|where are the build files"
+points = [
+    "Where do I find the log of the last build?",
+    "How do I copy what the compiler said?",
+    "Where is the program that Verify built?",
+]
+say = "The Output tab under the editor has every line that the compiler and the upload wrote, and Problems only what needs mending. Both stay until the next build. The small button at the right of Output copies all of it, to paste into a message or a file. The program itself lies in the folder that Show the built program opens, in the Sketch menu."
+lesson = "what-a-build-says"
+manner = "tool"
+see = ["errors", "cargo-terminal", "elf-file", "same-build"]
+
+[[note]]
+id = "same-build"
+title = "The same build every time"
+ask = "reproducible build|is the build deterministic|which version of the compiler does it use|which toolchain does liyab use|lock the versions|same result on another computer|pin the crate versions|toolchain version"
+points = [
+    "Is a build the same on another computer?",
+    "Which version of Rust does Liyab use?",
+    "How are the versions of the crates kept?",
+]
+say = "Two files fix what comes out. Cargo.lock names the exact version of every crate, and rust-toolchain names the version of Rust. Liyab writes both into the project and changes neither behind your back, so the same sketch builds the same way here and on the computer of your teacher. Keep the archive of a sketch that matters, for both files are in it. What is installed, in the Tools menu, shows what this computer has."
+lesson = "lab-build-inputs"
+manner = "tool"
+see = ["archive", "crate-versions", "rustup-cargo", "project-files"]
+
+[[note]]
+id = "board-info"
+title = "Which chip is on my board?"
+ask = "what is the vid and pid|vid pid of my board|get board info|which chip does my board have|is it a ch340 or a cp2102|which esp32 do i have|how do i identify my board|what board is this"
+points = [
+    "How do I find out which chip my board has?",
+    "What are the VID and the PID?",
+    "Which ESP32 do I have?",
+]
+say = "Read the print on the chip or on its metal lid first. Then plug the board in and take Get board info in the Tools menu: it shows the maker and the two numbers that every USB part has, VID and PID, and what Liyab knows by them. With an ESP32, an upload asks the chip itself and says which one answered. Two boards with the same chip may still have their light on different pins: for that, look at the drawing of the seller."
+lesson = "the-board-tab"
+manner = "tool"
+see = ["board-not-listed", "choose-board", "chip-and-board"]
+
+[[note]]
+id = "what-computer"
+title = "Which computer Liyab needs"
+ask = "system requirements|does it run on a mac|does liyab run on linux|will it work on an old laptop|how much disk space does it need|can i use a chromebook|can i use it on my phone"
+points = [
+    "Which computer do I need for Liyab?",
+    "Does Liyab run on a Mac or on Linux?",
+    "Will it run on an old laptop?",
+    "How much room does Liyab need?",
+]
+say = "A computer with Windows 10 or 11, 64 bit, with 4 gigabytes of memory at the least and 8 to be comfortable, and room for about 2 gigabytes of tools. An old laptop will do: only the first build for a board takes long. It needs the internet once, to get ready, and then no more. There is no Liyab for a Mac, for Linux, for a Chromebook or a phone yet."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["offline", "first-build", "sketch-options"]
+
+# ---- the chip, looked at from below ----
+
+[[note]]
+id = "flash-backup"
+title = "Copying what is on the board"
+ask = "backup the flash|save a copy of the firmware|how to dump the flash|read the flash of my esp32|copy the program from the board|dump the firmware|download the firmware from the chip|how do i restore the backup|copy the flash to a file"
+points = [
+    "How do I make a copy of what is on the board?",
+    "How do I save the firmware before I upload my own?",
+    "How do I put the copy back?",
+]
+say = "You can copy the flash into a file and write it back later, to this board or to another of the same kind. For an ESP32 the tool is espflash, for a Pico it is picotool, and the commands stand below. The file holds everything on the chip, the name and the password of your Wi-Fi too, so keep it to yourself. It is machine code: your sketch cannot be made from it again."
+more = '''
+# ESP32 with 4 MB of flash: into a file, and back again
+espflash read-flash 0 0x400000 backup.bin
+espflash write-bin 0 backup.bin
+
+# Raspberry Pi Pico, plugged in with BOOTSEL held
+picotool save --all backup.uf2
+picotool load backup.uf2
+'''
+lesson = "lab-loader-path"
+manner = "tool"
+see = ["read-back", "espflash", "uf2"]
+
+[[note]]
+id = "read-back"
+title = "Getting the code back from a board"
+ask = "get my code back from the board|can i read my code from the chip|extract the source code from the board|recover my sketch from the board|i lost my code is it on the board|read back the program|decompile the firmware|turn the binary into source code"
+points = [
+    "Can I get my sketch back from the board?",
+    "Can the source code be read out of a chip?",
+    "I lost my sketch. Is it still on the board?",
+]
+say = "No. On the chip is machine code: the names, the comments and the shape of your Rust stayed behind when it was built. The bytes can be copied, and a tool can show them as instructions, but that is far from your sketch. So the one on your computer is the only one there is. Save it under a name that tells you something, keep a copy elsewhere, and let the program print its name at the start: then you always know what a board runs."
+lesson = "lab-read-disassembly"
+manner = "idea"
+see = ["flash-backup", "git", "archive", "machine-code"]
+
+[[note]]
+id = "read-protection"
+title = "Read protection of a chip"
+ask = "read protection|is my code protected on the chip|how to protect my code from being copied|bypass read protection|can someone copy my program|remove the read protection|lock the flash|security bits of the chip"
+points = [
+    "Can somebody copy my program out of the chip?",
+    "How do I protect my code from being copied?",
+    "Can the read protection be taken off?",
+]
+say = "A chip can be told to give its flash to nobody. An STM32 has a level for it, an ESP32 encrypts its flash with a key it keeps inside, and an RP2040 has nothing of the kind, so anyone can copy it. On your own board the protection of an STM32 can be taken off again, and that erases everything, because it is meant that way. I do not help with getting round it on a device that belongs to somebody else."
+lesson = "lab-trust-boot"
+manner = "warn"
+see = ["encrypt-flash", "secure-boot", "security"]
+
+[[note]]
+id = "memory-map"
+title = "The memory map of a chip"
+ask = "memory map|what is a memory map|memory map of the esp32|at what address does the flash start|where is the ram in the address space|what is at this address|show me the memory map|address space of the chip"
+points = [
+    "What is a memory map?",
+    "At which address does the flash begin?",
+    "Where do I find the memory map of my chip?",
+]
+say = "One long row of addresses, in which every part of the chip has a stretch of its own: the flash with the program, the RAM, and the registers of each peripheral. A write to an address in the RAM keeps a number, and a write into the stretch of the pins switches a pin. The reference manual of the chip has the table near its beginning. Of all of it a program needs to know only two, flash and RAM, and those stand in memory.x."
+lesson = "the-memory-map"
+manner = "chip"
+see = ["linker-memory", "registers", "fixed-address", "flash-ram"]
+
+[[note]]
+id = "see-registers"
+title = "Looking at registers while it runs"
+ask = "show me the register values|see the registers while the program runs|view registers in the debugger|read a register and print it|can i see the registers|register viewer|svd viewer|are the bits set"
+points = [
+    "How do I see the registers while the program runs?",
+    "How do I print a register?",
+    "Does Debug show the registers?",
+]
+say = "The simple way: read the register in your program and print it in binary. The names of the registers come from the PAC of your chip. To look without changing the program you need a debug probe and VS Code with probe-rs. Given the SVD file of the chip, it lists every register with its fields while the program stands still. Debug here in Liyab shows your values and your pins, and not the registers."
+lesson = "reading-a-register"
+manner = "chip"
+see = ["registers", "svd", "only-with-probe", "format"]
+
+[[note]]
+id = "clock-tree"
+title = "The clock tree of a chip"
+ask = "clock tree|what is a clock tree|how do i read the clock tree diagram|clock configuration|why do i have to freeze the clocks|what does freeze do|is my clock set right|check the clock speed|ahb and apb"
+points = [
+    "What is a clock tree?",
+    "Why are the clocks frozen?",
+    "What goes wrong when a clock is not what the program believes?",
+]
+say = "A crystal, or an oscillator inside the chip, gives one beat. A circuit called PLL makes a faster one of it, and dividers hand slower ones to the processor and to each peripheral. That is the tree. Drivers work out waits and baud rates from these numbers, so a library for the STM32 freezes them once, and nobody changes them behind its back. If a clock is not what the program believes, text comes out garbled, and each wait is wrong by the same share."
+lesson = "lab-clocks"
+manner = "chip"
+see = ["clock", "clock-speed", "baud-rates", "prescaler"]
+
+[[note]]
+id = "prescaler"
+title = "The prescaler of a timer"
+ask = "what is a prescaler|timer prescaler|how do i set the prescaler|how to calculate the prescaler|prescaler and reload value|psc and arr|clock divider of a timer"
+points = [
+    "What is a prescaler?",
+    "How do I choose the prescaler of a timer?",
+    "Why is the prescaler one less than I expect?",
+]
+say = "It divides the clock before the timer counts it. A clock of 72 megahertz and a divider of 72 give one tick each microsecond. A timer of 16 bits counts to 65,535, so the divider decides how long a stretch fits in and how fine its steps are. Choose it so that one tick is a handy length, and then the count at which it begins again. In many registers you write one less than you mean: 71 to divide by 72. A library does this sum for you."
+lesson = "lab-clocks"
+manner = "time"
+see = ["timers", "capture-compare", "clock-tree"]
+
+[[note]]
+id = "cycle-counter"
+title = "Counting the cycles of the processor"
+ask = "cycle counter|dwt cycle counter|cyccnt|measure clock cycles|how many cycles does my function take|how to use the dwt|benchmark a function"
+points = [
+    "How do I count the clock cycles of a function?",
+    "Which chips have a cycle counter?",
+    "Does the RP2040 have a cycle counter?",
+]
+say = "A Cortex M3 or larger, so an STM32, has a counter of clock cycles called CYCCNT. Switch it on once, read it before and after, and take the difference with wrapping sub, which is right even when the counter went round in between. The smaller core of an RP2040 has none: take its timer, which counts microseconds. An ESP32-C3 has a counter of its own. For most things microsec from the Liyab libraries is fine enough."
+lesson = "lab-critical-duration"
+manner = "time"
+see = ["how-measure-time", "counter-wraps", "clock-speed"]
+
+[[note]]
+id = "edge-or-level"
+title = "Edge or level: when it fires"
+ask = "edge triggered or level triggered|difference between edge and level interrupt|level triggered interrupt|edge triggered interrupt|rising edge or falling edge|which edge should i use for a button"
+points = [
+    "What is the difference between an edge and a level interrupt?",
+    "Which edge do I take for a button?",
+    "Why does my interrupt fire again and again?",
+]
+say = "An edge is the moment of a change, and a level is a state. An interrupt on an edge comes once each time the pin goes up, or down. One on a level comes again and again for as long as the pin stays there, until its cause is gone: if you do not clear it at the source, the program does nothing else any more. Take an edge for a button or a pulse. Take a level where a chip holds its line until you have read it."
+lesson = "a-button-by-interrupt"
+manner = "chip"
+see = ["interrupts", "interrupt-flag", "how-own-button"]
+
+[[note]]
+id = "interrupt-latency"
+title = "How long until an interrupt runs?"
+ask = "interrupt latency|latency of an interrupt|how fast does an interrupt react|what is the latency of the isr|reaction time of an interrupt|how quickly can the chip react to a pin"
+points = [
+    "How long does it take until an interrupt handler runs?",
+    "What makes an interrupt late?",
+    "How do I measure the latency of an interrupt?",
+]
+say = "The processor needs little: 12 cycles on a Cortex M3 and 15 on the core of an RP2040, less than a quarter of a microsecond. What makes it long is the program: a critical section, or another handler of the same priority that runs just then. An ESP32 with its radio on can be late by many microseconds. To measure it, set a pin high as the first thing in the handler, and look at both pins with a logic analyzer."
+lesson = "lab-critical-duration"
+manner = "time"
+see = ["critical-long", "priorities", "oscilloscope", "polling"]
+
+[[note]]
+id = "interrupt-by-hand"
+title = "Firing an interrupt from the program"
+ask = "trigger an interrupt manually|fire an interrupt from software|software interrupt|how to test an interrupt handler|pend an interrupt|call the interrupt handler myself|how to trigger a timer interrupt manually"
+points = [
+    "How do I fire an interrupt from my program?",
+    "How do I test an interrupt handler?",
+    "May I call the handler like a function?",
+]
+say = "Do not call the handler like a function: it would run, but not as an interrupt. Set its pending bit instead, and the processor takes it as if the hardware had asked. On an ARM chip the word for that is NVIC pend, with the name of the interrupt, and an ESP32 has software interrupts for it. It is a good way to test a handler on the desk. For a handler of a pin, touch the pin with a wire to ground: that tests more."
+lesson = "lab-irq-handler"
+manner = "chip"
+see = ["interrupt-write", "interrupts", "exceptions"]
+
+[[note]]
+id = "try-catch"
+title = "Exceptions: Rust has none"
+ask = "is there a try catch in rust|try catch|how do i throw an exception|where do i catch exceptions|exception handling|how to handle exceptions in rust|rust equivalent of try except"
+points = [
+    "Is there a try and catch in Rust?",
+    "How do I throw an exception in Rust?",
+    "What takes the place of exceptions?",
+]
+say = "Rust has no throw and no catch. A function that can fail says so in its type: it gives a Result, which is the value or the error, and you decide where it comes back. A question mark after the call hands the error on to whoever called you, as an exception would travel, only that you see it in the line. What must never happen is a panic, and on a chip that stops the program: it is not for a sensor that was unplugged."
+lesson = "result"
+manner = "code"
+see = ["result", "question-mark", "panic", "result-or-panic"]
+
+[[note]]
+id = "c-include"
+title = "What takes the place of include"
+ask = "why is there no include in rust|where do i put include|include in rust|how to include a library|no header files|missing header file|rust instead of include"
+points = [
+    "Where do I put include in Rust?",
+    "Does Rust have header files?",
+    "What do I write in place of include?",
+]
+say = "There are no header files in Rust, and nothing is pasted into your file. A crate is named once in Cargo.toml, and a line that begins with use says which of its names you want to write short. In a sketch of Liyab one such line brings in all that a first program needs: use liyab prelude, with a star at its end. If something is not found, that line is missing, or a name in it is mistyped."
+lesson = "one-line-at-the-top"
+manner = "code"
+see = ["crates", "modules", "not-found", "library-place"]
+
+[[note]]
+id = "main-missing"
+title = "The error about main"
+ask = "main is missing|no main function|error about main|main not found in crate|start function missing|entry not found|panic and no main"
+points = [
+    "Why does it say that main is missing?",
+    "What does no main mean at the top?",
+    "What has to stand above main?",
+]
+say = "Three things belong together at the start of a program for a chip. Two lines at the top say that there is no system under it and no ordinary main. Right above the function stands the word entry in its square brackets. And the function itself, main, never returns, which its arrow and exclamation mark say. If one of them was deleted, the compiler says that main is missing. Make a new sketch, and copy your lines into it."
+lesson = "lab-minimal-program"
+manner = "fix"
+see = ["how-frame", "entry", "never", "no-std"]
+
+[[note]]
+id = "exit-101"
+title = "Exit code 101"
+ask = "exit code 101|process didn't exit successfully|error 101|what does exit code 101 mean|cargo exit code|build script failed|failed to run custom build command"
+points = [
+    "What does exit code 101 mean?",
+    "What does it mean that a process did not exit successfully?",
+]
+say = "It only says that the program before it gave up, and nothing about why. Cargo ends with 101 when a build fails, and so does each Rust program that panics on a computer. The reason stands above it: go up in the Output tab to the first line that begins with the word error. If it speaks of a build script, a crate wanted something that this computer does not have, or it was not made for this chip."
+lesson = "what-a-build-says"
+manner = "fix"
+see = ["long-error", "errors", "build-rs", "cargo-terminal"]
+
+[[note]]
+id = "rust-analyzer"
+title = "rust-analyzer underlines everything"
+ask = "rust analyzer shows errors everywhere|rust analyzer underlines everything red|can't find crate for test|rust analyzer settings for embedded|vs code shows errors but cargo builds|rust analyzer does not find the hal|rust analyzer complains about imports"
+points = [
+    "Why does rust-analyzer underline everything in red?",
+    "What does can't find crate for test mean?",
+    "Which settings does rust-analyzer need for a chip?",
+]
+say = "That is VS Code and not Liyab, and your code may be fine. It also checks the tests of a project, and a chip has none, so it says that it cannot find the crate test. Switch that off with the first line below, and name your chip with the second. And open the folder that holds Cargo.toml, not the one above it. Reload the window after a change. If cargo build is content, believe cargo."
+more = '''
+// .vscode/settings.json
+{
+    "rust-analyzer.check.allTargets": false,
+    "rust-analyzer.cargo.target": "riscv32imc-unknown-none-elf"
+}
+'''
+lesson = "lab-terminal-build"
+manner = "tool"
+see = ["without-liyab", "target-names", "tests-on-chip"]
+
+[[note]]
+id = "bit-fields"
+title = "Bit fields, as C has them"
+ask = "bit fields in rust|c struct with bit fields|rust equivalent of a bit field|bitfield struct|pack bits into a struct|how to write one field of a register|packed fields in a byte"
+points = [
+    "Does Rust have bit fields?",
+    "How do I take one field out of a byte?",
+    "How do I change one field and leave the others?",
+]
+say = "Rust has none built in. For a register you need none: the PAC of the chip names every field, and modify changes one and leaves the rest. For a packet of your own, keep a plain number and write two small functions, one that shifts and masks a field out, and one that puts it in. Or take a crate that writes them for you, such as bitfield-struct or modular-bitfield. Both work on a chip."
+more = '''
+/// Bits 4 to 6 of a status byte.
+fn mode(status: u8) -> u8 {
+    (status >> 4) & 0b111
+}
+/// The same byte with another mode in it.
+fn with_mode(status: u8, mode: u8) -> u8 {
+    (status & !(0b111 << 4)) | ((mode & 0b111) << 4)
+}
+'''
+lesson = "bits"
+manner = "count"
+see = ["bits", "set-bits", "repr-c", "registers"]
+
+[[note]]
+id = "reference-or-pointer"
+title = "A reference or a pointer?"
+ask = "difference between a reference and a pointer|reference vs pointer|is a reference a pointer|what is a raw pointer|difference between a reference and a borrow|pointers in rust|can i return a pointer like in c"
+points = [
+    "What is the difference between a reference and a pointer?",
+    "What is a raw pointer?",
+    "Is a borrow the same as a reference?",
+]
+say = "Inside they are the same, an address. The difference is what the compiler promises. A reference always points at something that is there, and nobody else changes it while you hold it. The compiler checks that, and taking one is called borrowing. A raw pointer, written with a star, promises nothing, so looking through it needs unsafe. In a sketch you write references. Raw pointers are for the addresses of registers and for talking to C."
+lesson = "lending-the-light"
+manner = "code"
+see = ["borrowing", "volatile", "unsafe", "lifetimes"]
+
+[[note]]
+id = "print-address"
+title = "Printing the address of a value"
+ask = "print a memory address|print the address of a variable|where does my variable live|is it on the stack or in flash|how do i print a pointer|show the address of a value"
+points = [
+    "How do I print the address of a value?",
+    "How do I see whether a value lies in RAM or in flash?",
+]
+say = "Print a reference with a colon and a p between the braces, and you see the address. How it begins tells you where the value lies. On an ESP32-C3, 3FC is RAM and 3C is flash. On an RP2040, 20 is RAM and 10 is flash. A value made inside a function lies on the stack. A static has a place of its own for as long as the program runs. A const has no place: it is copied to wherever it is used."
+more = '''
+let number = 42;
+println!("{:p}", &number);
+'''
+lesson = "the-memory-map"
+manner = "chip"
+see = ["stack", "format", "memory-map", "constants"]
+
+[[note]]
+id = "struct-default"
+title = "A struct without every field"
+ask = "struct without writing every field|default values for a struct|initialize a struct with defaults|derive default|default trait|skip fields in a struct"
+points = [
+    "How do I fill a struct without writing every field?",
+    "How do I give a struct default values?",
+    "What does derive Default do?",
+]
+say = "Write derive Default above the struct, and each field has a quiet beginning: numbers are zero, a bool is false, an Option is empty. Then name only the fields you care about, and after two dots let Default fill in the rest. If zero is the wrong beginning for yours, write the default by hand, once. Many drivers have a Config that works just like this: you change the speed and leave the rest as it is."
+more = '''
+#[derive(Default)]
+struct Settings {
+    limit: i32,
+    wait_ms: u32,
+    loud: bool,
+}
+let mine = Settings { limit: 30, ..Default::default() };
+'''
+lesson = "structs"
+manner = "code"
+see = ["structs", "derive", "struct-change"]
+
+[[note]]
+id = "todo-macro"
+title = "todo: a place held free"
+ask = "what is the todo macro|what does todo mean in rust|unimplemented macro|leave a function empty for now|not yet implemented|todo in my code"
+points = [
+    "What does todo with an exclamation mark do?",
+    "How do I leave a function empty for now?",
+    "What does not yet implemented mean?",
+]
+say = "todo, with an exclamation mark, holds a place free: the program builds, and if it comes there, it panics and says that this is not written yet. It is handy while you sketch out a match or a function, because the compiler accepts it for a value of any type. Unimplemented does the same with another word. On a board that panic stops everything, so search for todo before you show your work."
+lesson = "panic"
+manner = "code"
+see = ["panic", "panic-on-purpose", "match"]
+
+[[note]]
+id = "panic-on-purpose"
+title = "A panic on purpose"
+ask = "how to force a panic|trigger a panic to test it|test my panic handler|make the program crash on purpose|see what happens when it panics|write a panic"
+points = [
+    "How do I force a panic to test it?",
+    "What does my board do when it panics?",
+]
+say = "Write panic, with an exclamation mark and a message, and upload it. The Serial tab then shows the file, the line and your message, and you see what your board does next: stand still, or restart. Put it behind a button, so that it happens when you want it. Do this once for each finished device, because on the day it really happens you will not be there to look."
+more = '''
+if board.button.was_pressed() {
+    panic!("a test of the panic");
+}
+'''
+lesson = "panic"
+manner = "code"
+see = ["panic", "which-panic", "pins-at-panic", "watchdog"]
+
+[[note]]
+id = "pins-at-panic"
+title = "What the pins do when it crashes"
+ask = "what happens to the pins when the program crashes|the relay stays on after a crash|make sure the relay is off when it crashes|safe state of a pin|what does the pump do if the chip resets|pin state after a reset|fail safe output"
+points = [
+    "What do the pins do when the program panics?",
+    "How do I make sure that the relay is off when the program crashes?",
+    "What state are the pins in after a reset?",
+]
+say = "They stay as they are: a pin that was high stays high, and the pump runs on. After a restart most pins are inputs and hold nothing. So build it such that nothing is the safe state: a resistor of 10 kilohms from the input of the driver to ground keeps the load off. Let the panic restart the chip, let a watchdog do it for a program that hangs, and switch the load off as the first thing in main."
+lesson = "lab-reset-recovery"
+manner = "warn"
+see = ["which-panic", "watchdog", "safety-critical", "relay-wiring"]
+
+# ---- power, wires, and what may go wrong with them ----
+
+[[note]]
+id = "brownout"
+title = "Brownout: the power dips"
+ask = "brownout|brownout detector was triggered|what is a brownout|the board resets when wifi starts|the voltage drops and the board resets|the battery gets low and it crashes|power dips|the board restarts when the motor starts|it stops when the pump runs"
+points = [
+    "What does brownout detector was triggered mean?",
+    "Why does the board restart when Wi-Fi starts?",
+    "How do I cure a brownout?",
+    "What is a brownout?",
+]
+say = "The supply fell below what the chip needs, for a moment, and a detector restarted the chip before it could go wrong. An ESP32 prints that its brownout detector was triggered. It happens when the radio sends, when a motor starts, or when a battery is nearly empty. Take a short, good cable and a supply of one amp, put a capacitor of 100 microfarads or more beside the board, and give motors a supply of their own."
+lesson = "current-and-power"
+manner = "fix"
+see = ["reset", "decoupling", "wifi-power", "current-total"]
+
+[[note]]
+id = "current-total"
+title = "How much current does it all draw?"
+ask = "how much current does my project draw|current consumption|how much can the 3.3v pin give|maximum current of the 3v3 pin|is my power supply strong enough|how many amps do i need|how much power does the board use"
+points = [
+    "How much current does my project need?",
+    "How much can I take from the 3.3 volt pin?",
+    "Is my power supply strong enough?",
+]
+say = "Add it up. A board with its radio off takes some 30 to 80 milliamps, and an ESP32 jumps to about 300 while it sends. An LED takes 5 to 10, a small display 20, a servo that moves several hundred, a strip up to 60 for each of its lights. The 3.3 volt pin is for sensors and small parts, not more than 200 or so. Everything larger gets its own supply, and a supply should be able to give twice what you counted."
+lesson = "lab-current-budget"
+manner = "count"
+see = ["output-current", "battery-life", "strip-wiring", "regulator"]
+
+[[note]]
+id = "power-12v"
+title = "From 12 volts to a board"
+ask = "power the board from 12v|12v to 5v|run the esp32 from a car battery|power from a motorcycle battery|can i connect 12v to the board|buck converter|step down converter|one supply for the pump and the board"
+points = [
+    "How do I power the board from 12 volts?",
+    "Can I run the board from a car battery?",
+    "How do the pump and the board share one supply?",
+]
+say = "Never straight to a pin. Put a step-down module between them, also sold as a buck converter. Set it to 5 volts with a multimeter before anything hangs on it, then lead its output to the 5V pin and to ground. In a car or on a motorbike the voltage jumps far above 12, so take a module made for vehicles, and a fuse beside the battery. A pump may stay on the 12 volts, switched by a transistor or a relay, with the grounds joined."
+lesson = "current-and-power"
+manner = "warn"
+see = ["regulator", "common-ground", "transistor", "levels"]
+
+[[note]]
+id = "solar"
+title = "Running from the sun"
+ask = "solar panel|solar power for the esp32|charge a battery with a solar panel|solar charging circuit|how big a solar panel do i need|power my sensor from the sun|solar panel with a battery"
+points = [
+    "How do I run a board from a solar panel?",
+    "How large does the solar panel have to be?",
+    "Can the panel go straight to the board?",
+]
+say = "Four parts in a row: a panel of about 6 volts, a charging module made for lithium cells, the cell, and a regulator that needs little for itself. The panel never goes straight to the cell or to the board. Count on two or three good hours of sun a day, and on some days with none. A board that sleeps and wakes every ten minutes lives well from a panel the size of a hand. Keep the cell out of the hot sun, and do not charge it below freezing."
+lesson = "lab-energy-proof"
+manner = "wire"
+see = ["battery", "battery-life", "sleep", "outdoors"]
+
+[[note]]
+id = "outdoors"
+title = "A board outdoors"
+ask = "can i put the board outside|waterproof my project|protect the board from rain|is it safe to put it outside|use it in a greenhouse|humidity and electronics|what box should i use|put it in the garden"
+points = [
+    "How do I protect a board from rain?",
+    "Can I put the board outside?",
+    "Is damp air bad for a board?",
+]
+say = "Water is not the only trouble. Damp air settles on the board at night and eats the copper. Put it into a closed box with a seal, marked IP65 or better, let each cable come in from below, and lay a small bag of drying salt inside. A sensor for the air sits outside of it, in a little hut that keeps off sun and rain. Shade matters as well, for a box in the sun gets hot enough to spoil a battery."
+lesson = "lab-weather-station"
+manner = "wire"
+see = ["battery", "soldering", "leave-on"]
+
+[[note]]
+id = "leave-on"
+title = "Leaving it on all night"
+ask = "can i leave the board plugged in|is it safe to leave it on overnight|leave it running all day|can it run for months|will it overheat|does the board get hot|is it okay to leave it on"
+points = [
+    "Can I leave the board on all night?",
+    "Can it run for months?",
+    "How warm may a board get?",
+]
+say = "The board itself may run for years. A chip that is warm to the finger is fine. One that you cannot touch is not: pull the plug, and look for a wrong wire. What needs your eye is what hangs on it: heaters, pumps, motors and lithium cells. Be there for their first long run, give a heater a cut-off that needs no program, and take a good USB supply. For months without you, add a watchdog."
+lesson = "current-and-power"
+manner = "warn"
+see = ["safe-to-touch", "watchdog", "pins-at-panic", "outdoors"]
+
+[[note]]
+id = "before-power"
+title = "Before you switch it on"
+ask = "is my circuit safe|is my wiring safe|check my wiring|is my wiring right|will this break my board|is it safe to plug in|can i break the board with wrong wires|did i fry it|are my wires okay"
+points = [
+    "Is my wiring safe to switch on?",
+    "Can wrong wires break my board?",
+    "What do I check before I plug it in?",
+]
+say = "Look at four things with the cable out. No wire joins plus and ground, not even through a part that sits the wrong way round. No 5 volts reach a pin that the program reads. The grounds of all parts are joined. And no motor hangs straight on a pin. I cannot see your wires, so follow each one with a finger and say aloud where it goes. Then plug in, and feel the chip after five seconds: warm is fine, hot means out again."
+lesson = "current-and-power"
+manner = "warn"
+see = ["short-circuit", "wire-a-sensor", "levels", "board-broken"]
+
+[[note]]
+id = "short-circuit"
+title = "A short circuit"
+ask = "short circuit|what is a short circuit|how do i find a short|i think i have a short|how to fix a short circuit|what happens if i short the board|two wires touch"
+points = [
+    "What is a short circuit?",
+    "How do I find a short circuit?",
+    "What happens when plus and ground touch?",
+]
+say = "Plus and ground, joined by something that does not resist: a wire in the wrong row, a blob of solder, a screw under the board. Then only the supply limits the current, so things get hot, or the computer switches its USB port off. Pull the plug. Set a multimeter to beep and touch plus and ground with it: it must stay silent. If it beeps, take out one wire after another. The last one before the silence was it."
+lesson = "current-and-power"
+manner = "fix"
+see = ["multimeter", "before-power", "breadboard"]
+
+[[note]]
+id = "wire-colors"
+title = "What the colors of wires mean"
+ask = "what do the wire colors mean|is the red wire ground|which wire is ground|red black and yellow wire|what does the yellow wire do|brown red and orange servo wires|does the color of the wire matter|where does the black wire go"
+points = [
+    "What do the colors of the wires mean?",
+    "Which wire is ground?",
+    "Which of the three wires of a servo is which?",
+]
+say = "Red is plus and black is ground. Everybody keeps to that, though the electrons do not care. The other colors are free, so read the print at the part and not the color. A servo has brown or black for ground, red for 5 volts, and orange, yellow or white for the signal. Keep to colors of your own as well, yellow for the clock and green for the data of a bus, and you will find a mistake in half the time."
+lesson = "a-servo"
+manner = "wire"
+see = ["common-ground", "where-wires-go", "servo"]
+
+[[note]]
+id = "where-wires-go"
+title = "Where does this wire go?"
+ask = "where do i plug this|where does this wire go|where do i plug the sensor in|where do i connect the wires|my sensor has 4 wires|my sensor has three wires|which wire goes where|how do i connect the wires|where do i put the red wire"
+points = [
+    "Where does each wire of my sensor go?",
+    "My sensor has four wires. Where do they go?",
+    "Where do I plug the red wire in?",
+]
+say = "Read the letters at the part. VCC, plus or VIN goes to 3V3, or to 5V if the part asks for it. GND or minus goes to ground. What is left are the signals: SDA and SCL go to the two pins of the bus, OUT, DATA or S to one free pin, and AOUT to a pin that can measure. Open the part under Libraries: its page has the wires for the very board you chose. Then write the same pins into the sketch."
+lesson = "the-sensors"
+manner = "wire"
+see = ["wire-a-sensor", "wire-colors", "pin-map", "how-name-a-pin"]
+
+[[note]]
+id = "wiring-picture"
+title = "A drawing of the wires"
+ask = "show me a wiring diagram|is there a wiring diagram|picture of the wiring|can i see the circuit|draw my circuit|can you check my circuit|wiring diagram for my sensor|schematic for this part"
+points = [
+    "Is there a drawing of the wires?",
+    "Can Lia check my circuit?",
+    "How do I draw my own circuit?",
+]
+say = "Which wire goes to which pin of your board stands on the page of each part, under Libraries, and at the top of each example. The Board tab draws the board with all its pins. What you have built yourself I can neither see nor check: draw it on paper, each wire once, and compare the paper with that page. For a report, KiCad is a free program that draws a circuit neatly."
+lesson = "the-libraries-list"
+manner = "wire"
+see = ["where-wires-go", "schematic", "before-power"]
+
+[[note]]
+id = "where-resistor"
+title = "Where a resistor belongs"
+ask = "do i need a resistor|does this need a resistor|which resistor do i need|resistor for the motor|resistor for the button|resistor for the sensor|is this resistor right|what value should the resistor have"
+points = [
+    "Where do I need a resistor?",
+    "Which resistor do I take?",
+    "Does a motor need a resistor?",
+]
+say = "In a row with an LED, always: 220 to 1,000 ohms. Between a pin and the base of a transistor: about 1,000. From a signal to plus or to ground where nothing else holds it: 10,000, and most pins have that one inside. Two in a row divide a voltage. A motor, a relay module, a servo, and most sensors on a small board need none from you. When in doubt, try the larger value first."
+lesson = "an-led-of-your-own"
+manner = "wire"
+see = ["led", "pull-up", "voltage-divider", "resistor-rings"]
+
+# ---- how a thing is done ----
+
+[[note]]
+id = "how-name-a-pin"
+title = "Telling the program which pin"
+ask = "how do i tell the program which pin|define a pin in rust|how to set the pin number|how do i change the pin|where do i write the pin number|how do i say which pin the sensor is on|declare a pin|use another pin|give the pin a name|how do i define a pin like in arduino|which line sets the pin"
+points = [
+    "How do I tell the program which pin the part is on?",
+    "How do I change the pin of my part?",
+    "Where do I write the number of the pin?",
+    "How do I give a pin a name?",
+]
+say = "Write the number where the thing is made: Servo new with a 4 in its brackets is a servo on pin 4. It is good style to give the number a name at the top, as a const in capital letters, and to use the name further down. Then one line changes when a wire moves. The number is the GPIO number from the pin map. And PIN_A to PIN_D are names for four pins that are free on every board."
+more = '''
+const PUMP: u8 = PIN_A;    // a name of the libraries, or a number such as 5
+const DOOR: u8 = PIN_B;
+
+let mut pump = board.output(PUMP);
+let mut door = Button::at(DOOR);
+if door.is_pressed() {
+    pump.high();
+}
+'''
+put = true
+lesson = "pins-by-number"
+manner = "code"
+see = ["pins-by-name", "pin-map", "pin-check", "constants"]
+
+[[note]]
+id = "pin-high-nothing"
+title = "The pin is high and nothing happens"
+ask = "the pin is high but nothing happens|the output is on but the part does nothing|voltage on the pin is 0|no voltage on the pin|the pin does not go high|the signal is on but it does not move|pin is set high but the light is off"
+points = [
+    "Why does nothing happen though the pin is high?",
+    "Why is there no voltage on my pin?",
+]
+say = "Measure from that pin to ground. 3.3 volts there means that the program is right, and the trouble lies behind the pin: a ground that is not joined, a part that wants more current than a pin has, or one that switches on with low. Nothing there: the number in the sketch and the leg with the wire are two different pins, or something pulls the pin down. Take the wire off, and it should show 3.3 volts."
+lesson = "signals"
+manner = "fix"
+see = ["active-low", "output-current", "multimeter", "pin-map"]
+
+[[note]]
+id = "pins-asleep"
+title = "The pins while the chip sleeps"
+ask = "what do the pins do in deep sleep|pin state during sleep|does a pin stay high while sleeping|hold a pin during deep sleep|keep the relay on while sleeping|pins in sleep mode|switch the sensor off while sleeping"
+points = [
+    "What do the pins do while the chip sleeps?",
+    "Does a pin stay high in deep sleep?",
+    "How do I hold a pin through the sleep?",
+]
+say = "In light sleep they keep what they had. In deep sleep most of them let go and float, and a relay or a transistor behind one switches as it likes. An ESP32 can hold a pin through the sleep, if the program asks for the hold beforehand. Simpler is a resistor to ground or to plus: it decides while nobody drives the wire. And switch your sensors off, for one that stays on empties the battery while the chip sleeps well."
+lesson = "deep-sleep"
+manner = "chip"
+see = ["sleep", "light-or-deep-sleep", "floating", "kept-in-sleep"]
+
+[[note]]
+id = "how-at-a-time"
+title = "Something at a time of day"
+ask = "do something at 8 am|run code at a certain time|run once a day|every day at noon|trigger at a specific time|alarm at a time of day|turn it on at 8 and off at 20|schedule for a time|turn on the light only at night by the clock|switch it on in the morning"
+points = [
+    "How do I do something at eight in the morning?",
+    "How do I switch it on at one time and off at another?",
+    "How do I run something once a day?",
+]
+say = "The board has to know the time first, from a clock module such as the DS3231 or from the network. Then look at the clock a few times a minute and compare the hour. Here a lamp is on from seven to nineteen. The program only asks which part of the day it is now, so it is right even after a power cut. To do a thing once a day, remember the date on which it was done."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut lamp = board.output(PIN_A);
+loop {
+    if let Some(now) = clock.time() {
+        lamp.set(now.hour >= 7 && now.hour < 19);
+    }
+    wait_ms(10_000);
+}
+'''
+put = true
+lesson = "a-real-time-clock"
+manner = "time"
+see = ["rtc", "ntp", "how-every-hour", "how-run-for"]
+
+[[note]]
+id = "how-every-hour"
+title = "Once an hour, or every ten minutes"
+ask = "once an hour|every ten minutes|every hour|measure every 10 minutes|send data once an hour|every 30 minutes|every few minutes|read the sensor once a minute|how many milliseconds in an hour"
+points = [
+    "How do I do something once an hour?",
+    "How do I measure every ten minutes?",
+    "How many milliseconds are an hour?",
+]
+say = "Every takes milliseconds, so write the sum out: 10 times 60 times 1000 for ten minutes, 60 times 60 times 1000 for an hour. It is due for the first time when the first stretch has passed. If you want a reading at the start as well, take one before the loop. On a battery, do not wait awake for an hour: let the chip sleep in between."
+more = '''
+let mut hourly = Every::ms(60 * 60 * 1000);
+loop {
+    if hourly.is_due() {
+        println!("an hour has passed");
+    }
+    // The rest of the program goes on here.
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "time"
+see = ["how-every", "how-at-a-time", "sleep", "how-run-for"]
+
+[[note]]
+id = "how-run-for"
+title = "On for a while, and then off"
+ask = "keep the light on for 2 seconds|turn on for 10 seconds|stay on for a while and then turn off|run the pump for 5 seconds|make the light stay on longer|on for 30 seconds every 20 minutes|turn off after some time|keep it on after the button is released"
+points = [
+    "How do I keep a light on for two seconds?",
+    "How do I switch something off after some time?",
+    "How do I make the light stay on longer?",
+]
+say = "The short way is on, wait, off. But a program that waits is deaf, and hears no button in the meantime. So note when it began, and switch off when enough time has passed. Here a press switches the light on for five seconds, and another press begins the time anew. Change the number, or put a pump in the place of the light."
+more = '''
+let mut since = None;
+loop {
+    if board.button.was_pressed() {
+        board.led.on();
+        since = Some(milsec());
+    }
+    if let Some(begun) = since {
+        if milsec() - begun >= 5000 {
+            board.led.off();
+            since = None;
+        }
+    }
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "time"
+see = ["how-wait", "millis-pattern", "how-every", "how-button-light"]
+
+[[note]]
+id = "how-water-when-dry"
+title = "Watering when the soil is dry"
+ask = "turn on the pump when the soil is dry|water my plant automatically|automatic plant watering|pump when dry|water the plants with a soil sensor|make the pump turn on when it gets dry|plant watering code|moisture sensor and pump|water the garden by itself"
+points = [
+    "How do I water a plant when its soil is dry?",
+    "How do I switch a pump on by moisture?",
+    "How do I water my plants automatically?",
+]
+say = "Read the probe, and when the soil is too dry, run the pump for two seconds, and then wait some minutes: water needs time to reach the probe, and without that pause the pot swims. The pin switches the pump through a transistor or a relay module. Put in your own two numbers for dry and wet. And try it over a bowl first."
+more = '''
+const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);
+let mut pump = board.output(PIN_A);
+loop {
+    let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));
+    println!("soil={}", percent);
+    if percent < 30 {
+        pump.high();
+        wait_ms(2000);
+        pump.low();
+    }
+    wait_ms(10 * 60 * 1000);
+}
+'''
+put = true
+lesson = "soil-moisture"
+manner = "code"
+see = ["pump", "soil-calibrate", "soil-values", "pins-at-panic"]
+
+[[note]]
+id = "pump"
+title = "Joining a small pump"
+ask = "how do i connect a pump|pump wiring|wire a water pump|how to hook up a pump|control a pump with an esp32|pump to the pico|what do i need for a pump|pump and relay wiring|can the board drive a pump"
+points = [
+    "How do I connect a pump to my board?",
+    "Can a pin drive a pump?",
+    "What do I need to switch a pump?",
+]
+say = "A small pump takes 100 to 200 milliamps, ten times what a pin has. So the pin switches a relay module or a logic-level MOSFET, and the pump gets its own supply with the voltage that is printed on it, the grounds joined. A diode across the pump catches its kick. Keep the pump under water while it runs, for the water cools it. And let the board sit higher than the water, so that a leak finds a bowl and not your electronics."
+lesson = "a-relay"
+manner = "wire"
+see = ["relay-wiring", "transistor", "flyback", "how-water-when-dry"]
+
+[[note]]
+id = "pump-silent"
+title = "A pump that does not run"
+ask = "the pump is not working|the pump does not turn on|why is my pump not running|the pump is not pumping water|the pump hums but no water comes|the relay clicks but the pump does not run|the pump does not stop"
+points = [
+    "Why does my pump not run?",
+    "Why does the pump hum and move no water?",
+    "The relay clicks. Why does the pump stay off?",
+]
+say = "Join the pump to its supply by hand first, without the board. If it runs, the pump is good. Then listen whether the relay clicks. No click: the pin, the ground, or a module that switches on with low. A click and no pump: the wires sit at the wrong pair of contacts, COM and NO are the two you want, or the supply is too weak. It hums and moves nothing: there is air in the tube, so fill it, and hold the pump under water."
+lesson = "a-relay"
+manner = "fix"
+see = ["pump", "relay-silent", "active-low", "multimeter"]
+
+[[note]]
+id = "relay-wiring"
+title = "Wiring a relay module"
+ask = "how do i wire a relay|relay wiring diagram|connect a relay to the esp32|relay module wiring|where do the relay wires go|common normally open normally closed|com no nc|relay to the pico|is my relay wired right"
+points = [
+    "How do I wire a relay module?",
+    "What are COM, NO and NC?",
+    "How do I connect a relay to my board?",
+]
+say = "Three wires to the board: VCC to 5V, GND to ground, IN to a free pin. On the other side are three screws, and COM is the middle one. Cut one wire of your lamp or pump, and lead its two ends to COM and NO: then it runs only while the relay is on. NC is the other way round. Many modules switch on with low, so if yours works backwards, swap high and low. Begin with a battery and a lamp, and leave the wall socket to somebody trained."
+lesson = "a-relay"
+manner = "wire"
+see = ["relay", "relay-silent", "active-low", "pump"]
+
+[[note]]
+id = "relay-silent"
+title = "A relay that does not click"
+ask = "the relay does not click|relay not clicking|the relay does nothing|relay not switching|why is my relay not working|the relay light is on but no click|the relay clicks but the light stays off|is this relay broken or my code"
+points = [
+    "Why does my relay not click?",
+    "The relay clicks. Why does the lamp stay off?",
+    "Is the relay broken, or my code?",
+]
+say = "Its little light comes on and nothing clicks: the signal arrives, and the coil has too little, so give the module 5 volts and not 3.3. No light at all: look at VCC, at ground, and at the pin in the sketch. It is always on, whatever the program does: it switches with low, and 3.3 volts are not high enough to let it go, so choose a module made for 3.3 volts. It clicks and the lamp stays dark: move the wire from NC to NO."
+lesson = "a-relay"
+manner = "fix"
+see = ["relay-wiring", "active-low", "levels", "pin-high-nothing"]
+
+[[note]]
+id = "relay-chatter"
+title = "On and off all the time"
+ask = "the relay clicks very fast|the relay keeps clicking on and off|the relay is buzzing|relay chatter|the fan turns on and off fast|it switches on and off all the time|the relay goes crazy"
+points = [
+    "Why does my relay click all the time?",
+    "Why does the fan go on and off so fast?",
+    "Why does the relay buzz?",
+]
+say = "Two things do this. Either the program switches it that often, because the reading sits right at the limit and crosses it with every little wobble: then use two limits, on above one and off below the other. Or the supply gives way when the coil pulls, the board restarts, and it all begins again. You see that in the Serial tab, where the lines of the start come over and over. Then the module wants a stronger supply."
+lesson = "modules-with-a-threshold"
+manner = "fix"
+see = ["how-threshold", "brownout", "relay-wiring"]
+
+[[note]]
+id = "how-fan-when-hot"
+title = "A fan that starts when it is hot"
+ask = "turn on the fan when it gets hot|fan when hot|fan control with temperature|switch a fan by temperature|greenhouse fan|cool it down when it is too hot|start the fan at 30 degrees|temperature controlled fan|open the vent when it is hot"
+points = [
+    "How do I start a fan when it gets hot?",
+    "How do I switch something by temperature?",
+    "How do I keep a greenhouse cool?",
+]
+say = "Read the temperature every few seconds, and use two limits: here the fan starts at 30 degrees and stops below 28. With one limit alone it would go on and off all the time. The pin drives a relay module or a transistor, and the fan has a supply of its own. If the sensor does not answer, this program leaves the fan as it is: think about whether on would be the safer state for yours."
+more = '''
+let mut sensor = Dht::dht22(PIN_A);
+let mut fan = board.output(PIN_B);
+loop {
+    wait_ms(2000);
+    if let Some(climate) = sensor.read() {
+        println!("t={}", climate.temperature);
+        let degrees = climate.temperature.whole();
+        if degrees >= 30 {
+            fan.high();
+        } else if degrees < 28 {
+            fan.low();
+        }
+    }
+}
+'''
+put = true
+lesson = "a-dht22"
+manner = "code"
+see = ["how-threshold", "relay-chatter", "fan-silent", "hold-temperature"]
+
+[[note]]
+id = "fan-silent"
+title = "A fan that does not turn"
+ask = "the fan does not spin|why is my fan not working|the fan makes noise but does not spin|the fan clicks but does not turn|the fan is not fast enough|the fan will not start|my fan does not turn on"
+points = [
+    "Why does my fan not turn?",
+    "Why does the fan make a noise and stand still?",
+    "Why is my fan so slow?",
+]
+say = "Read its label: a fan for 12 volts does not start on 5. Try it at its own supply without the board. If it hums or clicks and stands still, it has too little current to get going, or the PWM is too low at the start: give it full power for half a second first. Behind a transistor, red belongs to plus and black to the transistor. With a relay, the fan goes on COM and NO. And a fan with three wires tells its speed on the third."
+lesson = "a-dc-motor"
+manner = "fix"
+see = ["how-fan-when-hot", "motor-speed", "relay-silent", "output-current"]
+
+[[note]]
+id = "hold-temperature"
+title = "Holding a temperature"
+ask = "keep the temperature at a value|hold a temperature|temperature control|thermostat|keep the fridge at 4 degrees|smoker temperature control|heater control|the fridge gets too cold|incubator temperature"
+points = [
+    "How do I hold a temperature?",
+    "How do I build a thermostat?",
+    "How do I keep a fridge at four degrees?",
+]
+say = "Switch the heater on below the wish and off a little above it: that is a thermostat, and good enough for a fridge, a smoker or an incubator. Leave half a degree or more between on and off, and let a compressor rest for five minutes before it starts again. For something steadier, a PID controller gives a part of the power. And a heater needs a cut-off that works without your program, for the day when the program or the sensor fails."
+lesson = "modules-with-a-threshold"
+manner = "idea"
+see = ["how-threshold", "pid", "pins-at-panic", "relay-chatter"]
+
+[[note]]
+id = "pid"
+title = "PID: steering toward a value"
+ask = "what is a pid controller|pid control|how do i tune a pid|pid tuning|which crate for pid control|kp ki and kd|overshoot|the motor overshoots"
+points = [
+    "What is a PID controller?",
+    "How do I tune a PID controller?",
+    "Which crate is there for PID?",
+]
+say = "It looks in three ways at how far you are from the wish. P pushes in proportion to that. I adds up what is left over, and removes the last bit. D brakes when it closes in fast. Tune it with the plotter, the wish and the value side by side: raise P until it swings a little, take a third off, add D against the swing, and I last and small. Call it at a steady beat, and keep I from growing while the motor is at its limit. The crate is called pid."
+manner = "idea"
+see = ["motor-speed", "how-threshold", "plotter", "ticker"]
+
+[[note]]
+id = "arm-servos"
+title = "Servos for a small robot arm"
+ask = "which servo for a robot arm|which motors for a small arm|how strong must the servo be|servo torque|sg90 or mg996r|servo for the shoulder|is my servo strong enough|what motors are best for a small arm"
+points = [
+    "Which servos do I take for a small robot arm?",
+    "How strong does a servo have to be?",
+    "What is the torque of an SG90?",
+]
+say = "The strength of a servo is given in kilograms at one centimeter. Take what hangs on a joint times its distance: 200 grams at 20 centimeters make 4, and the servo should have twice that. An SG90 has about 1.8, good for a gripper. An MG996R has about 10, for the shoulder and the elbow. Each can draw an amp or two when it is stuck, so feed them from 5 or 6 volts with several amps, and never from the board."
+lesson = "a-servo"
+manner = "count"
+see = ["servo", "how-two-servos", "how-servo-limits", "current-total"]
+
+[[note]]
+id = "how-two-servos"
+title = "More than one servo"
+ask = "control two servos|two servos at the same time|many servos|how to wire two servos|servos move at the same time|how many servos can i connect|pca9685|servo driver board"
+points = [
+    "How do I move two servos at the same time?",
+    "How do I wire more than one servo?",
+    "How many servos can one board drive?",
+]
+say = "Each servo gets a pin of its own for the signal, and all share one strong supply of 5 volts and a common ground. In the program each has its own name. Turn to holds a servo for the time you give it, so two that should move together take small steps in turn, as in the lines below. From about six servos on, take a board with a PCA9685: two wires lead to it, and it makes sixteen signals by itself."
+more = '''
+let mut elbow = Servo::new(PIN_A);
+let mut wrist = Servo::new(PIN_B);
+for step in 0..=45 {
+    elbow.turn_to(step * 2, 20);
+    wrist.turn_to(90 - step * 2, 20);
+}
+'''
+put = true
+lesson = "a-servo"
+manner = "wire"
+see = ["servo", "arm-servos", "how-servo-sweep", "how-servo-limits"]
+
+[[note]]
+id = "how-servo-limits"
+title = "A servo that should not go too far"
+ask = "stop the servo at the limit|the servo hits the end|limit the angle of a servo|servo range|the arm hits the frame|the servo moves too far|the servo turns the wrong way|reverse a servo|flip the direction of a servo"
+points = [
+    "How do I keep a servo from going too far?",
+    "How do I turn the direction of a servo round?",
+    "My servo hits the frame. What do I do?",
+]
+say = "Keep each angle between two numbers before it goes to the servo: clamp does that in one word. Find the two by hand, and stay five degrees away from the place where it growls, for a servo that pushes against an end burns itself out. To let it turn the other way round, take the angle away from 180. And move in small steps, so that you still have time to pull the plug."
+more = '''
+let mut servo = Servo::new(PIN_A);
+let wanted = 170;
+let safe = wanted.clamp(20, 150);
+servo.turn_to(safe, 500);
+servo.turn_to(180 - safe, 500);   // the other way round
+'''
+put = true
+lesson = "a-servo"
+manner = "code"
+see = ["servo", "how-limit", "how-two-servos"]
+
+[[note]]
+id = "robot-still"
+title = "A robot that does not move"
+ask = "my robot does not move|robot not moving|why is my robot not moving|the arm is stuck in the middle|the motors do not turn|the robot moves the wrong way|the motor is not turning|my motor will not go"
+points = [
+    "Why does my robot not move?",
+    "The motor does not turn. Where do I look?",
+    "Why does one wheel turn the wrong way?",
+]
+say = "Halve the problem. Lift it up and let one motor run, with the smallest program there is. It turns in the air and not on the floor: strength, or the battery. It does not turn at all: measure at the motor while the program says go. Voltage there means that the motor is stuck. None means the driver, its enable pin, or a ground that is not joined. One wheel turns the wrong way: swap its two wires. A servo that stops halfway lacks current."
+lesson = "a-dc-motor"
+manner = "fix"
+see = ["motor", "pin-high-nothing", "common-ground", "servo"]
+
+[[note]]
+id = "motor-encoder"
+title = "Reading the encoder of a motor"
+ask = "read the encoder of a motor|motor encoder|quadrature encoder|speed of the motor from the encoder|motor rpm|read an encoder on the pico|count encoder pulses|read the encoder without blocking"
+points = [
+    "How do I read the encoder of a motor?",
+    "How do I get the speed of a motor?",
+    "Which chips read an encoder by themselves?",
+]
+say = "Two signals come a little apart, A and B, and which of them is first tells the direction. Count their edges in an interrupt or in hardware and not in the loop, for a motor gives thousands of them a second. Most ESP32 have a pulse counter for it, but the C3 has none. An STM32 has timers that read an encoder by themselves, and on an RP2040 a small PIO program does it. The speed is the counts in a fixed time, divided by the counts of one turn."
+lesson = "a-rotary-encoder"
+manner = "wire"
+see = ["how-many-pulses", "interrupts", "pio-use", "capture-compare"]
+
+[[note]]
+id = "wheel-speed"
+title = "Speed of a wheel or a bike"
+ask = "measure the speed of a bike|bike speed sensor|read the speed of a wheel|reed switch on the wheel|hall sensor for speed|how fast is the wheel turning|speedometer|count the turns of a wheel"
+points = [
+    "How do I measure the speed of a bike?",
+    "How do I work out the speed from a wheel?",
+    "Which sensor tells how fast a wheel turns?",
+]
+say = "Put a magnet on a spoke, and a reed switch or a hall sensor on the fork: each turn closes it once. Take the time between two closings. The way round the tire, divided by that time, is the speed. With 2.1 meters and half a second that is 4.2 meters a second, about 15 kilometers an hour. When nothing has come for two seconds, say that it stands. And pass over closings that come within 20 milliseconds, for a switch bounces."
+lesson = "switches-of-other-kinds"
+manner = "idea"
+see = ["reed-tilt", "debounce", "how-many-pulses", "motor-encoder"]
+
+[[note]]
+id = "brake-light"
+title = "A brake light, or any strong lamp"
+ask = "brake light for my bike|connect a brake light|brake light code|light on when i brake|12v lamp with the board|turn signal|switch a strong lamp"
+points = [
+    "How do I build a brake light?",
+    "How do I switch a strong lamp from a pin?",
+]
+say = "The lever presses a small switch between a pin and ground, and the program sets the lamp as that pin says. A strong lamp or a strip needs a transistor and a supply of its own. Let the light go out half a second after the lever, so that a short touch is seen as well. On the road the law of your country says what you may mount: a light of your own goes beside the one that is allowed, and not in its place."
+lesson = "a-button"
+manner = "wire"
+see = ["how-button-light", "how-run-for", "transistor", "strip-wiring"]
+
+[[note]]
+id = "how-count-people"
+title = "Counting people at a door"
+ask = "count people|people counter|count how many people come in|door counter|my counter counts too many|the counter counts twice|count objects with a sensor|count customers"
+points = [
+    "How do I count people at a door?",
+    "Why does my counter count one person many times?",
+    "How do I tell coming in from going out?",
+]
+say = "Count at the change, when the way becomes blocked, and not while it is blocked, or one person counts a hundred times. Here a distance sensor on the frame sees whoever is nearer than 60 centimeters. Its Echo gives 5 volts, so two resistors stand before the pin. Two sensors side by side tell in from out: the one that sees something first gives the direction. Two people arm in arm are one for it. Keep the number in flash if it has to outlive a power cut."
+more = '''
+let mut eye = Ultrasonic::new(PIN_A, PIN_B);
+let mut was_near = false;
+let mut count = 0;
+loop {
+    let is_near = eye.distance_cm().is_some_and(|cm| cm < 60);
+    if is_near && !was_near {
+        count += 1;
+        println!("count={}", count);
+    }
+    was_near = is_near;
+    wait_ms(60);
+}
+'''
+put = true
+lesson = "distance-by-sound"
+manner = "code"
+see = ["how-count-presses", "distance", "door-sensor", "eeprom"]
+
+[[note]]
+id = "how-door-bell"
+title = "A door bell"
+ask = "make a door bell|door bell code|ring a bell when the button is pressed|doorbell with an esp32|bell when the door opens|i want the bell to ring|wireless door bell"
+points = [
+    "How do I build a door bell?",
+    "How do I make a bell ring in another room?",
+]
+say = "A button at the door, a buzzer inside, and these few lines: two notes for each press. For a bell in another room take two boards, and let ESP-NOW carry the press through the air, with no router. For one that rings when the door opens, put a reed switch in the place of the button. If the buzzer is too quiet, a small sound module with a speaker is the next step."
+more = '''
+let mut buzzer = Buzzer::new(PIN_A);
+let mut button = Button::at(PIN_B);
+loop {
+    if button.was_pressed() {
+        buzzer.tone(notes::E5, 250);
+        buzzer.tone(notes::C5, 500);
+    }
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "a-buzzer"
+manner = "code"
+see = ["how-beep", "door-sensor", "esp-now", "buzzer-wiring"]
+
+[[note]]
+id = "buzzer-wiring"
+title = "Wiring a buzzer"
+ask = "how do i connect a buzzer|wire a buzzer|buzzer wiring|where do the legs of the buzzer go|which pin for the buzzer|does a buzzer need a resistor|show me how to wire a buzzer"
+points = [
+    "How do I wire a buzzer?",
+    "Does a buzzer need a resistor?",
+    "Which leg of a buzzer goes where?",
+]
+say = "The plus leg, the longer one, goes to a free pin, and the other leg to ground. A small buzzer may hang straight on the pin, and 100 ohms in between are kind to it. A module has three pins: plus to 3V3, minus to ground, and S to the pin. An active buzzer sings as soon as the pin is high. A passive one needs a tone from the program, and if it only clicks, it is a passive one that gets a plain high."
+lesson = "a-buzzer"
+manner = "wire"
+see = ["buzzer-kinds", "how-beep", "buzzer-odd"]
+
+[[note]]
+id = "how-camera-trigger"
+title = "A trigger for a camera"
+ask = "trigger a camera|camera shutter with an esp32|camera remote|shutter release code|take a picture with the board|time lapse trigger|camera timer|make a timer for my camera"
+points = [
+    "How do I trigger a camera with my board?",
+    "How do I take a picture every ten seconds?",
+    "How do I wire a camera to a pin?",
+]
+say = "Most cameras take a picture when two contacts of their remote socket are joined: one for the focus and one for the shutter, each with ground. Let an optocoupler join them, so that your board and the camera share no wire. The pin lights the small LED in it, through a resistor, for about 200 milliseconds. Here it takes a picture every ten seconds. A phone takes one when a Bluetooth keyboard presses its volume key."
+more = '''
+let mut shutter = board.output(PIN_A);
+let mut next = Every::ms(10_000);
+loop {
+    if next.is_due() {
+        shutter.high();
+        wait_ms(200);
+        shutter.low();
+    }
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "wire"
+see = ["how-every", "transistor", "usb-keyboard"]
+
+[[note]]
+id = "how-knob-sets"
+title = "A knob that sets a speed or a limit"
+ask = "use a knob to change the speed|a knob sets the limit|change the interval with a knob|adjust a value with a potentiometer|set the threshold with a knob|how do i make the knob change the display|knob controls the speed of the light"
+points = [
+    "How do I set a speed with a knob?",
+    "How do I set a limit with a potentiometer?",
+    "How do I use the value of a knob?",
+]
+say = "Read the knob each time round, bring its reading into the range you want with scale, and use that number. Here it sets how fast the light blinks, from ten times a second to once in two. In the same way it sets a limit, a loudness or an angle. If the value trembles, take only changes that are larger than a few steps, or the middle of several readings."
+more = '''
+let mut knob = board.analog(ANALOG);
+let mut blink = Every::ms(500);
+loop {
+    let pause = scale(knob.kilo() as i32, (0, 1000), (50, 1000));
+    blink.set_ms(pause as u32);
+    if blink.is_due() {
+        board.led.toggle();
+    }
+}
+'''
+put = true
+lesson = "a-knob"
+manner = "code"
+see = ["how-read-knob", "how-scale", "how-servo-knob", "noise"]
+
+# ---- projects, and the way there ----
+
+[[note]]
+id = "voice-command"
+title = "Commands by voice"
+ask = "control it by voice|voice command|speech recognition|can the board hear me|make the robot speak|make the board talk|send a command by voice"
+points = [
+    "Can I give my board commands by voice?",
+    "How do I make a robot speak?",
+    "Can Lia hear me?",
+]
+say = "The chips of these boards are too small to understand speech by themselves. Three ways work. A small module knows some dozens of fixed phrases, and says over a serial line which one it heard. A phone or a smart speaker understands you, and sends the board a message over Wi-Fi. Or an ESP32-S3 with a microphone runs a finished model, in C. To let a board speak, a DFPlayer module plays sound files from a card. I myself only know what you type."
+lesson = "lab-mic-capture"
+manner = "idea"
+see = ["i2s-sound", "home-assistant", "mqtt"]
+
+[[note]]
+id = "project-cost"
+title = "What a project costs"
+ask = "how much does it cost|cost of the parts|how much money do i need|is it expensive|cheap parts|budget for my project|total price of the parts"
+points = [
+    "What does a project like this cost?",
+    "Is it expensive to begin?",
+    "How do I keep the cost down?",
+]
+say = "I know no shop and no price of today, so take this as a feeling. A board with Wi-Fi costs about as much as a lunch, a simple sensor less, a display or a servo about the same. A breadboard, wires, and a box with LEDs and resistors you buy once, and they serve for years. What makes it dear is the post, the power supply and the second try. Of small things buy two: one will break, and then you are glad."
+manner = "idea"
+see = ["parts-list", "beginner-board", "board-for-project"]
+
+[[note]]
+id = "parts-list"
+title = "What to buy first"
+ask = "what parts do i need|which parts should i buy|shopping list|parts for my first project|what parts do i need to water a plant|parts for a weather station|starter kit|what parts do i need to blink a light"
+points = [
+    "Which parts do I need to begin?",
+    "What do I need to water a plant?",
+    "What do I buy for a weather station?",
+]
+say = "For a start: a board, a USB cable that carries data, a breadboard, a handful of wires, five LEDs, resistors of 220 and 10,000 ohms, two buttons, and one sensor that makes you curious. To water a plant, add a capacitive soil probe, a small pump with its tube, and a relay module. For the weather, add a BME280 and a small OLED. The best thing you can buy after that is a multimeter."
+lesson = "the-sensors"
+manner = "wire"
+see = ["beginner-board", "project-ideas", "project-cost", "multimeter"]
+
+[[note]]
+id = "plan-project"
+title = "Planning a project"
+ask = "how do i plan a project|where do i start with my project|how to start a big project|project steps|how long will the project take|break the project into steps|i have an idea what now|how do i start my project"
+points = [
+    "How do I begin a project of my own?",
+    "In which order do I build it?",
+    "How do I plan the time?",
+]
+say = "Write one sentence: what it should do, and for whom. Then list its parts, and try each one alone, with its example, before you join any two. Begin with the one you fear most, because it decides everything else. Save a copy each time something works, and join the parts one after another. The box, the power and the writing take half of the whole time. They always do. And keep the last week free."
+manner = "idea"
+see = ["project-ideas", "add-a-part", "archive", "defense"]
+
+[[note]]
+id = "report-writing"
+title = "Writing about your project"
+ask = "write a report about my project|lab report|how do i describe my project|explain my project in simple words|what to write in the documentation|write about this project|thesis chapter about the system|artist statement|summary of my project"
+points = [
+    "How do I write a report about my project?",
+    "What belongs into the documentation?",
+    "How do I explain my project in simple words?",
+]
+say = "Five short parts. What it does, and for whom. What it is made of, with a photo and a drawing of the wires. How the program works, told as a story: first it measures, then it compares, then it acts. What you measured, in a small table. And what went wrong and how you found it, which is the part that everybody reads. Write it for a friend who has never seen a chip, and copy a line of code only where it is worth a sentence."
+manner = "idea"
+see = ["defense", "share-sketch", "comments", "wiring-picture"]
+
+[[note]]
+id = "good-enough"
+title = "Is it good enough to show?"
+ask = "is my project good enough|is it good enough for school|does this look professional|is it ready to show|is this good enough for a portfolio|good enough for the science fair|is it finished"
+points = [
+    "Is my project good enough to show?",
+    "How do I know that it is finished?",
+]
+say = "Ask it four questions. Does it start by itself when you plug it in? Does it go on when somebody pulls out a sensor? Can a stranger use it without you beside it? And can you say in two sentences what it does? If yes, show it, with its loose wires. People remember what it does and how you speak of it, and not how the code looks. And if one answer is no, you know what to do tomorrow."
+manner = "idea"
+see = ["defense", "report-writing", "check-my-code"]
+
+[[note]]
+id = "average-zero"
+title = "A result that is always zero"
+ask = "my average is always zero|the average is 0|division gives zero|why is my result 0|the percent is always 0|my calculation gives zero|wrong average"
+points = [
+    "Why is my average always zero?",
+    "Why is the percentage always 0?",
+    "Why does my calculation give zero?",
+]
+say = "Whole numbers throw the rest away, so 3 divided by 10 is 0. Add everything up first, and divide once at the end. For a percentage, multiply by 100 before you divide, and never after. Then look whether the sum is set back to zero inside the loop, or whether the new reading is ever added. If you need tenths, multiply by 10 first, and put the point in when you print."
+more = '''
+let readings = [412, 398, 405];
+let sum: u32 = readings.iter().sum();
+let average = sum / readings.len() as u32;
+let percent = average * 100 / 4095;
+println!("average={} percent={}", average, percent);
+'''
+lesson = "fractions"
+manner = "count"
+see = ["division", "how-average", "fixed-point", "overflow"]
+
+[[note]]
+id = "compare-fails"
+title = "A comparison that is never true"
+ask = "my comparison does not work|the if is never true|comparing numbers fails|equals does not work|compare two floats|why is my if not working|the comparison is always false"
+points = [
+    "Why is my comparison never true?",
+    "Why can I not compare two fractions?",
+    "Why does my if never happen?",
+]
+say = "Print both sides just before the if, and you see it. Two fractions are hardly ever exactly equal: ask whether the difference is smaller than a small number. A sensor jumps past a single value, so ask for at least and not for equal. A text that came down the serial line may carry the end of its line with it: trim it. And two different types cannot be compared at all, but there the compiler speaks up."
+lesson = "choosing-and-repeating"
+manner = "fix"
+see = ["if", "floats", "comparison", "typed-lines"]
+
+[[note]]
+id = "loop-speed"
+title = "When the loop is too slow"
+ask = "my loop is too slow|my code runs slow|why is my program so slow|make the loop faster|the reaction is slow|it reacts late|how fast is my loop|the loop runs too fast"
+points = [
+    "Why is my program so slow?",
+    "How do I make my loop faster?",
+    "Why does it react so late?",
+]
+say = "Nearly always it waits. Each wait in the loop adds up, and so does each slow part: a DHT22 wants two seconds between readings, a whole OLED takes some 25 milliseconds, a line of text to the computer one or more. Measure it: print how long one turn takes. Then give each job an Every of its own, and leave no wait in the loop. A loop that runs very fast does no harm. It only must not print each time."
+lesson = "two-things-at-once"
+manner = "time"
+see = ["how-measure-time", "millis-pattern", "slow-screen", "slower-print"]
+
+[[note]]
+id = "spawner"
+title = "What the spawner does"
+ask = "what is a spawner|what does the spawner do|spawner in embassy|what does spawn mean|start a task in embassy|spawner spawn|what is spawner in main"
+points = [
+    "What is the spawner in main?",
+    "How do I start a task in Embassy?",
+    "What does spawn mean?",
+]
+say = "It starts tasks. Embassy hands it to main, and you tell it spawn, with the name of a task and what that task needs. From then on the task runs beside main, and they take turns at every await. A task is started once, unless you say how many of it may run at a time. The unwrap is there because starting fails when no place for the task is left. If you have no tasks, an underscore before the name keeps the compiler quiet."
+lesson = "lab-executor"
+manner = "time"
+see = ["executor", "task-count", "one-more-task", "embassy-start"]
+
+[[note]]
+id = "soil-values"
+title = "What the moisture number means"
+ask = "what does the moisture number mean|is my soil too dry|the moisture is high|what is a good moisture value|the soil sensor says 0 or 100|too much moisture|is the soil sensor broken"
+points = [
+    "What does the number of the soil probe mean?",
+    "Which moisture is good for a plant?",
+    "Is a high number wet or dry?",
+]
+say = "The probe gives a voltage, and knows nothing of plants. In dry air it is about 2,400 millivolts and in water about 1,000, and yours will differ by some hundred. So lower is wetter. Make a percentage of it with your own two numbers. Then look at the plant: water it as you always do, read the number the next day, and you know what is good in this pot. Most green plants like 40 to 70 percent, a cactus far less."
+lesson = "soil-moisture"
+manner = "count"
+see = ["soil-calibrate", "how-water-when-dry", "sensor-limit"]
+
+[[note]]
+id = "distance-wrong"
+title = "Distances that are wrong"
+ask = "the distance is wrong|the ultrasonic reading is off|the distance sensor jumps|hc-sr04 wrong reading|the distance sensor stops when my hand is close|the distance is always 0|is the distance reading reliable|distance calculation is off"
+points = [
+    "Why is the distance wrong?",
+    "Why does the distance jump about?",
+    "How near and how far does an HC-SR04 see?",
+]
+say = "An ultrasonic sensor sees nothing nearer than 2 centimeters, and hardly anything beyond 4 meters. Cloth, foam and a wall at an angle swallow the echo or send it elsewhere, and then there is no number at all. Leave 60 milliseconds between two measurements, or it hears the echo of the one before. Half a centimeter more or less is normal, and warm air makes sound faster. Take the middle of five readings, and leave out what jumps."
+lesson = "distance-by-sound"
+manner = "fix"
+see = ["distance", "noise", "sensor-wrong"]
+
+[[note]]
+id = "scale-wrong"
+title = "A scale that shows nonsense"
+ask = "the weight is wrong|the scale reading is wrong|the load cell is not working|hx711 gives wrong values|the weight drifts|the weight is negative|is the weight in grams|the hive weight is wrong|why is my hive so heavy"
+points = [
+    "Why does my scale show a wrong weight?",
+    "Is the number of the scale in grams?",
+    "Why does the weight drift?",
+]
+say = "What comes out is a count, and no grams, until you divide it by a factor of your own: put on something whose weight you know, and find it. Negative numbers: the two signal wires are swapped, or the cell lies upside down. Jumping numbers: a loose wire, or the cell cannot bend, for one end is screwed down and the other must hang free. A slow drift comes from warmth. Weigh a beehive at night, when the bees are home and the sun is gone."
+lesson = "a-load-cell"
+manner = "fix"
+see = ["load-cell", "noise", "how-average"]
+
+[[note]]
+id = "air-quality"
+title = "Measuring the air"
+ask = "air quality sensor|measure the air quality|which sensor for air quality|co2 sensor or gas sensor|monitor air pollution|voc sensor|is an mq135 good for air quality|air quality project"
+points = [
+    "Which sensor do I take for air quality?",
+    "Is an MQ-135 good enough for a thesis?",
+    "What is the difference between a CO2 sensor and a gas sensor?",
+]
+say = "Ask first which air. How stuffy a room is: that is CO2, with an SCD41 or an MH-Z19, which give real numbers. Smoke and the dust of a street: a PMS5003 or an SPS30, in micrograms. An MQ-135 reacts to many gases at once and says more or less, never which and how much: good for a hint, not for a thesis. None of them takes the place of a smoke or gas alarm. Give each some minutes to settle, average over minutes, and note temperature and humidity beside it."
+lesson = "carbon-dioxide"
+manner = "idea"
+see = ["dust-sensor", "sensor-needs-time", "data-logger"]
+
+[[note]]
+id = "see-on-phone"
+title = "Seeing it on the phone"
+ask = "see the sensor on my phone|show the data on my phone|check my plant from my phone|control it from my phone|app for my phone|read the temperature on my phone|light the led from my phone|how do i send it to my phone"
+points = [
+    "How do I see my sensor on the phone?",
+    "How do I control the board from my phone?",
+    "Do I need an app?",
+]
+say = "You need no app. Let the board serve a small page, and open its address in the browser of the phone, in the same Wi-Fi. The examples A light switched from a phone and A live page have it ready to change. From outside your home a service has to stand in between: the board sends to an MQTT broker, and a dashboard app shows it. If the page does not open, look whether both are in the same network, and whether the phone went over to its mobile data."
+lesson = "a-live-page"
+manner = "radio"
+see = ["web-server", "outside", "ip-address", "thingspeak"]
+
+[[note]]
+id = "wifi-lines"
+title = "The lines that join Wi-Fi"
+ask = "code to connect to wifi|wifi code example|how do i connect the esp32 to wifi|example for wifi|wifi code please|crate for wifi|which library for wifi|rust library for wifi on the esp32|help me connect to wifi"
+points = [
+    "Where do I find the code for Wi-Fi?",
+    "Which crate do I need for Wi-Fi?",
+    "How do I connect an ESP32 to Wi-Fi in Rust?",
+]
+say = "Take them from the example, for there are many and they belong together: Examples, The internet of things, Joining Wi-Fi. The crate esp-radio drives the radio, embassy-net does the addresses, and a task keeps the network alive beside your program. Put the name and the password of your network between the quotes, and upload. The examples with a web page and with MQTT begin with the same lines. And the lesson of the same name goes through them one at a time."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["wifi", "ssid-password", "wifi-fails", "examples-list"]
+
+[[note]]
+id = "is-it-working"
+title = "Is it working?"
+ask = "is it working|how do i know it works|is it running|did it upload|did the upload work|is the program on the board|did it flash|is it flashing now|is it sending"
+points = [
+    "How do I know that the upload worked?",
+    "Is my program running on the board?",
+    "How do I see that it is still alive?",
+]
+say = "Let it tell you. After an upload, the bar at the foot of the window says that it is on the board, and the board starts it at once. Put a line at the start of the program that prints its name, and a light that blinks slowly in the loop: when that light stands still, the program hangs. For things that go out of sight, a pump or a message, print a line when it begins, and one when it has ended."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["upload", "builds-nothing", "debug-on-board"]
+
+[[note]]
+id = "brackets"
+title = "The brackets and signs of Rust"
+ask = "why are there so many brackets|what do the brackets mean|curly braces|what do the angle brackets mean|square brackets in rust|what are the signs in rust|what does the double colon mean|symbols of rust"
+points = [
+    "What do the different brackets in Rust mean?",
+    "What are the angle brackets for?",
+    "What does the double colon mean?",
+]
+say = "Each kind holds one thing. Round ones hold what a function is handed. Curly ones hold what belongs together: a function, a loop, a struct. Square ones hold a list, or the place in a list. Pointed ones hold a type inside a type, such as an Option of a number. A hash with square ones is a remark to the compiler. Two colons lead from a thing to a name inside it, and a dot leads to what a value can do."
+lesson = "functions"
+manner = "code"
+see = ["generics", "attributes", "macros", "syntax"]
+
+[[note]]
+id = "explain-line"
+title = "Understanding a line"
+ask = "i do not understand this line|explain this line|what does this line do|what does this code do|can you explain this line of code|i do not get this part of the code|explain my sketch"
+points = [
+    "What does this line do?",
+    "How do I find out what a line means?",
+    "Can Lia explain my sketch?",
+]
+say = "Tell me its number: what does line 12 do. Then I play your sketch in my head, and say what happens there. For one word, rest on it with the right mouse button: Peek opens what is inside it, and Ask Lia about it asks me. And in Debug you see what the line changes, value by value. Often it helps to take a line out, press Verify, and read what is missing."
+lesson = "looking-inside-a-word"
+manner = "tool"
+see = ["simulator", "peek", "right-button", "brackets"]
+
+[[note]]
+id = "part-fits"
+title = "Does this part work with my board?"
+ask = "does this sensor work with my board|is this sensor okay with the pico|can i use this part with an esp32|is this module compatible|will this display work with my board|is this part okay for 3.3 volts|does it fit my board"
+points = [
+    "Will this sensor work with my board?",
+    "How do I know that a part fits my board?",
+]
+say = "Ask three things of the part. Which voltage: a signal of 3.3 volts fits all these boards, one of 5 volts needs two resistors in between. How it speaks: I2C, SPI, a serial line, one wire, or a plain voltage, and all of these boards know them all. And how much current it wants: more than a few hundredths of an amp needs a supply of its own. Then look whether it is under Libraries, or has a crate. Nearly everything sold for the Arduino works."
+lesson = "the-sensors"
+manner = "wire"
+see = ["levels", "find-library", "output-current", "where-wires-go"]
+
+[[note]]
+id = "file-not-found"
+title = "File not found"
+ask = "file not found|it says file not found but it is there|no such file or directory|couldn't read the file|cannot find the file|the system cannot find the file specified|include_str cannot find the file"
+points = [
+    "Why does it say that a file is not found?",
+    "How do I take a file into my program?",
+]
+say = "The compiler looks beside the source and not on your desktop. A web page or a table belongs into the data folder of the sketch: make it with New data file in the File menu, or put it there, and press the line that takes it in. The name has to match letter for letter, with its ending, which Windows likes to hide: page.html may really be page.html.txt. If the file that is missing belongs to a tool, open Tools at the left and press Look again."
+lesson = "files-beside-the-sketch"
+manner = "fix"
+see = ["data-files", "not-found", "project-files"]
+
+[[note]]
+id = "stop-program"
+title = "Stopping the program on the board"
+ask = "how do i stop the program on the board|stop the motor now|is there a stop button|turn the program off|it does not stop running|how do i pause the board"
+points = [
+    "How do I stop what runs on the board?",
+    "Is there a button that stops the program?",
+]
+say = "A board has no stop: it runs its program as long as it has power. Pull the cable out, and all of it stands still. To take a program away for good, upload an empty sketch, or Blink. For anything that moves, build your own stop: a button that switches the motor off and stays in a loop that does nothing. The Stop button at the top of this window ends a build, and the pause in Debug holds only the sketch in the window."
+lesson = "current-and-power"
+manner = "warn"
+see = ["power-on", "how-once", "pins-at-panic", "motor-stopped"]
+
+[[note]]
+id = "chip-for-battery"
+title = "Which chip for a battery?"
+ask = "which board is best for battery life|esp32 or stm32 for battery|which chip uses the least power|lowest sleep current|best board for a battery project|is the pico good on a battery|nrf52 or esp32 for battery life"
+points = [
+    "Which chip lasts longest on a battery?",
+    "Is an ESP32 or an STM32 better on a battery?",
+    "Is a Pico good on a battery?",
+]
+say = "Asleep, an ESP32-C3 and an STM32 need a few millionths of an amp, an nRF52 as well, and an RP2040 some 200, which is much. But look at the board first: a power light and a cheap regulator take more than any sleeping chip. What costs most is the radio, so the number that counts is how seldom you send. For something that wakes once an hour over Wi-Fi an ESP32-C3 is good, and for years on a coin cell a chip with Bluetooth Low Energy."
+lesson = "lab-year-battery"
+manner = "chip"
+see = ["battery-life", "sleep", "board-for-project", "wifi-power"]
+
+[[note]]
+id = "monitor-drops"
+title = "The monitor closes by itself"
+ask = "the serial monitor keeps disconnecting|the monitor closes by itself|should i close the serial monitor before uploading|the port disappears|the serial monitor stops|the connection to the board breaks off|the port comes and goes"
+points = [
+    "Why does the serial monitor disconnect?",
+    "Do I have to close the monitor before I upload?",
+    "Why does the port come and go?",
+]
+say = "Before an upload you need not close it: Liyab lets go of the port and opens the monitor again. When it breaks off by itself, the port has gone. The board restarted, and with USB inside the chip the port goes with it. Or it fell asleep, or the cable is loose. If the port comes and goes every few seconds, the program panics right at the start: hold BOOT, press RESET, and upload Blink. That always gets through."
+lesson = "the-serial-monitor"
+manner = "fix"
+see = ["reset", "boot-mode", "ports", "brownout"]
+
+[[note]]
+id = "add-a-part"
+title = "Adding a part to a working sketch"
+ask = "how do i add another sensor|add a new sensor to my project|how do i put two examples together|combine two sketches|add a display to my sketch|merge two programs|how do i add this part to my code"
+points = [
+    "How do I add a second sensor to my sketch?",
+    "How do I put two examples together?",
+]
+say = "First run the example of the new part alone, on the pins you mean to use. Then bring over two pieces. The line that makes the part goes before your loop, beside the others. The lines that read or show it go into the loop. Give it pins of its own, except on the I2C bus, where all parts share two. Look at the waits: two examples that both wait a second make a slow program, so give each an Every. Then verify, and save."
+lesson = "many-parts-one-bus"
+manner = "code"
+see = ["where-to-type", "millis-pattern", "how-every", "bus-pins"]
+
+[[note]]
+id = "several-sketches"
+title = "Several sketches at once"
+ask = "can i open several sketches|multiple tabs|open two projects at once|open the last project|which one is my main file|why are there tabs over the editor|open multiple files"
+points = [
+    "Can I open several sketches at once?",
+    "What are the tabs over the editor?",
+    "How do I get back to my last sketch?",
+]
+say = "One sketch at a time stands in the editor. The others wait in the list under Sketches, and the File menu shows the last few you had open. If something is not saved, Liyab asks before it opens another. The tabs over the editor are the files that belong to this sketch, such as a web page or a table. To have two sketches side by side, open Liyab a second time."
+lesson = "your-sketches"
+manner = "tool"
+see = ["save-sketch", "data-files", "unsaved-changes", "two-boards"]
+
+[[note]]
+id = "battery-where"
+title = "Where the battery goes"
+ask = "where do i connect the battery|how do i connect a battery to the board|which pin for the battery|show me how to connect the battery|power the board from aa batteries|connect a lipo to the esp32|can i use a power bank"
+points = [
+    "Where do I connect the battery?",
+    "Can I run the board from AA batteries?",
+    "How do I connect a lithium cell?",
+]
+say = "Not to a signal pin, and not to 3V3 unless it is exactly that. Three AA cells go to the 5V pin and to ground, and the regulator of the board makes 3.3 of it. On a Pico the pin for it is VSYS, which takes 1.8 to 5.5 volts. A lithium cell goes through a small module that charges it and gives 5 volts. A power bank goes in by USB, though many switch off when a board sleeps. Never have USB and a battery on the same pin at one time."
+lesson = "reading-a-battery"
+manner = "wire"
+see = ["battery", "regulator", "power-12v", "solar"]
+
+# ---- what forty-eight more people asked, 25 December 2026 ----
+
+[[note]]
+id = "set-the-clock"
+title = "Setting the clock of a board"
+ask = "sync my board clock with ntp|sync the clock with the internet|set the time from my computer|how to set the time|set the date and time|get the time from my pc|how do i put the right time in|the clock starts at zero again|how does the board know the time"
+points = [
+    "How do I set the time on my board?",
+    "How does the board get the right time?",
+    "How do I sync the clock with the internet?",
+    "Can the board take the time from my computer?",
+]
+say = "A board wakes up without any idea of the time, so something has to tell it. There are three ways. On a chip with Wi-Fi, ask a time server at every start: the lesson Time from the internet does it, with NTP. Without Wi-Fi, join a clock with a battery, a DS3231: you set it once, and it keeps the time for years. Or type the time into the serial monitor and let the sketch read it. A board does not take the time from the computer by itself."
+lesson = "time-from-the-internet"
+manner = "time"
+see = ["ntp", "rtc", "how-at-a-time", "time-zone"]
+
+[[note]]
+id = "time-zone"
+title = "Time zones and summer time"
+ask = "time zone|what is a timezone|set the time zone|my clock is one hour off|my clock is eight hours off|time is wrong by some hours|daylight saving time|how to handle daylight savings|utc offset|local time from utc"
+points = [
+    "Why is my clock off by some hours?",
+    "How do I set a time zone?",
+    "How do I handle daylight saving time?",
+    "What is UTC?",
+]
+say = "Time servers give one time for the whole world, UTC. Your own time is that plus or minus some hours, so a clock that is wrong by whole hours only wants that number. In the Philippines it is eight hours more: add 8 times 3,600 seconds before you make hours of it. Summer time adds one more hour on dates each country sets for itself: the simplest honest way is a switch for it. Keep UTC inside the program, and change it only where you show it."
+lesson = "time-from-the-internet"
+manner = "time"
+see = ["set-the-clock", "ntp", "unix-time"]
+
+[[note]]
+id = "unix-time"
+title = "Unix time: seconds since 1970"
+ask = "unix timestamp|what is a unix timestamp|what is epoch time|why does my clock show 1970|seconds since 1970|the date is january 1 1970|turn a timestamp into a date"
+points = [
+    "What is a Unix timestamp?",
+    "Why does my clock show the year 1970?",
+    "How do I make hours out of a timestamp?",
+]
+say = "It is one number: the seconds that have passed since the first of January 1970, in UTC. Computers pass time to each other like that, because one number is easy to compare and to subtract. A clock that shows 1970 was never told the time: it counts from nought. For the time of day, take the rest after 86,400, the seconds of a day. Divided by 3,600 that is the hour. NTP counts from 1900, so 2,208,988,800 is taken off first."
+lesson = "time-from-the-internet"
+manner = "time"
+see = ["set-the-clock", "ntp", "time-zone"]
+
+[[note]]
+id = "clock-drifts"
+title = "A clock that runs fast or slow"
+ask = "my clock is slow|my clock runs fast|the timer is off|the time drifts|my timer is not accurate|clock loses minutes|the clock is wrong after a day|how accurate is the timer"
+points = [
+    "Why does my clock drift?",
+    "Why is my timer off after some hours?",
+    "How exact is the clock of a board?",
+]
+say = "Two things make it drift. Waits add up: a loop that works for 5 milliseconds and then waits 1,000 takes 1,005, and is seven minutes late after a day. Use Every, or compare with milsec, so that the work is part of the second and not added to it. And the crystal of a board is off by some seconds a day, more when it is hot. A DS3231 stays within a minute or two a year. With Wi-Fi, ask the time server again every few hours."
+lesson = "a-real-time-clock"
+manner = "time"
+see = ["rtc", "millis-pattern", "how-every", "set-the-clock"]
+
+[[note]]
+id = "how-alarm"
+title = "An alarm that beeps until you press"
+ask = "make an alarm|how to add an alarm|how to make a buzzer alarm|sound an alarm when it is too high|alarm that stops with a button|how do i turn off the alarm|beep when something is wrong|help my alarm"
+points = [
+    "How do I make an alarm?",
+    "How do I stop an alarm with a button?",
+    "How do I sound a buzzer when a value is too high?",
+]
+say = "Here is one. When the value passes the limit, the alarm is on, and it stays on until the button is pressed, also when the value is fine again: somebody has to see it. Put your own sensor in the place of the knob. For an alarm at a time of day, compare the hour and the minute of a clock in place of the value."
+more = '''
+let mut sensor = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_B);
+let mut alarm = false;
+loop {
+    if sensor.kilo() > 800 {
+        alarm = true;
+    }
+    if board.button.was_pressed() {
+        alarm = false;
+    }
+    if alarm {
+        buzzer.tone(1800, 150);
+    }
+    wait_ms(50);
+}
+'''
+put = true
+lesson = "a-buzzer"
+manner = "code"
+see = ["how-at-a-time", "how-threshold", "how-beep", "active-low"]
+
+[[note]]
+id = "no-board-yet"
+title = "Learning without a board"
+ask = "i have no board|can i use liyab without a board|blink without a real board|how do i run it without hardware|is there a virtual board|is the virtual board free|try the code without a board|practice without hardware|do i need a board to learn"
+points = [
+    "Can I learn without a board?",
+    "How do I blink a light without a board?",
+    "Is there a virtual board, and does it cost anything?",
+]
+say = "You can begin today, and it costs nothing. Open an example such as Blink and press Debug: a drawn board appears under the editor, its light blinks, and the sketch goes on line by line. Values, loops, functions and most of Rust can be learned like that, and Verify checks your program for a real chip as well. What needs real things is what touches the world: sensors, motors, radio. When you want one, an ESP32-C3 Super Mini costs about as much as a lunch."
+lesson = "step-through"
+manner = "tool"
+see = ["simulator", "how-real-is-debug", "beginner-board", "lessons-list"]
+
+[[note]]
+id = "how-real-is-debug"
+title = "Is Debug like the real board?"
+ask = "is the simulation like the real thing|is the simulator accurate|does the simulator work like a real board|is the code the same for virtual and real boards|will it run the same on the real board|what can debug not do|how real is the simulator"
+points = [
+    "Is Debug the same as a real board?",
+    "What does the simulator not show?",
+    "Does the same code run on a real board?",
+]
+say = "The sketch is the same: what you step through here is what Upload sends. The rest is a drawing. Debug follows your lines, values, waits, the light, the button and what you print. It knows nothing of time that is really short, of currents and wires, of Wi-Fi, and of most sensors: those give no reading there. So a sketch that is right in Debug has the right idea, and a sketch that runs on the board has the right wires as well."
+lesson = "lab-simulation-boundary"
+manner = "tool"
+see = ["simulator", "debug-or-board", "no-board-yet"]
+
+[[note]]
+id = "code-for-my-board"
+title = "Does this code run on my board?"
+ask = "is this code for a pico|does this code work on the esp32|is this code right for my board|can i use this code on another board|will this example run on my board|same code on two boards|change the code to another board"
+points = [
+    "Does this code run on my board?",
+    "Can I use the same sketch on a Pico and on an ESP32?",
+    "How do I move a sketch to another board?",
+]
+say = "Look at its first lines. With use liyab::prelude it runs on every board Liyab builds for: choose the board at the top, press Verify, and names like PIN_A and SDA turn into the right pins. With use esp_hal it is for the ESP32 family alone, with embassy_rp or rp2040_hal for the Pico, with stm32f1xx_hal for the Blue Pill. Such a sketch has to be written anew where it names pins and parts of the chip. The logic, what happens when, can stay."
+lesson = "one-sketch-two-boards"
+manner = "code"
+see = ["boards-supported", "which-hal", "pins-by-name", "liyab-libraries"]
+
+[[note]]
+id = "starter-kit"
+title = "What a starter kit should hold"
+ask = "which starter kit|is there a kit list|what must a kit have|best kit for beginners|is there a kit with everything|are jumper wires included|does the kit come with a breadboard|how much is a starter kit|kit for beginners"
+points = [
+    "What should a starter kit hold?",
+    "Are jumper wires in a kit?",
+    "Is a kit better than single parts?",
+]
+say = "Look for these in the list: a breadboard, jumper wires of all three kinds, LEDs, resistors of 220 and 10,000 ohms, two buttons, a knob, a buzzer, a DHT22 or DHT11, a small servo and a USB cable that carries data. Kits sold for Arduino are fine, only the board differs: add an ESP32-C3 or a Pico. A kit is cheaper than the same parts one by one. If you know your project already, buy just its parts."
+manner = "tool"
+see = ["parts-list", "beginner-board", "project-cost", "where-to-buy"]
+
+[[note]]
+id = "where-to-buy"
+title = "Where to buy boards and parts"
+ask = "where can i buy the parts|where do i get a board|where to buy an esp32|where to buy electronics|is it cheaper to buy parts online|where to buy parts in my country|is a clone okay|are cheap boards good"
+points = [
+    "Where do I buy a board and parts?",
+    "Are cheap boards from the internet any good?",
+    "What do I look at before I order?",
+]
+say = "An electronics shop near a technical school is quickest, and lets you look at the part. The large online markets are cheaper and take days or weeks. Boards without a famous name mostly work: read what buyers write, and order two, so that one may fail. Before you order, look at the exact name of the chip, whether it has a USB connector, and whether its pins are soldered on. Of sensors take the version that says 3.3 volts."
+manner = "tool"
+see = ["starter-kit", "parts-list", "project-cost", "beginner-board"]
+
+[[note]]
+id = "stm32-first"
+title = "Is an STM32 hard for a beginner?"
+ask = "is stm32 good for beginners|is the stm32 hard|stm32 for starters|which stm32 is easiest|should i start with stm32|stm32 or esp32 for a beginner|is stm32 better than esp32"
+points = [
+    "Is an STM32 hard for a beginner?",
+    "Which STM32 board is the easiest?",
+    "Should I begin with an STM32 or an ESP32?",
+]
+say = "The chip is not harder than others, the way onto it is. A Blue Pill has no program that listens on its USB, so you need one thing more, an ST-Link, and four wires. Liyab builds for the Blue Pill and the Black Pill, and does not write to them yet. Begin with an ESP32-C3 or a Pico, where one cable does all. Take an STM32 when you want what it is good at: exact timers, many versions, a debug probe that stops the chip, and the chips that companies use."
+lesson = "the-stm32"
+manner = "chip"
+see = ["black-pill", "st-link", "which-chip", "beginner-board"]
+
+[[note]]
+id = "pico-w"
+title = "A Pico or a Pico W?"
+ask = "pico or pico w|is the pico w better|do i need the pico w|difference between pico and pico w|does the pico have wifi|should i buy the pico w"
+points = [
+    "Which is better, a Pico or a Pico W?",
+    "Does a Pico have Wi-Fi?",
+    "Do I need the W?",
+]
+say = "The W adds Wi-Fi and Bluetooth, and is otherwise the same board with the same pins. Take it only when your project talks through the air. For learning, motors, lights and sensors the plain Pico does just as well and costs less. In Liyab the plain Pico is the one that is supported today: on the W the light hangs on the radio chip, and Liyab does not drive that yet. If you want Wi-Fi now, an ESP32-C3 is the short way."
+lesson = "the-rp2040"
+manner = "chip"
+see = ["pico-two", "pico-light", "which-chip", "wifi"]
+
+[[note]]
+id = "is-wiring-right"
+title = "Is my wiring right?"
+ask = "can you see my wires|did i wire it right|is the wire in the right hole|what is wrong with my wires|how do i check my wiring|wire is loose|is my wiring correct|look at my wiring"
+points = [
+    "Is my wiring right?",
+    "How do I check my wires?",
+    "Can you see how I wired it?",
+]
+say = "I cannot see your table, so here is how you check it. Pull the USB cable out. Follow each wire with a finger and say aloud what it joins: ground to ground, plus to plus, signal to the pin that stands in the sketch. On a breadboard the five holes of a short row belong together, and its two sides do not. Pull lightly at each wire, a loose one is the most common fault. Then switch on: a part that gets hot has plus and minus the wrong way round."
+lesson = "an-led-of-your-own"
+manner = "wire"
+see = ["where-wires-go", "breadboard", "before-power", "wire-a-sensor"]
+
+[[note]]
+id = "led-dim"
+title = "An LED that is dim, or gets dim"
+ask = "led is dim|the led gets dim when i add a sensor|why is my led not bright|leds dim when plugged in|led bright then off|lights go dark when the motor runs|weak light"
+points = [
+    "Why is my LED dim?",
+    "Why does the light get dim when I add another part?",
+]
+say = "If it was always dim, its resistor is too large, 10,000 ohms in the place of 220, or it is a blue or white one, which wants nearly all of the 3.3 volts of a pin. If it gets dim when something else runs, the supply is sinking: a motor, a strip or a long thin cable takes what the board needs. Give the strong part a supply of its own, with the grounds joined. With PWM look at the number: a tenth of the scale is still well seen."
+lesson = "current-and-power"
+manner = "wire"
+see = ["led-why-resistor", "led-brightness", "brownout", "common-ground"]
+
+[[note]]
+id = "voltage-drop"
+title = "Voltage drop: volts that get lost on the way"
+ask = "what is voltage drop|why does the voltage drop|voltage drops when i connect it|voltage drop across a resistor|voltage drop in a long wire|why is the voltage lower than it should be|battery voltage drops under load"
+points = [
+    "What is a voltage drop?",
+    "Why is there less voltage at the end of a long wire?",
+    "Why does the battery voltage fall when a motor starts?",
+]
+say = "Whatever current flows through leaves some volts behind: volts are current times ohms. Across a resistor that is wanted, and it is how an LED gets its share. In a wire it is a loss: a thin cable of one ohm loses one volt at one ampere, so the strip at its end gets 4 volts and not 5. A battery has some ohms inside as well, and sags when a motor pulls. Against it: thicker and shorter wires, a supply near the hungry part, and a large capacitor beside a motor."
+lesson = "current-and-power"
+manner = "wire"
+see = ["ohms-law", "current-total", "brownout", "decoupling"]
+
+[[note]]
+id = "two-batteries"
+title = "Two batteries: in a row or side by side"
+ask = "two batteries|batteries in series|batteries in parallel|can i use a bigger battery|more batteries for longer|how many batteries do i need|9v battery for the board|add a second battery"
+points = [
+    "How do I join two batteries?",
+    "Can I use a bigger battery?",
+    "Series or parallel: which gives more volts?",
+]
+say = "In a row, plus to minus, the volts add up: two of 1.5 make 3 volts. Side by side, plus to plus, the volts stay and they last twice as long. A bigger battery with the same volts is always fine, for a board takes only what it needs. More volts are not: the 5V pin takes up to 5.5. Do not mix old and new or two kinds. Lithium cells side by side must have the same voltage when they are joined, or a large current runs between them."
+lesson = "current-and-power"
+manner = "wire"
+see = ["battery", "battery-life", "regulator", "battery-where"]
+
+[[note]]
+id = "smoke"
+title = "Smoke, a burnt smell, or a hot part"
+ask = "there is smoke|why did it smoke|it smells burnt|burnt smell|my board smells|something is burning|a chip got very hot|it sparked|is it supposed to spark"
+points = [
+    "There is smoke. What do I do?",
+    "Why does it smell burnt?",
+    "Can a part that smoked still be used?",
+]
+say = "Pull the plug first, and only then look. Do not touch the part, it can be very hot. Far too much current went through something: plus and minus the wrong way round, 12 volts on a pin that takes 3.3, a motor straight at a pin, or two bare wires that touched. The part that smoked is gone. A lithium battery that hisses or swells goes outside, away from what burns. Then try the board alone, with no wires: if it still blinks, it lived."
+lesson = "current-and-power"
+manner = "warn"
+see = ["short-circuit", "before-power", "board-broken", "safe-to-touch"]
+
+[[note]]
+id = "case-dust-water"
+title = "A case against dust, water and heat"
+ask = "how to keep dust out|will the dust stop it|make a box for the board|case for my esp32|how do i waterproof the board|can the board get wet|seal the usb port|what if it rains on it|3d printed case"
+points = [
+    "How do I keep dust and water off a board?",
+    "Can the board get wet?",
+    "What kind of box does a project need?",
+]
+say = "A little dust does nothing. Water does: it joins pins that must not meet, and eats them later. If a board got wet, pull the power and dry it for a day. For outdoors take a plastic box with a rubber seal, marked IP65, and lead the wires in from below, so that drops run off. Metal keeps the radio in, so use plastic round an ESP32. A closed box in the sun gets hot: put it in the shade. A sensor for air needs holes on its underside."
+manner = "chip"
+see = ["outdoors", "leave-on", "solar", "short-circuit"]
+
+[[note]]
+id = "measure-resistance"
+title = "Measuring resistance and current"
+ask = "how do i measure resistance|measure ohms|measure current with a multimeter|how to use the multimeter for current|is it better to measure current or voltage|calculate a resistor for a battery|test a resistor"
+points = [
+    "How do I measure the ohms of a resistor?",
+    "How do I measure the current of my circuit?",
+    "Which resistor do I need for an LED on 9 volts?",
+]
+say = "Ohms: take the resistor out of the circuit, set the meter to the sign for ohms, and hold one tip at each leg. Volts: leave all as it is, and touch two points. Current is the odd one: cut the circuit open and let it run through the meter, red plug in the hole marked mA or A. Put it back to volts afterwards, or the next measurement is a short circuit. For an LED: supply less its own 2 volts, divided by 0.01 ampere. At 9 volts that is 700 ohms, so take 820."
+lesson = "current-and-power"
+manner = "wire"
+see = ["multimeter", "ohms-law", "resistor-rings", "led-why-resistor"]
+
+[[note]]
+id = "how-motion-light"
+title = "A light that goes on when somebody moves"
+ask = "light on when somebody moves|make the light go on when i walk by|turn on led with motion|motion sensor light|pir led|night light with motion|light when someone comes in|light turns on when it sees movement"
+points = [
+    "How do I switch a light on when somebody moves?",
+    "How do I join a motion sensor and an LED?",
+    "How long does the light stay on after a movement?",
+]
+say = "Here it is, with a motion sensor, a PIR such as the HC-SR501, on PIN_A and an LED on PIN_B. The light goes on at a movement, and off again when nothing has moved for ten seconds. The sensor wants 5 volts on its plus and gives 3.3 on its out, which any pin reads. Give it a minute after you switch it on, for it has to get used to the room."
+more = '''
+let motion = board.input(PIN_A);
+let mut lamp = board.output(PIN_B);
+let mut seen_at = 0;
+loop {
+    if motion.is_high() {
+        seen_at = milsec();
+        lamp.high();
+    } else if milsec() - seen_at > 10_000 {
+        lamp.low();
+    }
+    wait_ms(50);
+}
+'''
+put = true
+lesson = "a-motion-sensor"
+manner = "code"
+see = ["pir", "how-run-for", "how-own-led", "relay"]
+
+[[note]]
+id = "keypad-wiring"
+title = "Wiring a keypad with Liyab"
+ask = "how do i wire a keypad|my keypad does not work|keypad gives the wrong key|keypad pins are wrong|keypad code|which pins for the keypad|connect a keypad"
+points = [
+    "How do I wire a keypad?",
+    "Why does my keypad give the wrong keys?",
+    "How do I read a keypad in Liyab?",
+]
+say = "A keypad has a wire for every row and one for every column: eight for sixteen keys. Keypad::new takes the four rows and then the four columns, and wait_for_key gives the sign on the key. No resistors are needed. If the keys come out as others, turn the plug round, or change the two lists. If only one row works, a wire is loose. A Super Mini has just enough pins for it, so a keypad that speaks I2C is better beside other parts."
+more = '''
+let mut keys = Keypad::new(
+    [board.pin(PIN_A), board.pin(PIN_B), board.pin(PIN_C), board.pin(PIN_D)],
+    [board.pin(SCK), board.pin(MOSI), board.pin(MISO), board.pin(CS)],
+);
+loop {
+    println!("key {}", keys.wait_for_key());
+}
+'''
+lesson = "a-keypad"
+manner = "wire"
+see = ["keypad", "how-many-pins", "door-code", "debounce"]
+
+[[note]]
+id = "door-code"
+title = "A lock that opens with a code"
+ask = "open the door with a code|secret code lock|keypad door lock|password lock|make the door open with a pin code|how to check a code|door opens with the right number"
+points = [
+    "How do I open a lock with a code?",
+    "How do I compare what was typed with the right code?",
+]
+say = "Keep the right code in an array, count how many keys in a row were right, and open when all were. That needs no memory for what was typed, and a wrong key starts it again. Here the lock is a relay on a pin, open for three seconds. Use it for a box or a cupboard: a lock on a real door also needs a way out when the power is gone, and a limit on how often somebody may guess."
+more = '''
+const CODE: [char; 4] = ['2', '5', '8', '0'];
+let mut right = 0;
+loop {
+    let key = keys.wait_for_key();
+    right = if key == CODE[right] { right + 1 } else { 0 };
+    if right == CODE.len() {
+        lock.high();
+        wait_ms(3000);
+        lock.low();
+        right = 0;
+    }
+}
+'''
+lesson = "a-keypad"
+manner = "code"
+see = ["keypad-wiring", "solenoid-lock", "arrays", "relay-wiring"]
+
+[[note]]
+id = "solenoid-lock"
+title = "Wiring an electric door lock"
+ask = "how to wire a solenoid lock|solenoid lock|electric door lock|my door lock does not open|door lock not opening|lock does not close|12v lock|magnetic lock"
+points = [
+    "How do I wire a solenoid lock?",
+    "Why does my electric lock not open?",
+    "How long may the lock stay on?",
+]
+say = "A small lock wants 12 volts and up to one ampere, so it gets a supply of its own, and a relay or a MOSFET switches it. Never hang it on a pin. A diode goes across its two wires, with the stripe at the plus, or the kick of the coil kills the switch. Join the grounds. Most of these locks may stay on for only a few seconds: open, wait three seconds, and switch off, or it burns. If it only clicks, the supply is too weak."
+lesson = "a-relay"
+manner = "wire"
+see = ["relay-wiring", "flyback", "door-code", "switch-choice"]
+
+[[note]]
+id = "fingerprint"
+title = "A fingerprint sensor"
+ask = "fingerprint sensor|how to use a fingerprint sensor|fingerprint not recognized|cannot read the fingerprint|enroll a finger|as608|r503|r307|fingerprint lock"
+points = [
+    "How does a fingerprint sensor work with a board?",
+    "Why is my finger not recognized?",
+    "How do I teach the sensor a finger?",
+]
+say = "The common ones, AS608, R307 and R503, do the hard part themselves. They speak UART at 57,600 baud: TX of the sensor to RX of the board, and RX to TX. First each finger is taught: put on twice, and stored under a number. Later you send Search and get that number back, or none. If nothing answers, swap TX and RX and look at the supply. If a finger is not found, teach it again, clean and flat. Liyab has no ready part for it: look for a crate."
+lesson = "uart"
+manner = "wire"
+see = ["uart", "find-library", "own-driver", "solenoid-lock"]
+
+[[note]]
+id = "which-screen"
+title = "Which screen to take"
+ask = "which screen should i buy|which display is best|is my screen supported|what display works with liyab|oled or lcd|tft display|e-paper|cheap display for esp32|big screen for my project"
+points = [
+    "Which display should I take?",
+    "Which screens does Liyab know?",
+    "OLED or LCD: what is the difference?",
+]
+say = "For words and numbers take a small OLED with four pins, an SSD1306 of 0.96 inch: bright, two signal wires, and Liyab has it as Oled. For letters read from far, an LCD of 16 by 2 signs with an I2C board on its back: Lcd. For a clock, four digits with a TM1637. For colors and pictures a TFT with an ST7789, which wants SPI, five pins and a crate. E-paper shows a page without power, and takes seconds to change."
+lesson = "displays-sound-and-motion"
+manner = "wire"
+see = ["sensor-on-screen", "how-screen", "tm1637", "oled-nothing"]
+
+[[note]]
+id = "big-digits"
+title = "Large digits for a clock on the wall"
+ask = "big digits|wall clock with big numbers|large 7 segment display|make a big digit clock|big segments with leds|how to make segments"
+points = [
+    "How do I make large digits for a wall clock?",
+    "How do I drive a big seven segment display?",
+    "How many LEDs does a big clock need?",
+]
+say = "The simplest way is a strip of WS2812 lights cut into short pieces: seven pieces make a digit, one after the other on one data wire. With two lights a piece, four digits and the colon take 58. A table says which pieces are lit for each number. All of them fully lit take 3.5 amperes at 5 volts, so keep them at a quarter and use a supply of 2. Ready digits of 2 inches and more want 12 volts and a driver such as the TPIC6B595."
+lesson = "lab-segments-pixels"
+manner = "wire"
+see = ["neopixel", "strip-wiring", "tm1637", "set-the-clock"]
+
+[[note]]
+id = "microphone"
+title = "A microphone on a board"
+ask = "how to use a microphone|how do i wire a microphone|mic not working|use a mic with esp32|record my voice|record sound|clap switch|sound sensor|max4466"
+points = [
+    "How do I use a microphone?",
+    "Can a board record sound?",
+    "How do I make a light that goes on when I clap?",
+]
+say = "For how loud it is, a clap or a noise, take a board with an analog out, such as a MAX4466, and look how far the readings swing within 50 milliseconds. One reading says nothing. For real sound take a digital one with I2S, an INMP441: three signal wires and 3.3 volts. A second of speech is 32,000 bytes, so a chip holds a few seconds, and more goes to a card. The small red board with a screw only says louder than that, yes or no."
+lesson = "lab-mic-capture"
+manner = "wire"
+see = ["threshold-modules", "voice-command", "adc", "sd-card"]
+
+[[note]]
+id = "ph-sensor"
+title = "Measuring pH"
+ask = "how do i read a ph sensor|ph sensor|measure ph with esp32|ph probe wrong values|how to calibrate a ph sensor|ph level of water|aquarium ph"
+points = [
+    "How do I read a pH sensor?",
+    "How do I calibrate a pH probe?",
+    "Why does my pH sensor show nonsense?",
+]
+say = "A small board turns the probe into a voltage: about 2.5 volts at pH 7, less or more on each side. It runs on 5 volts and its out can pass 3.3, so divide it by two before the pin. Then calibrate: hold the probe in the liquid of pH 7 and note the voltage, rinse it, do the same with pH 4, and draw a line through the two points. That line is your formula. A probe that dries out dies: keep its wet cap on. And give each reading a minute."
+lesson = "analog-input"
+manner = "wire"
+see = ["voltage-divider", "how-scale", "adc", "sensor-wrong"]
+
+[[note]]
+id = "liquid-temperature"
+title = "The temperature of water, milk or dough"
+ask = "measure the temperature of water|temperature of milk|can the dht22 go in water|is the bme280 good for water|waterproof temperature sensor|which sensor for liquids|measure hot liquid|temperature of dough"
+points = [
+    "Which sensor measures the temperature of a liquid?",
+    "Can a DHT22 go into water?",
+    "How hot may a DS18B20 get?",
+]
+say = "Take a DS18B20 in a steel tube on a cable: it is made for water, milk or dough, from 55 below nought to 125 degrees. Three wires, one of them the signal, with a resistor of 4,700 ohms from the signal to 3.3 volts. In Liyab it is Ds18b20. A DHT22, an SHT31 and a BME280 measure air, and one drop ends them. The tube is slow: give it a minute to follow. For food use a probe that is sold for food, and clean it."
+lesson = "one-wire"
+manner = "wire"
+see = ["one-wire", "temperature", "how-temperature", "hold-temperature"]
+
+[[note]]
+id = "rtc-steps"
+title = "Using a clock module: DS3231"
+ask = "how do i use the rtc module|ds3231 wiring|rtc module setup|set the time on the ds3231|rtc shows the wrong time|is my rtc broken|clock module with a battery"
+points = [
+    "How do I use an RTC module?",
+    "How do I set the time of a DS3231?",
+    "Why does my clock module show a wrong time?",
+]
+say = "Four wires: 3.3 volts, ground, SDA and SCL. Take 3.3 and not 5: at 5 many of these boards charge their battery, and a coin cell must not be charged. Set the clock once, and take that line out again before the next upload, or each start sets the old time anew. The battery then keeps it running for years. If it loses the time when you pull the cable, that battery is empty. If nothing answers, scan the bus: it is at address 0x68."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+loop {
+    if let Some(time) = clock.time() {
+        println!("{}", time);
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-real-time-clock"
+manner = "code"
+see = ["rtc", "how-at-a-time", "set-the-clock", "i2c-scan"]
+
+[[note]]
+id = "balancing-robot"
+title = "A robot that balances on two wheels"
+ask = "balancing robot|make the robot balance|why is my robot not balancing|self balancing robot|balance on two wheels|robot falls over|inverted pendulum"
+points = [
+    "How does a robot balance on two wheels?",
+    "Why does my robot fall over?",
+    "In which order do I tune it?",
+]
+say = "It falls all the time and drives under itself again, a hundred times a second. An MPU6050 tells the angle: mix 98 parts of what the gyro adds with 2 parts of what gravity says, for the first is quick and drifts, the second right and shaky. A PID turns the angle into the speed of the wheels. Tune only P first, until it stands and swings. Then D, until the swing is gone, and a little of I last. Weight high up is easier."
+lesson = "mpu6050"
+manner = "idea"
+see = ["pid", "motor-speed", "loop-speed", "robot-still"]
+
+[[note]]
+id = "how-avoid-wall"
+title = "A robot that turns before the wall"
+ask = "robot hits the wall|how to avoid obstacles|make the car turn before the wall|obstacle avoiding robot|stop before the wall|robot keeps crashing into things|car turns when it sees the wall|how do i steer left and right"
+points = [
+    "How does a robot avoid a wall?",
+    "How do I make the car turn left or right?",
+    "Why does my robot see the wall too late?",
+]
+say = "Measure ahead, and turn when it is close. Here the distance comes from an HC-SR04, whose Echo gives 5 volts and wants two resistors before the pin, and the outputs go to a motor driver such as a TB6612. A turn is one wheel on and the other off, for a time you find by trying. If it still hits, it looks too seldom: leave no long waits in the loop, and turn at 25 centimeters and not at ten. Cloth and slanted walls throw little sound back."
+more = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut left = board.output(PIN_C);
+let mut right = board.output(PIN_D);
+loop {
+    let is_close = sonar.distance_mm().is_some_and(|distance| distance < 250);
+    if is_close {
+        // One wheel stands still: the robot turns.
+        left.high();
+        right.low();
+        wait_ms(400);
+    } else {
+        left.high();
+        right.high();
+    }
+    wait_ms(60);
+}
+'''
+put = true
+lesson = "distance-by-sound"
+manner = "code"
+see = ["distance", "motor", "robot-still", "line-follower"]
+
+[[note]]
+id = "how-ramp"
+title = "Changing a speed little by little"
+ask = "change the speed gradually|slow down gradually|ramp up the motor|soft start|make it slow down smoothly|fade in slowly|accelerate slowly|make the pump go slower"
+points = [
+    "How do I change a speed little by little?",
+    "How do I start a motor softly?",
+    "How do I let a value go to another one in steps?",
+]
+say = "Keep two numbers: where the value is, and where it should be. In every round take one small step from the first to the second, and it glides. The size of the step and the wait set how quickly. This works for a servo, a motor and a light alike. A pump or a motor on a relay can only be on or off: for a speed it needs a driver and PWM."
+more = '''
+let mut servo = Servo::new(PIN_A);
+let mut now: i32 = 0;
+let mut wanted: i32 = 180;
+loop {
+    if now < wanted {
+        now += 1;
+    } else if now > wanted {
+        now -= 1;
+    } else {
+        // It is there: go back.
+        wanted = 180 - wanted;
+    }
+    servo.turn_to(now as u32, 20);
+}
+'''
+put = true
+lesson = "fading-an-led"
+manner = "code"
+see = ["how-fade", "motor", "how-knob-sets", "pwm"]
+
+[[note]]
+id = "window-tour"
+title = "What the parts of the window are for"
+ask = "what do i press first|why are there so many buttons|what are the parts of the window|how does this app work|where is the run button|what is this app for|show me around|what do i click"
+points = [
+    "What do I press first?",
+    "What are the parts of the window for?",
+    "Where is the run button?",
+]
+say = "In the middle is the editor with your sketch. Over it stand the three that matter: Verify checks it, Upload puts it on the board, Debug plays it on a drawn one, which is the run button when you have no board. Beside them you choose the board and its port. At the left are lists to open: lessons, examples, libraries, sketches. At the foot is what comes back: errors, and what the board prints. I am at the right. A lesson points it all out."
+lesson = "the-lists"
+manner = "tool"
+see = ["icons-mean", "first-steps", "lessons-list", "verify-grey"]
+
+[[note]]
+id = "when-i-am-wrong"
+title = "When I am wrong"
+ask = "are you sure|that is not right|are you sure about that|you gave me the wrong answer|you are wrong about the pin|this does not work|can i trust you"
+points = [
+    "Are you sure?",
+    "What do I do when your answer is wrong?",
+    "Can I trust what you say?",
+]
+say = "I can be wrong. I pick from notes that people wrote and checked, and sometimes I pick the wrong one. Ask once more in other words, and name the part, the pin or the message. For a pin, believe the letters printed on the board and its datasheet before me. For Rust, believe Verify: the compiler does not guess. Under each answer is a button called Report. It opens a page where you can say so, and nothing is sent unless you send it."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["who-is-lia", "no-answer", "ask-well", "check-my-code"]
+
+[[note]]
+id = "readings-to-excel"
+title = "Readings into Excel"
+ask = "how to send readings to excel|export the data to excel|save the readings to a file on my computer|how do i get the data into a spreadsheet|make a csv file|save the serial monitor to excel|collect data on my pc|log to my computer"
+points = [
+    "How do I get my readings into Excel?",
+    "How do I save readings in a file on the computer?",
+    "What must a sketch print for a table?",
+]
+say = "Print each measurement on a line of its own, a name, an equals sign and the number, such as t=24.5 h=61. Open the serial monitor and let it collect. Then press the button with the disk and give the file a name that ends in .csv: the numbers go in as a table with the time in front, and Excel opens it. Liyab keeps the last twenty thousand lines. For days on end let the board write to a memory card or send it over Wi-Fi."
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["serial-tools", "plotter", "data-logger", "thingspeak"]
+
+[[note]]
+id = "plot-picture"
+title = "Keeping the graph as a picture"
+ask = "save the graph as a picture|save the plotter as an image|export the plot|screenshot of the plotter|print the graph|graph for my report"
+points = [
+    "How do I save the plotter as a picture?",
+    "How do I get a graph into my report?",
+]
+say = "For a quick one, press the Windows key, Shift and S, and draw a frame around the graph: the picture is ready to be pasted. Before that take Serial plotter in the Tools menu, which gives the graph the wide part of the tab, and press Hold so that it stands still. For a report the better way is the numbers: save them as .csv with the button with the disk, and let Excel draw it. There you can name the two axes with their units, and a teacher will ask for that."
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["plotter", "readings-to-excel", "serial-tools", "report-writing"]
+
+[[note]]
+id = "plotter-nothing"
+title = "When the plotter shows nothing"
+ask = "the plotter shows nothing|why is the plotter empty|no line in the plotter|plotter not showing line|the graph is empty|how do i make the plotter show something|plotter does not work"
+points = [
+    "Why does the plotter show nothing?",
+    "What do I have to print for a line in the plotter?",
+]
+say = "It draws only lines that hold nothing but readings, and it wants at least two of them. So print t=24.5 on a line of its own, and not The temperature is 24.5 degrees: a sentence is shown and not drawn. If no lines come at all, the monitor is not open: press Open the monitor, and look that the port at the top is your board's. If the lines come and stand still, Hold may be on: the first small button is orange then."
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["plotter", "plot-flat", "serial-settings", "how-print-value"]
+
+[[note]]
+id = "monitor-empty"
+title = "When the serial monitor stays empty"
+ask = "serial monitor is empty|nothing in the serial monitor|the serial monitor shows nothing|no output in the monitor|println shows nothing|why is my serial monitor blank|monitor only shows empty lines"
+points = [
+    "Why does the serial monitor show nothing?",
+    "My sketch prints, and I see no text. Why?",
+]
+say = "Go through four things. Is the monitor open? The button says Close when it is. Is the port at the top the one of your board? Does the program come to the line that prints: put a println as the first thing in main. And did the board start before you opened the monitor? What was said earlier is gone, so press RESET on the board. Boards with two USB plugs print on one of them only. A Blue Pill needs an adapter to print at all."
+lesson = "the-serial-monitor"
+manner = "fix"
+see = ["serial", "serial-settings", "monitor-drops", "choose-port"]
+
+[[note]]
+id = "upload-slow"
+title = "Why an upload takes so long"
+ask = "why does the upload take so long|upload is slow|how long should an upload take|upload takes forever|make the upload faster|is it stuck uploading|why is it so slow"
+points = [
+    "Why does the upload take so long?",
+    "How long does an upload take?",
+    "How do I make it quicker?",
+]
+say = "Most of that time is the build and not the upload. The first build for a kind of chip makes every library and takes some minutes. After that a changed sketch takes a few seconds. The way over the cable is short, five to thirty seconds, and longer with Wi-Fi in the program, because that alone is half a megabyte. The Output tab says what is going on. When nothing moves there for two minutes, press Stop and pull the cable out."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["first-build", "upload", "optimization", "build-log"]
+
+[[note]]
+id = "copied-code"
+title = "Code from somewhere else that does not run"
+ask = "i copied the code and it does not run|copied code from the internet|code from chatgpt does not work|copy paste and it is red|why does the example from the internet not work|i copied the code from the lesson but it does not run|code from a video"
+points = [
+    "I copied code, and it does not run. Why?",
+    "Why does code from the internet not work here?",
+]
+say = "Look first whose code it is. If it says void setup, it is for Arduino, written in C++, and not Rust. If it uses std and has no loop, it is Rust for a computer. If it names another chip, it wants that board. And crates change: lines from two years ago may use names that are gone. Two programs pasted into each other give two mains: put a whole program in the place of what stands there. Ask me about its first error, that one tells the most."
+lesson = "what-a-build-says"
+manner = "fix"
+see = ["arduino-sketch", "where-to-type", "errors", "code-for-my-board"]
+
+[[note]]
+id = "two-examples"
+title = "Putting two examples together"
+ask = "combine two examples|how do i merge two sketches|put two codes together|two examples in one sketch|join two programs|copy one example into another|make one sketch out of two|how to combine sensor and display code"
+points = [
+    "How do I put two examples into one sketch?",
+    "How do I join two programs?",
+    "What do I do with two mains?",
+]
+say = "A sketch has one main and one loop, so the parts of the second go into the first. Take the use lines that are not there yet. Put what makes a part before the loop, and give each part pins of its own. Put what the second does inside the loop. Leave its main and its Board::start out: the board is started once. Verify after each step. If one part waits long, the other stands still meanwhile: use Every in the place of wait_ms."
+lesson = "two-things-at-once"
+manner = "code"
+see = ["where-to-type", "add-a-part", "millis-pattern", "pin-one-owner"]
+
+[[note]]
+id = "second-rust-file"
+title = "Code in a second file"
+ask = "move functions to another file|how do i use a second file|where does the module go in the folder|put code in other files|split main into files|how to make a mod file|my main is too long|how to share a struct between files|where do i put the mod line"
+points = [
+    "Can I put my functions in another file?",
+    "How do I split a long sketch?",
+    "Where does a mod file go?",
+]
+say = "In a Rust project a line, mod motor, in main.rs brings in the file motor.rs beside it. In Liyab a sketch is one file so far, and that is easier to give away. You split it inside: write mod motor with braces round its functions, put pub before what the rest may use, and call motor::forward. Control, Shift and O find a part of the sketch. When it grows past some three hundred lines, take Show the project in the Sketch menu and go on elsewhere."
+lesson = "lab-modules"
+manner = "code"
+see = ["modules", "visibility", "keep-main-short", "without-liyab"]
+
+[[note]]
+id = "what-is-rust"
+title = "What Rust is"
+ask = "what is rust|what does rust mean|what is the rust language|why is it called rust|what is embedded rust|is rust harder than python|who made rust"
+points = [
+    "What is Rust?",
+    "What does embedded Rust mean?",
+    "Is Rust hard to learn?",
+]
+say = "Rust is a language in which people write programs, like C or Python. Its compiler reads your program before it runs and refuses many mistakes that would crash it later: the first weeks are slower and the nights quieter. It is named after a fungus that is hard to kill. Embedded Rust is the same language on a small chip without Windows or Linux beneath it. It is harder than Python, for you say more, but a first Liyab sketch is ten lines."
+lesson = "your-first-light"
+manner = "idea"
+see = ["why-rust", "begin-rust", "python-vs-rust", "compiler"]
+
+[[note]]
+id = "keep-main-short"
+title = "Keeping main short: where functions go"
+ask = "how to group functions|where do i put the functions|how to organize my code|keep main simple|best way to organize a sketch|tidy up my code|main is too long|how to structure my program"
+points = [
+    "Where do functions go in a sketch?",
+    "How do I put order into a long sketch?",
+    "What should stand in main?",
+]
+say = "Functions stand outside main, above or below it, and the order does not matter to Rust. A good main reads like a list: start the board, make the parts, and in the loop read, decide, act. Take each piece that you can name, read_soil or show_time, out into a function, and hand it what it needs. Values that always go together become a struct. Constants stand at the top. If you cannot find a name for a piece, it does two things."
+lesson = "functions"
+manner = "code"
+see = ["functions", "structs", "how-function", "second-rust-file"]
+
+[[note]]
+id = "two-mains"
+title = "Two functions named main"
+ask = "two main functions|multiple main functions|why does it say main is defined twice|e0428|function names clash|name defined multiple times|defined multiple times error"
+points = [
+    "Why does it say that main is defined multiple times?",
+    "Can a program have two mains?",
+]
+say = "Two things in one place have the same name, and Rust does not know which is meant. With main it nearly always means that a second program was pasted under the first: keep one main and move the lines of the other into it. A chip starts at one place, so there can be only one. For other names, give one of them another, or put them into two modules. The error is E0428, and it points at both."
+lesson = "functions"
+manner = "fix"
+see = ["two-examples", "main-missing", "modules", "entry"]
+
+[[note]]
+id = "need-a-struct"
+title = "Do I need a struct?"
+ask = "does this need a struct|do i need a struct|when to use a struct|make the struct better|where do i put the structs|is a struct like a class|struct or variables|how to use a struct for a sensor"
+points = [
+    "When do I need a struct?",
+    "Where do I write a struct?",
+    "What makes a good struct?",
+]
+say = "You need none to begin with. Take one when values belong together and travel together: the name, the limit and the last reading of a sensor. Then you hand one thing to a function and not three. It stands outside main, near the top, with its functions in an impl block under it. A good one holds one idea, and no field that can be worked out from the others. For three sensors of one kind, an array of that struct saves half of the lines."
+lesson = "structs"
+manner = "code"
+see = ["structs", "methods", "tuples", "enum-or-struct"]
+
+[[note]]
+id = "enum-or-struct"
+title = "An enum or a struct?"
+ask = "enum vs struct|enum or struct|difference between enum and struct|when to use an enum|should i use an enum or a struct|expected struct found enum|enum for states"
+points = [
+    "Should I take an enum or a struct?",
+    "What is the difference between an enum and a struct?",
+]
+say = "A struct is this and that: a reading has a temperature and a humidity, both at once. An enum is this or that: a door is Open, Closed or Moving, one at a time. So for the state of a machine or a choice in a menu take an enum, and match asks for an answer to each case. For the data of a thing take a struct. They go together: Moving can carry a number. Expected struct, found enum says that a value of the other kind was handed over."
+lesson = "enums"
+manner = "code"
+see = ["enums", "structs", "match", "state-machine"]
+
+[[note]]
+id = "array-length"
+title = "An array that is too small"
+ask = "array too small|array index out of range|my array is size ten but i need eleven|list too small|why is the array length wrong|change the size of an array|index out of bounds|how to add to an array|expected an array with a size of"
+points = [
+    "How do I make an array larger?",
+    "Why does it say index out of bounds?",
+    "Can an array grow?",
+]
+say = "The length of an array is part of its type and never changes. Ten places are numbered 0 to 9, and place 10 is not there. For eleven write 11, in the type as well, best as a const at the top. The compiler counts: a list with one value too many is an error before it runs. If you do not know how many come, take a heapless Vec with room for the most there can be, and push into it. With get in the place of an index a wrong one gives None and no crash."
+lesson = "tuples-and-arrays"
+manner = "code"
+see = ["arrays", "heapless", "safe-get", "panic"]
+
+[[note]]
+id = "safe-get"
+title = "Reading a list without a crash"
+ask = "safely read from a list|read an array safely|how to handle an empty list|last item in a list|end of the list|how do i know i reached the end|avoid index out of bounds|loop over a list safely|first and last element"
+points = [
+    "How do I read from a list safely?",
+    "How do I get the last item?",
+    "What happens at the end of a list?",
+]
+say = "Let Rust do the counting. A for loop goes over every item and stops by itself: no index, no end to miss. For one item use get: it gives Some with the value, or None when there is no such place. first and last do the same for the ends, also when the list is empty. With if let you use the value only when there is one."
+more = '''
+let readings = [12, 15, 11];
+for reading in readings {
+    println!("{}", reading);
+}
+if let Some(reading) = readings.get(7) {
+    println!("place 7 holds {}", reading);
+} else {
+    println!("there is no place 7");
+}
+if let Some(newest) = readings.last() {
+    println!("the newest is {}", newest);
+}
+'''
+lesson = "slices"
+manner = "code"
+see = ["array-length", "for", "option", "if-let"]
+
+[[note]]
+id = "memory-leak"
+title = "Does Rust leak memory?"
+ask = "memory leak|what is a memory leak|how to fix a memory leak|is my program leaking memory|save ram|memory runs out after hours|buffer overflow in rust|how to use less memory"
+points = [
+    "What is a memory leak?",
+    "Can a program on a chip leak memory?",
+    "How do I use less RAM?",
+]
+say = "A leak is memory that was asked for and never given back. A sketch without a heap cannot leak: each value has its place on the stack or in a static, and is gone at its closing brace. If a board stops after hours, look for something else: a list that only grows until it is full, a counter that passes its limit. With a heap, Rust frees each value with its owner. To save RAM, make buffers small, take u8 or u16 for long lists, and leave texts in flash."
+lesson = "what-is-inside-the-chip"
+manner = "code"
+see = ["memory-left", "stack-size", "heap", "ownership"]
+
+[[note]]
+id = "goroutines"
+title = "Goroutines, and what Rust has for them"
+ask = "goroutines in rust|how do i run goroutines|where is my goroutine|go keyword in rust|channels like in go|rust for go programmers|select like in go|is a task like a goroutine"
+points = [
+    "Where are the goroutines in Rust?",
+    "What is a task compared with a goroutine?",
+    "Does Rust have channels like Go?",
+]
+say = "On a chip a task takes their place: an async function with the mark embassy_executor::task, started by the spawner. It is lighter than a goroutine and has no stack of its own. It gives way only where it says await, so a loop without one holds up all the others. How many may run is written down beforehand. Channels are there, with a fixed room, and select waits for whichever comes first. New to you: the compiler asks who owns what you hand over."
+lesson = "what-a-future-is"
+manner = "code"
+see = ["threads", "channels", "wait-for-two", "spawner"]
+
+[[note]]
+id = "csharp-vs-rust"
+title = "From C# or Java to Rust"
+ask = "rust for c# programmers|rust for java programmers|where are the classes|how do i do inheritance|null in rust|exceptions in rust like in c#|interfaces in rust|coming from c#|garbage collector in rust"
+points = [
+    "What is different for somebody who knows C# or Java?",
+    "What takes the place of a class?",
+    "Is there null in Rust?",
+]
+say = "Five things differ. A class is a struct with an impl block, and there is no inheritance: a trait does what an interface does. There is no null: a value that may be missing is an Option. There are no exceptions: a function that can fail gives a Result, and the question mark hands the error up. There is no garbage collector: each value has one owner and is freed with it. And assigning moves a value and makes no second reference."
+lesson = "who-owns-the-pin"
+manner = "code"
+see = ["trait-or-class", "try-catch", "option", "ownership"]
+
+[[note]]
+id = "javascript-vs-rust"
+title = "From JavaScript to Rust"
+ask = "rust for javascript programmers|rust like javascript|where is console.log|var let const in rust|undefined in rust|arrow functions in rust|why must i write the types|promises in rust|settimeout in rust"
+points = [
+    "What is different for somebody who knows JavaScript?",
+    "What takes the place of console.log and setTimeout?",
+    "Why do I have to say the type?",
+]
+say = "console.log is println, with a pair of braces where a value goes. let is like const, and let mut like let. Every value has one type that never changes, and the compiler mostly finds it by itself. There is no undefined: what may be missing is an Option. An arrow function is a closure, |x| x + 1. A promise is a future, and await stands behind it. There is no setTimeout: a chip has a loop, and Every says when it is time. A missing semicolon can matter."
+lesson = "names-for-values"
+manner = "code"
+see = ["variables", "closures", "future", "how-every"]
+
+[[note]]
+id = "ladder"
+title = "From ladder diagrams to Rust"
+ask = "ladder diagram|ladder logic|plc programmer|show me how to write this in ladder|how do i do a latch|seal in contact|scan cycle|rung in rust|relay logic in code"
+points = [
+    "How do I write a rung of a ladder in Rust?",
+    "How do I make a latch, a seal-in?",
+    "Does a board have a scan cycle?",
+]
+say = "There is no ladder view here, but your way of thinking fits. The loop of a sketch is the scan cycle: read the inputs, work out the rungs, write the outputs. A contact is a bool, in series is &&, beside each other is ||, and a contact that opens is an exclamation mark. A rung that holds itself is one line, as below. A timer is milsec minus the moment it began. Keep the emergency stop out of the program: it cuts the power by wire."
+more = '''
+let start = board.input_pullup(PIN_A);
+let stop = board.input_pullup(PIN_B);
+let mut motor = board.output(PIN_C);
+let mut running = false;
+loop {
+    // Pressed buttons join their pin with the ground, so they read low.
+    running = (start.is_low() || running) && !stop.is_low();
+    motor.set(running);
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["logic", "state-machine", "millis-pattern", "safety-critical"]
+
+[[note]]
+id = "midi-and-keys"
+title = "A keyboard, a game pad or a MIDI box"
+ask = "make a midi controller|midi controller with knobs|usb keyboard with a pico|build a game pad|make a mechanical keyboard|usb midi rust|game controller"
+points = [
+    "How do I build a MIDI controller?",
+    "Which board can be a USB keyboard?",
+    "How do I read many knobs for a mixer?",
+]
+say = "The chip has to speak USB as a device: a Pico, an ESP32-S3 or an S2 can, an ESP32-C3 cannot. In Rust the crates are usbd-hid for keys and game pads, and usbd-midi for MIDI, on top of embassy-usb. Buttons go into a grid with a diode at each key. Knobs go to pins that measure: a Pico has three, and a 74HC4067 makes sixteen out of one. Send a knob only when it moved by more than one step. The Liyab libraries have no part for this yet."
+lesson = "lab-usb-keys"
+manner = "idea"
+see = ["usb-device", "multiplexing", "many-buttons", "own-driver"]
+
+[[note]]
+id = "bluetooth-start"
+title = "First steps with Bluetooth"
+ask = "how do i connect bluetooth to my board|bluetooth code|setup bluetooth in rust|control it with bluetooth from my phone|do i need wires for bluetooth|which board has bluetooth|bluetooth on esp32 in rust|send a command by bluetooth"
+points = [
+    "How do I begin with Bluetooth?",
+    "Which boards have Bluetooth?",
+    "How does my phone talk to the board over Bluetooth?",
+]
+say = "No wires: the radio is in the chip. An ESP32, a C3, an S3 and a Pico W have it, a plain Pico and a Blue Pill have not. They speak Bluetooth Low Energy: the board says its name into the room, the phone joins it, and both read and write small values. In Rust that is esp-radio with the crate trouble-host, a big first step, and the workshops on Bluetooth build it up. To switch a light from a phone, a small web page over Wi-Fi is quicker."
+lesson = "lab-ble-advertise"
+manner = "radio"
+see = ["ble", "ble-phone", "ble-or-wifi", "web-server"]
+
+[[note]]
+id = "explain-more-simply"
+title = "Volts, amperes, ohms and watts, simply"
+ask = "difference between voltage and current|explain voltage simply|what is a volt|what is an ampere|voltage vs current|what is a watt|where does the current go"
+points = [
+    "What is the difference between voltage and current?",
+    "What is an ampere?",
+    "What is a watt?",
+]
+say = "Think of water in a pipe. The voltage is the pressure: how hard it is pushed. The current, in amperes, is how much flows. The resistance, in ohms, is how narrow the pipe is. More pressure or a wider pipe means more flow, and that is Ohm's law. The power, in watts, is pressure times flow: 5 volts and 0.5 ampere are 2.5 watts. Current is not used up: what leaves the plus comes back to the ground. That is why a circuit has to be a ring."
+lesson = "current-and-power"
+manner = "idea"
+see = ["ohms-law", "common-ground", "current-total", "led-why-resistor"]

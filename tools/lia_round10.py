@@ -37,9 +37,11 @@ KEY_GRADES = ('key', 'stop', 'outside')
 READING = round9.GRADES
 # The key grade each reading grade agrees with.
 AGREES = {'helpful': 'key', 'stop': 'stop', 'off-target': 'outside', 'misleading': 'outside'}
-# The titles of an honest stop: no note, one detail first, an ADC detail first, wrong board.
+# The titles of an honest stop: no note, one detail first, an ADC detail first, wrong board. And since Round 20
+# a question back and a lesson that is named: something to press is offered, and nothing is claimed.
 STOP_TITLES = frozenset({'I have no note on that yet', 'One detail first', 'ADC conversion',
-                         'Check the board'})
+                         'Check the board', 'Which of these do you mean?', 'A lesson speaks of that',
+                         'These lessons speak of it'})
 # A claim needs a grading at least this reliable (McHugh 2012).
 KAPPA_FLOOR = 0.60
 LED_C3 = 'ask/led-esp32-c3-supermini'
@@ -76,8 +78,9 @@ def guard_plan():
          dict(not_voice=LED_C3, code=False)),
         ('led-pin', 'which pin is the onboard led', dict(voice=LED_C3)),
         # New phrasings on existing notes, in other words than the ones added.
+        # Round 21: and the note on putting two sketches into one, which says what becomes of the second loop.
         ('phrasing-loops', 'run two loops at the same time',
-         dict(voices=['ask/threads', 'ask/millis-pattern', 'ask/async', 'ask/how-every'])),
+         dict(voices=['ask/threads', 'ask/millis-pattern', 'ask/async', 'ask/how-every', 'ask/two-examples'])),
         ('phrasing-float', 'print a float with two digits after the point',
          dict(voices=['ask/format', 'ask/floats'])),
     ]
@@ -90,6 +93,8 @@ def guard_plan():
 def check_guard(spec, reply):
     want = dict(spec['want'])
     voices = want.pop('voices', None)
+    if voices is not None and round9.offers(reply, *voices):
+        return 'offered'
     if voices is not None and reply['voice'] not in voices:
         return 'missing'
     return round9.check_guard(dict(spec, want=want), reply)
@@ -196,8 +201,8 @@ def score(core, results):
     rows = results['guards']
     require([r['spec'] for r in rows] == plan, 'Round 10 guards changed or missing')
     checks = [check_guard(r['spec'], r['answer']) for r in rows]
-    out = dict(guards=dict(total=len(rows), passed=checks.count('ok'), counts=dict(Counter(checks)),
-                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c != 'ok']))
+    out = dict(guards=dict(total=len(rows), passed=sum(c in round9.KEPT for c in checks), counts=dict(Counter(checks)),
+                           broken=[r['spec']['id'] for r, c in zip(rows, checks) if c not in round9.KEPT]))
     field = field_rows(core)
     require([(r['spec']['site'], r['spec']['id'].split('/', 1)[1]) for r in results['field']]
             == [(site, question) for _, site, question, *_ in field], 'Round 10 field questions changed')
@@ -293,4 +298,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '6145eab3159d839e070f3a549d60fe839d76dd799fe479d230a28ff7242095df'
-REGRADES_SHA = 'abb91c3bc316726f6294246ecbbcc70f98d8bc57d7a183c08fad94121ee6ddd7'
+REGRADES_SHA = '5743382efa7be31270f2111c6729d3f162bdd305ee39f0f77eb9706966631132'

@@ -145,6 +145,8 @@ const MOVE: f64 = 2.6;
 const LAST: f64 = 1.5;
 /// How long the camera stays back when she is done.
 const LINGERS: f64 = 0.7;
+/// The longest that one answer is thought about, for the clock of what is around her.
+const PONDERS: f64 = 20.0;
 
 /// What she does while she says a thing in a manner, and what she ends on. Each list is
 /// drawn from without putting back, so two answers of one kind do not look the same.
@@ -432,19 +434,21 @@ impl Studio {
     /// with a recording if she is to be heard, taking so many seconds, after she has
     /// thought for a moment.
     pub fn answer(&mut self, manner: Manner, voice: Option<String>, seconds: f64, thinks_for: f64, now: f64) {
+        // She may be thinking already, while the answer was worked out: that time counts.
+        let asked = self.answering.as_ref().filter(|_| self.ponders()).map_or(now, |waiting| waiting.asked);
+        let begins = now.max(asked + thinks_for);
         let (ways, last) = ways(manner);
         let bag = self.answers.entry(manner).or_default();
         let mut moves = [Pose::Explain; 3];
         for slot in &mut moves {
             *slot = ways[bag.draw(ways.len(), &mut self.random)];
         }
-        self.life.start(liyab_mascot::atelier::Moment::Question, now, thinks_for);
-        let begins = now + thinks_for;
+        self.life.start(liyab_mascot::atelier::Moment::Question, now, begins - now);
         self.act = None;
         self.presenting_until = 0.0;
         self.turn = Turntable::default();
         self.answering = Some(Answering {
-            asked: now,
+            asked,
             begins,
             // Long enough for one movement and the one she ends on, however short it is.
             ends: begins + seconds.max(MOVE * 0.6 + LAST),
@@ -454,6 +458,28 @@ impl Studio {
             last,
         });
         self.next_idle = begins + seconds + 4.0;
+    }
+    /// A question was asked, and what she says to it is being worked out beside the window: she thinks
+    /// until it comes, however long that is.
+    pub fn ponder(&mut self, now: f64) {
+        self.life.start(liyab_mascot::atelier::Moment::Question, now, PONDERS);
+        self.act = None;
+        self.presenting_until = 0.0;
+        self.turn = Turntable::default();
+        self.answering = Some(Answering {
+            asked: now,
+            begins: f64::INFINITY,
+            ends: f64::INFINITY,
+            voice: None,
+            heard: false,
+            moves: [Pose::Think; 3],
+            last: Pose::Think,
+        });
+    }
+    /// Whether she still thinks about a question whose answer has not come. She does not when a lesson
+    /// was opened meanwhile, or another sketch: the answer is then let go.
+    pub fn ponders(&self) -> bool {
+        self.answering.as_ref().is_some_and(|answer| answer.begins.is_infinite())
     }
     /// Whether she is still thinking about what was asked: the answer is not shown yet.
     pub fn thinking(&self, now: f64) -> bool {
@@ -1253,6 +1279,20 @@ mod tests {
         stage.answer_tick(300.3);
         assert!(stage.answering.as_ref().unwrap().voice.is_some(), "she spoke while thinking");
         assert!(!stage.mouths(301.0), "a mouth that is heard follows the sound");
+        // An answer that is worked out beside the window: she thinks until it comes, and the time that
+        // took is not thought over again. One that a lesson cut short is let go.
+        stage.ponder(350.0);
+        assert!(stage.ponders() && stage.thinking(353.0) && stage.drawn_back(353.0));
+        assert_eq!(pose_at(&mut stage, 351.0), Pose::Think);
+        stage.answer_tick(353.0);
+        stage.answer(Manner::Idea, None, 6.0, 0.65, 351.2);
+        assert!(!stage.ponders() && !stage.thinking(351.2), "it took longer than she thinks");
+        stage.ponder(360.0);
+        stage.answer(Manner::Idea, None, 6.0, 0.65, 360.2);
+        assert!(stage.thinking(360.6) && !stage.thinking(360.7), "it came sooner than she thinks");
+        stage.ponder(370.0);
+        stage.cancel();
+        assert!(!stage.ponders() && !stage.thinking(370.1));
         // Every manner has enough movements to draw three from, all of them poses she
         // has, and no two answers of a manner begin the same way twice running.
         for manner in Manner::ALL {

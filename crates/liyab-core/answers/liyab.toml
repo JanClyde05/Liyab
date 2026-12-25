@@ -71,14 +71,15 @@ see = ["liyab-libraries", "simulator"]
 
 [[note]]
 id = "simulator"
-title = "Step through: a board in the window"
-ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board|program without a board|without a real board|no board yet"
+title = "Debug: a board in the window"
+ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board|program without a board|without a real board|no board yet|debug button|what does the debug button do|the button with the bug|debug mode|what is debug for|start the debugger"
 points = [
     "How do I step through my sketch without a board?",
     "What does Step through do?",
     "What are F10 and F8 in the simulator?",
+    "What does the Debug button do?",
 ]
-say = "Step through runs a sketch a line at a time inside the window, with no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
+say = "Debug, the button with the bug, plays your sketch here in the window, a line at a time, and touches no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function, and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
 lesson = "step-through"
 manner = "tool"
 see = ["debugging", "peek"]
@@ -86,7 +87,7 @@ see = ["debugging", "peek"]
 [[note]]
 id = "boards-supported"
 title = "Which boards Liyab programs"
-ask = "which boards|supported boards|does liyab support|arduino uno|pic|avr|stm32|raspberry pi pico|esp8266|what chips"
+ask = "which boards|supported boards|does liyab support|arduino uno|pic|avr|stm32|raspberry pi pico|esp8266|what chips|is my board supported|is my board compatible|does it work with my esp32|which boards can i use"
 points = [
     "Which boards does Liyab support?",
     "Can Liyab program a PIC?",
@@ -245,7 +246,7 @@ see = ["arduino-words", "entry", "liyab-libraries"]
 [[note]]
 id = "arduino-words"
 title = "Arduino words and their Liyab words"
-ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of|serial.println in rust|serial print equivalent"
+ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of|serial.println in rust|serial print equivalent|pinmode in rust|digitalwrite in rust|arduino commands in rust|what is pinmode in rust|can i use the same words as arduino"
 points = [
     "What is digitalWrite in Liyab?",
     "What replaces delay and millis in Liyab?",
@@ -535,7 +536,7 @@ see = ["gpio", "strapping-pins", "liyab-libraries"]
 [[note]]
 id = "sensor-nothing"
 title = "When a sensor gives nothing"
-ask = "sensor not working|sensor returns none|no reading|sensor gives nothing|always zero|None from sensor|read failed|sensor not responding"
+ask = "sensor not working|sensor returns none|no reading|sensor gives nothing|always zero|None from sensor|read failed|sensor not responding|my reading is always zero|my sensor does not read|my sensor shows 0"
 points = [
     "Why does my sensor give nothing?",
     "Why does my sensor return None?",

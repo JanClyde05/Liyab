@@ -12,7 +12,7 @@ side ask
 ask Relay module not working
 wait 0.6
 expect ask Which of these do you mean?
-expect ask offered: A relay
+expect ask Wiring a relay module
 shot scratch\shots\35-which-of-these.png
 # The pointer on the first of them, and a press: the note is said.
 point-lia choice
@@ -20,7 +20,7 @@ wait 0.4
 shot scratch\shots\35-the-first-one.png
 click
 wait 0.6
-expect ask A relay is a switch worked by a small coil
+expect ask Join the pump to its supply by hand first,
 shot scratch\shots\35-the-one-that-was-meant.png
 # None of them: she says that she has no note, and no longer offers anything.
 ask Relay module not working

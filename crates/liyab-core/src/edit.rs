@@ -843,8 +843,20 @@ pub fn tidied_within(old: &str, tidied: &str, first: usize, last: usize) -> (Str
 
 /// The day and the time on this computer, as its owner reads them: year, month, day,
 /// hour, minute, second.
-#[cfg(windows)]
 pub fn local_now() -> [u16; 6] {
+    let (now, _) = local_moment();
+    now
+}
+
+/// The time of day as a clock with thousandths of a second shows it: `14:03:27.512`.
+pub fn local_clock() -> String {
+    let ([_, _, _, hour, minute, second], thousandths) = local_moment();
+    format!("{hour:02}:{minute:02}:{second:02}.{thousandths:03}")
+}
+
+/// `local_now`, and the thousandths of the second.
+#[cfg(windows)]
+fn local_moment() -> ([u16; 6], u16) {
     /// `SYSTEMTIME`, field for field.
     #[repr(C)]
     #[derive(Default)]
@@ -865,16 +877,15 @@ pub fn local_now() -> [u16; 6] {
     let mut moment = Moment::default();
     // Windows writes the eight numbers into what it is handed, and nothing else.
     unsafe { GetLocalTime(&mut moment) };
-    let _ = (moment.day_of_week, moment.milliseconds);
-    [moment.year, moment.month, moment.day, moment.hour, moment.minute, moment.second]
+    let _ = moment.day_of_week;
+    ([moment.year, moment.month, moment.day, moment.hour, moment.minute, moment.second], moment.milliseconds)
 }
 
 #[cfg(not(windows))]
-pub fn local_now() -> [u16; 6] {
+fn local_moment() -> ([u16; 6], u16) {
     // Counted from the time the whole world shares, where the computer's own is not asked.
-    let seconds = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |since| since.as_secs());
+    let since = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+    let seconds = since.as_secs();
     let days = (seconds / 86_400) as i64;
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
@@ -886,7 +897,8 @@ pub fn local_now() -> [u16; 6] {
     let month = if month_index < 10 { month_index + 3 } else { month_index - 9 };
     let year = year_of_era + era * 400 + i64::from(month <= 2);
     let of_day = seconds % 86_400;
-    [year as u16, month as u16, day as u16, (of_day / 3600) as u16, (of_day % 3600 / 60) as u16, (of_day % 60) as u16]
+    let day = [year as u16, month as u16, day as u16, (of_day / 3600) as u16, (of_day % 3600 / 60) as u16, (of_day % 60) as u16];
+    (day, since.subsec_millis() as u16)
 }
 
 /// The sum that tells whether a file came through whole, as a ZIP file keeps it.

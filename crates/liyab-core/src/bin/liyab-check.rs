@@ -1295,10 +1295,53 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
+/// Round 21: answers each line of its input with a line, until the input ends. A line is a board and what is
+/// said to her on it, one turn after another, and the answer to the last is given as `ask --json` gives it:
+///
+/// ```text
+/// {"board": "pico", "turns": ["what is a servo", "show me an example"]}
+/// ```
+///
+/// The verification asks some nine hundred questions. A program that reads both networks and the bank anew for
+/// each of them spends nearly all of its time on that.
+fn talk() -> Result<bool, String> {
+    use liyab_core::tutor::{self, Answer, Context};
+    use std::io::{BufRead, Write};
+    let mut out = std::io::stdout().lock();
+    for line in std::io::stdin().lock().lines() {
+        let line = line.map_err(|error| error.to_string())?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let said: serde_json::Value = serde_json::from_str(&line).map_err(|error| format!("{line}: {error}"))?;
+        let board = said["board"].as_str().and_then(boards::find).ok_or_else(|| format!("{line}: which board?"))?;
+        let source = examples::first(board).unwrap_or_default();
+        let mut answer: Option<Answer> = None;
+        for turn in said["turns"].as_array().into_iter().flatten().filter_map(serde_json::Value::as_str) {
+            let context = Context { board, source: &source, help: None, problem: None, lesson: None };
+            answer = Some(tutor::ask_next(turn, context, answer.as_ref()));
+        }
+        let answer = answer.ok_or_else(|| format!("{line}: nothing was asked"))?;
+        writeln!(out, "{}", answer_json(board, &answer))
+            .and_then(|()| out.flush())
+            .map_err(|error| error.to_string())?;
+    }
+    Ok(true)
+}
+
 /// Round 20: what the words of a question say of some notes, for the study in which the
 /// decision rule is fitted. The file has one JSON object a line: `question`, and `notes` by id.
+/// With `--words` it leaves out what the rule makes of the question, which takes most of the time.
+/// With `--vectors FILE` the numbers of each question, as it is read, go into a file: 384 of four
+/// bytes for each, one question after another.
 fn study(args: &[String]) -> Result<bool, String> {
+    use std::io::Write;
     let file = args.get(1).ok_or("study wants a file")?;
+    let only_words = args.iter().any(|word| word == "--words");
+    let mut vectors = match argument(args, "--vectors") {
+        Some(path) => Some(std::io::BufWriter::new(std::fs::File::create(&path).map_err(|error| format!("{path}: {error}"))?)),
+        None => None,
+    };
     let board = boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?;
     let rows = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
     for row in rows.lines().filter(|row| !row.trim().is_empty()) {
@@ -1310,7 +1353,16 @@ fn study(args: &[String]) -> Result<bool, String> {
             .flatten()
             .filter_map(|id| id.as_str().map(str::to_string))
             .collect();
-        println!("{}", liyab_core::tutor::study(question, &notes, board));
+        let (studied, numbers) = liyab_core::tutor::study(question, &notes, board, only_words);
+        println!("{studied}");
+        if let Some(out) = &mut vectors {
+            for number in numbers {
+                out.write_all(&number.to_le_bytes()).map_err(|error| error.to_string())?;
+            }
+        }
+    }
+    if let Some(out) = &mut vectors {
+        out.flush().map_err(|error| error.to_string())?;
     }
     Ok(true)
 }
@@ -1426,15 +1478,18 @@ fn gate() -> Result<bool, String> {
             "at_work": tutor::gate_at_work(),
             "encoder": sense::encoder().map(|encoder| encoder.weights_sha256.clone()),
             "declared": sense::declared().map_or(0, sense::Declared::len),
+            // Round 21: the second network, and whether its word is weighed.
+            "judge": sense::judge().map(|judge| judge.weights_sha256.clone()),
+            "judge_at_work": tutor::judge_at_work(),
         })
     );
     Ok(true)
 }
 
-/// Round 15: what the note checker makes of each pair in a file, a line of JSON each: a
+/// Round 15: what the judge makes of each pair in a file, a line of JSON each: a
 /// `question`, and either the `note` it is checked against, by its id, or a `passage`. For
 /// each it prints the number (above zero: the note answers), how many word pieces were read
-/// and how long it took. One program reads the checker once for all of them.
+/// and how long it took. One program reads the judge once for all of them.
 fn check_each(args: &[String]) -> Result<bool, String> {
     use liyab_core::{answers, sense};
     let file = args
@@ -1448,7 +1503,7 @@ fn check_each(args: &[String]) -> Result<bool, String> {
             named = sense::open(std::path::Path::new(&path))?;
             &named
         }
-        None => sense::checker().ok_or("this Liyab has no note checker: name one with --checker FILE")?,
+        None => sense::judge().ok_or("this Liyab has no judge: name one with --checker FILE")?,
     };
     let with_pieces = args.iter().any(|word| word == "--pieces");
     for line in pairs.lines().map(str::trim).filter(|line| !line.is_empty()) {
@@ -1603,6 +1658,7 @@ fn main() -> ExitCode {
         Some("taught") => taught(&args),
         Some("steps") => steps(&args),
         Some("gate") => gate(),
+        Some("talk") => talk(),
         Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
         Some("notes") => check_notes(&args, &paths),
@@ -1620,7 +1676,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

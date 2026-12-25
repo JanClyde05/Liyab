@@ -54,10 +54,21 @@ pub(crate) fn proposed_in_words(fix: &Fix, sketch: &str) -> String {
     words
 }
 
+/// How high the panel has to be for the notes that are offered to show how they begin.
+const ROOM_TO_BEGIN: f32 = 430.0;
+
+/// The first sentence of what a note says. One that only names the thing, "A relay.", brings the next with it.
+fn how_it_begins(says: &str) -> &str {
+    const SHORT: usize = 24;
+    let ends = says.match_indices(['.', ':', '?']).map(|(at, mark)| at + mark.len());
+    // A point inside 3.3 ends no sentence.
+    let ends = ends.filter(|end| says[*end..].chars().next().is_none_or(char::is_whitespace));
+    ends.into_iter().find(|end| *end > SHORT).map_or(says, |end| &says[..end])
+}
+
 /// The picture that stands before a note where a few are offered, and its color: what kind of
 /// thing it is about.
-fn look_of_a_note(title: &str) -> (Icon, Color32) {
-    let note = answers::all().iter().find(|note| note.title == title);
+fn look_of_a_note(note: Option<&answers::Note>) -> (Icon, Color32) {
     match note.map(|note| note.manner) {
         Some(Manner::Idea) => (Icon::Bulb, theme::AMBER),
         Some(Manner::Code) => (Icon::Code, theme::EMBER),
@@ -494,16 +505,14 @@ impl App {
         let player = &mut self.studio.voice;
         let playing = player.active() && player.key == key;
         let paused = playing && player.paused();
-        let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
-        let width = bar.width() - if lesson { 112.0 } else { 57.0 };
-        widgets::paint_line(
-            ui,
-            bar.left_center(),
-            title,
-            theme::heading(14.0),
-            theme::TEXT,
-            width,
-        );
+        // The title of a step takes one line. An answer may be called by a whole question, or by a pin and
+        // the board it is on: it has two lines, so that nobody misses which board that is.
+        let room = (ui.available_width() - if lesson { 118.0 } else { 66.0 }).max(40.0);
+        let mut job = egui::text::LayoutJob::simple(title.to_owned(), theme::heading(14.0), theme::TEXT, room);
+        job.wrap.max_rows = if lesson { 1 } else { 2 };
+        let title = ui.fonts(|fonts| fonts.layout_job(job));
+        let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), (title.size().y + 4.0).max(34.0)), Sense::hover());
+        ui.painter().galley(pos2(bar.left(), bar.center().y - title.size().y / 2.0), title, theme::TEXT);
         // The step and how many there are, over a step of a lesson: an answer in Ask has
         // no step, though a lesson may be open behind it.
         if let Some(run) = self.lesson.as_ref().filter(|_| lesson) {
@@ -957,6 +966,11 @@ impl App {
             ui.add_space(6.0);
             widgets::words(ui, &reply.also, theme::body(12.5), theme::TEXT);
         }
+        if !reply.pins.is_empty() && self.board.has_pin_map() {
+            // The pins she speaks of, lit on the drawing of the board.
+            ui.add_space(8.0);
+            self.pin_map(ui, &reply.pins);
+        }
         if !reply.more.is_empty() {
             // Lines of a program, or the words of a part: shown, and never spoken.
             ui.add_space(6.0);
@@ -1061,13 +1075,20 @@ impl App {
     }
 
     /// What she is not sure of, or has only something near to: each note as a row that says by its
-    /// picture what kind of thing it is about. Says whether one of them was pressed.
+    /// picture what kind of thing it is about, and how it begins. The whole of it is read by resting the
+    /// pointer on the row. Says whether one of them was pressed.
     fn notes_to_pick(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) -> bool {
         let is_a_choice = reply.manner == Manner::Choose;
+        // In a low window the names alone stand there, so that all of them are seen at once.
+        let is_low = ui.clip_rect().height() < ROOM_TO_BEGIN;
         let mut next = None;
         for (at, (label, asks)) in reply.related.iter().enumerate() {
-            let (icon, tint) = look_of_a_note(label);
-            let row = widgets::pick_row(ui, icon, tint, label);
+            let note = answers::all().iter().find(|note| note.title == *label);
+            let (icon, tint) = look_of_a_note(note);
+            let says = note.map_or("", |note| note.say.as_str());
+            let begins = if is_low { "" } else { how_it_begins(says) };
+            let row = widgets::pick_row(ui, icon, tint, label, begins);
+            widgets::tell_beside(ui, &row, says);
             if at == 0 {
                 self.places.insert("lia.choice", row.rect);
             }
@@ -1107,14 +1128,15 @@ impl App {
         let here = self.board.family;
         for (at, one) in reply.lessons.iter().filter(|one| one.lesson.fits(here)).enumerate() {
             let lesson = one.lesson;
-            let row = widgets::pick_row(ui, Icon::Lessons, theme::VIOLET, &format!("Lesson: {}", lesson.title))
-                .on_hover_text(format!(
-                    "{}\n\nOpens at step {} of {}. The whole lesson takes about {} minutes.",
-                    lesson.about,
-                    one.step + 1,
-                    lesson.steps.len(),
-                    lesson.minutes
-                ));
+            let row = widgets::pick_row(ui, Icon::Lessons, theme::VIOLET, &format!("Lesson: {}", lesson.title), "");
+            let tells = format!(
+                "{}\n\nOpens at step {} of {}. The whole lesson takes about {} minutes.",
+                lesson.about,
+                one.step + 1,
+                lesson.steps.len(),
+                lesson.minutes
+            );
+            widgets::tell_beside(ui, &row, &tells);
             if at == 0 {
                 self.places.insert("lia.lesson", row.rect);
             }
@@ -2176,7 +2198,9 @@ impl App {
                     .color(theme::TEXT_FAINT),
             );
             ui.add_space(4.0);
-            self.pin_map(ui);
+            // What was asked last about a pin is still lit here.
+            let lit = self.studio.reply.as_ref().map(|reply| reply.pins.clone()).unwrap_or_default();
+            self.pin_map(ui, &lit);
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
@@ -2263,9 +2287,16 @@ impl App {
         }
     }
 
-    /// The board from above: its two rows of pins, each named and colored by what it is.
-    fn pin_map(&self, ui: &mut Ui) {
+    /// The board from above: its two rows of pins, each named and colored by what it is. The pins in
+    /// `lit` are the ones an answer is about: each has a ring that breathes while Lia speaks, and the
+    /// others stand back.
+    fn pin_map(&self, ui: &mut Ui, lit: &[&str]) {
         let board = self.board;
+        let breathes = !lit.is_empty() && !self.settings.reduced_motion && self.studio.drawn_back(self.now());
+        let breath = if breathes { (self.now() * 3.6).sin() as f32 * 0.5 + 0.5 } else { 0.6 };
+        if breathes {
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+        }
         let rows = board.left.len().max(board.right.len());
         let pitch = 17.0;
         let top_room = 34.0;
@@ -2318,6 +2349,12 @@ impl App {
                 } else {
                     painter.circle_filled(pos2(x, y), 3.5, colour);
                 }
+                let is_lit = lit.contains(&pin.name);
+                if is_lit {
+                    painter.circle_filled(pos2(x, y), 6.0 + 2.0 * breath, theme::EMBER.gamma_multiply(0.22 + 0.16 * breath));
+                    painter.circle_stroke(pos2(x, y), 6.0 + 1.5 * breath, Stroke::new(1.6, theme::EMBER));
+                    painter.circle_filled(pos2(x, y), 3.5, colour);
+                }
                 let role = if light == Some(pin.name) {
                     "light"
                 } else if board.button == Some(pin.name) {
@@ -2326,6 +2363,8 @@ impl App {
                     ""
                 };
                 let ink = match pin.kind {
+                    _ if is_lit => theme::EMBER,
+                    _ if !lit.is_empty() => theme::TEXT_FAINT,
                     PinKind::Io | PinKind::Careful | PinKind::InputOnly => theme::TEXT,
                     _ => theme::TEXT_DIM,
                 };
@@ -2447,6 +2486,17 @@ mod tests {
         assert!(url.starts_with("https://github.com/JanClyde05/Liyab/issues/new?title=Lia%27s%20answer%20to%3A%20how%20do%20i%20blink"));
         assert!(url.contains("Board%3A%20Waveshare%20RP2040-Zero"));
         assert!(!url.contains(' ') && !url.contains('\n'));
+    }
+
+    #[test]
+    fn a_row_shows_how_its_note_begins() {
+        assert_eq!(how_it_begins("A relay is a switch worked by a small coil. It clicks."), "A relay is a switch worked by a small coil.");
+        assert_eq!(how_it_begins("It runs on 3.3 volts and no more than that. Not on 5."), "It runs on 3.3 volts and no more than that.");
+        assert_eq!(how_it_begins("Yes. It can, with a resistor before it. Do."), "Yes. It can, with a resistor before it.");
+        assert_eq!(how_it_begins("no end"), "no end");
+        // What a note says begins with a sentence that is short enough to be seen, or is cut by the row.
+        let long = answers::all().iter().filter(|note| how_it_begins(&note.say).chars().count() > 200).count();
+        assert!(long * 10 < answers::all().len(), "{long} notes begin with a very long sentence");
     }
 
     #[test]
