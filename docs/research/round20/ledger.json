@@ -722,6 +722,62 @@
    "collector": "lab/sealed_22.py",
    "collector_sha256": "6a52f092167b421cfee69b3d70875d48e7953eae392a4a1827d9c3677fa3f291",
    "rule": "nobody reads it before the program, its bars and its numbers are frozen and written down here; it is asked once"
+  },
+  {
+   "step": "frozen before the third sealed set",
+   "at": "2026-12-26T00:23:32",
+   "commit": "63f1944482dec4ace867f33163c30cdd01269bac",
+   "checker_sha256": "ca29b6e38bc0108aef7159c43368293dfeda66526a1619f3789eb975ad848564",
+   "second_frozen_checker_sha256": "c5f6dfd00292935ecf60e2ba115af215df05fc6d0a8b6bbfa82f4d55a6c71f7b",
+   "released_checker_sha256": "8d04f424b53927e141a74a331cca42356205ea888ca371b42e0738eee8becf93",
+   "judge_weights_sha256": "fe72186a8cc614fe011241410088725fd99264f7524a2679086282c4c239b615",
+   "files": {
+    "training/decide.json": "63c3adb914cdfa46ee7cc0c0b1c2b49d337ef3929fcef3a19455553bd5f786f2",
+    "training/judge.json": "01f2fb71a9fe12cf0ff449d81e47c0516400ec9faee6c7d8b7ba44eda7cc18f4",
+    "training/judge.delta": "6c9ab71b8cc8b38f398ab25795d629adfeee693e8c55b1fc38517e84debe8dc9",
+    "training/encoder.delta": "0ffb1c0fa43abfbb13c1ff7f6bf1569f6fc0ddc20bfd0d67667e16f3ef250871",
+    "training/in-lessons.json": "8b2e3764b28c84a923d8a7f9f8d38e4b32c9e65f2f986db8173739ccf5a46dce",
+    "training/taught.tsv": "f9c83ce09fa6b39857f1928c9898288c929e435e28dff725f1c7290eaa3ceac0",
+    "answers/taught.bin": "9fcdcbe7bc2080dd8cd87c47e48a3818c89f826b470b959a89e177300acf8db9",
+    "answers/declared.bin": "0689e4a6e8af12ca1fff0a087fd66ca7b4f892a72ccf17b4aaf807676fc182df",
+    "answers/in-lessons.bin": "4b094adf0586170cf93dd1d84eb876d60145e70062200d20aa9d2ee57f2d0dcb",
+    "answers/people.toml": "9dd0689a318273089d6a5d8899cdab094d166a089aadfd8463cec7c7caf3c76e",
+    "answers/often.toml": "3068b5f2ca9416393e8b0c5ac4faf6369253940062f4a8c0a995552a090f75a4",
+    "answers/rust.toml": "7f844bf92729fcde0767398cb12151c9830c854e986fa3560c5de6bbb9860054",
+    "answers/recipes.toml": "48042f01cca1a3701d121af9d26a35c0485ffca9cffde81d011cd6a6f133c152",
+    "answers/embedded.toml": "ff478c2daef0f7e4fccb86377b7545c1109acc15cb9105882008f6cd973cfcc0",
+    "answers/deeper.toml": "aa64a4d7e2bc186288c91cf70c8943242e15b589510b3cbda126249f09a1150a",
+    "answers/liyab.toml": "e94aa61d0aa86a436c921d56136d15a305ab4eb0fedb1c792d25878d24319c37",
+    "src/tutor.rs": "46374f46f80ce47a5e9751f46fd09da351d72d7bb3a556284b0e0c8b0ac378d7",
+    "src/tutor/decide.rs": "4256952fd3d9917e0415934bbf64bc83ae5878b6d6b291b67f7a9816a1584bff",
+    "src/tutor/pins.rs": "5ba01f65fea16b23846a3800bcf755990a88b4c761d38bd8fef5a5c8f20ab567",
+    "src/tutor/languages.rs": "28a70e433d32d58ab17415b13850d0dc350def80475a01660c8f650dc3a18b44",
+    "src/tutor/in_lessons.rs": "100dd6d6febc028c181c392d59b1a0ef0ce9a3c719ff5baa2a62296a81c8ba7f",
+    "src/tutor/small_talk.rs": "456a93aa06ea6731610e9cf83ec9beec8893198b40d0b4e27ddca890dc214052",
+    "src/tutor/sums.rs": "82b060aad87f43fc38776d1bb9aaf901f00fde5bbf62cdae733acd8fbe0cbe1c",
+    "src/tutor/taglish.rs": "96625997e0e823a8c785a6b27d8e5fdad76825de8e8b21a1c8b5393fbf7dcc5c",
+    "src/explain.rs": "fad61f97439670960ff93beea1524ea121fb4b33175a843079585ccb3bd8f5f9"
+   },
+   "questions_sha256": "f2a6616ce5dec5af5ca620b4ccfaa07fa5896e429c74fd4d307b51906ed33303",
+   "bars": {
+    "sure": 0.84,
+    "fair": 0.36,
+    "offered": 0.2,
+    "a lesson speaks": 0.4,
+    "a lesson is offered": 0.3
+   },
+   "judging_code_sha256": "06b5e16a7059d39627dd67013b609789aa53a21912eea8e5761a6e807bcce600",
+   "teacher_code_sha256": "db3268aeeae6e3dae267eaec8edd055f6ece5c939c66c1678c58780d6aa7d211",
+   "how_it_is_judged": [
+    "questions that are word for word in what was taught or declared are left out and counted, and doubles; every other is asked once, alone, of three programs: the released one, the one frozen before the second set (25 December, 04:44), and this one",
+    "of this program 120 notes that were said are read by hand first, blind to the teacher; then the teacher grades every note that any of the three said, twice; the estimate is the teacher's mean corrected by the difference on the 120",
+    "of the questions this program asks back about, 300 at random (all when fewer): every note it offers is graded twice, and the lesson it names is graded twice as a whole lesson; one that helps is enough. Of its stops and the replies where a lesson speaks, 200 at random or all, the same way",
+    "of the two older programs 200 at random each of what they show under a stop or a choice, the same way",
+    "replies that are neither a note, a choice, a stop nor a lesson (sums, small talk, words of the libraries, pins of the board, the coach, errors) are counted, and all or 60 at random are read by hand",
+    "the goal is the one of the first two sealed sets: at least 40 of 100 at once, at least 90 % of these help, at least half of the rest one press away"
+   ],
+   "expected": "on people kept out of everything it is 42 at once with 92 % of these helping, on the opened second set 48 with 90 %. This set has other people in other situations, and nothing was written with it open: 37 to 46 at once, 87 to 91 % of these helping, 76 to 86 at once or one press away",
+   "caveat": "the questions are a language model's, not real students'; the teacher is a language model as well"
   }
  ]
 }
