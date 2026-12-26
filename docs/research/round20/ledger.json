@@ -1110,6 +1110,188 @@
    "left_out_doubles": 118,
    "file": "sealed/questions-25.json",
    "sha256": "3b3efa44f29b12153c0db54c5594a09a92249cb45dccf9b9a6fa601ad31672ea"
+  },
+  {
+   "step": "fourth sealed set judged",
+   "at": "2026-12-26T20:19:43",
+   "round": 22,
+   "questions": 1991,
+   "read_by": "the AI assistant that develops Liyab, blind to which program had answered; no person",
+   "pairs_read": 1386,
+   "different_replies": 325,
+   "marks_file": "sealed/hand-grades-25.jsonl",
+   "marks_sha256": "a175b2db45434d1084586253d0c229dd138ad607bc2b8d81e6b03c2538ca8d6b",
+   "result": {
+    "released": {
+     "at once": [
+      0.0593,
+      [
+       0.049,
+       0.069
+      ]
+     ],
+     "of these give the thing": [
+      0.7373,
+      [
+       0.653,
+       0.814
+      ]
+     ],
+     "right at once, of all": [
+      0.0437,
+      [
+       0.035,
+       0.052
+      ]
+     ],
+     "marks": {
+      "2": 87,
+      "1": 16,
+      "0": 15
+     },
+     "kinds": {
+      "stops": 1871,
+      "says a note": 96,
+      "answers by a table or a rule": 22,
+      "asks for Verify first": 2
+     }
+    },
+    "25 December": {
+     "at once": [
+      0.1431,
+      [
+       0.128,
+       0.159
+      ]
+     ],
+     "of these give the thing": [
+      0.7965,
+      [
+       0.751,
+       0.842
+      ]
+     ],
+     "right at once, of all": [
+      0.114,
+      [
+       0.1,
+       0.128
+      ]
+     ],
+     "marks": {
+      "2": 227,
+      "1": 31,
+      "0": 27
+     },
+     "kinds": {
+      "asks back": 1205,
+      "stops": 471,
+      "says a note": 256,
+      "answers by a table or a rule": 29,
+      "a lesson speaks": 18,
+      "small talk": 9,
+      "asks for Verify first": 3
+     }
+    },
+    "26 December, morning": {
+     "at once": [
+      0.3682,
+      [
+       0.348,
+       0.389
+      ]
+     ],
+     "of these give the thing": [
+      0.8049,
+      [
+       0.775,
+       0.834
+      ]
+     ],
+     "right at once, of all": [
+      0.2963,
+      [
+       0.277,
+       0.316
+      ]
+     ],
+     "marks": {
+      "2": 590,
+      "1": 102,
+      "0": 41
+     },
+     "kinds": {
+      "asks back": 1041,
+      "says a note": 701,
+      "stops": 182,
+      "answers by a table or a rule": 32,
+      "asks for Verify first": 15,
+      "a lesson speaks": 11,
+      "small talk": 9
+     }
+    },
+    "Round 22": {
+     "at once": [
+      0.3993,
+      [
+       0.378,
+       0.421
+      ]
+     ],
+     "of these give the thing": [
+      0.8981,
+      [
+       0.878,
+       0.919
+      ]
+     ],
+     "right at once, of all": [
+      0.3586,
+      [
+       0.338,
+       0.379
+      ]
+     ],
+     "marks": {
+      "2": 714,
+      "1": 70,
+      "0": 11
+     },
+     "kinds": {
+      "asks back": 847,
+      "says a note": 738,
+      "stops": 321,
+      "answers by a table or a rule": 57,
+      "asks for Verify first": 15,
+      "small talk": 9,
+      "a lesson speaks": 4
+     }
+    }
+   },
+   "asked_back": {
+    "program": "Round 22",
+    "read": 200,
+    "of": 847,
+    "seed": 2600,
+    "a shown note helps": [
+     0.77,
+     [
+      0.715,
+      0.825
+     ]
+    ],
+    "file": "sealed/hand-asked-back-25.jsonl",
+    "sha256": "1b09bdbc5b82108f62f6cb4a2f5c75114c89313360a9aca08e3849d7759d7165"
+   },
+   "stops": {
+    "program": "Round 22",
+    "read": 100,
+    "of": 321,
+    "seed": 2601,
+    "a note under them helps": 0.39,
+    "not_in_the_plan": "this part was read afterwards, by the titles of the notes only"
+   },
+   "expected": "35 to 42 of 100 at once, 85 to 90 of 100 of these helping, 55 to 62 of 100 asked back with a helping note; the morning program about 34 and 75"
   }
  ]
 }

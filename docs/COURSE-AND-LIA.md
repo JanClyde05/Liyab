@@ -493,6 +493,31 @@ she learned. Of such questions that she had never seen she says a note to 1 in 1
 For another 32 of 100 the right note is among those she asks about. The goal, 40 at once with 90 % of them helping, is not met. See the
 [round 21 study](research/32-what-people-ask.md).
 
+## Round 22: she says what was asked
+
+**Her teacher was taught first.** On the third set 75 of 100 of her notes had given the thing asked, and the large model that had taught her called 90 of the same
+100 helping. So she had learned to pick the notes that model is too kind to. Now it has to answer a question itself and then compare four notes, and its word is
+fitted to 2,652 pairs that were read one by one. Her judge and her net learned from 36,910 questions that were compared like that.
+
+**She had a gap where nobody looked.** "My upload failed", "which pin for the sensor", "why did my program crash": the plainest sentences had no note of their own, and
+the kind grades had hidden it. She has 890 notes now, 48 of them for those.
+
+**What stands in a table she reads from a table.** How 121 parts are wired to the pins of your own board, with their code. What `Serial.begin`, `std::vector` or
+`time.sleep` is in Rust. What an error number means, what an abbreviation stands for, how much RAM your chip has and which page of the datasheet says so. And she
+works things out, with every step: the resistor for an LED, a voltage divider, how long a battery lasts, a number in binary.
+
+**Measured on 1,991 questions nobody had read,** the program frozen first, and every answer read without knowing which program had given it:
+
+| Of 100 questions | Released program | 25 December | This morning | Round 22 |
+|---|---|---|---|---|
+| answered at once | 6 | 14 | 37 | **40** |
+| of these answers, how many give the thing asked | 74 % | 80 % | 80 % | **90 %** |
+| the right answer at once | 4 | 11 | 30 | **36** |
+
+For another 33 of 100 the right note is one press away, among the two or three she asks about. That is the goal that was set in Round 20, just reached. The
+questions are a language model's, and the reader was the AI assistant that develops Liyab: what real students ask, and what a person says of the answers, is still
+to be seen. See the [round 22 study](research/33-who-teaches-the-teacher.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

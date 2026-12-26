@@ -1,0 +1,201 @@
+id	question	offered	helps
+19	Can I use the plotter to see the strain gauge data	The serial plotter: numbers as lines | Seeing what a value is	1
+52	how to add a delay so it updates once a second	Waiting | Blocking: waiting that holds everything up | Doing something every second	1
+61	cannot put the program on the board	Upload and Verify | It works in Debug and not on the board | Your first program on a Pico	0
+76	my code says pin not found but it is on the map	When a pin does not work | Reading a pin map | A pin used twice	1
+98	The pins on the strain gauge have 4 wires but I dont know where they go	Where does this wire go? | A drawing of the wires	0
+117	what is the difference between an input and an adc pin	Is my pin an output or an input? | Digital and analog | One pin, first output and then input	1
+127	Do I need to compile before I upload	Upload and Verify | espflash: the tool that uploads	1
+132	How do I save my work for the lab report	Changes that are not saved | Where sketches are kept | Holding, clearing, saving the monitor	1
+141	Is 3.3V enough for a strain gauge	When the voltage is wrong | Does this part work with my board? | 3.3 volts and 5 volts	1
+146	why is my strain gauge not reading anything	When a sensor gives nothing | A multimeter	1
+172	How do I put the old code back	Getting the code back from a board | Undo and redo | Renaming, copying and deleting a sketch	1
+186	The library for the second part has a different word for the pin.	Which library for which part? | A pin used twice | Where the documentation is	0
+187	Do I need to change the library for the first part too.	Which library for which part? | Adding a library	0
+197	how do i blink the led when it is hot	Blinking the light | Is my resistor the right size?	0
+208	The board keeps disappearing from the list when I click upload	When an upload fails | Ports | Is my board broken?	1
+221	where does the code live when i unplug it?	Switching a board on and off | Flash and RAM | What happens before main	1
+223	do i need to save to flash?	Changes that are not saved | Copying what is on the board | Files in flash	0
+228	how to make it run on power on	Switching a board on and off | Power for the board | Running from a battery	1
+257	My serial monitor says connected but I see no ip address	When the board gets no address | When the serial monitor stays empty | The serial monitor	1
+258	What is the crate name for the web server part	Which library for which part? | Crates and Cargo | A web server on the board	0
+262	How do I make the web page update without refreshing	WebSocket | Server-sent events: news for a page	1
+281	The code says pin 5 but I wired to 4	When a pin does not work | Telling the program which pin | The pin is high and nothing happens	1
+282	Can I see the blink example again	The examples | From the box to the first light | Starting over	1
+298	What is wrong with my lines	A red line under my code | A wall of red text | Reading a compiler error	1
+307	Why is my code failing the verify check	A red line under my code | Upload and Verify | Is my code right?	1
+325	can i see which pin the second part uses	Which pin is this? | A drawing of the wires | Which pins are safe to use	1
+356	Do I need to push a button on the board before uploading	The BOOT button | Upload and Verify | When an upload fails	1
+384	how to save this version so I can go back if it breaks	Changes that are not saved | Keeping versions of your work | Where sketches are kept	1
+388	how do I copy this code in	Upload and Verify | Giving a sketch to somebody	0
+396	how do I get the serial monitor to show me the beat	The serial monitor | Typing to the board: heard | Printing a value with words round it	1
+397	the light is too fast make it slower	Blinking the light | When the loop is too slow | When the board prints too fast	1
+402	How to make it blink in time with my music.	Blinking the light | Doing something every second | Doing two things without waiting	0
+404	The light is too fast.	When the board prints too fast | When the loop is too slow | How bright an LED is	0
+422	is it the code or the wire that makes it slow	When the loop is too slow | When the board prints too fast	1
+423	can i use a timer to make it faster	A Timer or a Ticker | Timers | An interrupt from a timer	0
+444	why is the led not blinking on the beat	When a blink does not blink | An LED that stays dark | A light that blinks by itself	0
+466	How do I open the file I wrote yesterday	Where sketches are kept | Several sketches at once | Files beside the sketch	1
+480	Is the ground for the new part the same as the ground for the first	A common ground | Where does this wire go?	1
+483	The setting was working fine before I put this new part in	It worked before, and now it does not | It changes when I touch a wire	1
+488	Can you show me the right way to connect this part to the board	Where does this wire go? | From the box to the first light | Two boards that talk by wire	1
+491	Did I blow a fuse or something on the board	Is my board broken? | Smoke, a burnt smell, or a hot part | A board that gets warm	1
+497	Is the red text because the fuse popped.	A wall of red text | A red line under my code | The lights on a board	1
+513	how to make the setting stop when the value is too high	Keeping a value without power | Keeping a value within bounds | When a number gets too big	1
+523	how to write a setting that holds until the reading is good	Keeping a value without power | Keeping a value within bounds	0
+525	why does upload do that	Upload and Verify | When an upload fails | espflash: the tool that uploads	1
+526	how to make the light blink with the beat	Blinking the light | An interrupt from a timer	0
+539	Why did it see it a minute ago and now it is gone.	It worked before, and now it does not | A blink that stops after a while	1
+561	Will it keep working if I take the USB cable out	Switching a board on and off | USB on these boards | Is my board broken?	1
+562	why is this little box red when I put the wire in the right hole	Is my wiring right? | What the colors on the board map mean	1
+570	can I just change the number to make it go faster	Changing a speed little by little | A knob that sets a speed or a limit | Making the chip run faster or slower	0
+574	i have a sensor and need to see the reading on a web page	WebSocket | Getting data from a website | Server-sent events: news for a page	1
+593	Can I change the setting while the board is running	Keeping a value without power | Setting the clock of a board | Choosing the board	0
+604	How do I make the setting go onto the board	Where the settings of a program go | Choosing the board | From the box to the first light	0
+605	Why is the board drawn on the screen	A drawing of the wires | Drawing with embedded-graphics	0
+620	The screen says error but I just tightened the screw	A wall of red text | Reading a compiler error | Tell me what you see	1
+647	Do I really have to name the pin like that.	Telling the program which pin | Reading a pin map | Which pin is this?	1
+657	How do I push the code to the board without unplugging it.	Switching a board on and off | Debug: a board in the window | Upload and Verify	1
+669	Can I see the raw serial data to debug this	Debugging on the real board | The serial monitor	1
+683	What is wrong with my syntax	A wall of red text | Reading a compiler error	1
+685	I am tired of these cryptic messages	A wall of red text | Reading a compiler error | Warnings	1
+686	Just show me the fix	Tell me what you see | The line that mends an error | Can I mend it for you?	1
+688	How do I make this go away	A wall of red text | When the borrow checker complains | A red line under my code	1
+692	how to get the number from the pin	Telling the program which pin | Which pin is this? | Reading whether a pin is high or low	1
+709	Does it need a reset button press or something?	The BOOT button | Switching a board on and off | Restarting from the program	1
+718	why is this thing not running in the background	It builds, and nothing happens | Is it working?	0
+719	how do i stop this from stopping when i unplug usb	Switching a board on and off | Stopping the program on the board	1
+747	why is rust so much harder than csharp	Why Rust on a microcontroller? | What Rust is	1
+758	can i host the page in the browser	A web page inside the program | A web server on the board | Seeing it on the phone	1
+767	Can I just force a mutable pointer like in C?	A reference or a pointer? | mut: a value that may change | Borrowing: & and &mut	1
+769	Why is it stuck in a bootloop?	When an upload fails | The BOOT button | Is my board broken?	0
+779	what is baud and why do i care	Strange characters in the Serial tab | UART: serial	1
+795	The pin map says pin 25 but the code says something else	Reading a pin map | The light of a Pico | Which pins are safe to use	1
+798	The plotter is flat lining but the code should be jumping	Smoothing a reading by its average | A flat line in the plotter | Readings that jump about	1
+807	how do i get this thing to stop resetting whenever i unplug the usb cable	Switching a board on and off | Power for the board	1
+809	is the esp32 actually connected or am i just talking to a ghost	Does the board need a driver? | Is the board on the Wi-Fi? | When it will not join	1
+813	how do i read a sensor without blocking the main loop for ages	Doing two things without waiting | Blocking: waiting that holds everything up | Doing something every second	1
+820	If I change it to two thousand will it be two seconds?	Waiting | Measuring how long something takes | A timer for some minutes	1
+823	My grandson said the port is usually the one with the board name.	Ports | Choosing the port	1
+825	The light is still blinking the old way.	When a blink does not blink | A light that blinks by itself	1
+850	What is this red writing on my screen?	A red line under my code | A wall of red text | Reading a compiler error	1
+852	Does the red mean I did something wrong with the wires?	What the colors on the board map mean | What the colors of wires mean | Is my wiring right?	1
+857	How do I find the line that is making the computer so upset?	When the program crashes | A red line under my code | A blink that stops after a while	1
+867	I have plugged it in but the program will not go on.	It builds, and nothing happens | Switching a board on and off | Is my board broken?	1
+875	How can I tell if my computer knows the board is there?	Does the board need a driver? | Ports | Is my board broken?	1
+894	Is the board still running my code even when I close the laptop screen?	Switching a board on and off | It builds, and nothing happens | Is it working?	1
+898	I am worried the code will forget what it learned when the power goes off.	When the power goes while writing | Keeping a value without power | Switching a board on and off	1
+902	My grandson said it is a microcontroller, does that mean it has its own brain?	What a microcontroller is | A chip and a board	1
+907	Will the program run faster if I am not using the computer to watch it?	When the loop is too slow | Setting the clock of a board	0
+930	Could you please explain how to get the data onto a page I can look at?	Getting data from a website | WebSocket | Readings into Excel	1
+935	The instructions say to use a server but I do not have one.	A web server on the board | Offering values over Bluetooth	1
+953	Are these buttons for the simulation or for the board on my desk?	What the parts of the window are for | Debug: a board in the window | Is Debug like the real board?	1
+962	What does the button with the picture of the paper do?	What a button or a picture means | What the parts of the window are for	1
+973	I clicked the button to start the program but nothing is happening on the table.	It builds, and nothing happens | A button that does nothing | When the program crashes	1
+974	The instructions say the red light should blink but it is staying solid.	The lights on a board | When a blink does not blink | A light that blinks by itself	1
+978	How do I tell the computer which pin the wire is actually connected to.	Where does this wire go? | A drawing of the wires | Which pin is this?	1
+983	Could you please explain to me why the light turns on when I touch the metal part.	It changes when I touch a wire | A light that goes on when somebody moves	0
+995	I am sorry if I am being slow but what is a serial monitor.	The serial monitor | What the numbers in the Serial tab mean	1
+1006	can i just change the number 500 to something smaller	Changing one number type to another | When a number gets too big | Fractions without floats	0
+1014	how do i see my old code again	Getting the code back from a board | Undo and redo | Renaming, copying and deleting a sketch	1
+1035	how do i connect the heart sensor to the board	Where does this wire go? | Wiring a sensor: read its pins	1
+1043	it keeps saying error on the line with the if	A wall of red text | Reading a compiler error | if and else	1
+1053	it says failed to write to board	When an upload fails | Is my board broken? | Ports	1
+1055	is there a button i have to push on the board	The BOOT button | A button of your own on a pin	1
+1061	How do I connect the heart sensor to my board	Where does this wire go? | Wiring a sensor: read its pins | Does this part work with my board?	1
+1068	Will it keep working if I just use a battery	How long will the battery last? | Running from a battery | Where the battery goes	1
+1071	How can I see if it is still beating while it runs alone	Is it working? | A blink that stops after a while | Jitter: a beat that is not even	1
+1076	is this for esp32	Does this code run on my board? | Which chip is on my board? | Which boards Liyab programs	1
+1134	Do I need to plug the board into a different port	Choosing the port | Does the board need a driver? | Ports	1
+1136	What does this line of code actually do	Understanding a line | Is my code right? | A red line under my code	1
+1150	Should I change the delay to get a better read	Blocking: waiting that holds everything up | Doing two things without waiting | When the loop is too slow	0
+1159	how do i make the numbers from the sensor show up as a line on the screen	A reading on a display | The serial plotter: numbers as lines | Writing on a small screen	1
+1176	is the sensor taking too much power from the 3.3v pin	When the voltage is wrong | How much current does it all draw? | Power for the board	1
+1185	Does the motor need a relay or can the board talk to it	A transistor, a MOSFET or a relay | Switching a motor, a pump or a fan | Wiring a relay module	1
+1193	How do I save this version before I break the first one	Changes that are not saved | Where sketches are kept | Keeping versions of your work	1
+1197	How do I make it check the power every half second	Doing something every second | A Timer or a Ticker	1
+1214	what is the rust code to read a number from a pin	Reading whether a pin is high or low | Telling the program which pin | Reading a knob	1
+1220	what is the line to write to a pin to start the fan	Switching a motor, a pump or a fan | Setting a pin high or low | A fan that starts when it is hot	1
+1227	How do I turn on the light in the software	Switching the light of the board | An LED of your own on a pin	1
+1230	What code do I write to see if the machine is off	Looking at the machine code | Is it working?	0
+1231	Why is the button line red	A red line under my code | The lights on a board | A wall of red text	1
+1253	How do I save my file to the esp32 board	Readings into Excel | UF2: a program as a file | Copying what is on the board	0
+1256	How do I test the motor without turning the real saw on	Testing a driver without the part | Testing on the computer, without the chip | A mock or a fake?	1
+1269	How do I connect the ESP32 to my house wifi	The lines that join Wi-Fi | Joining Wi-Fi | A page that asks for the Wi-Fi password	1
+1308	is the library for this new	Which library for which part? | Adding a library | Can I use an Arduino library?	0
+1310	please make it work like before	It worked before, and now it does not | Starting over | How to learn this	1
+1312	How do I stop the motor from starting when I dont want it to.	When a motor upsets everything else | A robot that does not move | Stopping the program on the board	0
+1322	Help I think I wired the ground to the power pin.	Is my wiring right? | Wiring a sensor: read its pins | A common ground	1
+1323	Can I use the debug button to see why it keeps triggering.	Debug: a board in the window | Debugging on the real board | A button that does nothing	1
+1348	How fix this type error?	Mismatched types | Why a pin's type says what it is | The trait bound is not satisfied	1
+1354	It blink but value no change.	When a blink does not blink | Blinking the light	0
+1357	Help with pin please.	Which pin is this? | When a pin does not work | GPIO: the pins	1
+1365	Is bootloader save my code?	Do I have to write a bootloader? | The BOOT button	1
+1368	How to use flash for code store?	Files in flash | Flash and RAM | Upload and Verify	1
+1379	I close the serial monitor but it still say busy.	Ports | When the serial monitor stays empty | The monitor closes by itself	1
+1384	I am try to flash but it say timed out.	When an upload fails | Why an upload takes so long | espflash: the tool that uploads	1
+1399	is there way to see data on web page	Getting data from a website | WebSocket | Server-sent events: news for a page	1
+1404	my code is for blink led how change for network	Blinking the light | The lines that join Wi-Fi	1
+1408	is it hard to make webpage with rust	A web page inside the program | How to begin with Rust	1
+1418	does it work with esp32 wifi	The lines that join Wi-Fi | A Pico or a Pico W? | Joining Wi-Fi	1
+1421	why debug step skip the loop	Debug: a board in the window | Debugging on the real board | Finding a mistake	0
+1442	how to see my code on board pins	A drawing of the wires | Where the documentation is | Which pin is this?	1
+1448	Will this wipe the data already on there	Holding, clearing, saving the monitor | When the power goes while writing | Making flash and EEPROM last	0
+1459	Why is the first board not working now that I plugged in the second one	Does the board need a driver? | Ports | Is my board broken?	0
+1478	the message points to a line with main but i didnt change it	The error about main | A red line under my code | Reading a compiler error	1
+1486	how to check if the value is too high	When a number gets too big | When a sensor gives wrong numbers | When an analog reading is wrong	0
+1487	can i make the led light up when it gets hot	Is my resistor the right size? | How bright an LED is	0
+1488	what if the reading is above 500	When an analog reading is wrong | When a sensor gives wrong numbers | When a sensor gives nothing	0
+1489	how do i stop it from being too high	When a number gets too big | When a sensor gives wrong numbers | When an analog reading is wrong	0
+1502	Board light is on but computer does not see it	Does the board need a driver? | Is my board broken? | Ports	1
+1513	How do I reset the board if it is not responding	Switching a board on and off | When the program crashes | Is my board broken?	1
+1527	It is raining now will the damp hurt the board	A board outdoors | A case against dust, water and heat	1
+1539	How do I connect the ESP32 to my phone so I can see the reading	Seeing it on the phone | First steps with Bluetooth | When the phone does not find the board	1
+1540	Is there a library for simple data logging to a file on the board	Readings into Excel | Holding, clearing, saving the monitor | A data logger	0
+1548	is the serial monitor live	When the serial monitor stays empty | The serial monitor	1
+1552	how to keep the program running on the board without computer	Testing on the computer, without the chip | Learning without a board | Debug: a board in the window	0
+1553	is my code saved if the power goes out	When the power goes while writing | Keeping a value without power | Switching a board on and off	1
+1555	can the helper check my circuit	Is my wiring right? | Is my code right? | A multimeter	1
+1562	Tabs, restored with their unsaved changes when you reopen the app	Changes that are not saved | Several sketches at once	1
+1570	Step-by-step debugger with breakpoints, call stack and variables (programs on the computer)	Debug: a board in the window | Debugging on the real board | Stopping at a line: breakpoints	1
+1572	Flashing without BOOTSEL: the board is rebooted into its bootloader over USB	The BOOT button | When an upload fails | Do I have to write a bootloader?	1
+1573	Serial monitor, with automatic reconnection and any port / baud rate	Strange characters in the Serial tab | UART: serial | The serial monitor	1
+1578	A panic reboots the board into a safe mode that shows the message and stays flashable	Why a board restarts | A panic: the program stops | Which panic handler to take	1
+1585	how do i save power so the battery lasts all season	How long will the battery last? | Running from a battery | Sleep and saving power	1
+1586	can i make the pico sleep between readings	Once an hour, or every ten minutes | Sleep and saving power	1
+1587	my humidity readings look like junk in the plotter	The serial plotter: numbers as lines | A flat line in the plotter	0
+1609	how do I make it stay awake all night	Sleep and saving power | Light sleep or deep sleep? | How long will the battery last?	0
+1610	how to run this code without the usb	Testing on the computer, without the chip | Debug: a board in the window | Learning without a board	0
+1617	is there a way to wake up on a timer	Sleep and saving power | Once an hour, or every ten minutes | Light sleep or deep sleep?	1
+1625	where does the code say how long to wait	Waiting | A sensor that needs a moment | Blocking: waiting that holds everything up	1
+1629	what happens if i change this number to 500	Changing one number type to another | What the numbers of a version say | A value that does not change	0
+1638	why is the light on my board blinking weird	The lights on a board | A light that blinks by itself | When a blink does not blink	1
+1655	usb cable plugged in but nothing happens	Ports | Is my board broken? | USB on these boards	1
+1660	how do i know if the board is actually on	Is my board broken? | Is the board on the Wi-Fi? | Ports	0
+1677	can I use the plotter to see if the value is too high	The serial plotter: numbers as lines | Seeing what a value is	1
+1678	how do I make the light blink only when it is too high	Blinking the light | A knob that sets a speed or a limit | Doing two things without waiting	0
+1679	what is a closure or block for the if body	Closures: a function written in place | if and else	1
+1697	Build system: run Cargo builds (with automatic target injection and memory.x generation for presets). Uses `cargo` on PATH.	Cargo in a terminal | Crates and Cargo | build.rs: work before the build	1
+1699	Serial monitor & plotter: connect to serial ports, send/receive text; a simple CSV/value plotter is included.	The serial plotter: numbers as lines | Readings into Excel | Holding, clearing, saving the monitor	1
+1701	Pinout viewer: visual pin maps (diagram + table) for several boards.	A drawing of the wires | Where the documentation is | Reading a pin map	1
+1710	RP2040: Raspberry Pi Pico, Raspberry Pi Pico 2	A chip and a board | ESP32, RP2040 or STM32: how they differ | The Pico and the Pico 2	1
+1736	| CPU and GPIO | Supported boards execute the real ELF and simulate the LED GPIO in Renode |	Testing on the computer, without the chip | Testing a driver without the part	0
+1738	| Hardware debugging | Not supported |	Debugging on the real board | Debug: a board in the window	1
+1745	Does the board need a battery if I want it to run by itself	Where the battery goes | Running from a battery | Power for the board	1
+1749	Why is my board not blinking after I unplug the cable	When a blink does not blink | Switching a board on and off | The lights on a board	1
+1764	how do i send a get request from rust	HTTP | Getting data from a website	1
+1780	fix the panic in main.rs	A blink that stops after a while | The panic handler a program must have | A panic: the program stops	1
+1807	I think I mixed up the wires but the diagram says they are fine	Is my wiring right? | Wiring a part on I2C	1
+1825	can I just use a regular array	Arrays: a fixed row of values | Reading a list without a crash | An array or a slice?	1
+1850	Why is the red message so long.	A wall of red text | A red line under my code | Reading a compiler error	1
+1863	how do i read the second pin in the code	A pin used twice | Reading whether a pin is high or low | GPIO: the pins	1
+1864	why did the first sensor stop working when i added the second one	It stops since I added a task | Is my sensor broken? | When a sensor gives nothing	0
+1907	how do i check the light	An LED that stays dark | Switching the light of the board | An LED of your own on a pin	1
+1923	how to send alert to phone	Notify: the board sends by itself | Seeing it on the phone | Offering values over Bluetooth	1
+1929	i want the light to turn on when the door is open	When this happens, do that | A light that goes on when somebody moves | Switching at a level, without flicker	1
+1950	can the board send a message to my phone if it stays open	Seeing it on the phone | A web server on the board | Reaching it from outside your home	1
+1953	how do i make the light flash instead of staying on	A light that stays on | Blinking the light | Making flash and EEPROM last	1
+1966	the light is blinking but the bell is silent	When a blink does not blink | An LED that stays dark | A buzzer that clicks or stays quiet	1
+1971	is my code reading the door sensor wrong	When a sensor gives nothing | The code for a sensor | A door that reports	1
+1983	the freezer light is bright can I dim it	How bright an LED is | Fading an LED by hand | An LED that is dim, or gets dim	1
+1990	its late how do I save this to finish tomorrow	Changes that are not saved | Where sketches are kept | When the defense is tomorrow	1

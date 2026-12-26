@@ -11,6 +11,40 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 22: the teacher is taught first, and the fourth sealed set, 26 December 2026
+
+What changed in the program, in one commit (`06a0929`): the judge and the net learned from comparisons that are fitted to what was read by hand;
+890 notes; tables for 121 parts, 95 projects, 257 words of other languages, 80 things in the window, 176 terms and 234 abbreviations; facts of 15 chips
+from their datasheets; twenty kinds of calculation with their steps; 214 errors of the compiler in plain words and 304 in the words of the makers of Rust;
+a table in a card that says first what was asked for; the recordings are linked into the program as an object file. How it was taught and measured is in
+[study 33](research/33-who-teaches-the-teacher.md). Still not a release: the long verification is owed.
+
+- **Tests:** 567 of the core and 144 of the window, all of them; 74 of the verifier.
+- **Sums.** `tools/lia_formulas.py` draws numbers for each kind of calculation, works them out by itself, and asks her: 180 of 180 are right with the frozen
+  program, and 431 of 432 in a larger draw before it.
+- **The old contracts of Rounds 2 to 13:** all pass. 167 posted questions are answered otherwise than when they were last graded: 51 of them with a note, a table
+  or a sum, of which 27 help, 23 are on the subject without the thing asked, and one is about something else.
+- **The 600 commonest questions** are a new guard: 570 answered at once and 27 asked back, two that she stops at and one that gets a lesson. The verifier stops
+  when a later change loses one.
+- **The lines of the notes and tables,** 358 programs, build without a warning for an ESP32-C3.
+- **Building the program** took over 13 GB of memory and failed on this laptop, because the recordings went through the compiler as text. As an object file
+  they never meet it: 1.6 GB, and 73 to 106 seconds.
+- **The fourth sealed set,** 1,991 questions of twelve other people, asked once on the evening of 26 December, after the program was frozen (`06a0929`).
+  All 1,386 answers that any of the four programs gave at once were read without knowing whose they were:
+
+  | Of 1,991 questions | Released program | 25 December | 26 December, morning | Round 22 |
+  |---|---|---|---|---|
+  | answered at once | 5.9 % | 14.3 % | 36.8 % | **39.9 %** (36.5 to 44.0) |
+  | of these, the thing asked | 74 % | 80 % | 80.5 % (78.5 to 82.3) | **89.8 %** (87.8 to 91.9) |
+  | right at once, of all questions | 4.4 % | 11.4 % | 29.6 % | **35.9 %** |
+
+  Of 200 questions she asked back about, one of the notes she offers helps in 77 of 100 (71.5 to 82.5). The goal, 40 at once with 90 % of them helping and half
+  of the rest one press away, is reached, with nothing to spare. The reader is the AI assistant that develops Liyab, and no person has graded yet: a page for that
+  lies ready ([`second-reader.html`](research/round22/second-reader.html)).
+- **Found by trying it:** that page did not run at all when it was first written. A line end stood inside a string of its script. It was opened in a browser
+  without a window, sixty answers were pressed, and the table at its end was read.
+- **Not run:** the programs of the notes for the other nine boards, the window and firmware stages in one piece, a new package, the tests on a clean Windows.
+
 ## Round 21: a second reader, 176 notes, and what stands in the serial monitor, 25 and 26 December 2026
 
 What changed in the program, in one commit: a second network reads the question together with each of the first four notes; 176 notes for what

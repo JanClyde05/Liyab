@@ -17,6 +17,9 @@ sealed set to measure all of it on. "By hand" is [the AI assistant that develops
 | `sealed_25.py` | The people, the situations and the prompt of the fourth sealed set. |
 | `judge_sealed_4.py` | How the fourth sealed set is judged. Written, and hashed in the ledger, before the set was opened. |
 | `sealed-4.tsv` | The fourth sealed set, one question a line: who asked, what each program did, and how its reply was graded by hand. |
+| `asked-back.tsv` | 200 of the questions Round 22 asked back about, the notes it offered, and whether one of them helps. |
+| `second-reader.html` | **For a person:** sixty of the answers, three buttons, and at the end how well the two readers agree. One file, no network. Open it with a double click. |
+| `second_reader.py` | Draws the sixty and writes that page. |
 | `soup_judge.py` | The average of several judges, which brought nothing. |
 | `codes.tsv` | The 518 numbers the compiler explains (`rustc --explain`), and what it says when it builds the wrong example of its own explanation. Where the second column is empty that example does not fail any more. |
 | `picture.py` | Draws the picture of study 33 from the numbers of the ledger. |

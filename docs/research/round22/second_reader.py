@@ -12,6 +12,7 @@ import csv
 import json
 from pathlib import Path
 import random
+import re
 
 HERE = Path(__file__).resolve().parent
 SEED = 2612
@@ -33,7 +34,7 @@ def drawn():
     return taken
 
 
-PAGE = """<!doctype html>
+PAGE = r"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,9 +154,14 @@ start();
 """
 
 
+def as_written(cell):
+    """A cell of the table with its line ends back in it."""
+    return re.sub(r'\\(.)', lambda found: '\n' if found[1] == 'n' else found[1], cell)
+
+
 def main():
     rows = drawn()
-    cases = [dict(id=row['id'], question=row['question'], title=row['title'], answer=row['answer'].replace('\\n', '\n')) for row in rows]
+    cases = [dict(id=row['id'], question=as_written(row['question']), title=as_written(row['title']), answer=as_written(row['answer'])) for row in rows]
     grades = base64.b64encode(json.dumps({row['id']: int(row['grade']) for row in rows}).encode()).decode()
     page = PAGE.replace('@@CASES@@', json.dumps(cases, ensure_ascii=False).replace('</', '<\\/')).replace('@@GRADES@@', grades)
     out = HERE / 'second-reader.html'

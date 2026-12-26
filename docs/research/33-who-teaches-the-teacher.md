@@ -5,6 +5,8 @@ Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 22, 26 December 202
 [Handbook](README.md) | [The files of the round](round22/README.md) | [Study 32](32-what-people-ask.md) |
 [How it is built](../DESIGN.md)
 
+![What Lia does with a question nobody had read: four programs](../pictures/lia-round22.png)
+
 ## In short
 
 - **The judge had learned from half a million grades of a large language model, and picked the notes that model is too kind to.** It said that 90 of
@@ -16,7 +18,8 @@ Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 22, 26 December 202
 - **What a first course needs stands in no bank of questions that a model wrote.** Asked line by line, she knew 32 of 112 parts of the usual kits, 6 of 99
   words of Python and 31 of 170 facts of the boards. She knows all of those now, from tables, and works out twenty kinds of calculation.
 - **By hand means here: by an AI assistant,** not by a person ([who graded](README.md#who-graded-by-hand)).
-- **How she fares with strangers** is what the fourth sealed set says (section 10).
+- **Asked 1,991 questions that nobody had read, she answers 40 of 100 at once, and 90 of 100 of these answers give the thing that was asked.** The program
+  of the same morning: 37 and 80. Where she asks back instead, one of her notes helps in 77 of 100 (section 10).
 
 ## 1. Why the pupil was worse than its marks
 
@@ -208,7 +211,8 @@ doing nothing" had got the empty block of Rust, and "my board will not flash" th
 every word of it belongs to that rule, and it gives way to a note that names this very question as its own.
 
 **The 600 commonest questions** are a guard now. A greedy cover of the 116,354 questions, by nearness of meaning, leaves 600 that stand for 21,581.
-All her replies to them were read. 570 are answered at once and 30 asked back, and `tools/verify.py` stops when a later change loses one.
+All her replies to them were read. 570 are answered at once and 27 asked back. For two she has no note, and one gets a lesson. `tools/verify.py` stops when a later
+change loses one.
 
 ## 10. The fourth sealed set
 
@@ -216,8 +220,40 @@ All her replies to them were read. 570 are answered at once and 30 asked back, a
 that evening; what it is asked, how it is judged and what is expected of it stand in the [ledger](round20/ledger.json) (35 to 42 of 100 at once, 85 to 90 of 100 of
 these helping), and the way of judging in [`judge_sealed_4.py`](round22/judge_sealed_4.py).
 
-**When this was committed for the first time, the four programs were still answering, and nobody had read a reply.** The result follows with the next
-commit.
+When this was committed for the first time, the four programs were still answering, and nobody had read a reply. Then everything that any of them had
+said at once was laid on one heap: 1,386 pairs of a question and an answer, sorted by the answer, without a word about who had given it. All of them
+were read, marked, and saved before the names were put back.
+
+| Of the 1,991 questions | Released program | 25 December | 26 December, morning | **Round 22** |
+|---|---|---|---|---|
+| answered at once | 5.9 % | 14.3 % | 36.8 % | **39.9 %** (36.5 to 44.0) |
+| of these, the answer gives the thing asked | 74 % | 80 % | 80.5 % (78.5 to 82.3) | **89.8 %** (87.8 to 91.9) |
+| of these, it is about something else, or wrong | 13 % | 9 % | 5.6 % | **1.4 %** |
+| right at once, of all questions | 4.4 % | 11.4 % | 29.6 % | **35.9 %** |
+
+The numbers in brackets hold 95 of 100 draws in which not single questions but whole people were drawn anew, since twelve people asked all of them.
+Against the program of the morning, question by question, the answers give the thing asked 9.3 points more often (7.2 to 11.7). The goals had been 40 and
+90. Both numbers lie at the goal and neither lies safely above it.
+
+**Where she asks back, the note is there.** Of the 847 questions Round 22 answered with "Which of these do you mean?", 200 were drawn and read: in 77 of
+100 one of the two or three notes she offers gives the thing asked (71.5 to 82.5). 55 to 62 had been expected. So of 100 strangers 36 have their answer at once,
+33 have it one press away, and 4 are told something that is not what they asked. For 16 she says that she has no note, and names what is nearest. Of
+those, 100 were looked at afterwards, by the titles of the notes only, and 39 had a helping note under them.
+
+**What missed.** Of 795 answers 81 did not give the thing asked:
+
+- **the right note, and a sentence is missing** (36). "It says a semicolon is expected and I put one": the note tells what a semicolon does, and not
+  that the missing one belongs to the line above. "Can I use else if for that", with a note that shows only else. "What is a baud rate", with a note
+  that uses the word and never says what it is.
+- **a word that stands for something else** (26). "How do I just force it to move" got the ownership of a pin. "I want it to stop if the number is too
+  big" got the overflow of a number.
+- **a question that points at something nobody can see from here** (19). "Why did it turn red."
+
+The next round begins with these. The set is open now and measures nothing any more.
+
+**A second reader is wanted.** One reader has graded all of this, and it is no person. [`second-reader.html`](round22/second-reader.html) is a page that shows sixty of
+the answers, asks for one of three buttons, and says at the end how well the two readers agree (Cohen's kappa). It takes about fifteen minutes and sends
+nothing anywhere. Until somebody has done it, these numbers are one reader's.
 
 ## 11. What this does not show
 
