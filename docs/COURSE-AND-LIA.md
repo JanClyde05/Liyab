@@ -482,7 +482,16 @@ gets the error that is open. A question in Bisaya is read as English, as one in 
 **She stops at what she is not for.** 2,095 questions that have lost their way (a crate of mangoes, rust on a car, a broken phone) are part of what
 she learned. Of such questions that she had never seen she says a note to 1 in 100, asks which is meant in 18, and stops at 81. Before, it was 2, 28 and 70.
 
-See the [round 21 study](research/32-what-people-ask.md).
+**Measured on 1,944 questions nobody had read,** the program frozen first, and every note that was said read by hand:
+
+| Of 100 questions | Released program | 25 December | 26 December |
+|---|---|---|---|
+| a note at once | 4 | 13 | 34 |
+| of these notes, how many give the thing asked | 75 % | 77 % | 75 % |
+| the right note at once | 3 | 10 | **25** |
+
+For another 32 of 100 the right note is among those she asks about. The goal, 40 at once with 90 % of them helping, is not met. See the
+[round 21 study](research/32-what-people-ask.md).
 
 ## Improvement loop
 

@@ -14,6 +14,8 @@ taught a second network to read a question and a note together; and prepared a t
 | `astray-by-hand.tsv` | The pairs of such a question and a note that the teacher called helping, and what a reader said. 288 of 366 were wrong. |
 | `sealed_22.py` | The prompt of the third sealed set, written before the program it judges was frozen. |
 | `judge_sealed.py` | How a sealed set is judged, from the frozen program to the numbers. Written before the set was opened. |
+| `sealed-3.tsv` | The third sealed set, 1,944 questions, one a line: who asked, what each of three programs did, and how the note the newest one said was graded, by hand and twice by the large model. |
+| `picture.py` | Draws the picture of study 32 from the numbers of the ledger. |
 | `whole_study.py` | Every graded question of both rounds, and the 35 signs of a question and a note as the program works them out. |
 | `train_judge_gpu.py`, `score_judge_gpu.py` | Teaching the second reader on a graphics card with 2 GB, and asking it. |
 | `assistant_check.py` | The questions of Rounds 2 to 13 put to one checker, and what fails. |

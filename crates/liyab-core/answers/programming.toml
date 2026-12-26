@@ -187,7 +187,7 @@ see = ["stack", "functions", "loop"]
 [[note]]
 id = "dry"
 title = "Do not repeat yourself"
-ask = "repeat code|duplicate code|dry|clean code|refactor|tidy code|make code shorter|magic number|best practice|good code"
+ask = "repeat code|duplicate code|dry|refactor|tidy code|make code shorter|magic number|best practice|good code"
 points = [
     "What does do not repeat yourself mean?",
     "When should I make a function from repeated code?",
@@ -264,7 +264,7 @@ see = ["who-is-lia", "debugging"]
 [[note]]
 id = "project-ideas"
 title = "Ideas for a first project"
-ask = "project ideas|what can i build|what should i make|beginner project|capstone idea|thesis idea|mini project|what should i build|what should i build first|build first|first project|what to make"
+ask = "project ideas|what can i build|what should i make|beginner project|mini project|what should i build|what should i build first|build first|first project|what to make"
 points = [
     "What is a good first project?",
     "What can I build with a microcontroller?",

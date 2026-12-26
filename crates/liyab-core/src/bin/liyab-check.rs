@@ -1251,6 +1251,9 @@ fn answer_json(board: &boards::Board, answer: &liyab_core::tutor::Answer) -> ser
         "target": answer.practice.as_ref().map(|draft| draft.board_id),
         "lessons": answer.lessons.iter().map(|one| (&one.lesson.id, &one.lesson.title, one.step, one.teaches)).collect::<Vec<_>>(),
         "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
+        "wires": answer.wires.iter().map(|wire| (&wire.leg, &wire.to, &wire.beside, wire.carries.word())).collect::<Vec<_>>(),
+        "rows": answer.rows.iter().map(|row| (&row.name, &row.value)).collect::<Vec<_>>(),
+        "bands": answer.bands,
     })
 }
 
@@ -1271,9 +1274,16 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     // With --sense N, the N owners of declared questions that come nearest, for study.
     let near: Option<usize> = argument(args, "--sense").and_then(|n| n.parse().ok());
     let fits = args.iter().any(|word| word == "--fits");
+    // Round 22, with --by-rule: only what the rules answer before a note is weighed, for study.
+    let by_rule = args.iter().any(|word| word == "--by-rule");
     for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
         let context = Context { board, source: &source, help: None, problem: None, lesson: None };
-        let answer = tutor::ask(question, context);
+        let answer = if by_rule {
+            let Some(answer) = tutor::by_rule(question, &context) else { continue };
+            answer
+        } else {
+            tutor::ask(question, context)
+        };
         let mut report = answer_json(board, &answer);
         report["question"] = serde_json::Value::from(question);
         if let (Some(most), Some((encoder, declared))) = (near, liyab_core::sense::ready()) {
@@ -1575,6 +1585,17 @@ fn ask(args: &[String]) -> Result<bool, String> {
     if !answer.also.is_empty() {
         println!("  also:  {}", answer.also);
     }
+    let widest = answer.wires.iter().map(|wire| wire.leg.chars().count()).max().unwrap_or(0);
+    for wire in &answer.wires {
+        println!("  wire:  {:widest$}  {}  {}", wire.leg, wire.to, wire.beside);
+    }
+    let widest = answer.rows.iter().map(|row| row.name.chars().count()).max().unwrap_or(0);
+    for row in &answer.rows {
+        println!("  row:   {:widest$}  {}", row.name, row.value.replace('\n', " "));
+    }
+    if !answer.bands.is_empty() {
+        println!("  bands: {}", answer.bands.join(", "));
+    }
     for line in answer.more.lines() {
         println!("  |  {line}");
     }
@@ -1676,7 +1697,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] [--by-rule] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

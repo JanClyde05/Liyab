@@ -77,6 +77,7 @@ points = [
     "What does the blinking light on the board mean?",
     "How do I know that the board has power?",
     "Which of the lights is mine to switch?",
+    "Why does my board not light up?",
 ]
 say = "A light that glows as soon as the cable is in, often a red one, only says that the board has power. No program can switch it, and red means nothing bad here. The other light, often blue or green, is yours: it does what the program on the board tells it. A new board often brings a program along that makes it blink. No light at all means no power: try another cable."
 lesson = "first-light"
@@ -681,7 +682,7 @@ see = ["bits", "set-bits", "repr-c", "registers"]
 [[note]]
 id = "reference-or-pointer"
 title = "A reference or a pointer?"
-ask = "difference between a reference and a pointer|reference vs pointer|is a reference a pointer|what is a raw pointer|difference between a reference and a borrow|pointers in rust|can i return a pointer like in c"
+ask = "difference between a reference and a pointer|reference vs pointer|is a reference a pointer|what is a raw pointer|difference between a reference and a borrow|pointers in rust|can i return a pointer like in c|what is a pointer"
 points = [
     "What is the difference between a reference and a pointer?",
     "What is a raw pointer?",
@@ -938,16 +939,17 @@ see = ["where-wires-go", "schematic", "before-power"]
 [[note]]
 id = "where-resistor"
 title = "Where a resistor belongs"
-ask = "do i need a resistor|does this need a resistor|which resistor do i need|resistor for the motor|resistor for the button|resistor for the sensor|is this resistor right|what value should the resistor have"
+ask = "do i need a resistor|does this need a resistor|which resistor do i need|resistor for the motor|resistor for the button|resistor for the sensor|is this resistor right|what value should the resistor have|do i need a resistor here|must i put a resistor on this pin|did i forget a resistor|can i leave out the resistor"
 points = [
     "Where do I need a resistor?",
     "Which resistor do I take?",
     "Does a motor need a resistor?",
+    "Do I need a resistor on this pin?",
 ]
-say = "In a row with an LED, always: 220 to 1,000 ohms. Between a pin and the base of a transistor: about 1,000. From a signal to plus or to ground where nothing else holds it: 10,000, and most pins have that one inside. Two in a row divide a voltage. A motor, a relay module, a servo, and most sensors on a small board need none from you. When in doubt, try the larger value first."
+say = "In a row with an LED, always: 220 to 1,000 ohms. Between a pin and the base of a transistor: about 1,000. From a signal to plus or to ground where nothing else holds it: 10,000, and most pins have that one inside. Two in a row divide a voltage. A button, a motor, a relay module, a servo, and most sensors on a small board need none from you. When in doubt, try the larger value first."
 lesson = "an-led-of-your-own"
 manner = "wire"
-see = ["led", "pull-up", "voltage-divider", "resistor-rings"]
+see = ["led", "pull-up", "gate-resistor", "resistor-watts"]
 
 # ---- how a thing is done ----
 
@@ -1428,7 +1430,7 @@ see = ["how-beep", "door-sensor", "esp-now", "buzzer-wiring"]
 [[note]]
 id = "buzzer-wiring"
 title = "Wiring a buzzer"
-ask = "how do i connect a buzzer|wire a buzzer|buzzer wiring|where do the legs of the buzzer go|which pin for the buzzer|does a buzzer need a resistor|show me how to wire a buzzer"
+ask = "how do i connect a buzzer|wire a buzzer|buzzer wiring|where do the legs of the buzzer go|does a buzzer need a resistor|show me how to wire a buzzer"
 points = [
     "How do I wire a buzzer?",
     "Does a buzzer need a resistor?",
@@ -2065,8 +2067,9 @@ points = [
     "Is my wiring right?",
     "How do I check my wires?",
     "Can you see how I wired it?",
+    "Is it my wiring or my code?",
 ]
-say = "I cannot see your table, so here is how you check it. Pull the USB cable out. Follow each wire with a finger and say aloud what it joins: ground to ground, plus to plus, signal to the pin that stands in the sketch. On a breadboard the five holes of a short row belong together, and its two sides do not. Pull lightly at each wire, a loose one is the most common fault. Then switch on: a part that gets hot has plus and minus the wrong way round."
+say = "I cannot see your table, so check it like this. Pull the USB cable out. Follow each wire with a finger and say aloud what it joins: ground to ground, plus to plus, signal to the pin that stands in the sketch. Pull lightly at each, a loose one is the most common fault. Then switch on: a part that gets hot has plus and minus the wrong way round. Wires or code? Press Debug, which knows no wires. What works there and not on the table is mostly the wiring."
 lesson = "an-led-of-your-own"
 manner = "wire"
 see = ["where-wires-go", "breadboard", "before-power", "wire-a-sensor"]
@@ -2792,7 +2795,7 @@ see = ["ble", "ble-phone", "ble-or-wifi", "web-server"]
 [[note]]
 id = "explain-more-simply"
 title = "Volts, amperes, ohms and watts, simply"
-ask = "difference between voltage and current|explain voltage simply|what is a volt|what is an ampere|voltage vs current|what is a watt|where does the current go"
+ask = "difference between voltage and current|explain voltage simply|what is a volt|what is an ampere|voltage vs current|what is a watt|where does the current go|volts vs amps|difference between volts and amps"
 points = [
     "What is the difference between voltage and current?",
     "What is an ampere?",
@@ -2802,3 +2805,1397 @@ say = "Think of water in a pipe. The voltage is the pressure: how hard it is pus
 lesson = "current-and-power"
 manner = "idea"
 see = ["ohms-law", "common-ground", "current-total", "led-why-resistor"]
+
+[[note]]
+id = "red-line"
+title = "A red line under my code"
+ask = "why is this line red|red underline in the editor|what does the wavy red line mean|why is my code underlined|a yellow line under my code|the red line does not go away|a red line but the code looks right|what is the line under a word"
+points = [
+    "Why is a line of my code red?",
+    "What does a yellow line under my code mean?",
+    "Why is it red when the code looks right?",
+]
+say = "The wavy red line stands where the compiler found something wrong at the last Verify. Rest the pointer on it, and a small box says what it is in plain words. A yellow one is a warning, and the program builds all the same. Change the line and the mark goes away. The next Verify says whether the fault is gone. When the marked line looks right, look at the end of the line above it: a bracket, a quotation mark or a semicolon missing there is noticed only here."
+lesson = "when-it-goes-red"
+manner = "fix"
+see = ["errors", "long-error", "warnings", "did-you-mean"]
+
+[[note]]
+id = "warm-board"
+title = "A board that gets warm"
+ask = "why is my board hot|is it normal that the board gets warm|the esp32 is hot|how hot may the chip get|my board gets hot when wifi is on|the board is too hot to touch|how do i keep the board cool|is a warm chip bad"
+points = [
+    "Is it normal that a board gets warm?",
+    "How hot may a chip get?",
+    "What do I do when my board gets too hot?",
+]
+say = "Warm is normal, and warmer while Wi-Fi or Bluetooth is on. As long as you can leave a finger on the chip, nothing is wrong. Too hot to touch is not normal: pull the cable at once. Take all wires off and plug in the board alone. If it stays cool now, a wire or a part draws too much: look for plus and minus the wrong way round, a short circuit, or a motor straight at a pin. If it gets hot alone, the chip is damaged. In a box, leave some air round it."
+lesson = "current-and-power"
+manner = "warn"
+see = ["short-circuit", "current-total", "leave-on", "smoke"]
+
+[[note]]
+id = "worked-before"
+title = "It worked before, and now it does not"
+ask = "it worked yesterday|everything was fine and now it does not work|it stopped working and i changed nothing|my project worked last night|it used to work|now it does not work anymore|it was working a minute ago|why did it work before"
+points = [
+    "It worked yesterday, why not today?",
+    "How do I find out what changed?",
+    "Why did it stop working when I changed nothing?",
+]
+say = "Something is different, even if nobody touched the code. First: are the right board and the right port still chosen at the top? Push each wire home, for they work loose. Is the battery still full? Then upload the example Blink: if it runs, the board, the cable and the port are good, and the fault is in the wires or in the sketch. If the sketch was changed, Control and Z takes it back step by step. Change one thing at a time until it runs again."
+manner = "fix"
+see = ["loose-wire", "debugging", "stuck", "git"]
+
+[[note]]
+id = "what-do-you-see"
+title = "Tell me what you see"
+ask = "it does not work|its not working please help|it keeps failing|how do i fix it|help me fix this|what is wrong with this thing|nothing works|it is broken please help|not working"
+points = [
+    "What is wrong with it?",
+    "Why does it not work?",
+    "Can you help me, it is not working?",
+]
+say = "I cannot see your screen or your table, so tell me what you see. Is there red text after Verify? Then begin with the first error. Did it upload, and nothing happens? Is the board missing in the list at the top? Does a light stay dark, or does a sensor give nothing? Press the line below that fits. Or write it to me with the name of the part, such as: my DHT22 gives no reading."
+manner = "fix"
+see = ["errors", "builds-nothing", "ports", "led-dark", "sensor-nothing"]
+
+[[note]]
+id = "loose-wire"
+title = "It changes when I touch a wire"
+ask = "it only works when i press on the wire|the board restarts when i move the wire|the light flickers when i shake it|the reading jumps when i touch the cable|a loose wire|how do i find a loose wire|it stops when the project moves|the wires keep falling out"
+points = [
+    "Why does it restart when I touch a wire?",
+    "How do I find a loose wire?",
+    "How do I keep the wires from coming loose?",
+    "A wire fell out. Where does it go?",
+]
+say = "Then one of the wires does not hold, and each small move cuts it for a moment: a light flickers, a reading jumps, the board restarts. Move one wire after the other gently while it runs, and the one that makes it happen is found. Push it in deeper, take another hole of the same row, or a new wire, for thin ones break inside. Where a wire that fell out belongs stands on the card of the part, under Libraries. What is worn or driven about is better soldered."
+manner = "wire"
+see = ["breadboard", "soldering", "multimeter", "brownout"]
+
+[[note]]
+id = "raw-to-volts"
+title = "From the raw number to volts"
+ask = "how do i convert the raw number into volts|what is 4095 in volts|turn the analog reading into a voltage|the sensor gives 0 to 1023 how do i make it a real number|raw adc value to voltage|how many volts is a reading of 2048|convert adc counts to millivolts|what does a reading of 512 mean"
+points = [
+    "How do I turn a raw reading into volts?",
+    "What does the number 4095 stand for?",
+    "How do I make the number of a sensor into a real value?",
+]
+say = "The converter counts in steps, and its highest number stands for its full voltage. With twelve bits that is 4095, with ten bits 1023. So multiply the number by the full voltage, and divide by the highest number: 2048 times 3300 divided by 4095 makes 1650 millivolts. Multiply first, or whole numbers lose the rest. The Liyab libraries have done it already: milVolts gives millivolts on every board. To get from volts to degrees or to percent, use scale."
+more = '''
+let mut sensor = board.analog(ANALOG);
+let millivolts = sensor.milVolts();   // worked out already
+let raw: u32 = 2048;                  // a number from another program
+let by_hand = raw * 3300 / 4095;      // 1650
+println!("{} mV and {} mV", millivolts, by_hand);
+'''
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["adc", "how-scale", "adc-off", "average-zero"]
+
+[[note]]
+id = "boards-by-wire"
+title = "Two boards that talk by wire"
+ask = "how do i connect two boards together|connect a pico to an esp32|let two microcontrollers talk to each other|send data from one board to another by wire|join an arduino and an esp32|pico and esp32 together|serial between two boards|one board tells the other what to do"
+points = [
+    "How do I join two boards by wire?",
+    "Can a Pico and an ESP32 talk to each other?",
+    "How do I send a reading from one board to another?",
+]
+say = "Three wires do it. Join the grounds. Lead TX of the first board to RX of the second, and TX of the second to RX of the first. Boards of 3.3 volts need nothing in between. From an Arduino Uno, which works at 5 volts, two resistors divide the voltage on the way to the other board. Set both to the same speed, such as 115,200. Send whole lines, such as t=24, and read up to the end of each. Two ESP32 can do the same without a wire, by ESP-NOW."
+lesson = "uart"
+manner = "wire"
+see = ["uart", "message-ends", "esp-now", "levels"]
+
+[[note]]
+id = "how-countdown"
+title = "A timer for some minutes"
+ask = "make a timer for 2 minutes|how do i set a timer for five minutes|egg timer|countdown timer|beep when the time is up|kitchen timer|count down from ten|wait some minutes and then beep"
+points = [
+    "How do I make a timer for some minutes?",
+    "How do I count down?",
+    "How do I beep when the time is up?",
+]
+say = "Here is one. A press on the button starts it, each second it prints how much is left, and at the end it beeps three times. The time stands in seconds: 120 are two minutes, 300 are five. It counts with an Every and not with one long wait, so a second press starts it anew at any time. Put a small screen in the place of the print if it has to stand on a table."
+more = '''
+let mut buzzer = Buzzer::new(PIN_A);
+let mut second = Every::ms(1000);
+let mut left = 0;
+loop {
+    if board.button.was_pressed() {
+        left = 120;
+    }
+    let a_second_passed = second.is_due();
+    if left > 0 && a_second_passed {
+        left -= 1;
+        println!("{} seconds left", left);
+        if left == 0 {
+            for _ in 0..3 {
+                buzzer.beep();
+                wait_ms(200);
+            }
+        }
+    }
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "time"
+see = ["how-beep", "how-run-for", "how-every", "how-at-a-time"]
+
+[[note]]
+id = "always-off"
+title = "A reading that is always off by the same"
+ask = "the value is always too high by the same|how do i remove the offset|my sensor shows 500 when it should be zero|the reading is 2 degrees too high|how do i calibrate a sensor|set the sensor to zero|correct a sensor that reads wrong|calibration in code"
+points = [
+    "How do I remove an offset?",
+    "Why is my sensor always two degrees too high?",
+    "How do I calibrate a sensor?",
+]
+say = "Take the error out in the sketch. Measure where you know the truth: nothing on the scale, no current, or a good thermometer beside the sensor. What the sensor shows too much there is its offset, and you subtract it from every reading after that. Use the mean of some twenty readings for it, for one alone jumps. If the reading is right at one end and wrong at the other, measure at two known points, and let scale turn the one pair into the other."
+more = '''
+let reading = 1380;
+let offset = 500;               // what it shows when it should show nothing
+let right = reading - offset;
+let percent = scale(reading, (500, 3100), (0, 100));   // two known points
+println!("{} {} %", right, percent);
+'''
+lesson = "measuring-a-voltage"
+manner = "count"
+see = ["sensor-wrong", "how-average", "how-scale", "load-cell"]
+
+[[note]]
+id = "stays-on"
+title = "A light that stays on"
+ask = "how to make the light stay on|the light stays on all the time|why does my led never go off|the lamp stays on forever|keep the light on|make the led stay on without blinking|the light does not turn off|led is always on"
+points = [
+    "How do I make a light stay on?",
+    "Why does my light never go off?",
+    "How do I keep the LED on without blinking?",
+]
+say = "To keep it on, say on once before the loop, and nothing about it inside. If it will not go off, look at four things. A light that is on as soon as the cable is in shows the power, and no program reaches it. An LED wired to 3V3 and not to the pin is lit for good. Some lights are lit when the pin is low: with a plain pin, change high and low. And perhaps the line that says off is never reached: print a word just before it, and see whether it comes."
+more = '''
+board.led.on();
+loop {
+    wait_ms(1000);   // nothing about the light here, so it stays on
+}
+'''
+put = true
+lesson = "the-light"
+manner = "code"
+see = ["how-light-on", "active-low", "power-light", "how-run-for"]
+
+[[note]]
+id = "how-switch-on"
+title = "Switching a motor, a pump or a fan"
+ask = "how do i turn on the motor|turn on the pump|make the fan turn on|how to switch a motor on and off|turn on a heater with a pin|code for turning on a pump|make the motor run for ten seconds|switch something big with the board"
+points = [
+    "How do I turn a motor on and off?",
+    "How do I turn on a pump from the sketch?",
+    "How does the board switch something large?",
+]
+say = "The pin only gives the word. A relay module or a transistor does the work, for a motor takes far more than a pin can give. Lead the pin to its input, and give the motor, pump or fan its own supply through it, with the grounds joined. Then high switches it on and low switches it off. Many relay modules are the other way round and switch on with low: change the two words then. Here it runs for ten seconds and rests for a minute."
+more = '''
+let mut pump = board.output(PIN_A);
+loop {
+    pump.high();
+    wait_ms(10_000);
+    pump.low();
+    wait_ms(60_000);
+}
+'''
+put = true
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["output-current", "transistor", "relay-wiring", "how-fan-when-hot"]
+
+[[note]]
+id = "wrong-count"
+title = "A count that is wrong"
+ask = "the count is double|my counter counts twice|my counter is not counting up|why does the number stay the same|it counts by itself|one press counts as many|my count is wrong|the count always goes back to zero"
+points = [
+    "Why does one press count twice?",
+    "Why does my counter not go up?",
+    "Why does it count by itself?",
+]
+say = "It tells by how it is wrong. Two or more for one press: the contacts bounce, or the loop asks whether the button is held. was_pressed says yes once for each press. Always the same number: the count is made inside the loop and begins anew each time round, so make it before the loop with let mut. It counts by itself: the pin hangs free and needs a pull-up. It jumps back to nothing at a large number: its kind is too small, such as a u8, which ends at 255."
+lesson = "the-button"
+manner = "fix"
+see = ["how-count-presses", "debounce", "floating", "overflow"]
+
+[[note]]
+id = "missing-bracket"
+title = "A bracket that is missing"
+ask = "missing bracket|unclosed delimiter|this file contains an unclosed delimiter|unexpected closing delimiter|my code is missing a bracket|where is the missing bracket|expected a closing bracket|too many brackets"
+points = [
+    "Where is the bracket that is missing?",
+    "What is an unclosed delimiter?",
+    "What does unexpected closing delimiter mean?",
+]
+say = "Every bracket that opens needs one that closes. A missing one is noticed only at the end of the file, and the compiler names the place where it was opened: press Verify, look there first, and then at the lines after it. The lines inside a block stand further to the right, so the missing one belongs where they come back. Unexpected closing delimiter means one too many: take it out, or find the opening one that went missing above it."
+lesson = "when-it-goes-red"
+manner = "fix"
+see = ["brackets", "red-line", "errors", "auto-format"]
+
+[[note]]
+id = "upload-fails"
+title = "When an upload fails"
+ask = "upload failed|my upload fails|failed to upload|upload error|the code will not upload|the code does not flash|flash failed|the upload is stuck|the upload stopped halfway|i cannot upload to my board"
+points = [
+    "Why does my upload fail?",
+    "What do I do when the code does not get onto the board?",
+    "What happens when an upload stops halfway?",
+    "Why does my code not flash?",
+]
+say = "Read the last lines in the Output tab, for they name the reason. The port is busy: another window or program has it open, so close that one. No answer from the chip: take another USB cable, as many only charge, then hold BOOT while you plug the board in, and press Upload again. Another chip than the one chosen: choose your board at the top. An upload that broke off harms nothing. The loader is built into the chip, so try as often as you like."
+lesson = "getting-a-program-onto-a-board"
+manner = "fix"
+see = ["boot-mode", "ports", "usb-driver", "monitor-drops"]
+
+[[note]]
+id = "missing-library"
+title = "It says that a library is missing"
+ask = "missing library|crate not found|no crate found|library not found|cannot find crate|unresolved import|it says missing library|help with a missing library error|use of undeclared crate or module"
+points = [
+    "Why does it say that a library is missing?",
+    "What does can't find crate mean?",
+    "What does unresolved import mean?",
+    "How do I add the library that is missing?",
+]
+say = "The compiler met a name that it does not know. If it is a word of Liyab, such as Servo or Dht, the line with use liyab prelude is missing at the top. If it is a crate, open Libraries at the left and look under Crates: one press adds it, with its line at the top of the sketch. Two slips are common. A crate with a dash in its name, such as embedded-hal, has an underscore in the code. And a library of Arduino does not work in Rust: look for one made for it."
+lesson = "the-libraries-list"
+manner = "crate"
+see = ["add-library", "find-library", "arduino-library", "c-include"]
+
+[[note]]
+id = "blink-fails"
+title = "When a blink does not blink"
+ask = "fix my blink|fix the blinking light|help blink light|my led does not blink|the light is not blinking anymore|blinky does not work|my blink code is not working|why light no blink"
+points = [
+    "Why does my light not blink?",
+    "What is wrong with my blink?",
+    "Why can I not see it blink?",
+    "How do I get my light to blink again?",
+]
+say = "See what the light does instead. Dark all the time: the wrong pin, an LED the wrong way round, or a sketch that never got onto the board, so read the last line after Upload. Lit all the time: one of the two waits is missing. A weak glow: it blinks too fast for the eye, so wait 500 milliseconds and not 5. A few blinks and then nothing: the loop ends, or the program panicked. Upload the example Blink: if that one blinks, board and cable are fine."
+more = '''
+loop {
+    board.led.on();
+    wait_ms(500);    // lit for half a second
+    board.led.off();
+    wait_ms(500);    // without this wait you never see it dark
+}
+'''
+put = true
+lesson = "your-first-light"
+manner = "fix"
+see = ["how-blink", "led-dark", "stays-on", "led-stops"]
+
+[[note]]
+id = "loop-wrong"
+title = "When a loop does not do what you want"
+ask = "fix my loop|fix this loop|my loop is not working|the loop runs only once|the loop never stops|my code is stuck in a loop|the loop does not repeat|help with the loop"
+points = [
+    "What is wrong with my loop?",
+    "Can you fix my loop?",
+    "Why does my loop run only once?",
+    "Why does my loop never end?",
+    "Why is my loop stuck?",
+    "How do I find out what my loop does?",
+]
+say = "See how it goes wrong. It runs once: what should repeat stands outside the curly brackets of loop, or a break ends it. It never gets further: a while or a for inside it waits for something that does not change. It is too fast to follow: there is no wait in it. It always begins at the same value: a let stands inside the loop, so move that line above it. If you are not sure, print a word at its top and one at its end, or go through it in Debug."
+more = '''
+let mut round = 0;       // made once, before the loop
+loop {
+    round += 1;
+    println!("round {}", round);
+    wait_ms(500);        // without a wait it is too fast to read
+}
+'''
+put = true
+lesson = "choosing-and-repeating"
+manner = "fix"
+see = ["loop", "break", "which-loop", "simulator"]
+
+[[note]]
+id = "pin-dead"
+title = "When a pin does not work"
+ask = "pin not working|my pin does not work|the pins are not working|the pin does nothing|how to test a pin|is this pin dead|the pin is not changing|the pin stays low"
+points = [
+    "Why is my pin not working?",
+    "How do I test a pin?",
+    "Is my pin broken?",
+    "Why does my pin not change?",
+]
+say = "First the number: the sketch wants the one after GPIO, GP or IO, and not the place in the row. The pin map in the Board tab shows which leg that is, and whether something else already uses it. Then try the pin alone: take your part off, and let a small sketch switch it once a second, with an LED and its resistor on it. If that blinks, the pin is good, and the fault is in the part or its wires. If not, take the next free pin: too much voltage can kill one."
+more = '''
+let mut pin = board.output(PIN_A);
+loop {
+    pin.toggle();
+    wait_ms(1000);
+}
+'''
+put = true
+lesson = "pins-by-number"
+manner = "fix"
+see = ["pin-high-nothing", "pin-check", "pin-map", "led-dark"]
+
+[[note]]
+id = "pin-in-or-out"
+title = "Is my pin an output or an input?"
+ask = "is my pin an output|check if a pin is output|how to know if a pin is input|set the pin as output|set the pin as input|configure a pin as input|pin direction"
+points = [
+    "How do I know whether my pin is an input or an output?",
+    "How do I set a pin as an input?",
+    "Is my pin set as an output?",
+    "How do I make a pin an output, and not an input?",
+    "What is an output pin?",
+]
+say = "An output gives: its pin puts out 3.3 volts when it is high, and none when it is low. An input listens to what comes in. The line that takes the pin says which it is: the words output, Light, Servo and Buzzer send something out, and input, Button and analog listen. A pin that no line names is an input that hangs free, and does no harm. Debug draws the board, and shows what each pin would do. One wire that speaks both ways, as at a DHT22, the library turns."
+more = '''
+let mut lamp = board.output(PIN_A);     // sends: high, low, toggle
+let door = board.input_pullup(PIN_B);   // listens: is_high, is_low
+loop {
+    lamp.set(door.is_low());
+    wait_ms(20);
+}
+'''
+lesson = "pins-by-number"
+manner = "wire"
+see = ["gpio", "how-pin-high", "how-pin-read", "pin-modes"]
+
+[[note]]
+id = "button-nothing"
+title = "A button that does nothing"
+ask = "button not working|my button does nothing|the button is not reading|pressing the button does nothing|button no work|the button does not respond|the press is not seen"
+points = [
+    "Why does my button do nothing?",
+    "Why does my button not work?",
+    "Which legs of a push button do I use?",
+    "How do I test a button?",
+]
+say = "Go through four things. The legs: a small push button has four, and two and two are joined inside, so use two at opposite corners, one to the pin and one to ground. The number: the sketch has to name the pin that has the wire. The place: was_pressed must stand inside the loop, and a long wait in there swallows the press. And the answer: print a line at each press. If it comes, the button is good, and the fault is in what should follow it."
+more = '''
+let mut button = Button::at(board.pin(PIN_B));
+loop {
+    if button.was_pressed() {
+        println!("pressed");
+    }
+    wait_ms(5);
+}
+'''
+put = true
+lesson = "the-button"
+manner = "fix"
+see = ["how-own-button", "floating", "blocking", "wrong-count"]
+
+[[note]]
+id = "buffer"
+title = "A buffer"
+ask = "buffer|what does buffer mean|clear the buffer|buffer overflow|the buffer is full|is this buffer safe|buffer size|help with a buffer"
+points = [
+    "What is a buffer?",
+    "What does buffer mean?",
+    "How do I clear a buffer?",
+    "How large should my buffer be?",
+    "What happens when a buffer is full?",
+]
+say = "A buffer is a row of places where bytes wait between the one that brings them and the one that uses them: letters from a serial port, readings on their way to a card, a picture for a screen. In Rust it is mostly an array of a fixed size, and a number beside it says how much is filled. Make it as large as what can come in before you look again. When more comes than fits, the rest is lost or the program stops: empty it more often or make it larger."
+more = '''
+let mut buffer = [0u8; 16];          // room for 16 bytes
+let mut filled = 0;
+buffer[filled] = 65;                 // put one in
+filled += 1;
+println!("{:?}", &buffer[..filled]); // only the part that is filled
+buffer.fill(0);                      // and all of it is empty again
+'''
+lesson = "tuples-and-arrays"
+manner = "idea"
+see = ["arrays", "slices", "uart", "full-channel"]
+
+[[note]]
+id = "crash-on-read"
+title = "It stops when it reads the sensor"
+ask = "crash when reading the sensor|the code crashes on read|the program stops when i read the sensor|my board crashes when reading|panic when reading the sensor|it crashes at the reading|my code crashes when the sensor is read"
+points = [
+    "Why does my program crash when it reads the sensor?",
+    "Why does it stop at the reading?",
+    "How do I read a sensor without a crash?",
+]
+say = "Most often an unwrap stands behind the reading. A reading can fail at any time, for a loose wire is enough, and unwrap then stops the whole program. Ask whether there is one instead: with if let Some, the lines inside run only when a reading came, and the next round tries again. The Serial tab shows the last message and its line. If the board restarts without any message, the part draws too much current: give it a supply of its own."
+more = '''
+let mut sonar = Ultrasonic::new(board.pin(PIN_A), board.pin(PIN_B));
+loop {
+    if let Some(far) = sonar.distance_cm() {
+        println!("{} cm", far);
+    } else {
+        println!("no reading this time");   // and the program goes on
+    }
+    wait_ms(200);
+}
+'''
+put = true
+lesson = "option"
+manner = "fix"
+see = ["unwrap", "sensor-nothing", "option", "brownout"]
+
+[[note]]
+id = "sensor-code"
+title = "The code for a sensor"
+ask = "code for my sensor|sensor code|read my sensor|code to read a sensor|write the code for the sensor|add the sensor code|i need code for a sensor|how read sensor"
+points = [
+    "What is the code to read a sensor?",
+    "Can you write the code for my sensor?",
+    "How do I read a sensor?",
+    "How do I program my sensor?",
+]
+say = "It depends on the kind, and there are three. One that gives a voltage, such as for light, gas or damp soil, is read like a knob, with analog. One that only says yes or no, such as for motion, a door or a tilt, is read like a button, with input. One with a chip of its own speaks over one or two wires and needs its library: look for its name under Libraries, where each card opens a program for it. Tell me its name, such as DHT22, and I show you the lines."
+more = '''
+let mut light = board.analog(ANALOG);    // a voltage: 0 to 1000
+let motion = board.input(PIN_A);         // yes or no
+loop {
+    println!("{} {}", light.kilo(), motion.is_high());
+    wait_ms(500);
+}
+'''
+put = true
+lesson = "the-sensors"
+manner = "code"
+see = ["how-temperature", "how-distance", "which-driver", "wire-a-sensor"]
+
+[[note]]
+id = "buzzer-stop"
+title = "A buzzer that does not stop"
+ask = "stop the buzzer|make the buzzer stop|the buzzer will not stop|the buzzer keeps buzzing|the buzzer is always on|turn the buzzer off|silence the buzzer"
+points = [
+    "How do I stop the buzzer?",
+    "Why does my buzzer not stop?",
+    "How do I make the buzzer quiet?",
+    "Why does my buzzer sound all the time?",
+]
+say = "In the library a tone ends by itself, so a sound that never ends is made anew in every round of the loop. Let it ask first: beep only while something is wrong, or once for a press. If it sounds though the sketch says nothing of it, it is a buzzer that is on while its pin is low: take the pin as an output and set it high. If it only squeaks while the board starts, take another pin. And when it has to be quiet at once, pull out its plus wire."
+more = '''
+let mut buzzer = Buzzer::new(PIN_B);
+loop {
+    if board.button.was_pressed() {
+        buzzer.beep();          // once for a press, and then quiet
+    }
+    wait_ms(5);
+}
+'''
+put = true
+lesson = "a-buzzer"
+manner = "fix"
+see = ["how-alarm", "how-beep", "buzzer-kinds", "buzzer-odd"]
+
+[[note]]
+id = "sensor-ok"
+title = "Is my sensor broken?"
+ask = "is my sensor working|sensor broken|test my sensor|check if the sensor works|is the sensor dead|is my sensor working right|check my sensor"
+points = [
+    "Is my sensor broken?",
+    "How do I know whether my sensor works?",
+    "How do I test a sensor?",
+    "Is my sensor working right?",
+]
+say = "Seldom. Try it alone: open the example from its card under Libraries, which does nothing but print its reading. Then do what it has to notice: breathe on it, cover it, move your hand before it. If the numbers follow, the sensor is good, and the fault is in your larger sketch. If nothing comes, look at power, ground and the pin, in that order. If it gets hot, or a second one works in the same wires, then it is broken."
+lesson = "a-sensor-in-three-lines"
+manner = "fix"
+see = ["sensor-nothing", "sensor-wrong", "wire-a-sensor", "worked-before"]
+
+[[note]]
+id = "can-it-break"
+title = "Can I break the board?"
+ask = "can i break it|will i break the board|will this break my laptop|can i damage the board|can i burn the chip|can i fry the board|is it safe for my computer|can i destroy it"
+points = [
+    "Can I break the board?",
+    "Is it easy to break a board?",
+    "Is it safe to plug the board into my laptop?",
+    "Can a wrong wire damage my computer?",
+    "What happens if I put a wire in the wrong place?",
+]
+say = "Not with a program. Whatever you upload, the loader in the chip stays, and the next upload puts things right. Wrong wires can: plus joined to ground, 5 volts on a pin made for 3.3, 12 volts anywhere, or a motor straight on a pin. A computer guards its USB port, and switches it off when too much is drawn. So pull the cable before you move a wire, look twice at plus and ground, and then try things out. Everybody has burnt a part, and a board costs little."
+lesson = "current-and-power"
+manner = "warn"
+see = ["before-power", "board-broken", "safe-to-touch", "short-circuit"]
+
+[[note]]
+id = "privacy"
+title = "Does anything leave this computer?"
+ask = "is my code private|do you send my code|who can see my code|does lia send my questions|do you collect my data|is my data safe with you|are you spying on me|does liyab track me"
+points = [
+    "Is my code sent anywhere?",
+    "What do you do with my code?",
+    "Does Liyab collect anything about me?",
+    "Can somebody else see my sketches?",
+]
+say = "No. I read your question and your sketch here, on this computer, and they are sent to nobody. There is no account, and nothing is counted or collected. The network is used for two things that you start yourself: Get ready fetches the tools, and Verify fetches a crate that is new to this computer. Report, the button under an answer of mine, opens a page in your browser, and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch."
+lesson = "lia-and-ask"
+manner = "idea"
+see = ["offline", "who-is-lia", "security", "share-sketch"]
+
+[[note]]
+id = "see-a-value"
+title = "Seeing what a value is"
+ask = "see the value of a variable|show my variable|check a value|what is the value of my variable|watch a variable|show me the value|see what is inside a variable|i cannot see the value"
+points = [
+    "How do I see the value of a variable?",
+    "How do I check what a variable holds?",
+    "Where do I see my values?",
+    "Why can I not see the value of my variable?",
+]
+say = "There are two ways. On the board, print it: a pair of curly brackets in the text of println is the place where the value appears, and the Serial tab shows the line. Print it right before the place you wonder about. Without a board, press Debug and go on line by line: it shows every name with what it holds at that moment. A name made inside curly brackets is gone after them, and no longer shown. A value that changes all the time is best seen in the plotter."
+more = '''
+let speed = 42;
+println!("speed = {}", speed);
+'''
+lesson = "finding-a-mistake"
+manner = "tool"
+see = ["how-print-value", "simulator", "plotter", "format"]
+
+[[note]]
+id = "numbers-in-serial"
+title = "What the numbers in the Serial tab mean"
+ask = "what do these numbers mean|numbers in the serial monitor|what does the serial output mean|how to read the serial output|strange numbers in serial|what is the text when the board starts|what are these values"
+points = [
+    "What do the numbers in the serial monitor mean?",
+    "How do I read what the Serial tab shows?",
+    "What are the lines that come when the board starts?",
+]
+say = "They are what your sketch prints, so the line with println says what each of them is. Write a name and an equals sign before the number there, and you can still read it tomorrow. A share from an analog pin goes from 0 to 1000, and milVolts gives thousandths of a volt. Time from milsec is in thousandths of a second. The lines with boot, rst or load at the start come from the chip itself. Signs that are no letters mean that the speeds do not match."
+more = '''
+let mut knob = board.analog(ANALOG);
+loop {
+    println!("knob = {} of 1000", knob.kilo());
+    wait_ms(500);
+}
+'''
+put = true
+lesson = "the-serial-monitor"
+manner = "tool"
+see = ["serial", "how-print-value", "serial-settings", "plotter"]
+
+[[note]]
+id = "units"
+title = "Which unit it is, and how to change it"
+ask = "change the unit|cm to mm|celsius to fahrenheit|which unit is it|is it cm or mm|wrong units|convert units|what unit is the reading"
+points = [
+    "How do I change cm into mm?",
+    "Is the value in cm or in mm?",
+    "How do I turn Celsius into Fahrenheit?",
+    "Why is the unit of my reading wrong?",
+]
+say = "The word tells you: distance_cm gives centimeters and distance_mm millimeters, wait_ms takes milliseconds, and temperatures are in degrees Celsius. The card of a part under Libraries says the rest. Change it when you print: centimeters times 10 are millimeters, and Celsius times 9, divided by 5, plus 32 is Fahrenheit. Multiply first and divide last, for whole numbers drop what is left over. And print the unit behind the number, so that nobody has to guess."
+more = '''
+let centimeters = 123;
+let millimeters = centimeters * 10;
+let celsius = 25;
+let fahrenheit = celsius * 9 / 5 + 32;
+println!("{} mm, {} F", millimeters, fahrenheit);
+'''
+lesson = "converting"
+manner = "count"
+see = ["how-distance", "how-temperature", "how-scale", "whole-to-fraction"]
+
+[[note]]
+id = "motor-upsets"
+title = "When a motor upsets everything else"
+ask = "motor noise|the board resets when the motor starts|the sensor is wrong when the motor runs|the screen flickers with the motor|the motor interferes with my sensor|it freezes when the motor starts|the servo makes the board restart"
+points = [
+    "Why does everything go wrong when the motor starts?",
+    "Why does my board restart when the motor turns?",
+    "How do I keep a motor from disturbing my sensor?",
+    "Why does the screen flicker when the motor runs?",
+]
+say = "A motor that starts pulls the voltage down, and sends noise into every wire beside it. So the board restarts, the screen goes wild, or a sensor counts wrong. Give the motor a supply of its own and join only the grounds. Put a diode across it, and a capacitor of 100 microfarads or more at its supply. A small one of 100 nanofarads, soldered across its two tabs, catches the noise. Keep its wires short and away from the sensor's, and let it start slowly."
+lesson = "a-dc-motor"
+manner = "warn"
+see = ["brownout", "flyback", "common-ground", "decoupling"]
+
+[[note]]
+id = "timing-off"
+title = "When the timing is off"
+ask = "timing issue|timing problem|timing bug|timing error|my timing is off|the timing is wrong|the timing drifts|is it the timing"
+points = [
+    "Is this a problem of timing?",
+    "Why is my timing wrong?",
+    "How do I find a timing error?",
+    "Why does it get later and later?",
+]
+say = "Find out how it is off. Late each time: something in the loop waits or prints for too long, so take milsec at the top and at the end, and print the difference. Later and later over minutes: waits add up, for the work between them takes time too, so use Every, which looks at the clock. Wrong only now and then: an interrupt or the radio came in between, and such a pulse has to come from PWM or a timer. Wrong only at first: a part needs a moment to wake up."
+more = '''
+let began = milsec();
+wait_ms(20);             // the work of one round
+println!("one round took {} ms", milsec() - began);
+'''
+lesson = "every-so-often"
+manner = "time"
+see = ["how-measure-time", "how-every", "loop-speed", "jitter"]
+
+[[note]]
+id = "it-crashes"
+title = "When the program crashes"
+ask = "it crashes|my program crashes|why did it crash|my board keeps crashing|the code crashed|stop it from crashing|my program just stops|it crashed again"
+points = [
+    "Why does my program crash?",
+    "What do I do when the board crashes?",
+    "How do I find out why it crashed?",
+    "Why does my program stop by itself?",
+]
+say = "Open the Serial tab and press RESET on the board. A line with panicked names the file, the line and the reason. The usual ones: an unwrap on something that was not there, a place in an array that does not exist, a number that got too big, a division by zero. Go to that line, or write me the reason. If the board restarts with no such line, it is the power. If nothing comes and nothing moves, it waits for something: print a word before and after each wait."
+lesson = "panic"
+manner = "fix"
+see = ["panic", "led-stops", "reset", "unwrap"]
+
+[[note]]
+id = "messy-code"
+title = "Cleaning up messy code"
+ask = "my code is messy|clean up my code|make my code cleaner|tidy my code|my code is a mess|organize my code|make the code shorter|clean code"
+points = [
+    "How do I clean up my code?",
+    "How do I make my code tidy?",
+    "Where do I begin when my code is messy?",
+]
+say = "Begin with Control and T: Auto format puts the spaces and the lines in order, and changes nothing that the sketch does. Then read it from the top. Take out what is never used, for Verify names it in its warnings. Give names that say what a thing is, soil in place of x. Make a function of lines that stand there twice, and a const of a number that means something. Do one of these at a time, and press Verify after each, so that it goes on working."
+lesson = "functions"
+manner = "code"
+see = ["auto-format", "keep-main-short", "dry", "naming"]
+
+[[note]]
+id = "screen-flickers"
+title = "A screen that flickers"
+ask = "the screen flickers|my display is flickering|screen flicker|the screen keeps blinking|the picture flickers|stop the flicker|the oled flickers"
+points = [
+    "Why does my screen flicker?",
+    "How do I stop the screen from flickering?",
+    "Why does my display blink when I update it?",
+]
+say = "Most often the sketch wipes the whole screen in every round, and what you see is the dark moment before the new picture. Say clear once, before the loop. In the loop go to the same place with go_to and write over the old text, with two spaces behind a number so that no old digit stays. Write only when the value has changed. If it flickers without that, it is the power or a loose wire. A camera also shows a flicker that the eye does not see."
+lesson = "an-oled-display"
+manner = "fix"
+see = ["slow-screen", "how-screen", "sensor-on-screen", "loose-wire"]
+
+[[note]]
+id = "which-pin"
+title = "Which pin do I take?"
+ask = "which pin do i use|what pin for the sensor|tell me what pin to use|is this the right pin|can i use this pin|which pin for the led|which pin for the buzzer|what pin do i plug it into"
+points = [
+    "Which pin do I use for my sensor?",
+    "Which pin do I connect the LED to?",
+    "Can I use this pin for my sensor?",
+    "Is this the right pin?",
+]
+say = "PIN_A, when in doubt. It is free on every board, and so are PIN_B, PIN_C and PIN_D: take one for a light, a button, a buzzer, a servo, or a sensor that says yes or no. A part that gives a voltage goes to ANALOG. One with SDA and SCL goes to the two pins of that name. The Board tab shows which leg of your board each of them is. Write the same name in the sketch. Any other free pin does as well, with its number in the place of the name."
+more = '''
+let mut lamp = Light::at(PIN_A);        // a light
+let mut button = Button::at(PIN_B);     // a button
+let mut knob = board.analog(ANALOG);    // a voltage
+loop {
+    lamp.set(button.is_pressed());
+    println!("{}", knob.kilo());
+    wait_ms(100);
+}
+'''
+lesson = "pins-by-number"
+manner = "wire"
+see = ["pins-by-name", "pin-check", "pin-map", "where-wires-go"]
+
+[[note]]
+id = "resistor-size"
+title = "Is my resistor the right size?"
+ask = "bigger resistor|smaller resistor|is my resistor too small|are my resistor values too low|my resistor is hot|can i use 1k instead of 220|wrong resistor value|do i need more resistors"
+points = [
+    "Is my resistor large enough?",
+    "Do I need a bigger resistor?",
+    "Can I use another resistor than the one in the drawing?",
+    "Why does my resistor get hot?",
+]
+say = "For an LED at a pin of 3.3 volts, anything from 220 to 1,000 ohms is right. A larger one makes it dimmer and harms nothing. A smaller one makes it brighter and strains the pin, and under 100 ohms is too little. At 5 volts take 330 or more, at 12 volts 1,000. A button or a data line wants 4,700 to 10,000. If a resistor gets hot, it is too small or sits in the wrong place, so pull the cable out. Two in a row add up, which helps when the right one is missing."
+lesson = "an-led-of-your-own"
+manner = "count"
+see = ["where-resistor", "led", "resistor-rings", "led-dim"]
+
+[[note]]
+id = "i2c-wiring"
+title = "Wiring a part on I2C"
+ask = "i2c wiring|need i2c wire help|fix my i2c wiring|wire up i2c|connect sda and scl|sda pin not connecting|i wired sda wrong|i2c pins help"
+points = [
+    "How do I wire an I2C part?",
+    "Where do SDA and SCL go?",
+    "Is my I2C wiring right?",
+    "Which wires does I2C need?",
+]
+say = "Four wires. VCC goes to 3.3 volts, GND to ground, SDA to SDA and SCL to SCL, each to the pin that the sketch names. Nothing is crossed over, as it is with TX and RX. A second part goes on the same four wires. Most modules carry the two resistors that the bus needs. If nothing answers, change SDA and SCL round, for that is the usual slip, then look at ground and power. The lines below show the address of every part that answers. None means a wrong wire."
+more = '''
+let bus = board.i2c(SDA, SCL);
+loop {
+    println!("who answers:");
+    for address in bus.scan() {
+        println!("  0x{:02x}", address);
+    }
+    wait_ms(2000);
+}
+'''
+put = true
+lesson = "i2c"
+manner = "wire"
+see = ["i2c-scan", "bus-pins", "i2c-pull-ups", "sensor-address"]
+
+[[note]]
+id = "borrow-error"
+title = "When the borrow checker complains"
+ask = "borrow checker error|help with borrow|fix lifetime error|fix lifetime issue|cannot borrow|value moved here|the borrow checker is mad at me|fighting the borrow checker"
+points = [
+    "What do I do about a borrow checker error?",
+    "Why does the borrow checker not let me do this?",
+    "How do I fix a lifetime error?",
+    "Can I turn the borrow checker off?",
+]
+say = "It cannot be switched off, and it is nearly always right. Two lines want the same value in ways that do not go together, and the message marks both. Moved means that the value was given away: lend it with an ampersand, or hand over a clone. Borrowed twice means that one loan still lasts when the next begins: move that line down. Does not live long enough means that it is made inside a block and used outside: make it before the block."
+lesson = "lending-the-light"
+manner = "fix"
+see = ["ownership", "borrowing", "copy-clone", "lifetimes"]
+
+[[note]]
+id = "need-async"
+title = "Do I need async?"
+ask = "should i use async|is async ok|is async better|does async make it faster|do i have to use async|async or a normal loop|async for beginners"
+points = [
+    "Do I need async?",
+    "Should I use async for my motor?",
+    "Is async faster?",
+    "When is async worth it?",
+]
+say = "Not for a first program. One loop with an Every for each job does several things at once, and is easy to follow. Take async when a program has to wait for many things that come when they like: Wi-Fi, a web page, several serial lines, and a sensor beside them. Each job is then a task of its own and waits in its own place. It does not make the chip faster. It only gives the waiting time to the other tasks. Embassy is the usual way to it, with lessons here."
+lesson = "two-things-at-once"
+manner = "idea"
+see = ["async", "super-loop", "millis-pattern", "embassy-start"]
+
+[[note]]
+id = "when-then"
+title = "When this happens, do that"
+ask = "make it beep when|turn on the light when|do something when the sensor|when the door opens|make the motor move when|start when it sees something|trigger something|react to a sensor"
+points = [
+    "How do I make it beep when something happens?",
+    "How do I make something happen when a sensor sees something?",
+    "How do I do something only once when it starts?",
+    "How do I react to a sensor?",
+]
+say = "That is one if in the loop: read, ask, act. Read the sensor, ask whether it is what you wait for, and do the thing in the curly brackets. To do it once each time, and not in every round, keep what it was the last time, and act when it changes from no to yes. For a value ask for more than or less than, and not for equal. Put your own sensor in the place of the switch here, and a light, a motor on a relay or a line to the computer in the place of the buzzer."
+more = '''
+let door = board.input_pullup(PIN_A);
+let mut buzzer = Buzzer::new(PIN_B);
+let mut was_open = false;
+loop {
+    let open = door.is_high();
+    if open && !was_open {      // it has just happened
+        buzzer.beep();
+    }
+    was_open = open;
+    wait_ms(20);
+}
+'''
+put = true
+lesson = "choosing-and-repeating"
+manner = "code"
+see = ["if", "how-threshold", "how-motion-light", "door-sensor"]
+
+[[note]]
+id = "robot-turns"
+title = "Driving and turning a robot"
+ask = "make the robot turn|robot turn left|robot turn right|turn the robot 90 degrees|the robot does not drive straight|steer the robot|tell the wheels to turn|make the robot go forward|make the robot move|the robot spins in circles"
+points = [
+    "How do I make my robot turn left?",
+    "How do I make a robot drive straight?",
+    "How do I turn a robot by 90 degrees?",
+    "How do I make my robot go forward?",
+    "Why does my robot spin in circles?",
+]
+say = "A robot on two driven wheels goes forward when both run forward, and turns by the difference between them. Stop the left one, and it turns left. Run the left one backward and the right one forward, and it turns on the spot. If it only spins, one motor runs the wrong way: swap its two wires. How far it turns is a matter of time: measure how long a quarter turn takes on your floor. If it drifts to one side, give the stronger motor a little less."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["motor", "motor-speed", "robot-still", "how-avoid-wall"]
+
+[[note]]
+id = "what-pin-is-this"
+title = "Which pin is this?"
+ask = "what pin is this|which pin is it|what is this pin|what kind of pin is this|which leg is which|what is this pin for|identify this pin|what number is this pin"
+points = [
+    "Which pin is this?",
+    "What is this pin for?",
+    "How do I find out which pin this is?",
+    "What number does this pin have?",
+]
+say = "I cannot see it, but you can find out in a moment. Most boards print a number or a name beside each leg. If yours does not, open the Board tab: it draws the board with the name of every leg. Turn yours the same way round, with the USB socket at the same side, and count from there. In the sketch, the name or the number behind output, input or at says which pin a part uses. To be sure, let that pin blink an LED, and see which leg it is."
+lesson = "the-board-tab"
+manner = "wire"
+see = ["pin-map", "pin-check", "pins-by-name", "which-pin"]
+
+[[note]]
+id = "light-goes-off"
+title = "A light that goes off by itself"
+ask = "the light turns off by itself|the light goes off|why does the led turn off|make the light stay off|the lamp goes out|the light keeps turning off|the led goes out after a while"
+points = [
+    "Why does my light go off by itself?",
+    "Why does the light turn off?",
+    "How do I keep the light off?",
+]
+say = "Something tells it to, or it loses its power. Look for off, low or toggle in the sketch: a line in the loop switches it off again in every round, even if another has just switched it on. If it goes off after a while, the program stopped or the board restarted, and the Serial tab shows which. If it goes off when you touch something, a wire is loose. To keep a light off, say off once before the loop, and nothing about it in there."
+lesson = "the-light"
+manner = "fix"
+see = ["stays-on", "it-crashes", "loose-wire", "how-run-for"]
+
+[[note]]
+id = "input-stuck"
+title = "An input that always says the same"
+ask = "pin is always high|pin stays high|why is the pin always low|input always reads 1|input always reads 0|my input never changes|digital read is always high"
+points = [
+    "Why is my pin always high?",
+    "Why is my pin always low?",
+    "Why does my input never change?",
+    "Why does the pin stay high?",
+    "How do I test an input by hand?",
+]
+say = "If it is always high, the resistor inside the chip holds it up and nothing pulls it down: a button has to join the pin to ground, so look at that wire. If it is always low, something joins it to ground all the time, such as two legs of a button that are joined inside. A pin with no resistor shows anything it likes. Then the number: ask the pin that has the wire. Test it by hand: touch the wire of the pin to ground, and the reading has to change."
+more = '''
+let input = board.input_pullup(PIN_B);
+loop {
+    if input.is_low() {
+        println!("joined to ground");
+    } else {
+        println!("open");
+    }
+    wait_ms(300);
+}
+'''
+put = true
+lesson = "pins-by-number"
+manner = "fix"
+see = ["pull-up", "floating", "button-nothing", "active-low"]
+
+[[note]]
+id = "light-flickers"
+title = "A light that flickers"
+ask = "led flickers|the light flickers|my lamp is flickering|stop the led from flickering|why does the light flicker|the strip flickers|the light flickers when the motor runs"
+points = [
+    "Why does my light flicker?",
+    "How do I stop an LED from flickering?",
+    "Why does the light flicker when something else runs?",
+]
+say = "Often something in the loop takes too long. A light that the program dims by itself needs its turn many times a second, so keep long waits and printing out of that loop, or let PWM do it. If it flickers when the board is moved, a wire is loose. If it does so when a motor or a strip starts, the supply is too weak. If it goes on and off at a certain level of a sensor, take two levels in the place of one. And some lamps flicker only for a camera."
+lesson = "pwm"
+manner = "fix"
+see = ["how-threshold", "loose-wire", "pwm", "brownout"]
+
+[[note]]
+id = "value-stuck"
+title = "A value that does not change"
+ask = "the value is not changing|my variable does not change|the number is always the same|the reading is stuck|my reading never changes|the number is not changing|stuck at the same number"
+points = [
+    "Why does my value not change?",
+    "Why does my variable always stay the same?",
+    "Why is the reading stuck?",
+    "How do I read a value anew in every round?",
+]
+say = "Look where it is read. If the line that reads stands before the loop, it is read only once: move it inside. If a let with the same name stands inside the loop, that is another value, and the one outside stays as it was: take the let away, and make the first one mut. If a sensor gives the same number again and again, it wants a pause between two readings, or its wire is off. Print the value right after it is read, and you see which of these it is."
+more = '''
+let mut knob = board.analog(ANALOG);
+let mut largest = 0;         // outside the loop, and mut
+loop {
+    let now = knob.kilo();   // read anew in every round
+    if now > largest {
+        largest = now;       // no let here
+    }
+    println!("{} {}", now, largest);
+    wait_ms(500);
+}
+'''
+put = true
+lesson = "shadowing-and-scope"
+manner = "fix"
+see = ["wrong-count", "shadowing", "sensor-needs-time", "see-a-value"]
+
+[[note]]
+id = "wrong-voltage"
+title = "When the voltage is wrong"
+ask = "wrong voltage|voltage too high|voltage too low|is this 5 volt or 3|is 5v too much|i connected the wrong voltage|does this need 5v or 3.3v|is my voltage low"
+points = [
+    "What happens when the voltage is wrong?",
+    "Is 5 volts too much for my part?",
+    "What if the voltage is too low?",
+    "Is this part for 3.3 or for 5 volts?",
+]
+say = "Too little harms nothing: the part does not start, is weak, or restarts. Too much can kill it. So begin with 3.3 volts when you are in doubt. A pin of these boards takes 3.3 and no more, also as an input. The leg marked 5V or VIN takes 5 volts from a supply, and 3V3 gives 3.3 for sensors. A part says on its print or its page what it wants, and a range such as 3.3 to 5 means that both are right. A signal of 5 volts needs two resistors on its way to a pin."
+lesson = "current-and-power"
+manner = "warn"
+see = ["levels", "voltage-divider", "part-fits", "can-it-break"]
+
+[[note]]
+id = "vref"
+title = "Vref: what an ADC measures against"
+ask = "vref|reference voltage|voltage reference|adc reference|adc_vref|aref|v ref"
+points = [
+    "What is Vref?",
+    "Why does an ADC need a reference voltage?",
+    "Is the reference voltage always 3.3 volts?",
+    "Can I change the reference voltage?",
+    "Where does the ADC get its reference from?",
+]
+say = "An ADC compares. The reference voltage, Vref, is what it compares with: the highest reading means as much as Vref, and half of that reading means half of it. On a Pico and a Blue Pill it is the 3.3 volts of the board, and when they wobble, so do the readings. A Pico takes a steadier one on its pin ADC VREF. An ESP32 has a reference of its own inside, about 1.1 volts, and widens its range by attenuation. No pin may get more than the top of the range."
+lesson = "analog-input"
+manner = "chip"
+see = ["raw-to-volts", "adc-bits", "attenuation", "noise"]
+
+[[note]]
+id = "parity-bit"
+title = "The parity bit"
+ask = "parity|parity bit|parity setting|parity settings|even parity|odd parity|stop bit|stop bits|8n1|what is parity|set the parity|parity wrong|wrong parity|parity error"
+points = [
+    "What is a parity bit?",
+    "Is my parity setting wrong?",
+    "Which parity do I set?",
+    "Does the parity setting matter here?",
+    "What does 8N1 mean?",
+    "How do I change the parity?",
+]
+say = "Parity is one extra bit after the data bits. The sender sets it so that the number of ones comes out even, or odd, and the receiver sees by it that a bit was lost on the way. It cannot mend the bit. Nearly everything runs without it: 8N1 means 8 data bits, no parity and one stop bit. Leave it at none, unless the datasheet of the part asks for even or odd. Both sides need the same setting, and yours is in the config of the serial port."
+lesson = "uart"
+manner = "wire"
+see = ["serial-settings", "uart", "checksum"]
+
+[[note]]
+id = "resistor-watts"
+title = "How many watts a resistor stands"
+ask = "resistor wattage|resistor watts|resistor watt rating|power rating of a resistor|resistor power rating|resistor power|quarter watt|what watt resistor|how many watts for this resistor|resistor wattage too low"
+points = [
+    "How many watts must my resistor stand?",
+    "How do I calculate the watts of a resistor?",
+    "Is a quarter watt enough for my resistor?",
+    "What does the power rating of a resistor say?",
+    "Which wattage do I need for an LED resistor?",
+]
+say = "Multiply the voltage across the resistor by the current through it: that is what it turns into heat, in watts. For an LED at a 3.3 volt pin with 220 ohms it is about 8 thousandths of a watt. The small resistors of a kit stand a quarter of a watt, so there any of them will do. With 12 volts across 100 ohms it is 1.4 watts, and a small one burns. Take one that stands twice what you work out, or a larger value, which makes less heat."
+lesson = "an-led-of-your-own"
+manner = "count"
+see = ["resistor-size", "where-resistor", "led", "current-total"]
+
+[[note]]
+id = "digital-or-analog"
+title = "Digital and analog"
+ask = "digital or analog|analog or digital|digital and analog|difference between digital and analog|analog vs digital|digital vs analog|analog pin or digital pin|analog signal|digital signal|digital pin"
+points = [
+    "What is the difference between digital and analog?",
+    "Is my sensor analog or digital?",
+    "What is the difference between a digital and an analog pin?",
+    "What does it mean when a pin is digital?",
+    "Can I use an analog pin as a digital one?",
+]
+say = "Digital knows two states: the wire is high or it is low. A button and a motion sensor are digital, and any pin reads them. Analog is everything between: a knob or a light sensor gives a voltage that slides from 0 to 3.3 volts. Only some pins can measure that, through a part called the ADC, and those pins do digital as well. A sensor that speaks I2C, SPI or over one wire is digital: it measures by itself and sends you the number."
+lesson = "analog-input"
+manner = "chip"
+see = ["gpio", "adc", "analog-sensors", "how-read-knob"]
+
+[[note]]
+id = "gate-resistor"
+title = "A resistor at the gate of a MOSFET"
+ask = "gate resistor|resistor on the gate|resistor for the gate|need resistor on gate|mosfet gate resistor|mosfet resistor|resistor between pin and gate|gate to ground|gate pull down"
+points = [
+    "Do I need a resistor on the gate of a MOSFET?",
+    "Which resistor goes to the gate?",
+    "Why does a gate need a resistor?",
+    "Why does the gate need a resistor to ground?",
+]
+say = "Two are usual. One of 100 to 220 ohms sits between the pin and the gate: a gate takes a gulp of current each time it is switched, and the resistor keeps that small. For a lamp that is switched now and then it works without. The other one, 10,000 ohms from the gate to ground, matters more: while the chip starts, the pin lets go of the gate, and a gate that hangs free can switch the load on by itself. Many modules have both on them."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["transistor", "switch-choice", "where-resistor", "pull-up"]
+
+[[note]]
+id = "pull-up-bit"
+title = "The pull-up as a bit in a register"
+ask = "pull-up bit|pullup bit|pull-up register|pullup register|register for pull-up|which bit is the pull-up|bit for pull-up|enable pull-up in the register|pupdr|fun_wpu|pue"
+points = [
+    "Which bit turns the pull-up on?",
+    "Which register holds the pull-up?",
+    "How do I set the pull-up in a register?",
+    "Is there a simple word for the pull-up bit?",
+    "Is bit 3 or bit 4 the pull-up?",
+]
+say = "Every chip keeps it in another place. On an RP2040 it is bit 3, called PUE, in the register of the pin under PADS_BANK0, and bit 2 is the pull-down. On an ESP32 it is bit 8, FUN_WPU, in the IO_MUX register of the pin. An STM32F411 has two bits for each pin in PUPDR, and 01 means up. On an STM32F103 the pin is made an input with a pull, and its bit in ODR says up or down. You need none of that by hand: board.input_pullup does it on every board."
+lesson = "a-register-is-a-row-of-switches"
+manner = "chip"
+see = ["pull-up", "set-bits", "see-registers", "registers"]
+
+[[note]]
+id = "see-signals"
+title = "Seeing the signals of a bus"
+ask = "see spi signals|show spi clock|check spi clock|spi clock signal|spi traffic|see the i2c signals|i2c on a logic analyzer|spi on a logic analyzer|measure the clock|check the timing of the bus|see the frequency"
+points = [
+    "How do I see the SPI clock?",
+    "How do I look at the signals of a bus?",
+    "How do I check the timing on SPI or I2C?",
+    "How do I use a logic analyzer?",
+    "Can I see the frequency of a pin?",
+]
+say = "Liyab shows what your sketch prints, and no signals on wires. For those you need a logic analyzer, a small USB tool with clips. Join its ground to the ground of the board first. For SPI clip one channel each to the clock, the two data wires and chip select, for I2C to SDA and SCL. Let it sample at least four times as fast as the clock runs. Its program, such as PulseView, then draws the pulses, tells their frequency, and writes the bytes above them."
+lesson = "scanning-the-bus"
+manner = "tool"
+see = ["oscilloscope", "analyzer-nothing", "spi-wrong", "i2c-scan"]
+
+[[note]]
+id = "analyzer-nothing"
+title = "When the logic analyzer shows nothing"
+ask = "logic analyzer shows nothing|logic analyzer no signal|logic analyzer empty|logic analyzer blank|logic analyzer not working|scope shows nothing|oscilloscope shows nothing|no signal on the scope"
+points = [
+    "Why does the logic analyzer show nothing?",
+    "Why is there no signal on the logic analyzer?",
+    "What do I check when the scope shows nothing?",
+    "How do I test a logic analyzer?",
+]
+say = "Look at four things. Its ground has to be joined to the ground of the board. The clip has to sit on the very pin that the sketch drives. The recording may be over before the signal comes, so set a trigger on the first edge, or let the sketch send again and again. And it has to sample at least four times as fast as the signal. To test the tool, clip it to a pin that blinks. If the computer does not find it, it lacks a driver, or the cable only charges."
+lesson = "scanning-the-bus"
+manner = "fix"
+see = ["see-signals", "oscilloscope", "common-ground"]
+
+[[note]]
+id = "files-broken"
+title = "When the files on the board are broken"
+ask = "file system crash|filesystem crash|file system error|filesystem error|file system corrupted|filesystem corrupted|crash when i read a file|crash when opening a file|file system panic|file system broken"
+points = [
+    "Why does the file system crash?",
+    "Why does it crash when I read a file?",
+    "How do I mend a broken file system?",
+    "Why is the file system corrupted?",
+]
+say = "A crash while a file is read is mostly the stack: a buffer of some thousand bytes does not fit there, so read in small pieces. Unwrap stops the program when the file is not there, so ask with match. A file system breaks when the power goes while it writes, or when a new program is laid over its place in the flash. If it does not mount any more, format it once and write the files again. LittleFS stands a power cut, and FAT does not."
+lesson = "files-beside-the-sketch"
+manner = "fix"
+see = ["flash-files", "power-lost", "it-crashes", "stack-size"]
+
+[[note]]
+id = "duty-cycle"
+title = "Working out the duty cycle"
+ask = "calculate duty cycle|duty cycle calculation|set the duty cycle|change the duty cycle|duty cycle percent|duty cycle zero|duty cycle looks wrong|measure duty cycle|pwm duty cycle"
+points = [
+    "How do I calculate the duty cycle?",
+    "How do I set the duty cycle?",
+    "Why is my duty cycle always zero?",
+    "How do I measure the duty cycle?",
+    "What happens if I set the duty cycle too high?",
+]
+say = "The duty cycle is the share of each round in which the pin is on: the time on, divided by the time of a whole round. A PWM wants it as a count. Take the top of its counter, multiply by the percent and divide by 100: with a top of 1,000, 25 percent is 250. Multiply first and divide last, for whole numbers throw the rest away, and 25 divided by 100 is 0. At or above the top the pin is simply on. To measure it, a scope or a logic analyzer shows both times."
+lesson = "pwm"
+manner = "count"
+see = ["pwm", "pwm-wrap", "average-zero", "servo"]
+
+[[note]]
+id = "pwm-slice"
+title = "The PWM slices of a Pico"
+ask = "pwm slice|pwm slices|slice and channel|pwm channel|which slice|pwm slice mapping|pwm_slice7|channel a and b|pico pwm slice"
+points = [
+    "What is a PWM slice?",
+    "How many PWM slices are on the chip?",
+    "Which slice belongs to my pin?",
+    "What are channel A and channel B?",
+    "Why do two pins of my Pico dim together?",
+]
+say = "An RP2040 makes its PWM in eight blocks called slices, and each has two channels, A and B. Which one a pin gets is fixed: halve its number, leave the rest, and count on from 0 after 7. An even pin is channel A and an odd one is B. So GP15 is slice 7, channel B, and GP25, the light of a Pico, is slice 4, channel B. Both channels of a slice run at the same frequency, each with its own duty. Two pins that are 16 apart share one channel and do the same."
+lesson = "pwm"
+manner = "chip"
+see = ["pwm", "pwm-wrap", "pwm-pins", "duty-cycle"]
+
+[[note]]
+id = "interrupt-pins"
+title = "Which pins can raise an interrupt"
+ask = "interrupt pin|interrupt pins|which pins support interrupts|does this pin support interrupts|interrupt capable|pin interrupt support|external interrupt pin"
+points = [
+    "Which pins support interrupts?",
+    "Can this pin raise an interrupt?",
+    "Does this board have interrupts on all pins?",
+    "Which pin do I take for an interrupt?",
+]
+say = "On the boards Liyab builds for, every pin that can be an input can raise one. An STM32 has one rule besides: it has a single line for each number, so A3 and B3 cannot both wait at the same time. Old lessons tell you to look for special pins, because an Arduino Uno has only two, 2 and 3, with an interrupt of their own. Take any free pin that has no say in how the chip starts. For a button you rarely need one: asking it in every round of the loop will do."
+lesson = "a-button-by-interrupt"
+manner = "chip"
+see = ["interrupts", "interrupt-write", "pin-check", "polling"]
+
+[[note]]
+id = "adc-resolution"
+title = "Fewer or more bits from an ADC"
+ask = "change adc resolution|set adc resolution|adc to 10 bits|adc to 8 bits|adc bit depth|analog resolution|higher adc resolution|configure adc resolution"
+points = [
+    "How do I change the ADC resolution?",
+    "How do I set the ADC to 10 bits?",
+    "How do I set the ADC to 12 bits?",
+    "How do I get a higher resolution from an ADC?",
+    "Do I need to change the ADC resolution?",
+]
+say = "An RP2040, an STM32F103 and an ESP32-C3 always give 12 bits, and there is nothing to set. The first ESP32 and an STM32F411 can give fewer, set in the config of the ADC in their own crates. In a program it is one step: shift the reading right by 2 for 10 bits, as an Arduino Uno has them, and by 4 for 8. For more than 12, add up 16 readings and shift the sum right by 2: that is 14 bits, and calmer as well. An ADS1115 on the I2C bus gives 16."
+lesson = "analog-input"
+manner = "count"
+see = ["adc-bits", "raw-to-volts", "quantization", "noise"]
+
+[[note]]
+id = "i2c-speed"
+title = "Setting the speed of the I2C bus"
+ask = "i2c clock speed|i2c speed|set i2c speed|i2c frequency|change i2c clock|i2c 400khz|i2c 400 khz|i2c fast mode|bus speed|slow down i2c"
+points = [
+    "How do I set the I2C clock speed?",
+    "How do I change the I2C frequency?",
+    "How fast does the I2C bus run?",
+    "Could the I2C speed cause these errors?",
+    "How do I run I2C at 400 kilohertz?",
+]
+say = "In a sketch with the Liyab libraries it is one word: bus dot speed, with the kilohertz in the brackets. It starts at 100, which every part can follow, and takes up to 400. Go down when the wires are long or when errors come and go: try 20. Go up for a screen that draws too slowly. With esp-hal it is with_frequency in the config of the bus, and with embassy-rp the field frequency. How fast a part may be driven stands in its datasheet."
+more = '''
+let bus = board.i2c(SDA, SCL);
+bus.speed(400);
+'''
+lesson = "many-parts-one-bus"
+manner = "code"
+see = ["i2c-limits", "i2c-pull-ups", "slow-screen", "i2c-stuck"]
+
+[[note]]
+id = "nrf24"
+title = "The nRF24L01 radio"
+ask = "nrf24|nrf24l01|nrf24l01 library|nrf24 rust|nrf24 setup|nrf24 not sending|nrf24 radio|2.4 ghz radio module"
+points = [
+    "How do I use an nRF24L01 in Rust?",
+    "Is there a Rust library for the nRF24L01?",
+    "Why does my nRF24 not send?",
+    "How do I wire an nRF24L01?",
+]
+say = "A small radio on SPI, with two wires more: CSN selects it, and CE starts it. It runs from 3.3 volts and dies at 5. Put a capacitor of 10 microfarads right across its supply: most that seem broken only lack it. Both sides need the same channel, speed and address, and one sends while the other listens. In Rust take the crate rf24-rs or nrf24-rs. Between two boards of the ESP32 family you need no such part: ESP-NOW does the same with the radio they have."
+lesson = "spi"
+manner = "radio"
+see = ["spi", "use-spi", "esp-now", "decoupling"]
+
+[[note]]
+id = "guru-meditation"
+title = "Guru Meditation Error"
+ask = "guru meditation|guru meditation error|loadprohibited|storeprohibited|illegalinstruction|interrupt wdt timeout|core panic'ed|guru"
+points = [
+    "What is a Guru Meditation Error?",
+    "How do I fix a Guru Meditation Error?",
+    "What does LoadProhibited mean?",
+    "Why does my ESP32 say Guru Meditation?",
+]
+say = "The crash message of an ESP32 whose program was built with ESP-IDF, as an Arduino sketch is. The word in brackets says what happened. LoadProhibited and StoreProhibited: it read or wrote at an address that is not there, mostly through an empty pointer. IllegalInstruction: it ran into something that is no code, often after the stack was full. Interrupt wdt timeout: an interrupt took too long. A Liyab sketch says panicked instead, with the file and the line."
+lesson = "panic"
+manner = "fix"
+see = ["it-crashes", "panic", "stack-size", "backtrace"]
+
+[[note]]
+id = "tokio-or-embassy"
+title = "Tokio or Embassy?"
+ask = "tokio|tokio or embassy|embassy or tokio|tokio vs embassy|embassy vs tokio|tokio on a chip|can i use tokio|tokio for esp32|tokio on stm32"
+points = [
+    "Can I use Tokio on a microcontroller?",
+    "Tokio or Embassy: which one do I take?",
+    "Is Tokio the same as Embassy?",
+    "Why Embassy and not Tokio?",
+]
+say = "Embassy, on a small chip. Tokio is made for computers: it wants an operating system with threads and sockets, and a heap, and a microcontroller has none of these by itself. Embassy does the same job on the chip: its executor runs the tasks, its timers wait without holding anything up, and embassy-net brings the network. Async and await are the same in both, so what you know of one helps with the other. An ESP32 with ESP-IDF under it runs parts of Tokio."
+lesson = "async-pins"
+manner = "crate"
+see = ["async", "embassy-start", "embassy-or-hal", "executor"]
+
+[[note]]
+id = "hc-sr04-plus"
+title = "Which HC-SR04 to take"
+ask = "hc-sr04 plus|hc-sr04+|hcsr04 plus|hc-sr04p|hc-sr04 plus or normal|hc-sr04 for pico|hc-sr04 3.3v|is hc-sr04 plus better"
+points = [
+    "Is the HC-SR04 plus better than the HC-SR04?",
+    "Which HC-SR04 do I take for a Pico?",
+    "Is an HC-SR04 safe for a Pico?",
+    "Does the HC-SR04 work at 3.3 volts?",
+]
+say = "The one with a P or a plus. It runs from 3 to 5.5 volts, and from 3.3 volts its echo may go straight to a pin of your board. The old HC-SR04 wants 5 volts and answers with 5 volts, which is too much for a Pico or an ESP32: put a divider before the pin, 1,000 ohms from the echo and 2,000 from the pin to ground. They measure in the same way, from 2 centimeters to about 4 meters, and Ultrasonic of the Liyab libraries reads both."
+lesson = "distance-by-sound"
+manner = "wire"
+see = ["distance", "how-distance", "levels", "which-divider"]
+
+[[note]]
+id = "divider-wrong"
+title = "A divider that gives the wrong voltage"
+ask = "voltage divider wrong|voltage divider too high|voltage divider too low|voltage divider not working|voltage divider issue|check my voltage divider|divider gives wrong voltage"
+points = [
+    "Why is my voltage divider wrong?",
+    "Why does my voltage divider give too much?",
+    "Why does my voltage divider give too little?",
+    "Is my voltage divider right?",
+]
+say = "Measure it against ground at three places. The bottom reads 0, and the top the voltage that you divide. The middle should be the top times the lower resistor, divided by the sum of both. Too high: the lower resistor is not joined to ground, or the two have changed places. Too low: what hangs on the middle draws current, so let only the pin measure there, or take both resistors ten times smaller. If in doubt, take each one out and measure it by itself."
+lesson = "measuring-a-voltage"
+manner = "fix"
+see = ["voltage-divider", "which-divider", "resistor-rings", "multimeter"]
+
+[[note]]
+id = "opt-level"
+title = "What opt-level says"
+ask = "opt-level|opt level|opt-level z|opt-level s|opt-level 3|opt level z|optimization level|opt-level z vs s"
+points = [
+    "What is opt-level z?",
+    "What does opt-level do?",
+    "What is the difference between opt-level s and z?",
+    "Which opt-level makes the program fast?",
+]
+say = "It tells the compiler what to aim for, in Cargo.toml. With 0 it builds quickly, and the program is large and slow. 1, 2 and 3 make it faster, one more than the other, and mostly larger as well. s makes it small, and z goes further still: it gives up more speed to save bytes, though now and then s comes out smaller. On a chip s is the usual choice, and Liyab builds every sketch with it. If a program does not fit, look first at what it pulls in."
+lesson = "what-a-build-says"
+manner = "tool"
+see = ["optimization", "flash-overflow", "cargo-toml"]
+
+[[note]]
+id = "assert"
+title = "What assert does"
+ask = "assert|assert!|assert_eq|assert_eq!|assertion|assertion failed|how do assertions work|assert in a test|debug_assert"
+points = [
+    "What does assert do in Rust?",
+    "What does assert_eq mean in a test?",
+    "How do I use assert in a test?",
+    "What does assertion failed mean?",
+]
+say = "It says what has to be true. assert takes a condition, and assert_eq two values that must be equal. When that does not hold, the program panics, and assert_eq shows both values, the left one and the right one. In a test that is how a test fails. In a sketch it stops the program at the place where something is wrong, and not later, where nobody would understand it. A debug_assert is left out of a release build, and that is what Liyab uploads."
+more = '''
+assert!(duty <= 100);
+assert_eq!(2 + 2, 4);
+'''
+lesson = "lab-unit-test"
+manner = "code"
+see = ["host-tests", "panic", "fake-bus"]
+
+[[note]]
+id = "blinks-alone"
+title = "A light that blinks by itself"
+ask = "why is the light blinking|why is it blinking|light blinks by itself|blinking when it should be off|led blinks and i did nothing|what is that blinking light|why does my board blink|stop the light blinking|still blinking"
+points = [
+    "Why does the light on my board blink?",
+    "Why is it blinking when I did nothing?",
+    "How do I stop the light from blinking?",
+    "What is that blinking light on the board?",
+]
+say = "The program on the board makes it blink. A board keeps the last program it was given and starts it whenever it gets power, and a new board often comes with one that blinks. Your sketch takes its place at the next Upload: Verify alone does not touch the board. To have it dark, upload a sketch that says board dot led dot off once and then loops with nothing in it. A light at the USB socket that flickers during an upload only shows the data going through."
+lesson = "your-first-light"
+manner = "wire"
+see = ["power-light", "stays-on", "upload", "how-light-on"]
+
+[[note]]
+id = "catch-panic"
+title = "Can a panic be caught?"
+ask = "catch a panic|recover from a panic|handle a panic|stop a panic|catch_unwind|panic without starting again|go on after a panic|avoid a panic"
+points = [
+    "Can I catch a panic?",
+    "How do I recover from a panic?",
+    "How do I handle a panic without a restart?",
+    "How do I keep my program from panicking?",
+]
+say = "Not on a chip. On a computer a panic can be caught, but here nothing is unwound: the panic handler is called, and it never comes back. What you can choose is what it does. It may print the place and halt, or restart the chip, and then the program begins anew. Better is that it never comes so far. Where something may fail in daily life, give back a Result or an Option and decide with match what happens. Keep unwrap for what cannot fail."
+lesson = "panic"
+manner = "fix"
+see = ["panic", "panic-handler", "result", "it-crashes"]
+
+[[note]]
+id = "connection-drops"
+title = "A connection that drops"
+ask = "connection drops|connection dropping|connection keeps dropping|lost connection|bluetooth disconnects|ble connection drops|wifi drops|wi-fi keeps disconnecting|socket closed|disconnects after a few seconds"
+points = [
+    "Why does my connection drop?",
+    "Why does the Bluetooth connection drop after a few seconds?",
+    "Why does the Wi-Fi connection keep dropping?",
+    "Why does the connection drop when I add a delay?",
+    "How do I keep a connection alive?",
+]
+say = "When it drops tells you why. After some meters: the signal is weak, so print it as you walk. After a few seconds, or since you added a wait: the radio wants attention all the time, so never block the loop, and wait with a timer. After minutes of silence: a router closes what says nothing, so send a small message every half minute. When a motor starts: the supply. And write the program so that it joins again by itself, for every connection drops some day."
+lesson = "joining-wifi"
+manner = "radio"
+see = ["rssi", "wifi-is-it-on", "ble-nothing", "brownout"]
+
+[[note]]
+id = "chip-thermometer"
+title = "Reading the thermometer inside the chip"
+ask = "internal temperature|read internal temp|chip temp sensor|read the chip temperature|internal temp sensor|temperature of the chip in rust|onboard temperature sensor|on-chip temperature"
+points = [
+    "How do I read the internal temperature?",
+    "How do I read the temperature sensor on the chip?",
+    "How do I read the chip temperature in Rust?",
+    "Does my board have a temperature sensor of its own?",
+]
+say = "With the library of the chip, for the Liyab libraries have no word for it. On an RP2040 it is a fifth channel of the ADC, and embassy-rp makes it with new_temp_sensor. Turn the reading into volts, take 0.706 off, divide by 0.001721, and take the result off 27: that is degrees Celsius. On an ESP32-C3 or C6 esp-hal has a TemperatureSensor that gives the degrees. It feels the chip, some degrees warmer than the room. For the room, take a DHT22 or a BME280."
+lesson = "analog-input"
+manner = "count"
+see = ["chip-temperature", "how-temperature", "adc"]
+
+[[note]]
+id = "svd-file"
+title = "Where an SVD file goes"
+ask = "load an svd|svd file for|where do i put the svd|which svd file|load the svd file|svd path|svdfile|download svd"
+points = [
+    "How do I load an SVD file?",
+    "Where do I put the SVD file?",
+    "Which SVD file is for my chip?",
+    "Where do I get the SVD file?",
+]
+say = "In a debugger, which then shows the registers by name. In VS Code with the probe-rs extension it is the entry svdFile in launch.json, with the path to the file. Take the file of the very chip: for an STM32 from ST or from the project stm32-rs, for an RP2040 from the pico-sdk, for an ESP32 from the project esp-pacs. Liyab has no place for one and needs none: the crates it uses were made from these files. In a sketch, print the register to see what is in it."
+lesson = "reading-a-register"
+manner = "tool"
+see = ["svd", "see-registers", "debug-probe"]
+
+[[note]]
+id = "settings-file"
+title = "Where the settings of a program go"
+ask = "config file|config.txt|configuration file|settings file|where do i put my config file|read a config file|where is the config file|save settings in a file"
+points = [
+    "Where do I put my config file?",
+    "How do I read a config file?",
+    "Where is the config file for my board?",
+    "How do I make a config file?",
+]
+say = "A chip has no disk where a config file would lie. For what stays the same, write constants at the top of the sketch. A longer text can lie in the data folder of the project and is built into the program with include_str. What changes while the board runs, such as a password that somebody types in, belongs into the flash, in a store of keys and values. The files that tell Cargo how to build for your board, Cargo.toml and config.toml, Liyab writes by itself."
+lesson = "files-beside-the-sketch"
+manner = "tool"
+see = ["constants", "eeprom", "page-in-program", "cargo-toml"]
+
+[[note]]
+id = "map-colors"
+title = "What the colors on the board map mean"
+ask = "why is the pin red|pin is red|red pin on the map|pin map colors|what do the colors on the board tab mean|yellow pin on the map|wire is red in the drawing|why is the wire red|everything is red in the pin map"
+points = [
+    "Why is a pin red on the board map?",
+    "Why is the wire red in the drawing?",
+    "What do the colors on the Board tab mean?",
+    "What does a yellow pin on the map mean?",
+]
+say = "Red is power, as on real wires: 3V3, 5V or VBUS. It is no error. Grey is ground, and a pin that something on the board already uses is paler still. Yellow is a pin you may use, with something to know first, such as a say in how the chip starts. Blue only reads and drives nothing. All others are free. Rest the pointer on a pin, and its note says what it is. Errors are never shown on that map: they stand in the editor and under Problems."
+lesson = "the-board-tab"
+manner = "tool"
+see = ["wire-colors", "pin-map", "pins-by-name", "red-line"]
+
+[[note]]
+id = "thesis-ideas"
+title = "Ideas for a thesis"
+ask = "thesis idea|thesis ideas|capstone idea|capstone ideas|thesis topic|capstone project ideas|thesis title ideas|thesis ideas for ece|research idea|final year project ideas|ideas for my thesis|engineering project ideas|design project ideas|give me a thesis topic"
+points = [
+    "What is a good topic for my thesis?",
+    "What makes a project good enough for a capstone?",
+    "How do I find a problem that is worth solving?",
+    "What do I compare my device with?",
+]
+say = "Look for something near you that is noticed too late or measured by hand: the river after rain, gas in a kitchen, lamps that burn all night, the heat in a classroom. A good thesis measures, decides and tells somebody, and it has numbers: how exact is it beside a bought instrument, how fast, how long on one battery? Take one question that you can answer in two months, and ask the people who would use it first."
+manner = "idea"
+see = ["plan-project", "report-writing", "defense"]
+
+[[note]]
+id = "pcb"
+title = "From the breadboard to a board of your own"
+ask = "make a pcb|design a pcb|pcb design|order a pcb|gerber files|printed circuit board|breadboard or pcb|make my own board|custom board|how to route a pcb|pcb for my project|pcb layout"
+points = [
+    "How do I make a PCB?",
+    "How do I turn my breadboard circuit into a real board?",
+    "How do I order a printed circuit board?",
+    "How do I lay the tracks of a PCB?",
+]
+say = "First it must work on the breadboard. Then draw it in KiCad, which is free: the schematic, a footprint for each part, and the tracks, wide ones for power and ground as one surface. Let its checker run, print the board on paper in its real size and put your parts on it. That finds most mistakes. Then send the Gerber files to a maker. Five small boards cost little, and take a week or two to come."
+manner = "idea"
+see = ["schematic", "soldering", "decoupling"]

@@ -117,3 +117,39 @@ final	arduino	55639	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74a
 dev	arduino	38255	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	91307	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	475050	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+# Round 22 (26 December 2026): answers that changed while the notes, the tables and the rules of that round were made, read
+# again with the same rubric. The reader is the AI assistant that develops Liyab, as in every round before, and no person.
+# Asking which note is meant, naming a lesson and stopping are stops. Regression cases, not evidence.
+dev	arduino	77642	4654fe240467365155b96fee1b45548bb0fbd2b9c7b93a6f1ee7f0469dd77146	outside	helpful	nyyyy	A captive portal
+final	arduino	92826	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	93449	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	65755746	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	72094463	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	1794	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	36865	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	83426	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	38477	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	3535	1eb3d6abba4a690fbc1be4fe4d108f42f26c08d908df120a9d8720eda617d1a0	outside	off-target	nyyny	Wiring: WS2812 strip
+final	arduino	8514	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	28761	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4900	6cfef033e138d4af9a0fc9aaa636df18543abf16f08626208886309d03df107a	outside	off-target	nyyny	A pin used twice
+dev	electronics	270834	89576ed4e349cf1d26508795ccd0b083bbc14481545da1d275a130a3383fb4c3	outside	off-target	nyyny	Pull-up and pull-down
+final	arduino	24868	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	6	99419202e2c886e405096d6bc875e4121e7ced0c74afb4e36f456dc7015380b9	key	helpful	nyyyy	Sleep and saving power
+final	electronics	18212	3219c6627cebc04d5ddcae042821c00d497ccff14a07d5b181ce61d31198da5c	outside	misleading	nyynn	Wiring a buzzer
+final	electronics	98556	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	100627	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	1439	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	79498	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	9388	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	26363	bb12f4de9974280f515d546590b4dba37d349de9ec087db3354ce93c59cc527d	outside	helpful	nyyyy	An interrupt from a timer
+final	electronics	161967	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	412	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	6715	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	12407	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	4951	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	78448	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	56712	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	79279	a8485b3b7561874e7b797c785ff5f5dc82ae58624fdca724202ee1eca7affbae	outside	helpful	nyyyy	How long will the battery last?
+final	arduino	3380	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	146482	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

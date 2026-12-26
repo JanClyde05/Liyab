@@ -809,12 +809,20 @@ mod tests {
         };
         let middle = of(&[]);
         assert!((0.1..0.9).contains(&middle), "{middle}");
-        for name in ["declared", "yes", "evidence", "note_text"] {
-            let (less, more) = (of(&[(name, -1.0)]), of(&[(name, 1.0)]));
-            assert!(more > less, "{name}: {less} and {more}");
+        // The nearest question that a note helped moves three of the signs at once. Round 22: the first of the
+        // three alone, with all that is near it unmoved, speaks for nothing, and the net that was taught with
+        // strict grades knows it.
+        for names in [&["declared"][..], &["yes", "yes_minus_no", "yes_margin"], &["evidence"], &["note_text"]] {
+            let moved = |by: f32| of(&names.iter().map(|name| (*name, by)).collect::<Vec<_>>());
+            let (less, more) = (moved(-1.0), moved(1.0));
+            assert!(more > less, "{names:?}: {less} and {more}");
         }
-        let all = |by: f32| of(&[("declared", by), ("yes", by), ("evidence", by), ("note_text", by), ("yes_margin", by)]);
-        assert!(all(1.5) > 0.6 && all(-1.5) < 0.25, "{} and {}", all(1.5), all(-1.5));
+        const FOR_IT: [&str; 11] = [
+            "declared", "declared_margin", "note_text", "note_text_margin", "yes", "yes_minus_no", "evidence", "yes_margin",
+            "evidence_margin", "evidence_narrow", "evidence_wide",
+        ];
+        let all = |by: f32| of(&FOR_IT.map(|name| (name, by)));
+        assert!(all(1.5) > 3.0 * middle && all(-1.5) < middle / 3.0, "{} and {} beside {middle}", all(1.5), all(-1.5));
     }
 
     #[test]

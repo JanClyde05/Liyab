@@ -1,0 +1,2038 @@
+# What the makers of the Rust compiler say of the numbers that have no plain words here.
+#
+# Round 22, 26 December 2026. The first paragraph of the Rust error index for each number, and the first of its examples
+# that builds, as `rustc --explain` of Rust 1.95 has them. Copyright The Rust Project Developers, under the MIT License or
+# the Apache License 2.0, as you prefer: https://github.com/rust-lang/rust. Links are taken out and nothing else is
+# changed. A number that gets plain words in `explain.rs` or `explain/more.rs` leaves this list.
+
+[[code]]
+code = "E0001"
+says = "This error suggests that the expression arm corresponding to the noted pattern will never be reached as for all possible values of the expression being matched, one of the preceding patterns will match."
+is_old = true
+
+[[code]]
+code = "E0002"
+says = "This error indicates that an empty match expression is invalid because the type it is matching on is non-empty (there exist values of this type). In safe code it is impossible to create an instance of an empty type, so empty match expressions are almost never desired. This error is typically fixed by adding one or more cases to the match expression."
+is_old = true
+
+[[code]]
+code = "E0007"
+says = "This error indicates that the bindings in a match arm would require a value to be moved into more than one location, thus violating unique ownership. Code like the following is invalid as it requires the entire `Option<String>` to be moved into a variable called `op_string` while simultaneously requiring the inner `String` to be moved into a variable called `s`."
+is_old = true
+
+[[code]]
+code = "E0009"
+says = "In a pattern, all values that don't implement the `Copy` trait have to be bound the same way. The goal here is to avoid binding simultaneously by-move and by-ref."
+is_old = true
+
+[[code]]
+code = "E0010"
+says = "The value of statics and constants must be known at compile time, and they live for the entire lifetime of a program. Creating a boxed value allocates memory on the heap at runtime, and therefore cannot be done at compile time."
+is_old = true
+
+[[code]]
+code = "E0013"
+says = "Static and const variables can refer to other const variables. But a const variable cannot refer to a static variable."
+is_old = true
+
+[[code]]
+code = "E0014"
+says = "Constants can only be initialized by a constant value or, in a future version of Rust, a call to a const function. This error indicates the use of a path (like a::b, or x) denoting something other than one of these allowed items."
+is_old = true
+
+[[code]]
+code = "E0033"
+says = "A trait type has been dereferenced."
+
+[[code]]
+code = "E0044"
+says = "You cannot use type or const parameters on foreign items."
+builds = '''
+extern "C" { fn some_func_i32(x: i32); }
+extern "C" { fn some_func_i64(x: i64); }
+'''
+
+[[code]]
+code = "E0045"
+says = "Variadic parameters have been used on a non-C ABI function."
+builds = '''
+extern "C" {
+    fn foo (x: u8, ...);
+}
+'''
+
+[[code]]
+code = "E0055"
+says = "During a method call, a value is automatically dereferenced as many times as needed to make the value's type match the method's receiver. The catch is that the compiler will only attempt to dereference a number of times up to the recursion limit (which can be set via the `recursion_limit` attribute)."
+
+[[code]]
+code = "E0059"
+says = "The built-in function traits are generic over a tuple of the function arguments. If one uses angle-bracket notation (`Fn<(T,), Output=U>`) instead of parentheses (`Fn(T) -> U`) to denote the function trait, the type parameter should be a tuple. Otherwise function call notation cannot be used and the trait will not be implemented by closures."
+
+[[code]]
+code = "E0060"
+says = "External C functions are allowed to be variadic. However, a variadic function takes a minimum number of arguments. For example, consider C's variadic `printf` function"
+
+[[code]]
+code = "E0071"
+says = "A structure-literal syntax was used to create an item that is not a structure or enum variant."
+builds = '''
+type U32 = u32;
+let t: U32 = 4;
+'''
+
+[[code]]
+code = "E0073"
+says = "You cannot define a struct (or enum) `Foo` that requires an instance of `Foo` in order to make a new `Foo` value. This is because there would be no way a first instance of `Foo` could be made to initialize another instance!"
+is_old = true
+
+[[code]]
+code = "E0074"
+says = "When using the `#[simd]` attribute on a tuple struct, the components of the tuple struct must all be of a concrete, nongeneric type so the compiler can reason about how to use SIMD with them. This error will occur if the types are generic."
+is_old = true
+
+[[code]]
+code = "E0075"
+says = "A `#[simd]` attribute was applied to an empty or multi-field struct."
+
+[[code]]
+code = "E0076"
+says = "The type of the field in a tuple struct isn't an array when using the `#[simd]` attribute."
+
+[[code]]
+code = "E0077"
+says = "A tuple struct's element isn't a machine type when using the `#[simd]` attribute."
+
+[[code]]
+code = "E0087"
+says = "Too many type arguments were supplied for a function. For example"
+is_old = true
+
+[[code]]
+code = "E0088"
+says = "You gave too many lifetime arguments. Erroneous code example"
+is_old = true
+
+[[code]]
+code = "E0089"
+says = "Too few type arguments were supplied for a function. For example"
+is_old = true
+
+[[code]]
+code = "E0090"
+says = "You gave too few lifetime arguments. Example"
+is_old = true
+
+[[code]]
+code = "E0092"
+says = "An undefined atomic operation function was declared."
+is_old = true
+
+[[code]]
+code = "E0093"
+says = "An unknown intrinsic function was declared."
+
+[[code]]
+code = "E0094"
+says = "An invalid number of generic parameters was passed to an intrinsic function."
+
+[[code]]
+code = "E0109"
+says = "You tried to provide a generic argument to a type which doesn't need it."
+builds = '''
+type X = u32; // ok!
+type Y = bool; // ok!
+'''
+
+[[code]]
+code = "E0110"
+says = "You tried to provide a lifetime to a type which doesn't need it. See `E0109` for more details."
+is_old = true
+
+[[code]]
+code = "E0118"
+says = "An inherent implementation was defined for something which isn't a struct, enum, union, or trait object."
+builds = '''
+// we create a trait here
+trait LiveLongAndProsper {
+    fn get_state(&self) -> String;
+}
+
+// and now you can implement it on T
+impl<T> LiveLongAndProsper for T {
+    fn get_state(&self) -> String {
+        "He's dead, Jim!".to_owned()
+    }
+}
+'''
+
+[[code]]
+code = "E0120"
+says = "`Drop` was implemented on a trait object or reference, which is not allowed; only structs, enums, and unions can implement Drop."
+builds = '''
+trait MyTrait {}
+struct MyWrapper<T: MyTrait> { foo: T }
+
+impl <T: MyTrait> Drop for MyWrapper<T> {
+    fn drop(&mut self) {}
+}
+'''
+
+[[code]]
+code = "E0121"
+says = "The type placeholder `_` was used within a type on an item's signature."
+builds = '''
+fn foo() -> i32 { 5 } // ok!
+
+static BAR: &str = "test"; // ok!
+'''
+
+[[code]]
+code = "E0128"
+says = "A type parameter with default value is using forward declared identifier."
+builds = '''
+struct Foo<U = (), T = U> {
+    field1: T,
+    field2: U,
+}
+'''
+
+[[code]]
+code = "E0130"
+says = "A pattern was declared as an argument in a foreign function declaration."
+builds = '''
+struct SomeStruct {
+    a: u32,
+    b: u32,
+}
+
+extern "C" {
+    fn foo(s: SomeStruct); // ok!
+}
+'''
+
+[[code]]
+code = "E0132"
+says = "A function with the `start` attribute was declared with type parameters."
+is_old = true
+
+[[code]]
+code = "E0136"
+says = "More than one `main` function was found."
+is_old = true
+
+[[code]]
+code = "E0137"
+says = "More than one function was declared with the `#[main]` attribute."
+is_old = true
+
+[[code]]
+code = "E0138"
+says = "More than one function was declared with the `#[start]` attribute."
+is_old = true
+
+[[code]]
+code = "E0139"
+says = "There are various restrictions on transmuting between types in Rust; for example types being transmuted must have the same size. To apply all these restrictions, the compiler must know the exact types that may be transmuted. When type parameters are involved, this cannot always be done."
+is_old = true
+
+[[code]]
+code = "E0154"
+says = "Imports (`use` statements) are not allowed after non-item statements, such as variable declarations and expression statements."
+is_old = true
+
+[[code]]
+code = "E0158"
+says = "A generic parameter or `static` has been referenced in a pattern."
+builds = '''
+trait Trait {
+    const X: char;
+}
+
+static FOO: char = 'j';
+
+fn test<A: Trait, const Y: char>(arg: char) {
+    match arg {
+        c if c == A::X => println!("A::X"),
+        c if c == Y => println!("Y"),
+        c if c == FOO => println!("FOO"),
+        _ => ()
+    }
+}
+'''
+
+[[code]]
+code = "E0161"
+says = "A value was moved whose size was not known at compile time."
+builds = '''
+trait Bar {
+    fn f(&self);
+}
+
+impl Bar for i32 {
+    fn f(&self) {}
+}
+
+fn main() {
+    let b: Box<dyn Bar> = Box::new(0i32);
+    b.f();
+    // ok!
+}
+'''
+
+[[code]]
+code = "E0162"
+says = "An `if let` pattern attempts to match the pattern, and enters the body if the match was successful. If the match is irrefutable (when it cannot fail to match), use a regular `let`-binding instead. For instance"
+is_old = true
+
+[[code]]
+code = "E0165"
+says = "A `while let` pattern attempts to match the pattern, and enters the body if the match was successful. If the match is irrefutable (when it cannot fail to match), use a regular `let`-binding inside a `loop` instead. For instance"
+is_old = true
+
+[[code]]
+code = "E0178"
+says = "The `+` type operator was used in an ambiguous context."
+
+[[code]]
+code = "E0183"
+says = "Manual implementation of a `Fn*` trait."
+
+[[code]]
+code = "E0192"
+says = "A negative impl was added on a trait implementation."
+is_old = true
+
+[[code]]
+code = "E0193"
+says = "`where` clauses must use generic type parameters: it does not make sense to use them otherwise. An example causing this error"
+is_old = true
+
+[[code]]
+code = "E0203"
+says = "Having duplicate relaxed default bounds is unsupported."
+builds = '''
+struct Good<T: ?Sized>{
+    inner: T
+}
+'''
+
+[[code]]
+code = "E0205"
+says = "An attempt to implement the `Copy` trait for an enum failed because one of the variants does not implement `Copy`. To fix this, you must implement `Copy` for the mentioned variant. Note that this may not be possible, as in the example of"
+is_old = true
+
+[[code]]
+code = "E0206"
+says = "The `Copy` trait was implemented on a type which is neither a struct, an enum, nor a union."
+
+[[code]]
+code = "E0208"
+says = "This error code shows the variance of a type's generic parameters."
+is_old = true
+
+[[code]]
+code = "E0211"
+says = "You used a function or type which doesn't fit the requirements for where it was used. Erroneous code examples"
+is_old = true
+
+[[code]]
+code = "E0212"
+says = "Cannot use the associated type of a trait with uninferred generic parameters."
+builds = '''
+pub trait Foo<T> {
+    type A;
+
+    fn get(&self, t: T) -> Self::A;
+}
+
+fn foo3<I : for<'x> Foo<&'x isize>>(
+    x: <I as Foo<&isize>>::A) {} // ok!
+
+
+fn foo4<'a, I : for<'x> Foo<&'x isize>>(
+    x: <I as Foo<&'a isize>>::A) {} // ok!
+'''
+
+[[code]]
+code = "E0214"
+says = "A generic type was described using parentheses rather than angle brackets."
+builds = '''
+let v: Vec<&str> = vec!["foo"];
+'''
+
+[[code]]
+code = "E0221"
+says = "An attempt was made to retrieve an associated type, but the type was ambiguous."
+builds = '''
+trait T1 {}
+trait T2 {}
+
+trait Foo {
+    type A: T1;
+}
+
+trait Bar : Foo {
+    type A: T2;
+    fn do_something() {
+        let _: <Self as Bar>::A;
+    }
+}
+'''
+
+[[code]]
+code = "E0222"
+says = "An attempt was made to constrain an associated type."
+builds = '''
+pub trait Vehicle {
+    type Color;
+}
+
+pub trait Box {
+    type Color;
+}
+
+pub trait BoxCar : Box + Vehicle {}
+
+// Introduce a new `CAR` type parameter
+fn foo<CAR, COLOR>(
+    c: CAR,
+) where
+    // Bind the type parameter `CAR` to the trait `BoxCar`
+    CAR: BoxCar,
+    // Further restrict `<BoxCar as Vehicle>::Color` to be the same as the
+    // type parameter `COLOR`
+    CAR: Vehicle<Color = COLOR>,
+    // We can also simultaneously restrict the other trait's associated type
+    CAR: Box<Color = COLOR>
+{}
+'''
+
+[[code]]
+code = "E0224"
+says = "A trait object was declared with no traits."
+builds = '''
+type Foo = dyn 'static + Copy;
+'''
+
+[[code]]
+code = "E0225"
+says = "Multiple types were used as bounds for a closure or trait object."
+builds = '''
+fn main() {
+    let _: Box<dyn std::io::Read + Send + Sync>;
+}
+'''
+
+[[code]]
+code = "E0226"
+says = "More than one explicit lifetime bound was used on a trait object."
+builds = '''
+trait Foo {}
+
+type T<'a> = dyn Foo + 'a;
+'''
+
+[[code]]
+code = "E0227"
+says = "This error indicates that the compiler is unable to determine whether there is exactly one unique region in the set of derived region bounds."
+builds = '''
+trait Foo<'foo>: 'foo {}
+trait Bar<'bar>: 'bar {}
+
+trait FooBar<'foo, 'bar>: Foo<'foo> + Bar<'bar> {}
+
+struct Baz<'foo, 'bar, 'baz>
+where
+    'baz: 'foo + 'bar,
+{
+    obj: dyn FooBar<'foo, 'bar> + 'baz,
+}
+'''
+
+[[code]]
+code = "E0228"
+says = "The lifetime bound for this object type cannot be deduced from context and must be specified."
+builds = '''
+trait Trait { }
+
+struct TwoBounds<'a, 'b, T: Sized + 'a + 'b> {
+    x: &'a i32,
+    y: &'b i32,
+    z: T,
+}
+
+type Foo<'a, 'b> = TwoBounds<'a, 'b, dyn Trait + 'b>;
+'''
+
+[[code]]
+code = "E0229"
+says = "An associated item constraint was written in an unexpected context."
+
+[[code]]
+code = "E0230"
+says = "The `#[rustc_on_unimplemented]` attribute used to raise this error for various misuses of the attribute; these are now warnings."
+is_old = true
+
+[[code]]
+code = "E0231"
+says = ""
+is_old = true
+
+[[code]]
+code = "E0232"
+says = "The `#[rustc_on_unimplemented]` attribute lets you specify a custom error message for when a particular trait isn't implemented on a type placed in a position that needs that trait. For example, when the following code is compiled"
+
+[[code]]
+code = "E0243"
+says = "This error indicates that not enough type parameters were found in a type or trait."
+is_old = true
+
+[[code]]
+code = "E0244"
+says = "This error indicates that too many type parameters were found in a type or trait."
+is_old = true
+
+[[code]]
+code = "E0251"
+says = "Two items of the same name cannot be imported without rebinding one of the items under a new local name."
+is_old = true
+
+[[code]]
+code = "E0253"
+says = "Attempt was made to import an unimportable type. This can happen when trying to import a type from a trait."
+is_old = true
+
+[[code]]
+code = "E0256"
+says = "You can't import a type or module when the name of the item being imported is the same as another type or submodule defined in the module."
+is_old = true
+
+[[code]]
+code = "E0263"
+says = "A lifetime was declared more than once in the same scope."
+is_old = true
+
+[[code]]
+code = "E0264"
+says = "An unknown external lang item was used."
+
+[[code]]
+code = "E0276"
+says = "A trait implementation has stricter requirements than the trait definition."
+
+[[code]]
+code = "E0281"
+says = "You tried to supply a type which doesn't implement some trait in a location which expected that trait. This error typically occurs when working with `Fn`-based types. Erroneous code example"
+is_old = true
+
+[[code]]
+code = "E0297"
+says = "Patterns used to bind names must be irrefutable. That is, they must guarantee that a name will be extracted in all cases. Instead of pattern matching the loop variable, consider using a `match` or `if let` inside the loop body. For instance"
+is_old = true
+
+[[code]]
+code = "E0301"
+says = "Mutable borrows are not allowed in pattern guards, because matching cannot have side effects. Side effects could alter the matched object or the environment on which the match depends in such a way, that the match would not be exhaustive. For instance, the following would not match any arm if mutable borrows were allowed"
+is_old = true
+
+[[code]]
+code = "E0302"
+says = "Assignments are not allowed in pattern guards, because matching cannot have side effects. Side effects could alter the matched object or the environment on which the match depends in such a way, that the match would not be exhaustive. For instance, the following would not match any arm if assignments were allowed"
+is_old = true
+
+[[code]]
+code = "E0303"
+says = "Sub-bindings, e.g. `ref x @ Some(ref y)` are now allowed under `#![feature(bindings_after_at)]` and checked to make sure that memory safety is upheld."
+is_old = true
+
+[[code]]
+code = "E0307"
+says = "The `self` parameter in a method has an invalid \"receiver type\"."
+
+[[code]]
+code = "E0312"
+says = "Reference's lifetime of borrowed content doesn't match the expected lifetime."
+is_old = true
+
+[[code]]
+code = "E0316"
+says = "A `where` clause contains a nested quantification over lifetimes."
+builds = '''
+trait Tr<'a, 'b> {}
+
+fn foo<T>(t: T)
+where
+    for<'a, 'b> &'a T: Tr<'a, 'b>, // ok
+{
+}
+'''
+
+[[code]]
+code = "E0320"
+says = "Recursion limit reached while creating drop-check rules."
+
+[[code]]
+code = "E0321"
+says = "A cross-crate opt-out trait was implemented on something which wasn't a struct or enum type."
+
+[[code]]
+code = "E0322"
+says = "A built-in trait was implemented explicitly. All implementations of the trait are provided automatically by the compiler."
+
+[[code]]
+code = "E0328"
+says = "The Unsize trait should not be implemented directly. All implementations of Unsize are provided automatically by the compiler."
+
+[[code]]
+code = "E0329"
+says = "An attempt was made to access an associated constant through either a generic type parameter or `Self`. This is not supported yet. An example causing this error is shown below"
+is_old = true
+
+[[code]]
+code = "E0366"
+says = "An attempt was made to implement `Drop` on a concrete specialization of a generic type. An example is shown below"
+builds = '''
+struct Foo<T> {
+    t: T
+}
+
+struct Bar {
+    t: Foo<u32>
+}
+
+impl Drop for Bar {
+    fn drop(&mut self) {}
+}
+'''
+
+[[code]]
+code = "E0367"
+says = "An attempt was made to implement `Drop` on a specialization of a generic type."
+builds = '''
+trait Foo{}
+
+struct MyStruct<T> {
+    t: T
+}
+
+struct MyStructWrapper<T: Foo> {
+    t: MyStruct<T>
+}
+
+impl <T: Foo> Drop for MyStructWrapper<T> {
+    fn drop(&mut self) {}
+}
+'''
+
+[[code]]
+code = "E0370"
+says = "The maximum value of an enum was reached, so it cannot be automatically set in the next enum value."
+builds = '''
+#[repr(i64)]
+enum Foo {
+    X = 0x7fffffffffffffff,
+    Y = 0, // ok!
+}
+'''
+
+[[code]]
+code = "E0371"
+says = "A trait was implemented on another which already automatically implemented it."
+
+[[code]]
+code = "E0374"
+says = "`CoerceUnsized` or `DispatchFromDyn` was implemented on a struct which does not contain a field that is being unsized."
+
+[[code]]
+code = "E0375"
+says = "`CoerceUnsized` or `DispatchFromDyn` was implemented on a struct which contains more than one field that is being unsized."
+
+[[code]]
+code = "E0376"
+says = "`CoerceUnsized` or `DispatchFromDyn` was implemented between two types that are not structs."
+is_old = true
+
+[[code]]
+code = "E0377"
+says = "`CoerceUnsized` or `DispatchFromDyn` may only be implemented between structs of the same type."
+
+[[code]]
+code = "E0378"
+says = "The `DispatchFromDyn` trait was implemented on something which is not a pointer or a newtype wrapper around a pointer."
+
+[[code]]
+code = "E0379"
+says = "A trait method was declared const."
+
+[[code]]
+code = "E0380"
+says = "An auto trait was declared with a method or an associated item."
+
+[[code]]
+code = "E0383"
+says = "This error occurs when an attempt is made to partially reinitialize a structure that is currently uninitialized."
+is_old = true
+
+[[code]]
+code = "E0386"
+says = "This error occurs when an attempt is made to mutate the target of a mutable reference stored inside an immutable container."
+is_old = true
+
+[[code]]
+code = "E0387"
+says = "This error occurs when an attempt is made to mutate or mutably reference data that a closure has captured immutably."
+is_old = true
+
+[[code]]
+code = "E0388"
+says = ""
+is_old = true
+
+[[code]]
+code = "E0389"
+says = "An attempt was made to mutate data using a non-mutable reference. This commonly occurs when attempting to assign to a non-mutable reference of a mutable reference (`&(&mut T)`)."
+is_old = true
+
+[[code]]
+code = "E0393"
+says = "A type parameter which references `Self` in its default value was not specified."
+builds = '''
+trait A<T = Self> {}
+
+fn together_we_will_rule_the_galaxy(son: &dyn A<i32>) {} // Ok!
+'''
+
+[[code]]
+code = "E0398"
+says = "In Rust 1.3, the default object lifetime bounds are expected to change, as described in [RFC 1156]. You are getting a warning because the compiler thinks it is possible that this change will cause a compilation error in your code. It is possible, though unlikely, that this is a false alarm."
+is_old = true
+
+[[code]]
+code = "E0399"
+says = "You implemented a trait, overriding one or more of its associated types but did not reimplement its default methods."
+is_old = true
+
+[[code]]
+code = "E0409"
+says = "An \"or\" pattern was used where the variable bindings are not consistently bound across patterns."
+builds = '''
+let x = (0, 2);
+match x {
+    (0, ref y) | (ref y, 0) => { /* use y */}
+    _ => ()
+}
+'''
+
+[[code]]
+code = "E0436"
+says = "The functional record update syntax was used on something other than a struct."
+builds = '''
+enum PublicationFrequency {
+    Weekly,
+    SemiMonthly { days: (u8, u8), annual_special: bool },
+}
+
+fn one_up_competitor(competitor_frequency: PublicationFrequency)
+                     -> PublicationFrequency {
+    match competitor_frequency {
+        PublicationFrequency::Weekly => PublicationFrequency::SemiMonthly {
+            days: (1, 15), annual_special: false
+        },
+        PublicationFrequency::SemiMonthly{ days, .. } =>
+            PublicationFrequency::SemiMonthly {
+                days, annual_special: true // ok!
+        }
+    }
+}
+'''
+
+[[code]]
+code = "E0439"
+says = "The length of the platform-intrinsic function `simd_shuffle` wasn't specified."
+is_old = true
+
+[[code]]
+code = "E0445"
+says = "A private trait was used on a public type parameter bound."
+is_old = true
+
+[[code]]
+code = "E0446"
+says = "A private type or trait was used in a public associated type signature."
+builds = '''
+struct Bar;
+
+pub(crate) trait PubTr { // only public to crate root
+    type Alias;
+}
+
+impl PubTr for u8 {
+    type Alias = Bar;
+}
+
+fn main() {}
+'''
+
+[[code]]
+code = "E0447"
+says = "The `pub` keyword was used inside a function."
+is_old = true
+
+[[code]]
+code = "E0448"
+says = "The `pub` keyword was used inside a public enum."
+is_old = true
+
+[[code]]
+code = "E0452"
+says = "An invalid lint attribute has been given."
+builds = '''
+#![allow(foo)] // ok!
+// or:
+#![allow(foo, foo2)] // ok!
+'''
+
+[[code]]
+code = "E0453"
+says = "A lint check attribute was overruled by a `forbid` directive set as an attribute on an enclosing scope, or on the command line with the `-F` option."
+builds = '''
+#![deny(non_snake_case)]
+
+#[allow(non_snake_case)]
+fn main() {
+    let MyNumber = 2; // ok!
+}
+'''
+
+[[code]]
+code = "E0454"
+says = "A link name was given with an empty name."
+builds = '''
+#[link(name = "some_lib")] extern "C" {} // ok!
+'''
+
+[[code]]
+code = "E0455"
+says = "Some linking kinds are target-specific and not supported on all platforms."
+builds = '''
+#[cfg_attr(target="macos", link(name = "FooCoreServices", kind = "framework"))]
+extern "C" {}
+'''
+
+[[code]]
+code = "E0457"
+says = "Plugin `..` only found in rlib format, but must be available in dylib format."
+is_old = true
+
+[[code]]
+code = "E0458"
+says = "An unknown \"kind\" was specified for a link attribute."
+is_old = true
+
+[[code]]
+code = "E0459"
+says = "A link was used without a name parameter."
+builds = '''
+#[link(kind = "dylib", name = "some_lib")] extern "C" {} // ok!
+'''
+
+[[code]]
+code = "E0464"
+says = "The compiler found multiple library files with the requested crate name."
+
+[[code]]
+code = "E0466"
+says = "Macro import declaration was malformed."
+is_old = true
+
+[[code]]
+code = "E0468"
+says = "A non-root module tried to import macros from another crate."
+
+[[code]]
+code = "E0469"
+says = "A macro listed for import was not found."
+
+[[code]]
+code = "E0472"
+says = "Inline assembly (`asm!`) is not supported on this target."
+
+[[code]]
+code = "E0476"
+says = "The coerced type does not outlive the value being coerced to."
+
+[[code]]
+code = "E0477"
+says = "The type does not fulfill the required lifetime."
+is_old = true
+
+[[code]]
+code = "E0478"
+says = "A lifetime bound was not satisfied."
+
+[[code]]
+code = "E0482"
+says = "A lifetime of a returned value does not outlive the function call."
+is_old = true
+
+[[code]]
+code = "E0491"
+says = "A reference has a longer lifetime than the data it references."
+builds = '''
+struct Foo<'a> {
+    x: fn(&'a i32),
+}
+
+trait Trait<'a, 'b> {
+    type Out;
+}
+
+impl<'a, 'b: 'a> Trait<'a, 'b> for usize { // we added the lifetime enforcement
+    type Out = &'a Foo<'b>; // it now works!
+}
+'''
+
+[[code]]
+code = "E0495"
+says = "A lifetime cannot be determined in the given situation."
+is_old = true
+
+[[code]]
+code = "E0496"
+says = "A lifetime name is shadowing another lifetime name."
+builds = '''
+struct Foo<'a> {
+    a: &'a i32,
+}
+
+impl<'a> Foo<'a> {
+    fn f<'b>(x: &'b i32) { // ok!
+    }
+}
+
+fn main() {
+}
+'''
+
+[[code]]
+code = "E0497"
+says = "A stability attribute was used outside of the standard library."
+is_old = true
+
+[[code]]
+code = "E0498"
+says = "The `plugin` attribute was malformed."
+is_old = true
+
+[[code]]
+code = "E0504"
+says = "This error occurs when an attempt is made to move a borrowed variable into a closure."
+is_old = true
+
+[[code]]
+code = "E0510"
+says = "The matched value was assigned in a match guard."
+builds = '''
+let mut x = Some(0);
+match x {
+    None => {}
+    Some(_) => {
+        x = None; // ok!
+    }
+}
+'''
+
+[[code]]
+code = "E0511"
+says = "Invalid monomorphization of an intrinsic function was used."
+
+[[code]]
+code = "E0516"
+says = "The `typeof` keyword is currently reserved but unimplemented."
+is_old = true
+
+[[code]]
+code = "E0518"
+says = "An `#[inline(..)]` attribute was incorrectly placed on something other than a function or method."
+is_old = true
+
+[[code]]
+code = "E0519"
+says = "The current crate is indistinguishable from one of its dependencies, in terms of metadata."
+
+[[code]]
+code = "E0520"
+says = "A non-default implementation was already made on this type so it cannot be specialized further."
+
+[[code]]
+code = "E0522"
+says = "The lang attribute was used in an invalid context."
+
+[[code]]
+code = "E0523"
+says = "The compiler found multiple library files with the requested crate name."
+is_old = true
+
+[[code]]
+code = "E0534"
+says = "This is because it was too specific to the `inline` attribute. Similar diagnostics occur for other attributes too. The example here will now emit `E0805`"
+is_old = true
+
+[[code]]
+code = "E0535"
+says = "This is because it was too specific to the `inline` attribute. Similar diagnostics occur for other attributes too. The example here will now emit `E0539`"
+is_old = true
+
+[[code]]
+code = "E0536"
+says = "The `not` cfg-predicate was malformed."
+is_old = true
+
+[[code]]
+code = "E0537"
+says = "An unknown predicate was used inside the `cfg` attribute."
+builds = '''
+#[cfg(not(target_os = "linux"))] // ok!
+pub fn something() {}
+
+pub fn main() {}
+'''
+
+[[code]]
+code = "E0538"
+says = "Attribute contains same meta item more than once."
+builds = '''
+#[deprecated(
+    since="1.0.0",
+    note="First deprecation note."
+)]
+fn deprecated_function() {}
+'''
+
+[[code]]
+code = "E0539"
+says = "An invalid meta-item was used inside an attribute."
+
+[[code]]
+code = "E0541"
+says = "An unknown meta item was used."
+is_old = true
+
+[[code]]
+code = "E0542"
+says = "The `since` value is missing in a stability attribute."
+
+[[code]]
+code = "E0543"
+says = "The `note` value is missing in a stability attribute."
+
+[[code]]
+code = "E0544"
+says = "Multiple stability attributes were declared on the same item."
+
+[[code]]
+code = "E0545"
+says = "The `issue` value is incorrect in a stability attribute."
+
+[[code]]
+code = "E0546"
+says = "The `feature` value is missing in a stability attribute."
+
+[[code]]
+code = "E0547"
+says = "The `issue` value is missing in a stability attribute."
+
+[[code]]
+code = "E0549"
+says = "A `deprecated` attribute wasn't paired with a `stable`/`unstable` attribute with `#![feature(staged_api)]` enabled."
+
+[[code]]
+code = "E0550"
+says = "More than one `deprecated` attribute has been put on an item."
+is_old = true
+
+[[code]]
+code = "E0551"
+says = "An invalid meta-item was used inside an attribute."
+is_old = true
+
+[[code]]
+code = "E0556"
+says = "The `feature` attribute was badly formed."
+is_old = true
+
+[[code]]
+code = "E0557"
+says = "A feature attribute named a feature that has been removed."
+
+[[code]]
+code = "E0561"
+says = "A non-ident or non-wildcard pattern has been used as a parameter of a function pointer type."
+builds = '''
+type A1 = fn(param: u8); // ok!
+type A2 = fn(_: u32); // ok!
+'''
+
+[[code]]
+code = "E0562"
+says = "`impl Trait` is only allowed as a function return and argument type."
+builds = '''
+fn count_to_n(n: usize) -> impl Iterator<Item=usize> {
+    0..n
+}
+
+fn main() {
+    for i in count_to_n(10) {  // ok!
+        println!("{}", i);
+    }
+}
+'''
+
+[[code]]
+code = "E0565"
+says = "A literal was used in a built-in attribute that doesn't support literals."
+builds = '''
+#[repr(C)] // ok!
+struct Repr {}
+
+fn main() {}
+'''
+
+[[code]]
+code = "E0567"
+says = "Generics have been used on an auto trait."
+
+[[code]]
+code = "E0568"
+says = "A super trait has been added to an auto trait."
+
+[[code]]
+code = "E0569"
+says = "If an impl has a generic parameter with the `#[may_dangle]` attribute, then that impl must be declared as an `unsafe impl`."
+
+[[code]]
+code = "E0570"
+says = "The requested ABI is unsupported by the current target."
+
+[[code]]
+code = "E0575"
+says = "Something other than a type or an associated type was given."
+builds = '''
+enum Rick { Morty }
+
+let _: Rick; // ok!
+'''
+
+[[code]]
+code = "E0576"
+says = "An associated item wasn't found in the given type."
+builds = '''
+trait Hello {
+    type Who;
+
+    fn hello() -> <Self as Hello>::Who; // ok!
+}
+'''
+
+[[code]]
+code = "E0577"
+says = "Something other than a module was found in visibility scope."
+builds = '''
+pub mod sea {
+    pub (in crate::sea) struct Shark; // ok!
+}
+
+fn main() {}
+'''
+
+[[code]]
+code = "E0578"
+says = "A module cannot be found and therefore, the visibility cannot be determined."
+is_old = true
+
+[[code]]
+code = "E0581"
+says = "In a `fn` type, a lifetime appears only in the return type and not in the arguments types."
+builds = '''
+fn main() {
+    // Here, `'a` appears only in the return type:
+    let x: for<'a> fn(&'a i32) -> &'a i32;
+    let y: fn() -> &'static i32;
+}
+'''
+
+[[code]]
+code = "E0582"
+says = "A lifetime is only present in an associated-type binding, and not in the input types to the trait."
+builds = '''
+fn bar<F, G>(t: F, u: G)
+    where F: for<'a> Fn(&'a i32) -> Option<&'a i32>,
+          G: Fn(i32) -> Option<&'static i32>,
+{
+}
+
+fn main() { }
+'''
+
+[[code]]
+code = "E0587"
+says = "A type has both `packed` and `align` representation hints."
+builds = '''
+#[repr(packed(8))] // ok!
+struct Umbrella(i32);
+'''
+
+[[code]]
+code = "E0588"
+says = "A type with `packed` representation hint has a field with `align` representation hint."
+builds = '''
+#[repr(packed)]
+struct Packed(i32);
+
+#[repr(align(16))] // ok!
+struct Aligned(Packed);
+'''
+
+[[code]]
+code = "E0589"
+says = "The value of `N` that was specified for `repr(align(N))` was not a power of two, or was greater than 2^29."
+
+[[code]]
+code = "E0590"
+says = "`break` or `continue` keywords were used in a condition of a `while` loop without a label."
+builds = '''
+'foo: while break 'foo {}
+'''
+
+[[code]]
+code = "E0591"
+says = "Per RFC 401, if you have a function declaration `foo`"
+
+[[code]]
+code = "E0595"
+says = "Closures cannot mutate immutable captured variables."
+is_old = true
+
+[[code]]
+code = "E0602"
+says = "An unknown or invalid lint was used on the command line."
+
+[[code]]
+code = "E0617"
+says = "Attempted to pass an invalid type of variable into a variadic function."
+
+[[code]]
+code = "E0619"
+says = "The type-checker needed to know the type of an expression, but that type had not yet been inferred."
+is_old = true
+
+[[code]]
+code = "E0622"
+says = "An intrinsic was declared without being a function."
+is_old = true
+
+[[code]]
+code = "E0623"
+says = "A lifetime didn't match what was expected."
+builds = '''
+struct Foo<'a, 'b, T>(std::marker::PhantomData<(&'a (), &'b (), T)>)
+where
+    T: Convert<'a, 'b>;
+
+trait Convert<'a, 'b>: Sized {
+    fn cast(&'a self) -> &'b Self;
+}
+impl<'long: 'short, 'short, T> Convert<'long, 'short> for T {
+    fn cast(&'long self) -> &'short T {
+        self
+    }
+}
+fn badboi<'in_: 'out, 'out, T>(
+    x: Foo<'in_, 'out, T>,
+    sadness: &'in_ T
+) -> &'out T {
+    sadness.cast()
+}
+'''
+
+[[code]]
+code = "E0625"
+says = "A compile-time const variable is referring to a thread-local static variable."
+
+[[code]]
+code = "E0626"
+says = "This error occurs because a borrow in a movable coroutine persists across a yield point."
+
+[[code]]
+code = "E0627"
+says = "A yield expression was used outside of the coroutine literal."
+
+[[code]]
+code = "E0628"
+says = "More than one parameter was used for a coroutine."
+
+[[code]]
+code = "E0632"
+says = "An explicit generic argument was provided when calling a function that uses `impl Trait` in argument position."
+is_old = true
+
+[[code]]
+code = "E0633"
+says = "The `unwind` attribute was malformed."
+is_old = true
+
+[[code]]
+code = "E0634"
+says = "A type has conflicting `packed` representation hints."
+builds = '''
+#[repr(packed)] // ok!
+struct Company(i32);
+'''
+
+[[code]]
+code = "E0635"
+says = "The `#![feature]` attribute specified an unknown feature."
+
+[[code]]
+code = "E0636"
+says = "The same feature is enabled multiple times with `#![feature]` attributes"
+
+[[code]]
+code = "E0637"
+says = "`'_` lifetime name or `&T` without an explicit lifetime name has been used in an illegal place."
+builds = '''
+fn underscore_lifetime<'a>(str1: &'a str, str2: &'a str) -> &'a str {
+    if str1.len() > str2.len() {
+        str1
+    } else {
+        str2
+    }
+}
+
+fn without_explicit_lifetime<'a, T>()
+where
+    T: Iterator<Item = &'a u32>,
+{
+}
+
+fn without_hrtb<T>()
+where
+    T: for<'foo> Into<&'foo u32>,
+{
+}
+'''
+
+[[code]]
+code = "E0638"
+says = "This error indicates that the struct, enum or enum variant must be matched non-exhaustively as it has been marked as `non_exhaustive`."
+
+[[code]]
+code = "E0639"
+says = "This error indicates that the struct, enum or enum variant cannot be instantiated from outside of the defining crate as it has been marked as `non_exhaustive` and as such more fields/variants may be added in future that could cause adverse side effects for this code."
+
+[[code]]
+code = "E0640"
+says = ""
+is_old = true
+
+[[code]]
+code = "E0641"
+says = "Attempted to cast to/from a pointer with an unknown kind."
+builds = '''
+// Creating a pointer from reference: type can be inferred
+let a = &(String::from("Hello world!")) as *const _; // ok!
+
+let b = 0 as *const i32; // ok!
+
+let c: *const i32 = 0 as *const _; // ok!
+'''
+
+[[code]]
+code = "E0642"
+says = "Trait methods currently cannot take patterns as arguments."
+builds = '''
+trait Foo {
+    fn foo(x_and_y: (i32, i32)); // ok!
+}
+'''
+
+[[code]]
+code = "E0644"
+says = "A closure or generator was constructed that references its own type."
+
+[[code]]
+code = "E0647"
+says = "The `start` function was defined with a where clause."
+is_old = true
+
+[[code]]
+code = "E0648"
+says = "An `export_name` attribute contains null characters (`\\0`)."
+builds = '''
+#[export_name="foo"] // ok!
+pub fn bar() {}
+'''
+
+[[code]]
+code = "E0657"
+says = "An `impl Trait` captured a higher-ranked lifetime, which is not supported."
+
+[[code]]
+code = "E0660"
+says = "The argument to the `llvm_asm` macro is not well-formed."
+is_old = true
+
+[[code]]
+code = "E0661"
+says = "An invalid syntax was passed to the second argument of an `llvm_asm` macro line."
+is_old = true
+
+[[code]]
+code = "E0662"
+says = "An invalid input operand constraint was passed to the `llvm_asm` macro (third line)."
+is_old = true
+
+[[code]]
+code = "E0663"
+says = "An invalid input operand constraint was passed to the `llvm_asm` macro (third line)."
+is_old = true
+
+[[code]]
+code = "E0664"
+says = "A clobber was surrounded by braces in the `llvm_asm` macro."
+is_old = true
+
+[[code]]
+code = "E0666"
+says = "`impl Trait` types cannot appear nested in the generic arguments of other `impl Trait` types."
+builds = '''
+trait MyGenericTrait<T> {}
+trait MyInnerTrait {}
+
+fn foo<T: MyInnerTrait>(
+    bar: impl MyGenericTrait<T>, // ok!
+) {}
+'''
+
+[[code]]
+code = "E0667"
+says = "`impl Trait` is not allowed in path parameters."
+is_old = true
+
+[[code]]
+code = "E0668"
+says = "Malformed inline assembly rejected by LLVM."
+is_old = true
+
+[[code]]
+code = "E0669"
+says = "Cannot convert inline assembly operand to a single LLVM value."
+is_old = true
+
+[[code]]
+code = "E0670"
+says = "Rust 2015 does not permit the use of `async fn`."
+
+[[code]]
+code = "E0671"
+says = "Const parameters cannot depend on type parameters. The following is therefore invalid"
+is_old = true
+
+[[code]]
+code = "E0687"
+says = "In-band lifetimes cannot be used in `fn`/`Fn` syntax."
+is_old = true
+
+[[code]]
+code = "E0688"
+says = "In-band lifetimes were mixed with explicit lifetime binders."
+is_old = true
+
+[[code]]
+code = "E0690"
+says = "A struct with the representation hint `repr(transparent)` had two or more fields that were not guaranteed to be zero-sized."
+builds = '''
+use std::marker::PhantomData;
+
+#[repr(transparent)]
+struct LengthWithUnit<U> {
+    value: f32,
+    unit: PhantomData<U>,
+}
+'''
+
+[[code]]
+code = "E0691"
+says = "A struct, enum, or union with the `repr(transparent)` representation hint contains a zero-sized field that requires non-trivial alignment."
+is_old = true
+
+[[code]]
+code = "E0692"
+says = "A `repr(transparent)` type was also annotated with other, incompatible representation hints."
+builds = '''
+#[repr(transparent)]
+struct Grams(f32);
+'''
+
+[[code]]
+code = "E0693"
+says = "`align` representation hint was incorrectly declared."
+builds = '''
+#[repr(align(8))] // ok!
+struct Align8(i8);
+'''
+
+[[code]]
+code = "E0695"
+says = "A `break` statement without a label appeared inside a labeled block."
+builds = '''
+'l: loop {
+    'a: {
+        break 'l;
+    }
+}
+'''
+
+[[code]]
+code = "E0696"
+says = "A function is using `continue` keyword incorrectly."
+builds = '''
+fn continue_simple() {
+    'b: loop {
+        continue ; // ok!
+    }
+}
+fn continue_labeled() {
+    'b: loop {
+        continue 'b; // ok!
+    }
+}
+fn continue_crossing() {
+    loop {
+        'b: loop {
+            continue; // ok!
+        }
+    }
+}
+'''
+
+[[code]]
+code = "E0697"
+says = "A closure has been used as `static`."
+
+[[code]]
+code = "E0698"
+says = "When using coroutines (or async) all type variables must be bound so a coroutine can be constructed."
+is_old = true
+
+[[code]]
+code = "E0699"
+says = "A method was called on a raw pointer whose inner type wasn't completely known."
+is_old = true
+
+[[code]]
+code = "E0700"
+says = "The `impl Trait` return type captures lifetime parameters that do not appear within the `impl Trait` itself."
+builds = '''
+use std::cell::Cell;
+
+trait Trait<'a> { }
+
+impl<'a,'b> Trait<'b> for Cell<&'a u32> { }
+
+fn foo<'x, 'y>(x: Cell<&'x u32>) -> impl Trait<'y> + 'x
+where 'x: 'y
+{
+    x
+}
+'''
+
+[[code]]
+code = "E0701"
+says = "This error indicates that a `#[non_exhaustive]` attribute was incorrectly placed on something other than a struct or enum."
+is_old = true
+
+[[code]]
+code = "E0703"
+says = "Invalid ABI (Application Binary Interface) used in the code."
+builds = '''
+extern "Rust" fn foo() {} // ok!
+'''
+
+[[code]]
+code = "E0704"
+says = "An incorrect visibility restriction was specified."
+
+[[code]]
+code = "E0705"
+says = "A `#![feature]` attribute was used for a feature that is stable in the current edition, but not in all editions."
+is_old = true
+
+[[code]]
+code = "E0706"
+says = "`async fn`s are not yet supported in traits in Rust."
+is_old = true
+
+[[code]]
+code = "E0708"
+says = "`async` non-`move` closures with parameters are currently not supported."
+is_old = true
+
+[[code]]
+code = "E0710"
+says = "An unknown tool name was found in a scoped lint."
+builds = '''
+#[allow(clippy::filter_map)] // ok!
+fn main() {
+    // business logic
+}
+'''
+
+[[code]]
+code = "E0711"
+says = "Feature declared with conflicting stability requirements."
+
+[[code]]
+code = "E0712"
+says = "A borrow of a thread-local variable was made inside a function which outlived the lifetime of the function."
+
+[[code]]
+code = "E0713"
+says = "This error occurs when an attempt is made to borrow state past the end of the lifetime of a type that implements the `Drop` trait."
+builds = '''
+pub struct S<'a> { data: &'a mut String }
+
+impl<'a> Drop for S<'a> {
+    fn drop(&mut self) { self.data.push_str("being dropped"); }
+}
+
+fn demo<'a>(s: &'a mut S<'a>) -> &'a mut String { let p = &mut *(*s).data; p }
+'''
+
+[[code]]
+code = "E0714"
+says = "A `#[marker]` trait contained an associated item."
+
+[[code]]
+code = "E0715"
+says = "An `impl` for a `#[marker]` trait tried to override an associated item."
+
+[[code]]
+code = "E0717"
+says = ""
+
+[[code]]
+code = "E0718"
+says = "A `#[lang = \"..\"]` attribute was placed on the wrong item type."
+
+[[code]]
+code = "E0719"
+says = "An associated item was specified more than once in a trait object."
+builds = '''
+type Foo = dyn Iterator<Item = u32>; // ok!
+'''
+
+[[code]]
+code = "E0720"
+says = "An `impl Trait` type expands to a recursive type."
+
+[[code]]
+code = "E0722"
+says = "This is because it was too specific to the `optimize` attribute. Similar diagnostics occur for other attributes too. The example here will now emit `E0539`"
+is_old = true
+
+[[code]]
+code = "E0724"
+says = "`#[ffi_returns_twice]` was used on something other than a foreign function declaration."
+is_old = true
+
+[[code]]
+code = "E0725"
+says = "A feature attribute named a feature that was disallowed in the compiler command line flags."
+
+[[code]]
+code = "E0726"
+says = "An argument lifetime was elided in an async function."
+
+[[code]]
+code = "E0727"
+says = "A `yield` clause was used in an `async` context."
+
+[[code]]
+code = "E0729"
+says = "Support for Non-Lexical Lifetimes (NLL) has been included in the Rust compiler since 1.31, and has been enabled on the 2015 edition since 1.36. The new borrow checker for NLL uncovered some bugs in the old borrow checker, which in some cases allowed unsound code to compile, resulting in memory safety issues."
+is_old = true
+
+[[code]]
+code = "E0730"
+says = "An array without a fixed length was pattern-matched."
+builds = '''
+fn is_123(x: [u32; 3]) -> bool { // We use an array with a fixed size
+    match x {
+        [1, 2, ..] => true, // ok!
+        _ => false
+    }
+}
+'''
+
+[[code]]
+code = "E0731"
+says = "An enum with the representation hint `repr(transparent)` had zero or more than one variants."
+
+[[code]]
+code = "E0732"
+says = "An `enum` with a discriminant must specify a `#[repr(inttype)]`."
+builds = '''
+#[repr(u8)]
+enum Enum {
+    Unit = 3,
+    Tuple(u16) = 2,
+    Struct {
+        a: u8,
+        b: u16,
+    } = 1,
+}
+
+fn discriminant(v : &Enum) -> u8 {
+    unsafe { *(v as *const Enum as *const u8) }
+}
+
+fn main() {
+    assert_eq!(3, discriminant(&Enum::Unit));
+    assert_eq!(2, discriminant(&Enum::Tuple(5)));
+    assert_eq!(1, discriminant(&Enum::Struct{a: 7, b: 11}));
+}
+'''
+
+[[code]]
+code = "E0734"
+says = "A stability attribute has been used outside of the standard library."
+
+[[code]]
+code = "E0735"
+says = "Type parameter defaults cannot use `Self` on structs, enums, or unions."
+
+[[code]]
+code = "E0736"
+says = "Functions marked with the `#[naked]` attribute are restricted in what other attributes they may be marked with."
+
+[[code]]
+code = "E0737"
+says = "`#[track_caller]` requires functions to have the `\"Rust\"` ABI for implicitly receiving caller location. See [RFC 2091] for details on this and other restrictions."
+
+[[code]]
+code = "E0739"
+says = "`#[track_caller]` must  be applied to a function"
+is_old = true
+
+[[code]]
+code = "E0740"
+says = "A `union` was declared with fields with destructors."
+
+[[code]]
+code = "E0741"
+says = "A non-structural-match type was used as the type of a const generic parameter."
+
+[[code]]
+code = "E0742"
+says = "Visibility is restricted to a module which isn't an ancestor of the current item."
+builds = '''
+pub mod sea {
+    pub (in crate::sea) struct Shark; // ok!
+}
+
+fn main() {}
+'''
+
+[[code]]
+code = "E0743"
+says = "The C-variadic type `...` has been nested inside another type."
+
+[[code]]
+code = "E0744"
+says = "An unsupported expression was used inside a const context."
+is_old = true
+
+[[code]]
+code = "E0745"
+says = "The address of temporary value was taken."
+builds = '''
+fn temp_address() {
+    let val = 2;
+    let ptr = &raw const val; // ok!
+}
+'''
+
+[[code]]
+code = "E0747"
+says = "Generic arguments were not provided in the same order as the corresponding generic parameters are declared."
+builds = '''
+struct S<'a, T>(&'a T);
+
+type X = S<'static, ()>; // ok
+'''
+
+[[code]]
+code = "E0749"
+says = "An item was added on a negative impl."
+
+[[code]]
+code = "E0750"
+says = "A negative impl was made default impl."
+
+[[code]]
+code = "E0754"
+says = "A non-ASCII identifier was used in an invalid context."
+builds = '''
+mod řųśť { // ok!
+    const IS_GREAT: bool = true;
+}
+
+fn main() {}
+'''
+
+[[code]]
+code = "E0755"
+says = "The `ffi_pure` attribute was used on a non-foreign function."
+is_old = true
+
+[[code]]
+code = "E0756"
+says = "The `ffi_const` attribute was used on something other than a foreign function declaration."
+is_old = true
+
+[[code]]
+code = "E0757"
+says = "A function was given both the `ffi_const` and `ffi_pure` attributes."
+
+[[code]]
+code = "E0759"
+says = "Return type involving a trait did not require `'static` lifetime."
+is_old = true
+
+[[code]]
+code = "E0760"
+says = "`async fn`/`impl trait` return type cannot contain a projection or `Self` that references lifetimes from a parent scope."
+is_old = true
+
+[[code]]
+code = "E0761"
+says = "Multiple candidate files were found for an out-of-line module."
+
+[[code]]
+code = "E0767"
+says = "An unreachable label was used."
+builds = '''
+'a: loop {
+    break 'a; // ok!
+}
+'''
+
+[[code]]
+code = "E0769"
+says = "A tuple struct or tuple variant was used in a pattern as if it were a struct or struct variant."
+
+[[code]]
+code = "E0770"
+says = "The type of a const parameter references other generic parameters."
+builds = '''
+fn foo<T, const N: usize>() {}
+'''
+
+[[code]]
+code = "E0771"
+says = "A non-`'static` lifetime was used in a const generic. This is currently not allowed."
+is_old = true
+
+[[code]]
+code = "E0772"
+says = "A trait object has some specific lifetime `'1`, but it was used in a way that requires it to have a `'static` lifetime."
+is_old = true
+
+[[code]]
+code = "E0773"
+says = "This was triggered when multiple macro definitions used the same `#[rustc_builtin_macro(..)]`. This is no longer an error."
+is_old = true
+
+[[code]]
+code = "E0775"
+says = "`#[cmse_nonsecure_entry]` is only valid for targets with the TrustZone-M extension."
+is_old = true
+
+[[code]]
+code = "E0776"
+says = "`#[cmse_nonsecure_entry]` functions require a C ABI"
+is_old = true
+
+[[code]]
+code = "E0778"
+says = "The `instruction_set` attribute was malformed."
+is_old = true
+
+[[code]]
+code = "E0779"
+says = "An unknown argument was given to the `instruction_set` attribute."
+is_old = true
+
+[[code]]
+code = "E0780"
+says = "Cannot use `doc(inline)` with anonymous imports"
+
+[[code]]
+code = "E0781"
+says = "The `cmse-nonsecure-call` ABI can only be used with function pointers."
+
+[[code]]
+code = "E0783"
+says = "The range pattern `...` is no longer allowed."
+builds = '''
+match 2u8 {
+    0..=9 => println!("Got a number less than 10"), // ok!
+    _ => println!("Got a number 10 or more"),
+}
+'''
+
+[[code]]
+code = "E0784"
+says = "A union expression does not have exactly one field."
+builds = '''
+union Bird {
+    pigeon: u8,
+    turtledove: u16,
+}
+
+let bird = Bird { pigeon: 0 }; // OK
+'''
+
+[[code]]
+code = "E0785"
+says = "An inherent `impl` was written on a dyn auto trait."
+
+[[code]]
+code = "E0787"
+says = "An unsupported naked function definition."
+
+[[code]]
+code = "E0788"
+says = "A `#[coverage(off|on)]` attribute was found in a position where it is not allowed."
+is_old = true
+
+[[code]]
+code = "E0789"
+says = "The internal `rustc_allowed_through_unstable_modules` attribute must be used on an item with a `stable` attribute."
+
+[[code]]
+code = "E0791"
+says = "Static variables with the `#[linkage]` attribute within external blocks must have one of the following types, which are equivalent to a nullable pointer in C"
+
+[[code]]
+code = "E0792"
+says = "A type alias impl trait can only have its hidden type assigned when used fully generically (and within their defining scope). This means"
+
+[[code]]
+code = "E0794"
+says = "A lifetime parameter of a function definition is called *late-bound* if it both"
+builds = '''
+fn foo<'a>(x: &'a str) -> &'a str { x }
+let _ = foo;
+'''
+
+[[code]]
+code = "E0795"
+says = "Invalid argument for the `offset_of!` macro."
+
+[[code]]
+code = "E0796"
+says = "You have created a reference to a mutable static."
+is_old = true
+
+[[code]]
+code = "E0798"
+says = "Functions marked as `cmse-nonsecure-call` place restrictions on their inputs and outputs."
+
+[[code]]
+code = "E0799"
+says = "Something other than a type or const parameter has been used when one was expected."
+
+[[code]]
+code = "E0800"
+says = "A type or const parameter of the given name is not in scope."
+
+[[code]]
+code = "E0801"
+says = "The `self` parameter in a method has an invalid generic \"receiver type\"."
+builds = '''
+struct Foo;
+
+impl Foo {
+    fn foo(self) {}
+    fn foo2(self: std::rc::Rc<Self>) {} // or some other similar
+        // smart pointer if you enable arbitrary self types and
+        // the pointer implements Deref<Target=Self>
+}
+'''
+
+[[code]]
+code = "E0802"
+says = "The target of `derive(CoercePointee)` macro has inadmissible specification for a meaningful use."
+
+[[code]]
+code = "E0803"
+says = "A trait implementation returns a reference without an explicit lifetime linking it to `self`. It commonly arises in generic trait implementations requiring explicit lifetime bounds."
+builds = '''
+// Modified trait with explicit lifetime binding
+trait DataAccess<'a, T> {
+    fn get_ref(&'a self) -> T;
+}
+
+struct Container<'a> {
+    value: &'a f64,
+}
+
+// Correct implementation (bound lifetimes)
+impl<'a> DataAccess<'a, &'a f64> for Container<'a> {
+    fn get_ref(&'a self) -> &'a f64 {
+        self.value
+    }
+}
+'''
+
+[[code]]
+code = "E0804"
+says = "An auto trait cannot be added to the bounds of a `dyn Trait` type via a pointer cast."
+builds = '''
+use core::{mem::transmute, ptr::NonNull};
+
+trait Trait {
+    fn f(&self)
+    where
+        Self: Send;
+}
+
+impl Trait for NonNull<()> {
+    fn f(&self) {
+        unreachable!()
+    }
+}
+
+fn main() {
+    let unsend: &dyn Trait = &NonNull::dangling();
+    let bad: &(dyn Trait + Send) = unsafe { transmute(unsend) };
+    // This crashes, since the vtable for `NonNull as dyn Trait` does
+    // not have an entry for `Trait::f`.
+    bad.f();
+}
+'''
+
+[[code]]
+code = "E0805"
+says = "An attribute was given an invalid number of arguments"
+builds = '''
+#[inline]
+fn foo() {}
+'''
+
+[[code]]
+code = "E0806"
+says = "An externally implementable item is not compatible with its declaration."

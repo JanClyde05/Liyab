@@ -12,6 +12,9 @@
 
 use crate::runner::Diagnostic;
 
+mod more;
+pub use more::{of_the_makers, Makers};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Help {
     /// The error in a few words.
@@ -169,7 +172,7 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
             ],
             Some("const-and-static"),
         ),
-        "E0070" => help(
+        "E0070" | "E0067" => help(
             "A value is given to something that cannot hold one",
             "On the left of `=` there has to be a place that can change. A `const`, a number, and what a function hands back are not such places.",
             &["A `const` never changes. If the value has to change, make it a `let mut` inside the function."],
@@ -253,7 +256,7 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
             &["Convert one side so that both are the same type."],
             Some("numbers-have-sizes"),
         ),
-        "E0282" | "E0283" => help(
+        "E0282" | "E0283" | "E0284" => help(
             "Rust cannot tell which type this is",
             "Usually Rust works a type out from how the value is used. Here it has too little to go on.",
             &["Say the type after the name: `let count: u32 = 0;`."],
@@ -313,7 +316,7 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
             &["Mark the function `async fn`, and call it with `.await` from another async function or spawn it as a task."],
             None,
         ),
-        "E0603" | "E0616" => help(
+        "E0603" | "E0616" | "E0624" => help(
             "This is private to the crate it is in",
             "The crate has it but does not let programs use it directly.",
             &["Look in the crate's documentation for the public way to do the same."],
@@ -331,8 +334,15 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
             &["Check that the value is an array, and that the index is a `usize`: `list[i as usize]`."],
             None,
         ),
-        _ => return None,
+        // Two functions marked as the start of the program are two places to start, and no slip of names.
+        "E0428" if message.contains("rt_main") || message.contains("rt__main") => return of_text(message),
+        _ => return more::of_code(code),
     })
+}
+
+/// Every number that has plain words, for the tests, for the recorder and for the list in the documents.
+pub fn codes() -> impl Iterator<Item = &'static str> {
+    CODES.iter().chain(more::CODES).copied()
 }
 
 /// What Windows and the compiler write when the compiler itself did not come to its end. Seen on
@@ -420,10 +430,27 @@ const WORDS_OF_CODES: &[(&[&str], &str)] = &[
 /// The number of an error by the words of the compiler alone: `E0499` for "cannot borrow `x` as mutable
 /// more than once at a time".
 pub fn code_of(text: &str) -> Option<&'static str> {
-    WORDS_OF_CODES
+    more::WORDS_OF_CODES
         .iter()
+        .chain(WORDS_OF_CODES)
         .find(|(pieces, _)| pieces.iter().all(|piece| text.contains(piece)))
         .map(|(_, code)| *code)
+}
+
+/// Whether this is a line that a program, a chip or a tool wrote, and nobody writes by hand.
+pub fn is_a_line(text: &str) -> bool {
+    const OF_TOOLS: [&str; 6] =
+        ["undefined symbol: ", "undefined reference to ", "(os error 5)", "will not fit in region", "Failed to connect", "Error while connecting to device"];
+    let is_of_a_tool = || !text.contains('?') && OF_TOOLS.iter().any(|piece| text.contains(piece)) && of_text(text).is_some();
+    more::of_a_line(text).is_some() || kinds_that_differ(text) || is_of_a_tool()
+}
+
+/// "expected `u32`, found `i32`": the line under the mark, without the one above it that says mismatched types. "expected
+/// `;`, found `}`" is about marks, and no kind of value.
+fn kinds_that_differ(text: &str) -> bool {
+    let text = text.trim().trim_start_matches("error: ");
+    let is_a_kind = |rest: &str| rest.starts_with(|letter: char| letter.is_ascii_alphabetic() || "&[(!".contains(letter)) && !rest.starts_with("!`");
+    text.strip_prefix("expected `").is_some_and(is_a_kind) && text.split_once("`, found `").is_some_and(|(_, rest)| is_a_kind(rest))
 }
 
 /// By what a tool wrote, when there is no number: warnings, the linker, cargo, the upload.
@@ -431,6 +458,14 @@ pub fn of_text(text: &str) -> Option<Help> {
     let has = |part: &str| text.contains(part);
     // What the compiler says first, with or without the word it puts before it.
     let begins = |part: &str| text.strip_prefix("error: ").unwrap_or(text).starts_with(part);
+    if kinds_that_differ(text) {
+        return of_code("E0308", "");
+    }
+    // A compiler that fell over says "process didn't exit successfully" as well, and that is the smaller news.
+    let fell_over = CRASHES.iter().any(|part| has(part));
+    if let Some(help) = more::of_a_line(text).filter(|_| !fell_over) {
+        return Some(help);
+    }
     Some(if has("still holds a placeholder") {
         // Liyab's own refusal (`placeholders.rs`): an upload was asked for, and the sketch
         // still says YOUR_WIFI_NAME where the name of a network goes.
@@ -471,7 +506,7 @@ pub fn of_text(text: &str) -> Option<Help> {
             ],
             Some("a-board-that-is-a-drive"),
         )
-    } else if CRASHES.iter().any(|part| has(part)) {
+    } else if fell_over {
         crate::slips::words::CRASHED
     } else if has("duplicate lang item") && has("panic_impl") {
         help(
@@ -920,13 +955,13 @@ fn names_a_type_parameter(message: &str) -> bool {
     })
 }
 
-/// The error numbers that have help, for the tests and for the list in the documents.
-pub const CODES: &[&str] = &[
+/// The numbers that have help here. Those a student meets less often are in [`more`].
+const CODES: &[&str] = &[
     "E0382", "E0499", "E0502", "E0505", "E0507", "E0596", "E0384", "E0308", "E0277", "E0425",
     "E0432", "E0433", "E0463", "E0599", "E0412", "E0423", "E0424", "E0061", "E0369", "E0368",
     "E0282", "E0283", "E0106", "E0597", "E0515", "E0716", "E0373", "E0133", "E0015", "E0658",
     "E0554", "E0601", "E0152", "E0728", "E0603", "E0616", "E0605", "E0606", "E0604", "E0608",
-    "E0004", "E0046", "E0594", "E0070",
+    "E0004", "E0046", "E0594", "E0070", "E0067", "E0284", "E0624",
 ];
 
 #[cfg(test)]
@@ -935,7 +970,7 @@ mod tests {
 
     #[test]
     fn every_listed_number_has_help_written_as_sentences() {
-        for code in CODES {
+        for code in codes() {
             let help =
                 of_code(code, "").unwrap_or_else(|| panic!("{code} is listed and has no help"));
             assert!(
@@ -959,8 +994,8 @@ mod tests {
         assert_eq!(code_of("error: mismatched types"), Some("E0308"));
         assert_eq!(code_of("expected `;`, found `}`"), None);
         assert_eq!(code_of("how do I borrow a value"), None);
-        for (_, code) in WORDS_OF_CODES {
-            assert!(CODES.contains(code), "{code} has no help");
+        for (_, code) in WORDS_OF_CODES.iter().chain(more::WORDS_OF_CODES) {
+            assert!(codes().any(|known| known == *code), "{code} has no help");
         }
         // Held against what the compiler wrote for every wrong sketch that was tried. Some numbers are
         // the sisters of one that has help, and say the same.
@@ -983,7 +1018,7 @@ mod tests {
 
     #[test]
     fn help_is_written_without_the_words_it_is_there_to_explain() {
-        for code in CODES {
+        for code in codes() {
             let help = of_code(code, "").unwrap();
             for word in [
                 "trait bound",

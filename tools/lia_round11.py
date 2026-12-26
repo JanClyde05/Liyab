@@ -70,7 +70,7 @@ def guard_plan():
         ('subject-arduino-no', 'what is the equivalent temperature of this ADC value',
          dict(not_voice='ask/arduino-words')),
         ('subject-arduino-yes', 'what is the Rust equivalent of digitalWrite',
-         dict(voices=['ask/arduino-words', 'ask/how-pin-high'])),
+         dict(voices=['ask/arduino-words', 'ask/how-pin-high', 'ask/rust-digitalwrite'])),
         ('subject-offline-no', 'how do I download a program from a board', dict(not_voice='ask/offline')),
         ('subject-offline-yes', 'does Liyab work without internet', dict(voice='ask/offline')),
         ('subject-decoupling-yes', 'what is a decoupling capacitor', dict(voice='ask/decoupling')),
@@ -249,4 +249,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '8cd567feb4f4d676a8529e53a804a002350b2fe424f632658fe571af37c7367f'
-REGRADES_SHA = '890bb861dbba36bf3268be84fb5ed53438eaa6f6ff0da159d24f1cd7a41f55d5'
+REGRADES_SHA = '624d92f0d6a6847edd0f57468faa2901c4bb79de814cd1963ca493b082812af1'

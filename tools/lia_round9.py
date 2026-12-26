@@ -150,14 +150,15 @@ def trap_plan():
 def guard_plan():
     """Developer-authored Round 9 specifications for the Ask guards: keep, then refuse."""
     cases = [
-        ('card-wire', 'How do I wire the hx711?', dict(title='Hx711 · a Liyab library')),
+        # Round 22: who asks for wires gets them drawn, on the pins of the board, and no longer the card of the library.
+        ('card-wire', 'How do I wire the hx711?', dict(title='HX711: wires and code')),
         ('card-other', 'how do I average hx711 readings over ten samples', dict(not_title='Hx711 · a Liyab library')),
         ('card-need', 'what does the dht22 need', dict(title='Dht · a Liyab library')),
         ('card-compare', 'is the dht22 more accurate than the bme280', dict(not_title='Dht · a Liyab library')),
-        ('card-connect', 'how do I connect a servo', dict(title='Servo · a Liyab library')),
+        ('card-connect', 'how do I connect a servo', dict(title='Servo: wires and code')),
         ('card-why', 'my servo makes a buzzing sound when it holds still', dict(not_title='Servo · a Liyab library')),
-        ('word-alone', 'millis', dict(title='millis is written milsec')),
-        ('word-what', 'what is millis()', dict(title='millis is written milsec')),
+        ('word-alone', 'millis', dict(title='millis in Rust')),
+        ('word-what', 'what is millis()', dict(title='millis in Rust')),
         ('word-other', 'why does millis() overflow after 49 days', dict(not_title='millis is written milsec')),
         ('word-error', 'why is board.led.togle() an error', dict(title='togle is written toggle')),
         ('hw-software', 'debounce the button for 25 ms without blocking', dict(code=True)),
@@ -244,7 +245,7 @@ def check_guard(spec, reply):
 
 
 def fingerprint(reply) -> str:
-    """The exact response a human grade belongs to."""
+    """The exact response a grade belongs to."""
     shown = {key: reply[key] for key in REPLY_FIELDS}
     return hashlib.sha256(json.dumps(shown, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -403,4 +404,4 @@ def release_reasons(summary):
 FIELD_SHA = 'a26c9a11a1046ee03af85df6db142460145e47c244531eaf017b81cb59b4ad60'
 FIELD_TOTAL = 104
 GRADES_SHA = 'b54c08a631c1224b911199af9f9ba1806ed9ed04b102887fb532a12657dbe682'
-REGRADES_SHA = 'c963735c5a6e0d249ce7d9c1dbc3410b1513be42ee8867c257f7dca8e5df7549'
+REGRADES_SHA = '0e1dc9331136870cf7be65232d8ecd844bfc6556413b8e9e27118726c5f6e29b'

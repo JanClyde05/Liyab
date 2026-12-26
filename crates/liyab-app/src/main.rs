@@ -67,6 +67,7 @@ mod script;
 mod settings;
 mod sound;
 mod studio;
+mod table;
 mod theme;
 mod ui_data;
 mod ui_editor;
@@ -79,6 +80,7 @@ mod ui_ready;
 mod ui_serial;
 mod voice;
 mod widgets;
+mod wiring;
 
 use app::{App, Args};
 use eframe::egui_wgpu::{self, wgpu};

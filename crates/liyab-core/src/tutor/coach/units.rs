@@ -93,15 +93,71 @@ fn decimal(raw: &str, shift: i32) -> Option<String> {
 
 const REQUEST: &str = "Give one decimal value and two supported units of the same kind, for example 0.75 mA to uA. Unit case matters.";
 
+/// A quantity cut into its number and its unit: "500ms" and "500 ms" are the same two fields.
+fn cut(token: &str) -> (&str, &str) {
+    let split = token
+        .find(|c: char| !(c.is_ascii_digit() || matches!(c, '-' | '+' | '.')))
+        .unwrap_or(token.len());
+    token.split_at(split)
+}
+
+/// Round 22: "is 500 ms like half a second?" gives two quantities, the second often in words, and asks
+/// whether they are one. She used to ask for a value back, although nothing was missing.
+fn whether_the_same(clean: &str) -> Option<Answer> {
+    const BETWEEN: &[&str] = &[
+        "like", "about", "the", "same", "as", "equal", "equals", "to", "really", "just", "exactly", "nearly", "almost", "roughly", "around",
+        "basically", "actually", "=",
+    ];
+    let mut words = clean.split_ascii_whitespace();
+    if !matches!(words.next()?.to_ascii_lowercase().as_str(), "is" | "are") {
+        return None;
+    }
+    let (raw, mut source) = cut(words.next()?);
+    if source.is_empty() {
+        source = words.next()?;
+    }
+    let from = unit(source)?;
+    let input = decimal(raw, 0)?;
+    let mut rest: Vec<&str> = words.skip_while(|word| BETWEEN.contains(&word.to_ascii_lowercase().as_str())).collect();
+    let to = unit(cut(rest.last()?).1)?;
+    if from.dimension != to.dimension {
+        return None;
+    }
+    // "2seconds" is a number as well, and "a second" is one of them.
+    let (last_number, _) = cut(rest.pop()?);
+    let said: Vec<String> = rest.iter().map(|word| word.to_ascii_lowercase()).collect();
+    let said: Vec<&str> = said.iter().map(String::as_str).collect();
+    let claimed = match (last_number, said.as_slice()) {
+        ("", ["a" | "an" | "one" | "1"]) => "1".to_string(),
+        ("", ["half", "a" | "an"] | ["a", "half"] | ["half"]) => "0.5".to_string(),
+        ("", ["a", "quarter", "of", "a" | "an"] | ["quarter", "of", "a" | "an"] | ["a", "quarter"]) => "0.25".to_string(),
+        ("", ["two"]) => "2".to_string(),
+        ("", ["ten"]) => "10".to_string(),
+        ("", [number]) => decimal(number, 0)?,
+        (number, []) if !number.is_empty() => decimal(number, 0)?,
+        _ => return None,
+    };
+    let output = decimal(raw, from.power - to.power)?;
+    let yes = if output == claimed { "Yes. " } else { "" };
+    let mut answer = Answer::new("Unit conversion", format!("{yes}{input} {} = {output} {}.", from.symbol, to.symbol)).in_the_manner(Manner::Count);
+    answer.also = "This is an exact decimal conversion, not a sensor measurement.".into();
+    Some(answer)
+}
+
 pub(super) fn convert(text: &str) -> Option<Answer> {
     let clean = text
         .trim()
         .trim_end_matches(['?', '!', '.'])
         .replace(['µ', 'μ'], "u");
+    if let Some(answer) = whether_the_same(&clean) {
+        return Some(answer);
+    }
     // Retain connector order. "mA in 2 A" and "2 mA in A" go in opposite
     // directions. A list of unbound numbers and unit tokens is not sufficient.
     let lower = clean.to_ascii_lowercase();
     let prefix = [
+        "how long is ",
+        "how much is ",
         "please convert ",
         "how many ",
         "how much ",
@@ -130,17 +186,34 @@ pub(super) fn convert(text: &str) -> Option<Answer> {
             }
             continue;
         }
-        let split = token
-            .find(|c: char| !(c.is_ascii_digit() || matches!(c, '-' | '+' | '.')))
-            .unwrap_or(token.len());
-        if split > 0 {
-            fields.push(&token[..split]);
+        let (number, rest) = cut(token);
+        if !number.is_empty() {
+            fields.push(number);
         }
-        if split < token.len() {
-            fields.push(&token[split..]);
+        if !rest.is_empty() {
+            fields.push(rest);
         }
     }
+    // "How long is 1500 ms?" names no other unit: whole seconds are meant.
+    let whole = match (separated, prefix, fields.as_slice()) {
+        (None, "how long is " | "how much is ", [_, source]) => unit(source).filter(|unit| unit.power != 0).map(|unit| match unit.dimension {
+            Dimension::Voltage => "V",
+            Dimension::Current => "A",
+            Dimension::Time => "s",
+            Dimension::Frequency => "Hz",
+        }),
+        _ => None,
+    };
+    if let Some(whole) = whole {
+        separated = Some(2);
+        fields.push(whole);
+    }
     let pivot = separated?;
+    // "Is 5 V too high for this part?" begins with a word that stands between two units elsewhere, and
+    // asks for no sum.
+    if pivot == 0 {
+        return None;
+    }
     let has_unit = fields.iter().any(|w| unit(w).is_some());
     // Even a malformed leading number should get a unit/format question,
     // not fall through to a weak keyword match.
@@ -190,6 +263,13 @@ pub(super) fn convert(text: &str) -> Option<Answer> {
         ([number, source, target], 2) if !ambiguous => (*number, *source, *target),
         ([target, number, source], 1) if !ambiguous => (*number, *source, *target),
         _ => return Some(clarify(REQUEST)),
+    };
+    // "2 a in ma": a small a beside another current is an ampere, and nowhere else.
+    let is_a_current = |word: &str| unit(word).is_some_and(|unit| unit.dimension == Dimension::Current);
+    let (from, to) = match (from, to) {
+        ("a", other) if is_a_current(other) => ("A", other),
+        (other, "a") if is_a_current(other) => (other, "A"),
+        both => both,
     };
     let (Some(a), Some(b)) = (unit(from), unit(to)) else {
         return Some(clarify(REQUEST));
@@ -257,6 +337,29 @@ mod tests {
                 let other = decimal(&raw, shift).unwrap();
                 assert_eq!(decimal(&other, -shift), Some(raw));
             }
+        }
+    }
+
+    #[test]
+    fn round22_whether_two_quantities_are_one_is_answered() {
+        for (asked, said) in [
+            ("is 500 ms like half a second?", "Yes. 500 ms = 0.5 s."),
+            ("is 1000ms one second", "Yes. 1000 ms = 1 s."),
+            ("is 250 ms a quarter of a second", "Yes. 250 ms = 0.25 s."),
+            ("is 1000 ms the same as 1 second?", "Yes. 1000 ms = 1 s."),
+            ("is 200 ms about a second", "200 ms = 0.2 s."),
+            ("Is 3300 mV 3.3V?", "Yes. 3300 mV = 3.3 V."),
+            ("is 3 V = 3000 mV", "Yes. 3 V = 3000 mV."),
+            ("how long is 1500 ms", "1500 ms = 1.5 s."),
+            ("how much is 2 A in mA", "2 A = 2000 mA."),
+            ("2 a in ma", "2 A = 2000 mA."),
+            ("how many ma is 2 a", "2 A = 2000 mA."),
+        ] {
+            assert_eq!(convert(asked).map(|answer| answer.text).as_deref(), Some(said), "{asked}");
+        }
+        // These ask for no sum, and the notes have them.
+        for asked in ["is 5v too high for this part", "is 5v ok for 3.3v", "is 3.3v enough", "how long is the cable", "are 2 seconds enough"] {
+            assert!(convert(asked).is_none(), "{asked}: {:?}", convert(asked));
         }
     }
 

@@ -275,7 +275,9 @@ def conversations():
         ('missing-toggle', 'periodically toggle the lamp and poll a button', ('toggle interval', 'button')),
         ('missing-clocks', 'print ADC results much less often than I read them', ('sample interval', 'report interval')),
         ('missing-stability', 'stop phantom clicks from a chattering switch', ('stable', 'press')),
-        ('missing-part', 'How do I read a sensor?', ('sensor model', 'interface')),
+        # "How do I read a sensor?" and "read the sensor" stood here until Round 22. A note answers them now: the three
+        # kinds there are, the lines of two of them, and "Tell me its name".
+        ('missing-part', 'measure the sensor', ('sensor model', 'interface')),
     ]:
         yield study.case(name, prompt, 'clarify', says=cues, voice='ask/coach-clarify')
     yield study.case('missing-printout', FOUR_CLOCKS, 'clarify', then=('adjust the printout interval',),

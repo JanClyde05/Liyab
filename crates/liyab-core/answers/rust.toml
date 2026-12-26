@@ -133,7 +133,7 @@ see = ["variables", "static-mut"]
 [[note]]
 id = "types"
 title = "Types: what kind of value"
-ask = "type|types|data type|data types|what types are there|kind of value|type annotation|type of a variable"
+ask = "type|types|data type|data types|what types are there|kind of value|type annotation|type of a variable|variable type"
 points = [
     "What types are there in Rust?",
     "What is the difference between u8, u16 and u32?",
@@ -299,7 +299,7 @@ see = ["if", "comparison"]
 [[note]]
 id = "comparison"
 title = "Comparing values"
-ask = "compare|comparison|equal|not equal|greater than|less than|double equals|equals sign|operators"
+ask = "compare|comparison|equal|not equal|greater than|less than|double equals|equals sign|operators|= vs ==|difference between = and =="
 points = [
     "How do I compare two values in Rust?",
     "What is the difference between = and ==?",
@@ -556,7 +556,7 @@ see = ["slices", "for", "vec"]
 [[note]]
 id = "slices"
 title = "Slices: a view of part of a row"
-ask = "slice|slices|part of an array|ampersand brackets|&[u8]|borrow an array|buffer|pass an array to a function"
+ask = "slice|slices|part of an array|ampersand brackets|&[u8]|borrow an array|pass an array to a function"
 points = [
     "What is a slice in Rust?",
     "How do I pass an array of any length to a function?",
@@ -682,7 +682,7 @@ see = ["structs", "self", "traits"]
 [[note]]
 id = "self"
 title = "self, &self and &mut self"
-ask = "self|&self|&mut self|self parameter|this|what is self|capital Self"
+ask = "self|&self|&mut self|self parameter|what is self|capital Self|this in rust"
 points = [
     "What is the difference between self, &self and &mut self?",
     "What does &mut self mean in a method?",

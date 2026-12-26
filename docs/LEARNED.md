@@ -2101,3 +2101,41 @@ hours of packaging, certifying and verifying it.
 - **A recipe was lines that were right one by one.** Its pins were named with `const`, and the button that puts lines into a sketch lifted only
   `let` above the loop: in the second round the board would have stopped. *Rule: try what a button does with everything it can be given,
   and not with the first thing.*
+
+## From the twenty-second round, 26 December 2026: who grades the teacher, and what a list shows that a bank does not
+
+- **Whoever is chosen by a grade has to be graded by somebody else.** The judge had learned from half a million grades of a large model, and then
+  picked the notes that model is too kind to: it said 90 of 100 help, and read by hand it was 75. *Rule: as soon as a pupil learns from a
+  teacher, the teacher's marks for it say nothing any more.*
+- **Asking for strictness changes nothing, and letting it compare does.** Told to be strict, with ten examples, the large model agreed with the
+  hand no better than a coin (0.51). Asked to answer the question itself first and then to put four notes in order, it reached 0.71. *Rule: change
+  what is asked for, and not how sternly.*
+- **When a reader stops getting better, look at what it has to choose from.** 9,625 comparisons more brought nothing. For one question in four there
+  had been no good note, and the kind grades had hidden that. 48 plain notes and one missing sentence in each of 18 brought more than all
+  training of the day before. *Rule: search for gaps with strict grades only.*
+- **A rule that answers hides the gap behind it.** 39 people had asked what Vref is. No list of gaps had ever shown it, because an old rule answered
+  all of them, wrongly. *Rule: when notes have grown, send every question past the old rules again.*
+- **A bank that a model wrote does not show what is missing in the plainest words.** Asked line by line, she did not know "keyboard shortcuts", 80 of
+  112 parts of the usual kits, or 93 of 99 words of Python. *Rule: write the lists a teacher would write, and take a list from the maker of the
+  thing where there is one.*
+- **Many things of one kind want a table.** The legs of 121 parts, 25 facts of 15 chips: as notes they would be six hundred texts to keep right. *Rule: what has
+  the same columns goes into one table with one test.*
+- **Short words are greedy.** "The program is doing nothing" got the empty block of Rust, and "my board will not flash" the size of the flash. *Rule: a new
+  rule is asked every question there is before it stays, takes one only when every word belongs to it, and gives way to a note that names the
+  question.*
+- **A set that was put into the bank measures nothing any more.** The third sealed set came to 599 of 608 right after its questions had been taught.
+  That is memory. *Rule: write beside every set what it can still tell, and to whom it has been shown.*
+- **The lab and the program were not the same.** One number in a file named another file, and the program silently put its judge aside: 31 instead of 39
+  of 100 at once was the only trace. *Rule: a safety that turns a part off has to say so, and the finished program is held against the laboratory
+  before anything else.*
+- **Figures written from memory.** Four numbers of a table were wrong. *Rule: a figure is copied from where it was written down when it was measured.*
+- **"One person graded by hand."** It was not a person. It was the AI assistant that develops Liyab, and a study said otherwise for two days. *Rule: say who
+  judged, in the first place where a judgement is used. What may be claimed hangs on it.*
+- **A calculator that is right on every question its author thought of.** It had fifty tests, and "-40 c in f" came to 104. Old contracts from another
+  round caught it. Then the sums were drawn at random and worked out by another program: no wrong number, and four kinds of question it had never
+  understood. *Rule: whatever can be worked out twice is worked out twice, by two programs that share no line.*
+- **The compiler had to carry the voice.** `include_bytes!` with 321 MB of recordings took more than 13 GB, and the build broke twice. An object file with a
+  head of sixty bytes gives them to the linker, and the build needs an eighth of that. *Rule: a large file that is only carried along is no business
+  of the compiler's.*
+- **The answer stood under its own proof.** Five steps were drawn before the number that was asked for, and in a window of the usual height nobody saw it. *Rule:
+  the number first, the way to it after that. And look at the picture in the smallest window.*

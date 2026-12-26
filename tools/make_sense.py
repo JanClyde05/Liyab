@@ -74,7 +74,7 @@ class Network:
 ENCODER = Network('encoder', REPO, REVISION, WEIGHTS_SHA256, TRAINING / 'encoder.delta', ROOT / 'assets' / 'lia-sense.bin',
                   ROOT / 'scratch' / 'sense-source', 'Round 20', steps=False)
 JUDGE = Network('judge', 'cross-encoder/ms-marco-MiniLM-L6-v2', '233902d25c440f23af6f7d6e94d2946bac0bee0a', '821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae',
-                TRAINING / 'judge.delta', ROOT / 'assets' / 'lia-check.bin', ROOT / 'scratch' / 'judge-source', 'Round 21',
+                TRAINING / 'judge.delta', ROOT / 'assets' / 'lia-check.bin', ROOT / 'scratch' / 'judge-source', 'Round 22',
                 steps=True)
 
 

@@ -53,7 +53,7 @@ points = [
     "Why does it say network not found?",
     "How do I reconnect to Wi-Fi when the connection drops?",
 ]
-say = "If the board says the network was not found, the name is wrong or the network is 5 gigahertz only. If it is found and refused, it is the password. A phone's hotspot works well for a test: set it to 2.4 gigahertz. Networks drop now and then, so a program that runs for long joins again by itself."
+say = "If the board says the network was not found, the name is wrong or the network is 5 gigahertz only. If it is found and refused, it is the password. A phone's hotspot works well for a test: set it to 2.4 gigahertz. Networks drop now and then. So let the loop look whether the board is still joined, and when it is not, wait a little and join again, a little longer each time."
 lesson = "joining-wifi"
 manner = "fix"
 see = ["ssid-password", "wifi", "rssi"]

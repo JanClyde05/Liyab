@@ -966,6 +966,18 @@ impl App {
             ui.add_space(6.0);
             widgets::words(ui, &reply.also, theme::body(12.5), theme::TEXT);
         }
+        if !reply.rows.is_empty() {
+            // Round 22: what a chip has, or a calculation: the number first, then the way to it.
+            ui.add_space(8.0);
+            let drawn = crate::table::draw(ui, &reply.rows, &reply.bands, self.settings.reduced_motion);
+            self.places.insert("answer.rows", drawn);
+        }
+        if !reply.wires.is_empty() {
+            // Round 22: each leg of the part with its wire, and the pin it goes to.
+            ui.add_space(8.0);
+            let drawn = crate::wiring::draw(ui, &reply.wires, self.settings.reduced_motion);
+            self.places.insert("answer.wires", drawn);
+        }
         if !reply.pins.is_empty() && self.board.has_pin_map() {
             // The pins she speaks of, lit on the drawing of the board.
             ui.add_space(8.0);
@@ -1743,6 +1755,13 @@ impl App {
                 None => {
                     let (_, words) = trouble.words(after_upload);
                     widgets::words(ui, words, theme::body(12.5), theme::TEXT);
+                    // Round 22: a number without plain words has those of the makers of Rust.
+                    let number = trouble.diagnostic.as_ref().and_then(|error| error.code.as_deref());
+                    if let Some(makers) = number.and_then(liyab_core::explain::of_the_makers) {
+                        ui.add_space(6.0);
+                        ui.label(egui::RichText::new("The makers of Rust say").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
+                        widgets::words(ui, &makers.says, theme::body(12.5), theme::TEXT);
+                    }
                     offer_the_fix(ui);
                 }
             }
@@ -2414,8 +2433,6 @@ impl App {
     }
 }
 
-/// Prefer complete thoughts to a fixed character cut. Each slice borrows from
-/// the original UTF-8 text so there is no second copy to keep in sync.
 /// The page that reports an answer: a new issue on GitHub, its title and text filled in.
 fn report_url(question: &str, board: &str, reply: &liyab_core::tutor::Answer) -> String {
     let short: String = question.chars().take(80).collect();
@@ -2424,6 +2441,9 @@ fn report_url(question: &str, board: &str, reply: &liyab_core::tutor::Answer) ->
     if !reply.also.is_empty() {
         answer.push_str("\n\n");
         answer.push_str(&reply.also);
+    }
+    for row in &reply.rows {
+        answer.push_str(&format!("\n{}: {}", row.name, row.value));
     }
     let answer: String = answer.chars().take(1500).collect();
     let body = format!(
@@ -2449,6 +2469,8 @@ fn percent(text: &str) -> String {
     out
 }
 
+/// Prefer complete thoughts to a fixed character cut. Each slice borrows from
+/// the original UTF-8 text so there is no second copy to keep in sync.
 fn caption_pages(mut text: &str) -> Vec<&str> {
     let mut pieces = Vec::new();
     text = text.trim();

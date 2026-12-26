@@ -14,7 +14,8 @@ Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 20, 22 to 25 Decemb
 - **The teacher.** A large language model read a question and a note together and said whether the note gives the
   thing asked. It graded 125,315 pairs. Its grades were set against 628 graded by hand, so that a grade stands for a
   share that helps. None of this model is in the program: what runs on the student's computer learned from its grades
-  (knowledge distillation).
+  (knowledge distillation). "By hand" is [said more exactly in the handbook](README.md#who-graded-by-hand): one at a time,
+  by the AI assistant that develops Liyab with its author, and not by a person.
 - **The pupil** is a sentence encoder that was taught on the grades, 25,904 graded questions that lie beside a new one
   as neighbors, and a net of 2,961 numbers that weighs 35 signs. It gives the probability that a note helps.
 - **Three replies in place of two:** she says the note, she asks which of up to three is meant, or she says that she
@@ -190,8 +191,9 @@ something else. Expected were 25 to 30 at once, 83 to 87 % of them helping, and 
 
 - The questions are a language model's. How often real students ask what is in the notes is not known. The app keeps
   the questions she had no note for on the student's own computer, and whoever sends them helps most.
-- One person graded by hand, and he wrote the notes. The teacher and the writer of the questions are one model, and
-  may share a taste.
+- One reader graded by hand, and wrote the notes too: the AI assistant that develops Liyab with its author, a language
+  model itself, though not the one that teaches. No person has graded a sample yet. (Until 26 December 2026 this line
+  said "one person". That was wrong.) The teacher and the writer of the questions are one model, and may share a taste.
 - "Helps" means that the note gives the thing that was asked, or its main part. Whether a student learns more from it
   was not measured.
 - The notes on boards other than the ESP32 rest on datasheets. The lines of every note build for an ESP32-C3, a Pico

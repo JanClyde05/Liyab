@@ -101,7 +101,7 @@ points = [
     "How do I keep the beat of a loop exact?",
     "How do I measure jitter?",
 ]
-say = "Jitter is how much the moment of an event moves about from one time to the next. It comes from long handlers, from critical sections, and from tasks that work for long without waiting. A wait added after the work drifts besides, because the work takes time too. A Ticker makes up for that, and hardware such as PWM or DMA keeps the beat without the processor. To measure it, switch a pin at each turn and look with a logic analyser."
+say = "Jitter is how much the moment of an event moves about from one time to the next. It comes from long handlers, from critical sections, and from tasks that work for long without waiting. A wait added after the work drifts besides, because the work takes time too. A Ticker makes up for that, and hardware such as PWM or DMA keeps the beat without the processor. To measure it, switch a pin at each turn and look with a logic analyzer."
 lesson = "lab-critical-duration"
 manner = "time"
 see = ["ticker", "deadline", "oscilloscope"]
@@ -653,8 +653,9 @@ points = [
     "Where do I begin when there are many errors?",
     "Which error should I mend first?",
     "How do I read a long error message?",
+    "What does an error mean?",
 ]
-say = "Begin with the first error and leave the rest: many of the others come from it and go away with it. In that one, read four places. The top line says what is wrong. The arrow gives the file and the line. The marks under the code show the exact spot. And the word help at the bottom often names the cure. Mend that one thing, press Verify again, and look at the new first error."
+say = "An error is the compiler saying why it cannot build your sketch. Begin with the first and leave the rest: many of the others go away with it. The top line says what is wrong, the arrow gives the line, and the word help often names the cure. If that line looks right, see whether a bracket or a semicolon is missing in the one above. Where I know the line that mends it, a button in the card puts it in. Then press Verify again."
 lesson = "lab-diagnostic"
 manner = "fix"
 see = ["errors", "warnings", "did-you-mean"]
@@ -832,7 +833,7 @@ see = ["for-which-processor", "compiler", "attiny"]
 [[note]]
 id = "miri"
 title = "Miri: finding undefined behavior"
-ask = "miri|cargo miri|undefined behavior|undefined behaviour|check unsafe code|ub in rust"
+ask = "miri|cargo miri|undefined behavior|check unsafe code|ub in rust"
 points = [
     "What is Miri?",
     "What is undefined behavior?",
@@ -904,7 +905,7 @@ points = [
     "Can I go through my program line by line on the real chip?",
     "What can I do without a debug probe?",
 ]
-say = "Step through in Liyab runs the program on a board drawn in the window, not on the chip. On the real board there are three ways. Print what you want to know and read it in the Serial tab: that solves most cases. For timing, switch a spare pin and look at it with a logic analyser. And with a debug probe, tools such as probe-rs or GDB stop the chip itself at a line and show its memory."
+say = "Step through in Liyab runs the program on a board drawn in the window, not on the chip. On the real board there are three ways. Print what you want to know and read it in the Serial tab: that solves most cases. For timing, switch a spare pin and look at it with a logic analyzer. And with a debug probe, tools such as probe-rs or GDB stop the chip itself at a line and show its memory."
 lesson = "debug-mode"
 manner = "tool"
 see = ["debugging", "debug-probe", "simulator"]
@@ -2238,8 +2239,9 @@ points = [
     "Which baud rate does the Serial tab of Liyab use?",
     "What does 8N1 mean?",
     "Which baud rate does the Serial tab use?",
+    "Where do I set the baud rate?",
 ]
-say = "The two sides speak at different speeds. The Serial tab of Liyab listens at 115,200 baud, with 8 data bits, no parity and one stop bit, which is written 8N1. So let your program send at that speed. If only the first lines after a reset look strange, that is the loader of the chip: on some boards it speaks at a speed of its own. A chip with USB inside has no such speed at all."
+say = "The two sides speak at different speeds. The Serial tab of Liyab listens at 115,200 baud, the usual speed, with 8 data bits, no parity and one stop bit, which is written 8N1. A sketch that prints with println sends at that speed by itself. A serial port that you open yourself has its speed in its config: give both sides the same. If only the first lines after a reset look strange, that is the loader of the chip. A chip with USB inside has no such speed."
 lesson = "the-serial-monitor"
 manner = "fix"
 see = ["serial", "baud-rates", "uart", "ports"]

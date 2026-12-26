@@ -151,3 +151,49 @@ final	arduino	54563	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74a
 final	arduino	78247	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	arduino	65429	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	arduino	93628	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+# Round 22 (26 December 2026): answers that changed while the notes, the tables and the rules of that round were made, read
+# again with the same rubric. The reader is the AI assistant that develops Liyab, as in every round before, and no person.
+# Asking which note is meant, naming a lesson and stopping are stops. Regression cases, not evidence.
+dev	arduino	25353	89576ed4e349cf1d26508795ccd0b083bbc14481545da1d275a130a3383fb4c3	key	helpful	nyyyy	Pull-up and pull-down
+final	arduino	84016	89576ed4e349cf1d26508795ccd0b083bbc14481545da1d275a130a3383fb4c3	outside	off-target	nyyny	Pull-up and pull-down
+final	arduino	13448	00c3056404a27cfb7ec5057d4bd13af13cad5cfdfb64ab12905e709ed11bc619	outside	off-target	nyyny	The pull-up resistors of I2C
+final	electronics	23645	89576ed4e349cf1d26508795ccd0b083bbc14481545da1d275a130a3383fb4c3	key	off-target	nyyny	Pull-up and pull-down
+final	electronics	1849	00c3056404a27cfb7ec5057d4bd13af13cad5cfdfb64ab12905e709ed11bc619	outside	helpful	nyyyy	The pull-up resistors of I2C
+final	arduino	48424	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	3182	66ae695508d97446f1621b42e0b013b08f16f36265f7ba8fb9db45aaf3329c5a	outside	off-target	nyyny	Frequency and steps of a PWM
+dev	arduino	210	66ae695508d97446f1621b42e0b013b08f16f36265f7ba8fb9db45aaf3329c5a	outside	off-target	nyyny	Frequency and steps of a PWM
+dev	arduino	25609	66ae695508d97446f1621b42e0b013b08f16f36265f7ba8fb9db45aaf3329c5a	outside	off-target	nyyny	Frequency and steps of a PWM
+final	electronics	242293	66ae695508d97446f1621b42e0b013b08f16f36265f7ba8fb9db45aaf3329c5a	outside	helpful	nyyyy	Frequency and steps of a PWM
+final	arduino	5396	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	21850	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	22898	43c810cdcb4ff078e9d897afad1560f3c538cf34818bae6af577f4f9cc72e2f9	outside	off-target	nyyny	Planning a project
+final	arduino	18106	6635341316c1d6068d7663037cc08b6aac262817dde920d1aa7b34c84ef1bc00	outside	helpful	nyyyy	Strange characters in the Serial tab
+dev	electronics	984	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	7348	99419202e2c886e405096d6bc875e4121e7ced0c74afb4e36f456dc7015380b9	key	helpful	nyyyy	Sleep and saving power
+dev	electronics	406925	b33d2f5a9ac6408643d35aaab817d9ca752e156aa2c66c08b8ed0c50ef7f963a	outside	off-target	nyyny	The watchdog
+final	arduino	25945	40282a1b4605a8e6bb7902a0a801e4a0181d5103c78aeabea4eba943dcaf9510	outside	off-target	nyyny	EEPROM module: wires and code
+dev	electronics	69234	7c2d4b1da766a220b89e0b2f4f90abda633be9d985fd27751720da451b3d5e83	outside	helpful	nyyyy	EEPROM and flash
+final	arduino	9055	267bfe842a8b07da4aaf961004dbf0db45a33d64c9fb9aa7a389fbfc81baaef2	outside	helpful	nyyyy	millis in Rust
+final	electronics	43561	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4952	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	17798	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	11048	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	28897	11abbe84e3c82e56fb0020d0af5ab053dafe3a8d437409f26cd25703731462c8	outside	helpful	nyyyy	Which resistors for a divider?
+final	arduino	35103	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	18885	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	29701	1eb3d6abba4a690fbc1be4fe4d108f42f26c08d908df120a9d8720eda617d1a0	outside	helpful	nyyyy	Wiring: WS2812 strip
+dev	arduino	18163	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	443563	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	84500	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	40341	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	16767	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	3270	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	5106	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	38352	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	122926	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	stackoverflow	45135949	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	stackoverflow	71313553	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	78183	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	54563	3a43873c22d9db24b05a1182e0b98fa90457acc226fa95a75e5f667f4e4a340e	outside	helpful	nyyyy	Which pins for I2C and SPI?
+final	arduino	65429	6787fb15266aaf738cebc234b885848a82bb185cd0d92c2b2869ced8a3570bc5	outside	helpful	nyyyy	Sending and reading a remote
+final	arduino	93628	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet

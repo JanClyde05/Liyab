@@ -1,0 +1,2917 @@
+# Projects: what a student wants to make, with its wires and a whole small program.
+#
+# Round 22, 26 December 2026. "How do I make a fish feeder?" Of 190 such questions she answered 23, and "how do I make a
+# scale" with the note on bringing a number to another range. The notes speak of parts and of words of the language, and
+# a project is neither. Here each one has the parts it is made of, how they are wired together (no two of them share a
+# pin), what to build first and what goes wrong, and a program that does the smallest whole thing.
+#
+#   name, also, legs, say, lines, example, lesson, see     as in wires.toml
+#   parts    the parts it is made of, by their names in wires.toml: each is a button under the answer
+#
+# A project without lines is one that a small chip should not do alone, or that wants a crate: `say` tells which.
+# `liyab-check recipes` builds the lines of every project for a board. They have not been run with the parts.
+
+[[project]]
+name = "robot"
+also = "robot car|car robot|smart car|two wheel robot|wheeled robot|moving robot|robot with wheels|simple robot|smart robot|car|toy car"
+legs = [
+    "driver IN1: PIN_A",
+    "driver IN2: PIN_B",
+    "driver IN3: PIN_C",
+    "driver IN4: PIN_D",
+    "driver GND: GND, with the minus of the battery",
+    "driver 12V: to the plus of the battery",
+    "driver OUT1 and OUT2: to the left motor",
+    "driver OUT3 and OUT4: to the right motor",
+]
+say = "Two motors, a driver board and a battery make a robot that drives. Lift it off the table and let one wheel turn first, then both. It turns when one wheel stands still. When it drives, give it eyes: a distance sensor, or two that look at a line on the floor."
+lines = '''
+let mut left = [PIN_A, PIN_B].map(|number| board.output(number));
+let mut right = [PIN_C, PIN_D].map(|number| board.output(number));
+loop {
+    left[0].high();  // forwards
+    right[0].high();
+    wait_ms(2000);
+    right[0].low();  // one wheel stands still, and it turns
+    wait_ms(600);
+    left[0].low();
+    wait_ms(1000);
+}
+'''
+lesson = "a-dc-motor"
+parts = ["L298N", "DC motor", "HC-SR04"]
+see = ["robot-turns", "how-avoid-wall", "robot-still"]
+
+[[project]]
+name = "obstacle avoiding robot"
+also = "obstacle avoidance robot|obstacle avoiding car|robot that avoids walls|robot that avoids obstacles|wall avoiding robot|self driving car|autonomous car|autonomous robot"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "driver IN1: PIN_C, for the left motor",
+    "driver IN3: PIN_D, for the right motor",
+    "driver IN2 and IN4: GND",
+    "driver GND: GND, with the minus of the battery",
+    "driver 12V: to the plus of the battery",
+]
+say = "It looks ahead with sound and turns when something is near. Make the wheels drive first, then print the distance, and join the two last. If it still hits things, it looks too seldom: keep every wait short."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut left = board.output(PIN_C);
+let mut right = board.output(PIN_D);
+loop {
+    let is_close = sonar.distance_cm().is_some_and(|distance| distance < 25);
+    left.high();
+    right.set(!is_close);  // near a wall one wheel stands still, and it turns
+    wait_ms(if is_close { 400 } else { 60 });
+}
+'''
+lesson = "a-dc-motor"
+parts = ["HC-SR04", "L298N", "DC motor"]
+see = ["how-avoid-wall", "robot-turns"]
+
+[[project]]
+name = "line follower robot"
+also = "line following robot|line follower|line follower car|line tracking robot|line tracer|line tracing robot"
+legs = [
+    "left sensor DO: PIN_A",
+    "right sensor DO: PIN_B",
+    "sensors VCC: 3V3",
+    "sensors GND: GND",
+    "driver IN1: PIN_C, for the left motor",
+    "driver IN3: PIN_D, for the right motor",
+    "driver IN2 and IN4: GND",
+    "driver GND: GND, with the minus of the battery",
+    "driver 12V: to the plus of the battery",
+]
+say = "Two sensors look down, one on each side of the line. When one of them sees the line, the wheel on that side waits until it has turned back. Set the screw of each sensor over your own floor first, and drive slowly."
+lines = '''
+let left_eye = board.input(PIN_A);
+let right_eye = board.input(PIN_B);
+let mut left = board.output(PIN_C);
+let mut right = board.output(PIN_D);
+loop {
+    // Black gives high. The wheel on that side waits.
+    left.set(left_eye.is_low());
+    right.set(right_eye.is_low());
+    wait_ms(2);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["line sensor", "L298N", "DC motor"]
+see = ["line-follower", "robot-turns"]
+
+[[project]]
+name = "robot arm"
+also = "robotic arm|mechanical arm|servo arm|robot hand|robotic hand|gripper"
+legs = [
+    "shoulder orange: PIN_A",
+    "shoulder red: 5V",
+    "shoulder brown: GND",
+    "elbow orange: PIN_B",
+    "elbow red: 5V",
+    "elbow brown: GND",
+    "knob one middle: ANALOG",
+    "knob two middle: ANALOG_B",
+    "knobs outer legs: 3V3, and the other one to GND",
+]
+say = "A robot arm is one servo for each joint. Begin with two servos and two knobs, so that your hand moves the arm and you see what it can carry. Servos take a lot of current, so give them a supply of 5 volts of their own and join the grounds."
+lines = '''
+let mut shoulder = Servo::new(PIN_A);
+let mut elbow = Servo::new(PIN_B);
+let mut knob_one = board.analog(ANALOG);
+let mut knob_two = board.analog(ANALOG_B);
+loop {
+    let one = scale(knob_one.kilo() as i32, (0, 1000), (0, 180));
+    let two = scale(knob_two.kilo() as i32, (0, 1000), (0, 180));
+    shoulder.turn_to(one as u32, 20);
+    elbow.turn_to(two as u32, 20);
+}
+'''
+lesson = "a-servo"
+parts = ["servo", "potentiometer", "PCA9685"]
+see = ["arm-servos", "how-two-servos", "motor-upsets"]
+
+[[project]]
+name = "drone"
+also = "quadcopter|quadrotor|multicopter|flight controller|flying robot|plane|rc plane|airplane"
+legs = [
+    "motion sensor SDA: SDA",
+    "motion sensor SCL: SCL",
+    "motion sensor VCC: 3V3",
+    "motion sensor GND: GND",
+]
+say = "A drone is the hardest of them all: it falls when one sum comes a hundredth of a second late. So people take a finished flight controller, and program what it carries. To learn how it holds itself, build a robot that balances on two wheels. It fails on the floor and not in the air."
+lines = '''
+// The first step of every drone: which way is up?
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Mpu6050::new(&bus);
+loop {
+    if let Some(motion) = sensor.read() {
+        println!("x={} y={} z={}", motion.pull[0], motion.pull[1], motion.pull[2]);
+    }
+    wait_ms(50);
+}
+'''
+lesson = "mpu6050"
+parts = ["MPU6050", "brushless motor"]
+see = ["balancing-robot"]
+
+[[project]]
+name = "remote controlled car"
+also = "rc car|wifi car|bluetooth car|wifi robot|bluetooth robot|remote control car|phone controlled car|wifi controlled car|bluetooth controlled car|wifi controlled robot|remote controlled robot|esp32 car"
+legs = [
+    "driver IN1: PIN_A",
+    "driver IN2: PIN_B",
+    "driver IN3: PIN_C",
+    "driver IN4: PIN_D",
+    "driver GND: GND, with the minus of the battery",
+    "driver 12V: to the plus of the battery",
+    "driver OUT1 and OUT2: to the left motor",
+    "driver OUT3 and OUT4: to the right motor",
+]
+say = "Build the car that drives by itself first. Then let the board make a web page with four buttons, and each press on your phone sets the motors. The example with a light and a web page has all of that: put your four outputs in the place of its light. An ESP32 can do it, a Pico without Wi-Fi cannot."
+lines = '''
+let mut left = [PIN_A, PIN_B].map(|number| board.output(number));
+let mut right = [PIN_C, PIN_D].map(|number| board.output(number));
+loop {
+    // From the serial monitor first: go, left, right or stop. The web page comes after that.
+    if let Some(line) = heard() {
+        let is_go = line.is("go");
+        left[0].set(is_go || line.is("right"));
+        right[0].set(is_go || line.is("left"));
+    }
+    wait_ms(10);
+}
+'''
+example = "web-led"
+lesson = "a-dc-motor"
+parts = ["L298N", "DC motor"]
+see = ["robot-turns", "web-server"]
+
+[[project]]
+name = "fire fighting robot"
+also = "firefighting robot|fire extinguisher robot|fire robot"
+legs = [
+    "flame sensor DO: PIN_A",
+    "flame sensor VCC: 3V3",
+    "flame sensor GND: GND",
+    "pump relay IN: PIN_B",
+    "driver IN1: PIN_C, for the left motor",
+    "driver IN3: PIN_D, for the right motor",
+    "driver GND: GND, with the minus of the battery",
+    "driver 12V: to the plus of the battery",
+]
+say = "It drives, looks for a flame, stops in front of it and pumps. Test each of the three alone: the wheels, the flame sensor with a lighter from afar, and the pump with water. Keep the water away from the board, and never leave a flame alone."
+lines = '''
+let flame = board.input(PIN_A);
+let mut pump = board.output(PIN_B);
+let mut left = board.output(PIN_C);
+let mut right = board.output(PIN_D);
+loop {
+    let sees_fire = flame.is_low();
+    left.set(!sees_fire);
+    right.set(!sees_fire);
+    pump.set(sees_fire);
+    wait_ms(20);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["flame sensor", "relay module", "L298N"]
+see = ["robot-turns", "how-switch-on"]
+
+[[project]]
+name = "radar"
+also = "ultrasonic radar|radar system|sonar radar|mini radar"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "servo orange: PIN_C",
+    "servo red: 5V",
+    "servo brown: GND",
+]
+say = "A servo turns the distance sensor from side to side, and for each angle you get one distance. Fix the sensor on the arm of the servo with a cable that is long enough to turn. The two numbers in each line can be drawn by a program on the computer."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut servo = Servo::new(PIN_C);
+loop {
+    for angle in (0..=180).step_by(5) {
+        servo.turn_to(angle, 60);
+        if let Some(distance) = sonar.distance_cm() {
+            println!("{},{}", angle, distance);
+        }
+    }
+    servo.turn_to(0, 700);  // and back again
+}
+'''
+lesson = "distance-by-sound"
+parts = ["HC-SR04", "servo"]
+see = ["how-servo-sweep", "how-distance"]
+
+[[project]]
+name = "smart trash can"
+also = "smart trash bin|automatic trash can|automatic trash bin|smart dustbin|automatic dustbin|smart bin|touchless trash can|smart garbage bin|garbage bin"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "servo orange: PIN_C",
+    "servo red: 5V",
+    "servo brown: GND",
+]
+say = "A distance sensor sees the hand, and a servo lifts the lid. Fix the servo so that its arm pushes the lid from below. Let the lid stay open for three seconds, and close it slowly, or it frightens people."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut lid = Servo::new(PIN_C);
+loop {
+    let hand_is_near = sonar.distance_cm().is_some_and(|distance| distance < 20);
+    if hand_is_near {
+        lid.turn_to(90, 500);
+        wait_ms(3000);
+        lid.turn_to(0, 500);
+    }
+    wait_ms(100);
+}
+'''
+lesson = "a-servo"
+parts = ["HC-SR04", "servo"]
+see = ["how-distance", "motor-upsets"]
+
+[[project]]
+name = "automatic gate"
+also = "automatic door|automatic door opener|barrier gate|parking gate|toll gate|railway gate|railway crossing|gate opener|garage door opener|boom gate|parking barrier|barrier"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "servo orange: PIN_C",
+    "servo red: 5V",
+    "servo brown: GND",
+]
+say = "A sensor sees who comes, and a servo or a motor opens. Close only when nobody stands in the way any more: that is the difference between a toy and a gate. For a real door, take a finished opener and give it only the press of its button, through a relay."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut gate = Servo::new(PIN_C);
+let mut seen_at = 0;
+let mut is_open = false;
+loop {
+    if sonar.distance_cm().is_some_and(|distance| distance < 40) {
+        seen_at = milsec();
+        if !is_open {
+            gate.turn_to(90, 700);
+            is_open = true;
+        }
+    } else if is_open && milsec() - seen_at > 4000 {
+        // Nobody has stood there for four seconds.
+        gate.turn_to(0, 700);
+        is_open = false;
+    }
+    wait_ms(60);
+}
+'''
+lesson = "a-servo"
+parts = ["HC-SR04", "servo", "relay module"]
+see = ["how-distance", "how-motion-light"]
+
+[[project]]
+name = "pet feeder"
+also = "fish feeder|cat feeder|dog feeder|automatic feeder|automatic pet feeder|automatic fish feeder|chicken feeder|food dispenser"
+legs = [
+    "flap orange: PIN_A",
+    "flap red: 5V",
+    "flap brown: GND",
+    "clock VCC: 3V3",
+    "clock GND: GND",
+    "clock SDA: SDA",
+    "clock SCL: SCL",
+]
+say = "A servo opens a flap for a moment, and a clock says when. Build the flap first and find out how long it must stay open for one meal. Then add the clock, and remember the hour of the last meal, or it feeds for the whole hour."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut flap = Servo::new(PIN_A);
+let mut fed = false;  // in this hour
+loop {
+    if let Some(time) = clock.time() {
+        let is_meal = time.hour == 8 || time.hour == 17;
+        if is_meal && !fed {
+            flap.turn_to(90, 800);
+            flap.turn_to(0, 800);
+        }
+        fed = is_meal;
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-real-time-clock"
+parts = ["servo", "DS3231"]
+see = ["how-at-a-time", "how-servo-limits"]
+
+[[project]]
+name = "medicine reminder"
+also = "pill reminder|pill dispenser|medicine box|medicine dispenser|smart medicine box|pill box|medication reminder"
+legs = [
+    "clock VCC: 3V3",
+    "clock GND: GND",
+    "clock SDA: SDA",
+    "clock SCL: SCL",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A clock, a buzzer and a button: at each time it beeps until somebody presses. Keep the times in a list, so that one line adds another. Anybody's health hangs on it, so test it for a week beside the old way before you trust it."
+lines = '''
+const TIMES: [(u8, u8); 3] = [(8, 0), (13, 0), (20, 30)];
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut buzzer = Buzzer::new(PIN_A);
+let mut taken = false;  // in this minute
+loop {
+    if let Some(time) = clock.time() {
+        let is_time = TIMES.contains(&(time.hour, time.minute));
+        if is_time && !taken {
+            println!("time for the medicine");
+            while !board.button.was_pressed() {
+                buzzer.tone(1500, 100);
+                wait_ms(20);
+            }
+        }
+        taken = is_time;
+    }
+    wait_ms(500);
+}
+'''
+lesson = "a-real-time-clock"
+parts = ["DS3231", "buzzer", "servo"]
+see = ["how-at-a-time", "how-alarm"]
+
+[[project]]
+name = "school bell"
+also = "automatic school bell|class bell|bell schedule|automatic bell"
+legs = [
+    "clock VCC: 3V3",
+    "clock GND: GND",
+    "clock SDA: SDA",
+    "clock SCL: SCL",
+    "relay IN: PIN_A",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "It is a clock with a list of times, and a relay that rings the bell. Try it with a buzzer first. The bell of a school hangs on the mains, and the last wire of it belongs to an electrician."
+lines = '''
+const TIMES: [(u8, u8); 4] = [(7, 30), (9, 30), (12, 0), (16, 0)];
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut bell = board.output(PIN_A);
+loop {
+    if let Some(time) = clock.time() {
+        if time.second == 0 && TIMES.contains(&(time.hour, time.minute)) {
+            bell.high();
+            wait_ms(5000);
+            bell.low();
+        }
+    }
+    wait_ms(300);
+}
+'''
+lesson = "a-real-time-clock"
+parts = ["DS3231", "relay module"]
+see = ["how-at-a-time", "set-the-clock", "safe-to-touch"]
+
+[[project]]
+name = "solar tracker"
+also = "sun tracker|solar tracking system|solar panel tracker|sunflower"
+legs = [
+    "left LDR: ANALOG, and its other leg to 3V3",
+    "right LDR: ANALOG_B, and its other leg to 3V3",
+    "two 10k resistors: GND, each from one of the two pins",
+    "servo orange: PIN_A",
+    "servo red: 5V",
+    "servo brown: GND",
+]
+say = "Two light sensors stand side by side with a small wall between them. When the sun is not straight ahead, one of them lies in the shade, and the servo turns to the brighter side until both see the same. Go in small steps, and leave it alone when the difference is small."
+lines = '''
+let mut left = board.analog(ANALOG);
+let mut right = board.analog(ANALOG_B);
+let mut servo = Servo::new(PIN_A);
+let mut angle = 90i32;
+loop {
+    let difference = left.kilo() as i32 - right.kilo() as i32;
+    if difference.abs() > 50 {
+        angle = (angle + difference.signum()).clamp(20, 160);
+    }
+    servo.turn_to(angle as u32, 100);
+}
+'''
+lesson = "a-light-sensor"
+parts = ["LDR", "servo", "solar panel"]
+see = ["ldr", "how-servo-limits"]
+
+[[project]]
+name = "night light"
+also = "automatic night light|automatic street light|street light|smart street light|street lamp|automatic lamp|automatic light|darkness detector|light sensitive lamp"
+legs = [
+    "LDR: ANALOG, and its other leg to 3V3",
+    "10k resistor: GND, its other end to ANALOG",
+    "LED long leg: PIN_A, through 330 ohms",
+    "LED short leg: GND",
+]
+say = "A light sensor feels how dark it is, and a lamp comes on. Take two limits and not one: on below the first, off above the second, or it flickers at dusk. And turn the sensor away from the lamp, for it must not see its own light."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+let mut lamp = Light::at(PIN_A);
+loop {
+    let brightness = sensor.kilo();
+    println!("light={}", brightness);
+    if brightness < 300 {
+        lamp.on();
+    } else if brightness > 450 {
+        lamp.off();
+    }
+    wait_ms(500);
+}
+'''
+example = "kit-night-light"
+lesson = "a-light-sensor"
+parts = ["LDR", "LED", "relay module"]
+see = ["how-threshold", "ldr"]
+
+[[project]]
+name = "mood lamp"
+also = "rainbow lamp|color changing lamp|color lamp|rgb lamp|lava lamp|ambient light|night lamp|bedside lamp|led lamp"
+say = "Take a board with a colored light, or a strip of them behind white paper. The program goes through a list of colors, and the button takes the next one. Colors look best when they are not at full strength, and slow changes look better than quick ones."
+lines = '''
+const COLORS: [(u8, u8, u8); 5] = [(120, 40, 0), (90, 0, 60), (0, 30, 100), (0, 80, 40), (90, 70, 30)];
+let mut at = 0;
+loop {
+    let (red, green, blue) = COLORS[at];
+    board.led.color(red, green, blue);
+    if board.button.was_pressed() {
+        at = (at + 1) % COLORS.len();
+    }
+    wait_ms(10);
+}
+'''
+example = "kit-colors"
+lesson = "the-light"
+parts = ["WS2812 strip", "RGB LED"]
+see = ["how-rainbow", "how-color", "strip-wiring"]
+
+[[project]]
+name = "dimmer"
+also = "light dimmer|led dimmer|lamp dimmer|brightness controller|led brightness control"
+legs = [
+    "knob middle leg: ANALOG",
+    "knob outer legs: 3V3, and the other one to GND",
+    "LED long leg: PIN_A, through 330 ohms",
+    "LED short leg: GND",
+]
+say = "A lamp that is on for a part of each hundredth of a second looks darker, and the eye sees no flicker. A knob says how large that part is. This is for LEDs and lamps of 5 or 12 volts behind a MOSFET. A lamp on the mains wants a finished dimmer."
+lines = '''
+let mut knob = board.analog(ANALOG);
+let mut lamp = board.output(PIN_A);
+loop {
+    // From 0 to 10,000 microseconds of each hundredth of a second.
+    let on_us = knob.kilo() * 10;
+    lamp.high();
+    wait_us(on_us);
+    lamp.low();
+    wait_us(10_000 - on_us);
+}
+'''
+lesson = "fading-an-led"
+parts = ["potentiometer", "LED", "MOSFET"]
+see = ["how-fade", "pwm"]
+
+[[project]]
+name = "smart home"
+also = "home automation|home automation system|smart house|smart home system|iot home|smart room|smart home project"
+legs = [
+    "relay IN: PIN_A",
+    "relay VCC: 5V",
+    "relay GND: GND",
+    "motion sensor OUT: PIN_B",
+    "motion sensor VCC: 5V",
+    "motion sensor GND: GND",
+]
+say = "Begin with one thing that you switch and one that you measure, and make both work without the network. Then let the board join your Wi-Fi and speak MQTT, and a program such as Home Assistant shows and switches everything from the phone. Leave the mains to finished relays in a closed box."
+lines = '''
+// The part without the network: a light that follows the motion, and the button.
+let mut relay = board.output(PIN_A);
+let motion = board.input(PIN_B);
+let mut seen_at = 0;
+loop {
+    if motion.is_high() || board.button.is_pressed() {
+        seen_at = milsec();
+        relay.high();
+    } else if milsec() - seen_at > 60_000 {
+        relay.low();
+    }
+    wait_ms(50);
+}
+'''
+example = "mqtt-light"
+lesson = "a-relay"
+parts = ["relay module", "PIR sensor", "DHT22"]
+see = ["home-assistant", "mqtt", "safe-to-touch"]
+
+[[project]]
+name = "thermostat"
+also = "incubator|egg incubator|temperature controller|temperature control system|heater controller|temperature regulator|yogurt maker|aquarium heater|water heater controller"
+legs = [
+    "probe yellow: PIN_A, with 4,700 ohms to 3V3",
+    "probe red: 3V3",
+    "probe black: GND",
+    "relay IN: PIN_B",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "A probe measures, and a relay switches the heat. Leave half a degree between on and off, so that the relay rests. When no reading comes, switch the heat off: that line is the most important one. And put a fuse that melts from heat beside the heater, for a program can hang."
+lines = '''
+const WANTED: i32 = 375;  // tenths of a degree: 37.5
+let mut probe = Ds18b20::new(PIN_A);
+let mut heat = board.output(PIN_B);
+loop {
+    match probe.read() {
+        Some(Tenths(now)) => {
+            println!("{}.{} C", now / 10, now % 10);
+            if now < WANTED - 2 {
+                heat.high();
+            } else if now > WANTED + 2 {
+                heat.low();
+            }
+        }
+        None => heat.low(),  // no reading, no heat
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "one-wire"
+parts = ["DS18B20", "relay module", "heating pad"]
+see = ["hold-temperature", "how-threshold"]
+
+[[project]]
+name = "smart fan"
+also = "fan controller|automatic fan|temperature controlled fan|temperature fan|cooling system|fan speed controller"
+legs = [
+    "sensor DATA: PIN_A",
+    "sensor +: 3V3",
+    "sensor -: GND",
+    "gate of the MOSFET: PIN_B, with 10,000 ohms to GND",
+    "source: GND, with the minus of the fan supply",
+    "drain: to the minus of the fan",
+    "plus of the fan: to the plus of its supply, with a diode across the fan",
+]
+say = "A sensor measures how warm it is, and above a limit the fan runs. Let it stop one degree lower than it starts, or it goes on and off all day. A small fan hangs on a MOSFET with a diode across it, and one for the wall on a finished relay box."
+lines = '''
+let mut sensor = Dht::dht22(PIN_A);
+let mut fan = board.output(PIN_B);
+loop {
+    wait_ms(2000);
+    if let Some(climate) = sensor.read() {
+        let Tenths(now) = climate.temperature;
+        println!("{} C", climate.temperature);
+        if now > 280 {
+            fan.high();
+        } else if now < 270 {
+            fan.low();
+        }
+    }
+}
+'''
+lesson = "a-dht22"
+parts = ["DHT22", "DC motor", "MOSFET"]
+see = ["how-fan-when-hot", "how-threshold"]
+
+[[project]]
+name = "plant watering system"
+also = "automatic plant watering|automatic watering system|plant waterer|irrigation system|automatic irrigation system|smart irrigation system|smart irrigation|self watering plant|auto watering system|watering system|water pump system"
+legs = [
+    "probe AOUT: ANALOG",
+    "probe VCC: 3V3",
+    "probe GND: GND",
+    "pump relay IN: PIN_A",
+    "pump relay VCC: 5V",
+    "pump relay GND: GND",
+    "pump: to its own supply, through the relay",
+]
+say = "A probe in the soil, a small pump and a relay. First read the probe in dry air and in water, and write both numbers into the program. Then water for two seconds only and wait ten minutes, for water needs time to sink in. A tank that is empty ruins the pump."
+lines = '''
+const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);
+let mut pump = board.output(PIN_A);
+loop {
+    let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));
+    println!("wet={}", percent);
+    if percent < 30 {
+        pump.high();
+        wait_ms(2000);
+        pump.low();
+    }
+    wait_ms(10 * 60 * 1000);
+}
+'''
+lesson = "soil-moisture"
+parts = ["soil moisture sensor", "relay module", "MOSFET"]
+see = ["how-water-when-dry", "soil-calibrate"]
+
+[[project]]
+name = "plant monitor"
+also = "plant watcher|soil monitor|soil moisture monitor|talking plant|plant that asks for water|moisture meter"
+legs = [
+    "probe AOUT: ANALOG",
+    "probe VCC: 3V3",
+    "probe GND: GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A probe in the soil, and a buzzer that asks for water. It needs no pump and no tank, so it is the better first project of the two. Read the probe in dry air and in water first, and put both numbers in."
+lines = '''
+const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_A);
+loop {
+    let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));
+    println!("wet={}", percent);
+    board.led.set(percent < 25);
+    if percent < 25 {
+        buzzer.beep();
+    }
+    wait_ms(5000);
+}
+'''
+example = "kit-plant-watcher"
+lesson = "soil-moisture"
+parts = ["soil moisture sensor", "buzzer"]
+see = ["soil-calibrate", "how-water-when-dry"]
+
+[[project]]
+name = "greenhouse"
+also = "smart greenhouse|greenhouse monitor|greenhouse controller|smart garden|garden automation|smart farm|smart farming|smart agriculture|indoor garden"
+legs = [
+    "air sensor DATA: PIN_A",
+    "air sensor +: 3V3",
+    "air sensor -: GND",
+    "probe AOUT: ANALOG",
+    "probe VCC: 3V3",
+    "probe GND: GND",
+    "pump relay IN: PIN_B",
+    "fan relay IN: PIN_C",
+    "relays VCC: 5V",
+    "relays GND: GND",
+]
+say = "It is three small projects in one box: the air, the soil and what you switch. Make each of them alone, and then let one loop look at all of them in turn. Write a line every few seconds with every value and its name, and you can watch the day in the plotter."
+lines = '''
+let mut air = Dht::dht22(PIN_A);
+let mut soil = board.analog(ANALOG);
+let mut pump = board.output(PIN_B);
+let mut fan = board.output(PIN_C);
+let mut water = Every::ms(10 * 60 * 1000);
+loop {
+    wait_ms(2000);
+    let wet = scale(soil.milVolts() as i32, (2400, 1000), (0, 100));
+    if let Some(climate) = air.read() {
+        let Tenths(warm) = climate.temperature;
+        println!("warm={} damp={} wet={}", climate.temperature, climate.humidity, wet);
+        fan.set(warm > 300);
+    }
+    if water.is_due() && wet < 30 {
+        pump.high();
+        wait_ms(2000);
+        pump.low();
+    }
+}
+'''
+lesson = "soil-moisture"
+parts = ["DHT22", "soil moisture sensor", "relay module"]
+see = ["how-water-when-dry", "how-fan-when-hot", "plotter"]
+
+[[project]]
+name = "hydroponics system"
+also = "hydroponics|hydroponic system|aquaponics|smart aquarium|aquarium monitor|fish tank monitor|water quality monitor|water quality monitoring system"
+legs = [
+    "pH board PO: ANALOG, through two equal resistors",
+    "pH board V+: 5V",
+    "pH board G: GND",
+    "TDS board A: ANALOG_B",
+    "TDS board +: 3V3",
+    "TDS board -: GND",
+]
+say = "Measure the water first and change it later. The pH says how sour it is, and the TDS how much is dissolved in it. Both probes drift, so test them every week in the liquids that come with them. Read them one after the other, for in one tank they disturb each other."
+lines = '''
+// Hold the pH probe in the liquids of pH 7 and pH 4, and write what you read here.
+const AT_7: i32 = 1250;
+const AT_4: i32 = 1520;
+let mut ph = board.analog(ANALOG);
+let mut tds = board.analog(ANALOG_B);
+loop {
+    let tenths = 70 - (ph.milVolts() as i32 - AT_7) * 30 / (AT_4 - AT_7);
+    let volts = tds.milVolts() as f32 / 1000.0;
+    let ppm = ((133.42 * volts - 255.86) * volts + 857.39) * volts * 0.5;
+    println!("ph={}.{} ppm={}", tenths / 10, tenths % 10, ppm as u32);
+    wait_ms(2000);
+}
+'''
+lesson = "measuring-a-voltage"
+parts = ["pH sensor", "TDS sensor", "DS18B20"]
+see = ["ph-sensor", "liquid-temperature"]
+
+[[project]]
+name = "burglar alarm"
+also = "security alarm|security system|home security system|motion alarm|intruder alarm|alarm system|house alarm|anti theft alarm|anti theft system|theft alarm|motion detector alarm"
+legs = [
+    "motion sensor OUT: PIN_A",
+    "motion sensor VCC: 5V",
+    "motion sensor GND: GND",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "A motion sensor sees somebody warm, and a buzzer goes on until the button is pressed. Give the sensor a minute after power before it counts, or it wakes the house for nothing. A magnet switch on the door is more certain than motion: put it in the place of the sensor or beside it."
+lines = '''
+let motion = board.input(PIN_A);
+let mut buzzer = Buzzer::new(PIN_B);
+println!("one minute until the sensor is ready");
+wait_ms(60_000);
+loop {
+    if motion.is_high() {
+        println!("somebody is there");
+        while !board.button.was_pressed() {
+            buzzer.tone(1800, 150);
+            buzzer.tone(1200, 150);
+        }
+    }
+    wait_ms(50);
+}
+'''
+lesson = "a-motion-sensor"
+parts = ["PIR sensor", "buzzer", "reed switch"]
+see = ["pir", "how-alarm", "door-sensor"]
+
+[[project]]
+name = "laser alarm"
+also = "laser security system|laser tripwire|laser security alarm|laser trip wire|laser beam alarm"
+legs = [
+    "laser S: PIN_A",
+    "laser -: GND",
+    "LDR: ANALOG, and its other leg to 3V3",
+    "10k resistor: GND, its other end to ANALOG",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "A laser shines across the door onto a light sensor. Whoever walks through it makes the sensor dark for a moment, and the alarm stays on. Put the sensor at the end of a short dark tube, so that the light of the room does not reach it. Never let the beam pass at the height of eyes."
+lines = '''
+let mut laser = board.output(PIN_A);
+let mut buzzer = Buzzer::new(PIN_B);
+let mut sensor = board.analog(ANALOG);
+laser.high();
+wait_ms(500);
+let lit = sensor.kilo();  // with the beam on it
+loop {
+    if sensor.kilo() < lit / 2 {
+        println!("somebody crossed the beam");
+        while !board.button.was_pressed() {
+            buzzer.tone(2000, 200);
+            wait_ms(50);
+        }
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-light-sensor"
+parts = ["laser module", "LDR", "buzzer"]
+see = ["ldr", "how-alarm"]
+
+[[project]]
+name = "fire alarm"
+also = "fire detector|smoke detector|smoke alarm|gas leak detector|gas detector|gas leakage detector|gas alarm|lpg detector|fire and smoke detector|gas leak alarm|fire alarm system"
+legs = [
+    "gas sensor AO: ANALOG, through 1,000 ohms, and 2,000 from the pin to GND",
+    "gas sensor VCC: 5V",
+    "gas sensor GND: GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A gas sensor sees that the air has changed, and a buzzer tells it. Its heater needs some minutes before the numbers rest, and its 5 volts need a divider before the pin. This is for learning: for the room where you sleep, buy a tested smoke detector."
+lines = '''
+let mut gas = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_A);
+println!("warming up");
+wait_ms(60_000);
+let clean = gas.milVolts();
+loop {
+    let now = gas.milVolts();
+    println!("gas={}", now);
+    if now > clean + 300 {
+        buzzer.tone(2500, 400);
+    }
+    wait_ms(200);
+}
+'''
+lesson = "a-gas-sensor"
+parts = ["gas sensor", "flame sensor", "buzzer"]
+see = ["smoke", "air-quality", "how-alarm"]
+
+[[project]]
+name = "water level monitor"
+also = "water level indicator|water tank monitor|tank level monitor|water level detector|water tank level indicator|tank monitor|water level sensor system|water level alarm|water level controller"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "buzzer +: PIN_C",
+    "buzzer -: GND",
+]
+say = "Look from above: a distance sensor under the lid measures down to the water, and nothing of it gets wet. An empty tank is far and a full one near, so write both distances into the program. Take the kind of sensor that is made for wet places, with the cable and the round eye."
+lines = '''
+const EMPTY: i32 = 100;  // centimeters from the sensor to the bottom
+const FULL: i32 = 20;  // and to the water when it is full
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut buzzer = Buzzer::new(PIN_C);
+loop {
+    if let Some(distance) = sonar.distance_cm() {
+        let percent = scale(distance as i32, (EMPTY, FULL), (0, 100));
+        println!("water={}", percent);
+        if percent < 10 || percent > 95 {
+            buzzer.beep();
+        }
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "distance-by-sound"
+parts = ["HC-SR04", "water level sensor", "buzzer"]
+see = ["how-distance", "how-scale"]
+
+[[project]]
+name = "flood detector"
+also = "rain alarm|rain detector|water leak detector|leak detector|flood alarm|flood warning system|rain detection system|water detector|flood monitoring system"
+legs = [
+    "plate AO: ANALOG",
+    "plate VCC: PIN_A, high only while it measures",
+    "plate GND: GND",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "A plate with bare lines lies where the water comes first, and its voltage falls when it is wet. Give it power only while you measure, or its lines rust away within weeks. To be warned from afar, let the board join Wi-Fi and send a message."
+lines = '''
+let mut power = board.output(PIN_A);
+let mut plate = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_B);
+loop {
+    power.high();
+    wait_ms(10);
+    let is_wet = plate.kilo() < 600;  // dry is close to 1000
+    power.low();
+    if is_wet {
+        println!("water!");
+        buzzer.tone(2000, 500);
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["rain sensor", "water level sensor", "buzzer"]
+see = ["threshold-modules", "how-alarm"]
+
+[[project]]
+name = "earthquake detector"
+also = "earthquake alarm|seismograph|seismometer|earthquake sensor|vibration detector|shake detector|earthquake monitoring system"
+legs = [
+    "motion sensor SDA: SDA",
+    "motion sensor SCL: SCL",
+    "motion sensor VCC: 3V3",
+    "motion sensor GND: GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A motion sensor feels the pull of the earth, and a quake shakes it. Remember what it reads at rest, and add up how far each axis is from that. Screw it to the wall and not to the table, or everybody who walks by is an earthquake. A real warning comes from many stations and not from one."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Mpu6050::new(&bus);
+let mut buzzer = Buzzer::new(PIN_A);
+let rest = sensor.read().map_or([0, 0, 1000], |motion| motion.pull);
+loop {
+    if let Some(motion) = sensor.read() {
+        let shake: i32 = (0..3).map(|axis| (motion.pull[axis] - rest[axis]).abs()).sum();
+        println!("shake={}", shake);
+        if shake > 150 {
+            buzzer.tone(2000, 300);
+        }
+    }
+    wait_ms(20);
+}
+'''
+lesson = "mpu6050"
+parts = ["MPU6050", "buzzer", "vibration sensor"]
+see = ["how-threshold", "plotter"]
+
+[[project]]
+name = "fall detector"
+also = "fall detection|fall detection system|fall detection device|elderly fall detector|accident detector|accident detection system|crash detector"
+legs = [
+    "motion sensor SDA: SDA",
+    "motion sensor SCL: SCL",
+    "motion sensor VCC: 3V3",
+    "motion sensor GND: GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "While something falls it weighs nothing, and then it hits hard. So look for almost no pull, and within a second for a great one. Many things look like a fall, so ask first: beep, and call for help only when nobody presses the button."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Mpu6050::new(&bus);
+let mut buzzer = Buzzer::new(PIN_A);
+let mut fell_at = 0;
+loop {
+    if let Some(motion) = sensor.read() {
+        // About 1000 while nothing moves, however it is turned.
+        let pull = motion.pull.iter().map(|axis| axis * axis).sum::<i32>() / 1000;
+        if pull < 200 {
+            fell_at = milsec();  // it weighs almost nothing
+        } else if pull > 4000 && milsec() - fell_at < 1000 {
+            println!("somebody fell");
+            buzzer.tone(2000, 2000);
+        }
+    }
+    wait_ms(10);
+}
+'''
+lesson = "mpu6050"
+parts = ["MPU6050", "buzzer", "SIM800L"]
+see = ["how-threshold", "plotter"]
+
+[[project]]
+name = "parking sensor"
+also = "car parking sensor|reverse parking sensor|reversing sensor|garage parking sensor|parking assistant|proximity alarm|distance alarm|reverse sensor"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "buzzer +: PIN_C",
+    "buzzer -: GND",
+]
+say = "It measures the distance and beeps faster the nearer you come. The rest between two beeps is the distance, brought to another range. Under some centimeters the beep becomes one long tone."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut buzzer = Buzzer::new(PIN_C);
+loop {
+    let distance = sonar.distance_mm().unwrap_or(4000);
+    if distance < 60 {
+        buzzer.tone(1047, 300);  // too near: one long tone
+    } else if distance < 800 {
+        buzzer.tone(1047, 40);
+        wait_ms(scale(distance as i32, (60, 800), (40, 600)) as u32);
+    } else {
+        wait_ms(200);
+    }
+}
+'''
+example = "kit-parking"
+lesson = "distance-by-sound"
+parts = ["HC-SR04", "buzzer"]
+see = ["how-distance", "how-scale"]
+
+[[project]]
+name = "smart blind stick"
+also = "blind stick|smart cane|smart stick|smart walking stick|walking stick for the blind|smart stick for the blind|obstacle detector for the blind|smart glasses for the blind"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "gate of the MOSFET: PIN_C, with 10,000 ohms to GND",
+    "source: GND",
+    "drain: to the minus of the small motor",
+    "plus of the motor: 3V3",
+]
+say = "It is a parking sensor that is felt in the hand. A distance sensor looks ahead, and a small motor in the grip shakes more often the nearer something is. A sensor at knee height does not see a step down or a branch, so it helps the white stick and does not replace it."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut shaker = board.output(PIN_C);
+loop {
+    let distance = sonar.distance_cm().unwrap_or(400);
+    if distance < 120 {
+        shaker.high();
+        wait_ms(80);
+        shaker.low();
+        // From 20 to 120 centimeters the rest grows from 50 to 800 milliseconds.
+        wait_ms(scale(distance as i32, (20, 120), (50, 800)) as u32);
+    } else {
+        wait_ms(100);
+    }
+}
+'''
+lesson = "distance-by-sound"
+parts = ["HC-SR04", "MOSFET", "DC motor"]
+see = ["how-distance", "how-scale"]
+
+[[project]]
+name = "door lock"
+also = "password door lock|keypad door lock|code lock|electronic door lock|smart door lock|digital door lock|digital lock|smart lock|electronic lock|electronic safe|combination lock|keypad lock|password lock|door lock system"
+legs = [
+    "keypad row 1: PIN_A",
+    "keypad row 2: PIN_B",
+    "keypad row 3: PIN_C",
+    "keypad row 4: PIN_D",
+    "keypad column 1: SCK",
+    "keypad column 2: MOSI",
+    "keypad column 3: MISO",
+    "keypad column 4: free, for it has only letters",
+    "gate of the MOSFET: CS, with 10,000 ohms to GND",
+    "source: GND, with the minus of the 12 volts",
+    "drain: to one wire of the lock, with a diode across the two",
+    "other wire of the lock: to the plus of the 12 volts",
+]
+say = "A keypad, a code and a small electric lock. Count how many keys were right in a row, and begin again at the first wrong one. The lock gets 12 volts of its own through a MOSFET, and only for a few seconds. And keep a real key, for the day the power is out."
+lines = '''
+const CODE: [char; 4] = ['2', '5', '8', '0'];
+const KEYS: [[char; 3]; 4] = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['*', '0', '#']];
+let mut rows = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| board.pin(pin));
+let columns = [SCK, MOSI, MISO].map(|pin| board.input_pullup(pin));
+let mut lock = board.output(CS);
+for row in &mut rows {
+    row.as_open_drain();
+    row.high();
+}
+let mut right = 0;  // keys that were right, one after the other
+loop {
+    for (row, keys) in rows.iter_mut().zip(KEYS) {
+        row.low();  // one row at a time
+        wait_us(20);
+        for (column, key) in columns.iter().zip(keys) {
+            if column.is_low() {
+                right = if CODE.get(right) == Some(&key) { right + 1 } else { 0 };
+                while column.is_low() {
+                    wait_ms(20);  // until it is let go
+                }
+            }
+        }
+        row.high();
+    }
+    if right == CODE.len() {
+        println!("open");
+        lock.high();
+        wait_ms(3000);
+        lock.low();
+        right = 0;
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-keypad"
+parts = ["keypad", "solenoid lock", "MOSFET"]
+see = ["door-code", "solenoid-lock", "keypad-wiring"]
+
+[[project]]
+name = "RFID attendance system"
+also = "rfid attendance|attendance system|rfid door lock|rfid lock|rfid access control|access control system|rfid system|rfid based attendance system|student attendance system|card reader system|fingerprint attendance system|fingerprint door lock"
+legs = [
+    "reader SDA: CS",
+    "reader SCK: SCK",
+    "reader MOSI: MOSI",
+    "reader MISO: MISO",
+    "reader RST: 3V3",
+    "reader 3.3V: 3V3",
+    "reader GND: GND",
+]
+say = "The reader gives the number of a card, and your program looks it up in a list. First print the numbers of your cards, then write them into the list with their names, and then add the time and the memory card. The reader speaks SPI, so begin with its example. Tell people that you store when they come."
+example = "rfid"
+lesson = "an-rfid-reader"
+parts = ["RC522", "DS3231", "SD card module"]
+see = ["rfid", "rc522", "data-logger"]
+
+[[project]]
+name = "thermometer"
+also = "digital thermometer|room thermometer|temperature display|temperature monitor|temperature and humidity monitor|room temperature monitor|temperature meter|temperature logger|temperature monitoring system|thermometer with display"
+legs = [
+    "sensor DATA: PIN_A",
+    "sensor +: 3V3",
+    "sensor -: GND",
+    "screen VCC: 3V3",
+    "screen GND: GND",
+    "screen SDA: SDA",
+    "screen SCL: SCL",
+]
+say = "A sensor for the air and a small screen. Print the numbers in the serial monitor first, and bring in the screen when they are right. Keep the sensor away from the board and from your hand, for both are warmer than the room."
+lines = '''
+use core::fmt::Write;  // for write!, which puts a number into the text
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Dht::dht22(PIN_A);
+let mut screen = Oled::new(&bus);
+loop {
+    wait_ms(2000);
+    if let Some(climate) = sensor.read() {
+        println!("{} C, {} %", climate.temperature, climate.humidity);
+        if let Some(screen) = screen.as_mut() {
+            screen.go_to(0, 0);
+            let _ = write!(screen, "{} C   ", climate.temperature);
+            screen.go_to(0, 2);
+            let _ = write!(screen, "{} %   ", climate.humidity);
+        }
+    }
+}
+'''
+example = "kit-thermometer"
+lesson = "a-dht22"
+parts = ["DHT22", "OLED display"]
+see = ["how-temperature", "how-screen"]
+
+[[project]]
+name = "weather station"
+also = "mini weather station|home weather station|weather monitor|weather monitoring system|iot weather station|barometer project|altimeter"
+legs = [
+    "sensor VIN: 3V3",
+    "sensor GND: GND",
+    "sensor SDA: SDA, on the same wire as the screen",
+    "sensor SCL: SCL, on the same wire as the screen",
+    "screen VCC: 3V3",
+    "screen GND: GND",
+]
+say = "One small sensor gives the temperature, how damp the air is, and its pressure. When the pressure falls quickly, rain is coming. Put the sensor in the shade, where air passes. To see it on the phone, let an ESP32 make a web page with the same numbers."
+lines = '''
+use core::fmt::Write;  // for write!, which puts a number into the text
+let bus = board.i2c(SDA, SCL);  // two parts share its two wires
+let mut sensor = Bme280::new(&bus);
+let mut screen = Oled::new(&bus);
+loop {
+    if let Some(weather) = sensor.as_mut().and_then(|sensor| sensor.read()) {
+        println!("{} C, {} %, {} hPa", weather.temperature, weather.humidity, weather.pressure / 100);
+        if let Some(screen) = screen.as_mut() {
+            screen.go_to(0, 0);
+            let _ = write!(screen, "{} C  {} %  ", weather.temperature, weather.humidity);
+            screen.go_to(0, 2);
+            let _ = write!(screen, "{} hPa  ", weather.pressure / 100);
+        }
+    }
+    wait_ms(2000);
+}
+'''
+example = "kit-weather-station"
+lesson = "bme280"
+parts = ["BME280", "OLED display", "rain sensor"]
+see = ["outdoors", "web-server", "i2c-scan"]
+
+[[project]]
+name = "air quality monitor"
+also = "air quality meter|air monitor|co2 monitor|co2 meter|carbon dioxide monitor|air pollution monitor|air quality monitoring system|pollution monitor|classroom air monitor"
+legs = [
+    "sensor VDD: 3V3",
+    "sensor GND: GND",
+    "sensor SDA: SDA",
+    "sensor SCL: SCL",
+]
+say = "Measure carbon dioxide, for it tells how stale a room is: 420 is outdoor air, and above 1,000 open a window. A cheap gas sensor feels many gases at once and knows none by name, so its number is only for comparing. Show the result as a color, and nobody has to read a number."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+wait_ms(1000);
+let _ = bus.write(0x62, &[0x21, 0xB1]);  // an SCD40: keep measuring
+loop {
+    wait_ms(5000);
+    let _ = bus.write(0x62, &[0xEC, 0x05]);  // send the reading
+    wait_ms(1);
+    let mut raw = [0u8; 9];
+    if bus.read(0x62, &mut raw).is_ok() {
+        let ppm = u16::from_be_bytes([raw[0], raw[1]]);
+        println!("co2={}", ppm);
+        match ppm {
+            0..=800 => board.led.color(0, 60, 0),
+            801..=1200 => board.led.color(60, 40, 0),
+            _ => board.led.color(60, 0, 0),  // open a window
+        }
+    }
+}
+'''
+example = "co2"
+lesson = "carbon-dioxide"
+parts = ["SCD40", "gas sensor", "dust sensor"]
+see = ["air-quality", "dust-sensor"]
+
+[[project]]
+name = "clock"
+also = "digital clock|desk clock|table clock|wall clock|led clock|real time clock project|calendar clock|word clock"
+legs = [
+    "clock VCC: 3V3",
+    "clock GND: GND",
+    "clock SDA: SDA",
+    "clock SCL: SCL",
+    "digits CLK: PIN_A",
+    "digits DIO: PIN_B",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "A clock module keeps the time on its own battery, and four digits show it. A board alone forgets the time when the power goes, and is some seconds wrong each day. Set the module once with the time it is now, and take that line out again."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut digits = Tm1637::new(PIN_A, PIN_B);
+digits.brightness(2);
+loop {
+    if let Some(time) = clock.time() {
+        digits.show_time(time.hour, time.minute, time.second % 2 == 0);
+    }
+    wait_ms(200);
+}
+'''
+example = "kit-desk-clock"
+lesson = "a-real-time-clock"
+parts = ["DS3231", "TM1637"]
+see = ["set-the-clock", "rtc-steps"]
+
+[[project]]
+name = "alarm clock"
+also = "digital alarm clock|smart alarm clock|clock with alarm|wake up light|wake up lamp"
+legs = [
+    "clock VCC: 3V3",
+    "clock GND: GND",
+    "clock SDA: SDA",
+    "clock SCL: SCL",
+    "digits CLK: PIN_A",
+    "digits DIO: PIN_B",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+    "buzzer +: PIN_C",
+    "buzzer -: GND",
+]
+say = "First make the clock that shows the time, and then let it compare. When hour and minute are those of the alarm, it beeps until the button is pressed, and it remembers that this morning is done. For a kind one, let a lamp grow brighter for ten minutes before the beep."
+lines = '''
+const ALARM: (u8, u8) = (6, 30);
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+let mut digits = Tm1637::new(PIN_A, PIN_B);
+let mut buzzer = Buzzer::new(PIN_C);
+let mut was_stopped = false;
+loop {
+    if let Some(time) = clock.time() {
+        digits.show_time(time.hour, time.minute, time.second % 2 == 0);
+        let is_time = (time.hour, time.minute) == ALARM;
+        if board.button.was_pressed() {
+            was_stopped = is_time;
+        }
+        if is_time && !was_stopped {
+            buzzer.tone(1500, 150);
+        }
+        if !is_time {
+            was_stopped = false;  // ready for tomorrow
+        }
+    }
+    wait_ms(50);
+}
+'''
+lesson = "a-real-time-clock"
+parts = ["DS3231", "TM1637", "buzzer"]
+see = ["how-at-a-time", "how-alarm"]
+
+[[project]]
+name = "stopwatch"
+also = "digital stopwatch|stop watch|race timer|lap timer|chronometer"
+legs = [
+    "digits CLK: PIN_A",
+    "digits DIO: PIN_B",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "One press begins and the next one stops. Do not count the turns of the loop: remember when it began, and take that away from the time it is now. So it stays right, however long the display needs."
+lines = '''
+let mut digits = Tm1637::new(PIN_A, PIN_B);
+let mut began = None;  // nothing while it stands still
+let mut tenths = 0;
+loop {
+    if board.button.was_pressed() {
+        began = match began {
+            None => Some(milsec()),
+            Some(_) => None,
+        };
+    }
+    if let Some(begin) = began {
+        tenths = (milsec() - begin) / 100;
+    }
+    digits.show_number(tenths as i32);  // tenths of a second
+    wait_ms(10);
+}
+'''
+lesson = "a-four-digit-display"
+parts = ["TM1637", "button"]
+see = ["how-measure-time", "how-countdown"]
+
+[[project]]
+name = "calculator"
+also = "digital calculator|pocket calculator|keypad calculator|electronic calculator|simple calculator"
+legs = [
+    "keypad row 1: PIN_A",
+    "keypad row 2: PIN_B",
+    "keypad row 3: PIN_C",
+    "keypad row 4: PIN_D",
+    "keypad column 1: SCK",
+    "keypad column 2: MOSI",
+    "keypad column 3: MISO",
+    "keypad column 4: CS",
+]
+say = "Sixteen keys and three numbers in the memory: the first, the second, and what to do with them. Each figure moves the number one place to the left and comes in at the end. Let it print in the serial monitor first, and add a screen on the bus when the sums are right."
+lines = '''
+let mut keys = Keypad::new([PIN_A, PIN_B, PIN_C, PIN_D], [SCK, MOSI, MISO, CS]);
+let (mut first, mut second, mut sign) = (0i32, 0i32, 'A');
+loop {
+    match keys.wait_for_key() {
+        key @ '0'..='9' => second = second * 10 + (key as i32 - '0' as i32),
+        key @ ('A' | 'B' | 'C') => {  // plus, minus, times
+            first = second;
+            second = 0;
+            sign = key;
+        }
+        '#' => {
+            second = match sign {
+                'A' => first + second,
+                'B' => first - second,
+                _ => first * second,
+            };
+            print!("= ");
+        }
+        _ => second = 0,  // the star clears it
+    }
+    println!("{}", second);
+}
+'''
+lesson = "a-keypad"
+parts = ["keypad", "OLED display"]
+see = ["keypad", "number-to-text"]
+
+[[project]]
+name = "reaction game"
+also = "reaction timer|reaction time game|reflex game|game|simple game|reaction tester|video game|handheld game|arcade game"
+say = "Begin with the smallest game there is: the light comes on after a time that nobody can guess, and you press as fast as you can. It needs no wires at all, only the light and the button of the board. After it, a snake on a small matrix of lights is the next step."
+lines = '''
+let mut best = u64::MAX;
+loop {
+    println!("ready...");
+    board.led.off();
+    wait_ms(1500 + random(3000));
+    board.led.on();
+    let from = milsec();
+    while !board.button.is_pressed() {}
+    let took = milsec() - from;
+    best = best.min(took);
+    println!("{} ms. The best so far is {} ms.", took, best);
+    board.button.wait_for_press();  // until it is let go
+}
+'''
+example = "kit-reaction"
+lesson = "a-button"
+parts = ["button", "LED matrix", "OLED display"]
+see = ["how-random-blink", "how-measure-time"]
+
+[[project]]
+name = "snake game"
+also = "snake|led matrix game|tetris|pong|pong game"
+legs = [
+    "matrix DIN: PIN_A",
+    "matrix CLK: PIN_B",
+    "matrix CS: PIN_C",
+    "matrix VCC: 5V",
+    "matrix GND: GND",
+    "stick VRx: ANALOG",
+    "stick VRy: ANALOG_B",
+    "stick +5V: 3V3",
+    "stick GND: GND",
+]
+say = "The snake is a list of places, the head first. In each turn every place takes that of the one before it, and the head moves on. An apple makes the list one longer. A matrix of 64 lights shows it, and a joystick turns it."
+lines = '''
+let mut lights = Max7219::new(PIN_A, PIN_B, PIN_C);
+let mut across = board.analog(ANALOG);
+let mut along = board.analog(ANALOG_B);
+let mut snake = [(3i32, 3i32); 64];
+let mut length = 3;
+let mut way = (1, 0);
+let mut apple = (6, 2);
+loop {
+    // The stick turns it, but never straight back.
+    let (x, y) = (across.kilo() as i32 - 500, along.kilo() as i32 - 500);
+    if x.abs() > 300 && way.0 == 0 {
+        way = (x.signum(), 0);
+    } else if y.abs() > 300 && way.1 == 0 {
+        way = (0, y.signum());
+    }
+    let head = ((snake[0].0 + way.0).rem_euclid(8), (snake[0].1 + way.1).rem_euclid(8));
+    if snake[..length].contains(&head) {
+        println!("the end: {} points", length - 3);
+        length = 3;
+    }
+    snake.copy_within(0..63, 1);  // each place takes that of the one before it
+    snake[0] = head;
+    if head == apple {
+        length = (length + 1).min(64);
+        apple = (random(8) as i32, random(8) as i32);
+    }
+    let mut rows = [0u8; 8];
+    for (x, y) in snake[..length].iter().chain([&apple]) {
+        rows[*y as usize] |= 0x80 >> *x;
+    }
+    lights.show(rows);
+    wait_ms(250);
+}
+'''
+lesson = "an-led-matrix"
+parts = ["LED matrix", "joystick"]
+see = ["max7219", "arrays"]
+
+[[project]]
+name = "memory game"
+also = "simon says|simon game|simon says game|memory light game"
+legs = [
+    "LED 1 long leg: PIN_A, through 330 ohms",
+    "LED 2 long leg: PIN_B, through 330 ohms",
+    "LED 3 long leg: PIN_C, through 330 ohms",
+    "LED 4 long leg: PIN_D, through 330 ohms",
+    "LEDs short legs: GND",
+    "button 1: SCK, its other side to GND",
+    "button 2: MOSI, its other side to GND",
+    "button 3: MISO, its other side to GND",
+    "button 4: CS, its other side to GND",
+]
+say = "It shows a row of lights, one longer each time, and you repeat it. Keep the row in a list of numbers from 0 to 3, and compare each press with the place it should be. Four lights and four buttons, each pair of the same color."
+lines = '''
+let mut lights = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| Light::at(pin));
+let mut buttons = [SCK, MOSI, MISO, CS].map(|pin| Button::at(pin));
+let mut row = [0usize; 32];
+let mut length = 0;
+loop {
+    if length == row.len() {
+        length = 0;
+    }
+    row[length] = random(4) as usize;  // one more
+    length += 1;
+    for &one in &row[..length] {
+        lights[one].on();
+        wait_ms(400);
+        lights[one].off();
+        wait_ms(200);
+    }
+    let mut at = 0;
+    while at < length {
+        if let Some(pressed) = buttons.iter_mut().position(|button| button.was_pressed()) {
+            lights[pressed].on();
+            wait_ms(200);
+            lights[pressed].off();
+            if pressed != row[at] {
+                println!("wrong: you kept {} in mind", length - 1);
+                length = 0;
+                break;
+            }
+            at += 1;
+        }
+        wait_ms(5);
+    }
+    wait_ms(800);
+}
+'''
+lesson = "an-led-of-your-own"
+parts = ["LED", "button", "buzzer"]
+see = ["how-two-lights", "arrays"]
+
+[[project]]
+name = "dice"
+also = "digital dice|electronic dice|led dice"
+say = "A press gives a number from one to six, and the light blinks it. It needs no wires, only the light and the button of the board. For real dots, take seven LEDs: four pins are enough, for the dots come in pairs."
+lines = '''
+loop {
+    board.button.wait_for_press();
+    let thrown = random(6) + 1;
+    println!("you threw a {}", thrown);
+    for _ in 0..thrown {
+        board.led.on();
+        wait_ms(200);
+        board.led.off();
+        wait_ms(250);
+    }
+}
+'''
+example = "kit-dice"
+lesson = "a-button"
+parts = ["LED", "button", "7 segment display"]
+see = ["how-random-blink", "how-blink-times"]
+
+[[project]]
+name = "quiz buzzer"
+also = "quiz buzzer system|game show buzzer|quiz game buzzer|quiz button|quiz bee buzzer|fastest finger first"
+legs = [
+    "button 1: PIN_A, its other side to GND",
+    "button 2: PIN_B, its other side to GND",
+    "button 3: PIN_C, its other side to GND",
+    "button 4: PIN_D, its other side to GND",
+    "buzzer +: SCK",
+    "buzzer -: GND",
+]
+say = "Whoever presses first wins, and all the others are locked out until the next round. The loop looks at the buttons a thousand times a second, so two presses at once are rare. The button of the board belongs to the host and begins a new round."
+lines = '''
+let mut players = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| Button::at(pin));
+let mut buzzer = Buzzer::new(SCK);
+loop {
+    if let Some(first) = players.iter_mut().position(|button| button.is_pressed()) {
+        println!("player {} was first", first + 1);
+        board.led.on();
+        buzzer.tone(800, 600);
+        board.button.wait_for_press();  // the host begins the next round
+        board.led.off();
+    }
+    wait_ms(1);
+}
+'''
+lesson = "a-button"
+parts = ["button", "buzzer"]
+see = ["how-own-button", "how-door-bell"]
+
+[[project]]
+name = "voting machine"
+also = "electronic voting machine|voting system|ballot machine|poll machine"
+legs = [
+    "button 1: PIN_A, its other side to GND",
+    "button 2: PIN_B, its other side to GND",
+    "button 3: PIN_C, its other side to GND",
+    "button 4: PIN_D, its other side to GND",
+]
+say = "A button for each name, and a list that counts. Block all buttons for some seconds after each vote, so that nobody votes twice by leaning on one. Keep the counts in the memory that survives, or a plug that is pulled ends the election. For a real vote, take paper: it can be counted again."
+lines = '''
+let mut buttons = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| Button::at(pin));
+let mut votes = [0u32; 4];
+loop {
+    if let Some(chosen) = buttons.iter_mut().position(|button| button.was_pressed()) {
+        votes[chosen] += 1;
+        println!("thank you. So far: {:?}", votes);
+        board.led.on();
+        wait_ms(3000);  // nobody votes twice
+        board.led.off();
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-button"
+parts = ["button", "OLED display", "EEPROM module"]
+see = ["how-count-presses", "arrays", "eeprom"]
+
+[[project]]
+name = "scoreboard"
+also = "digital scoreboard|score counter|score board|electronic scoreboard|scorekeeper"
+legs = [
+    "digits CLK: PIN_A",
+    "digits DIO: PIN_B",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+    "button home: PIN_C, its other side to GND",
+    "button guests: PIN_D, its other side to GND",
+]
+say = "Two buttons, two numbers, one display. The display with four digits has a colon in the middle, so it shows both scores side by side. The button of the board sets both back to zero. For a hall, take large digits with a shift register for each."
+lines = '''
+let mut digits = Tm1637::new(PIN_A, PIN_B);
+let mut home = Button::at(PIN_C);
+let mut guests = Button::at(PIN_D);
+let mut score = [0u8; 2];
+loop {
+    if home.was_pressed() {
+        score[0] = (score[0] + 1) % 100;
+    }
+    if guests.was_pressed() {
+        score[1] = (score[1] + 1) % 100;
+    }
+    if board.button.was_pressed() {
+        score = [0, 0];
+    }
+    digits.show_time(score[0], score[1], true);
+    wait_ms(10);
+}
+'''
+lesson = "a-four-digit-display"
+parts = ["TM1637", "button", "7 segment display"]
+see = ["big-digits", "how-count-presses"]
+
+[[project]]
+name = "tally counter"
+also = "digital counter|counter project|press counter|click counter|push button counter|button counter|up down counter"
+legs = [
+    "digits CLK: PIN_A",
+    "digits DIO: PIN_B",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+    "button one side: PIN_C",
+    "button other side: GND",
+]
+say = "One press, one more. The library counts each press once, however long you hold it, and that is the hard part of a counter. Show the number on four digits, and let the button of the board set it back to zero."
+lines = '''
+let mut digits = Tm1637::new(PIN_A, PIN_B);
+let mut button = Button::at(PIN_C);
+let mut count = 0;
+loop {
+    if button.was_pressed() {
+        count += 1;
+    }
+    if board.button.was_pressed() {
+        count = 0;
+    }
+    digits.show_number(count);
+    wait_ms(5);
+}
+'''
+lesson = "a-four-digit-display"
+parts = ["TM1637", "button"]
+see = ["how-count-presses", "debounce"]
+
+[[project]]
+name = "object counter"
+also = "product counter|conveyor counter|item counter|conveyor belt counter|parts counter|visitor counter|customer counter|people counter|bidirectional visitor counter|room counter"
+legs = [
+    "sensor OUT: PIN_A",
+    "sensor VCC: 3V3",
+    "sensor GND: GND",
+    "digits CLK: PIN_B",
+    "digits DIO: PIN_C",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "Count at the change, when the way becomes blocked, and not while it is blocked, or one thing counts a hundred times. A sensor for something near looks across the belt or the door. Two of them side by side tell in from out: the one that sees it first says which way it went."
+lines = '''
+let sensor = board.input(PIN_A);
+let mut digits = Tm1637::new(PIN_B, PIN_C);
+let mut was_blocked = false;
+let mut count = 0;
+loop {
+    let is_blocked = sensor.is_low();
+    if is_blocked && !was_blocked {
+        count += 1;
+        println!("count={}", count);
+    }
+    was_blocked = is_blocked;
+    digits.show_number(count);
+    wait_ms(5);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["IR obstacle sensor", "TM1637", "HC-SR04"]
+see = ["how-count-people", "edge-or-level"]
+
+[[project]]
+name = "coin counter"
+also = "coin acceptor|coin slot|coin operated machine|piso wifi|piso wifi vendo|vendo machine|coin operated charging station|charging station|piso charging station|coin box"
+legs = [
+    "acceptor COIN: PIN_A",
+    "acceptor GND: GND, with the minus of the 12 volts",
+    "acceptor DC 12V: to the plus of a 12 volt supply",
+    "relay IN: PIN_B",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "A coin acceptor gives one short pulse for each peso, or as many as you teach it for each coin. Count the pulses, and give time for the money. Its output works at 12 volts, but it only pulls to ground, so a pin with a pull-up can read it. Join the grounds."
+lines = '''
+let coin = board.input_pullup(PIN_A);
+let mut relay = board.output(PIN_B);
+let mut ends_at = 0;
+loop {
+    if coin.is_low() {
+        // One pulse is one peso, and one peso is five minutes.
+        ends_at = ends_at.max(milsec()) + 5 * 60 * 1000;
+        println!("{} minutes left", (ends_at - milsec()) / 60_000);
+        while coin.is_low() {}
+        wait_ms(20);
+    }
+    relay.set(milsec() < ends_at);
+    wait_ms(1);
+}
+'''
+lesson = "a-relay"
+parts = ["relay module", "LCD 1602"]
+see = ["how-run-for", "common-ground"]
+
+[[project]]
+name = "vending machine"
+also = "mini vending machine|snack machine|candy dispenser|candy machine|dispenser machine|product dispenser"
+legs = [
+    "button 1: PIN_A, its other side to GND",
+    "button 2: PIN_B, its other side to GND",
+    "servo 1 orange: PIN_C",
+    "servo 1 red: 5V",
+    "servo 1 brown: GND",
+    "servo 2 orange: PIN_D",
+    "servo 2 red: 5V",
+    "servo 2 brown: GND",
+]
+say = "Each button turns a servo of its own, and the servo lets one thing fall. Make one shelf that never jams before you build a second. The money comes last: a coin acceptor counts, and only then the buttons work."
+lines = '''
+let mut buttons = [PIN_A, PIN_B].map(|pin| Button::at(pin));
+let mut gates = [PIN_C, PIN_D].map(|pin| Servo::new(pin));
+loop {
+    for (button, gate) in buttons.iter_mut().zip(gates.iter_mut()) {
+        if button.was_pressed() {
+            gate.turn_to(90, 700);  // one falls out
+            gate.turn_to(0, 700);
+        }
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-servo"
+parts = ["servo", "button", "stepper motor"]
+see = ["how-two-servos", "motor-upsets"]
+
+[[project]]
+name = "hand sanitizer dispenser"
+also = "automatic hand sanitizer|soap dispenser|automatic soap dispenser|touchless faucet|automatic faucet|automatic water dispenser|sanitizer dispenser|touchless dispenser|water dispenser"
+legs = [
+    "sensor OUT: PIN_A",
+    "sensor VCC: 3V3",
+    "sensor GND: GND",
+    "pump relay IN: PIN_B",
+    "pump relay VCC: 5V",
+    "pump relay GND: GND",
+]
+say = "A sensor sees the hand, and a small pump runs for half a second. After that it waits until the hand is gone, or one hand empties the bottle. The pump gets a supply of its own, through a relay or a MOSFET."
+lines = '''
+let sensor = board.input(PIN_A);
+let mut pump = board.output(PIN_B);
+loop {
+    if sensor.is_low() {
+        pump.high();
+        wait_ms(500);
+        pump.low();
+        while sensor.is_low() {  // until the hand is gone
+            wait_ms(50);
+        }
+    }
+    wait_ms(50);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["IR obstacle sensor", "relay module", "MOSFET"]
+see = ["edge-or-level", "how-switch-on"]
+
+[[project]]
+name = "clap switch"
+also = "clap light|clap on clap off|sound activated light|sound controlled light|clap controlled light|voice activated light|sound sensor light"
+legs = [
+    "sensor DO: PIN_A",
+    "sensor VCC: 3V3",
+    "sensor GND: GND",
+    "relay IN: PIN_B",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "A sound sensor jumps when you clap, and the light changes. Look all the time, for a clap is over in a few thousandths of a second, and then wait a little, or its echo counts as a second one. Two claps in one second are safer than one: a door that slams claps only once."
+lines = '''
+let sound = board.input(PIN_A);
+let mut lamp = board.output(PIN_B);
+let quiet = sound.is_high();
+let mut last = 0;
+loop {
+    if sound.is_high() != quiet {
+        let now = milsec();
+        if now - last > 200 && now - last < 1000 {
+            lamp.toggle();  // the second clap within a second
+        }
+        last = now;
+        wait_ms(150);
+    }
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["sound sensor", "relay module"]
+see = ["threshold-modules", "how-measure-time"]
+
+[[project]]
+name = "remote controlled light"
+also = "ir remote light|remote controlled lamp|remote control light|infrared remote control|tv remote light|remote controlled fan|remote control system|remote controlled appliances|ir remote control|universal remote"
+legs = [
+    "receiver OUT: PIN_A",
+    "receiver GND: GND",
+    "receiver VCC: 3V3",
+    "relay IN: PIN_B",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "Any old remote of a television will do. Print the number of each button first, and write the ones you want into the program. The receiver sees the light of the remote, so it must not lie in the sun or behind wood."
+lines = '''
+let mut remote = IrRemote::new(PIN_A);
+let mut relay = board.output(PIN_B);
+loop {
+    if let Some(code) = remote.code(1000) {
+        println!("button {}", code.command);
+        match code.command {
+            69 => relay.high(),  // put the numbers of your own remote here
+            70 => relay.low(),
+            _ => {}
+        }
+    }
+}
+'''
+lesson = "an-infrared-remote"
+parts = ["IR receiver", "relay module"]
+see = ["ir-remote", "how-choose"]
+
+[[project]]
+name = "piano"
+also = "mini piano|electronic piano|toy piano|digital piano|keyboard instrument|electronic organ|synthesizer|musical keyboard|drum machine|electronic drum kit|electronic drum|drum pad"
+legs = [
+    "key C: PIN_A, its other side to GND",
+    "key D: PIN_B, its other side to GND",
+    "key E: PIN_C, its other side to GND",
+    "key F: PIN_D, its other side to GND",
+    "buzzer +: SCK",
+    "buzzer -: GND",
+]
+say = "Each button has a pitch of its own, and the buzzer plays it as long as you hold it. One buzzer can only play one note at a time. For more, a chip must send sound over I2S to an amplifier. The pitches are 262 hertz for C, 294 for D, 330 for E and 349 for F."
+lines = '''
+const PITCHES: [u32; 4] = [262, 294, 330, 349];
+let mut keys = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| Button::at(pin));
+let mut buzzer = Buzzer::new(SCK);
+loop {
+    for (key, pitch) in keys.iter_mut().zip(PITCHES) {
+        if key.is_pressed() {
+            buzzer.tone(pitch, 30);
+        }
+    }
+    wait_ms(1);
+}
+'''
+lesson = "a-buzzer"
+parts = ["button", "buzzer", "MAX98357"]
+see = ["how-beep", "i2s-sound"]
+
+[[project]]
+name = "music box"
+also = "melody player|tune player|song player|buzzer music|musical box|christmas song player|play a song|happy birthday song"
+legs = [
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A tune is a list of pairs: how high, and how long. The buzzer plays them one after the other, with a very short rest between them, or two equal notes sound as one. Here is the first line of Twinkle, twinkle, little star."
+lines = '''
+const TUNE: [(u32, u32); 7] = [(262, 300), (262, 300), (392, 300), (392, 300), (440, 300), (440, 300), (392, 600)];
+let mut buzzer = Buzzer::new(PIN_A);
+loop {
+    for (pitch, length) in TUNE {
+        buzzer.tone(pitch, length);
+        wait_ms(40);
+    }
+    wait_ms(2000);
+}
+'''
+example = "kit-buzzer"
+lesson = "a-buzzer"
+parts = ["buzzer", "DFPlayer Mini"]
+see = ["how-beep", "buzzer-kinds"]
+
+[[project]]
+name = "MP3 player"
+also = "music player|mp3 music player|audio player|sound player|jukebox|talking clock|soundboard"
+legs = [
+    "module VCC: 5V",
+    "module GND: GND",
+    "module RX: TX, through 1,000 ohms",
+    "module TX: RX",
+    "module SPK_1 and SPK_2: to a speaker of up to 3 watts",
+]
+say = "Let a small module do it: it has the place for a memory card, plays the files and drives a little speaker. The board only tells it which file, with ten bytes over one wire. Give the files the names 0001 and 0002, and put a resistor of 1,000 ohms into that wire, or you hear a hum."
+lesson = "question-and-answer"
+parts = ["DFPlayer Mini", "button", "speaker"]
+see = ["uart", "i2s-sound"]
+
+[[project]]
+name = "Bluetooth speaker"
+also = "wireless speaker|smart speaker|wifi speaker|bluetooth audio|bluetooth headphones|bluetooth amplifier"
+say = "Music over Bluetooth needs the old kind of it, called Classic. Only the first ESP32 has that, and Rust cannot use it there yet. So take a finished Bluetooth audio board, which costs little, and let your own board do the lights, the knob and the battery."
+lesson = "lab-i2s-signals"
+parts = ["MAX98357", "speaker", "TP4056"]
+see = ["ble", "i2s-sound"]
+
+[[project]]
+name = "metronome"
+also = "digital metronome|beat keeper|tempo keeper"
+legs = [
+    "knob middle leg: ANALOG",
+    "knob outer legs: 3V3, and the other one to GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "A knob sets the beats in a minute, and the buzzer clicks. One minute divided by the beats is the time between two of them. Do not wait that long in one piece: ask a timer each turn, and the knob works at once."
+lines = '''
+let mut knob = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_A);
+let mut beat = Every::ms(500);
+let mut tempo = 0;
+loop {
+    let wanted = scale(knob.kilo() as i32, (0, 1000), (40, 208)) as u32;
+    if wanted.abs_diff(tempo) > 1 {
+        tempo = wanted;
+        beat.set_ms(60_000 / tempo);
+        println!("{} beats a minute", tempo);
+    }
+    if beat.is_due() {
+        buzzer.tone(1500, 15);
+    }
+    wait_ms(2);
+}
+'''
+lesson = "a-buzzer"
+parts = ["potentiometer", "buzzer"]
+see = ["how-every", "how-scale"]
+
+[[project]]
+name = "theremin"
+also = "ultrasonic theremin|air instrument|touchless instrument"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "buzzer +: PIN_C",
+    "buzzer -: GND",
+]
+say = "Your hand in the air sets the pitch: near is high and far is low. The distance is brought to another range, and that number is the tone. A light sensor in place of the sound works too, and then a shadow plays the music."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut buzzer = Buzzer::new(PIN_C);
+loop {
+    match sonar.distance_mm() {
+        Some(distance) if distance < 500 => {
+            buzzer.tone(scale(distance as i32, (50, 500), (1200, 200)) as u32, 40);
+        }
+        _ => wait_ms(40),
+    }
+}
+'''
+lesson = "a-buzzer"
+parts = ["HC-SR04", "buzzer", "LDR"]
+see = ["how-distance", "how-beep"]
+
+[[project]]
+name = "distance meter"
+also = "digital tape measure|digital ruler|ultrasonic distance meter|range finder|distance measuring device|height meter|height measuring machine|electronic ruler"
+legs = [
+    "sonar VCC: 5V",
+    "sonar TRIG: PIN_A",
+    "sonar ECHO: PIN_B, through 1,000 ohms, and 2,000 from the pin to GND",
+    "sonar GND: GND",
+    "digits CLK: PIN_C",
+    "digits DIO: PIN_D",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "Sound flies there and back, and half of its time is the distance. Hold the sensor square to a hard wall: soft things swallow the sound, and slanted ones send it elsewhere. Take the middle one of five readings, and one wrong echo does no harm."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let mut digits = Tm1637::new(PIN_C, PIN_D);
+loop {
+    let mut readings = [0; 5];
+    for reading in &mut readings {
+        *reading = sonar.distance_mm().unwrap_or(9999);
+        wait_ms(60);
+    }
+    readings.sort_unstable();
+    println!("{} mm", readings[2]);  // the middle one
+    digits.show_number(readings[2] as i32);
+}
+'''
+lesson = "distance-by-sound"
+parts = ["HC-SR04", "TM1637", "VL53L0X"]
+see = ["how-distance", "distance-wrong"]
+
+[[project]]
+name = "speedometer"
+also = "bike speedometer|bicycle speedometer|bike computer|rpm meter|tachometer|speed meter|rpm counter|wheel speed meter"
+legs = [
+    "hall sensor S: PIN_A",
+    "hall sensor +: 3V3",
+    "hall sensor -: GND",
+    "digits CLK: PIN_B",
+    "digits DIO: PIN_C",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "A magnet on a spoke passes a hall sensor once in each turn. The way round the wheel, divided by the time between two passes, is the speed. Measure the way with a tape on the floor. When no pulse comes for three seconds, the bike stands still."
+lines = '''
+const AROUND_MM: u64 = 2100;  // the way round the wheel
+let hall = board.input_pullup(PIN_A);
+let mut digits = Tm1637::new(PIN_B, PIN_C);
+let mut was_near = false;
+let mut last = milsec();
+loop {
+    let is_near = hall.is_low();
+    if is_near && !was_near {
+        let took = (milsec() - last).max(1);
+        last = milsec();
+        // Millimeters in a millisecond are meters in a second, and 3.6 times that is km/h.
+        digits.show_number((AROUND_MM * 36 / took / 10) as i32);
+    } else if milsec() - last > 3000 {
+        digits.show_number(0);
+    }
+    was_near = is_near;
+    wait_ms(1);
+}
+'''
+lesson = "switches-of-other-kinds"
+parts = ["hall sensor", "TM1637", "reed switch"]
+see = ["wheel-speed", "edge-or-level"]
+
+[[project]]
+name = "anemometer"
+also = "wind speed meter|wind meter|wind sensor|wind speed sensor|rain gauge"
+legs = [
+    "one wire: PIN_A",
+    "other wire: GND",
+]
+say = "Cups turn in the wind, and a magnet switch closes once in each turn. Count how often in five seconds, and a number from the maker makes a speed of it: for many of them, one turn a second is 2.4 kilometers an hour. A rain gauge works the same way: each tip of its little spoon is a pulse."
+lines = '''
+let cups = board.input_pullup(PIN_A);
+loop {
+    let begin = milsec();
+    let mut turns = 0;
+    let mut was_closed = false;
+    while milsec() - begin < 5000 {
+        let is_closed = cups.is_low();
+        if is_closed && !was_closed {
+            turns += 1;
+        }
+        was_closed = is_closed;
+        wait_ms(1);
+    }
+    // 2.4 km/h for one turn a second, over five seconds.
+    let tenths = turns * 24 / 5;
+    println!("wind={}.{}", tenths / 10, tenths % 10);
+}
+'''
+lesson = "switches-of-other-kinds"
+parts = ["reed switch", "BME280"]
+see = ["how-many-pulses", "outdoors"]
+
+[[project]]
+name = "GPS tracker"
+also = "vehicle tracker|car tracker|gps vehicle tracker|gps tracking system|vehicle tracking system|location tracker|pet tracker|child tracker|gps sms tracker|bike tracker"
+legs = [
+    "GPS TX: RX",
+    "GPS VCC: 3V3",
+    "GPS GND: GND",
+]
+say = "A GPS module says where it is, and something must carry that home: Wi-Fi near the house, a SIM module on the road, LoRa in between. Print the place in the serial monitor first, outdoors and with patience. And track only what is yours, or who has said yes."
+example = "gps"
+lesson = "a-gps-module"
+parts = ["GPS module", "SIM800L", "LoRa module"]
+see = ["gps", "data-logger"]
+
+[[project]]
+name = "step counter"
+also = "pedometer|fitness tracker|activity tracker|step tracker|smart band|fitness band"
+legs = [
+    "motion sensor SDA: SDA",
+    "motion sensor SCL: SCL",
+    "motion sensor VCC: 3V3",
+    "motion sensor GND: GND",
+]
+say = "Each step is a small bump in the pull that the motion sensor feels. Count when the pull goes over a limit, and only again when it has come back under a lower one. Wear it for a hundred steps, look at the numbers in the plotter, and set both limits to your own walk."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Mpu6050::new(&bus);
+let mut steps = 0;
+let mut is_up = false;
+loop {
+    if let Some(motion) = sensor.read() {
+        // About 1000 while nothing moves, however it is turned.
+        let pull = motion.pull.iter().map(|axis| axis * axis).sum::<i32>() / 1000;
+        if pull > 1500 && !is_up {
+            steps += 1;
+            is_up = true;
+        } else if pull < 1100 {
+            is_up = false;
+        }
+        println!("pull={} steps={}", pull, steps);
+    }
+    wait_ms(20);
+}
+'''
+lesson = "mpu6050"
+parts = ["MPU6050", "OLED display"]
+see = ["how-threshold", "plotter"]
+
+[[project]]
+name = "heart rate monitor"
+also = "heartbeat monitor|heart monitor|pulse monitor|heart rate meter|heartbeat detector|pulse meter|health monitoring system|patient monitoring system|health monitor|bpm monitor"
+legs = [
+    "sensor S: ANALOG",
+    "sensor +: 3V3",
+    "sensor -: GND",
+]
+say = "A light shines into the finger, and with each beat a little less comes back. The program follows the middle of the signal and counts when it rises over it. Hold the finger still and not too tight, and look at the wave in the plotter first. It is for learning, and not for judging anybody's health."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+let mut middle = 500.0f32;
+let mut was_over = false;
+let mut last = milsec();
+loop {
+    let now = sensor.kilo() as f32;
+    middle += (now - middle) * 0.02;  // the middle follows slowly
+    let is_over = now > middle + 15.0;
+    if is_over && !was_over {
+        let gap = milsec() - last;
+        last = milsec();
+        if (300..2000).contains(&gap) {
+            println!("{} beats a minute", 60_000 / gap);
+        }
+    }
+    was_over = is_over;
+    wait_ms(20);
+}
+'''
+lesson = "measuring-a-voltage"
+parts = ["pulse sensor", "MAX30102", "AD8232"]
+see = ["health-gadget", "plotter"]
+
+[[project]]
+name = "kitchen scale"
+also = "scale|weighing scale|digital scale|weight scale|weighing machine|digital weighing scale|luggage scale|weight machine|bathroom scale|smart scale"
+legs = [
+    "amplifier DT: PIN_A",
+    "amplifier SCK: PIN_B",
+    "amplifier VCC: 3V3",
+    "amplifier GND: GND",
+    "amplifier E+ and E-: to the red and the black wire of the cell",
+    "amplifier A- and A+: to its white and its green wire",
+    "digits CLK: PIN_C",
+    "digits DIO: PIN_D",
+    "digits VCC: 3V3",
+    "digits GND: GND",
+]
+say = "A bar of metal bends a little under the weight, and an amplifier makes a large number of it. Begin with nothing on it and call that zero. Then put something on it whose weight you know, and divide the number by its grams: that is the only number you have to find. One end of the bar must hang free."
+lines = '''
+const COUNTS_PER_GRAM: i32 = 420;  // find your own with a weight you know
+let mut cell = Hx711::new(PIN_A, PIN_B);
+let mut digits = Tm1637::new(PIN_C, PIN_D);
+cell.tare();
+loop {
+    if board.button.was_pressed() {
+        cell.tare();  // the bowl weighs nothing now
+    }
+    if let Some(grams) = cell.grams(COUNTS_PER_GRAM) {
+        println!("{} g", grams);
+        digits.show_number(grams);
+    }
+    wait_ms(200);
+}
+'''
+lesson = "a-load-cell"
+parts = ["HX711", "TM1637"]
+see = ["load-cell", "scale-wrong"]
+
+[[project]]
+name = "energy meter"
+also = "power meter|electricity meter|smart energy meter|electric meter|power consumption meter|watt meter|smart meter|energy monitor|electricity monitor|power monitor"
+legs = [
+    "meter SDA: SDA",
+    "meter SCL: SCL",
+    "meter VCC: 3V3",
+    "meter GND: GND",
+    "meter VIN+: to the plus of the supply",
+    "meter VIN-: to the plus of what you measure",
+]
+say = "Power is the voltage times the current, and energy is the power added up over time. Learn it on a small supply first: this sensor takes up to 26 volts and 3 amperes. For the mains, only a finished meter with a clamp or in a closed box, and an electrician for the wires."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut meter = Ina219::new(&bus);
+let mut used = 0i64;  // milliwatts, added up each second
+loop {
+    if let (Some(millivolts), Some(milliamps)) = (meter.milVolts(), meter.milAmps()) {
+        let milliwatts = i64::from(millivolts) * i64::from(milliamps) / 1000;
+        used += milliwatts;
+        println!("power={} used={}", milliwatts, used / 3600);  // milliwatts, and milliwatt hours
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "current-and-power"
+parts = ["INA219", "PZEM-004T", "SCT-013"]
+see = ["how-measure-current", "safe-to-touch"]
+
+[[project]]
+name = "voltmeter"
+also = "digital voltmeter|battery tester|battery voltage monitor|battery level indicator|voltage meter|battery monitor|battery checker|multimeter"
+legs = [
+    "plus of the battery: to a resistor of 10k",
+    "other end of that resistor: ANALOG",
+    "second resistor of 10k: GND, its other end to ANALOG",
+    "minus of the battery: GND",
+]
+say = "A pin measures up to about 3 volts, so two resistors divide what is higher. Two equal ones halve it, and the program doubles the number again. Join the grounds first, and never go near the mains with it. A lithium cell is full at 4.2 volts and empty at about 3.3."
+lines = '''
+let mut pin = board.analog(ANALOG);
+loop {
+    let millivolts = pin.milVolts() * 2;  // two equal resistors halve it
+    let percent = scale(millivolts as i32, (3300, 4200), (0, 100));
+    println!("{} mV, {} % of a lithium cell", millivolts, percent);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+parts = ["ADS1115", "18650 battery", "potentiometer"]
+see = ["voltage-divider", "battery-level"]
+
+[[project]]
+name = "oscilloscope"
+also = "mini oscilloscope|digital oscilloscope|diy oscilloscope|signal viewer|logic analyzer"
+legs = [
+    "signal: ANALOG",
+    "ground of the signal: GND",
+]
+say = "Take a row of readings as quickly as the pin can, and only then print them: printing is what makes it slow. The plotter draws the wave. It is good for sound, for a slow sensor and to see how a button bounces, and too slow for the wires of a bus. Only 0 to 3.3 volts may touch the pin."
+lines = '''
+let mut input = board.analog(ANALOG);
+loop {
+    let mut wave = [0u32; 200];
+    for point in &mut wave {
+        *point = input.milVolts();
+        wait_us(100);
+    }
+    for point in wave {
+        println!("wave={}", point);
+    }
+    wait_ms(2000);
+}
+'''
+lesson = "measuring-a-voltage"
+parts = ["ADS1115", "microphone"]
+see = ["plotter", "see-signals", "adc-speed"]
+
+[[project]]
+name = "sound level meter"
+also = "noise meter|decibel meter|noise detector|sound meter|noise level monitor|classroom noise meter|vu meter|noise pollution monitor"
+legs = [
+    "microphone OUT: ANALOG",
+    "microphone VCC: 3V3",
+    "microphone GND: GND",
+]
+say = "How far the signal of a microphone swings in a short time is how loud it is. The number is good for comparing and is no decibel: for that you hold a finished meter beside it and write a table. A bar of lights shows it better than a number."
+lines = '''
+let mut microphone = board.analog(ANALOG);
+loop {
+    let (mut least, mut most) = (u32::MAX, 0);
+    let begin = milsec();
+    while milsec() - begin < 50 {
+        let now = microphone.milVolts();
+        least = least.min(now);
+        most = most.max(now);
+    }
+    let loud = most - least;
+    println!("loud={}", loud);
+    board.led.set(loud > 800);
+}
+'''
+lesson = "measuring-a-voltage"
+parts = ["microphone", "sound sensor", "LED matrix"]
+see = ["microphone", "plotter"]
+
+[[project]]
+name = "smart parking system"
+also = "parking system|parking lot counter|car parking system|parking space monitor|automatic parking system|parking slot detector|smart car park"
+legs = [
+    "sensor 1 OUT: PIN_A",
+    "sensor 2 OUT: PIN_B",
+    "sensor 3 OUT: PIN_C",
+    "sensor 4 OUT: PIN_D",
+    "sensors VCC: 3V3",
+    "sensors GND: GND",
+    "screen VCC: 3V3",
+    "screen GND: GND",
+    "screen SDA: SDA",
+    "screen SCL: SCL",
+]
+say = "A sensor over each place sees whether a car stands there, and a screen at the entrance shows how many are free. Make one place work, then copy it: a list of sensors is one line longer for each. Sun and dark cars fool cheap sensors, so try them with a model first."
+lines = '''
+use core::fmt::Write;  // for write!, which puts a number into the text
+let bus = board.i2c(SDA, SCL);
+let mut screen = Oled::new(&bus);
+let places = [PIN_A, PIN_B, PIN_C, PIN_D].map(|pin| board.input(pin));
+loop {
+    let free = places.iter().filter(|place| place.is_high()).count();
+    println!("free={}", free);
+    if let Some(screen) = screen.as_mut() {
+        screen.go_to(0, 2);
+        let _ = write!(screen, "{} places free ", free);
+    }
+    wait_ms(500);
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["IR obstacle sensor", "OLED display", "servo"]
+see = ["how-count-people", "arrays"]
+
+[[project]]
+name = "color sorter"
+also = "color sorting machine|color sorting robot|candy sorter|color detector|sorting machine|fruit sorter|object sorting machine"
+legs = [
+    "sensor VIN: 3V3",
+    "sensor GND: GND",
+    "sensor SDA: SDA",
+    "sensor SCL: SCL",
+    "servo orange: PIN_A",
+    "servo red: 5V",
+    "servo brown: GND",
+]
+say = "A sensor sees how much red, green and blue comes back, and a servo turns the slide to the right box. Put sensor and candy into a dark box with a light of its own, for the light of the room changes everything. Print the three numbers of each color first and choose your limits from them."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut slide = Servo::new(PIN_A);
+let _ = bus.set_register(0x29, 0x80, 0x01);  // a TCS34725: power on
+wait_ms(3);
+let _ = bus.set_register(0x29, 0x80, 0x03);  // and measure
+loop {
+    let mut raw = [0u8; 8];
+    if bus.write_read(0x29, &[0xB4], &mut raw).is_ok() {
+        let color = |at: usize| u16::from_le_bytes([raw[at], raw[at + 1]]);
+        let (red, green, blue) = (color(2), color(4), color(6));
+        println!("red={} green={} blue={}", red, green, blue);
+        let box_at = if red > green && red > blue {
+            30
+        } else if green > blue {
+            90
+        } else {
+            150
+        };
+        slide.turn_to(box_at, 500);
+    }
+    wait_ms(500);
+}
+'''
+lesson = "a-color-sensor"
+parts = ["TCS34725", "servo", "TCS3200"]
+see = ["how-choose", "how-servo-limits"]
+
+[[project]]
+name = "elevator"
+also = "mini elevator|elevator model|lift|model elevator|elevator system|dumbwaiter"
+legs = [
+    "motor IN1: PIN_A",
+    "motor IN2: PIN_B",
+    "motor IN3: PIN_C",
+    "motor IN4: PIN_D",
+    "motor +: 5V",
+    "motor -: GND",
+    "button floor 1: SCK, its other side to GND",
+    "button floor 2: MOSI, its other side to GND",
+    "button floor 3: MISO, its other side to GND",
+]
+say = "A stepper winds a string, and each floor is a number of turns away. Remember the floor where the cabin stands, and the difference to the button tells how far to turn and which way. After power comes back nobody knows where it is: let it go down until a switch at the bottom says stop."
+lines = '''
+const ONE_FLOOR: i32 = 720;  // degrees from one floor to the next
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+let mut buttons = [SCK, MOSI, MISO].map(|pin| Button::at(pin));
+let mut floor = 0;
+loop {
+    if let Some(wanted) = buttons.iter_mut().position(|button| button.was_pressed()) {
+        let wanted = wanted as i32;
+        motor.turn((wanted - floor) * ONE_FLOOR);
+        floor = wanted;
+        println!("floor {}", floor + 1);
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-stepper-motor"
+parts = ["stepper motor", "button", "limit switch"]
+see = ["stepper", "how-modes"]
+
+[[project]]
+name = "CNC machine"
+also = "3d printer|pen plotter|plotter robot|drawing robot|drawing machine|laser engraver|cnc plotter|cnc router|mini cnc|writing machine|homework machine|cnc"
+legs = [
+    "driver STEP: PIN_A",
+    "driver DIR: PIN_B",
+    "driver VDD: 3V3",
+    "driver GND: GND, with the minus of the motor supply",
+    "driver VMOT: to the plus of the motor supply",
+    "end switch: PIN_C, its other side to GND",
+]
+say = "Nobody writes the program of such a machine alone any more: load a finished one, such as GRBL for a mill or a plotter, and Marlin or Klipper for a printer, on the board they ask for. But one axis with a stepper and two end switches is a fine lesson, and here are its lines."
+lines = '''
+let mut step = board.output(PIN_A);
+let mut direction = board.output(PIN_B);
+let end = board.input_pullup(PIN_C);
+while end.is_high() {  // go home first, until the switch closes
+    step.high();
+    wait_us(5);
+    step.low();
+    wait_us(1500);
+}
+loop {
+    direction.toggle();
+    for _ in 0..1000 {
+        step.high();
+        wait_us(5);
+        step.low();
+        wait_us(800);
+    }
+    wait_ms(500);
+}
+'''
+lesson = "a-stepper-motor"
+parts = ["A4988", "limit switch", "laser module"]
+see = ["stepper"]
+
+[[project]]
+name = "smart mirror"
+also = "magic mirror"
+say = "A mirror that lets light through, with a screen behind it. A chip of the kind here is too small for a large screen full of windows, so people take a Raspberry Pi or an old tablet for it. A small board can still do its part: feel that somebody comes, and wake the screen."
+lesson = "displays-sound-and-motion"
+parts = ["PIR sensor", "OLED display", "TFT display"]
+see = ["which-screen", "board-for-project"]
+
+[[project]]
+name = "smart watch"
+also = "smartwatch|digital watch|wrist watch|wearable|smart ring"
+say = "Buy a board with a round display, a battery and a housing around it, for the hard part of a watch is to make it small. Then write the program: the time from a clock, a screen that sleeps, and a button that wakes it. The battery lasts as long as the chip sleeps, so sleep is the real work."
+lesson = "displays-sound-and-motion"
+parts = ["DS3231", "TFT display", "18650 battery"]
+see = ["battery-life", "which-screen"]
+
+[[project]]
+name = "metal detector"
+also = "treasure detector|coin detector|gold detector|metal finder"
+legs = [
+    "oscillator OUT: PIN_A",
+    "oscillator VCC: 3V3",
+    "oscillator GND: GND",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "A coil sings, and metal near it changes the pitch. A small oscillator with the coil makes pulses, and the board measures how long one takes. Remember the length without metal, and tell every change. It finds a coin at a few centimeters. For more depth, buy a kit with a large coil."
+lines = '''
+let coil = board.input(PIN_A);
+let mut buzzer = Buzzer::new(PIN_B);
+wait_ms(1000);
+// Many pulses together, for one alone changes too little.
+let long = || (0..200).filter_map(|_| coil.pulse_us(true, 10_000)).sum::<u32>();
+let rest = long();
+loop {
+    let now = long();
+    println!("coil={}", now);
+    if now.abs_diff(rest) > rest / 100 {
+        buzzer.tone(1200, 50);
+    }
+}
+'''
+lesson = "a-button-by-interrupt"
+parts = ["buzzer", "transistor"]
+see = ["how-many-pulses", "how-average"]
+
+[[project]]
+name = "LED cube"
+also = "3x3x3 led cube|4x4x4 led cube|8x8x8 led cube|led matrix display|light cube"
+legs = [
+    "register SER: PIN_A",
+    "register SRCLK: PIN_B",
+    "register RCLK: PIN_C",
+    "register VCC: 3V3",
+    "register GND: GND",
+    "base of floor 1: SCK, through 1,000 ohms",
+    "base of floor 2: MOSI, through 1,000 ohms",
+    "base of floor 3: MISO, through 1,000 ohms",
+]
+say = "Only one floor of the cube is lit at a time, and the floors change so fast that the eye sees all of them. The columns get their light from shift registers, and each floor has a transistor to ground. Begin with three by three by three: nine columns and three floors."
+lines = '''
+let mut columns = ShiftRegister::new(PIN_A, PIN_B, PIN_C);
+let mut floors = [SCK, MOSI, MISO].map(|pin| board.output(pin));
+let mut picture = [0b0000_0001u16, 0b0001_0000, 0b1_0000_0000];  // nine lights for each floor
+let mut next = Every::ms(200);
+loop {
+    for (floor, lights) in floors.iter_mut().zip(picture) {
+        columns.write_many(&lights.to_be_bytes());
+        floor.high();
+        wait_ms(3);
+        floor.low();
+    }
+    if next.is_due() {
+        for lights in &mut picture {
+            *lights = (*lights << 1 | *lights >> 8) & 0x1FF;  // each light goes one on
+        }
+    }
+}
+'''
+lesson = "a-shift-register"
+parts = ["shift register", "transistor", "LED"]
+see = ["shift-register", "many-leds"]
+
+[[project]]
+name = "wireless doorbell"
+also = "smart doorbell|wifi doorbell|smart door bell|wireless door bell|video doorbell"
+legs = [
+    "button one side: PIN_A",
+    "button other side: GND",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "Two boards: one sleeps at the door until somebody presses, and one sits inside with the buzzer. ESP-NOW carries the press from one to the other without a router, and over a hundred meters outdoors. Make the wired one first, with a button and a buzzer on one board."
+lines = '''
+// The bell on one board. The two boards come after that.
+let mut button = Button::at(PIN_A);
+let mut buzzer = Buzzer::new(PIN_B);
+loop {
+    if button.was_pressed() {
+        buzzer.tone(660, 300);
+        buzzer.tone(520, 500);
+    }
+    wait_ms(5);
+}
+'''
+example = "esp-now"
+lesson = "a-buzzer"
+parts = ["button", "buzzer", "camera module"]
+see = ["how-door-bell", "esp-now"]
+
+[[project]]
+name = "walkie talkie"
+also = "intercom|two way radio|wireless communication system|wireless messenger|text messenger|pager|lora messenger"
+say = "Text is easy and voice is hard. Two boards send short lines to each other with ESP-NOW, or over kilometers with LoRa, and that is a good project. Voice needs a microphone and an amplifier on I2S and thousands of numbers a second, so take a finished radio module for it."
+example = "esp-now"
+lesson = "esp-now-to-one-board"
+parts = ["LoRa module", "nRF24L01", "OLED display"]
+see = ["esp-now", "lora"]
+
+[[project]]
+name = "security camera"
+also = "cctv|cctv camera|surveillance camera|face recognition|face detection|spy camera|wifi camera|trail camera|baby monitor|license plate recognition|object detection"
+say = "Take a board with a camera on it, such as the ESP32-CAM or an S3 with PSRAM: it sends pictures over Wi-Fi. To know a face or a plate is too much for the chip, so it sends the picture to a computer that does. Rust for cameras is young there, so begin with the example of the maker."
+lesson = "lab-camera-ram"
+parts = ["camera module", "PIR sensor", "SD card module"]
+see = ["camera", "board-for-project"]
+
+[[project]]
+name = "FM radio"
+also = "radio receiver|fm receiver|internet radio|web radio"
+legs = [
+    "radio SDA: SDA",
+    "radio SCL: SCL",
+    "radio +5V: 5V",
+    "radio GND: GND",
+]
+say = "A small module with a TEA5767 does the radio, and the board only tells it the station, with five bytes on the bus. The number for a station comes from its frequency. The module gives sound for headphones. For a speaker, put an amplifier behind it."
+lines = '''
+const STATION: u32 = 90_700_000;  // 90.7 megahertz: put your own here
+let bus = board.i2c(SDA, SCL);
+let number = 4 * (STATION + 225_000) / 32_768;
+let [high, low] = (number as u16).to_be_bytes();
+match bus.write(0x60, &[high & 0x3F, low, 0xB0, 0x10, 0x00]) {
+    Ok(()) => println!("listen"),
+    Err(_) => println!("no radio answers at 0x60"),
+}
+'''
+lesson = "scanning-the-bus"
+parts = ["speaker", "MAX98357"]
+see = ["i2c-scan", "i2s-sound"]
+
+[[project]]
+name = "wifi light"
+also = "smart light|smart bulb|smart lamp|wifi lamp|iot light|web controlled light|wifi controlled light|wifi switch|smart switch|smart plug|wifi relay|smart socket|iot relay|phone controlled light"
+legs = [
+    "relay IN: PIN_A",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "The board makes a small web page with a button, and the phone opens it. The example has all of it for the light of the board: change that one pin to the relay, and it switches a lamp. For the mains take a finished plug, and leave the wires in the wall alone."
+lines = '''
+// The lamp without the network first: on and off from the serial monitor.
+let mut relay = board.output(PIN_A);
+loop {
+    if let Some(line) = heard() {
+        if line.is("on") {
+            relay.high();
+        } else if line.is("off") {
+            relay.low();
+        }
+    }
+    wait_ms(10);
+}
+'''
+example = "web-led"
+lesson = "a-relay"
+parts = ["relay module", "LED"]
+see = ["web-server", "mqtt", "safe-to-touch"]
+
+[[project]]
+name = "voice controlled light"
+also = "voice assistant|voice recognition|voice control|voice controlled robot|voice controlled home automation|talking robot|smart assistant|alexa"
+legs = [
+    "relay IN: PIN_A",
+    "relay VCC: 5V",
+    "relay GND: GND",
+]
+say = "Let something else do the listening. A phone turns speech into a word and sends it over Wi-Fi, or a small board with a chip for a few words tells you which one it heard. Your own program then only compares words, and that part works here from the serial monitor."
+lines = '''
+let mut relay = board.output(PIN_A);
+loop {
+    if let Some(line) = heard() {
+        if line.is("light on") {
+            relay.high();
+        } else if line.is("light off") {
+            relay.low();
+        } else {
+            println!("I do not know the word {}", line);
+        }
+    }
+    wait_ms(10);
+}
+'''
+lesson = "a-relay"
+parts = ["relay module", "INMP441"]
+see = ["web-server"]
+
+[[project]]
+name = "walking robot"
+also = "hexapod|quadruped|spider robot|robot dog|biped robot|humanoid robot|six legged robot|four legged robot|robot spider|walking machine"
+legs = [
+    "driver SDA: SDA",
+    "driver SCL: SCL",
+    "driver VCC: 3V3",
+    "driver GND: GND, with the minus of the servo supply",
+    "driver V+: to 5 or 6 volts for the servos",
+]
+say = "Each leg wants two or three servos, so a spider has a dozen, and no board has pins for all of them: a driver with sixteen outputs on the bus takes them. Give the servos a strong supply of their own. Teach one leg to step first, then let the others do the same a little later."
+lines = '''
+let bus = board.i2c(SDA, SCL);  // a PCA9685, for sixteen servos
+let _ = bus.set_register(0x40, 0x00, 0x10);  // asleep, to set its beat
+let _ = bus.set_register(0x40, 0xFE, 121);  // 50 times a second
+let _ = bus.set_register(0x40, 0x00, 0x20);  // awake
+wait_ms(1);
+let turn = |servo: u8, degrees: u32| {
+    let pulse_us = 500 + degrees * 1900 / 180;
+    let [low, high] = ((pulse_us * 4096 / 20_000) as u16).to_le_bytes();
+    let _ = bus.write(0x40, &[0x06 + 4 * servo, 0, 0, low, high]);
+};
+loop {
+    for leg in 0..4 {
+        // Two servos for each leg: up, forwards, down, and back again.
+        for (hip, knee) in [(90, 120), (120, 120), (120, 90), (90, 90)] {
+            turn(leg * 2, hip);
+            turn(leg * 2 + 1, knee);
+            wait_ms(150);
+        }
+    }
+}
+'''
+lesson = "a-servo"
+parts = ["PCA9685", "servo", "18650 battery"]
+see = ["arm-servos", "motor-upsets"]
+
+[[project]]
+name = "smart glove"
+also = "sign language glove|sign language translator|gesture glove|flex sensor glove|data glove|hand gesture glove|gesture controlled robot|gesture control"
+legs = [
+    "converter SDA: SDA",
+    "converter SCL: SCL",
+    "converter VDD: 3V3",
+    "converter GND: GND",
+    "converter ADDR: GND",
+    "converter A0 to A3: to the middle between a flex sensor and a 10k resistor",
+    "other ends of the flex sensors: 3V3",
+    "other ends of the resistors: GND",
+]
+say = "A flex sensor on each finger changes its resistance when the finger bends. With a second resistor it becomes a voltage, and a converter on the bus reads four of them. First print the four numbers for each sign, and write down how they lie. A sign is then the one whose numbers come nearest."
+lines = '''
+// What the four fingers read for each sign: measure your own.
+const SIGNS: [(&str, [i32; 4]); 3] = [("open", [900, 900, 900, 900]), ("fist", [2000, 2000, 2000, 2000]), ("point", [900, 2000, 2000, 2000])];
+let bus = board.i2c(SDA, SCL);
+let mut converter = Ads1115::new(&bus);
+loop {
+    let mut fingers = [0; 4];
+    for (input, finger) in fingers.iter_mut().enumerate() {
+        *finger = converter.milVolts(input as u8).unwrap_or(0);
+    }
+    let far = |sign: &[i32; 4]| -> i32 { sign.iter().zip(fingers).map(|(one, now)| (one - now).abs()).sum() };
+    if let Some((name, _)) = SIGNS.iter().min_by_key(|(_, sign)| far(sign)) {
+        println!("{:?} is {}", fingers, name);
+    }
+    wait_ms(300);
+}
+'''
+lesson = "a-finer-converter"
+parts = ["ADS1115", "MPU6050", "potentiometer"]
+see = ["analog-sensors", "arrays"]
+
+[[project]]
+name = "Morse code machine"
+also = "morse code|morse code translator|morse code generator|morse code sender|morse translator|morse code blinker|sos light|sos blinker"
+say = "Type a line, and the light sends it in dots and dashes. Each letter is a short piece of text in a list, found by its place in the alphabet. A dash is three dots long, and so is the rest between two letters. A buzzer beside the light makes it sound like the real thing."
+lines = '''
+const LETTERS: [&str; 26] = [
+    ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+    "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--..",
+];
+const DOT: u32 = 150;  // milliseconds
+println!("type a word and send it");
+loop {
+    if let Some(line) = heard() {
+        for letter in line.text().bytes() {
+            let letter = letter.to_ascii_lowercase();
+            if letter.is_ascii_lowercase() {
+                for mark in LETTERS[(letter - b'a') as usize].chars() {
+                    board.led.on();
+                    wait_ms(if mark == '.' { DOT } else { 3 * DOT });
+                    board.led.off();
+                    wait_ms(DOT);
+                }
+            }
+            wait_ms(3 * DOT);
+        }
+    }
+    wait_ms(10);
+}
+'''
+example = "kit-listen"
+lesson = "the-light"
+parts = ["buzzer", "LED"]
+see = ["how-read-typed", "arrays"]
+
+[[project]]
+name = "wifi jammer"
+also = "jammer|signal jammer|phone jammer|bluetooth jammer|drone jammer|wifi deauther|deauther|gps jammer|wifi killer"
+say = "I will not help with that one. A jammer is against the law nearly everywhere, and it also silences somebody who calls for help. What is allowed teaches as much: a board that lists the networks around it, tells how strong each one is, and finds the best place for a router."
+example = "wifi-scan"
+lesson = "scanning-for-networks"
+parts = ["OLED display"]
+see = ["rssi", "security"]
+
+[[project]]
+name = "motorcycle alarm"
+also = "bike alarm|bicycle alarm|vehicle alarm|car alarm|motorcycle anti theft alarm|vibration alarm|motorcycle security system|vehicle security system|car security system"
+legs = [
+    "shake sensor DO: PIN_A",
+    "shake sensor VCC: 3V3",
+    "shake sensor GND: GND",
+    "buzzer +: PIN_B",
+    "buzzer -: GND",
+]
+say = "A sensor feels that somebody shakes the bike, and a siren howls for ten seconds. One knock is the wind or a cat, so wait for three within two seconds. It runs from the 12 volts of the bike through a step-down module, never from them directly, and a hidden switch turns it off."
+lines = '''
+let shake = board.input(PIN_A);
+let mut siren = Buzzer::new(PIN_B);
+let still = shake.is_high();
+let mut knocks = 0;
+let mut first = 0;
+loop {
+    if shake.is_high() != still {
+        if milsec() - first > 2000 {
+            first = milsec();
+            knocks = 0;
+        }
+        knocks += 1;
+        wait_ms(200);  // one knock is counted once
+    }
+    if knocks >= 3 {
+        for _ in 0..20 {
+            siren.tone(1800, 250);
+            siren.tone(1200, 250);
+        }
+        knocks = 0;
+    }
+}
+'''
+lesson = "modules-with-a-threshold"
+parts = ["vibration sensor", "buzzer", "LM2596"]
+see = ["power-12v", "how-alarm"]
+
+[[project]]
+name = "smart helmet"
+also = "smart helmet for motorcycle|safety helmet|helmet with alcohol detection"
+legs = [
+    "head sensor OUT: PIN_A",
+    "head sensor VCC: 3V3",
+    "head sensor GND: GND",
+    "gas sensor AO: ANALOG, through 1,000 ohms, and 2,000 from the pin to GND",
+    "gas sensor VCC: 5V",
+    "gas sensor GND: GND",
+    "relay IN: PIN_B",
+]
+say = "The helmet asks two things before the engine may start: is it worn, and has the rider drunk? A sensor for something near feels the head, and a gas sensor smells the breath. A radio such as ESP-NOW carries the answer to a relay on the bike. The number is no proof and no permit: it only says that something is there."
+lines = '''
+let head = board.input(PIN_A);
+let mut breath = board.analog(ANALOG);
+let mut engine = board.output(PIN_B);
+println!("warming up");
+wait_ms(60_000);
+let clean = breath.milVolts();
+loop {
+    let is_worn = head.is_low();
+    let has_drunk = breath.milVolts() > clean + 400;
+    println!("worn={} drunk={}", is_worn as u8, has_drunk as u8);
+    engine.set(is_worn && !has_drunk);
+    wait_ms(500);
+}
+'''
+lesson = "a-gas-sensor"
+parts = ["gas sensor", "IR obstacle sensor", "relay module"]
+see = ["air-quality", "esp-now"]
+
+[[project]]
+name = "automatic curtain"
+also = "smart curtain|automatic curtains|smart curtains|automatic blinds|smart blinds|curtain opener|window blinds|automatic window"
+legs = [
+    "motor IN1: PIN_A",
+    "motor IN2: PIN_B",
+    "motor IN3: PIN_C",
+    "motor IN4: PIN_D",
+    "motor +: 5V",
+    "motor -: GND",
+    "LDR: ANALOG, and its other leg to 3V3",
+    "10k resistor: GND, its other end to ANALOG",
+]
+say = "A light sensor says when it is day, and a stepper winds the cord. Count the turns from open to shut once, and write them into the program. The motor of the kits is weak, so begin with a light curtain, or take a larger one with a driver. Switch the coils off when it stands."
+lines = '''
+const WAY: i32 = 5 * 360;  // degrees from shut to open: count your own
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+let mut light = board.analog(ANALOG);
+let mut is_open = false;
+loop {
+    let brightness = light.kilo();
+    if brightness > 500 && !is_open {
+        motor.turn(WAY);
+        is_open = true;
+    } else if brightness < 300 && is_open {
+        motor.turn(-WAY);
+        is_open = false;
+    }
+    motor.release();
+    wait_ms(5000);
+}
+'''
+lesson = "a-stepper-motor"
+parts = ["stepper motor", "LDR", "A4988"]
+see = ["stepper", "how-threshold"]
+
+[[project]]
+name = "alcohol detector"
+also = "breathalyzer|alcohol tester|breath analyzer|alcohol meter|alcohol detection system|drunk driving detector|breath tester"
+legs = [
+    "gas sensor AO: ANALOG, through 1,000 ohms, and 2,000 from the pin to GND",
+    "gas sensor VCC: 5V",
+    "gas sensor GND: GND",
+    "buzzer +: PIN_A",
+    "buzzer -: GND",
+]
+say = "An MQ-3 smells alcohol and tells it as a voltage. Let it warm up for a minute, remember what clean air gives, and compare each breath with that. Perfume and cleaning water count as well, and its number is no percent. So it is for learning, and nobody may drive because of what it says."
+lines = '''
+let mut breath = board.analog(ANALOG);
+let mut buzzer = Buzzer::new(PIN_A);
+println!("warming up");
+wait_ms(60_000);
+let clean = breath.milVolts();
+loop {
+    let now = breath.milVolts();
+    println!("breath={}", now);
+    if now > clean + 400 {
+        buzzer.tone(1500, 300);
+    }
+    wait_ms(200);
+}
+'''
+lesson = "a-gas-sensor"
+parts = ["gas sensor", "buzzer"]
+see = ["air-quality", "how-threshold"]

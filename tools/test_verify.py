@@ -21,6 +21,8 @@ import lia_round10 as round10
 import lia_round11 as round11
 import lia_round12 as round12
 import lia_round13 as round13
+import lia_common as common
+import lia_formulas as formulas
 import verify as v
 
 
@@ -67,6 +69,14 @@ def perfect_round12():
                            disagreements=[], keys={}, grades={}, baseline_keys={}, baseline={}, strata={},
                            strata_baseline={}, aspects={},
                            agreement=dict(dev=agreement, final=agreement, all=agreement)))
+
+
+def perfect_common():
+    return dict(total=common.COMMON_TOTAL, counts=dict(right=common.COMMON_TOTAL), stands_for=dict(right=21581), lost=[])
+
+
+def perfect_formulas():
+    return dict(total=len(list(formulas.cases())), right=len(list(formulas.cases())), kinds={}, wrong=[], left=[])
 
 
 def perfect_round13():
@@ -468,10 +478,9 @@ class Guardrails(unittest.TestCase):
     def test_round10_regrades_keep_the_half_and_the_baseline(self):
         first = round10.field_grades(v.CORE)
         later = round10.field_regrades(v.CORE)
-        # Nine regrades from Round 11 development, one from Round 12 (question 124), four from Round 13,
-        # eighteen from Round 16, when the gate of meaning was turned on, and six from Round 19, when the
-        # notes were mended.
-        self.assertEqual(sum(len(options) for options in later.values()), 38)
+        # Every row of the file, which is pinned by its hash, is a regrade of a known question. The rounds since
+        # Round 11 added to it whenever they changed an answer, and say so in its headings.
+        self.assertEqual(sum(len(options) for options in later.values()), len(round9._pinned(v.CORE, round10.REGRADES_FILE)))
         for question, options in later.items():
             for option in options:
                 self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])
@@ -639,6 +648,68 @@ class Guardrails(unittest.TestCase):
                 read(self.path)
             (dest / name).write_bytes(original)
 
+    def test_the_common_questions_are_pinned_and_lead_to_notes_that_exist(self):
+        rows = common.common_rows(v.CORE)
+        self.assertEqual(len(rows), common.COMMON_TOTAL)
+        self.assertEqual(sum(count for count, _, _ in rows), 21581)
+        by_title = common.titles(v.CORE)
+        notes = set(by_title.values())
+        for _, question, accepted in rows:
+            with self.subTest(question=question):
+                self.assertTrue(accepted and all(one in notes or one == 'stop' or one.startswith('rule:') for one in accepted))
+        with tempfile.TemporaryDirectory() as folder:
+            core = Path(folder)
+            (core / 'evaluation').mkdir()
+            changed = (v.CORE / 'evaluation' / common.COMMON_FILE).read_text(encoding='utf-8') + '# more\n'
+            (core / 'evaluation' / common.COMMON_FILE).write_text(changed, encoding='utf-8', newline='\n')
+            with self.assertRaises(ValueError):
+                common.common_rows(core)
+
+    def test_a_common_question_is_right_offered_stopped_or_lost(self):
+        by_title = {'Waiting': 'how-wait', 'Timers': 'timers'}
+        grade = common.grade
+        self.assertEqual(grade(['how-wait'], dict(voice='ask/how-wait'), by_title), 'right')
+        self.assertEqual(grade(['rule:rust-'], dict(voice='ask/rust-delay'), by_title), 'right')
+        asks = dict(voice='ask/which-one', related=[['Timers', 'Timers'], ['Waiting', 'Waiting']])
+        self.assertEqual(grade(['how-wait'], asks, by_title), 'offered')
+        self.assertEqual(grade(['pwm'], asks, by_title), 'lost')
+        # A note that is said and is another one does not count for what stands beside it.
+        self.assertEqual(grade(['how-wait'], dict(voice='ask/timers', related=[['Waiting', 'Waiting']]), by_title), 'lost')
+        self.assertEqual(grade(['how-wait', 'stop'], dict(voice='ask/unknown', related=[]), by_title), 'stopped')
+        self.assertEqual(grade(['how-wait'], dict(voice='ask/unknown', related=[]), by_title), 'lost')
+
+    def test_refusing_every_common_question_fails(self):
+        records = common.evaluate(lambda *_: dict(voice='ask/unknown', related=[]), v.CORE)
+        summary = common.score(v.CORE, records)
+        self.assertGreater(len(summary['lost']), 500)
+        self.assertTrue(common.engineering(summary))
+        self.assertEqual(common.engineering(perfect_common()), [])
+
+    def test_the_drawn_sums_are_the_same_each_time_and_a_lost_sign_is_seen(self):
+        drawn = list(formulas.cases())
+        self.assertEqual(drawn, list(formulas.cases()))
+        self.assertGreater(len(drawn), 150)
+        self.assertNotEqual(drawn, list(formulas.cases(seed=1)))
+        said = lambda value: dict(voice='ask/a-formula', title='', text='', rows=[['Take', value]])
+        for kind, wanted, value, good in [
+            ('led', 330.0, '330 ohms, the next there is above 300 ohms', True), ('led', 330.0, '300 ohms', False),
+            ('current', 0.0136, '3 V / 220 ohms = 13.6 mA', True), ('joined', 4700.0, '4.7k', True), ('joined', 1e6, '1M', True),
+            ('to fahrenheit', -40.0, '-40 x 9 / 5 + 32 = -40', True), ('to fahrenheit', -40.0, '40 x 9 / 5 + 32 = 104', False),
+            ('battery', 72000.0, '20 hours', True), ('antenna', 0.1731, '17.3 cm, straight: a quarter of one wave.', True),
+            ('base', (2, 5), '0b101', True), ('base', (2, 5), '0b111', False),
+        ]:
+            with self.subTest(value=value, wanted=wanted):
+                self.assertEqual(formulas.right(kind, wanted, said(value)), good)
+
+    def test_refusing_every_drawn_sum_fails(self):
+        nothing = dict(voice='ask/unknown', title='I have no note on that yet', text='', rows=[])
+        summary = formulas.score(formulas.evaluate(lambda *_: nothing))
+        self.assertEqual((summary['right'], len(summary['left'])), (0, summary['total']))
+        self.assertTrue(formulas.engineering(summary))
+        self.assertEqual(formulas.engineering(perfect_formulas()), [])
+        with self.assertRaises(ValueError):
+            formulas.score([])
+
     def test_the_networks_the_verifier_asks_for_are_the_ones_that_are_made(self):
         # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins. Round 21: with the
         # steps of its teaching, and with the judge.
@@ -655,9 +726,9 @@ class Guardrails(unittest.TestCase):
     def test_round13_regrades_keep_the_half_and_the_baseline(self):
         first = round13.field_grades(v.CORE)
         later = round13.field_regrades(v.CORE)
-        # Round 16 turned the gate of meaning on: 25 answers changed, each into a stop. Round 19 mended the
-        # notes: three more changed, each an answer.
-        self.assertEqual(sum(len(options) for options in later.values()), 28)
+        # Round 16 turned the gate of meaning on: 25 answers changed, each into a stop. The rounds after it added
+        # theirs, under a heading each. Every row counts once.
+        self.assertEqual(sum(len(options) for options in later.values()), len(round9._pinned(v.CORE, round13.REGRADES_FILE)))
         for question, options in later.items():
             for option in options:
                 self.assertNotEqual(option['fingerprint'], first[question]['fingerprint'])
@@ -705,7 +776,8 @@ class Guardrails(unittest.TestCase):
                       dialogues=dict(matches=112, total=112, failed=[], correct_answers=36,
                                      correct_stops=76, false_refusals=0, unexpected_code=0),
                       round9=perfect_round9(), round10=perfect_round10(), round11=perfect_round11(),
-                      round12=perfect_round12(), round13=perfect_round13())
+                      round12=perfect_round12(), round13=perfect_round13(), common=perfect_common(),
+                      formulas=perfect_formulas())
         stages['assistant']['metrics'] = {'lia': scores}
         gate = v.release_state(info)
         self.assertEqual((gate['status'], gate['finite_checks']), ('Held', 'Met'))
@@ -759,6 +831,12 @@ class Guardrails(unittest.TestCase):
                                                                   | dict(graded=126, ungraded=['electronics/1']))),
                              ('round12', perfect_round12() | dict(field=perfect_round12()['field']
                                                                   | dict(agreement=dict(all=dict(kappa=0.59))))),
+                             ('common', {}), ('common', perfect_common() | dict(lost=['how to delay'])),
+                             ('common', perfect_common() | dict(counts=dict(right=common.RIGHT_FLOOR - 1, offered=41))),
+                             ('common', perfect_common() | dict(total=599)),
+                             ('formulas', {}), ('formulas', perfect_formulas() | dict(wrong=['-40 c in f: 104'])),
+                             ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
+                             ('formulas', perfect_formulas() | dict(total=3)),
                              ('round13', {}),
                              ('round13', perfect_round13() | dict(guards=dict(total=20, passed=19,
                                                                               broken=['guard13-thing-spi']))),

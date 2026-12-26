@@ -31,6 +31,8 @@ import lia_round10 as round10
 import lia_round11 as round11
 import lia_round12 as round12
 import lia_round13 as round13
+import lia_common as common
+import lia_formulas as formulas
 import check_locks as locks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -613,8 +615,10 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     newest = round11.evaluate(ask, CORE)
     fresh = round12.evaluate(ask, CORE)
     current = round13.evaluate(ask, CORE)
+    often = common.evaluate(ask, CORE)
+    drawn = formulas.evaluate(ask)
     alone = talk.agrees()
-    write_json(evidence, dict(schema=10, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
+    write_json(evidence, dict(schema=11, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
                               contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
@@ -630,7 +634,8 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                               field12_set=round12.FIELD_SHA, grades12_set=round12.GRADES_SHA,
                               regrades12_set=round12.REGRADES_SHA, round13=current,
                               field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
-                              regrades13_set=round13.REGRADES_SHA))
+                              regrades13_set=round13.REGRADES_SHA, common=often,
+                              common_set=common.COMMON_SHA, formulas=drawn))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
                    dialogues=reliability.score_dialogues(conversations),
@@ -640,7 +645,8 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                    round9=round9.score(CORE, later) | dict(spec=round9.spec_routes(CORE, routes)),
                    round10=round10.score(CORE, latest) | dict(spec=round10.spec_routes(CORE, routes)),
                    round11=round11.score(CORE, newest), round12=round12.score(CORE, fresh),
-                   round13=round13.score(CORE, current))
+                   round13=round13.score(CORE, current), common=common.score(CORE, often),
+                   formulas=formulas.score(drawn))
     check(checker == sha(release / 'liyab-check.exe'), 'checker changed during Lia tests')
     regressions = round9.engineering(summary['round9'])
     check(not regressions, 'Round 9 regression: ' + '; '.join(regressions))
@@ -652,6 +658,10 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     check(not regressions, 'Round 12 regression: ' + '; '.join(regressions))
     regressions = round13.engineering(summary['round13'])
     check(not regressions, 'Round 13 regression: ' + '; '.join(regressions))
+    regressions = common.engineering(summary['common'])
+    check(not regressions, 'Common questions: ' + '; '.join(regressions))
+    regressions = formulas.engineering(summary['formulas'])
+    check(not regressions, 'Drawn sums: ' + '; '.join(regressions))
     for section in ('answers', 'dialogues', 'numeric'):
         failed = summary[section]['failed']
         check(not failed, section + ' failed: ' + ', '.join(failed))
@@ -1100,6 +1110,16 @@ def release_state(info: dict) -> dict:
             reasons.append('Missing Round 13 evidence.')
         else:
             reasons.extend(round13.release_reasons(current))
+        often = result.get('common')
+        if not often:
+            reasons.append('Missing evidence of the common questions.')
+        else:
+            reasons.extend(common.release_reasons(often))
+        drawn = result.get('formulas')
+        if not drawn:
+            reasons.append('Missing evidence of the drawn sums.')
+        else:
+            reasons.extend(formulas.release_reasons(drawn))
         if (answers['matches'] != answers['total'] or answers['correct_answers'] != answers['required']
                 or answers['required'] != lia.EXPECTED_KINDS['program'] + lia.EXPECTED_KINDS['explain']
                 or answers['required'] + answers['necessary_stops'] != answers['total']
@@ -1162,7 +1182,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     record = info['stages']['assistant']['metrics']['lia']
     check(sha(evidence) == record['sha256'], 'changed Lia evidence')
     data = read_json(evidence)
-    check(data['schema'] == 10 and data['probes'] == lia.ROUTING_SHA
+    check(data['schema'] == 11 and data['probes'] == lia.ROUTING_SHA
           and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
           and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
           and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
@@ -1173,7 +1193,8 @@ def check_release(run: Path, info: dict, source: str) -> int:
           and data['grades11_set'] == round11.GRADES_SHA and data['regrades11_set'] == round11.REGRADES_SHA
           and data['field12_set'] == round12.FIELD_SHA and data['grades12_set'] == round12.GRADES_SHA
           and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
-          and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA,
+          and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA
+          and data['common_set'] == common.COMMON_SHA,
           'wrong review set')
     check(data['gate'] == record['gate'] and reads_with_both(data['gate']),
           'Lia was not verified with the gate of meaning and the judge at work')
@@ -1190,6 +1211,8 @@ def check_release(run: Path, info: dict, source: str) -> int:
     check(round11.score(CORE, data['round11']) == record['round11'], 'incorrect Round 11 evidence')
     check(round12.score(CORE, data['round12']) == record['round12'], 'incorrect Round 12 evidence')
     check(round13.score(CORE, data['round13']) == record['round13'], 'incorrect Round 13 evidence')
+    check(common.score(CORE, data['common']) == record['common'], 'incorrect evidence of the common questions')
+    check(formulas.score(data['formulas']) == record['formulas'], 'incorrect evidence of the drawn sums')
     check(numeric.score(data['numeric']) == record['numeric']
           and check_math_host(run, data['numeric']) == record['arithmetic']
           and numeric.exposure(data['exposure'], data['routing']) == record['exposure'],
@@ -1294,7 +1317,8 @@ def summary(name: str, data: dict) -> str:
                 f"{study['numeric']['total']} numeric checks, {study['arithmetic']['checked']:,} runtime cases. "
                 + round9_line(study.get('round9')) + round10_line(study.get('round10'))
                 + round11_line(study.get('round11')) + round12_line(study.get('round12'))
-                + round13_line(study.get('round13'))
+                + round13_line(study.get('round13')) + common.line(study.get('common'))
+                + formulas.line(study.get('formulas'))
                 + "See the release hold.")
     if name == 'windows':
         return f"{data['runs']} runs, {data['expectations']:,} assertions, {data['screenshots']} captures"

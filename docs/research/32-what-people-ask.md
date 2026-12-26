@@ -1,22 +1,28 @@
 # 32. What people ask
 
-Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 21, 25 December 2026
+Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 21, 25 and 26 December 2026
 
 [Handbook](README.md) | [The files of the round](round21/README.md) | [Study 31](31-lia-weighs-the-signs.md) |
 [How it is built](../DESIGN.md)
 
+![What Lia does with a question nobody had read](../pictures/lia-round21.png)
+
 ## In short
 
-- Nearly everything Lia had learned from were questions that start from the titles of lessons. So a language model was asked to type as eighty-eight
-  people would, a farmer with a fish pond and an engineer who comes from C, and one question in four had no good note. **176 notes** were
-  written for those. She has 811.
-- **A second network reads the question and the note together.** It is a file of 23 MB, was taught on half a million of the teacher's grades,
-  and learned on a graphics card from 2017. Of six people who were kept out of everything 54 questions in 100 get a note at once with 90 % of
-  these notes helping, and 46 of the second sealed set, which is open. Without it they are 46 and 38.
-- **The bank of graded questions is full** at about eighty thousand. Another 39,259 brought nothing.
-- **What the program knows it looks up:** which pin is free, where ground is, which error is on line 12. No note can say that.
-- **She stops at what she is not for.** To questions about mangoes, parcels and broken phones she offered three notes in 28 of 100 cases,
-  and now in 18.
+- **People and not lessons were asked what they would type.** A language model wrote as eighty-eight people, and then as two hundred more.
+  One question in four had no good note, and 176 notes were written for those.
+- **A second network reads the question and the note together** before Lia speaks. It learned from half a million grades of a large language
+  model, and is 23 MB in the program. Nothing of the large model is.
+- **On 1,944 questions nobody had read** she says a note to 34 of 100 at once. The released program did to 4, the program of the day before to
+  13. Every one of those notes was read by hand, and 75 of 100 give the thing asked, as many as before. So 25 of 100 questions get their
+  answer at once, and it was 3. For another 32 the answer is among the notes she asks about.
+- **The large model says 90 where the hand says 75.** The pupil had learned its teacher's weakness: it picks the very notes the teacher is too
+  kind to. The numbers of sections 3, 4 and 6 are the teacher's, and flatter in the same way. ("By hand" is read one at a time, by the AI
+  assistant that develops Liyab with its author. It is [no person](README.md#who-graded-by-hand).)
+- **What a machine can look up, she looks up:** a pin of the board that is chosen, the error that is open. She reads Bisaya now, and stops at
+  what the app is not for.
+- **None of the three goals is met:** 34 at once and not 40, 75 % of these helping and not 90, and 48 of the rest one press away and not 50.
+  [Study 33](33-who-teaches-the-teacher.md) goes on from the reason.
 
 ## 1. Where Round 20 had left her
 
@@ -53,7 +59,7 @@ door lock, a fingerprint sensor, smoke. **58 more notes**, 811 in all. The need 
 one in seven stands word for word among the older ones.
 
 **What a new question lies beside is worth more than any training.** Six of the forty-eight were kept out of everything, 2,118
-questions, each pair of a question and a note graded twice:
+questions, each pair of a question and a note graded twice by the large model:
 
 | In the bank | At once with 90 % helping | with 88 % | with 85 % |
 |---|---|---|---|
@@ -74,16 +80,15 @@ The signs of study 31 see that a note is about the same thing. They do not see t
 reads the question together with each of the first four notes, ms-marco-MiniLM-L6-v2 with 22.7 million weights, taught on the
 teacher's grades. A line weighs what the net says, what the judge says, and how far each puts a note ahead of the others.
 
-| At once with 90 % helping | Six strangers | Second sealed set, opened |
+| At once with 90 % helping, by the teacher | Six strangers | Second sealed set, opened |
 |---|---|---|
 | the net alone | 46 | 38 |
 | with the judge, after 246,000 grades | 53 | 46 |
 | with the judge, after 500,000 grades | 54 | 46 |
 
-The line was fitted on some of the people and measured on the others. The last quarter of a million grades brought little, and neither did
+The line was fitted on some of the people and measured on the others. **Whoever reads "90 % helping" here has to read section 7 as well: by
+hand it is some fifteen points less.** The last quarter of a million grades brought little, and neither did
 the average of two judges, nor a net taught on questions outside the bank: networks of this size have learned what these grades can teach.
-What is left to win is large all the same. An all-knowing reader of the first note would say it to 77 and 80 of 100 with 90 % helping,
-and one that may pick among the first four to 92 and 98.
 
 **Older questions can do harm.** Of the 140,000 grades that came next, 100,000 belonged to questions that start from the titles of lessons.
 After those the judge was hardly better for the strangers and worse for the second set (AUC on the graded first notes 0.755 and 0.714,
@@ -117,8 +122,8 @@ passing. 680 were kept out of everything.
 
 **The teacher is fooled by a word.** It called 366 of 9,958 pairs helping. All of these were read by hand, and 288 were wrong: "can I store my
 mangoes in this crate" had been given the note on crates, "will I get a notification when it ships" the one on Bluetooth notifications
-([the list](round21/astray-by-hand.tsv)). Within the subject it agrees with a reader in 87 of 100. Outside of it a grade that says yes is
-wrong three times in four.
+([the list](round21/astray-by-hand.tsv)). Within the subject it had agreed with a reader in 87 of 100. Outside of it a grade that says yes is
+wrong three times in four. It was the first sign of what section 7 found.
 
 | Of the 680 | she says a note | asks which is meant | stops |
 |---|---|---|---|
@@ -127,15 +132,47 @@ wrong three times in four.
 
 It costs nothing elsewhere: the numbers of section 4 are the same with and without them.
 
-## 7. The third sealed set
+## 7. The third sealed set, and what the hand says
 
-This text was written before that set was opened. The program, its bars, the way of judging and what is expected are written down first
-([ledger](round20/ledger.json)), as for the two sets before it. What came out is added here afterwards.
+2,304 questions of other people in other situations had been gathered on the morning of 25 December and read by nobody. On 26 December the
+program was frozen, and what it would be asked, how it would be judged and what was expected of it stood in the
+[ledger](round20/ledger.json). 73 were doubles, and 287 stood word for word in what she had been taught. The other 1,944 were put to three
+programs, once ([the set with every answer](round21/sealed-3.tsv)).
+
+| Of 1,944 questions | Released | 25 December | 26 December | Goal |
+|---|---|---|---|---|
+| says a note at once | 3.7 % | 13.4 % | **33.7 %** (31.6 to 35.9) | 40 % |
+| of these give the thing asked, by hand | 75 % (64 to 85) | 77 % (72 to 82) | **75 %** (72 to 78) | 90 % |
+| the same, by the large model | 86 % | 88 % | 90 % | |
+| **right at once, of all questions** | **2.8 %** | **10.3 %** | **25.3 %** (23.3 to 27.2) | |
+| asks which is meant | 0 | 59.0 % | 53.4 % | |
+| one of those notes is the right one, by hand | | | 59 % (53 to 65) | |
+| stops | 94.7 % | 25.0 % | 10.6 % | |
+
+First 120 of the 656 notes were read, blind, before the large model had graded one. 86 give the thing asked, which is 72 %; the large model gave the
+same 120 a mean of 0.92. On the second set the two had been 0.02 apart. So everything that any of the three programs said was read, 742 notes in all,
+and four notes each for 259 of the questions she asked back about.
+
+**The pupil learned the teacher's weakness.** The judge learned from half a million of its grades and then chooses among the notes. So it chooses
+the notes the teacher is too kind to, and what it chooses is no fair sample of what it was measured on. The rule is an old one: a measure that
+becomes a target stops being a good measure. Two kinds make up most of the 165 notes that miss:
+
+- **The question points at something nobody can see from here:** "it wont turn on now", "is this line turning the led on", "will this work with
+  3.3v". A note on the subject looks like help, and is a guess.
+- **A word is shared and the matter is not:** "why are the lines red in the editor" got the note on rust-analyzer in another editor, "how to get
+  the average of my sensor readings" the one on weighing, "what is a float" the one on floating pins.
+
+**She knows how sure she is.** Cut into eight parts by her own word, the notes she said are right in 94, 82, 79, 76, 78, 68, 62 and 60 of 100. A bar
+that keeps nine in ten would let her speak to 7 questions of 100. There is something to win by judging better, and nothing by moving the bar.
+
+Of the 38 replies that are neither a note nor a choice nor a stop (pins, sums, thanks, "press Verify first") four are plainly wrong when read.
 
 ## 8. What this does not show
 
-- The questions are still a language model's, and so are the grades. The people are its idea of people.
-- The six strangers were asked in situations that the bank knew. The sealed set was not.
+- The questions are still a language model's. The people are its idea of people.
+- One reader graded by hand, and wrote some of the notes: the AI assistant that develops Liyab with its author, and no person. Read again on
+  another day some of the grades between "gives the thing" and "same subject" would fall the other way.
+- What is right among the notes she asks about was read for 259 questions of the newest program, and for none of the older ones.
 - Nobody who speaks Bisaya has read what is made of it yet.
 
 ## 9. For another project
@@ -145,3 +182,5 @@ This text was written before that set was opened. The program, its bars, the way
 2. Before you train longer, put more graded questions beside a new one, and measure both.
 3. Look what is in the computer. An old graphics card is worth more than a new idea.
 4. What a machine can look up, it should look up. No amount of notes knows which pin is free.
+5. **Whoever is chosen by a grade has to be graded by somebody else.** Let a person read what the pupil picks, before a bar is set and before a number
+   is written down.

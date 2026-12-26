@@ -111,8 +111,9 @@ points = [
     "Does the ESP32 radio need a heap?",
     "What is heap fragmentation?",
     "Is it all right to use a heap on a microcontroller?",
+    "Do I need a heap for a buffer?",
 ]
-say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out, or break into pieces too small to use, hours into a run. So small programs do without one. Where one is needed, it is all right to use it: take what you need at the start and keep it. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
+say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out, or break into pieces too small to use. So small programs do without one: an array, or a Vec of the crate heapless, has a fixed size and needs no heap. Where one is needed, it is all right to use it: take what you need at the start and keep it. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
 lesson = "heapless"
 manner = "chip"
 see = ["stack", "vec", "heapless"]
@@ -206,8 +207,9 @@ points = [
     "What is the difference between a pull-up and a pull-down?",
     "Why does a button read low when it is pressed?",
     "How do I turn on the internal pull-up?",
+    "Which value does a pull-up resistor have?",
 ]
-say = "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, switched on from the program."
+say = "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, weak ones of some 50 kilohms, switched on from the program. A resistor of your own is 10 kilohms as a rule, and 4.7 on the two wires of I2C. A pin that measures a voltage wants neither."
 more = '''
 let button = board.input_pullup(PIN_A);
 if button.is_low() {
@@ -530,10 +532,11 @@ ask = "motor|dc motor|h bridge|l298|l293|tb6612|motor driver|reverse a motor|mot
 points = [
     "How do I drive a DC motor?",
     "How do I make a motor turn both ways?",
+    "How do I reverse a DC motor?",
     "How do I control a motor's speed?",
     "What is an H-bridge for?",
 ]
-say = "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both: two pins set the direction, and PWM on a third sets the speed. The motor gets its own supply through the driver, with the grounds joined."
+say = "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both: two pins set the direction, and PWM on a third sets the speed. To reverse the motor, change the two over: the one that was high goes low, and the other high. The motor gets its own supply through the driver, with the grounds joined."
 lesson = "a-dc-motor"
 manner = "wire"
 see = ["pwm", "output-current", "flyback", "stepper"]
@@ -560,7 +563,7 @@ see = ["motor", "output-current"]
 [[note]]
 id = "button"
 title = "Reading a button"
-ask = "button|push button|switch|read a button|button press|is pressed|digitalRead|button not working"
+ask = "button|push button|switch|read a button|button press|is pressed|digitalRead"
 points = [
     "How do I read a button?",
     "How do I wire a button to a pin?",
@@ -732,8 +735,9 @@ points = [
     "What is deep sleep?",
     "What happens to the program after deep sleep on an ESP32?",
     "How do I put an ESP32 into deep sleep?",
+    "Can I use Wi-Fi with deep sleep?",
 ]
-say = "A chip that waits in a loop burns power all the while. Asleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. In deep sleep an ESP32 forgets nearly everything and starts again from the top on waking, so it measures, sends, and sleeps again."
+say = "A chip that waits in a loop burns power all the while. Asleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. After light sleep it goes on where it stopped. In deep sleep an ESP32 forgets nearly everything, its Wi-Fi too, and starts again from the top on waking: so it measures, joins, sends, and sleeps again. On a C3 or an S3 the port is gone while it sleeps, and that is how you see it."
 more = '''
 // The long way, on an ESP32: sleep for ten seconds, then start again from the top.
 let mut power = LowPower::new(peripherals.LPWR);
@@ -762,7 +766,7 @@ see = ["sleep", "regulator", "voltage-divider"]
 [[note]]
 id = "regulator"
 title = "Power for the board"
-ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|board resets|usb power vs external power|usb or external power"
+ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|board resets|usb power vs external power|usb or external power|voltage regulator|what is a voltage regulator"
 points = [
     "How is the board powered from USB?",
     "How much current can the board's regulator give?",
@@ -1037,9 +1041,10 @@ points = [
     "Why does my board reset when the motor or radio starts?",
     "Why does my board reset at the same line every time?",
     "Why does my ESP32 reset when Wi-Fi turns on?",
+    "How do I make the board restart by itself after a crash?",
 ]
 subject = ["reset", "resets", "restart", "restarts", "restarting", "reboot", "reboots", "rebooting", "boot", "brownout", "crash", "crashes", "watchdog"]
-say = "A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where."
+say = "A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens when you touch a wire, one is loose. If it happens at the same line each time, it is a panic, and the serial monitor says where. Do you want it to start again by itself after a crash? A watchdog does that."
 manner = "fix"
 see = ["watchdog", "regulator", "panic"]
 
@@ -1053,9 +1058,10 @@ points = [
     "What is a bootloader?",
     "What is the difference between the BOOT button and the reset button?",
     "Why is my board stuck waiting for a download?",
+    "What if my board has no BOOT button?",
 ]
 subject = ["boot", "bootloader", "bootsel", "mode", "flash", "upload", "connecting"]
-say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. When a program has locked the board up, hold BOOT while you plug it in or press reset: the chip then waits for an upload and runs nothing of its own. Reset alone only starts your program again from the top. A board that stays waiting for a download had BOOT held, or has something pulling that pin low: let go, and press reset."
+say = "A small program in the chip, the bootloader, takes a new program over USB. Liyab asks the board to enter it by itself. You need the button only when a program has locked the board up: hold BOOT while you plug it in, and the chip waits for an upload and runs nothing of its own. A board without the button does the same with GPIO0 joined to ground, or GPIO9 on a C3. Reset alone only starts your program again. A board that stays waiting has that pin held low."
 lesson = "getting-a-program-onto-a-board"
 manner = "tool"
 see = ["upload", "usb", "strapping-pins"]
@@ -1097,16 +1103,17 @@ source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
 
 [[note]]
 id = "upload"
-title = "Verify and Upload"
-ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board|verify my code|upload my code|upload it|how do i run it|run it"
+title = "Upload and Verify"
+ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board|verify my code|upload my code|upload it|how do i run it|run it|how do i put the sketch on the board|get my code onto the board|how does the code get into the chip|transfer the program to the esp32|paano mag upload ng code sa board"
 points = [
-    "What is the difference between Verify and Upload?",
     "What does Upload do?",
     "Why does my program build but not work on the board?",
     "How do I run my code on the board?",
     "How do I verify my code?",
+    "How do I get my code onto the board?",
+    "Does the program stay on the board?",
 ]
-say = "Verify builds the program for the board you chose and touches nothing: it tells you whether the Rust is right. Upload builds it and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test."
+say = "Upload puts your sketch on the board. Plug the board in, choose it and its port at the top, and press Upload, or Control and U. Liyab builds the sketch, writes it into the chip in the place of what was there, and starts it. It stays in the board when you pull the cable. Verify only builds it and touches nothing: it tells you whether the Rust is right. A program that builds can still be wired wrong, so the board is the last test."
 lesson = "what-liyab-is"
 manner = "tool"
 see = ["boot-mode", "first-build", "ports"]
@@ -1114,7 +1121,7 @@ see = ["boot-mode", "first-build", "ports"]
 [[note]]
 id = "debugging"
 title = "Finding a mistake"
-ask = "debug|debugging|find a bug|not working|why doesn't it work|troubleshoot|how to debug"
+ask = "debug|debugging|find a bug|troubleshoot|how to debug"
 points = [
     "How do I find a mistake in my program?",
     "How do I debug my sketch?",
@@ -1269,7 +1276,7 @@ points = [
     "Which port is my board on?",
     "Why is my board not showing up in the list?",
 ]
-say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. If your board is not there, try another cable first: many carry power and no data. Then hold BOOT while you plug it in: a Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it."
+say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. If your board is not there, try another cable first, for many carry power and no data, and then another USB socket. Then hold BOOT while you plug it in: a Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it."
 lesson = "the-bar-at-the-top"
 manner = "tool"
 see = ["usb", "serial", "upload"]
@@ -1367,16 +1374,16 @@ see = ["breadboard", "common-ground", "debugging"]
 
 [[note]]
 id = "oscilloscope"
-title = "Seeing a signal: scope, logic analyser"
-ask = "oscilloscope|logic analyzer|logic analyser|see a signal|see the pulses|waveform|signal on a wire"
+title = "Seeing a signal: scope, logic analyzer"
+ask = "oscilloscope|logic analyzer|logic analyzer|see a signal|see the pulses|waveform|signal on a wire"
 points = [
-    "What is the difference between an oscilloscope and a logic analyser?",
-    "What is a logic analyser?",
+    "What is the difference between an oscilloscope and a logic analyzer?",
+    "What is a logic analyzer?",
     "How do I see a signal that changes fast?",
 ]
-say = "A multimeter shows a voltage that stands still. A signal that changes thousands of times a second needs a tool that draws it over time. An oscilloscope draws the voltage itself, with its shape and its noise. A logic analyser draws only high and low, on many wires at once, and can name the bytes of a bus for you. A small one costs little and plugs into USB."
+say = "A multimeter shows a voltage that stands still. A signal that changes thousands of times a second needs a tool that draws it over time. An oscilloscope draws the voltage itself, with its shape and its noise. A logic analyzer draws only high and low, on many wires at once, and can name the bytes of a bus for you. A small one costs little and plugs into USB."
 manner = "tool"
-see = ["multimeter", "uart", "i2c"]
+see = ["see-signals", "multimeter", "uart", "i2c"]
 
 [[note]]
 id = "soldering"
@@ -1456,6 +1463,7 @@ ask = "standard baud rates|which baud rate should i use|common baud rates|what b
 points = [
     "What baud rate should I use?",
     "What are the standard serial speeds?",
+    "Which serial speeds are standard?",
     "Why must both ends of a serial line use the same baud rate?",
     "How many bytes a second does 9600 baud carry?",
 ]
@@ -1670,7 +1678,7 @@ points = [
     "Which debug probe does my board need?",
     "What can a debug probe do that USB cannot?",
 ]
-say = "A debug probe is a tool between the computer and the debug pins of a chip. Through it the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in, behind their own USB. A Raspberry Pi Pico wants a separate one, and an STM32 an ST-Link. You do not need one to begin: Liyab uploads to an ESP32 and to a Pico over the USB cable alone."
+say = "A debug probe is a tool between the computer and the debug pins of a chip. Through it the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in. A Raspberry Pi Pico wants a separate one, and an STM32 an ST-Link. You do not need one to begin: Liyab uploads to an ESP32 and to a Pico over USB, and Debug needs no chip at all. A class can share one."
 lesson = "lab-real-probe"
 manner = "tool"
 see = ["simulator", "rtt-defmt", "boards-supported"]
@@ -1707,14 +1715,15 @@ see = ["microcontroller", "boards-supported", "which-chip"]
 [[note]]
 id = "which-chip"
 title = "ESP32, RP2040 or STM32: how they differ"
-ask = "difference between esp32 and stm32|esp32 vs rp2040|pico vs stm32|is the rp2040 better than the stm32|which chip is better|compare the chips|esp32 or pico|which microcontroller should i choose|difference between an stm32 and a raspberry pi pico|pico or esp32|which board should i buy"
+ask = "difference between esp32 and stm32|esp32 vs rp2040|pico vs stm32|is the rp2040 better than the stm32|which chip is better|compare the chips|esp32 or pico|which microcontroller should i choose|difference between an stm32 and a raspberry pi pico|pico or esp32|which board should i buy|is an esp32 better than a pico|which one is better|which chip is best"
 points = [
     "What is the difference between an ESP32, an RP2040 and an STM32?",
     "Which chip should I choose for my project?",
     "Is an RP2040 better than an STM32?",
     "Which chip has Wi-Fi built in?",
+    "Is an ESP32 better than a Pico?",
 ]
-say = "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with: it shows up as a drive, and has two cores and no radio. An STM32 comes in hundreds of kinds, with many timers and buses. Liyab builds for it, and a small probe with its own tool puts the file on. The same sketch builds for all three."
+say = "Take an ESP32 when anything should go over Wi-Fi or Bluetooth, for both are inside it. Take an RP2040, the chip of the Raspberry Pi Pico, when it should be cheap and simple, without radio: it shows up as a drive, and has two cores. An STM32 comes in hundreds of kinds with many timers and buses, for those who know what they need. Liyab builds for it, and a small probe puts the file on. None is best at everything, and one sketch builds for all."
 lesson = "lab-board-budget"
 manner = "chip"
 see = ["chip-and-board", "esp32-kinds", "boards-supported"]

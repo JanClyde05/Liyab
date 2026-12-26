@@ -84,6 +84,14 @@ SOUND = {'Lia': 'lˈiːja', 'Liyab': 'lijˈab'}
 # is not here and is all capitals is said letter by letter (GPIO, ADC, PWM).
 SAID = [
     ('28BYJ-48', '28 B Y J 48'), ('74HC595', '74 H C 595'), ('WHO_AM_I', 'who am I'),
+    ('ESP32-CAM', 'E S P 32 cam'), ('CMSIS-DAP', 'sim sis dap'), ('ATmega328P', 'A T mega 328 P'),
+    ('STMicroelectronics', 'S T micro electronics'), ('DFPlayer', 'D F player'), ('MOSFETs', 'mosfets'),
+    ('LiPo', 'lie po'), ('pH', 'P H'), ('KiB', ' kibibytes'), ('QoS', 'Q O S'), ('NeoPixel', 'neo pixel'),
+    ('RefCellDevice', 'ref cell device'), ('RefCell', 'ref cell'), ('PhantomData', 'phantom data'), ('JavaScript', 'java script'), ('XSHUT', 'X shut'),
+    ('FAT32', 'fat 32'), ('STBY', 'standby'), ('GRBL', 'gerbil'), ('0001.mp3', 'zero zero zero one dot M P 3'),
+    ('0002.mp3', 'zero zero zero two dot M P 3'), ('mp3', 'M P 3'), ('memory.x', 'memory dot x'), ('L/R', 'L R'),
+    ('dht11', 'D H T 11'), ('dht22', 'D H T 22'), ('0o', 'zero O'), ('assert_eq', 'assert E Q'), ('wait_ms', 'wait M S'),
+    ('eq_ignore_ascii_case', 'E Q ignore askey case'),
     ('CONNACK', 'con ack'), ('ASCII', 'askey'), ('dBm', 'D B M'), ('LEDs', 'L E Ds'),
     ('Duty10Bit', 'duty ten bit'), ('FnMut', 'F N mute'), ('PartialOrd', 'partial ord'),
     ('PartialEq', 'partial E Q'), ('AtomicBool', 'atomic bool'), ('StaticCell', 'static cell'),
@@ -102,7 +110,8 @@ SAID = [
     ('1-Wire', 'one wire'), ('OLED', 'O led'), ('EEPROM', 'E E prom'), ('RTOS', 'R toss'),
     ('MOSI', 'mosey'), ('MISO', 'me so'), ('GND', 'ground'), ('LoRa', 'lora'),
     ('JSON', 'jason'), ('NMEA', 'N M E A'), ('IoT', 'I O T'), ('SoC', 'S O C'),
-    ('MicroPython', 'micro python'), ('RISC-V', 'risk five'), ('Xtensa', 'ex tensa'),
+    ('MicroPython', 'micro python'), ('RISC-V', 'risk five'), ('RISC', 'risk'), ('JTAG', 'jay tag'), ('TOML', 'tommel'), ('CMOS', 'sea moss'),
+    ('ASIC', 'ay sick'), ('PSRAM', 'P S ram'), ('SRAM', 'S ram'), ('mDNS', 'M D N S'), ('mAh', 'M A H'), ('Xtensa', 'ex tensa'),
     ('GHz', ' gigahertz'), ('MHz', ' megahertz'), ('kHz', ' kilohertz'),
     ('°C', ' degrees Celsius'), ('°', ' degrees'), ('%', ' percent'),
     ('kΩ', ' kilo ohms'), ('Ω', ' ohms'), ('µs', ' microseconds'), ('µA', ' microamps'),
@@ -129,7 +138,7 @@ AS_WORDS = {'RAM', 'ROM', 'LED', 'NOT', 'AND', 'OR', 'ON', 'OFF', 'HIGH', 'LOW',
             'ERROR', 'READY', 'START', 'STOP', 'DATA', 'TIME', 'ZONE', 'HOURS', 'OTHER', 'SENSOR', 'TOPIC',
             'BROKER', 'CLIENT', 'HOST', 'PORT', 'SERVER', 'LIGHT', 'NEWEST', 'EVENTS', 'ROUNDS', 'TABLE',
             'SAMPLES', 'LIMIT', 'GREETING', 'WAKES', 'TOP', 'BOTTOM', 'MOSFET', 'YOUR', 'NAME',
-            'PASSWORD', 'ANALOG'}
+            'PASSWORD', 'ANALOG', 'ARM', 'ELF', 'FET', 'DIP', 'LAN', 'GATT', 'GAP', 'MEMS', 'BOOTSEL'}
 UNITS = [
     ('ms', 'milliseconds'), ('mA', 'milliamps'), ('mV', 'millivolts'), ('mm', 'millimetres'),
     ('cm', 'centimetres'), ('Hz', 'hertz'), ('V', 'volts'), ('s', 'seconds'), ('m', 'metres'),
@@ -145,6 +154,9 @@ def letters(match):
             out.append(f'{run[:2]} {run[2:]}' if len(run) == 4 else run)
         elif run == 'LED':
             out.append('L E D')
+        elif run == 'A' and any(ch.isdigit() for ch in match.group(0)):
+            # The letter in the name of a part, and no article: A4988, PCF8574A.
+            out.append('ay')
         elif run in AS_WORDS:
             out.append(run.lower())
         else:
@@ -165,13 +177,23 @@ def speak_as(text):
             return ' '.join(digits[int(ch)] if ch.isdigit() else ch for ch in match[0])
 
         text = re.sub(r'(?<=prints as )[0-9A-F]+\b', read_digits, text)
-    # 0x76 is said hex seven six: figure by figure, as an address is read out.
-    text = re.sub(r'\b0x([0-9A-Fa-f]+)\b', lambda m: 'hex ' + ' '.join(m.group(1).upper()), text)
+    # An address and the name of a part keep their letters: 0x5A is no five amps, and neither is a PCF8574A.
+    kept = []
+
+    def keep(match):
+        kept.append(match[0])
+        return f'\x00{len(kept) - 1}\x00'
+
+    text = re.sub(r'\b(?:0x[0-9A-Fa-f]+|[A-Z][A-Z-]*\d+[A-Z]+)\b', keep, text)
     for unit, name in UNITS:
         text = re.sub(rf'(?<=\d)\s?{unit}\b', f' {name}', text)
+    text = re.sub('\x00(\\d+)\x00', lambda m: kept[int(m.group(1))], text)
+    # 0x76 is said hex seven six: figure by figure, as an address is read out.
+    text = re.sub(r'\b0x([0-9A-Fa-f]+)\b', lambda m: 'hex ' + ' '.join(m.group(1).upper()), text)
     text = re.sub(r'\b([ui])(8|16|32|64|128|size)\b', r'\1 \2', text)
     text = re.sub(r'\bf(32|64)\b', r'F \1', text)
     text = re.sub(r'\bfn\b', 'F N', text)
+    text = re.sub(r'\bcfg\b', 'C F G', text)
     # Words of Rust that are written short and said long.
     for written, spoken in (('str', 'stir'), ('impl', 'imple'), ('enum', 'ee-num'), ('async', 'A sync'),
                             ('recv', 'receive'), ('utf8', 'U T F 8'), ('usize', 'you size')):

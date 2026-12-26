@@ -218,15 +218,18 @@ pub fn find(id: &str) -> Option<&'static Note> {
 /// Every recipe as one sketch: the lines of each note that says they can be put in, in a
 /// function of their own that is handed the board, as main would have it. The compiler
 /// then reads every one of them for a board: `liyab-check recipes` builds it. Gives the
-/// sketch, and how many recipes are in it.
+/// sketch, and how many recipes are in it. Round 22: the lines of the parts in
+/// `answers/wires.toml`, of the projects in `answers/projects.toml` and of the words in
+/// `answers/syntax.toml` are among them.
 pub fn recipes_sketch() -> (String, usize) {
     let mut sketch = String::from(
         "//! Every recipe of Lia's notes, each in a function of its own, to be built and not run.\n\n#![no_std]\n#![no_main]\n#![allow(unused, unreachable_code)]\n\nuse liyab::prelude::*;\n\n",
     );
     let mut count = 0;
-    for note in all().iter().filter(|note| note.put) {
-        sketch.push_str(&format!("// {}: {}\nfn recipe_{count}(mut board: Board) {{\n", note.id, note.title));
-        for line in note.more.lines() {
+    let recipes = all().iter().filter(|note| note.put).map(|note| (note.id.as_str(), note.title.as_str(), note.more.as_str()));
+    for (id, title, lines) in recipes.chain(crate::tutor::card_programs()) {
+        sketch.push_str(&format!("// {id}: {title}\nfn recipe_{count}(mut board: Board) {{\n"));
+        for line in lines.lines() {
             if !line.trim().is_empty() {
                 sketch.push_str("    ");
                 sketch.push_str(line);

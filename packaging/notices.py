@@ -8,8 +8,9 @@ LICENCE*, COPYING*, NOTICE*, COPYRIGHT*). The fonts in assets/fonts carry the SI
 Licence, which asks that it go with them. The two networks Lia reads with are built into liyab.exe:
 the sentence encoder all-MiniLM-L6-v2 since Round 16 (assets/lia-sense.bin) and the judge, from
 ms-marco-MiniLM-L6-v2, since Round 21 (assets/lia-check.bin). Their notices say where they are from,
-what was changed, and give their licence and the one of the network they were trained from. Lia's
-voice was made with Kokoro (Apache-2.0), named here as a courtesy. espflash, which ships beside liyab.exe, has its own
+what was changed, and give their licence and the one of the network they were trained from. For the
+numbers of the compiler that Lia has no words of her own for she shows those of the Rust Project
+(MIT or Apache-2.0, since Round 22). Lia's voice was made with Kokoro (Apache-2.0), named here as a courtesy. espflash, which ships beside liyab.exe, has its own
 two licences there.
 
 Usage: python packaging/notices.py OUTPUT
@@ -186,6 +187,19 @@ def main():
     ])
     lines.append(read_licence("MiniLM-MIT.txt").strip())
     lines.append("")
+    # The explanations of the compiler: crates/liyab-core/answers/codes.toml, one of the files inside liyab.exe.
+    lines.append("=" * 78)
+    lines.append("The error index of the Rust compiler (shown by Lia for numbers she has no words of her own for)")
+    lines.append("")
+    lines.extend([
+        "What the Rust Project says of an error, as `rustc --explain` prints it, shortened to its first",
+        "sentences and one example that builds.",
+        "",
+        "Source: https://github.com/rust-lang/rust/tree/1.95.0/compiler/rustc_error_codes/src/error_codes",
+        "Copyright (c) The Rust Project Contributors",
+        "Licence: MIT or Apache License 2.0, at your choice. The Apache License 2.0 is given in full above.",
+        "",
+    ])
     lines.append("=" * 78)
     lines.append("Kokoro (the speech model Lia's recordings were made with), Apache-2.0:")
     lines.append("https://huggingface.co/hexgrad/Kokoro-82M")

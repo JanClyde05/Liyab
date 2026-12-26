@@ -16,6 +16,8 @@
 #   A line that ends in "read round19" is a question of Round 17 or 18 that she had set aside or sent to
 #   another note: in Round 19 the developer held it beside the note as it was mended or newly written, and
 #   found that the note answers it. Those were not graded blind (docs/research/29-lia-notes-that-say.md).
+# - common: one of the 600 questions that stand for the most others among those of study 32, as it was asked;
+#   the developer gave it to the note that answers it (docs/research/33-who-teaches-the-teacher.md).
 # Where the API gave no licence for a title, CC BY-SA stands without its version, as the sites' terms say.
 debounce	do I need a capacitor to debounce a button	test round10
 relay	how do I switch a lamp with a relay	test round11
@@ -435,3 +437,57 @@ host-tests	how do i test my driver if i dont have the sensor yet?	written round1
 mutability	why does the compiler say my variable is not mutable	written round18, read round19
 embedded-hal	what is an embedded hal and why do i need it for my sensors?	written round18, read round19
 print-no-std	How can I use the format! macro in a no_std environment?	field round10, regraded round19	https://stackoverflow.com/questions/50200268/how-can-i-use-the-format-macro-in-a-no-std-environment	Ferdia McKeogh	CC BY-SA 4.0
+how-light-on	how to turn the light off	test light
+how-wait	how to delay	common round22
+how-wait	how to make loop wait longer	common round22
+how-wait	rust delay	common round22
+how-wait	need wait time	common round22
+bootloader	what is bootloader	common round22
+how-temperature	how to read temp	common round22
+serial-settings	what baud rate	common round22
+serial-settings	serial settings help	common round22
+how-hello	how to print text	common round22
+upload	how do i save the code to the board	common round22
+fix-it-for-me	fix my code please	common round22
+fix-it-for-me	please fix the build	common round22
+it-crashes	how to fix panic	common round22
+cargo-toml	where is the cargo file	common round22
+cargo-toml	help me find manifest	common round22
+i2c-wiring	is sda scl swapped	common round22
+channels	how to share data between tasks	common round22
+fake-bus	How do I mock a pin	common round22
+lifetimes	error says lifetime	common round22
+duty-cycle	pwm duty cycle	common round22
+wire-colors	why is my wire red	common round22
+sleep	sleep mode	common round22
+heap	is heap bad	common round22
+plotter-nothing	plotter is empty	common round22
+i2c-speed	i2c clock speed change	common round22
+simulator	how simulate button press	common round22
+pull-up-bit	How set pull-up register	common round22
+crates	what is library in this	common round22
+result	Paano i-handle ang error	common round22
+is-wiring-right	my wires are crossed	common round22
+window-tour	What is this buttons for	common round22
+backtrace	where is the stack trace	common round22
+sensor-on-screen	how do i show numbers on this screen	common round22
+levels	is the pin 5v tolerant	common round22
+see-registers	show me the register map	common round22
+pin-map	Pins are confusing me	common round22
+use-spi	need help spi	common round22
+upload-fails	why is the board not flashing	common round22
+input-only	Is this pin for input only	common round22
+parity-bit	Is parity setting wrong	common round22
+parity-bit	parity bit	common round22
+resistor-watts	resistor wattage	common round22
+gate-resistor	need resistor on gate	common round22
+digital-or-analog	what is the difference between digital and analog	common round22
+nrf24	rust library for nrf24l01	common round22
+tokio-or-embassy	is tokio same as embassy	common round22
+adc-resolution	adc bits	common round22
+adc-resolution	how to set adc resolution	common round22
+adc-resolution	adc 12 bit	common round22
+analyzer-nothing	logic analyzer shows nothing	common round22
+svd-file	ano yung svd file	common round22
+settings-file	how to read the config file	common round22
+blinks-alone	how do i make it stop blinking	common round22

@@ -1252,3 +1252,48 @@ for = "kit"
 [[lines]]
 note = "safe-get"
 for = "kit"
+
+[[lines]]
+note = "raw-to-volts"
+for = "kit"
+
+[[lines]]
+note = "always-off"
+for = "kit"
+
+[[lines]]
+note = "pin-in-or-out"
+for = "kit"
+
+[[lines]]
+note = "buffer"
+for = "kit"
+
+[[lines]]
+note = "see-a-value"
+for = "kit"
+
+[[lines]]
+note = "units"
+for = "kit"
+
+[[lines]]
+note = "timing-off"
+for = "kit"
+
+[[lines]]
+note = "which-pin"
+for = "kit"
+
+[[lines]]
+note = "assert"
+for = "kit"
+around = '''
+fn lines(duty: u8) {
+@@
+}
+'''
+
+[[lines]]
+note = "i2c-speed"
+for = "kit"

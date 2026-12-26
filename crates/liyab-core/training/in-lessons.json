@@ -1,6 +1,6 @@
 {
  "what": "how probable it is that a lesson teaches what was asked: a straight line through eight measurements",
- "fitted_on": "12035 pairs of a question she has no sure note for and a lesson, graded by a language model (Round 20, 24 December 2026)",
+ "fitted_on": "12035 pairs of a question she has no sure note for and a lesson, graded by a language model (Round 20, 24 December 2026). best_note is told on the scale of the net of Round 22, whose words are lower: its middle and spread were moved so that 327 questions without a sure note keep the numbers they had (26 December 2026). speaks went from 0.4 to 0.5 when 89 replies that named a lesson were read by hand: the lesson taught the thing in 14 of the 22 above 0.5, and in 17 of the 67 below",
  "names": [
   "nearness",
   "margin",
@@ -17,7 +17,7 @@
   0.381941,
   0.170432,
   0.318012,
-  0.473894,
+  0.264492,
   1.628754,
   0.458745
  ],
@@ -27,7 +27,7 @@
   0.276038,
   0.231637,
   0.262768,
-  0.1915,
+  0.188377,
   0.353304,
   0.498296
  ],
@@ -42,6 +42,7 @@
   -0.058169
  ],
  "bias": -1.016436,
- "speaks": 0.4,
- "offered": 0.3
+ "speaks": 0.5,
+ "offered": 0.3,
+ "near": 0.42
 }

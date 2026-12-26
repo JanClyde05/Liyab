@@ -68,8 +68,8 @@ questions may have no misses outside the three at first exposure (3, 24, 37)
 and no losses against the prior fit. Since Round 9 all 51 match. Round 9 adds,
 for engineering: all 72 ADC stress prompts and 96 paired controls from Round 8,
 72 indirect wording traps, 17 answer guards, no new miss among the 20 topic
-specifications beyond the known case 14, and a human grade for every one of
-the 104 field answers, bound to that exact answer. Round 10 adds, for engineering:
+specifications beyond the known case 14, and a grade by reading for every one of
+the 104 field answers, bound to that exact answer ([who graded](research/README.md#who-graded-by-hand)). Round 10 adds, for engineering:
 all 12 Round 10 topic specifications, 17 more answer guards, and a reading grade for
 every one of the 129 Round 10 field answers, bound to that exact answer, with its
 key grade recomputed from the key written before any answer. Round 11 adds, for engineering:
@@ -79,7 +79,10 @@ engineering: 21 more answer guards and a rubric reading grade for every one of t
 field answers, with changed Round 11 answers graded again in their own file. Round 13 adds, for
 engineering: 20 more answer guards and a rubric reading grade for every one of the 128 Round 13
 field answers. Round 16 adds, for engineering: Lia's gate of meaning at work with the pinned
-encoder, and a grade for every earlier field answer that the gate changed.
+encoder, and a grade for every earlier field answer that the gate changed. Round 21 adds the judge that
+reads a note with the question. Round 22 adds the 600 commonest questions, of which none may be lost and
+560 are answered at once (`tools/lia_common.py`), and some 170 sums with drawn values, worked out by a
+second program that shares no line with hers (`tools/lia_formulas.py`).
 The strict check requires **all 495 routing decisions and 382 response contracts**,
 all 20 Round 9 and 12 Round 10 topic specifications, **no field answer graded
 off-target or misleading** in any of the five field sets, and agreement of the key and

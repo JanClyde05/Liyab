@@ -19,7 +19,8 @@ __pycache__/
 # The sentence encoder Lia measures questions with (45 MB, Round 14): tools/make_sense.py
 # makes it from its pinned source. Liyab builds without it and Lia then answers as before.
 /assets/lia-sense.bin
-# Round 15: the note checker (45 MB), made by tools/make_sense.py --checker from its training.
+# The judge, which reads a question and a note together (23 MB, Round 21): the same tool makes it from its
+# pinned source and crates/liyab-core/training/judge.delta. Without it her net decides alone.
 /assets/lia-check.bin
 # The larger Lia, parked: films a picture model made and drawings traced from them, kept
 # as something to draw from. They are not part of the application.

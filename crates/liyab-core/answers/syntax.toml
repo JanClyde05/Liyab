@@ -1,0 +1,2288 @@
+# A dictionary: the words of the Arduino IDE, of C++, of Python and MicroPython and of the usual libraries, and the forms
+# of Rust, each with the lines that do it.
+#
+# Round 22, 26 December 2026. "How do I use analogWrite in Rust?" "2D array in Rust?" "List comprehension in Rust?" Of 74
+# words of the Arduino IDE she knew 25 at once, of 121 forms of Rust 66, of 105 words of C++ 43, of 146 words of Python
+# and MicroPython 8, and of 113 words of the usual libraries 18. The notes had most of them, and were not found by a bare
+# word. What a word is in Rust is no matter of what somebody may have meant, so it stands in a list.
+#
+#   name     as it is shown: "digitalWrite in Rust"
+#   also     the other ways to write it, with a bar between them. Marks do not count, and neither do a, an and the
+#   arduino  true for a word that only Arduino and C have: it is known without "in Rust" beside it
+#   note     the note that answers. What has a note of its own has nothing else here
+#   part     the part in wires.toml whose card answers, for a word of its library
+#   say      what she says, for a word that leads nowhere else. It is recorded
+#   lines    the lines that do it, for inside main, after the board is started
+#   see      the notes that go on. For a word with a note: those that declare the same question and give way to it
+#
+# `liyab-check recipes` builds the lines of every word for a board.
+
+[[word]]
+name = "digitalWrite"
+also = "digital write|gpio_put|gpio_set_level|HAL_GPIO_WritePin|HAL_GPIO_TogglePin|gpio output|digitalWriteFast|micropython pin on|micropython pin off|micropython pin toggle|PORTB|PORTC|PORTD|set a pin high in code"
+arduino = true
+say = "Make the pin an output once, give it a name, and then tell it high or low. The number of the pin stands in one place only, so nobody can write to a pin that was never set up."
+lines = '''
+// digitalWrite(13, HIGH);
+let mut lamp = board.output(PIN_A);
+lamp.high();
+lamp.low();
+lamp.set(true);  // high for true, low for false
+'''
+see = ["gpio", "arduino-words", "how-pin-high"]
+
+[[word]]
+name = "digitalRead"
+also = "digital read|gpio_get|gpio_get_level|HAL_GPIO_ReadPin|gpio input|micropython pin value|PINB|PINC|PIND"
+arduino = true
+say = "Make the pin an input once, and then ask whether it is high or low. The answer is true or false, so it can stand in an if as it is."
+lines = '''
+// if (digitalRead(2) == HIGH) { ... }
+let door = board.input(PIN_A);
+if door.is_high() {
+    println!("open");
+}
+'''
+see = ["how-pin-read", "arduino-words", "button"]
+
+[[word]]
+name = "pinMode"
+also = "pin mode|INPUT_PULLUP|OUTPUT mode|machine pin|micropython pin out|micropython pin in|gpio setup|gpio_init|gpio_set_dir|gpio_config|gpio_set_direction|HAL_GPIO_Init|DDRB|DDRC|DDRD|digitalio"
+arduino = true
+say = "There is no line of its own for it. The word that hands you the pin says what it is: output, input, or input with a pull-up. A pin that was made one of them cannot be used as another by mistake."
+lines = '''
+// pinMode(13, OUTPUT); pinMode(2, INPUT); pinMode(3, INPUT_PULLUP);
+let mut lamp = board.output(PIN_A);
+let sensor = board.input(PIN_B);
+let button = board.input_pullup(PIN_C);
+'''
+see = ["pin-modes", "arduino-words", "gpio", "pull-up"]
+
+[[word]]
+name = "analogWrite"
+also = "analog write|ledcWrite|ledc write|machine pwm|pwm duty|duty_u16|pwm duty_u16|duty|ledcSetup|ledcAttachPin|ledcAttach|pwm_set_gpio_level|ChangeDutyCycle|gpio pwm|HAL_TIM_PWM_Start|analogWriteFrequency|OCR1A|pwm freq|micropython freq|micropython pwm"
+arduino = true
+say = "It switches a pin so fast that the eye or a motor feels only the average. The Liyab libraries have no word for it yet. For an LED a loop by hand is enough, a servo has a word of its own, and for a motor there is an example with the timer of the chip."
+lines = '''
+// analogWrite(9, 64); is on for a quarter of the time.
+let mut lamp = board.output(PIN_A);
+loop {
+    lamp.high();
+    wait_us(2500);
+    lamp.low();
+    wait_us(7500);
+}
+'''
+see = ["how-fade", "pwm", "dac"]
+
+[[word]]
+name = "analogRead"
+also = "analog read|machine adc|read_u16|adc read_u16|adc_read|HAL_ADC_Start|HAL_ADC_GetValue|adc_oneshot_read|adc1_get_raw|analogio|analogReadMilliVolts|adc read|micropython adc"
+arduino = true
+say = "Make the pin an analog one, and ask it. Every chip counts to another number, 1,023 or 4,095, so Liyab gives you two that are the same everywhere: a share from 0 to 1,000, and the voltage in millivolts."
+lines = '''
+// int value = analogRead(A0);
+let mut knob = board.analog(ANALOG);
+let share = knob.kilo();  // 0 to 1000
+let millivolts = knob.milVolts();
+println!("{} {}", share, millivolts);
+'''
+see = ["how-read-knob", "adc", "arduino-words"]
+
+[[word]]
+name = "delay"
+also = "delay function|time sleep|time sleep_ms|utime sleep|utime sleep_ms|sleep_ms|sleep function|python sleep|sleep for a second|HAL_Delay|vTaskDelay|thread sleep|delay_ms|_delay_ms"
+arduino = true
+say = "The word is wait_ms, with the time in milliseconds. While it waits, the program does nothing else, as with delay. For two things at once, ask a timer instead."
+lines = '''
+// delay(1000);
+wait_ms(1000);
+'''
+see = ["how-wait", "how-every", "arduino-words"]
+
+[[word]]
+name = "delayMicroseconds"
+also = "delay microseconds|sleep_us|time sleep_us|utime sleep_us|delay_us|_delay_us|usleep|ets_delay_us|busy_wait_us"
+arduino = true
+say = "The word is wait_us, with the time in microseconds: a millionth of a second each."
+lines = '''
+// delayMicroseconds(50);
+wait_us(50);
+'''
+see = ["how-wait"]
+
+[[word]]
+name = "millis"
+also = "ticks_ms|time ticks_ms|utime ticks_ms|ticks_diff|time ticks_diff|utime ticks_diff|HAL_GetTick|xTaskGetTickCount|to_ms_since_boot|get_absolute_time|chrono|std chrono"
+arduino = true
+say = "The word is milsec: the milliseconds since the start. It counts in 64 bits, so it does not run over after 49 days. For something that is due every so often, Every is shorter still."
+lines = '''
+// if (millis() - last >= 500) { last = millis(); ... }
+let mut last = milsec();
+loop {
+    if milsec() - last >= 500 {
+        last = milsec();
+        board.led.toggle();
+    }
+}
+'''
+see = ["how-every", "millis-pattern", "arduino-words"]
+
+[[word]]
+name = "micros"
+also = "ticks_us|time ticks_us|utime ticks_us|esp_timer_get_time|time_us_32|time_us_64"
+arduino = true
+say = "The word is microsec: the microseconds since the start."
+lines = '''
+// unsigned long began = micros();
+let began = microsec();
+wait_ms(3);
+println!("{} us", microsec() - began);
+'''
+see = ["how-measure-time"]
+
+[[word]]
+name = "Serial.begin"
+also = "serial begin 9600|serial begin 115200|baud rate setup"
+arduino = true
+say = "You need no line for it. Printing works from the first line of main, and Liyab knows how fast the board talks. Just print."
+lines = '''
+// Serial.begin(115200);
+println!("ready");
+'''
+see = ["serial", "arduino-words"]
+
+[[word]]
+name = "Serial.print"
+also = "Serial.println|Serial.printf"
+arduino = true
+say = "println writes a line, and print writes without going to the next one. Each pair of curly brackets is a place for a value, in the order they stand behind the text. The exclamation mark belongs to the name."
+lines = '''
+// Serial.print("t = "); Serial.println(t);
+let t = 21;
+println!("t = {}", t);
+print!("no new line");
+'''
+see = ["how-print-value", "format", "arduino-words"]
+
+[[word]]
+name = "Serial.read"
+also = "Serial.available|Serial.readString|Serial.readStringUntil|Serial.parseInt|scanf|cin|std cin|getchar|gets|fgets|input function|python input|user input|read user input|keyboard input|read from the keyboard|read input from the user|console input|readline|serial readline|serial event"
+arduino = true
+say = "Ask with heard. It gives a whole line once somebody has sent one, and nothing before that, so you need not gather single letters. The line can be compared with a word, or read as a number."
+lines = '''
+// if (Serial.available()) { char c = Serial.read(); ... }
+loop {
+    if let Some(line) = heard() {
+        if line.is("on") {
+            board.led.on();
+        }
+        if let Some(number) = line.number() {
+            println!("the number {}", number);
+        }
+    }
+    wait_ms(10);
+}
+'''
+see = ["typed-lines", "how-read-typed"]
+
+[[word]]
+name = "map"
+also = "map function"
+arduino = true
+say = "The word is scale. Give it the value, the range it comes from and the range it should go to, each as a pair. A value outside of the first range stops at its nearest end, which map does not do."
+lines = '''
+// int angle = map(value, 0, 1023, 0, 180);
+let mut knob = board.analog(ANALOG);
+let angle = scale(knob.kilo() as i32, (0, 1000), (0, 180));
+println!("{}", angle);
+'''
+see = ["how-scale"]
+
+[[word]]
+name = "constrain"
+arduino = true
+say = "Every number has the word clamp: the lowest and the highest that you allow, and what lies outside is brought to the nearer one."
+lines = '''
+// value = constrain(value, 0, 255);
+let value = 300;
+let value = value.clamp(0, 255);
+println!("{}", value);
+'''
+see = ["how-limit"]
+
+[[word]]
+name = "min and max"
+also = "min max|min|max"
+arduino = true
+say = "They are asked of the number itself, with a dot: this one or that one, whichever is smaller or larger."
+lines = '''
+// int low = min(a, b); int high = max(a, b);
+let (a, b) = (3, 8);
+let low = a.min(b);
+let high = a.max(b);
+println!("{} {}", low, high);
+'''
+see = ["how-limit"]
+
+[[word]]
+name = "abs"
+also = "absolute value"
+arduino = true
+say = "Ask the number itself with a dot. For how far two numbers lie apart there is abs_diff, and it works for numbers without a sign as well."
+lines = '''
+// int far = abs(a - b);
+let (a, b) = (3_i32, 8_i32);
+println!("{}", (a - b).abs());
+println!("{}", a.abs_diff(b));
+'''
+see = ["how-arithmetic"]
+
+[[word]]
+name = "pow"
+also = "power of a number|square a number|exponent|power|squared|cubed|raise to a power|exponentiation|double star"
+arduino = true
+say = "A whole number has the word pow, with how often it is taken times itself. Ten to the power of three is a thousand."
+lines = '''
+// long area = pow(side, 2);
+let side = 12_u32;
+println!("{}", side.pow(2));
+'''
+see = ["how-arithmetic"]
+
+[[word]]
+name = "sqrt"
+also = "square root|sin|cos|tan|atan2|trigonometry|math sqrt|math library|math functions|cmath|import math|math"
+arduino = true
+say = "A chip without an operating system does not bring roots and angles with it. A small library, micromath, does: one line brings it in, and then every number with a fraction has the words sqrt, sin, cos and atan2. Angles are in radians."
+lines = '''
+// float far = sqrt(x * x + y * y);
+use micromath::F32Ext;
+let (x, y) = (3.0_f32, 4.0_f32);
+println!("{}", (x * x + y * y).sqrt());
+println!("{}", y.atan2(x).to_degrees());
+'''
+see = ["floats", "how-arithmetic"]
+
+[[word]]
+name = "random"
+also = "randomSeed|random seed|random number function|randint|random randint|random number|rand|srand"
+arduino = true
+say = "The word is the same: random with one number gives something from 0 up to, but not reaching it. For a number from 5 to 9, add 5 to a random one below 5. It needs no seed."
+lines = '''
+// int thrown = random(1, 7);
+let thrown = 1 + random(6);
+println!("{}", thrown);
+'''
+see = ["how-random-blink"]
+
+[[word]]
+name = "tone"
+also = "noTone|no tone"
+arduino = true
+say = "Make a Buzzer on its pin, and give it the pitch in hertz and how long it lasts in milliseconds. It is quiet by itself when the time is over, so noTone is not needed."
+lines = '''
+// tone(8, 440, 500);
+let mut buzzer = Buzzer::new(PIN_A);
+buzzer.tone(440, 500);
+'''
+see = ["how-beep"]
+
+[[word]]
+name = "pulseIn"
+also = "pulse in"
+arduino = true
+say = "Ask the pin for the length of one pulse: high or low, and how many microseconds you are ready to wait. It gives the length, or nothing when no pulse came. So you cannot take a missing pulse for a zero."
+lines = '''
+// unsigned long length = pulseIn(7, HIGH, 30000);
+let pin = board.input(PIN_A);
+match pin.pulse_us(true, 30_000) {
+    Some(length) => println!("{} us", length),
+    None => println!("no pulse"),
+}
+'''
+see = ["how-measure-time", "how-many-pulses"]
+
+[[word]]
+name = "shiftOut"
+also = "shift out"
+arduino = true
+say = "The library ShiftRegister does all of it: the data, the clock and the latch. Give it the three pins once, and then write a byte."
+lines = '''
+// shiftOut(dataPin, clockPin, MSBFIRST, 0b10101010);
+let mut outputs = ShiftRegister::new(PIN_A, PIN_B, PIN_C);
+outputs.write(0b1010_1010);
+'''
+see = ["shift-register"]
+
+[[word]]
+name = "bitRead"
+also = "bit read|bitWrite|bit write|bitSet|bit set|bitClear|bit clear|check a bit|set a bit|clear a bit|toggle a bit|_BV|bit value|isolate a bit"
+arduino = true
+say = "Shift a one to the place you mean, and join it with the number. And tells whether the bit is set, or sets it, and and with the opposite clears it. Places are counted from the right, beginning with zero."
+lines = '''
+let mut value = 0b0000_0101_u8;
+let is_set = value & (1 << 2) != 0;  // bitRead(value, 2)
+value |= 1 << 3;  // bitSet(value, 3)
+value &= !(1 << 0);  // bitClear(value, 0)
+value ^= 1 << 7;  // the other way round
+println!("{} {:08b}", is_set, value);
+'''
+see = ["bits"]
+
+[[word]]
+name = "sizeof"
+also = "size of|sizeof array"
+arduino = true
+say = "For how many places an array has, ask it for its length. For how many bytes a type takes there is size_of, with the type between two angle brackets."
+lines = '''
+// int count = sizeof(values) / sizeof(values[0]);
+let values = [10_u16, 20, 30];
+println!("{} places", values.len());
+println!("{} bytes", core::mem::size_of::<u16>());
+'''
+see = ["array-length", "integers"]
+
+[[word]]
+name = "typedef"
+also = "type alias|alias for a type|using a type alias"
+arduino = true
+say = "The word is type: a second name for a type you have. It is only a name, so the two can be mixed. For one that cannot be mixed up, make a struct with a single value in it."
+lines = '''
+// typedef unsigned int Milliseconds;
+type Milliseconds = u32;
+let pause: Milliseconds = 500;
+wait_ms(pause);
+'''
+see = ["types"]
+
+[[word]]
+name = "#define"
+also = "define a constant|macro constant|macro definition"
+arduino = true
+say = "Write const, in capitals and with its type. The compiler knows what it is, so a wrong use of it is found while it builds and not on the table."
+lines = '''
+// #define LIMIT 300
+const LIMIT: u32 = 300;
+println!("{}", LIMIT);
+'''
+see = ["constants"]
+
+[[word]]
+name = "goto"
+also = "goto statement"
+arduino = true
+say = "Rust has none. What people use it for has words of its own: break leaves a loop, continue goes to its next round, and a name before a loop tells which one is meant when two of them stand inside each other."
+lines = '''
+'outer: loop {
+    loop {
+        if board.button.is_pressed() {
+            break 'outer;  // leaves both of them
+        }
+        wait_ms(10);
+    }
+}
+'''
+see = ["break", "loop"]
+
+[[word]]
+name = "switch case"
+also = "switch statement|switch|case statement|switch in c"
+arduino = true
+say = "The word is match. Each arm is a value, an arrow and what to do. No break is needed, for only one arm runs. And every value must have an arm, so the last one with an underscore takes all the others."
+lines = '''
+// switch (mode) { case 0: ...; break; default: ...; }
+let mode = 1;
+match mode {
+    0 => println!("off"),
+    1 | 2 => println!("slow or fast"),
+    3..=9 => println!("from three to nine"),
+    _ => println!("something else"),
+}
+'''
+see = ["match", "how-match-number"]
+
+[[word]]
+name = "do while"
+also = "do while loop"
+arduino = true
+say = "Write a loop that is left at its end. What stands in it runs once at least, and the question comes last."
+lines = '''
+// do { tries++; } while (tries < 3);
+let mut tries = 0;
+loop {
+    tries += 1;
+    println!("try {}", tries);
+    if tries >= 3 {
+        break;
+    }
+}
+'''
+see = ["which-loop"]
+
+[[word]]
+name = "ternary operator"
+also = "ternary|conditional operator|question mark colon|inline if|one line if|one line if else|if else in one line|conditional expression|inline if else"
+arduino = true
+say = "An if gives a value in Rust, so it does the same job: the value of the first block when it is true, and that of the second when it is not. Neither of the two gets a semicolon."
+lines = '''
+// int pause = isFast ? 100 : 500;
+let is_fast = true;
+let pause = if is_fast { 100 } else { 500 };
+wait_ms(pause);
+'''
+see = ["if"]
+
+[[word]]
+name = "++"
+also = "increment operator|increment a variable|plus plus|i++|count++|add one to a variable|decrement|plus equals|minus equals|decrement a variable|add to a variable"
+arduino = true
+say = "Write plus equals one. Rust has no plus plus, because it was hard to see what it did in the middle of a line. The variable needs mut."
+lines = '''
+// count++;
+let mut count = 0;
+count += 1;
+count -= 1;
+println!("{}", count);
+'''
+see = ["mutability", "how-counter", "how-arithmetic"]
+
+[[word]]
+name = "Wire.begin"
+also = "Wire.write|Wire.beginTransmission|Wire.endTransmission|Wire library|i2c write|machine i2c|softi2c|i2c writeto|i2c writeto_mem|writeto_mem|writeto|smbus|HAL_I2C_Master_Transmit|i2c_master_write"
+arduino = true
+say = "One line makes the bus from its two pins. After that a single word sends everything at once: to which address, and which bytes. It tells you whether the part has answered, which the Arduino form leaves you to ask."
+lines = '''
+// Wire.beginTransmission(0x3C); Wire.write(0x00); Wire.write(0xAF); Wire.endTransmission();
+let bus = board.i2c(SDA, SCL);
+if bus.write(0x3C, &[0x00, 0xAF]).is_err() {
+    println!("nobody answers at 0x3C");
+}
+'''
+see = ["i2c", "sensor-register"]
+
+[[word]]
+name = "Wire.requestFrom"
+also = "Wire.read|Wire.available|i2c read|i2c readfrom|i2c readfrom_mem|readfrom_mem|readfrom|HAL_I2C_Master_Receive|HAL_I2C_Mem_Read|i2c_read_blocking"
+arduino = true
+say = "Give the bus the address, what to ask for, and a row of places for the answer. It fills them all at once. For a single register there is a shorter word."
+lines = '''
+// Wire.requestFrom(0x68, 6); ... Wire.read();
+let bus = board.i2c(SDA, SCL);
+let mut answer = [0u8; 6];
+if bus.write_read(0x68, &[0x3B], &mut answer).is_ok() {
+    println!("{:?}", answer);
+}
+if let Ok(who) = bus.register(0x68, 0x75) {
+    println!("{:02X}", who);
+}
+'''
+see = ["sensor-register", "i2c"]
+
+[[word]]
+name = "memcpy"
+also = "memset|strcpy|copy bytes|copy an array|fill an array|copy a list|python copy|python copy a list|clone an array|duplicate an array"
+arduino = true
+say = "A small array copies itself when you give it to a second name. For a part of one, copy_from_slice puts one row into another of the same length, and fill sets every place to the same value."
+lines = '''
+// memcpy(target, source, 3); memset(rest, 0, 4);
+let source = [1u8, 2, 3];
+let whole = source;  // a copy of all of it
+let mut target = [0u8; 5];
+target[..3].copy_from_slice(&source);
+target[3..].fill(9);
+println!("{:?} {:?}", whole, target);
+'''
+see = ["arrays", "slices"]
+
+[[word]]
+name = "strcmp"
+also = "compare strings|compare two strings|string comparison|strings equal|string equals|compare text|compare two texts"
+arduino = true
+say = "Two equals signs compare the letters themselves, so no word is needed. To take small and large letters for the same, there is eq_ignore_ascii_case."
+lines = '''
+// if (strcmp(word, "on") == 0) { ... }
+let said = "ON";
+if said == "on" {
+    println!("the same");
+}
+if said.eq_ignore_ascii_case("on") {
+    println!("the same, large or small");
+}
+'''
+see = ["strings", "comparison"]
+
+[[word]]
+name = "strlen"
+also = "length of a string|string length|length of a text"
+arduino = true
+say = "Ask the text for its length with a dot. It counts bytes, and a letter with an accent has two or more of them. For the letters, count chars."
+lines = '''
+// int length = strlen(word);
+let word = "hello";
+println!("{} bytes, {} letters", word.len(), word.chars().count());
+'''
+see = ["string-length", "strings"]
+
+[[word]]
+name = "atoi"
+also = "toInt|string to number|string to int|text to number|convert string to int|parse a number|str to int|string to float|atof|convert string to number|convert string to integer|string to integer|turn string into number|parse string to int|parse int|parse integer|python int|int function|stoi|std stoi|strtol|parsefloat|strtoul|string to long"
+arduino = true
+say = "Ask the text to parse itself, and say which kind of number you want. It gives a Result, for the text may be no number at all, and that is where you decide what happens then."
+lines = '''
+// int pause = atoi(text);
+let text = "250";
+match text.trim().parse::<u32>() {
+    Ok(pause) => println!("{} ms", pause),
+    Err(_) => println!("that is no number"),
+}
+'''
+see = ["number-to-text", "result"]
+
+[[word]]
+name = "sprintf"
+also = "snprintf|dtostrf|number to string|number to text|int to string|float to string|convert number to string|format a string|convert int to string|convert float to string|turn number into string|str function|tostring|to_string|std to_string|python str|convert to string|number to char array|int to char array"
+arduino = true
+say = "To show a number, print it: a pair of curly brackets takes any value, and point one after a colon keeps one place behind the point. To keep the text, write it into a String of heapless, which has a fixed room."
+lines = '''
+// sprintf(text, "%d C, %.1f V", degrees, volts);
+let (degrees, volts) = (21, 3.28_f32);
+println!("{} C, {:.1} V", degrees, volts);
+println!("{:>5} {:05} {:02X}", degrees, degrees, 255);  // room, zeros, hexadecimal
+'''
+see = ["number-to-text", "format"]
+
+[[word]]
+name = "highByte"
+also = "high byte|lowByte|low byte|split a number into bytes|two bytes to a number|combine two bytes|bytes to int|int to bytes|join two bytes"
+arduino = true
+say = "A number gives its bytes with to_be_bytes, the high one first, or to_le_bytes, the low one first. And from_be_bytes makes the number again. Which one a sensor wants stands in its datasheet."
+lines = '''
+// byte high = highByte(value); byte low = lowByte(value);
+let value = 1234_u16;
+let [high, low] = value.to_be_bytes();
+let again = u16::from_be_bytes([high, low]);
+println!("{:02X} {:02X} {}", high, low, again);
+'''
+see = ["bytes", "sensor-register", "endianness"]
+
+[[word]]
+name = "HIGH and LOW"
+also = "high low|HIGH|LOW"
+arduino = true
+say = "They are true and false here, and they have words of their own: high and low to set a pin, is_high and is_low to ask one."
+lines = '''
+let mut lamp = board.output(PIN_A);
+let button = board.input_pullup(PIN_B);
+lamp.high();
+lamp.set(button.is_low());
+'''
+see = ["how-pin-high", "bool"]
+
+[[word]]
+name = "LED_BUILTIN"
+also = "led builtin|built in led|builtin led|onboard led|internal led"
+arduino = true
+say = "The light of the board has its name already: board dot led. You need not know its pin, nor whether it is lit by high or by low, for that differs from board to board."
+lines = '''
+// digitalWrite(LED_BUILTIN, HIGH);
+board.led.on();
+wait_ms(500);
+board.led.off();
+'''
+see = ["how-light-on", "how-blink"]
+
+[[word]]
+name = "attachInterrupt"
+also = "attach interrupt|digitalPinToInterrupt|detachInterrupt|detach interrupt|pin interrupt|pin irq|gpio_isr_handler_add|HAL_GPIO_EXTI_Callback|gpio_set_irq_enabled|external interrupt|micropython irq"
+arduino = true
+say = "The Liyab libraries have no word for it, and mostly you do not need one: a loop that asks a button every few milliseconds misses no finger. For pulses that are shorter than that, the example with a button by interrupt shows the way with the library of the chip."
+lines = '''
+// Asked often enough, no press is missed.
+let mut button = Button::at(PIN_A);
+loop {
+    if button.was_pressed() {
+        board.led.toggle();
+    }
+    wait_ms(2);
+}
+'''
+see = ["interrupt-write", "interrupts"]
+
+[[word]]
+name = "match"
+also = "match statement|match expression|pattern matching|match with a value"
+note = "match"
+
+[[word]]
+name = "if let"
+also = "while let"
+note = "if-let"
+
+[[word]]
+name = "closure"
+also = "closures|lambda function|anonymous function|closure syntax|lambda|lambdas|arrow function|arrow functions|lambda expression|lambda expressions"
+note = "closures"
+see = ["javascript-vs-rust"]
+
+[[word]]
+name = "trait"
+also = "traits|implement a trait|define a trait|interface|interfaces|abstract class|abstract classes|virtual function|virtual functions|virtual|override"
+note = "traits"
+see = ["csharp-vs-rust"]
+
+[[word]]
+name = "generics"
+also = "generic|generic function|generic type|template class|template function|function template|angle brackets|c++ template|c++ templates|templates in c++"
+note = "generics"
+
+[[word]]
+name = "lifetime"
+also = "lifetimes|lifetime annotation|lifetime annotations"
+note = "lifetimes"
+
+[[word]]
+name = "iterator"
+also = "iterators|iter|generator|generators|python yield"
+note = "iterators"
+
+[[word]]
+name = "String and &str"
+also = "str and string|string|strings|str|std string|string class|string object|string literal|string literals|text"
+note = "strings"
+
+[[word]]
+name = "Vec"
+also = "vector|vectors|Box|heap allocation|std vector|unique_ptr|unique pointer"
+note = "vec"
+
+[[word]]
+name = "Option"
+also = "option type|Some and None|none|null|nullptr|null pointer|nil|undefined|optional value|std optional"
+note = "option"
+see = ["csharp-vs-rust", "javascript-vs-rust"]
+
+[[word]]
+name = "Result"
+also = "result type|Ok and Err"
+note = "result"
+
+[[word]]
+name = "unwrap"
+also = "expect|unwrap and expect|unwrap_or"
+note = "unwrap"
+
+[[word]]
+name = "question mark operator"
+also = "question mark"
+note = "question-mark"
+
+[[word]]
+name = "impl"
+also = "impl block|method|methods|struct method|struct methods|implement a method|self|self keyword|instance method|class method|method call"
+note = "methods"
+
+[[word]]
+name = "struct"
+also = "structs|define a struct|declare a struct|struct syntax"
+note = "structs"
+
+[[word]]
+name = "enum"
+also = "enums|define an enum|declare an enum"
+note = "enums"
+
+[[word]]
+name = "tuple"
+also = "tuples"
+note = "tuples"
+
+[[word]]
+name = "array"
+also = "arrays|declare an array|define an array|constant array|empty array|list of numbers|square brackets"
+note = "arrays"
+
+[[word]]
+name = "slice"
+also = "slices|slice a list|slice an array|part of an array|array slicing|slicing|sub array|subarray|first elements of an array|split an array"
+note = "slices"
+
+[[word]]
+name = "const"
+also = "constant|constants|declare a constant|const int|constexpr|final|readonly|const variable|constant variable"
+note = "constants"
+
+[[word]]
+name = "static"
+also = "static variable|static variables"
+note = "rust-static"
+
+[[word]]
+name = "mod"
+also = "module|modules|use statement|namespace|namespaces|using namespace|using namespace std|use keyword|use declaration|import statement|python import"
+note = "modules"
+
+[[word]]
+name = "pub"
+also = "public|pub keyword|visibility|private|protected|friend|private field|private function|private and public|private method|pub crate"
+note = "visibility"
+
+[[word]]
+name = "crate"
+also = "crates|rust library|rust libraries|package|packages|library in rust|libraries in rust|libraries for rust|library for rust"
+note = "crates"
+
+[[word]]
+name = "macro"
+also = "macros"
+note = "macros"
+
+[[word]]
+name = "derive"
+also = "derive macro|derive debug"
+note = "derive"
+
+[[word]]
+name = "async"
+also = "await|async and await|async await|async function|asyncio|uasyncio|asyncio run|asyncio sleep|async def|await keyword|coroutine|coroutines"
+note = "async"
+
+[[word]]
+name = "RefCell"
+also = "Cell"
+note = "driver-in-interrupt"
+
+[[word]]
+name = "shadowing"
+also = "variable shadowing"
+note = "shadowing"
+
+[[word]]
+name = "range"
+also = "ranges|for loop|for|for loop with a range|loop from 0 to 10|python for|python for loop|python range"
+note = "for"
+
+[[word]]
+name = "while loop"
+also = "while|while loop syntax"
+note = "while"
+
+[[word]]
+name = "loop"
+also = "infinite loop|endless loop|loop forever|while true|while 1|forever loop|python while true"
+note = "loop"
+
+[[word]]
+name = "if else"
+also = "if|else if|if statement|if else statement|elif"
+note = "if"
+
+[[word]]
+name = "break"
+also = "continue|break and continue"
+note = "break"
+
+[[word]]
+name = "return"
+also = "return value|function that returns a value|return from a function"
+note = "how-function-returns"
+
+[[word]]
+name = "function"
+also = "functions|define a function|declare a function|def|fn|func|void function|function definition|function declaration|write a function|create a function|make a function"
+note = "functions"
+
+[[word]]
+name = "borrow"
+also = "borrowing|reference|references|ampersand"
+note = "borrowing"
+
+[[word]]
+name = "ownership"
+also = "move|moving"
+note = "ownership"
+
+[[word]]
+name = "clone"
+also = "copy|copy and clone|copy trait"
+note = "copy-clone"
+
+[[word]]
+name = "unsafe"
+also = "unsafe block"
+note = "unsafe"
+
+[[word]]
+name = "no_std"
+also = "no std"
+note = "no-std"
+
+[[word]]
+name = "no_main"
+also = "entry|entry point|main function|app_main|int main|void main|return 0|if __name__ main|if __name__ __main__|__main__|__name__"
+note = "entry"
+
+[[word]]
+name = "panic handler"
+also = "panic_handler"
+note = "panic-handler"
+
+[[word]]
+name = "attribute"
+also = "attributes|decorator|decorators|annotation|annotations"
+note = "attributes"
+
+[[word]]
+name = "feature flag"
+also = "features|feature|feature flags"
+note = "features"
+
+[[word]]
+name = "Cargo.toml"
+also = "cargo lock|makefile|cmake|cmakelists|cmakelists txt|requirements txt|package json|platformio ini|library properties"
+note = "cargo-toml"
+
+[[word]]
+name = "cargo build"
+also = "cargo run|cargo|cargo command|cargo commands"
+note = "cargo-terminal"
+
+[[word]]
+name = "clippy"
+note = "clippy"
+
+[[word]]
+name = "test"
+also = "tests|unit test|unit tests"
+note = "host-tests"
+
+[[word]]
+name = "comment"
+also = "comments|doc comment|doc comments|write a comment|multi line comment|multiline comment|block comment|docstring|docstrings"
+note = "comments"
+
+[[word]]
+name = "todo macro"
+also = "todo"
+note = "todo-macro"
+
+[[word]]
+name = "assert"
+also = "assert_eq|assert macro|static_assert|static assert|configASSERT"
+note = "assert"
+
+[[word]]
+name = "wrapping_add"
+also = "checked_add|saturating_add|saturating_sub|wrapping_sub|overflowing_add|integer overflow"
+note = "overflow"
+
+[[word]]
+name = "as cast"
+also = "casting|cast|type conversion|convert types|u8 to u32|u32 to u8|convert u8 to u32|try_into|From and Into"
+note = "casting"
+
+[[word]]
+name = "bit shift"
+also = "bitwise and|bitwise or|bitwise operators|bit mask|bit operations|shift left|shift right|xor|bitmask|bitmasks|left shift|right shift|bitwise not|bitwise"
+note = "bits"
+
+[[word]]
+name = "hex number"
+also = "hexadecimal number|binary number|hex literal|binary literal|underscore in numbers|hex|binary"
+note = "numbers-written"
+
+[[word]]
+name = "char"
+also = "character|characters"
+note = "char"
+
+[[word]]
+name = "bool"
+also = "boolean|booleans|true and false|python true|python false"
+note = "bool"
+
+[[word]]
+name = "variable"
+also = "variables|declare a variable|let|let statement|create a variable|auto|auto keyword|auto variable|var|type inference|assign a variable|assign a value"
+note = "variables"
+
+[[word]]
+name = "mut"
+also = "mutable variable|mutable|mutable variables|change a variable"
+note = "mutability"
+
+[[word]]
+name = "float"
+also = "floats|f32|decimal number|decimal numbers|floating point"
+note = "floats"
+
+[[word]]
+name = "sort"
+also = "sort an array|sorting|sort a list|sorted|qsort|bubble sort|order an array|sort descending|sort in descending order|sort numbers|sort an array in descending order"
+note = "sorting"
+
+[[word]]
+name = "global variable"
+also = "global variables"
+note = "globals"
+
+[[word]]
+name = "interrupt handler"
+also = "interrupt|interrupts|IRAM_ATTR"
+note = "interrupt-write"
+
+[[word]]
+name = "timer interrupt"
+also = "hardware timer interrupt|machine timer|timer init|hw_timer_t|timerBegin|timerAttachInterrupt|TimerOne|MsTimer2|HAL_TIM_Base_Start_IT|TCCR1A|add_repeating_timer_ms"
+note = "timer-interrupt"
+
+[[word]]
+name = "volatile"
+also = "read_volatile|write_volatile"
+note = "volatile"
+
+[[word]]
+name = "println"
+also = "println formatting|format|formatting|print a variable|print a value|print|cout|std cout|ESP_LOGI|ESP_LOGE|console log|f string|f strings|fstring|fstrings|string formatting|string interpolation|print function|puts|putchar|system out println"
+note = "format"
+
+[[word]]
+name = "modulo"
+also = "remainder|percent operator|division|integer division|divmod|quotient|quotient and remainder|floor division"
+note = "division"
+
+[[word]]
+name = "struct with default values"
+also = "default values|Default|default trait|struct update syntax"
+note = "struct-default"
+
+[[word]]
+name = "extern C"
+also = "extern|ffi|c code|c function|call a c function|use c code|c library|c libraries"
+note = "c-library"
+
+[[word]]
+name = "inline assembly"
+also = "asm|assembly"
+note = "inline-assembly"
+
+[[word]]
+name = "recursion"
+also = "recursive function"
+note = "recursion"
+
+[[word]]
+name = "printf"
+note = "print-no-std"
+
+[[word]]
+name = "byte"
+also = "unsigned long|long|unsigned int|int|double|uint8_t|uint16_t|uint32_t|int8_t|int16_t|int32_t|int64_t|uint64_t|long long|unsigned char|signed int"
+note = "arduino-types"
+
+[[word]]
+name = "class"
+also = "classes|inheritance|object oriented programming|objects|polymorphism"
+note = "trait-or-class"
+
+[[word]]
+name = "#include"
+also = "header file|header files|header guard|header guards|include guard|pragma once|ifndef|endif"
+note = "c-include"
+
+[[word]]
+name = "pointer"
+also = "pointers|raw pointer|raw pointers"
+note = "reference-or-pointer"
+
+[[word]]
+name = "malloc"
+also = "dynamic memory"
+note = "heap"
+
+[[word]]
+name = "setup and loop"
+also = "setup()|setup function|loop function"
+note = "arduino-sketch"
+
+[[word]]
+name = "try catch"
+also = "exception|exceptions|throw|try except|except|finally|raise|raise an exception|raise an error|try finally|throw an exception|catch"
+note = "try-catch"
+
+[[word]]
+name = "SPI.transfer"
+also = "SPI.begin|machine spi|spi write|HAL_SPI_Transmit|spi write_readinto|SPISettings|spi begintransaction|spi_write_blocking"
+note = "use-spi"
+
+[[word]]
+name = "EEPROM.write"
+also = "EEPROM.read|EEPROM.put|EEPROM.get|EEPROM library|eeprom commit|eeprom begin|preferences putint|preferences getint|preferences library|preferences putstring|nvs|esp32 nvs|nvs_set_i32|Preferences h|preferences"
+note = "eeprom"
+
+[[word]]
+name = "WiFi.begin"
+also = "WiFi library|network wlan|wlan connect|wlan active|wifi mode|cyw43_arch_wifi_connect|esp_wifi_connect"
+note = "wifi-lines"
+
+[[word]]
+name = "let else"
+say = "It unpacks a value, or leaves. When the pattern fits, the name is there from that line on. When it does not, the block behind else must leave: with return, break, continue, or a loop that never ends. It saves you a match with a whole program inside it."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let Some(mut sensor) = Bme280::new(&bus) else {
+    println!("no sensor answers");
+    loop {
+        wait_ms(1000);
+    }
+};
+// From here on the sensor is there.
+println!("{}", sensor.read().is_some());
+'''
+see = ["if-let", "option"]
+
+[[word]]
+name = "HashMap"
+also = "hash map|hashmaps|dictionary|dict|map of keys and values|btreemap|lookup table with names|hashset|hash set|python set|set of values|python dictionary|key value pairs|std map"
+say = "The one of the standard library needs a heap, and a chip has none. For a few pairs, a list of them is as quick: go through it and take the one whose name fits. For more there is the library heapless with a FnvIndexMap of a fixed size."
+lines = '''
+const PITCHES: [(&str, u32); 3] = [("do", 262), ("re", 294), ("mi", 330)];
+let found = PITCHES.iter().find(|(name, _)| *name == "re");
+if let Some((name, pitch)) = found {
+    println!("{} is {} hertz", name, pitch);
+}
+'''
+see = ["heapless", "arrays"]
+
+[[word]]
+name = "Rc and Arc"
+also = "rc|arc|reference counting|shared ownership|smart pointer|smart pointers|shared_ptr|shared pointer"
+say = "Both count how many own a thing, and need a heap for it, so on a chip they are rare. Hand out a borrow instead, or put the thing into a static that lives as long as the program. Between two tasks a channel or a mutex does the job."
+lines = '''
+// A borrow is enough for two that take turns.
+fn show(name: &str, light: &mut Light) {
+    println!("{}", name);
+    light.toggle();
+}
+show("one", &mut board.led);
+show("two", &mut board.led);
+'''
+see = ["borrowing", "static-lifetime", "mutex-or-channel"]
+
+[[word]]
+name = "dyn"
+also = "dyn trait|trait object|trait objects|dynamic dispatch"
+say = "It stands for anything that has a trait, and which one it is comes out while the program runs. So things of different types fit into one list. It costs a jump at each call, and with generics the compiler does without it."
+lines = '''
+trait Sensor {
+    fn read(&self) -> i32;
+}
+struct Warm;
+struct Bright;
+impl Sensor for Warm {
+    fn read(&self) -> i32 {
+        21
+    }
+}
+impl Sensor for Bright {
+    fn read(&self) -> i32 {
+        800
+    }
+}
+let sensors: [&dyn Sensor; 2] = [&Warm, &Bright];
+for sensor in sensors {
+    println!("{}", sensor.read());
+}
+'''
+see = ["traits", "generics"]
+
+[[word]]
+name = "where clause"
+also = "where|trait bound|trait bounds"
+say = "It says what a type must be able to do, and it stands behind the function instead of between the angle brackets. It means the same, and it is easier to read when there is much to say."
+lines = '''
+fn show_twice<T>(value: T)
+where
+    T: core::fmt::Display + Copy,
+{
+    println!("{} {}", value, value);
+}
+show_twice(5);
+show_twice("hello");
+'''
+see = ["generics", "trait-bound", "traits"]
+
+[[word]]
+name = "PhantomData"
+also = "phantom data|phantom type"
+say = "It is a field of no size that says: this struct belongs to that type, though it holds none of it. Drivers use it to remember the state of a pin in its type. You meet it more often than you write it."
+lines = '''
+use core::marker::PhantomData;
+struct Celsius;
+struct Reading<Unit> {
+    tenths: i32,
+    unit: PhantomData<Unit>,
+}
+let now: Reading<Celsius> = Reading { tenths: 215, unit: PhantomData };
+println!("{} {}", now.tenths, core::mem::size_of_val(&now));
+'''
+see = ["typestate", "generics"]
+
+[[word]]
+name = "cfg"
+also = "conditional compilation|cfg attribute|ifdef|if def|compile only for one chip|cfg feature"
+say = "A line with cfg above it is built only when what stands in it is true: for one kind of chip, for a test, or when a feature is switched on. What is false is left out, as if it were not written."
+lines = '''
+#[cfg(target_arch = "riscv32")]
+println!("a RISC-V chip, such as an ESP32-C3");
+#[cfg(target_arch = "arm")]
+println!("an ARM chip, such as an RP2040");
+if cfg!(debug_assertions) {
+    println!("built for looking for mistakes");
+}
+'''
+see = ["features", "attributes"]
+
+[[word]]
+name = "2D array"
+also = "two dimensional array|matrix|array of arrays|grid|multidimensional array|create 2d array|two dimensional arrays|2d arrays"
+say = "It is an array whose places hold arrays. The type reads from the inside out: first how many in a row, then how many rows. The first number in the brackets takes the row, and the second the place in it."
+lines = '''
+let mut grid = [[0u8; 4]; 2];  // two rows of four
+grid[1][2] = 7;
+for row in &grid {
+    for value in row {
+        print!("{} ", value);
+    }
+    println!();
+}
+'''
+see = ["arrays", "for"]
+
+[[word]]
+name = "Array of structs"
+also = "list of structs|structs in an array|array of objects"
+say = "Define the struct once, and then write a row of them. A loop gives you one after the other, and each field has its name."
+lines = '''
+struct Step {
+    angle: u32,
+    pause_ms: u32,
+}
+let steps = [
+    Step { angle: 0, pause_ms: 500 },
+    Step { angle: 90, pause_ms: 1000 },
+];
+for step in &steps {
+    println!("{} degrees, {} ms", step.angle, step.pause_ms);
+}
+'''
+see = ["structs", "arrays"]
+
+[[word]]
+name = "String concatenation"
+also = "concatenate strings|join strings|append a string|add strings|combine strings|concat|plus two strings|join two strings|strcat|strncat|join|python join|append strings|concatenate a string and a number|add text together"
+say = "When you only print, put both into one line: two pairs of curly brackets. To build a text and keep it, take a String of heapless with a fixed room, and push the pieces to its end."
+lines = '''
+let (first, second) = ("temp", "erature");
+println!("{}{}", first, second);
+const NAME: &str = concat!("liyab", "-", "board");  // for fixed pieces
+println!("{}", NAME);
+'''
+see = ["strings", "number-to-text"]
+
+[[word]]
+name = "Split a string"
+also = "split|split text|split by comma|separate a string|parse csv|split at a comma|split a line|split string by comma|split string at comma|split string into parts|strtok|python split"
+say = "Say at which letter to cut, and you get the pieces one after the other. split_once cuts only at the first one and gives the part before it and the part behind it, which is right for a name and its value."
+lines = '''
+let line = "speed=40,lamp=1";
+for piece in line.split(',') {
+    if let Some((name, value)) = piece.split_once('=') {
+        println!("{} is {}", name, value);
+    }
+}
+'''
+see = ["strings", "number-to-text"]
+
+[[word]]
+name = "Uppercase and lowercase"
+also = "uppercase|to uppercase|lowercase|to lowercase|upper case|lower case|change to uppercase|convert to uppercase|string to uppercase|convert string to uppercase|make string uppercase|string to lowercase|convert string to lowercase|toupper|tolower|upper|lower|python upper|python lower"
+say = "Single letters change with to_ascii_uppercase and to_ascii_lowercase. To compare two texts without looking at large and small, eq_ignore_ascii_case is shorter."
+lines = '''
+for letter in "Liyab".chars() {
+    print!("{}", letter.to_ascii_uppercase());
+}
+println!();
+'''
+see = ["char", "strings"]
+
+[[word]]
+name = "Char to number"
+also = "char to int|digit to number|letter to number|convert char to int|convert a digit to a number|char to digit"
+say = "to_digit gives the number a figure stands for, or nothing when the letter is no figure. The ten says that you count in tens. The other way round there is char from digit."
+lines = '''
+if let Some(number) = '7'.to_digit(10) {
+    println!("{}", number + 1);
+}
+if let Some(letter) = char::from_digit(5, 10) {
+    println!("{}", letter);
+}
+'''
+see = ["char", "casting", "ascii"]
+
+[[word]]
+name = "Reverse an array"
+also = "reverse|reverse a list|backwards through an array|loop backwards|count down in a loop|count backwards|rev|reverse for loop|for loop backwards|for loop in reverse|decrement in for loop"
+say = "reverse turns the row itself round. To go through it backwards and leave it as it is, put rev behind iter, and it works for a range as well."
+lines = '''
+let mut row = [1, 2, 3];
+row.reverse();
+println!("{:?}", row);
+for number in (0..5).rev() {
+    println!("{}", number);  // 4, 3, 2, 1, 0
+}
+'''
+see = ["arrays", "for"]
+
+[[word]]
+name = "Maximum of an array"
+also = "max of an array|largest in an array|largest number in an array|highest value|find the maximum|find the largest|minimum of an array|min of an array|find the minimum|smallest number in an array|max value of an array|biggest number"
+say = "Go through the row with iter and ask for max or min. The answer is an Option, for an empty row has none. Numbers with a fraction have no such order in Rust, so for them fold with the word max of the number."
+lines = '''
+let readings = [12, 40, 7];
+if let Some(most) = readings.iter().max() {
+    println!("the largest is {}", most);
+}
+let volts = [1.2_f32, 3.1, 2.5];
+println!("{}", volts.iter().fold(f32::MIN, |most, now| most.max(*now)));
+'''
+see = ["iterators", "arrays"]
+
+[[word]]
+name = "Sum of an array"
+also = "add up an array|sum an array|sum|average of an array|mean of an array|average an array|total of an array|add all numbers in an array"
+say = "Go through the row with iter and ask for the sum, and say of which type it should be. Divided by the length it is the average."
+lines = '''
+let readings = [12, 40, 7];
+let sum: i32 = readings.iter().sum();
+println!("{} {}", sum, sum / readings.len() as i32);
+'''
+see = ["how-average", "iterators"]
+
+[[word]]
+name = "Finding a value in an array"
+also = "contains|check if a value is in an array|is a value in an array|find in an array|search an array|find a value in an array|array contains|includes|position in an array|index of a value|check if array contains value|std find|index of an element|search a list|linear search|find an element|python index"
+say = "contains says whether a value is in the row, and position at which place it is first found. A text has contains as well."
+lines = '''
+let pins = [4, 5, 10];
+println!("{}", pins.contains(&5));
+if let Some(place) = pins.iter().position(|pin| *pin == 10) {
+    println!("at place {}", place);
+}
+'''
+see = ["arrays", "iterators"]
+
+[[word]]
+name = "Loop with an index"
+also = "enumerate|for loop with index|index in a for loop|loop over an array with index|for each with index|iterate over an array|loop through an array|loop over an array|go through an array|step by|for loop with step|step_by|iterate through array|iterate over list|loop over list|for each|foreach"
+say = "Go through the row itself, and you need no index and cannot run over its end. When you want the place as well, enumerate gives both. And step_by takes every second, third or tenth number of a range."
+lines = '''
+let names = ["red", "green", "blue"];
+for (place, name) in names.iter().enumerate() {
+    println!("{}: {}", place, name);
+}
+for angle in (0..=180).step_by(45) {
+    println!("{}", angle);
+}
+'''
+see = ["for", "how-list"]
+
+[[word]]
+name = "Swap two variables"
+also = "swap|swap variables|swap values|exchange two values|swap two numbers"
+say = "A pair does it without a third name: write both on the left, and both in the other order on the right. In an array the word is swap, with the two places."
+lines = '''
+let (mut a, mut b) = (1, 2);
+(a, b) = (b, a);
+let mut row = [10, 20, 30];
+row.swap(0, 2);
+println!("{} {} {:?}", a, b, row);
+'''
+see = ["tuples", "arrays"]
+
+[[word]]
+name = "Enum with data"
+also = "enum with values|enum with value|enum with fields|enum that holds a value|enum with parameters|union|tagged union|variant type|std variant"
+say = "Each kind of an enum can carry values of its own. Match unpacks them: the names you write in the arm stand for what is in there. So a command and its number are one thing and never lose each other."
+lines = '''
+enum Order {
+    Stop,
+    Blink { times: u32 },
+    Color(u8, u8, u8),
+}
+for order in [Order::Blink { times: 3 }, Order::Color(9, 0, 0), Order::Stop] {
+    match order {
+        Order::Stop => println!("stop"),
+        Order::Blink { times } => println!("blink {}", times),
+        Order::Color(red, _, _) => println!("red {}", red),
+    }
+}
+'''
+see = ["enums", "match"]
+
+[[word]]
+name = "Match with ranges"
+also = "match a range|match with a range|match several values|match multiple values|match guard|match with if|match with a condition|match with conditions"
+say = "An arm may be one value, several with a bar between them, or a range with two points and an equals sign. An if behind the pattern asks something more. The first arm that fits is taken, so the order counts."
+lines = '''
+let reading = 640;
+match reading {
+    0 => println!("nothing"),
+    1..=299 => println!("dark"),
+    300 | 600 => println!("exactly on a limit"),
+    now if now % 2 == 1 => println!("odd"),
+    _ => println!("bright"),
+}
+'''
+see = ["match", "how-match-number"]
+
+[[word]]
+name = "Nested loops"
+also = "nested for loop|nested for loops|loop inside a loop|loop in a loop|loop label|loop labels|break out of two loops|break outer loop|label a loop"
+say = "A loop may stand in another: for each round of the outer one, the inner one runs from its beginning to its end. Give the outer one a name with a tick before it, and break or continue can speak of it."
+lines = '''
+'rows: for row in 0..3 {
+    for column in 0..3 {
+        if row * column == 2 {
+            println!("found it at {} {}", row, column);
+            break 'rows;
+        }
+    }
+}
+'''
+see = ["break", "for"]
+
+[[word]]
+name = "Nested function"
+also = "function inside a function|function in a function|inner function|helper function|local function"
+say = "A function may stand inside another, and then only that one knows it. It does not see the variables round it, so hand it what it needs. A closure does see them."
+lines = '''
+fn half(value: u32) -> u32 {
+    value / 2
+}
+println!("{}", half(40));
+let limit = 30;
+let is_over = |value: u32| value > limit;  // a closure sees limit
+println!("{}", is_over(half(80)));
+'''
+see = ["functions", "closures"]
+
+[[word]]
+name = "Break with a value"
+also = "return a value from a loop|loop that returns a value|loop returns a value|value from a loop"
+say = "A loop can be worth something: put the value behind break, and it becomes the value of the whole loop. So waiting for a good reading gives you the reading."
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+let distance = loop {
+    if let Some(distance) = sonar.distance_cm() {
+        break distance;
+    }
+    wait_ms(60);
+};
+println!("{} cm", distance);
+'''
+see = ["loop", "break"]
+
+[[word]]
+name = "Type annotation"
+also = "type annotations|specify a type|declare the type|give a variable a type|turbofish|type of a variable|type hint|type hints"
+say = "Write a colon and the type behind the name. Mostly you need not, for the compiler sees it from the value. Where it cannot, as with parse, it asks you to: then write the type at the name, or between two angle brackets behind the word."
+lines = '''
+let count: u8 = 5;
+let number: i32 = "42".parse().unwrap_or(0);
+let other = "42".parse::<u16>().unwrap_or(0);
+let big = 5_000_u32;  // or at the number itself
+println!("{} {} {} {}", count, number, other, big);
+'''
+see = ["type-inference", "types"]
+
+[[word]]
+name = "Round a number"
+also = "round|round a float|rounding|round to two decimals|floor|ceil|round up|round down|truncate|round float to two decimals|print two decimals|print float with two decimals|two decimal places|math floor|math ceil"
+say = "To show fewer places, say so where you print: a point and how many. A whole number divided is always cut off, so add half of the divisor first to round it. For the word round itself, bring in micromath."
+lines = '''
+let volts = 3.14159_f32;
+println!("{:.2}", volts);  // 3.14
+let sum = 17;
+println!("{} {}", sum / 5, (sum + 2) / 5);  // cut off, and rounded
+use micromath::F32Ext;
+println!("{}", volts.round() as i32);
+'''
+see = ["floats", "division", "format"]
+
+[[word]]
+name = "drop"
+also = "drop trait|destructor|free a variable|drop a value|python with|with statement|context manager|raii"
+say = "A value is thrown away at the end of the block it was made in, and you need do nothing for it. drop does it at once, for instance to let go of a bus. A type that must tidy up behind itself gets the trait Drop."
+lines = '''
+struct Notice;
+impl Drop for Notice {
+    fn drop(&mut self) {
+        println!("gone");
+    }
+}
+let first = Notice;
+drop(first);  // gone, here
+{
+    let _second = Notice;
+}  // gone, at the end of the block
+println!("the end");
+'''
+see = ["scope", "ownership"]
+
+[[word]]
+name = "Operator overloading"
+also = "overload an operator|operator overload|implement add|add trait|impl Add"
+say = "An operator is a trait like others. Implement Add for your type, and plus works with it. Do it only where everybody would guess what plus means."
+lines = '''
+use core::ops::Add;
+#[derive(Clone, Copy, Debug)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+impl Add for Point {
+    type Output = Point;
+    fn add(self, other: Point) -> Point {
+        Point { x: self.x + other.x, y: self.y + other.y }
+    }
+}
+println!("{:?}", Point { x: 1, y: 2 } + Point { x: 3, y: 4 });
+'''
+see = ["traits", "structs"]
+
+[[word]]
+name = "Multiple return values"
+also = "return two values|return multiple values|return more than one value|return several values|function that returns two values|return a tuple|return two values from function|return multiple values from function"
+say = "Give back a tuple, and unpack it where you call the function. From three values on, a small struct is kinder, for its fields have names."
+lines = '''
+fn halves(value: i32) -> (i32, i32) {
+    (value / 2, value % 2)
+}
+let (whole, rest) = halves(7);
+println!("{} and {}", whole, rest);
+'''
+see = ["tuples", "how-function-returns"]
+
+[[word]]
+name = "Pass an array to a function"
+also = "array as a parameter|array as an argument|function with an array|array to a function|pass an array|slice as a parameter|give an array to a function"
+say = "Take a slice: a borrow of a row of any length. So one function serves three readings and thirty. Put the and sign before the array when you call it, and mut behind it when the function should change it."
+lines = '''
+fn sum_of(readings: &[i32]) -> i32 {
+    readings.iter().sum()
+}
+fn clear(readings: &mut [i32]) {
+    readings.fill(0);
+}
+let mut row = [3, 4, 5];
+println!("{}", sum_of(&row));
+clear(&mut row);
+println!("{:?}", row);
+'''
+see = ["slices", "array-or-slice"]
+
+[[word]]
+name = "Mutex"
+also = "mutexes"
+note = "async-mutex"
+
+[[word]]
+name = "PROGMEM"
+also = "f macro|flash string|store in flash|pgmspace"
+arduino = true
+say = "You need no word for it. What is const or static and never changes stays in the flash by itself, and is read from there like anything else. Only what the program changes takes room in the RAM."
+lines = '''
+// const char page[] PROGMEM = "<h1>Hello</h1>";
+static PAGE: &str = "<h1>Hello</h1>";
+println!("{} bytes, and none of them in the RAM", PAGE.len());
+'''
+see = ["page-in-program", "rust-static"]
+
+[[word]]
+name = "yield"
+arduino = true
+say = "You need no such line. A wait of Liyab feeds what must be fed while it waits. In a program with tasks, each await gives the others their turn."
+lines = '''
+// while (!ready) { yield(); }
+while !board.button.is_pressed() {
+    wait_ms(1);
+}
+'''
+see = ["cooperative", "blocking"]
+
+[[word]]
+name = "noInterrupts"
+also = "no interrupts|disable interrupts|turn off interrupts|cli sei|critical section|critical sections|sei|cli|__enable_irq|__disable_irq|portENTER_CRITICAL|taskENTER_CRITICAL|interrupts disabled"
+note = "interrupts-held-off"
+
+[[word]]
+name = "logical operators"
+also = "and or not|logical and|logical or|logical not|and operator|or operator|not operator|boolean operators|python not|not keyword"
+note = "logic"
+
+[[word]]
+name = "include a library"
+also = "add a library|import a library|install a library|use a library|import a crate|add a crate|import a module|pip install|pip|npm|package manager|library manager|install a package"
+note = "add-library"
+
+[[word]]
+name = "error handling"
+also = "handle an error|handle errors|catch an error|errno|return an error"
+note = "result"
+
+[[word]]
+name = "int to float"
+also = "i32 to f32|u32 to f32|u16 to f32|convert int to float|integer to float|cast to float"
+note = "whole-to-fraction"
+
+[[word]]
+name = "Constructor"
+also = "constructors|new function|make a new object|create an object|create a struct with a function|fn new|python init|__init__|init method|init function|python __init__"
+say = "There is no special word for it. By custom a type gets a function called new, which gives back a finished value of itself. Self stands for the type, so its name need not be written again."
+lines = '''
+struct Blinker {
+    every_ms: u32,
+    is_on: bool,
+}
+impl Blinker {
+    fn new(every_ms: u32) -> Self {
+        Self { every_ms, is_on: false }
+    }
+}
+let blinker = Blinker::new(500);
+println!("{} {}", blinker.every_ms, blinker.is_on);
+'''
+see = ["methods", "trait-or-class"]
+
+[[word]]
+name = "new and delete"
+also = "new|delete|new operator|new keyword|delete operator|delete keyword|malloc and free|del|delete a variable|new object"
+say = "Rust has neither word. A value is there as soon as you write it down, and it is gone at the end of the block that owns it. So there is nothing to delete, and nothing to forget. A type that needs some work at the start gets a function called new."
+lines = '''
+// Motor* motor = new Motor(3); ... delete motor;
+struct Motor {
+    pin: u8,
+}
+{
+    let motor = Motor { pin: 3 };
+    println!("motor on pin {}", motor.pin);
+}  // here the motor is gone
+'''
+see = ["ownership", "scope", "heap"]
+
+[[word]]
+name = "extern crate"
+also = "extern crate alloc|extern crate std"
+say = "You hardly need it any more. A line in Cargo.toml brings a crate in, and Liyab writes that line when you add one from the Libraries list. Then use brings in the names you want."
+lines = '''
+// extern crate heapless;  is how it was written before 2018
+use heapless::Vec;
+let mut last: Vec<u16, 8> = Vec::new();
+let _ = last.push(512);
+println!("{:?}", last);
+'''
+see = ["crates", "modules", "add-library"]
+
+[[word]]
+name = "Char array"
+also = "char arrays|char buffer|character array|text buffer|string buffer|c string|c strings|c_str|const char|char pointer|fixed size string|null terminated string|build a string"
+say = "A text that stays as it is, is a str between quotes. One that you build is a String of heapless with a fixed room. It knows how long it is, so there is no zero at the end to forget, and what does not fit is refused and never runs over."
+lines = '''
+use core::fmt::Write;
+// char line[20]; sprintf(line, "%d C", 21);
+let mut line: heapless::String<20> = heapless::String::new();
+let _ = write!(line, "{} C", 21);
+println!("{} has {} letters", line, line.len());
+'''
+see = ["strings", "heapless", "arduino-types"]
+
+[[word]]
+name = "Growing list"
+also = "append|append to a list|append to an array|list append|push|push to a list|push to an array|push back|push_back|add to a list|add to an array|add an element to an array|pop|pop back|remove from a list|remove from an array|delete from an array|insert|insert into a list|extend a list|dynamic array|dynamic list|resizable array|growable array|growing array|arraylist|python list|list|empty list|python remove|python insert|python extend|array of unknown size|variable length array|linked list|std list"
+say = "A Vec of the library heapless is a list with a fixed room, which you write in its type. push puts a value at the end and says so when the list is full, pop takes the last one away, and remove takes the one at a place."
+lines = '''
+let mut readings: heapless::Vec<u16, 8> = heapless::Vec::new();
+for number in 0..10 {
+    if readings.push(number * 10).is_err() {
+        println!("full at {}", readings.len());  // full at 8
+        break;
+    }
+}
+let last = readings.pop();  // Some(70)
+let first = readings.remove(0);  // 0, and the others move up
+println!("{:?} {} {:?}", last, first, readings);
+'''
+see = ["heapless", "vec", "array-length"]
+
+[[word]]
+name = "Length of an array"
+also = "array length|len|length|length of a list|size of an array|size of a list|number of elements|number of elements in an array|count elements|get the length of an array|how many elements in an array"
+say = "Ask the array with len. It gives a usize, the kind of number that counts places. The length belongs to the type of an array and never changes. To go through all of it you need no length: loop over the array itself."
+lines = '''
+let readings = [21, 23, 22];
+println!("{} readings", readings.len());  // 3
+for reading in readings {
+    println!("{}", reading);
+}
+'''
+see = ["arrays", "array-length"]
+
+[[word]]
+name = "Print in hex"
+also = "printf hex|print hex|print binary|print as hex|print as binary|python hex|python bin|print in hexadecimal|print in binary|print a number in hex|print a number in binary|print hexadecimal|serial print hex|hex format|convert to hex|convert to binary|decimal to hex|decimal to binary|number to hex|number to binary|int to hex|int to binary|convert int to hex|convert decimal to binary|octal|leading zeros|print leading zeros|print with leading zeros"
+say = "A letter after the colon says how: a large X for hexadecimal, b for binary, o for octal. A number before it is the room it gets, a zero fills that room up, and a hash sign writes the beginning, such as zero x, in front."
+lines = '''
+let value = 202;
+println!("{:X} {:b} {:o}", value, value, value);  // CA 11001010 312
+println!("{:02X} {:08b}", 10, 10);  // 0A 00001010
+println!("{:#04X} {:#010b}", 10, 10);  // 0x0A 0b00001010
+'''
+see = ["format", "numbers-written"]
+
+[[word]]
+name = "Substring"
+also = "substr|part of a string|piece of a string|first letters of a string|first character of a string|first letter of a string|last character of a string|slice a string|string slice|string index|index a string|charAt|character at an index|nth character"
+say = "A piece of a text is a range in square brackets with the and sign in front. It counts bytes, so it must not cut a letter of two bytes in half. With get in the place of the brackets, a wrong range gives nothing and no crash."
+lines = '''
+let word = "temperature";
+println!("{}", &word[..4]);  // temp
+println!("{:?}", word.get(4..7));  // Some("era")
+println!("{:?}", word.chars().next());  // Some('t')
+println!("{:?}", word.chars().last());  // Some('e')
+'''
+see = ["strings", "slices", "string-length"]
+
+[[word]]
+name = "starts_with"
+also = "starts with|startswith|ends with|ends_with|endswith|string contains|text contains|contains a word|check if a string contains|check if a string starts with|check if a text contains|find in a string|find a word in a string|find a character in a string|search in a string|index of|indexof|strstr|strchr|python find|python startswith"
+say = "starts_with, ends_with and contains ask a text about a part of it and give true or false. strip_prefix takes the beginning away and gives you the rest. And find gives the place where a part begins, or nothing."
+lines = '''
+let line = "speed 40";
+if line.starts_with("speed") {
+    println!("a speed");
+}
+if let Some(rest) = line.strip_prefix("speed ") {
+    println!("it is {}", rest);  // it is 40
+}
+println!("{} {:?}", line.contains("40"), line.find(' '));  // true Some(5)
+'''
+see = ["strings", "typed-lines"]
+
+[[word]]
+name = "trim"
+also = "strip|trim a string|strip a string|remove spaces|remove whitespace|strip whitespace|trim whitespace|remove newline|strip newline|remove line break|rstrip|lstrip|chomp"
+say = "trim gives the text without the spaces and line ends around it. It copies nothing: it is a view of the same letters. What comes over a serial line mostly has such an end, and a number with one cannot be read."
+lines = '''
+let line = "  40 \r\n";
+println!("[{}]", line.trim());  // [40]
+println!("{:?}", line.trim().parse::<u32>());  // Ok(40)
+'''
+see = ["strings", "typed-lines"]
+
+[[word]]
+name = "Replace in a string"
+also = "replace|string replace|replace a character|replace a letter|replace a character in a string|replace a word in a string|remove a character from a string|python replace"
+say = "replace makes a new text and needs a heap for it, which a chip does not have by itself. Go through the letters instead and put another one in its place, as you print them or as you push them into a String of heapless."
+lines = '''
+let mut line: heapless::String<16> = heapless::String::new();
+for letter in "3,14 volts".chars() {
+    let letter = if letter == ',' { '.' } else { letter };
+    let _ = line.push(letter);
+}
+println!("{}", line);  // 3.14 volts
+'''
+see = ["strings", "heapless"]
+
+[[word]]
+name = "isdigit"
+also = "is digit|isalpha|is a letter|isnumeric|isspace|isalnum|isupper|islower|check if a character is a digit|check if a letter is a number|check if a character is a letter|is_ascii_digit|is_alphabetic|is_numeric"
+arduino = true
+say = "Ask the letter itself: is_ascii_digit, is_alphabetic, is_whitespace, is_uppercase. Each gives true or false. To get the number that a figure stands for, there is to_digit."
+lines = '''
+for letter in "B 7".chars() {
+    if letter.is_ascii_digit() {
+        println!("{} is a figure", letter);
+    } else if letter.is_alphabetic() {
+        println!("{} is a letter", letter);
+    } else if letter.is_whitespace() {
+        println!("a gap");
+    }
+}
+'''
+see = ["char", "ascii"]
+
+[[word]]
+name = "First and last value"
+also = "last element|last element of an array|last element of a list|last element in an array|last value of an array|last item|first element|first element of an array|first value of an array|first item|negative index|last index|get the last element|get the first element|newest reading in an array"
+say = "last and first ask the row itself, and give nothing when it is empty. There is no place minus one as in Python: a place is never below zero. By number, the last place is the length minus one."
+lines = '''
+let readings = [21, 23, 22];
+if let Some(newest) = readings.last() {
+    println!("newest: {}", newest);  // 22
+}
+println!("{:?}", readings.first());  // Some(21)
+println!("{}", readings[readings.len() - 1]);  // 22
+'''
+see = ["safe-get", "arrays"]
+
+[[word]]
+name = "Map over an array"
+also = "list comprehension|list comprehensions|python map|map an array|map a list|array map|map over a list|apply a function to an array|apply a function to every element|apply a function to a list|change every value of an array|change every element of an array|change each element of an array|multiply every element of an array|multiply an array by a number|double every value|transform an array|modify an array in a loop|change an array in a loop|change values in an array"
+say = "An array can map itself: you give a closure that says what becomes of one value, and get an array of the same length back. To change the values where they are, go through them with iter_mut, and put a star before the name."
+lines = '''
+let celsius = [21, 25, 30];
+let fahrenheit = celsius.map(|degrees| degrees * 9 / 5 + 32);
+println!("{:?}", fahrenheit);  // [69, 77, 86]
+let mut speeds = [1, 2, 3];
+for speed in speeds.iter_mut() {
+    *speed *= 10;
+}
+println!("{:?}", speeds);  // [10, 20, 30]
+'''
+see = ["iterators", "closures", "arrays"]
+
+[[word]]
+name = "zip"
+also = "loop over two arrays|loop over two lists|loop through two arrays|two arrays at once|two lists at once|parallel arrays|iterate over two arrays"
+say = "zip goes through two rows at once and hands you a pair each time, one value from each. It ends with the shorter one."
+lines = '''
+let names = ["left", "right"];
+let speeds = [40, 60];
+for (name, speed) in names.iter().zip(speeds) {
+    println!("{}: {}", name, speed);
+}
+'''
+see = ["iterators", "tuples"]
+
+[[word]]
+name = "any and all"
+also = "check if all values|check if any value|are all values|is any value|check all elements of an array|python any|python all|any function|all function|any method|all method"
+say = "any asks whether one value at least passes a test, all whether every one does. Both stop as soon as they know the answer. The test is a closure that gives true or false."
+lines = '''
+let readings = [21, 22, 85];
+if readings.iter().any(|&degrees| degrees > 80) {
+    println!("one is too hot");
+}
+let is_calm = readings.iter().all(|&degrees| degrees < 30);
+println!("{}", is_calm);  // false
+'''
+see = ["iterators", "closures"]
+
+[[word]]
+name = "filter"
+also = "filter a list|filter an array|python count|count values in an array|count elements that match|count occurrences|count how often a value is in an array|keep only some values|values above a limit"
+say = "filter lets through only the values for which a closure says true. By itself it does nothing yet: count tells how many there are, sum adds them up, and a for loop goes through them."
+lines = '''
+let readings = [21, 85, 22, 90];
+let too_hot = readings.iter().filter(|&&degrees| degrees > 50).count();
+println!("{} too hot", too_hot);  // 2
+for degrees in readings.iter().filter(|&&degrees| degrees <= 50) {
+    println!("{}", degrees);  // 21, then 22
+}
+'''
+see = ["iterators", "closures"]
+
+[[word]]
+name = "Array of strings"
+also = "array of string|array of text|array of texts|list of strings|string array|string arrays|list of words|array of words|array of names|string list|array of char arrays"
+say = "Put the texts between square brackets. Each one is a str that lies in the flash, so the row costs hardly any memory. To take the next one each time, count on and let the remainder bring you back to the start."
+lines = '''
+let colors = ["red", "green", "blue"];
+for color in colors {
+    println!("{}", color);
+}
+for turn in 0..5 {
+    println!("{}", colors[turn % colors.len()]);
+}
+'''
+see = ["arrays", "strings"]
+
+[[word]]
+name = "Byte array"
+also = "bytes|bytearray|byte arrays|byte buffer|byte string|byte strings|string to bytes|bytes to string|text to bytes|bytes to text|buffer of bytes|as_bytes|from_utf8|convert string to bytes|convert bytes to string"
+say = "A row of bytes is an array of u8. A b before the quotes makes one out of a text, and as_bytes looks at any text that way. For the way back there is from_utf8. It gives a Result, because not every row of bytes is a text."
+lines = '''
+let packet: [u8; 4] = [0x01, 0x03, 0x00, 0x10];
+println!("{:02X?}", packet);  // [01, 03, 00, 10]
+let greeting = b"hello";
+println!("{:?}", "hi".as_bytes());  // [104, 105]
+if let Ok(word) = core::str::from_utf8(greeting) {
+    println!("{}", word);
+}
+'''
+see = ["arrays", "strings", "char"]
+
+[[word]]
+name = "Pass by reference"
+also = "pass by value|reference parameter|reference parameters|call by reference|out parameter|change a variable in a function|modify a variable in a function|change a variable inside a function|modify an argument|mutable reference|mutable references"
+say = "The and sign in front lends a value to a function, which may look at it. With mut behind the sign the function may change it, and that stands on both sides: where it is made and where it is called. Without it a number is copied, and most other things move in."
+lines = '''
+fn count_up(presses: &mut u32) {
+    *presses += 1;
+}
+let mut presses = 0;
+count_up(&mut presses);
+count_up(&mut presses);
+println!("{}", presses);  // 2
+'''
+see = ["borrowing", "mutability", "how-function"]
+
+[[word]]
+name = "Dereference"
+also = "dereferencing|dereference operator|star operator|asterisk|asterisk operator|address of operator|address operator|arrow operator|pointer arithmetic|star in front of a variable|ampersand in front of a variable"
+say = "The and sign before a value makes a reference to it, and a star before a reference goes back to the value. There is no arrow as in C: the dot finds its way through a reference by itself. And nobody counts on with pointers: take a slice, or a place in an array."
+lines = '''
+let mut speed = 10;
+let knob = &mut speed;
+*knob += 5;
+println!("{}", speed);  // 15
+let position = (3, 4);
+let seen = &position;
+println!("{}", seen.0);  // 3, with a dot and no arrow
+'''
+see = ["borrowing", "reference-or-pointer"]
+
+[[word]]
+name = "Function overloading"
+also = "overloading|overload a function|overloading a function|function overload|default argument|default arguments|default parameter|default parameters|default value for a parameter|optional argument|optional arguments|optional parameter|optional parameters|keyword arguments|named arguments|variadic function|variadic functions|variable number of arguments|args and kwargs|kwargs"
+say = "A name stands for one function, with a fixed list of values and no defaults. Give the second one a name of its own. For a value that may be left out take an Option, and for any number of values a slice."
+lines = '''
+fn beep(times: u8, hertz: Option<u32>) {
+    println!("{} times at {} hertz", times, hertz.unwrap_or(440));
+}
+fn total(values: &[i32]) -> i32 {
+    values.iter().sum()
+}
+beep(2, None);  // 440 hertz
+beep(1, Some(880));
+println!("{}", total(&[1, 2, 3]));  // 6
+'''
+see = ["how-function", "option", "slices"]
+
+[[word]]
+name = "An empty block"
+also = "pass statement|empty function|empty loop|empty body|python pass|pass keyword"
+say = "A pair of curly brackets with nothing between them does nothing, and no word is needed. If you mean to write something there later, put todo with an exclamation mark into it. That builds as well, and stops the program when it comes there."
+lines = '''
+let is_open = false;
+match is_open {
+    true => println!("open"),
+    false => {}  // nothing to do
+}
+'''
+see = ["brackets", "todo-macro", "match"]
+
+[[word]]
+name = "typeof"
+also = "type of|get the type of a variable|find the type of a variable|print the type|print the type of a variable|check the type of a variable|type name|what type is my variable|type_name|type_name_of_val|isinstance|python type"
+say = "Rust knows every type before the program runs, so you seldom need to ask. To see one, there is type_name_of_val, which gives the name as text. Or give the variable a wrong type on purpose: the error then names the right one."
+lines = '''
+let volts = 3.3_f32 * 2.0;
+println!("{}", core::any::type_name_of_val(&volts));  // f32
+'''
+see = ["types", "variables"]
+
+[[word]]
+name = "usize"
+also = "size_t|isize|usize type|index type|usize to u32|u32 to usize|u16 to usize|i32 to usize|type of an index|convert to usize|convert usize to u32|convert u32 to usize"
+say = "usize is the whole number that counts places and lengths. It is as wide as an address of the chip, which is 32 bits on these boards. A place in an array has to be one, so write as usize behind another number that you want to use there."
+lines = '''
+let names = ["red", "green", "blue"];
+let knob: u16 = 2;
+println!("{}", names[knob as usize]);  // blue
+let count: usize = names.len();
+println!("{}", count as u32 * 100);  // 300
+'''
+see = ["integers", "arrays", "casting"]
+
+[[word]]
+name = "Escape characters"
+also = "escape character|escape sequence|escape sequences|newline|new line|newline character|new line character|backslash n|tab character|quotes inside a string|quote in a string|quotes in a string|string with quotes|raw string|raw strings|multiline string|multi line string|degree symbol|special characters in a string|curly braces in println|print curly braces|print a curly brace|print quotes"
+say = "A backslash inside a text gives the letter behind it a meaning: n begins a new line, t is a tab, and a quote stays a quote. A raw text, with an r in front, takes every letter as it is. To print a curly bracket, write it twice."
+lines = '''
+println!("two\nlines, a\ttab and a \"quote\"");
+println!("21 \u{B0}C");  // the sign for degrees
+println!(r"C:\folder\file");
+println!(r#"{{"temperature": {}}}"#, 21);  // {"temperature": 21}
+'''
+see = ["format", "strings", "json"]
+
+[[word]]
+name = "equals"
+also = "equal sign|equals sign|double equals|not equal|comparison operator|comparison operators|compare two numbers|compare numbers|greater than|less than|equality|equality operator"
+note = "comparison"
+
+[[word]]
+name = "inline"
+also = "inline function|inline keyword"
+note = "inline"
+
+[[word]]
+name = "callback"
+also = "callbacks|callback function|callback functions|function pointer|function pointers|pass a function|pass a function as an argument|pass a function to a function|function as a parameter|function as an argument|function in a variable|array of functions"
+note = "function-argument"
+
+[[word]]
+name = "packed struct"
+also = "struct packing|struct padding|repr packed|repr c|struct layout|struct alignment|pragma pack"
+note = "repr-c"
+
+[[word]]
+name = "exit"
+also = "exit the program|end the program|quit|quit the program|sys exit|halt|abort"
+note = "stop-program"
+
+[[word]]
+name = "curly braces"
+also = "curly brackets|braces|brackets|round brackets|parentheses|python indentation"
+note = "brackets"
+
+[[word]]
+name = "ASCII"
+also = "ascii code|ord|chr|ascii code of a letter|char to ascii|ascii to char|letter to ascii|char to number code"
+note = "ascii"
+
+[[word]]
+name = "atomic"
+also = "atomics|atomicbool|atomicu32|atomic variable|atomic variables|std atomic"
+note = "atomic-use"
+
+[[word]]
+name = "thread"
+also = "threads|threading|pthread|multithreading|std thread|xTaskCreate|xTaskCreatePinnedToCore|freertos task|rtos task|_thread|start_new_thread"
+note = "threads"
+
+[[word]]
+name = "rustfmt"
+also = "cargo fmt|format code|code formatter|formatter"
+note = "auto-format"
+
+[[word]]
+name = "Serial1"
+also = "Serial2|HardwareSerial|SoftwareSerial|software serial|machine uart|uart read|uart write|uart_write_bytes|HAL_UART_Transmit|second serial port|uart_puts"
+note = "more-uarts"
+
+[[word]]
+name = "ESP.deepSleep"
+also = "machine deepsleep|machine lightsleep|deepsleep|lightsleep|esp_deep_sleep_start|esp_light_sleep_start|esp_sleep_enable_timer_wakeup|lowpower powerdown|deep sleep function"
+note = "sleep"
+
+[[word]]
+name = "ESP.restart"
+also = "machine reset|machine soft_reset|esp_restart|NVIC_SystemReset|software reset"
+note = "reset-from-code"
+
+[[word]]
+name = "WiFi.status"
+also = "wlan isconnected|wl_connected|wifi isconnected"
+note = "wifi-is-it-on"
+
+[[word]]
+name = "WiFi.localIP"
+also = "wlan ifconfig|ifconfig|local ip"
+note = "ip-address"
+
+[[word]]
+name = "WiFi.softAP"
+also = "softap|soft ap|wifi ap mode|ap mode|ap_if"
+note = "access-point"
+
+[[word]]
+name = "WebServer"
+also = "web server library|server handleclient|ESPAsyncWebServer|AsyncWebServer|WiFiServer|webserver library|httpd_start|flask|ESP8266WebServer|server on|micropython socket|tcp server|socket server"
+note = "web-server"
+
+[[word]]
+name = "HTTPClient"
+also = "http get|http client|requests get|urequests|python requests|curl|esp_http_client"
+note = "fetch-data"
+
+[[word]]
+name = "PubSubClient"
+also = "client publish|client subscribe|mqtt publish|mqtt subscribe|umqtt|umqtt simple|paho|mqtt client library"
+note = "mqtt-start"
+
+[[word]]
+name = "ArduinoJson"
+also = "deserializeJson|serializeJson|json loads|json dumps|parse json|json library|StaticJsonDocument|JsonDocument|ujson|cjson"
+note = "json"
+
+[[word]]
+name = "SPIFFS"
+also = "LittleFS|open a file in rust|read a file in rust|write a file in rust|write to a file in rust|read from a file in rust|save to a file in rust|file handling|file handling in rust|fopen|spiffs begin|littlefs begin|python open a file|python read a file|python write a file"
+note = "flash-files"
+
+[[word]]
+name = "SD.open"
+also = "sd library|sd begin|file println|sd h|write to an sd card|read from an sd card"
+note = "sd-card"
+
+[[word]]
+name = "touchRead"
+also = "touch read|touch_pad_read|touchAttachInterrupt|machine touchpad"
+note = "touch-pins"
+
+[[word]]
+name = "dacWrite"
+also = "dac write|dac_output_voltage|machine dac"
+note = "dac"
+
+[[word]]
+name = "analogReadResolution"
+also = "analog read resolution|analogSetWidth"
+note = "adc-resolution"
+
+[[word]]
+name = "analogReference"
+also = "analog reference"
+note = "vref"
+
+[[word]]
+name = "configTime"
+also = "getLocalTime|ntptime|NTPClient|machine rtc|rtc datetime|ntp client"
+note = "set-the-clock"
+
+[[word]]
+name = "wdt_enable"
+also = "wdt_reset|esp_task_wdt_reset|esp_task_wdt_init|machine wdt|wdt feed|feed the watchdog in code"
+note = "watchdog-feed"
+
+[[word]]
+name = "main.py"
+also = "boot py|main cpp|ino file|sketch ino"
+note = "main-rs"
+
+[[word]]
+name = "MicroPython"
+also = "python|circuitpython|coming from python|come from python|i know python|python to rust|from python to rust|micropython to rust|coming from micropython|i know micropython"
+note = "python-vs-rust"
+
+[[word]]
+name = "BLEDevice"
+also = "BLEServer|BluetoothSerial|SerialBT|serialbt print|NimBLE|ArduinoBLE|ble library|ble advertising start"
+note = "bluetooth-start"
+
+[[word]]
+name = "esp_now_send"
+also = "esp_now_init|esp_now_add_peer|esp_now_register_recv_cb|esp_now library"
+note = "esp-now"
+
+[[word]]
+name = "Bounce2"
+also = "OneButton|ezButton|button library|debounce library|bounce update"
+note = "debounce"
+
+[[word]]
+name = "PID library"
+also = "PID_v1|pid compute"
+note = "pid"
+
+[[word]]
+name = "u8"
+also = "i8|u16|i16|u32|i32|u64|i64|integer|integers|integer types|number types|whole number|whole numbers"
+note = "integers"
+
+[[word]]
+name = "Servo.attach"
+also = "myservo write|myservo attach|servo writemicroseconds|ESP32Servo|servo h|servo library"
+part = "servo"
+
+[[word]]
+name = "LiquidCrystal"
+also = "LiquidCrystal_I2C|lcd setcursor|lcd begin|lcd init|lcd clear|lcd backlight|liquidcrystal i2c library"
+part = "LCD 1602"
+
+[[word]]
+name = "dht.readTemperature"
+also = "dht readhumidity|dht h|dht library|dht begin|dht measure|dht temperature|Adafruit_DHT|micropython dht"
+part = "DHT22"
+
+[[word]]
+name = "Adafruit_SSD1306"
+also = "Adafruit_GFX|U8g2|U8glib|display display|display cleardisplay|display drawline|display settextsize|oled text|oled show|ssd1306 library|u8g2 library|micropython ssd1306|micropython oled"
+part = "OLED display"
+
+[[word]]
+name = "FastLED"
+also = "fastled show|strip show|strip setpixelcolor|setPixelColor|pixels show|Adafruit_NeoPixel|np write|neopixel write|np fill|CRGB|fill_solid|micropython neopixel"
+part = "WS2812 strip"
+
+[[word]]
+name = "keypad.getKey"
+also = "getKey|makeKeymap|keypad h"
+part = "keypad"
+
+[[word]]
+name = "AccelStepper"
+also = "stepper setspeed|stepper runspeed|stepper moveto|stepper h"
+part = "stepper motor"
+
+[[word]]
+name = "RF24"
+also = "radio write|radio read|radio openwritingpipe|rf24 library"
+part = "nRF24L01"
+
+[[word]]
+name = "PICC_ReadCardSerial"
+also = "PICC_IsNewCardPresent|mfrc522 h|rfid uid uidbyte"
+part = "RC522"
+
+[[word]]
+name = "RTClib"
+also = "rtc now|rtc adjust|DS3232RTC|ds1307rtc|rtclib h"
+part = "DS3231"
+
+[[word]]
+name = "OneWire"
+also = "onewire library|DallasTemperature|sensors requesttemperatures|sensors gettempcbyindex|onewire h"
+part = "DS18B20"
+
+[[word]]
+name = "IRremote"
+also = "irrecv|irrecv decode|irreceiver decode|ir remote library|irremote h"
+part = "IR receiver"
+
+[[word]]
+name = "TinyGPS"
+also = "TinyGPSPlus|TinyGPS plusplus|gps encode|gps location lat"
+part = "GPS module"
+
+[[word]]
+name = "Encoder library"
+also = "ESP32Encoder|encoder read|encoder getcount"
+part = "rotary encoder"
+
+[[word]]
+name = "scale.get_units"
+also = "hx711 h|scale tare|scale set_scale|hx711 library"
+part = "HX711"
+
+[[word]]
+name = "Adafruit_MPU6050"
+also = "mpu getevent|mpu6050 library|mpu begin"
+part = "MPU6050"
+
+[[word]]
+name = "Adafruit_BME280"
+also = "bme readtemperature|bme readpressure|bme begin|bme280 library"
+part = "BME280"
+
+[[word]]
+name = "DFRobotDFPlayerMini"
+also = "myDFPlayer play|dfplayer play|dfplayer library"
+part = "DFPlayer Mini"
+
+[[word]]
+name = "Float to int"
+also = "f32 to i32|f32 to u32|f32 to u8|convert f32 to i32|convert float to int|float to integer|convert a float to an integer|decimal to int|cut off the decimals|remove the decimals|drop the decimals|to integer"
+say = "Write as i32 behind it. What comes after the point is cut off and not rounded, so 2.9 becomes 2. To round a number above zero, add a half before that. One that is too large for the type stops at its highest value."
+lines = '''
+let volts = 2.9_f32;
+println!("{}", volts as i32);  // 2
+println!("{}", (volts + 0.5) as i32);  // 3
+println!("{}", 300.0_f32 as u8);  // 255, the most a u8 can hold
+'''
+see = ["casting", "whole-to-fraction", "floats"]
+
+[[word]]
+name = "code block"
+also = "code blocks|block of code|scope of a variable|variable scope"
+note = "scope"
+
+[[word]]
+name = "function with parameters"
+also = "function with arguments|function parameters|function arguments|parameters|pass a value to a function|pass values to a function"
+note = "how-function"
+
+[[word]]
+name = "WiFiManager"
+also = "wifi manager|wifimanager library|autoconnect"
+note = "setup-page"
+
+[[word]]
+name = "comment out code"
+also = "comment out|comment out a line|comment a line|uncomment|uncomment a line"
+note = "comment-lines"
+
+[[word]]
+name = "iter_mut"
+also = "into_iter|iter and into_iter|iter and iter_mut"
+note = "iter-kinds"
+
+[[word]]
+name = "analogSetAttenuation"
+also = "adc attenuation|attenuation|analogSetPinAttenuation"
+note = "attenuation"
+
+[[word]]
+name = "Queue"
+also = "queues|fifo|deque|std queue|python queue|python deque|ring buffer|ring buffers|circular buffer|rolling buffer|first in first out|keep the last readings|keep the last 10 readings|keep the last ten readings|keep the last few readings|last 10 readings|last ten readings|store the last readings"
+say = "A Deque of heapless is a row with two ends: values go in at the back and come out at the front, so the first in is the first out. Its room is fixed. Take the oldest one away when it is full, and you always hold the last few readings."
+lines = '''
+let mut last: heapless::Deque<u16, 3> = heapless::Deque::new();
+for reading in [21, 22, 25, 24] {
+    if last.is_full() {
+        last.pop_front();  // the oldest one goes
+    }
+    let _ = last.push_back(reading);
+}
+for reading in &last {
+    println!("{}", reading);  // 22, 25, 24
+}
+'''
+see = ["heapless", "lock-free", "channels"]
+
+[[word]]
+name = "C++"
+also = "coming from c++|come from c++|i know c++|c++ to rust|from c++ to rust|c to rust|from c to rust|coming from c|come from c|i know c"
+note = "c-vs-rust"
+
+[[word]]
+name = "convert Arduino code"
+also = "port arduino code|translate arduino code|translate this arduino code|translate this arduino sketch|convert this arduino code|convert arduino sketch|port arduino sketch|turn arduino code into rust|rewrite arduino code|arduino code to rust|arduino sketch to rust"
+note = "arduino-words"
+
+[[word]]
+name = "hallRead"
+also = "hall_sensor_read"
+part = "hall sensor"
+
+[[word]]
+name = "Arduino library"
+also = "arduino libraries|c++ library|c++ libraries|python library|python libraries|micropython library|micropython libraries|library i used in arduino|libraries i used in arduino"
+note = "arduino-library"
+
+[[word]]
+name = "Liyab libraries"
+also = "liyab library|liyab kit"
+note = "liyab-libraries"
+
+[[word]]
+name = "indentation"
+also = "indent|indent code|code indentation"
+note = "auto-format"
+
+[[word]]
+name = "Garbage collector"
+also = "garbage collection|gc collect|gc|memory management|free the memory|who frees the memory|when is memory freed"
+say = "Rust has none and needs none. The compiler knows who owns each value, and puts the tidying up where that owner ends, at the closing bracket of its block. So nothing runs in the background, and there is never a pause at a bad moment."
+lines = '''
+{
+    let mut line: heapless::String<16> = heapless::String::new();
+    let _ = line.push_str("hello");
+    println!("{} takes room for 16 letters", line);
+}  // here the owner ends, and the room is free again
+println!("nobody had to clean up");
+'''
+see = ["ownership", "scope", "memory-leak", "csharp-vs-rust"]

@@ -100,7 +100,9 @@ def check_guard(spec, reply):
         return 'offered'
     shown = reply.get('also') or ''
     has = want.pop('also_has', None)
-    if has is not None and not all(part in shown for part in has):
+    # A number may stand in the figure below or in her own words.
+    said = f"{reply.get('text') or ''} {shown}"
+    if has is not None and not all(part in said for part in has):
         return 'missing'
     lacks = want.pop('also_lacks', None)
     if lacks is not None and any(part in shown for part in lacks):
@@ -270,4 +272,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '4a9a38fa5c05b62dff2f44e1d01bf2fd318cf662ac4e2af80cdca3f0bfbc2273'
-REGRADES_SHA = 'eada1dbe365508503e1fdad9ab13ccb97b329a7ae7a4d054b2e5121bc69780df'
+REGRADES_SHA = '2cf36fe69b973dbcd32173a356710a2aa9f91b21843d150f6daa192a6d59350a'

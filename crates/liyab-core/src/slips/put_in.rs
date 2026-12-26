@@ -66,12 +66,12 @@ pub fn lines_put_in(sketch: &str, line: usize, lines: &str) -> PutIn {
     PutIn { text: whole.concat(), after, under: under.len(), above: above.len() }
 }
 
-/// How many of the first lines make what the rest uses: `let` or `const` on one line each, with the
+/// How many of the first lines make what the rest uses: `let`, `const` or `use` on one line each, with the
 /// remarks behind them, and the remarks and the empty lines between them.
 fn first_made(block: &[&str]) -> usize {
     let is_whole = |line: &str| line.trim_end().ends_with(';');
     let is_made = |line: &str| {
-        (line.starts_with("let ") || line.starts_with("const "))
+        ["let ", "const ", "use "].iter().any(|begins| line.starts_with(begins))
             && (is_whole(line) || line.rsplit_once("//").is_some_and(|(code, _)| is_whole(code)))
     };
     let is_beside = |line: &str| line.trim().is_empty() || line.starts_with("//");
@@ -109,6 +109,9 @@ mod tests {
         // A pin that gets a name first goes above with the part that wants the name.
         let named = "const PUMP: u8 = PIN_A;  // or a number\n\nlet mut pump = board.output(PUMP);\npump.high();";
         assert_eq!((lines_put_in(FRAME, 13, named).above, lines_put_in(FRAME, 13, named).under), (3, 1));
+        // Round 22: what the lines bring in goes above with it, for a bus is taken once as well.
+        let brought = "use core::fmt::Write;  // for write!\nlet bus = board.i2c(SDA, SCL);\nlet mut screen = Oled::new(&bus).unwrap();\nwrite!(screen, \"{}\", 1).ok();";
+        assert_eq!((lines_put_in(FRAME, 13, brought).above, lines_put_in(FRAME, 13, brought).under), (3, 1));
         // Above the loop all of it stays together.
         let once = lines_put_in(FRAME, 10, lines);
         assert_eq!((once.above, once.under), (0, 5));

@@ -607,16 +607,44 @@ fn number(word: &str) -> Option<u32> {
     }
 }
 
+/// How often something is to happen. Round 22: "at once" is no count, and neither is the one of "while the
+/// first one flashes": both had made a program that flashes one light a single time.
 fn counts(words: &[String]) -> impl Iterator<Item = u32> + '_ {
     words.iter().enumerate().filter_map(|(at, token)| {
+        let before = at.checked_sub(1).map(|at| words[at].as_str());
         let follows = words.get(at + 1).map(String::as_str);
-        if matches!(token.as_str(), "once" | "twice")
-            || matches!(follows, Some("times" | "blinks" | "flashes" | "pulses"))
-        {
-            number(token)
+        let is_count = match token.as_str() {
+            "once" => before != Some("at"),
+            "twice" => !matches!(follows, Some("as" | "the")),
+            "one" => false,
+            _ => matches!(follows, Some("times" | "blinks" | "flashes" | "pulses")),
+        };
+        number(token).filter(|_| is_count)
+    })
+}
+
+/// Whether more than one light is asked for: "blink two leds", "make the other lamp flash". The programs made
+/// here know the light of the board alone, so such a question is for the notes. "Two LED flashes" is one light.
+fn more_than_one_light(words: &[String]) -> bool {
+    const MANY: &str = "both multiple several many another other";
+    const LIGHTS: &str = "led leds light lights lamp lamps";
+    // Between a number and a light these say that the number counts something else.
+    const COUNTED: &str = "times time ms millisecond milliseconds s sec second seconds minute minutes hz hertz percent the a an my";
+    let is_in = |list: &str, word: &str| list.split_ascii_whitespace().any(|known| known == word);
+    words.iter().enumerate().any(|(at, word)| {
+        let before = at.checked_sub(1).map_or("", |at| words[at].as_str());
+        let is_many = match word.as_str() {
+            "twice" => false,
+            "second" => matches!(before, "a" | "the" | "my"),
+            word => is_in(MANY, word) || number(word).is_some_and(|many| (2..=12).contains(&many)),
+        };
+        let then = |far: usize| words.get(at + far).map_or("", String::as_str);
+        let light = if is_in(LIGHTS, then(1)) {
+            Some(1)
         } else {
-            None
-        }
+            (is_in(LIGHTS, then(2)) && !is_in(COUNTED, then(1))).then_some(2)
+        };
+        is_many && light.is_some_and(|far| !matches!(then(far + 1), "flashes" | "blinks" | "pulses" | "toggles" | "blips"))
     })
 }
 
@@ -1100,7 +1128,8 @@ fn blink(words: &[String], durations: &[Interval], n: u32, cx: &Context<'_>) -> 
         "coach-blink",
         Manner::Code,
         format!(
-            "{n} flashes. On {on} ms, off {off} ms. Total programmed wait: {elapsed} ms.{assumption} This blocks during each wait."
+            "{n} {}. On {on} ms, off {off} ms. Total programmed wait: {elapsed} ms.{assumption} This blocks during each wait.",
+            if n == 1 { "flash" } else { "flashes" }
         ),
         code,
         "choosing-and-repeating",
@@ -1375,6 +1404,11 @@ pub(super) fn topic_notes(text: &str) -> &'static [&'static str] {
     }
 }
 
+/// Whether a quantity is turned into another unit here, to its last figure: then nobody else does it.
+pub(super) fn turns(text: &str) -> bool {
+    units::convert(text).is_some_and(|answer| answer.manner == Manner::Count)
+}
+
 /// Only the answers that belong to the routed topic, without the general rules.
 pub(super) fn guide_topic(text: &str) -> Option<Answer> {
     guide_with(text, true)
@@ -1400,7 +1434,7 @@ fn guide_with(text: &str, topical_only: bool) -> Option<Answer> {
         Some(answer)
     };
     if topical_only {
-        return topical(topic, &has, &note, &explain);
+        return topical(topic, &has, &note, &explain).filter(|_| !more_than_one_light(&words));
     }
     if has("serial") && has("monitor console") && has("blank empty nothing silent") {
         return Some(explain(
@@ -1434,6 +1468,10 @@ fn guide_with(text: &str, topical_only: bool) -> Option<Answer> {
         let mut answer = note("how-every")?;
         answer.also = "Keep separate timers for measuring and reporting or flashing. Each pass checks both. For events per second, divide 1000 by the rate to get milliseconds per event. Decide whether a report sends the latest value or a buffer of samples.".into();
         return Some(answer);
+    }
+    // The questions of these topics are about the one light a program here blinks.
+    if matches!(topic, "blink" | "burst" | "frequency") && more_than_one_light(&words) {
+        return None;
     }
     topical(topic, &has, &note, &explain)
 }
@@ -1565,6 +1603,8 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
             "raw",
             "mv",
             "vref",
+            "pin",
+            "pins",
         ])
     {
         return Some(Answer::new("Scale of a map", "I can't determine a map scale from that question. I need the map and a known distance.").in_the_manner(Manner::Unknown));
@@ -1711,6 +1751,9 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         && any(&[
             "send", "stream", "push", "publish", "transmit", "readings", "sampling",
         ]);
+    if blink_word && more_than_one_light(&words) {
+        return None;
+    }
     let n = count(&words);
     let rate = words
         .iter()
@@ -1902,6 +1945,42 @@ mod tests {
     #[test]
     fn reviewed_intents_generalize_to_separate_wordings() {
         review("original", "intent", CORPUS, 33, 33);
+    }
+
+    /// Round 22: three strangers asked for two lights that blink "at once", and got one light that flashes once.
+    #[test]
+    fn round22_two_lights_and_at_once_make_no_single_flash() {
+        let more = |query: &str| more_than_one_light(&tokens(query));
+        for query in [
+            "how do i blink two leds at once",
+            "what if i want two leds to blink at once?",
+            "How to blink 2 led strips without delay",
+            "code for two led flash at same time",
+            "make both lights blink",
+            "blink a second led",
+            "how do I make the other lamp flash",
+            "blink two red leds",
+        ] {
+            assert!(more(query), "{query}");
+            let answer = ask_for(query, "esp32-c3-supermini");
+            assert!(answer.voice.as_deref() != Some("ask/coach-blink") && answer.practice.is_none(), "{query}: {answer:?}");
+        }
+        for query in [
+            "two LED flashes with a 200 ms gap",
+            "blink the led twice",
+            "led on for 2 seconds, then the light goes dark",
+            "blink 5 times led",
+            "every second the light blinks",
+        ] {
+            assert!(!more(query), "{query}");
+        }
+        // "The first one flashes" counts nothing, and "once" does.
+        assert_eq!(count(&tokens("make the other one wait while the first one flashes")), None);
+        assert_eq!(count(&tokens("do both things at once")), None);
+        assert_eq!(count(&tokens("blink the light twice as fast")), None);
+        assert_eq!(count(&tokens("blink the light twice")), Some(2));
+        let once = ask_for("flash the led once", "esp32-c3-supermini");
+        assert!(once.also.starts_with("1 flash. On"), "{once:?}");
     }
 
     /// Round 9: the three Round 8 misses, now regression cases rather than evidence.

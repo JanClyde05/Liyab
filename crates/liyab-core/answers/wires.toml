@@ -1,0 +1,2748 @@
+# Which wire goes where, and the lines that use it: the parts of the usual kits, leg by leg.
+#
+# Round 22, 26 December 2026. "How do I connect an HC-SR04?" is asked by everybody who has a new part in his hand, and
+# of 112 such questions she answered 32: the notes speak of wiring in general, and a note has no pins, because every
+# board has others. Here stand the legs of each part and what each of them needs. The program (tutor/wires.rs) puts
+# in the pins of the board that is chosen, the same ones that every example and every lesson uses. "Code for an
+# HC-SR04" gets the same card, for of 112 of those she answered 30.
+#
+#   name     as it is shown, over the answer
+#   also     the other ways to write it, in small letters and without marks, with a bar between them
+#   legs     each leg, a colon, and where it goes. In capitals the jobs of a board, from boards.rs: 5V, 3V3, GND, SDA,
+#            SCL, ANALOG, ANALOG_B, PIN_A to PIN_D, SCK, MOSI, MISO, CS, RX, TX. After a comma, what lies between.
+#            "free" stays open. "to ..." is a wire that does not go to the board.
+#   say      what she says: what matters about this part and cannot be seen on it. It is recorded, so it has no pins.
+#   kit      the word of the Liyab libraries for it
+#   lines    a whole loop that uses it: the lines for inside main, after the board is started
+#   crate    a library on crates.io that was made for it, and that Liyab has not tried
+#   example  the program in the Examples list that is about it
+#   no_code  true for a part that works without a line of code
+#   lesson   the lesson that wires it
+#   see      the notes that go on
+#
+# The wiring of the parts that have an example was taken from the example, where it was checked before. The others
+# are from the datasheets and the pages of the makers (Adafruit, DFRobot, SparkFun, Elechouse, Texas Instruments).
+# `liyab-check recipes` builds the lines of every part for a board. None of them has been run with the part itself.
+
+[[part]]
+name = "HC-SR04"
+also = "hcsr04|hc sr 04|sr04|ultrasonic sensor|ultrasonic|ultrasonic distance sensor|distance sensor|jsn sr04t|hc sr04p"
+legs = [
+    "VCC: 5V",
+    "TRIG: PIN_A",
+    "ECHO: PIN_B, through the divider",
+    "GND: GND",
+]
+say = "Its echo comes back with 5 volts, and that is too much for the pin. So put 1,000 ohms between the echo and the pin, and 2,000 from the pin to ground. One with a P or a plus in its name runs from 3.3 volts and needs no divider."
+kit = "Ultrasonic"
+lines = '''
+let mut sonar = Ultrasonic::new(PIN_A, PIN_B);
+loop {
+    match sonar.distance_cm() {
+        Some(distance) => println!("{} cm", distance),
+        None => println!("nothing in range"),
+    }
+    wait_ms(200);
+}
+'''
+lesson = "distance-by-sound"
+see = ["hc-sr04-plus", "distance-wrong", "how-distance"]
+
+[[part]]
+name = "PIR sensor"
+also = "pir|hc sr501|sr501|pir motion sensor|motion sensor|motion detector|am312"
+legs = [
+    "VCC: 5V",
+    "OUT: PIN_A",
+    "GND: GND",
+]
+say = "Its output is 3.3 volts, so the wire goes straight to the pin. Give it a minute after it gets power, for until then it sees things that are not there. The two small screws set how far it looks and how long it stays on."
+lines = '''
+let motion = board.input(PIN_A);
+loop {
+    if motion.is_high() {
+        println!("something moves");
+    }
+    wait_ms(200);
+}
+'''
+lesson = "a-motion-sensor"
+see = ["pir", "how-motion-light"]
+
+[[part]]
+name = "IR obstacle sensor"
+also = "obstacle sensor|infrared obstacle sensor|obstacle avoidance sensor|ir proximity sensor|proximity sensor|ir sensor|infrared sensor|fc 51"
+legs = [
+    "VCC: 3V3",
+    "OUT: PIN_A",
+    "GND: GND",
+]
+say = "OUT goes low when something is close in front of it, and the screw sets how close. Black things give back little of its light, and bright sun blinds it."
+lines = '''
+let sensor = board.input(PIN_A);
+loop {
+    if sensor.is_low() {
+        println!("something is close");
+    }
+    wait_ms(100);
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["threshold-modules", "how-avoid-wall"]
+
+[[part]]
+name = "line sensor"
+also = "tcrt5000|line follower sensor|line tracking sensor|line tracker"
+legs = [
+    "VCC: 3V3",
+    "DO: PIN_A",
+    "GND: GND",
+]
+say = "Keep it half a centimeter above the floor. White gives its light back and black does not, and DO tells the two apart. Hold it over the line and turn the screw until the small light on it changes."
+lines = '''
+let sensor = board.input(PIN_A);
+loop {
+    // Black gives no light back, and the output is high.
+    println!("{}", if sensor.is_high() { "black" } else { "white" });
+    wait_ms(100);
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["line-follower", "threshold-modules"]
+
+[[part]]
+name = "VL53L0X"
+also = "vl53l1x|vl53|laser distance sensor|time of flight sensor|tof sensor|lidar sensor"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "XSHUT: free",
+]
+say = "Pull the thin film off its eye first. It answers at 0x29 and reaches about 2 meters, less in the sun. With more than one, XSHUT keeps the others asleep while each gets an address of its own."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+loop {
+    let _ = bus.set_register(0x29, 0x00, 0x01);  // measure once
+    wait_ms(50);
+    let mut raw = [0u8; 12];
+    let answered = bus.write_read(0x29, &[0x14], &mut raw).is_ok();
+    if answered && raw[0] & 1 == 1 {
+        println!("{} mm", u16::from_be_bytes([raw[10], raw[11]]));
+    }
+    wait_ms(100);
+}
+'''
+crate = "vl53l0x"
+lesson = "scanning-the-bus"
+see = ["i2c-scan", "distance"]
+
+[[part]]
+name = "vibration sensor"
+also = "sw 420|sw420|shock sensor|knock sensor"
+legs = [
+    "VCC: 3V3",
+    "DO: PIN_A",
+    "GND: GND",
+]
+say = "Inside, a tiny spring touches its case when it is shaken. So DO flickers and does not stay. Wait for any change, and then take no notice for a tenth of a second."
+lines = '''
+let sensor = board.input(PIN_A);
+let still = sensor.is_high();
+loop {
+    // It changes for a moment only, so look all the time.
+    if sensor.is_high() != still {
+        println!("it was shaken");
+        wait_ms(300);
+    }
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["debounce", "edge-or-level"]
+
+[[part]]
+name = "reed switch"
+also = "reed sensor|magnetic switch|door sensor|door switch|mc 38|tilt switch|tilt sensor|ball switch"
+legs = [
+    "one leg: PIN_A",
+    "other leg: GND",
+]
+say = "There is no right way round. The pin holds itself high, and a closed switch pulls it low. A reed switch closes when a magnet comes near, and a tilt switch when it is turned."
+lines = '''
+let door = board.input_pullup(PIN_A);
+loop {
+    println!("{}", if door.is_low() { "closed" } else { "open" });
+    wait_ms(200);
+}
+'''
+lesson = "switches-of-other-kinds"
+see = ["reed-tilt", "door-sensor"]
+
+[[part]]
+name = "hall sensor"
+also = "hall effect sensor|a3144|ky 003|44e|magnet sensor"
+legs = [
+    "S: PIN_A",
+    "+: 3V3",
+    "-: GND",
+]
+say = "Its output only pulls low, when the right side of a magnet comes near. The pin holds itself high meanwhile. The chip A3144 is promised to work from 4.5 volts on. If yours does not react on 3.3, take one that is made for it, such as the DRV5032."
+lines = '''
+let hall = board.input_pullup(PIN_A);
+loop {
+    if hall.is_low() {
+        println!("a magnet is near");
+    }
+    wait_ms(50);
+}
+'''
+lesson = "switches-of-other-kinds"
+see = ["reed-tilt", "wheel-speed"]
+
+[[part]]
+name = "touch sensor"
+also = "ttp223|touch pad|touch button|capacitive touch sensor|touch switch"
+legs = [
+    "SIG: PIN_A",
+    "VCC: 3V3",
+    "GND: GND",
+]
+say = "SIG is high for as long as a finger is on it, and it feels through thin plastic as well. Keep your hand away while it gets power, for in that moment it learns what no touch is like."
+lines = '''
+let pad = board.input(PIN_A);
+loop {
+    if pad.is_high() {
+        println!("touched");
+    }
+    wait_ms(100);
+}
+'''
+lesson = "switches-of-other-kinds"
+see = ["touch-pins"]
+
+[[part]]
+name = "limit switch"
+also = "microswitch|micro switch|end stop|endstop|bumper switch"
+legs = [
+    "COM: GND",
+    "NO: PIN_A",
+]
+say = "The pin holds itself high, and a pressed switch pulls it low. For a machine that must stop, take NC in place of NO: then a broken wire stops it as well."
+lines = '''
+let end = board.input_pullup(PIN_A);
+loop {
+    if end.is_low() {
+        println!("at the end: stop the motor");
+    }
+    wait_ms(10);
+}
+'''
+lesson = "a-button"
+see = ["pull-up", "stepper"]
+
+[[part]]
+name = "DHT22"
+also = "dht11|dht 11|dht 22|dht|am2302|temperature and humidity sensor|temperature humidity sensor|humidity sensor"
+legs = [
+    "+: 3V3",
+    "DATA: PIN_A",
+    "-: GND",
+]
+say = "One on a small board has three legs with their names beside them. A bare one has four: plus, data, one that stays free, and ground. The bare one also wants 10,000 ohms from data to plus. For a DHT11, write dht11 in place of dht22."
+kit = "Dht"
+lines = '''
+let mut sensor = Dht::dht22(PIN_A);  // Dht::dht11 for the blue one
+loop {
+    wait_ms(2000);  // it wants two seconds between readings
+    match sensor.read() {
+        Some(climate) => println!("{} C, {} %", climate.temperature, climate.humidity),
+        None => println!("no reading this time"),
+    }
+}
+'''
+lesson = "a-dht22"
+see = ["dht-reads", "how-temperature"]
+
+[[part]]
+name = "DS18B20"
+also = "ds18b20 probe|waterproof temperature sensor|temperature probe|dallas sensor"
+legs = [
+    "VDD (red): 3V3",
+    "DQ (yellow): PIN_A",
+    "GND (black): GND",
+    "4.7k resistor: 3V3, its other end to DQ",
+]
+say = "The resistor from data to 3.3 volts is needed, or it never answers. A bare one shows its legs with the flat side towards you: ground, data and plus. If it gets hot at once, it is the wrong way round."
+kit = "Ds18b20"
+lines = '''
+let mut probe = Ds18b20::new(PIN_A);
+loop {
+    match probe.read() {
+        Some(temperature) => println!("{} C", temperature),
+        None => println!("no sensor answers on the wire"),
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "one-wire"
+see = ["one-wire", "liquid-temperature"]
+
+[[part]]
+name = "LM35"
+also = "lm35dz"
+legs = [
+    "VS: 5V",
+    "OUT: ANALOG",
+    "GND: GND",
+]
+say = "With the flat side towards you the legs are plus, output and ground. It gives 10 millivolts for each degree, so 0.25 volts at 25 degrees, and that goes straight to the pin. It needs 4 volts at least, so its plus gets 5."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // 10 millivolts for each degree, so a millivolt is a tenth of one.
+    let tenths = sensor.milVolts();
+    println!("{}.{} C", tenths / 10, tenths % 10);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["raw-to-volts", "analog-sensors"]
+
+[[part]]
+name = "TMP36"
+legs = [
+    "VS: 3V3",
+    "OUT: ANALOG",
+    "GND: GND",
+]
+say = "With the flat side towards you the legs are plus, output and ground. It gives half a volt at zero degrees and 10 millivolts more for each degree, so 0.75 volts at 25."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // 500 millivolts at zero, and 10 more for each degree.
+    let degrees = (sensor.milVolts() as i32 - 500) / 10;
+    println!("{} C", degrees);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["raw-to-volts", "analog-sensors"]
+
+[[part]]
+name = "thermistor"
+also = "ntc thermistor|ntc|ntc 10k|10k thermistor"
+legs = [
+    "one leg: ANALOG",
+    "other leg: GND",
+    "10k resistor: 3V3, its other end to ANALOG",
+]
+say = "It has no plus and no minus. With the resistor it makes a divider, and the pin between the two reads the warmth. The warmer it is, the lower the number."
+lines = '''
+// Millivolts at 0, 10, 20, 30, 40 and 50 degrees, for one of 10k with a B of 3950.
+const TABLE: [i32; 6] = [2543, 2206, 1836, 1470, 1143, 871];
+let mut sensor = board.analog(ANALOG);
+loop {
+    let now = sensor.milVolts() as i32;
+    for at in 0..5 {
+        let (cold, warm) = (TABLE[at], TABLE[at + 1]);
+        if now <= cold && now > warm {
+            println!("{} C", at as i32 * 10 + (cold - now) * 10 / (cold - warm));
+        }
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-thermistor"
+see = ["thermistor-read"]
+
+[[part]]
+name = "thermocouple"
+also = "max6675|max31855|k type thermocouple|type k thermocouple|thermocouple max6675|thermocouple module"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SCK: SCK",
+    "CS: CS",
+    "SO: MISO",
+]
+say = "The two wires of the probe go to the screws. If the number falls when it gets warm, swap them. It measures four times a second at most, in steps of a quarter of a degree."
+lines = '''
+let mut clock = board.output(SCK);
+let mut select = board.output(CS);
+let data = board.input(MISO);
+loop {
+    select.high();
+    wait_ms(300);  // a MAX6675 measures while nobody asks it
+    select.low();
+    let mut bits = 0u32;
+    for _ in 0..16 {
+        clock.high();
+        wait_us(5);
+        bits = bits << 1 | data.is_high() as u32;
+        clock.low();
+        wait_us(5);
+    }
+    // Twelve bits from bit 3 up, in quarters of a degree.
+    println!("{} C", (bits >> 3) / 4);
+}
+'''
+crate = "max6675-hal"
+example = "thermocouple"
+lesson = "spi"
+see = ["spi", "use-spi"]
+
+[[part]]
+name = "BME280"
+also = "bmp280|bme 280|bmp 280|bme680|pressure sensor|barometer|bmp180"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "It answers at 0x76, and some at 0x77. A BMP280 looks the same and knows no humidity. Keep it a little away from the board, for the chip is warm."
+kit = "Bme280"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let Some(mut sensor) = Bme280::new(&bus) else {
+    println!("nothing answers at 0x76. Try Bme280::at(&bus, 0x77)");
+    loop {
+        wait_ms(1000);
+    }
+};
+loop {
+    if let Some(weather) = sensor.read() {
+        println!("{} C, {} %, {} hPa", weather.temperature, weather.humidity, weather.pressure / 100);
+    }
+    wait_ms(2000);
+}
+'''
+lesson = "bme280"
+see = ["i2c-scan", "sensor-address"]
+
+[[part]]
+name = "SHT31"
+also = "sht30|sht3x|sht35"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "Four wires, and it answers at 0x44. Do not let it get wet: it measures the water in the air, and a drop on it spoils the reading for hours."
+kit = "Sht31"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Sht31::new(&bus);
+loop {
+    match sensor.read() {
+        Some(climate) => println!("{} C, {} %", climate.temperature, climate.humidity),
+        None => println!("the sensor does not answer"),
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "sht31"
+see = ["i2c-scan"]
+
+[[part]]
+name = "AHT20"
+also = "aht10|aht21|aht 20|dht20"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "Four wires, and it answers at 0x38. That address cannot be changed, so only one of them goes on a bus."
+kit = "Aht20"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Aht20::new(&bus);
+loop {
+    match sensor.read() {
+        Some(climate) => println!("{} C, {} %", climate.temperature, climate.humidity),
+        None => println!("the sensor does not answer"),
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "aht20"
+see = ["i2c-scan"]
+
+[[part]]
+name = "MLX90614"
+also = "gy 906|infrared thermometer|ir thermometer|contactless thermometer|ir temperature sensor"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "It answers at 0x5A. It measures what its window looks at, so keep it a few centimeters away. Shiny metal fools it: put a piece of tape on the metal and measure that."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+loop {
+    let mut raw = [0u8; 3];
+    if bus.write_read(0x5A, &[0x07], &mut raw).is_ok() {
+        // Fiftieths of a degree, counted from the coldest there is.
+        let hundredths = u16::from_le_bytes([raw[0], raw[1]]) as i32 * 2 - 27_315;
+        println!("{} C", hundredths / 100);
+    }
+    wait_ms(500);
+}
+'''
+crate = "mlx9061x"
+example = "ir-thermometer"
+lesson = "a-thermometer-that-does-not-touch"
+see = ["i2c-scan"]
+
+[[part]]
+name = "BH1750"
+also = "gy 30|gy 302|light meter|lux meter|lux sensor"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "ADDR: free",
+]
+say = "It answers at 0x23, and at 0x5C with ADDR at 3.3 volts. It gives the light in lux: about 100 in a dim room, and tens of thousands in the sun."
+kit = "Bh1750"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Bh1750::new(&bus);
+loop {
+    match sensor.lux() {
+        Some(lux) => println!("{} lux", lux),
+        None => println!("the sensor does not answer"),
+    }
+    wait_ms(500);
+}
+'''
+lesson = "i2c"
+see = ["i2c-scan"]
+
+[[part]]
+name = "LDR"
+also = "photoresistor|light dependent resistor|light sensor|photocell"
+legs = [
+    "one leg: 3V3",
+    "other leg: ANALOG",
+    "10k resistor: GND, its other end to ANALOG",
+]
+say = "An LDR has no plus and no minus. With the resistor it makes a divider, and the pin between the two reads the light. The brighter it is, the higher the number."
+lines = '''
+let mut light = board.analog(ANALOG);
+loop {
+    // 0 in the dark, up to 1000 in bright light.
+    println!("light={}", light.kilo());
+    wait_ms(300);
+}
+'''
+lesson = "a-light-sensor"
+see = ["ldr", "how-threshold"]
+
+[[part]]
+name = "gas sensor"
+also = "mq 2|mq2|mq 3|mq3|mq 4|mq4|mq 5|mq5|mq 6|mq6|mq 7|mq7|mq 9|mq9|mq 135|mq135|mq 2 gas sensor|mq 135 gas sensor|smoke sensor|alcohol sensor|air quality sensor"
+legs = [
+    "VCC: 5V",
+    "AO: ANALOG, through the divider",
+    "GND: GND",
+    "DO: free",
+]
+say = "A heater inside wants 5 volts and some minutes to warm up. AO can reach 5 volts too: put 10,000 ohms between AO and the pin, and 20,000 from the pin to ground. It shows that there is more gas than before, and not how much."
+lines = '''
+let mut gas = board.analog(ANALOG);
+println!("warming up");
+wait_ms(20_000);
+let clean = gas.milVolts();
+loop {
+    let now = gas.milVolts();
+    if now > clean + 300 {
+        println!("gas or smoke!");
+    }
+    println!("gas={}", now);
+    wait_ms(500);
+}
+'''
+lesson = "a-gas-sensor"
+see = ["air-quality", "smoke"]
+
+[[part]]
+name = "SCD40"
+also = "scd41|co2 sensor|carbon dioxide sensor"
+legs = [
+    "VDD: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "It answers at 0x62. The first reading comes five seconds after it gets power. Fresh air has about 420, and a full classroom goes past 2,000."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+wait_ms(1000);
+let _ = bus.write(0x62, &[0x21, 0xB1]);  // keep measuring
+loop {
+    wait_ms(5000);  // a new reading every five seconds
+    let _ = bus.write(0x62, &[0xEC, 0x05]);  // send it
+    wait_ms(1);
+    let mut raw = [0u8; 9];
+    if bus.read(0x62, &mut raw).is_ok() {
+        println!("{} ppm", u16::from_be_bytes([raw[0], raw[1]]));
+    }
+}
+'''
+crate = "scd4x"
+example = "co2"
+lesson = "carbon-dioxide"
+see = ["air-quality"]
+
+[[part]]
+name = "MH-Z19"
+also = "mhz19|mh z19b|mhz19b"
+legs = [
+    "VIN: 5V",
+    "GND: GND",
+    "TX: RX",
+    "RX: TX",
+]
+say = "It is fed with 5 volts, and its signals are 3.3, so they go straight to the pins. After it gets power it needs three minutes before its readings are true."
+crate = "mh-z19"
+example = "co2-uart"
+lesson = "question-and-answer"
+see = ["air-quality", "uart"]
+
+[[part]]
+name = "dust sensor"
+also = "pms5003|pms7003|sds011|particle sensor|pm2 5 sensor|pm sensor"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "TX: RX",
+]
+say = "Its fan wants 5 volts, and what it sends is 3.3, so the wire goes straight to the pin. Lay it so that its openings are free, and let it run for half a minute before you believe it."
+crate = "pms-7003"
+example = "dust"
+lesson = "dust-in-the-air"
+see = ["dust-sensor"]
+
+[[part]]
+name = "soil moisture sensor"
+also = "moisture sensor|soil sensor|capacitive soil moisture sensor|yl 69|fc 28"
+legs = [
+    "VCC: 3V3",
+    "AOUT: ANALOG",
+    "GND: GND",
+]
+say = "Write down the number in dry air and the number in a glass of water, only up to the line on the probe. These two are your scale. One with two bare prongs rusts away within weeks, so take one that is coated all over."
+lines = '''
+const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);
+loop {
+    let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));
+    println!("wet={}", percent);
+    wait_ms(1000);
+}
+'''
+lesson = "soil-moisture"
+see = ["soil-calibrate", "how-water-when-dry"]
+
+[[part]]
+name = "rain sensor"
+also = "raindrop sensor|rain drop sensor|fc 37|yl 83"
+legs = [
+    "VCC: 3V3",
+    "AO: ANALOG",
+    "GND: GND",
+    "DO: free",
+]
+say = "The plate joins the small board with two wires, and either way round is right. The number falls as the plate gets wet. Give it power only while you measure, and it lasts longer."
+lines = '''
+let mut rain = board.analog(ANALOG);
+loop {
+    // Drops let the current through, and the voltage falls.
+    println!("{}", if rain.kilo() < 600 { "wet" } else { "dry" });
+    wait_ms(1000);
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["threshold-modules"]
+
+[[part]]
+name = "water level sensor"
+also = "water sensor|water level|liquid level sensor"
+legs = [
+    "S: ANALOG",
+    "+: PIN_A, high only while you measure",
+    "-: GND",
+]
+say = "Its lines rust when they stand in water with power on. So its plus goes to a pin, which you switch high just before you measure and low again after. It says how wet the lines are, and is no exact ruler."
+lines = '''
+let mut power = board.output(PIN_A);
+let mut level = board.analog(ANALOG);
+loop {
+    power.high();  // only while it measures, or its lines rust away
+    wait_ms(10);
+    println!("water={}", level.kilo());
+    power.low();
+    wait_ms(5000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["analog-sensors"]
+
+[[part]]
+name = "water flow sensor"
+also = "yf s201|flow sensor|flow meter|water flow meter"
+legs = [
+    "red: 5V",
+    "black: GND",
+    "yellow: PIN_A, through the divider",
+]
+say = "It gives about 450 short pulses for each liter, so count them. They reach 5 volts: put 10,000 ohms between the yellow wire and the pin, and 20,000 from the pin to ground. The arrow on it shows which way the water has to go."
+lines = '''
+let flow = board.input(PIN_A);
+loop {
+    // A YF-S201 gives 7.5 pulses a second for each liter a minute, and is high for half of each.
+    match flow.pulse_us(true, 300_000) {
+        Some(high_us) => println!("{} ml a minute", 66_666_667 / high_us.max(1)),
+        None => println!("nothing flows"),
+    }
+    wait_ms(500);
+}
+'''
+lesson = "a-button-by-interrupt"
+see = ["how-many-pulses"]
+
+[[part]]
+name = "turbidity sensor"
+also = "sen0189"
+legs = [
+    "VCC: 5V",
+    "OUT: ANALOG, through the divider",
+    "GND: GND",
+]
+say = "In clear water it gives up to 4.5 volts: put 10,000 ohms between OUT and the pin, and 20,000 from the pin to ground. The muddier the water, the lower the number. Only its tip may get wet."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // Clear water gives the most, and cloudy water less.
+    println!("clear={}", sensor.milVolts());
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["analog-sensors", "voltage-divider"]
+
+[[part]]
+name = "pH sensor"
+also = "ph 4502c|ph probe|ph meter|ph module"
+legs = [
+    "V+: 5V",
+    "G: GND",
+    "PO: ANALOG, through the divider",
+]
+say = "The probe goes to the round socket. PO can reach 5 volts: put 10,000 ohms between PO and the pin, and 20,000 from the pin to ground. Set it with two liquids whose pH is known, and keep the glass tip wet."
+lines = '''
+// Hold it in the liquids of pH 7 and pH 4, and write what you read here.
+const AT_7: i32 = 1670;
+const AT_4: i32 = 2030;
+let mut probe = board.analog(ANALOG);
+loop {
+    let now = probe.milVolts() as i32;
+    let tenths = 70 - (now - AT_7) * 30 / (AT_4 - AT_7);
+    println!("{} mV, pH {}.{}", now, tenths / 10, tenths % 10);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["ph-sensor"]
+
+[[part]]
+name = "TDS sensor"
+also = "sen0244|tds meter|water quality sensor"
+legs = [
+    "+: 3V3",
+    "-: GND",
+    "A: ANALOG",
+]
+say = "It gives 2.3 volts at the most, so it goes straight to the pin. Warm water conducts better, so measure the temperature too and put the number right by it."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // The curve of the maker, for water of 25 degrees.
+    let volts = sensor.milVolts() as f32 / 1000.0;
+    let ppm = ((133.42 * volts - 255.86) * volts + 857.39) * volts * 0.5;
+    println!("{} ppm", ppm as u32);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["analog-sensors"]
+
+[[part]]
+name = "flame sensor"
+also = "fire sensor|ir flame sensor"
+legs = [
+    "VCC: 3V3",
+    "DO: PIN_A",
+    "GND: GND",
+    "AO: free",
+]
+say = "It sees the infrared light of a flame, and that of the sun and of a lamp as well. The small screw sets from how much on DO goes low. It is good for learning, and takes the place of no smoke alarm."
+lines = '''
+let flame = board.input(PIN_A);
+loop {
+    if flame.is_low() {
+        println!("a flame!");
+    }
+    wait_ms(100);
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["threshold-modules", "smoke"]
+
+[[part]]
+name = "sound sensor"
+also = "ky 037|ky 038|clap sensor|noise sensor"
+legs = [
+    "VCC: 3V3",
+    "DO: PIN_A",
+    "AO: free",
+    "GND: GND",
+]
+say = "It tells loud from quiet, and understands no words. Turn the screw until the small light just goes out in a quiet room: then a clap switches DO. The jumps are short, so look often."
+lines = '''
+let sound = board.input(PIN_A);
+let quiet = sound.is_high();
+loop {
+    // It changes for a moment only, so look all the time.
+    if sound.is_high() != quiet {
+        println!("clap!");
+        wait_ms(300);
+    }
+}
+'''
+lesson = "modules-with-a-threshold"
+see = ["microphone", "threshold-modules"]
+
+[[part]]
+name = "MPU6050"
+also = "mpu 6050|gy 521|accelerometer|gyroscope|gyro|imu"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "AD0: free",
+]
+say = "It answers at 0x68, or at 0x69 with AD0 at 3.3 volts. Let it lie still for a second after the start, so that the program can learn what no motion is like."
+kit = "Mpu6050"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut sensor = Mpu6050::new(&bus);
+loop {
+    if let Some(motion) = sensor.read() {
+        // Flat and still, the third number is about 1000: the pull of the earth.
+        println!("pull {:?} turning {:?}", motion.pull, motion.turn);
+    }
+    wait_ms(200);
+}
+'''
+lesson = "mpu6050"
+see = ["i2c-scan", "balancing-robot"]
+
+[[part]]
+name = "ADXL345"
+also = "gy 291"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "CS: 3V3",
+    "SDO: GND",
+]
+say = "CS at 3.3 volts tells it to speak I2C. With SDO at ground it answers at 0x53."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x53, 0x2D, 0x08);  // begin to measure
+loop {
+    let mut raw = [0u8; 6];
+    if bus.write_read(0x53, &[0x32], &mut raw).is_ok() {
+        // About 256 is the pull of the earth.
+        let axis = |at: usize| i16::from_le_bytes([raw[at], raw[at + 1]]);
+        println!("x={} y={} z={}", axis(0), axis(2), axis(4));
+    }
+    wait_ms(200);
+}
+'''
+crate = "adxl345-eh-driver"
+lesson = "reading-a-register"
+see = ["i2c-scan", "sensor-register"]
+
+[[part]]
+name = "compass"
+also = "hmc5883l|qmc5883l|gy 271|magnetometer|digital compass"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "Keep it flat, and away from motors, speakers and steel. Boards sold as HMC5883L mostly carry another chip, the QMC5883L: that one answers at 0x0D, and the real one at 0x1E."
+lines = '''
+let bus = board.i2c(SDA, SCL);  // for a QMC5883L, at 0x0D
+let _ = bus.set_register(0x0D, 0x0B, 0x01);
+let _ = bus.set_register(0x0D, 0x09, 0x1D);  // keep measuring
+loop {
+    let mut raw = [0u8; 6];
+    if bus.write_read(0x0D, &[0x00], &mut raw).is_ok() {
+        let axis = |at: usize| i16::from_le_bytes([raw[at], raw[at + 1]]);
+        println!("x={} y={}", axis(0), axis(2));
+    }
+    wait_ms(250);
+}
+'''
+crate = "qmc5883l"
+example = "compass"
+lesson = "a-compass"
+see = ["i2c-scan"]
+
+[[part]]
+name = "TCS34725"
+also = "color sensor|colour sensor|rgb sensor"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "LED: free",
+]
+say = "It answers at 0x29. Hold something colored a centimeter in front of it, and shade it from the lamp of the room. The light on it can be switched off with the pin LED at ground."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x29, 0x80, 0x01);  // power on
+wait_ms(3);
+let _ = bus.set_register(0x29, 0x80, 0x03);  // and measure
+let _ = bus.set_register(0x29, 0x81, 0xD5);  // gather light for 100 ms
+loop {
+    wait_ms(500);
+    let mut raw = [0u8; 8];
+    if bus.write_read(0x29, &[0xB4], &mut raw).is_ok() {
+        let color = |at: usize| u16::from_le_bytes([raw[at], raw[at + 1]]);
+        println!("red={} green={} blue={}", color(2), color(4), color(6));
+    }
+}
+'''
+crate = "tcs3472"
+example = "tcs34725"
+lesson = "a-color-sensor"
+see = ["i2c-scan"]
+
+[[part]]
+name = "TCS3200"
+also = "tcs230|gy 31"
+legs = [
+    "S0: 3V3",
+    "S1: GND",
+    "S2: PIN_A",
+    "S3: PIN_B",
+    "OUT: PIN_C",
+    "VCC: 3V3",
+    "GND: GND",
+    "OE: GND",
+]
+say = "It answers with a frequency: the brighter the color, the faster OUT switches. S2 and S3 choose which color it looks at, one after the other. With S0 and S1 as shown it runs at a fifth of its speed, which is easier to count."
+lines = '''
+let mut s2 = board.output(PIN_A);
+let mut s3 = board.output(PIN_B);
+let out = board.input(PIN_C);
+loop {
+    for (name, two, three) in [("red", false, false), ("green", true, true), ("blue", false, true)] {
+        s2.set(two);
+        s3.set(three);
+        wait_ms(20);
+        // A short pulse means much of that color.
+        if let Some(length) = out.pulse_us(true, 100_000) {
+            println!("{} {}", name, length);
+        }
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-color-sensor"
+see = ["how-many-pulses"]
+
+[[part]]
+name = "APDS9960"
+also = "gesture sensor|apds 9960"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "INT: free",
+]
+say = "3.3 volts only, and it answers at 0x39. Move your hand slowly, about ten centimeters above it."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x39, 0x80, 0x05);  // power on, and look for what is near
+loop {
+    if let Ok(near) = bus.register(0x39, 0x9C) {
+        println!("near={}", near);  // 0 is far, 255 is close
+    }
+    wait_ms(200);
+}
+'''
+crate = "apds9960"
+lesson = "scanning-the-bus"
+see = ["i2c-scan"]
+
+[[part]]
+name = "INA219"
+also = "ina 219|current meter|power monitor"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "VIN+: to the plus of the supply",
+    "VIN-: to the plus of what you measure",
+]
+say = "The current goes in at VIN plus and out at VIN minus, so it sits in the plus wire as a meter would. All grounds belong together. It answers at 0x40 and takes up to 3.2 amps and 26 volts."
+kit = "Ina219"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut meter = Ina219::new(&bus);
+loop {
+    match (meter.milVolts(), meter.milAmps()) {
+        (Some(millivolts), Some(milliamps)) => println!("{} mV, {} mA", millivolts, milliamps),
+        _ => println!("the meter does not answer"),
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "current-and-power"
+see = ["how-measure-current"]
+
+[[part]]
+name = "ACS712"
+also = "current sensor|acs 712"
+legs = [
+    "VCC: 5V",
+    "OUT: ANALOG, through the divider",
+    "GND: GND",
+    "screws: into the plus wire of what you measure",
+]
+say = "With no current it gives 2.5 volts, and goes up or down from there. That can pass 3.3: put 10,000 ohms between OUT and the pin, and 20,000 from the pin to ground. Mains on its screws is for somebody who was trained for it."
+lines = '''
+const PER_AMP: i32 = 123;  // the one of 5 amps behind the divider: 67 for 20 amps, 44 for 30
+let mut sensor = board.analog(ANALOG);
+let nothing = sensor.milVolts() as i32;  // begin with no current
+loop {
+    let now = sensor.milVolts() as i32;
+    println!("{} mA", (now - nothing) * 1000 / PER_AMP);
+    wait_ms(500);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["how-measure-current", "safe-to-touch"]
+
+[[part]]
+name = "SCT-013"
+also = "ct clamp|current clamp|current transformer|sct 013 030|ct sensor"
+legs = [
+    "tip of the plug: ANALOG",
+    "sleeve of the plug: to the middle of two 10k resistors, from 3V3 and from GND",
+    "10 microfarads: from that middle to GND",
+]
+say = "It goes round one wire of the cable, never round both. The SCT-013-030 gives 1 volt at 30 amps, which swings around zero, and the two resistors lift it to the middle. The SCT-013-000 needs a resistor across its plug besides."
+lines = '''
+let mut clamp = board.analog(ANALOG);
+loop {
+    // The highest and the lowest of a few waves.
+    let (mut least, mut most) = (u32::MAX, 0);
+    let begin = milsec();
+    while milsec() - begin < 100 {
+        let now = clamp.milVolts();
+        least = least.min(now);
+        most = most.max(now);
+    }
+    // An SCT-013-030 gives 1 volt for 30 amps, and a wave swings 2.83 times that.
+    println!("{} mA", (most - least) * 30_000 / 2828);
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["how-measure-current", "negative-voltage"]
+
+[[part]]
+name = "PZEM-004T"
+also = "pzem|pzem004t|energy meter|power meter"
+legs = [
+    "5V: 5V",
+    "GND: GND",
+    "TX: RX",
+    "RX: TX",
+]
+say = "These four wires are safe, and it speaks at 9,600 baud. The screws on its other side are at mains voltage. That is for somebody who was trained for it, with everything in a closed box."
+crate = "pzem004t"
+lesson = "question-and-answer"
+see = ["safe-to-touch", "uart"]
+
+[[part]]
+name = "HX711"
+also = "load cell|weight sensor|weight scale|hx711 load cell|strain gauge|weighing scale|digital scale"
+legs = [
+    "DT: PIN_A",
+    "SCK: PIN_B",
+    "VCC: 3V3",
+    "GND: GND",
+    "E+: to the red wire of the cell",
+    "E-: to the black wire",
+    "A-: to the white wire",
+    "A+: to the green wire",
+]
+say = "If the number falls when you put something on it, swap the white and the green wire. Set it to zero with nothing on the scale, and then find your number with a weight that you know."
+kit = "Hx711"
+lines = '''
+// Find it once: the value with a weight you know, divided by its grams.
+const COUNTS_PER_GRAM: i32 = 420;
+let mut cell = Hx711::new(PIN_A, PIN_B);
+cell.tare();  // begin with an empty scale
+loop {
+    match cell.grams(COUNTS_PER_GRAM) {
+        Some(grams) => println!("{} g", grams),
+        None => println!("no reading"),
+    }
+    wait_ms(500);
+}
+'''
+lesson = "a-load-cell"
+see = ["load-cell", "scale-wrong"]
+
+[[part]]
+name = "MAX30102"
+also = "max30100|heart rate sensor|heartbeat sensor|oximeter|pulse oximeter|spo2 sensor"
+legs = [
+    "VIN: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "INT: free",
+]
+say = "It answers at 0x57. On some cheap boards the two bus wires are pulled up to 1.8 volts only, and then it is not found: that board needs other resistors. It is for learning, and no medical device."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x57, 0x09, 0x02);  // the red light alone
+let _ = bus.set_register(0x57, 0x0A, 0x27);  // 100 readings a second
+let _ = bus.set_register(0x57, 0x0C, 0x24);  // how bright it is
+loop {
+    let mut raw = [0u8; 3];
+    if bus.write_read(0x57, &[0x07], &mut raw).is_ok() {
+        // Each beat is a small hill in the plotter.
+        println!("pulse={}", u32::from_be_bytes([0, raw[0], raw[1], raw[2]]) & 0x3FFFF);
+    }
+    wait_ms(10);
+}
+'''
+crate = "max3010x"
+lesson = "scanning-the-bus"
+see = ["health-gadget", "i2c-scan"]
+
+[[part]]
+name = "pulse sensor"
+also = "ky 039|analog pulse sensor"
+legs = [
+    "S: ANALOG",
+    "+: 3V3",
+    "-: GND",
+]
+say = "Lay a finger on it lightly, for pressing hard stops the blood that it looks for. The number goes up and down with each beat. It is for learning, and no medical device."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // Each beat is a hill in the plotter.
+    println!("pulse={}", sensor.kilo());
+    wait_ms(20);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["health-gadget"]
+
+[[part]]
+name = "AD8232"
+also = "ecg sensor|ecg|ekg|ecg module|ecg ad8232|heart monitor"
+legs = [
+    "OUTPUT: ANALOG",
+    "LO+: PIN_A",
+    "LO-: PIN_B",
+    "3.3V: 3V3",
+    "GND: GND",
+    "SDN: free",
+]
+say = "Only with a board that runs from a battery: nobody should be joined to something that hangs on the wall socket. LO plus and LO minus go high when a pad has come off. It is for learning, and no medical device."
+lines = '''
+let mut heart = board.analog(ANALOG);
+let plus_off = board.input(PIN_A);
+let minus_off = board.input(PIN_B);
+loop {
+    if plus_off.is_high() || minus_off.is_high() {
+        println!("a pad is loose");
+    } else {
+        println!("heart={}", heart.milVolts());
+    }
+    wait_ms(10);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["health-gadget"]
+
+[[part]]
+name = "button"
+also = "push button|pushbutton|tactile button|tactile switch|momentary switch|external button"
+legs = [
+    "one side: PIN_A",
+    "other side: GND",
+]
+say = "The pin holds itself high, so it reads low while you press, and you need no resistor. Of a button with four legs take two that lie across a corner, for the others may be joined inside."
+kit = "Button"
+lines = '''
+let mut button = Button::at(PIN_A);
+loop {
+    if button.was_pressed() {
+        board.led.toggle();
+        println!("pressed");
+    }
+    wait_ms(5);
+}
+'''
+lesson = "a-button"
+see = ["how-own-button", "button-nothing", "button"]
+
+[[part]]
+name = "potentiometer"
+also = "pot|knob|variable resistor|trimmer|10k potentiometer|slide potentiometer"
+legs = [
+    "middle leg: ANALOG",
+    "one outer leg: 3V3",
+    "other outer leg: GND",
+]
+say = "If the number runs the wrong way round, swap the two outer legs. Never give it 5 volts, for the middle leg gives back as much as the outer one gets."
+kit = "Analog"
+lines = '''
+let mut knob = board.analog(ANALOG);
+loop {
+    // From 0 to 1000, and halfway is 500.
+    println!("knob={}", knob.kilo());
+    wait_ms(200);
+}
+'''
+lesson = "a-knob"
+see = ["how-read-knob"]
+
+[[part]]
+name = "joystick"
+also = "ky 023|thumbstick|analog joystick|joystick module"
+legs = [
+    "VRx: ANALOG",
+    "VRy: ANALOG_B",
+    "SW: PIN_A",
+    "+5V: 3V3",
+    "GND: GND",
+]
+say = "The print says 5 volts, but give it 3.3: it gives back as much as it gets, and 5 would be too much for the pins. At rest both numbers are about half of the scale. Pressing it closes SW to ground."
+lines = '''
+let mut across = board.analog(ANALOG);
+let mut along = board.analog(ANALOG_B);
+let press = board.input_pullup(PIN_A);
+loop {
+    // Both are about 500 in the middle.
+    println!("x={} y={}", across.kilo(), along.kilo());
+    if press.is_low() {
+        println!("pressed");
+    }
+    wait_ms(100);
+}
+'''
+lesson = "a-joystick"
+see = ["how-read-knob"]
+
+[[part]]
+name = "rotary encoder"
+also = "ky 040|encoder|encoder knob"
+legs = [
+    "CLK: PIN_A",
+    "DT: PIN_B",
+    "SW: PIN_C",
+    "+: 3V3",
+    "GND: GND",
+]
+say = "If it counts the wrong way round, swap CLK and DT. SW is a button under the knob, and closes to ground when you press it."
+kit = "RotaryEncoder"
+lines = '''
+let mut knob = RotaryEncoder::new(PIN_A, PIN_B);
+let mut push = Button::at(PIN_C);
+loop {
+    if knob.poll() != 0 {
+        println!("at {}", knob.position());
+    }
+    if push.was_pressed() {
+        println!("pressed");
+    }
+    wait_ms(1);  // look often, so that no click is missed
+}
+'''
+lesson = "a-rotary-encoder"
+see = ["debounce"]
+
+[[part]]
+name = "keypad"
+also = "4x4 keypad|matrix keypad|membrane keypad|keypad 4x4|3x4 keypad|numeric keypad"
+legs = [
+    "row 1: PIN_A",
+    "row 2: PIN_B",
+    "row 3: PIN_C",
+    "row 4: PIN_D",
+    "column 1: SCK",
+    "column 2: MOSI",
+    "column 3: MISO",
+    "column 4: CS",
+]
+say = "The eight wires have no names. With the keys towards you and the cable down, the four at the left are the rows from the top, and the four at the right the columns. If the letters come out mixed, turn the plug round."
+kit = "Keypad"
+lines = '''
+let mut keys = Keypad::new([PIN_A, PIN_B, PIN_C, PIN_D], [SCK, MOSI, MISO, CS]);
+loop {
+    println!("key {}", keys.wait_for_key());
+}
+'''
+lesson = "a-keypad"
+see = ["keypad-wiring", "keypad", "door-code"]
+
+[[part]]
+name = "IR receiver"
+also = "ir remote|infrared receiver|vs1838b|vs1838|tsop|tsop38238|tsop1838|ir remote receiver|ky 022|infrared remote"
+legs = [
+    "OUT: PIN_A",
+    "GND: GND",
+    "VCC: 3V3",
+]
+say = "Seen from the front, with the bulge towards you and the legs down, they are output, ground and plus. On a small board go by the print: S is the output. Any small remote from a kit works with it."
+kit = "IrRemote"
+lines = '''
+let mut remote = IrRemote::new(PIN_A);
+loop {
+    if let Some(code) = remote.code(1000) {
+        println!("button {}", code.command);
+    }
+}
+'''
+lesson = "an-infrared-remote"
+see = ["ir-remote"]
+
+[[part]]
+name = "LED"
+also = "external led|led with resistor|5mm led|single led|led light"
+legs = [
+    "long leg: PIN_A, through 220 to 1,000 ohms",
+    "short leg: GND",
+]
+say = "The longer leg is the plus side. The resistor may stand on either side of the LED, but never leave it out. If it stays dark, turn the LED round: that harms nothing."
+kit = "Light"
+lines = '''
+let mut lamp = Light::at(PIN_A);
+loop {
+    lamp.toggle();
+    wait_ms(500);
+}
+'''
+lesson = "an-led-of-your-own"
+see = ["how-own-led", "led-why-resistor", "which-pin"]
+
+[[part]]
+name = "RGB LED"
+also = "rgb light|common cathode led|common anode led"
+legs = [
+    "red leg: PIN_A, through 220 ohms",
+    "green leg: PIN_B, through 220 ohms",
+    "blue leg: PIN_C, through 220 ohms",
+    "longest leg: GND",
+]
+say = "Each color is an LED of its own, with a resistor of its own. On the other kind, called common anode, the longest leg goes to 3.3 volts, and then a low pin switches the color on."
+lines = '''
+let mut red = board.output(PIN_A);
+let mut green = board.output(PIN_B);
+let mut blue = board.output(PIN_C);
+loop {
+    // Red, green, blue, yellow and white.
+    for [r, g, b] in [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 1, 1]] {
+        red.set(r == 1);
+        green.set(g == 1);
+        blue.set(b == 1);
+        wait_ms(700);
+    }
+}
+'''
+lesson = "an-rgb-led"
+see = ["how-color", "led-why-resistor"]
+
+[[part]]
+name = "WS2812 strip"
+also = "ws2812|ws2812b|neopixel|neopixels|neopixel strip|neopixel ring|led strip|addressable led strip|sk6812|rgb led strip|ws2811"
+legs = [
+    "DIN: PIN_A, through 330 ohms",
+    "5V: 5V, for up to ten lights",
+    "GND: GND",
+]
+say = "Follow the arrows on the strip: the data go in at DIN. Each light can take 60 milliamps, so more than about ten want a supply of 5 volts of their own, with its ground joined to that of the board."
+crate = "smart-leds"
+see = ["strip-wiring", "many-leds", "neopixel"]
+
+[[part]]
+name = "12 volt LED strip"
+also = "12v led strip|led strip 12v|12v rgb strip|5050 led strip|5050 strip|analog led strip"
+legs = [
+    "+12V: to the plus of a 12 volt supply",
+    "R, G and B: each to the drain of a MOSFET of its own",
+    "gate for red: PIN_A",
+    "gate for green: PIN_B",
+    "gate for blue: PIN_C",
+    "sources: GND, with the minus of the supply",
+]
+say = "The strip takes amps, so three logic level MOSFETs switch it, one for each color. The pins only tell them. Never let the 12 volts touch the board."
+lines = '''
+let mut red = board.output(PIN_A);
+let mut green = board.output(PIN_B);
+let mut blue = board.output(PIN_C);
+loop {
+    // Red, green, blue, yellow and white.
+    for [r, g, b] in [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 1, 1]] {
+        red.set(r == 1);
+        green.set(g == 1);
+        blue.set(b == 1);
+        wait_ms(700);
+    }
+}
+'''
+lesson = "fading-an-led"
+see = ["switch-choice", "power-12v"]
+
+[[part]]
+name = "buzzer"
+also = "piezo buzzer|piezo|passive buzzer|active buzzer|ky 006|ky 012|beeper"
+legs = [
+    "+: PIN_A",
+    "-: GND",
+]
+say = "A passive one plays any tone, but only when the pin switches on and off quickly. An active one sounds by itself as soon as it has a voltage, always with the same tone. One with three legs wants 3.3 volts besides."
+kit = "Buzzer"
+lines = '''
+let mut buzzer = Buzzer::new(PIN_A);
+// Each note, and how long it lasts.
+for (pitch, length) in [(262, 200), (330, 200), (392, 400)] {
+    buzzer.tone(pitch, length);
+    wait_ms(40);
+}
+'''
+lesson = "a-buzzer"
+see = ["buzzer-kinds", "buzzer-wiring"]
+
+[[part]]
+name = "speaker"
+also = "loudspeaker|8 ohm speaker|small speaker"
+legs = [
+    "speaker: to an amplifier, never to a pin",
+]
+say = "A speaker of 8 ohms would take ten times what a pin can give, so put an amplifier between them. For single tones a passive buzzer does it. For music take a MAX98357, or a DFPlayer that reads a memory card."
+lesson = "a-buzzer"
+see = ["i2s-sound", "buzzer-kinds"]
+
+[[part]]
+name = "MAX98357"
+also = "max98357a|i2s amplifier|i2s dac|audio amplifier"
+legs = [
+    "VIN: 5V",
+    "GND: GND",
+    "BCLK: PIN_A",
+    "LRC: PIN_B",
+    "DIN: PIN_C",
+    "GAIN: free",
+    "SD: free",
+]
+say = "It takes the sound as numbers over I2S and drives a small speaker by itself. The speaker goes to its two screws, and neither of them is ground."
+lesson = "lab-i2s-signals"
+see = ["i2s-sound"]
+
+[[part]]
+name = "INMP441"
+also = "i2s microphone|digital microphone"
+legs = [
+    "VDD: 3V3",
+    "GND: GND",
+    "SCK: PIN_A",
+    "WS: PIN_B",
+    "SD: PIN_C",
+    "L/R: GND",
+]
+say = "It gives the sound as numbers over I2S. With L/R at ground it speaks in the left half of the signal. 3.3 volts only, and keep the wires short."
+lesson = "lab-i2s-signals"
+see = ["microphone", "i2s-sound"]
+
+[[part]]
+name = "microphone"
+also = "max9814|max4466|microphone module|analog microphone|mic|microphone max9814"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "OUT: ANALOG",
+]
+say = "In silence its output rests near the middle, and swings around that when there is sound. So take many readings quickly and look at how far the highest is from the lowest. That is how loud it is."
+lines = '''
+let mut microphone = board.analog(ANALOG);
+loop {
+    // How far it swings in a twentieth of a second is how loud it is.
+    let (mut least, mut most) = (u32::MAX, 0);
+    let begin = milsec();
+    while milsec() - begin < 50 {
+        let now = microphone.milVolts();
+        least = least.min(now);
+        most = most.max(now);
+    }
+    println!("loud={}", most - least);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["microphone", "adc-speed"]
+
+[[part]]
+name = "DFPlayer Mini"
+also = "dfplayer|df player|mp3 module|mp3 player"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "RX: TX, through 1,000 ohms",
+    "TX: RX",
+    "SPK_1 and SPK_2: to a small speaker of up to 3 watts",
+]
+say = "The songs go onto a memory card, as 0001.mp3 and so on, in a folder with the name mp3. The resistor keeps a hum out of the speaker. It listens at 9,600 baud."
+crate = "dfplayer-async"
+lesson = "question-and-answer"
+see = ["uart", "i2s-sound"]
+
+[[part]]
+name = "laser module"
+also = "laser|ky 008|laser diode|laser pointer"
+legs = [
+    "S: PIN_A",
+    "-: GND",
+    "middle leg: free",
+]
+say = "It takes about 30 milliamps, so it may hang on the pin. Never look into it, and never point it at anybody: it burns an eye faster than the eye can blink."
+lines = '''
+let mut laser = board.output(PIN_A);
+loop {
+    laser.high();
+    wait_ms(500);
+    laser.low();
+    wait_ms(500);
+}
+'''
+lesson = "an-led-of-your-own"
+see = ["output-current"]
+
+[[part]]
+name = "OLED display"
+also = "oled|oled ssd1306|ssd1306|ssd1306 oled|sh1106|oled screen|i2c oled"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SCL: SCL",
+    "SDA: SDA",
+]
+say = "Read the print, for some have VCC and GND the other way round. Nearly all answer at 0x3C. If it shows only dots like snow, it may be one with an SH1106, which wants another library."
+kit = "Oled"
+lines = '''
+use core::fmt::Write;  // for write!, which puts a number into the text
+let bus = board.i2c(SDA, SCL);
+let Some(mut screen) = Oled::new(&bus) else {
+    println!("nothing answers at 0x3C. Try Oled::at(&bus, 0x3D)");
+    loop {
+        wait_ms(1000);
+    }
+};
+screen.print("Hello!");
+let mut seconds = 0;
+loop {
+    screen.go_to(0, 2);
+    let _ = write!(screen, "{} s", seconds);
+    seconds += 1;
+    wait_ms(1000);
+}
+'''
+lesson = "an-oled-display"
+see = ["oled-nothing", "how-screen"]
+
+[[part]]
+name = "LCD 1602"
+also = "lcd|lcd1602|lcd 1602 i2c|1602 lcd|16x2 lcd|lcd 16x2|20x4 lcd|i2c lcd|lcd i2c|character lcd|lcd display|lcd screen|hd44780"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "SDA: SDA, through a level shifter",
+    "SCL: SCL, through a level shifter",
+]
+say = "Its small board pulls the two bus wires up to 5 volts, which is more than the pins are made for. So put a level shifter between them, or take the two small resistors off that board. If it lights and shows nothing, turn the blue screw at the back."
+kit = "Lcd"
+lines = '''
+use core::fmt::Write;  // for write!, which puts a number into the text
+let bus = board.i2c(SDA, SCL);
+let Some(mut screen) = Lcd::new(&bus) else {
+    println!("nothing answers at 0x27. Try Lcd::at(&bus, 0x3F)");
+    loop {
+        wait_ms(1000);
+    }
+};
+screen.print("Hello!");
+let mut seconds = 0;
+loop {
+    screen.go_to(0, 1);
+    let _ = write!(screen, "{} s", seconds);
+    seconds += 1;
+    wait_ms(1000);
+}
+'''
+lesson = "a-character-lcd"
+see = ["lcd-contrast", "levels"]
+
+[[part]]
+name = "TFT display"
+also = "tft|st7735|st7735 tft|st7789|st7789 tft|ili9341|ili9341 tft|gc9a01|tft lcd|spi display|color display|tft screen"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SCL or SCK: SCK",
+    "SDA or MOSI: MOSI",
+    "CS: CS",
+    "DC: PIN_B",
+    "RES: PIN_A",
+    "BLK or LED: 3V3",
+]
+say = "Many have SCL and SDA printed on them, and it is SPI all the same: SCL is the clock and SDA the data. If it stays white, look at RES and DC. If it stays black, look at BLK first, for that is its light."
+crate = "mipidsi"
+lesson = "spi"
+see = ["which-screen", "blank-screen"]
+
+[[part]]
+name = "e-paper display"
+also = "e paper|epaper|e ink|eink|e ink display|epaper display|waveshare e paper"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "DIN: MOSI",
+    "CLK: SCK",
+    "CS: CS",
+    "DC: PIN_B",
+    "RST: PIN_A",
+    "BUSY: PIN_C",
+]
+say = "It takes some seconds to draw a page, and then keeps it without any power. BUSY tells you when it has finished: wait for that before you send the next one."
+crate = "epd-waveshare"
+lesson = "lab-epaper"
+see = ["which-screen"]
+
+[[part]]
+name = "TM1637"
+also = "tm 1637|4 digit display|four digit display|4 digit 7 segment|7 segment module"
+legs = [
+    "CLK: PIN_A",
+    "DIO: PIN_B",
+    "VCC: 3V3",
+    "GND: GND",
+]
+say = "Two pins do for all four digits. With 5 volts it is brighter, but then its two signals go up to 5 volts as well, so stay with 3.3."
+kit = "Tm1637"
+lines = '''
+let mut display = Tm1637::new(PIN_A, PIN_B);
+let mut count = 0;
+loop {
+    display.show_number(count);
+    count += 1;
+    wait_ms(1000);
+}
+'''
+lesson = "a-four-digit-display"
+see = ["tm1637"]
+
+[[part]]
+name = "7 segment display"
+also = "seven segment display|7 segment|seven segment|7seg|single digit display"
+legs = [
+    "a: PIN_A, through 330 ohms",
+    "b: PIN_B, through 330 ohms",
+    "c: PIN_C, through 330 ohms",
+    "d: PIN_D, through 330 ohms",
+    "e: SCK, through 330 ohms",
+    "f: MOSI, through 330 ohms",
+    "g: MISO, through 330 ohms",
+    "dot: CS, through 330 ohms",
+    "common leg: GND, or 3V3 on the other kind",
+]
+say = "A bare digit is eight LEDs with one leg in common, so it takes eight pins and eight resistors. A shift register does it with three pins, and a module with a TM1637 shows four digits with two."
+lines = '''
+// One bit for each stroke, from a to g. For a display with a common plus, turn them round with !shape.
+const DIGITS: [u8; 10] = [0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F];
+let mut strokes = [PIN_A, PIN_B, PIN_C, PIN_D, SCK, MOSI, MISO, CS].map(|number| board.output(number));
+loop {
+    for shape in DIGITS {
+        for (at, stroke) in strokes.iter_mut().enumerate() {
+            stroke.set(shape >> at & 1 == 1);
+        }
+        wait_ms(1000);
+    }
+}
+'''
+lesson = "a-shift-register"
+see = ["shift-register", "big-digits"]
+
+[[part]]
+name = "LED matrix"
+also = "max7219|8x8 led matrix|led matrix 8x8|dot matrix|8x8 matrix|max7219 matrix"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "DIN: PIN_A",
+    "CLK: PIN_B",
+    "CS: PIN_C",
+]
+say = "The data go in at the side where DIN is printed, and out at DOUT to the next one. It wants 5 volts. If it shows nonsense, a level shifter makes the signals of the pins high enough for it."
+kit = "Max7219"
+lines = '''
+// One bit for each light, row by row.
+const HEART: [u8; 8] = [0x00, 0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18];
+let mut lights = Max7219::new(PIN_A, PIN_B, PIN_C);
+lights.brightness(2);
+loop {
+    lights.show(HEART);
+    wait_ms(700);
+    lights.clear();
+    wait_ms(300);
+}
+'''
+lesson = "an-led-matrix"
+see = ["max7219", "levels"]
+
+[[part]]
+name = "servo"
+also = "servo motor|sg90|sg90 servo|mg90s|mg995|mg996r|micro servo"
+legs = [
+    "brown or black: GND",
+    "red: 5V",
+    "orange, yellow or white: PIN_A",
+]
+say = "One small servo may run from the 5 volts of the board. A larger one, or more than one, needs a supply of its own, with its ground joined to that of the board. Never feed it from a pin or from 3.3 volts."
+kit = "Servo"
+lines = '''
+let mut servo = Servo::new(PIN_A);
+loop {
+    for angle in [0, 45, 90, 135, 180, 90] {
+        servo.turn_to(angle, 600);
+    }
+}
+'''
+lesson = "a-servo"
+see = ["servo", "motor-upsets", "wire-colors", "how-servo-sweep"]
+
+[[part]]
+name = "stepper motor"
+also = "stepper|28byj 48|28byj 48 stepper|28byj|uln2003|uln2003 driver|step motor"
+legs = [
+    "IN1: PIN_A",
+    "IN2: PIN_B",
+    "IN3: PIN_C",
+    "IN4: PIN_D",
+    "+: 5V, better from a supply of its own",
+    "-: GND",
+]
+say = "The motor plugs into the small board with the ULN2003, which does what a pin cannot. Switch all four wires off when it stands still, or it gets hot. If it only hums, two of the four are swapped."
+kit = "Stepper"
+lines = '''
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+loop {
+    motor.turn(90);
+    wait_ms(500);
+    motor.turn(-90);
+    motor.release();  // off, so that it stays cool
+    wait_ms(1500);
+}
+'''
+lesson = "a-stepper-motor"
+see = ["stepper"]
+
+[[part]]
+name = "A4988"
+also = "a4988 driver|a4988 stepper driver|drv8825|nema 17|nema17|nema 17 stepper"
+legs = [
+    "STEP: PIN_A",
+    "DIR: PIN_B",
+    "VDD: 3V3",
+    "GND: GND",
+    "RESET: to SLEEP, joined",
+    "VMOT: to 8 to 35 volts, with 100 microfarads across it",
+    "1A, 1B, 2A, 2B: to the two coils of the motor",
+]
+say = "The large capacitor goes right beside the driver, or the jolt when you plug in the supply kills it. Set the current with the small screw first, and never pull the motor off while there is power. A DRV8825 is wired the same way and has no VDD."
+lines = '''
+let mut step = board.output(PIN_A);
+let mut direction = board.output(PIN_B);
+loop {
+    // 200 steps are one turn of a NEMA 17.
+    for _ in 0..200 {
+        step.high();
+        wait_us(5);
+        step.low();
+        wait_us(2000);  // less is faster, until it only hums
+    }
+    direction.toggle();
+    wait_ms(500);
+}
+'''
+lesson = "a-stepper-motor"
+see = ["stepper", "power-12v"]
+
+[[part]]
+name = "L298N"
+also = "l298|motor driver|h bridge|dual h bridge|l298n motor driver"
+legs = [
+    "IN1: PIN_A",
+    "IN2: PIN_B",
+    "ENA: free, with its jumper on",
+    "GND: GND, with the minus of the motor supply",
+    "12V: to the plus of the motor supply, 7 to 12 volts",
+    "OUT1 and OUT2: to the motor",
+]
+say = "The three grounds belong together: the supply, the driver and your board. One pin high and the other low turns the motor, swapped they turn it the other way, and both low let it stop. This old driver keeps about 2 volts for itself."
+lines = '''
+let mut one = board.output(PIN_A);
+let mut two = board.output(PIN_B);
+loop {
+    one.high();  // forwards
+    wait_ms(2000);
+    one.low();  // stop, before it turns round
+    wait_ms(1000);
+    two.high();  // backwards
+    wait_ms(2000);
+    two.low();
+    wait_ms(1000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["motor", "motor-speed"]
+
+[[part]]
+name = "DRV8833"
+also = "drv 8833"
+legs = [
+    "IN1: PIN_A",
+    "IN2: PIN_B",
+    "EEP: 3V3",
+    "VM: to the plus of the motor supply, 2.7 to 10.8 volts",
+    "GND: GND, with the minus of the motor supply",
+    "OUT1 and OUT2: to the motor",
+]
+say = "EEP, also printed SLP, has to be high, or the driver sleeps and nothing moves. It is made for small motors of up to about 1.5 amps, and loses hardly any voltage."
+lines = '''
+let mut one = board.output(PIN_A);
+let mut two = board.output(PIN_B);
+loop {
+    one.high();  // forwards
+    wait_ms(2000);
+    one.low();  // stop, before it turns round
+    wait_ms(1000);
+    two.high();  // backwards
+    wait_ms(2000);
+    two.low();
+    wait_ms(1000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["motor", "motor-speed"]
+
+[[part]]
+name = "TB6612"
+also = "tb6612fng|tb 6612"
+legs = [
+    "AIN1: PIN_A",
+    "AIN2: PIN_B",
+    "PWMA: 3V3, or PIN_C for the speed",
+    "STBY: 3V3",
+    "VCC: 3V3",
+    "VM: to the plus of the motor supply, up to 13.5 volts",
+    "GND: GND, with the minus of the motor supply",
+    "AO1 and AO2: to the motor",
+]
+say = "STBY has to be high, or nothing moves. VCC feeds the chip and VM the motor: these are two different voltages. It carries a little over 1 amp for each of two motors."
+lines = '''
+let mut one = board.output(PIN_A);
+let mut two = board.output(PIN_B);
+loop {
+    one.high();  // forwards
+    wait_ms(2000);
+    one.low();  // stop, before it turns round
+    wait_ms(1000);
+    two.high();  // backwards
+    wait_ms(2000);
+    two.low();
+    wait_ms(1000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["motor", "motor-speed"]
+
+[[part]]
+name = "BTS7960"
+also = "ibt 2|ibt2|bts 7960|43a motor driver"
+legs = [
+    "RPWM: PIN_A",
+    "LPWM: PIN_B",
+    "R_EN: 3V3",
+    "L_EN: 3V3",
+    "VCC: 3V3",
+    "GND: GND",
+    "B+ and B-: to the motor supply, 6 to 27 volts",
+    "M+ and M-: to the motor",
+]
+say = "VCC is meant for 5 volts, but then the board may not see the 3.3 volts of your pins as high. So give it 3.3. RPWM turns the motor one way and LPWM the other, and never both at once."
+lines = '''
+let mut one = board.output(PIN_A);
+let mut two = board.output(PIN_B);
+loop {
+    one.high();  // forwards
+    wait_ms(2000);
+    one.low();  // stop, before it turns round
+    wait_ms(1000);
+    two.high();  // backwards
+    wait_ms(2000);
+    two.low();
+    wait_ms(1000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["motor", "motor-speed"]
+
+[[part]]
+name = "DC motor"
+also = "motor|small motor|toy motor|dc fan|fan|cooling fan"
+legs = [
+    "gate of a MOSFET: PIN_A, with 10,000 ohms to GND",
+    "source: GND, with the minus of the motor supply",
+    "drain: to the minus of the motor",
+    "plus of the motor: to the plus of its supply",
+    "diode: across the motor, its ring to the plus",
+]
+say = "Never to a pin: a motor takes many times what a pin can give. For one direction a logic level MOSFET does it, such as the IRLZ44N, with a diode across the motor. To turn it both ways take a driver such as the DRV8833."
+lines = '''
+let mut motor = board.output(PIN_A);
+loop {
+    motor.high();
+    wait_ms(2000);
+    motor.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["motor", "flyback", "motor-speed"]
+
+[[part]]
+name = "water pump"
+also = "pump|submersible pump|mini water pump|dc pump|peristaltic pump|air pump|small pump|5v pump|12v pump"
+legs = [
+    "relay IN: PIN_A",
+    "relay VCC: 5V",
+    "relay GND: GND",
+    "relay COM: to the plus of the pump supply",
+    "relay NO: to the plus of the pump",
+    "minus of the pump: to the minus of its supply",
+]
+say = "A pump is a motor, so no pin feeds it: a relay or a MOSFET switches it, and it has a supply of its own. Let it run under water only, for dry it breaks within minutes. Put the end of the hose higher than the tank, or the water goes on by itself when the pump has stopped."
+lines = '''
+let mut pump = board.output(PIN_A);
+loop {
+    // Many relay boards switch on when IN is low. If yours does, swap the two.
+    pump.high();
+    wait_ms(2000);
+    pump.low();
+    wait_ms(10_000);
+}
+'''
+lesson = "a-relay"
+see = ["pump", "pump-silent", "how-water-when-dry", "how-switch-on"]
+
+[[part]]
+name = "brushless motor"
+also = "esc|bldc|bldc motor|esc and brushless motor|brushless esc|drone motor"
+legs = [
+    "signal wire: PIN_A",
+    "ground wire: GND",
+    "red wire: free, while the board runs from USB",
+    "two thick wires: to the battery",
+    "three wires: to the motor",
+]
+say = "Take the propeller off while you try. An ESC is told like a servo: a pulse of 1 millisecond is stop, and 2 is full speed. Give it stop for two seconds after power on, or it does not start. Swap any two of the three motor wires to turn it the other way."
+lines = '''
+// Take the propeller off first.
+let mut motor = Servo::new(PIN_A);
+motor.pulses(1000, 2000);
+motor.turn_to(0, 3000);  // the lowest pulse for 3 seconds wakes it
+motor.turn_to(30, 3000);  // slowly
+motor.turn_to(0, 1000);
+'''
+lesson = "a-servo"
+see = ["servo", "motor-upsets"]
+
+[[part]]
+name = "relay module"
+also = "relay|5v relay|relay board|2 channel relay|4 channel relay|relay switch"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "IN: PIN_A",
+    "COM and NO: into one wire of what you switch",
+]
+say = "Many modules switch on when IN is low, so if yours works the wrong way round, swap high and low. Between COM and NO the thing runs only while the relay is on. Begin with a battery and a lamp. The wall socket is for somebody who was trained for it."
+lines = '''
+let mut relay = board.output(PIN_A);
+loop {
+    // Many modules switch on when IN is low. If yours does, swap the two.
+    relay.high();
+    wait_ms(2000);
+    relay.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-relay"
+see = ["relay-wiring", "relay-silent"]
+
+[[part]]
+name = "solid state relay"
+also = "ssr|ssr 25da|ssr relay"
+legs = [
+    "+ of the input: PIN_A",
+    "- of the input: GND",
+    "load side: into one wire of what you switch",
+]
+say = "Its input wants 3 volts and some milliamps, so a pin can drive it, and it makes no click. Most are made for mains, which is for somebody who was trained for it. It gets warm, so it belongs on a piece of metal."
+lines = '''
+let mut relay = board.output(PIN_A);
+loop {
+    relay.high();
+    wait_ms(2000);
+    relay.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-relay"
+see = ["switch-choice", "safe-to-touch"]
+
+[[part]]
+name = "MOSFET"
+also = "irlz44n|irf520|irf520 module|mosfet module|irf540|aod4184|logic level mosfet|n channel mosfet"
+legs = [
+    "gate or SIG: PIN_A",
+    "source or GND: GND, with the minus of the supply",
+    "drain or V-: to the minus of what you switch",
+    "plus of it: to the plus of its supply",
+]
+say = "The IRF520, which many kits have, wants 10 volts at its gate and opens only halfway at 3.3. Take a logic level one such as the IRLZ44N. For a motor or a coil put a diode across it, with its ring to the plus."
+lines = '''
+let mut load = board.output(PIN_A);
+loop {
+    load.high();
+    wait_ms(2000);
+    load.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["transistor", "switch-choice", "gate-resistor"]
+
+[[part]]
+name = "transistor"
+also = "npn transistor|2n2222|bc547|s8050|bjt|2n3904|npn"
+legs = [
+    "base: PIN_A, through 1,000 ohms",
+    "emitter: GND, with the minus of the supply",
+    "collector: to the minus of what you switch",
+    "plus of it: to the plus of its supply",
+]
+say = "The order of the legs differs from type to type, so look it up by the name on it. It is right for small loads. For a relay coil or a motor put a diode across it, with its ring to the plus."
+lines = '''
+let mut load = board.output(PIN_A);
+loop {
+    load.high();
+    wait_ms(2000);
+    load.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["transistor", "flyback"]
+
+[[part]]
+name = "optocoupler"
+also = "pc817|pc817 optocoupler|opto isolator|optoisolator|4n35"
+legs = [
+    "leg 1, with the dot: PIN_A, through 330 ohms",
+    "leg 2: GND",
+    "leg 4: to the signal of the other side, with a resistor to its plus",
+    "leg 3: to the ground of the other side",
+]
+say = "When the pin is high, a light inside is on, and leg 4 is pulled to leg 3. Do not join the two grounds: keeping them apart is what it is for."
+lines = '''
+let mut signal = board.output(PIN_A);
+loop {
+    signal.high();
+    wait_ms(2000);
+    signal.low();
+    wait_ms(2000);
+}
+'''
+lesson = "a-relay"
+see = ["levels"]
+
+[[part]]
+name = "solenoid lock"
+also = "solenoid|electric lock|solenoid door lock|solenoid valve|electromagnet|water valve|magnetic lock"
+legs = [
+    "one wire: to the plus of its own supply, mostly 12 volts",
+    "other wire: to the drain of a MOSFET",
+    "gate of the MOSFET: PIN_A",
+    "source: GND, with the minus of the supply",
+    "diode: across the coil, its ring to the plus",
+]
+say = "It is a coil and takes about an amp. So it has a supply of its own, a logic level MOSFET or a relay to switch it, and a diode against its kick. Keep it on only for a moment, for most locks get hot quickly."
+lines = '''
+let mut lock = board.output(PIN_A);
+loop {
+    if board.button.was_pressed() {
+        lock.high();
+        wait_ms(1000);  // no longer than it needs, for the coil gets hot
+        lock.low();
+    }
+    wait_ms(20);
+}
+'''
+lesson = "a-relay"
+see = ["solenoid-lock", "flyback", "door-code"]
+
+[[part]]
+name = "heating pad"
+also = "heater|heat pad|heating element|peltier|tec1 12706|peltier module|peltier cooler"
+legs = [
+    "one wire: to the plus of its own supply",
+    "other wire: to the drain of a MOSFET",
+    "gate of the MOSFET: PIN_A, with 10,000 ohms to GND",
+    "source: GND, with the minus of the supply",
+]
+say = "It takes amps, so it has a strong supply of its own and a logic level MOSFET. A Peltier destroys itself within a minute without a heat sink on its hot side. Put a thermal fuse on whatever heats: a program that hangs must not start a fire."
+lines = '''
+let mut heater = board.output(PIN_A);
+loop {
+    // On for 3 of 10 seconds is about a third of its heat. Do not leave it alone.
+    heater.high();
+    wait_ms(3000);
+    heater.low();
+    wait_ms(7000);
+}
+'''
+lesson = "a-dc-motor"
+see = ["hold-temperature", "switch-choice"]
+
+[[part]]
+name = "mist maker"
+also = "ultrasonic mist maker|atomizer|humidifier|humidifier module|piezo mist maker"
+legs = [
+    "5V of its board: to 5 volts, through a relay or a MOSFET",
+    "gate or IN: PIN_A",
+    "GND: GND",
+]
+say = "Its small board drives the disc, and you switch the 5 volts of that board. The disc needs water on its one side, or it breaks within seconds."
+lines = '''
+let mut mist = board.output(PIN_A);
+loop {
+    mist.high();
+    wait_ms(5000);
+    mist.low();
+    wait_ms(10_000);
+}
+'''
+lesson = "a-relay"
+see = ["switch-choice"]
+
+[[part]]
+name = "SD card module"
+also = "sd card|micro sd|micro sd card|microsd|sd module|sd card reader|micro sd card module|memory card"
+legs = [
+    "VCC: 5V, or 3V3 on one without a regulator",
+    "GND: GND",
+    "CS: CS",
+    "SCK: SCK",
+    "MOSI: MOSI",
+    "MISO: MISO",
+]
+say = "One with a small chip and a regulator on it wants 5 volts, and a plain one 3.3. Format the card as FAT32, so take one of 32 gigabytes at the most. Keep the wires short."
+crate = "embedded-sdmmc"
+lesson = "lab-sd-card"
+see = ["sd-card", "sd-fails"]
+
+[[part]]
+name = "DS3231"
+also = "rtc module|rtc|real time clock|clock module|ds3231 rtc|zs 042"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "A coin cell keeps its time while the board is off. Stay with 3.3 volts: from 5, the blue board tries to charge the cell, and a CR2032 must not be charged. Set the time once, and it is wrong by a minute a year at the most."
+kit = "Ds3231"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut clock = Ds3231::new(&bus);
+// Take the two strokes away for one upload, with the time it is now, and then put them back.
+// clock.set_time(9, 30, 0);
+loop {
+    match (clock.date(), clock.time()) {
+        (Some(date), Some(time)) => println!("{} {}", date, time),
+        _ => println!("the clock does not answer"),
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-real-time-clock"
+see = ["rtc", "set-the-clock", "rtc-steps"]
+
+[[part]]
+name = "ADS1115"
+also = "ads1015|ads 1115|i2c adc|external adc"
+legs = [
+    "VDD: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "ADDR: GND",
+    "A0 to A3: to what you measure, 0 to 3.3 volts",
+]
+say = "With ADDR at ground it answers at 0x48. What you measure must never be higher than its own supply, so no more than 3.3 volts."
+kit = "Ads1115"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut converter = Ads1115::new(&bus);
+loop {
+    for input in 0..4 {
+        if let Some(millivolts) = converter.milVolts(input) {
+            println!("A{}: {} mV", input, millivolts);
+        }
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "a-finer-converter"
+see = ["adc-resolution"]
+
+[[part]]
+name = "MCP3008"
+also = "mcp3208|spi adc|mcp 3008"
+legs = [
+    "VDD: 3V3",
+    "VREF: 3V3",
+    "AGND: GND",
+    "DGND: GND",
+    "CLK: SCK",
+    "DOUT: MISO",
+    "DIN: MOSI",
+    "CS: CS",
+    "CH0 to CH7: to what you measure, 0 to 3.3 volts",
+]
+say = "It measures eight voltages and gives each as a number from 0 to 1023. With the notch at the top, CH0 is the first leg at the left."
+lines = '''
+let mut clock = board.output(SCK);
+let mut to_chip = board.output(MOSI);
+let mut select = board.output(CS);
+let from_chip = board.input(MISO);
+let channel = 0;
+loop {
+    select.high();
+    wait_us(5);
+    select.low();
+    // The question goes out bit by bit, and its answer is the last ten that come in.
+    let question = 0x18000 | channel << 12;
+    let mut answer = 0u32;
+    for bit in (0..24).rev() {
+        to_chip.set(question >> bit & 1 == 1);
+        clock.high();
+        wait_us(1);
+        answer = answer << 1 | from_chip.is_high() as u32;
+        clock.low();
+        wait_us(1);
+    }
+    println!("{} mV", (answer & 1023) * 3300 / 1023);
+    wait_ms(500);
+}
+'''
+crate = "mcp3008"
+lesson = "spi"
+see = ["use-spi", "adc-bits"]
+
+[[part]]
+name = "shift register"
+also = "74hc595|74hc 595|595|hc595|sn74hc595"
+legs = [
+    "SER, leg 14: PIN_A",
+    "SRCLK, leg 11: PIN_B",
+    "RCLK, leg 12: PIN_C",
+    "VCC, leg 16: 3V3",
+    "SRCLR, leg 10: 3V3",
+    "GND, leg 8: GND",
+    "OE, leg 13: GND",
+]
+say = "With the notch at the top, leg 1 is the first at the left. Each of the eight outputs drives an LED through a resistor of its own. OE has to be at ground, or nothing lights."
+kit = "ShiftRegister"
+lines = '''
+let mut outputs = ShiftRegister::new(PIN_A, PIN_B, PIN_C);
+loop {
+    // One light runs from QA to QH.
+    for place in 0..8 {
+        outputs.write(1 << place);
+        wait_ms(100);
+    }
+}
+'''
+lesson = "a-shift-register"
+see = ["shift-register"]
+
+[[part]]
+name = "PCF8574"
+also = "pcf8574a|i2c expander|io expander|port expander|pcf 8574"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "A0, A1 and A2: GND",
+]
+say = "It answers at 0x20, and a PCF8574A at 0x38. Its outputs pull down strongly and up only weakly. So join an LED from 3.3 volts, through a resistor, to its pin: low switches it on."
+kit = "Pcf8574"
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let mut pins = Pcf8574::new(&bus);
+loop {
+    pins.write(0b1111_1110);  // P0 low, the others high
+    wait_ms(500);
+    pins.write(0b1111_1111);
+    wait_ms(500);
+}
+'''
+lesson = "more-pins"
+see = ["how-many-pins"]
+
+[[part]]
+name = "MCP23017"
+also = "mcp 23017"
+legs = [
+    "VDD: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "RESET: 3V3",
+    "A0, A1 and A2: GND",
+]
+say = "It gives sixteen more pins, and answers at 0x20 with its three address legs at ground. RESET has to be at 3.3 volts, or it stays silent."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x20, 0x00, 0x00);  // the eight pins of side A drive
+loop {
+    let _ = bus.set_register(0x20, 0x12, 0b0000_0001);  // GPA0 high, the others low
+    wait_ms(500);
+    let _ = bus.set_register(0x20, 0x12, 0);
+    wait_ms(500);
+}
+'''
+crate = "port-expander"
+lesson = "more-pins"
+see = ["how-many-pins", "i2c-scan"]
+
+[[part]]
+name = "multiplexer"
+also = "cd4051|cd4051 multiplexer|74hc4051|4051|cd74hc4067|74hc4067|analog multiplexer"
+legs = [
+    "A or S0: PIN_A",
+    "B or S1: PIN_B",
+    "C or S2: PIN_C",
+    "COM: ANALOG",
+    "VCC: 3V3",
+    "GND, VEE and INH: GND",
+    "X0 to X7: to your eight voltages",
+]
+say = "The three pins count from 0 to 7 and choose which of the eight voltages reaches the analog pin. After each change wait some microseconds before you measure. INH has to be at ground, or none gets through."
+lines = '''
+let mut choose = [PIN_A, PIN_B, PIN_C].map(|number| board.output(number));
+let mut common = board.analog(ANALOG);
+loop {
+    for channel in 0..8 {
+        for (at, pin) in choose.iter_mut().enumerate() {
+            pin.set(channel >> at & 1 == 1);
+        }
+        wait_us(50);
+        println!("X{}: {} mV", channel, common.milVolts());
+    }
+    wait_ms(1000);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["how-many-pins"]
+
+[[part]]
+name = "PCA9685"
+also = "servo driver|16 channel servo driver|pca 9685|pwm driver"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "V+: to 5 volts for the servos, from a supply of their own",
+]
+say = "VCC feeds the chip and V plus the servos: never join these two. It answers at 0x40 and drives sixteen servos, or sixteen lights. The grounds of the supply and of the board belong together."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let _ = bus.set_register(0x40, 0x00, 0x10);  // asleep, to set its beat
+let _ = bus.set_register(0x40, 0xFE, 121);  // 50 times a second
+let _ = bus.set_register(0x40, 0x00, 0x20);  // awake
+wait_ms(1);
+loop {
+    // Servo 0 begins at register 0x06, servo 1 at 0x0A, and so on.
+    for pulse_us in [1000u32, 1500, 2000] {
+        let [low, high] = ((pulse_us * 4096 / 20_000) as u16).to_le_bytes();
+        let _ = bus.write(0x40, &[0x06, 0, 0, low, high]);
+        wait_ms(1000);
+    }
+}
+'''
+crate = "pwm-pca9685"
+lesson = "a-servo"
+see = ["how-two-servos", "i2c-scan"]
+
+[[part]]
+name = "EEPROM module"
+also = "at24c32|at24c256|24c32|24c256|24lc256|eeprom chip|eeprom"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+    "WP: GND",
+]
+say = "A chip on its own answers at 0x50, and the one on the back of a clock module at 0x57. After each writing it needs five milliseconds before it answers again."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+// Two bytes for the place, and then what to keep. The one on a clock module answers at 0x57.
+let _ = bus.write(0x50, &[0x00, 0x00, 42]);
+wait_ms(10);  // it needs a moment to burn it in
+let mut kept = [0u8; 1];
+if bus.write_read(0x50, &[0x00, 0x00], &mut kept).is_ok() {
+    println!("it kept {}", kept[0]);
+}
+'''
+crate = "eeprom24x"
+example = "eeprom"
+lesson = "memory-that-survives"
+see = ["eeprom"]
+
+[[part]]
+name = "level shifter"
+also = "logic level converter|logic level shifter|level converter|bss138|bidirectional level shifter"
+legs = [
+    "LV: 3V3",
+    "HV: 5V",
+    "GND: GND, on both sides",
+    "LV1: to the pin of your board",
+    "HV1: to the part with 5 volts",
+]
+say = "The low side is your board, and the high side the part with 5 volts. Both sides need their voltage, and the grounds are joined. It works in both directions, so it is right for I2C as well."
+no_code = true
+lesson = "a-character-lcd"
+see = ["levels"]
+
+[[part]]
+name = "RC522"
+also = "mfrc522|rfid rc522|rc522 rfid|rfid reader|rfid|rfid module|rfid sensor"
+legs = [
+    "SDA: CS",
+    "SCK: SCK",
+    "MOSI: MOSI",
+    "MISO: MISO",
+    "RST: 3V3",
+    "3.3V: 3V3",
+    "GND: GND",
+    "IRQ: free",
+]
+say = "The pin marked SDA is the chip select here, though it has the name of an I2C wire. 3.3 volts only, for 5 destroys it. Solder the row of pins: one that is only pushed in is the usual reason that no card is found."
+crate = "mfrc522"
+example = "rfid"
+lesson = "an-rfid-reader"
+see = ["rc522", "rfid"]
+
+[[part]]
+name = "PN532"
+also = "nfc reader|nfc module|nfc|pn532 nfc"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "SDA: SDA",
+    "SCL: SCL",
+]
+say = "It can talk in three ways, and two tiny switches choose one. Set them for I2C as the print beside them shows, and take the power off and on again. Then it answers at 0x24."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+// Set its two small switches to I2C first.
+println!("it answers: {}", bus.is_there(0x24));
+'''
+crate = "pn532"
+lesson = "scanning-the-bus"
+see = ["rfid", "i2c-scan"]
+
+[[part]]
+name = "fingerprint sensor"
+also = "as608|r307|r305|fingerprint reader|fingerprint module|fpm10a"
+legs = [
+    "VCC: 3V3, or 5V for an R307",
+    "GND: GND",
+    "TX: RX",
+    "RX: TX",
+]
+say = "Go by the print or the datasheet and not by the colors of the wires, for they differ from maker to maker. What it sends goes to RX of your board. It speaks at 57,600 baud."
+lesson = "question-and-answer"
+see = ["fingerprint"]
+
+[[part]]
+name = "GPS module"
+also = "gps|neo 6m|neo6m|gps neo 6m|neo 7m|neo m8n|ublox|gps receiver"
+legs = [
+    "TX: RX",
+    "RX: free",
+    "VCC: 3V3",
+    "GND: GND",
+]
+say = "Put it at a window or outside. The first time it takes some minutes until it knows where it is, and then its small light blinks. It sends lines of text all the time, at 9,600 baud."
+crate = "nmea"
+example = "gps"
+lesson = "a-gps-module"
+see = ["gps"]
+
+[[part]]
+name = "SIM800L"
+also = "gsm module|sim800|gsm|sim module|sim900|gprs module"
+legs = [
+    "VCC: to a lithium cell, 3.7 to 4.2 volts",
+    "GND: GND, with the minus of the cell",
+    "TXD: RX",
+    "RXD: TX, through 1,000 ohms",
+]
+say = "When it sends, it takes 2 amps for a moment. Neither the 3.3 nor the 5 volts of a board are right for it, so give it a lithium cell, with 1,000 microfarads beside it. It needs a network that still has 2G."
+crate = "at-commands"
+lesson = "question-and-answer"
+see = ["current-total", "uart"]
+
+[[part]]
+name = "HC-05"
+also = "hc 06|hc05|hc06|bluetooth module|hc 05 bluetooth"
+legs = [
+    "VCC: 5V",
+    "GND: GND",
+    "TXD: RX",
+    "RXD: TX",
+]
+say = "To a program it is a serial port without a wire, at 9,600 baud. Its pins speak 3.3 volts, like yours. Pair it with the phone first: the code is 1234. An ESP32 has Bluetooth of its own and needs no such module."
+example = "uart-line"
+lesson = "uart"
+see = ["ble", "uart"]
+
+[[part]]
+name = "nRF24L01"
+also = "nrf24|nrf24l01 module|nrf24l01 pa lna"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "CE: PIN_A",
+    "CSN: CS",
+    "SCK: SCK",
+    "MOSI: MOSI",
+    "MISO: MISO",
+    "IRQ: free",
+]
+say = "3.3 volts only. Put a capacitor of 10 to 100 microfarads right between its VCC and GND: a weak supply is behind most of the trouble with it. Its legs have no print, so look at a drawing of them."
+crate = "rf24-rs"
+lesson = "spi"
+see = ["nrf24", "decoupling"]
+
+[[part]]
+name = "LoRa module"
+also = "lora|sx1278|sx1276|lora sx1278|ra 02|rfm95|rfm95w|lora ra 02"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "NSS: CS",
+    "SCK: SCK",
+    "MOSI: MOSI",
+    "MISO: MISO",
+    "RST: PIN_A",
+    "DIO0: PIN_B",
+]
+say = "Put the antenna on before it gets power, or sending can destroy it. 3.3 volts only. Both sides need the same frequency, and it has to be one that is allowed in your country."
+crate = "lora-phy"
+lesson = "lab-sx1278"
+see = ["lora", "lora-silent"]
+
+[[part]]
+name = "ESP-01"
+also = "esp01|esp8266 module|esp 01 module"
+legs = [
+    "VCC: 3V3",
+    "GND: GND",
+    "EN: 3V3",
+    "TX: RX",
+    "RX: TX",
+]
+say = "It listens to commands that begin with AT, at 115,200 baud. When it sends, it takes a third of an amp, so a supply of its own is better. A board with an ESP32 has Wi-Fi already and needs none of this."
+crate = "at-commands"
+example = "uart-line"
+lesson = "uart"
+see = ["wifi", "uart"]
+
+[[part]]
+name = "camera module"
+also = "ov2640|ov2640 camera|ov7670|esp32 cam"
+legs = [
+    "camera: to a board that has a socket for it",
+]
+say = "A camera has a dozen wires that must keep step, and wants more memory than most chips have. Take a board with the camera on it, such as the ESP32-CAM or an S3 with PSRAM. Then there is nothing to wire."
+lesson = "lab-camera-ram"
+see = ["camera"]
+
+[[part]]
+name = "TP4056"
+also = "lithium charger|18650 charger|lipo charger|battery charger|charging module"
+legs = [
+    "B+ and B-: to the cell, one and no more",
+    "OUT+: to a boost converter that makes 5 volts, and from there to 5V",
+    "OUT-: GND",
+    "USB socket: to 5 volts, to charge",
+]
+say = "It charges one lithium cell, never two in a row. Take the kind with OUT printed on it, for that one also protects the cell. What comes out is 3 to 4.2 volts, so a boost converter goes between it and the board."
+no_code = true
+see = ["battery-where", "battery"]
+
+[[part]]
+name = "18650 battery"
+also = "18650|lipo battery|lipo|lithium battery|li ion battery|lithium cell"
+legs = [
+    "plus: to a boost converter that makes 5 volts, and from there to 5V",
+    "minus: GND",
+]
+say = "A cell gives 3 to 4.2 volts. That is too little for the 5 volt pin of most boards, and too much for the 3.3 volt pin. So a boost converter goes between them. A Pico may take the cell straight at VSYS."
+no_code = true
+see = ["battery-where", "battery-life"]
+
+[[part]]
+name = "power bank"
+also = "powerbank"
+legs = [
+    "power bank: to the USB socket of the board",
+]
+say = "With the USB cable, and that is all. Many power banks switch themselves off after half a minute, because a board takes so little. Look for one with a mode for small devices."
+no_code = true
+see = ["battery-where"]
+
+[[part]]
+name = "LM2596"
+also = "buck converter|step down converter|step down module|mp1584|xl4015|dc dc converter|buck module"
+legs = [
+    "IN+: to the plus of your supply, 7 volts or more",
+    "IN-: to the minus of your supply",
+    "OUT+: 5V",
+    "OUT-: GND",
+]
+say = "Set it first, with nothing behind it: measure the output and turn the small screw until it shows 5.0 volts. Only then join the board. Do not run it together with the USB cable, or two supplies push against each other."
+no_code = true
+see = ["power-12v", "regulator"]
+
+[[part]]
+name = "MT3608"
+also = "boost converter|step up converter|step up module|boost module"
+legs = [
+    "IN+: to the plus of the cell",
+    "IN-: to the minus of the cell",
+    "OUT+: 5V",
+    "OUT-: GND",
+]
+say = "Set it first, with nothing behind it: measure the output and turn the small screw until it shows 5.0 volts. It can take a dozen turns before anything happens. Only then join the board."
+no_code = true
+see = ["battery-where", "regulator"]
+
+[[part]]
+name = "AMS1117"
+also = "ams1117 3 3|3 3v regulator|3 3 volt regulator|voltage regulator|ld1117|linear regulator"
+legs = [
+    "VIN: to 5 volts",
+    "GND: GND",
+    "VOUT: to your parts, 3.3 volts",
+    "10 microfarads: from VIN to GND, and the same from VOUT to GND",
+]
+say = "It needs 4.5 volts at its input at the least, so one lithium cell is too weak for it. What it takes off turns into heat, and from 12 volts it gets far too hot."
+no_code = true
+see = ["regulator", "voltage-drop"]
+
+[[part]]
+name = "solar panel"
+also = "solar cell|solar"
+legs = [
+    "panel: to a solar charger",
+    "charger: to one lithium cell",
+    "cell: to a boost converter that makes 5 volts, and from there to 5V",
+]
+say = "Never straight to the board, for its voltage jumps with each cloud. A charger for solar panels goes between, such as one with the CN3791, and a lithium cell. The board lives from the cell."
+no_code = true
+see = ["solar", "battery-where"]
+
+[[part]]
+name = "USB to TTL adapter"
+also = "usb to ttl|usb ttl|usb to serial|usb to serial adapter|usb to uart|ftdi|ftdi adapter|cp2102|cp2102 module|ch340 module|usb serial adapter|ttl adapter"
+legs = [
+    "TXD: RX",
+    "RXD: TX",
+    "GND: GND",
+    "VCC: free, when the board has a cable of its own",
+]
+say = "Set its jumper to 3.3 volts first, for 5 can destroy the pins. The two data wires are crossed: what one side sends, the other hears. To read what a board prints, its TX and the ground will do."
+example = "uart-echo"
+lesson = "uart"
+see = ["uart", "levels"]
+
+[[part]]
+name = "ST-Link"
+also = "stlink|st link v2|stlink v2|swd programmer"
+legs = [
+    "SWDIO: to DIO of the board",
+    "SWCLK: to CLK of the board",
+    "GND: GND",
+    "3.3V: 3V3",
+]
+say = "Four wires to the four pins at the end of the board. Go by the print on the case of your ST-Link, for the order of its pins differs from one to the next. Do not plug in the USB cable of the board as well."
+no_code = true
+lesson = "getting-a-program-onto-a-board"
+see = ["st-link", "boot-jumpers"]

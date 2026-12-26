@@ -295,6 +295,12 @@ play button in her panel reads the step again or stops her.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 
+**The recordings do not go through the compiler** (since 26 December). They are one file of some 350 MB inside the program, so that
+Liyab is one file to start. With `include_bytes!` rustc held several copies of it, and a build ended with "out of memory" on a
+computer that had 13 GB to give. Now `build.rs` writes an object file: a head of sixty bytes, the bank as it is, and one name for its
+first byte. The linker puts it into the program, and the most any rustc takes is 1.6 GB. Where there is no such linker,
+`include_bytes!` is still there.
+
 ### The opening
 
 Lia writes a program in front of the student, which is what Liyab is for. It takes 5.45
@@ -980,6 +986,44 @@ everywhere."
   words and give some another meaning.
 - **A language she does not read is said to be one.** Spanish went through as if it were English, and "calor" was read as "color". She
   names the language, says what she reads, and offers what the names in the question lead to (`tutor/languages.rs`).
+
+## Where an answer comes from (26 December)
+
+She is asked many things that no note can answer, because there are a hundred of a kind: the wires of a part, a word of Python, the memory of a
+chip. Those stand in tables, and a rule finds the row. The rules are asked in this order, and the first that answers is heard:
+
+| What is asked | For example | Read by | Written in |
+|---|---|---|---|
+| help with the error that is open | "fix my code" | `bare.rs` | `explain.rs`, `explain/more.rs` |
+| nothing: a greeting, a sigh | "pagod na ako" | `small_talk.rs` | itself |
+| a sum | "3.3 V / 10 mA" | `sums.rs` | |
+| what letters stand for | "what does SPI stand for" | `letters.rs` | itself |
+| a word that has no note of its own | "stack vs heap" | `terms.rs` | itself |
+| something to work out | "what resistor for a red LED at 5 V" | `formulas.rs` | |
+| an error by its number or its line | "E0382", "Brownout detector was triggered" | `explain.rs` | `answers/codes.toml` for the makers' words |
+| a note by its own title | the buttons under an answer | `tutor.rs` | `answers/*.toml` |
+| what a chip or a board has | "how much RAM does the ESP32-C3 have" | `facts.rs` | `answers/chips.toml` |
+| a part, its wires and its code | "how do I connect an HC-SR04" | `wires.rs` | `answers/wires.toml` |
+| a thing to make | "how do I make a line follower" | `projects.rs` | `answers/projects.toml` |
+| something in this window | "how do I zoom in" | `window.rs` | `answers/window.toml` |
+| a word of another language, a form of Rust | "digitalWrite in Rust" | `syntax.rs` | `answers/syntax.toml` |
+| a pin of the board that is chosen | "what is pin 5" | `pins.rs` | `boards.rs` |
+| a small program with the values out of the question | "blink every 200 ms, five times" | `coach.rs`, `requests.rs` | itself |
+| everything else | "why does my sensor jump" | `decide.rs`: the signs and the judge | `answers/*.toml` |
+
+- **A rule takes a question only when every word of it belongs to that rule.** "My board will not flash" has a word for the memory in it and asks for
+  something else. Each rule has its list of words that say nothing by themselves, and one word outside the list sends the question on.
+- **A rule gives way to a note that names this very question as its own** (`belongs_to_another` in `syntax.rs`). The note was written for it.
+- **A new rule is asked all the questions of the bank first,** 85,798 in some thirty seconds (`liyab-check ask-each FILE --by-rule`), and what it takes is read.
+- **A board that is named is the one that is meant,** whatever is chosen at the top. "ESP32" alone may be the chosen one or the plain one, so she tells both.
+- **Figures and names of pins are shown and not said.** The recording is an opening ("That stands in the datasheet of the chip"), and what
+  belongs to this board stands below it: wires in the colors people take for them (`wiring.rs` in the app), a small table with ticks and crosses, the steps of a
+  calculation with the number to take in a frame, and a resistor with its bands (`table.rs`).
+- **What was asked for stands first.** The number to take, then the resistor as it looks, then the steps to it: in a window of the usual height the steps
+  alone would fill the panel. What can be worked out twice is worked out twice: `tools/lia_formulas.py` draws values, works them out from the formula and
+  holds her against it.
+- **Everything that can be built is built:** 358 programs in notes, cards and projects, for an ESP32-C3 without a warning when this was written
+  (`docs/TESTS.md` says for which other boards).
 
 ## The serial monitor holds still (25 December)
 

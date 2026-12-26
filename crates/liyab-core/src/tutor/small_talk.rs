@@ -369,7 +369,7 @@ const TALK: &[Talk] = &[
         id: "sees",
         title: "What I can see",
         manner: Manner::Hello,
-        heard: "can you see me|are you watching me|do you spy on me|do you see my screen|can you see my screen|can you see my code|do you save my questions|do you send my code|is my code private|do you listen to me|can you hear me",
+        heard: "can you see me|are you watching me|do you spy on me|do you see my screen|can you see my screen|can you see my code|do you save my questions|do you listen to me|can you hear me",
         says: &["Only the sketch that is open, and only on this computer. Nothing that you type here is sent anywhere."],
         next: &["offline"],
     },
@@ -377,7 +377,7 @@ const TALK: &[Talk] = &[
         id: "help",
         title: "Of course",
         manner: Manner::Care,
-        heard: "can you help me|can you help|could you help me|will you help me|help me|please help|please help me|please help me fast|help me fast|i need help|i need your help|i need some help|i have a problem|i have a question|can i ask a question|can i ask you something|may tanong ako|patulong|patulong naman|tulong|tulungan mo ako|pahelp|pa help",
+        heard: "can you help me|can you help|could you help me|will you help me|help me|please help|please help me|please help me fast|help me fast|i need help|i need your help|i need some help|i have a problem|i have a question|can i ask a question|can i ask you something|may tanong ako|patulong|patulong naman|tulong|tulungan mo ako|pahelp|pa help|tabang|tabangi ko|patabang|patabang ko",
         says: &["Of course! Tell me what it should do, and what it does instead. If there is red under your lines, press Verify and ask me about the first error."],
         next: &["stuck", "ask-well", "long-error"],
     },
@@ -469,6 +469,22 @@ fn is_thanks(said: &str, words: &[String]) -> bool {
         && !words.iter().any(|word| ["but", "how", "what", "why", "which", "where", "when", "can", "paano", "bakit", "pero"].contains(&word.as_str()))
 }
 
+/// Round 22: help that is asked for without a word about what: "can you help me with my rust code".
+fn is_for_help(words: &[String]) -> bool {
+    const WITH_IT: &str = "i we a me my our us with the this some rust code program sketch project need want can could would \
+        will you your in on for get got have to little bit lot of here it is am";
+    let says = |any: &[&str]| words.iter().any(|word| any.contains(&word.as_str()));
+    words.len() <= 10
+        && says(&["help"])
+        && says(&["me", "my", "i", "we", "us", "you", "with"])
+        && words.iter().all(|word| word == "help" || WITH_IT.split_ascii_whitespace().any(|known| known == word))
+}
+
+/// Whether somebody asks for help and says no more than that, in any of the languages here.
+pub(super) fn is_a_cry_for_help(said: &str) -> bool {
+    meant(said).is_some_and(|talk| talk.id == "help")
+}
+
 /// Which talk this is, when it is any.
 fn meant(said: &str) -> Option<&'static Talk> {
     // `Ok(5)` is a value of Rust, and "what does -> ! mean" asks about a mark of it.
@@ -481,6 +497,7 @@ fn meant(said: &str) -> Option<&'static Talk> {
     let at = match meanings().get(&words) {
         Some(at) => *at,
         None if is_thanks(said, &words) => TALK.iter().position(|talk| talk.id == "thanks")?,
+        None if is_for_help(&words) => TALK.iter().position(|talk| talk.id == "help")?,
         None => return None,
     };
     Some(&TALK[at])
@@ -655,7 +672,7 @@ mod tests {
             .collect();
         for way in &taken {
             let asks_nothing =
-                ["help", "help me", "i need help", "lia", "ok", "that is not what i asked", "this is hard", "your name"];
+                ["help", "help me", "i need help", "lia", "nothing works", "ok", "that is not what i asked", "this is hard", "your name"];
             assert!(asks_nothing.contains(&way.as_str()), "{way}");
         }
     }

@@ -32,7 +32,21 @@ use std::time::{Duration, Instant};
 /// The bank as it is built into the program. `build.rs` hands over `assets/lia.bank` when
 /// that file is there, and four noughts when it is not: the bank is one large file that
 /// is not in the repository, and Liyab has to build without it.
-static BUILT_IN: &[u8] = include_bytes!(env!("LIA_BANK"));
+#[cfg(bank_is_linked)]
+fn built_in() -> &'static [u8] {
+    extern "C" {
+        /// The first byte of it, in the object file that `build.rs` gives to the linker.
+        static LIA_BANK: u8;
+    }
+    let bytes = env!("LIA_BANK_BYTES").parse().expect("build.rs says how long the bank is");
+    // `build.rs` wrote exactly so many bytes under this name, into a part of the program
+    // that is only read.
+    unsafe { std::slice::from_raw_parts(std::ptr::addr_of!(LIA_BANK), bytes) }
+}
+#[cfg(not(bank_is_linked))]
+fn built_in() -> &'static [u8] {
+    include_bytes!(env!("LIA_BANK"))
+}
 /// What Lia says in her short lines, by key. The bank holds the same words with their
 /// recordings. This small file is in the repository, so that a Liyab built without the
 /// bank still shows what she would say. `tools/make_lia.py` writes both.
@@ -43,8 +57,8 @@ static WRITTEN: &str = include_str!("../../../assets/lia.words.json");
 fn bank_bytes() -> &'static [u8] {
     static BYTES: OnceLock<&'static [u8]> = OnceLock::new();
     BYTES.get_or_init(|| {
-        if BUILT_IN.len() > 4 {
-            return BUILT_IN;
+        if built_in().len() > 4 {
+            return built_in();
         }
         let beside = std::env::current_exe()
             .ok()
@@ -58,7 +72,7 @@ fn bank_bytes() -> &'static [u8] {
                 }
             }
         }
-        BUILT_IN
+        built_in()
     })
 }
 

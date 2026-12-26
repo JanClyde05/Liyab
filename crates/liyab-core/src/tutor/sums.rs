@@ -199,7 +199,7 @@ fn worked_out(tokens: &[Token]) -> Result<Amount, Trouble> {
 }
 
 /// A number as a person writes it: whole where it is whole, and six figures where it is not.
-fn number(value: f64) -> String {
+pub(super) fn number(value: f64) -> String {
     if value == value.trunc() && value.abs() < 1e15 {
         return format!("{value:.0}");
     }
@@ -242,7 +242,7 @@ fn shown(amount: Amount) -> Option<String> {
 }
 
 /// The base that a word names.
-fn base(word: &str) -> Option<u32> {
+pub(super) fn base(word: &str) -> Option<u32> {
     match word {
         "decimal" | "dec" => Some(10),
         "hex" | "hexadecimal" => Some(16),
@@ -252,7 +252,7 @@ fn base(word: &str) -> Option<u32> {
     }
 }
 
-fn in_base(value: u64, base: u32) -> String {
+pub(super) fn in_base(value: u64, base: u32) -> String {
     match base {
         16 => format!("0x{value:X}"),
         2 => format!("0b{value:b}"),

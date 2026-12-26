@@ -76,8 +76,15 @@ pub(super) fn leans(question: &str) -> Option<Leans> {
 }
 
 /// The note an answer was, when it was one.
-fn note_of(answer: &Answer) -> Option<&'static Note> {
-    answers::find(answer.voice.as_deref()?.strip_prefix("ask/")?)
+pub(super) fn note_of(answer: &Answer) -> Option<&'static Note> {
+    let recording = answer.voice.as_deref()?.strip_prefix("ask/")?;
+    answers::find(recording)
+        .or_else(|| letters::note_behind(recording))
+        .or_else(|| terms::note_behind(recording))
+        .or_else(|| wires::parts().note_behind(recording))
+        .or_else(|| projects::projects().note_behind(recording))
+        .or_else(|| syntax::note_behind(recording))
+        .or_else(|| window::note_behind(recording))
 }
 
 /// The answer to a question that leans on the one before. Nothing when it stands on its own.

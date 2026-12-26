@@ -34,6 +34,20 @@ plotter goes by names; an answer is worked out beside the window. How it was tau
 - **Found by looking at a picture:** the plotter drew by the place of a number in its line. `t=24.1` and `h=61` on two lines were one line that jumped
   between them. Since the first build.
 - **Found by a test that failed:** a recipe that names its pins with `const` made its parts inside the loop, where a board stops in the second round.
+- **The third sealed set,** 1,944 questions of other people, asked once on 26 December after the program was frozen (`63f1944`), and every note that any of
+  the three programs said was read by hand:
+
+  | Of 1,944 questions | Released program | 25 December | 26 December |
+  |---|---|---|---|
+  | a note at once | 3.7 % | 13.4 % | **33.7 %** (31.6 to 35.9) |
+  | of these give the thing asked, by hand | 75 % (64 to 85) | 77 % (72 to 82) | 75 % (72 to 78) |
+  | right at once, of all questions | 2.8 % | 10.3 % | **25.3 %** (23.3 to 27.2) |
+  | asks which is meant | 0 | 59.0 % | 53.4 % |
+  | stops | 94.7 % | 25.0 % | 10.6 % |
+
+  Of 259 questions she asked back about, one of the four notes is the right one in 59 of 100 (53 to 65). The goal, 40 at once with 90 % of them
+  helping and half of the rest one press away, is not met. The large model that had taught her called 90 % of the same notes helping, so every
+  number of its own is to be read with fifteen points less ([study 32](research/32-what-people-ask.md), section 7).
 - **Not run:** the window and firmware stages in one piece, a new package, the tests on a clean Windows.
 
 ## Round 20, second part: what Lia answers, 24 and 25 December 2026

@@ -3715,11 +3715,15 @@ impl App {
                     let titles: Vec<&str> = r.related.iter().map(|(title, _)| title.as_str()).collect();
                     let offers = matches!(r.manner, Manner::Choose | Manner::Unknown) && !titles.is_empty();
                     format!(
-                        "{} {} {} {}{}{}{}{}",
+                        "{} {} {} {}{}{}{}{}{}{}{}",
                         r.title,
                         r.text,
                         r.also,
                         r.more,
+                        // The small table, the bands of a resistor and the wires, a line for each.
+                        r.rows.iter().map(|row| format!("\n{}: {}", row.name, row.value)).collect::<String>(),
+                        if r.bands.is_empty() { String::new() } else { format!("\nbands: {}", r.bands.join(", ")) },
+                        r.wires.iter().map(|wire| format!("\nwire: {} to {}", wire.leg, wire.to)).collect::<String>(),
                         if r.put { "\n(these lines can be put in)" } else { "" },
                         r.change.as_ref().map_or(String::new(), |value| format!("\n{value}")),
                         if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() },

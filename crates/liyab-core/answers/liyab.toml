@@ -72,14 +72,16 @@ see = ["liyab-libraries", "simulator"]
 [[note]]
 id = "simulator"
 title = "Debug: a board in the window"
-ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board|program without a board|without a real board|no board yet|debug button|what does the debug button do|the button with the bug|debug mode|what is debug for|start the debugger"
+ask = "step through|simulator|debugger|step over|step into|step out|run line by line|watch variables|without a board|run without a board|run my code without a board|try without hardware|no board|program without a board|without a real board|no board yet|debug button|what does the debug button do|the button with the bug|debug mode|what is debug for|start the debugger|simulate a button press|press the button in the simulator|how do i press the button in the simulator|simulate the button|virtual button"
 points = [
     "How do I step through my sketch without a board?",
     "What does Step through do?",
     "What are F10 and F8 in the simulator?",
     "What does the Debug button do?",
+    "How do I press the button in the simulator?",
+    "Can I simulate a button press?",
 ]
-say = "Debug, the button with the bug, plays your sketch here in the window, a line at a time, and touches no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function, and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop."
+say = "Debug, the button with the bug, plays your sketch here in the window, a line at a time, and touches no board. It shows the line it is on, the values of your names, and what the light and the pins would do. F10 takes one step, F8 steps over a function, and Shift F8 runs to the end of the one you are in. A click beside a line number sets a place to stop. The button marked BOOT there stands for the one on the board: click it to press, and again to let go."
 lesson = "step-through"
 manner = "tool"
 see = ["debugging", "peek"]
@@ -334,7 +336,7 @@ see = ["shortcuts", "find-replace", "auto-format"]
 [[note]]
 id = "auto-format"
 title = "Tidying a sketch: Auto format"
-ask = "auto format|format my code|tidy my code|rustfmt|fix the indentation|clean up my code|format document|format the selection|indent my code properly|make my code neat"
+ask = "auto format|format my code|rustfmt|fix the indentation|format document|format the selection|indent my code properly|make my code neat"
 points = [
     "How do I format my code?",
     "What does Auto format do?",

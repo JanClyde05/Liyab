@@ -55,6 +55,8 @@ struct Line {
     speaks: f32,
     /// From here on it stands beside what else she offers.
     offered: f32,
+    /// A lesson whose nearest step is further off than this has no more than a word in common with the question.
+    near: f32,
 }
 
 fn line() -> &'static Line {
@@ -174,7 +176,9 @@ fn measured(asked: &Asked, best_note: f32) -> Vec<(InLesson, [f32; MANY])> {
                 f32::from(u8::from(lesson.is_workshop())),
             ];
             let opens_at = begin_at(lesson, step, &near[begins..begins + lesson.steps.len()]);
-            (InLesson { lesson, step: opens_at, teaches: line().teaches(&measures) }, measures)
+            // Round 22: "When will the rain stop?" was sent to the lesson of the rain sensor, for two words.
+            let teaches = if nearness < line().near { 0.0 } else { line().teaches(&measures) };
+            (InLesson { lesson, step: opens_at, teaches }, measures)
         })
         .collect()
 }

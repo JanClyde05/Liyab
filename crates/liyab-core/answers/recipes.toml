@@ -25,6 +25,7 @@ points = [
     "How do I toggle the LED?",
     "How do I turn on the LED?",
     "How do I light up the LED?",
+    "How do I turn the light off?",
 ]
 say = "The light on the board is board dot led. Tell it on to light it, off to put it out, and toggle to change it to the other of the two. It is the same on every board, whichever pin the light is on and whichever level lights it: the libraries know both."
 more = '''
@@ -288,6 +289,35 @@ put = true
 lesson = "pins-by-number"
 manner = "wire"
 see = ["led", "pins-by-name", "how-own-button"]
+
+[[note]]
+id = "how-two-lights"
+title = "Two LEDs, each at its own speed"
+ask = "two leds|blink two leds|two lights|blink two leds at once|leds at different speeds|add another led|two leds take turns|two lamps"
+points = [
+    "How do I blink two LEDs at once?",
+    "How do I blink two LEDs at different speeds?",
+    "How do I add a second LED?",
+    "How do I make two LEDs take turns?",
+]
+say = "Make a second light at a pin, and give each light an Every of its own. Each time round the loop, ask both whether they are due, and toggle the light whose time has come. With the same number the two blink together, with two numbers each keeps its own beat. To let them take turns, start with one on and one off. An LED on a pin needs a resistor of its own."
+more = '''
+let mut lamp = Light::at(board.pin(PIN_A));
+let mut first = Every::ms(500);
+let mut second = Every::ms(300);
+loop {
+    if first.is_due() {
+        board.led.toggle();
+    }
+    if second.is_due() {
+        lamp.toggle();
+    }
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "time"
+see = ["how-every", "how-own-led", "many-leds"]
 
 [[note]]
 id = "how-own-button"
@@ -607,7 +637,7 @@ points = [
     "How do I average several readings?",
     "How do I smooth a reading by averaging?",
 ]
-say = "One reading of a pin jumps about. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mut, because it grows."
+say = "One reading of a pin always jumps about a little. That is noise, and no fault of yours. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mut, because it grows."
 more = '''
 let mut knob = board.analog(ANALOG);
 let mut sum = 0;
@@ -628,11 +658,12 @@ id = "how-threshold"
 title = "Switching at a level, without flicker"
 ask = "switch on at a level|turn on when dark|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below|pump control with hysteresis|switch at two levels"
 points = [
+    "How do I turn a light on when it gets dark?",
     "How do I stop a light flickering at a threshold?",
     "What is hysteresis?",
     "How do I switch something on and off at a level without flicker?",
 ]
-say = "A light that goes on above a level and off below the same level flickers when the reading sits right at it. Use two levels: on above the higher, off below the lower, and between them leave things as they are. That gap is called hysteresis."
+say = "To switch at a level, such as a lamp that goes on when it gets dark, read the sensor and compare the reading with a number. With a single number the lamp flickers when the reading sits right at it. So take two: on above the higher, off below the lower, and between them leave things as they are. That gap is called hysteresis. Whether dark gives a high or a low number depends on how the sensor is wired: print it first, and choose the two from what you see."
 more = '''
 let mut sensor = board.analog(ANALOG);
 loop {
@@ -678,13 +709,15 @@ see = ["option", "if-let", "voltage-divider"]
 [[note]]
 id = "how-temperature"
 title = "Reading temperature and humidity"
-ask = "read temperature and humidity|dht22 code|dht11 code|get the temperature|temperature sensor code|humidity reading|read a dht"
+ask = "read temperature and humidity|dht22 code|dht11 code|get the temperature|temperature sensor code|humidity reading|read a dht|read temp sensor|humidity sensor code|how to read temperature"
 points = [
     "How do I read a DHT22?",
     "How do I read temperature and humidity?",
     "How often can I read a DHT sensor?",
+    "How do I read a temperature sensor?",
+    "How do I read a humidity sensor?",
 ]
-say = "Make a Dht at a pin, for a DHT22 or a DHT11, and ask it to read. It gives a reading with a temperature and a humidity, or nothing when the sensor did not answer. Leave two seconds between readings: the sensor needs them."
+say = "Make a Dht at a pin, for a DHT22 or a DHT11, and ask it to read. It gives a reading with a temperature and a humidity, or nothing when the sensor did not answer. Leave two seconds between readings: the sensor needs them. Another sensor, such as a DS18B20, a BME280 or an SHT31, is read in the same way, and its card under Libraries has the wiring and the lines."
 more = '''
 let mut sensor = Dht::dht22(board.pin(PIN_A));
 loop {
@@ -908,7 +941,7 @@ points = [
     "How do I blink an LED?",
     "How do I make the LED blink faster?",
 ]
-say = "A blink is a loop with two things in it: change the light, and wait. toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds: a smaller number, a faster blink."
+say = "A blink is a loop with two things in it: change the light, and wait. toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds: a smaller number, a faster blink. While it waits, the loop does nothing else. To read a button or a sensor beside it, take an Every in place of the wait."
 more = '''
 loop {
     board.led.toggle();

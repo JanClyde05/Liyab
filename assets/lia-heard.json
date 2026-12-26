@@ -7992,8 +7992,8 @@
   "alike": 1.0
  },
  "ask/heap": {
-  "mark": "dcb67e0639fff1913aec",
-  "heard": "The heap is memory handed out and given back while the program runs. It lets things grow at a price. It can run out or break into pieces too small to use, hours into a run. So small programs do without one. Where one is needed, it is all right to use it. Take what you need at the start and keep it. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main.",
+  "mark": "48f29f6b006ba4e53be3",
+  "heard": "The heap is memory handed out and given back while the program runs. It lets things grow at a price. It can run out or break into pieces too small to use. So small programs do without one. An array or a vec of the crate heap-less has a fixed size and needs no heap. Where one is needed, it is all right to use it. Take what you need at the start and keep it. The radio of an ESP32 needs a heap and those sketches set one aside at the top of main.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8022,8 +8022,8 @@
   "alike": 1.0
  },
  "ask/pull-up": {
-  "mark": "690438974c26a0e13a06",
-  "heard": "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, switched on from the program.",
+  "mark": "b0db0eb316049d565e5d",
+  "heard": "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, weak ones of some 50 kiloohms, switched on from the program. A resistor of your own is 10 kiloohms as a rule and 4.7 on the two wires of I2C. A pin that measures a voltage wants neither.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8184,8 +8184,8 @@
   "alike": 0.994
  },
  "ask/sleep": {
-  "mark": "72af7b5c33318258e0a2",
-  "heard": "A chip that waits in a loop burns power all the while. A sleep it stops its clock and takes a tiny share of that until a timer or a pin wakes it. In deep sleep, an ESP32 forgets nearly everything and starts again from the top on waking, so it measures, sends, and sleeps again.",
+  "mark": "4bca3f2b65db81891e92",
+  "heard": "A chip that waits in a loop burns power all the while. A sleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. After light sleep, it goes on where it stopped. In deep sleep, an ESP32 forgets nearly everything. It's Wi-Fi too, and starts again from the top on waking. So it measures, joins, sends, and sleeps again. On a C3 or an S3, the port is gone while it sleeps, and that is how you see it.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8292,14 +8292,14 @@
   "alike": 1.0
  },
  "ask/reset": {
-  "mark": "3929bfe750e5ba46f9c3",
-  "heard": "A board restarts for a few reasons. The reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens at the same line each time, it is a panic, and the serial monitor says where.",
+  "mark": "dc63a8815491b61b157c",
+  "heard": "A board restarts for a few reasons. The reset button, power that dipped too low, a watchdog that was not fed, or a panic whose handler restarts. If it happens when a motor or the radio starts, it is power. If it happens when you touch a wire, one is loose. If it happens at the same line each time, it is a panic, and the serial monitor says where. Do you want it to start again by itself after a crash? A watchdog does that.",
   "by": "small.en",
   "alike": 1.0
  },
  "ask/boot-mode": {
-  "mark": "9e57c54a509f07d3639b",
-  "heard": "A small program in the chip, the bootloader, takes a new program over USB. Liab asks the board to enter it by itself. When a program has locked the board up, hold boot while you plug it in or press reset. The chip then waits for an upload and runs nothing of its own. Reset alone only starts your program again from the top. A board that stays waiting for a download had boot held or has something pulling that pin low. Let go and press reset.",
+  "mark": "714dcb5cfc6d6abccc94",
+  "heard": "A small program in the chip, the bootloader, takes a new program over USB. Liab asks the board to enter it by itself. You need the button only when a program has locked the board up. Hold boot while you plug it in, and the chip waits for an upload and runs nothing of its own. A board without the button does the same with GPIO0 joined to ground, or GPIO9 on a C3. Reset alone only starts your program again. A board that stays waiting has that pin held low.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8310,8 +8310,8 @@
   "alike": 1.0
  },
  "ask/upload": {
-  "mark": "ffe8a1dc246d758e1bd5",
-  "heard": "Verify builds the program for the board you chose and touches nothing. It tells you whether the rust is right. Upload builds it, and then writes it into the chip's flash, replacing what was there. A program that builds can still be wired wrong, so the board is the last test.",
+  "mark": "65645c35f5d56195989d",
+  "heard": "Upload puts your sketch on the board. Plug the board in, choose it and its port at the top, and press upload or control and U. Liab builds the sketch, writes it into the chip in the place of what was there, and starts it. It stays in the board when you pull the cable. Verify only builds it and touches nothing. It tells you whether the rust is right. A program that builds can still be wired wrong, so the board is the last test.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8364,8 +8364,8 @@
   "alike": 1.0
  },
  "ask/ports": {
-  "mark": "cf1d283a49842c1749b2",
-  "heard": "A board on a USB cable shows up as a port, with a name like COM7. Liab lists the ports at the top and says what is on each. If your board is not there, try another cable first. Many carry power and no data. Then hold boot while you plug it in. A Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time. If an upload or the monitor is refused, another monitor or a second window has it.",
+  "mark": "e440409d704a6d9c9a74",
+  "heard": "A board on a USB cable shows up as a port, with a name like COM7. Liab lists the ports at the top, and says what is on each. If your board is not there, try another cable first, for many carry power and no data, and then another USB socket. Then hold boot while you plug it in. A Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time. If an upload or the monitor is refused, another monitor or a second window has it.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -8388,10 +8388,10 @@
   "alike": 1.0
  },
  "ask/wifi-fails": {
-  "mark": "9f83fb71c2ac89f8e377",
-  "heard": "If the board says the network was not found, the name is wrong or the network is 5 GHz only. If it is found and refused, it is the password. A phone's hotspot works well for a test. Set it to 2.4 GHz. Networks drop now and then, so a program that runs for long joins again by itself.",
+  "mark": "9a5167bc05036cc05f93",
+  "heard": "If the board says the network was not found, the name is wrong or the network is five gigahertz only. If it is found and refused, it is the password. A phone's hotspot works well for a test. Set it to 2.4 gigahertz. Networks drop now and then, so let the loop look whether the board is still joined, and when it is not, wait a little and join again, a little longer each time.",
   "by": "small.en",
-  "alike": 0.966
+  "alike": 1.0
  },
  "ask/access-point": {
   "mark": "327b4070334754c00fd7",
@@ -11148,8 +11148,8 @@
   "alike": 0.997
  },
  "ask/how-average": {
-  "mark": "d109bbf37cb997bfe842",
-  "heard": "One reading of a pin jumps about. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mute because it grows.",
+  "mark": "3f2b6f9fe478e997dd2b",
+  "heard": "One reading of a pin always jumps about a little. That is noise and no fault of yours. Add several up and divide by how many there were and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mute because it grows.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -11166,10 +11166,10 @@
   "alike": 0.991
  },
  "ask/how-temperature": {
-  "mark": "f7c4e5c4cdfb3e95ddeb",
-  "heard": "Make a DHT at a pin for a DHT22 or a DHT11 and ask it to read. It gives a reading with a temperature and a humidity or nothing when the sensor did not answer. Leave two seconds between readings. The sensor needs them.",
+  "mark": "193405b35a723540ae3c",
+  "heard": "Make a DHT at a pin, for a DHT22 or a DHT11, and ask it to read. It gives a reading with a temperature and a humidity, or nothing when the sensor did not answer. Leave two seconds between readings. The sensor needs them. Another sensor, such as a DS18B20, a BME280 or an SHT31, is read in the same way, and And its card under Libraries has the wiring and the lines.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.995
  },
  "ask/how-screen": {
   "mark": "e1a1cfd1685d8604999a",
@@ -11220,10 +11220,10 @@
   "alike": 0.988
  },
  "ask/how-blink": {
-  "mark": "6e007180caef420b1d83",
-  "heard": "A blink is a loop with two things in it. Change the light and weight. Toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds. A smaller number, a faster blink.",
+  "mark": "76656d88b43a43feb275",
+  "heard": "A blink is a loop with two things in it—change the light and weight. Toggle changes it to the other of on and off, so one line does for both halves. The number is how long each half lasts, in milliseconds—a smaller number, a faster blink. While it waits, the loop does nothing else. To read a button or a sensor beside it, take in every in place of the weight.",
   "by": "small.en",
-  "alike": 0.989
+  "alike": 0.971
  },
  "ask/how-once": {
   "mark": "c7b24e5ffa50e0bd8bc9",
@@ -17370,10 +17370,10 @@
   "alike": 0.978
  },
  "ask/debug-probe": {
-  "mark": "42b1b18b825c247cd29a",
-  "heard": "A debug probe is a tool between the computer and the debug pins of a chip. Through it the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in, behind their own USB. A Raspberry Pi Pico wants a separate one, and an ST-M32 and ST-Link. You do not need one to begin. The ab uploads to an ESP32 and to a Pico over the USB cable alone.",
+  "mark": "f90ad634937a947196c2",
+  "heard": "A debug probe is a tool between the computer and the debug pins of a chip. Through it, the computer can stop the running chip, read its memory, step a line at a time, and write its flash. The newer ESP32 chips, such as the C3 and the S3, have one built in. A Raspberry Pi Pico wants a separate one, and an STM32 and ST-Link. You do not need one to begin. The app uploads to an ESP32 and to a Pico over USB and debug needs no chip at all. A class can share one.",
   "by": "small.en",
-  "alike": 0.989
+  "alike": 0.982
  },
  "ask/rtt-defmt": {
   "mark": "67463a15d5238e4a2d84",
@@ -17388,8 +17388,8 @@
   "alike": 0.998
  },
  "ask/which-chip": {
-  "mark": "d736cc5460a73b5e483f",
-  "heard": "The three families differ in what each is best at. An ESP32 has Wi-Fi and Bluetooth inside, so it suits anything on a network. An RP2040, the chip of the Raspberry Pi Pico, is cheap and easy to begin with. It shows up as a drive and has two cores and no radio. An STM32 comes in hundreds of kinds with many timers and buses. Liab builds for it, and a small probe with its own tool puts the file on. The same sketch builds for all three.",
+  "mark": "f0038fd49db96a2dffd9",
+  "heard": "Take an ESP32 when anything should go over Wi-Fi or Bluetooth, for both are inside it. Take an RP2040, the chip of the Raspberry Pi Pico, when it should be cheap and simple without radio. It shows up as a drive and has two cores. An STM32 comes in hundreds of kinds with many timers and buses, for those who know what they need. Liab builds for it, and a small probe puts the file on. None is best at everything, and one sketch builds for all.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -18552,10 +18552,10 @@
   "alike": 0.985
  },
  "ask/long-error": {
-  "mark": "eca52ccc99c1a01b30a4",
-  "heard": "Begin with the first error and leave the rest. Many of the others come from it and go away with it. In that one, read four places. The top line says what is wrong. The arrow gives the file and the line. The marks under the code show the exact spot and the word help at the bottom often names the cure. Mend that one thing, press verify again, and look at the new first error.",
+  "mark": "67afab9d8c9943e7e698",
+  "heard": "An error is the compiler saying why it cannot build your sketch. Begin with the first and leave the rest. Many of the others go away with it. The top line says what is wrong, the arrow gives the line, and the word help often names the cure. If that line looks right, see whether a bracket or semicolon is missing in the one above. Where I know the line that mends it, a button in the card puts it in. Then press verify again.",
   "by": "small.en",
-  "alike": 1.0
+  "alike": 0.998
  },
  "ask/driver-lifetime": {
   "mark": "23d9f1f4f0c3878bc2f0",
@@ -19128,10 +19128,10 @@
   "alike": 1.0
  },
  "ask/serial-settings": {
-  "mark": "a63db40fe14335bac6d1",
-  "heard": "The two sides speak at different speeds. The serial tab of Liab listens at 115,200 baud with eight data bits, no parity, and one stop bit, which is written eight and one. So let your program send at that speed. If only the first lines after a reset look strange, that is the loader of the chip. On some boards, it speaks at a speed of its own. A chip with USB inside has no such speed at all.",
+  "mark": "f985ca69a9abd531ea49",
+  "heard": "The two sides speak at different speeds. The serial tab of Liab listens at 115,200 baud, the usual speed, with eight data bits, no parity and one stop bit, which is written eight and one. A sketch that prints with printland sends at that speed by itself. A serial port that you open yourself has its speed and its config. Give both sides the same. If only the first lines after a reset look strange, that is the loader of the chip. A chip with USB inside has no such speed.",
   "by": "small.en",
-  "alike": 0.993
+  "alike": 0.967
  },
  "ask/page-in-program": {
   "mark": "6f18464d2eab458d64c6",
@@ -19248,8 +19248,8 @@
   "alike": 1.0
  },
  "ask/power-lost": {
-  "mark": "d85a9ddc39fc84b157d6",
-  "heard": "What was being written is lost or half there. What stood there before can be gone as well, since Flash is erased in whole blocks before it is written. So write the new value beside the old one with a number and a checksum and only then let the old one go. The crate sequential storage and the file system little FS do that for you. Write seldom. A large capacitor can feed the board through the last write.",
+  "mark": "6160a1b775715b89c059",
+  "heard": "What was being written is lost or half there. What stood there before can be gone as well, since flash is erased in whole blocks before it is written. So write the new value beside the old one with a number and a checksum, and only then let the old one go. The crate sequential storage and the file system little FS do that for you. A large capacitor can feed the last write. An upload that was cut off harms nothing. Plug the board in and upload again.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -20520,8 +20520,8 @@
   "alike": 0.998
  },
  "ask/where-resistor": {
-  "mark": "527cfdf3444bae98d016",
-  "heard": "In a row with an LED always, 220 to 1,000 ohms. Between a pin and the base of a transistor, about 1,000. From a signal to plus or to ground where nothing else holds it, 10,000 and most pins have that one inside. Two in a row divide a voltage. A motor, a relay module, a servo and most sensors on a small board need none from you. When in doubt, try the larger value first.",
+  "mark": "acd6a9516ce0a08d81e2",
+  "heard": "In a row with an LED always, 220 to 1000 ohms. Between a pin and the base of a transistor, about 1000. From a signal to plus or to ground where nothing else holds it, 10,000 and most pins have that one inside. Two in a row divide a voltage. A button, a motor, a relay module, a servo and most sensors on a small board need none from you. When in doubt, try the larger value first.",
   "by": "small.en",
   "alike": 1.0
  },
@@ -20928,10 +20928,10 @@
   "alike": 1.0
  },
  "ask/is-wiring-right": {
-  "mark": "c5f3392331cf10351866",
-  "heard": "I cannot see your table, so here is how you check it. Pull the USB cable out. Follow each wire with a finger and say allowed what it joins. Ground to ground, plus to plus. Signal to the pin that stands in the sketch. On a breadboard, the five holes of a short row belong together, and its two sides do not. Pull lightly at each wire. A loose one is the most common fault. Then switch on. A part that gets hot has plus and minus the wrong way round.",
+  "mark": "c9cbe4cf81d327875e9c",
+  "heard": "I cannot see your table, so check it like this. Pull the USB cable out. Follow each wire with a finger and say aloud what it joins. Ground to ground, plus to plus. Signal to the pin that stands in the sketch. Pull lightly at each, a loose one is the most common fault. Then switch on. A part that gets hot has plus and minus the wrong way round. Wires or code? Press debug, which knows no wires. What works there and not on the table is mostly the wiring.",
   "by": "small.en",
-  "alike": 0.991
+  "alike": 1.0
  },
  "ask/led-dim": {
   "mark": "9f9043b00c4b5c281fd0",
@@ -21224,6 +21224,294 @@
  "ask/crate-portableatomic": {
   "mark": "f59ccadc101f4bce5dee",
   "heard": "Every step on an atomic, on every chip.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/red-line": {
+  "mark": "a535bc6d1727eb25a42d",
+  "heard": "The wavy red line stands where the compiler found something wrong at the last verify. Rest the pointer on it, and a small box says what it is in plain words. A yellow one is a warning, and the program builds all the same. Change the line, and the mark goes away. The next verify says whether the fault is gone. When the marked line looks right, look at the end of the line above it. A bracket, a quotation mark, or a semicolon missing there is noticed only here. You",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/warm-board": {
+  "mark": "ebfefd83540509744c13",
+  "heard": "Warm is normal, and warmer while Wi-Fi or Bluetooth is on. As long as you can leave a finger on the chip, nothing is wrong. Too hot to touch is not normal. Pull the cable at once. Take all wires off and plug in the board alone. If it stays cool now, a wire or a part draws too much. Look for plus and minus the wrong way round, a short circuit, or a motor straight at a pin. If it gets hot alone, the chip is damaged. In a box, leave some air around it. You",
+  "by": "small.en",
+  "alike": 0.985
+ },
+ "ask/worked-before": {
+  "mark": "5b102ce99b64386309b0",
+  "heard": "Something is different, even if nobody touched the code. First, are the right board and the right port still chosen at the top? Push each wire home, for they work loose. Is the battery still full? Then upload the example blink. If it runs, the board, the cable, and the port are good, and the fault is in the wires or in the sketch. If the sketch was changed, Control and Z takes it back step by step. Change one thing at a time until it runs again.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/what-do-you-see": {
+  "mark": "720376603e468afca34e",
+  "heard": "I cannot see your screen or your table, so tell me what you see. Is there red text after verify? Then begin with the first error. Did it upload and nothing happens? Is the board missing in the list at the top? Does a light stay dark or does a sensor give nothing? Press the line below that fits. Or write it to me with the name of the part, such as, MyDHT22 gives no reading.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/loose-wire": {
+  "mark": "6ff6d0a70cbd7eff72d5",
+  "heard": "Then one of the wires does not hold, and each small move cuts it for a moment. A light flickers, a reading jumps, the board restarts. Move one wire after the other gently while it runs, and the one that makes it happen is found. Push it in deeper, take another hole of the same row, or a new wire, for thin ones break inside. Where a wire that fell out belongs stands on the card of the part, under libraries. is worn or driven about is better soldered.",
+  "by": "small.en",
+  "alike": 0.994
+ },
+ "ask/raw-to-volts": {
+  "mark": "7d724eb73c8c786bb92f",
+  "heard": "The converter counts in steps, and its highest number stands for its full voltage. With 12 bits, that is 4,095, with 10 bits, 1,023. So multiply the number by the full voltage, and divide by the highest number. 2,048 times 3,300 divided by 4,095 makes 1,650 millivolts. Multiply first, or whole numbers lose the rest. The Liab libraries have done it already. gives millivolts on every board. To get from volts to degrees or to percent, you scale.",
+  "by": "small.en",
+  "alike": 0.981
+ },
+ "ask/boards-by-wire": {
+  "mark": "3e76b16855e18d32b9f9",
+  "heard": "Three wires do it. Join the grounds. Lead TX of the first board to RX of the second and TX of the second to RX of the first. Boards of 3.3 volts need nothing in between. From an Arduino Uno, which works at 5 volts, two resistors divide the voltage on the way to the other board. Set both to the same speed, such as 115,200. Send whole lines, such as T equals 24, and read up to the end of each. 2ESP32 can do the same without a wire by ESP-NOW.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-countdown": {
+  "mark": "3d1eb350d3e9ce2b8bd7",
+  "heard": "Here is one. A press on the button starts it, each second it prints how much is left, and at the end it beeps three times. The time stands in seconds. One hundred twenty are two minutes, three hundred are five. It counts within every and not with one long wait, so a second press starts at a new at any time. Put a small screen in the place of the print if it has to stand on a table.",
+  "by": "small.en",
+  "alike": 0.962
+ },
+ "ask/always-off": {
+  "mark": "daecc587c880f7d384a5",
+  "heard": "Take the error out in the sketch. Measure where you know the truth. Nothing on the scale, no current, or a good thermometer beside the sensor. What the sensor shows too much there is its offset and you subtract it from every reading after that. Use the mean of some 20 readings for it for one alone jumps. If the reading is right at one end and wrong at the other, measure at two known points and let scale turn the one pair into the other.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/stays-on": {
+  "mark": "2ca835f3fb6c3d12eb4f",
+  "heard": "To keep it on, say on once before the loop, and nothing about it inside. If it will not go off, look at four things. A light that is on as soon as the cable is in shows the power, and no program reaches it. An LED wired to 3V3 and not to the pin is lit for good. Some lights are lit when the pin is low. With a plain pin, change high and low. And perhaps the line that says off is never reached. Print a word just before it, and see whether it comes.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/how-switch-on": {
+  "mark": "ee4d38e5a3330a0e0a63",
+  "heard": "The pin only gives the word. A relay module or a transistor does the work for a motor takes far more than a pin can give. Lead the pin to its input and give the motor, pump or fan its own supply through it with the grounds joined. Then high switches it on and low switches it off. Many relay modules are the other way round and switch on with low. Change the two words then. Here it runs for 10 seconds and rests for a minute.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/wrong-count": {
+  "mark": "5c1dbab4a3f67852739b",
+  "heard": "It tells by how it is wrong. Two or more for one press. The contacts bounce, or the loop asks whether the button is held. Was pressed says yes once for each press. Always the same number. The count is made inside the loop and begins anew each time round, so make it before the loop with let mute. It counts by itself. The pin hangs free and needs a pull up. It jumps back to nothing at a large number. Its kind is too small, such as a U8, which ends at 255.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/missing-bracket": {
+  "mark": "8e27949e3c74c135addd",
+  "heard": "Every bracket that opens needs one that closes. A missing one is noticed only at the end of the file, and the compiler names the place where it was opened. Press verify, look there first, and then at the lines after it. The lines inside a block stand further to the right, so the missing one belongs where they come back. Unexpected closing delimiter means one too many. Take it out, or find the opening one that went missing above it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/upload-fails": {
+  "mark": "5b2e4c6ec495072c0b13",
+  "heard": "Read the last lines in the output tab, for they name the reason. The port is busy. Another window or program has it open so close that one. No answer from the chip. Take another USB cable as many only charge, then hold boot while you plug the board in and press upload again. Another chip than the one chosen, choose your board at the top. An upload that broke off harms nothing. The loader is built into the chip, so try as often as you like.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/missing-library": {
+  "mark": "0a94d8499268678fe4ba",
+  "heard": "The compiler met a name that it does not know. If it is a word of lyab, such as servo or DHT, the line with use lyab prelude is missing at the top. If it is a crate, open libraries at the left and look under crates. One press adds it with its line at the top of the sketch. Two slips are common. A crate with a dash in its name, such as embedded HAL, has an underscore in the code. And a library of Arduino does not work in Rust. Look for one made for it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/blink-fails": {
+  "mark": "49dbbc30d95f6c396abc",
+  "heard": "See what the light does instead. Dark all the time, the wrong pin and LED the wrong way round or a sketch that never got onto the board, so read the last line after upload. Lit all the time, one of the two weights is missing. A weak glow, it blinks too fast for the eye so wait 500 milliseconds and not five. A few blinks and then nothing, the loop ends or the program panicked. Upload the example blink. If that one blinks, board and cable are fine.",
+  "by": "small.en",
+  "alike": 0.99
+ },
+ "ask/loop-wrong": {
+  "mark": "a1b538d1eb90b3df0db8",
+  "heard": "See how it goes wrong. It runs once. What should repeat stands outside the curly brackets of loop or a break ends it. It never gets further. A while or a for inside, it waits for something that does not change. It is too fast to follow, there is no weight in it. It always begins at the same value. A let stands inside the loop, so move that line above it. If you are not sure, print a word at its top and one at its end or go through it in debug.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/pin-dead": {
+  "mark": "dd1ac7024fcef9159cb9",
+  "heard": "First the number. The sketch wants the one after GP, IO, GP, or IO, and not the place in the row. The pin map in the board tab shows which leg that is, and whether something else already uses it. Then try the pin alone. Take your part off, and let a small sketch switch it once a second, with an LED and its resistor on it. If that blinks, the pin is good, and the fault is in the part or its wires. If not, take the next free pin. Too much voltage can kill one.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/pin-in-or-out": {
+  "mark": "9ab13f4530fdf2075c7b",
+  "heard": "An output gives. Its pin puts out 3.3 volts when it is high and none when it is low. An input listens to what comes in. The line that takes the pin says which it is. The words output, light, servo, and buzzer send something out, and input, button, and analog listen. A pin that no line names is an input that hangs free and does no harm. Debug draws the board and shows what each pin would do. One wire that speaks both ways, as at a DHT22, the library turns.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/button-nothing": {
+  "mark": "a437dba7ce6269cde4f1",
+  "heard": "Go through four things. The legs, a small push button has four and two and two are joined inside. So use two at opposite corners, one to the pin and one to ground. The number, the sketch has to name the pin that has the wire. The place, was pressed must stand inside the loop and a long wait in there swallows the press. And the answer, print a line at each press. If it comes, the button is good and the fault is in what should follow it.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/buffer": {
+  "mark": "32b590676ebb9cbf28da",
+  "heard": "A buffer is a row of places where bytes weight between the one that brings them and the one that uses them. Letters from a serial port, readings on their way to a card, a picture for a screen. In Rust it is mostly an array of a fixed size and a number beside it says how much is filled. Make it as large as what can come in before you look again. When more comes than fits, the rest is lost or the program stops. Empty it more often or make it larger.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/crash-on-read": {
+  "mark": "8ab29a90a6e8d8ad2868",
+  "heard": "Most often an unwrap stands behind the reading. A reading can fail at any time, for loose wire is enough, and unwrap then stops the whole program. Ask whether there is one instead. With if let some, the lines inside run only when a reading came, and the next round tries again. The serial tab shows the last message and its line. If the board restarts without any message, the part draws too much current. Give it a supply of its own.",
+  "by": "small.en",
+  "alike": 0.999
+ },
+ "ask/sensor-code": {
+  "mark": "8005a9e307b81e6d7c89",
+  "heard": "It depends on the kind, and there are three. One that gives a voltage, such as for light, gas, or damp soil, is read like a knob with analog. One that only says yes or no, such as for motion, a door, or a tilt, is read like a button with input. One with a chip of its own speaks over one or two wires and needs its library. Look for its name under Libraries, where each card opens a program for it. Tell me its name, such as DHT22, and I show you the lines. You",
+  "by": "small.en",
+  "alike": 0.995
+ },
+ "ask/buzzer-stop": {
+  "mark": "51351859e63dd26ae16c",
+  "heard": "In the library, a tone ends by itself, so a sound that never ends is made anew in every round of the loop. Let it ask first. Beep only while something is wrong, or once for a press. If it sounds though the sketch says nothing of it, it is a buzzer that is on while its pin is low. Take the pin as an output and set it high. If it only squeaks while the board starts, take another pin. And when it has to be quiet at once, pull out its plus wire.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/sensor-ok": {
+  "mark": "1ccd59d4435ed54250f5",
+  "heard": "Seldom? Try it alone. Open the example from its card under Libraries, which does nothing but print its reading. Then do what it has to notice. Breathe on it, cover it, move your hand before it. If the numbers follow, the sensor is good and the fault is in your larger sketch. If nothing comes, look at power, ground, and the pin in that order. If it gets hot or a second one works in the same wires, then it is broken.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/can-it-break": {
+  "mark": "c485a8089bea41e587b8",
+  "heard": "not with a program. Whatever you upload, the loader in the chip stays and the next upload puts things right. Wrong wires can, plus join to ground, five volts on a pin made for 3.3, 12 volts anywhere, or a motor straight on a pin. A computer guards its USB port and switches it off when too much is drawn. So pull the cable before you move a wire, look twice at plus and ground, and then try things out. Everybody has burnt apart and a board costs little.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/privacy": {
+  "mark": "bdc2c86c0489dd3db0a4",
+  "heard": "No, I read your question and your sketch here on this computer and they are sent to nobody. There is no account and nothing is counted or collected. The network is used for two things that you start yourself. Get ready fetches the tools and verify fetches a crate that is new to this computer. Report, the button under an answer of mine, opens a page in your browser and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/see-a-value": {
+  "mark": "ccc50148176a18c8ad37",
+  "heard": "There are two ways. On the board, print it. A pair of curly brackets in the text of print on is the place where the value appears and the serial tab shows the line. Print it right before the place you wonder about. Without a board, press debug and go on line by line. It shows every name with what it holds at that moment. A name made inside curly brackets is gone after them and no longer shown. A value that changes all the time is best seen in the plotter.",
+  "by": "small.en",
+  "alike": 0.997
+ },
+ "ask/numbers-in-serial": {
+  "mark": "6545595ff70db6f3c68a",
+  "heard": "They are what your sketch prints, so the line with printland says what each of them is. Write a name and an equal sign before the number there, and you can still read it tomorrow. A share from an analog pin goes from zero to 1,000, and milvolts gives thousandths of a volt. Time for milsec is in thousandths of a second. The lines with boot, RSD, or load at the start come from the chip itself. Signs that are no letters mean that the speeds do not match.",
+  "by": "small.en",
+  "alike": 0.955
+ },
+ "ask/units": {
+  "mark": "241abc68150436cc13f4",
+  "heard": "The word tells you, distance Cm gives centimeters and distance Mm millimeters. Weight Ms takes milliseconds and temperatures are in degrees Celsius. The card of a part under libraries says the rest. Change it when you print. Centimeters times 10 are millimeters and Celsius times nine divided by five plus 32 is Fahrenheit. Multiply first and divide last for whole numbers drop what is left over and print the unit behind the number so that nobody has to guess.",
+  "by": "small.en",
+  "alike": 0.992
+ },
+ "ask/motor-upsets": {
+  "mark": "2ce571bdca7a345f419e",
+  "heard": "A motor that starts pulls the voltage down and sends noise into every wire beside it. So the board restarts, the screen goes wild, or a sensor counts wrong. Give the motor a supply of its own and join only the grounds. Put a diode across it and a capacitor of 100 microfarads or more at its supply. A small one of 100 nanofarads, soldered across its two tabs, catches the noise. Keep its wires short and away from the sensors and let it start slowly.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/timing-off": {
+  "mark": "0bd50e27ffb4700ca862",
+  "heard": "Find out how it is off. Late each time, something in the loop waits or prints for too long, so take Milsec at the top and at the end and print the difference. Later and later over minutes, waits add up for the work between them takes time too, so use every, which looks at the clock. Wrong only now and then. An interrupt or the radio came in between and such a pulse has to come from PWM or a timer. Wrong only at first. A part needs a moment to wake up.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/it-crashes": {
+  "mark": "6734303368a298cf7caf",
+  "heard": "Open the Serial tab and press Reset on the board. A line with panicked names the file, the line, and the reason. The usual ones, an unwrap on something that was not there, a place in an array that does not exist, a number that got too big, a division by zero. Go to that line or write me the reason. If the board restarts with no such line, it is the power. If nothing comes and nothing moves, it waits for something, print a word before and after each wait.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/messy-code": {
+  "mark": "91fb4f804d54ce5b8611",
+  "heard": "Begin with control and T. Auto format puts the spaces and the lines in order and changes nothing that the sketch does. Then read it from the top. Take out what is never used for verify names it in its warnings. Give names that say what a thing is soil in place of X. Make a function of lines that stand there twice and a constant of a number that means something. Do one of these at a time and press verify after each so that it goes on working.",
+  "by": "small.en",
+  "alike": 0.996
+ },
+ "ask/screen-flickers": {
+  "mark": "3a1ca6db7605d6a9f664",
+  "heard": "Most often the sketch wipes the whole screen in every round and what you see is the dark moment before the new picture. Say clear once before the loop. In the loop go to the same place with go to and write over the old text with two spaces behind a number so that no old digit stays. Write only when the value has changed. If it flickers without that, it is the power or a loose wire. A camera also shows a flicker that the eye does not see.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/which-pin": {
+  "mark": "394991f2b00ff564a201",
+  "heard": "Pin A when in doubt. It is free on every board, and so are pin B, pin C, and pin D. Take one for a light, a button, a buzzer, a servo, or a sensor that says yes or no. A part that gives a voltage goes to analog. One with SD and an SCL goes to the two pins of that name. The board tab shows which leg of your board each of them is. Write the same name in the sketch. Any other free pin does as well, with its number in the place of the name.",
+  "by": "small.en",
+  "alike": 0.989
+ },
+ "ask/resistor-size": {
+  "mark": "08fdca113c0748a98a80",
+  "heard": "For an LED at a pin of 3.3 volts, anything from 220 to 1,000 ohms is right. A larger one makes it dimmer and harms nothing. A smaller one makes it brighter and strains the pin, and under 100 ohms is too little. At 5 volts, take 330 or more, at 12 volts, 1,000. A button or a data line wants 4,700 to 10,000. If a resistor gets hot, it is too small or sits in the wrong place, so pull the cable out. in a row add up, which helps when the right one is missing.",
+  "by": "small.en",
+  "alike": 0.999
+ },
+ "ask/i2c-wiring": {
+  "mark": "59941ff3409a659b9dcd",
+  "heard": "Four wires. VCC goes to 3.3 volts, ground to ground, SD to SD and SCL to SCL, each to the pin that the sketch names. Nothing is crossed over, as it is with TX and RX. A second part goes on the same four wires. Most modules carry the two resistors that the bus needs. If nothing answers, change SD and SCL round, for that is the usual slip, then look at ground and power. The lines below show the address of every part that answers. None means a wrong wire.",
+  "by": "small.en",
+  "alike": 0.984
+ },
+ "ask/borrow-error": {
+  "mark": "66b47463ab7d45e746ad",
+  "heard": "It cannot be switched off, and it is nearly always right. Two lines want the same value in ways that do not go together, and the message marks both. Moved means that the value is given away. Lend it with an ampersand or hand over a clone. Borrowed twice means that one loan still lasts when the next begins. Move that line down. Does not live long enough means that it is made inside a block and used outside. Make it before the block. You",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/need-async": {
+  "mark": "397ff0f67cf1590857e1",
+  "heard": "Not for first program, one loop within every for each job does several things at once and is easy to follow. Take a sync when a program has to wait for many things that come when they like, Wi-Fi, a web page, several serial lines, and a sensor beside them. Each job is then a task of its own and waits in its own place. It does not make the chip faster. It only gives the waiting time to the other tasks. is the usual way to it, with lessons here.",
+  "by": "small.en",
+  "alike": 0.986
+ },
+ "ask/when-then": {
+  "mark": "ed358393dc4c2f3e6d69",
+  "heard": "That is one if in the loop. Read, ask, act. Read the sensor, ask whether it is what you wait for, and do the thing in the curly brackets. To do it once each time and not in every round, keep what it was the last time and act when it changes from no to yes. For value ask for more than or less than and not for equal. Put your own sensor in the place of the switch here and a light, a motor on a relay or a line to the computer in the place of the buzzer.",
+  "by": "small.en",
+  "alike": 0.999
+ },
+ "ask/robot-turns": {
+  "mark": "96de6b9db0d9ae73de2d",
+  "heard": "A robot on two driven wheels goes forward when both run forward, and turns by the difference between them. Stop the left one, and it turns left. Run the left one backward and the right one forward, and it turns on the spot. If it only spins, one motor runs the wrong way. Swap its two wires. How far it turns is a matter of time. Measure how long a quarter turn takes on your floor. If it drifts to one side, give the stronger motor a little less.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/what-pin-is-this": {
+  "mark": "70aa401e88851b7689c8",
+  "heard": "I cannot see it, but you can find out in a moment. Most boards print a number or a name beside each leg. If yours does not, open the board tab. It draws the board with the name of every leg. Turn yours the same way round, with the USB socket at the same side, and count from there. In the sketch, the name, or the number behind output, input, or it says which pin apart uses. sure, let that pin blink an LED and see which leg it is.",
+  "by": "small.en",
+  "alike": 0.962
+ },
+ "ask/light-goes-off": {
+  "mark": "909427824e78515ba2c8",
+  "heard": "Something tells it to, or it loses its power. Look for off, low, or toggle in the sketch. A line in the loop switches it off again in every round, even if another has just switched it on. If it goes off after a while, the program stopped or the board restarted, and the serial tab shows which. If it goes off when you touch something, a wire is loose. To keep a light off, say off once before the loop and nothing about it in there.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/input-stuck": {
+  "mark": "a87c1a727b24c4534712",
+  "heard": "If it is always high, the resistor inside the chip holds it up and nothing pulls it down. A button has to join the pin to ground, so look at that wire. If it is always low, something joins it to ground all the time, such as two legs of a button that are joined inside. A pin with no resistor shows anything it likes. Then the number, ask the pin that has the wire. Test it by hand, touch the wire of the pin to ground and the reading has to change.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/light-flickers": {
+  "mark": "319ad734731004007f71",
+  "heard": "Often something in the loop takes too long. A light that the program dims by itself needs its turn many times a second, so keep long weights and printing out of that loop, or let PWM do it. If it flickers when the board is moved, a wire is loose. If it does so when a motor or a strip starts, the supply is too weak. If it goes on and off at a certain level of a sensor, take two levels in the place of one. And some lamps flicker only for a camera.",
+  "by": "small.en",
+  "alike": 0.991
+ },
+ "ask/value-stuck": {
+  "mark": "62fa3784831d4b2e5454",
+  "heard": "Look where it is read. If the line that reads stands before the loop, it is read only once. Move it inside. If a let with the same name stands inside the loop, that is another value, and the one outside stays as it was. Take the let away and make the first one mute. If a sensor gives the same number again and again, it wants a pause between two readings or its wire is off. Print the value right after it is read and you see which of these it is.",
+  "by": "small.en",
+  "alike": 1.0
+ },
+ "ask/wrong-voltage": {
+  "mark": "0b868af3b4075477c9c5",
+  "heard": "Too little harms nothing. The part does not start, is weak, or restarts. Too much can kill it. So begin with 3.3 volts when you are in doubt. A pin of these boards takes 3.3 and no more, also as an input. The leg marked five volts, or V-I-N, takes five volts from a supply. And 3V3 gives 3.3 for sensors. A part says on its print or its page what it wants. And a range such as 3.3 to 5 means that both are right. A signal of 5 volts needs two resistors on its way to a pin.",
   "by": "small.en",
   "alike": 1.0
  }

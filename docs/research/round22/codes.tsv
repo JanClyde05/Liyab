@@ -1,0 +1,519 @@
+code	message
+E0001	
+E0002	
+E0004	non-exhaustive patterns: `Terminator::HastaLaVistaBaby` not covered: pattern `Terminator::HastaLaVistaBaby` not covered
+E0005	refutable pattern in local binding: pattern `None` not covered
+E0007	
+E0009	
+E0010	
+E0013	
+E0014	
+E0015	cannot call non-const function `create_some` in constants
+E0023	this pattern has 1 field, but the corresponding tuple variant has 2 fields: expected 2 fields, found 1
+E0025	field `a` bound multiple times in the pattern: multiple uses of `a` in pattern
+E0026	struct `Thing` does not have a field named `z`: struct `Thing` does not have this field
+E0027	pattern does not mention field `name`: missing field `name`
+E0029	only `char` and numeric types are allowed in range patterns
+E0030	lower bound for range pattern must be less than or equal to upper bound: lower bound larger than upper bound
+E0033	
+E0034	multiple applicable items in scope: multiple `foo` found
+E0038	the trait `main::Trait` is not dyn compatible: `main::Trait` is not dyn compatible
+E0040	explicit use of destructor method: explicit destructor calls not allowed
+E0044	foreign items may not have type parameters: can't have type parameters
+E0045	C-variadic functions with the "Rust" calling convention are not supported: C-variadic function must have a compatible calling convention
+E0046	not all trait items implemented, missing: `foo`: missing `foo` in implementation
+E0049	associated function `foo` has 0 type parameters but its trait declaration has 1 type parameter: found 0 type parameters
+E0050	method `foo` has 1 parameter but the declaration in trait `Foo::foo` has 2: expected 2 parameters, found 1
+E0053	method `foo` has an incompatible type for trait: expected `u16`, found `i16`
+E0054	cannot cast `i32` as `bool`
+E0055	reached the recursion limit while auto-dereferencing `Foo`: deref recursion limit reached
+E0057	this function takes 1 argument but 0 arguments were supplied
+E0059	type parameter to bare `Fn` trait must be a tuple: the nightly-only, unstable trait `std::marker::Tuple` is not implemented for `i32`
+E0060	this function takes at least 1 argument but 0 arguments were supplied
+E0061	this function takes 1 argument but 0 arguments were supplied
+E0062	field `x` specified more than once: used more than once
+E0063	missing field `y` in initializer of `Foo`: missing `y`
+E0067	invalid left-hand side of assignment
+E0069	`return;` in a function whose return type is not `()`: return type is not `()`
+E0070	invalid left-hand side of assignment
+E0071	expected struct, variant or union type, found `u32`: not a struct
+E0072	recursive type `ListNode` has infinite size
+E0073	
+E0074	
+E0075	SIMD vector cannot be empty
+E0076	SIMD vector's only field must be an array
+E0077	SIMD vector element type should be a primitive scalar (integer/float/pointer) type
+E0080	attempt to shift left by `500_i32`, which would overflow: evaluation of `main::Enum::X::{constant#0}` failed here
+E0081	discriminant value `3` assigned more than once
+E0084	unsupported representation for zero-variant enum
+E0087	
+E0088	
+E0089	
+E0090	
+E0091	type parameter `T` is never used: unused type parameter
+E0092	
+E0093	unrecognized intrinsic function: `foo`: unrecognized intrinsic
+E0094	intrinsic has wrong number of type parameters: found 2, expected 1: expected 1 type parameter
+E0106	missing lifetime specifier: expected named lifetime parameter
+E0107	missing generics for struct `Foo`: expected 1 generic argument
+E0109	type arguments are not allowed on builtin type `u32`: type argument not allowed
+E0110	
+E0116	cannot define inherent `impl` for a type outside of the crate where the type is defined: impl for type defined outside of crate
+E0117	only traits defined in the current crate can be implemented for primitive types
+E0118	no nominal type found for inherent implementation: impl requires a nominal type
+E0119	conflicting implementations of trait `MyTrait` for type `Foo`: conflicting implementation for `Foo`
+E0120	the `Drop` trait may only be implemented for local structs, enums, and unions: must be a struct, enum, or union in the current crate
+E0121	the placeholder `_` is not allowed within types on item signatures for return types: not allowed in type signatures
+E0124	field `field1` is already declared: field already declared
+E0128	generic parameter defaults cannot reference parameters before they are declared: cannot reference `U` before it is declared
+E0130	patterns aren't allowed in foreign function declarations: pattern not allowed in foreign function
+E0131	`main` function is not allowed to have generic parameters: `main` cannot have generic parameters
+E0132	
+E0133	call to unsafe function `f` is unsafe and requires unsafe function or block: call to unsafe function
+E0136	
+E0137	
+E0138	
+E0139	
+E0152	found duplicate lang item `owned_box`
+E0154	
+E0158	constant pattern cannot depend on generic parameters: `const` depends on a generic parameter
+E0161	cannot move a value of type `dyn Bar`: the size of `dyn Bar` cannot be statically determined
+E0162	
+E0164	expected tuple struct or tuple variant, found associated function `A::new`: `fn` calls are not allowed in patterns
+E0165	
+E0170	pattern binding `GET` is named the same as one of the variants of the type `Method`: help: to match on the variant, qualify the path: `Method::GET`
+E0178	expected a path on the left-hand side of `+`
+E0183	manual implementations of `FnOnce` are experimental: manual implementations of `FnOnce` are experimental
+E0184	the trait `Copy` cannot be implemented for this type; the type has a destructor: `Copy` not allowed on types with destructors
+E0185	method `foo` has a `&self` declaration in the impl, but not in the trait: `&self` used in impl
+E0186	method `foo` has a `&self` declaration in the trait, but not in the impl: expected `&self` in impl
+E0191	the value of the associated type `Bar` in `main::Trait` must be specified
+E0192	
+E0193	
+E0195	lifetime parameters do not match the trait definition
+E0197	inherent impls cannot be unsafe: inherent impl for this type
+E0198	negative impls cannot be unsafe
+E0199	implementing the trait `Bar` is not unsafe
+E0200	the trait `Bar` requires an `unsafe impl` declaration
+E0201	duplicate definitions with name `baz`:: duplicate definition
+E0203	duplicate relaxed `Sized` bounds
+E0204	the trait `Copy` cannot be implemented for this type
+E0205	
+E0206	the trait `Copy` cannot be implemented for this type: type is not a structure or enumeration
+E0207	the type parameter `T` is not constrained by the impl trait, self type, or predicates: unconstrained type parameter
+E0208	
+E0210	
+E0211	
+E0212	cannot use the associated type of a trait with uninferred generic parameters
+E0214	parenthesized type parameters may only be used with a `Fn` trait: only `Fn` traits may use parentheses
+E0220	associated type `Baz` not found for `Self`: help: there is an associated type with a similar name: `Bar`
+E0221	ambiguous associated type `A` in bounds of `Self`: ambiguous associated type `A`
+E0222	ambiguous associated type `Color` in bounds of `BoxCar`: ambiguous associated type `Color`
+E0223	ambiguous associated type
+E0224	at least one trait is required for an object type
+E0225	only auto traits can be used as additional traits in a trait object: additional non-auto trait
+E0226	only a single explicit lifetime bound is permitted
+E0227	ambiguous lifetime bound, explicit lifetime bound required
+E0228	cannot deduce the lifetime bound for this trait object type from context
+E0229	associated item constraints are not allowed here: associated item constraint not allowed here
+E0230	
+E0231	
+E0232	this attribute must have a value: expected value here
+E0243	
+E0244	
+E0251	
+E0252	the name `baz` is defined multiple times: `baz` reimported here
+E0253	
+E0254	the name `core` is defined multiple times: `core` reimported here
+E0255	the name `foo` is defined multiple times: `foo` redefined here
+E0256	
+E0259	the name `core` is defined multiple times: `core` reimported here
+E0260	the name `core` is defined multiple times: `core` redefined here
+E0261	use of undeclared lifetime name `'a`: undeclared lifetime
+E0262	invalid lifetime parameter name: `'static`: 'static is a reserved lifetime name
+E0263	
+E0264	unknown external lang item: `copy`
+E0267	`break` inside of a closure: cannot `break` inside of a closure
+E0268	`break` outside of a loop or labeled block: cannot `break` outside of a loop or labeled block
+E0271	type mismatch resolving `<i8 as Trait>::AssociatedType == u32`: type mismatch resolving `<i8 as Trait>::AssociatedType == u32`
+E0275	overflow evaluating the requirement `Bar<Bar<Bar<Bar<Bar<Bar<Bar<...>>>>>>>: Foo`
+E0276	impl has stricter requirements than trait: impl has extra requirement `T: Copy`
+E0277	the trait bound `i32: Foo` is not satisfied: the trait `Foo` is not implemented for `i32`
+E0281	
+E0282	type annotations needed for `Vec<_>`
+E0283	type annotations needed
+E0284	type annotations needed
+E0297	
+E0301	
+E0302	
+E0303	
+E0307	invalid `self` parameter type: `&Bar`
+E0308	mismatched types: expected `i32`, found `&str`
+E0309	the parameter type `T` may not live long enough: ...so that the type `T` will meet its required lifetime bounds
+E0310	the parameter type `T` may not live long enough: the parameter type `T` must be valid for the static lifetime..., ...so that the reference type `&'static T` does not outlive the data it points at
+E0311	the parameter type `T` may not live long enough: ...so that the type `T` will meet its required lifetime bounds
+E0312	
+E0316	nested quantification of lifetimes
+E0317	`if` may be missing an `else` clause: expected integer, found `()`
+E0320	overflow while adding drop-check rules for `A<T>`
+E0321	cross-crate traits with a default impl, like `Send`, can only be implemented for a struct/enum type, not `&'static Foo`: can't implement cross-crate trait with a default impl for non-struct/enum type
+E0322	explicit impls for the `Sized` trait are not permitted: impl of `Sized` not allowed
+E0323	item `N` is an associated const, which doesn't match its trait `Foo`: does not match trait
+E0324	item `N` is an associated method, which doesn't match its trait `Foo`: does not match trait
+E0325	item `N` is an associated type, which doesn't match its trait `Foo`: does not match trait
+E0326	implemented const `BAR` has an incompatible type for trait: expected `bool`, found `u32`
+E0328	explicit impls for the `Unsize` trait are not permitted: impl of `Unsize` not allowed
+E0329	
+E0364	`foo` is private, and cannot be re-exported
+E0365	`foo` is only public within the crate, and cannot be re-exported outside: re-export of crate public `foo`
+E0366	`Drop` impls cannot be specialized
+E0367	`Drop` impl requires `T: Foo` but the struct it is implemented for does not
+E0368	binary assignment operation `<<=` cannot be applied to type `f32`
+E0369	no implementation for `f32 << {integer}`
+E0370	enum discriminant overflowed: overflowed on value after 9223372036854775807
+E0371	
+E0373	closure may outlive the current function, but it borrows `x`, which is owned by the current function: may outlive borrowed value `x`
+E0374	implementing `CoerceUnsized` requires a field to be coerced
+E0375	implementing `CoerceUnsized` does not allow multiple fields to be coerced
+E0376	
+E0377	the trait `CoerceUnsized` may only be implemented for a coercion between structures
+E0378	the trait `DispatchFromDyn` may only be implemented for structs containing the field being coerced, ZST fields with 1 byte alignment that don't mention type/const generics, and nothing else
+E0379	functions in traits cannot be declared const: functions in traits cannot be const
+E0380	auto traits cannot have associated items
+E0381	used binding `x` isn't initialized: `x` used here but it isn't initialized
+E0382	assign to part of moved value: `x`: value partially assigned here after move
+E0383	
+E0384	cannot assign twice to immutable variable `x`: cannot assign twice to immutable variable
+E0386	
+E0387	
+E0388	
+E0389	
+E0390	cannot define inherent `impl` for primitive types
+E0391	cycle detected when computing the super predicates of `main::FirstTrait`
+E0392	type parameter `T` is never used: unused type parameter
+E0393	the type parameter `T` must be explicitly specified
+E0398	
+E0399	
+E0401	can't use generic parameters from outer item: use of generic parameter from outer item
+E0403	the name `T` is already used for a generic parameter in this item's generic parameters: already used
+E0404	expected trait, found struct `Foo`: not a trait
+E0405	cannot find trait `SomeTrait` in this scope: not found in this scope
+E0407	method `b` is not a member of trait `Foo`: not a member of trait `Foo`
+E0408	variable `y` is not bound in all patterns: pattern doesn't bind `y`
+E0409	variable `y` is bound inconsistently across alternatives separated by `|`: bound in different ways
+E0411	cannot find type `Self` in this scope: `Self` is only available in impls, traits, and type definitions
+E0412	
+E0415	identifier `f` is bound more than once in this parameter list: used as parameter more than once
+E0416	identifier `x` is bound more than once in the same pattern: used in a pattern more than once
+E0422	cannot find struct, variant or union type `Foo` in this scope: not found in this scope
+E0423	expected function, tuple struct or tuple variant, found struct `Foo`: help: use struct literal syntax instead: `Foo { a: val }`
+E0424	expected value, found module `self`: `self` value is a keyword only available in methods with a `self` parameter
+E0425	cannot find value `unknown_variable` in this scope: not found in this scope
+E0426	use of undeclared label `'a`: undeclared label `'a`
+E0428	the name `Bar` is defined multiple times: `Bar` redefined here
+E0429	`self` imports are only allowed within a { } list
+E0430	
+E0431	
+E0432	unresolved import `something`: use of unresolved module or unlinked crate `something`
+E0433	cannot find type `HashMap` in this scope: use of undeclared type `HashMap`
+E0434	can't capture dynamic environment in a fn item
+E0435	attempt to use a non-constant value in a constant: non-constant value
+E0436	functional record update syntax requires a struct
+E0437	type `Bar` is not a member of trait `Foo`: not a member of trait `Foo`
+E0438	const `BAR` is not a member of trait `Foo`: not a member of trait `Foo`
+E0439	
+E0445	
+E0446	private type `Bar` in public interface: can't leak private type
+E0447	
+E0448	
+E0449	visibility qualifiers are not permitted here: help: remove the qualifier
+E0451	field `b` of struct `Foo` is private: private field
+E0452	malformed lint attribute input: bad attribute argument
+E0453	allow(non_snake_case) incompatible with previous forbid: overruled by previous forbid
+E0454	link name must not be empty: empty link name
+E0455	link kind `framework` is only supported on Apple targets
+E0457	
+E0458	
+E0459	`#[link]` attribute requires a `name = "string"` argument: missing `name` argument
+E0460	
+E0461	
+E0462	
+E0463	can't find crate for `foo`: can't find crate
+E0464	
+E0466	
+E0468	an `extern crate` loading macros must be at the crate root
+E0469	imported macro not found
+E0472	
+E0476	lifetime of the source pointer does not outlive lifetime bound of the object type
+E0477	
+E0478	
+E0482	
+E0491	in type `&'a Foo<'b>`, reference has a longer lifetime than the data it references
+E0492	interior mutable shared borrows of temporaries that have their lifetime extended until the end of the program are not allowed: this borrow of an interior mutable value refers to such a temporary
+E0493	destructor of `(DropType, DropType)` cannot be evaluated at compile-time: the destructor for this type cannot be evaluated in statics
+E0495	
+E0496	lifetime name `'a` shadows a lifetime name that is already in scope: lifetime `'a` already in scope
+E0497	
+E0498	
+E0499	cannot borrow `i` as mutable more than once at a time: second mutable borrow occurs here
+E0500	closure requires unique access to `*jon_snow` but it is already borrowed: closure construction occurs here
+E0501	cannot borrow `*a` as mutable because previous closure requires unique access: second borrow occurs here
+E0502	cannot borrow `*a` as mutable because it is also borrowed as immutable: mutable borrow occurs here
+E0503	cannot use `value` because it was mutably borrowed: use of borrowed `value`
+E0504	
+E0505	cannot move out of `x` because it is borrowed: move out of `x` occurs here
+E0506	cannot assign to `fancy_num` because it is borrowed: `fancy_num` is assigned to here but it was already borrowed
+E0507	cannot move out of dereference of `Ref<'_, TheDarkKnight>`: move occurs because value has type `TheDarkKnight`, which does not implement the `Copy` trait
+E0508	cannot move out of type `[NonCopy; 1]`, a non-copy array: cannot move out of here, move occurs because `array[_]` has type `NonCopy`, which does not implement the `Copy` trait
+E0509	cannot move out of type `DropStruct`, which implements the `Drop` trait: cannot move out of here, move occurs because `drop_struct.fancy` has type `FancyNum`, which does not implement the `Copy` trait
+E0510	cannot assign `x` in match guard: cannot assign
+E0511	
+E0512	cannot transmute between types of different sizes, or dependently-sized types
+E0514	
+E0515	cannot return reference to local variable `x`: returns a reference to data owned by the current function
+E0516	
+E0517	attribute should be applied to a struct, enum, or union
+E0518	
+E0519	
+E0520	`fly` specializes an item from a parent `impl`, but that item is not marked `default`: cannot specialize default item `fly`
+E0521	borrowed data escapes outside of closure: `el` escapes the closure body here
+E0522	definition of an unknown lang item: `cookie`: definition of unknown lang item `cookie`
+E0523	
+E0524	two closures require unique access to `*x` at the same time: second closure is constructed here
+E0525	expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`: this closure implements `FnOnce`, not `Fn`
+E0527	pattern requires 2 elements but array has 4: expected 4 elements
+E0528	pattern requires at least 3 elements but array has 2: pattern cannot match array of 2 elements
+E0529	expected an array or slice, found `f32`: pattern cannot match with input type `f32`
+E0530	match bindings cannot shadow tuple variants: cannot be named the same as a tuple variant, help: try specify the pattern arguments: `WithField(..)`
+E0531	cannot find tuple struct or tuple variant `Type` in this scope: not found in this scope
+E0532	expected unit struct, unit variant or constant, found tuple variant `State::Failed`: help: use the tuple variant pattern syntax instead: `State::Failed(_)`
+E0533	expected unit struct, unit variant or constant, found associated function `Tortoise::turtle`: not a unit struct, unit variant or constant
+E0534	
+E0535	
+E0536	
+E0537	invalid predicate `unknown`
+E0538	malformed `deprecated` attribute input
+E0539	malformed `deprecated` attribute input
+E0541	
+E0542	missing 'since'
+E0543	missing 'note'
+E0544	multiple stability levels
+E0545	`issue` must be a non-zero numeric string or "none"
+E0546	missing 'feature'
+E0547	missing 'issue'
+E0549	deprecated attribute must be paired with either stable or unstable attribute
+E0550	
+E0551	
+E0552	unrecognized representation hint
+E0554	`#![feature]` may not be used on the stable release channel
+E0556	
+E0557	feature has been removed: feature has been removed
+E0559	variant `main::Field::Fool` has no field named `joke`: `main::Field::Fool` does not have this field
+E0560	struct `Simba` has no field named `father`: `Simba` does not have this field
+E0561	patterns aren't allowed in function pointer types
+E0562	`impl Trait` is not allowed in the type of variable bindings
+E0565	meta item in `repr` must be an identifier
+E0566	conflicting representation hints
+E0567	auto traits cannot have generic parameters
+E0568	auto traits cannot have super traits or lifetime bounds
+E0569	requires an `unsafe impl` declaration due to `#[may_dangle]` attribute
+E0570	
+E0571	`break` with value from a `while` loop: can only break with a value inside `loop` or breakable block
+E0572	return statement outside of function body
+E0573	expected type, found variant `Dragon::Born`: not a type
+E0574	expected struct, variant or union type, found module `mordor`: not a struct, variant or union type
+E0575	expected associated type, found associated function `Age::Mythology`: not a associated type
+E0576	cannot find associated type `You` in trait `Hello`: not found in `Hello`
+E0577	expected module, found enum `crate::Sea`: not a module
+E0578	
+E0579	lower bound for range pattern must be less than upper bound
+E0580	`main` function has wrong type: incorrect number of function parameters
+E0581	return type references lifetime `'a`, which is not constrained by the fn input types
+E0582	binding for associated type `Output` references lifetime `'a`, which does not appear in the trait input types
+E0583	file not found for module `file_that_doesnt_exist`
+E0584	found a documentation comment that doesn't document anything: this doc comment doesn't document anything
+E0585	found a documentation comment that doesn't document anything
+E0586	inclusive range with no end
+E0587	type has conflicting packed and align representation hints
+E0588	packed type cannot transitively contain a `#[repr(align)]` type
+E0589	invalid `repr(align)` attribute: not a power of two
+E0590	`break` or `continue` with no label in the condition of a `while` loop: unlabeled `break` in the condition of a `while` loop
+E0591	
+E0592	duplicate definitions with name `bar`: duplicate definitions for `bar`
+E0593	closure is expected to take 0 arguments, but it takes 1 argument: expected closure that takes 0 arguments
+E0594	cannot assign to `ss.earth`, as `ss` is not declared as mutable: cannot assign
+E0595	
+E0596	cannot borrow `x` as mutable, as it is not declared as mutable: cannot borrow as mutable
+E0597	`y` does not live long enough: borrowed value does not live long enough
+E0599	no method named `chocolate` found for struct `Mouth` in the current scope: method not found in `Mouth`
+E0600	cannot apply unary operator `!` to type `Question`: cannot apply unary operator `!`
+E0601	
+E0602	
+E0603	constant `PRIVATE` is private: private constant
+E0604	only `u8` can be cast as `char`, not `u32`: invalid cast
+E0605	non-primitive cast: `u8` as `Vec<u8>`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+E0606	casting `&u8` as `u32` is invalid
+E0607	cannot cast thin pointer `*const u8` to wide pointer `*const [u8]`
+E0608	cannot index into a value of type `u8`
+E0609	no field `foo` on type `StructWithFields`: unknown field
+E0610	`u32` is a primitive type and therefore doesn't have fields
+E0614	type `u32` cannot be dereferenced: can't be dereferenced
+E0615	attempted to take value of method `method` on type `Foo`: method, not a field
+E0616	field `x` of struct `Foo` is private: private field
+E0617	can't pass `f32` to variadic function
+E0618	expected function, found enum variant `X::Entry`
+E0619	
+E0620	cast to unsized type: `&[usize; 2]` as `[usize]`
+E0621	explicit lifetime required in the type of `y`: lifetime `'a` required
+E0622	
+E0623	lifetime mismatch: this parameter and the return type are declared with different lifetimes..., ...but data from `x` is returned here
+E0624	method `method` is private: private method
+E0625	thread-local statics cannot be accessed at compile-time
+E0626	
+E0627	yield expression outside of coroutine literal
+E0628	too many parameters for a coroutine (expected 0 or 1 parameters)
+E0631	type mismatch in closure arguments: expected due to this
+E0632	
+E0633	
+E0634	type has conflicting packed representation hints
+E0635	unknown feature `nonexistent_rust_feature`
+E0636	the feature `rust1` has already been enabled
+E0637	`'_` cannot be used here: `'_` is a reserved lifetime name
+E0638	
+E0639	
+E0640	
+E0641	cannot cast to a pointer of an unknown kind: needs more type information
+E0642	patterns aren't allowed in functions without bodies: pattern not allowed in function without body
+E0643	method `foo` has incompatible signature for trait: expected `impl Trait`, found generic parameter
+E0644	closure/coroutine type that references itself: cyclic type of infinite size
+E0646	`main` function is not allowed to have a `where` clause: `main` cannot have a `where` clause
+E0647	
+E0648	`export_name` may not contain null characters
+E0657	`impl Trait` cannot capture higher-ranked lifetime from outer `impl Trait`: `impl Trait` implicitly captures all lifetimes in scope
+E0658	use of unstable library feature `core_intrinsics`: intrinsics are unlikely to ever be stabilized, instead they should be used through stabilized interfaces in the rest of the standard library
+E0659	`foo` is ambiguous: ambiguous name
+E0660	
+E0661	
+E0662	
+E0663	
+E0664	
+E0665	`#[derive(Default)]` on enum with no `#[default]`
+E0666	nested `impl Trait` is not allowed: nested `impl Trait` here
+E0667	
+E0668	
+E0669	
+E0670	
+E0671	
+E0687	
+E0688	
+E0689	can't call method `neg` on ambiguous numeric type `{float}`
+E0690	transparent struct needs at most one field with non-trivial size or alignment, but has 2: needs at most one field with non-trivial size or alignment, but has 2
+E0691	
+E0692	transparent struct cannot have other repr hints
+E0693	incorrect `repr(align)` attribute format: help: use parentheses instead: `align(8)`
+E0695	unlabeled `break` inside of a labeled block: `break` statements that would diverge to or through a labeled block need to bear a label
+E0696	`continue` pointing to a labeled block: labeled blocks cannot be `continue`'d
+E0697	closures cannot be static
+E0698	
+E0699	
+E0700	hidden type for `impl main::Trait<'y>` captures lifetime that does not appear in bounds
+E0701	
+E0703	invalid ABI: found `invalid`: invalid ABI
+E0704	incorrect visibility restriction
+E0705	
+E0706	
+E0708	
+E0710	unknown tool name `clipp` found in scoped lint: `clipp::filter_map`
+E0711	feature `foo` is declared stable since 1.29.0, but was previously declared stable since 1.0.0
+E0712	thread-local variable borrowed past end of function: thread-local variables cannot be borrowed beyond the end of the function
+E0713	borrow may still be in use when destructor runs
+E0714	marker traits cannot have associated items
+E0715	impls for marker traits cannot contain items
+E0716	temporary value dropped while borrowed: creates a temporary value which is freed while still in use
+E0717	
+E0718	`owned_box` lang item must be applied to a struct: attribute should be applied to a struct, not a static
+E0719	the value of the associated type `Item` in trait `Iterator` is already specified: re-bound here
+E0720	cannot resolve opaque type
+E0722	
+E0724	
+E0725	
+E0726	implicit elided lifetime not allowed here: expected lifetime parameter
+E0727	`async` coroutines are not yet supported
+E0728	
+E0729	
+E0730	cannot pattern-match on an array without a fixed length
+E0731	transparent enum needs exactly one variant, but has 2: needs exactly one variant, but has 2
+E0732	`#[repr(inttype)]` must be specified for enums with explicit discriminants and non-unit variants
+E0733	recursion in an async fn requires boxing
+E0734	stability attributes may not be used outside of the standard library
+E0735	generic parameters cannot use `Self` in their defaults
+E0736	attribute incompatible with `#[unsafe(naked)]`: the `inline` attribute is incompatible with `#[unsafe(naked)]`
+E0737	`#[track_caller]` requires Rust ABI
+E0739	
+E0740	field must implement `Copy` or be wrapped in `ManuallyDrop<...>` to be used in a union
+E0741	`A` must implement `ConstParamTy` to be used as the type of a const generic parameter
+E0742	visibilities can only be restricted to ancestor modules
+E0743	C-variadic type `...` may not be nested inside another type
+E0744	
+E0745	cannot take address of a temporary: temporary value
+E0746	return type cannot be a trait object without pointer indirection: doesn't have a size known at compile-time
+E0747	type provided when a lifetime was expected
+E0748	unterminated raw string: unterminated raw string
+E0749	negative impls cannot have any items
+E0750	negative impls cannot be default impls
+E0751	found both positive and negative implementation of trait `MyTrait` for type `i32`:: negative implementation here
+E0752	`main` function is not allowed to be `async`: `main` function is not allowed to be `async`
+E0753	expected outer doc comment
+E0754	trying to load file for module `řųśť` with non-ascii identifier name
+E0755	
+E0756	
+E0757	`#[ffi_const]` function cannot be `#[ffi_pure]`
+E0758	unterminated block comment
+E0759	
+E0760	
+E0761	
+E0762	unterminated character literal
+E0763	unterminated byte constant
+E0764	mutable borrows of temporaries that have their lifetime extended until the end of the program are not allowed: this mutable borrow refers to such a temporary
+E0765	unterminated double quote string
+E0766	unterminated double quote byte string
+E0767	use of unreachable label `'a`: unreachable label `'a`
+E0768	no valid digits found for number
+E0769	tuple variant `E::A` written as struct variant
+E0770	the type of const parameters must not depend on other generic parameters: the type must not depend on the parameter `T`
+E0771	
+E0772	
+E0773	
+E0774	`derive` may only be applied to `struct`s, `enum`s and `union`s: not applicable here
+E0775	
+E0776	
+E0777	expected path to a trait, found literal: not a trait
+E0778	
+E0779	
+E0780	
+E0781	the `"cmse-nonsecure-call"` ABI is only allowed on function pointers
+E0782	expected a type, found a trait
+E0783	`...` range patterns are deprecated
+E0784	union expressions should have exactly one field
+E0785	cannot define inherent `impl` for a dyn auto trait: impl requires at least one non-auto trait
+E0786	
+E0787	naked functions must contain a single `naked_asm!` invocation
+E0788	
+E0789	`rustc_allowed_through_unstable_modules` attribute must be paired with a `stable` attribute
+E0790	cannot call associated function on trait without specifying the corresponding `impl` type: cannot call associated function of trait
+E0791	invalid type for variable with `#[linkage]` attribute
+E0792	expected generic type parameter, found `u32`
+E0793	reference to field of packed struct is unaligned
+E0794	cannot specify lifetime arguments explicitly if late bound lifetime parameters are present
+E0795	`Some` is an enum variant; expected field at end of `offset_of`: enum variant
+E0796	
+E0797	base expression required after `..`
+E0798	arguments for `"cmse-nonsecure-call"` function too large to pass via registers: does not fit in the available registers
+E0799	expected type or const parameter, found function `main`: not a type or const parameter
+E0800	cannot find type or const parameter `T` in this scope: not found in this scope
+E0801	invalid generic `self` parameter type: `R`
+E0802	`CoercePointee` can only be derived on `struct`s with `#[repr(transparent)]`
+E0803	cannot infer an appropriate lifetime for lifetime parameter '_ in generic type due to conflicting requirements
+E0804	cannot add auto trait `Send` to dyn bound via pointer cast: unsupported cast
+E0805	malformed `inline` attribute input
+E0806	`y` has 1 parameter but #[foo] requires it to have 0: expected 0 parameters, found 1

@@ -121,3 +121,33 @@ final	stackoverflow	49688438	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd
 final	stackoverflow	70883797	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 final	stackoverflow	70625312	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 final	stackoverflow	63961435	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+# Round 22 (26 December 2026): answers that changed while the notes, the tables and the rules of that round were made, read
+# again with the same rubric. The reader is the AI assistant that develops Liyab, as in every round before, and no person.
+# Asking which note is meant, naming a lesson and stopping are stops. Regression cases, not evidence.
+final	electronics	86454	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	80863	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+dev	electronics	413798	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	20109	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	311693	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	arduino	34712	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	92882	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	430983	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+final	arduino	92666	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	arduino	80657	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	arduino	1758	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	electronics	269792	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	637152	42ed3723bab95783720b2c8a73d3ccd080e9bef9da1a584704f4f3473df723e6	key	off-target	Measure small currents with an INA219
+final	arduino	13718	99419202e2c886e405096d6bc875e4121e7ced0c74afb4e36f456dc7015380b9	key	helpful	Sleep and saving power
+final	electronics	203264	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	arduino	51514	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	electronics	29565	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	stackoverflow	71653128	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	stackoverflow	72791679	f7ed1d1693566c83e12f10e54503e03145ae2a30ef292b1496d254eacf31f92c	key	off-target	The heap
+final	stackoverflow	79637142	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	stackoverflow	71830924	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	stackoverflow	72969132	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	stackoverflow	79763475	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	stackoverflow	73693257	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	stackoverflow	60040389	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	stackoverflow	70625312	8defdbd37e59377bea48f6fabd87e2b0f8c9ed99fd84b00265873620341234da	outside	helpful	Can I use an Arduino library?
+dev	stackoverflow	42368675	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet

@@ -123,7 +123,7 @@ points = [
     "Why is my LED so dim?",
     "Why does half the time on look brighter than half?",
 ]
-say = "Two things set it. The resistor sets the most there can be: with 220 ohms on 3.3 volts most LEDs are bright, with 10 kiloohms they only glow. The program sets the rest with PWM, switching faster than an eye can follow. The eye is not even: half of the time on looks much brighter than half. If it is too dim, look at the value of the resistor first, then at the ground, and whether the pin is really an output."
+say = "Two things set it. The resistor sets the most there can be: with 220 ohms on 3.3 volts most LEDs are bright, with 10 kilohms they only glow. The program sets the rest with PWM, switching faster than an eye can follow. The eye is not even: half of the time on looks much brighter than half. If it is too dim, look at the value of the resistor first, then at the ground, and whether the pin is really an output."
 lesson = "pwm"
 manner = "wire"
 see = ["led", "pwm", "led-why-resistor", "output-current"]
@@ -137,7 +137,7 @@ points = [
     "Which resistor goes with an LDR?",
     "Which two resistors make 3.3 volts of 5?",
 ]
-say = "What comes out is the input, times the lower resistor, divided by both together. For 5 volts take 10 kiloohms above and 20 below: that makes 3.3. Keep both between 1 and 100 kiloohms. Smaller ones waste current, and with larger ones the pin measures less well. With an LDR take a fixed one as large as the LDR is in the light you care about, often 10 kiloohms. For a battery take large ones, or they drain it."
+say = "What comes out is the input, times the lower resistor, divided by both together. For 5 volts take 10 kilohms above and 20 below: that makes 3.3. Keep both between 1 and 100 kilohms. Smaller ones waste current, and with larger ones the pin measures less well. With an LDR take a fixed one as large as the LDR is in the light you care about, often 10 kilohms. For a battery take large ones, or they drain it."
 lesson = "measuring-a-voltage"
 manner = "count"
 see = ["voltage-divider", "ohms-law", "analog-sensors", "levels"]
@@ -179,7 +179,7 @@ points = [
     "Why does my LED not work on GPIO34?",
     "Why has my pin no pull-up?",
 ]
-say = "On the older ESP32 the pins 34, 35, 36 and 39 can only read. They have nothing inside that drives a wire, and no pull-up: a button there needs a resistor of its own, 10 kiloohms to 3.3 volts. An LED on one of them stays dark, and nothing is broken. They are good for sensors. Of the newer chips the ESP32-S2 has one such pin, GPIO46. Every other pin may be an output now and an input a moment later."
+say = "On the older ESP32 the pins 34, 35, 36 and 39 can only read. They have nothing inside that drives a wire, and no pull-up: a button there needs a resistor of its own, 10 kilohms to 3.3 volts. An LED on one of them stays dark, and nothing is broken. They are good for sensors. Of the newer chips the ESP32-S2 has one such pin, GPIO46. Every other pin may be an output now and an input a moment later."
 lesson = "pins-that-are-not-free"
 manner = "chip"
 see = ["pin-check", "pin-modes", "pull-up", "pin-map"]
@@ -259,8 +259,9 @@ points = [
     "What happens when the power goes while the board writes?",
     "How do I save a setting so that a power cut does no harm?",
     "Why are my settings gone after I pulled the plug?",
+    "What happens when an upload is cut off?",
 ]
-say = "What was being written is lost or half there. What stood there before can be gone as well, since flash is erased in whole blocks before it is written. So write the new value beside the old one, with a number and a checksum, and only then let the old one go. The crate sequential-storage and the file system LittleFS do that for you. Write seldom. A large capacitor can feed the board through the last write."
+say = "What was being written is lost or half there. What stood there before can be gone as well, since flash is erased in whole blocks before it is written. So write the new value beside the old one, with a number and a checksum, and only then let the old one go. The crate sequential-storage and the file system LittleFS do that for you. A large capacitor can feed the last write. An upload that was cut off harms nothing: plug the board in and upload again."
 manner = "warn"
 see = ["eeprom", "flash-wear", "flash-files", "checksum"]
 
@@ -764,7 +765,7 @@ points = [
     "Does an LDR go to ground or to 3.3 volts?",
     "How do I switch a light on when it gets dark?",
 ]
-say = "An LDR is a resistor that falls when light hits it, and it has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kiloohms goes to ground. Then the number rises with the light. With the LDR at ground and the resistor at 3.3 volts it falls with the light: both are right. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk."
+say = "An LDR is a resistor that falls when light hits it, and it has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kilohms goes to ground. Then the number rises with the light. With the LDR at ground and the resistor at 3.3 volts it falls with the light: both are right. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk."
 lesson = "a-light-sensor"
 manner = "wire"
 see = ["analog-sensors", "how-threshold", "which-divider", "sensor-limit"]
@@ -778,7 +779,7 @@ points = [
     "How do I connect a thermistor?",
     "How does a resistance become a temperature?",
 ]
-say = "It is a resistor that changes with heat. An NTC has less resistance the warmer it gets, a PTC more. The common one has 10 kiloohms at 25 degrees. Put a fixed resistor of 10 kiloohms in a row with it, between 3.3 volts and ground, and measure the point between them. If you swap the two, the number only runs the other way. A formula with a logarithm gives the degrees, and the lesson has it. It is cheap, and good to about one degree."
+say = "It is a resistor that changes with heat. An NTC has less resistance the warmer it gets, a PTC more. The common one has 10 kilohms at 25 degrees. Put a fixed resistor of 10 kilohms in a row with it, between 3.3 volts and ground, and measure the point between them. If you swap the two, the number only runs the other way. A formula with a logarithm gives the degrees, and the lesson has it. It is cheap, and good to about one degree."
 lesson = "a-thermistor"
 manner = "wire"
 see = ["analog-sensors", "voltage-divider", "temperature", "adc"]
@@ -836,7 +837,7 @@ points = [
     "At which voltage is a lithium battery empty?",
     "How do I turn the voltage into percent?",
 ]
-say = "Its voltage tells. Two equal resistors of 100 kiloohms halve it, so that the pin gets no more than it takes, and your program doubles the reading. A lithium cell has 4.2 volts when full and about 3.7 in the middle, and at 3.3 you should stop. In between the curve is nearly flat, so percent from a voltage is a rough guess. Measure while the radio is off, as the voltage sinks under load. For a better number take a chip made for it, such as the MAX17048."
+say = "Its voltage tells. Two equal resistors of 100 kilohms halve it, so that the pin gets no more than it takes, and your program doubles the reading. A lithium cell has 4.2 volts when full and about 3.7 in the middle, and at 3.3 you should stop. In between the curve is nearly flat, so percent from a voltage is a rough guess. Measure while the radio is off, as the voltage sinks under load. For a better number take a chip made for it, such as the MAX17048."
 lesson = "reading-a-battery"
 manner = "count"
 see = ["battery", "battery-life", "which-divider", "adc-bits"]
@@ -1030,7 +1031,7 @@ see = ["clock", "timers", "sleep", "baud-rates"]
 [[note]]
 id = "riscv-or-arm"
 title = "RISC-V, ARM and Xtensa"
-ask = "what is risc-v|risc-v vs arm|xtensa|difference between risc-v and arm|is the esp32 arm|riscv core|which processor is in my chip"
+ask = "what is risc-v|risc-v vs arm|xtensa|difference between risc-v and arm|is the esp32 arm|riscv core|which processor is in my chip|what is arm|arm processor"
 points = [
     "What is RISC-V?",
     "What is the difference between RISC-V and ARM?",
@@ -1673,7 +1674,7 @@ points = [
     "Why does I2C use pull-ups and not pull-downs?",
     "Are the pull-ups inside the chip enough for I2C?",
 ]
-say = "Every part on the bus only pulls a wire low and never drives it high, so that two that talk at once do no harm. Something else has to bring the wire back up: a resistor to 3.3 volts on SDA and one on SCL. 4.7 kiloohms suit most buses, 2.2 a fast or a long one. Most modules have them on board. The ones inside a chip have some 45: enough for one part on short wires, slowly. Many modules together make a small resistor: with five or more, take some off."
+say = "Every part on the bus only pulls a wire low and never drives it high, so that two that talk at once do no harm. Something else has to bring the wire back up: a resistor to 3.3 volts on SDA and one on SCL. 4.7 kilohms suit most buses, 2.2 a fast or a long one. Most modules have them on board. The ones inside a chip have some 45: enough for one part on short wires, slowly. Many modules together make a small resistor: with five or more, take some off."
 lesson = "i2c"
 manner = "wire"
 see = ["i2c", "pull-up", "i2c-limits", "pin-modes"]

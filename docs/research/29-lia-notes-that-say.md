@@ -23,7 +23,8 @@ Liyab IDE | Created by Jan Clyde T. Talosig | Study of Round 19, 20 and 21 Decem
   questions, one in two hundred.
 - Round 18's program, asked the same questions, gives 239 answers, and about 91% of them help. So on the same
   footing the mends brought three answers where there were less than two, and about six points.
-- What this number rests on is said in section 8: one developer wrote the notes and graded the answers, 29 of the
+- What this number rests on is said in section 8: one reader wrote the notes and graded the answers (the AI assistant
+  that develops Liyab with its author, [not a person](README.md#who-graded-by-hand)), 29 of the
   311 are close calls, and the questions are an assistant's. Counting half of the close calls against her leaves
   92.5%. Counting all of them leaves 88%.
 

@@ -1,0 +1,83 @@
+# What Lia draws under an answer (Round 22): the wires of a part, the parts of a project, a
+# small table of what a chip has, two boards side by side, the steps of a calculation and a
+# resistor with its bands, and an error in the words of the makers of Rust.
+# Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+# A part with its legs, on the pins of the board that is chosen.
+ask how do i connect an hc-sr04
+wait 1.2
+expect ask wire: TRIG to GPIO5
+expect ask wire: VCC to
+shot scratch\shots\40-wires.png
+# Another board, other pins: the same question again.
+board pico
+wait 0.3
+ask how do i connect an hc-sr04
+wait 0.8
+expect ask wire: TRIG to GP2
+board esp32-c3-supermini
+wait 0.3
+# A thing to make: its parts, their wires and a small whole program.
+ask how do i make a line follower
+wait 1.2
+expect ask (these lines can be put in)
+shot scratch\shots\40-project.png
+# What a chip has stands in its datasheet.
+ask esp32-c3 specs
+wait 1.2
+expect ask RAM: 400 kB
+expect ask Bluetooth: Yes
+shot scratch\shots\40-specs.png
+ask is my board 5v tolerant
+wait 0.8
+expect ask 5 volts on a pin: No
+shot scratch\shots\40-one-fact.png
+# Which of them has it: the ones that do come first.
+ask which board has bluetooth
+wait 1.0
+expect ask ESP32-C3: Yes.
+expect ask Pico: No.
+shot scratch\shots\40-which-board.png
+# Two of them, where they differ.
+ask esp32-c3 vs esp32-s3
+wait 1.0
+expect ask Cores:
+shot scratch\shots\40-two-boards.png
+ask pinout of my board
+wait 1.2
+expect ask I2C: SDA GPIO6, SCL GPIO7
+shot scratch\shots\40-pinout.png
+# Worked out: the number to take first, what it looks like, and every step.
+ask what resistor for a red led at 5v
+wait 1.4
+expect ask Take: 330 ohms, the next there is above 300 ohms
+expect ask bands: orange, orange, brown, gold
+shot scratch\shots\40-resistor.png
+ask yellow violet red gold resistor
+wait 1.4
+expect ask The resistor: 4.7k
+shot scratch\shots\40-bands.png
+ask voltage divider for 5v to 3.3v
+wait 1.0
+expect ask From the signal: 10k to the pin
+shot scratch\shots\40-divider.png
+ask how long does a 2000mah battery last at 80ma
+wait 1.0
+expect ask Count on: 20 hours
+shot scratch\shots\40-battery.png
+# A number of the compiler that has no words of her own: the makers' words, and an example.
+ask E0044
+wait 1.0
+expect ask E0044
+shot scratch\shots\40-makers-words.png
+# Something that stands in this window.
+ask how do i zoom in
+wait 0.8
+expect ask The size of the text
+shot scratch\shots\40-window.png
+quit

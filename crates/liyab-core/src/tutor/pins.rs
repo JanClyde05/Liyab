@@ -10,6 +10,7 @@
 //! something else, and the notes have it.
 
 use super::*;
+use std::borrow::Cow;
 use crate::boards::{Family, Pin, PinKind, Wires};
 
 /// A pin of a board: its name, what it is, and what there is to know of it.
@@ -38,11 +39,13 @@ const OF_ONE_PIN: &str = "what whats is are it its does do did for the a an my o
 /// The words that make "why" a question about the pin itself: "why is pin 15 special".
 const HELD_BY_THE_BOARD: &str = "special busy taken reserved blocked occupied input";
 /// What a question for a wire of the supply is made of.
-const OF_POWER: &str = "where wheres is are the a my which what pin pins hole one ones for do does did i put connect connected plug plugged wire go goes can could you show me tell please find on this board of in to how know it locate see use sir say need want marked called pico esp32 esp stm32 c3 s3 blue black pill";
+const OF_POWER: &str = "where wheres is are the a my which what whats pin pins thing hole one ones for do does did i put connect connected plug plugged wire go goes can could you show me tell please find on this board of in to how know it locate see use sir say need want marked called pico esp32 esp stm32 c3 s3 blue black pill";
 /// What a question for the pins that may be used is made of.
 const OF_MANY: &str = "which what whats list show give me every all any the a an of my this that board boards on pin pins can could may should i we you use used using usable for to as is are safe free available allowed good okay ok best left not no only output outputs input inputs digital analog adc pwm avoid never reserved special taken strapping tell please sir there have has do does support supports measure voltage gpio esp32 esp pico rp2040 stm32 c3 c6 s2 s3 zero mini supermini blue black pill things anything your see how know possible work works read reads";
 /// What stands before the thing in "which pin for the pump".
 const OF_A_PART: &str = "which what whats pin pins is are the a an my for do does did i we you should can could use used using to connect plug put wire attach goes go on with of best good one it its this that board please sir tell me esp32 esp pico stm32 c3 s3 mini supermini blue black pill recommend want need into in be better";
+/// What a question for the two wires of the I2C bus is made of.
+const OF_THE_BUS: &str = "i2c i2c0 i2c1 sda scl bus pin pins pinout pinouts diagram map connection connections connect connecting port ports interface wire wires wiring setup set up please pls help sir where which what whats is are the for on of my to do i in how need want tell me show give use used using a an and r sensor sensors module board boards pico raspberry pi rp2040 rp2040zero esp32 esp c3 c6 s2 s3 zero mini supermini devkit stm32 blue black pill bluepill blackpill location here this that yes go goes put 2 two";
 /// Words that tell of a fault or ask for something else than the pin.
 const OTHER_MATTERS: &str = "not nothing broken error errors why how work works working wrong fix help moved move code program sketch crash stuck when if after before without because but";
 
@@ -284,6 +287,10 @@ fn of_one_pin(words: &[Word], board: &Board) -> Option<Answer> {
         let free: Vec<String> = free_pins(&known).into_iter().take(8).collect();
         let mut answer = begun(format!("{wanted} on the {}", board.name), "pin-not-there").in_the_manner(Manner::Chip);
         answer.also = format!("The {} brings no {wanted} out. Free on it are, among others: {}.", board.name, listed(&free));
+        if let Some((other, it)) = on_another_board(board, &wanted) {
+            let note = if it.note.is_empty() { String::new() } else { format!(" {}", it.note) };
+            answer.also.push_str(&format!(" The {} has it.{note} If that is your board, choose it at the top.", other.name));
+        }
         answer.show_board = true;
         return Some(answer);
     };
@@ -351,9 +358,28 @@ fn of_one_pin(words: &[Word], board: &Board) -> Option<Answer> {
     Some(answer)
 }
 
+/// Round 22: which other board has a pin of that name, when this one lacks it. Whoever asks for GPIO34 holds an
+/// ESP32 in his hand, whatever is chosen at the top of the window: the first of them is by far the commonest.
+fn on_another_board(board: &Board, wanted: &str) -> Option<(&'static Board, Known)> {
+    let mut others: Vec<&'static Board> =
+        boards::all().iter().filter(|other| other.id != board.id && other.can_build() && named(other, 0) == named(board, 0)).collect();
+    others.sort_by_key(|other| other.id != "esp32-devkit-v1");
+    others.into_iter().find_map(|other| all_of(other).into_iter().find(|known| known.name == wanted).map(|known| (other, known)))
+}
+
 /// The names of the map for some pins: what the Board tab lights.
 fn known_names(board: &Board, wanted: &[&str]) -> Vec<&'static str> {
     board.left.iter().chain(board.right).filter(|pin| wanted.contains(&pin.name)).map(|pin| pin.name).collect()
+}
+
+/// The pins of a board that are of one kind, by their names.
+pub(super) fn of_kind(board: &Board, kind: PinKind) -> Vec<String> {
+    all_of(board).into_iter().filter(|known| known.kind == kind).map(|known| known.name).collect()
+}
+
+/// Those of some pins that stand on the map of a board.
+pub(super) fn on_the_map(board: &Board, wanted: &[String]) -> Vec<&'static str> {
+    known_names(board, &wanted.iter().map(String::as_str).collect::<Vec<_>>())
 }
 
 /// The pins nobody needs, the four that have a name for it first.
@@ -379,7 +405,9 @@ fn of_power(words: &[Word], board: &Board) -> Option<Answer> {
     let purpose_from = plain.iter().position(|word| *word == "for").map_or(plain.len(), |at| at + 1);
     let (before, purpose) = plain.split_at(purpose_from);
     let asks_where = before.iter().any(|word| matches!(*word, "where" | "wheres" | "which" | "find" | "locate" | "show"))
-        || before.windows(2).any(|pair| pair == ["what", "pin"]);
+        || before.windows(2).any(|pair| pair == ["what", "pin"])
+        // "What is the ground pin", "ground pin please": the wire itself is asked for. "What is ground" is a note's.
+        || before.contains(&"pin") && (before.iter().any(|word| matches!(*word, "what" | "whats" | "need")) || before.len() <= 2);
     if !asks_where
         || before.iter().any(|word| !is_one_of(word, OF_POWER))
         || purpose.len() > 6
@@ -403,6 +431,9 @@ fn of_power(words: &[Word], board: &Board) -> Option<Answer> {
     for name in &names {
         let spots: Vec<String> = places.iter().filter(|(_, own)| own == name).map(|(spot, _)| spot.clone()).collect();
         told.push(format!("{name} is {}.", listed(&spots)));
+    }
+    if matches!(wanted.first(), Some(Word::Ground)) && before.iter().any(|word| matches!(*word, "what" | "whats")) {
+        told.push("Ground is the zero from which every voltage is measured.".to_string());
     }
     told.push(match wanted.first() {
         Some(Word::Ground) if places.len() > 1 => "They are all the same: take the one that is nearest. The ground of every part goes there.".to_string(),
@@ -428,12 +459,15 @@ fn of_many(words: &[Word], board: &Board) -> Option<Answer> {
     let plain: Vec<&str> = words.iter().map(|word| if let Word::Plain(word) = word { word.as_str() } else { "?" }).collect();
     let says = |known: &str| plain.iter().any(|word| is_one_of(word, known));
     let of_several = says("pins") || plain.windows(2).any(|pair| matches!(pair, ["which" | "any", "pin"]));
-    if !of_several || !says("which what list show give any are") || plain.iter().any(|word| !is_one_of(word, OF_MANY)) {
+    // "Pico adc pins" and "pins for pwm" are as clear as a whole question.
+    let in_short = says("pins") && says("adc analog pwm free safe") && plain.len() <= 6;
+    if !of_several || !(in_short || says("which what list show give any are")) || plain.iter().any(|word| !is_one_of(word, OF_MANY)) {
         return None;
     }
     // "What are pins" and "show me the pins" ask for no list of free ones.
     let asks_use = says("use used using usable safe free available allowed output outputs input inputs avoid never reserved special taken strapping analog adc pwm digital left best good measure");
-    if !asks_use {
+    // An analog output is made with PWM or a DAC, and is no matter of the pins that measure.
+    if !asks_use || says("analog") && says("output outputs") {
         return None;
     }
     let known = all_of(board);
@@ -485,14 +519,56 @@ fn of_many(words: &[Word], board: &Board) -> Option<Answer> {
     Some(answer)
 }
 
+/// "Pico i2c pins", "where is sda and scl on this board": Round 22, 84 of the plainest questions there are, and
+/// she asked back which note was meant.
+fn of_the_bus(words: &[Word], board: &Board, is_named: bool) -> Option<Answer> {
+    let plain: Vec<&str> = words.iter().map(|word| if let Word::Plain(word) = word { word.as_str() } else { "?" }).collect();
+    let says = |known: &str| plain.iter().any(|word| is_one_of(word, known));
+    // "What is sda" asks for the thing, and "i2c setup" for the steps. Here a place is asked for.
+    let asks_for_a_place = is_named || says("pin pins pinout pinouts diagram map connection connections port ports where which location");
+    if !says("i2c i2c0 i2c1 sda scl") || !asks_for_a_place || plain.iter().any(|word| !is_one_of(word, OF_THE_BUS)) {
+        return None;
+    }
+    let wires = board.wires()?;
+    let mut answer = begun(format!("I2C on the {}", board.name), "pin-for-this").in_the_manner(Manner::Wire);
+    answer.also = format!(
+        "SDA is {} and SCL is {}, as the Liyab libraries and every example wire it. VCC of the part goes to 3V3 and its GND to ground. In a sketch: let bus = board.i2c(SDA, SCL);",
+        wires.sda, wires.scl
+    );
+    answer.show_board = true;
+    answer.pins = known_names(board, &[wires.sda, wires.scl]);
+    for id in ["i2c-wiring", "i2c-scan"] {
+        if let Some(note) = answers::find(id) {
+            answer.related.push((note.title.clone(), note.title.clone()));
+        }
+    }
+    Some(answer)
+}
+
 /// "Which pin for the pump": which one to take, by what hangs on it.
 fn for_a_part(words: &[Word], board: &Board) -> Option<Answer> {
     let plain: Vec<&str> = words.iter().map(|word| if let Word::Plain(word) = word { word.as_str() } else { "?" }).collect();
     let asks = plain.windows(2).any(|pair| matches!(pair[0], "which" | "what") && matches!(pair[1], "pin" | "pins"));
-    if !asks || plain.contains(&"?") || plain.iter().any(|word| is_one_of(word, OTHER_MATTERS)) {
+    // Round 22: "where do i plug the led" asks for a pin as well. The light on the board had answered it. A
+    // battery is plugged in somewhere too, and not into a pin: that is a note's.
+    let where_to = plain.first() == Some(&"where")
+        && plain.iter().any(|word| is_one_of(word, "plug connect attach wire hook"))
+        && !plain.iter().any(|word| is_one_of(word, "battery wires pin pins ground"));
+    if !(asks || where_to) || plain.contains(&"?") || plain.iter().any(|word| is_one_of(word, OTHER_MATTERS)) {
         return None;
     }
-    let thing: Vec<&str> = plain.iter().copied().filter(|word| !is_one_of(word, OF_A_PART)).collect();
+    // Round 22: the plus of a motor goes to its supply and into no pin that a program drives, and the red wire of
+    // a part is its plus. A display on SPI has other wires than one on I2C.
+    let is_a_supply = plain.iter().any(|word| is_one_of(word, "power powered supply vcc adapter spi"))
+        || plain.windows(2).any(|pair| matches!(pair, ["red" | "black", "wire" | "cable" | "lead"]));
+    if is_a_supply || plain.contains(&"analog") && plain.contains(&"output") {
+        return None;
+    }
+    let thing: Vec<&str> = plain
+        .iter()
+        .copied()
+        .filter(|word| !is_one_of(word, OF_A_PART) && !(where_to && is_one_of(word, "where hook up")))
+        .collect();
     if thing.is_empty() || thing.len() > 3 {
         return None;
     }
@@ -510,7 +586,7 @@ fn for_a_part(words: &[Word], board: &Board) -> Option<Answer> {
     if !is_about(PARTS) && !is_about(ON_THE_BUS) && !is_about(MEASURED) {
         return None;
     }
-    if is_about("led light") && plain.iter().any(|word| matches!(*word, "is" | "on")) && !plain.contains(&"for") {
+    if !where_to && is_about("led light") && plain.iter().any(|word| matches!(*word, "is" | "on")) && !plain.contains(&"for") {
         // "Which pin is the led on" asks for the light of the board.
         return None;
     }
@@ -550,16 +626,27 @@ fn for_a_part(words: &[Word], board: &Board) -> Option<Answer> {
     Some(answer)
 }
 
-/// The board a question names, when that is another than the one that is chosen: "which pin is ground on
-/// pico" is asked of a Pico, whatever stands at the top of the window.
-fn meant(question: &str) -> Option<&'static Board> {
+/// Which board a question about pins is asked of.
+#[derive(Clone, Copy, Debug)]
+pub(super) enum Named {
+    /// It names none, and the one that is chosen is meant.
+    Nothing,
+    /// "Which pin is ground on pico" is asked of a Pico, whatever stands at the top of the window.
+    Known(&'static Board),
+    /// A board she has no map of. What is true of the chosen one is wrong there.
+    Unknown,
+}
+
+pub(super) fn named_board(question: &str, chosen: &Board) -> Named {
     let words = words_of(question);
     let has = |word: &str| words.iter().any(|said| said == word);
+    let begins = |with: &str| words.iter().any(|said| said.starts_with(with));
+    let is_esp = matches!(chosen.family, Family::EspRiscv | Family::EspXtensa);
+    // A Pico W and a Pico 2 are other boards than a Pico.
+    if ["pico w", "pico 2"].iter().any(|phrase| says_phrase(&words, phrase)) || has("pico2") || has("picow") || has("rp2350") {
+        return Named::Unknown;
+    }
     let id = if has("pico") {
-        // A Pico W and a Pico 2 are other boards, and she has no map of them.
-        if has("w") || has("2") || has("pico2") || has("picow") {
-            return None;
-        }
         "pico"
     } else if says_phrase(&words, "blue pill") || has("bluepill") {
         "bluepill"
@@ -569,26 +656,48 @@ fn meant(question: &str) -> Option<&'static Board> {
         "rp2040-zero"
     } else if has("s3") || has("esp32s3") {
         "esp32-s3-devkitc-1"
+    } else if has("s2") || has("esp32s2") {
+        "esp32-s2-mini"
     } else if has("c6") || has("esp32c6") {
         "esp32-c6-devkitc-1"
+    } else if has("esp32") && !is_esp {
+        // The plain one, where the chosen board is none of its kind.
+        "esp32-devkit-v1"
     } else {
-        return None;
+        // Round 22: "stm32 adc pins" was answered with the pins of the ESP32-C3 that was chosen.
+        let is_other = (begins("stm32") || has("nucleo")) && chosen.family != Family::Stm32
+            || (has("arduino") || has("uno") || has("nano") || begins("attiny") || begins("atmega")) && chosen.family != Family::Avr
+            || has("raspberry") && chosen.family != Family::Rp
+            || (begins("nrf5") || has("microbit")) && chosen.family != Family::Nrf
+            || ["esp8266", "nodemcu", "wemos", "teensy", "esp32h2", "esp32p4", "esp32c5"].iter().any(|other| has(other))
+            || says_phrase(&words, "esp32 h2");
+        return if is_other { Named::Unknown } else { Named::Nothing };
     };
-    boards::find(id)
+    boards::find(id).map_or(Named::Unknown, Named::Known)
 }
 
-/// Words before the question itself that change nothing about it.
-fn without_a_beginning(question: &str) -> &str {
+/// Words before the question itself that change nothing about it. Who asks to be helped to find a pin asks where it is.
+fn without_a_beginning(question: &str) -> Cow<'_, str> {
     const BEGINNINGS: &[&str] = &[
         "how do i know ", "how to know ", "how can i know ", "how do i tell ", "i am not sure ", "im not sure ", "i forgot ",
         "please tell me ", "tell me ", "can you tell me ", "can you show me ", "please say ", "do you know ", "i want to know ",
+        "i dont know ", "i don't know ", "i do not know ",
     ];
+    const FINDING: &[&str] = &[
+        "please help me find ", "help me find ", "can you help me find ", "i cant find ", "i can't find ", "i cannot find ", "please find ",
+    ];
+    const ASKING: &[&str] = &["where ", "which ", "what "];
     let trimmed = question.trim_start();
     let lowered = trimmed.to_ascii_lowercase();
-    BEGINNINGS
-        .iter()
-        .find(|beginning| lowered.starts_with(*beginning))
-        .map_or(trimmed, |beginning| &trimmed[beginning.len()..])
+    let after = |beginnings: &[&str]| beginnings.iter().find(|beginning| lowered.starts_with(*beginning)).map(|beginning| beginning.len());
+    if let Some(at) = after(FINDING) {
+        let rest = &trimmed[at..];
+        if ASKING.iter().any(|asking| lowered[at..].starts_with(asking)) {
+            return Cow::Borrowed(rest);
+        }
+        return Cow::Owned(format!("where is {rest}"));
+    }
+    Cow::Borrowed(after(BEGINNINGS).map_or(trimmed, |at| &trimmed[at..]))
 }
 
 /// What the board itself answers of a question about its pins, and `None` for every other question.
@@ -596,14 +705,23 @@ pub(super) fn answer(question: &str, chosen: &Board) -> Option<Answer> {
     if question.chars().count() > 160 {
         return None;
     }
-    let board = meant(question).unwrap_or(chosen);
+    // Only on a Pico, and on what is made with its chip, is a pin called GP26.
+    let called_gp = chosen.family != Family::Rp
+        && words_of(question).iter().any(|word| word.strip_prefix("gp").is_some_and(|rest| !rest.is_empty() && rest.bytes().all(|byte| byte.is_ascii_digit())));
+    let board = match named_board(question, chosen) {
+        Named::Known(board) => board,
+        Named::Unknown => return None,
+        Named::Nothing => boards::find("pico").filter(|_| called_gp).unwrap_or(chosen),
+    };
     if !board.can_build() {
         return None;
     }
-    let words = read(without_a_beginning(question), board);
+    let words = read(&without_a_beginning(question), board);
+    let is_named = matches!(named_board(question, chosen), Named::Known(_));
     let mut answer = of_one_pin(&words, board)
         .or_else(|| of_power(&words, board))
         .or_else(|| of_many(&words, board))
+        .or_else(|| of_the_bus(&words, board, is_named))
         .or_else(|| for_a_part(&words, board))?;
     if board.id != chosen.id {
         // The Board tab shows the one that is chosen, and its map would be the wrong one.
@@ -624,6 +742,61 @@ mod tests {
 
     fn voice(board: &str, question: &str) -> String {
         on(board, question).and_then(|answer| answer.voice).unwrap_or_default()
+    }
+
+    /// Round 22: 1,100 questions of strangers that these rules answer were read, and these had a wrong answer.
+    #[test]
+    fn round22_what_strangers_were_told_wrongly() {
+        // Another board has the pin, and "GP26" is said of a Pico.
+        let there = on("esp32-c3-supermini", "is gpio34 input only").unwrap();
+        assert_eq!(there.voice.as_deref(), Some("ask/pin-not-there"));
+        assert!(there.also.contains("ESP32 DevKit V1") && there.also.contains("choose it at the top"), "{}", there.also);
+        let there = on("esp32-c3-supermini", "is gp26 an analog pin").unwrap();
+        assert!(there.title.contains("Raspberry Pi Pico") && there.also.contains("measure"), "{there:?}");
+        assert!(on("pico", "can i use gp16 for pwm").unwrap().title.starts_with("GP16 on the Raspberry Pi Pico"));
+        // A supply goes into no pin that a program drives, and an analog output is not measured.
+        for question in [
+            "which pins for motor power",
+            "Where to plug motor supply",
+            "Where do I plug in the external power for the lights",
+            "where does the red wire go from the led",
+            "What pin do I plug the display to for spi?",
+            "Which pins for analog output.",
+        ] {
+            assert_eq!(voice("esp32-c3-supermini", question), "", "{question}");
+        }
+        assert_eq!(voice("esp32-c3-supermini", "which pin for the red led"), "ask/pin-for-this");
+        for question in ["pico adc pins", "pins for adc on pico"] {
+            assert_eq!(on("esp32-c3-supermini", question).unwrap().title, "Pins that can measure on the Raspberry Pi Pico");
+        }
+        assert_eq!(voice("esp32-c3-supermini", "pins for pwm"), "ask/pins-to-use");
+        // A board she has no map of: the pins of the chosen one are wrong there.
+        for question in [
+            "stm32 adc pins",
+            "which pin for sda on stm32",
+            "which pin is for the led on the attiny",
+            "which pin is ground on the pico w",
+            "analog pins on arduino uno",
+        ] {
+            assert_eq!(voice("esp32-c3-supermini", question), "", "{question}");
+        }
+        assert_eq!(voice("bluepill", "stm32 adc pins"), "ask/pins-to-use");
+        // The two wires of the bus, on the board that is named or on the one that is chosen.
+        for question in ["i2c connection pins pico", "pico i2c scl sda", "i2c on pico", "where is i2c on my pico", "how to connect i2c to pico"] {
+            let told = on("esp32-c3-supermini", question).unwrap_or_else(|| panic!("{question}"));
+            assert!(told.title.contains("Pico") && told.also.contains("SDA is GP4") && told.also.contains("SCL is GP5"), "{question}: {told:?}");
+        }
+        assert!(on("esp32-c3-supermini", "where are the i2c pins").unwrap().also.contains("GPIO6"));
+        for question in ["what is sda", "i2c setup", "i2c not working on pico", "pico i2c bug", "what is i2c"] {
+            assert_eq!(voice("esp32-c3-supermini", question), "", "{question}");
+        }
+        for question in ["what is the ground pin", "ground pin please", "what is ground pin", "need ground pin"] {
+            assert_eq!(voice("esp32-c3-supermini", question), "ask/pin-where", "{question}");
+        }
+        assert_eq!(voice("esp32-c3-supermini", "what is ground"), "");
+        assert!(on("esp32-c3-supermini", "is pin 2 on the pico safe").unwrap().title.contains("Pico"));
+        assert!(on("pico", "esp32 analog pins").unwrap().title.contains("ESP32 DevKit V1"));
+        assert!(on("esp32-c3-supermini", "esp32 analog pins").unwrap().title.contains("C3"));
     }
 
     #[test]
@@ -685,6 +858,8 @@ mod tests {
         assert!(ground.also.contains("GND is the second from the top on the right"), "{}", ground.also);
         assert_eq!(voice("esp32-c3-supermini", "where is the 3.3v pin on this board"), "ask/pin-where");
         assert_eq!(voice("esp32-c3-supermini", "how do i know which pin is gnd"), "ask/pin-where");
+        assert_eq!(voice("esp32-c3-supermini", "i dont know which pin is gnd on this esp32 board"), "ask/pin-where");
+        assert_eq!(voice("esp32-c3-supermini", "please help me find ground pin"), "ask/pin-where");
         assert_eq!(voice("esp32-c3-supermini", "where do i plug the ground wire for the fan"), "ask/pin-where");
         // Asked of a Pico while another board is chosen.
         let pico = on("esp32-c3-supermini", "which pin is ground on pico").unwrap();
@@ -710,6 +885,14 @@ mod tests {
         assert!(soil.also.contains("GPIO3") && soil.also.contains("ANALOG"), "{}", soil.also);
         assert!(on("esp32-c3-supermini", "what pin is sda").unwrap().also.contains("GPIO6"));
         assert_eq!(voice("esp32-c3-supermini", "Which pin should I use for the water pump relay"), "ask/pin-for-this");
+        // Round 22: the same question without the word "pin". A battery, a cable and the board itself go into none.
+        let led = on("esp32-c3-supermini", "where do i plug the led").unwrap();
+        assert!(led.also.contains("PIN_A") && led.also.contains("board.led"), "{}", led.also);
+        assert_eq!(voice("esp32-c3-supermini", "where do I connect the screen"), "ask/pin-for-this");
+        assert_eq!(voice("esp32-c3-supermini", "where should i hook up the servo"), "ask/pin-for-this");
+        for asked in ["where do i connect the battery", "where do i plug in the board", "where do i plug the usb cable", "where does the light go when it is off"] {
+            assert_eq!(voice("esp32-c3-supermini", asked), "", "{asked}");
+        }
     }
 
     /// A question that asks for something else than the pin goes on to the notes.
