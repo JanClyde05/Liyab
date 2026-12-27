@@ -23,6 +23,7 @@ import lia_round12 as round12
 import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
+import lia_pieces as pieces
 import verify as v
 
 
@@ -77,6 +78,10 @@ def perfect_common():
 
 def perfect_formulas():
     return dict(total=len(list(formulas.cases())), right=len(list(formulas.cases())), kinds={}, wrong=[], left=[])
+
+
+def perfect_pieces():
+    return dict(total=pieces.FEWEST, right=pieces.FEWEST, wrong=[])
 
 
 def perfect_round13():
@@ -710,6 +715,18 @@ class Guardrails(unittest.TestCase):
         with self.assertRaises(ValueError):
             formulas.score([])
 
+    def test_a_small_program_that_prints_something_else_is_seen(self):
+        listed = [dict(name='sum', shows='75', lines='println!("{}", 70 + 5);'),
+                  dict(name='dice', shows='You threw ~', lines='println!("You threw {}", 1 + random(6));')]
+        self.assertIn('fn piece_1()', pieces.program(listed))
+        printed = f'{pieces.MARK}0\r\n75\r\n{pieces.MARK}1\r\nYou threw 4\r\n'
+        self.assertEqual(pieces.score(listed, printed), dict(total=2, right=2, wrong=[]))
+        self.assertEqual(pieces.score(listed, printed.replace('75', '57'))['right'], 1)
+        self.assertEqual(pieces.score(listed, printed.replace('threw 4', 'threw'))['right'], 1)
+        self.assertEqual(pieces.score(listed, '')['right'], 0)
+        self.assertTrue(pieces.engineering(pieces.score(listed, printed)))  # two are too few
+        self.assertEqual(pieces.engineering(perfect_pieces()), [])
+
     def test_the_networks_the_verifier_asks_for_are_the_ones_that_are_made(self):
         # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins. Round 21: with the
         # steps of its teaching, and with the judge.
@@ -777,7 +794,7 @@ class Guardrails(unittest.TestCase):
                                      correct_stops=76, false_refusals=0, unexpected_code=0),
                       round9=perfect_round9(), round10=perfect_round10(), round11=perfect_round11(),
                       round12=perfect_round12(), round13=perfect_round13(), common=perfect_common(),
-                      formulas=perfect_formulas())
+                      formulas=perfect_formulas(), pieces=perfect_pieces())
         stages['assistant']['metrics'] = {'lia': scores}
         gate = v.release_state(info)
         self.assertEqual((gate['status'], gate['finite_checks']), ('Held', 'Met'))
@@ -837,6 +854,8 @@ class Guardrails(unittest.TestCase):
                              ('formulas', {}), ('formulas', perfect_formulas() | dict(wrong=['-40 c in f: 104'])),
                              ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
                              ('formulas', perfect_formulas() | dict(total=3)),
+                             ('pieces', {}), ('pieces', perfect_pieces() | dict(total=12, right=12)),
+                             ('pieces', perfect_pieces() | dict(right=152, wrong=['a sum: 75, and it prints 57'])),
                              ('round13', {}),
                              ('round13', perfect_round13() | dict(guards=dict(total=20, passed=19,
                                                                               broken=['guard13-thing-spi']))),

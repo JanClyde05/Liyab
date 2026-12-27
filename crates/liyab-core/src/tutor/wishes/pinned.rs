@@ -5,6 +5,24 @@
 
 use super::*;
 
+/// What an Arduino prints beside its pins: "A0" at the first that measures, "D2" at one that is high or low. Which pin of this
+/// board that is, nobody can tell.
+fn is_a_label(words: &[String], at: usize) -> bool {
+    let counted = |letter: char, most: u8| words[at].strip_prefix(letter).and_then(|rest| rest.parse::<u8>().ok()).is_some_and(|pin| pin <= most);
+    let is_beside = |list: &str| {
+        let before = at.checked_sub(1).and_then(|before| words.get(before));
+        before.is_some_and(|word| is_in(word, list)) || words.get(at + 1).is_some_and(|next| next == "pin")
+    };
+    (counted('a', 7) && is_beside("pin analog adc on from at to read gpio")) || (counted('d', 13) && is_beside("pin digital on at to gpio"))
+}
+
+/// Such labels in a wish, in capital letters as they are printed.
+pub(super) fn labels_in(question: &str) -> Vec<String> {
+    let said = question.to_lowercase();
+    let words: Vec<String> = said.split(|letter: char| !letter.is_ascii_alphanumeric()).filter(|word| !word.is_empty()).map(str::to_string).collect();
+    (0..words.len()).filter(|at| is_a_label(&words, *at)).map(|at| words[at].to_uppercase()).collect()
+}
+
 /// "On pin 14" is one word from here on, "@14", and goes wherever the words around it go. Where no such word leads to it, as
 /// in "toggle pin 6", the pin is the thing itself, and its name stays: "toggle pin @6".
 pub(super) fn with_marks(words: &[String]) -> Vec<String> {
@@ -14,6 +32,15 @@ pub(super) fn with_marks(words: &[String]) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut at = 0;
     while at < words.len() {
+        // A label goes with the words that lead to it, and what measures stays something that measures.
+        if is_a_label(words, at) {
+            let lead = out.iter().rposition(|word| !is_in(word, BESIDE) && !is_in(word, "pin gpio")).filter(|lead| is_in(&out[*lead], LEADS));
+            let is_analog = words[at].starts_with('a') || out[lead.unwrap_or(out.len())..].iter().any(|word| is_in(word, "analog adc"));
+            out.truncate(lead.unwrap_or(out.len()));
+            out.extend(is_analog.then(|| "analog".to_string()));
+            at += 1 + usize::from(lead.is_some() && words.get(at + 1).is_some_and(|next| next == "pin"));
+            continue;
+        }
         let glued = ["gpio", "gp", "pin", "io"].iter().find_map(|kind| words[at].strip_prefix(kind)?.parse::<u8>().ok());
         let behind = at + 1 + usize::from(words.get(at + 1).is_some_and(|next| is_in(next, "number no")));
         let apart = || words.get(behind).filter(|_| is_in(&words[at], "pin gpio gp io")).and_then(|next| small(number(next)?));
@@ -61,8 +88,8 @@ pub(super) fn apart(words: &[String]) -> Option<(Vec<String>, Option<u8>)> {
 pub(super) fn of_a_deed(mut deed: Deed, pin: Option<u8>) -> Option<Deed> {
     if pin.is_some() {
         match &mut deed.thing {
-            Thing::Light { is_own } | Thing::Blink { is_own, .. } => *is_own = true,
-            Thing::Print | Thing::Restart => return None,
+            Thing::Light { is_own } | Thing::Blink { is_own, .. } | Thing::Fade { is_own } | Thing::Dim { is_own, .. } => *is_own = true,
+            Thing::Print | Thing::Restart | Thing::Shown { .. } | Thing::Color { .. } | Thing::Unnamed => return None,
             _ => {}
         }
         deed.pin = pin;
@@ -81,7 +108,7 @@ pub(super) fn has_room_for_one(setup: &str) -> bool {
 pub(super) fn at_home(wish: &mut Wish, board: &Board) {
     let is_at = |name: Option<&str>, pin: Option<u8>| pin.is_some() && name.and_then(crate::boards::pin_number) == pin;
     for deed in &mut wish.deeds {
-        if let Thing::Light { is_own } | Thing::Blink { is_own, .. } = &mut deed.thing {
+        if let Thing::Light { is_own } | Thing::Blink { is_own, .. } | Thing::Fade { is_own } | Thing::Dim { is_own, .. } = &mut deed.thing {
             if is_at(board.led.map(|led| led.pin), deed.pin) {
                 *is_own = false;
                 deed.pin = None;
@@ -109,10 +136,22 @@ mod tests {
             ("read the voltage from the analog pin 26", "read the voltage analog @26"),
             ("print the value of pin number 3", "print the value @3"),
             ("blink the led on pin fifteen three times", "blink the led @15 three times"),
-            // What a maker prints on his board is no number of the chip.
-            ("read the value from pin a0", "read the value from pin a0"),
+            // What a maker prints on his board is no number of the chip: which pin it is, the answer says.
+            ("read the value from pin a0", "read the value analog"),
+            ("print the analog value of a0 pin", "print the analog value analog"),
+            ("turn on the led on pin d5 when the button is pressed", "turn on the led when the button is pressed"),
         ] {
             assert_eq!(words_in(question).join(" "), marked, "{question}");
+        }
+        for (question, label) in [
+            ("read the value from pin a0", "A0"),
+            ("Turn on the led on pin D5", "D5"),
+            ("connect the knob to a0 and the light sensor to a1", "A0 A1"),
+            ("a 2 second beep", ""),
+            ("read a potentiometer", ""),
+            ("play the note a4", ""),
+        ] {
+            assert_eq!(labels_in(question).join(" "), label, "{question}");
         }
     }
 

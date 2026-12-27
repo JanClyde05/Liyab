@@ -42,7 +42,7 @@ impl Row {
     }
 
     /// A row that says yes or no with its first word, or neither.
-    fn that_says(name: impl Into<String>, value: impl Into<String>) -> Self {
+    pub(super) fn that_says(name: impl Into<String>, value: impl Into<String>) -> Self {
         let value = value.into();
         let sign = match value.split([' ', '.', ',', ':']).next() {
             Some("No" | "None") => Sign::No,
@@ -84,7 +84,8 @@ const KINDS: &[Kind] = &[
     Kind { key: "memory", name: "Memory", said: "memory size|memory|storage space|storage", beside: "size big large space kb mb kilobytes megabytes bytes", is_a_size: true, see: &["flash-ram"] },
     Kind { key: "clock", name: "Clock", said: "cpu clock speed|processor clock speed|clock speed|clock frequency|clock rate|cpu speed|cpu frequency|cpu clock|processor speed|processing speed|core speed|how fast|mhz|speed|frequency", beside: "run runs running go goes cpu processor core maximum max top highest mhz speed fast clock clocked at default", is_a_size: true, see: &["clock-speed", "clock"] },
     Kind { key: "cores", name: "Cores", said: "how many cores|number of cores|dual core|single core|multi core|dualcore|multicore|two cores|2 cores|cores|core", beside: "cpu processor two 2 one 1 single dual second", is_a_size: true, see: &["second-core"] },
-    Kind { key: "adc", name: "ADC", said: "analog to digital converters|analog to digital converter|analog to digital|adc resolution|analog inputs|analog input|analog channels|adc channels|adc inputs|adc pins|analog pins|adcs|adc|analog", beside: "channels channel inputs input pins pin resolution bits bit how many hardware measure voltage converter converters unit units", is_a_size: true, see: &["adc", "adc-bits"] },
+    Kind { key: "range", name: "What the ADC measures", said: "analog input voltage range|adc input voltage range|analog voltage range|adc voltage range|analog input range|adc input range|adc measuring range|range of the adc|range of adc|analog range|adc range|maximum adc voltage|max adc voltage|adc maximum voltage|adc max voltage|adc input voltage|analog input voltage|adc pin limit|adc limit", beside: "voltage volts volt input pin pins max maximum min highest measure measures read full 3 3v 3v3 5 5v 1 1v", is_a_size: true, see: &["voltage-divider", "adc-bits"] },
+    Kind { key: "adc", name: "ADC", said: "analog to digital converters|analog to digital converter|analog to digital|adc resolution|analog inputs|analog input|analog channels|adc channels|adc inputs|adc pins|analog pins|adcs|adc|analog", beside: "channels channel inputs input pins pin resolution bits bit how many hardware measure voltage converter converters unit units 8 10 12 13 16 or vs different setting settings effective maximum max", is_a_size: true, see: &["adc", "adc-bits"] },
     Kind { key: "dac", name: "DAC", said: "digital to analog converter|digital to analog|analog outputs|analog output|true analog|real analog|dacs|dac", beside: "channels channel pins pin output outputs true real converter audio", is_a_size: false, see: &["dac"] },
     Kind { key: "touch", name: "Touch", said: "capacitive touch pins|capacitive touch sensor|capacitive touch|touch sensing|touch pins|touch pin|touch sensors|touch sensor|touch inputs|touch input|touch buttons|touch", beside: "capacitive pins pin sensing inputs channels buttons", is_a_size: false, see: &["touch-pins"] },
     Kind { key: "pwm", name: "PWM", said: "pwm channels|pwm outputs|pwm pins|hardware pwm|pwm", beside: "channels channel pins pin outputs output ledc signals", is_a_size: false, see: &["pwm", "pwm-pins"] },
@@ -129,7 +130,7 @@ const PICKING: &str = "best better good should get pick choose buy need most mor
     each every have has than between or versus vs compare compared comparison difference differences different differ least fewest";
 
 /// The words of a question, each name of a chip in one shape: "ESP32C3", "esp32-c3" and "C3" are the same.
-fn words_in(question: &str) -> Vec<String> {
+pub(super) fn words_in(question: &str) -> Vec<String> {
     let lowered = question.to_lowercase().replace(['\'', '\u{2019}'], "");
     let mut words: Vec<String> = Vec::new();
     for word in lowered.split(|letter: char| !letter.is_alphanumeric()).filter(|word| !word.is_empty()) {
@@ -188,7 +189,7 @@ const CALLED: &[(&str, &str)] = &[
 
 /// The boards a question names, and what is left of its words. Where "ESP32" may mean the chosen board or the plain one,
 /// both are given, the chosen one first.
-fn boards_in(question: &str, chosen: &'static Board) -> (Vec<&'static Board>, bool, Vec<String>) {
+pub(super) fn boards_in(question: &str, chosen: &'static Board) -> (Vec<&'static Board>, bool, Vec<String>) {
     let mut words = words_in(question);
     let mut found: Vec<(usize, &'static Board)> = Vec::new();
     for (name, id) in CALLED {
@@ -432,7 +433,7 @@ fn read(question: &str, chosen: &'static Board) -> Option<Asked> {
 }
 
 /// The name of a board in a row: what is printed on it, without the brackets behind.
-fn called(board: &Board) -> &str {
+pub(super) fn called(board: &Board) -> &str {
     board.name.split(" (").next().unwrap_or(board.name)
 }
 
@@ -715,6 +716,15 @@ mod tests {
             ("how many gpio pins does the ESP32-C3 have", "Pins: 13 at the edge of the board, 22 on the chip"),
             ("how many adc channels does the ESP32-C6 have", "ADC: 7 inputs"),
             ("how many bits is the adc on this board", "ADC: 6 inputs with 12 bits"),
+            // Round 24: "Check the board" was all she said to the first of these.
+            ("pico adc range 3.3v", "What the ADC measures: From 0 to 3.3 volts"),
+            ("what is the adc range for my pico", "What the ADC measures: From 0 to 3.3 volts"),
+            ("adc range of the esp32-s3", "What the ADC measures: From 0 to about 2.9 volts"),
+            ("pico adc pin limit", "What the ADC measures: From 0 to 3.3 volts"),
+            ("pico adc resolution 16 bit or 12", "ADC: 4 inputs with 12 bits"),
+            ("pico adc resolution 12 vs 16 bits", "ADC: 4 inputs with 12 bits"),
+            ("adc resolution settings for pico", "ADC: 4 inputs with 12 bits"),
+            ("is the pico adc 12 bit", "ADC: 4 inputs with 12 bits"),
             ("how many uarts does the STM32F103 have", "UART: 3"),
             ("how many pwm channels does the ESP32-S3 have", "PWM: 8 channels"),
             ("does the Blue Pill have a dac", "DAC: None"),

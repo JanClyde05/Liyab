@@ -27,6 +27,7 @@ mod pins;
 mod projects;
 mod requests;
 mod small_talk;
+mod standing;
 mod sums;
 mod syntax;
 mod languages;
@@ -39,7 +40,7 @@ mod wishes;
 #[doc(hidden)]
 pub use coach::{corrected_label, inspect_route};
 #[doc(hidden)]
-pub use decide::{study, taught_texts};
+pub use decide::{leave_itself_out, study, taught_texts};
 pub use in_lessons::InLesson;
 #[doc(hidden)]
 pub use in_lessons::step_texts;
@@ -209,11 +210,15 @@ pub const SAID: &[(&str, &str)] = &[
     ("wish-follow", "Here is a program for that. Round after round it reads the one and hands it to the other, so quickly that they seem to move together. What I took for granted stands beside it."),
     ("wish-set", "Here is a program for that. It is told once, and so it stays until you tell it something else. What I took for granted stands beside it."),
     ("wish-count", "Here is a program for that. It counts one at the moment it begins, and not again for as long as it lasts. After a reset it begins at zero."),
+    ("wish-hour", "Here is a program for that. A clock with a coin cell tells the time, and the program looks at it again and again. What is to be done is done once, when the minute begins."),
+    ("wish-until", "Here is a program for that. It goes round the first loop until it is so, and break leads out of it. What stands below is done after that."),
+    ("wish-piece", "Here are the lines for that. They run once when they stand above the loop, and the Serial tab shows what they print. The numbers in them are examples: put your own there."),
     ("in-a-lesson", "I have no note of my own on that, but one of the lessons speaks of it. Press it, and I open it at the step that does."),
     ("the-lessons", "These lessons speak of it. Press one, and I take you through it a step at a time."),
     ("a-sum", "Here is what that comes to. I worked it out myself, and this once I am quite sure."),
     ("a-formula", "I worked that out for you. Each step stands below, so you can put your own numbers in."),
     ("chip-facts", "That stands in the datasheet of the chip. Here is what it says."),
+    ("board-standing", "The list of boards knows that. Here is how far Liyab is with it today."),
     ("board-pins", "Here are its pins, and what each of them is for. The Board tab draws the board that is chosen at the top."),
     ("chips-beside", "Here they are side by side, so you can see which one has it and which one has more."),
     ("go-further", "There is a lesson on it that goes one step at a time, with the lines lit in the editor. Press Lesson, and I take you through it."),
@@ -1668,12 +1673,16 @@ fn a_note_of(answer: &Answer) -> Option<&'static Note> {
 }
 
 /// Round 23: "blink the led every half second" was asked for one detail more, for the coach does not read a half. A wish that
-/// can be put together as it stands is not asked about.
+/// can be put together as it stands is not asked about. Round 24: "dim the red led to 50 percent" was told to check the
+/// board, whose own light has no colors, and a red LED on a pin has one.
 fn in_place_of_a_question(answer: &Answer, question: &str, board: &Board) -> Option<Answer> {
-    if answer.voice.as_deref() != Some("ask/coach-clarify") {
-        return None;
+    // A light that takes its color as data is none that a pin simply switches.
+    let is_a_pixel = || words_of(question).iter().any(|word| matches!(word.as_str(), "neopixel" | "neopixels" | "ws2812" | "ws2812b" | "pixel" | "pixels" | "rgb" | "strip"));
+    match answer.voice.as_deref() {
+        Some("ask/coach-clarify") => wishes::with_practice(question, board),
+        Some("ask/coach-profile") if !is_a_pixel() => wishes::with_practice(question, board),
+        _ => None,
     }
-    wishes::with_practice(question, board)
 }
 
 /// What the coach's own router says of a question. Round 22: who asks for a word is told a note, and is not
@@ -1991,7 +2000,24 @@ pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> A
     let mut answer = answered(question, cx, previous);
     // Round 22: "what is SPI" gets its note, and what the letters stand for below it.
     letters::below(&mut answer, &taglish::in_english(&small_talk::without_manners(question)));
+    with_the_sensor_that_is_named(&mut answer, question);
     answer
+}
+
+/// Round 24: the lines of the notes are written for a DHT22. Whoever names the blue DHT11 gets its line, for read as the
+/// other one it gives wrong numbers.
+fn with_the_sensor_that_is_named(answer: &mut Answer, question: &str) {
+    let said = question.to_lowercase().replace([' ', '-'], "");
+    if !said.contains("dht11") || said.contains("dht22") {
+        return;
+    }
+    let of_the_blue_one = |lines: &str| lines.replace("Dht::dht22(", "Dht::dht11(").replace("  // Dht::dht11 for the blue one", "");
+    if answer.more.contains("Dht::dht22(") {
+        answer.more = of_the_blue_one(&answer.more);
+        if let Some(practice) = &mut answer.practice {
+            practice.code = of_the_blue_one(&practice.code);
+        }
+    }
 }
 
 fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
@@ -2143,6 +2169,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
     let known = || {
         facts::answer(question, cx.board)
             .filter(|_| pins::answer(question, cx.board).is_none())
+            .or_else(|| standing::answer(question, cx.board))
             .or_else(|| wires::answer(question, cx.board))
             .or_else(|| projects::answer(question, cx.board))
             .or_else(|| window::answer(question, cx.lesson.is_some(), cx.board))
@@ -2200,12 +2227,17 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         }
     }
     if let Some(mut answer) = (!asks_what_a_word_means(question)).then(|| coach::compose(question, &cx)).flatten() {
-        answer.practice = coach::practice(&answer, cx.board);
+        // A program for a board that is named and not chosen is whole as well. No sketch is made of it before that board
+        // stands at the top of the window.
+        let board = pins::meant(question, cx.board);
+        let practice = coach::practice(&answer, board);
+        let is_whole = practice.is_some();
+        answer.practice = practice.filter(|_| board.id == cx.board.id);
         // Round 14: a reply of the coach that is not a whole program is given only when the
         // question is of the kind it answers. Otherwise the question goes on. A whole program is
         // made only from a request that states its values, and stands: Round 16 tried the same
         // bar on programs, and it turned down the long requests the planner is for.
-        let stands = answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer));
+        let stands = is_whole || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer));
         if stands && !gives_way(&answer, question, cx.board) {
             if let Some(program) = in_place_of_a_question(&answer, question, cx.board) {
                 return program;
@@ -2421,7 +2453,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         // is dark turn on the led"), or it has the numbers of whoever wrote it, and stands first under the program.
         let put_together = if is_about_what_is_open { None } else { wishes::with_practice(question, cx.board) };
         let is_nearer = |answer: &Answer| match &decided {
-            decide::Reply::Say(note) => !wishes::is_of_the_note(&answer.title, note, cx.board),
+            decide::Reply::Say(note) => !wishes::is_of_the_note(answer, note, cx.board),
             decide::Reply::AskBack(_) | decide::Reply::Stop(_) => true,
         };
         if let Some(mut answer) = put_together.filter(is_nearer) {
@@ -2429,6 +2461,9 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 decide::Reply::Say(note) => answer.related.splice(0..0, titles(&[*note])).for_each(drop),
                 decide::Reply::AskBack(near) | decide::Reply::Stop(near) => answer.related.extend(titles(near)),
             }
+            // A piece that sends to a note, and the note that came near: one row is enough.
+            let mut shown = BTreeSet::new();
+            answer.related.retain(|(title, _)| shown.insert(title.clone()));
             answer.related.truncate(4);
             return answer;
         }
@@ -2446,10 +2481,22 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                     return answer;
                 }
             }
+            // Round 24: "add a button to start the animation" is half known, and that half gets its lines. What came near stands
+            // below it. Where a note is more probable than not, she asks whether it is meant.
+            const PROBABLE: f32 = 0.5;
+            if let decide::Reply::AskBack(near) | decide::Reply::Stop(near) = &decided {
+                let has_a_note = weighed.first().is_some_and(|first| first.helps >= PROBABLE);
+                if let Some(mut answer) = Some(()).filter(|()| !has_a_note).and_then(|()| wishes::half_known(question, cx.board)) {
+                    answer.related.extend(titles(near));
+                    answer.related.truncate(4);
+                    return answer;
+                }
+            }
             // Who has nothing to make yet wants ideas. And a thing that is not in the table is planned as every other is.
             let is_unsure = !matches!(decided, decide::Reply::Say(_));
             let planned = || answers::find("plan-project").filter(|_| matches!(decided, decide::Reply::Stop(_)) && projects::is_a_wish(question));
-            if let Some(note) = projects::wants_an_idea(question).filter(|_| is_unsure).or_else(planned) {
+            let noted = || wishes::noted::note_for(question).filter(|_| is_unsure);
+            if let Some(note) = projects::wants_an_idea(question).filter(|_| is_unsure).or_else(noted).or_else(planned) {
                 return note_answer(note);
             }
         }
@@ -3254,6 +3301,12 @@ pub(crate) fn card_programs() -> impl Iterator<Item = (&'static str, &'static st
     of_parts.chain(of_projects).chain(syntax::programs().map(|(name, lines)| ("syntax", name, lines))).chain(of_wishes)
 }
 
+/// Round 24: the small pieces of a program, with the numbers that stand in the file: the name of each, its lines, and what they
+/// print. Whoever wants to know whether that is true compiles and runs them: `tools/lia_pieces.py`.
+pub fn pieces_to_run() -> Vec<(String, String, String)> {
+    wishes::pieces::to_run().collect()
+}
+
 /// Round 22: what the rules make of a question before any note is weighed: the sums, the letters of short forms, the
 /// pins of the board, and the programs and conversions of the coach. For whoever looks for a rule that answers what it should not: it
 /// takes no network, so a hundred thousand questions are asked in a minute or two.
@@ -3276,6 +3329,13 @@ pub fn by_rule(question: &str, cx: &Context<'_>) -> Option<Answer> {
         .or_else(|| pins::answer(&question, cx.board))
         .or_else(composed)
         .or_else(|| wishes::answer(&question, cx.board))
+}
+
+/// Round 24: the program for a wish of which one half is known, for whoever looks for one that is put together where it
+/// should not be. In a conversation it stands behind the notes.
+pub fn by_half(question: &str, cx: &Context<'_>) -> Option<Answer> {
+    let without_manners = small_talk::without_manners(question);
+    wishes::half_known(&taglish::in_english(&without_manners), cx.board)
 }
 
 /// How a question is matched, for whoever tunes her notes: its words as she takes them,
@@ -4249,10 +4309,13 @@ mod tests {
         }
     }
 
-    /// Round 22: a word of Arduino or a form of Rust has a card, and the card goes on to the note.
+    /// Round 22: a word of Arduino or a form of Rust has a card, and the card goes on to the note. Round 24: so does a program
+    /// that is put together for a wish, with the note as the first below it, and what the list of boards says of one of them.
     fn goes_on_from_a_card(reply: &Answer, note: &Note) -> bool {
         let is_a_card = reply.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/rust-"));
-        is_a_card && reply.related.iter().any(|(label, _)| *label == note.title)
+        let is_put_together = reply.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/wish-") || voice == "ask/board-standing");
+        let stands_below = |(label, _): &(String, String)| *label == note.title;
+        (is_a_card && reply.related.iter().any(stands_below)) || (is_put_together && reply.related.first().is_some_and(stands_below))
     }
 
     #[test]

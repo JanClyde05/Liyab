@@ -1,0 +1,3292 @@
+# Round 24: small pieces of a program, for whoever asks for one: "find the lowest number in the list", "count down from ten",
+# "write a function that adds two numbers". `tutor/wishes/pieces.rs` reads this file. Nothing here needs a part or a pin.
+#
+#   title    what stands over the answer. {n} is how many numbers there are, {a} and {b} the numbers of the wish.
+#   ways     words that ask for it: groups joined by " + ", other ways behind a "|", as in wishes.toml
+#   unless   with one of these words it is another piece, or none. "up_to" are two words in a row, here and in `ways`.
+#   beside   words that may stand there as well. Every other word has to be known in `pieces.rs`, or the piece is not given.
+#   takes    "many": a number says how many there are, and three or more of them are the list itself.
+#            "one": {a}. "two": {a} and {b}, and a single one is {b}. Nothing: the piece takes no number.
+#   counts   numbers that may be said and change nothing: the "two" of "add two numbers"
+#   from, into   where both are named, `from` has to come first: "inches to cm" is another piece than "cm to inches"
+#   first, last   what stands for {a} and {b} where no number is said
+#   single   "first" where a single number is {a} and not {b}, unless "of" stands before it. "of" where it is {a} only then. "always" says itself.
+#   open     words behind which anything may stand: "a struct for a book", for the names in it are examples anyway
+#   lines    the piece. {list} is the row of numbers.
+#   told     what there is to say of it
+#   shows    what it prints with the numbers that stand here. `tools/lia_pieces.py` compiles every piece for this computer,
+#            runs it, and compares. "~" stands for a figure that is another one each time.
+
+# ---- what is asked for in more words comes first
+
+[[piece]]
+name = "in order already"
+title = "Is the list in order?"
+ways = "sorted order ascending + check whether if"
+unless = "names function buy pizza sort"
+beside = "is a in list array numbers ascending the or"
+lines = """
+let numbers = [3, 8, 8, 15];
+println!("{}", numbers.is_sorted());
+"""
+told = "is_sorted looks at each number and the next one, from small to large. Two equal ones are in order as well."
+lesson = "slices"
+see = ["sorting"]
+shows = "true"
+
+[[piece]]
+name = "how often a number"
+title = "How often {a} is in the list"
+ways = "count counts many often occurrences occurrence + times appears appear occurs occurrences occurrence item + list array number numbers value one two three four five six seven eight nine ten|occurrences + list array|occurrences occurrence + of + #"
+unless = "word letter text string press pressed presses button motion door led blink blinks loops loop robot machine function digits sensor"
+beside = "how in a the of appears appear occurs is element item times"
+takes = "one"
+first = 7
+lines = """
+let numbers = [7, 3, 7, 1, 3, 7];
+let many = numbers.iter().filter(|number| **number == {a}).count();
+println!("{} is there {} times", {a}, many);
+"""
+told = "filter lets only those through that are equal, and count counts them. The two stars reach the number behind two loans."
+lesson = "iterators"
+see = ["how-list-sums", "comparison"]
+shows = "7 is there 3 times"
+
+[[piece]]
+name = "a copy of a list"
+title = "A copy of a list"
+ways = "copy copies clone duplicate + list array items elements numbers one"
+unless = "remove without unique text file sketch code program paste"
+beside = "all to into new another a the of from other second make function one same size"
+counts = "1"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+let mut copy = numbers;
+copy[0] = 99;
+println!("{:?}", numbers);
+println!("{:?}", copy);
+"""
+told = "An array of numbers is copied by let alone, and from then on they are two rows. A part of one goes into another with copy[1..3].copy_from_slice(&numbers[1..3])."
+lesson = "tuples-and-arrays"
+see = ["arrays", "borrowing"]
+shows = """
+[12, 7, 31, 5, 18]
+[99, 7, 31, 5, 18]
+"""
+
+[[piece]]
+name = "each one and"
+title = "{a} added to every number of the list"
+ways = "add adds adding increase + each every + number numbers value element list array item"
+unless = "loop count counter time second button function sum total round"
+beside = "to in all single one"
+takes = "one"
+first = 5
+lines = """
+let mut numbers = [12, 7, 31, 5, 18];
+for number in &mut numbers {
+    *number += {a};
+}
+println!("{:?}", numbers);
+"""
+told = "&mut lends the row so that it may be changed, and the star reaches the number itself. Without it only a copy would change."
+lesson = "lending-the-light"
+see = ["borrowing", "arrays"]
+shows = "[17, 12, 36, 10, 23]"
+
+[[piece]]
+name = "sum of the even ones"
+title = "The sum of the even numbers"
+ways = "sum sums add adds + even evens"
+unless = "function up_to from until"
+beside = "only the numbers in list array all of up"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+let sum: i32 = numbers.iter().filter(|number| *number % 2 == 0).sum();
+println!("sum {}", sum);
+"""
+told = "filter lets only the even ones through, and sum adds up what comes out of it. For the odd ones write != in the place of ==."
+lesson = "iterators"
+see = ["how-list-sums", "how-even"]
+shows = "sum 30"
+
+[[piece]]
+name = "only those above"
+title = "Only the numbers above {a}"
+ways = "filter keep keeps pick select remove + above over greater larger bigger higher more|filter + numbers list array values|only + numbers values + above over greater larger"
+unless = "sensor median noise water air letters words names function temperature soil count reading readings"
+beside = "to only than the numbers in an a list array those that are values all cutoff threshold limit"
+takes = "one"
+first = 10
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+for number in numbers.iter().filter(|number| **number > {a}) {
+    println!("{}", number);
+}
+"""
+told = "filter asks its question of each number and lets only those through for which it is true. The list itself stays as it is."
+lesson = "iterators"
+see = ["iterators", "comparison"]
+shows = """
+12
+31
+18
+"""
+
+[[piece]]
+name = "place of the highest"
+title = "Where the highest number stands"
+ways = "index position place where + highest largest biggest max maximum"
+unless = "function servo"
+beside = "of the value number in list array a find and is"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+let mut best = 0;
+for place in 1..numbers.len() {
+    if numbers[place] > numbers[best] {
+        best = place;
+    }
+}
+println!("{} at place {}", numbers[best], best);
+"""
+told = "Not the number is remembered here but its place, and the places are counted from 0. For the lowest write < in the place of >."
+lesson = "choosing-and-repeating"
+see = ["how-list-sums", "arrays"]
+shows = "31 at place 2"
+
+[[piece]]
+name = "a loop in a loop"
+title = "A loop within a loop"
+ways = "nested nest + loop loops for|loop_inside loop_within loop_in_a_loop loops_inside loop_in_another|nested + multiplication table|loop + rows columns"
+unless = "led leds light star stars button function"
+beside = "a to make grid for of the table multiplication with two and rows columns row column another repeat"
+counts = "2 10"
+lines = """
+for row in 1..=3 {
+    for column in 1..=4 {
+        print!("{:4}", row * column);
+    }
+    println!();
+}
+"""
+told = "For each round of the outer loop the inner one runs from its beginning to its end. {:4} gives every number four places, so that the columns stand straight."
+lesson = "choosing-and-repeating"
+see = ["for", "how-table"]
+shows = """
+   1   2   3   4
+   2   4   6   8
+   3   6   9  12
+"""
+
+[[piece]]
+name = "a square of stars"
+title = "A square of stars, {a} by {a}"
+ways = "square box + star stars asterisk asterisks"
+unless = "root wave area function oled led display"
+beside = "shape of in a with pattern"
+takes = "one"
+first = 4
+lines = """
+for _ in 0..{a} {
+    for _ in 0..{a} {
+        print!("* ");
+    }
+    println!();
+}
+"""
+told = "The inner loop prints the stars of one row, and println ends that row. The outer loop does this for every row."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = "* * * * \n* * * * \n* * * * \n* * * * "
+
+[[piece]]
+name = "a pyramid of stars"
+title = "A pyramid of stars, {a} rows high"
+ways = "pyramid + star stars pattern print loop shape"
+unless = "led leds light lights oled display lcd"
+beside = "of in a with rows high shape star stars that using"
+takes = "one"
+first = 4
+lines = """
+for row in 1..={a} {
+    for _ in row..{a} {
+        print!(" ");
+    }
+    for _ in 1..2 * row {
+        print!("*");
+    }
+    println!();
+}
+"""
+told = "In each row the first inner loop prints the spaces and the second the stars: one space less and two stars more than in the row before."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = "   *\n  ***\n *****\n*******"
+
+[[piece]]
+name = "a row of stars"
+title = "A row of {a} stars"
+ways = "row line + star stars asterisk asterisks"
+unless = "rows triangle pyramid square pattern oled led display lcd neopixel"
+beside = "of in a one"
+takes = "one"
+first = 5
+lines = """
+for _ in 0..{a} {
+    print!("*");
+}
+println!();
+"""
+told = "print leaves the cursor on the line, so the stars stand side by side. println at the end begins the next line."
+lesson = "choosing-and-repeating"
+see = ["for", "how-print-value"]
+shows = "*****"
+
+[[piece]]
+name = "hello so many times"
+title = "Hello, {a} times"
+ways = "loop repeat repeats times print prints + hello hi name world message greeting + loop times"
+unless = "every each second seconds oled lcd display function button led blink beep random"
+beside = "that says say your name world message done then over again five"
+takes = "one"
+first = 5
+lines = """
+for _ in 0..{a} {
+    println!("hello");
+}
+"""
+told = "The _ says that the number of the round is of no use here. Put your own text between the quotes."
+lesson = "choosing-and-repeating"
+see = ["for", "how-hello"]
+shows = """
+hello
+hello
+hello
+hello
+hello
+"""
+
+[[piece]]
+name = "more in each round"
+title = "{a} more in every round"
+ways = "add adds adding increment increments increase increases + count counter variable loop + time each every round loop steps by"
+unless = "button press presses until till list array second seconds sensor speed volume brightness motor function numbers"
+beside = "to in the a time of steps by one it variable count counter"
+takes = "one"
+first = 5
+lines = """
+let mut count = 0;
+for _ in 0..4 {
+    count += {a};
+    println!("{}", count);
+}
+"""
+told = "+= adds to what is there already. The let stands in front of the loop: within it the count would begin at 0 in every round."
+lesson = "names-for-values"
+see = ["how-counter", "for"]
+shows = """
+5
+10
+15
+20
+"""
+
+[[piece]]
+name = "a function that gives a text back"
+title = "A function that gives a text back"
+ways = "function functions method fn + returns return gives give + name text string word greeting message"
+unless = "given takes take someone user length count reverse check two three uppercase numbers number sum day grade every day time convert join split empty personalized with middle who anyone gives"
+beside = "my a the that back"
+lines = """
+fn greeting() -> &'static str {
+    "Hello from Liyab"
+}
+println!("{}", greeting());
+"""
+told = "What stands between quotes lives as long as the program, and 'static says so. The last line has no semicolon: that is what the function gives back."
+lesson = "text-on-a-chip"
+see = ["strings", "how-function-returns"]
+shows = "Hello from Liyab"
+
+[[piece]]
+name = "a function that checks a limit"
+title = "A function that checks a limit"
+ways = "function functions method fn + check checks tell tells whether if + cold hot warm high low above below over under limit temp temperature passing"
+unless = "sensor read reads button list array input pin word string"
+beside = "it its is value number the that says returns true or a too when"
+takes = "one"
+first = 30
+lines = """
+fn is_high(value: i32) -> bool {
+    value > {a}
+}
+println!("{} {}", is_high(35), is_high(20));
+"""
+told = "The question itself is true or false, and that is what comes back. So a name that begins with is_ reads well: if is_high(degrees)."
+lesson = "functions"
+see = ["how-function-returns", "comparison"]
+shows = "true false"
+
+[[piece]]
+name = "a function for a power"
+title = "A function for a power"
+ways = "function functions method fn + power exponent"
+unless = "supply led motor save relay battery turn on off"
+beside = "of a number to the calculate find raise raised"
+takes = "two"
+first = 2
+last = 10
+lines = """
+fn power(base: u32, times: u32) -> u32 {
+    let mut result = 1;
+    for _ in 0..times {
+        result *= base;
+    }
+    result
+}
+println!("{}", power({a}, {b}));
+"""
+told = "It begins with 1 and multiplies once in each round. base.pow(times) is there already and does the same."
+lesson = "functions"
+see = ["how-function-returns", "overflow"]
+shows = "1024"
+
+[[piece]]
+name = "above a limit"
+title = "Is a number above {a}?"
+ways = "check checks if whether tell test + above over higher greater more bigger exceeds|check checks if whether tell + passing passed pass|if + score grade count value number + above over higher greater below under less|check checks if + number value + threshold limit cutoff"
+unless = "function sensor temperature temp list array numbers two both button light led motor sum day distance battery voltage humidity soil water pin equals equal same"
+beside = "score grade is the than count value number passing passed pass exam test a i my points or below under less it threshold limit cutoff exceeds"
+takes = "one"
+first = 75
+lines = """
+let score = 82;
+if score > {a} {
+    println!("{} is above {}", score, {a});
+} else {
+    println!("{} is not above {}", score, {a});
+}
+"""
+told = "With >= the limit itself counts as well. What stands in the braces behind else is done in every other case."
+lesson = "choosing-and-repeating"
+see = ["comparison", "how-choose"]
+shows = "82 is above 75"
+
+[[piece]]
+name = "two conditions"
+title = "An if with two conditions"
+ways = "if condition conditions + two both + condition conditions checks variables things|if + and or + conditions"
+unless = "function button sensor led motor light dark temperature happen together"
+beside = "an a with for variables checks conditions here write that"
+counts = "2"
+lines = """
+let score = 82;
+let days_missed = 3;
+if score >= 75 && days_missed < 5 {
+    println!("passed");
+} else {
+    println!("not yet");
+}
+"""
+told = "&& means and: both have to be true. With || one of them is enough. Rust looks at the second only when the first leaves it open."
+lesson = "choosing-and-repeating"
+see = ["how-choose", "comparison"]
+shows = "passed"
+
+[[piece]]
+name = "a match"
+title = "A match with several cases"
+ways = "match + example simple cases statement case use for number|switch + case cases statement"
+unless = "day week month grade color sensor button relay toggle led light limit reed door on off press typed serial compare same text texts strings two enum if between string board"
+beside = "with several a an of different types user commands errors error code codes handle print message statement state status to"
+takes = "one"
+first = 2
+lines = """
+let speed = {a};
+let word = match speed {
+    0 => "off",
+    1 => "slow",
+    2 | 3 => "fast",
+    _ => "no such speed",
+};
+println!("{}", word);
+"""
+told = "The cases are looked at from top to bottom. | joins two of them, and _ stands for all that are left: match wants every case to have its line."
+lesson = "match"
+see = ["match", "how-match-number"]
+shows = "fast"
+
+[[piece]]
+name = "small letters"
+title = "A text in small letters"
+ways = "lowercase lower + text string word name letters letter case characters whole|lowercase"
+unless = "count list sort lcd limit threshold bound number numbers average"
+beside = "to in a the convert turn change into from my all of case make whole characters converts block sentence"
+lines = """
+let text = "Liyab IDE";
+for letter in text.chars() {
+    print!("{}", letter.to_ascii_lowercase());
+}
+println!();
+"""
+told = "to_ascii_lowercase changes one letter, and what is no letter stays as it is. For capital letters take to_ascii_uppercase."
+lesson = "text-on-a-chip"
+see = ["char", "ascii"]
+shows = "liyab ide"
+
+[[piece]]
+name = "words with a sign between"
+title = "Words with a sign between them"
+ways = "join joins joining combine combines connect put + words names strings texts items + dash comma commas hyphen space together all sentence"
+unless = "two both split wifi file sketch sensors wires list_of number numbers"
+beside = "with a in between them all these three the of and to into one single string line together three five four sentence order"
+counts = "3 1"
+lines = """
+let words = ["red", "green", "blue"];
+for (place, word) in words.iter().enumerate() {
+    if place > 0 {
+        print!("-");
+    }
+    print!("{}", word);
+}
+println!();
+"""
+told = "The sign goes in front of every word but the first, so none is left over at the end. enumerate counts the places while the words go by."
+lesson = "iterators"
+see = ["strings", "how-list-names"]
+shows = "red-green-blue"
+
+[[piece]]
+name = "a number within a text"
+title = "The number within a text"
+ways = "find grab extract pull get pick + number numbers digits + text string sentence|number + inside hidden out + text string sentence"
+unless = "list array length count many how convert parse letters letter word words largest random sensor serial"
+beside = "the first a just out of from in this inside hidden bit"
+counts = "1"
+lines = """
+let text = "room 24 is open";
+let number = text.split(|letter: char| !letter.is_ascii_digit()).find_map(|part| part.parse::<u32>().ok());
+match number {
+    Some(number) => println!("found {}", number),
+    None => println!("there is no number in it"),
+}
+"""
+told = "The text is cut wherever no digit stands, and find_map takes the first piece that parse can make a number of."
+lesson = "text-on-a-chip"
+see = ["number-to-text", "strings"]
+shows = "found 24"
+
+[[piece]]
+name = "a word counted"
+title = "How often a word is in a text"
+ways = "count counts many often + word + times appears appear occurs occurrences"
+unless = "letters letter list array press button words"
+beside = "how the in a text sentence paragraph is this string"
+open = "word"
+lines = """
+let text = "red green red blue red";
+println!("{} times", text.matches("red").count());
+"""
+told = "matches finds the word wherever it stands, also within a longer one. For whole words alone compare the pieces of split_whitespace."
+lesson = "text-on-a-chip"
+see = ["strings"]
+shows = "3 times"
+
+[[piece]]
+name = "a text without its spaces"
+title = "A text without its spaces"
+ways = "remove removes delete strip drop trim + space spaces blanks"
+unless = "list array sketch file code memory disk"
+beside = "all the from a text string this here extra white out of in"
+lines = """
+let text = "a small lamp";
+for letter in text.chars().filter(|letter| *letter != ' ') {
+    print!("{}", letter);
+}
+println!();
+"""
+told = "Only what is no space goes through the filter. The spaces at the beginning and the end alone are taken away by text.trim()."
+lesson = "text-on-a-chip"
+see = ["strings", "char"]
+shows = "asmalllamp"
+
+[[piece]]
+name = "first letters of a text"
+title = "The first {a} letters of a text"
+ways = "first + letters characters|first last + letter character"
+unless = "count capital uppercase list array sort words many index find starts begins check"
+beside = "give get the of a text word string only and in this name both"
+takes = "one"
+first = 3
+lines = """
+let text = "Liyab";
+println!("{}", text.get(..{a}).unwrap_or(text));
+println!("{:?} {:?}", text.chars().next(), text.chars().last());
+"""
+told = "text.get(..{a}) is a view on the first {a} bytes, and None if there are fewer. A single letter comes from chars: next is the first, and last the last."
+lesson = "slices"
+see = ["strings", "char"]
+shows = """
+Liy
+Some('L') Some('b')
+"""
+
+[[piece]]
+name = "how a text begins"
+title = "How a text begins"
+ways = "starts begins begin start + with + letter word character text string|first + letter + capital uppercase"
+unless = "count list array sentence program board loop time"
+beside = "check if whether a the is specific certain does word text string script"
+lines = """
+let word = "Liyab";
+println!("{}", word.starts_with("Li"));
+println!("{}", word.chars().next().is_some_and(|letter| letter.is_uppercase()));
+"""
+told = "starts_with takes a letter or a whole word, and ends_with looks at the other end. next gives the first letter as an Option, for a text may be empty."
+lesson = "text-on-a-chip"
+see = ["strings", "char", "option"]
+shows = """
+true
+true
+"""
+
+[[piece]]
+name = "an empty text"
+title = "Is the text empty?"
+ways = "empty blank + text string word name line"
+unless = "list array room buffer screen display serial monitor"
+beside = "check checks if whether a the is function that or"
+lines = """
+let text = "   ";
+println!("{}", text.is_empty());
+println!("{}", text.trim().is_empty());
+"""
+told = "Three spaces are a text as well, so is_empty says no. trim takes the spaces away first, and then nothing is left."
+lesson = "text-on-a-chip"
+see = ["strings"]
+shows = """
+false
+true
+"""
+
+[[piece]]
+name = "rounded to places"
+title = "A number with {a} decimal places"
+ways = "round rounds rounded rounding + place places decimals decimal digits|decimal + places"
+unless = "list array sensor binary hex nearest whole integer up down function"
+beside = "to a float this the point after figures number"
+takes = "one"
+first = 2
+lines = """
+let value = 3.14159;
+println!("{:.{a}}", value);
+"""
+told = "The figure behind the point says how many places are printed, and the last one is rounded. The number itself keeps all of its places."
+lesson = "fractions"
+see = ["how-round", "format"]
+shows = "3.14"
+
+[[piece]]
+name = "rounded to a whole number"
+title = "A number, rounded to a whole one"
+ways = "round rounds rounded rounding + integer whole nearest"
+unless = "list array sensor up down function places"
+beside = "to a float this the number decimal"
+lines = """
+let value = 21.6_f32;
+let whole = (value + 0.5) as i32;
+println!("{} is about {}", value, whole);
+"""
+told = "as i32 cuts off what stands behind the point, so a half is added first. Below zero take a half away. To print it alone {:.0} is enough."
+lesson = "converting"
+see = ["how-round", "number-to-text"]
+shows = "21.6 is about 22"
+
+[[piece]]
+name = "what is left over"
+title = "What is left when {a} is divided by {b}"
+ways = "remainder modulo modulus rest|left + over + dividing divided division"
+single = "of"
+unless = "function list array even odd all wait"
+beside = "of the by a dividing divided division numbers number find return calculate math operation my"
+takes = "two"
+first = 17
+last = 5
+lines = """
+println!("{} times {} goes into {}", {a} / {b}, {b}, {a});
+println!("{} is left over", {a} % {b});
+"""
+told = "/ gives how often it goes in, without a rest, and % what is left over. Whether a number is even, or whose turn it is, comes from % as well."
+lesson = "numbers-have-sizes"
+see = ["how-even", "division"]
+shows = """
+3 times 5 goes into 17
+2 is left over
+"""
+
+[[piece]]
+name = "digit by digit"
+title = "The digits of {a}, one by one"
+ways = "digits digit + print extract separate split individual separately each find single show"
+unless = "tm1637 display clock seven segment sum add count how_many reverse pi random last code pin keypad text function fractional decimal places places"
+beside = "all the of a large number big integer from one after another by"
+takes = "one"
+first = 4711
+lines = """
+let number: u32 = {a};
+let places = number.checked_ilog10().unwrap_or(0);
+for place in (0..=places).rev() {
+    println!("{}", number / 10_u32.pow(place) % 10);
+}
+"""
+told = "Divided by 1000 the first digit is left, and % 10 takes only the last one of what is there. ilog10 says how many places the number has."
+lesson = "choosing-and-repeating"
+see = ["division", "how-even"]
+shows = """
+4
+7
+1
+1
+"""
+
+[[piece]]
+name = "the last digit"
+title = "The last digit of {a}"
+ways = "last + digit"
+unless = "function list array display"
+beside = "of the a number find"
+takes = "one"
+first = 4711
+lines = """
+println!("{}", {a} % 10);
+"""
+told = "What is left over by a division by 10 is the last digit. / 10 gives the number without it."
+lesson = "numbers-have-sizes"
+see = ["division", "how-even"]
+shows = "1"
+
+[[piece]]
+name = "so many percent"
+title = "{a} percent of {b}"
+ways = "percent percentage + of|percent percentage + calculator"
+single = "first"
+unless = "battery sensor motor brightness humidity soil speed function led display level pwm servo what bar show"
+beside = "of the total my value a number amount dollars pesos price discount calculator now me as in kilograms kg points people"
+takes = "two"
+first = 20
+last = 80
+lines = """
+let part = {b} as f32 * {a} as f32 / 100.0;
+println!("{} percent of {} are {:.1}", {a}, {b}, part);
+"""
+told = "Percent means of a hundred. The other way round, how many percent one number is of another: part * 100.0 / whole."
+lesson = "fractions"
+see = ["how-percent", "how-round"]
+shows = "20 percent of 80 are 16.0"
+
+[[piece]]
+name = "meters into centimeters"
+title = "{a} meters in centimeters"
+ways = "meter meters + centimeter centimeters cm"
+unless = "sensor distance ultrasonic oled lcd"
+from = "meter meters"
+into = "centimeter centimeters cm"
+beside = "to into from turn turns convert converts converting conversion change turn calculate formula units a in function using"
+takes = "one"
+first = 10
+lines = """
+let meters = {a} as f32;
+println!("{} m are {} cm", meters, meters * 100.0);
+"""
+told = "One meter has 100 cm. The other way round it is a division by 100.0, and the point in it keeps what stands behind the point."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "10 m are 1000 cm"
+
+[[piece]]
+name = "prime factors"
+title = "The prime factors of {a}"
+ways = "prime + factor factors|factors + of number"
+unless = "function common greatest load power"
+beside = "the of a number find all"
+takes = "one"
+first = 84
+lines = """
+let mut rest: u32 = {a};
+let mut factor = 2;
+while rest > 1 {
+    while rest % factor == 0 {
+        println!("{}", factor);
+        rest /= factor;
+    }
+    factor += 1;
+}
+"""
+told = "Each factor is taken out as often as it is in there. What is left has no smaller one any more, so only primes are found."
+lesson = "choosing-and-repeating"
+see = ["how-even", "division"]
+shows = """
+2
+2
+3
+7
+"""
+
+[[piece]]
+name = "a list that grows"
+title = "A list that numbers are added to"
+ways = "add adds append appends push insert put store + new another more next + number value item element entry + list array|append push + list array|add adds + number value item element entry + to_the to_a to_my + list array"
+unless = "together sum total up every each board esp32 names file card sketch library remove two_numbers"
+beside = "to the a my list in into at end of new it"
+lines = """
+let mut numbers = [0; 10];
+let mut many = 0;
+for new in [12, 7, 31] {
+    if many < numbers.len() {
+        numbers[many] = new;
+        many += 1;
+    }
+}
+println!("{:?}", &numbers[..many]);
+"""
+told = "An array has a fixed length, so it is made with room for ten, and many says how many places are taken. The library heapless has a Vec that does this counting by itself, with push."
+lesson = "slices"
+see = ["arrays", "heapless"]
+shows = "[12, 7, 31]"
+
+[[piece]]
+name = "a list of names"
+title = "A list of names, printed one by one"
+ways = "list array + name names color colors fruit fruits friend friends word words song songs day days animal animals city cities plant plants text texts string strings + make create write give store put show print define"
+unless = "sort sorted sorting order alphabetical length longest shortest random pick count join split remove reverse led leds light lights lamp blink cycle oled lcd serial_monitor file sensor sensors pins from in_turn compare"
+beside = "of my these those three four five favorite made up some different one by"
+counts = "2 3 4 5 6 7 8 10"
+lines = """
+let names = ["Ana", "Paolo", "Jo"];
+for name in names {
+    println!("{}", name);
+}
+"""
+told = "All entries of an array are of one kind, here pieces of text. The for hands them out one after the other, and names[0] is the first of them."
+lesson = "tuples-and-arrays"
+see = ["how-list-names", "arrays"]
+shows = """
+Ana
+Paolo
+Jo
+"""
+
+[[piece]]
+name = "two lists joined"
+title = "Two lists, one behind the other"
+ways = "join joins combine combines merge concatenate append + two both + list lists array arrays"
+unless = "text string words names strings compare"
+beside = "into one another to a the of numbers single together"
+counts = "2 1"
+lines = """
+let first = [1, 2, 3];
+let second = [10, 20];
+let mut all = [0; 5];
+all[..3].copy_from_slice(&first);
+all[3..].copy_from_slice(&second);
+println!("{:?}", all);
+"""
+told = "The new array needs room for both. To go through both without a new one, write for number in first.iter().chain(&second)."
+lesson = "slices"
+see = ["arrays"]
+shows = "[1, 2, 3, 10, 20]"
+
+[[piece]]
+name = "a variable"
+title = "A value with a name"
+ways = "variable + make create store stores keep keeps hold holds declare define set add need new"
+unless = "loop static global const environment pin gpio two swap increment text string share interrupt eeprom flash restart power reset add time each constant show see monitor serial print check sensor"
+beside = "a to that the for count number value level my light sensor score counter new"
+lines = """
+let mut count = 0;
+count = count + 1;
+println!("count {}", count);
+"""
+told = "let gives a value its name. Without mut it stays what it is, and with mut it may change. What kind of number it is, Rust finds out from how it is used, or you write it: let mut count: u32 = 0;."
+lesson = "names-for-values"
+see = ["how-counter"]
+shows = "count 1"
+
+# ---- rows of numbers
+
+[[piece]]
+name = "two numbers added"
+title = "Two numbers added"
+ways = "add adds adding plus + two both + numbers number values integers inputs|sum + two"
+unless = "function list array three four five every each until sensor readings average analog pin"
+beside = "together print and the numbers up of values variables simple that program"
+counts = "2"
+lines = """
+let first = 12;
+let second = 30;
+let sum = first + second;
+println!("{} + {} = {}", first, second, sum);
+"""
+told = "Each let gives a value its name, and a name can be used in the next line. Put your own numbers there."
+lesson = "names-for-values"
+see = ["how-arithmetic", "how-add-function"]
+shows = "12 + 30 = 42"
+
+[[piece]]
+name = "sum"
+title = "The sum of {n} numbers"
+ways = "sum sums|total + numbers values list array these #|add adds adding plus + list array numbers values inputs readings elements|add adds adding + # + together numbers|add adds adding + three four five six seven eight nine ten + numbers values"
+beside = "return total up"
+unless = "average mean function percent highest lowest even odd each every until up_to digits row rows to_the to_list to_my board boards variable to_this esp32"
+takes = "many"
+lines = """
+let numbers = {list};
+let sum: i32 = numbers.iter().sum();
+println!("sum {}", sum);
+"""
+told = "iter hands the numbers out one after the other, and sum adds them up. It wants to know the type of the result, which is the i32 behind the colon."
+lesson = "iterators"
+see = ["how-list-sums"]
+shows = "sum 73"
+
+[[piece]]
+name = "average"
+title = "The average of {n} numbers"
+ways = "average averages mean avg"
+unless = "function last rolling moving smooth over check sensor running last_ten"
+takes = "many"
+lines = """
+let numbers = {list};
+let sum: i32 = numbers.iter().sum();
+let average = sum as f32 / numbers.len() as f32;
+println!("average {:.1}", average);
+"""
+told = "Both sides of the division are made an f32 first: whole numbers would leave the part behind the point away. {:.1} prints one figure behind it."
+lesson = "iterators"
+see = ["how-list-sums", "how-round"]
+shows = "average 14.6"
+
+[[piece]]
+name = "highest and lowest"
+title = "The highest and the lowest of {n} numbers"
+ways = "highest largest biggest greatest max maximum + lowest smallest least min minimum"
+unless = "function difference reading"
+beside = "both"
+takes = "many"
+lines = """
+let numbers = {list};
+let mut lowest = numbers[0];
+let mut highest = numbers[0];
+for number in numbers {
+    lowest = lowest.min(number);
+    highest = highest.max(number);
+}
+println!("from {} to {}", lowest, highest);
+"""
+told = "It begins with the first number and looks at each of them once. min gives the smaller one of two, and max the larger one."
+lesson = "iterators"
+see = ["how-list-sums"]
+shows = "from 5 to 31"
+
+[[piece]]
+name = "difference of highest and lowest"
+title = "How far {n} numbers lie apart"
+ways = "difference gap + highest largest biggest max maximum + lowest smallest min minimum"
+unless = "function sensor"
+beside = "between both"
+takes = "many"
+lines = """
+let numbers = {list};
+let highest = numbers.iter().max().unwrap_or(&0);
+let lowest = numbers.iter().min().unwrap_or(&0);
+println!("{} apart", highest - lowest);
+"""
+told = "max and min give an Option, for a list may be empty. unwrap_or says what counts then."
+lesson = "iterators"
+see = ["how-list-sums"]
+shows = "26 apart"
+
+[[piece]]
+name = "second highest"
+title = "The second highest of {n} numbers"
+ways = "second + highest largest biggest"
+unless = "function every each"
+takes = "many"
+lines = """
+let mut numbers = {list};
+numbers.sort_unstable();
+println!("{} is the second highest", numbers[numbers.len() - 2]);
+"""
+told = "Sorted from small to large, the highest stands last, and the one before it is the second. Two equal numbers count as two."
+lesson = "tuples-and-arrays"
+see = ["how-list-sums"]
+shows = "18 is the second highest"
+
+[[piece]]
+name = "highest"
+title = "The highest of {n} numbers"
+ways = "highest largest biggest greatest max maximum + number numbers value values integer integers list array reading readings input inputs these those them elements items measurements samples scores # of which"
+unless = "lowest smallest least min minimum function two function second last reading speed volume pin so far during servo range esp now_range"
+takes = "many"
+lines = """
+let numbers = {list};
+let mut highest = numbers[0];
+for number in numbers {
+    if number > highest {
+        highest = number;
+    }
+}
+println!("highest {}", highest);
+"""
+told = "The first number counts as the highest until a larger one comes. numbers.iter().max() does the same in one line, and gives an Option, for a list may be empty."
+lesson = "choosing-and-repeating"
+see = ["how-list-sums", "how-min-max"]
+shows = "highest 31"
+
+[[piece]]
+name = "lowest"
+title = "The lowest of {n} numbers"
+ways = "lowest smallest least min minimum + number numbers value values integer integers list array reading readings input inputs these those them elements items measurements samples scores # of which"
+unless = "highest largest biggest greatest max maximum function second last reading speed volume pin so far during servo"
+takes = "many"
+lines = """
+let numbers = {list};
+let mut lowest = numbers[0];
+for number in numbers {
+    if number < lowest {
+        lowest = number;
+    }
+}
+println!("lowest {}", lowest);
+"""
+told = "The first number counts as the lowest until a smaller one comes. numbers.iter().min() does the same in one line, and gives an Option, for a list may be empty."
+lesson = "choosing-and-repeating"
+see = ["how-list-sums", "how-min-max"]
+shows = "lowest 5"
+
+[[piece]]
+name = "median"
+title = "The number in the middle of {n}"
+ways = "median|middle + list numbers values array"
+unless = "servo function screen"
+takes = "many"
+lines = """
+let mut numbers = {list};
+numbers.sort_unstable();
+println!("median {}", numbers[numbers.len() / 2]);
+"""
+told = "Sorted, the number in the middle has as many below it as above. One wild reading moves an average, and the median stays."
+lesson = "tuples-and-arrays"
+see = ["how-average", "how-list-sums"]
+shows = "median 12"
+
+[[piece]]
+name = "names by length"
+title = "Names sorted by their length"
+ways = "sort sorts sorted sorting order ordering arrange + length long short shortest longest"
+unless = "number numbers"
+beside = "their names name words word texts strings friends first letters all these"
+lines = """
+let mut names = ["Marisol", "Ana", "Paolo", "Jo", "Carlos"];
+names.sort_unstable_by_key(|name| name.len());
+for name in names {
+    println!("{}", name);
+}
+"""
+told = "sort_unstable_by_key asks each entry for a number and sorts by that: here how long the name is. For the longest first add names.reverse() behind it."
+lesson = "closures"
+see = ["how-list-names", "sorting"]
+shows = """
+Jo
+Ana
+Paolo
+Carlos
+Marisol
+"""
+
+[[piece]]
+name = "names by letter"
+title = "Names from A to Z"
+ways = "sort sorts sorted sorting order ordering arrange alphabetize + names words texts strings alphabet alphabetical alphabetically letters friends|alphabetical + order list"
+unless = "length long short number numbers size"
+beside = "a z in into alphabetical alphabet order first last name word text string keep keeps them always"
+lines = """
+let mut names = ["Marisol", "Ana", "Paolo", "Jo", "Carlos"];
+names.sort_unstable();
+for name in names {
+    println!("{}", name);
+}
+"""
+told = "Text is compared letter by letter, and all capital letters come before the small ones: \"Zoe\" stands before \"ana\"."
+lesson = "tuples-and-arrays"
+see = ["how-list-names", "sorting"]
+shows = """
+Ana
+Carlos
+Jo
+Marisol
+Paolo
+"""
+
+[[piece]]
+name = "turned round"
+title = "A row of {n} numbers, turned round"
+ways = "reverse reverses reversed reversing backwards backward + list array numbers values row order"
+unless = "text word string name letters motor count loop sort digits"
+takes = "many"
+lines = """
+let mut numbers = {list};
+numbers.reverse();
+println!("{:?}", numbers);
+"""
+told = "reverse changes the row itself. To go through it from the end and leave it as it is, write for number in numbers.iter().rev()."
+lesson = "tuples-and-arrays"
+see = ["arrays"]
+shows = "[18, 5, 31, 7, 12]"
+
+[[piece]]
+name = "sorted down"
+title = "{n} numbers, the largest first"
+ways = "sort sorts sorted sorting arrange rank + descending decreasing downward high highest big biggest large largest reverse|order ordering + descending decreasing downward high highest biggest largest|descending + list array"
+unless = "names words texts letters length alphabet function ascending increasing"
+from = "high highest big biggest large largest"
+into = "small smallest low lowest little"
+beside = "first last small smallest low lowest little"
+takes = "many"
+lines = """
+let mut numbers = {list};
+numbers.sort_unstable_by(|one, other| other.cmp(one));
+println!("{:?}", numbers);
+"""
+told = "cmp says which of two comes first, and with the two changed over the order is turned round. {:?} prints the whole row."
+lesson = "closures"
+see = ["sorting"]
+shows = "[31, 18, 12, 7, 5]"
+
+[[piece]]
+name = "sorted up"
+title = "{n} numbers, the smallest first"
+ways = "sort sorts sorted sorting order ordering arrange rank"
+unless = "names words texts letters length alphabet function descending decreasing bubble card cards mail drawer color my_code the_code"
+beside = "ascending increasing upward low lowest high highest small smallest big biggest large largest first last size random order numbers"
+takes = "many"
+lines = """
+let mut numbers = {list};
+numbers.sort_unstable();
+println!("{:?}", numbers);
+"""
+told = "sort_unstable puts the row itself in order, so the list is a let mut. It needs no more memory than the row has. {:?} prints the whole row."
+lesson = "tuples-and-arrays"
+see = ["sorting"]
+shows = "[5, 7, 12, 18, 31]"
+
+[[piece]]
+name = "bubble sort"
+title = "Bubble sort, written out"
+ways = "bubble + sort sorting"
+unless = "names"
+beside = "algorithm by hand myself"
+takes = "many"
+lines = """
+let mut numbers = {list};
+for round in 1..numbers.len() {
+    for place in 0..numbers.len() - round {
+        if numbers[place] > numbers[place + 1] {
+            numbers.swap(place, place + 1);
+        }
+    }
+}
+println!("{:?}", numbers);
+"""
+told = "Two neighbors change places when the larger one stands first. After each round one more number at the end is where it belongs. sort_unstable is quicker: this one is to see how sorting works."
+lesson = "choosing-and-repeating"
+see = ["sorting"]
+shows = "[5, 7, 12, 18, 31]"
+
+[[piece]]
+name = "is it in the list"
+title = "Is {a} in the list?"
+ways = "check find search look see test contains contain includes has + list array + number value item element exists there #|contains contain includes + number value|search + number value item + inside for"
+unless = "highest lowest largest smallest biggest sort position index where text word string average sum average max min even odd device devices many first last empty duplicate duplicates"
+beside = "in there exists exist present item specific certain inside for"
+takes = "one"
+first = 31
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+if numbers.contains(&{a}) {
+    println!("{} is in the list", {a});
+} else {
+    println!("{} is not in the list", {a});
+}
+"""
+told = "contains looks at one after the other and says yes or no. The & lends it the number."
+lesson = "slices"
+see = ["arrays", "how-choose"]
+shows = "31 is in the list"
+
+[[piece]]
+name = "where in the list"
+title = "At which place {a} stands"
+ways = "position index place + list array number value of|find + index position"
+unless = "servo motor gps cursor highest lowest text word loop function lcd oled first last"
+beside = "in at a element item stands"
+takes = "one"
+first = 31
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+match numbers.iter().position(|number| *number == {a}) {
+    Some(place) => println!("{} stands at place {}", {a}, place),
+    None => println!("{} is not in the list", {a}),
+}
+"""
+told = "The places are counted from 0. position gives an Option: Some with the place, or None where the number is not there."
+lesson = "option"
+see = ["arrays", "option"]
+shows = "31 stands at place 2"
+
+[[piece]]
+name = "how many above"
+title = "How many of the numbers are above {a}"
+ways = "count counts many + above over greater larger bigger more higher matching predicate + list array numbers values readings items than"
+unless = "sensor press presses button temperature second seconds function"
+beside = "are than elements items matching predicate a cutoff threshold limit"
+takes = "one"
+first = 10
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+let above = numbers.iter().filter(|number| **number > {a}).count();
+println!("{} numbers are above {}", above, {a});
+"""
+told = "filter lets only those through for which the line in it is true, and count counts them. The two stars reach the number behind two loans."
+lesson = "iterators"
+see = ["how-list-sums"]
+shows = "3 numbers are above 10"
+
+[[piece]]
+name = "even ones of a list"
+title = "The even numbers of a list"
+ways = "even evens + list array numbers + print show find get filter pick list select loop through"
+unless = "function check whether if from between up_to sum sums odd remove until"
+beside = "only out all"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+for number in numbers {
+    if number % 2 == 0 {
+        println!("{} is even", number);
+    }
+}
+"""
+told = "% gives what is left over by a division. An even number leaves nothing over when it is divided by 2. For the odd ones write != in the place of ==."
+lesson = "choosing-and-repeating"
+see = ["how-even"]
+shows = """
+12 is even
+18 is even
+"""
+
+[[piece]]
+name = "each one times"
+title = "Every number of the list times {a}"
+ways = "multiply multiplies multiplying double doubles times + each every all list array"
+unless = "table function sum second click press button led blink"
+beside = "element item by it one"
+takes = "one"
+first = 2
+lines = """
+let mut numbers = [12, 7, 31, 5, 18];
+for number in &mut numbers {
+    *number *= {a};
+}
+println!("{:?}", numbers);
+"""
+told = "&mut lends the row so that it may be changed, and the star reaches the number itself. Without it only a copy would change."
+lesson = "lending-the-light"
+see = ["borrowing", "arrays"]
+shows = "[24, 14, 62, 10, 36]"
+
+[[piece]]
+name = "first and last"
+title = "The first and the last of a list"
+ways = "first last + element item value number entry + list array|first last + list array"
+unless = "ten readings values five three highest lowest names minus character letter word"
+beside = "both access"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+println!("first {}", numbers[0]);
+println!("last {}", numbers[numbers.len() - 1]);
+"""
+told = "The places are counted from 0, so the last one is one less than the length. numbers.first() and numbers.last() give an Option, which is safer for a list that may be empty."
+lesson = "tuples-and-arrays"
+see = ["arrays", "safe-get"]
+shows = """
+first 12
+last 18
+"""
+
+[[piece]]
+name = "how long a list is"
+title = "How many entries a list has"
+ways = "length len size many count + list array items elements entries|number_of + items elements entries"
+unless = "text word string name names sort above over highest function string letters display of sum total sensor even odd down ten twenty hundred make create add append push new predicate matching samples occurrences fish people"
+beside = "in there items elements entries are how"
+lines = """
+let numbers = [12, 7, 31, 5, 18];
+println!("{} entries", numbers.len());
+"""
+told = "len says how many there are. The last place is numbers.len() - 1, for the counting begins at 0."
+lesson = "tuples-and-arrays"
+see = ["arrays"]
+shows = "5 entries"
+
+[[piece]]
+name = "two lists compared"
+title = "Are two lists the same?"
+ways = "compare compares same equal equals match identical + lists arrays"
+beside = "are check if two both"
+counts = "2"
+lines = """
+let first = [1, 2, 3];
+let second = [1, 2, 4];
+if first == second {
+    println!("the same");
+} else {
+    println!("not the same");
+}
+"""
+told = "Two rows of the same length can be compared as a whole: they are equal when each number equals the one at its place."
+lesson = "tuples-and-arrays"
+see = ["arrays", "comparison"]
+shows = "not the same"
+
+[[piece]]
+name = "without doubles"
+title = "A list without its doubles"
+ways = "remove removes delete drop skip unique distinct without + duplicate duplicates double doubles repeated|unique distinct + values numbers list"
+beside = "from the repeated only ones"
+lines = """
+let mut numbers = [7, 3, 7, 1, 3, 9];
+numbers.sort_unstable();
+for place in 0..numbers.len() {
+    if place == 0 || numbers[place] != numbers[place - 1] {
+        println!("{}", numbers[place]);
+    }
+}
+"""
+told = "Sorted, equal numbers stand side by side, so each is compared with the one before it. The || stops at the first place, where there is none before."
+lesson = "tuples-and-arrays"
+see = ["sorting", "arrays"]
+shows = """
+1
+3
+7
+9
+"""
+
+[[piece]]
+name = "numbers mixed"
+title = "A list in another order each time"
+ways = "shuffle shuffles shuffling mix scramble + list array numbers cards deck values order"
+beside = "up randomly random"
+takes = "many"
+lines = """
+let mut numbers = {list};
+for place in (1..numbers.len()).rev() {
+    let other = random(place as u32 + 1) as usize;
+    numbers.swap(place, other);
+}
+println!("{:?}", numbers);
+"""
+told = "From the end to the front, each number changes places with one that random picks before it. That way every order is equally likely."
+lesson = "tuples-and-arrays"
+see = ["random"]
+shows = "[~, ~, ~, ~, ~]"
+
+[[piece]]
+name = "one picked"
+title = "One of the names, picked at random"
+ways = "pick picks choose chooses select get + random randomly + name names word words item items list array color colors friend friends question answer element"
+unless = "led light lights number numbers integer"
+beside = "one a from"
+lines = """
+let names = ["Ana", "Paolo", "Jo", "Marisol"];
+let place = random(names.len() as u32) as usize;
+println!("{}", names[place]);
+"""
+told = "random gives a number below the one it is handed, so 0 to 3 here, and those are the places of the four names."
+lesson = "tuples-and-arrays"
+see = ["random", "how-list-names"]
+shows = "~"
+
+[[piece]]
+name = "a table in a table"
+title = "A table of rows and columns"
+ways = "matrix grid|two dimensional 2d + array list table|rows + columns"
+unless = "led leds display keypad button buttons serial sensor readings csv oled max7219"
+beside = "of and 2 3 by"
+counts = "2 3"
+lines = """
+let table = [
+    [1, 2, 3],
+    [4, 5, 6],
+];
+for row in table {
+    for value in row {
+        print!("{:4}", value);
+    }
+    println!();
+}
+println!("row 1, column 2: {}", table[1][2]);
+"""
+told = "It is a row of rows. The first number in the brackets names the row and the second the column, and both are counted from 0. {:4} gives each number four places."
+lesson = "tuples-and-arrays"
+see = ["arrays", "how-table"]
+shows = """
+   1   2   3
+   4   5   6
+row 1, column 2: 6
+"""
+
+[[piece]]
+name = "a list of numbers"
+title = "A list of {n} numbers, printed one by one"
+ways = "list array + make create write define declare print show put store go every each through iterate loop|list + numbers values"
+unless = "from between names words texts strings friends colors fruit fruits cities animals sum average sort highest lowest reverse function readings last empty structs songs random even odd word text letters notes pins songs commas comma separated board boards port ports variable value"
+beside = "numbers items item element elements one after another them it all with of over five store put"
+takes = "many"
+lines = """
+let numbers = {list};
+for number in numbers {
+    println!("{}", number);
+}
+"""
+told = "An array has a fixed length, and all its entries are of one type. The for hands them out one after the other."
+lesson = "tuples-and-arrays"
+see = ["arrays", "how-list-names"]
+shows = """
+12
+7
+31
+5
+18
+"""
+
+# ---- loops and counting
+
+[[piece]]
+name = "counting up"
+title = "Counting from {a} to {b}"
+ways = "count counts counting|numbers number + from + to until up + #|numbers + between until up_to + #|numbers + up + #|loop range + from until up numbers + #|for + loop loops|make write show use example simple + loop loops|loop + counts|counter + goes go + up_to"
+unless = "nested forever ever infinite endless while down backwards reverse descending even odd prime primes sum total random function while steps step skip skipping table seconds second minute sensor press presses button people led blink times above below than words letters fizz countdown timer display oled lcd every each servo motor degrees squares multiples check variable value inside stop break end board array"
+beside = "list array to from up until for loop range numbers number between in simple print prints and basic counter goes go run runs a that over values"
+takes = "two"
+first = 1
+last = 10
+lines = """
+for number in {a}..={b} {
+    println!("{}", number);
+}
+"""
+told = "The = in {a}..={b} takes the last number in. Without it the loop ends one before. For a second between two numbers add wait_ms(1000); in the loop."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = """
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+"""
+
+[[piece]]
+name = "counting down"
+title = "Counting down from {a} to {b}"
+ways = "count counts counting countdown loop + down backwards backward reverse descending|countdown + from"
+single = "first"
+unless = "beep beeps buzzer timer oled lcd display button led blink list array text minutes minute seconds second hour alarm function start starts servo"
+beside = "to from until numbers number for loop print in and zero slowly one hundred run runs that"
+takes = "two"
+first = 10
+last = 0
+lines = """
+for number in ({b}..={a}).rev() {
+    println!("{}", number);
+    wait_ms(1000);
+}
+"""
+told = "A range goes only upward, so it is written from the small number to the large one, and rev turns it round. The wait makes seconds of it: leave it out where only the numbers are wanted."
+lesson = "choosing-and-repeating"
+see = ["for", "how-countdown"]
+shows = """
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+"""
+
+[[piece]]
+name = "counting in steps"
+title = "From 0 to {b} in steps of {a}"
+ways = "count counts counting loop numbers range + step steps|count counts counting + fives tens twos threes fours|count counts counting + by"
+single = "always"
+unless = "stepper motor down backwards servo button"
+beside = "in by of to from up until and for at a time small it hits reaches fives tens twos threes fours hit reach reached we goes go is reaching starting"
+takes = "two"
+first = 5
+last = 50
+lines = """
+for number in (0..={b}).step_by({a}) {
+    println!("{}", number);
+}
+"""
+told = "step_by takes the first number and then each one that is so many further."
+lesson = "iterators"
+see = ["for"]
+shows = """
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+"""
+
+[[piece]]
+name = "even numbers"
+title = "The even numbers up to {b}"
+ways = "even + numbers number + print show list count counts loop from up to between until first all"
+unless = "odd check whether if function array sum is"
+beside = "in from to up all the first only"
+takes = "two"
+first = 0
+last = 10
+lines = """
+for number in (0..={b}).step_by(2) {
+    println!("{}", number);
+}
+"""
+told = "Every second number from 0 on is even. For the odd ones begin at 1. Whether one number is even says number % 2 == 0."
+lesson = "iterators"
+see = ["how-even"]
+shows = """
+0
+2
+4
+6
+8
+10
+"""
+
+[[piece]]
+name = "odd numbers"
+title = "The odd numbers up to {b}"
+ways = "odd + numbers number + print show list count counts loop from up to between until first all"
+unless = "even check whether if function array sum is"
+beside = "in from to up all the first only"
+takes = "two"
+first = 1
+last = 9
+lines = """
+for number in (1..={b}).step_by(2) {
+    println!("{}", number);
+}
+"""
+told = "Every second number from 1 on is odd. For the even ones begin at 0. Whether one number is odd says number % 2 != 0."
+lesson = "iterators"
+see = ["how-even"]
+shows = """
+1
+3
+5
+7
+9
+"""
+
+[[piece]]
+name = "times table"
+title = "The times table of {a}"
+ways = "multiplication times multiply + table tables|multiples + of"
+unless = "function list array csv columns serial truth sensor"
+beside = "for number up to ten 10 print the"
+takes = "one"
+first = 7
+lines = """
+for times in 1..=10 {
+    println!("{} x {} = {}", times, {a}, times * {a});
+}
+"""
+told = "Each round of the loop is one line of the table. For the whole table up to 10 x 10 put a second loop around it."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = """
+1 x 7 = 7
+2 x 7 = 14
+3 x 7 = 21
+4 x 7 = 28
+5 x 7 = 35
+6 x 7 = 42
+7 x 7 = 49
+8 x 7 = 56
+9 x 7 = 63
+10 x 7 = 70
+"""
+
+[[piece]]
+name = "so many times"
+title = "Something done {a} times"
+ways = "repeat repeats loop run runs do print prints say says + times|loop + runs run goes"
+unless = "led light lights blink flash beep buzzer relay motor pump servo fan every each second seconds minute minutes sensor button press presses table forever ever until while when function random startup nested"
+beside = "something it this code block line hello message same thing over again a that for pattern sequence"
+takes = "one"
+first = 5
+lines = """
+for round in 1..={a} {
+    println!("round {}", round);
+}
+"""
+told = "What is to be done again stands between the braces. If the number of the round does not matter, write for _ in 0..{a}."
+lesson = "choosing-and-repeating"
+see = ["for", "loop"]
+shows = """
+round 1
+round 2
+round 3
+round 4
+round 5
+"""
+
+[[piece]]
+name = "a while loop"
+title = "A while loop that counts"
+ways = "while + loop count counts counting example"
+unless = "when button sensor led"
+beside = "simple that counts up to number numbers print"
+takes = "one"
+first = 5
+lines = """
+let mut number = 1;
+while number <= {a} {
+    println!("{}", number);
+    number += 1;
+}
+"""
+told = "while looks at its question before each round. The line number += 1 brings the end nearer: without it the loop never ends."
+lesson = "choosing-and-repeating"
+see = ["while", "for"]
+shows = """
+1
+2
+3
+4
+5
+"""
+
+[[piece]]
+name = "out of a loop"
+title = "Leaving a loop at {a}"
+ways = "break exit leave stop + loop|loop loops count counter counts counting repeat run keep adding add + until till"
+unless = "button press pressed sensor motor led key typed line serial dark hot pushed held main program forever whole sequence even odd from random twos steps step prime light steady code false"
+beside = "out of when number count reaches is at a value that and until till hits hit reach it i counter we"
+takes = "one"
+first = 5
+lines = """
+let mut number = 0;
+loop {
+    number += 1;
+    println!("{}", number);
+    if number == {a} {
+        break;  // out of the loop
+    }
+}
+println!("done");
+"""
+told = "break leaves the loop it stands in, and the program goes on behind its closing brace. continue would only begin the next round."
+lesson = "choosing-and-repeating"
+see = ["loop", "while"]
+shows = """
+1
+2
+3
+4
+5
+done
+"""
+
+[[piece]]
+name = "one left out"
+title = "A loop that leaves out {a}"
+ways = "skip skips skipping leave omit except + loop number count|continue + loop"
+unless = "button song track list array duplicate line sensor"
+beside = "out in a one from to when counting over"
+takes = "one"
+first = 3
+lines = """
+for number in 1..=5 {
+    if number == {a} {
+        continue;  // straight to the next round
+    }
+    println!("{}", number);
+}
+"""
+told = "continue ends this round and begins the next one. What stands below it is not done for that number."
+lesson = "choosing-and-repeating"
+see = ["for", "loop"]
+shows = """
+1
+2
+4
+5
+"""
+
+[[piece]]
+name = "stars"
+title = "A triangle of stars, {a} rows high"
+ways = "triangle pattern + star stars asterisk asterisks|print draw show make + star stars asterisk asterisks"
+unless = "led leds light lights oled display lcd neopixel strip area side sides function square pyramid row_of line_of nested"
+beside = "of with using rows row high right half example two shape up more amount increasing pyramid in"
+counts = "2"
+takes = "one"
+first = 5
+lines = """
+for row in 1..={a} {
+    for _ in 0..row {
+        print!("*");
+    }
+    println!();
+}
+"""
+told = "The loop within the loop prints the stars of one row, and println ends that row. In each row it runs once more than in the one before."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = """
+*
+**
+***
+****
+*****
+"""
+
+[[piece]]
+name = "sum of a range"
+title = "The sum of the numbers from {a} to {b}"
+ways = "sum sums total add adds adding + from to between until up first + #"
+unless = "average list array function even odd digits row rows people presses sensor readings two three"
+beside = "all of the numbers number in range natural loop sums integers adding"
+takes = "two"
+first = 1
+last = 100
+lines = """
+let sum: u32 = ({a}..={b}).sum();
+println!("sum {}", sum);
+"""
+told = "A range is a row of numbers as well, so sum adds it up. With a loop it would be let mut sum = 0 in front, and sum += number in each round."
+lesson = "iterators"
+see = ["how-list-sums", "for"]
+shows = "sum 5050"
+
+[[piece]]
+name = "factorial"
+title = "The factorial of {a}"
+ways = "factorial"
+unless = "function recursion recursive"
+beside = "of number a"
+takes = "one"
+first = 10
+lines = """
+let factorial: u64 = (1..={a}).product();
+println!("{}! = {}", {a}, factorial);
+"""
+told = "product multiplies all the numbers from 1 on. It grows fast: above 20 even a u64 is too small for it."
+lesson = "iterators"
+see = ["overflow", "for"]
+shows = "10! = 3628800"
+
+[[piece]]
+name = "factorial as a function"
+title = "A function that calls itself: the factorial"
+ways = "factorial + function recursion recursive|recursion recursive + function example"
+beside = "of a number that calls itself simple"
+takes = "one"
+first = 10
+lines = """
+fn factorial(number: u64) -> u64 {
+    if number <= 1 { 1 } else { number * factorial(number - 1) }
+}
+println!("{}", factorial({a}));
+"""
+told = "The function calls itself with a number that is smaller by one, until 1 is reached. Each call takes a piece of the stack, so on a small chip a loop is the better way for long rows."
+lesson = "functions"
+see = ["functions", "stack"]
+shows = "3628800"
+
+[[piece]]
+name = "fibonacci"
+title = "The first {a} Fibonacci numbers"
+ways = "fibonacci fibonnaci fibonaci"
+beside = "sequence series numbers number first up to of generate generates terms"
+takes = "one"
+first = 10
+lines = """
+let mut pair = (0_u32, 1_u32);
+for _ in 0..{a} {
+    println!("{}", pair.0);
+    pair = (pair.1, pair.0 + pair.1);
+}
+"""
+told = "Each number is the sum of the two before it. A pair holds those two, and in every round it moves on by one. A u32 is large enough for the first 47."
+lesson = "tuples-and-arrays"
+see = ["overflow", "for"]
+shows = """
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+"""
+
+[[piece]]
+name = "prime numbers"
+title = "The prime numbers up to {b}"
+ways = "primes|prime + numbers + up to below under between from first until list all print"
+unless = "check whether if function is"
+beside = "numbers up to below under between from until all list the"
+takes = "two"
+first = 2
+last = 30
+lines = """
+for number in 2..={b} {
+    let is_prime = (2..number).all(|smaller| number % smaller != 0);
+    if is_prime {
+        println!("{}", number);
+    }
+}
+"""
+told = "A number is prime when no smaller one, from 2 on, divides it without a rest. all is true only when its question is true for every one of them."
+lesson = "iterators"
+see = ["how-even"]
+shows = """
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+"""
+
+[[piece]]
+name = "is it prime"
+title = "Is {a} a prime number?"
+ways = "prime"
+unless = "numbers up_to between list all"
+beside = "check whether if number function is a test tests that checks find given or"
+takes = "one"
+first = 97
+lines = """
+fn is_prime(number: u32) -> bool {
+    number > 1 && (2..number).all(|smaller| number % smaller != 0)
+}
+println!("{}", is_prime({a}));
+"""
+told = "A number is prime when no smaller one, from 2 on, divides it without a rest. 0 and 1 are none."
+lesson = "functions"
+see = ["how-even", "how-function-returns"]
+shows = "true"
+
+[[piece]]
+name = "fizzbuzz"
+title = "FizzBuzz up to {a}"
+ways = "fizzbuzz|fizz + buzz"
+beside = "game up to numbers"
+takes = "one"
+first = 15
+lines = """
+for number in 1..={a} {
+    match (number % 3, number % 5) {
+        (0, 0) => println!("FizzBuzz"),
+        (0, _) => println!("Fizz"),
+        (_, 0) => println!("Buzz"),
+        _ => println!("{}", number),
+    }
+}
+"""
+told = "Both rests stand in one pair, and match goes through the cases from top to bottom. The _ stands for whatever it is."
+lesson = "match"
+see = ["match", "how-even"]
+shows = """
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+"""
+
+[[piece]]
+name = "powers of two"
+title = "The powers of {a}"
+ways = "powers + of"
+unless = "motor supply battery ten"
+beside = "print list first numbers"
+takes = "one"
+first = 2
+lines = """
+let mut value: u32 = 1;
+for power in 0..=8 {
+    println!("{} to the power of {} is {}", {a}, power, value);
+    value *= {a};
+}
+"""
+told = "Each round multiplies once more. For a single one write {a}_u32.pow(5)."
+lesson = "choosing-and-repeating"
+see = ["overflow"]
+shows = """
+2 to the power of 0 is 1
+2 to the power of 1 is 2
+2 to the power of 2 is 4
+2 to the power of 3 is 8
+2 to the power of 4 is 16
+2 to the power of 5 is 32
+2 to the power of 6 is 64
+2 to the power of 7 is 128
+2 to the power of 8 is 256
+"""
+
+[[piece]]
+name = "squares"
+title = "The squares of the numbers up to {b}"
+ways = "squares|square + numbers + each every all first up_to table|square + each number + up_to|square + numbers + from to between"
+unless = "wave function root oled area"
+beside = "of from to up first numbers list the table tables square"
+takes = "two"
+first = 1
+last = 10
+lines = """
+for number in 1..={b} {
+    println!("{} x {} = {}", number, number, number * number);
+}
+"""
+told = "A number times itself is its square. With number.pow(2) it is the same."
+lesson = "choosing-and-repeating"
+see = ["for"]
+shows = """
+1 x 1 = 1
+2 x 2 = 4
+3 x 3 = 9
+4 x 4 = 16
+5 x 5 = 25
+6 x 6 = 36
+7 x 7 = 49
+8 x 8 = 64
+9 x 9 = 81
+10 x 10 = 100
+"""
+
+[[piece]]
+name = "sum of digits"
+title = "The digits of {a}, added up"
+ways = "digits + sum add total split separate each of"
+unless = "tm1637 display clock seven segment fraction code pin keypad count function"
+beside = "a number up one by"
+takes = "one"
+first = 4711
+lines = """
+let mut rest: u32 = {a};
+let mut sum = 0;
+while rest > 0 {
+    sum += rest % 10;  // the last digit
+    rest /= 10;        // and the number without it
+}
+println!("sum of the digits {}", sum);
+"""
+told = "% 10 gives the last digit, and / 10 takes it away. That way every digit comes by once, from the back to the front."
+lesson = "choosing-and-repeating"
+see = ["division"]
+shows = "sum of the digits 13"
+
+[[piece]]
+name = "number of digits"
+title = "How many digits {a} has"
+ways = "count counts many number length + digits"
+unless = "tm1637 display clock seven segment code pin keypad sum add"
+beside = "how in of a has are number the"
+takes = "one"
+first = 4711
+lines = """
+let number: u32 = {a};
+let digits = number.checked_ilog10().map_or(1, |tens| tens + 1);
+println!("{} digits", digits);
+"""
+told = "ilog10 says how many times a number can be divided by 10 until one digit is left. For 0 it has no answer, and then map_or says 1."
+lesson = "numbers-have-sizes"
+see = ["division"]
+shows = "4 digits"
+
+[[piece]]
+name = "number turned round"
+title = "{a}, read from the back"
+ways = "reverse reversed reverses backwards + digits number integer"
+unless = "list array numbers count loop sort sorted text word string polarity motor"
+beside = "a of the digits order"
+takes = "one"
+first = 4711
+lines = """
+let mut rest: u32 = {a};
+let mut turned = 0;
+while rest > 0 {
+    turned = turned * 10 + rest % 10;
+    rest /= 10;
+}
+println!("{}", turned);
+"""
+told = "The last digit is taken off again and again, and each time what is there already moves one place to the left."
+lesson = "choosing-and-repeating"
+see = ["division"]
+shows = "1174"
+
+[[piece]]
+name = "greatest common divisor"
+title = "The greatest number that divides {a} and {b}"
+ways = "gcd|greatest common + divisor factor|common + divisor denominator"
+unless = "lcm multiple"
+beside = "of two numbers function greatest"
+takes = "two"
+first = 48
+last = 36
+lines = """
+let (mut one, mut other) = ({a}_u32, {b}_u32);
+while other != 0 {
+    (one, other) = (other, one % other);
+}
+println!("{}", one);
+"""
+told = "This is how Euclid did it: the larger one is replaced by what is left over, until nothing is left. The least common multiple is {a} / that number * {b}."
+lesson = "choosing-and-repeating"
+see = ["division"]
+shows = "12"
+
+# ---- functions
+
+[[piece]]
+name = "a function that adds"
+title = "A function that adds two numbers"
+ways = "function functions method fn + add adds adding sum sums plus"
+unless = "list array three four five one digits average multiply subtract divide sensor read button value"
+beside = "two both and gives back up"
+counts = "2"
+lines = """
+fn add(first: i32, second: i32) -> i32 {
+    first + second
+}
+println!("{}", add(2, 3));
+"""
+told = "Behind each name stands its type, and behind the arrow the type of what comes back. The last line has no semicolon: that value is the answer."
+lesson = "functions"
+see = ["how-add-function", "how-function-returns"]
+shows = "5"
+
+[[piece]]
+name = "a function that multiplies"
+title = "A function that multiplies two numbers"
+ways = "function functions method fn + multiply multiplies multiplying product times"
+unless = "list array table add adds divide run runs"
+beside = "two both and gives back by"
+counts = "2"
+lines = """
+fn multiply(first: i32, second: i32) -> i32 {
+    first * second
+}
+println!("{}", multiply(6, 7));
+"""
+told = "Behind each name stands its type, and behind the arrow the type of what comes back. The last line has no semicolon: that value is the answer."
+lesson = "functions"
+see = ["how-add-function", "how-function-returns"]
+shows = "42"
+
+[[piece]]
+name = "a function that takes away"
+title = "A function that takes one number from another"
+ways = "function functions method fn + subtract subtracts subtracting minus difference"
+unless = "list array add adds"
+beside = "two both and gives back from one another other between"
+counts = "2 1"
+lines = """
+fn subtract(first: i32, second: i32) -> i32 {
+    first - second
+}
+println!("{}", subtract(3, 10));
+"""
+told = "An i32 can be less than zero. With a u32 the same line would stop the program here, for it has nothing below zero."
+lesson = "functions"
+see = ["how-add-function", "overflow"]
+shows = "-7"
+
+[[piece]]
+name = "a function that divides"
+title = "A function that divides, and minds the zero"
+ways = "function functions method fn + divide divides dividing division quotient"
+unless = "list array add adds"
+beside = "two both and gives back by zero safely safe handles checks for"
+counts = "2 0"
+lines = """
+fn divide(first: i32, second: i32) -> Option<i32> {
+    if second == 0 { None } else { Some(first / second) }
+}
+match divide(20, 4) {
+    Some(result) => println!("{}", result),
+    None => println!("not by zero"),
+}
+"""
+told = "Nothing can be divided by zero, and the program would stop there. With an Option the function says so, and whoever calls it has to think of that case. first.checked_div(second) does the same."
+lesson = "option"
+see = ["option", "division"]
+shows = "5"
+
+[[piece]]
+name = "a function that squares"
+title = "A function that gives the square"
+ways = "function functions method fn + square squares squared|square squared + number any"
+unless = "area root wave list array rectangle oled numbers sum up_to"
+beside = "of a number itself times gives back"
+lines = """
+fn square(number: i32) -> i32 {
+    number * number
+}
+println!("{}", square(12));
+"""
+told = "What stands in the brackets is handed to the function, and the last line without a semicolon is what it gives back."
+lesson = "functions"
+see = ["how-function-returns"]
+shows = "144"
+
+[[piece]]
+name = "a function for the average"
+title = "A function that gives the average of three"
+ways = "function functions method fn + average mean"
+unless = "sensor readings last rolling moving"
+beside = "of three four five numbers values list array gives back for"
+counts = "2 3 4 5"
+lines = """
+fn average(numbers: &[f32]) -> f32 {
+    let sum: f32 = numbers.iter().sum();
+    sum / numbers.len() as f32
+}
+println!("{:.2}", average(&[4.0, 7.0, 8.5]));
+"""
+told = "&[f32] takes a row of any length, so the same function does for three numbers and for thirty. An empty row would give NaN, which is no number."
+lesson = "slices"
+see = ["how-list-sums", "how-function-returns"]
+shows = "6.50"
+
+[[piece]]
+name = "a function for the sum of a list"
+title = "A function that adds up a list"
+ways = "function functions method fn + sum sums add adds total + list array numbers values"
+unless = "two three average sensor button digits"
+beside = "up all of the gives back a in"
+lines = """
+fn sum_of(numbers: &[i32]) -> i32 {
+    numbers.iter().sum()
+}
+println!("{}", sum_of(&[12, 7, 31, 5, 18]));
+"""
+told = "&[i32] takes a row of any length on loan. The & in the call lends it."
+lesson = "slices"
+see = ["how-list-sums", "how-function-returns"]
+shows = "73"
+
+[[piece]]
+name = "a function for the largest"
+title = "A function that gives the larger number"
+ways = "function functions method fn + larger largest bigger biggest greater greatest max maximum highest"
+unless = "list array smallest lowest minimum min sensor"
+beside = "of two three numbers gives back the between find finds inputs takes"
+counts = "2 3"
+lines = """
+fn larger(first: i32, second: i32) -> i32 {
+    if first > second { first } else { second }
+}
+println!("{}", larger(12, 31));
+"""
+told = "An if gives a value back in Rust, so nothing more is needed. first.max(second) says the same, and larger(larger(a, b), c) takes three."
+lesson = "functions"
+see = ["how-function-returns", "comparison"]
+shows = "31"
+
+[[piece]]
+name = "a function that says even"
+title = "A function that says whether a number is even"
+ways = "function functions method fn + even odd"
+unless = "list array count sum numbers"
+beside = "check checks if whether is a number that tells says returns true or test"
+lines = """
+fn is_even(number: i32) -> bool {
+    number % 2 == 0
+}
+println!("{} {}", is_even(8), is_even(7));
+"""
+told = "The question itself is true or false, and that is what comes back. No if is needed."
+lesson = "functions"
+see = ["how-even", "how-function-returns"]
+shows = "true false"
+
+[[piece]]
+name = "a function for an area"
+title = "Functions for the area of a rectangle and a circle"
+ways = "area + rectangle circle square triangle room|function functions + area"
+counts = "1"
+unless = "oled screen display draw memory"
+beside = "of a the calculate calculates calculating find function functions radius width height side sides length with from given and provide circular garden unit round box one"
+lines = """
+fn rectangle(width: f32, height: f32) -> f32 {
+    width * height
+}
+fn circle(radius: f32) -> f32 {
+    core::f32::consts::PI * radius * radius
+}
+println!("rectangle {:.1}", rectangle(4.0, 2.5));
+println!("circle {:.1}", circle(3.0));
+"""
+told = "Sizes are seldom whole numbers, so all of them are f32 here. A triangle is width times height, divided by 2.0."
+lesson = "functions"
+see = ["how-function-returns"]
+shows = """
+rectangle 10.0
+circle 28.3
+"""
+
+[[piece]]
+name = "a function that greets"
+title = "A function that greets somebody"
+ways = "function functions method fn + greet greets greeting greetings hello hi welcome|function method fn + print prints + name message"
+unless = "two add number numbers sum list array button sensor led variable value"
+beside = "that a with text string takes someone somebody user world and greeting greetings everyone anyone who gives personalized for"
+lines = """
+fn greet(name: &str) {
+    println!("Hello, {}!", name);
+}
+greet("Ana");
+greet("Paolo");
+"""
+told = "&str is a piece of text on loan. This function gives nothing back, so it has no arrow."
+lesson = "functions"
+see = ["functions", "strings"]
+shows = """
+Hello, Ana!
+Hello, Paolo!
+"""
+
+[[piece]]
+name = "a function that counts"
+title = "A function that counts to a number"
+ways = "function functions method fn + count counts counting + to up"
+unless = "button press presses people down list array sensor vowels letters words"
+beside = "ten a number from one print prints"
+takes = "one"
+first = 10
+lines = """
+fn count_to(last: u32) {
+    for number in 1..=last {
+        println!("{}", number);
+    }
+}
+count_to({a});
+"""
+told = "The number in the call becomes last inside the function. It gives nothing back, so it has no arrow."
+lesson = "functions"
+see = ["functions", "for"]
+shows = """
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+"""
+
+[[piece]]
+name = "a function with two answers"
+title = "A function that gives two values back"
+ways = "function functions method fn + two both several multiple + back return returns values results|return returns + two multiple several + values"
+unless = "add adds sum multiply average numbers"
+beside = "from a at once gives lowest highest values results things"
+counts = "2"
+lines = """
+fn lowest_and_highest(numbers: &[i32]) -> (i32, i32) {
+    let mut found = (numbers[0], numbers[0]);
+    for number in numbers {
+        found = (found.0.min(*number), found.1.max(*number));
+    }
+    found
+}
+let (lowest, highest) = lowest_and_highest(&[12, 7, 31, 5, 18]);
+println!("from {} to {}", lowest, highest);
+"""
+told = "Two values in round brackets are a tuple, and let takes it apart again. The first is .0 and the second .1."
+lesson = "tuples-and-arrays"
+see = ["tuples", "how-function-returns"]
+shows = "from 5 to 31"
+
+# ---- checks and choices
+
+[[piece]]
+name = "even or odd"
+title = "Is {a} even or odd?"
+ways = "even odd + check checks whether if test is number find tell"
+unless = "function list array count numbers up_to between pages"
+beside = "a or number is the say says value"
+takes = "one"
+first = 7
+lines = """
+let number = {a};
+if number % 2 == 0 {
+    println!("{} is even", number);
+} else {
+    println!("{} is odd", number);
+}
+"""
+told = "% gives what is left over by a division, and an even number leaves nothing over when it is divided by 2."
+lesson = "choosing-and-repeating"
+see = ["how-even"]
+shows = "7 is odd"
+
+[[piece]]
+name = "divisible"
+title = "Can {a} be divided by {b}?"
+ways = "divisible|divides divided divide + evenly rest remainder check"
+unless = "function list array loop numbers all"
+beside = "check checks if whether is a number can be by without evenly"
+takes = "two"
+first = 42
+last = 7
+lines = """
+let number = {a};
+if number % {b} == 0 {
+    println!("{} can be divided by {}", number, {b});
+} else {
+    println!("{} is left over", number % {b});
+}
+"""
+told = "% gives what is left over. When nothing is left over, the one divides the other."
+lesson = "choosing-and-repeating"
+see = ["how-even", "division"]
+shows = "42 can be divided by 7"
+
+[[piece]]
+name = "above or below zero"
+title = "Positive, negative or zero"
+ways = "positive negative|sign + number"
+unless = "voltage supply edge pulse led display stop pin feedback battery pole function list count"
+beside = "check checks if whether is a number or zero the of tell"
+counts = "0"
+lines = """
+let number: i32 = -12;
+match number {
+    0 => println!("zero"),
+    1.. => println!("positive"),
+    _ => println!("negative"),
+}
+"""
+told = "1.. stands for everything from 1 upward, and _ for what is left. number.signum() gives 1, 0 or -1 for the same question."
+lesson = "match"
+see = ["how-match-number"]
+shows = "negative"
+
+[[piece]]
+name = "between two others"
+title = "Is a number between {a} and {b}?"
+ways = "between inside within outside + check checks if whether test is + number value range #"
+unless = "random list array count loop time two servo sensor temperature blink led function map scale oclock am pm distance button print even odd gap difference let block braces scope"
+beside = "a number value is range from and the of in bounds or"
+takes = "two"
+first = 10
+last = 20
+lines = """
+let number = 15;
+if ({a}..={b}).contains(&number) {
+    println!("{} is between them", number);
+} else {
+    println!("{} is outside", number);
+}
+"""
+told = "Both ends count as between here, because of the =. The same in other words: number >= {a} && number <= {b}."
+lesson = "choosing-and-repeating"
+see = ["how-between", "comparison"]
+shows = "15 is between them"
+
+[[piece]]
+name = "two numbers compared"
+title = "Two numbers compared"
+ways = "compare compares comparing + numbers values variables integers number|larger bigger greater smaller + two + numbers values variables integers number|two + numbers + same equal|condition + bigger larger greater smaller|equals equal same + number value numbers values + threshold target limit another other"
+unless = "list array lists three sensor readings highest texts strings sort last"
+beside = "two both which is the and say says find of if equal same or larger bigger than function see condition one checks check threshold target limit another other true equals"
+counts = "2"
+lines = """
+let first = 12;
+let second = 31;
+if first > second {
+    println!("{} is larger", first);
+} else if first < second {
+    println!("{} is larger", second);
+} else {
+    println!("both are {}", first);
+}
+"""
+told = "The questions are asked from top to bottom, and only the first that is true gets its lines done. For the larger one alone take first.max(second)."
+lesson = "choosing-and-repeating"
+see = ["comparison", "how-choose"]
+shows = "31 is larger"
+
+[[piece]]
+name = "largest of three"
+title = "The largest of three numbers"
+ways = "largest biggest highest greatest larger max maximum + three"
+unless = "function sensor sort list array readings"
+beside = "of numbers number values a b c the find among"
+counts = "3"
+lines = """
+let (first, second, third) = (12, 31, 18);
+let largest = first.max(second).max(third);
+println!("{} is the largest", largest);
+"""
+told = "max gives the larger one of two, and what it gives is compared with the third. min does the same for the smallest."
+lesson = "choosing-and-repeating"
+see = ["comparison", "how-list-sums"]
+shows = "31 is the largest"
+
+[[piece]]
+name = "a grade"
+title = "A grade from a score"
+ways = "grade grades grading|score scores marks + letter pass passed fail"
+counts = "0 100"
+unless = "average list array game sensor button"
+beside = "calculator from a the student students score points of for by letter if else pass fail exam test to that between and zero hundred"
+takes = "one"
+first = 86
+lines = """
+let score = {a};
+let grade = match score {
+    90..=100 => 'A',
+    80..=89 => 'B',
+    70..=79 => 'C',
+    60..=69 => 'D',
+    _ => 'F',
+};
+println!("{} points: {}", score, grade);
+"""
+told = "match goes through the ranges from top to bottom and gives back what stands behind the arrow. The _ takes all that is left, so no score is forgotten."
+lesson = "match"
+see = ["match", "how-match-number"]
+shows = "86 points: B"
+
+[[piece]]
+name = "leap year"
+title = "Is {a} a leap year?"
+ways = "leap + year years"
+beside = "check if whether is a function"
+takes = "one"
+first = 2028
+lines = """
+let year = {a};
+let is_leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+println!("{} {}", year, if is_leap { "is a leap year" } else { "has 365 days" });
+"""
+told = "Every fourth year is one. The full hundreds are none, unless 400 divides them: 2000 was one, and 2100 will be none."
+lesson = "choosing-and-repeating"
+see = ["how-even", "comparison"]
+shows = "2028 is a leap year"
+
+[[piece]]
+name = "name of a day"
+title = "The name of a day from its number"
+ways = "day days weekday month months + name number week convert switch match"
+counts = "1 7"
+unless = "clock rtc alarm sensor today lamp led count oled lcd per time ds3231 list array"
+beside = "of the from a to case print for with 1 7 12 between and each find one assign"
+takes = "one"
+first = 3
+lines = """
+let day = {a};
+let name = match day {
+    1 => "Monday",
+    2 => "Tuesday",
+    3 => "Wednesday",
+    4 => "Thursday",
+    5 => "Friday",
+    6 => "Saturday",
+    7 => "Sunday",
+    _ => "no such day",
+};
+println!("{}", name);
+"""
+told = "This is what a switch is in C: match looks for the number and gives back the text behind its arrow. No break is needed, for only one line is taken."
+lesson = "match"
+see = ["match", "how-match-number"]
+shows = "Wednesday"
+
+[[piece]]
+name = "a password"
+title = "Is the password right?"
+ways = "password passcode pin code word + check checks compare compares correct right matches match + password passcode string text"
+unless = "wifi wi-fi keypad lock door button serial typed type network web store save eeprom card oled led buzzer servo"
+beside = "a the is if user simple login entered"
+lines = """
+let password = "crab42";
+let typed = "crab41";
+if typed == password {
+    println!("welcome");
+} else {
+    println!("wrong password");
+}
+"""
+told = "Two texts are equal when every letter is the same, capital letters too. eq_ignore_ascii_case takes no notice of those."
+lesson = "text-on-a-chip"
+see = ["comparison", "door-code"]
+shows = "wrong password"
+
+# ---- text
+
+[[piece]]
+name = "two texts compared"
+title = "Two texts compared"
+ways = "compare compares comparing equal equality same match identical + text texts string strings words names"
+unless = "numbers values list array lists length sort use used print line variable"
+beside = "two both if are check whether is for other each pieces they true"
+counts = "2"
+lines = """
+let first = "open";
+let second = "Open";
+println!("{}", first == second);
+println!("{}", first.eq_ignore_ascii_case(second));
+"""
+told = "== wants every letter to be the same. eq_ignore_ascii_case takes no notice of capital letters."
+lesson = "text-on-a-chip"
+see = ["comparison", "strings"]
+shows = """
+false
+true
+"""
+
+[[piece]]
+name = "two texts joined"
+title = "Two texts put together"
+ways = "join joins joining combine combines concatenate concat concatenates merge glue put add append attach + text texts string strings words names|build make + text string message + words parts vars variables pieces|join joins + hello world"
+unless = "oled lcd serial number numbers list array wifi network file split display"
+beside = "two both together to each other first last full with a space one into bits parts vars variables message hello world from pieces build"
+counts = "2 1"
+lines = """
+let first = "Ana";
+let second = "Reyes";
+println!("{} {}", first, second);
+"""
+told = "To print them side by side nothing has to be joined: each pair of braces takes one of them. To keep the whole text it needs room of a fixed size, and that is what the String of the library heapless is for."
+lesson = "text-on-a-chip"
+see = ["strings", "heapless", "format"]
+shows = "Ana Reyes"
+
+[[piece]]
+name = "length of a text"
+title = "How long a text is"
+ways = "length len long many count counts + text string word letters characters letter character sentence"
+unless = "list array vowel vowels sort sorted names words space spaces digits certain given display serial oled"
+beside = "how of a the is are get letters characters here provided single every all function my name inside"
+lines = """
+let text = "Liyab";
+println!("{} letters", text.chars().count());
+println!("{} bytes", text.len());
+"""
+told = "chars counts the letters, and len the bytes. For plain English letters both are the same, and a letter like ñ takes two bytes."
+lesson = "text-on-a-chip"
+see = ["strings", "ascii"]
+shows = """
+5 letters
+5 bytes
+"""
+
+[[piece]]
+name = "a letter counted"
+title = "How often a letter is in a text"
+ways = "count counts counting many often + letter character + text string word sentence|occurrences occurrence frequency + letter character|count counts many + times + letter"
+unless = "vowel vowels list array length total sensor press"
+beside = "how in a the of times appears is specific certain one given"
+lines = """
+let text = "a small lamp";
+let many = text.chars().filter(|letter| *letter == 'a').count();
+println!("a: {}", many);
+"""
+told = "chars hands out one letter after the other, filter lets only the right ones through, and count counts them. A letter stands between single strokes, a text between double ones."
+lesson = "iterators"
+see = ["char", "strings"]
+shows = "a: 3"
+
+[[piece]]
+name = "vowels"
+title = "How many vowels a text has"
+ways = "vowels vowel"
+unless = "list remove replace"
+beside = "count counts how many in a text string word the of sentence function number"
+lines = """
+let text = "Embedded Rust";
+let vowels = text.chars().filter(|letter| "aeiouAEIOU".contains(*letter)).count();
+println!("{} vowels", vowels);
+"""
+told = "Each letter is looked up in the text of all vowels, and count counts those that are in it."
+lesson = "iterators"
+see = ["char", "strings"]
+shows = "4 vowels"
+
+[[piece]]
+name = "words counted"
+title = "How many words a text has"
+ways = "count counts counting many number + words"
+unless = "letter letters vowels file list array sort"
+beside = "how in a the of text string sentence line are here inside all every single"
+lines = """
+let text = "the light goes on";
+println!("{} words", text.split_whitespace().count());
+"""
+told = "split_whitespace cuts the text where spaces are, however many of them stand there, and count counts the pieces."
+lesson = "text-on-a-chip"
+see = ["strings"]
+shows = "4 words"
+
+[[piece]]
+name = "text turned round"
+title = "A text read from the back"
+ways = "reverse reverses reversed backwards backward + text string word name letters sentence"
+unless = "list array numbers sort palindrome lcd oled scroll number"
+beside = "a the print of my order function that type typed characters script"
+lines = """
+let text = "Liyab";
+for letter in text.chars().rev() {
+    print!("{}", letter);
+}
+println!();
+"""
+told = "rev turns the row of letters round, and print writes one behind the other without a new line. println ends it."
+lesson = "iterators"
+see = ["strings", "char"]
+shows = "bayiL"
+
+[[piece]]
+name = "palindrome"
+title = "Is it the same from both sides?"
+ways = "palindrome palindromes"
+unless = "number"
+beside = "check checks if whether is a word text string function see"
+lines = """
+let word = "level";
+let is_same = word.chars().eq(word.chars().rev());
+println!("{} {}", word, if is_same { "is a palindrome" } else { "is none" });
+"""
+told = "eq compares two rows letter by letter: the word, and the word from its end."
+lesson = "iterators"
+see = ["strings", "char"]
+shows = "level is a palindrome"
+
+[[piece]]
+name = "capital letters"
+title = "A text in capital letters"
+ways = "uppercase|upper capital capitals caps capitalize capitalizes capitalise + text string sentence word name letters letter case|big + letters + text string sentence word name all"
+unless = "count list sort lcd limit threshold bound lowercase lower oled first number numbers display screen tm1637 how_big"
+beside = "to in a the convert turn change into from my all of case every single block big ones converts"
+lines = """
+let text = "Liyab ide";
+for letter in text.chars() {
+    print!("{}", letter.to_ascii_uppercase());
+}
+println!();
+"""
+told = "to_ascii_uppercase changes one letter, and what is no letter stays as it is. For small letters take to_ascii_lowercase."
+lesson = "text-on-a-chip"
+see = ["char", "ascii"]
+shows = "LIYAB IDE"
+
+[[piece]]
+name = "letter by letter"
+title = "A text, letter by letter"
+ways = "letter letters character characters char chars + one each every loop through go iterate print separately by + text string word name another through"
+unless = "count sort oled lcd typewriter servo morse uppercase reverse scroll vowels wait delay serial"
+beside = "after another over the a of each on own line time at in"
+counts = "1"
+lines = """
+for letter in "Liyab".chars() {
+    println!("{}", letter);
+}
+"""
+told = "chars hands out one letter after the other. With print in the place of println they stay on one line."
+lesson = "text-on-a-chip"
+see = ["char", "strings"]
+shows = """
+L
+i
+y
+a
+b
+"""
+
+[[piece]]
+name = "a word in a text"
+title = "Is a word in the text?"
+ways = "contains contain has includes find search look check + word substring + text string sentence another|contains contain includes + text string sentence"
+unless = "count replace list array length number palindrome equal same compare password begins starts ends file empty letter vowels serial monitor"
+beside = "if whether a the is for in inside of certain one"
+lines = """
+let text = "turn the light on";
+if text.contains("light") {
+    println!("it is in there");
+}
+match text.find("light") {
+    Some(place) => println!("from place {}", place),
+    None => println!("it is not"),
+}
+"""
+told = "contains says yes or no, and find says where it begins, counted from 0. starts_with and ends_with look only at one end."
+lesson = "text-on-a-chip"
+see = ["strings", "option"]
+shows = """
+it is in there
+from place 9
+"""
+
+[[piece]]
+name = "a text in pieces"
+title = "A text cut into its pieces"
+ways = "split splits splitting separate divide cut + text string sentence line words comma commas csv space spaces|parse + comma commas csv"
+unless = "serial screen oled lcd gps nmea float integer number file join button letters digits monitor"
+beside = "a the into by at on with its pieces parts words each of separated values every using separators separator long this in many as"
+lines = """
+let line = "24.5,61,1013";
+for part in line.split(',') {
+    println!("{}", part);
+}
+"""
+told = "split cuts wherever that sign stands and gives the pieces one after the other. For the words of a sentence take split_whitespace. To count with a piece, let parse make a number of it."
+lesson = "text-on-a-chip"
+see = ["typed-lines", "number-to-text", "strings"]
+shows = """
+24.5
+61
+1013
+"""
+
+[[piece]]
+name = "a text made a number"
+title = "A number out of a text"
+ways = "convert converts parse turn change make + text string str + number integer int float i32 u32 f32|string text str + to into + number integer int float i32"
+into = "number integer int float i32 u32 f32"
+from = "text string str"
+unless = "list array back from hex hexadecimal binary oled lcd"
+beside = "a the to into an numbers"
+lines = """
+let text = "42";
+match text.trim().parse::<i32>() {
+    Ok(number) => println!("{} and one is {}", number, number + 1),
+    Err(_) => println!("that is no number"),
+}
+"""
+told = "parse gives a Result, for not every text is a number. trim takes the spaces away first. For 21.5 write parse::<f32>()."
+lesson = "result"
+see = ["number-to-text", "result"]
+shows = "42 and one is 43"
+
+
+# ---- one unit into another
+
+[[piece]]
+name = "inches into centimeters"
+title = "{a} inches in centimeters"
+ways = "inch inches + cm centimeter centimeters metric"
+unless = "sensor distance screen oled display ultrasonic"
+from = "inch inches"
+into = "cm centimeter centimeters metric"
+beside = "to into turn turns convert converts converting conversion change turn calculate formula units these a in function"
+takes = "one"
+first = 12
+lines = """
+let inches = {a} as f32;
+let centimeters = inches * 2.54;
+println!("{} in are {:.1} cm", inches, centimeters);
+"""
+told = "One inch is 2.54 cm by definition. The other way round divide by 2.54."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "12 in are 30.5 cm"
+
+[[piece]]
+name = "centimeters into inches"
+title = "{a} centimeters in inches"
+ways = "cm centimeter centimeters + inch inches"
+unless = "sensor distance screen oled display ultrasonic"
+from = "cm centimeter centimeters"
+into = "inch inches"
+beside = "to into convert change turn from converts converting conversion calculate formula units these a in function"
+takes = "one"
+first = 100
+lines = """
+let centimeters = {a} as f32;
+let inches = centimeters / 2.54;
+println!("{} cm are {:.1} in", centimeters, inches);
+"""
+told = "One inch is 2.54 cm by definition. The other way round it is inches * 2.54."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "100 cm are 39.4 in"
+
+[[piece]]
+name = "miles into kilometers"
+title = "{a} miles in kilometers"
+ways = "mile miles mph + km kilometer kilometers kmh kph"
+unless = "sensor gps wheel bike"
+from = "mile miles mph"
+into = "km kilometer kilometers kmh kph"
+beside = "to into turn turns convert converts converting conversion change turn calculate formula per hour a in function"
+takes = "one"
+first = 60
+lines = """
+let miles = {a} as f32;
+let kilometers = miles * 1.609344;
+println!("{} miles are {:.1} km", miles, kilometers);
+"""
+told = "One mile is 1.609344 km. Miles per hour become kilometers per hour with the same number, and the other way round it is a division."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "60 miles are 96.6 km"
+
+[[piece]]
+name = "pounds into kilograms"
+title = "{a} pounds in kilograms"
+ways = "pound pounds lb lbs + kg kilo kilos kilogram kilograms"
+unless = "sensor load cell scale hx711"
+from = "pound pounds lb lbs"
+into = "kg kilo kilos kilogram kilograms"
+beside = "to into turn turns convert converts converting conversion change turn calculate formula a in function"
+takes = "one"
+first = 150
+lines = """
+let pounds = {a} as f32;
+let kilograms = pounds * 0.45359237;
+println!("{} lb are {:.1} kg", pounds, kilograms);
+"""
+told = "One pound is 0.45359237 kg by definition. The other way round it is a division."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "150 lb are 68.0 kg"
+
+[[piece]]
+name = "fahrenheit into celsius"
+title = "{a} degrees Fahrenheit in Celsius"
+ways = "fahrenheit + celsius centigrade"
+unless = "sensor reading dht22 dht11 oled lcd display both"
+from = "fahrenheit"
+into = "celsius centigrade"
+beside = "to into convert turn change from converts converting conversion calculate formula degrees temperature temp a in function"
+takes = "one"
+first = 98
+lines = """
+let fahrenheit = {a} as f32;
+let celsius = (fahrenheit - 32.0) / 1.8;
+println!("{} F are {:.1} C", fahrenheit, celsius);
+"""
+told = "First the 32 are taken away, then it is divided by 1.8. The other way round it is celsius * 1.8 + 32.0."
+lesson = "fractions"
+see = ["how-fahrenheit", "how-round"]
+shows = "98 F are 36.7 C"
+
+[[piece]]
+name = "celsius into fahrenheit"
+title = "{a} degrees Celsius in Fahrenheit"
+ways = "celsius centigrade + fahrenheit"
+unless = "sensor reading dht22 dht11 oled lcd display both"
+from = "celsius centigrade"
+into = "fahrenheit"
+beside = "to into from turn turns convert converts converting conversion turn change calculate formula degrees temperature temp a in function"
+takes = "one"
+first = 25
+lines = """
+let celsius = {a} as f32;
+let fahrenheit = celsius * 1.8 + 32.0;
+println!("{} C are {:.1} F", celsius, fahrenheit);
+"""
+told = "First it is multiplied by 1.8, then 32 is added. The other way round it is (fahrenheit - 32.0) / 1.8."
+lesson = "fractions"
+see = ["how-fahrenheit", "how-round"]
+shows = "25 C are 77.0 F"
+
+[[piece]]
+name = "kilometers into miles"
+title = "{a} kilometers in miles"
+ways = "km kilometer kilometers kmh kph + mile miles mph"
+unless = "sensor gps wheel bike"
+from = "km kilometer kilometers kmh kph"
+into = "mile miles mph"
+beside = "to into from turn turns convert converts converting conversion change turn calculate formula per hour a in function"
+takes = "one"
+first = 100
+lines = """
+let kilometers = {a} as f32;
+let miles = kilometers / 1.609344;
+println!("{} km are {:.1} miles", kilometers, miles);
+"""
+told = "One mile is 1.609344 km. Kilometers per hour become miles per hour with the same number."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "100 km are 62.1 miles"
+
+[[piece]]
+name = "kilograms into pounds"
+title = "{a} kilograms in pounds"
+ways = "kg kilo kilos kilogram kilograms + pound pounds lb lbs"
+unless = "sensor load cell scale hx711"
+from = "kg kilo kilos kilogram kilograms"
+into = "pound pounds lb lbs"
+beside = "to into from turn turns convert converts converting conversion change turn calculate formula a in function"
+takes = "one"
+first = 68
+lines = """
+let kilograms = {a} as f32;
+let pounds = kilograms / 0.45359237;
+println!("{} kg are {:.1} lb", kilograms, pounds);
+"""
+told = "One pound is 0.45359237 kg by definition, so it is a division here."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "68 kg are 149.9 lb"
+
+[[piece]]
+name = "feet into meters"
+title = "{a} feet in meters"
+ways = "foot feet ft + meter meters m"
+unless = "sensor distance ultrasonic oled lcd"
+from = "foot feet ft"
+into = "meter meters m"
+beside = "to into from turn turns convert converts converting conversion change turn calculate formula a in function"
+takes = "one"
+first = 6
+lines = """
+let feet = {a} as f32;
+let meters = feet * 0.3048;
+println!("{} ft are {:.2} m", feet, meters);
+"""
+told = "One foot is 0.3048 m by definition: 12 inches of 2.54 cm each."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "6 ft are 1.83 m"
+
+[[piece]]
+name = "meters into feet"
+title = "{a} meters in feet"
+ways = "meter meters m + foot feet ft"
+unless = "sensor distance ultrasonic oled lcd"
+from = "meter meters m"
+into = "foot feet ft"
+beside = "to into from turn turns convert converts converting conversion change turn calculate formula a in function"
+takes = "one"
+first = 10
+lines = """
+let meters = {a} as f32;
+let feet = meters / 0.3048;
+println!("{} m are {:.1} ft", meters, feet);
+"""
+told = "One foot is 0.3048 m by definition: 12 inches of 2.54 cm each."
+lesson = "fractions"
+see = ["units", "how-round"]
+shows = "10 m are 32.8 ft"
+
+[[piece]]
+name = "seconds into minutes"
+title = "{a} seconds as hours, minutes and seconds"
+ways = "seconds + minutes hours hh mm + convert format turn change into to as break split"
+unless = "led light timer countdown every each clock stopwatch relay motor wait oled lcd blink after pump beep uptime running run on off"
+beside = "a number of and hour minute second ss time total function from"
+takes = "one"
+first = 5000
+lines = """
+let total = {a};
+let hours = total / 3600;
+let minutes = total % 3600 / 60;
+let seconds = total % 60;
+println!("{}:{:02}:{:02}", hours, minutes, seconds);
+"""
+told = "/ gives the whole ones, and % what is left over for the next smaller unit. {:02} writes a 5 as 05."
+lesson = "converting"
+see = ["division", "how-uptime"]
+shows = "1:23:20"
+
+[[piece]]
+name = "hex read as a number"
+title = "A number out of hex digits"
+ways = "hex hexadecimal + decimal dec number integer"
+unless = "sensor color file editor dump print show output format serial check if of"
+from = "hex hexadecimal"
+into = "decimal dec number integer"
+beside = "to from into a convert converts change turn text string"
+lines = """
+match u32::from_str_radix("2A", 16) {
+    Ok(number) => println!("{}", number),
+    Err(_) => println!("only 0 to 9 and A to F may stand there"),
+}
+println!("{}", 0x2A);
+"""
+told = "from_str_radix reads a text in any base: 16 for hex, 2 for binary. In the program itself a hex number is written with 0x in front."
+lesson = "bits"
+see = ["how-four-bases", "number-to-text"]
+shows = """
+42
+42
+"""
+
+[[piece]]
+name = "binary read as a number"
+title = "A number out of binary digits"
+ways = "binary bin + from to into + decimal number integer dec"
+unless = "sensor clock leds led lights search hex hexadecimal print"
+beside = "a convert converts change turn text string"
+lines = """
+match u32::from_str_radix("101010", 2) {
+    Ok(number) => println!("{}", number),
+    Err(_) => println!("only 0 and 1 may stand there"),
+}
+println!("{}", 0b101010);
+"""
+told = "from_str_radix reads a text in any base: 2 for binary, 16 for hex. In the program itself a binary number is written with 0b in front."
+lesson = "bits"
+see = ["how-four-bases", "number-to-text"]
+shows = """
+42
+42
+"""
+
+[[piece]]
+name = "a number in other bases"
+title = "{a} in binary, octal and hex"
+ways = "decimal number integer value dec byte convert print show output + binary hex hexadecimal bin octal bits"
+into = "binary hex hexadecimal bin octal bits"
+from = "decimal dec"
+unless = "from string text sensor counter clock leds led lights search file color parse 7 segment sum add if check float serial"
+beside = "to into in a the as and convert converts change turn format form bits numbers byte snippet value one output"
+takes = "one"
+first = 42
+lines = """
+let number = {a};
+println!("binary {:b}", number);
+println!("octal {:o}", number);
+println!("hex {:X}", number);
+println!("eight bits {:08b}", number);
+"""
+told = "The number itself stays the same, only its form in the text changes. {:08b} fills up with zeros to eight places, and {:#X} writes 0x in front."
+lesson = "bits"
+see = ["how-four-bases", "format"]
+shows = """
+binary 101010
+octal 52
+hex 2A
+eight bits 00101010
+"""
+
+# ---- a little arithmetic
+
+[[piece]]
+name = "two numbers changed over"
+title = "Two values that change places"
+ways = "swap swaps swapping exchange interchange + values variables numbers two integers"
+unless = "list array led motor wires buttons bytes byte endian"
+beside = "the of two a b x y with without third temp temporary variable each other"
+counts = "2 3"
+lines = """
+let mut first = 1;
+let mut second = 2;
+core::mem::swap(&mut first, &mut second);
+println!("{} {}", first, second);
+"""
+told = "swap borrows both and changes them over, so no third variable is needed. With (first, second) = (second, first); it goes in one line as well."
+lesson = "names-for-values"
+see = ["borrowing"]
+shows = "2 1"
+
+[[piece]]
+name = "a power"
+title = "{a} to the power of {b}"
+ways = "power exponent raise raised pow + to of|cubed + number"
+unless = "supply motor battery led on off save saving low board powers relay usb consumption function"
+beside = "a number the calculate two three"
+takes = "two"
+first = 2
+last = 10
+lines = """
+let base: u32 = {a};
+println!("{}", base.pow({b}));
+"""
+told = "pow multiplies the number by itself so many times. It grows fast: a u32 ends at 4294967295, and checked_pow tells when it is too large."
+lesson = "integer-overflow"
+see = ["overflow", "how-arithmetic"]
+shows = "1024"
+
+[[piece]]
+name = "square root"
+title = "The square root of {a}"
+ways = "root + square|sqrt"
+unless = "mean rms"
+beside = "of a number the calculate find square get"
+takes = "one"
+first = 144
+lines = """
+let number: u32 = {a};
+println!("{}", number.isqrt());
+"""
+told = "isqrt gives the whole part of the root. For one with a point the core of Rust has no root: the crate libm has sqrtf for that."
+lesson = "fractions"
+see = ["division", "how-round"]
+shows = "12"
+
+[[piece]]
+name = "without its sign"
+title = "How large a number is, without its sign"
+ways = "absolute abs magnitude"
+unless = "list lists array arrays encoder position humidity pressure vector function acceleration block"
+beside = "value of a number the get negative positive make"
+lines = """
+let change: i32 = 12 - 30;
+println!("{} without its sign is {}", change, change.abs());
+"""
+told = "The difference of two numbers without a sign is first.abs_diff(second), and that works for u32 as well."
+lesson = "numbers-have-sizes"
+see = ["overflow", "how-arithmetic"]
+shows = "-18 without its sign is 18"
+
+[[piece]]
+name = "a calculator"
+title = "A small calculator"
+ways = "calculator"
+unless = "keypad oled lcd serial buttons grade resistor bmi battery age tip ohm loan button display voltage"
+beside = "simple basic add subtract multiply divide four operations plus minus function match"
+counts = "4 2"
+lines = """
+fn calculate(first: f32, sign: char, second: f32) -> Option<f32> {
+    match sign {
+        '+' => Some(first + second),
+        '-' => Some(first - second),
+        '*' => Some(first * second),
+        '/' if second != 0.0 => Some(first / second),
+        _ => None,
+    }
+}
+for (first, sign, second) in [(7.0, '+', 5.0), (7.0, '/', 2.0), (7.0, '/', 0.0)] {
+    match calculate(first, sign, second) {
+        Some(result) => println!("{} {} {} = {}", first, sign, second, result),
+        None => println!("{} {} {} has no answer", first, sign, second),
+    }
+}
+"""
+told = "The sign says which line of the match is taken. What cannot be worked out gives None: a division by zero, or a sign it does not know."
+lesson = "match"
+see = ["match", "option", "how-arithmetic"]
+shows = """
+7 + 5 = 12
+7 / 2 = 3.5
+7 / 0 has no answer
+"""
+
+[[piece]]
+name = "bmi"
+title = "The body mass index"
+ways = "bmi|body + mass + index"
+beside = "calculator calculate function from weight height and person my"
+lines = """
+let kilograms = 62.0_f32;
+let meters = 1.68_f32;
+let bmi = kilograms / (meters * meters);
+println!("{:.1}", bmi);
+"""
+told = "It is the weight in kilograms divided by the height in meters, twice. The f32 behind the first number says what kind of numbers they are."
+lesson = "fractions"
+see = ["how-round", "how-arithmetic"]
+shows = "22.0"
+
+# ---- by chance
+
+[[piece]]
+name = "a random number"
+title = "A random number from {a} to {b}"
+ways = "random + number integer value int digit|random + from to between under below"
+unless = "list array name names color colors many numbers blink delay led light servo oled lcd every each second seconds button press password string float decimal tone beep sort order dice floating"
+beside = "a between from to and in range generate generates pick make give get show print under below up program for project integer one"
+takes = "two"
+first = 1
+last = 10
+lines = """
+let number = {a} + random({b} - {a} + 1);
+println!("{}", number);
+"""
+told = "random gives a number below the one it is handed, beginning with 0. So the first number is added, and the 1 makes sure that the last one can come as well."
+lesson = "heapless"
+see = ["random"]
+shows = "~"
+
+[[piece]]
+name = "several random numbers"
+title = "{n} random numbers from 1 to 100"
+ways = "random + numbers integers values"
+unless = "sort sorted sum average led light oled lcd every each second seconds button press password blink highest lowest between from under below dice float floating decimal"
+beside = "generate generates pick make give get show print some different program for me project list array of"
+takes = "many"
+lines = """
+for _ in 0..{n} {
+    println!("{}", 1 + random(100));
+}
+"""
+told = "random(100) gives 0 to 99, and with 1 added it is 1 to 100. They may repeat: each one is drawn anew."
+lesson = "choosing-and-repeating"
+see = ["random"]
+shows = """
+~
+~
+~
+~
+~
+"""
+
+[[piece]]
+name = "several random numbers in a range"
+title = "{a} random numbers, each from 1 to {b}"
+ways = "random + numbers integers values + between from under below up"
+unless = "list array sort sorted sum average led light oled lcd every each second seconds button press password blink highest lowest dice float floating decimal"
+beside = "generate generates pick make give get show print some different program for me and to one in range project"
+takes = "three"
+first = 5
+last = 50
+lines = """
+for _ in 0..{a} {
+    println!("{}", 1 + random({b}));
+}
+"""
+told = "random({b}) gives 0 up to one less than {b}, and with 1 added it is 1 to {b}. They may repeat: each one is drawn anew."
+lesson = "choosing-and-repeating"
+see = ["random"]
+shows = """
+~
+~
+~
+~
+~
+"""
+
+[[piece]]
+name = "heads or tails"
+title = "Heads or tails"
+ways = "coin|heads + tails"
+unless = "acceptor slot button counter sorter led press oled lcd battery cell servo"
+beside = "flip flips toss tosses a simulate simulator simple or game virtual random"
+lines = """
+if random(2) == 0 {
+    println!("heads");
+} else {
+    println!("tails");
+}
+"""
+told = "random(2) gives 0 or 1, each as often as the other in the long run."
+lesson = "choosing-and-repeating"
+see = ["random"]
+shows = "~"
+
+# ---- kinds of your own
+
+[[piece]]
+name = "a struct"
+title = "A struct with a method"
+ways = "struct structs"
+open = "struct structs"
+unless = "what list lists array arrays vs difference json union class classes object reference references ref lifetime lifetimes generic generics trait traits closure closures interrupt interrupts thread threads task tasks file files module modules crate library function pointer pointers peripherals registers register serial bytes packed test tests mock channel static const derive debug clone copy copied moved move pass share main another option result inside instance initialize constructor field without"
+beside = "example simple define a with methods fields and new method student person car point data for hold holds two three to"
+counts = "2 3"
+lines = """
+struct Student {
+    name: &'static str,
+    score: u32,
+}
+
+impl Student {
+    fn has_passed(&self) -> bool {
+        self.score >= 75
+    }
+}
+
+let student = Student { name: "Ana", score: 88 };
+println!("{} has {} points: {}", student.name, student.score, student.has_passed());
+"""
+told = "The struct says what belongs together, and impl what one can do with it. &self is the value the method is called on, on loan."
+lesson = "structs"
+see = ["structs", "methods"]
+shows = "Ana has 88 points: true"
+
+[[piece]]
+name = "an enum"
+title = "An enum and a match"
+ways = "enum enums enumeration"
+open = "enum enums enumeration"
+unless = "what list lists array arrays vs difference json string from error usb iterate filter variant fixed reference references ref lifetime lifetimes generic generics trait traits closure closures interrupt interrupts thread threads task tasks file files module modules crate library function pointer pointers peripherals registers register serial bytes packed test tests mock channel static const derive debug clone copy copied moved move pass share main another option result inside instance initialize constructor field without parameter destructing"
+beside = "example simple define a with match for states state and the traffic light three to"
+counts = "3"
+lines = """
+enum Light {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next(light: Light) -> Light {
+    match light {
+        Light::Red => Light::Green,
+        Light::Green => Light::Yellow,
+        Light::Yellow => Light::Red,
+    }
+}
+
+let light = next(Light::Red);
+match light {
+    Light::Red => println!("stop"),
+    Light::Yellow => println!("wait"),
+    Light::Green => println!("go"),
+}
+"""
+told = "An enum is one of its cases at a time. match has to name all of them, so a new case that is forgotten is found when it is built."
+lesson = "enums"
+see = ["enums", "match"]
+shows = "go"

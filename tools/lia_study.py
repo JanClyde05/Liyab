@@ -424,7 +424,9 @@ def contracts():
         ('missing-clock', 'Change the report interval to 500ms.', 'monitor'),
     ):
         yield case(label, query, 'clarify', says=(fragment,))
-    yield case('wrong-board', 'Blink 5 times on the Pico.', 'board', says=('Pico', 'Select'))
+    # Until Round 24 this named the Pico. The lines are the same on every board that Liyab builds for, so whoever names
+    # another one gets them, with a word on what to choose first (coach.rs, round24). She stops where nothing is built.
+    yield case('wrong-board', 'Blink 5 times on the Pico W.', 'board', says=('Pico W', 'nothing'))
     yield case('no-pixel', 'Set the onboard NeoPixel to dim red', 'board', board='pico', says=('pixel',))
     yield case('sensor-protocol', 'Does a DHT22 have an I2C address?', 'explain',
                says=('no I2C address', 'data pin'), voice='ask/kit-dht')

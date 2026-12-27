@@ -1252,7 +1252,6 @@ mod tests {
             "Count button presses with -5 ms debounce",
             "Read my DHT22 every 40ms and blink the LED",
             "Make a websocket stream every 75ms and send sensor data",
-            "Blink four times every 100 ms on my Pico",
             "Print 0b102 in hex with 4 digits",
             "Print 65536 in binary with 40000 digits",
         ] {

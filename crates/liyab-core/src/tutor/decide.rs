@@ -513,7 +513,10 @@ fn measured(asked: &Asked) -> Vec<(&'static Note, [f32; MANY])> {
     };
     let (near, top3) = declared_nearness(taught, declared, vector);
     let says = taught.nearness_of_notes(vector);
-    let to_graded = taught.nearness_of_questions(vector);
+    let mut to_graded = taught.nearness_of_questions(vector);
+    if ITSELF_LEFT_OUT.get() {
+        to_graded.iter_mut().filter(|near| **near >= DECLARED_ITSELF).for_each(|near| *near = -1.0);
+    }
     let ranked: Vec<(&'static Note, f32, f32)> = asked
         .fits
         .iter()
@@ -625,6 +628,8 @@ fn set_against_each_other(notes: &mut [(&'static Note, [f32; MANY])]) {
 /// none of these. Where two notes declare one question, the net says which comes first.
 fn probability(measures: &[f32; MANY], is_named: bool) -> f32 {
     let helps = rule().helps(measures);
+    // Round 24 tried the same for a question that was graded word for word, and took it out again: "where do I put my wifi
+    // password" is as near as that to "where do I store it", and another note answers it.
     if is_named || measures[DECLARED] >= DECLARED_ITSELF {
         AS_SURE_AS_CAN_BE + 0.02 * helps
     } else {
@@ -696,6 +701,17 @@ pub fn taught_texts() -> (Vec<(String, String)>, Vec<sense::Graded>) {
     (notes, sense::graded_of(include_str!("../../training/taught.tsv")))
 }
 
+thread_local! {
+    /// For the study only: a question that was graded itself is measured as if it had never been seen.
+    static ITSELF_LEFT_OUT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// For the study: from now on a question that was graded itself is measured as one that was not. Without that its own grade
+/// speaks for it, and she looks surer and more often right than she is with a question nobody has asked before.
+pub fn leave_itself_out() {
+    ITSELF_LEFT_OUT.set(true);
+}
+
 /// For the study: what the words say of each of these notes, and of the twelve they find first; and,
 /// unless only the words are wanted, what the rule makes of the question. With it come the numbers of the
 /// question, as the encoder reads it.
@@ -760,6 +776,8 @@ pub fn study(question: &str, notes: &[String], board: &Board, only_words: bool) 
     chosen.sort_by(|one, other| other.0.total_cmp(&one.0));
     let best_note = chosen.first().map_or(0.0, |one| one.0);
     let chosen: Vec<serde_json::Value> = chosen.into_iter().take(6).map(|(_, row)| row).collect();
+    // Round 24: and what the judge makes of them, which has the last word.
+    let last: Vec<serde_json::Value> = weighed(&asked).iter().take(6).map(|one| serde_json::json!([one.note.id, one.helps, one.by_signs])).collect();
     let all = serde_json::json!({
         "question": question,
         "read_as": read_as,
@@ -770,6 +788,7 @@ pub fn study(question: &str, notes: &[String], board: &Board, only_words: bool) 
         "guide": guide,
         "notes": rows,
         "chosen": chosen,
+        "weighed": last,
         "lessons": in_lessons::studied(&asked, best_note),
     });
     (all, numbers)

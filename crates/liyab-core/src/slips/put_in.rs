@@ -92,13 +92,18 @@ fn first_made(block: &[&str]) -> usize {
         } else if let Some(length) = made_over_lines(at) {
             at += length;
             made = at;
-        } else if block[at].trim().is_empty() || block[at].starts_with("//") {
+        } else if block[at].trim().is_empty() || block[at].starts_with("//") || warms_up(block[at]) {
             at += 1;
         } else {
             break;
         }
     }
     made
+}
+
+/// "wait_ms(20_000);  // it has to get warm first": a gas sensor has its time before what is made of it.
+fn warms_up(line: &str) -> bool {
+    line.starts_with("wait_ms(") && line.trim_end().ends_with(" first")
 }
 
 /// The lines inside of a loop, where a loop is all there is: put into the loop of the sketch, it is that one that goes round.

@@ -1,0 +1,806 @@
+asked	what the rules make of it	the title of what she says
+make a list of five numbers	a small program	A list of 5 numbers, printed one by one
+find the sum of these numbers	a small program	The sum of 5 numbers
+give me the average of these	a small program	The average of 5 numbers
+find the highest in this list	a small program	The highest of 5 numbers
+show me the lowest number here	a small program	The lowest of 5 numbers
+please sort these numbers by size	a small program	5 numbers, the smallest first
+search if number five is inside	a small program	Is 5 in the list?
+count how many times ten appears	a small program	How often 10 is in the list
+reverse the order of this list	a small program	A row of 5 numbers, turned round
+make a copy of this array	a small program	A copy of a list
+add all numbers in the list	a small program	The sum of 5 numbers
+show the biggest value in list	a small program	The highest of 5 numbers
+make a loop that counts to ten	a small program	Counting from 1 to 10
+print the numbers one by one	nothing, the reader looks for a note	
+show the even numbers up to twenty	a small program	The even numbers up to 20
+count down from five to zero	a small program	Counting down from 5 to 0
+loop three times and print hello	a small program	Hello, 3 times
+make a table of five times tables	a small program	The times table of 5
+make a pattern of five stars	a small program	A triangle of stars, 5 rows high
+print stars in a square shape	a small program	A square of stars, 4 by 4
+loop until the count hits twelve	a small program	Leaving a loop at 12
+add two to the count each time	a small program	2 more in every round
+nested loop to make a grid	a small program	A loop within a loop
+keep adding until i reach fifty	a small program	Leaving a loop at 50
+make a function to add two numbers	a small program	A function that adds two numbers
+write a function that says hello everyone	a small program	A function that greets somebody
+make a function to check if its cold	a small program	A function that checks a limit
+please help me write a greeting function	a small program	A function that greets somebody
+calculate the area of a square function	a small program	Functions for the area of a rectangle and a circle
+write a function that converts meters to feet	a small program	10 meters in feet
+make a function that returns my name	a small program	A function that gives a text back
+write a code that adds two values	a small program	Two numbers added
+make a function to check my score	nothing, the reader looks for a note	
+show me a function that prints welcome	a small program	A function that greets somebody
+make a function to find the area	a small program	Functions for the area of a rectangle and a circle
+write a function to convert celsius degrees	nothing, the reader looks for a note	
+tell me how long this word is	a small program	How long a text is
+write this text in big letters	a small program	A text in capital letters
+give me the text in reverse	a small program	A text read from the back
+count all the letters in here	a small program	How long a text is
+please count how many words here	a small program	How many words a text has
+split this line at every comma	a small program	A text cut into its pieces
+join these words with a dash	a small program	Words with a sign between them
+tell me if these two match	nothing, the reader looks for a note	
+find the number in this text	a small program	The number within a text
+make this text uppercase now	a small program	A text in capital letters
+show me the length of this	nothing, the reader looks for a note	
+join all these words together please	a small program	Words with a sign between them
+write a program to check if a number is odd or even	a small program	Is 7 even or odd?
+please make a script that prints all prime numbers below fifty	a small program	The prime numbers up to 50
+how do i round a number to two decimal places	a small program	A number with 2 decimal places
+show me how to find the remainder when dividing by three	a small program	What is left when 17 is divided by 3
+write code that calculates five to the power of four	a small program	5 to the power of 4
+tell me the square root of sixty four	a small program	The square root of 64
+print each digit of the number twelve thousand three hundred forty five	nothing, the reader looks for a note	
+show me how to display a number in binary and hex	a small program	42 in binary, octal and hex
+convert ten meters into centimeters please	a small program	10 meters in centimeters
+tell me what is twenty percent of eighty	nothing, the reader looks for a note	
+generate five random numbers between one and hundred	a small program	5 random numbers, each from 1 to 100
+write a program that prints random numbers forever	nothing, the reader looks for a note	
+make a loop that prints hello	a small program	Hello, 5 times
+please write a function adding numbers	a small program	A function that adds two numbers
+make a struct for a student	a small program	A struct with a method
+check if the score is passing	a small program	Is a number above 75?
+tell me the name of today	nothing, the reader looks for a note	
+give me an if with two conditions	a small program	An if with two conditions
+write a match for the day	a small program	The name of a day from its number
+show me how to make enum	a small program	An enum and a match
+make a list of three items	a small program	A list of 3 numbers, printed one by one
+show how to use a struct	a small program	A struct with a method
+make a loop that counts down	a small program	Counting down from 10 to 0
+write a function for a grade	nothing, the reader looks for a note	
+make the onboard led flash fast	a note with lines	Blinking the light
+read the value from an analog pin	a program with parts	The voltage in the Serial tab
+print hello to the computer screen	a program with parts	A text in the Serial tab
+send a pulse to a digital output	nothing, the reader looks for a note	
+wait for one second in the loop	nothing, the reader looks for a note	
+set up a timer to blink regularly	nothing, the reader looks for a note	
+turn on the red light pin now	nothing, the reader looks for a note	
+read a sensor on pin five please	a program with parts	The sensor in the Serial tab
+repeat this command ten times total	nothing, the reader looks for a note	
+blink the led once every half second	a program with parts	Every 500 ms, the light blinks
+initialize the serial port for output	nothing, the reader looks for a note	
+make the board wait for a button	a program with parts	It waits until the button is pressed
+write a rust function to find the sum of an array	a small program	A function that adds up a list
+show me how to calculate the average of a list	a small program	The average of 5 numbers
+find the highest value in a given array	a small program	The highest of 5 numbers
+get the smallest number from an integer list	a small program	The lowest of 5 numbers
+please write code to sort an array of integers	a small program	5 numbers, the smallest first
+search for a specific value in a list	a small program	Is 31 in the list?
+count how many times a number appears	a small program	How often 7 is in the list
+reverse the elements in an array of integers	a small program	A row of 5 numbers, turned round
+write a function to copy one array to another	a small program	A copy of a list
+find the middle element in a list	a small program	The number in the middle of 5
+check if a list is sorted in ascending order	a small program	Is the list in order?
+how do i remove duplicates from a vector of numbers	a small program	A list without its doubles
+make a loop that counts from one to ten	a small program	Counting from 1 to 10
+blink the built in led every second	a note with lines	Blinking the light
+write a function to print hello world	a small program	A function that greets somebody
+count down from fifty to zero slowly	a small program	Counting down from 50 to 0
+toggle the pin four every half second	a program with parts	Every 500 ms, the pin changes
+print numbers in a table of three columns	nothing, the reader looks for a note	
+make a pattern of five stars on serial	a small program	A triangle of stars, 5 rows high
+loop until the button is pressed down	nothing, the reader looks for a note	
+increment a variable in steps of two	a small program	2 more in every round
+flash the light five times then stop	a note with lines	Blinking a number of times
+print the square of each number up to ten	a small program	The squares of the numbers up to 10
+check if the count is over twenty five	a small program	Is a number above 25?
+make a function that adds two numbers	a small program	A function that adds two numbers
+write a function to check if even	a small program	A function that says whether a number is even
+create a greeting function for the board	a small program	A function that greets somebody
+calculate the area of a circle function	a small program	Functions for the area of a rectangle and a circle
+write code to convert celsius to fahrenheit	a small program	25 degrees Celsius in Fahrenheit
+make a function to check for errors	nothing, the reader looks for a note	
+create a function to return max value	a small program	A function that gives the larger number
+write a function that squares a number	a small program	A function that gives the square
+make a function to check a string	nothing, the reader looks for a note	
+write a function to reverse a list	a note with lines	Reverse an array in Rust
+make a function to find the mean	a small program	A function that gives the average of three
+create a simple function to format output	nothing, the reader looks for a note	
+reverse this string	a small program	A text read from the back
+make all letters capital	a small program	A text in capital letters
+give me the number of letters in this text	nothing, the reader looks for a note	
+find how many words are here	a small program	How many words a text has
+split the string by spaces	a small program	A text cut into its pieces
+join these words with a comma	a small program	Words with a sign between them
+compare these two lines of text	a small program	Two texts compared
+get the number out of this string	a small program	The number within a text
+count every single letter please	a small program	How long a text is
+please tell me the length of this text	a small program	How long a text is
+is this word inside that sentence	nothing, the reader looks for a note	
+please split this text into a list	a small program	A text cut into its pieces
+make a program that checks if a number is odd	a small program	Is 7 even or odd?
+write code to find the smallest prime number bigger than ten	nothing, the reader looks for a note	
+please round this float to two decimal places	a small program	A number with 2 decimal places
+get the remainder when dividing by seven	a small program	What is left when 17 is divided by 7
+write a function to calculate five to the third power	a small program	A function for a power
+find the cube root of sixty four	nothing, the reader looks for a note	
+extract the digits from this large integer	a small program	The digits of 4711, one by one
+convert the number ten to binary	a small program	10 in binary, octal and hex
+show how to turn decimal into hex	a small program	42 in binary, octal and hex
+calculate the area of a circle with unit radius	a small program	Functions for the area of a rectangle and a circle
+find what is twenty percent of eighty	nothing, the reader looks for a note	
+generate a random number between one and hundred	a small program	A random number from 1 to 100
+write a struct for a student	a small program	A struct with a method
+make an enum for days of week	a small program	An enum and a match
+print a match for a day	a small program	The name of a day from its number
+check if score is above fifty	a small program	Is a number above 50?
+if grade is higher than eighty	a small program	Is a number above 80?
+tell me if i passed the test	a small program	Is a number above 75?
+i want an if with two conditions	a small program	An if with two conditions
+help me write a struct for book	a small program	A struct with a method
+show me a match for enum state	a small program	An enum and a match
+give me a function for a grade	nothing, the reader looks for a note	
+can you write a simple day enum	nothing, the reader looks for a note	
+please code an if with two checks	a small program	An if with two conditions
+make the led blink on board	a program with parts	Every second, the light blinks
+write a program to read buttons	a note with lines	Button: wires and code
+count how many times i pressed	a program with parts	How often the button is pressed, in the Serial tab
+print hello to the console now	a program with parts	A text in the Serial tab
+make a loop that waits second	nothing, the reader looks for a note	
+blink an led very fast please	a note with lines	Blinking the light
+read the pin state right now	nothing, the reader looks for a note	
+print numbers from one to ten	a small program	Counting from 1 to 10
+toggle the light when i click	a program with parts	When the button is pressed, the light goes on or off
+add a delay of five milliseconds	nothing, the reader looks for a note	
+read from the input pin here	nothing, the reader looks for a note	
+show the state of the led	nothing, the reader looks for a note	
+find the sum of these values	a small program	The sum of 5 numbers
+get the average of this array	a small program	The average of 5 numbers
+show me the largest number here	a small program	The highest of 5 numbers
+find the lowest value in list	a small program	The lowest of 5 numbers
+sort these items from small large	a small program	5 numbers, the smallest first
+search for the number seven now	a small program	Is 7 in the list?
+reverse the order of this array	a small program	A row of 5 numbers, turned round
+copy all items to new list	a small program	A copy of a list
+make a list of random values	a small program	5 random numbers from 1 to 100
+get the sum of the array	a note with lines	Sum of an array in Rust
+count to ten in a loop	a small program	Counting from 1 to 10
+blink the internal light five times	a note with lines	Blinking a number of times
+make a loop count from twenty down	a small program	Counting down from 20 to 0
+print numbers in steps of two	a small program	From 0 to 50 in steps of 2
+make a times table for number seven	a small program	The times table of 7
+print a row of five stars	a small program	A row of 5 stars
+loop inside a loop for rows	a small program	A loop within a loop
+count until the counter hits fifty	a small program	Leaving a loop at 50
+blink the light really fast now	a note with lines	Blinking the light
+print stars in a triangle shape	a small program	A triangle of stars, 5 rows high
+loop backwards from one hundred down	a small program	Counting down from 100 to 0
+count in three steps until twenty	a small program	From 0 to 20 in steps of 3
+write a function to check if temp is high	a small program	A function that checks a limit
+please say hello to the serial port	nothing, the reader looks for a note	
+convert celsius to fahrenheit function now	a small program	25 degrees Celsius in Fahrenheit
+please blink the led three times	a program with parts	The light blinks 3 times
+make a function that greets the user	a small program	A function that greets somebody
+write code to check if switch is pressed	a program with parts	When the button is pressed, it tells the computer
+make a function for square of a number	a small program	A function that gives the square
+please read the button state and print	a program with parts	The button in the Serial tab
+write a function to find max value	a small program	A function that gives the larger number
+please write rust code to check the length of this string	a small program	How long a text is
+count how many letters are in this word	a small program	How long a text is
+make a function that reverses the string i type	a small program	A text read from the back
+split this long sentence by the spaces	a small program	A text cut into its pieces
+join these three words with a dash in between	a small program	Words with a sign between them
+please write a function to compare two texts	a note with lines	strcmp in Rust
+find the first number hidden in this text	a small program	The number within a text
+make a program that capitalizes every single letter	a small program	A text in capital letters
+count how many times the word robot appears	a small program	How often a word is in a text
+tell me if these two strings are the same	a small program	Two texts compared
+grab the number out of this text string	a small program	The number within a text
+please join all these names with a comma	a small program	Words with a sign between them
+make a program to check parity	nothing, the reader looks for a note	
+show if this number is prime	a small program	Is 97 a prime number?
+round the decimals to two places	a small program	A number with 2 decimal places
+find the remainder of thirty seven	a small program	What is left when 37 is divided by 5
+calculate two to the tenth power	a small program	2 to the power of 10
+find square root of sixty four	a small program	The square root of 64
+extract the digits from this number	a small program	The digits of 4711, one by one
+print value in binary and hex	a small program	42 in binary, octal and hex
+convert these inches to centimeters	a small program	12 inches in centimeters
+calculate fifteen percent of my total	a small program	15 percent of 80
+generate a list of random numbers	a small program	5 random numbers from 1 to 100
+display remainder of my math operation	a small program	What is left when 17 is divided by 5
+read the temperature and blink led	a program with parts	The temperature sets how fast the light blinks
+make an if with two conditions	a small program	An if with two conditions
+calculate grade from a student score	a small program	A grade from a score
+return the name of the current day	nothing, the reader looks for a note	
+define a struct for motor position	a small program	A struct with a method
+add an enum for robot state	a small program	An enum and a match
+write a match for button press	nothing, the reader looks for a note	
+blink led every half a second	a program with parts	Every 500 ms, the light blinks
+turn on buzzer if distance low	a program with parts	When something is nearer than 20 cm, it beeps
+store sensor data in a vector	nothing, the reader looks for a note	
+read analog value from input pin	a program with parts	The voltage in the Serial tab
+print data to the serial monitor	a program with parts	The sensor in the Serial tab
+make the onboard led blink fast	a note with lines	Blinking the light
+read the push button on pin two	a program with parts	When the button is pressed, it tells the computer
+print hello world to the console	a program with parts	A text in the Serial tab
+check if the slider is moved	a program with parts	When the knob is turned, it tells the computer
+show me how to read analog temp	nothing, the reader looks for a note	
+make the red led stay on	a program with parts	The LED goes on
+get the value from the sensor	a program with parts	The sensor in the Serial tab
+write code for a simple timer	nothing, the reader looks for a note	
+show the serial output as graph	nothing, the reader looks for a note	
+setup the pin for a switch	nothing, the reader looks for a note	
+turn off the light after delay	nothing, the reader looks for a note	
+read the distance from the sensor	a program with parts	The distance in the Serial tab
+make a list of five values	a small program	A list of 5 numbers, printed one by one
+calculate the average of this array	a small program	The average of 5 numbers
+show the highest number in list	a small program	The highest of 5 numbers
+find the lowest value in array	a small program	The lowest of 5 numbers
+sort the list from small big	a small program	5 numbers, the smallest first
+search for seven in my list	a small program	Is 7 in the list?
+count how many times three appears	a small program	How often 3 is in the list
+reverse the order of the array	a small program	A row of 5 numbers, turned round
+make a copy of this list	a small program	A copy of a list
+add all items in the array	a small program	The sum of 5 numbers
+get the last value from list	a small program	The first and the last of a list
+count slowly from one to ten	a small program	Counting from 1 to 10
+blink the green garden light	nothing, the reader looks for a note	
+make the led pulse like breathing	a program with parts	The light fades in and out
+count up to twenty then reset	nothing, the reader looks for a note	
+wait five seconds between each blink	a note with lines	Blinking the light
+loop three times in small steps	nothing, the reader looks for a note	
+turn the porch light on now	a program with parts	The lamp goes on
+blink the led ten times fast	a note with lines	Blinking a number of times
+count down from ten to zero	a small program	Counting down from 10 to 0
+make the red light strobe slowly	a program with parts	Every second, the LED blinks
+run the loop until button pressed	nothing, the reader looks for a note	
+read room temp and send it	a program with parts	The temperature in the Serial tab
+turn on relay if above thirty	a program with parts	When the reading is above 30, the relay goes on
+map adc value to zero hundred	nothing, the reader looks for a note	
+greet me when i connect serial	nothing, the reader looks for a note	
+check if input voltage is stable	nothing, the reader looks for a note	
+calculate area of a circular garden	nothing, the reader looks for a note	
+convert celsius to fahrenheit for me	a small program	25 degrees Celsius in Fahrenheit
+read soil moisture and return state	nothing, the reader looks for a note	
+verify button is pressed five times	nothing, the reader looks for a note	
+send blink pattern to gpio pin	nothing, the reader looks for a note	
+blink led once per second fast	a note with lines	Blinking the light
+make a text all capital letters	a small program	A text in capital letters
+count the number of words in this sentence	a small program	How many words a text has
+reverse the order of these letters	a small program	A text read from the back
+split the long text at every comma	a small program	A text cut into its pieces
+join these three words with a dash	a small program	Words with a sign between them
+tell me if these two texts match	a small program	Two texts compared
+grab the number from this string	a small program	The number within a text
+make the whole text lowercase	a small program	A text in small letters
+count how many times letter a appears	a small program	How often a letter is in a text
+join the first and last word	nothing, the reader looks for a note	
+reverse the string and make it uppercase	nothing, the reader looks for a note	
+pull the number out of the sentence	a small program	The number within a text
+make me a calculator for rounding	nothing, the reader looks for a note	
+tell me if this is prime	a small program	Is 97 a prime number?
+give me the remainder of division	a small program	What is left when 17 is divided by 5
+show me bits for five	a small program	5 in binary, octal and hex
+convert this decimal to hex	a small program	42 in binary, octal and hex
+give me a random integer now	a small program	A random number from 1 to 10
+what is the square root of sixty	nothing, the reader looks for a note	
+show me the next ten powers	nothing, the reader looks for a note	
+make me a percent calculator now	a small program	20 percent of 80
+show me the digits of pi	nothing, the reader looks for a note	
+convert inches to cm please	a note	1 inches = 2.54 cm
+i need an odd number generator	nothing, the reader looks for a note	
+make a timer that blinks the led	nothing, the reader looks for a note	
+check if the button was pushed	a program with parts	When the button is pressed, it tells the computer
+if temp is high turn on fan	a program with parts	When it is hotter than 30 degrees, the fan runs
+sort the sensors by their value	nothing, the reader looks for a note	
+assign a name to each weekday	a small program	The name of a day from its number
+define a struct for garden soil data	a small program	A struct with a method
+create an enum for light switch states	a small program	An enum and a match
+match the battery level to a color	nothing, the reader looks for a note	
+calculate a grade from the test score	a small program	A grade from a score
+set the motor speed to fifty percent	a program with parts	The motor at 50 percent
+read humidity every thirty minutes now	a program with parts	The humidity in the Serial tab, every 30 minutes
+print the board name to serial monitor	a program with parts	A text in the Serial tab
+make the led blink every second	a note with lines	Blinking the light
+read the garden moisture sensor value	a program with parts	The soil moisture in the Serial tab
+send temperature data to my phone	nothing, the reader looks for a note	
+turn on the light at sunset	a program with parts	When it is dark, the light goes on
+log the humidity every ten minutes	a program with parts	The humidity in the Serial tab, every 10 minutes
+wait for a button press then buzz	a program with parts	It waits until the button is pressed, then it beeps
+fade the porch lights slowly down	nothing, the reader looks for a note	
+detect motion near the back door	nothing, the reader looks for a note	
+keep the soil temp at twenty degrees	nothing, the reader looks for a note	
+run the pump when it is dry	a program with parts	When the soil is dry, the pump runs
+check if the mailbox was opened	a program with parts	When the mailbox is open, it tells the computer
+slowly blink the led when busy	nothing, the reader looks for a note	
+please give the sum of this list	a small program	The sum of 5 numbers
+kunin ang average nitong listahan na ito	a small program	The average of 5 numbers
+get the highest number in this array	a small program	The highest of 5 numbers
+hanapin ang lowest sa mga list na to	a small program	The lowest of 5 numbers
+sort this list in order please	a small program	5 numbers, the smallest first
+baliktarin ang pagkakasunod ng mga item	a small program	5 numbers, the smallest first
+count how many items are inside	a small program	How many entries a list has
+copy this list to a new one	a small program	A copy of a list
+pakisuma lahat ng laman ng array	a small program	The sum of 5 numbers
+search for this value in list	a small program	Is 31 in the list?
+kunin ang pinaka maliit sa array	a small program	The lowest of 5 numbers
+please reverse the list for me	a note with lines	Reverse an array in Rust
+please make a loop that counts from one to ten	a small program	Counting from 1 to 10
+puwede ba gawa ka ng program na mag print ng stars pababa	a small program	A triangle of stars, 5 rows high
+i want a loop that counts down from ten to zero	a small program	Counting down from 10 to 0
+paki gawa ng nested loop para sa multiplication table	a small program	A loop within a loop
+make a program that counts by two until it hits twenty	a small program	From 0 to 20 in steps of 2
+gawa ka ng pattern ng stars na pataas ang dami	nothing, the reader looks for a note	
+i need a loop that runs until the sensor value is high	nothing, the reader looks for a note	
+paki print ng numbers in steps of five	a small program	From 0 to 50 in steps of 5
+please make a loop that prints stars in a pyramid shape	a small program	A pyramid of stars, 4 rows high
+gusto ko ng program na magbilang from fifty down to zero	a small program	Counting down from 50 to 0
+make a loop that prints even numbers until fifty	a small program	The even numbers up to 50
+paki gawa ng program na mag print ng stars in a row	a small program	A row of 5 stars
+make a function that takes two numbers and returns their sum	a small program	A function that adds two numbers
+write a function to see if a word is a palindrome	a small program	Is it the same from both sides?
+create a function that says hello to anyone who gives a name	a small program	A function that greets somebody
+calculate the area of a circle with a radius i provide	a small program	Functions for the area of a rectangle and a circle
+convert celsius to fahrenheit for me please	a small program	25 degrees Celsius in Fahrenheit
+check if a given number is prime or not	a small program	Is 97 a prime number?
+make a function to find the bigger of two numbers	a small program	A function that gives the larger number
+write code that gives me the square of any number	a small program	A function that gives the square
+make a function that says goodbye after a delay	nothing, the reader looks for a note	
+check if a list of numbers has any even one	nothing, the reader looks for a note	
+make a function that turns inches into centimeters	a small program	12 inches in centimeters
+write a function to tell me if today is a weekend	nothing, the reader looks for a note	
+make this text all caps please	a small program	A text in capital letters
+count how many letters are here	a small program	How long a text is
+can you reverse this string for me	a small program	A text read from the back
+split this sentence by every comma	a small program	A text cut into its pieces
+get me the number from this	nothing, the reader looks for a note	
+please tell me the string length	a note with lines	strlen in Rust
+is this word same as that	nothing, the reader looks for a note	
+remove all the spaces from here	a small program	A text without its spaces
+put all the letters in order	nothing, the reader looks for a note	
+tell me how many words inside	a small program	How many words a text has
+give me only the last letter	a small program	The first 3 letters of a text
+please make a loop that check if a number is even or odd	a small program	Is 7 even or odd?
+write me a function to find if a given number is prime	a small program	Is 97 a prime number?
+i need code to round a decimal number up to nearest integer	nothing, the reader looks for a note	
+can you show me how to calculate the remainder of division	a small program	What is left when 17 is divided by 5
+help me write a script that does power of three for x	nothing, the reader looks for a note	
+find the square root of a number in my rust code	a small program	The square root of 144
+how do i print all the digits of a large number separately	a small program	The digits of 4711, one by one
+give me a snippet to convert a number to binary and hex	a small program	42 in binary, octal and hex
+tell me how to turn centimeters into inches for my math	a small program	100 centimeters in inches
+i want to find what is thirty percent of this total	nothing, the reader looks for a note	
+can you generate a random number from one to ten now	a small program	A random number from 1 to 10
+help me compare two numbers to see which one is bigger	a small program	Two numbers compared
+write a function for if input is high or low	nothing, the reader looks for a note	
+give me a struct for student record	a small program	A struct with a method
+can you match a color with its hex	nothing, the reader looks for a note	
+please make an enum for the status code	a small program	An enum and a match
+help me grade the score to letter	a small program	A grade from a score
+is it possible to get the current day	nothing, the reader looks for a note	
+kailangan ko ng match para sa errors	nothing, the reader looks for a note	
+make a condition if x is bigger than y	a small program	Two numbers compared
+can you show struct with three fields	a small program	A struct with a method
+gawa ka ng enum para sa days	a small program	An enum and a match
+i need match for checking the grade	nothing, the reader looks for a note	
+write if condition for two variables here	a small program	An if with two conditions
+read the input from a button	nothing, the reader looks for a note	
+send hello over the serial port	a program with parts	A text in the Serial tab
+print the temp value every minute	a program with parts	The temperature in the Serial tab, every minute
+loop forever and toggle the led	nothing, the reader looks for a note	
+wait for two seconds then print	a program with parts	After 2 seconds, it tells the computer
+turn the led off after press	a program with parts	When the button is pressed, the light goes off
+read analog value from the pin	a program with parts	The voltage in the Serial tab
+send high signal to the pin	nothing, the reader looks for a note	
+make the board beep very loud	a program with parts	At the start, it beeps
+check if the switch is open	a program with parts	When the switch is open, it tells the computer
+print the message to the console	a program with parts	A text in the Serial tab
+sum numbers in array	a small program	The sum of 5 numbers
+find average of list	a small program	The average of 5 numbers
+give max value in array	a small program	The highest of 5 numbers
+get lowest of these numbers	a small program	The lowest of 5 numbers
+sort this list descending	a small program	5 numbers, the largest first
+search for item in array	a small program	Is 31 in the list?
+count occurrences in list	a small program	How often 7 is in the list
+reverse order of array	a small program	A row of 5 numbers, turned round
+copy elements to new list	a small program	A copy of a list
+find sum of integers	a small program	The sum of 5 numbers
+sort list low to high	a small program	5 numbers, the smallest first
+search index of value	nothing, the reader looks for a note	
+count from zero to ten slowly	a small program	Counting from 0 to 10
+blink an led every second	a note with lines	Blinking the light
+toggle pin thirteen ten times	a note	One detail first
+wait until button is pressed	a program with parts	It waits until the button is pressed
+print numbers counting down from five	a small program	Counting down from 5 to 0
+loop five times then print done	a small program	Something done 5 times
+cycle through colors in a row	nothing, the reader looks for a note	
+show a pattern of three stars	a small program	A triangle of stars, 3 rows high
+flash light twice then stay off	a note with lines	Blinking a number of times
+repeat adding one until twenty	nothing, the reader looks for a note	
+blink led on and off fast	a note with lines	Blinking the light
+blink the onboard led every second	a note with lines	Blinking the light
+check if the button is pressed	a program with parts	When the button is pressed, it tells the computer
+send hello world to the console	a program with parts	A text in the Serial tab
+calculate the area of a circle	a small program	Functions for the area of a rectangle and a circle
+convert raw adc value to volts	a note	ADC conversion
+greet user when serial is connected	nothing, the reader looks for a note	
+read temperature from i2c sensor	a program with parts	The weather in the Serial tab
+toggle pin when time matches	nothing, the reader looks for a note	
+return true if input is valid	nothing, the reader looks for a note	
+add two numbers and return sum	a small program	Two numbers added
+blink led fast then slow down	nothing, the reader looks for a note	
+send status update every five minutes	nothing, the reader looks for a note	
+reverse this string of text	a small program	A text read from the back
+change all these letters to capitals	a small program	A text in capital letters
+split this sentence at every comma	a small program	A text cut into its pieces
+tell me the length of this	nothing, the reader looks for a note	
+compare these two strings for match	a small program	Two texts compared
+capitalise every word in this list	nothing, the reader looks for a note	
+how many words are in this	a small program	How many words a text has
+remove all spaces from this text	a small program	A text without its spaces
+find index of the first letter	nothing, the reader looks for a note	
+make a program to tell odd from even	a small program	Is 7 even or odd?
+round this float to the nearest integer	a small program	A number, rounded to a whole one
+calculate the square root of sixty four	a small program	The square root of 64
+return the remainder of ten divided by three	a small program	What is left when 10 is divided by 3
+compute two raised to the power eight	a small program	2 to the power of 8
+convert the decimal number fifty to binary	a small program	50 in binary, octal and hex
+output the hex value of two hundred fifty five	a small program	255 in binary, octal and hex
+round two point five up to three	nothing, the reader looks for a note	
+generate a random integer between one ten	a small program	A random number from 1 to 10
+convert meters to inches for length	nothing, the reader looks for a note	
+calculate twenty percent of fifty dollars	a small program	20 percent of 50
+find the last digit of the number	a small program	The last digit of 4711
+blink the red led every second	a note with lines	Blinking an LED of your own
+toggle pin ten when button pressed	a program with parts	When the button is pressed, the pin changes
+read analog zero and print value	nothing, the reader looks for a note	
+check if temp is above thirty	a program with parts	When it is hotter than 30 degrees, it tells the computer
+calculate grade from score in array	nothing, the reader looks for a note	
+match input char to week day	nothing, the reader looks for a note	
+define struct for sensor data point	a small program	A struct with a method
+create enum for system state machine	a small program	An enum and a match
+if status is active turn light	nothing, the reader looks for a note	
+map humidity value to duty cycle	nothing, the reader looks for a note	
+print hello every five hundred millis	a program with parts	Every 500 ms, it tells the computer
+define pin two as output signal	nothing, the reader looks for a note	
+read the temperature sensor and print	a program with parts	The temperature in the Serial tab
+listen for serial input and echo	nothing, the reader looks for a note	
+dim the led with a button	a program with parts	When the button is pressed, the light is dimmer
+fade the led over five seconds	a program with parts	The light fades in and out
+turn on the fan when hot	a program with parts	When it is hotter than 30 degrees, the fan runs
+debounce the switch for the counter	a note with lines	Debounce without sleeping
+cycle through three colors on rgb	nothing, the reader looks for a note	
+send sensor data to serial monitor	a program with parts	The sensor in the Serial tab
+wait for input to start motor	nothing, the reader looks for a note	
+toggle relay with the light sensor	a program with parts	When it is dark, the relay goes on
+read the potentiometer value then print	a program with parts	The knob in the Serial tab
+write a function to find the sum of a list of numbers	a small program	A function that adds up a list
+make a program that calculates the average of an array	a small program	The average of 5 numbers
+write code to find the highest value in a list	a small program	The highest of 5 numbers
+get the lowest number from a provided array of integers	a small program	The lowest of 5 numbers
+sort an array of numbers from smallest to largest	a small program	5 numbers, the smallest first
+write a function to search for a value in a list	nothing, the reader looks for a note	
+count how many times a number appears in an array	a small program	How often 7 is in the list
+reverse the order of items in an integer list	a small program	A row of 5 numbers, turned round
+copy all elements from one array into a new one	a small program	A copy of a list
+make a program that sums only the even numbers in an array	a small program	The sum of the even numbers
+find the index of the largest value in a list	a small program	Where the highest number stands
+filter an array to keep only numbers greater than ten	a small program	Only the numbers above 10
+count up from zero to ten	a small program	Counting from 0 to 10
+blink the built in led slowly	a note with lines	Blinking the light
+print every number in the list	a small program	A list of 5 numbers, printed one by one
+loop five times then stop now	a small program	Something done 5 times
+print stars in a pyramid shape	a small program	A pyramid of stars, 4 rows high
+count in steps of two today	a small program	From 0 to 50 in steps of 2
+nest a loop inside a loop	a small program	A loop within a loop
+repeat until the count is twenty	a small program	Leaving a loop at 20
+make a table of square numbers	a small program	The squares of the numbers up to 10
+run a loop until it breaks	nothing, the reader looks for a note	
+blink three times then stay off	nothing, the reader looks for a note	
+write a function that takes two numbers and returns their sum	a small program	A function that adds two numbers
+make a function to check if a number is even	a small program	A function that says whether a number is even
+write a function that returns a greeting for a name	a small program	A function that gives a text back
+create a function to convert celsius to fahrenheit	a small program	25 degrees Celsius in Fahrenheit
+make a function that calculates the area of a rectangle	a small program	Functions for the area of a rectangle and a circle
+write a function that returns the larger of two values	a small program	A function that gives the larger number
+make a function to check if a string is empty	a small program	Is the text empty?
+write a function that returns the square of a number	a small program	A function that gives the square
+create a function to convert inches to centimeters	a small program	12 inches in centimeters
+make a function that returns a personalized hello message	a small program	A function that greets somebody
+write a function to check if a year is a leap year	a small program	Is 2028 a leap year?
+create a function that calculates the average of two numbers	a small program	A function that gives the average of three
+write a function that returns the length of a string	a small program	How long a text is
+make a program that capitalizes all the letters in a word	a small program	A text in capital letters
+please reverse the order of characters in this string	a small program	A text read from the back
+count how many letters are in the provided word	a small program	How long a text is
+write a routine to count the number of words in a sentence	a small program	How many words a text has
+split this string into a list using commas as separators	a small program	A text cut into its pieces
+join the elements of this list into a single string	nothing, the reader looks for a note	
+compare two strings and return true if they are the same	a small program	Two texts compared
+extract the first number found inside this text string	nothing, the reader looks for a note	
+write code to check if a word starts with a specific letter	a small program	How a text begins
+turn all the characters in this text into lowercase	a small program	A text in small letters
+filter this list to keep only the words longer than five letters	nothing, the reader looks for a note	
+write a function to check if a number is even	a small program	A function that says whether a number is even
+write code to test if a number is prime	a small program	Is 97 a prime number?
+show me how to round a decimal number to integer	a small program	A number, rounded to a whole one
+calculate the remainder of two numbers divided	a small program	What is left when 17 is divided by 5
+write a function to find the power of a number	a small program	A function for a power
+find the square root of a number	a small program	The square root of 144
+extract the individual digits of a number	a small program	The digits of 4711, one by one
+convert a decimal number to binary and hex	a small program	42 in binary, octal and hex
+calculate the value of a number in percent	a small program	20 percent of 80
+print ten random numbers between one and hundred	a small program	10 random numbers, each from 1 to 100
+convert units from meters to centimeters using code	a small program	10 meters in centimeters
+make a function that checks if two numbers are the same	a small program	Two numbers compared
+write an if that checks if the temperature is high or the humidity is low	nothing, the reader looks for a note	
+calculate a grade from a test score that is between zero and hundred	a small program	A grade from a score
+find the name of the day from a number between one and seven	a small program	The name of a day from its number
+define a struct for a person with name and age fields	a small program	A struct with a method
+make an enum for colors with red and green and blue variants	a small program	An enum and a match
+write a match for the color enum to print a message	nothing, the reader looks for a note	
+create a function that returns a greeting based on the time of day	nothing, the reader looks for a note	
+check if a year is a leap year using a simple if	a small program	Is 2028 a leap year?
+make a struct to hold the width and height of a box	a small program	A struct with a method
+use a match to handle different types of user commands	a small program	A match with several cases
+write an if that runs only when the sensor value is steady	nothing, the reader looks for a note	
+write a loop that prints hello world	a small program	Hello, 5 times
+make a program that prints numbers from one to ten	a small program	Counting from 1 to 10
+create a loop that increments a counter every second	nothing, the reader looks for a note	
+write code to print the square of numbers one to five	a small program	The squares of the numbers up to 5
+make a program that prints the current time continuously	nothing, the reader looks for a note	
+write a loop that sums all integers from one to one hundred	a small program	The sum of 2 numbers
+create a function that returns the greater of two given numbers	a small program	A function that gives the larger number
+write code to print even numbers up to twenty	a small program	The even numbers up to 20
+make a program that outputs the first ten fibonacci numbers	a small program	The first 10 Fibonacci numbers
+write a loop that prints your name five times	a small program	Hello, 5 times
+create a program that checks if a number is positive	a small program	Positive, negative or zero
+write code that reverses a list of five integers	a small program	A row of 5 numbers, turned round
+make a list of ten numbers	a small program	A list of 10 numbers, printed one by one
+sum all the values in this list	a small program	The sum of 5 numbers
+find the average of these numbers	a small program	The average of 5 numbers
+identify which number is the biggest	a small program	The highest of 5 numbers
+sort the numbers from small large	a small program	5 numbers, the smallest first
+search for the number seven here	a small program	Is 7 in the list?
+count how many times five appears	a small program	How often 5 is in the list
+add five to every number now	a small program	5 added to every number of the list
+remove all the even numbers here	nothing, the reader looks for a note	
+make motor turn right three times	nothing, the reader looks for a note	
+count up to ten and stop	a small program	Counting from 1 to 10
+blink light five times in row	a note with lines	Blinking a number of times
+move arm left in small steps	nothing, the reader looks for a note	
+list numbers two four six eight	a small program	A list of 4 numbers, printed one by one
+loop until button is pressed down	nothing, the reader looks for a note	
+show star pattern on the screen	nothing, the reader looks for a note	
+spin wheel until count is fifty	nothing, the reader looks for a note	
+ten steps forward then wait	nothing, the reader looks for a note	
+go back in steps of two	nothing, the reader looks for a note	
+run until count hits one hundred	a small program	Leaving a loop at 100
+read the temp and show it	a program with parts	The temperature in the Serial tab
+turn the motor when i press	a program with parts	When the button is pressed, the motor starts or stops
+greet me when the board starts	nothing, the reader looks for a note	
+give me the area of circle	a small program	Functions for the area of a rectangle and a circle
+check if the switch is pressed	a program with parts	When the button is pressed, it tells the computer
+make a function to add values	a small program	A function that adds two numbers
+change celsius to fahrenheit now	a small program	25 degrees Celsius in Fahrenheit
+wait for button then beep buzzer	a program with parts	It waits until the button is pressed, then it beeps
+send a value back to me	nothing, the reader looks for a note	
+count how many times it loops	nothing, the reader looks for a note	
+show me the room light level	a program with parts	The light in the Serial tab
+please make a program to count how many letters are in this sentence	a small program	How long a text is
+write a script to reverse the order of these words	nothing, the reader looks for a note	
+take this text and split it into a list of words	a small program	A text cut into its pieces
+please combine these two lists of words into one single line	a small program	Two texts put together
+write code to tell me if these two pieces of text are identical	a small program	Two texts compared
+make a tool that finds the length of this input string	a small program	How long a text is
+please extract just the number from inside this bit of text	a small program	The number within a text
+count how many times the word machine appears in this paragraph	a small program	How often a word is in a text
+write a program that converts this whole block of text to uppercase	a small program	A text in capital letters
+please join these words together with a comma in between	a small program	Words with a sign between them
+give me a script to check if the first letter is capital	a small program	How a text begins
+make a function that returns the middle word of this sentence	nothing, the reader looks for a note	
+make a motor spin for five seconds	a program with parts	The motor runs for 5 seconds
+tell me if this number is odd	a small program	Is 7 even or odd?
+show me the remainder of forty divided by three	a small program	What is left when 40 is divided by 3
+round this float to two decimal places	a small program	A number with 2 decimal places
+check if the number is a prime	a small program	Is 97 a prime number?
+get a random number under ten	a small program	A random number from 1 to 10
+convert this byte to hex value	a small program	42 in binary, octal and hex
+calculate the power of five cubed	a small program	5 to the power of 3
+find the digits of this large number	a small program	The digits of 4711, one by one
+display the value as a percentage	nothing, the reader looks for a note	
+read the voltage and convert to units	nothing, the reader looks for a note	
+move the servo arm to center	nothing, the reader looks for a note	
+if the sensor reads above fifty run	nothing, the reader looks for a note	
+make a struct for the motor settings	a small program	A struct with a method
+print the name of the day today	nothing, the reader looks for a note	
+set the enum for the robot mode	a small program	An enum and a match
+match the input to a stop command	nothing, the reader looks for a note	
+turn the wheels when button is held	a program with parts	When the button is held, the motor runs
+save a grade from the test score	nothing, the reader looks for a note	
+set both conditions for the fast move	nothing, the reader looks for a note	
+run the motor for two seconds total	a program with parts	The motor runs for 2 seconds
+check if the battery is getting low	a program with parts	When the battery is below 3400 mV, it tells the computer
+write the main loop for the movement	nothing, the reader looks for a note	
+move the motor two turns forward	a program with parts	The stepper makes 2 turns
+read the light sensor every second	a program with parts	The light in the Serial tab, every second
+print hello to the serial monitor	a program with parts	A text in the Serial tab
+turn the led off after five seconds	a program with parts	The light goes on for 5 seconds
+make the servo go to ninety degrees	nothing, the reader looks for a note	
+read the button and blink the light	a program with parts	When the button is pressed, the light blinks
+send a ping every hundred milliseconds	nothing, the reader looks for a note	
+rotate the motor until the switch clicks	nothing, the reader looks for a note	
+keep the light on while it waits	nothing, the reader looks for a note	
+set the motor speed to half power	a program with parts	The motor at 50 percent
+toggle the led when the button press	a program with parts	When the button is pressed, the light goes on or off
+show me the average of them	a small program	The average of 5 numbers
+tell me which number is highest	a small program	The highest of 5 numbers
+find the lowest one in list	a small program	The lowest of 5 numbers
+sort the numbers from small big	a small program	5 numbers, the smallest first
+make a new list in reverse	a small program	A row of 5 numbers, turned round
+copy all numbers to new list	a small program	A copy of a list
+add two to every single number	a small program	2 added to every number of the list
+remove the last one from list	nothing, the reader looks for a note	
+make a loop that counts up to ten	a small program	Counting from 1 to 10
+print the numbers one by one to screen	nothing, the reader looks for a note	
+please show a count down from twenty	a small program	Counting down from 20 to 0
+add five each time in the loop	a small program	5 more in every round
+count by twos until we hit fifty	a small program	From 0 to 50 in steps of 2
+make a pattern of stars in rows	a small program	A triangle of stars, 5 rows high
+show a triangle made of ten stars	a small program	A triangle of stars, 10 rows high
+do a nested loop for a grid	a small program	A loop within a loop
+print a table of squares to ten	a small program	The squares of the numbers up to 10
+keep counting until the light goes out	nothing, the reader looks for a note	
+count down from ten then show done	a small program	Counting down from 10 to 0
+please loop through numbers and pick evens	a small program	The even numbers of a list
+i want greet helper output	nothing, the reader looks for a note	
+write function greet name to text	a small program	A function that greets somebody
+given a and b return sum	a small program	The sum of 5 numbers
+given x return check even	a small program	Is 7 even or odd?
+given meters return feet conversion	a small program	10 meters in feet
+given width height return area	nothing, the reader looks for a note	
+given age and year return welcome	nothing, the reader looks for a note	
+given temp c return f conversion	nothing, the reader looks for a note	
+given number return is prime check	a small program	Is 97 a prime number?
+given name return wish message	nothing, the reader looks for a note	
+given side length return square area	a small program	Functions for the area of a rectangle and a circle
+given input return clamp within range	nothing, the reader looks for a note	
+make a program that counts letters	a small program	How long a text is
+reverse the text that i type	a small program	A text read from the back
+split this sentence into many words	a small program	A text cut into its pieces
+count how many words are here	a small program	How many words a text has
+join all these words together now	a small program	Words with a sign between them
+tell me how long the text is	a small program	How long a text is
+make all the letters big ones	a small program	A text in capital letters
+find the number inside the text	a small program	The number within a text
+say if the text is equal	a small program	Two texts compared
+give me the first three letters	a small program	The first 3 letters of a text
+count the letters in my name	a small program	How long a text is
+sort all these words by length	a small program	Names sorted by their length
+write code to find the prime factors of a number	a small program	The prime factors of 84
+please round this decimal to three places	a small program	A number with 3 decimal places
+tell me the remainder of eighty divided by seven	a small program	What is left when 80 is divided by 7
+show me how to calculate the power of ten	a small program	2 to the power of 10
+write a function to find the square root of sixteen	nothing, the reader looks for a note	
+get the individual digits of this large number	a small program	The digits of 4711, one by one
+convert this decimal value to binary and hex	a small program	42 in binary, octal and hex
+write a program to convert inches to centimeters	a small program	12 inches in centimeters
+calculate the percentage of a total value	a small program	20 percent of 80
+check if a number is even or odd	a small program	Is 7 even or odd?
+make a struct for a pet	a small program	A struct with a method
+define an enum for color	a small program	An enum and a match
+match on the day name	a small program	The name of a day from its number
+check if score is high	nothing, the reader looks for a note	
+add a grade for the score	a small program	A grade from a score
+use a match for my pet	nothing, the reader looks for a note	
+set a condition for the if	nothing, the reader looks for a note	
+make a struct with three fields	a small program	A struct with a method
+write a match for day types	nothing, the reader looks for a note	
+check if two conditions are true	a small program	An if with two conditions
+give me a grade for ninety	a small program	A grade from a score
+print the enum for the color	a small program	An enum and a match
+read the button press and print it	a program with parts	The button in the Serial tab
+turn on the light when i push	a program with parts	When the button is pressed, the light goes on or off
+print hello world to the screen	a program with parts	A text on the OLED
+wait for two seconds then go on	nothing, the reader looks for a note	
+make the buzzer play a short tune	a program with parts	At the start, it plays a tune
+show the sensor value on the console	a program with parts	The sensor in the Serial tab
+get the light to turn on fast	nothing, the reader looks for a note	
+send a message every five seconds	a program with parts	Every 5 seconds, it tells the computer
+read the temp from the sensor now	a program with parts	The temperature in the Serial tab
+make the motor spin for a bit	nothing, the reader looks for a note	
+dim the light after ten seconds	a program with parts	After 10 seconds, the light is dimmer
+please write a program that finds the sum of five integers in a list	a small program	The sum of 5 numbers
+create a function to calculate the average of ten floating point numbers	nothing, the reader looks for a note	
+find the highest value in an array of twenty unsigned integers	a small program	The highest of 20 numbers
+sort a list of twelve names into alphabetical order	a small program	Names from A to Z
+write a program that searches for a specific value in a list of thirty items	nothing, the reader looks for a note	
+count how many times the number seven appears in a list of fifty values	a small program	How often 7 is in the list
+reverse the order of the items in a provided list of six strings	nothing, the reader looks for a note	
+copy all elements from one array into a new array of the same size	a small program	A copy of a list
+calculate the sum of all elements in an array of fifteen measurements in grams	nothing, the reader looks for a note	
+find the lowest value in a list of eight temperature readings in celsius	nothing, the reader looks for a note	
+count the number of odd integers in a list of twenty values	a small program	The odd numbers up to 20
+reverse an array containing ten distance measurements in millimeters	nothing, the reader looks for a note	
+make a counter that goes up to ten	a small program	Counting from 1 to 10
+blink the red light five times slowly	a note with lines	Blinking an LED of your own
+print the numbers from one to twenty	a small program	Counting from 1 to 20
+run a loop that counts down from ten	a small program	Counting down from 10 to 0
+write a program for a pattern of stars	a small program	A triangle of stars, 5 rows high
+make a table of numbers in rows	nothing, the reader looks for a note	
+count up by twos until reaching fifty	a small program	From 0 to 50 in steps of 2
+nest a loop inside another to repeat	a small program	A loop within a loop
+print every third number starting at one	nothing, the reader looks for a note	
+show the stars in a pyramid shape	a small program	A pyramid of stars, 4 rows high
+count down from five and stop there	a small program	Counting down from 5 to 0
+make a list of numbers using loops	a small program	A list of 5 numbers, printed one by one
+please make a function that greets someone by name	a small program	A function that greets somebody
+write a function that checks if a number is even	a small program	A function that says whether a number is even
+make a function to calculate the area of a circle	a small program	Functions for the area of a rectangle and a circle
+can you write a function that takes two values and adds them	a small program	A function that adds two numbers
+please make a function that returns the square of a number	a small program	A function that gives the square
+create a function that checks if a string is empty	a small program	Is the text empty?
+write a function that takes two inputs and finds the max	a small program	A function that gives the larger number
+make a function to convert meters into centimeters	a small program	10 meters in centimeters
+please write a function to check if a year is leap	a small program	Is 2028 a leap year?
+create a function that takes two values and subtracts them	a small program	A function that takes one number from another
+make a function that returns a welcome message given a name	a small program	A function that greets somebody
+please reverse this string and print it	a small program	A text read from the back
+split the text by every single comma	a small program	A text cut into its pieces
+join these five words with a dash	a small program	Words with a sign between them
+give me the first letter of this word	a small program	The first 3 letters of a text
+tell me the number of words here	a small program	How many words a text has
+compare these two strings for equality	a small program	Two texts compared
+find the number hidden in this text	a small program	The number within a text
+make this sentence all capital letters	a small program	A text in capital letters
+how many characters in this whole line	a small program	How long a text is
+join all these items with a space	a small program	Words with a sign between them
+extract the number from this text string	a small program	The number within a text
+please write a function to tell if a number is odd or even	a small program	A function that says whether a number is even
+make a program that calculates the square root of a number	a small program	The square root of 144
+please find the remainder when dividing twenty by three	a small program	What is left when 20 is divided by 3
+show me how to calculate the power of two to the tenth	a small program	2 to the power of 10
+convert the number forty two to its binary representation	a small program	42 in binary, octal and hex
+please print the hexadecimal value of two hundred fifty five	a small program	255 in binary, octal and hex
+round the number five point six seven to the nearest integer	nothing, the reader looks for a note	
+give me a random number between one and one hundred	a small program	A random number from 1 to 100
+write code to check if seventeen is a prime number	a small program	Is 17 a prime number?
+please calculate fifteen percent of eighty kilograms	a small program	15 percent of 80
+convert five meters into centimeters using rust	a small program	5 meters in centimeters
+how do i get the individual digits of the number twelve hundred thirty four	nothing, the reader looks for a note	
+please write a blinky program for the raspberry pi pico with a 500 millisecond delay	a note with lines	Blinking the light
+could you generate a rust function that calculates a letter grade from a 0 to 100 score	nothing, the reader looks for a note	
+please show me how to define a struct that holds a temperature value with units	a small program	A struct with a method
+can you write an if statement with two conditions to check if a sensor value is between 10 and 20	nothing, the reader looks for a note	
+please provide a rust match statement that handles three different button press states	nothing, the reader looks for a note	
+i need a simple program that prints the current day of the week to the serial console	nothing, the reader looks for a note	
+please define an enum for four compass directions and a function that returns one	nothing, the reader looks for a note	
+can you write a loop that reads an analog pin and returns the average over 10 samples	a note	One detail first
+please create a struct for a motor that includes speed and direction fields	a small program	A struct with a method
+i need a match statement that chooses a light color based on a mode enum	nothing, the reader looks for a note	
+can you help me write a function that converts 5 volts to a 12 bit integer	nothing, the reader looks for a note	
+please provide a rust snippet that defines a timer which expires every 2 seconds	nothing, the reader looks for a note	
+please print hello world every second	a program with parts	Every second, it tells the computer
+count to ten and then stop	a small program	Counting from 1 to 10
+read the value from the pin	nothing, the reader looks for a note	
+turn the red light on now	a program with parts	The LED goes on
+send a message to the console	a program with parts	A text in the Serial tab
+please make the led pulse slowly	a program with parts	The light fades in and out
+wait for three seconds then start	nothing, the reader looks for a note	
+print the temperature sensor data out	a program with parts	The temperature in the Serial tab
+toggle the pin every five milliseconds	a program with parts	Every 5 ms, the pin changes
+loop the sound for two minutes	nothing, the reader looks for a note	

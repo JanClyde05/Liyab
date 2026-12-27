@@ -592,7 +592,7 @@ see = ["arrays", "for", "how-blink-times"]
 [[note]]
 id = "how-modes"
 title = "Modes that a press steps through"
-ask = "modes with a button|cycle through modes|step through modes|off slow fast|change mode on each press|mode switch with enum|several modes one button|switch between two programs with a button|a menu with buttons|change what it does with a button|make a menu with buttons|use a button to pick different patterns"
+ask = "modes with a button|cycle through modes|step through modes|off slow fast|change mode on each press|mode switch with enum|several modes one button|switch between two programs with a button|change what it does with a button|use a button to pick different patterns|one button that changes the mode|a switch between manual and automatic|cycle through led patterns with a button"
 points = [
     "How do I switch between modes with a button?",
     "How do I step through modes with each press?",
@@ -656,7 +656,7 @@ see = ["how-read-knob", "division", "floating"]
 [[note]]
 id = "how-threshold"
 title = "Switching at a level, without flicker"
-ask = "switch on at a level|turn on when dark|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below|pump control with hysteresis|switch at two levels"
+ask = "switch on at a level|threshold|light when the value is above|hysteresis|stop flickering at the limit|night light logic|on above off below|pump control with hysteresis|switch at two levels"
 points = [
     "How do I turn a light on when it gets dark?",
     "How do I stop a light flickering at a threshold?",

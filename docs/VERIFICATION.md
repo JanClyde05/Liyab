@@ -82,7 +82,9 @@ field answers. Round 16 adds, for engineering: Lia's gate of meaning at work wit
 encoder, and a grade for every earlier field answer that the gate changed. Round 21 adds the judge that
 reads a note with the question. Round 22 adds the 600 commonest questions, of which none may be lost and
 560 are answered at once (`tools/lia_common.py`), and some 170 sums with drawn values, worked out by a
-second program that shares no line with hers (`tools/lia_formulas.py`).
+second program that shares no line with hers (`tools/lia_formulas.py`). Round 24 adds her small programs
+without parts, 153 of them: each is compiled for this computer and run, and what it prints has to be what
+its file says (`tools/lia_pieces.py`).
 The strict check requires **all 495 routing decisions and 382 response contracts**,
 all 20 Round 9 and 12 Round 10 topic specifications, **no field answer graded
 off-target or misleading** in any of the five field sets, and agreement of the key and

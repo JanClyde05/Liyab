@@ -33,6 +33,7 @@ import lia_round12 as round12
 import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
+import lia_pieces as pieces
 import check_locks as locks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -538,6 +539,26 @@ def run_math_host(run: Path, env: dict, results: list[dict]) -> dict:
     return check_math_host(run, results)
 
 
+def check_pieces(run: Path, listed: list[dict]) -> dict:
+    path = run / 'lia-pieces.rs'
+    output = run / 'lia-pieces.log'
+    check(path.read_bytes() == pieces.program(listed).encode('utf-8'), 'missing or changed file of the small programs')
+    return dict(pieces.score(listed, output.read_text(encoding='utf-8')), source=sha(path), output=sha(output))
+
+
+def run_pieces(run: Path, env: dict, listed: list[dict]) -> dict:
+    """The small programs that need no part, compiled for this computer and run: what they print is held against what
+    their file says they print."""
+    path = run / 'lia-pieces.rs'
+    binary = run / 'lia-pieces.exe'
+    replace_file(path, pieces.program(listed))
+    code, _ = execute(['rustc', '--edition=2021', path, '-o', binary], run, env, run / 'lia-pieces-build.log', 300)
+    check(code == 0, 'a small program of Lia did not compile; see lia-pieces-build.log')
+    code, _ = execute([binary], run, env, run / 'lia-pieces.log', 60)
+    check(code == 0, 'a small program of Lia did not run to its end; see lia-pieces.log')
+    return check_pieces(run, listed)
+
+
 class Talk:
     """One checker for many questions. A program that starts anew for each of some nine hundred reads both of
     her networks and the bank nine hundred times. What it says is held to what a fresh one says (`agrees`)."""
@@ -617,8 +638,9 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     current = round13.evaluate(ask, CORE)
     often = common.evaluate(ask, CORE)
     drawn = formulas.evaluate(ask)
+    small = json.loads(checked_cli(release, env, ['pieces']))
     alone = talk.agrees()
-    write_json(evidence, dict(schema=11, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
+    write_json(evidence, dict(schema=12, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
                               contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
@@ -635,7 +657,7 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                               regrades12_set=round12.REGRADES_SHA, round13=current,
                               field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
                               regrades13_set=round13.REGRADES_SHA, common=often,
-                              common_set=common.COMMON_SHA, formulas=drawn))
+                              common_set=common.COMMON_SHA, formulas=drawn, pieces=small))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
                    dialogues=reliability.score_dialogues(conversations),
@@ -662,6 +684,9 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     check(not regressions, 'Common questions: ' + '; '.join(regressions))
     regressions = formulas.engineering(summary['formulas'])
     check(not regressions, 'Drawn sums: ' + '; '.join(regressions))
+    summary['pieces'] = run_pieces(run, env, small)
+    regressions = pieces.engineering(summary['pieces'])
+    check(not regressions, 'Small programs: ' + '; '.join(regressions))
     for section in ('answers', 'dialogues', 'numeric'):
         failed = summary[section]['failed']
         check(not failed, section + ' failed: ' + ', '.join(failed))
@@ -1120,6 +1145,11 @@ def release_state(info: dict) -> dict:
             reasons.append('Missing evidence of the drawn sums.')
         else:
             reasons.extend(formulas.release_reasons(drawn))
+        small = result.get('pieces')
+        if not small:
+            reasons.append('Missing evidence of the small programs.')
+        else:
+            reasons.extend(pieces.release_reasons(small))
         if (answers['matches'] != answers['total'] or answers['correct_answers'] != answers['required']
                 or answers['required'] != lia.EXPECTED_KINDS['program'] + lia.EXPECTED_KINDS['explain']
                 or answers['required'] + answers['necessary_stops'] != answers['total']
@@ -1182,7 +1212,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     record = info['stages']['assistant']['metrics']['lia']
     check(sha(evidence) == record['sha256'], 'changed Lia evidence')
     data = read_json(evidence)
-    check(data['schema'] == 11 and data['probes'] == lia.ROUTING_SHA
+    check(data['schema'] == 12 and data['probes'] == lia.ROUTING_SHA
           and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
           and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
           and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
@@ -1213,6 +1243,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     check(round13.score(CORE, data['round13']) == record['round13'], 'incorrect Round 13 evidence')
     check(common.score(CORE, data['common']) == record['common'], 'incorrect evidence of the common questions')
     check(formulas.score(data['formulas']) == record['formulas'], 'incorrect evidence of the drawn sums')
+    check(check_pieces(run, data['pieces']) == record['pieces'], 'incorrect evidence of the small programs')
     check(numeric.score(data['numeric']) == record['numeric']
           and check_math_host(run, data['numeric']) == record['arithmetic']
           and numeric.exposure(data['exposure'], data['routing']) == record['exposure'],
@@ -1318,7 +1349,7 @@ def summary(name: str, data: dict) -> str:
                 + round9_line(study.get('round9')) + round10_line(study.get('round10'))
                 + round11_line(study.get('round11')) + round12_line(study.get('round12'))
                 + round13_line(study.get('round13')) + common.line(study.get('common'))
-                + formulas.line(study.get('formulas'))
+                + formulas.line(study.get('formulas')) + pieces.line(study.get('pieces'))
                 + "See the release hold.")
     if name == 'windows':
         return f"{data['runs']} runs, {data['expectations']:,} assertions, {data['screenshots']} captures"

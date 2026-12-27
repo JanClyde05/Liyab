@@ -7,7 +7,7 @@ mod units;
 
 pub(super) use planner::{AdcQuestion, Monitor, Pending, resume_adc, revise};
 
-use super::{Answer, Context, Manner, begun};
+use super::{Answer, Context, Manner, begun, pins};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
@@ -1225,7 +1225,8 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         | "ask/coach-low" | "ask/coach-window" | "ask/coach-retime" | "ask/coach-reprint"
         | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable"
         | "ask/how-blink" | "ask/how-blink-own" | "ask/how-blink-times" | "ask/how-press-blinks"
-        | "ask/wish-moment" | "ask/wish-state" | "ask/wish-level" | "ask/wish-time" | "ask/wish-reading" => {}
+        | "ask/wish-moment" | "ask/wish-state" | "ask/wish-level" | "ask/wish-time" | "ask/wish-reading"
+        | "ask/wish-follow" | "ask/wish-set" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" => {}
         _ => return None,
     }
     let body = &answer.more;
@@ -1245,7 +1246,10 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         code.push_str(line);
         code.push('\n');
     }
-    if !body.lines().any(|line| line == "loop {") {
+    // What waits until something is so leaves its loop, and so does what reads once. Then nothing goes round any more.
+    let is_left = answer.voice.as_deref() == Some("ask/wish-until") || body.contains("break;  // once is enough");
+    let goes_on = body.lines().any(|line| line == "loop {") && !is_left;
+    if !goes_on {
         code.push_str("    // Keep the result. Do not repeat the exercise.\n    loop {\n        wait_ms(1000);\n    }\n");
     }
     code.push_str("}\n");
@@ -1559,9 +1563,26 @@ fn topical(
     }
 }
 
+/// Round 24: "make the led of the pico blink every 500 ms" got "Check the board" and no line, for another board stood at
+/// the top of the window. The lines are the same on every board Liyab builds for, so they are given for the one that is
+/// named, and what has to be chosen first is said beside them. She stops only at a board she builds nothing for.
+pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
+    let board = pins::meant(text, cx.board);
+    let there = Context { board, source: cx.source, help: cx.help, problem: cx.problem, lesson: cx.lesson };
+    let mut answer = compose_here(&pins::with_names_in_one(text), &there)?;
+    if answer.more.is_empty() {
+        if board.id != cx.board.id {
+            answer.also = answer.also.replacen("Selected: ", "", 1);
+        }
+    } else {
+        answer.also = pins::with_a_word_on_the_board(&answer.also, text, cx.board);
+    }
+    Some(answer)
+}
+
 /// Require evidence for every supported task. A trained label is never permission
 /// to invent a pin, network connection, requested sample rate or numeric value.
-pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
+fn compose_here(text: &str, cx: &Context<'_>) -> Option<Answer> {
     let words = tokens(text);
     let any = |set: &[&str]| words.iter().any(|w| set.contains(&w.as_str()));
     if !text.contains(['/', '+', '='])
@@ -1765,37 +1786,15 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         .any(|w| w.ends_with("hz") || w.ends_with("hertz"))
         && (blink_word || pixel || any(&["led", "light"]))
         && !web;
-    if let Some(board) = crate::boards::all()
-        .iter()
-        .find(|b| b.id != cx.board.id && b.id.len() >= 6 && words.iter().any(|word| word == b.id))
-    {
+    // A board that Liyab builds nothing for is a matter of the notes: they know what can be done there.
+    if crate::boards::all().iter().any(|board| !board.can_build() && board.id.len() >= 6 && words.iter().any(|word| word == board.id)) {
+        return None;
+    }
+    if any(&["pico"]) && (blink_word || pixel || analog) && (normalized.contains("pico w") || normalized.contains("pico 2")) {
         return Some(board_note(
             cx,
-            &format!(
-                "Your question names {}. Select that profile first.",
-                board.name
-            ),
+            "Liyab builds nothing for the Pico W and the Pico 2 yet. The light of a Pico W hangs on its Wi-Fi part, and a Pico 2 is another chip: a program for the first Pico helps neither.",
         ));
-    }
-    if normalized.contains("esp32-c3") && cx.board.chip_name != "esp32c3" {
-        return Some(board_note(
-            cx,
-            "Select an ESP32-C3 profile to match the question.",
-        ));
-    }
-    if any(&["pico"]) && (blink_word || pixel || analog) {
-        if any(&["w", "2"]) && (normalized.contains("pico w") || normalized.contains("pico 2")) {
-            return Some(board_note(
-                cx,
-                "Pico W and Pico 2 need their own board support. Do not substitute an original Pico build.",
-            ));
-        }
-        if cx.board.id != "pico" {
-            return Some(board_note(
-                cx,
-                "Your question names the Pico. Select its profile before generating code.",
-            ));
-        }
     }
     // Round 23: "blink pin 5", "blink led 5s" and "blink 3 times when I press the button" lack nothing.
     if let Some(answer) = lights::solve(text, &words, cx) {
@@ -1957,6 +1956,46 @@ mod tests {
         review("original", "intent", CORPUS, 33, 33);
     }
 
+    /// Round 24: the board that is named is the one that is meant, and what has to be chosen first is said.
+    #[test]
+    fn round24_the_lines_are_for_the_board_that_is_named() {
+        for (query, board) in [
+            ("Blink 5 times on the Pico.", "Raspberry Pi Pico"),
+            ("make the led of the pico blink every 500 ms", "Raspberry Pi Pico"),
+            ("write blink on pico led toggle 500ms", "Raspberry Pi Pico"),
+            ("blink the led 5 times on the esp32-s3", "ESP32-S3-DevKitC-1"),
+            ("blink the light 3 times on the blue pill", "STM32 Blue Pill (STM32F103C8)"),
+            ("Blink four times every 100 ms on my Pico", "Raspberry Pi Pico"),
+        ] {
+            let answer = ask_for(query, "esp32-c3-supermini");
+            let first = format!("You named the {board}: choose it at the top before you build this.");
+            assert!(!answer.more.is_empty() && answer.also.ends_with(&first), "{query}: {answer:?}");
+            // Nothing is made into a sketch before the board is chosen.
+            assert!(answer.practice.is_none(), "{query}");
+        }
+        let there = ask_for("Blink 5 times on the Pico.", "pico");
+        assert!(there.practice.is_some() && !there.also.contains("You named"), "{there:?}");
+        assert!(!ask_for("blink the led 5 times on my esp32-c3", "esp32-c3-devkitm-1").also.contains("You named"));
+        assert!(ask_for("blink the led 5 times on my esp32-c3", "rp2040-zero").also.contains("You named the ESP32-C3 Super Mini"));
+        // Liyab builds nothing for these, and no program is made that would not help there.
+        for query in ["blink the led of my pico w every 500 ms", "blink 5 times on the pico 2"] {
+            let answer = ask_for(query, "esp32-c3-supermini");
+            assert!(answer.practice.is_none() && !answer.more.contains("board."), "{query}: {answer:?}");
+        }
+        // Where nothing but the name of such a board is in the way, that is said first and the lines are for the chosen one.
+        for (query, name) in [("blink the led on a digispark", "Digispark"), ("blink led on esp8266", "ESP8266 NodeMCU"), ("blink led on arduino uno", "Arduino Uno")] {
+            let answer = ask_for(query, "esp32-c3-supermini");
+            assert!(!answer.more.is_empty() && answer.also.contains(&format!("You named the {name}, and ")), "{query}: {answer:?}");
+        }
+        // A trouble is no wish for a program.
+        for query in ["Pico not blinking pin 16", "blink led on pin 5 not working"] {
+            assert!(ask_for(query, "esp32-c3-supermini").practice.is_none(), "{query}");
+        }
+        // A red LED on a pin is dimmed, whatever the light of the board can do.
+        let red = ask_for("dim the red led to 50 percent brightness", "esp32-c3-supermini");
+        assert!(red.more.contains("Light::at(") && red.more.contains("brightness(50)"), "{red:?}");
+    }
+
     /// Round 22: three strangers asked for two lights that blink "at once", and got one light that flashes once.
     #[test]
     fn round22_two_lights_and_at_once_make_no_single_flash() {
@@ -1973,7 +2012,9 @@ mod tests {
         ] {
             assert!(more(query), "{query}");
             let answer = ask_for(query, "esp32-c3-supermini");
-            assert!(answer.voice.as_deref() != Some("ask/coach-blink") && answer.practice.is_none(), "{query}: {answer:?}");
+            // Round 24: a program with both of them is right, and one with a single flash is not.
+            let has_both = answer.practice.is_none() || answer.more.contains("PIN_B");
+            assert!(answer.voice.as_deref() != Some("ask/coach-blink") && has_both, "{query}: {answer:?}");
         }
         for query in [
             "two LED flashes with a 200 ms gap",
@@ -2251,8 +2292,9 @@ mod tests {
         assert!(!response.more.contains("was_pressed()"));
         assert!(!response.more.contains("wait_ms"));
         assert!(!response.put, "a second loop cannot be blindly inserted");
+        // Round 24: the lines are for the board that is named, and no sketch is made before it is chosen.
         let pixel = ask_for("show a dim blue neopixel on the RP2040-Zero", "pico");
-        assert!(pixel.show_board && pixel.more.is_empty());
+        assert!(pixel.practice.is_none() && pixel.more.contains("color(0, 0, ") && pixel.also.contains("You named the Waveshare RP2040-Zero"), "{pixel:?}");
         let ambiguity = ask_for("blink 6 times with 0.1255 seconds on", "rp2040-zero");
         assert!(!ambiguity.put && ambiguity.more.is_empty());
         let reversed = ask_for("flash 2 times with 115ms off and 25ms on", "rp2040-zero");

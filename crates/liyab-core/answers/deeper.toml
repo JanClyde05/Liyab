@@ -1585,7 +1585,7 @@ see = ["spi", "spi-many", "levels", "security"]
 [[note]]
 id = "sd-card"
 title = "Writing to a memory card"
-ask = "sd card|memory card|microsd|write to sd card|sd card not detected|log to sd card|embedded-sdmmc"
+ask = "sd card|memory card|microsd|write to sd card|sd card not detected|log to sd card|embedded-sdmmc|log data to the sd card|save data to the memory card|append to a log file on the card|log readings to a card every hour"
 points = [
     "How do I write a file to an SD card?",
     "Which format must an SD card have?",

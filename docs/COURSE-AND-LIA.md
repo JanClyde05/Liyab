@@ -518,6 +518,49 @@ For another 33 of 100 the right note is one press away, among the two or three s
 questions are a language model's, and the reader was the AI assistant that develops Liyab: what real students ask, and what a person says of the answers, is still
 to be seen. See the [round 22 study](research/33-who-teaches-the-teacher.md).
 
+## Round 23: when this happens, do that
+
+**Most of what people type into such a box is a wish and no question.** "Beep when the door opens", "show the temperature on the OLED". A note about reed switches
+does not help somebody who wants a program. So Lia takes a wish apart: what sets it off, what is done then, how often and for how long. For each of these pieces
+she has the lines of the Liyab libraries, and out of them she writes the whole program, with the wires to the pins of your own board.
+
+**She writes only what she has understood to the last word.** One word she does not know, and she gives a note or asks. A value nobody named, such as how dark dark
+is, is said beside the program with the number that stands there, so that it can be changed.
+
+**Measured on 388 wishes in the voice of twelve people, which nobody had read before** the program was frozen:
+
+| Of 100 wishes | Round 22 | Round 23 |
+|---|---|---|
+| answered at once | 33 | **58** |
+| of these, how many are the whole wish | 48 % | **75 %** |
+| the whole wish at once | 16 | **44** |
+
+Of the programs she put together 110 of 114 did all that was wished, and of her notes about half: a note explains, and a wish wants a program. The wishes are a
+language model's, and the reader was the AI assistant that develops Liyab. See the [round 23 study](research/34-when-this-happens-do-that.md).
+
+## Round 24: what only looks like a wish, and small programs
+
+**More wishes, and more ways to say them.** At an hour of the day, until something happens, two things that must both be so, several lights, a word that is typed, a stepper that makes ten steps. "Keep the room cool" is a fan
+that runs when it is warm. A slip of the keys is read as what was meant, in Tagalog and Bisaya as well as in English.
+
+**She learned to leave alone what is no wish.** "My led wont blink" is trouble and no order to blink, and "how do I read a speed sensor" has nothing to do with the speed of a motor. That was found by asking her 125,000 real questions and reading
+everything that was new.
+
+**Small programs, for learning Rust itself.** "Find the lowest number in the array", "write a function that adds two numbers", "count down from ten": 153 of them, with the numbers of your request put in. Every one was compiled and run on a
+computer, and prints what it should.
+
+**Measured on 391 lines in the voice of twelve other people, which nobody had read before** the program was frozen:
+
+| Of 100 lines | Round 23 | Round 24 |
+|---|---|---|
+| wishes for a board: answered at once | 56 | **67** |
+| of these, how many are the whole wish | 74 % | **84 %** |
+| the whole wish at once | 41 | **57** |
+| small programs: answered at once | 37 | **50** |
+| the whole thing at once | 24 | **37** |
+
+The lines are a language model's, and the reader was the AI assistant that develops Liyab. See the [round 24 study](research/35-what-only-looks-like-a-wish.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

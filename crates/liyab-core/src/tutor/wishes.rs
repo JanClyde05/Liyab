@@ -9,9 +9,24 @@
 //! She does it only where every word of the wish is known. One word more, and it is another wish: then the notes that come
 //! near are shown as before. What was not said and has to be something ("is dark" is which number?) stands under the program.
 
+mod both;
+mod commands;
 mod counts;
+mod fades;
 mod follows;
+mod halves;
+mod hours;
+mod no_wish;
+pub(super) mod noted;
+pub(crate) mod pieces;
 mod pinned;
+mod reworded;
+mod several;
+mod slips;
+mod trials;
+mod waits;
+
+pub(super) use halves::half_known;
 
 use super::wires::{is_in, title_of, wire, Carries};
 use super::*;
@@ -159,29 +174,84 @@ const MINUTES: &str = "min mins minute minutes";
 const HOURS: &str = "h hr hrs hour hours";
 const MILLISECONDS: &str = "ms msec milsec millisecond milliseconds millis milli";
 /// Units that are written against their number: "20cm" is two words, and "dht22" is one.
-const GLUED: &str = "s sec secs min mins h hr hrs ms msec cm c degrees x v mv";
+const GLUED: &str = "s sec secs min mins h hr hrs ms msec cm c degrees x v mv am pm hz";
 
 /// Words of a request that ask for nothing by themselves.
 const ASK: &str = "how do can could would should shall i we you it its is be to want wants wanna need needs like make makes making let lets have get gets the a an \
     my our your this that them me us please pls help show give tell code codes coding program programs programming sketch sketches write create build example \
     simple small little basic for in with using use used and also then just only automatically automatic immediately by itself possible way so new that add check checking \
-    esp32 esp c3 s3 s2 c6 pico rp2040 stm32 arduino uno nano mega board rust liyab embedded project my own out up there works working \
-    now today always kindly hi hey sir maam thanks thank gonna gotta trying try set exactly sharp precisely successfully im ill";
+    esp32 esp c3 s3 s2 c6 pico rp2040 stm32 arduino uno nano mega esp8266 nodemcu microbit digispark board rust liyab embedded project my own out up there works working \
+    now today always kindly hi hey sir maam thanks thank gonna gotta trying try set setup exactly sharp precisely successfully im ill am";
 /// Words that may stand in what sets it off.
 const SMALL: &str = "it its is are be been gets get got becomes become turns there the a an my our your this that these some any at in of to too very really by i we \
     you he she they someone somebody detects detected detect detecting detection senses sense sensed sensing sees see seen hears hear heard sensor sensors \
     module goes go going has have than then only just actually again from when now start starts signal triggered triggers trigger activated found finds \
-    present happens reads shows says feels feel was were with using by exactly currently";
+    present happens reads shows says feels feel was were with using by exactly currently active fires fired suddenly unexpectedly slightly \
+    am im pin module trips tripped goes";
 /// With one of these it is no plain wish: something is wrong, something is left out, or a thing is asked about.
-const REFUSED: &str = "not dont doesnt wont cant cannot didnt isnt never no why what whats which where who whose does did until till unless except but without or \
+const REFUSED: &str = "not dont doesnt wont cant cannot didnt isnt arent wasnt couldnt wouldnt shouldnt hasnt havent aint never no why what whats which where who whose does did until till unless except but without or \
     instead wrong error errors problem problems broken stuck still keeps keep fails either neither while-not remove delete stopped";
 
 fn has(list: &str, words: &[String]) -> bool {
     words.iter().any(|word| is_in(word, list))
 }
 
-/// The words of a wish, with every number apart from its unit.
+/// Where a text stands that is to be shown, and the text itself: between two quotes, or behind "saying".
+fn quoted_in(question: &str) -> Option<(std::ops::Range<usize>, &str)> {
+    between_quotes(question).or_else(|| behind_saying(question))
+}
+
+/// "A sign that says open when it is light", "large letters saying room temp": the text goes on until the wish does.
+fn behind_saying(question: &str) -> Option<(std::ops::Range<usize>, &str)> {
+    const SAYS: [&str; 4] = [" that says ", " which says ", " saying ", " that reads "];
+    const GOES_ON: [&str; 14] = [
+        " on the ", " on my ", " on an ", " on a ", " to the ", " when ", " if ", " while ", " every ", " whenever ", " in large ", " in big ", " at ", " with ",
+    ];
+    let said = question.to_ascii_lowercase();
+    let is_shown = ["oled", "lcd", "screen", "display", "sign", "letters"].iter().any(|word| said.contains(word));
+    let start = SAYS.iter().find_map(|says| said.find(says).map(|at| at + says.len())).filter(|_| is_shown)?;
+    let end = GOES_ON.iter().filter_map(|word| said[start..].find(word)).min().map_or(question.trim_end().len(), |at| start + at);
+    let text = question.get(start..end)?.trim_end_matches(['.', '?', '!', ' ']);
+    let is_plain = (1..=40).contains(&text.len()) && text.chars().all(|sign| sign.is_ascii_alphanumeric() || " .,:!?-+".contains(sign));
+    is_plain.then_some((start..start + text.len(), text))
+}
+
+/// Where a text stands between two quotes: a few plain signs, as one writes them on a display.
+fn between_quotes(question: &str) -> Option<(std::ops::Range<usize>, &str)> {
+    let pairs = [('"', '"'), ('\u{201c}', '\u{201d}'), ('\u{2018}', '\u{2019}'), ('\'', '\'')];
+    pairs.into_iter().find_map(|(open, close)| {
+        // The stroke in "don't" opens nothing.
+        let from = question.match_indices(open).map(|(at, _)| at).find(|at| *at == 0 || question[..*at].ends_with(' '))?;
+        let start = from + open.len_utf8();
+        let end = start + question[start..].find(close)?;
+        let behind = question[end + close.len_utf8()..].chars().next();
+        let text = &question[start..end];
+        let is_plain = (1..=40).contains(&text.chars().count()) && text.chars().all(|sign| (sign.is_ascii_graphic() || sign == ' ') && !matches!(sign, '"' | '\\' | '{' | '}'));
+        (is_plain && behind.is_none_or(|sign| !sign.is_alphanumeric())).then_some((from..end + close.len_utf8(), text))
+    })
+}
+
+/// The text that is to be written: what stands between quotes or behind "saying", "hello world", or "the number 42".
+fn text_in(question: &str) -> Option<String> {
+    if let Some((_, text)) = quoted_in(question) {
+        return Some(text.trim().to_string()).filter(|text| !text.is_empty());
+    }
+    let said = question.to_lowercase();
+    if ["hello world", "hello, world"].iter().any(|hello| said.contains(hello)) {
+        return Some("Hello, world!".to_string());
+    }
+    let words: Vec<String> = said.split(|letter: char| !(letter.is_alphanumeric() || letter == '.')).filter(|word| !word.is_empty()).map(str::to_string).collect();
+    let words = with_numbers(&words);
+    let at = words.iter().position(|word| word == "number")?;
+    words.get(at + 1).and_then(|word| number(word)).map(|value| value.to_string())
+}
+
+/// The words of a wish, with every number apart from its unit. What is quoted is one text, whatever words are in it.
 fn words_in(question: &str) -> Vec<String> {
+    let question = match quoted_in(question) {
+        Some((place, _)) => format!("{} hello {}", &question[..place.start], &question[place.end..]),
+        None => question.to_string(),
+    };
     let spaced = question
         .to_lowercase()
         .replace(['\'', '\u{2019}'], "")
@@ -221,7 +291,48 @@ fn words_in(question: &str) -> Vec<String> {
         (" when to water ", " when dry "),
         (" right now ", " "),
         (" right away ", " "),
-        // An alarm that goes off is one that rings, and a light that goes off is dark.
+        // An alarm that goes off is one that rings, a sensor that goes off has found something, and a light that goes off is dark.
+        (" sensor goes off ", " sensor triggers "),
+        (" sensor go off ", " sensor triggers "),
+        (" detector goes off ", " detector triggers "),
+        (" once a second ", " every second "),
+        (" every sec ", " every second "),
+        (" each sec ", " every second "),
+        (" for second ", " for 1 second "),
+        (" fish tank ", " tank "),
+        (" heat lamp ", " lamp "),
+        (" once per second ", " every second "),
+        (" once a minute ", " every minute "),
+        (" once per minute ", " every minute "),
+        (" once an hour ", " every hour "),
+        (" once per hour ", " every hour "),
+        (" send a signal to the ", " trigger the "),
+        (" very ", " "),
+        (" really ", " "),
+        (" one quick press ", " a press "),
+        (" one press ", " a press "),
+        (" one click ", " a click "),
+        (" one button press ", " a button press "),
+        (" one by one ", " one after another "),
+        (" make sure that ", " "),
+        (" make sure ", " "),
+        (" set up ", " setup "),
+        (" at night time ", " when night "),
+        (" at the end ", " "),
+        (" serial monitor screen ", " serial "),
+        (" serial screen ", " serial "),
+        // On the bus there are many, and a BME280 is what most people have.
+        (" i2c sensor ", " bme280 "),
+        (" i2c temperature sensor ", " bme280 "),
+        // "Turn off the motor after it moves three seconds."
+        (" after it moves ", " after "),
+        (" after it runs ", " after "),
+        (" after running for ", " after "),
+        (" front door button ", " button "),
+        (" door button ", " button "),
+        (" shop button ", " button "),
+        (" doorbell button ", " button "),
+        (" bell button ", " button "),
         (" alarm go off ", " alarm sounds "),
         (" alarm goes off ", " alarm sounds "),
         (" alarm to go off ", " alarm sounds "),
@@ -257,6 +368,21 @@ fn words_in(question: &str) -> Vec<String> {
         (" every single ", " every "),
         (" every day ", " every 24 hours "),
         (" once a day ", " every 24 hours "),
+        // "Three times a day" is every eight hours, and not three times in a row.
+        (" twice a day ", " every 12 hours "),
+        (" twice daily ", " every 12 hours "),
+        (" 2 times a day ", " every 12 hours "),
+        (" 2 times daily ", " every 12 hours "),
+        (" 3 times a day ", " every 8 hours "),
+        (" 3 times daily ", " every 8 hours "),
+        (" 4 times a day ", " every 6 hours "),
+        (" 4 times daily ", " every 6 hours "),
+        (" two times a day ", " every 12 hours "),
+        (" two times daily ", " every 12 hours "),
+        (" three times a day ", " every 8 hours "),
+        (" three times daily ", " every 8 hours "),
+        (" four times a day ", " every 6 hours "),
+        (" four times daily ", " every 6 hours "),
         (" daily ", " every 24 hours "),
         (" hourly ", " every hour "),
         (" wait for ", " wait "),
@@ -287,10 +413,17 @@ fn words_in(question: &str) -> Vec<String> {
     ] {
         said = said.replace(long, short);
     }
+    // "When the door bell rings": somebody has pressed its button.
+    for bell in ["doorbell", "door bell", "shop bell", "bell"] {
+        for rings in ["rings", "is rung", "is ringing", "is pressed"] {
+            said = said.replace(&format!(" when the {bell} {rings} "), " when the button is pressed ");
+        }
+    }
     let mut words: Vec<String> = said.split_ascii_whitespace().map(str::to_string).collect();
     // "Keep the light on while i hold the button" is an order. "It keeps turning" is a complaint, and stays one.
     if let Some(first) = words.iter().position(|word| !is_in(word, ASK)).filter(|at| words[*at] == "keep") {
-        if has("on off running lit spinning", &words) && !has("track count log value number", &words) {
+        let is_a_relay = has("relay", &words) && has("closed", &words);
+        if (has("on off running lit spinning", &words) || is_a_relay) && !has("track count log value number", &words) {
             words[first] = "turn".into();
         }
     }
@@ -303,8 +436,9 @@ fn words_in(question: &str) -> Vec<String> {
 /// "On my esp32-c3", "using rust", "with a pico": where it shall run changes nothing about the wish. Which board is meant is
 /// read from the question itself.
 fn without_the_board(words: &mut Vec<String>) {
-    const SURE: &str = "esp32 esp pico rp2040 supermini devkit stm32 bluepill blackpill arduino board microcontroller rust liyab";
-    const WITH_IT: &str = "c3 s3 s2 c6 zero super mini v1 blue black pill uno nano mega embedded ide kit";
+    const SURE: &str = "esp32 esp pico rp2040 supermini devkit stm32 bluepill blackpill arduino board microcontroller rust liyab esp8266 nodemcu wemos \
+        microbit digispark attiny85 attiny pic pic32 pic32mx pic16f877a pic16f84a pic18f4550 uno nano";
+    const WITH_IT: &str = "c3 s3 s2 c6 zero super mini v1 blue black pill mega embedded ide kit raspberry pi r3 micro bit";
     let mut at = 0;
     while at < words.len() {
         let from = at + 1 + usize::from(words.get(at + 1).is_some_and(|word| is_in(word, "my the a an our this")));
@@ -362,9 +496,13 @@ fn with_numbers(words: &[String]) -> Vec<String> {
     let ones = |word: Option<&String>| word.and_then(|word| number(word)).filter(|value| (1.0..10.0).contains(value) && value.fract() == 0.0).map(|value| value as usize);
     let mut out: Vec<String> = Vec::new();
     let mut at = 0;
+    // "Two hundred fifty five": what stands behind the hundreds belongs to them.
+    let mut hundreds: Option<usize> = None;
     while at < words.len() {
         let word = words[at].as_str();
         let next = words.get(at + 1);
+        let is_spelled = |word: &str| TENS.contains(&word) || TEENS.contains(&word) || (number(word).is_some() && word.starts_with(|letter: char| letter.is_alphabetic()));
+        let goes_on = hundreds.take().filter(|_| is_spelled(word));
         if let Some(tens) = TENS.iter().position(|tens| *tens == word) {
             let one = ones(next).filter(|_| next.is_some_and(|next| next.starts_with(|letter: char| letter.is_alphabetic())));
             out.push(((tens + 2) * 10 + one.unwrap_or(0)).to_string());
@@ -377,8 +515,13 @@ fn with_numbers(words: &[String]) -> Vec<String> {
                 out.pop();
             }
             out.push((many.unwrap_or(1) * 100).to_string());
+            hundreds = Some(many.unwrap_or(1) * 100);
         } else {
             out.push(word.to_string());
+        }
+        if let (Some(hundreds), Some(rest)) = (goes_on, out.last().and_then(|last| number(last))) {
+            out.truncate(out.len() - 2);
+            out.push((hundreds + rest as usize).to_string());
         }
         at += 1;
     }
@@ -387,6 +530,7 @@ fn with_numbers(words: &[String]) -> Vec<String> {
 
 fn number(word: &str) -> Option<f64> {
     Some(match word {
+        "zero" => 0.0,
         "one" => 1.0,
         "two" => 2.0,
         "three" => 3.0,
@@ -554,6 +698,8 @@ struct Caused {
     held_for: Option<u32>,
     /// The pin that the wish names for its sensor.
     pin: Option<u8>,
+    /// "When the door opens" is over at once, and "when the door is open" lasts.
+    is_a_moment: bool,
 }
 
 /// How a cause is read: with a pin of its own, a button is another one than that of the board.
@@ -583,6 +729,12 @@ fn cause_in(words: &[String]) -> Option<Caused> {
 }
 
 fn cause_of(words: &[String]) -> Option<Caused> {
+    // "When the moisture is zero": no sensor falls below that, and what is meant is that there is hardly any.
+    let mut words = words.to_vec();
+    if let Some(at) = words.windows(2).position(|pair| is_in(&pair[0], "is are reads reach reaches hits") && matches!(pair[1].as_str(), "zero" | "0")) {
+        words[at + 1] = "low".into();
+    }
+    let words = words.as_slice();
     let numbers: Vec<usize> = (0..words.len()).filter(|at| number(&words[*at]).is_some()).collect();
     // "Between 20 and 30" is one number to look at, with two limits. For the ways of a cause it counts as "above".
     let between = words.iter().position(|word| word == "between").filter(|at| numbers.len() == 2 && numbers[0] == at + 1 && numbers[1] <= at + 4);
@@ -622,8 +774,17 @@ fn cause_of(words: &[String]) -> Option<Caused> {
                 || belongs(word, &cause.ways, &cause.beside)
         };
         // "It is hot" may stand alone, and "it" alone is nothing.
-        let thing = words.iter().find(|word| is_in(word, "door window fridge refrigerator freezer drawer gate cabinet cupboard box mailbox lid"));
-        words.iter().enumerate().all(is_known).then(|| Caused { cause, limit, upper, thing: thing.map_or("door".into(), String::clone), held_for: None, pin: None })
+        let thing = words.iter().find(|word| is_in(word, "door window fridge refrigerator freezer drawer gate cabinet cupboard box mailbox lid safe shed garage cage"));
+        let is_a_moment = has("opens closes shuts", words) && !has("is are stays stay left remains", words);
+        words.iter().enumerate().all(is_known).then(|| Caused {
+            cause,
+            limit,
+            upper,
+            thing: thing.map_or("door".into(), String::clone),
+            held_for: None,
+            pin: None,
+            is_a_moment,
+        })
     })
 }
 
@@ -634,23 +795,60 @@ enum Act {
     Off,
     /// On and off in turn.
     Both,
+    /// From the one to the other, once each time.
+    Toggle,
     /// Something short that is over by itself: a beep, a flash, a line to the computer.
     Once,
+}
+
+/// How quickly a light blinks.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Pace {
+    Quick,
+    Usual,
+    Slow,
+}
+
+impl Pace {
+    /// How long a flash is lit, in milliseconds.
+    fn half(self) -> u32 {
+        match self {
+            Pace::Quick => 80,
+            Pace::Usual => 200,
+            Pace::Slow => 800,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Thing {
     /// The light of the board, or one of a color on a pin.
     Light { is_own: bool },
-    Blink { is_own: bool, is_quick: bool },
+    Blink { is_own: bool, pace: Pace },
     Buzzer,
     Tune,
     /// What a relay switches, by its name.
     Switched(String),
     /// A servo, or what it opens.
     Servo { opens: String, angle: u32 },
-    /// "Toggle pin 6": the pin and nothing else.
-    Pin,
+    /// "Toggle pin 6": the pin and nothing else. An output has one, also where nobody says which.
+    Pin { is_output: bool },
+    /// "If the sensor is high turn on": what, nobody says, and the light of the board stands in for it.
+    Unnamed,
+    /// A light that comes and goes slowly.
+    Fade { is_own: bool },
+    /// "The light turns red": by its place among the colors.
+    Color { at: usize },
+    /// "Change the color when i press the button": the next one in a row of them, or any.
+    NextColor { is_random: bool },
+    /// "Spin the motor slowly when it is bright": a driver gives the speed, and a relay cannot.
+    Speed { is_a_fan: bool, percent: i32 },
+    /// "Log the time when the gate opens".
+    Stamp,
+    /// "Dim the light when the room gets bright": less of it, or more.
+    Dim { is_own: bool, is_more: bool },
+    /// A text on a display, by its place among the places.
+    Shown { place: usize },
     Print,
     Restart,
 }
@@ -671,23 +869,29 @@ impl Deed {
 
 const LIGHT: &str = "led leds light lights lamp lightbulb";
 /// What a light of the board may stand for.
-const A_LIGHT: &str = "external own onboard status warning indicator internal single simple little main signal built";
+const A_LIGHT: &str = "external own onboard on-board status warning indicator internal single simple little main signal built built-in sign one";
+const FADES: &str = "fade fades fading";
+/// How it fades, which way, and with what.
+const HOW_IT_FADES: &str = "in out up down on off slowly slow gently smoothly softly brightness bright brighter dim gradually away using pwm";
 /// Lights of a house: those hang on a relay.
 const IN_A_HOUSE: &str = "garden porch kitchen room bedroom bathroom house home garage hallway corridor street stairs stair staircase ceiling closet living yard \
-    balcony outdoor outside entrance bedside aquarium";
+    balcony outdoor outside entrance bedside aquarium desk table floor shop reading night";
 const COLOR: &str = "red green blue yellow white orange";
-const BLINK: &str = "blink blinks blinking flash flashes flashing pulse pulses pulsing";
+const BLINK: &str = "blink blinks blinking flash flashes flashing strobe strobes strobing pulse pulses pulsing";
 /// "Faster" is not among them: faster than before wants a program that knows how fast it was.
-const QUICK: &str = "fast quick quickly rapidly rapid hurry";
-const SOUNDS: &str = "buzzer beeper alarm siren bell doorbell horn piezo beep beeps beeping sound sounds ring rings buzz buzzes noise chirp chirps chime chimes tone warn warns \
+const QUICK: &str = "fast quick quickly rapidly rapid hurry strobe strobes strobing";
+const SLOW: &str = "slow slowly";
+const SOUNDS: &str = "click clicks clicking buzzer speaker beeper alarm siren bell doorbell horn piezo beep beeps beeping sound sounds ring rings buzz buzzes noise chirp chirps chime chimes tone warn warns \
     warning alert alerts loud loudly";
-const HOW_IT_SOUNDS: &str = "short loud little small quick quickly fast pulse pulses pulsing high pitch pitched";
+const HOW_IT_SOUNDS: &str = "short loud little small quick quickly fast pulse pulses pulsing high pitch pitched quiet soft gentle nice click clicks clicking send sends \
+    effect effects";
 const TUNE: &str = "tune melody song music jingle";
-const SWITCHED: &str = "relay pump fan motor heater valve solenoid lock bulb sprinkler humidifier machine appliance vacuum collector cooler ventilator vent \
-    outlet socket magnet electromagnet fogger radio";
+const SWITCHED: &str = "relay pump fan motor heater heating valve solenoid lock bulb sprinkler humidifier machine appliance vacuum collector cooler ventilator vent \
+    outlet socket magnet electromagnet fogger radio maker kettle oven aircon wheel wheels propeller \
+    pumps fans motors relays heaters valves";
 const WATERS: &str = "water waters watering irrigate irrigates";
 const PLANTS: &str = "plant plants garden flower flowers soil pot pots seedlings vegetables tomatoes lawn grass bed";
-const OF_A_MACHINE: &str = "water dust exhaust cooling dc ac electric mini submersible 5v 12v 220v module channel 1 supply desk small big little ceiling table \
+const OF_A_MACHINE: &str = "all every coffee air water dust exhaust cooling dc ac electric mini submersible 5v 12v 220v module channel 1 supply desk small big little ceiling table \
     garden kitchen room door gate greenhouse";
 const SWINGS: &str = "door gate lid barrier flap curtain curtains blinds window hatch cover bin trapdoor";
 const RESTARTS: &str = "restart reboot reset";
@@ -696,26 +900,78 @@ const ON: &str = "on turn turns turning switch switches start starts run runs ru
     flip flips stay stays blow blows";
 const OFF: &str = "off stop stops disable deactivate shut close closes turn turns switch switches go goes";
 const BOTH: &str = "toggle toggles control controls controlled controlling switch";
-const PRINTS: &str = "print prints say says tell tells write writes log logs send sends";
-const PRINTED: &str = "message messages text line word words warning alert notification something hello computer serial monitor to pc laptop console terminal";
+const PRINTS: &str = "print prints say says tell tells write writes log logs send sends show shows message notify inform push text email";
+const PRINTED: &str = "message messages text line word words warning warnings alert alerts alarm notification something hello world greeting computer serial port monitor to pc laptop console terminal \
+    sms email mail phone my";
+/// To a phone it goes over Wi-Fi, and through a service that stands in between.
+const TO_A_PHONE: &str = "send sends message notify push text email sms mail phone";
+/// What is sent when nobody says what: any number will do to begin with.
+const ANY_DATA: &str = "data anything stuff number numbers value values";
 
 /// What is to be done, where every word of it is known.
 fn deed_in(words: &[String], may_be_a_name: bool) -> Option<Deed> {
-    let (words, pin) = pinned::apart(words)?;
+    let (mut words, pin) = pinned::apart(words)?;
+    // "Blink the bulb": here it is a light like any other, and nothing that hangs on a relay.
+    if has(BLINK, &words) {
+        words.iter_mut().filter(|word| *word == "bulb").for_each(|word| *word = "light".into());
+    }
     pinned::of_a_deed(deed_of(&words, may_be_a_name)?, pin)
 }
 
 fn deed_of(words: &[String], may_be_a_name: bool) -> Option<Deed> {
     let said = |list: &str| has(list, words);
+    // "The blue and green light" are two, and each wants a pin.
+    if words.iter().filter(|word| is_in(word, COLOR)).collect::<BTreeSet<_>>().len() > 1 {
+        return None;
+    }
     let named = |list: &str| words.iter().find(|word| is_in(word, list)).cloned();
     let knows = |lists: &[&str]| words.iter().all(|word| is_in(word, ASK) || lists.iter().any(|list| is_in(word, list)));
+    // "Log the time when the gate opens."
+    const NOTES_DOWN: &str = "log logs print prints record records note notes write writes save saves store stores mark send sends";
+    if said("time timestamp") && said(NOTES_DOWN) {
+        return knows(&[NOTES_DOWN, "time timestamp stamp current exact date down computer serial console"]).then_some(Deed::of(Thing::Stamp, Act::Once));
+    }
+    // "Change the color when i press the button": the next one of some, or any.
+    const CHANGES: &str = "change changes changing cycle cycles cycling switch switches next another different step steps";
+    let is_random = said("random randomly");
+    let of_colors = [CHANGES, LIGHT, A_LIGHT, "color colors through other new all turn turns show shine glow go goes random randomly rgb strip neopixel"];
+    if said("color colors") && !said(COLOR) && (is_random || said(CHANGES)) && knows(&of_colors) {
+        return Some(Deed::of(Thing::NextColor { is_random }, Act::Once));
+    }
+    // "Show a warning on the screen when it rains."
+    // "Send a signal when it gets warm": a pin goes high.
+    if said("signal signals") && said("send sends give gives output") && knows(&["signal signals send sends give gives output out high low digital", "warning"]) {
+        return Some(Deed::of(Thing::Pin { is_output: true }, if said("low") { Act::Off } else { Act::On }));
+    }
+    const WRITES: &str = "show shows display displays write writes print prints put puts say says";
+    let place = pieces().place.iter().position(|place| matches!(place.name.as_str(), "on the LCD" | "on the OLED") && is_said(&place.ways, words));
+    if let Some(at) = place.filter(|_| said(WRITES)) {
+        let place = &pieces().place[at];
+        let is_known = |word: &String| is_in(word, ASK) || is_in(word, WRITES) || is_in(word, PRINTED) || word == "on" || belongs(word, &place.ways, &place.beside);
+        return words.iter().all(is_known).then(|| Deed::of(Thing::Shown { place: at }, Act::On));
+    }
+    // "Fade the light when it gets dark": it comes slowly, and goes slowly when that is over.
+    if said(FADES) {
+        // The lamps of a house hang on a relay, and that knows only on and off.
+        let is_known = said(LIGHT) && (!said(IN_A_HOUSE) || said("led leds")) && knows(&[FADES, LIGHT, COLOR, A_LIGHT, HOW_IT_FADES, IN_A_HOUSE]);
+        let act = if said("out down off away") && !said("in up on") { Act::Off } else { Act::On };
+        return is_known.then(|| Deed::of(Thing::Fade { is_own: said(COLOR) || said("external own") || said(IN_A_HOUSE) }, act));
+    }
+    // "Dim the light when the room gets bright". The lamps of a house hang on a relay, and that knows only on and off.
+    // "Brighter when my hand comes closer" follows the hand, and stands in `follows.rs`.
+    const DIMS: &str = "dim dims dimmed darken darkens brighten brightens";
+    if said(DIMS) && said(LIGHT) {
+        let is_known = (!said(IN_A_HOUSE) || said("led leds")) && knows(&[DIMS, LIGHT, COLOR, A_LIGHT, IN_A_HOUSE, "turn turns down up slightly bit little"]);
+        let is_own = said(COLOR) || said("external own") || said(IN_A_HOUSE);
+        return is_known.then_some(Deed::of(Thing::Dim { is_own, is_more: said("brighten brightens") }, Act::On));
+    }
     let is_a_relay = said("relay") && !said(SWINGS);
     // The contact of a relay is closed while it is on. "Open the relay" is said for both.
     if is_a_relay && said("open opens opened") {
         return None;
     }
     let is_off = said("off stop stops disable deactivate shut") || (!is_a_relay && said("close closes"));
-    let is_on = (is_a_relay && said("close closes closed")) || (said("pin") && said("high pulse pulses")) || said("on start starts run runs activate activates enable enables lit glow glows power engage open opens spin spins begin begins blow blows")
+    let is_on = (is_a_relay && said("close closes closed")) || (said("pin output") && said("high pulse pulses")) || (said(SWITCHED) && said("pulse pulses")) || said("shine shines on start starts run runs activate activates enable enables lit glow glows power engage open opens spin spins begin begins blow blows")
         || (!is_off && said("turn turns switch switches trigger triggers light lights move moves go goes play plays raise raises lift lifts swing swings"));
     // "Restart the board", and not "reset the counter". "The board restarts" tells of a fault.
     if let Some(at) = words.iter().position(|word| is_in(word, RESTARTS)) {
@@ -732,10 +988,21 @@ fn deed_of(words: &[String], may_be_a_name: bool) -> Option<Deed> {
     if said(WATERS) && said(PLANTS) && !is_off {
         return knows(&[WATERS, PLANTS, "bit little"]).then(|| Deed::of(Thing::Switched("pump".into()), Act::On));
     }
+    // "The light goes with the music" is about the light.
+    if said(TUNE) && said(LIGHT) {
+        return None;
+    }
+    // "Click twice to switch": here a finger clicks, and nothing sounds.
+    const CLICKS: &str = "click clicks clicking";
+    if said(CLICKS) && said("switch button mouse double") && !words.iter().any(|word| is_in(word, SOUNDS) && !is_in(word, CLICKS)) {
+        return None;
+    }
     if said(TUNE) && !is_off {
         return knows(&[TUNE, SOUNDS, ON, "short happy nice small"]).then_some(Deed::of(Thing::Tune, Act::Once));
     }
-    let act = if said("toggle toggles control controls controlled controlling") || (is_on && is_off) {
+    let act = if said("toggle toggles") {
+        Act::Toggle
+    } else if said("control controls controlled controlling") || (is_on && is_off) {
         Act::Both
     } else if is_off {
         Act::Off
@@ -746,9 +1013,9 @@ fn deed_of(words: &[String], may_be_a_name: bool) -> Option<Deed> {
     };
     // "Toggle pin 6", and not the bare name of a second pin behind an "and".
     let has_a_verb = words.iter().filter(|word| !is_in(word, ASK)).count() > 1;
-    if said("pin") && has_a_verb && knows(&["pin output signal level high low", ON, OFF, BOTH, BLINK]) {
+    if said("pin output") && has_a_verb && knows(&["pin output signal level high low digital", ON, OFF, BOTH, BLINK]) {
         let act = if said("low") { Act::Off } else { act };
-        return Some(Deed::of(Thing::Pin, act));
+        return Some(Deed::of(Thing::Pin { is_output: said("output") }, act));
     }
     // "Move the arm when i press the button": an arm hangs on a servo.
     let an_arm = named("arm").filter(|_| said("move moves raise raises lift lifts swing swings turn turns")).map(|_| "servo".to_string());
@@ -759,52 +1026,104 @@ fn deed_of(words: &[String], may_be_a_name: bool) -> Option<Deed> {
         let angle = angles.first().copied().filter(|angle| (1.0..=180.0).contains(angle)).unwrap_or(90.0) as u32;
         return (is_known && angles.len() <= 1 && !said("sweep left right")).then_some(Deed::of(Thing::Servo { opens: servo, angle }, act));
     }
-    if let Some(name) = named(SWITCHED) {
-        let is_known = knows(&[SWITCHED, OF_A_MACHINE, ON, OFF, BOTH, if is_a_relay { "closed switch contact" } else { "" }]);
+    // "Spin the motor slowly when it is bright": that takes a driver, for a relay knows only on and off.
+    const TURNING: &str = "motor motors fan fans wheel wheels propeller";
+    if said(TURNING) && (said(SLOW) || said("full half")) && !is_off && !is_a_relay {
+        let percent = if said(SLOW) { 35 } else if said("half") { 50 } else { 100 };
+        let is_known = knows(&[TURNING, ON, SLOW, "full half speed max maximum dc small little cooling robot car at"]);
+        return is_known.then_some(Deed::of(Thing::Speed { is_a_fan: said("fan fans"), percent }, Act::On));
+    }
+    // "Turn on the fan with a relay" is about the fan, for every machine here hangs on one.
+    let machines: BTreeSet<&String> = words.iter().filter(|word| is_in(word, SWITCHED) && !(is_in(word, "relay") && words.iter().any(|other| other != *word && is_in(other, SWITCHED)))).collect();
+    if let Some(name) = machines.first().map(|name| name.to_string()) {
+        let is_known = knows(&[SWITCHED, OF_A_MACHINE, ON, OFF, BOTH, COLOR, "pulse pulses", if is_a_relay { "closed switch contact" } else { "" }]);
         // "Lock the door" is the opposite of what the current does, and two machines are two wishes.
         let is_plain = name != "lock" || said("open opens unlock on off");
-        let one = words.iter().filter(|word| is_in(word, SWITCHED)).collect::<BTreeSet<_>>().len() == 1;
+        let one = machines.len() == 1;
+        // In the program it has a plain name: a coffee maker is a machine.
+        let name = match name.as_str() {
+            "heating" => "heater".to_string(),
+            "maker" | "kettle" | "oven" | "aircon" | "appliance" => "machine".to_string(),
+            "wheel" | "wheels" | "propeller" => "motor".to_string(),
+            "pumps" | "fans" | "motors" | "relays" | "heaters" | "valves" => name.trim_end_matches('s').to_string(),
+            _ => name,
+        };
         return (is_known && is_plain && one).then_some(Deed::of(Thing::Switched(name), act));
+    }
+    // "Flash the warning light": a warning sounds, and this one shines.
+    if said(BLINK) && named(LIGHT).is_some() && !is_off && knows(&[BLINK, LIGHT, COLOR, A_LIGHT, QUICK, SLOW, ON]) {
+        return Some(blink_of(words));
+    }
+    // "Send an alert if the door opens", "print a warning": those are words, and nothing sounds.
+    if said("send sends print prints message notify text push show shows write writes") && said("alert alerts warning alarm") && !said("buzzer speaker siren beep") {
+        return deed_without_a_switch(words);
     }
     if said(SOUNDS) {
         // "Turn the buzzer off after 10 seconds": until then it sounds, and `wish_in` makes that of it.
         let is_ended = is_off && said("off stop stops");
-        let is_known = knows(&[SOUNDS, ON, HOW_IT_SOUNDS, if is_ended { "off stop stops" } else { "" }]);
+        let is_known = knows(&[SOUNDS, ON, HOW_IT_SOUNDS, "effect effects", if is_ended { "off stop stops" } else { "" }]);
         return (is_known && is_off == is_ended).then_some(Deed::of(Thing::Buzzer, if is_ended { Act::Off } else { Act::Once }));
     }
     if said(BLINK) {
-        return (knows(&[BLINK, LIGHT, COLOR, A_LIGHT, QUICK, ON]) && !is_off).then(|| blink_of(words));
+        return (knows(&[BLINK, LIGHT, COLOR, A_LIGHT, QUICK, SLOW, ON]) && !is_off).then(|| blink_of(words));
     }
     if named(LIGHT).is_some() {
+        // "Turn the light red" is what it shall become, and "the red light" is one that is red.
+        let last_light = words.iter().rposition(|word| is_in(word, LIGHT));
+        let first_color = words.iter().position(|word| is_in(word, COLOR));
+        if first_color > last_light && !is_off {
+            const TURNS: &str = "turn turns go goes change changes switch become becomes shine shines glow glows light lights color colors";
+            let at = pieces().color.iter().position(|color| is_said(&color.ways, words))?;
+            let is_known = knows(&[LIGHT, COLOR, A_LIGHT, IN_A_HOUSE, TURNS, "all"]);
+            return is_known.then_some(Deed::of(Thing::Color { at }, Act::On));
+        }
         if said(IN_A_HOUSE) {
             return knows(&[LIGHT, IN_A_HOUSE, ON, OFF, BOTH]).then_some(Deed::of(Thing::Switched("lamp".into()), act));
         }
         let is_own = said(COLOR) || said("external own");
         return knows(&[LIGHT, COLOR, A_LIGHT, ON, OFF, BOTH]).then_some(Deed::of(Thing::Light { is_own }, act));
     }
-    if let Some(opens) = named(SWINGS).filter(|_| said("open opens close closes")) {
-        return knows(&[SWINGS, "open opens close closes"]).then_some(Deed::of(Thing::Servo { opens, angle: 90 }, act));
+    if let Some(opens) = named(SWINGS).filter(|_| said("open opens close closes shut shuts")) {
+        return knows(&[SWINGS, "open opens close closes shut shuts"]).then_some(Deed::of(Thing::Servo { opens, angle: 90 }, act));
     }
-    None
+    // "Then glow" is said of a light. And who says "turn on" and not what gets the light of the board.
+    if said("glow glows shine shines") {
+        return knows(&["glow glows shine shines up", ON]).then_some(Deed::of(Thing::Light { is_own: false }, act));
+    }
+    let names_nothing = knows(&["turn turns turning switch switches on off light lights lit up"]) && said("turn turns switch switches light lights lit") && said("on off up");
+    names_nothing.then_some(Deed::of(Thing::Unnamed, act))
 }
 
 fn blink_of(words: &[String]) -> Deed {
-    Deed::of(Thing::Blink { is_own: has(COLOR, words) || has("external own", words), is_quick: has(QUICK, words) }, Act::Once)
+    let pace = if has(QUICK, words) && has(SLOW, words) {
+        Pace::Usual
+    } else if has(QUICK, words) {
+        Pace::Quick
+    } else if has(SLOW, words) {
+        Pace::Slow
+    } else {
+        Pace::Usual
+    };
+    Deed::of(Thing::Blink { is_own: has(COLOR, words) || has("external own", words), pace }, Act::Once)
 }
 
 /// "Beep", "blink" and "print a message": there is nothing to be switched in them.
 fn deed_without_a_switch(words: &[String]) -> Option<Deed> {
     let knows = |lists: &[&str]| words.iter().all(|word| is_in(word, ASK) || lists.iter().any(|list| is_in(word, list)));
     let once = |thing: Thing| Deed::of(thing, Act::Once);
-    if has(SOUNDS, words) {
+    let is_said_in_words = has("send sends print prints message notify text push show shows write writes", words)
+        && has("alert alerts warning warnings alarm", words)
+        && !has("buzzer speaker siren beep", words);
+    if has(SOUNDS, words) && !is_said_in_words {
         return knows(&[SOUNDS, HOW_IT_SOUNDS]).then(|| once(Thing::Buzzer));
     }
     if has(BLINK, words) {
-        return knows(&[BLINK, LIGHT, COLOR, A_LIGHT, QUICK]).then(|| blink_of(words));
+        return knows(&[BLINK, LIGHT, COLOR, A_LIGHT, QUICK, SLOW]).then(|| blink_of(words));
     }
-    // "Send me an alert" goes to a phone, unless it says where.
-    let goes_elsewhere = has("send sends alert notification", words) && !has("computer serial monitor pc laptop", words);
-    (has(PRINTS, words) && knows(&[PRINTS, PRINTED]) && !goes_elsewhere).then(|| once(Thing::Print))
+    // "Send data to the serial port every second": what data, nobody says, and any will do to begin with.
+    let is_any_data = has(ANY_DATA, words) && has("serial port computer console terminal pc laptop", words) && has("send sends write writes log logs", words);
+    // "To my phone": how a message gets there has a note of its own.
+    (has(PRINTS, words) && !has("phone", words) && knows(&[PRINTS, PRINTED, if is_any_data { ANY_DATA } else { "" }])).then(|| once(Thing::Print))
 }
 
 /// One thing to be done, or two that are joined by an "and".
@@ -823,12 +1142,19 @@ fn deeds_in(words: &[String], may_be_a_name: bool) -> Option<Vec<Deed>> {
 }
 
 /// A wish, taken apart.
+#[derive(Default)]
 struct Wish {
     caused: Option<Caused>,
     deeds: Vec<Deed>,
     times: Times,
     /// "At startup": once, before anything else.
     at_the_start: bool,
+    /// "Turn on the red led": it is done once, and stays.
+    is_to_stay: bool,
+    /// An alarm rings as long as the door is open, and a bell once when it opens.
+    is_an_alarm: bool,
+    /// "Flash a status light": how often, nobody says.
+    is_a_blink: bool,
 }
 
 /// Leaves out what is only the other half of a wish: "else turn it off".
@@ -901,10 +1227,10 @@ fn wish_in(question: &str) -> Option<Wish> {
     }
     let mut times = take_times(&mut words)?;
     // "Set an alarm for ten minutes": it rings when they are over, and not all the while.
-    if has("set", &words) && has("alarm timer", &words) && times.lasts.is_some() && times.after.is_none() {
+    if has("set add", &words) && has("alarm timer", &words) && times.lasts.is_some() && times.after.is_none() {
         times.after = times.lasts.take();
     }
-    let whole = |caused: Option<Caused>, deeds: Vec<Deed>, times: Times| Some(Wish { caused, deeds, times, at_the_start: false });
+    let whole = |caused: Option<Caused>, deeds: Vec<Deed>, times: Times| Some(Wish { caused, deeds, times, ..Wish::default() });
     if !at_the_start {
         // "Switch the relay with a button", "beep from a motion sensor".
         for (at, _) in words.iter().enumerate().filter(|(at, word)| *at > 0 && is_in(word, "with by using via from on after")) {
@@ -914,11 +1240,14 @@ fn wish_in(question: &str) -> Option<Wish> {
         }
         // "The motion sensor turns on the relay".
         for (at, _) in words.iter().enumerate().filter(|(at, word)| *at > 0 && is_in(word, "controls control turns turn switches switch triggers trigger activates starts opens makes to then and")) {
-            let from = words[..at].iter().take_while(|word| is_in(word, "how do i can we to use using make set code for a an the please")).count();
+            // "Can you put a button to sound the alarm": what leads to the button says nothing of it.
+            const LEADS: &str = "how do i can we you would will could to use using make set setup code for a an the please put add have want need give me help build create write program \
+                that which some this my connect with take";
+            let from = words[..at].iter().take_while(|word| is_in(word, LEADS)).count();
             // "And" joins two things to be done as well. Only a sensor that is named, or something that is found, stands before it.
             let is_joined = words[at] == "and" || words[at] == "then";
             // "Read the sensor every second and blink": the time belongs to the reading, and two of them are two jobs.
-            if is_joined && (times.every.is_some() || !has("detect detects sense senses check find read wait measure hear listen see", &words[..at])) {
+            if is_joined && (times.every.is_some() || !has("detect detects sense senses check find read measure hear listen see", &words[..at])) {
                 continue;
             }
             let first = if is_joined { without_a_look(&words[from..at]) } else { words[from..at].to_vec() };
@@ -930,6 +1259,10 @@ fn wish_in(question: &str) -> Option<Wish> {
                 }
                 // "Read the light sensor and print it" shows a number, and waits for nothing.
                 if is_joined && deeds.iter().any(|deed| deed.thing == Thing::Print) {
+                    continue;
+                }
+                // "I want the distance to show on the oled": it is what is to be seen there.
+                if deeds.iter().any(|deed| matches!(deed.thing, Thing::Shown { .. })) && text_in(question).is_none() {
                     continue;
                 }
                 return whole(Some(caused), deeds, times);
@@ -951,14 +1284,17 @@ fn wish_in(question: &str) -> Option<Wish> {
             }
         }
         // "Detect motion", "detect a clap": to find it is all that is asked, so the computer is told of it.
-        if words.first().is_some_and(|first| is_in(first, "detect sense notice")) && times == Times::default() {
-            if let Some(caused) = cause_in(&words[1..]) {
-                return whole(Some(caused), vec![Deed::of(Thing::Print, Act::Once)], times);
-            }
+        if let Some(caused) = looked_at(&words).filter(|_| times == Times::default()) {
+            return whole(Some(caused), vec![Deed::of(Thing::Print, Act::Once)], times);
         }
     }
     let deeds = deeds_in(&words, false)?;
-    let is_a_switch = deeds.iter().any(|deed| deed.act != Act::Once);
+    // "Print the time every second" is a clock, and stands among the readings.
+    if deeds.iter().any(|deed| deed.thing == Thing::Stamp) {
+        return None;
+    }
+    // "The relay turns on three times" tells of a fault, and "turn the relay on three times" is a wish.
+    let is_a_switch = deeds.iter().any(|deed| deed.act != Act::Once) && (!deeds.iter().all(runs_in_rounds) || words.first().is_some_and(|first| is_in(first, "the it")));
     // "Turn the led off after 10 seconds": it is on until then.
     if let (Some(after), true) = (times.after, deeds.iter().all(|deed| deed.act == Act::Off)) {
         times.lasts = times.lasts.or(Some(after));
@@ -968,7 +1304,91 @@ fn wish_in(question: &str) -> Option<Wish> {
         return whole(None, deeds, times);
     }
     let has_a_time = times.every.is_some() || times.lasts.is_some() || times.after.is_some() || (times.count.is_some() && !is_a_switch);
-    (has_a_time || at_the_start).then_some(Wish { caused: None, deeds, times, at_the_start })
+    // "Turn on the red led", "switch on the heater": done once, and so it stays. "The relay turns on" tells of something, "how do
+    // i turn on a relay" asks for more than its line, and the light of the board has a note of its own.
+    const SWITCHES: &str = "turn switch start run activate enable power light make set put keep";
+    let begins_so = !words.first().is_some_and(|first| is_in(first, "the it how can could should would will do does")) || has("you", &words);
+    // "A lock that opens with a code" is a whole project.
+    let by_other_means = has("that this by", &words) || (has("with", &words) && !has("relay", &words));
+    let is_an_order = begins_so && has(SWITCHES, &words) && !by_other_means;
+    // "The red light" is a lamp that is red, and "turn the light red" wants a color.
+    let is_a_lamp = has("external own", &words) || words.windows(2).any(|pair| is_in(&pair[0], COLOR) && is_in(&pair[1], LIGHT));
+    let stays = |deed: &Deed| match deed.thing {
+        Thing::Light { is_own } => is_own && (is_a_lamp || deed.pin.is_some()) && deed.act == Act::On,
+        Thing::Switched(_) => deed.act == Act::On,
+        _ => false,
+    };
+    let is_bare = !has_a_time && !at_the_start && times == Times::default();
+    let is_to_stay = is_bare && is_an_order && deeds.iter().all(stays);
+    // "Make a beep with the buzzer", "flash a status light": nobody says when, and the shortest program is meant.
+    let is_one = |is_it: fn(&Thing) -> bool| is_bare && begins_so && matches!(deeds.as_slice(), [deed] if is_it(&deed.thing) && deed.act == Act::Once);
+    // "Noise" and "speaker" alone name something and want nothing yet. An alarm and a door bell are set off by something, and
+    // nobody has said by what.
+    let is_only_a_name = matches!(words.iter().filter(|word| !is_in(word, ASK)).collect::<Vec<_>>().as_slice(), [name] if is_in(name, NAMES_A_SOUND));
+    let wants_a_cause = has("alarm alarms doorbell", &words) && !has("sound sounds noise beep beeps ring rings buzz siren loud tone play buzzer speaker", &words);
+    let is_quieter = has("quiet quieter silent", &words);
+    let is_a_sound = is_one(|thing| matches!(thing, Thing::Buzzer | Thing::Tune | Thing::NextColor { is_random: true }))
+        && !is_only_a_name
+        && !wants_a_cause
+        && !is_quieter;
+    // "Pulse the light" is a light that breathes, unless somebody says that it flashes.
+    let breathes = has("pulse pulses pulsing", &words) && !has("blink blinks blinking flash flashes flashing", &words) && !has(QUICK, &words);
+    // "Flash" alone may be the memory.
+    let is_a_blink = is_one(|thing| matches!(thing, Thing::Blink { .. })) && !breathes && has(LIGHT, &words);
+    // "Short beeps" are more than one.
+    if is_a_sound && has("beeps", &words) {
+        times.count = Some(3);
+    }
+    if is_a_blink {
+        times.every = Some(1000);
+    }
+    let is_whole = has_a_time || at_the_start || is_to_stay || is_a_sound || is_a_blink;
+    is_whole.then_some(Wish { deeds, times, at_the_start: at_the_start || is_a_sound, is_to_stay, is_a_blink, ..Wish::default() })
+}
+
+const NAMES_A_SOUND: &str = "noise warning warnings warn clicking click speaker speakers buzzer buzzers bell horn alert alerts chime chimes piezo beeper alarm";
+
+/// "Detect motion", "monitor the door with a reed switch", "read the button on pin 4", "log every visitor to a file": what is looked
+/// at, where it is so or not. What has a number is read and shown.
+fn looked_at(words: &[String]) -> Option<Caused> {
+    const FINDS: &str = "detect sense notice";
+    const LOOKS: &str = "read check monitor watch listen log record track";
+    // "Read serial data from a sensor": that is a part with a port of its own.
+    if has("serial", words) && has("sensor sensors module device gps bluetooth hc05 modem", words) {
+        return None;
+    }
+    // "Get the text from the serial port": what is typed there comes to the board.
+    if comes_from_the_computer(words) && has("get receive read hear take", words) {
+        let rest: Vec<String> = words.iter().filter(|word| !is_in(word, "get receive read hear take") && !is_in(word, ASK)).cloned().collect();
+        return cause_in(&rest).filter(|caused| caused.cause.name == "typed");
+    }
+    let from = words.iter().take_while(|word| is_in(word, ASK) && !is_in(word, "check")).count();
+    let first = words.get(from)?;
+    if words[..from].iter().any(|word| is_in(word, "how the it that")) {
+        return None;
+    }
+    // "To a file": what came is written there from the Serial tab. And "to the serial monitor" is where it goes anyway.
+    const THERE: &str = "file serial computer console terminal pc laptop monitor";
+    let goes_there = |at: &usize| is_in(&words[*at], "to into in on") && words[at + 1..].iter().all(|word| is_in(word, "the a my") || is_in(word, THERE)) && has(THERE, &words[at + 1..]);
+    let end = (from + 1..words.len()).find(goes_there).unwrap_or(words.len());
+    let rest: Vec<String> = words.get(from + 1..end)?.iter().filter(|word| !is_in(word, "for every each event events")).cloned().collect();
+    let is_so_or_not = |caused: &Caused| {
+        const LOOKED_AT: &str = "door shut motion touch press remote shake tilt flame magnet magnet-gone switch switch-open typed pin-high";
+        is_in(&caused.cause.name, LOOKED_AT)
+    };
+    if is_in(first, FINDS) {
+        cause_in(&rest)
+    } else if is_in(first, LOOKS) && has(LOOKS, words) {
+        cause_in(&rest).filter(is_so_or_not)
+    } else {
+        None
+    }
+}
+
+/// "From the serial monitor", "from my laptop".
+fn comes_from_the_computer(words: &[String]) -> bool {
+    let from_there = words.iter().position(|word| word == "from").and_then(|at| words[at + 1..].iter().find(|word| !is_in(word, "the my a")));
+    from_there.is_some_and(|word| is_in(word, "serial computer console terminal pc laptop monitor"))
 }
 
 /// A thing that is named by what sets it off: "fire alarm", "clap light". What is sold by such a name, a water pump or a
@@ -1031,7 +1451,7 @@ fn wish_with(deeds: Vec<Deed>, cause_words: &[String], held: impl Fn(Caused) -> 
         }
         caused.held_for = times.lasts.take();
     }
-    Some(Wish { caused: Some(caused), deeds, times, at_the_start: false })
+    Some(Wish { caused: Some(caused), deeds, times, ..Wish::default() })
 }
 
 /// A program that is being put together: its lines, its pins, its wires, and what there is to say of it.
@@ -1042,10 +1462,27 @@ struct Draft {
     parts: Vec<String>,
     told: Vec<String>,
     pins: usize,
+    /// There are four spare pins. A fifth part would get the pin of the fourth, and such a program is not given.
+    is_crowded: bool,
     has_a_bus: bool,
     /// The board the wish is for, and the pins that the wish names. Without a board no pin is named.
     board: Option<Board>,
     named: Vec<u8>,
+    /// What is to be written, where the wish says it.
+    text: Option<String>,
+    /// "Send data to the serial port": what data, nobody has said.
+    is_any_data: bool,
+    /// "Send me a text when the door opens": that goes farther than the cable.
+    is_for_a_phone: bool,
+    /// "Log every visitor to a file".
+    is_into_a_file: bool,
+    /// A siren goes up and down, and a high tone is another one than the usual beep.
+    is_a_siren: bool,
+    is_high: bool,
+    /// What sets it off is a line from the computer, and that can be said back.
+    hears_lines: bool,
+    /// The notes that say the rest of it, as rows below the answer.
+    notes: Vec<&'static str>,
 }
 
 impl Draft {
@@ -1065,6 +1502,7 @@ impl Draft {
         while self.pins < 3 && self.is_named(FREE[self.pins]) {
             self.pins += 1;
         }
+        self.is_crowded |= self.pins >= FREE.len();
         self.pins += 1;
         FREE[(self.pins - 1).min(3)].to_string()
     }
@@ -1145,6 +1583,8 @@ struct Lines {
     off: String,
     toggle: String,
     said: String,
+    /// It takes its time, so it is done when something begins and when it ends, and not in every round.
+    is_slow: bool,
 }
 
 /// A number of milliseconds as somebody writes it who wants it to be read: "2 * 60_000" are two minutes.
@@ -1184,18 +1624,23 @@ fn joined(lines: &[String]) -> String {
 
 /// How long a flash is lit, and dark: 200 ms, or as much as fits into the time from one to the next. Four flashes do not
 /// fit into 100 ms.
-fn half_of(is_quick: bool, times: &Times) -> Option<u32> {
-    let usual = if is_quick { 80 } else { 200 };
+fn half_of(pace: Pace, times: &Times) -> Option<u32> {
     let count = times.count.unwrap_or(1);
-    let Some(every) = times.every else { return Some(usual) };
+    let Some(every) = times.every else { return Some(pace.half()) };
     let fits = |half: &u32| 2 * half * count <= every;
-    [usual, 80].into_iter().find(fits).or_else(|| (count == 1 && every >= 20).then_some(every / 2))
+    [pace.half(), 200, 80].into_iter().filter(|half| *half <= pace.half()).find(fits).or_else(|| (count == 1 && every >= 20).then_some(every / 2))
 }
 
 fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) -> Lines {
     let count = times.count;
-    let switch = |name: &str, on: &str, off: &str, said: &str| Lines { on: format!("{name}.{on}();"), off: format!("{name}.{off}();"), toggle: format!("{name}.toggle();"), said: said.to_string() };
-    let once = |line: String, said: &str| Lines { on: line, off: String::new(), toggle: String::new(), said: said.to_string() };
+    let switch = |name: &str, on: &str, off: &str, said: &str| Lines {
+        on: format!("{name}.{on}();"),
+        off: format!("{name}.{off}();"),
+        toggle: format!("{name}.toggle();"),
+        said: said.to_string(),
+        is_slow: false,
+    };
+    let once = |line: String, said: &str| Lines { on: line, off: String::new(), toggle: String::new(), said: said.to_string(), is_slow: false };
     let repeated = |body: &str, times: u32| if times == 1 { body.to_string() } else { format!("for _ in 0..{times} {{\n{}}}", moved_in(body, 1)) };
     let is_off = deed.act == Act::Off;
     match &deed.thing {
@@ -1207,7 +1652,7 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
             draft.take_at("let mut lamp = Light::at({1});", "LED", "LED", false, &[], deed.pin);
             switch("lamp", "on", "off", if is_off { "the LED goes off" } else { "the LED goes on" })
         }
-        Thing::Blink { is_own, is_quick } => {
+        Thing::Blink { is_own, pace } => {
             let light = if *is_own {
                 draft.take_at("let mut lamp = Light::at({1});", "LED", "LED", false, &[], deed.pin);
                 "lamp"
@@ -1215,7 +1660,7 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
                 draft.say("The light is the one on the board.");
                 "board.led"
             };
-            let half = half_of(*is_quick, times).unwrap_or(200);
+            let half = half_of(*pace, times).unwrap_or(200);
             let flash = format!("{light}.on();\nwait_ms({half});\n{light}.off();\nwait_ms({half});");
             // "Blink for 5 seconds" is as many flashes as go into them.
             let flashes = count.or(times.lasts.map(|lasts| (lasts / (2 * half)).max(1))).unwrap_or(1);
@@ -1223,6 +1668,14 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
         }
         Thing::Buzzer => {
             draft.take_at("let mut buzzer = Buzzer::new({1});", "buzzer", "buzzer", false, &[], deed.pin);
+            if draft.is_a_siren {
+                const SIREN: &str = "for hertz in (600..1400).step_by(20).chain((600..1400).rev().step_by(20)) {\n    buzzer.tone(hertz, 10);  // up, and down again\n}";
+                let times_round = count.or(times.lasts.map(|lasts| (lasts / 800).max(1))).unwrap_or(1);
+                return once(repeated(SIREN, times_round), "the siren sounds");
+            }
+            if draft.is_high && count.unwrap_or(1) == 1 && times.lasts.is_none() {
+                return once("buzzer.tone(4000, 500);  // how high in hertz, and for how many milliseconds".into(), "it beeps");
+            }
             let beep = match (count.unwrap_or(1), times.lasts) {
                 (1, Some(lasts)) => format!("buzzer.tone(2000, {lasts});  // how high, and for how many milliseconds"),
                 (1, None) => "buzzer.beep();".to_string(),
@@ -1242,7 +1695,72 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
             let runs = if is_in(name, "relay bulb lamp heater lock magnet electromagnet radio outlet socket") { ("goes on", "goes off") } else { ("runs", "stops") };
             switch(name, "high", "low", &format!("the {name} {}", if is_off { runs.1 } else { runs.0 }))
         }
-        Thing::Pin => {
+        Thing::Color { at } => {
+            let color = &pieces().color[*at];
+            draft.say("The light is the one on the board. Where it has no colors, it only goes on.");
+            Lines {
+                on: format!("board.led.color({}, {}, {});  // red, green, blue", color.red, color.green, color.blue),
+                off: "board.led.off();".into(),
+                toggle: String::new(),
+                said: if is_off { "the light goes off".into() } else { format!("the light turns {}", color.name) },
+                is_slow: false,
+            }
+        }
+        Thing::NextColor { is_random } => {
+            draft.say("The light is the one on the board. Where it has no colors, it only goes on.");
+            if *is_random {
+                let any = "board.led.color(random(256) as u8, random(256) as u8, random(256) as u8);  // red, green, blue, each from 0 to 255";
+                return once(any.into(), "the light takes any color");
+            }
+            const ROW: &str = "const COLORS: [(u8, u8, u8); 4] = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 200, 0)];  // red, green, blue, yellow\nlet mut next = 0;";
+            draft.setup.push(ROW.into());
+            once("let (red, green, blue) = COLORS[next];\nboard.led.color(red, green, blue);\nnext = (next + 1) % COLORS.len();  // behind the last comes the first".into(), "the light takes its next color")
+        }
+        Thing::Speed { is_a_fan, percent } => {
+            let name = if *is_a_fan { "fan" } else { "motor" };
+            draft.take(&format!("let mut {name} = Motor::new({{1}}, {{2}});"), "L298N", "driver", false);
+            draft.say("Below 30 or so a small motor often only hums. If it turns the wrong way, swap its two wires.");
+            let how = match percent {
+                ..=35 => "slowly",
+                36..=60 => "at half speed",
+                _ => "at full speed",
+            };
+            Lines {
+                on: format!("{name}.speed({percent});  // from -100 to 100"),
+                off: format!("{name}.stop();"),
+                toggle: String::new(),
+                said: format!("the {name} runs {how}"),
+                is_slow: false,
+            }
+        }
+        Thing::Stamp => {
+            draft.say("The time is counted from the start of the board. For the time of day it needs a clock: a DS3231, or the network.");
+            let what = if what_it_was.is_empty() { "now" } else { what_it_was };
+            once(format!("println!(\"{{}} s after the start: {what}\", milsec() / 1000);"), "it writes the time down")
+        }
+        Thing::Dim { is_own, is_more } => {
+            let light = if *is_own {
+                draft.take_at("let mut lamp = Light::at({1});", "LED", "LED", false, &[], deed.pin);
+                "lamp"
+            } else {
+                draft.say("The light is the one on the board.");
+                "board.led"
+            };
+            let (now, else_so) = if *is_more { (100, 15) } else { (15, 100) };
+            let name = if *is_own { "the LED" } else { "the light" };
+            Lines {
+                on: format!("{light}.brightness({now});  // from 0 to 100"),
+                off: format!("{light}.brightness({else_so});"),
+                toggle: String::new(),
+                said: format!("{name} is {}", if *is_more { "brighter" } else { "dimmer" }),
+                is_slow: false,
+            }
+        }
+        Thing::Unnamed => {
+            draft.say("What is to go on you did not say, so the light of the board stands in for it.");
+            switch("board.led", "on", "off", if is_off { "the light goes off" } else { "the light goes on" })
+        }
+        Thing::Pin { .. } => {
             draft.take_at("let mut output = board.output({1});", "", "", false, &[], deed.pin);
             draft.say("A pin gives 3.3 volts and a few milliamps: enough for an LED with its resistor, and too little for a motor or the coil of a relay.");
             switch("output", "high", "low", if is_off { "the pin goes low" } else { "the pin goes high" })
@@ -1256,17 +1774,104 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
             });
             let said = match (opens.starts_with("servo"), is_off) {
                 (true, _) => "the servo turns".to_string(),
-                (false, true) => format!("the {opens} shuts"),
-                (false, false) => format!("the {opens} opens"),
+                (false, is_shut) => {
+                    let verb = if is_shut { "shut" } else { "open" };
+                    format!("the {opens} {verb}{}", if opens.ends_with('s') { "" } else { "s" })
+                }
             };
-            Lines { on: format!("servo.turn_to({angle}, 500);"), off: "servo.turn_to(0, 500);".into(), toggle: String::new(), said }
+            Lines { on: format!("servo.turn_to({angle}, 500);"), off: "servo.turn_to(0, 500);".into(), toggle: String::new(), said, is_slow: false }
         }
         Thing::Restart => {
             draft.say("The program begins again at its first line, and what was in its variables is lost.");
             once("restart();".into(), "the board restarts")
         }
-        Thing::Print => once(format!("println!(\"{}\");", if what_it_was.is_empty() { "hello" } else { what_it_was }), "it tells the computer"),
+        Thing::Print if draft.is_any_data && draft.text.is_none() && what_it_was.is_empty() => {
+            draft.say("What data you did not say: put your own value in the place of milsec, which counts the time since the start.");
+            once("println!(\"{} ms since the start\", milsec());".into(), "it tells the computer")
+        }
+        Thing::Print if draft.hears_lines => once("println!(\"you typed {}\", line);".into(), "the board says it back"),
+        Thing::Print => {
+            if draft.is_for_a_phone {
+                draft.say("This tells the computer. To reach a phone the board needs Wi-Fi and a service in between: the note below says how.");
+                draft.notes.push("phone-message");
+            }
+            if draft.is_into_a_file {
+                let file = pieces().place.iter().find(|place| place.name == "into a file");
+                draft.say(file.map_or("", |place| place.told.as_str()));
+            }
+            let text = draft.text.clone().unwrap_or_else(|| if what_it_was.is_empty() { "hello".into() } else { what_it_was.into() });
+            once(format!("println!(\"{text}\");"), "it tells the computer")
+        }
+        Thing::Fade { is_own } => {
+            let light = if *is_own {
+                draft.take_at("let mut lamp = Light::at({1});", "LED", "LED", false, &[], deed.pin);
+                "lamp"
+            } else {
+                draft.say("The light is the one on the board.");
+                "board.led"
+            };
+            draft.say("A step every 15 ms makes one second and a half from dark to bright. A larger number is slower.");
+            let steps = |range: &str, share: &str| format!("for step in {range} {{\n    {light}.brightness({share});\n    wait_ms(15);\n}}");
+            let name = if *is_own { "the LED" } else { "the light" };
+            Lines {
+                on: steps("0..=100", "step"),
+                off: steps("(0..=100).rev()", "step"),
+                toggle: format!("is_on = !is_on;\n{}", steps("0..=100", "if is_on { step } else { 100 - step }")),
+                said: format!("{name} fades {}", if is_off { "out" } else { "in" }),
+                is_slow: true,
+            }
+        }
+        Thing::Shown { place } => {
+            let place = &pieces().place[*place];
+            draft.take(&place.setup, &place.part, &place.short, place.bus);
+            draft.say(&place.told);
+            // A line of an LCD has 16 letters.
+            let of_itself = if what_it_was.is_empty() { "hello" } else { what_it_was };
+            let text = draft.text.clone().unwrap_or_else(|| if of_itself.len() <= 16 { of_itself.into() } else { "WARNING".into() });
+            Lines {
+                on: format!("screen.go_to(0, 0);\nscreen.print(\"{text}\");"),
+                off: "screen.clear();".into(),
+                toggle: String::new(),
+                said: format!("it says so {}", place.name),
+                is_slow: true,
+            }
+        }
     }
+}
+
+/// The number at which it has ended: the limit, moved by the gap. "Above 10" with a gap of 50 would end below -40, and no reading is
+/// less than nothing, so for a small limit it is the half of it.
+fn back_of(limit: i32, gap: i32) -> i32 {
+    if gap < 0 && limit > 0 && limit + gap <= 0 { (limit / 2).max(1) } else { limit + gap }
+}
+
+/// Two waits in a row are one: what a flash waits at its end, and the rest until the next.
+fn waits_joined(code: &str) -> String {
+    let waited = |line: &str| line.trim_start().strip_prefix("wait_ms(")?.strip_suffix(");")?.replace('_', "").parse::<u32>().ok();
+    let set_in = |line: &str| line.len() - line.trim_start().len();
+    let mut lines: Vec<String> = Vec::new();
+    for line in code.lines() {
+        // A whole minute stays one: "60_200" helps nobody.
+        let both = lines.last().filter(|last| set_in(last) == set_in(line)).and_then(|last| Some(waited(last)? + waited(line)?)).filter(|both| *both < 10_000);
+        match both {
+            Some(both) => {
+                lines.pop();
+                lines.push(format!("{}{}", " ".repeat(set_in(line)), wait(both)));
+            }
+            None => lines.push(line.to_string()),
+        }
+    }
+    lines.join("\n")
+}
+
+/// The setup of a cause where nothing is put into its last value any more: what waits for a change, and then goes on.
+fn as_it_stood(setup: &str) -> String {
+    setup.replace("let mut last = ", "let last = ")
+}
+
+/// "If let Some(line) = heard()", where nobody looks at the line.
+fn without_the_line(test: &str) -> String {
+    test.replace("Some(line)", "Some(_)")
 }
 
 /// The two halves of a title: "When it is dark, the pump runs".
@@ -1283,35 +1888,57 @@ struct Made {
     lesson: &'static str,
 }
 
+/// What goes on and off, and so can do it several times.
+fn runs_in_rounds(deed: &Deed) -> bool {
+    let is_so = matches!(deed.thing, Thing::Switched(_) | Thing::Light { .. } | Thing::Servo { .. } | Thing::Pin { .. } | Thing::Speed { .. } | Thing::Color { .. });
+    is_so && deed.act == Act::On
+}
+
 fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
-    let Wish { caused, deeds, times, at_the_start } = wish;
+    let Wish { caused, deeds, times, at_the_start, is_to_stay, is_an_alarm, is_a_blink } = wish;
     let acts_only = deeds.iter().all(|deed| deed.act == Act::Once);
     let is_off = deeds.iter().any(|deed| deed.act == Act::Off);
     let is_mixed = !acts_only && deeds.iter().any(|deed| deed.act == Act::Once);
     // "Print for 5 seconds" means something else, and so does a fan that runs for a while and beeps.
-    let is_timeless = is_mixed || deeds.iter().any(|deed| matches!(deed.thing, Thing::Print | Thing::Tune | Thing::Restart));
+    let is_timeless = is_mixed || deeds.iter().any(|deed| matches!(deed.thing, Thing::Print | Thing::Tune | Thing::Restart | Thing::Stamp | Thing::NextColor { .. }));
     // "Three times daily" says how often, and a fan that runs three times is no fan that runs.
-    let is_counted_in_vain = times.count.is_some() && !acts_only;
+    // "Pulse the relay three times": on and off again, as often as that.
+    let rounds = times.count.filter(|count| caused.is_none() && times.after.is_none() && (2..=50).contains(count) && deeds.iter().all(runs_in_rounds) && deeds.len() == 1);
+    let is_one_each = deeds.iter().any(|deed| matches!(deed.thing, Thing::Stamp | Thing::NextColor { .. }));
+    let is_counted_in_vain = times.count.is_some() && (!acts_only || is_one_each) && rounds.is_none();
     // "Stop the buzzer when": it is over by itself, and there is nothing to be stopped.
     let is_silent = deeds.iter().any(|deed| deed.thing == Thing::Buzzer && deed.act == Act::Off)
         // "The trigger pin of a sonar": a pin without its number is one of the sensor.
-        || (caused.is_some() && deeds.iter().any(|deed| deed.thing == Thing::Pin && deed.pin.is_none()));
+        || (caused.is_some() && deeds.iter().any(|deed| deed.thing == Thing::Pin { is_output: false } && deed.pin.is_none()));
     // What the flashes take of the time from one to the next. In ten seconds it makes no difference any more.
-    let is_quick = deeds.iter().find_map(|deed| if let Thing::Blink { is_quick, .. } = deed.thing { Some(is_quick) } else { None });
-    let taken = match is_quick {
-        Some(is_quick) => 2 * half_of(is_quick, times)? * times.count.unwrap_or(1),
+    let pace = deeds.iter().find_map(|deed| if let Thing::Blink { pace, .. } = deed.thing { Some(pace) } else { None });
+    let taken = match pace {
+        Some(pace) => 2 * half_of(pace, times)? * times.count.unwrap_or(1),
         None => 0,
     };
     let rest = |every: u32| if every < 10_000 { every.saturating_sub(taken) } else { every };
+    // "A strobe light" goes on and off without a rest.
+    let is_a_strobe = *is_a_blink && taken < 300;
+    if *is_a_blink && !is_a_strobe {
+        draft.say("How often you did not say: once a second stands here.");
+    }
     // "Seven times, 40 ms on" is half of a rhythm, and the coach asks for the other half.
     let is_half_a_rhythm = times.count.is_some() && times.lasts.is_some() && acts_only;
-    if (is_off && deeds.len() > 1) || (times.lasts.is_some() && is_timeless) || is_counted_in_vain || is_silent || is_half_a_rhythm {
+    // What takes its time has no rhythm beside it, and nothing else that is done meanwhile.
+    let takes_time = deeds.iter().any(|deed| matches!(deed.thing, Thing::Fade { .. } | Thing::Shown { .. }));
+    let is_too_much = takes_time && (times.every.is_some() || times.count.is_some() || deeds.len() > 1);
+    if (is_off && deeds.len() > 1) || (times.lasts.is_some() && is_timeless) || is_counted_in_vain || is_silent || is_half_a_rhythm || is_too_much {
         return None;
     }
     let numbers = caused.as_ref().map(|caused| {
         let limit = caused.limit.unwrap_or(caused.cause.limit);
-        (limit, limit + caused.cause.gap, caused.upper.unwrap_or_default())
+        (limit, back_of(limit, caused.cause.gap), caused.upper.unwrap_or_default())
     });
+    // A reading is never less than nothing, only degrees are. "Above 0" is no limit for it.
+    let is_no_limit = caused.as_ref().is_some_and(|caused| !caused.cause.units.contains("degrees")) && numbers.is_some_and(|(_, back, _)| back < 0);
+    if is_no_limit {
+        return None;
+    }
     let filled = |piece: &str| {
         let (limit, back, high) = numbers.unwrap_or_default();
         let thing = caused.as_ref().map_or("", |caused| caused.thing.as_str());
@@ -1322,7 +1949,11 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         caused.held_for.map_or(said.clone(), |length| format!("{said} for {}", as_said(length)))
     };
     let said_of_it = caused.as_ref().map(said).unwrap_or_default();
+    // A bell rings once when the door opens. An alarm goes on as long as it is open, and so does whatever is said of an open door.
+    let is_a_bell = deeds.iter().all(|deed| matches!(deed.thing, Thing::Buzzer | Thing::Tune)) && !is_an_alarm && times.every.is_none() && times.count.is_none();
+    let rings_once = is_a_bell && caused.as_ref().is_some_and(|caused| caused.is_a_moment && caused.held_for.is_none());
     if let Some(caused) = caused {
+        draft.hears_lines = caused.cause.name == "typed";
         let seen = caused.seen();
         draft.take_at(&seen.setup, &seen.part, &seen.short, caused.cause.bus, &[], caused.pin);
         if seen.test == caused.cause.test {
@@ -1333,9 +1964,20 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
     let on = joined(&lines.iter().map(|line| line.on.clone()).collect::<Vec<_>>());
     let off = joined(&lines.iter().map(|line| line.off.clone()).collect::<Vec<_>>());
     let does = lines.iter().map(|line| line.said.as_str()).collect::<Vec<_>>().join(", and ");
-    // What a press switches on, the next press switches off.
-    let is_a_toggle = caused.as_ref().is_some_and(|caused| caused.cause.kind == Kind::Moment) && times.lasts.is_none() && !is_off;
-    let does = if is_a_toggle { does.replace(" goes on", " goes on or off").replace(" runs", " starts or stops") } else { does };
+    // What a press switches on, the next press switches off. And "toggle the relay when the pin is high" changes it once each time.
+    // But dark comes and goes, and so does a switch: "toggle the relay when it is dark" is one that is on for as long as it is dark.
+    let is_of_a_moment = caused.as_ref().is_some_and(|caused| caused.cause.kind == Kind::Moment);
+    let comes_and_goes = caused.as_ref().is_some_and(|caused| caused.cause.kind == Kind::Level || caused.cause.name.starts_with("switch"));
+    // A knob changes many times while a hand is on it, so it is no switch: what it sets off goes on for a second.
+    let is_touched = caused.as_ref().is_some_and(|caused| caused.cause.name.ends_with("-changes") || caused.cause.name == "knob-moves");
+    let is_a_change = caused.is_some() && !is_of_a_moment && !comes_and_goes && deeds.iter().any(|deed| deed.act == Act::Toggle) && lines.iter().all(|line| !line.toggle.is_empty());
+    let is_a_toggle = is_a_change || (is_of_a_moment && times.lasts.is_none() && !is_off && !is_touched);
+    let does = if is_a_toggle {
+        does.replace(" goes on", " goes on or off").replace(" goes high", " changes").replace(" runs", " starts or stops").replace(" fades in", " fades in or out")
+    } else {
+        does
+    };
+    let is_slow = lines.iter().any(|line| line.is_slow);
     // Something that is over by itself has its length in its own lines.
     let then_off = |length: u32| if acts_only { on.clone() } else { joined(&[on.clone(), wait(length), off.clone()]) };
     let looped = |body: &str| format!("loop {{\n{}}}", moved_in(body, 1));
@@ -1347,6 +1989,11 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         lines
     };
     let counted = times.count.filter(|_| acts_only).map(|count| format!(" {count} times").replace(" 1 times", " once")).unwrap_or_default();
+    if is_a_strobe {
+        let mut code = setup("", draft);
+        code.push(looped(&on));
+        return Some(Made { title: format!("{} fast", capital(&does)), voice: "wish-time", code: code.join("\n"), lesson: "time-and-printing" });
+    }
     let Some(Caused { cause, upper, held_for, .. }) = caused else {
         // "The fan every 20 minutes" does not say for how long, and nobody means the half of the time.
         let is_a_run = deeds.iter().any(|deed| deed.act == Act::On);
@@ -1356,6 +2003,20 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         }
         if is_off {
             return None;
+        }
+        if let Some(count) = rounds {
+            let length = times.lasts.unwrap_or(1000);
+            if times.lasts.is_none() {
+                draft.say("For how long each time you did not say: 1 second stands here.");
+            }
+            let round = format!("for _ in 0..{count} {{\n{}}}", moved_in(&joined(&[on.clone(), wait(length), off.clone(), wait(length)]), 1));
+            let (body, title) = match times.every {
+                Some(every) => (looped(&joined(&[round, wait(every)])), format!("Every {}, {does} {count} times", as_said(every)).replace("Every 1 ", "Every ")),
+                None => (round, format!("{} {count} times", capital(&does))),
+            };
+            let mut code = setup("", draft);
+            code.push(body);
+            return Some(Made { title, voice: "wish-time", code: code.join("\n"), lesson: "time-and-printing" });
         }
         // It begins again by itself behind each restart, so there is nothing to go round.
         if deeds.iter().any(|deed| deed.thing == Thing::Restart) {
@@ -1378,6 +2039,7 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
             (None, None, Some(lasts)) => (then_off(lasts), format!("{} for {}", capital(&does), as_said(lasts))),
             (None, Some(after), Some(lasts)) => (joined(&[wait(after), then_off(lasts)]), format!("After {}, {does} for {}", as_said(after), as_said(lasts))),
             (None, Some(after), None) => (joined(&[wait(after), on.clone()]), format!("After {}, {does}{counted}", as_said(after))),
+            (None, None, None) if *is_to_stay => (on.clone(), capital(&does)),
             (None, None, None) if *at_the_start => (on.clone(), format!("At the start, {does}{counted}")),
             (None, None, None) if times.count.is_some() => (on.clone(), format!("{}{counted}", capital(&does))),
             _ => return None,
@@ -1385,7 +2047,8 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         let title = title.replace("Every 1 ", "Every ");
         let mut code = setup("", draft);
         code.push(body);
-        return Some(Made { title, voice: "wish-time", code: code.join("\n"), lesson: "time-and-printing" });
+        let (voice, lesson) = if *is_to_stay { ("wish-set", "pins-by-number") } else { ("wish-time", "time-and-printing") };
+        return Some(Made { title, voice, code: code.join("\n"), lesson });
     };
     // "Beep every 2 seconds while the door is open" is a rhythm. "Every hour when it is dark" is two wishes.
     let has_a_rhythm = times.every.is_some() && acts_only && cause.kind != Kind::Moment;
@@ -1398,6 +2061,9 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
     let kind = if upper.is_some() { Kind::State } else { cause.kind };
     let test_of_it = caused.as_ref().map(|caused| caused.seen().test).unwrap_or_default();
     let mut test = filled(if upper.is_some() { &cause.within } else { &test_of_it });
+    if !deeds.iter().any(|deed| deed.thing == Thing::Print) {
+        test = without_the_line(&test);
+    }
     let (over, mut read) = (filled(&cause.over), cause.read.clone());
     let mut before = String::new();
     if let Some(length) = held_for {
@@ -1406,7 +2072,8 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         test = format!("milsec() - since > {}", counted_out(*length));
     }
     // While it is so, a beep comes again and again. A line to the computer, or a beep that is counted, comes once.
-    let comes_again = has_a_rhythm || (acts_only && times.count.is_none() && !deeds.iter().any(|deed| matches!(deed.thing, Thing::Print | Thing::Restart)));
+    let is_told_once = rings_once || deeds.iter().any(|deed| matches!(deed.thing, Thing::Print | Thing::Restart | Thing::Stamp | Thing::NextColor { .. }));
+    let comes_again = has_a_rhythm || (acts_only && times.count.is_none() && !is_told_once);
     let choice = match kind {
         Kind::Moment => {
             let body = if let Some(lasts) = times.lasts {
@@ -1416,15 +2083,51 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
             } else if is_off {
                 before = on.clone();
                 off.clone()
-            } else if lines.iter().any(|line| line.toggle.is_empty() && !line.off.is_empty()) {
+            } else if is_touched {
+                draft.say("It goes on for a second each time: change the 1000 for another while.");
                 then_off(1000)
+            } else if deeds.iter().any(|deed| matches!(deed.thing, Thing::Color { .. } | Thing::Dim { .. })) {
+                // It has turned red, and red it stays.
+                on.clone()
+            } else if lines.iter().any(|line| line.toggle.is_empty() && !line.off.is_empty()) {
+                then_off(if takes_time { 3000 } else { 1000 })
             } else {
+                if is_slow {
+                    before = "let mut is_on = false;".into();
+                }
                 draft.say("The first time switches it on, and the next time off.");
                 joined(&lines.iter().map(|line| if line.toggle.is_empty() { line.on.clone() } else { line.toggle.clone() }).collect::<Vec<_>>())
             };
             // Behind a restart nothing is done any more.
             let after = if deeds.iter().any(|deed| deed.thing == Thing::Restart) { String::new() } else { cause.after.clone() };
             format!("if {test} {{\n{}}}", moved_in(&joined(&[body, after]), 1))
+        }
+        Kind::State | Kind::Level if is_a_change => {
+            let change = joined(&lines.iter().map(|line| line.toggle.clone()).collect::<Vec<_>>());
+            before = joined(&[before, if is_slow { "let mut is_on = false;".into() } else { String::new() }, "let mut was_so = false;".into()]);
+            if kind == Kind::State {
+                format!("let is_so = {test};\nif is_so && !was_so {{  // it has just begun\n{}}}\nwas_so = is_so;", moved_in(&change, 1))
+            } else {
+                format!("if {test} && !was_so {{  // it has just begun\n{}    was_so = true;\n}} else if {over} {{\n    was_so = false;\n}}", moved_in(&change, 1))
+            }
+        }
+        Kind::State | Kind::Level if is_slow && times.lasts.is_none() => {
+            let (so, else_so) = if is_off { (off.clone(), on.clone()) } else { (on.clone(), off.clone()) };
+            // What goes out when it is so has to be there before.
+            before = joined(&[before, if is_off { on.clone() } else { String::new() }, "let mut was_so = false;".into()]);
+            if kind == Kind::State {
+                format!(
+                    "let is_so = {test};\nif is_so && !was_so {{\n{}}} else if !is_so && was_so {{\n{}}}\nwas_so = is_so;",
+                    moved_in(&so, 1),
+                    moved_in(&else_so, 1)
+                )
+            } else {
+                format!(
+                    "if {test} && !was_so {{\n{}    was_so = true;\n}} else if {over} && was_so {{\n{}    was_so = false;\n}}",
+                    moved_in(&so, 1),
+                    moved_in(&else_so, 1)
+                )
+            }
         }
         Kind::State | Kind::Level if acts_only && comes_again => format!("if {test} {{\n{}}}", moved_in(&on, 1)),
         Kind::State if acts_only => {
@@ -1466,17 +2169,23 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
     code.push(looped(&body));
     let lasts = times.lasts.map(|lasts| format!(" for {}", as_said(lasts))).unwrap_or_default();
     let every = times.every.map(|_| format!(" every {}", as_said(look)).replace("every 1 ", "every ")).unwrap_or_default();
+    // Only what is switched on and off again has two limits to speak of.
+    let has_two_limits = kind == Kind::Level && !comes_again && times.lasts.is_none();
     let voice = match kind {
         Kind::Moment => "wish-moment",
-        Kind::State => "wish-state",
-        Kind::Level => "wish-level",
+        Kind::Level if has_two_limits => "wish-level",
+        Kind::State | Kind::Level => "wish-state",
     };
+    let said_of_it = if rings_once { said_of_it.replace(" is open", " opens").replace(" is shut", " shuts") } else { said_of_it };
     Some(Made { title: format!("When {said_of_it}, {does}{lasts}{counted}{every}"), voice, code: code.join("\n"), lesson: &cause.lesson })
 }
 
-const SHOWS: &str = "show shows display displays print prints read reads reading measure measures see put output log check readings send sends report reports \
-    monitor plot plots draw draws watch update tell stream streams";
-const OF_A_READING: &str = "value values number numbers data sensor sensors live current on to screen of from as at with using over via letters digits";
+const SHOWS: &str = "show shows display displays print prints read reads reading sample samples sampling poll measure measures see put output log check readings send sends report reports \
+    monitor plot plots draw draws watch update tell stream streams write writes sense senses";
+const OF_A_READING: &str = "value values number numbers data sensor sensors live current on to screen of from as at with using over via letters digits pin pins module unit \
+    input inputs both";
+/// With one of these a part that is named by its own name is to be used: "setup a soil moisture sensor", "get the angle from the gyroscope".
+const USES: &str = "get gets setup use uses using try test connect start work works";
 const LARGE: &str = "big large huge bigger larger giant";
 
 /// A reading, the place where it is shown, and how.
@@ -1487,6 +2196,26 @@ struct Shown {
     is_large: bool,
     /// The pin that the wish names for the sensor.
     pin: Option<u8>,
+    /// "Read the sensor once": it does not go round again.
+    is_once: bool,
+    /// "A random number between 1 and 6."
+    range: Option<(u32, u32)>,
+}
+
+/// Takes "between 1 and 6", "from 1 to 6" out of the words.
+fn bounds_in(words: &mut Vec<String>) -> Option<(u32, u32)> {
+    let at = words.windows(3).position(|three| number(&three[0]).is_some() && is_in(&three[1], "and to") && number(&three[2]).is_some())?;
+    let whole = |word: &str| number(word).filter(|value| value.fract() == 0.0 && (0.0..=1_000_000.0).contains(value)).map(|value| value as u32);
+    let (low, high) = (whole(&words[at])?, whole(&words[at + 2])?);
+    let from = at - usize::from(at > 0 && is_in(&words[at - 1], "between from"));
+    words.drain(from..at + 3);
+    (low < high).then_some((low, high))
+}
+
+/// Four digits show no text, and a plotter wants numbers. A GPS module has the serial port of the board for itself.
+fn goes_there(reading: &Reading, place: &Place) -> bool {
+    let has_a_form = !(place.write.contains("{digits}") && reading.digits.is_empty()) && !(place.write.contains("{plot}") && reading.plot.is_empty());
+    has_a_form && !(reading.setup.contains("board.serial(") && place.setup.contains("board.serial("))
 }
 
 /// What is to be read and where it is to be shown, where every word of it is known.
@@ -1499,10 +2228,13 @@ fn reading_in(question: &str) -> Option<Shown> {
         return None;
     }
     let times = take_times(&mut words)?;
-    if times.lasts.is_some() || times.after.is_some() || times.count.is_some() {
+    let is_once = times.count == Some(1);
+    if times.lasts.is_some() || times.after.is_some() || (times.count.is_some() && !is_once) || (is_once && times.every.is_some()) {
         return None;
     }
+    let range = if has("random randomly", &words) { bounds_in(&mut words) } else { None };
     let (words, pin) = pinned::apart(&words)?;
+    let text = text_in(question);
     // "How far can I send" asks for a number, and "show how far the wall is" for a program.
     if words.first().is_some_and(|first| first == "how") && words.get(1).is_some_and(|second| is_in(second, "far long many often big fast come will")) {
         return None;
@@ -1516,10 +2248,25 @@ fn reading_in(question: &str) -> Option<Shown> {
         return None;
     }
     let is_large = has(LARGE, &words);
-    let place = pieces().place.iter().find(|place| is_said(&place.ways, &words) && (place.name != "in the Serial tab" || !has("oled lcd screen plotter plot graph chart curve", &words)));
+    let place = pieces().place.iter().find(|place| is_said(&place.ways, &words) && (place.name != "in the Serial tab" || !has("oled lcd screen plotter plot graph chart curve file csv excel uart", &words)));
+    // To save something is to keep it, and what stands in the Serial tab is gone with the window.
+    const SAVES: &str = "save saves saved store stores record append";
+    let is_a_file = place.is_some_and(|place| place.name == "into a file");
+    if has(SAVES, &words) && !is_a_file {
+        return None;
+    }
     let names_one = |reading: &&Reading| has(&reading.sensors, &words);
+    let is_half_of_it = |reading: &Reading| {
+        let gives_both = reading.name == "the temperature and the humidity" && reading.part == "DHT22";
+        gives_both && has("temperature temp heat", &words) != has("humidity hum", &words)
+    };
+    // "Get the text from the serial port": it comes from there.
+    if comes_from_the_computer(&words) && place.is_some_and(|place| place.name == "in the Serial tab") {
+        return None;
+    }
     let fits = |reading: &&Reading| {
         is_said(&reading.ways, &words)
+            && !is_half_of_it(reading)
             && words.iter().all(|word| {
                 is_in(word, ASK)
                     || is_in(word, SHOWS)
@@ -1527,41 +2274,83 @@ fn reading_in(question: &str) -> Option<Shown> {
                     || is_in(word, LARGE)
                     || belongs(word, &reading.ways, &reading.beside)
                     || is_in(word, &reading.sensors)
-                    || place.is_some_and(|place| belongs(word, &place.ways, &place.beside))
+                    || place.is_some_and(|place| belongs(word, &place.ways, &place.beside) || (!place.part.is_empty() && is_in(word, "connect hook i2c")))
+                    || (is_a_file && is_in(word, SAVES))
+                    // "The number 42" is the text itself.
+                    || (reading.name == "a text" && number(word).is_some() && text.is_some())
+                    || (is_in(word, USES) && has(&reading.sensors, &words))
             })
     };
-    let reading = pieces().reading.iter().filter(fits).find(names_one).or_else(|| pieces().reading.iter().filter(|reading| !reading.by_name).find(fits))?;
+    let reading = pieces().reading.iter().filter(fits).find(names_one).or_else(|| pieces().reading.iter().filter(|reading| !reading.by_name).find(fits));
+    // "Connect the display to the i2c pins", "turn on the screen": what it shall show nobody says, and a word on it proves the wires.
+    let is_a_bare_display = || {
+        const SETS_IT_UP: &str = "connect hook wire turn on start setup use pins i2c to the test try work works module display screen";
+        let place = place.filter(|place| place.name == "on the OLED" || place.name == "on the LCD")?;
+        let is_known = words.iter().all(|word| is_in(word, ASK) || is_in(word, SETS_IT_UP) || belongs(word, &place.ways, &place.beside));
+        let is_a_start = has("connect hook turn start setup test try", &words) && !has("how off", &words);
+        (is_known && is_a_start).then(|| pieces().reading.iter().find(|reading| reading.name == "a text")).flatten()
+    };
+    let reading = reading.or_else(is_a_bare_display)?;
+    // "Print a number on the screen": which one, nobody says, and one that counts shows how it is done.
+    let is_any_number = reading.name == "a text" && text.is_none() && has("number numbers", &words) && place.is_some_and(|place| !place.part.is_empty());
+    let reading = if is_any_number { pieces().reading.iter().find(|reading| reading.name == "a count")? } else { reading };
+    // "Connect the sensor", "show me the sensor pin": which sensor it is has to be said before it has wires.
+    let wants_its_wires = has("connect connects connecting hook wire wires wiring", &words) && place.is_none();
+    if reading.name == "the sensor" && wants_its_wires {
+        return None;
+    }
+    // Who asks how a button is read gets the note about it, and "print the button state" is a wish.
+    // "The number of button presses" wants them counted.
+    if reading.name == "the button" && has("how number numbers count many times data", &words) {
+        return None;
+    }
     // "Temperature" alone is no wish yet. "DHT22 with an oled" is one.
     let is_a_curve = place.is_some_and(|place| place.write.contains("{plot}"));
-    let is_a_wish = has(SHOWS, &words) || is_a_curve || place.is_some_and(|place| !place.part.is_empty()) && names_one(&reading);
+    let has_a_display = place.is_some_and(|place| !place.part.is_empty());
+    let counts_up = reading.name == "the seconds" || reading.name == "a count";
+    let is_a_wish = has(SHOWS, &words) || is_a_curve || (has_a_display && (names_one(&reading) || reading.name == "a text")) || (has(USES, &words) && names_one(&reading))
+        // "Count up by one every second."
+        || (counts_up && has("count counting", &words));
+    // "Print the value" may be the value of a variable. With a sensor, or a place where it goes, it is one that is measured.
+    if reading.name == "the sensor" && !has("sensor sensors", &words) && place.is_none() {
+        return None;
+    }
     // "Show me a timer" asks for something else than a number that counts up on a display.
-    if reading.name == "the seconds" && place.is_none() && !has("up seconds", &words) {
+    if counts_up && place.is_none() && !has("up seconds", &words) {
+        return None;
+    }
+    // "Output a voltage" is the other direction.
+    if reading.name == "the voltage" && has("output outputs", &words) && !has("read reads measure value show print", &words) {
+        return None;
+    }
+    // "Can I use I2C for the display" asks what goes together, and "can I use the display for the temperature" wants it.
+    if has("i2c", &words) && has(USES, &words) && words.first().is_some_and(|first| is_in(first, "can could should must do does may")) {
         return None;
     }
     // "Can it see the sensor" asks whether it answers, and not for its numbers.
     if reading.name == "the sensor" && times.every.is_none() && !has("read reads reading readings print prints show shows display value values data number numbers output log plot graph chart curve send", &words) {
         return None;
     }
+    let is_named = place.is_some();
     let place = place.or_else(|| pieces().place.first())?;
     // To print a text to the computer has a note of its own, and a curve is drawn in the window and on no display.
-    let is_elsewhere = (reading.value.is_empty() && place.part.is_empty()) || (place.write.contains("{plot}") && has("oled lcd tft", &words));
+    let is_elsewhere = (reading.value.is_empty() && !is_named) || (place.write.contains("{plot}") && has("oled lcd tft", &words));
     if is_elsewhere {
         return None;
     }
-    // Four digits show no text, only an OLED has large letters, and a plotter wants numbers.
-    let fits_there = !(place.write.contains("{digits}") && reading.digits.is_empty()) && !(place.write.contains("{plot}") && reading.plot.is_empty());
+    let fits_there = goes_there(reading, place);
     // "Make the text on the screen bigger" may be the text of this window.
     let is_of_the_window = is_large && reading.value.is_empty() && !has("oled lcd display", &words);
     if is_of_the_window {
         return None;
     }
     let is_too_large = is_large && (place.write_big.is_empty() || reading.value.contains(',') || (reading.value.is_empty() && reading.text.is_empty()));
-    let has_its_pin = pin.is_none() || pinned::has_room_for_one(&reading.setup);
-    (is_a_wish && fits_there && !is_too_large && has_its_pin).then_some(Shown { reading, place, times, is_large, pin })
+    let has_its_pin = pin.is_none() || reading.name == "the button" || pinned::has_room_for_one(&reading.setup);
+    (is_a_wish && fits_there && !is_too_large && has_its_pin).then_some(Shown { reading, place, times, is_large, pin, is_once, range })
 }
 
 fn shown_there(shown: &Shown, draft: &mut Draft) -> Made {
-    let Shown { reading, place, times, is_large, pin } = shown;
+    let Shown { reading, place, times, is_large, pin, is_once, range } = shown;
     let write = if place.write.contains("{digits}") && !reading.on_digits.is_empty() {
         &reading.on_digits
     } else if place.name == "on the LCD" && !reading.on_lcd.is_empty() {
@@ -1574,14 +2363,21 @@ fn shown_there(shown: &Shown, draft: &mut Draft) -> Made {
     if write.contains("write!(") && !write.contains("println!(") {
         draft.setup.push("use core::fmt::Write;  // for write!, which puts a number into the text".into());
     }
-    draft.take_at(&reading.setup, &reading.part, &reading.short, reading.bus, &reading.legs, *pin);
+    // A button at a pin that is named is another one than that of the board.
+    let is_a_button = reading.name == "the button" && pin.is_some();
+    if is_a_button {
+        draft.take_at("let mut button = Button::at({1});", "button", "button", false, &[], *pin);
+    } else {
+        draft.take_at(&reading.setup, &reading.part, &reading.short, reading.bus, &reading.legs, *pin);
+        draft.say(&reading.told);
+    }
     draft.take(&place.setup, &place.part, &place.short, place.bus);
-    draft.say(&reading.told);
     draft.say(&place.told);
     // A text that never changes is no value between two commas.
-    let write = if reading.value.is_empty() { write.replace(", {value}", "").replace("{value}", &format!("\"{}\"", reading.text)) } else { write.clone() };
-    let write = write.replace("{text}", &reading.text).replace("{plot}", &reading.plot).replace("{value}", &reading.value).replace("{digits}", &reading.digits);
-    let is_plotted = place.write.contains("{plot}");
+    let text = draft.text.clone().filter(|_| reading.value.is_empty()).unwrap_or_else(|| reading.text.clone());
+    let write = if reading.value.is_empty() { write.replace(", {value}", "").replace("{value}", &format!("\"{text}\"")) } else { write.clone() };
+    let write = write.replace("{text}", &text).replace("{plot}", &reading.plot).replace("{value}", &reading.value).replace("{digits}", &reading.digits);
+    let is_plotted = place.name == "in the plotter";
     let pause = times.every.unwrap_or(if is_plotted { reading.look.min(100) } else { reading.look });
     // Some sensors want their time between two readings.
     let pause = if reading.look >= 2000 { pause.max(reading.look) } else { pause };
@@ -1589,14 +2385,24 @@ fn shown_there(shown: &Shown, draft: &mut Draft) -> Made {
         draft.say(&format!("This sensor wants {} between two readings.", as_said(pause)));
     }
     let mut code = draft.setup.clone();
-    if reading.value.is_empty() {
+    if reading.value.is_empty() && !place.part.is_empty() {
         // It is written once, and stays.
         code.push(write);
+    } else if reading.value.is_empty() {
+        // Whoever opens the Serial tab a moment later sees it as well.
+        code.push(format!("loop {{\n{}}}", moved_in(&joined(&[write, wait(times.every.unwrap_or(1000))]), 1)));
     } else {
-        let (read, own_time) = (reading.read.clone(), reading.look);
+        let (mut read, own_time) = (if is_a_button { reading.read.replace("board.button", "button") } else { reading.read.clone() }, reading.look);
+        if let Some((low, high)) = range {
+            read = format!("let number = {low} + random({});  // from {low} to {high}", high - low + 1);
+        }
         // What counts the seconds counts one when it is over.
         let waits_first = read.contains("continue") || read.starts_with("count +=");
-        let round = if !waits_first {
+        let round = if *is_once {
+            // A sensor that did not answer is asked again in its own time.
+            let first = if read.contains("continue") { wait(own_time) } else { String::new() };
+            [first, read, write, "break;  // once is enough".to_string()]
+        } else if !waits_first {
             [String::new(), read, write, wait(pause)]
         } else if read.contains("continue") && (pause >= 10_000 || (own_time < 500 && pause > own_time)) {
             // One that did not answer is asked again in its own time, and not in an hour.
@@ -1612,19 +2418,55 @@ fn shown_there(shown: &Shown, draft: &mut Draft) -> Made {
 }
 
 /// Whether a note was written for this very wish: one of its own questions gets the same program, with the same numbers,
-/// for they stand in the title. Then the note is the answer, for it explains as well, and what stands in it was looked at by
-/// itself.
-pub(super) fn is_of_the_note(title: &str, note: &Note, board: &Board) -> bool {
-    note.ask.split('|').any(|way| answer(way, board).is_some_and(|own| own.title == title))
+/// for they stand in the title, and its lines work with the same parts. Then the note is the answer, for it explains as well,
+/// and what stands in it was looked at by itself. "Run the pump for 5 seconds" is a question of a note whose lines light a
+/// lamp, and there the program is nearer. Where the program itself sends to the note, the note has the harder half.
+pub(super) fn is_of_the_note(told: &Answer, note: &Note, board: &Board) -> bool {
+    let is_sent_to = told.related.iter().any(|(title, _)| *title == note.title);
+    let has_its_parts = || {
+        let own = works_with(&note.more);
+        works_with(&told.more).is_subset(&own)
+    };
+    (is_sent_to || has_its_parts()) && note.ask.split('|').any(|way| answer(way, board).is_some_and(|own| own.title == told.title))
 }
 
-/// The board that is meant: "beep on my pico" is about the pins of that one, whatever stands at the top of the window.
-fn meant<'a>(question: &str, chosen: &'a Board) -> Option<&'a Board> {
-    let has_pins = |board: &Board| board.can_build() && board.wires().is_some();
-    match pins::named_board(question, chosen) {
-        pins::Named::Known(named) if has_pins(named) => Some(named),
-        _ => Some(chosen).filter(|board| has_pins(board)),
+/// What a program works with, by the words of the library: `Buzzer`, `output`, `heard`. The light of the board and one on a
+/// pin are the same here, and so are the two kinds of a button and of an input.
+fn works_with(code: &str) -> BTreeSet<&str> {
+    const SAME: [(&str, &str); 4] = [("led", "Light"), ("button", "Button"), ("input_pullup", "input"), ("input_pulldown", "input")];
+    let is_of_a_name = |letter: char| letter.is_alphanumeric() || letter == '_';
+    let kinds = code.match_indices("::").map(|(at, _)| code[..at].rsplit(|letter| !is_of_a_name(letter)).next().unwrap_or(""));
+    let kinds = kinds.filter(|name| name.starts_with(|letter: char| letter.is_ascii_uppercase()) && *name != "Every");
+    let of_the_board = code.match_indices("board.").map(|(at, found)| code[at + found.len()..].split(|letter| !is_of_a_name(letter)).next().unwrap_or(""));
+    let hears = code.contains("heard()").then_some("heard");
+    let all = kinds.chain(of_the_board.filter(|name| *name != "pin")).chain(hears);
+    all.map(|name| SAME.iter().find(|(one, _)| *one == name).map_or(name, |(_, same)| *same)).collect()
+}
+
+/// "Build a music box that plays a tune when i open the lid": what it does is the wish, and "a music box" only its name.
+fn without_its_name(question: &str) -> Option<&str> {
+    const TO_MAKE: &str = "make build create design code program write need want have get setup";
+    const DOES: &str = "turns switches beeps blinks flashes lights glows fades opens closes shuts sends plays makes shows displays prints tells counts measures reads waters starts \
+        stops rings sounds goes rotates moves runs detects logs saves warns alerts buzzes pumps toggles dims sweeps spins plots writes says triggers activates";
+    // "A fan that turns on when it is hot": here the name says what turns on, and without it that would be lost.
+    const IS_MORE_THAN_A_NAME: &str = "fan fans pump pumps motor motors servo servos relay relays heater valve buzzer siren countdown timer stopwatch clock";
+    let said = question.to_ascii_lowercase();
+    let (at, length) = [" that ", " which "].iter().find_map(|word| said.find(word).map(|at| (at, word.len())))?;
+    let before: Vec<&str> = said[..at].split_ascii_whitespace().collect();
+    if before.iter().any(|word| is_in(word, IS_MORE_THAN_A_NAME)) {
+        return None;
     }
+    let is_named = before.iter().any(|word| is_in(word, TO_MAKE)) && before.iter().any(|word| is_in(word, "a an my the")) && before.len() <= 10;
+    let rest = question.get(at + length..)?;
+    let does = rest.split_ascii_whitespace().next().is_some_and(|first| is_in(&first.to_ascii_lowercase(), DOES));
+    // "A sign that says open": that is the text, and it is read where texts are.
+    let is_a_text = said[at..].starts_with(" that says ") || said[at..].starts_with(" which says ");
+    (is_named && does && !is_a_text && !before.iter().any(|word| is_in(word, "how why what when if"))).then_some(rest)
+}
+
+/// The board that is meant, where a program can be made for it.
+fn meant<'a>(question: &str, chosen: &'a Board) -> Option<&'a Board> {
+    Some(pins::meant(question, chosen)).filter(|board| board.can_build() && board.wires().is_some())
 }
 
 /// The program for a wish as a whole sketch as well, where it is for the board that is chosen.
@@ -1638,36 +2480,115 @@ pub(super) fn with_practice(question: &str, chosen: &Board) -> Option<Answer> {
 
 /// The program for a wish, with its wires on the board that is meant.
 pub(super) fn answer(question: &str, chosen: &Board) -> Option<Answer> {
+    let question = &*pins::with_names_in_one(question);
+    if no_wish::is_none(question) {
+        return None;
+    }
     let board = meant(question, chosen)?;
+    let understood = |question: &str| {
+        as_it_stands(question, board, chosen)
+            .or_else(|| as_it_stands(without_its_name(question)?, board, chosen))
+            .or_else(|| as_it_stands(&reworded::in_known_words(question)?, board, chosen))
+    };
+    // "Turn on the ligt when the buton is pressed": the keys slipped, and only where nothing else is understood.
+    understood(question).or_else(|| pieces::answer(question)).or_else(|| {
+        let mut found: Vec<Answer> = slips::put_right(question).iter().filter_map(|read| understood(read)).collect();
+        found.dedup_by(|one, other| one.title == other.title);
+        (found.len() == 1).then(|| found.remove(0))
+    })
+}
+
+/// The first of the kinds of wishes that understands the whole sentence, and its program.
+fn put_together(question: &str, words: &[String], board: &Board, draft: &mut Draft) -> Option<Made> {
+    // "Turn on the light when i type on": the word comes before the line that brings it.
+    if let Some(made) = commands::command_in(question).and_then(|command| commands::command_made(&command, draft)) {
+        return Some(made);
+    }
+    if let Some(fade) = Some(question).filter(|_| fades::rises(words)).and_then(fades::fade_in) {
+        return Some(fades::fade_made(&fade, draft));
+    }
+    if let Some(mut wish) = wish_in(question) {
+        pinned::at_home(&mut wish, board);
+        wish.is_an_alarm = has("alarm alarms siren", words);
+        return made(&wish, draft);
+    }
+    if let Some(several) = several::several_in(question) {
+        return Some(several::several_made(&several, draft));
+    }
+    if let Some(both) = both::both_in(question) {
+        return both::both_made(&both, draft);
+    }
+    if let Some(shown) = reading_in(question) {
+        return Some(shown_there(&shown, draft));
+    }
+    if let Some(daily) = hours::daily_in(question) {
+        return hours::daily_made(&daily, draft);
+    }
+    if let Some(awaited) = waits::awaited_in(question) {
+        return Some(waits::wait_made(&awaited, draft));
+    }
+    if let Some(lasting) = waits::lasting_in(question) {
+        return Some(waits::lasting_made(&lasting, draft));
+    }
+    if let Some((input, output)) = follows::follows_in(question) {
+        return Some(follows::follow_made(input, output, draft));
+    }
+    if let Some((fixed, pin)) = follows::fixed_in(question) {
+        return Some(follows::fixed_made(fixed, pin, draft));
+    }
+    if let Some(fade) = fades::fade_in(question) {
+        return Some(fades::fade_made(&fade, draft));
+    }
+    let (caused, place) = counts::counted_in(question)?;
+    Some(counts::count_made(&caused, place, draft))
+}
+
+/// The same for the sentence as it stands, with every word of it understood.
+fn as_it_stands(question: &str, board: &Board, chosen: &Board) -> Option<Answer> {
+    // "Connect the light sensor to pin 34" says nothing of what it shall do. It is tried out.
+    let trial = trials::tried_out(question);
+    let is_a_trial = trial.is_some();
+    let question = trial.as_deref().unwrap_or(question);
     let words = words_in(question);
     let named = pinned::all_in(&words);
-    let mut draft = Draft { board: Some(*board), named: named.clone(), ..Draft::default() };
-    let mut made = match wish_in(question) {
-        Some(mut wish) => {
-            pinned::at_home(&mut wish, board);
-            made(&wish, &mut draft)?
-        }
-        None => {
-            if let Some(shown) = reading_in(question) {
-                shown_there(&shown, &mut draft)
-            } else if let Some((input, output)) = follows::follows_in(question) {
-                follows::follow_made(input, output, &mut draft)
-            } else if let Some(fixed) = follows::fixed_in(question) {
-                follows::fixed_made(fixed, &mut draft)
-            } else {
-                let (caused, place) = counts::counted_in(question)?;
-                counts::count_made(&caused, place, &mut draft)
-            }
-        }
+    const NEAR_BY: &str = "computer serial monitor pc laptop console terminal print prints show shows display oled lcd screen port uart";
+    let mut draft = Draft {
+        board: Some(*board),
+        named: named.clone(),
+        text: text_in(question),
+        is_any_data: has(ANY_DATA, &words),
+        is_for_a_phone: has(TO_A_PHONE, &words) && !has(NEAR_BY, &words),
+        is_into_a_file: has("file files", &words),
+        is_a_siren: has("siren", &words),
+        is_high: has("high", &words) && has("pitch pitched tone", &words),
+        ..Draft::default()
     };
+    let mut made = put_together(question, &words, board, &mut draft)?;
+    made.code = waits_joined(&made.code);
+    if draft.is_crowded {
+        return None;
+    }
+    if is_a_trial {
+        draft.say("It is a short program that shows whether the wires are right.");
+    }
+    let labels = pinned::labels_in(question);
+    // "The knob to A0 and the light sensor to A1": which pins those are, nobody can tell.
+    if labels.len() > 1 {
+        return None;
+    }
+    if let Some(label) = labels.first() {
+        let sentence = match (label.starts_with('A'), board.wires()) {
+            (true, Some(wires)) => format!("{label} is how an Arduino calls its first analog pins. This board counts its pins by numbers: ANALOG is {} here.", wires.analog),
+            _ => format!("{label} is a name from an Arduino, or printed on some boards. This board counts its pins by numbers: put the number in the place of PIN_A."),
+        };
+        draft.say(&sentence);
+    }
     // Whoever names the blue one gets its line, and no word about the other.
     if has("dht11", &words) {
         made.code = made.code.replace("Dht::dht22(", "Dht::dht11(").replace("  // Dht::dht11 for the blue one", "");
     }
-    if board.id != chosen.id {
-        draft.say(&format!("You named the {}: choose it at the top before you build this.", board.name));
-    }
-    let told = told(made, draft, board);
+    let mut told = told(made, draft, board);
+    told.also = pins::with_a_word_on_the_board(&told.also, question, chosen);
     // A pin that is named and that the bus needs as well: two wires on one pin are no answer.
     let is_taken_twice = |pin: &u8| {
         let is_there = |wire: &&wires::Wire| wire.carries == Carries::Signal && crate::boards::pin_number(&wire.to) == Some(*pin);
@@ -1693,7 +2614,8 @@ fn told(made: Made, draft: Draft, board: &Board) -> Answer {
     answer.put = true;
     answer.lesson = Some(made.lesson);
     let cards = draft.parts.iter().filter_map(|name| wires::parts().find(name));
-    answer.related = cards.map(|part| (title_of(part), format!("how do I connect a {}", part.name))).collect();
+    let notes = draft.notes.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone()));
+    answer.related = notes.chain(cards.map(|part| (title_of(part), format!("how do I connect a {}", part.name)))).collect();
     answer
 }
 
@@ -1708,8 +2630,9 @@ fn every_kind() -> Vec<(String, String)> {
     let own = |thing: Thing, act: Act| Deed::of(thing, act);
     let some = |count: u32| Times { count: Some(count), ..Times::default() };
     let lasting = |lasts: u32| Times { lasts: Some(lasts), ..Times::default() };
-    let blink = Thing::Blink { is_own: true, is_quick: true };
-    let kinds: [(&str, Vec<Deed>, Times); 12] = [
+    let blink = Thing::Blink { is_own: true, pace: Pace::Quick };
+    let display = |name: &str| own(Thing::Shown { place: pieces().place.iter().position(|place| place.name == name).unwrap_or(0) }, Act::On);
+    let kinds: [(&str, Vec<Deed>, Times); 22] = [
         ("light", vec![own(Thing::Light { is_own: false }, Act::On)], Times::default()),
         ("no light", vec![own(Thing::Light { is_own: true }, Act::Off)], Times::default()),
         ("pump for a while", vec![own(Thing::Switched("pump".into()), Act::On)], lasting(10_000)),
@@ -1722,11 +2645,21 @@ fn every_kind() -> Vec<(String, String)> {
         ("print", vec![own(Thing::Print, Act::Once)], Times::default()),
         ("restart", vec![own(Thing::Restart, Act::Once)], Times::default()),
         ("fan and beep", vec![own(Thing::Switched("fan".into()), Act::On), own(Thing::Buzzer, Act::Once)], Times::default()),
+        ("relay from one to the other", vec![own(Thing::Switched("relay".into()), Act::Toggle)], Times::default()),
+        ("light that comes slowly", vec![own(Thing::Fade { is_own: true }, Act::On)], Times::default()),
+        ("text on the OLED", vec![display("on the OLED")], Times::default()),
+        ("text on the LCD", vec![display("on the LCD")], Times::default()),
+        ("a color", vec![own(Thing::Color { at: 0 }, Act::On)], Times::default()),
+        ("a dimmer light", vec![own(Thing::Dim { is_own: true, is_more: false }, Act::On)], Times::default()),
+        ("a signal", vec![own(Thing::Pin { is_output: true }, Act::On)], Times::default()),
+        ("the next color", vec![own(Thing::NextColor { is_random: false }, Act::Once)], Times::default()),
+        ("a slow motor", vec![own(Thing::Speed { is_a_fan: false, percent: 35 }, Act::On)], Times::default()),
+        ("the time", vec![own(Thing::Stamp, Act::Once)], Times::default()),
     ];
     for cause in &pieces().cause {
-        let caused = |upper: Option<i32>, held_for: Option<u32>| Some(Caused { cause, limit: None, upper, thing: "door".into(), held_for, pin: None });
+        let caused = |upper: Option<i32>, held_for: Option<u32>| Some(Caused { cause, limit: None, upper, thing: "door".into(), held_for, pin: None, is_a_moment: false });
         let mut put = |name: String, caused: Option<Caused>, deeds: &[Deed], times: Times| {
-            if let Some(made) = made(&Wish { caused, deeds: deeds.to_vec(), times, at_the_start: false }, &mut Draft::default()) {
+            if let Some(made) = made(&Wish { caused, deeds: deeds.to_vec(), times, ..Wish::default() }, &mut Draft::default()) {
                 programs.push((name, made.code));
             }
         };
@@ -1740,15 +2673,21 @@ fn every_kind() -> Vec<(String, String)> {
         if cause.kind == Kind::State {
             put(format!("{} for a while", cause.name), caused(None, Some(10_000)), beep, Times::default());
             put(format!("{} again and again", cause.name), caused(None, None), beep, Times { every: Some(2000), ..Times::default() });
+            put(format!("{} at its beginning", cause.name), caused(None, None).map(|caused| Caused { is_a_moment: true, ..caused }), beep, Times::default());
         }
+    }
+    // A siren and a high tone are said of any buzzer, so one of each is enough.
+    let rings = Wish { deeds: vec![own(Thing::Buzzer, Act::Once)], at_the_start: true, ..Wish::default() };
+    for (name, mut draft) in [("a siren", Draft { is_a_siren: true, ..Draft::default() }), ("a high tone", Draft { is_high: true, ..Draft::default() })] {
+        programs.extend(made(&rings, &mut draft).map(|made| (name.to_string(), made.code)));
     }
     for reading in &pieces().reading {
         for place in &pieces().place {
-            if (place.write.contains("{digits}") && reading.digits.is_empty()) || (place.write.contains("{plot}") && reading.plot.is_empty()) {
+            if !goes_there(reading, place) {
                 continue;
             }
             let name = format!("{} ({}) {}", reading.name, reading.part, place.name);
-            let shown = |is_large: bool| shown_there(&Shown { reading, place, times: Times::default(), is_large, pin: None }, &mut Draft::default()).code;
+            let shown = |is_large: bool| shown_there(&Shown { reading, place, times: Times::default(), is_large, pin: None, is_once: false, range: None }, &mut Draft::default()).code;
             programs.push((name.clone(), shown(false)));
             if !place.write_big.is_empty() && !reading.value.contains(',') {
                 programs.push((format!("{name} in large letters"), shown(true)));
@@ -1757,6 +2696,8 @@ fn every_kind() -> Vec<(String, String)> {
     }
     for wish in [
         "turn on a relay for 10 seconds",
+        "beep when the reading is above 10",
+        "tell me when the value is over 50",
         "turn on the pump every 6 hours for 10 seconds",
         "open and close a servo every 3 seconds",
         "beep every 5 seconds",
@@ -1768,13 +2709,32 @@ fn every_kind() -> Vec<(String, String)> {
         "wait 5 seconds then turn on the light",
         "restart the board every hour",
         "turn the led off after 10 seconds",
+        "turn on the red led",
+        "toggle the relay every 5 seconds",
+        "fade the red led every 10 seconds",
+        "show hello on the oled every minute",
+        "flash a status light",
+        "read the dht22 once",
+        "send hello world over serial",
+        "turn on the fan with a relay for 5 seconds",
+        "pulse the relay three times",
+        "run the pump three times every hour for 2 seconds",
+        "change to a random color every 2 seconds",
+        "change the color of the light every second",
     ] {
         if let Some(made) = wish_in(wish).and_then(|wish| made(&wish, &mut Draft::default())) {
             programs.push((wish.to_string(), made.code));
         }
     }
+    programs.extend(both::every_kind());
     programs.extend(follows::every_kind());
     programs.extend(counts::every_kind());
+    programs.extend(fades::every_kind());
+    programs.extend(waits::every_kind());
+    programs.extend(hours::every_kind());
+    programs.extend(several::every_kind());
+    programs.extend(commands::every_kind());
+    programs.extend(pieces::every_kind());
     programs
 }
 
@@ -1791,6 +2751,35 @@ mod tests {
     #[test]
     fn a_wish_of_the_first_week_gets_its_program() {
         for (question, title, pieces) in [
+            ("send me a message when the door opens", "When the door is open, it tells the computer", &["println!(\"the door is open\");"][..]),
+            ("turn on the light when the knob moves", "When the knob is turned, the light goes on", &["if now.abs_diff(last) > 30 {", "last = now;"][..]),
+            ("activate the fan when switch toggles", "When the switch is moved, the fan starts or stops", &["if now != last {", "fan.toggle();"][..]),
+            ("i want the lights to turn red when someone walks past the door", "When somebody moves, the light turns red", &["board.led.color(255, 0, 0);  // red, green, blue"][..]),
+            ("dim the light when the room gets bright", "When it is bright, the light is dimmer", &["board.led.brightness(15);"][..]),
+            ("if the sensor is high turn on", "When the reading is above 700, the light goes on", &["board.led.on();"][..]),
+            ("can you put a button to sound alarm", "When the button is pressed, it beeps", &["board.button.was_pressed()"][..]),
+            ("trigger a siren sound if the motion sensor trips", "When somebody moves, the siren sounds", &["for hertz in (600..1400).step_by(20)"][..]),
+            ("read the text i type in console", "When a line comes from the computer, the board says it back", &["if let Some(line) = heard() {", "println!(\"you typed {}\", line);"][..]),
+            ("blink an led when data arrives", "When a line comes from the computer, the light blinks", &["if let Some(_) = heard() {"][..]),
+            ("send a text if the battery gets low", "When the battery is below 3400 mV, it tells the computer", &["battery < 3400"][..]),
+            ("detect magnet and trigger digital output", "When a magnet is near, the pin goes high", &["output.high();"][..]),
+            ("build a music box that plays a tune when i open the lid", "When the lid is open, it plays a tune", &["for (hertz, length) in"][..]),
+            ("make a lamp that glows when it is dark", "When it is dark, the light goes on", &["board.led.on();"][..]),
+            ("run the pump three times daily", "Every 8 hours, the pump runs for 5 seconds", &["pump.low();"][..]),
+            ("turn the pump on three times", "The pump runs 3 times", &["for _ in 0..3 {\n    pump.high();\n    wait_ms(1000);\n    pump.low();\n    wait_ms(1000);\n}"][..]),
+            ("pulse the relay three times", "The relay goes on 3 times", &["for _ in 0..3 {"][..]),
+            ("log the time when the gate opens", "When the gate is open, it writes the time down", &["println!(\"{} s after the start: the gate is open\", milsec() / 1000);"][..]),
+            ("log movement events to serial monitor", "When somebody moves, it tells the computer", &["println!(\"somebody moves\");"][..]),
+            ("change the colors when i press the button", "When the button is pressed, the light takes its next color", &["next = (next + 1) % COLORS.len();"][..]),
+            ("change to a random color every 2 seconds", "Every 2 seconds, the light takes any color", &["random(256) as u8"][..]),
+            ("spin the motor slowly when it is bright", "When it is bright, the motor runs slowly", &["motor.speed(35);", "motor.stop();"][..]),
+            ("blink the bulb if someone walks by", "When somebody moves, the light blinks", &["board.led.on();"][..]),
+            ("add a sound effect when it moves", "When it is shaken, it beeps", &["buzzer.beep();"][..]),
+            ("i need a fan that turns on when it gets hot in my room", "When it is hotter than 30 degrees, the fan runs", &["let mut fan = board.output(PIN_B);"][..]),
+            ("send me an alert when the door is open", "When the door is open, it tells the computer", &["println!(\"the door is open\");"][..]),
+            ("log every visitor to a file", "When somebody moves, it tells the computer", &["println!(\"somebody moves\");"][..]),
+            ("write code for a relay to turn on a fan", "The fan runs", &["let mut fan = board.output(PIN_A);"][..]),
+            ("show me the code to flash a status light", "Every second, the light blinks", &["board.led.on();"][..]),
             ("make the buzzer beep when i press the button", "When the button is pressed, it beeps", &["if board.button.was_pressed() {\n        buzzer.beep();"][..]),
             ("beep three times", "It beeps 3 times", &["for _ in 0..3 {\n    buzzer.beep();"][..]),
             ("beep when the temperature is too high", "When it is hotter than 30 degrees, it beeps", &["Dht::dht22(PIN_A)", "Buzzer::new(PIN_B)", "if degrees > 30 {\n        buzzer.beep();"][..]),
@@ -1807,6 +2796,8 @@ mod tests {
             ("detect motion and turn on a light", "When somebody moves, the light goes on", &["motion.is_high()"][..]),
             ("turn on the pump for 5 seconds when the soil is dry", "When the soil is dry, the pump runs for 5 seconds", &["if percent < 30 {\n        pump.high();\n        wait_ms(5000);\n        pump.low();"][..]),
             ("turn off the light when it is bright", "When it is bright, the light goes off", &["if bright > 700 {\n        board.led.off();\n    } else if bright < 600 {\n        board.led.on();"][..]),
+            ("beep when i lift the lid", "When the lid is open, it beeps", &["if door.is_high() {"][..]),
+            ("make the fan spin when the room warms", "When it is hotter than 30 degrees, the fan runs", &["degrees > 30"][..]),
             ("i want the bell to ring when the door is open", "When the door is open, it beeps", &["if door.is_high() {\n        buzzer.beep();"][..]),
             ("print a message when the door opens", "When the door is open, it tells the computer", &["if is_so && !was_so {  // it has just begun\n        println!(\"the door is open\");"][..]),
             ("if the reading is too high turn on the light", "When the reading is above 700, the light goes on", &["reading > 700", "reading < 650"][..]),
@@ -1825,7 +2816,7 @@ mod tests {
             ("beep if the door is open for 10 seconds", "When the door is open for 10 seconds, it beeps", &["let mut since = milsec();", "if !door.is_high() {\n        since = milsec();", "if milsec() - since > 10_000 {\n        buzzer.beep();"][..]),
             ("hold the button for 3 seconds to restart the board", "When the button is held for 3 seconds, the board restarts", &["milsec() - since > 3000"][..]),
             ("restart the board when the button is held for 3 seconds", "When the button is held for 3 seconds, the board restarts", &["if !board.button.is_pressed()", "restart();"][..]),
-            ("reboot once every hour for safety", "", &[][..]),
+            ("reboot once every hour for safety", "Every hour, the board restarts", &[][..]),
             ("restart the board every hour", "Every hour, the board restarts", &["wait_ms(60 * 60_000);\nrestart();"][..]),
             ("turn on the led when the value is between 100 and 200", "When the reading is between 100 and 200, the light goes on", &["if (100..=200).contains(&reading) {"][..]),
             ("fan on when the temperature is between twenty and thirty degrees", "When it is between 20 and 30 degrees, the fan runs", &["(20..=30).contains(&degrees)"][..]),
@@ -1835,7 +2826,7 @@ mod tests {
             ("check if the temp is over thirty", "When it is hotter than 30 degrees, it tells the computer", &["degrees > 30"][..]),
             ("turn on the garden light when it is dark", "When it is dark, the lamp goes on", &["let mut lamp = board.output(PIN_A);"][..]),
             ("flash the red led every second", "Every second, the LED blinks", &["Light::at(PIN_A)", "lamp.on();"][..]),
-            ("play a tune when the door opens", "When the door is open, it plays a tune", &["buzzer.tone(hertz, length);"][..]),
+            ("play a tune when the door opens", "When the door opens, it plays a tune", &["buzzer.tone(hertz, length);"][..]),
             ("stop the pump when water is full", "When the water is high, the pump stops", &["water > 700", "pump.low();"][..]),
             ("activate fan when pressure goes high", "When the air pressure is above 1020 hPa, the fan runs", &["Bme280::new(&bus)", "pressure > 1020"][..]),
             ("make the light turn on when the pin is high", "When the pin is high, the light goes on", &["board.input(PIN_A)", "input.is_high()"][..]),
@@ -1889,7 +2880,7 @@ mod tests {
             ("show the distance on the lcd", "The distance on the LCD", &["Lcd::new(&bus)", "screen.go_to(0, 0)"][..]),
             ("read a potentiometer as percent", "The knob in the Serial tab", &["knob.kilo() / 10"][..]),
             ("show the time on a display", "The time on the OLED", &["Ds3231::new(&bus)"][..]),
-            ("show a counter on the tm1637 display", "The seconds on the four digits", &["Tm1637::new(PIN_A, PIN_B)", "digits.show_number(count);"][..]),
+            ("show a counter on the tm1637 display", "A count on the four digits", &["Tm1637::new(PIN_A, PIN_B)", "digits.show_number(count);"][..]),
             ("display bme280 temperature on the oled", "The weather on the OLED", &["Bme280::new(&bus)"][..]),
             ("how to read humidity", "The humidity in the Serial tab", &["Dht::dht22(PIN_A)", "climate.humidity"][..]),
             ("read the ds18b20 every 5 seconds", "The temperature in the Serial tab, every 5 seconds", &["Ds18b20::new(PIN_A)", "wait_ms(5000);"][..]),
@@ -1897,7 +2888,16 @@ mod tests {
             ("plot the temperature", "The temperature in the plotter", &["println!(\"temperature={}\", climate.temperature);", "wait_ms(2000);"][..]),
             ("show a graph of the light level", "The light in the plotter", &["println!(\"light={}\", bright);", "wait_ms(100);"][..]),
             ("show the temperature in large letters on the oled", "The temperature on the OLED in large letters", &["screen.print_big(climate.temperature);"][..]),
-            ("show hello world on the oled", "A text on the OLED", &["write!(screen, \"Hello   \");"][..]),
+            ("show hello world on the oled", "A text on the OLED", &["write!(screen, \"Hello, world!   \");"][..]),
+            ("display large letters saying room temp", "A text on the OLED in large letters", &["screen.print_big(\"room temp\");"][..]),
+            ("please help me print the number 42 on the lcd", "A text on the LCD", &["write!(screen, \"42   \");"][..]),
+            ("send hello world over serial", "A text in the Serial tab", &["loop {\n    println!(\"Hello, world!\");\n    wait_ms(1000);"][..]),
+            ("connect the display to the i2c pins", "A text on the OLED", &["Oled::new(&bus)"][..]),
+            ("log battery level every ten mins", "The battery in the Serial tab, every 10 minutes", &["let battery = 2 * input.milVolts();"][..]),
+            ("read the dht11 sensor data once", "The temperature and the humidity in the Serial tab", &["Dht::dht11(PIN_A)", "break;  // once is enough"][..]),
+            ("send the temperature value over uart", "The temperature over a serial port", &["board.serial(RX, TX, 9600)", "port.println(format_args!("][..]),
+            ("write sensor data to a file", "The sensor into a file", &["println!(\"sensor={}\", reading);"][..]),
+            ("print the button state to the serial console", "The button in the Serial tab", &["let state = if board.button.is_pressed() { \"down\" } else { \"up\" };"][..]),
             ("print the joystick position", "The joystick in the Serial tab", &["board.analog(ANALOG_B)", "println!(\"x {} y {}\", x, y)"][..]),
             ("read the sensor every two seconds", "The sensor in the Serial tab, every 2 seconds", &["sensor.kilo()"][..]),
             ("print the gyroscope readings", "The tilt in the Serial tab", &["Mpu6050::new(&bus)", "println!(\"x {} y {} z {}\", x, y, z)"][..]),
@@ -1918,6 +2918,10 @@ mod tests {
             ("help me show a clock on the oled display and give me the wiring diagram", "The time on the OLED", &["Ds3231::new(&bus)"][..]),
             ("print analog values from pin 3", "The voltage in the Serial tab", &["board.analog(3)"][..]),
             ("show the lux on the oled", "The light in lux on the OLED", &["Bh1750::new(&bus)"][..]),
+            ("how can i show the count on a screen", "A count on the OLED", &["count += 1;"][..]),
+            ("show random numbers on the lcd", "A random number on the LCD", &["let number = random(100);  // from 0 to 99"][..]),
+            ("print a random number between 1 and 6", "A random number in the Serial tab", &["let number = 1 + random(6);  // from 1 to 6"][..]),
+            ("show me the light level in percent", "The light in percent in the Serial tab", &["let percent = ldr.kilo() / 10;"][..]),
             ("display ina219 current on the oled", "The current on the OLED", &["Ina219::new(&bus)"][..]),
         ] {
             let told = on(question).unwrap_or_else(|| panic!("{question}: nothing"));
@@ -1932,16 +2936,17 @@ mod tests {
     /// One word that is not known makes another wish of it, and then the notes are there as before.
     #[test]
     fn what_is_not_wholly_understood_is_left_alone() {
+        let mut understood = Vec::new();
         for question in [
             "why does the light turn on when i press the button",
             "the light does not turn on when it is dark",
-            "turn on the light until i press the button",
             "turn on the led when the wifi is connected",
             "send a message to my phone when the door opens",
             "will the led turn on when it is dark",
             "my led turns on when it is dark",
             "turn on the light when it is dark and somebody moves and it is hot",
             "make a second led blink",
+            "please make a countdown that beeps twice",
             "how does a relay turn on when i press the button",
             "show the temperature on a web page",
             "what happens when i press the button",
@@ -1950,10 +2955,7 @@ mod tests {
             "open the door with an rfid card",
             "turn on the relay when the battery is low and beep twice then stop the motor",
             "how many times does it beep when it is hot",
-            "fade the led when i press the button",
             "make the led stop for 5 sec",
-            "i want it to blink while it is moving",
-            "send me an alert when the door is open",
             "how to open the door with my finger",
             "show me a timer",
             "how do i read the program counter",
@@ -1962,10 +2964,8 @@ mod tests {
             "how to tell the board to wait a second",
             "the board restarts every minute",
             "how do i reset the board if it freezes",
-            "run the pump three times daily",
             "how do i close the serial monitor",
             "how far can i send data with esp now",
-            "read text from the console",
             "can it see the sensor",
             "check if the infrared sensor is working",
             "the motor gets hot",
@@ -1993,20 +2993,21 @@ mod tests {
             "check if my pin is high",
             "how do i make the text bigger on the screen",
             "how do i measure current with this meter",
-            "how can i show the count on a screen",
             "the red light is blinking fast when it is too hot",
         ] {
-            let told = on(question);
-            assert!(told.is_none(), "{question}: {:?}", told.map(|told| told.title));
+            if let Some(told) = on(question) {
+                understood.push(format!("{question}: {}", told.title));
+            }
         }
+        assert!(understood.is_empty(), "\n{}", understood.join("\n"));
     }
 
     /// The time from one flash to the next is the one that was wished, and what does not fit is not promised.
     #[test]
     fn a_rhythm_keeps_its_time() {
         for (question, lines) in [
-            ("blink the led every second", "board.led.on();\n    wait_ms(200);\n    board.led.off();\n    wait_ms(200);\n    wait_ms(600);"),
-            ("blink the led every half second", "wait_ms(200);\n    wait_ms(100);"),
+            ("blink the led every second", "board.led.on();\n    wait_ms(200);\n    board.led.off();\n    wait_ms(800);\n}"),
+            ("blink the led every half second", "wait_ms(200);\n    board.led.off();\n    wait_ms(300);"),
             ("blink the led every 100 ms", "board.led.on();\n    wait_ms(50);\n    board.led.off();\n    wait_ms(50);\n}"),
             ("blink three times every second", "for _ in 0..3 {\n        board.led.on();\n        wait_ms(80);\n        board.led.off();\n        wait_ms(80);\n    }\n    wait_ms(520);"),
             ("blink the led every 10 minutes", "wait_ms(10 * 60_000);"),
@@ -2027,7 +3028,7 @@ mod tests {
         assert!(told.also.contains("Raspberry Pi Pico") && told.also.contains("choose it at the top"), "{}", told.also);
         assert!(!on("beep when the door opens").unwrap().also.contains("at the top"));
         for question in ["beep when the door opens on my esp32-c3", "using rust beep when the door opens", "with a pico in rust beep when the door opens"] {
-            assert_eq!(on(question).map(|told| told.title).as_deref(), Some("When the door is open, it beeps"), "{question}");
+            assert_eq!(on(question).map(|told| told.title).as_deref(), Some("When the door opens, it beeps"), "{question}");
         }
         assert_eq!(on("turn on the board light when it is dark").unwrap().title, "When it is dark, the light goes on");
     }
@@ -2067,10 +3068,12 @@ mod tests {
             ("show the knob on the oled", "how-read-knob", false),
             ("if it is dark turn on the led", "led-dark", false),
             ("read a current sensor", "how-measure-current", true),
+            // Its lines light a lamp, and here is a pump.
+            ("run the pump for 5 seconds", "how-run-for", false),
         ] {
-            let title = answer(question, board).unwrap_or_else(|| panic!("{question}")).title;
+            let told = answer(question, board).unwrap_or_else(|| panic!("{question}"));
             let note = answers::find(id).unwrap_or_else(|| panic!("{id}"));
-            assert_eq!(is_of_the_note(&title, note, board), is_its_own, "{question}: {title}");
+            assert_eq!(is_of_the_note(&told, note, board), is_its_own, "{question}: {}", told.title);
         }
         assert_eq!(answer("read a current sensor", board).unwrap().title, "The current in the Serial tab");
         let blue = answer("show the temperature of a dht11 on the oled", board).unwrap().more;

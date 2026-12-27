@@ -82,7 +82,8 @@ def guard_plan():
         ('phrasing-loops', 'run two loops at the same time',
          dict(voices=['ask/threads', 'ask/millis-pattern', 'ask/async', 'ask/how-every', 'ask/two-examples'])),
         ('phrasing-float', 'print a float with two digits after the point',
-         dict(voices=['ask/format', 'ask/floats'])),
+         # Round 24: the small piece prints just that.
+     dict(voices=['ask/format', 'ask/floats', 'ask/wish-piece'])),
     ]
     # Plain JSON values only (lists, not tuples): the saved evidence must compare equal to
     # this plan after a round trip through lia.json.

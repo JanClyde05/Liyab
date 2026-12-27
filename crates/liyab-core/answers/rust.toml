@@ -260,7 +260,7 @@ source = "STMicroelectronics, DS10314 (Cortex-M4 core with FPU)"
 [[note]]
 id = "division"
 title = "Division and remainder"
-ask = "division|divide|remainder|modulo|percent sign|integer division|why is 5 / 2 equal to 2|rounding"
+ask = "division|divide|remainder|modulo|percent sign|integer division|why is 5 / 2 equal to 2"
 points = [
     "Why does 7 / 2 give 3 in Rust?",
     "How do I get the remainder of a division?",

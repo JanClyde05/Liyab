@@ -2139,3 +2139,43 @@ hours of packaging, certifying and verifying it.
   of the compiler's.*
 - **The answer stood under its own proof.** Five steps were drawn before the number that was asked for, and in a window of the usual height nobody saw it. *Rule:
   the number first, the way to it after that. And look at the picture in the smallest window.*
+
+## From the twenty-third round, 26 and 27 December 2026: somebody who is new does not ask, he wishes
+
+- **She had been measured with questions, and beginners type wishes.** "Beep when somebody comes near" has no question in it. Of 155 such lines 61 were answered
+  at once, and what had looked like rules that are too greedy was mostly a program nobody had written. *Rule: collect the way people talk to the thing, and not
+  only what they want to know.*
+- **What has to be written for every pair is not written, it is put together.** Twenty-five things that set something off and as many that can be switched are
+  hundreds of notes, and none of them would stay right. Pieces that were checked, joined only where every word of the wish is known, are the whole wish in 110 of 114
+  programs. A note is in 53 of 100. *Rule: when the answers form a table, write the rows and the columns, and let the program fill the cells.*
+- **A program that is right alone can be wrong where it is put.** Every program for a wish has a loop of its own, and the button put it into the loop of the
+  student, as a second loop inside the first. *Rule: try an answer in the place where it will stand, and run the checks on the whole sketch.*
+- **A counting line showed what was sealed.** A line that was to count the replies printed how six sealed wishes begin. Those six were left out of the measurement,
+  and the program that judges says so. *Rule: whoever handles a sealed file prints numbers only, and what was seen is taken out in writing.*
+- **A copy written over the record.** The ledger lost three steps when a scratch copy was saved over it, and they came back from the last commit. *Rule: a record is
+  only added to. The tool that adds reads the file first.*
+
+## From the twenty-fourth round, 27 December 2026: what only looks like a wish
+
+- **More words make a rule take what is none of its business.** Every word was known in "my led wont blink", and the answer was the program that blinks. Of the
+  803 collected questions that had newly become wishes 142 were none, and 12 got the wrong program. The learning set could not show it: it holds wishes and nothing else. *Rule: after
+  every widening of a rule, send a large pile of ordinary questions through it and read everything that is new.*
+- **A measure that had seen its own answers.** With the grades of the tested wishes in her memory she looked far too modest: what she called 0.6 to 0.7 was right in 90 of
+  100. With each question's own grade left out it was 64. A lower bar, built on the first number, would have let one wrong note in three through. *Rule: before a
+  number is believed, ask whether what it measures has been seen.*
+- **The usual numbers hide what breaks.** 2,086 programs built on ten boards without a warning, and "over ten" still wrote a limit below zero, which no unsigned
+  number can hold. People name the odd numbers. *Rule: build the programs that came out for real questions, with the numbers those people named.*
+- **A small program can be run, so it is run.** Whether a list is really sorted from the large number to the small one is seen on any computer. Each of 153 small programs
+  says in its file what it prints, and a tool compiles, runs and compares all of them. *Rule: what can be run without the board is run without the board, and the file
+  says what has to come out.*
+- **A list of programs is not a language.** 153 pieces covered most of what ten people had asked for, and half of what twelve others did. *Rule: expect of a new list
+  what the last sealed set showed for the list before it, and write that down first.*
+- **A refusal is a rule too, and it grows old.** With one board chosen and another one named she said "Check the board", and gave no line. That had been right when nothing could
+  be said for the other board. Five tests and a contract still guarded it. *Rule: when what lies under a rule has learned more, read the refusals again, and not only
+  the answers.*
+- **The number in the head was wrong.** The stepper turns in 4,096 half steps in this kit, and 2,048 had been written from memory. *Rule: read the source before a
+  number goes into a sentence.*
+- **An old result was taken for a new one.** A step was cut off by its time limit before it could store how the build had ended, and the next step went by the value of the
+  build before, and copied the old program. *Rule: set a result to nothing before waiting for it, and compare the hash of what was copied.*
+- **The window that held the work was closed at night.** All files were whole, and 130 grades that had only been in the memory were gone. *Rule: every grade goes into a
+  file the moment it is given, and long work runs in a process of its own.*

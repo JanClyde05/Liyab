@@ -21,6 +21,10 @@
 //! liyab-check recipes --board ID [--to FILE]
 //!                                        builds every recipe of Lia's notes for the board:
 //!                                        the lines she offers to put into a sketch
+//! liyab-check lines REPLIES --board ID [--to FILE]
+//!                                        builds every program in the replies of ask-each
+//! liyab-check pieces                      the small programs of answers/pieces.toml and what each
+//!                                        prints, for tools/lia_pieces.py, which runs them
 //! liyab-check build FILE --board ID      builds one file, and explains what goes wrong
 //! liyab-check upload FILE --board ID --port PORT
 //!                                        builds one file and puts it on the board on PORT,
@@ -1118,6 +1122,35 @@ fn check_recipes(args: &[String], paths: &Paths) -> Result<bool, String> {
     Ok(built.outcome.ok && built.warnings == 0)
 }
 
+/// Round 24: builds the programs of a file for a board, all of them in one sketch. The file is what `ask-each` writes, a reply a
+/// line with its program in `code`. The recipes have the usual numbers in them, and people name odd ones: "over ten" gave a
+/// second limit below zero, and no board had ever seen it.
+fn check_lines(args: &[String], paths: &Paths) -> Result<bool, String> {
+    let file = args.get(1).filter(|word| !word.starts_with("--")).ok_or("lines wants a file: liyab-check lines REPLIES.jsonl --board ID")?;
+    let board = board_named(args)?;
+    let found = toolchain::look(paths);
+    let text = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let mut programs = std::collections::BTreeMap::new();
+    for row in text.lines().filter(|row| !row.trim().is_empty()) {
+        let reply: serde_json::Value = serde_json::from_str(row).map_err(|error| error.to_string())?;
+        let (question, code) = (reply["question"].as_str().unwrap_or_default(), reply["code"].as_str().unwrap_or_default());
+        if reply["put"].as_bool() == Some(true) && !code.is_empty() {
+            programs.entry(code.to_string()).or_insert_with(|| question.replace(['\r', '\n'], " "));
+        }
+    }
+    let (source, count) = liyab_core::answers::sketch_of(programs.iter().map(|(code, question)| ("asked", question.as_str(), code.as_str())));
+    if let Some(file) = argument(args, "--to") {
+        std::fs::write(&file, &source).map_err(|error| format!("{file}: {error}"))?;
+    }
+    let built = build(paths, board, &found, "recipes-check", &source, false)?;
+    println!("{}: {count} different programs, {} warnings, ok={}", board.name, built.warnings, built.outcome.ok);
+    say_what_went_wrong(&built);
+    for warning in &built.warned {
+        say_error(warning);
+    }
+    Ok(built.outcome.ok && built.warnings == 0)
+}
+
 /// Builds the lines every other note of Lia's shows, for a board. A student copies them, so
 /// they are held to what the recipes are held to. A note that shows a mistake has to fail, and
 /// with the error it is about.
@@ -1276,9 +1309,14 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     let fits = args.iter().any(|word| word == "--fits");
     // Round 22, with --by-rule: only what the rules answer before a note is weighed, for study.
     let by_rule = args.iter().any(|word| word == "--by-rule");
+    // Round 24, with --by-half: only the wishes of which one half is known, whatever the notes say.
+    let by_half = args.iter().any(|word| word == "--by-half");
     for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
         let context = Context { board, source: &source, help: None, problem: None, lesson: None };
-        let answer = if by_rule {
+        let answer = if by_half {
+            let Some(answer) = tutor::by_half(question, &context) else { continue };
+            answer
+        } else if by_rule {
             let Some(answer) = tutor::by_rule(question, &context) else { continue };
             answer
         } else {
@@ -1343,11 +1381,15 @@ fn talk() -> Result<bool, String> {
 /// decision rule is fitted. The file has one JSON object a line: `question`, and `notes` by id.
 /// With `--words` it leaves out what the rule makes of the question, which takes most of the time.
 /// With `--vectors FILE` the numbers of each question, as it is read, go into a file: 384 of four
-/// bytes for each, one question after another.
+/// bytes for each, one question after another. With `--itself-left-out` a question that stands among the graded ones is
+/// measured as if it did not.
 fn study(args: &[String]) -> Result<bool, String> {
     use std::io::Write;
     let file = args.get(1).ok_or("study wants a file")?;
     let only_words = args.iter().any(|word| word == "--words");
+    if args.iter().any(|word| word == "--itself-left-out") {
+        liyab_core::tutor::leave_itself_out();
+    }
     let mut vectors = match argument(args, "--vectors") {
         Some(path) => Some(std::io::BufWriter::new(std::fs::File::create(&path).map_err(|error| format!("{path}: {error}"))?)),
         None => None,
@@ -1678,11 +1720,18 @@ fn main() -> ExitCode {
         Some("declared") => declared(&args),
         Some("taught") => taught(&args),
         Some("steps") => steps(&args),
+        // The small pieces of a program and what each prints, for tools/lia_pieces.py.
+        Some("pieces") => {
+            let rows = liyab_core::tutor::pieces_to_run().into_iter().map(|(name, lines, shows)| serde_json::json!({"name": name, "lines": lines, "shows": shows}));
+            println!("{}", serde_json::Value::Array(rows.collect()));
+            Ok(true)
+        }
         Some("gate") => gate(),
         Some("talk") => talk(),
         Some("check-each") => check_each(&args),
         Some("recipes") => check_recipes(&args, &paths),
         Some("notes") => check_notes(&args, &paths),
+        Some("lines") => check_lines(&args, &paths),
         Some("marks") => list_marks(&args),
         Some("trace") => show_trace(&args),
         Some("seed-locks") => seed_locks(&args),

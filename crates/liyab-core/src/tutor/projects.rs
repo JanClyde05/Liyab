@@ -170,6 +170,7 @@ mod tests {
             ("how do i make a robot arm that writes letters", "robot arm"),
             ("i want to build a drone that follows me", "drone"),
             ("smart parking system using esp32", "smart parking system"),
+            ("how do i build a lift with three floors", "elevator"),
         ] {
             assert_eq!(of_the_project(question, board).map(|told| told.title), Some(format!("A project: {name}")), "{question}");
         }
@@ -180,6 +181,7 @@ mod tests {
             "which clock is best",
             "how do i make a game controller",
             "how do i make my robot faster",
+            "make a treasure chest that makes a sound when i lift the top",
         ] {
             assert!(of_the_project(question, board).is_none(), "{question}");
         }

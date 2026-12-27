@@ -47,7 +47,7 @@ see = ["wifi", "wifi-fails"]
 [[note]]
 id = "wifi-fails"
 title = "When it will not join"
-ask = "wifi not connecting|cannot connect to wifi|wifi fails|no access point found|wrong password|keeps disconnecting|5ghz|wifi drops|could not join"
+ask = "wifi not connecting|cannot connect to wifi|wifi fails|no access point found|wrong password|keeps disconnecting|5ghz|wifi drops|could not join|reconnect to wifi|wifi reconnect|join the wifi again when it drops"
 points = [
     "Why will my board not connect to Wi-Fi?",
     "Why does it say network not found?",

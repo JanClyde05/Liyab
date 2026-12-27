@@ -1410,7 +1410,7 @@ points = [
     "How do I build a door bell?",
     "How do I make a bell ring in another room?",
 ]
-say = "A button at the door, a buzzer inside, and these few lines: two notes for each press. For a bell in another room take two boards, and let ESP-NOW carry the press through the air, with no router. For one that rings when the door opens, put a reed switch in the place of the button. If the buzzer is too quiet, a small sound module with a speaker is the next step."
+say = "A button at the door, a buzzer inside, and these few lines: two notes for each press. For a bell in another room take two boards, and let ESP-NOW carry the press through the air, with no router. For one that rings when the door opens, ask me for just that: a reed switch is read the other way round. If the buzzer is too quiet, a small sound module with a speaker is the next step."
 more = '''
 let mut buzzer = Buzzer::new(PIN_A);
 let mut button = Button::at(PIN_B);
@@ -2295,7 +2295,7 @@ see = ["neopixel", "strip-wiring", "tm1637", "set-the-clock"]
 [[note]]
 id = "microphone"
 title = "A microphone on a board"
-ask = "how to use a microphone|how do i wire a microphone|mic not working|use a mic with esp32|record my voice|record sound|clap switch|sound sensor|max4466"
+ask = "how to use a microphone|how do i wire a microphone|mic not working|use a mic with esp32|record my voice|record sound|clap switch|sound sensor|max4466|record sound with the microphone and save it|save a recording|record a short noise"
 points = [
     "How do I use a microphone?",
     "Can a board record sound?",
@@ -5057,7 +5057,7 @@ see = ["format", "readings-to-excel", "how-print-value"]
 [[note]]
 id = "how-list-sums"
 title = "Sum, highest and mean of a list"
-ask = "sum of a list|add up all the numbers|find the largest number in a list|highest value in a list|smallest number in an array|average of a list|min and max of an array|add four numbers and show the result|total of an array"
+ask = "sum of a list|add up all the numbers|find the largest number in a list|highest value in a list|smallest number in an array|average of a list|min and max of an array|add four numbers and show the result|total of an array|smallest of these values|lowest of four readings|biggest of three numbers|sum of three sensor values|add up five readings"
 points = [
     "How do I add up all the numbers of a list?",
     "How do I find the largest number in a list?",
@@ -5151,7 +5151,7 @@ see = ["average-zero", "how-scale", "division"]
 [[note]]
 id = "how-count-zero"
 title = "A counter with plus, minus and zero"
-ask = "reset the counter with a button|set the count back to zero|button that resets the count|plus and minus buttons|count up and down with two buttons|increase and decrease a number with buttons|up and down counter|clear the counter|start the count again from zero"
+ask = "reset the counter with a button|set the count back to zero|button that resets the count|plus and minus buttons|count up and down with two buttons|increase and decrease a number with buttons|up and down counter|clear the counter|start the count again from zero|counter with a reset button|one button counts and another resets"
 points = [
     "How do I set a counter back to zero with a button?",
     "How do I count up and down with two buttons?",
@@ -5183,3 +5183,259 @@ put = true
 lesson = "a-button"
 manner = "code"
 see = ["how-count-presses", "how-long-press", "button"]
+
+[[note]]
+id = "how-menu"
+title = "A menu on the display, with two buttons"
+ask = "make a menu with buttons|a menu with buttons|menu on the oled|menu system for a display|scroll through a menu and choose|menu with two buttons|menu with three buttons|menu navigation with buttons|select an option with a button|move a cursor in a menu|choose from a menu on the screen|menu with a rotary encoder"
+points = [
+    "How do I make a menu on a display with buttons?",
+    "How do I scroll through a list and choose one?",
+    "How do I use a rotary encoder for a menu?",
+]
+say = "A menu is a list of names and the place you are at. One button goes to the next name, and behind the last one comes the first again. The other button takes the one with the sign in front. The display is written anew only when the place has changed, or it would flicker. With a rotary encoder its turns move the place, and a press takes it. Without a display, print the names with a number each, and let heard read the one that is typed."
+more = '''
+const NAMES: [&str; 3] = ["Light on", "Light off", "Say hello"];
+let bus = board.i2c(SDA, SCL);
+let Some(mut screen) = Oled::new(&bus) else {
+    println!("no screen answers");
+    loop {
+        wait_ms(1000);
+    }
+};
+let mut next = Button::at(PIN_A);
+let mut take = Button::at(PIN_B);
+let mut at = 0;
+let mut has_moved = true;
+loop {
+    if next.was_pressed() {
+        at = (at + 1) % NAMES.len();
+        has_moved = true;
+    }
+    if has_moved {
+        has_moved = false;
+        screen.clear();
+        for (row, name) in NAMES.iter().enumerate() {
+            screen.go_to(0, row as u8);
+            screen.print(if row == at { "> " } else { "  " });
+            screen.print(name);
+        }
+    }
+    if take.was_pressed() {
+        match at {
+            0 => board.led.on(),
+            1 => board.led.off(),
+            _ => println!("hello"),
+        }
+    }
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "an-oled-display"
+manner = "code"
+see = ["how-modes", "how-read-typed", "how-double-click"]
+
+[[note]]
+id = "how-port-expander"
+title = "More pins over the bus: a port expander"
+ask = "port expander|i2c port expander|io expander|gpio expander|more pins over i2c|read from a port expander|write to a port expander|make an expander pin high|blink an led on an expander|eight leds with an expander|mcp23017 or pcf8574|get more pins with i2c"
+points = [
+    "How do I get more pins with I2C?",
+    "How do I use a PCF8574?",
+    "How do I read a button on a port expander?",
+    "How do I connect an LED to a PCF8574?",
+]
+say = "A PCF8574 gives eight more pins over the two wires of the I2C bus. write sets all eight at once, one figure for each, and the last one is P0. High is only a weak pull there, so an LED goes from 3.3 volts through its resistor to the pin, and shines while its figure is 0. To read a button to ground, write a 1 to its pin and ask read. Eight such chips fit on one bus. An MCP23017 has sixteen pins that can drive an LED both ways, and needs a crate of its own."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let mut pins = Pcf8574::new(&bus);
+loop {
+    pins.write(0b1111_1110);  // P0 low: the LED from 3.3 V to P0 shines
+    wait_ms(500);
+    pins.write(0b1111_1111);  // all high: the LED is off, and all eight can be read
+    wait_ms(500);
+    match pins.read() {
+        Some(bits) => println!("{:08b}", bits),  // the last figure is P0
+        None => println!("no expander answers"),
+    }
+}
+'''
+put = true
+lesson = "more-pins"
+manner = "code"
+see = ["i2c", "many-leds", "many-buttons"]
+
+[[note]]
+id = "how-round"
+title = "Rounding a number"
+ask = "round a number|round to two decimal places|round to one decimal place|round a float|round off a number|round up or down|round to the nearest whole number|rounding|no method named round found for f32|round the result to two places|cut off the decimals"
+points = [
+    "How do I round a number to two decimal places?",
+    "How do I round to the nearest whole number?",
+    "Why is there no round for an f32 here?",
+]
+say = "To show fewer places, let the print do it: a point and a 2 behind the colon show two of them, rounded, and the value stays as it is. To change the value itself, add a half and cut the rest off with as, which rounds every number above zero. The method round belongs to the standard library, and a program on a chip has none: the crate libm brings it. For sums keep whole numbers, such as tenths or cents, and round only what you show."
+more = '''
+let value = 3.14159_f32;
+println!("{:.2}", value);  // shows 3.14, and the value stays as it is
+let tenths = (value * 10.0 + 0.5) as i32;  // 31 tenths
+println!("{}.{}", tenths / 10, tenths % 10);  // shows 3.1
+let whole = (value + 0.5) as i32;  // the nearest whole number, above zero
+println!("{}", whole);
+'''
+put = true
+lesson = "fractions"
+manner = "code"
+see = ["floats", "format", "fixed-point"]
+
+[[note]]
+id = "how-rain-gauge"
+title = "How much rain fell"
+ask = "rain gauge|measure rain|how much rain fell|tipping bucket|tipping bucket rain gauge|measure how much rain fell today|rainfall in millimeters|count the tips of a rain gauge|track the rain|measure rain and send it to the computer"
+points = [
+    "How do I measure how much rain fell?",
+    "How does a tipping bucket rain gauge work?",
+    "Can a rain sensor say how much it rained?",
+]
+say = "A rain gauge has a small bucket that tips over when it is full, and with each tip a magnet closes a reed switch. So the rain is a count. With most of them one tip is 0.28 millimeters, and the sheet of yours has the right number. The sketch counts in hundredths of a millimeter, so no fraction is needed. One wire of the gauge goes to the pin and the other to ground. The flat sensor with the lines on it only says that it is wet, and not how much fell."
+more = '''
+let mut bucket = Button::at(PIN_A);  // the reed switch of the gauge, to ground
+let mut rain = 0;  // in hundredths of a millimeter
+loop {
+    if bucket.was_pressed() {
+        rain += 28;  // one tip: look it up for your gauge
+        println!("rain {}.{:02} mm", rain / 100, rain % 100);
+    }
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "switches-of-other-kinds"
+manner = "code"
+see = ["how-count-presses", "how-at-a-time", "interrupts"]
+
+[[note]]
+id = "how-list-names"
+title = "A list of names, printed one by one"
+ask = "make a list of names|create a list of names and print them|print all the items in a list|list of words|array of strings|print a list|loop over an array of strings|list of names in rust|how many are in my list|print the names one by one"
+points = [
+    "How do I make a list of names and print it?",
+    "How do I print everything in a list?",
+    "How do I ask how many are in a list?",
+]
+say = "An array holds the names in one row, and its type says what they are and how many: three pieces of text here. A for hands them out one after the other. To reach a single one, write its place in square brackets, counted from zero, and len says how many there are. An array keeps its size. If names shall come and go while the sketch runs, take a Vec of the crate heapless, which has a fixed room."
+more = '''
+const NAMES: [&str; 3] = ["Ana", "Ben", "Carla"];
+for name in NAMES {
+    println!("{}", name);
+}
+println!("{} names, and the first is {}", NAMES.len(), NAMES[0]);
+'''
+put = true
+lesson = "tuples-and-arrays"
+manner = "code"
+see = ["arrays", "how-list", "heapless"]
+
+[[note]]
+id = "how-add-function"
+title = "A function that adds two numbers"
+ask = "write a function to add two numbers|function that adds two numbers|make a function that adds|function with two parameters|define a function that adds two numbers|function with several values|function that multiplies two numbers|pass two numbers to a function"
+points = [
+    "How do I write a function that adds two numbers?",
+    "How do I hand several values to a function?",
+]
+say = "In the brackets behind the name stand the values it takes, each with its kind: here two whole numbers. The arrow says what comes back, and the last line, without a semicolon, is that. The function may stand above or below main, and you call it by its name with two numbers. For numbers with a fraction write f32 in all three places. An i32 goes to a little over two thousand million, and a larger sum has no room in it."
+more = '''
+fn add(one: i32, other: i32) -> i32 {
+    one + other
+}
+
+let sum = add(3, 4);
+println!("{}", sum);
+'''
+put = true
+lesson = "functions"
+manner = "code"
+see = ["functions", "how-function-returns", "how-function"]
+
+[[note]]
+id = "wifi-scan"
+title = "Which networks are near"
+ask = "scan for wifi networks|scan for nearby networks|list the wifi networks|which networks can my board see|show the networks around|find nearby wireless networks|wifi scan on esp32|see all wifi names"
+points = [
+    "How do I list the Wi-Fi networks that are near?",
+    "What do the numbers of the signal strength mean?",
+    "Why does my board not see my network?",
+]
+say = "The board listens on one channel after the other and lists what it hears: name, channel and strength of each network. That takes a few seconds and needs no password. The strength is in dBm, below zero, and nearer to zero is stronger: minus 50 is very good, and minus 85 hardly enough. These chips hear 2.4 gigahertz only, so a network on 5 is not in the list. The example wifi-scan does it, on an ESP32. An RP2040 and an STM32 have no Wi-Fi of their own."
+lesson = "scanning-for-networks"
+manner = "radio"
+see = ["wifi", "access-point", "wifi-fails"]
+
+[[note]]
+id = "how-keep-number"
+title = "A number that stays without power"
+ask = "keep the count after a restart|remember the last value when the power goes|save the high score|keep the total after unplugging|the number must survive a reboot|keep my score across power cycles|resume the count after power loss|remember the count when i unplug it|save a value that survives a reset|store a setting for next time|save the counter to flash memory|keep the last state after power off|remember the settings"
+points = [
+    "How do I keep a count over a restart?",
+    "How do I save a high score so that it is still there tomorrow?",
+    "How do I remember a setting when the power goes?",
+]
+say = "A variable is gone when the power goes, so the number is written into a small memory chip, a 24C32. It sits on most clock modules with a DS3231 already, at the address 0x57 of the bus. At the start four bytes are read and made a number again. A new chip holds nothing but ones, and that counts as zero here. Storing takes a few milliseconds and wears the chip a little, so write only when the number has changed."
+more = '''
+let bus = board.i2c(SDA, SCL);
+if !bus.is_there(0x57) {
+    println!("no memory chip answers at 0x57");
+}
+let mut bytes = [0; 4];
+let _ = bus.write_read(0x57, &[0, 0], &mut bytes);  // four bytes from place 0
+let mut count = u32::from_le_bytes(bytes);
+if count == u32::MAX {
+    count = 0;  // nothing was ever stored here
+}
+println!("it goes on at {}", count);
+loop {
+    if board.button.was_pressed() {
+        count += 1;
+        let [a, b, c, d] = count.to_le_bytes();
+        let _ = bus.write(0x57, &[0, 0, a, b, c, d]);
+        wait_ms(10);  // it stores them, and hears nothing meanwhile
+        println!("count {}", count);
+    }
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "memory-that-survives"
+manner = "code"
+see = ["eeprom", "flash-wear", "how-count-presses", "how-count-zero"]
+
+[[note]]
+id = "how-two-sensors"
+title = "Two sensors on one bus"
+ask = "read two sensors on the same bus|read two i2c sensors|two sensors on one i2c bus|read both sensors on i2c|poll two sensors on one bus|get both sensors working on the same bus|code for two sensors|connect two sensors to sda and scl|read from both sensors at once|temperature and light sensor on one bus"
+points = [
+    "How do I read two sensors on one I2C bus?",
+    "Can two sensors share SDA and SCL?",
+    "How do I read two sensors at once?",
+]
+say = "An I2C bus is two wires for many parts, as long as each of them has an address of its own. Make the bus once and lend it to every sensor with &bus. Here an AHT20 tells the temperature and the humidity, and a BH1750 the light. Both hang on the same SDA and SCL, beside 3.3 volts and ground. Where two parts have the same address, one of them may have a pin or a bridge that changes it."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let mut climate = Aht20::new(&bus);
+let mut light = Bh1750::new(&bus);
+loop {
+    wait_ms(1000);
+    if let Some(air) = climate.read() {
+        println!("{} C, {} %", air.temperature, air.humidity);
+    }
+    if let Some(lux) = light.lux() {
+        println!("{} lux", lux);
+    }
+}
+'''
+put = true
+lesson = "many-parts-one-bus"
+manner = "code"
+see = ["bus-for-two", "i2c-scan", "i2c-limits", "sensor-on-screen"]

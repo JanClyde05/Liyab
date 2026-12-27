@@ -49,10 +49,10 @@ forgets the proposal. [Follow a worked conversation](docs/COURSE-AND-LIA.md#roun
 | Can put a program on | The 6 ESP32 boards, with espflash, and the two RP2040 boards, as a UF2 file copied to the drive the board shows. For the two STM32 boards it leaves a `.elf` and a `.bin` file for an ST-Link |
 | Knows of, and says what each still needs | 10 more boards: Arduino Uno, Nano and Mega, ATtiny85, Digispark, Pico W, Pico 2, micro:bit v2, nRF52840 DK, PIC32MX |
 | Says Rust cannot program | 4: three 8-bit PICs and the ESP8266 |
-| Course | 405 topics, 2,458 steps, 388 quizzes. Includes 234 workshops and 62 new executable Rust models. |
-| Examples | 141: 89 for the ESP32, 49 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
-| The Liyab libraries | 34, on the Libraries list: 9 for the board itself and 25 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
-| What Lia answers in Ask | 811 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board, pin and numbered error. When no note is sure she asks which is meant, or names the lesson that teaches it. 62 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. She speaks each answer, and says so when she has none |
+| Course | 407 topics, 2,476 steps, 390 quizzes. Includes 234 workshops and 62 new executable Rust models. |
+| Examples | 145: 89 for the ESP32, 53 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
+| The Liyab libraries | 38, on the Libraries list: 11 for the board itself and 27 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
+| What Lia answers in Ask | 936 notes on Rust, electronics, networks, Liyab and programming, and every library, word, board, pin and numbered error. When no note is sure she asks which is meant, or names the lesson that teaches it. 122 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. "Beep when the door opens" is a wish: she puts that program together, with its wires. And she has 153 small programs without parts, each of them run. She speaks each answer, and says so when she has none |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
 | Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colors the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
@@ -301,7 +301,7 @@ voice, and she holds herself by what the answer is about, counting on her finger
 at code, warning. What only a screen can carry, a few lines of a program, is shown under
 what she says, with the lesson that goes further and what to ask next.
 
-She answers from 811 notes that were written for her: Rust from a variable to a lifetime,
+She answers from 936 notes that were written for her: Rust from a variable to a lifetime,
 electronics from a resistor to a watchdog, networks, Liyab itself, and programming at
 large. Or she reads the answer off what is in the window: the pin of the light, what pin 5
 is on the board that is chosen, the waits in your program, the error, a step of a lesson.
@@ -322,7 +322,7 @@ the question is kept in a file on your own computer for whoever writes her notes
 ![Ask about one bit: the four lines, and the lesson](docs/pictures/ask-the-shelf.png)
 
 **How a thing is done is answered with lines of a program.** "How do I blink the led 3
-times", "how do I read a knob", "how do I make a traffic light": 62 of her notes are
+times", "how do I read a knob", "how do I make a traffic light": 122 of her notes are
 recipes, written with the Liyab libraries, and every one was built for each of the ten
 boards before she was given it. The lines stand in the colors of the editor, and a
 button puts them into the sketch under the line of the cursor, as far in as that line
@@ -331,6 +331,17 @@ stands. A word written another way is put right in the answer: ask about
 notes of its own now: how to find and replace, rename, set a breakpoint, tidy a sketch.
 
 ![Ask: the lines of an answer, put into the sketch under the line of the cursor](docs/pictures/ask-lines.png)
+
+**A wish gets its program.** "When it gets dark turn the lamp on", "turn the motor when button
+pressed", "count the presses and show them on the screen": nobody can write a note for every
+pair of a sensor and a thing to be switched. So she takes the wish apart, looks up each part in
+it, and puts a program together from pieces that were checked, with the wires of every part. What
+she took for granted is said under it: which pins, how dark is dark, how often it looks. She does
+so only where every word of the wish is known to her. With one word she does not know she shows a
+note, or asks which is meant. Small programs that need no part are there too, "sort a list of
+numbers", "is 17 a prime number": 153 of them, and each was compiled and run on a computer, and
+what it prints was compared with what it should print. The programs with parts are built for every
+board. They have not been run with the parts wired to one.
 
 **Step through walks the program with no board.** A simulator reads the program as it is written
 and shows the line it is on, the names and their values, and the pin of the light going high and
@@ -788,6 +799,16 @@ the repository, `assets/lia-check.bin`, 23 MB with one byte for a weight, and th
 networks were taught is in the repository, as the difference from the published weights
 (`crates/liyab-core/training/encoder.delta` and `judge.delta`).
 
+Round 22 asked who teaches the teacher: the judge had learned from a large model, and picked the notes that model
+is too kind to. Comparing four notes with an answer of its own, 48 plain notes, and lists of what a course is made
+of brought more than further training. On 1,991 new questions she answers 39.9 of 100 at once, and 89.8 of 100 of
+those answers are right ([study 33](docs/research/33-who-teaches-the-teacher.md)). Rounds 23 and 24 taught her to
+put programs together. On 268 new wishes for a board, which a language model wrote in the voice of twelve made-up
+people, she answers 67 of 100 at once, and 84 of 100 of those answers are the whole wish. On 123 requests for
+small programs it is 50 and 74 of 100 ([study 34](docs/research/34-when-this-happens-do-that.md),
+[study 35](docs/research/35-what-only-looks-like-a-wish.md)). The grades of these three rounds were given by the
+AI assistant that develops Liyab, and by no person.
+
 A judge of this kind had been tried in Round 15 and was not adopted then: 2,296 questions written from the notes were
 too few and too easy ([study 25](docs/research/25-lia-note-checker.md)). The scripts of that round are in
 `docs/research/round15/`.
@@ -915,7 +936,7 @@ rules for anything that touches a board.
 | Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the five new lessons for all ten boards. With the eleventh: the three new lessons for all ten boards, 30 programs, and every program of every lesson again for the two boards that are here, 145 and 26 for the ESP32-C3 Super Mini, 33 and 2 for the RP2040-Zero. With the thirteenth: the six programs of the new lessons on the window, for all ten boards |
 | The examples | With the eleventh build: all 134 for the ESP32-C3 Super Mini and all 50 for the RP2040-Zero, the two new ones for all ten boards, and the eight that join a network, with their placeholders, for the six ESP32 boards. For the eight boards that are not here the others were last built for the eighth and ninth builds. What changed since in how they are built went through the lines of the libraries, for all ten. With the thirteenth build: the frame a new sketch begins as, for all ten |
 | Voice pack | 3,725 clips checked for decoding, matching captions and stored recognition evidence. No speaker playback in automated checks. |
-| The lines Lia offers to put into a sketch | All 44 recipes in one sketch, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). Build 15 adds calculator keys and small currents |
+| The lines Lia offers to put into a sketch | Round 24: the lines of 122 notes and of the programs she puts together from the wishes that are written down, 2,092 in all, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). All 153 small programs without parts ran on a computer and print what they should (`tools/lia_pieces.py`) |
 | Older sketches | A sketch mixing earlier names, including `micsec`, `per_thousand`, `as_decimal`, `milliamps` and `millivolts`, with the current names builds for all ten profiles with 0 warnings |
 | The Recycle Bin of Windows | A file was put in it as deleting a sketch does, found there, and taken back out, by `tools\recycle-bin.ps1` |
 | On real boards | Two, the Waveshare RP2040-Zero and the ESP32-C3 Super Mini: uploaded to with no finger on a button and heard over USB, from a terminal and from the window, from 13 to 15 December. The programs of the five lessons on the chip itself ran on both as the lessons give them, and what the lessons say each chip prints is what it printed. Both did what was typed to them in the serial monitor. `docs/HARDWARE.md` |
@@ -1006,10 +1027,11 @@ the history of the repository.
   out it offers nothing.
 - Auto format needs rustfmt, which comes with Rust. On a computer without it the line says
   how to get it and changes nothing.
-- A sketch is one file. A second file beside it is not opened with it or built with it. A
-  folder of pages for a web server, which the owner asked for, is not there yet.
-- The lessons on a Wi-Fi portal, on a page kept in the program and on WebSocket that the
-  owner asked for are not written.
+- A sketch is one file of Rust. The pages, texts and pictures in its data folder go into the
+  program, but a second file of Rust there is not compiled with it.
+- The setup page that opens by itself, the page kept in the program and the live page over
+  WebSocket have their lessons and examples, and they build for the ESP32 boards. None of
+  them has run on a board: no board has joined a network.
 - The start that fills the screen was seen once, on 21 December, as four pictures of a clean
   Windows in Windows Sandbox whose screen was 1076 by 525: the opening, then the window. No person has
   watched it, and on this computer the scripts still run the window at a size, off to the side.
@@ -1020,9 +1042,9 @@ the history of the repository.
 - Step through is a teaching simulator, not the chip. It follows a small program that does one
   thing after another: pins, delays, loops, simple functions. It does not run the radio or
   tasks, and it stops at the two newest libraries, `Every` and `heard`.
-- Ask answers from 635 written notes, from the source of the libraries and from what is in
-  the window. It is not a chat and not a language model. Asked what it has no note for, it
-  says so. A number it reads off your sketch is shown under its answer and not spoken: her
+- Ask answers from 936 written notes, from the source of the libraries, from what is in the
+  window, and with the programs it puts together from checked pieces. It is not a chat and not
+  a language model. Asked what it has no note for, it says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.
 - One PC, Windows 10, and a clean Windows 10 in Windows Sandbox: there, on 19 and again on 21
   December, the Store package's Get ready and Verify worked for the RP2040-Zero and the ESP32-C3. The
@@ -1065,7 +1087,7 @@ the history of the repository.
 | `docs/STORE-LISTING.md`, `docs/STORE-SUBMISSION.md`, `docs/PRIVACY.md` | The texts and pictures of the Store listing, the owner's list of what to click, and the privacy policy. |
 | `docs/LEARNED.md` | What went wrong, and the rule each thing left behind. |
 | `docs/SKILLS.md` | The skills that were looked for. |
-| `docs/research/` | The studies, each with its sources: the thirteen questions of the ninth and tenth builds (01 to 13), then how Lia is trained and measured, round by round (14 to 29). `README.md` there is the handbook. |
+| `docs/research/` | The studies, each with its sources: the thirteen questions of the ninth and tenth builds (01 to 13), then how Lia is trained and measured, round by round (14 to 35). `README.md` there is the handbook. |
 | `docs/runs/` | The logs of the runs. |
 | `docs/pictures/` | The pictures in these documents. All of the window are the program's own. |
 

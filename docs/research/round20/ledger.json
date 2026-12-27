@@ -1492,6 +1492,149 @@
    "met": "no: Round 23 58 at once and 75 of these the whole wish",
    "marks_sha256": "2f376bd2416d648b48db0ed6c2346af8b8d842fad118edf187a19dc15e4828a8",
    "asked_back_marks_sha256": "fe95ab5997ba056fa19c0d3b972b8ecffef2b765477718c2d0490378c46af80d"
+  },
+  {
+   "step": "program frozen before the second sealed set of wishes",
+   "at": "2026-12-27T18:57:49",
+   "round": 24,
+   "program_sha256": "d5768d29aac2a3a1fcef95445ac74ee86d31428fc46bb8f2834595ead3d18ebb",
+   "earlier_program": "Round 23, 78f",
+   "earlier_program_sha256": "2b57fb298923b2f580a842d90799d259791a251f1bfd598a1bf091e3c4aaa684",
+   "sealed_raw_sha256": "9b49d7f2ced8f52bfd45a5cabe0bb685528b2509713aae94654e9a9035f22158",
+   "judge": "docs/research/round24/judge_sealed_24.py",
+   "judge_sha256": "9b07a8cd497330ecbf7096f0eb6dfc9dcfd15f7ec3fa11dded9377f10a5aa2cb",
+   "expected": "Wishes for a board: Round 23 55 to 60 of 100 at once and 72 to 78 of these the whole wish; Round 24 65 to 72 at once and 80 to 86 of these. Small programs: Round 23 30 to 40 at once and 60 to 70 of these; Round 24 65 to 75 at once and 85 to 92 of these.",
+   "read_by": "the AI assistant that develops Liyab; no person has graded"
+  },
+  {
+   "step": "second sealed set of wishes judged",
+   "at": "2026-12-27T19:05:39",
+   "round": 24,
+   "wishes": 391,
+   "for_a_board": 268,
+   "small_programs": 123,
+   "read_by": "the AI assistant that develops Liyab, without the name of the program; no person has graded",
+   "pairs_read": 275,
+   "result_for_a_board": {
+    "Round 23": {
+     "at once": [
+      0.556,
+      [
+       0.482,
+       0.631
+      ]
+     ],
+     "of these the whole wish": [
+      0.7383,
+      [
+       0.652,
+       0.814
+      ]
+     ],
+     "the whole wish at once, of all": [
+      0.4104,
+      [
+       0.33,
+       0.492
+      ]
+     ]
+    },
+    "Round 24": {
+     "at once": [
+      0.6716,
+      [
+       0.586,
+       0.756
+      ]
+     ],
+     "of these the whole wish": [
+      0.8444,
+      [
+       0.778,
+       0.9
+      ]
+     ],
+     "the whole wish at once, of all": [
+      0.5672,
+      [
+       0.471,
+       0.663
+      ]
+     ]
+    },
+    "difference": [
+     0.1567,
+     [
+      0.106,
+      0.211
+     ]
+    ],
+    "won and lost": [
+     42,
+     0
+    ]
+   },
+   "result_small_programs": {
+    "Round 23": {
+     "at once": [
+      0.3659,
+      [
+       0.285,
+       0.444
+      ]
+     ],
+     "of these the whole wish": [
+      0.6667,
+      [
+       0.581,
+       0.75
+      ]
+     ],
+     "the whole wish at once, of all": [
+      0.2439,
+      [
+       0.189,
+       0.294
+      ]
+     ]
+    },
+    "Round 24": {
+     "at once": [
+      0.4959,
+      [
+       0.407,
+       0.581
+      ]
+     ],
+     "of these the whole wish": [
+      0.7377,
+      [
+       0.672,
+       0.807
+      ]
+     ],
+     "the whole wish at once, of all": [
+      0.3659,
+      [
+       0.301,
+       0.426
+      ]
+     ]
+    },
+    "difference": [
+     0.122,
+     [
+      0.099,
+      0.145
+     ]
+    ],
+    "won and lost": [
+     15,
+     0
+    ]
+   },
+   "met": "for a board yes (67 at once, 84 of these the whole wish); small programs no (50 at once and 74 of these, expected 65 to 75 and 85 to 92)",
+   "marks_sha256": "bc1b1be61e4c98f35ebf9dd719d3a34ca39168944b6741fa89b54391697298da"
   }
  ]
 }

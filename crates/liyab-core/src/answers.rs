@@ -222,12 +222,17 @@ pub fn find(id: &str) -> Option<&'static Note> {
 /// `answers/wires.toml`, of the projects in `answers/projects.toml` and of the words in
 /// `answers/syntax.toml` are among them.
 pub fn recipes_sketch() -> (String, usize) {
+    let recipes = all().iter().filter(|note| note.put).map(|note| (note.id.as_str(), note.title.as_str(), note.more.as_str()));
+    sketch_of(recipes.chain(crate::tutor::card_programs()))
+}
+
+/// Programs that stand in main as one sketch, each in a function of its own: where it is from, its name, and its lines.
+pub fn sketch_of<'a>(programs: impl Iterator<Item = (&'a str, &'a str, &'a str)>) -> (String, usize) {
     let mut sketch = String::from(
         "//! Every recipe of Lia's notes, each in a function of its own, to be built and not run.\n\n#![no_std]\n#![no_main]\n#![allow(unused, unreachable_code)]\n\nuse liyab::prelude::*;\n\n",
     );
     let mut count = 0;
-    let recipes = all().iter().filter(|note| note.put).map(|note| (note.id.as_str(), note.title.as_str(), note.more.as_str()));
-    for (id, title, lines) in recipes.chain(crate::tutor::card_programs()) {
+    for (id, title, lines) in programs {
         sketch.push_str(&format!("// {id}: {title}\nfn recipe_{count}(mut board: Board) {{\n"));
         for line in lines.lines() {
             if !line.trim().is_empty() {

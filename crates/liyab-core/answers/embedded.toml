@@ -747,7 +747,7 @@ see = ["timers", "sleep"]
 [[note]]
 id = "sleep"
 title = "Sleep and saving power"
-ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|microamps|put the board into deep sleep|go to sleep to save battery|wake up when a button is pressed|sleep for 10 minutes"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|microamps|put the board into deep sleep|go to sleep to save battery|wake up when a button is pressed|sleep for 10 minutes|wake up when motion is detected|wake up on a pin interrupt|wake up on a timer|low power mode|power save mode|sleep until something happens"
 points = [
     "How do I save power on a microcontroller?",
     "Does a chip that waits in a loop use power?",
@@ -946,7 +946,7 @@ see = ["i2c", "pull-up"]
 [[note]]
 id = "shift-register"
 title = "More outputs from three pins"
-ask = "shift register|74hc595|more outputs|not enough pins|expand pins|io expander|pcf8574|more pins|port expander"
+ask = "shift register|74hc595|more outputs|not enough pins|expand pins|pcf8574|more pins"
 points = [
     "How do I get more output pins?",
     "How does a shift register work?",
@@ -1049,7 +1049,7 @@ source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, flas
 [[note]]
 id = "watchdog"
 title = "The watchdog"
-ask = "watchdog|wdt|watchdog reset|keeps resetting|program hangs recover|task watchdog"
+ask = "watchdog|wdt|watchdog reset|keeps resetting|program hangs recover|task watchdog|restart the board when it hangs|restart if the program gets stuck|reboot when it freezes|restart when it stops responding"
 points = [
     "What is a watchdog timer?",
     "How does a watchdog recover a hung program?",

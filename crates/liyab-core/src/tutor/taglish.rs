@@ -42,22 +42,35 @@ should: dapat
 want: gusto gustong nais balak
 use: gamit gamitin gagamitin gumamit gumagamit ginagamit ginamit gagamit paggamit magagamit nagagamit magamit
 work: gumana gumagana gagana gana nagana gumanang paganahin pagana mapapagana pagaganahin umaandar umandar tumatakbo tumakbo tatakbo takbo mapaandar mapapaandar magpatakbo patakbuhin
-make: gawin gagawin gumawa gumagawa ginagawa ginawa gawa gawing gagawing gagawa paggawa magawa magagawa makagawa makakagawa ginagawang
+make: gawin gawan pakigawa pakigawan gagawin gumawa gumagawa ginagawa ginawa gawa gawing gagawing gagawa paggawa magawa magagawa makagawa makakagawa ginagawang
 know: malaman malalaman alam alamin nalaman
 get: makuha makukuha kunin kumuha kukunin nakukuha nakuha pagkuha kumukuha
 see: makita nakikita makikita nakita tingnan tignan titingnan
-shows: lumalabas lumabas lalabas ipakita ipapakita pakita pinapakita nagpapakita
+shows: patingin lumalabas lumabas lalabas ipakita ipapakita pakita pinapakita nagpapakita
 happens: mangyayari nangyayari nangyari mangyari
 read: basahin babasahin mabasa mababasa basa binabasa pagbasa nababasa magbasa bumasa makabasa binasa
 write: isulat isusulat sulat pagsulat sulatan sumulat
 put: ilagay ilalagay maglagay lagay nilagay paglagay lagyan nilagyan isaksak nakasaksak saksak pagkasaksak
 connect: ikonekta ikokonekta ikonek ikokonek konekta konek kumonekta ikabit ikakabit kabit nakakabit magkabit magkakabit nakakonekta kumokonekta makakonekta
 change: palitan papalitan baguhin babaguhin magbago nagbabago magpalit nababago nagbago binago pagbabago
-turn off: patayin mamatay namamatay pinapatay nakapatay pinatay namatay patay
-turn on: buksan bubuksan sindihan umilaw umiilaw iilaw nakabukas bukas mabuksan pailawin mapailaw pagbukas binuksan
+turn off: patayin mamatay namamatay pinapatay nakapatay pinatay namatay patay pakipatay
+turn on: buksan bubuksan sindihan umilaw umiilaw iilaw nakabukas bukas mabuksan pailawin mapailaw pagbukas binuksan sindi sumindi isindi pasindihan pakisindi pakibukas paandarin magbukas nagbubukas ibukas
+open: bumukas bumubukas bubukas nabuksan
+close: isara isasara sarado nakasara sumara nagsara magsara pakisara
+dark: madilim dilim dumilim dumidilim kadilim
+bright: maliwanag liwanag lumiwanag
+near: malapit lapit lumapit lumalapit malapitan
+touch: hinawakan nahawakan mahawakan hinipo
+hear: marinig narinig naririnig nakarinig
+passes: dumaan dumadaan dadaan napadaan
+there is: may mayroon mayroong merong
+dry: tuyo natuyo tuyot nanunuyo
+heat: init
+smoke: usok
+fire: apoy
 light: ilaw ilaw-ilaw
 press: pindutin pinindot pinipindot pindot pipindutin napindot nakapindot pagpindot pumindot
-turn: paikutin umikot umiikot ikot iikot pag-ikot paikot ikutin
+turn: paikutin paikot-ikot paikot-ikutin umikot umiikot ikot iikot pag-ikot paikot ikutin
 move: gumalaw galaw gumagalaw galawin mapagalaw ginagalaw
 send: magpadala ipadala ipapadala magpapadala padala nagpapadala
 receive: tumanggap matanggap natatanggap tumatanggap natanggap makatanggap
@@ -103,6 +116,10 @@ cold: malamig lamig
 strong: malakas lakas
 weak: mahina hina
 big: malaki laki malaking kalaki lumaki
+largest: pinakamalaki
+smallest: pinakamaliit
+sum: pakisuma isuma sumahin
+order: pagkakasunod pagkakasunud pagkakasunodsunod
 small: maliit liit
 long: mahaba haba kahaba mahabang
 short: maikli iksi maikling
@@ -116,6 +133,13 @@ one: isa isang iisa iisang mag-isa
 two: dalawa dalawang
 three: tatlo tatlong
 four: apat
+five: lima limang
+six: anim
+seven: pito pitong
+eight: walo walong
+nine: siyam
+ten: sampu sampung
+list: listahan lista
 first: una unang
 last: huli huling
 second one: pangalawa pangalawang ikalawa
@@ -123,7 +147,7 @@ inside: loob
 outside: labas
 middle: gitna
 beside: tabi katabi
-after: pagkatapos
+after: pagkatapos pagkalipas makalipas matapos
 then: tapos
 before: bago
 because: dahil kasi
@@ -145,6 +169,10 @@ only: puro lang lamang
 instead: imbes
 times: beses
 time: oras
+clock: orasan relo
+alarm: alarma
+message: mensahe
+phone: cellphone selpon
 how long: tagal katagal matagal
 far: layo kalayo malayo distansya
 weight: timbang bigat
@@ -193,7 +221,7 @@ green: berde berdeng
 blue: asul bughaw
 white: puti puting
 black: itim
-water: tubig
+water: tubig diligan dinidiligan magdilig dinilig pagdidilig
 soil: lupa
 air: hangin
 rain: ulan
@@ -203,7 +231,8 @@ window: bintana
 room: kwarto silid
 house: bahay
 temperature: temperatura
-fan: bentilador
+fan: bentilador elektrikpan
+pump: bomba
 battery: baterya
 electricity: kuryente
 night: gabi
@@ -222,7 +251,7 @@ hold: hawak hawakan
 flow: daloy dumadaloy
 enough: sapat
 distance: agwat
-: mag nag naka pinaka maka ma yung 'yung ung 'ung ang ng nang sa na ba po opo ay si sina mga naman namang nga pala daw raw din rin pa muna sana talaga ho eh ko mo ako akong ka kang ikaw siya niya nya sya kami tayo namin natin nila sila kanila kanya aking akin iyo inyo ito itong nitong nito eto 'to tong yan 'yan yang yun 'yun yon yong iyon iyan yaon nyan niyan nun niyon noon nung noong dito diyan dyan doon dun roon rito may mayroon meron merong nasa parang para-para kahit kahit-ano sarili ganun ganito ganoon ganyan ganitong halip kay kina kong mong dapat-ba mismo mismong talagang agad siguro baka
+: paki pakiusap bang niyo nyo sige mag nag naka pinaka maka ma yung 'yung ung 'ung ang ng nang sa na ba po opo ay si sina mga naman namang nga pala daw raw din rin pa muna sana talaga ho eh ko mo ako akong ka kang ikaw siya niya nya sya kami tayo namin natin nila sila kanila kanya aking akin iyo inyo ito itong nitong nito eto 'to tong yan 'yan yang yun 'yun yon yong iyon iyan yaon nyan niyan nun niyon noon nung noong dito diyan dyan doon dun roon rito meron nasa parang para-para kahit kahit-ano sarili ganun ganito ganoon ganyan ganitong halip kay kina kong mong dapat-ba mismo mismong talagang agad siguro baka
 : boss sir maam ma'am mam idol paps lods lodi kuya ate bro pre tol master-po guys pogi newbie";
 
 /// The same for Bisaya. What is not in here is looked up among the words of Tagalog: the two share many,
@@ -423,7 +452,7 @@ const TELLING_BISAYA: &[&str] = &[
 /// Words of Tagalog that are neither English nor anything of a program: one of them is enough to
 /// say what kind of sentence it is.
 const TELLING: &[&str] = &[
-    "paano", "pano", "papaano", "panu", "bakit", "bkit", "ano", "anong", "yung", "'yung", "ung", "ang", "hindi", "ayaw",
+    "paki", "pakisindi", "pakipatay", "pakibukas", "yong", "gawin", "gawan", "ipakita", "buksan", "patayin", "sindihan", "paano", "pano", "papaano", "panu", "bakit", "bkit", "ano", "anong", "yung", "'yung", "ung", "ang", "hindi", "ayaw",
     "kailangan", "kelangan", "kailangang", "kung", "mga", "pwede", "pede", "puwede", "pwedeng", "walang", "kapag",
     "kasi", "naman", "dapat", "gusto", "itong", "saan", "kailan", "kelan", "ilang", "gaano", "gumana", "gumagana",
     "gamitin", "gagamitin", "ginagamit", "pinagkaiba", "nang", "ng", "meron", "alin", "aling",
@@ -440,7 +469,7 @@ const TOGETHER: &[&str] = &[
 
 /// What is put before a word to make a verb of it: "mag-connect", "i-debug", "nag-error".
 const BEFORE: &[&str] = &[
-    "makapag", "nakapag", "nakaka", "pinaka", "pagka", "magpa", "nagpa", "magka", "nagka", "maka", "naka", "mapa", "ipag",
+    "paki", "makapag", "nakapag", "nakaka", "pinaka", "pagka", "magpa", "nagpa", "magka", "nagka", "maka", "naka", "mapa", "ipag",
     "pang", "mag", "nag", "pag", "ipa", "ma", "na", "pa", "in", "i",
 ];
 
@@ -559,11 +588,51 @@ fn without_what_is_before(model: &Model, tongue: Tongue, word: &str) -> Option<S
     })
 }
 
+/// What two or three words say together, and none of them says alone. "Oras" is the time and the hour, and "buksan" opens a
+/// door and switches on a light.
+const TOGETHER_SAY: &[(&str, &str)] = &[
+    ("kada oras", "every hour"),
+    ("bawat oras", "every hour"),
+    ("isang oras", "1 hour"),
+    ("dalawang oras", "2 hours"),
+    ("tatlong oras", "3 hours"),
+    ("paikot ikot", "paikot-ikot"),
+    ("na may", "with"),
+    ("mas mataas sa", "above"),
+    ("pinaka maliit", "smallest"),
+    ("pinaka malaki", "largest"),
+    ("pinaka mataas", "highest"),
+    ("pinaka mababa", "lowest"),
+    ("mas mababa sa", "below"),
+    ("higit sa", "above"),
+    ("lagpas sa", "above"),
+];
+
+/// The things that are opened, and not switched on.
+const OPENED: &[&str] = &["door", "window", "gate", "drawer", "lid"];
+
 /// The question with its Tagalog read as English, or as it is when there is none in it.
 pub(super) fn in_english(question: &str) -> Cow<'_, str> {
     let Some(tongue) = tongue_of(question) else {
         return Cow::Borrowed(question);
     };
+    let mut said = question.to_string();
+    for (typed, read) in TOGETHER_SAY {
+        if let Some(at) = said.to_ascii_lowercase().find(typed) {
+            said.replace_range(at..at + typed.len(), read);
+        }
+    }
+    let mut read = word_by_word(&said, tongue);
+    for thing in OPENED {
+        read = read.replace(&format!("turn on {thing}"), &format!("open {thing}"));
+    }
+    // What turns round on a display runs across it.
+    read = read.replace("turn text", "scroll text");
+    Cow::Owned(read)
+}
+
+/// The question, one word after the other.
+fn word_by_word(question: &str, tongue: Tongue) -> String {
     let model = model();
     let mut read = String::with_capacity(question.len());
     let mut before = String::new();
@@ -606,7 +675,7 @@ pub(super) fn in_english(question: &str) -> Cow<'_, str> {
         read.push(' ');
         read.push_str(opens);
     }
-    Cow::Owned(read)
+    read
 }
 
 /// One word of a question in Taglish as she reads it. Nothing for one that says nothing to a note.
@@ -614,6 +683,16 @@ fn in_english_word(model: &Model, tongue: Tongue, piece: &str) -> Option<String>
     let small = piece.to_lowercase();
     if let Some(english) = stands_for(tongue, &small) {
         return (!english.is_empty()).then(|| english.to_string());
+    }
+    // "Paki-sindi", "pa-on", "i-off": a word of the list, or one of the two that a switch knows, behind what makes a verb of it.
+    if let Some((begins, rest)) = small.split_once('-') {
+        if BEFORE.iter().chain(BEFORE_IN_BISAYA).any(|before| *before == begins) {
+            let of_a_switch = [("on", "turn on"), ("off", "turn off")].into_iter().find(|(word, _)| *word == rest).map(|(_, english)| english);
+            let of_the_list = stands_for(tongue, rest).filter(|english| !english.is_empty());
+            if let Some(english) = of_a_switch.or(of_the_list) {
+                return Some(english.to_string());
+            }
+        }
     }
     // `mag-Rust`, `i-ESP32`: the name keeps its letters, and what makes a verb of it goes.
     if let Some((begins, name)) = piece.split_once('-') {
@@ -732,8 +811,15 @@ mod tests {
             ("bakit mas mabagal yung on-target tests kaysa sa host tests?", "why more slow on-target tests than host tests?"),
             ("pano ko machecheck kung gumagana yung interrupt?", "how check if work interrupt?"),
             ("bakit hindi naupload yung code", "why not upload code"),
-            ("bakit nareset yung board pag may wifi", "why reset board when wifi"),
+            ("bakit nareset yung board pag may wifi", "why reset board when there is wifi"),
             ("di nadetect yung port, ano gagawin", "not detect port, what make"),
+            // Round 24: what somebody wants made, and not only what is asked.
+            ("paki-blink yung led sa pin 13", "blink led pin 13"),
+            ("paki-sindi yung led kapag may tao", "turn on led when there is person"),
+            ("pa-on naman ng relay pag madilim yung paligid", "turn on relay when dark around"),
+            ("buksan mo yung pinto kapag pinindot yung button", "open door when press button"),
+            ("ipakita yung init sa lcd kada oras", "shows heat lcd every hour"),
+            ("kung mas mataas sa 30 yung temperature buksan yung fan", "if above 30 temperature turn on fan"),
         ] {
             assert_eq!(in_english(typed), read, "{typed}");
         }

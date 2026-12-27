@@ -1,0 +1,81 @@
+wish	small program	offered	best mark
+read sensor one wire by one	0	1-Wire / Wiring a sensor: read its pins / Talking to a sensor without a driver	1
+make esp32 blink on input	0	Blinking the light / A press that makes the light blink / Blinking an LED of your own	1
+wire uart tx rx and echo chars	0	UART: serial / A module on a serial port	1
+scan i2c oled and draw hello	0	Finding a part on the bus / Writing on a small screen / Drawing with embedded-graphics	1
+print my pulse to the screen	0	Writing on a small screen / The serial monitor / Printing a value with words round it	1
+make a function that turns led on	1	Switching the light of the board / An LED of your own on a pin / Two LEDs, each at its own speed	1
+give me a list of all these pins	1	Which pin do I take? / Which pins are safe to use / PIN_A, SDA and other names	1
+find the sum of all my sensor readings	1	Sum, highest and mean of a list / Iterators: map, filter, sum	2
+write a blink loop for the pin	1	Blinking the light / Blinking an LED of your own / Blinking a number of times	2
+make a variable to store the count	1	Keeping a value without power / A number that stays without power / Counting up, and printing the count	2
+read the speed from this part	0	Speed of a wheel or a bike / A knob that sets a speed or a limit / Reading the encoder of a motor	1
+button press toggle relay output	0	Reading a button / A press that switches the light / A button of your own on a pin	1
+create for loop over range values	1	for: once for each / Blinking a number of times / loop, while or for?	2
+send echo then newline over serial	1	Typing to the board: heard / The serial monitor	1
+add a small light to the door	0	An LED of your own on a pin / A light that goes on when somebody moves	1
+measure the temperature inside the house	0	Measuring temperature / The thermometer inside the chip / Reading temperature and humidity	2
+read serial line echo back	0	Typing to the board: heard / Doing what is typed to the board / The serial monitor	1
+i2c read sensor registers each sec	0	Registers / Talking to a sensor without a driver	1
+log temperature as csv over serial	0	Holding, clearing, saving the monitor / Readings into Excel	1
+check value is even print	1	Seeing what a value is / The serial monitor	0
+text join hello world	1	Saying hello to the computer / Text: &str and String	1
+count occurrences of 0 print	1	Counting up, and printing the count / A result that is always zero	1
+make while loop toggle pin	1	Blinking an LED of your own / Blinking the light / Waiting until a button is pressed	1
+make servo sweep on boot load sensor order	0	Sweeping a servo / How a servo is told its angle	1
+sample temp from ds18b20 every sec	0	The temperature of water, milk or dough / A sensor that needs a moment / 1-Wire	2
+connect the button to pin d2	0	A button of your own on a pin / Reading a button	1
+add a buzzer on pin d5	0	Which pin do I take? / Wiring a buzzer	1
+make the buzzer beep for second	0	A beep and a tune / When this happens, do that / An alarm that beeps until you press	1
+wait for one second before moving the servo	0	Waiting / Changing a speed little by little / Blocking: waiting that holds everything up	1
+spin the motor to the left for two seconds	0	Switching a motor, a pump or a fan / Changing a speed little by little / Driving a motor	1
+make the buzzer beep three times when finished	0	A beep and a tune / When this happens, do that / A timer for some minutes	1
+make a function that turns on a pin	1	Setting a pin high or low / Writing an interrupt handler / One pin, first output and then input	1
+make a list of three led colors	1	Going through the colors / Two colors in turn, like the police / Giving the light a color	1
+get the sum of all my sensor values	1	Sum, highest and mean of a list / Iterators: map, filter, sum	2
+convert the temp to a new number	1	Celsius into Fahrenheit / Fractions without floats	1
+sort the list of my stored times	1	Sorting: putting values in order / Holding, clearing, saving the monitor	2
+send a pulse to the motor pin	1	How much a pin can drive / Driving a motor / How a servo is told its angle	1
+wait five minutes between each cycle	0	Waiting / Doing something every second / A timer for some minutes	2
+put these three words together in order	1	Putting two examples together / Sorting: putting values in order / Adding a part to a working sketch	0
+write a function to blink the light	1	A function of your own, handed a value / Blinking the light / Blinking an LED of your own	2
+make a variable that stores the count	1	Keeping a value without power / A number that stays without power / Counting up, and printing the count	2
+send a message to my phone when motion detected	0	A message to your phone / Seeing it on the phone / Offering values over Bluetooth	1
+show the fish tank level on screen	0	How full a tank is / A reading on a display	1
+turn on the heat lamp at night	0	Something at a time of day / Switching at a level, without flicker	1
+make a list of my plant sensors	1	What to buy first / Which library for which part?	0
+sort the list of moisture values	1	Sorting: putting values in order / Soil moisture in percent / What the moisture number means	2
+put the text together for the screen	1	Writing on a small screen / Text that runs across a display	1
+make a variable for the light level	1	A name for a value / Switching at a level, without flicker	2
+check if the button was pressed twice	1	Reading a button / Debouncing / A count that is wrong	1
+now add a timer for ten minutes	0	A timer for some minutes / Once an hour, or every ten minutes / Doing something every second	2
+check if the motor pin is output	0	Is my pin an output or an input? / How much a pin can drive	2
+make a function that turns on led	1	Switching the light of the board / An LED of your own on a pin / Two LEDs, each at its own speed	1
+count how many times it pulsed	1	Blinking a number of times / Reading the encoder of a motor / Capture and compare in a timer	1
+sum list of ints return total	1	Sum, highest and mean of a list / A list of names, printed one by one	2
+make a string from words parts	1	Text: &str and String / A number as text, and back / heapless: lists with a fixed room	1
+convert u16 to string text	1	A number as text, and back / Text: &str and String	2
+sort numbers ascending then count	1	Sorting: putting values in order / Iterators: map, filter, sum	1
+fetch next item from list	1	Reading a list without a crash / A menu on the display, with two buttons	2
+join two arrays into one list	1	A list of names, printed one by one / An array that is too small / An array or a slice?	0
+please connect the sensor to gpios	0	Where does this wire go? / Wiring a sensor: read its pins	2
+send the readings over the wifi	0	Wi-Fi and a sensor at the same time / ESP-NOW / Joining Wi-Fi	1
+enable wifi connect retry fast	0	Trying again, later and later / When it will not join / A connection that drops	2
+measure light with adc average	0	Smoothing a reading by its average / ADC: measuring a voltage / Measuring resistance and current	2
+read the analog voltage from thermistor	0	Reading a knob / A thermistor: heat as resistance / From the raw number to volts	2
+set adc to sample every minute	0	Once an hour, or every ten minutes / How often an ADC can measure / Doing something every second	1
+start the timer for display update	0	A timer for some minutes / A screen that updates slowly	1
+blink with timer loop	1	Doing something every second / Blinking the light / Doing two things without waiting	2
+compute running average	1	Smoothing a reading by its average / Sum, highest and mean of a list / Weighing with an HX711	2
+toggle led pin 2 on button press with debounce	0	Debouncing / Reading a button / A press that switches the light	1
+blink two leds opposite phases using hardware timer	0	Two LEDs, each at its own speed / Doing two things without waiting / An interrupt from a timer	1
+measure adc pot output to serial as volts	0	Reading a knob / ADC: measuring a voltage / From the raw number to volts	2
+connect wifi join ssid and post heartbeat json	0	The lines that join Wi-Fi / Joining Wi-Fi / When it will not join	1
+handle button long press start calibration routine store to flash	0	Telling a long press from a short one / Waiting until a button is pressed / Reading a button	1
+make a list of three fruit names	1	A list of names, printed one by one / Going through a row of values / Arrays: a fixed row of values	2
+add pwm to led strip fade in out	0	Fading an LED / PWM	1
+drive small servo swing left right	0	How a servo is told its angle / Sweeping a servo / A servo that should not go too far	2
+save config over usb file read write	0	Where the settings of a program go / Files in flash / Keeping a value without power	1
+put these values in a list	1	A list of names, printed one by one / Going through a row of values / heapless: lists with a fixed room	2
+join these two text bits	1	Working on single bits / Which bits do I set? / Text: &str and String	1
+make a new function for blink	1	A function of your own, handed a value / Blinking the light	2

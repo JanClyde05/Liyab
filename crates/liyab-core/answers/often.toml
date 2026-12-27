@@ -823,7 +823,7 @@ see = ["wire-a-sensor", "levels", "sensor-needs-time", "interrupts"]
 [[note]]
 id = "many-buttons"
 title = "Several buttons"
-ask = "several buttons|two buttons at the same time|multiple buttons|more than one button|press two buttons at once|handle many buttons|check which button was pressed|which button was pressed"
+ask = "several buttons|two buttons at the same time|multiple buttons|more than one button|press two buttons at once|handle many buttons|check which button was pressed|which button was pressed|two buttons pressed together|when button a and button b are pressed|press both buttons to start|turn on the led when both buttons are pressed"
 points = [
     "How do I read several buttons?",
     "What happens when two buttons are pressed at the same time?",
@@ -1557,7 +1557,7 @@ see = ["pio", "rmt", "jitter", "spi"]
 [[note]]
 id = "mqtt-start"
 title = "The first steps with MQTT"
-ask = "how do i start with mqtt|mqtt setup|getting started with mqtt|connect to a broker|which mqtt broker|mosquitto|mqtt client in rust"
+ask = "how do i start with mqtt|mqtt setup|getting started with mqtt|connect to a broker|which mqtt broker|mosquitto|mqtt client in rust|send sensor data to an mqtt server|publish the temperature with mqtt|send an mqtt message when i press a button"
 points = [
     "How do I get started with MQTT?",
     "Which broker do I take for a first trial?",

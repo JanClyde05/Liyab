@@ -1,7 +1,7 @@
 # Parts and sensors: what Liyab has a sample for
 
-Written on 13 December 2026 from the examples and lessons themselves: every name of an example
-or a lesson below was checked against the files by the script that wrote this page.
+Written on 13 December 2026 from the examples and lessons themselves, and brought up to date on
+27 December: every name of an example or a lesson below was checked against the files.
 
 The request was: "research all sensors, list them all, so we can make samples for it. specially
 IoT for the ESP32." This page is that list. It has 53 kinds of part, and for each one
@@ -10,9 +10,9 @@ it says how it is wired, what to take care of, and where its sample is.
 There are three kinds of sample.
 
 - **Example**: a sketch written with the library of the chip, with nothing hidden. There are
-  86 of these, for the ESP32 family. They are what the lessons explain line by line.
+  89 of these, for the ESP32 family. They are what the lessons explain line by line.
 - **With the kit**: the same part in a few lines, written with the Liyab kit. There are
-  45 of these, and each builds unchanged for the ESP32, the RP2040 and the STM32.
+  52 of these, and each builds unchanged for the ESP32, the RP2040 and the STM32.
 - **Kit word**: the name of the part in the kit, as in `Dht::dht22(board.pin(PIN_A))`.
 
 Where a cell is empty there is nothing of that kind yet. Section 13 lists parts with no
@@ -49,7 +49,7 @@ sample at all.
 | Ultrasonic HC-SR04 | distance, 2 cm to 4 m | a trigger pin and an echo pin |  | Its echo is 5 V: divide it with two resistors before the pin. | `ultrasonic` | `kit-ultrasonic`, `kit-parking` | `Ultrasonic` | `distance-by-sound` |
 | MPU6050 | acceleration and turning, three axes each | I2C | 0x68, or 0x69 |  | `mpu6050` | `kit-mpu6050` | `Mpu6050` | `mpu6050` |
 | Compass QMC5883L | the direction of north | I2C | 0x0D | Boards sold as HMC5883L (GY-271) mostly carry this chip. | `compass` |  |  | `a-compass` |
-| GPS module NEO-6M | place, time, speed | serial, 9600 baud | NMEA sentences |  | `gps` |  |  | `a-gps-module` |
+| GPS module NEO-6M | place, time, speed | serial, 9600 baud | NMEA sentences | It has to see the sky, and the first place takes minutes. | `gps` | `kit-gps` | `Gps` | `a-gps-module`, `a-part-that-talks` |
 
 ## 4. Temperature and air
 
@@ -97,11 +97,11 @@ sample at all.
 
 | Part | It tells or does | Wiring | Address or setting | Take care | Example | With the kit | Kit word | Lesson |
 |---|---|---|---|---|---|---|---|---|
-| LED with a resistor | on, off, and dimmed | a pin, 220 Ω, the LED, ground |  |  | `led-resistor`, `pwm-fade`, `pwm-by-hand` | `kit-own-led`, `kit-traffic-light` | `Light` | `an-led-of-your-own`, `pwm`, `fading-an-led`, `pins-by-number` |
+| LED with a resistor | on, off, and dimmed | a pin, 220 Ω, the LED, ground |  |  | `led-resistor`, `pwm-fade`, `pwm-by-hand` | `kit-own-led`, `kit-traffic-light`, `kit-dim` | `Light`, `Pwm` | `an-led-of-your-own`, `pwm`, `fading-an-led`, `pins-by-number`, `part-of-the-time` |
 | RGB LED | mixed colors | three pins, each with a resistor |  |  | `rgb-led` |  |  | `an-rgb-led` |
 | Passive buzzer | notes and tunes | one pin |  |  | `buzzer` | `kit-buzzer` | `Buzzer` | `a-buzzer` |
 | Servo SG90 | an angle, 0 to 180 degrees | one pin | a pulse every 20 ms | Feed it from 5 V of its own, not from the 3.3 V pin. | `servo` | `kit-servo`, `kit-knob-servo` | `Servo` | `a-servo` |
-| DC motor with a driver (L298N, TB6612) | speed and direction | two pins and a PWM pin |  | Never a motor straight on a pin. | `dc-motor` |  |  | `a-dc-motor` |
+| DC motor with a driver (L298N, TB6612) | speed and direction | two pins and a PWM pin; with the kit two pins |  | Never a motor straight on a pin. | `dc-motor` | `kit-motor` | `Motor` | `a-dc-motor`, `part-of-the-time` |
 | Stepper 28BYJ-48 with ULN2003 | exact steps | four pins |  | Supply 5 V. | `stepper` | `kit-stepper` | `Stepper` | `a-stepper-motor` |
 | Relay module | a switch for a larger load | one pin |  | Mains voltage kills. Learn on a lamp of 12 V or less. | `relay` | `kit-relay` | `Pin` | `a-relay` |
 
@@ -114,7 +114,7 @@ sample at all.
 | I/O expander PCF8574 | eight more pins | I2C | 0x20 |  | `pcf8574` | `kit-pcf8574` | `Pcf8574` | `more-pins` |
 | Any I2C part: finding and reading it | what is on the bus | I2C |  |  | `i2c-scan`, `i2c-register` | `kit-i2c-scan` | `I2c` | `scanning-the-bus`, `reading-a-register` |
 | RFID reader RC522 | the number of a card | SPI |  | 3.3 V only. 5 V destroys it. | `rfid` |  |  | `an-rfid-reader` |
-| SPI and serial themselves | the buses, with a wire from out to in | SPI; serial |  |  | `spi-loopback`, `uart-echo`, `uart-line` |  |  | `spi-loopback`, `uart`, `reading-a-line` |
+| SPI and serial themselves | the buses, with a wire from out to in | SPI; serial |  |  | `spi-loopback`, `uart-echo`, `uart-line` | `kit-serial` | `Serial` | `spi-loopback`, `uart`, `reading-a-line`, `a-part-that-talks` |
 
 ## 10. The internet of things, on the ESP32 only
 
@@ -127,6 +127,9 @@ These need the radio of the chip, so they are for the ESP32 family and not for t
 | `http-get` | A name is looked up, a connection is made, and a request is sent as plain text. | `dns`, `tcp-by-hand`, `http-by-hand` |
 | `web-server` | A browser on the same network asks the board for a page, and gets one. | `a-web-server` |
 | `web-led` | The board serves a page with two links, and the links switch its light. | `a-light-from-a-phone` |
+| `web-page` | What is on the page, how it looks and what it does are three files beside the sketch. | `a-page-of-its-own` |
+| `web-socket` | One open connection, both ways: the page changes in the moment a button is pressed. | `a-live-page` |
+| `wifi-portal` | The board makes a network, a phone opens its page, and you choose which network it joins. | `a-setup-page` |
 | `udp-messages` | The board calls out to everybody on the network, and prints what it hears. | `udp` |
 | `sntp-time` | One small question to a time server, and the board knows the date and the time. | `time-from-the-internet` |
 | `mqtt-publish` | The board sends a reading to a broker every ten seconds, with packets built by hand. | `mqtt-a-sensor-that-reports` |
@@ -203,7 +206,7 @@ Every word of the kit has an example written with it.
 ## 14. What was checked, and what was not
 
 - Every example named on this page was built by `liyab-check examples` for every board it is
-  offered on. `docs/TESTS.md` has the runs.
+  offered on. `docs/TESTS.md` has the runs. None of the examples that join a network has run on a board.
 - The words of the kit that turn bytes into a reading were tested on this computer against the
   worked numbers of the data sheets: the DHT22, the DS18B20 and its checksum, the SHT31 and its
   checksum, the BMP280 worked example, the humidity of the BME280, and the rest of the 21 tests

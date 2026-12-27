@@ -7,7 +7,7 @@ use super::*;
 
 /// Words of counting that say nothing of what is counted.
 const COUNTS: &str = "count counts counted counting counter how many times often number of track tally total keep record log up each every all together one add adds \
-    show shows display displays print prints see on the to it them and result sum amount in for of from please write code screen event events occurs entries pulses signals";
+    show shows display displays print prints see on the to it them and result sum amount in for of from please write code screen event events occurs entry entries pulses signals save saves forever running";
 const COUNTED_BY: &str = "count counts counted counting counter tally";
 
 /// What is counted, and where the number is shown, where every word of the wish is known.
@@ -16,8 +16,24 @@ pub(super) fn counted_in(question: &str) -> Option<(Caused, &'static Place)> {
         return None;
     }
     // To keep something is a complaint in other wishes, and here it is what is asked for.
-    let said = question.to_lowercase().replace("keep track of every time", "count when").replace("keep track of each time", "count when");
-    let words = words_in(&said.replace("keep track", "track").replace("keep count", "count").replace("keep a count", "count"));
+    let mut said = question.to_lowercase();
+    for (long, short) in [
+        ("keep track of every time", "count when"),
+        ("keep track of each time", "count when"),
+        ("keep track of", "count"),
+        ("keep running total of", "count"),
+        ("keep a running total of", "count"),
+        ("running total of", "count"),
+        ("the number of", "count"),
+        ("keep count", "count"),
+        ("keep a count", "count"),
+        ("track door entries", "count door entries"),
+    ] {
+        said = said.replace(long, short);
+    }
+    let mut words = words_in(&said);
+    // "Every second" says how often it is shown, and it is shown as soon as it changes.
+    take_times(&mut words)?;
     let how_many = words.windows(2).any(|pair| pair[0] == "how" && is_in(&pair[1], "many often"));
     let counts = has(COUNTED_BY, &words) || (how_many && has("track print show display log", &words));
     if words.len() > 24 || !counts || has(REFUSED, &words) || has("down startup every-other", &words) || words.first().is_some_and(|first| is_in(first, "is are will was has my does did")) {
@@ -33,6 +49,11 @@ pub(super) fn counted_in(question: &str) -> Option<(Caused, &'static Place)> {
     if left.is_empty() || left.iter().any(|word| number(word).is_some()) {
         return None;
     }
+    // "A counter for the door": each time it opens.
+    let mut left = left;
+    if left.iter().all(|word| is_in(word, "door doors window gate drawer fridge lid")) {
+        left.push("opens".into());
+    }
     Some((cause_in(&left)?, place.or_else(|| pieces().place.first())?))
 }
 
@@ -40,7 +61,7 @@ pub(super) fn count_made(caused: &Caused, place: &'static Place, draft: &mut Dra
     let cause = caused.cause;
     let filled = |piece: &str| {
         let limit = caused.limit.unwrap_or(cause.limit);
-        piece.replace("{limit}", &limit.to_string()).replace("{back}", &(limit + cause.gap).to_string()).replace("{thing}", &caused.thing)
+        piece.replace("{limit}", &limit.to_string()).replace("{back}", &back_of(limit, cause.gap).to_string()).replace("{thing}", &caused.thing)
     };
     if place.write.contains("write!(") {
         draft.setup.push("use core::fmt::Write;  // for write!, which puts a number into the text".into());
@@ -52,7 +73,7 @@ pub(super) fn count_made(caused: &Caused, place: &'static Place, draft: &mut Dra
     draft.say(&place.told);
     let write = place.write.replace("{text}", "{}").replace("{plot}", "count={}").replace("{value}", "count").replace("{digits}", "count");
     let one_more = joined(&["count += 1;".into(), write]);
-    let (test, over) = (filled(&seen.test), filled(&cause.over));
+    let (test, over) = (without_the_line(&filled(&seen.test)), filled(&cause.over));
     let (before, choice) = match cause.kind {
         Kind::Moment => ("", format!("if {test} {{\n{}}}", moved_in(&joined(&[one_more, cause.after.clone()]), 1))),
         Kind::State => ("let mut was_so = false;", format!("let is_so = {test};\nif is_so && !was_so {{  // it has just begun\n{}}}\nwas_so = is_so;", moved_in(&one_more, 1))),
@@ -75,7 +96,7 @@ pub(super) fn count_made(caused: &Caused, place: &'static Place, draft: &mut Dra
 /// Every cause counted in the Serial tab, and one of them in every place, for whoever builds them.
 pub(super) fn every_kind() -> Vec<(String, String)> {
     let counted = |cause: &'static Cause, place: &'static Place| {
-        let caused = Caused { cause, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None };
+        let caused = Caused { cause, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
         (format!("how often {} {}", cause.name, place.name), count_made(&caused, place, &mut Draft::default()).code)
     };
     let pieces = pieces();
@@ -101,6 +122,10 @@ mod tests {
             ("counter for the button presses on the lcd", "How often the button is pressed, on the LCD", &["Lcd::new(&bus)"][..]),
             ("keep track of every time the door shuts", "How often the door is shut, in the Serial tab", &["door.is_low()"][..]),
             ("count how many times the magnet passes by", "How often a magnet is near, in the Serial tab", &["hall.is_low()"][..]),
+            ("make a counter for the door", "How often the door is open, in the Serial tab", &["door.is_high()"][..]),
+            ("count people walking through the door", "How often somebody moves, in the Serial tab", &["motion.is_high()"][..]),
+            ("keep track of button presses forever", "How often the button is pressed, in the Serial tab", &["count += 1;"][..]),
+            ("print the number of button presses to the serial monitor every second", "How often the button is pressed, in the Serial tab", &["count += 1;"][..]),
             ("count how often the button on pin 4 is pressed", "How often the button is pressed, in the Serial tab", &["Button::at(4)", "if button.was_pressed()"][..]),
         ] {
             let told = answer(question, board).unwrap_or_else(|| panic!("{question}: nothing"));

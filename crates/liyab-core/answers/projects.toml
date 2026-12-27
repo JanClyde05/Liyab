@@ -1386,7 +1386,7 @@ see = ["keypad", "number-to-text"]
 
 [[project]]
 name = "reaction game"
-also = "reaction timer|reaction time game|reflex game|game|simple game|reaction tester|video game|handheld game|arcade game"
+also = "reaction timer|reaction time game|reflex game|game|simple game|reaction tester|video game|handheld game|arcade game|button game|game with buttons|game with lights"
 say = "Begin with the smallest game there is: the light comes on after a time that nobody can guess, and you press as fast as you can. It needs no wires at all, only the light and the button of the board. After it, a snake on a small matrix of lights is the next step."
 lines = '''
 let mut best = u64::MAX;
@@ -2388,7 +2388,7 @@ see = ["how-choose", "how-servo-limits"]
 
 [[project]]
 name = "elevator"
-also = "mini elevator|elevator model|lift|model elevator|elevator system|dumbwaiter"
+also = "mini elevator|elevator model|a lift|mini lift|small lift|toy lift|lift model|model lift|the lift|lift system|model elevator|elevator system|dumbwaiter"
 legs = [
     "motor IN1: PIN_A",
     "motor IN2: PIN_B",
