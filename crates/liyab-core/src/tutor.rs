@@ -211,6 +211,7 @@ pub const SAID: &[(&str, &str)] = &[
     ("wish-set", "Here is a program for that. It is told once, and so it stays until you tell it something else. What I took for granted stands beside it."),
     ("wish-count", "Here is a program for that. It counts one at the moment it begins, and not again for as long as it lasts. After a reset it begins at zero."),
     ("wish-hour", "Here is a program for that. A clock with a coin cell tells the time, and the program looks at it again and again. What is to be done is done once, when the minute begins."),
+    ("wish-sleep", "Here is a program for that. The board does its work, sleeps, and begins again at the first line. What was in its variables is gone by then."),
     ("wish-until", "Here is a program for that. It goes round the first loop until it is so, and break leads out of it. What stands below is done after that."),
     ("wish-piece", "Here are the lines for that. They run once when they stand above the loop, and the Serial tab shows what they print. The numbers in them are examples: put your own there."),
     ("in-a-lesson", "I have no note of my own on that, but one of the lessons speaks of it. Press it, and I open it at the step that does."),

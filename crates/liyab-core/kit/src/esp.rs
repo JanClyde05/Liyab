@@ -13,8 +13,9 @@ use esp_hal::ledc::timer::{self, TimerIFace};
 use esp_hal::ledc::{LSGlobalClkSource, Ledc, LowSpeed};
 #[cfg(any(feature = "esp32", feature = "esp32s3"))]
 use esp_hal::peripherals::UART2;
-use esp_hal::peripherals::{ADC1, LEDC, UART1};
-use esp_hal::time::{Instant, Rate};
+use esp_hal::peripherals::{ADC1, LEDC, LPWR, UART1};
+use esp_hal::rtc_cntl::sleep::{LowPower, RtcSleepConfig};
+use esp_hal::time::{Duration, Instant, Rate};
 use esp_hal::uart::{Config as SerialConfig, RxConfig, Uart, UartInterrupt, UartRx, UartTx};
 
 pub use esp_hal::main as entry;
@@ -128,6 +129,16 @@ pub fn typed() -> Option<u8> {
 /// Starts the program again.
 pub fn restart() -> ! {
     esp_hal::system::software_reset()
+}
+
+/// Nearly everything off, and a timer in the part that stays on starts the chip anew.
+pub fn deep_sleep(seconds: u32) -> ! {
+    // What was printed last still has to leave the chip.
+    wait_us(100_000);
+    // Nothing else in the kit holds the part of the chip that looks after its power.
+    let mut power = LowPower::new(unsafe { LPWR::steal() });
+    power.set_wakeup_deadline(Instant::now() + Duration::from_secs(u64::from(seconds)));
+    power.sleep_deep(RtcSleepConfig::deep())
 }
 
 /// No board of this family has its button anywhere but on a pin.

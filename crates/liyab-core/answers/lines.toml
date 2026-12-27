@@ -84,16 +84,7 @@ for = "kit"
 
 [[lines]]
 note = "sleep"
-for = "esp"
-around = '''
-use esp_hal::{
-    rtc_cntl::sleep::{LowPower, RtcSleepConfig},
-    time::{Duration, Instant},
-};
-fn lines(peripherals: esp_hal::peripherals::Peripherals) -> ! {
-@@
-}
-'''
+for = "kit"
 
 [[lines]]
 note = "serial"
@@ -972,13 +963,7 @@ use cortex_m_rt::{exception, ExceptionFrame};
 
 [[lines]]
 note = "pwm-wrap"
-for = "rp"
-around = '''
-use embassy_rp::pwm::Config;
-fn lines() {
-@@
-}
-'''
+for = "kit"
 
 [[lines]]
 note = "inline-assembly"

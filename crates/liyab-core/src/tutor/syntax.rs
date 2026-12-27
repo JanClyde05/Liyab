@@ -301,6 +301,14 @@ mod tests {
         assert!(given_up.len() * 3 <= words().len(), "{} given up:\n{}", given_up.len(), given_up.join("\n"));
     }
 
+    /// "The Liyab libraries have no word for it yet" still stood with analogWrite when they had got one. Whoever adds a
+    /// word to them finds here which sentences have to be read again.
+    #[test]
+    fn what_the_libraries_lack_is_read_again_when_they_grow() {
+        let lacking: Vec<&str> = words().iter().filter(|word| word.say.contains("have no word")).map(|word| word.name.as_str()).collect();
+        assert_eq!(lacking, ["attachInterrupt"]);
+    }
+
     #[test]
     fn every_word_is_whole() {
         let mut ways = BTreeSet::new();

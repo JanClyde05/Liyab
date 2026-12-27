@@ -948,12 +948,20 @@ impl<'s, 'a> Question<'s, 'a> {
 
     /// What the libraries have no word for on the board.
     fn not_here(&self) -> Option<Found> {
+        // "board.reset()", "board.deep_sleep(10)": both words stand alone, with nothing in front of them.
+        let alone = match self.word.as_str() {
+            "reset" | "restart" | "reboot" => Some(self.anew("restart()")),
+            "deep_sleep" => Some(self.over(self.from, self.slip.column, "")),
+            _ => None,
+        };
+        if let Some(change) = alone {
+            return say(elsewhere::ESP_SYSTEM, own(vec![change], "The word stands alone, with nothing in front of it."));
+        }
         let help = match self.word.as_str() {
             "pin_mode" | "pinMode" => elsewhere::PIN_MODE,
             "analog_write" | "analogWrite" | "ledc" | "ledc_write" => elsewhere::ANALOG_WRITE,
             "spi" | "spi_bus" => elsewhere::SPI_BUS,
             "wifi" | "wlan" | "connect_wifi" | "wifi_connect" => elsewhere::WIFI,
-            "reset" | "restart" | "reboot" | "deep_sleep" => elsewhere::ESP_SYSTEM,
             "tone" | "beep" | "play_tone" => elsewhere::TONE,
             "attach_interrupt" | "attachInterrupt" => elsewhere::INTERRUPT,
             _ => return None,

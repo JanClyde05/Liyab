@@ -756,12 +756,10 @@ points = [
     "How do I put an ESP32 into deep sleep?",
     "Can I use Wi-Fi with deep sleep?",
 ]
-say = "A chip that waits in a loop burns power all the while. Asleep it stops its clock and takes a tiny share of that, until a timer or a pin wakes it. After light sleep it goes on where it stopped. In deep sleep an ESP32 forgets nearly everything, its Wi-Fi too, and starts again from the top on waking: so it measures, joins, sends, and sleeps again. On a C3 or an S3 the port is gone while it sleeps, and that is how you see it."
+say = "A chip that waits in a loop burns power all the while. In deep sleep nearly everything is off, until a timer or a pin wakes it, and a bare ESP32 then needs a few millionths of an amp. It forgets its variables and its Wi-Fi, and begins again at the first line: so it measures, joins, sends, and sleeps again. The Liyab libraries have one word for that, deep sleep, with the seconds. On a C3 or an S3 the port is gone meanwhile, and that is how you see it."
 more = '''
-// The long way, on an ESP32: sleep for ten seconds, then start again from the top.
-let mut power = LowPower::new(peripherals.LPWR);
-power.set_wakeup_deadline(Instant::now() + Duration::from_secs(10));
-power.sleep_deep(RtcSleepConfig::deep())
+println!("awake");  // what the board does each time stands here
+deep_sleep(600);    // 10 minutes, then the program begins again at its first line
 '''
 lesson = "deep-sleep"
 manner = "chip"

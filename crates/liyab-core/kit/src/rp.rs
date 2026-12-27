@@ -263,6 +263,14 @@ pub fn restart() -> ! {
     cortex_m::peripheral::SCB::sys_reset()
 }
 
+/// The kit has no sleep for this chip yet: it waits for that long, and starts the program again.
+pub fn deep_sleep(seconds: u32) -> ! {
+    for _ in 0..seconds {
+        crate::wait_ms(1000);
+    }
+    restart()
+}
+
 /// The button of these boards is BOOTSEL, which is not on a pin: it is on a wire of the
 /// flash memory, and reading it takes a moment in which nothing else runs.
 pub fn board_button() -> bool {

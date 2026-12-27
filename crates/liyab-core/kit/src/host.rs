@@ -46,6 +46,11 @@ pub fn restart() -> ! {
     panic!("the board starts again")
 }
 
+/// Nor one that could sleep.
+pub fn deep_sleep(seconds: u32) -> ! {
+    panic!("the board sleeps for {seconds} seconds and starts again")
+}
+
 pub fn board_button() -> bool {
     false
 }

@@ -22,6 +22,7 @@ pub(crate) mod pieces;
 mod pinned;
 mod reworded;
 mod several;
+mod sleeps;
 mod slips;
 mod trials;
 mod waits;
@@ -2504,6 +2505,9 @@ fn put_together(question: &str, words: &[String], board: &Board, draft: &mut Dra
     if let Some(made) = commands::command_in(question).and_then(|command| commands::command_made(&command, draft)) {
         return Some(made);
     }
+    if let Some(asleep) = sleeps::sleep_in(question) {
+        return Some(sleeps::sleep_made(&asleep, draft));
+    }
     if let Some(fade) = Some(question).filter(|_| fades::rises(words)).and_then(fades::fade_in) {
         return Some(fades::fade_made(&fade, draft));
     }
@@ -2734,6 +2738,7 @@ fn every_kind() -> Vec<(String, String)> {
     programs.extend(hours::every_kind());
     programs.extend(several::every_kind());
     programs.extend(commands::every_kind());
+    programs.extend(sleeps::every_kind());
     programs.extend(pieces::every_kind());
     programs
 }

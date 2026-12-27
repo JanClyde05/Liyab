@@ -380,9 +380,12 @@ pub(crate) const EEPROM: Help = help(
 );
 
 pub(crate) const ESP_SYSTEM: Help = help(
-    "What belongs to the chip itself comes from its own crate",
-    "Restarting, sleeping and the chip's number are different on every chip, so they are not in the Liyab libraries. On an ESP32 the crate is esp-hal.",
-    &["`restart();` starts the program again from the beginning. Without the Liyab libraries it is `esp_hal::system::software_reset();`."],
+    "To restart and to sleep are words that stand alone here",
+    "There is no ESP in front of them, for they are the same on every board. What is different on every chip, such as its number, comes from the crate of the chip: on an ESP32 that is esp-hal.",
+    &[
+        "`restart();` starts the program again from the beginning.",
+        "`deep_sleep(10);` switches nearly everything off for ten seconds, and then the program begins again.",
+    ],
     Some("deep-sleep"),
 );
 

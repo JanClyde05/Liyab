@@ -149,6 +149,14 @@ pub fn restart() -> ! {
     cortex_m::peripheral::SCB::sys_reset()
 }
 
+/// The kit has no sleep for this chip yet: it waits for that long, and starts the program again.
+pub fn deep_sleep(seconds: u32) -> ! {
+    for _ in 0..seconds {
+        crate::wait_ms(1000);
+    }
+    restart()
+}
+
 /// These boards have no button that is not on a pin: the kit reads the pin itself.
 pub fn board_button() -> bool {
     false

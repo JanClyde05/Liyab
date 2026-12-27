@@ -11,6 +11,38 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## The libraries can sleep, 28 December 2026
+
+What changed in the program: the word `deep_sleep(seconds)` in the libraries, its example (`kit-sleep`), a step in the lesson on deep sleep, the note on sleep, the cards of Arduino's words for it, and small programs for wishes such as "read the
+dht22 every 10 minutes and sleep in between". The card of `analogWrite` said the libraries had no word for it, two days after they had got one: mended, and a test names the cards that say so. `board.reset()` in a sketch is mended to `restart()`.
+
+- **Tests:** 617 of the core, all of them.
+- **2,153 programs build for each of ten boards** without a warning, 61 of them with a sleep behind every reading, and so do the lines of 153 notes. The lines of one note had not built for the RP2040 since Round 23: its words had become those of
+  the libraries, and the list still said they were for the crate of the chip.
+- **125,000 collected questions by rule:** 113 more get lines at once, all of them read, and none was lost. 47 that a first form had taken as well are left to the notes again, most of them for good reason ("need to sleep", "how to make a task sleep", "esp32 wake up time").
+- **Not run:** `deep_sleep` on a real chip. The calls under it are those of the example `deep-sleep`. An RP2040 and an STM32 wait and begin again, and the text of the word says so.
+
+## Round 24: what only looks like a wish, 27 December 2026
+
+What changed in the program, in one commit (`5de2b18`): more kinds of wishes, 153 small programs that need no part, a list of what only looks like a wish, the lines for the board that is named, and "can I use my Arduino Uno?" answered from the
+list of boards. How it was made and measured is in [study 35](research/35-what-only-looks-like-a-wish.md). Still not a release: the long verification is owed.
+
+- **Tests:** 614 of the core and 75 of the verifier, all of them.
+- **153 of 153 small programs** were compiled and run on a computer and print what their file says. The verification does it too since then (`tools/lia_pieces.py`).
+- **2,092 programs were built for each of ten boards,** without a warning, and so were the 1,053 different programs she wrote for real questions. None with parts has been run with the parts.
+- **The old contracts of Rounds 2 to 13:** all pass. One was given another board: "Blink 5 times on the Pico" is answered now, and the Pico W stands there instead.
+- **The second sealed set,** 391 lines of twelve other people, asked once after the program was frozen, and all 275 pairs read without the name of the program:
+
+  | | Round 23 | Round 24 |
+  |---|---|---|
+  | 268 wishes for a board: something at once | 55.6 % | **67.2 %** (58.6 to 75.6) |
+  | of these, the whole wish | 73.8 % | **84.4 %** (77.8 to 90.0) |
+  | 123 requests for small programs: something at once | 36.6 % | **49.6 %** |
+  | of these, the whole wish | 66.7 % | **73.8 %** |
+
+  Expected for a board: 65 to 72 and 80 to 86, met. For small programs 65 to 75 and 85 to 92, not met. The reader is the AI assistant that develops Liyab, and no person.
+- **Not run:** the window and firmware stages in one piece, a new package, the tests on a clean Windows.
+
 ## Round 23: when this happens, do that, 27 December 2026
 
 What changed in the program, in one commit (`eccf4f9`): a wish such as "turn on the pump for 10 seconds when the soil is dry" gets a small program that is put together from checked pieces; it comes before a

@@ -62,16 +62,11 @@ see = ["pin-modes", "arduino-words", "gpio", "pull-up"]
 name = "analogWrite"
 also = "analog write|ledcWrite|ledc write|machine pwm|pwm duty|duty_u16|pwm duty_u16|duty|ledcSetup|ledcAttachPin|ledcAttach|pwm_set_gpio_level|ChangeDutyCycle|gpio pwm|HAL_TIM_PWM_Start|analogWriteFrequency|OCR1A|pwm freq|micropython freq|micropython pwm"
 arduino = true
-say = "It switches a pin so fast that the eye or a motor feels only the average. The Liyab libraries have no word for it yet. For an LED a loop by hand is enough, a servo has a word of its own, and for a motor there is an example with the timer of the chip."
+say = "It switches a pin on and off so fast that the eye or a motor feels only the average: that is PWM. Make the pin with the word pwm, once and above the loop, and give the share of the time it is on, in percent. What Arduino writes as 64 of 255 is 25 here. An LED also has the word brightness, and a servo, a motor and a buzzer have their own."
 lines = '''
 // analogWrite(9, 64); is on for a quarter of the time.
-let mut lamp = board.output(PIN_A);
-loop {
-    lamp.high();
-    wait_us(2500);
-    lamp.low();
-    wait_us(7500);
-}
+let mut lamp = board.pwm(PIN_A);  // once, above the loop
+lamp.percent(25);
 '''
 see = ["how-fade", "pwm", "dac"]
 

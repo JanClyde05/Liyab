@@ -1226,7 +1226,7 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable"
         | "ask/how-blink" | "ask/how-blink-own" | "ask/how-blink-times" | "ask/how-press-blinks"
         | "ask/wish-moment" | "ask/wish-state" | "ask/wish-level" | "ask/wish-time" | "ask/wish-reading"
-        | "ask/wish-follow" | "ask/wish-set" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" => {}
+        | "ask/wish-follow" | "ask/wish-set" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" | "ask/wish-sleep" => {}
         _ => return None,
     }
     let body = &answer.more;
@@ -1248,7 +1248,8 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
     }
     // What waits until something is so leaves its loop, and so does what reads once. Then nothing goes round any more.
     let is_left = answer.voice.as_deref() == Some("ask/wish-until") || body.contains("break;  // once is enough");
-    let goes_on = body.lines().any(|line| line == "loop {") && !is_left;
+    // Behind a sleep the program begins again, and nothing stands there.
+    let goes_on = body.lines().any(|line| line == "loop {") && !is_left || body.contains("deep_sleep(");
     if !goes_on {
         code.push_str("    // Keep the result. Do not repeat the exercise.\n    loop {\n        wait_ms(1000);\n    }\n");
     }

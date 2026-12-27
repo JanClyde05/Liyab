@@ -57,8 +57,8 @@ pub mod prelude {
     #[cfg(not(feature = "host"))]
     pub use crate::entry;
     pub use crate::{
-        bin, dec, heard, hex, microsec, milsec, oct, print, println, random, restart, scale,
-        wait_ms, wait_us, Analog, Board, Button, Every, I2c, I2cError, Light, Line, Pin, Pwm, Serial,
+        bin, dec, deep_sleep, heard, hex, microsec, milsec, oct, print, println, random, restart,
+        scale, wait_ms, wait_us, Analog, Board, Button, Every, I2c, I2cError, Light, Line, Pin, Pwm, Serial,
         Tenths,
     };
     #[doc(hidden)]
@@ -165,6 +165,14 @@ pub fn random(below: u32) -> u32 {
 /// was in its variables is lost.
 pub fn restart() -> ! {
     sys::restart()
+}
+
+/// Switches nearly everything off for so many seconds, and then the program begins again at its
+/// first line, with nothing in its variables. So a battery lasts for months: measure, tell,
+/// sleep. An ESP32 truly sleeps. An RP2040 and an STM32 wait for that long with everything on
+/// and begin again as well: the program does the same there, and saves nothing yet.
+pub fn deep_sleep(seconds: u32) -> ! {
+    sys::deep_sleep(seconds.max(1))
 }
 
 /// Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a

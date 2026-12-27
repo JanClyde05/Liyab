@@ -12,7 +12,7 @@ There are three kinds of sample.
 - **Example**: a sketch written with the library of the chip, with nothing hidden. There are
   89 of these, for the ESP32 family. They are what the lessons explain line by line.
 - **With the kit**: the same part in a few lines, written with the Liyab kit. There are
-  52 of these, and each builds unchanged for the ESP32, the RP2040 and the STM32.
+  53 of these, and each builds unchanged for the ESP32, the RP2040 and the STM32.
 - **Kit word**: the name of the part in the kit, as in `Dht::dht22(board.pin(PIN_A))`.
 
 Where a cell is empty there is nothing of that kind yet. Section 13 lists parts with no
@@ -138,7 +138,7 @@ These need the radio of the chip, so they are for the ESP32 family and not for t
 | `esp-now-peer` | A message is sent to one address, and the sender learns whether it arrived. | `esp-now-to-one-board` |
 | `esp-now-sensor` | A board sends a small report every five seconds. Put it on as many boards as you like. | `esp-now-many-sensors` |
 | `esp-now-hub` | One board listens, and prints the report of every sensor it hears. | `esp-now-many-sensors` |
-| `deep-sleep` | The chip does its work, switches nearly everything off for ten seconds, and starts again. | `deep-sleep` |
+| `deep-sleep` | The chip does its work, switches nearly everything off for ten seconds, and starts again. With the kit it is one word: `kit-sleep`. | `deep-sleep` |
 
 ## 11. Many things at once
 

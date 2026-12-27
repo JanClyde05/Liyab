@@ -839,11 +839,11 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         name: "Time and printing",
         word: "println!",
         signs: &[
-            "wait_ms(", "wait_us(", "milsec(", "microsec(", "micsec(", "millis(", "micros(",
+            "wait_ms(", "wait_us(", "deep_sleep(", "milsec(", "microsec(", "micsec(", "millis(", "micros(",
             "dec(", "hex(", "bin(", "oct(",
         ],
         blurb: "Waiting, the time, lines of text.",
-        also: "delay wait milsec microsec milliseconds microseconds millis micros print serial random calculator dec decimal hex hexadecimal bin binary oct octal",
+        also: "delay wait sleep deepsleep restart milsec microsec milliseconds microseconds millis micros print serial random calculator dec decimal hex hexadecimal bin binary oct octal",
         wires: "nothing to wire",
         example: "kit-hello",
         sample: concat!(

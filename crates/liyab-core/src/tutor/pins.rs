@@ -753,6 +753,12 @@ pub(super) enum Named {
     Unknown,
 }
 
+/// Whether a question speaks of a board or a chip by its name.
+pub(super) fn names_a_board(question: &str) -> bool {
+    const NAMES: &str = "esp32 esp32c3 esp32s3 esp32c6 esp32s2 pico rp2040 stm32 bluepill blackpill arduino esp8266 attiny85 supermini";
+    words_of(question).iter().any(|word| NAMES.split_ascii_whitespace().any(|name| name == word))
+}
+
 /// The board that is meant: "beep on my pico" is about the pins of that one, whatever stands at the top of the window. It is
 /// the chosen one where none is named, or one she can build nothing for.
 pub(super) fn meant<'a>(question: &str, chosen: &'a Board) -> &'a Board {

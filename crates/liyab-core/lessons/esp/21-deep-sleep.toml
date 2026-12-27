@@ -45,6 +45,11 @@ say = "Now the sum that matters. Two seconds awake at a hundred milliamps, once 
 say = "A caution about those numbers. A development board has a power light, a USB chip and a regulator, and none of them sleeps. Such a board may still draw a milliamp or more. The microamps belong to a bare module, or to a board made for batteries."
 
 [[step]]
+say = "All of that is one word in the Liyab libraries: deep sleep, with the seconds. What the board does each time it wakes stands above that line, and behind it stands nothing, for the program begins again at the top. The long way is still there for what one word cannot do: the memory that stays on, or a pin that wakes the chip."
+code = "kit"
+focus = [25, 25]
+
+[[step]]
 say = "Besides the timer, a pin can wake the chip: a door contact, a button, a motion sensor. Only certain pins can, the ones that the sleeping part of the chip can still see."
 
 [step.quiz]
@@ -55,3 +60,6 @@ why = "Deep sleep switches off the processor and most of the memory. Waking is a
 
 [code.main]
 esp = "@deep-sleep"
+
+[code.kit]
+esp = "@kit-sleep"

@@ -261,6 +261,7 @@ Waiting, the time, lines of text.
 | `oct(number: impl Octal) -> impl Display` | Show an integer in octal, base eight. For example, 42 prints as 52. |
 | `random(below: u32) -> u32` | A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret. |
 | `restart() -> !` | Starts the program again from its first line, as the reset button of the board does. What was in its variables is lost. |
+| `deep_sleep(seconds: u32) -> !` | Switches nearly everything off for so many seconds, and then the program begins again at its first line, with nothing in its variables. So a battery lasts for months: measure, tell, sleep. An ESP32 truly sleeps. An RP2040 and an STM32 wait for that long with everything on and begin again as well: the program does the same there, and saves nothing yet. |
 | `scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32` | Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a knob's share of full scale an angle for a servo. A number outside the first range is taken as its nearest end. |
 | `microsec() -> u64` | Microseconds since the board started. |
 | `milsec() -> u64` | Milliseconds since the board started. |

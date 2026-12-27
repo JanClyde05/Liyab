@@ -2173,6 +2173,10 @@ hours of packaging, certifying and verifying it.
 - **A refusal is a rule too, and it grows old.** With one board chosen and another one named she said "Check the board", and gave no line. That had been right when nothing could
   be said for the other board. Five tests and a contract still guarded it. *Rule: when what lies under a rule has learned more, read the refusals again, and not only
   the answers.*
+- **When a word comes, every sentence that says it is missing becomes wrong.** The libraries had got their word for PWM, and the card of `analogWrite` still said there was none, to everybody who comes from
+  Arduino. The help for `ESP.restart` said the libraries cannot restart, below the line that does it. *Rule: with a new word, search all texts for "no word", and let a test name the ones that may say so.*
+- **What is built for one board is not built for ten.** The lines of a note had been given words of the libraries, and stood in the list of those for the crate of one chip. Four boards of the ten build that
+  list, and nobody had built it since. *Rule: every list is built for every board before a commit, also the lists nobody touched.*
 - **The number in the head was wrong.** The stepper turns in 4,096 half steps in this kit, and 2,048 had been written from memory. *Rule: read the source before a
   number goes into a sentence.*
 - **An old result was taken for a new one.** A step was cut off by its time limit before it could store how the build had ended, and the next step went by the value of the
