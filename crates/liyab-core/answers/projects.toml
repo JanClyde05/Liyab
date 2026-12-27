@@ -526,7 +526,7 @@ loop {
 '''
 lesson = "fading-an-led"
 parts = ["potentiometer", "LED", "MOSFET"]
-see = ["how-fade", "pwm"]
+see = ["how-knob-dims", "how-fade", "pwm"]
 
 [[project]]
 name = "smart home"
@@ -1340,7 +1340,7 @@ loop {
 '''
 lesson = "a-four-digit-display"
 parts = ["TM1637", "button"]
-see = ["how-measure-time", "how-countdown"]
+see = ["how-stopwatch", "how-measure-time", "how-countdown"]
 
 [[project]]
 name = "calculator"
@@ -1536,7 +1536,7 @@ loop {
 example = "kit-dice"
 lesson = "a-button"
 parts = ["LED", "button", "7 segment display"]
-see = ["how-random-blink", "how-blink-times"]
+see = ["how-dice", "how-random-blink", "how-blink-times"]
 
 [[project]]
 name = "quiz buzzer"

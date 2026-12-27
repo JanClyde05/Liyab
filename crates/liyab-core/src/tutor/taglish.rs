@@ -24,7 +24,8 @@ const WORDS: &str = "\
 how: paano pano papaano panu paanong
 why: bakit bkit bkt bakt bat ba't
 what: ano anong anu anung
-when: kailan kelan kapag pag habang tuwing
+when: kailan kelan kapag pag tuwing
+while: habang
 where: saan san nasaan asan saang saan-saan
 which: alin aling
 who: sino kanino
@@ -56,7 +57,7 @@ turn off: patayin mamatay namamatay pinapatay nakapatay pinatay namatay patay
 turn on: buksan bubuksan sindihan umilaw umiilaw iilaw nakabukas bukas mabuksan pailawin mapailaw pagbukas binuksan
 light: ilaw ilaw-ilaw
 press: pindutin pinindot pinipindot pindot pipindutin napindot nakapindot pagpindot pumindot
-turn: paikutin umikot umiikot ikot iikot pag-ikot
+turn: paikutin umikot umiikot ikot iikot pag-ikot paikot ikutin
 move: gumalaw galaw gumagalaw galawin mapagalaw ginagalaw
 send: magpadala ipadala ipapadala magpapadala padala nagpapadala
 receive: tumanggap matanggap natatanggap tumatanggap natanggap makatanggap
@@ -122,7 +123,8 @@ inside: loob
 outside: labas
 middle: gitna
 beside: tabi katabi
-after: pagkatapos tapos
+after: pagkatapos
+then: tapos
 before: bago
 because: dahil kasi
 but: pero ngunit

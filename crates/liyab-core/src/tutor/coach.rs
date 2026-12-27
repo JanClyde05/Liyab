@@ -1,6 +1,7 @@
 //! A small supervised router for parameterized, local coding problems.
 //! The model chooses an intent. Checked slots and Rust builders, not predicted
 //! tokens, determine code. Never train on arbitrary student input.
+mod lights;
 mod planner;
 mod units;
 
@@ -1222,7 +1223,9 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         | "ask/coach-format" | "ask/coach-decimal" | "ask/coach-color" | "ask/how-every"
         | "ask/how-threshold" | "ask/coach-press" | "ask/coach-phase" | "ask/coach-convert"
         | "ask/coach-low" | "ask/coach-window" | "ask/coach-retime" | "ask/coach-reprint"
-        | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable" => {}
+        | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable"
+        | "ask/how-blink" | "ask/how-blink-own" | "ask/how-blink-times" | "ask/how-press-blinks"
+        | "ask/wish-moment" | "ask/wish-state" | "ask/wish-level" | "ask/wish-time" | "ask/wish-reading" => {}
         _ => return None,
     }
     let body = &answer.more;
@@ -1731,7 +1734,9 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
         "base",
         "bases",
     ]);
-    if display && radix && has_number && !any(&["i2c", "wire", "rgb", "neopixel"]) {
+    // "With 3 decimal places" asks for no other base.
+    let of_a_fraction = words.windows(2).any(|pair| pair[0] == "decimal" && matches!(pair[1].as_str(), "place" | "places" | "point" | "points" | "digit" | "digits"));
+    if display && radix && has_number && !of_a_fraction && !any(&["i2c", "wire", "rgb", "neopixel"]) {
         return Some(format_number(&words));
     }
     let pixel = any(&["rgb", "pixel", "neopixel", "ws2812"]);
@@ -1792,8 +1797,13 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
             ));
         }
     }
+    // Round 23: "blink pin 5", "blink led 5s" and "blink 3 times when I press the button" lack nothing.
+    if let Some(answer) = lights::solve(text, &words, cx) {
+        return Some(answer);
+    }
+    // "To stay on once" counts no flashes.
     if !blink_word
-        && n.is_some()
+        && n.is_some_and(|times| times > 1)
         && any(&["lamp", "light", "led"])
         && any(&["on", "off"])
         && any(&["stay", "stop", "dark", "end"])
@@ -2161,7 +2171,6 @@ mod tests {
             "Blink twice 80us off 65us off",
             "Blink twice 10 ms and 20 ms",
             "Blink the light 7 times, 40ms on",
-            "Blink 6 times with 15 ms on and 30 ms off using GPIO15",
             "Blink 7 times at 4 Hz for 1 second",
             "Blink twice and then blink three times",
             "Blink a purple light 2 times while checking the button",

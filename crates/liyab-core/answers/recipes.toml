@@ -85,7 +85,7 @@ see = ["how-light-on", "neopixel"]
 [[note]]
 id = "how-wait"
 title = "Waiting"
-ask = "wait two seconds|how to wait|pause the program|sleep for a second|wait a second|wait half a second|how long is wait_ms|make it wait|stop for a moment|wait_ms|make a delay|delay for a second|add a delay"
+ask = "wait two seconds|how to wait|pause the program|sleep for a second|wait a second|wait half a second|how long is wait_ms|make it wait|stop for a moment|wait_ms|make a delay|delay for a second|add a delay|tell the board to wait a bit|how can i tell the board to wait|make the led stay off for longer|keep it off for longer"
 points = [
     "How do I wait for a second?",
     "How do I delay in Rust?",
@@ -104,7 +104,7 @@ see = ["how-every", "blocking", "millis-pattern"]
 [[note]]
 id = "how-every"
 title = "Doing something every second"
-ask = "do something every second|every second without waiting|repeat every 500 ms|run every second|blink and read a button at the same time|every n milliseconds without delay|periodic without blocking|Every::ms"
+ask = "do something every second|every second without waiting|repeat every 500 ms|run every second|every n milliseconds without delay|periodic without blocking|Every::ms|repeat something every half second"
 points = [
     "How do I do something every second?",
     "How do I run code at a steady rate without delay?",
@@ -173,7 +173,7 @@ see = ["how-count-presses", "how-held", "debounce"]
 [[note]]
 id = "how-held"
 title = "Lit while the button is held"
-ask = "light on while the button is held|led on only while pressed|hold the button to light|is the button down now|while holding the button|button held"
+ask = "light on while the button is held|led on only while pressed|hold the button to light|is the button down now|while holding the button|button held|light on when i press and off when i let go|led on while pressing"
 points = [
     "How do I light an LED only while the button is held?",
     "How do I make the light follow the button?",
@@ -243,7 +243,7 @@ see = ["format", "serial", "how-read-typed"]
 [[note]]
 id = "how-read-typed"
 title = "Doing what is typed to the board"
-ask = "react to a typed command|do what i type in the serial monitor|turn the led on from the serial monitor|command from the computer|read a number i type|control the board by typing|listen for a word"
+ask = "react to a typed command|do what i type in the serial monitor|turn the led on from the serial monitor|command from the computer|read a number i type|control the board by typing|listen for a word|type a command to turn the led on|turn the light on by typing"
 points = [
     "How do I read what is typed into the serial monitor?",
     "How do I act on a command typed to the board?",
@@ -411,7 +411,7 @@ see = ["how-scale", "integers", "overflow"]
 [[note]]
 id = "how-servo-sweep"
 title = "Sweeping a servo"
-ask = "sweep a servo|move a servo back and forth|turn a servo to an angle|servo from 0 to 180|servo sweep|rotate a servo slowly|servo motor code"
+ask = "sweep a servo|move a servo back and forth|turn a servo to an angle|servo from 0 to 180|servo sweep|rotate a servo slowly|servo motor code|make the servo move slowly|slow servo"
 points = [
     "How do I sweep a servo back and forth?",
     "How do I turn a servo to an angle?",
@@ -592,7 +592,7 @@ see = ["arrays", "for", "how-blink-times"]
 [[note]]
 id = "how-modes"
 title = "Modes that a press steps through"
-ask = "modes with a button|cycle through modes|step through modes|off slow fast|change mode on each press|mode switch with enum|several modes one button"
+ask = "modes with a button|cycle through modes|step through modes|off slow fast|change mode on each press|mode switch with enum|several modes one button|switch between two programs with a button|a menu with buttons|change what it does with a button|make a menu with buttons|use a button to pick different patterns"
 points = [
     "How do I switch between modes with a button?",
     "How do I step through modes with each press?",
@@ -632,7 +632,7 @@ see = ["state-machine", "enums", "match"]
 [[note]]
 id = "how-average"
 title = "Smoothing a reading by its average"
-ask = "average of several readings|smooth a noisy reading|take the mean|average an analog value|steady a jumping value|filter noise|add up readings|running average|rolling average|discard outliers|average of the last readings"
+ask = "average of several readings|smooth a noisy reading|take the mean|average an analog value|steady a jumping value|filter noise|add up readings|running average|rolling average|discard outliers|average of the last readings|average of 10 readings"
 points = [
     "How do I average several readings?",
     "How do I smooth a reading by averaging?",
@@ -762,7 +762,7 @@ see = ["i2c", "option", "how-print-value"]
 [[note]]
 id = "how-random-blink"
 title = "Doing something at random"
-ask = "blink at random|random delay|random pause|unpredictable timing|surprise timing|random time between blinks|wait a random time"
+ask = "blink at random|random delay|random pause|unpredictable timing|surprise timing|random time between blinks|wait a random time|random blink|blink randomly"
 points = [
     "How do I blink at random?",
     "How do I get a random number between two bounds?",
@@ -782,27 +782,23 @@ see = ["random", "how-wait", "how-match-number"]
 
 [[note]]
 id = "how-fade"
-title = "Fading an LED by hand"
+title = "Fading an LED"
 ask = "breathing led|fade an led|fade the led in and out|dim the light slowly|brightness up and down|soft blink|make the led glow|glow slowly"
 points = [
     "How do I fade an LED?",
     "How do I make an LED dim slowly?",
 ]
-say = "A light looks dim when it is switched on and off faster than the eye follows, and is on for only a share of each round. Here each round is ten milliseconds, and the share that it is on grows and then shrinks. The chip has a part that does this by itself, called PWM, which the lessons on the chip use."
+say = "Raise the brightness by one step, wait a moment, and do it again: the light grows. Count down again, and it fades. The light on the board takes a brightness from 0 to 100, and so does an LED of your own on a pin. With a wait of fifteen milliseconds between the steps, one breath takes three seconds. The chip does the fast switching by itself, by PWM, so the loop has time for other things."
 more = '''
 loop {
-    for step in (0..=10).chain((0..10).rev()) {
-        for _ in 0..8 {
-            board.led.on();
-            wait_ms(step);
-            board.led.off();
-            wait_ms(10 - step);
-        }
+    for bright in (0..=100).chain((0..100).rev()) {
+        board.led.brightness(bright);
+        wait_ms(15);
     }
 }
 '''
 put = true
-lesson = "pwm"
+lesson = "part-of-the-time"
 manner = "time"
 see = ["pwm", "iterators", "how-wait"]
 

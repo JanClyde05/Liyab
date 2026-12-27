@@ -474,7 +474,7 @@ fn button(cx: &Context<'_>, enabled: bool, delay: Option<u32>, action: &str) -> 
     })
 }
 
-fn voiced_note(
+pub(super) fn voiced_note(
     id: &str,
     title: &str,
     details: String,

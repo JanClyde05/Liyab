@@ -259,6 +259,10 @@ pub(super) fn convert(text: &str) -> Option<Answer> {
     }) {
         return None;
     }
+    // "Convert 4095 to volts" says volts and no unit before it: it is a count of a converter, and no sum of units.
+    if fields.iter().filter(|field| unit(field).is_some()).count() == 1 && fields.len() == 2 {
+        return None;
+    }
     let (raw, from, to) = match (fields.as_slice(), pivot) {
         ([number, source, target], 2) if !ambiguous => (*number, *source, *target),
         ([target, number, source], 1) if !ambiguous => (*number, *source, *target),

@@ -13,6 +13,7 @@
 
 mod board;
 pub mod parts;
+mod serial;
 mod soft_i2c;
 #[cfg(feature = "esp")]
 #[path = "esp.rs"]
@@ -32,6 +33,7 @@ use core::fmt::{self, Binary, Display, Octal, UpperHex};
 
 use critical_section::Mutex;
 
+pub use serial::Serial;
 pub use soft_i2c::{I2c, I2cError};
 /// Marks the function a program starts in. It must never return: `fn main() -> !`.
 #[cfg(not(feature = "host"))]
@@ -55,8 +57,9 @@ pub mod prelude {
     #[cfg(not(feature = "host"))]
     pub use crate::entry;
     pub use crate::{
-        bin, dec, heard, hex, microsec, milsec, oct, print, println, random, scale, wait_ms,
-        wait_us, Analog, Board, Button, Every, I2c, I2cError, Light, Line, Pin, Tenths,
+        bin, dec, heard, hex, microsec, milsec, oct, print, println, random, restart, scale,
+        wait_ms, wait_us, Analog, Board, Button, Every, I2c, I2cError, Light, Line, Pin, Pwm, Serial,
+        Tenths,
     };
     #[doc(hidden)]
     pub use crate::{micros, micsec, millis};
@@ -156,6 +159,12 @@ pub fn random(below: u32) -> u32 {
         seed.set(x);
         x % below
     })
+}
+
+/// Starts the program again from its first line, as the reset button of the board does. What
+/// was in its variables is lost.
+pub fn restart() -> ! {
+    sys::restart()
 }
 
 /// Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a
@@ -414,10 +423,13 @@ fn take(number: u8) -> Pin {
 /// light is a colored one, it can show colors.
 pub struct Light {
     plain: Option<Pin>,
+    /// The same pin, once the light was given a brightness.
+    dimmed: Option<Pwm>,
     low_is_on: bool,
     pixel: Option<sys::Pixel>,
     lit: bool,
     color: (u8, u8, u8),
+    percent: u8,
 }
 
 impl Light {
@@ -427,16 +439,33 @@ impl Light {
         let mut pin = pin.taken();
         pin.low();
         pin.as_output();
-        Light { plain: Some(pin), low_is_on: false, pixel: None, lit: false, color: (40, 12, 0) }
+        Light { plain: Some(pin), ..Light::nowhere() }
+    }
+
+    /// A light that is on no pin yet, and dark.
+    fn nowhere() -> Light {
+        Light {
+            plain: None,
+            dimmed: None,
+            low_is_on: false,
+            pixel: None,
+            lit: false,
+            color: (40, 12, 0),
+            percent: 100,
+        }
     }
 
     fn show(&mut self) {
+        let percent = if self.lit { u32::from(self.percent) } else { 0 };
         if let Some(pin) = &mut self.plain {
             pin.set(self.lit != self.low_is_on);
         }
+        if let Some(beat) = &mut self.dimmed {
+            beat.percent(if self.low_is_on { 100 - percent } else { percent });
+        }
         if let Some(pixel) = &mut self.pixel {
-            let (red, green, blue) = if self.lit { self.color } else { (0, 0, 0) };
-            pixel.show(red, green, blue);
+            let part_of = |color: u8| (u32::from(color) * percent / 100) as u8;
+            pixel.show(part_of(self.color.0), part_of(self.color.1), part_of(self.color.2));
         }
     }
 
@@ -464,6 +493,21 @@ impl Light {
     /// Whether the light is on.
     pub fn is_on(&self) -> bool {
         self.lit
+    }
+
+    /// How bright it is, from 0 to 100, and switches it on. It stays that bright until it
+    /// is told another. The eye takes little for a lot: 20 looks about half as bright as
+    /// 100.
+    pub fn brightness(&mut self, percent: u32) {
+        self.lit = percent > 0;
+        if self.lit {
+            // Not for 0: `on` brings back the brightness it had.
+            self.percent = percent.min(100) as u8;
+        }
+        if let Some(pin) = self.plain.take() {
+            self.dimmed = Some(Pwm::at(pin));
+        }
+        self.show();
     }
 
     /// Whether the light of this board can show colors.
@@ -583,14 +627,14 @@ impl Every {
     }
 }
 
-/// How many letters a typed line holds.
-const LINE_ROOM: usize = 64;
+/// How many letters a line holds. The longest sentence of a GPS has 82.
+const LINE_ROOM: usize = 96;
 
-/// A line that was typed in the serial monitor and sent to the board. It holds 64 letters
-/// at most: what was typed beyond that is left out.
+/// A line that was typed in the serial monitor and sent to the board, or that a part sent
+/// over a `Serial`. It holds 96 letters at most: what came beyond that is left out.
 ///
-/// It comes over the cable that `println!` goes out by, so there is nothing more to plug
-/// in.
+/// What is typed comes over the cable that `println!` goes out by, so there is nothing more
+/// to plug in.
 #[derive(Clone, Copy)]
 pub struct Line {
     letters: [u8; LINE_ROOM],
@@ -598,8 +642,29 @@ pub struct Line {
 }
 
 impl Line {
-    const fn empty() -> Line {
+    pub(crate) const fn empty() -> Line {
         Line { letters: [0; LINE_ROOM], count: 0 }
+    }
+
+    /// Takes one more letter. At a line end it gives the line that is whole now, and begins
+    /// an empty one.
+    pub(crate) fn typed(&mut self, letter: u8) -> Option<Line> {
+        match letter {
+            b'\n' | b'\r' => {
+                // A line end is often two letters, and a line of nothing is not a line.
+                let line = core::mem::replace(self, Line::empty());
+                return (!line.text().is_empty()).then_some(line);
+            }
+            // The key that takes a letter back, from a terminal that sends every key.
+            8 | 127 => self.count = self.count.saturating_sub(1),
+            _ => {
+                if self.count < LINE_ROOM {
+                    self.letters[self.count] = letter;
+                    self.count += 1;
+                }
+            }
+        }
+        None
     }
 
     /// The line as text, without the spaces at its two ends.
@@ -652,23 +717,9 @@ pub fn heard() -> Option<Line> {
     let mut so_far = critical_section::with(|cs| TYPING.borrow(cs).get());
     let mut whole = None;
     while let Some(letter) = sys::typed() {
-        match letter {
-            b'\n' | b'\r' => {
-                // A line end is often two letters, and a line of nothing is not a line.
-                let line = core::mem::replace(&mut so_far, Line::empty());
-                if !line.text().is_empty() {
-                    whole = Some(line);
-                    break;
-                }
-            }
-            // The key that takes a letter back, from a terminal that sends every key.
-            8 | 127 => so_far.count = so_far.count.saturating_sub(1),
-            _ => {
-                if so_far.count < LINE_ROOM {
-                    so_far.letters[so_far.count] = letter;
-                    so_far.count += 1;
-                }
-            }
+        whole = so_far.typed(letter);
+        if whole.is_some() {
+            break;
         }
     }
     critical_section::with(|cs| TYPING.borrow(cs).set(so_far));
@@ -717,6 +768,87 @@ impl Analog {
     }
 }
 
+/// How many times a second a `Pwm` switches its pin on, if it is told nothing else.
+const PWM_BEATS: u32 = 1000;
+
+/// How long the pin of a `Pwm` is on in each beat.
+#[derive(Clone, Copy)]
+enum On {
+    /// So many thousandths of the beat.
+    Kilo(u32),
+    /// So many microseconds, however long the beat is.
+    Pulse(u32),
+}
+
+/// A pin that the chip switches on and off by itself, many times a second. The longer it is
+/// on in each beat, the brighter an LED looks and the faster a motor turns. This is PWM,
+/// pulse width modulation.
+///
+/// The program says how much, once, and goes on with something else: the chip keeps the
+/// beat.
+pub struct Pwm {
+    raw: sys::RawPwm,
+    on: On,
+}
+
+impl Pwm {
+    /// A pin of your own, off to begin with. It beats 1000 times a second.
+    #[track_caller]
+    pub fn at(pin: impl PinOrNumber) -> Pwm {
+        let pin = pin.taken();
+        let number = pin.number();
+        // The pin is handed on to the part of the chip that keeps the beat.
+        core::mem::forget(pin);
+        match sys::RawPwm::take(number, PWM_BEATS) {
+            Ok(raw) => Pwm { raw, on: On::Kilo(0) },
+            Err(why) => panic!("Pin {} cannot do PWM: {}.", number, why),
+        }
+    }
+
+    /// How much of the time the pin is on, from 0 to 100.
+    pub fn percent(&mut self, share: u32) {
+        self.kilo(share.min(100) * 10);
+    }
+
+    /// How much of the time the pin is on, from 0 to 1000. It is the scale an `Analog` pin
+    /// reads on, so a knob sets a light with `lamp.kilo(knob.kilo())`.
+    pub fn kilo(&mut self, share: u32) {
+        self.on = On::Kilo(share.min(1000));
+        self.show();
+    }
+
+    /// Switches the pin off until it is told something else.
+    pub fn off(&mut self) {
+        self.kilo(0);
+    }
+
+    /// How many times a second the pin goes on, from 10 to 40,000. A light wants 200 or
+    /// more, a small motor about 1000, a servo exactly 50. Pins that keep one beat between
+    /// them change together: on an RP2040 a pin and its neighbor (2 and 3, 4 and 5), on an
+    /// STM32 all of them, up to 4000.
+    pub fn hertz(&mut self, beats: u32) {
+        self.raw.beats(beats.clamp(sys::PWM_SLOWEST, sys::PWM_FASTEST));
+        self.show();
+    }
+
+    /// Keeps the pin on for so many microseconds in each beat. A servo and the driver of a
+    /// brushless motor go by that: 50 beats a second, and 1000 to 2000 microseconds.
+    pub fn pulse_us(&mut self, microseconds: u32) {
+        self.on = On::Pulse(microseconds);
+        self.show();
+    }
+
+    fn show(&mut self) {
+        match self.on {
+            On::Kilo(share) => self.raw.on_for(share, 1000),
+            On::Pulse(long) => {
+                let beat = 1_000_000 / self.raw.hertz();
+                self.raw.on_for(long.min(beat), beat);
+            }
+        }
+    }
+}
+
 /// The board: its light, its button, and its pins.
 pub struct Board {
     /// The light on the board. Where a board has no light of its own, an LED you put on
@@ -738,13 +870,7 @@ impl Board {
         }
         let pixel = sys::start();
         let mut board = Board {
-            led: Light {
-                plain: None,
-                low_is_on: board::LED_LIT_WHEN_LOW,
-                pixel: None,
-                lit: false,
-                color: (40, 12, 0),
-            },
+            led: Light { low_is_on: board::LED_LIT_WHEN_LOW, ..Light::nowhere() },
             button: Button { pin: None, was_down: false },
             _started: (),
         };
@@ -814,6 +940,20 @@ impl Board {
             }
             None => panic!("Pin {} of this board cannot measure a voltage.", number),
         }
+    }
+
+    /// A pin that the chip switches on and off by itself, many times a second: to dim an
+    /// LED or to slow a motor down.
+    #[track_caller]
+    pub fn pwm(&mut self, number: u8) -> Pwm {
+        Pwm::at(self.pin(number))
+    }
+
+    /// A serial port for a part that talks that way: a GPS, a Bluetooth module, a modem.
+    /// First the pin that listens, then the pin that sends, then the baud rate of the part.
+    #[track_caller]
+    pub fn serial(&mut self, rx: u8, tx: u8, baud: u32) -> Serial {
+        Serial::on(self.pin(rx), self.pin(tx), baud)
     }
 
     /// An I2C bus on two pins: data and clock. Many parts can share the two wires: hand
@@ -955,15 +1095,15 @@ mod tests {
         assert!(heard().is_some_and(|line| line.is("on")));
 
         // A line that is too long is cut, and the line after it is whole.
-        let long = "x".repeat(100);
+        let long = "x".repeat(LINE_ROOM + 36);
         crate::sys::type_in(&format!("{long}\nnext\n"));
-        assert_eq!(heard().map(|line| line.text().len()), Some(64));
+        assert_eq!(heard().map(|line| line.text().len()), Some(LINE_ROOM));
         assert!(heard().is_some_and(|line| line.is("next")));
 
         // A letter of several bytes that was cut in two is left out, not shown broken.
-        let wide = format!("{}\u{e9}\n", "y".repeat(63));
+        let wide = format!("{}\u{e9}\n", "y".repeat(LINE_ROOM - 1));
         crate::sys::type_in(&wide);
-        assert_eq!(heard().map(|line| line.text().len()), Some(63));
+        assert_eq!(heard().map(|line| line.text().len()), Some(LINE_ROOM - 1));
     }
 
     #[test]
@@ -1010,6 +1150,65 @@ mod tests {
         let _keys = Keypad::new([board.pin(19), board.pin(20), board.pin(21), board.pin(22)], [0, 1, 2, 3]);
         assert_eq!(stopped_with(|| board.pin(18)), "Pin 18 is already in use by another part of the program.");
         assert_eq!(stopped_with(|| board.pin(3)), "Pin 3 is already in use by another part of the program.");
+    }
+
+    #[test]
+    fn a_pin_beats_for_as_much_of_the_time_as_it_is_told() {
+        let mut board = a_board();
+        let mut lamp = board.pwm(28);
+        assert_eq!((lamp.raw.number, lamp.raw.hertz, lamp.raw.on), (28, 1000, 0));
+        lamp.percent(25);
+        assert_eq!(lamp.raw.on, 250_000);
+        lamp.percent(400);
+        assert_eq!(lamp.raw.on, 1_000_000);
+        lamp.kilo(5);
+        assert_eq!(lamp.raw.on, 5_000);
+        lamp.off();
+        assert_eq!(lamp.raw.on, 0);
+        // A knob in the middle sets a light to the middle.
+        let mut knob = board.analog(27);
+        lamp.kilo(knob.kilo());
+        assert_eq!(lamp.raw.on, 500_000);
+        // A servo in the middle: 1500 of the 20,000 microseconds of a beat. The pulse stays
+        // as long as it is when the beat gets shorter, and is never longer than the beat.
+        lamp.hertz(50);
+        assert_eq!(lamp.raw.on, 500_000);
+        lamp.pulse_us(1500);
+        assert_eq!(lamp.raw.on, 75_000);
+        lamp.hertz(100);
+        assert_eq!(lamp.raw.on, 150_000);
+        lamp.pulse_us(90_000);
+        assert_eq!(lamp.raw.on, 1_000_000);
+        lamp.hertz(1_000_000);
+        assert_eq!(lamp.raw.hertz, 40_000);
+        lamp.hertz(0);
+        assert_eq!(lamp.raw.hertz, 10);
+        assert_eq!(stopped_with(|| board.pin(28)), "Pin 28 is already in use by another part of the program.");
+    }
+
+    #[test]
+    fn a_light_that_was_dimmed_comes_back_as_bright_as_it_was() {
+        let _board = a_board();
+        let mut lamp = Light::at(29);
+        let beat = |lamp: &Light| lamp.dimmed.as_ref().map(|pwm| pwm.raw.on);
+        lamp.on();
+        assert_eq!(beat(&lamp), None, "a light that is only on or off needs no beat");
+        lamp.brightness(20);
+        assert_eq!((beat(&lamp), lamp.is_on()), (Some(200_000), true));
+        lamp.off();
+        assert_eq!((beat(&lamp), lamp.is_on()), (Some(0), false));
+        lamp.toggle();
+        assert_eq!(beat(&lamp), Some(200_000));
+        lamp.brightness(0);
+        assert_eq!((beat(&lamp), lamp.is_on()), (Some(0), false));
+        lamp.on();
+        assert_eq!(beat(&lamp), Some(200_000));
+        // The light of many a board is on when its pin is low.
+        lamp.low_is_on = true;
+        lamp.brightness(20);
+        assert_eq!(beat(&lamp), Some(800_000));
+        lamp.off();
+        assert_eq!(beat(&lamp), Some(1_000_000));
     }
 
     #[test]

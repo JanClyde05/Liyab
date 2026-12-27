@@ -474,7 +474,8 @@ def contracts():
 def disposition(reply):
     if reply['unknown']:
         return 'unknown'
-    if reply['voice'] in ('ask/coach-clarify', 'ask/coach-retry'):
+    # Since Round 23 a pin that the board does not bring out is told, with those that are free: more than a question back.
+    if reply['voice'] in ('ask/coach-clarify', 'ask/coach-retry', 'ask/pin-not-there'):
         return 'clarify'
     if reply['voice'] == 'ask/coach-profile':
         return 'board'

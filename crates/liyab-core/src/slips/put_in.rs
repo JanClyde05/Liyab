@@ -28,8 +28,12 @@ pub fn lines_put_in(sketch: &str, line: usize, lines: &str) -> PutIn {
     let sheet = Sheet::of(&known);
     let is_the_loop = sheet.repeats(line).is_some() && sheet.bare(line).trim_end().ends_with('{');
     let around = sheet.loop_around(line).or(Some(line).filter(|_| is_the_loop));
-    let made = if around.is_some() { first_made(&block) } else { 0 };
+    // What stands in front of a loop of their own runs once, whatever it is.
+    let its_loop = block.iter().position(|line| line.trim_end() == "loop {").filter(|at| around.is_some() && inside_of_a_loop(&block[*at..]).is_some());
+    let made = its_loop.unwrap_or_else(|| if around.is_some() { first_made(&block) } else { 0 });
     let (above, under) = block.split_at(made);
+    let in_the_loop = its_loop.and_then(|_| inside_of_a_loop(under));
+    let under = in_the_loop.as_deref().unwrap_or(under);
     let mut whole: Vec<String> = sketch.split_inclusive('\n').map(str::to_string).collect();
     if whole.is_empty() {
         whole.push(String::new());
@@ -67,17 +71,46 @@ pub fn lines_put_in(sketch: &str, line: usize, lines: &str) -> PutIn {
 }
 
 /// How many of the first lines make what the rest uses: `let`, `const` or `use` on one line each, with the
-/// remarks behind them, and the remarks and the empty lines between them.
+/// remarks behind them, and the remarks and the empty lines between them. "let Some(mut screen) = Oled::new(&bus)
+/// else {" makes a part as well, and ends with its "};" some lines below.
 fn first_made(block: &[&str]) -> usize {
     let is_whole = |line: &str| line.trim_end().ends_with(';');
     let is_made = |line: &str| {
         ["let ", "const ", "use "].iter().any(|begins| line.starts_with(begins))
             && (is_whole(line) || line.rsplit_once("//").is_some_and(|(code, _)| is_whole(code)))
     };
-    let is_beside = |line: &str| line.trim().is_empty() || line.starts_with("//");
-    let long = block.iter().take_while(|line| is_made(line) || is_beside(line)).count();
+    let made_over_lines = |at: usize| {
+        let begins = block[at].starts_with("let ") && block[at].trim_end().ends_with("else {");
+        block[at..].iter().position(|line| begins && line.trim_end() == "};").map(|end| end + 1)
+    };
     // A remark behind the last of them belongs to what follows.
-    block[..long].iter().rposition(|line| is_made(line)).map_or(0, |last| last + 1)
+    let (mut at, mut made) = (0, 0);
+    while at < block.len() {
+        if is_made(block[at]) {
+            at += 1;
+            made = at;
+        } else if let Some(length) = made_over_lines(at) {
+            at += length;
+            made = at;
+        } else if block[at].trim().is_empty() || block[at].starts_with("//") {
+            at += 1;
+        } else {
+            break;
+        }
+    }
+    made
+}
+
+/// The lines inside of a loop, where a loop is all there is: put into the loop of the sketch, it is that one that goes round.
+/// A loop within it would never let the lines behind it run. A loop that ends by itself stays one.
+fn inside_of_a_loop<'a>(under: &[&'a str]) -> Option<Vec<&'a str>> {
+    let from = under.iter().position(|line| !line.trim().is_empty())?;
+    let to = under.iter().rposition(|line| !line.trim().is_empty())?;
+    let is_a_loop = under[from].trim_end() == "loop {" && under[to].trim_end() == "}";
+    let inside = &under[from + 1..to.max(from + 1)];
+    let is_one = inside.iter().all(|line| line.trim().is_empty() || line.starts_with("    "));
+    let ends = inside.iter().any(|line| line.split("//").next().is_some_and(|code| code.contains("break")));
+    (is_a_loop && is_one && !ends).then(|| inside.iter().map(|line| line.strip_prefix("    ").unwrap_or(line)).collect())
 }
 
 #[cfg(test)]
@@ -144,5 +177,34 @@ mod tests {
             count += 1;
         }
         assert!(count >= 40, "only {count} recipes");
+    }
+
+    /// The same for what is put together for a wish, and for the cards of the parts and the projects.
+    #[test]
+    fn no_program_that_is_put_together_stops_there_either() {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        let mut wrong = Vec::new();
+        for (of, name, lines) in crate::tutor::card_programs() {
+            let done = lines_put_in(FRAME, 13, lines);
+            if syn::parse_file(&done.text).is_err() {
+                wrong.push(format!("{of} {name}: it is no Rust any more"));
+            } else if let Some(tip) = tips::of(&done.text, board).first() {
+                wrong.push(format!("{of} {name}: {}", tip.message));
+            }
+        }
+        assert!(wrong.is_empty(), "{} of them:\n{}", wrong.len(), wrong.join("\n"));
+    }
+
+    #[test]
+    fn a_loop_put_into_the_loop_is_that_one() {
+        let lines = "let bus = board.i2c(SDA, SCL);\nlet Some(mut screen) = Oled::new(&bus) else {\n    loop {\n        wait_ms(1000);\n    }\n};\nloop {\n    screen.print(\"hi\");\n    wait_ms(500);\n}";
+        let done = lines_put_in(FRAME, 13, lines);
+        assert_eq!((done.above, done.under), (6, 2));
+        assert_eq!(done.text.matches("loop {").count(), 2, "{}", done.text);
+        assert!(done.text.contains("        screen.print(\"hi\");\n        wait_ms(500);\n    }\n}"), "{}", done.text);
+        // Above the loop it stays what it was, and so does one that ends by itself.
+        assert_eq!(lines_put_in(FRAME, 10, lines).text.matches("loop {").count(), 3);
+        let ends = "loop {\n    if board.button.was_pressed() {\n        break;\n    }\n}";
+        assert_eq!(lines_put_in(FRAME, 13, ends).text.matches("loop {").count(), 2);
     }
 }

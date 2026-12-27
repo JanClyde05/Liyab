@@ -26,7 +26,7 @@ see = ["adc", "noise", "multimeter", "common-ground"]
 [[note]]
 id = "rfid"
 title = "RFID: cards and tags"
-ask = "what is rfid|rfid|how does a card reader work|rfid tag|uid of a card|door lock with a card"
+ask = "what is rfid|rfid|how does a card reader work|rfid tag|uid of a card|door lock with a card|unlock the door when i swipe a card|lock that opens with a card|check if my card is the right one"
 points = [
     "What is RFID?",
     "How does an RFID card work without a battery?",
@@ -39,7 +39,7 @@ see = ["rc522", "spi", "security"]
 [[note]]
 id = "sensor-on-screen"
 title = "A reading on a display"
-ask = "show the sensor on the display|sensor and display together|send sensor data to the oled|temperature on the screen|use a display with my sensor|print a reading on the lcd|wire a sensor and a display"
+ask = "show the sensor on the display|sensor and display together|send sensor data to the oled|temperature on the screen|use a display with my sensor|print a reading on the lcd|wire a sensor and a display|two values on one screen|several readings on one display|show two values on one screen|show all the sensor values on the screen"
 points = [
     "How do I show a sensor reading on a display?",
     "How do I use a display and a sensor together?",
@@ -110,7 +110,13 @@ points = [
     "Why does my motor only hum when it should turn slowly?",
     "How do I make a stepper faster?",
 ]
-say = "A small DC motor turns as fast as its voltage and its load let it. The program sets that with PWM: longer on, faster. Below about a third it often only hums. For strength at low speed use gears, not less PWM. A stepper turns as fast as you send its steps: begin slowly and get faster, or it stands and buzzes. A servo has no speed of its own: send it there in small steps, with a short wait after each."
+say = "A small DC motor turns as fast as its voltage and its load let it. The program sets that with PWM: longer on, faster. A Motor of the Liyab libraries takes it as a speed from 0 to 100. Below 30 or so it often only hums. For strength at low speed use gears, not less PWM. A stepper turns as fast as you send its steps: begin slowly and get faster, or it stands and buzzes. A servo has no speed: send it there in small steps, with a short wait after each."
+more = '''
+let mut motor = Motor::new(PIN_A, PIN_B);
+motor.speed(60);           // from 0 to 100
+motor.ramp_to(100, 2000);  // faster and faster, for two seconds
+'''
+lesson = "a-dc-motor"
 manner = "wire"
 see = ["motor", "stepper", "servo", "pwm"]
 
@@ -123,8 +129,12 @@ points = [
     "Why is my LED so dim?",
     "Why does half the time on look brighter than half?",
 ]
-say = "Two things set it. The resistor sets the most there can be: with 220 ohms on 3.3 volts most LEDs are bright, with 10 kilohms they only glow. The program sets the rest with PWM, switching faster than an eye can follow. The eye is not even: half of the time on looks much brighter than half. If it is too dim, look at the value of the resistor first, then at the ground, and whether the pin is really an output."
-lesson = "pwm"
+say = "Two things set it. The resistor sets the most there can be: with 220 ohms on 3.3 volts most LEDs are bright, with 10 kilohms they only glow. The program sets the rest, with a brightness from 0 to 100: that is PWM, switching faster than an eye can follow. The eye is not even: half of the time on looks much brighter than half. If it is too dim, look at the value of the resistor first, then at the ground, and whether the pin is an output."
+more = '''
+let mut lamp = Light::at(PIN_A);
+lamp.brightness(30);  // from 0 to 100
+'''
+lesson = "part-of-the-time"
 manner = "wire"
 see = ["led", "pwm", "led-why-resistor", "output-current"]
 
@@ -145,7 +155,7 @@ see = ["voltage-divider", "ohms-law", "analog-sensors", "levels"]
 [[note]]
 id = "touch-pins"
 title = "Touch pins"
-ask = "touch pin|capacitive touch|touch sensor on the esp32|detect a finger|touch pin not working|calibrate touch|touch button without a button"
+ask = "touch pin|capacitive touch|touch sensor on the esp32|detect a finger|touch pin not working|calibrate touch|touch button without a button|use a touch pin as a button"
 points = [
     "How do the touch pins of an ESP32 work?",
     "Which chips have touch pins?",
@@ -194,6 +204,14 @@ points = [
     "When does a counter work a pin by itself?",
 ]
 say = "Both count the clock of the chip. A timer tells your program that a time is over, and the program then does something. With PWM the counter switches a pin on and off by itself, with no program in between. Take PWM for what repeats evenly on a pin: how bright a light is, a tone, a servo. Take a timer for what the program does now and then: read a sensor, change a screen."
+more = '''
+let mut lamp = board.pwm(PIN_A);  // the chip switches this one
+lamp.percent(40);
+let mut look = Every::ms(1000);   // and the program does this now and then
+if look.is_due() {
+    println!("a second is over");
+}
+'''
 lesson = "pwm"
 manner = "time"
 see = ["timers", "pwm", "pwm-pins", "timer-interrupt"]
@@ -207,8 +225,12 @@ points = [
     "How do I use two serial devices at once?",
     "What if I need more UARTs than the chip has?",
 ]
-say = "The port to your computer is often a USB one of its own, so the UARTs inside the chip are free: two in an RP2040 and an ESP32-C3, three in the older ESP32 and the S3. On an ESP32 a UART can go to nearly any pin. On the others the pin map says which pins belong to it. When they run out, small programs in the PIO of an RP2040 make more, and there are chips that add one over I2C or SPI."
-lesson = "uart"
+say = "The computer has a port of its own, so there are others for parts. The Liyab libraries give you one on an ESP32-C3, C6 or S2, and two on the older ESP32, the S3, an RP2040 and a Blue Pill. Ask the board for a serial port once for each part, with other pins. On an ESP32 nearly any pins will do. On the others the pin map says which belong to a port. When they run out, the PIO of an RP2040 makes more, and there are chips that add one over I2C."
+more = '''
+let mut gps = board.serial(16, 17, 9600);
+let mut modem = board.serial(25, 26, 115_200);
+'''
+lesson = "a-part-that-talks"
 manner = "chip"
 see = ["uart", "uart-two-halves", "pio", "serial"]
 
@@ -801,7 +823,7 @@ see = ["wire-a-sensor", "levels", "sensor-needs-time", "interrupts"]
 [[note]]
 id = "many-buttons"
 title = "Several buttons"
-ask = "several buttons|two buttons at the same time|multiple buttons|more than one button|press two buttons at once|handle many buttons"
+ask = "several buttons|two buttons at the same time|multiple buttons|more than one button|press two buttons at once|handle many buttons|check which button was pressed|which button was pressed"
 points = [
     "How do I read several buttons?",
     "What happens when two buttons are pressed at the same time?",
@@ -1098,16 +1120,17 @@ see = ["interrupts", "fault-handler", "vector-table", "hardfault"]
 [[note]]
 id = "reset-from-code"
 title = "Restarting from the program"
-ask = "restart from code|reset the board from the program|software reset|reboot the esp32 in rust|esp.restart|reset when the wifi fails|factory reset"
+ask = "restart from code|reset the board from the program|software reset|reboot the esp32 in rust|esp.restart|reset when the wifi fails|factory reset|restart the board every day|reboot when it hangs"
 points = [
     "How do I restart the board from the program?",
     "How do I reset the board when the Wi-Fi is gone?",
     "How do I make a factory reset?",
 ]
-say = "One call does it: software reset in esp-hal, and sys reset of the crate cortex-m on an ARM chip. The program begins again at the top, and what was in RAM is lost. Do not restart for every small fault: try the Wi-Fi again a few times, with longer waits, and restart only when minutes have passed. For a factory reset let the user hold a button for ten seconds, erase the saved settings, and then restart. Print why before you do it, or you will wonder later."
+say = "The word restart of the Liyab libraries does it: the program begins again at the top, and what was in its variables is lost. Do not restart for every small fault: try the Wi-Fi again a few times, with longer waits, and restart only when minutes have passed. For a factory reset let the user hold a button for ten seconds, erase the saved settings, and then restart. Print why before you do it, or you will wonder later."
 more = '''
-// ESP32. On an RP2040 or an STM32: cortex_m::peripheral::SCB::sys_reset();
-esp_hal::system::software_reset();
+println!("the network has been gone for ten minutes: i begin again");
+wait_ms(100);  // let the line go out first
+restart();
 '''
 manner = "chip"
 see = ["reset", "watchdog", "flash-files", "wifi-fails"]
@@ -1796,6 +1819,19 @@ points = [
     "What does PM2.5 mean?",
 ]
 say = "A small fan draws air past a laser, and the sensor counts the dust by the light it throws back. It wants 5 volts for the fan, and its data wires are 3.3 volts. About once a second it sends 32 bytes over UART at 9600 baud, beginning with hexadecimal 42 and 4D. Among them is PM2.5: micrograms of dust in a cubic meter, in grains smaller than two and a half thousandths of a millimeter. Give it half a minute after the start, and check the sum at the end."
+more = '''
+let mut air = board.serial(RX, TX, 9600);
+let mut rest = [0u8; 31];
+loop {
+    // A message is 32 bytes long and begins with 0x42.
+    if air.read() == Some(0x42) && air.fill(&mut rest, 100) {
+        let sum = rest[..29].iter().fold(0x42_u16, |sum, byte| sum + u16::from(*byte));
+        if sum == u16::from_be_bytes([rest[29], rest[30]]) {
+            println!("dust={} ug/m3", u16::from_be_bytes([rest[11], rest[12]]));
+        }
+    }
+}
+'''
 lesson = "dust-in-the-air"
 manner = "wire"
 see = ["uart", "checksum", "sensor-needs-time", "levels"]

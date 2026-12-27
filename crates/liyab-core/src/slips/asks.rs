@@ -727,13 +727,14 @@ impl<'s, 'a> Question<'s, 'a> {
         if self.is_asked_of_the_type() {
             return self.the_plan_of_the_board();
         }
-        let rules: [&dyn Fn() -> Option<Found>; 9] = [
+        let rules: [&dyn Fn() -> Option<Found>; 10] = [
             &|| self.a_word_of_another("Board"),
             &|| self.what_stands_alone(),
             &|| self.printed(),
             &|| self.light_or_button(),
             &|| self.a_pin_by_its_name(),
             &|| self.a_measurement(),
+            &|| self.a_share_for_a_pin(),
             &|| self.not_here(),
             &|| self.a_part_of_the_libraries(),
             &|| self.a_word_of_the_board(),
@@ -920,11 +921,36 @@ impl<'s, 'a> Question<'s, 'a> {
         )
     }
 
+    /// `board.analog_write(5, 128)`: the pin is made into a thing once, above the loop, and is told
+    /// here how much of the time it is on.
+    fn a_share_for_a_pin(&self) -> Option<Found> {
+        let word = self.word.as_str();
+        if !matches!(word, "analog_write" | "analogWrite" | "ledc_write" | "ledcWrite" | "pwm_write") {
+            return None;
+        }
+        let handed = self.handed();
+        let [pin, share] = handed.as_slice() else {
+            return None;
+        };
+        let slip = self.slip;
+        let number: u8 = pin.parse().ok()?;
+        let share = whole_of(share).filter(|share| (0..=255).contains(share))?;
+        let percent = (share * 100 + 127) / 255;
+        let name = format!("pin_{number}");
+        if things::is_given_out(slip, pin) || !slip.sheet.every_made(&name).is_empty() {
+            return None;
+        }
+        let made = format!("let mut {name} = {}.pwm({number});", slip.board()?);
+        let above = slip.sheet.above_the_loop(slip.line, &[made])?;
+        let here = self.over(self.from, self.end(), format!("{name}.percent({percent})"));
+        say(elsewhere::ANALOG_WRITE, own(vec![above, here], NAMED_ABOVE))
+    }
+
     /// What the libraries have no word for on the board.
     fn not_here(&self) -> Option<Found> {
         let help = match self.word.as_str() {
             "pin_mode" | "pinMode" => elsewhere::PIN_MODE,
-            "analog_write" | "analogWrite" | "pwm" | "ledc" | "pwm_pin" | "pwm_out" => self.no_word_yet(),
+            "analog_write" | "analogWrite" | "ledc" | "ledc_write" => elsewhere::ANALOG_WRITE,
             "spi" | "spi_bus" => elsewhere::SPI_BUS,
             "wifi" | "wlan" | "connect_wifi" | "wifi_connect" => elsewhere::WIFI,
             "reset" | "restart" | "reboot" | "deep_sleep" => elsewhere::ESP_SYSTEM,
@@ -933,14 +959,6 @@ impl<'s, 'a> Question<'s, 'a> {
             _ => return None,
         };
         say(help, Mend::Drop)
-    }
-
-    fn no_word_yet(&self) -> Help {
-        let general = elsewhere::ANALOG_WRITE;
-        Help {
-            title: titled(format!("`{}` has no one word here yet", self.word), general.title),
-            ..general
-        }
     }
 
     /// `board.servo(5)`: a part is made with its own word, from a pin of the board.
@@ -1056,13 +1074,13 @@ impl<'s, 'a> Question<'s, 'a> {
             return None;
         }
         let general = words::WORD_OF_ANOTHER;
-        if let [(thing, _)] = things::things(slip, &owners).as_slice() {
+        if let [(thing, kind)] = things::things(slip, &owners).as_slice() {
             let help = Help {
                 title: titled(
                     format!("`{word}` is asked of `{thing}`, not of `{}`", self.of),
                     general.title,
                 ),
-                lesson: Some(lesson_of(owners[0])),
+                lesson: Some(lesson_of(kind)),
                 ..general
             };
             let change = self.over(self.from, slip.column, format!("{thing}."));
@@ -1125,6 +1143,62 @@ impl<'s, 'a> Question<'s, 'a> {
         )
     }
 
+    /// `led.set_brightness(128)`, `lamp.set_duty(128)` and `motor.backward(255)`: half of what
+    /// Arduino counts to is 50 here. Up to 100 the number may be a percent already, and stays what
+    /// it is. `sign` is a minus where the other way is meant.
+    fn share_of(&self, part: &str, here: &'static str, sign: &str) -> Option<Found> {
+        let handed = self.handed();
+        let (share, says) = match handed.as_slice() {
+            [] => ("50".to_string(), "From 0 to 100.".to_string()),
+            [share] => match (whole_of(share), truth_in(share)) {
+                (Some(255), _) => ("100".to_string(), "From 0 to 100, where Arduino counts to 255.".to_string()),
+                (Some(number), _) if (101..255).contains(&number) => {
+                    let percent = (number * 100 + 127) / 255;
+                    (percent.to_string(), format!("From 0 to 100: {number} of 255 is {percent} of 100."))
+                }
+                (None, Some(is_on)) => (if is_on { "100" } else { "0" }.to_string(), "From 0 to 100.".to_string()),
+                // What is worked out gets a bracket around it before a minus.
+                (None, _) if !sign.is_empty() && !is_a_name(share) => return None,
+                _ => (share.clone(), "From 0 to 100, where Arduino counts to 255.".to_string()),
+            },
+            _ => return None,
+        };
+        let says = if sign.is_empty() { says } else { "Below zero it turns the other way.".to_string() };
+        let change = self.word_anew(format!("{here}({sign}{share})"));
+        let help = Help {
+            lesson: Some(lesson_of(part)),
+            ..called(words::CALLED_OTHERWISE, &self.word, here)
+        };
+        say_with_line(self.slip, help, own(vec![change], says))
+    }
+
+    /// `lamp.percent(knob.read())`: whether this stands alone in the brackets of a word that takes a
+    /// share of a hundred.
+    fn goes_into_a_share(&self) -> bool {
+        let before = cut(&self.slip.bare(), 1, self.from);
+        let takes_a_share = [".percent(", ".brightness(", ".speed("];
+        takes_a_share.iter().any(|word| before.ends_with(word)) && self.behind().starts_with(')')
+    }
+
+    /// `let mut lamp = board.output(5);` and further down `lamp.percent(50)`: the line that makes it
+    /// says `pwm`, when all that is asked of it a pin that beats can do.
+    fn a_pin_that_is_dimmed(&self) -> Option<Found> {
+        let (slip, sheet) = (self.slip, &self.slip.sheet);
+        let is_made_once = sheet.every_made(&self.of).len() == 1;
+        let made = sheet.made(&self.of, slip.line).filter(|made| made.word == "let" && is_made_once);
+        let changes = made.and_then(|made| {
+            let asks = format!("{}.output(", slip.board()?);
+            let bare = sheet.bare(made.line);
+            let at = bare.find(&asks)?;
+            let to = bare[..at].chars().count() + asks.chars().count();
+            let mut changes = self.asked_like("Pwm", made.line, None)?;
+            changes.push(sheet.change(made.line, to - "output".len(), to, "pwm"));
+            Some(changes)
+        });
+        let says = "The line above the loop makes a pin that beats.";
+        say(elsewhere::ANALOG_WRITE, own(changes.unwrap_or_default(), says))
+    }
+
     /// Words that are more than another name for something the part can do.
     fn a_special_word(&self, part: &'static str) -> Option<Found> {
         const DIMS: [&str; 10] = [
@@ -1157,7 +1231,29 @@ impl<'s, 'a> Question<'s, 'a> {
                 let mend = own(vec![self.word_anew(put)], "Red, green and blue, each from 0 to 255.");
                 say_with_line(slip, called(words::CALLED_OTHERWISE, word, "color"), mend)
             }
-            "Light" | "Pin" if DIMS.contains(&word) => say(self.no_word_yet(), Mend::Drop),
+            "Light" if word != "brightness" && DIMS.contains(&word) => self.share_of(part, "brightness", ""),
+            "Pwm" if DIMS.contains(&word) || matches!(word, "set" | "write" | "set_percent" | "set_power" | "speed") => {
+                self.share_of(part, "percent", "")
+            }
+            "Motor" if matches!(word, "backward" | "backwards" | "back" | "reverse") => {
+                self.share_of(part, "speed", "-")
+            }
+            "Motor" if matches!(word, "forward" | "ahead" | "run" | "drive" | "set_speed" | "setSpeed" | "power") => {
+                self.share_of(part, "speed", "")
+            }
+            "Motor" if matches!(word, "turn" | "turn_to" | "rotate" | "angle" | "step" | "steps" | "degrees") => {
+                say(words::MOTOR_HAS_NO_ANGLE, Mend::Drop)
+            }
+            "Pin" if DIMS.contains(&word) || matches!(word, "percent" | "kilo" | "hertz") => self.a_pin_that_is_dimmed(),
+            "Analog" if is_empty && calls::known_here_as("Analog", word) == Some("kilo") && self.goes_into_a_share() => {
+                let change = self.anew(format!("{}.kilo() / 10", self.of));
+                let says = "A knob gives 0 to 1000, and a tenth of that goes to 100.";
+                let help = Help {
+                    lesson: Some(lesson_of(part)),
+                    ..called(words::CALLED_OTHERWISE, word, "kilo")
+                };
+                say_with_line(slip, help, own(vec![change], says))
+            }
             "Pin" if matches!(word, "is_pressed" | "pressed" | "isPressed" | "was_pressed") => self.a_pin_pressed(),
             "Analog" if matches!(word, "percent" | "percentage") => {
                 // A dot behind it would be asked of the 10 alone.
@@ -1257,9 +1353,13 @@ impl<'s, 'a> Question<'s, 'a> {
         }
     }
 
-    /// Whatever is asked of this name below the line that makes it, in the words of a button,
-    /// and the name itself when it gets another. Nothing when a button cannot do one of them.
     fn asked_like_a_button(&self, made: usize, new_name: Option<&str>) -> Option<Vec<Change>> {
+        self.asked_like("Button", made, new_name)
+    }
+
+    /// Whatever is asked of this name below the line that makes it, in the words of another part,
+    /// and the name itself when it gets another. Nothing when that part cannot do one of them.
+    fn asked_like(&self, part: &str, made: usize, new_name: Option<&str>) -> Option<Vec<Change>> {
         let sheet = &self.slip.sheet;
         let long = self.of.chars().count();
         let mut changes = Vec::new();
@@ -1269,7 +1369,9 @@ impl<'s, 'a> Question<'s, 'a> {
             }
             let dot = column + long;
             let asked = Asked::of(&cut(sheet.line(line), dot, usize::MAX)).filter(|_| sheet.reaches(made, line))?;
-            let put = calls::in_its_words("Button", &asked)?;
+            // `lamp.set(true)` is no share of a hundred.
+            let is_a_level = asked.inside.as_deref().is_some_and(|inside| truth_in(inside).is_some());
+            let put = calls::in_its_words(part, &asked).filter(|_| part != "Pwm" || !is_a_level)?;
             let end = dot + asked.long;
             if cut(sheet.line(line), dot + 1, end) != put {
                 changes.push(sheet.change(line, dot + 1, end, put));
@@ -1329,6 +1431,20 @@ impl<'s, 'a> Question<'s, 'a> {
             return None;
         }
         let asked = self.word.to_lowercase();
+        // `altitude` is one slip of the keys away from `latitude`, and means the height.
+        const OF_A_PLACE: [(&str, &str); 6] = [
+            ("lng", "longitude"),
+            ("altitude", "height"),
+            ("alt", "height"),
+            ("elevation", "height"),
+            ("sats", "satellites"),
+            ("utc", "time"),
+        ];
+        let of_a_place = OF_A_PLACE.iter().find(|(there, _)| name == "Place" && *there == asked);
+        if let Some((_, held)) = of_a_place {
+            let mend = own(vec![self.word_anew(*held)], SAME_HERE);
+            return say_with_line(self.slip, called(words::CALLED_OTHERWISE, &self.word, held), mend);
+        }
         let is_meant = |held: &&String| {
             asked.len() >= 3 && held.starts_with(&asked)
                 || asked.contains(held.as_str())

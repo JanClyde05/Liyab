@@ -186,6 +186,54 @@ fn lines(mut board: Board) {
 }
 '''
 
+[[lines]]
+note = "boards-by-wire"
+for = "kit"
+
+[[lines]]
+note = "dac"
+for = "kit"
+
+[[lines]]
+note = "dust-sensor"
+for = "kit"
+
+[[lines]]
+note = "gps"
+for = "kit"
+
+[[lines]]
+note = "led-brightness"
+for = "kit"
+
+[[lines]]
+note = "more-uarts"
+for = "kit"
+
+[[lines]]
+note = "motor"
+for = "kit"
+
+[[lines]]
+note = "motor-speed"
+for = "kit"
+
+[[lines]]
+note = "pwm"
+for = "kit"
+
+[[lines]]
+note = "pwm-pins"
+for = "kit"
+
+[[lines]]
+note = "timer-or-pwm"
+for = "kit"
+
+[[lines]]
+note = "uart"
+for = "kit"
+
 # ---- Liyab and other ways of programming ------------------------------------------------
 
 [[lines]]
@@ -222,6 +270,11 @@ around = "@@"
 
 [[lines]]
 note = "http"
+for = "text"
+why = "a request, as it goes over TCP"
+
+[[lines]]
+note = "phone-message"
 for = "text"
 why = "a request, as it goes over TCP"
 
@@ -1064,7 +1117,7 @@ fn lines() {
 
 [[lines]]
 note = "reset-from-code"
-for = "esp"
+for = "kit"
 around = '''
 fn lines() {
 @@

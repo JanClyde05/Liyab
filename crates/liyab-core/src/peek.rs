@@ -496,7 +496,7 @@ fn libraries_for(board: &Board) -> std::sync::Arc<Libraries> {
         _ => None,
     };
     if project::has_kit(board) {
-        for name in ["lib.rs", "parts.rs", "soft_i2c.rs"] {
+        for name in ["lib.rs", "parts.rs", "serial.rs", "soft_i2c.rs"] {
             if let Some(text) = project::kit_source(name) {
                 files.push((name.to_string(), text.to_string()));
             }

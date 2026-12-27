@@ -431,6 +431,8 @@ const FILES: &[&str] = &[
     include_str!("../lessons/libraries/13-a-part-of-your-own.toml"),
     include_str!("../lessons/libraries/14-every-so-often.toml"),
     include_str!("../lessons/libraries/15-the-board-listens.toml"),
+    include_str!("../lessons/libraries/16-part-of-the-time.toml"),
+    include_str!("../lessons/libraries/17-a-part-that-talks.toml"),
     include_str!("../lessons/rust/01-names-for-values.toml"),
     include_str!("../lessons/rust/02-numbers-have-sizes.toml"),
     include_str!("../lessons/rust/03-functions.toml"),

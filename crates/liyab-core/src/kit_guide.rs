@@ -55,7 +55,7 @@ pub struct Part {
 
 /// The files of the kit that hold what a sketch can name. The others are the same words
 /// written once for each kind of chip.
-const READ: &[&str] = &["lib.rs", "soft_i2c.rs", "parts.rs"];
+const READ: &[&str] = &["lib.rs", "serial.rs", "soft_i2c.rs", "parts.rs"];
 
 /// The text of a piece of source as it was written, on one line.
 fn source<T: Spanned + ?Sized>(piece: &T) -> String {
@@ -125,6 +125,8 @@ pub fn handle(owner: &str) -> String {
         "I2c" => return "bus".to_string(),
         "Tenths" => return "value".to_string(),
         "Analog" => return "knob".to_string(),
+        "Pwm" => return "lamp".to_string(),
+        "Serial" => return "module".to_string(),
         "Ads1115" => return "converter".to_string(),
         "Ina219" => return "meter".to_string(),
         "Climate" | "Weather" | "Motion" => return "reading".to_string(),

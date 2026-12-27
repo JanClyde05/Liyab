@@ -34,6 +34,7 @@ mod taglish;
 mod terms;
 mod window;
 mod wires;
+mod wishes;
 
 #[doc(hidden)]
 pub use coach::{corrected_label, inspect_route};
@@ -200,6 +201,14 @@ pub const SAID: &[(&str, &str)] = &[
     ("pins-to-leave", "These are the ones to be careful with on this board. What each is for stands in the Board tab."),
     ("pin-for-this", "Take what stands below. It is free on this board, and the Liyab libraries have a name for it."),
     ("which-one", "I am not sure which of these you mean. Press the one that comes nearest, or ask it in other words."),
+    ("wish-moment", "Here is a program for that. Each time round the loop it asks whether it has just happened, and then does the thing once. What I took for granted stands beside it."),
+    ("wish-state", "Here is a program for that. Each time round the loop it asks whether it is so at this moment, and does what goes with it. What I took for granted stands beside it."),
+    ("wish-level", "Here is a program for that. It has two limits, one to begin and one to end, so that it does not flicker when the number stands right at the edge. Print the number first, and set the limits to your place."),
+    ("wish-time", "Here is a program for that. It does one thing after the other, and waits in between. While it waits it hears no button. For two things at a time take an Every for each."),
+    ("wish-reading", "Here is a program for that: read the sensor, show the number, wait a little, and begin again. What I took for granted stands beside it."),
+    ("wish-follow", "Here is a program for that. Round after round it reads the one and hands it to the other, so quickly that they seem to move together. What I took for granted stands beside it."),
+    ("wish-set", "Here is a program for that. It is told once, and so it stays until you tell it something else. What I took for granted stands beside it."),
+    ("wish-count", "Here is a program for that. It counts one at the moment it begins, and not again for as long as it lasts. After a reset it begins at zero."),
     ("in-a-lesson", "I have no note of my own on that, but one of the lessons speaks of it. Press it, and I open it at the step that does."),
     ("the-lessons", "These lessons speak of it. Press one, and I take you through it a step at a time."),
     ("a-sum", "Here is what that comes to. I worked it out myself, and this once I am quite sure."),
@@ -674,6 +683,10 @@ impl Sensed {
             return false;
         }
         if owner.starts_with("open/") {
+            // Round 23: "I want it to blink when it is too fast" names a condition, and no speed to be changed.
+            if owner == open_owner(Intent::Speed) && too_fast_is_a_condition(&words_of(&self.read_as)) {
+                return false;
+            }
             // "This" and "my" point at the sketch and the board that are open, which she
             // sees. A fault the way of asking does not tell of is still another question.
             return faults(&words_of(&self.read_as)).is_subset(&faults(&words_of(declared)));
@@ -707,6 +720,14 @@ impl Sensed {
             _ => true,
         }
     }
+}
+
+/// Round 23: whether "too fast" stands behind a "when" or an "if", with nothing said of a speed before it.
+fn too_fast_is_a_condition(words: &[String]) -> bool {
+    let is_a_speed = |word: &String| matches!(word.as_str(), "fast" | "slow" | "quick" | "faster" | "slower");
+    words.iter().position(|word| matches!(word.as_str(), "when" | "if" | "whenever" | "once")).is_some_and(|at| {
+        !words[..at].iter().any(is_a_speed) && words[at..].windows(2).any(|pair| pair[0] == "too" && is_a_speed(&pair[1]))
+    })
 }
 
 /// Round 16: whether a question that names an error code asks what the code means and nothing
@@ -1646,6 +1667,15 @@ fn a_note_of(answer: &Answer) -> Option<&'static Note> {
     answers::find(answer.voice.as_deref()?.strip_prefix("ask/")?)
 }
 
+/// Round 23: "blink the led every half second" was asked for one detail more, for the coach does not read a half. A wish that
+/// can be put together as it stands is not asked about.
+fn in_place_of_a_question(answer: &Answer, question: &str, board: &Board) -> Option<Answer> {
+    if answer.voice.as_deref() != Some("ask/coach-clarify") {
+        return None;
+    }
+    wishes::with_practice(question, board)
+}
+
 /// What the coach's own router says of a question. Round 22: who asks for a word is told a note, and is not
 /// asked for the values of a program that he did not ask for.
 fn guide(question: &str) -> Option<Answer> {
@@ -2177,6 +2207,9 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         // bar on programs, and it turned down the long requests the planner is for.
         let stands = answer.practice.is_some() || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&answer));
         if stands && !gives_way(&answer, question, cx.board) {
+            if let Some(program) = in_place_of_a_question(&answer, question, cx.board) {
+                return program;
+            }
             // Round 22: whoever cannot tell the detail she asks for finds the notes that come near below it.
             if answer.voice.as_deref() == Some("ask/coach-clarify") && answer.related.is_empty() && gate_is_on() {
                 answer.related = offered(&decide::weighed(&decide::Asked::of(question, cx.board)), 2);
@@ -2383,6 +2416,22 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         // Round 22: "what is SRAM" has no note that is sure enough, and what the letters stand for says it all. And for
         // "TDS sensor" there is the card of the part and for "weather station" that of the project, with the notes that
         // came near below it.
+        // Round 23: "beep when somebody comes near" has no note, and its program is put together. Where a note is sure to help,
+        // it is said if it was written for this very wish. Else it is on the subject only ("an LED that stays dark" for "if it
+        // is dark turn on the led"), or it has the numbers of whoever wrote it, and stands first under the program.
+        let put_together = if is_about_what_is_open { None } else { wishes::with_practice(question, cx.board) };
+        let is_nearer = |answer: &Answer| match &decided {
+            decide::Reply::Say(note) => !wishes::is_of_the_note(&answer.title, note, cx.board),
+            decide::Reply::AskBack(_) | decide::Reply::Stop(_) => true,
+        };
+        if let Some(mut answer) = put_together.filter(is_nearer) {
+            match &decided {
+                decide::Reply::Say(note) => answer.related.splice(0..0, titles(&[*note])).for_each(drop),
+                decide::Reply::AskBack(near) | decide::Reply::Stop(near) => answer.related.extend(titles(near)),
+            }
+            answer.related.truncate(4);
+            return answer;
+        }
         if !is_about_what_is_open {
             if let decide::Reply::AskBack(near) | decide::Reply::Stop(near) = &decided {
                 if let Some(answer) = letters::of_the_thing(question) {
@@ -3201,7 +3250,8 @@ fn spoken_number(word: &str, after: Option<&str>) -> Option<usize> {
 pub(crate) fn card_programs() -> impl Iterator<Item = (&'static str, &'static str, &'static str)> {
     let of_parts = wires::parts().programs().map(|(name, lines)| ("wires", name, lines));
     let of_projects = projects::projects().programs().map(|(name, lines)| ("projects", name, lines));
-    of_parts.chain(of_projects).chain(syntax::programs().map(|(name, lines)| ("syntax", name, lines)))
+    let of_wishes = wishes::programs().map(|(name, lines)| ("wishes", name, lines));
+    of_parts.chain(of_projects).chain(syntax::programs().map(|(name, lines)| ("syntax", name, lines))).chain(of_wishes)
 }
 
 /// Round 22: what the rules make of a question before any note is weighed: the sums, the letters of short forms, the
@@ -3210,7 +3260,10 @@ pub(crate) fn card_programs() -> impl Iterator<Item = (&'static str, &'static st
 pub fn by_rule(question: &str, cx: &Context<'_>) -> Option<Answer> {
     let without_manners = small_talk::without_manners(question);
     let question = taglish::in_english(&without_manners);
-    let composed = || (!asks_what_a_word_means(&question)).then(|| coach::compose(&question, cx)).flatten();
+    let composed = || {
+        let answer = (!asks_what_a_word_means(&question)).then(|| coach::compose(&question, cx)).flatten()?;
+        in_place_of_a_question(&answer, &question, cx.board).or(Some(answer))
+    };
     sums::reply(&question)
         .or_else(|| letters::reply(&question))
         .or_else(|| terms::reply(&question))
@@ -3222,6 +3275,7 @@ pub fn by_rule(question: &str, cx: &Context<'_>) -> Option<Answer> {
         .or_else(|| syntax::answer(&question, cx.board))
         .or_else(|| pins::answer(&question, cx.board))
         .or_else(composed)
+        .or_else(|| wishes::answer(&question, cx.board))
 }
 
 /// How a question is matched, for whoever tunes her notes: its words as she takes them,
@@ -4033,7 +4087,10 @@ mod tests {
             let voice = question(asked_as).voice.unwrap_or_default();
             assert!(!voice.starts_with("ask/led-") && voice != "ask/verify-first", "{asked_as}: {voice}");
         }
-        assert!(gives("how do i turn on a led when the room is dark?", "how-threshold"));
+        // Round 23: that is a wish, and its program is put together, with the note below it.
+        let dark = question("how do i turn on a led when the room is dark?");
+        assert_eq!(dark.title, "When it is dark, the light goes on");
+        assert!(dark.related.iter().any(|(title, _)| title == "Switching at a level, without flicker"), "{dark:?}");
         // A recipe gives the lines that do a thing. To a why it is offered, and not said.
         // Round 22: the judge reads the question with the note, and one recipe tells the why as well: "handing its
         // answer to set makes the light follow the button".

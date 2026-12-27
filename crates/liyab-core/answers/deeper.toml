@@ -1114,7 +1114,7 @@ points = [
     "Which PWM of the ESP32 do I use for a motor?",
     "What is dead time in a motor bridge?",
 ]
-say = "An ESP32 has two makers of PWM. LEDC is the simple one, and every ESP32 has it: enough for a light, a servo, or a hobby motor on a driver board. MCPWM is made for power electronics: it drives the two switches of a bridge in turn, leaves a short gap so that both are never on together, and can stop at once on a fault. The first ESP32 and the ESP32-S3 have it, the ESP32-C3 does not."
+say = "An ESP32 has two makers of PWM. LEDC is the simple one, and every ESP32 has it: enough for a light, a servo, or a hobby motor on a driver board. The Liyab libraries use this one. MCPWM is made for power electronics: it drives the two switches of a bridge in turn, leaves a short gap so that both are never on together, and can stop at once on a fault. The first ESP32 and the ESP32-S3 have it, the ESP32-C3 does not."
 lesson = "lab-mcpwm"
 manner = "chip"
 see = ["pwm", "pwm-pins", "motor"]
@@ -1128,8 +1128,11 @@ points = [
     "How many PWM channels does my chip have?",
     "Can every pin do PWM?",
 ]
-say = "That depends on the chip. On an ESP32 almost every output pin can do PWM, and what is limited is the number of channels. On a Pico every pin can do it as well, but two pins may share one channel. On an STM32 only the pins that are wired to a timer can do it, and the tables in its datasheet name them with the timer and the channel. A servo and a light can run side by side when each has a channel of its own."
-lesson = "pwm"
+say = "With the Liyab libraries any pin that can be an output will do, on every board. How many at once depends on the chip: six on an ESP32-C3 or C6, eight on the other ESP32s, sixteen on a Pico, four on an STM32. Underneath the chips differ. On a Pico two neighbors share one frequency. On an STM32 only some pins hang on a timer, as the tables in its datasheet show, so there the libraries switch the pin themselves."
+more = '''
+let mut lamp = board.pwm(5);  // pin 5, by its number
+'''
+lesson = "part-of-the-time"
 manner = "chip"
 see = ["pwm", "pwm-wrap", "ledc-mcpwm", "pin-map"]
 
@@ -1183,16 +1186,14 @@ points = [
     "Why does a higher PWM frequency give fewer steps?",
     "How do I get exactly 50 hertz for a servo?",
 ]
-say = "A PWM counts clock ticks up to a top value and then starts again. The frequency is the speed of the clock divided by the number of ticks, and that number is also how many steps of brightness or speed you have. So a higher frequency leaves fewer steps. For a light, stay above about 200 hertz. For a servo take exactly 50, and for a motor often 20 thousand. When the count gets too large, a divider slows the clock down first."
+say = "With the Liyab libraries you say hertz and a number. Underneath, a PWM counts clock ticks up to a top value and starts again. The frequency is the speed of the clock divided by the number of ticks, and that number is also how many steps of brightness you have: a higher frequency leaves fewer steps. For a light stay above 200 hertz, for a small motor take about a thousand, for a servo exactly 50. When the count gets too large, a divider slows the clock."
 more = '''
-// RP2040, whose clock runs at 125 MHz:
-// 125 000 000 / 125 / 20 000 = 50 rounds a second, for a servo.
-let mut config = Config::default();
-config.divider = 125.into();   // one tick is now a microsecond
-config.top = 19_999;           // 20 000 ticks are 20 milliseconds
-config.compare_a = 1_500;      // high for 1.5 milliseconds: the middle
+let mut signal = board.pwm(PIN_A);
+signal.hertz(50);       // fifty rounds a second, as a servo wants it
+signal.pulse_us(1500);  // on for 1.5 milliseconds of each: the middle
+// Underneath, on an RP2040: 125 000 000 / 125 / 20 000 = 50.
 '''
-lesson = "pwm"
+lesson = "part-of-the-time"
 manner = "count"
 see = ["pwm", "servo", "clock", "pwm-pins"]
 
@@ -1715,7 +1716,15 @@ points = [
     "Why does my GPS give no position?",
     "Which baud rate does a GPS module use?",
 ]
-say = "A GPS module talks over UART, at 9,600 baud as a rule, and sends lines of text by itself every second. That format is called NMEA. The line that begins with GPGGA or GNGGA holds the time, the place, and the number of satellites. The crate nmea reads such lines for you. Until the module hears at least four satellites the place is empty: go outside or to a window, and give it a few minutes the first time."
+say = "A GPS module talks over a serial port, at 9,600 baud as a rule, and sends lines of text by itself every second. That format is called NMEA. The Gps of the Liyab libraries reads them: ask it for the place, and you get latitude, longitude, height, time and the number of satellites, or nothing while it does not know. It needs at least four satellites: go outside or to a window, and give it a few minutes the first time. Its TX goes to RX of the board."
+more = '''
+let mut gps = Gps::new(board.serial(RX, TX, 9600));
+loop {
+    if let Some(place) = gps.place() {
+        println!("{}  {} satellites", place, place.satellites);
+    }
+}
+'''
 lesson = "a-gps-module"
 manner = "wire"
 see = ["uart", "baud-rates", "strings", "how-read-typed"]
@@ -1738,7 +1747,7 @@ see = ["dma", "dma-safe", "adc", "how-beep"]
 [[note]]
 id = "draw-target"
 title = "Drawing with embedded-graphics"
-ask = "embedded-graphics|drawtarget|draw text on a display|draw a line|draw shapes|draw a bitmap|nothing appears after drawing"
+ask = "embedded-graphics|drawtarget|draw text on a display|draw a line|draw shapes|draw a bitmap|nothing appears after drawing|draw a line on the oled|show a picture on the oled"
 points = [
     "How do I draw text on a display?",
     "What is a DrawTarget?",
@@ -2233,7 +2242,7 @@ see = ["watchdog", "led-stops", "interrupts"]
 [[note]]
 id = "serial-settings"
 title = "Strange characters in the Serial tab"
-ask = "garbage in serial|strange characters|gibberish serial|question marks in serial monitor|serial shows garbage|wrong baud rate|8n1|baud rate of the serial tab|how do i change the baud rate|which baud rate|set the baud rate|what baud rate does the monitor use"
+ask = "garbage in serial|strange characters|gibberish serial|question marks in serial monitor|serial shows garbage|wrong baud rate|8n1|baud rate of the serial tab|how do i change the baud rate|which baud rate|set the baud rate|what baud rate does the monitor use|what is a baud rate|what does baud mean|what is baud"
 points = [
     "Why do I see strange characters in the Serial tab?",
     "Which baud rate does the Serial tab of Liyab use?",
@@ -2241,7 +2250,7 @@ points = [
     "Which baud rate does the Serial tab use?",
     "Where do I set the baud rate?",
 ]
-say = "The two sides speak at different speeds. The Serial tab of Liyab listens at 115,200 baud, the usual speed, with 8 data bits, no parity and one stop bit, which is written 8N1. A sketch that prints with println sends at that speed by itself. A serial port that you open yourself has its speed in its config: give both sides the same. If only the first lines after a reset look strange, that is the loader of the chip. A chip with USB inside has no such speed."
+say = "Baud is how many bits go over the wire in a second, and both sides must use the same number. The Serial tab of Liyab listens at 115,200, with 8 data bits, no parity and one stop bit, which is written 8N1. A sketch that prints with println sends at that speed by itself. A port that you open yourself is told its baud rate where it is made. If only the first lines after a reset look strange, that is the loader of the chip. A chip with USB inside has none."
 lesson = "the-serial-monitor"
 manner = "fix"
 see = ["serial", "baud-rates", "uart", "ports"]

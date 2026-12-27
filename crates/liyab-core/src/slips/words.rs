@@ -806,6 +806,64 @@ pub(super) const WHOLE_WANTED: Help = help(
     Some("fractions"),
 );
 
+pub(super) const SHARE_IS_WHOLE: Help = help(
+    "How much is a whole number here, from 0 to 100",
+    "Some libraries count from 0.0 to 1.0. Here all of it is 100 and half of it is 50, because a chip counts fastest in whole numbers.",
+    &[
+        "Write half as `50`.",
+        "For finer steps, a pin made with `board.pwm` has `kilo`, from 0 to 1000.",
+    ],
+    Some("part-of-the-time"),
+);
+
+pub(super) const LETTER_THAT_CAME: Help = help(
+    "What comes over a wire is a number, if anything came",
+    "Each letter travels as its number: `b'A'` is the one of the letter A. And when nothing has come yet there is no number, so it is wrapped in `Some`.",
+    &[
+        "Compare it with `Some(b'A')`.",
+        "For a whole line there is `heard()`, which gives it as text.",
+    ],
+    Some("a-part-that-talks"),
+);
+
+pub(super) const BYTES_WANTED: Help = help(
+    "`write` sends bytes, and this is a text",
+    "Bytes are plain numbers from 0 to 255, as the data sheet of a part gives them. For a text there is `print`, and `println` ends the line as well.",
+    &[
+        "Write `module.print(\"AT\");`.",
+        "A `b` before a text makes bytes of it: `b\"AT\"`.",
+    ],
+    Some("a-part-that-talks"),
+);
+
+pub(super) const PORT_TAKES_ONE: Help = help(
+    "A serial port takes one thing at a time",
+    "`print` and `println` of a port send what they are given, and fill no braces. `write!` fills the braces of a text and sends the result.",
+    &[
+        "Write `write!(module, \"count {}\\r\\n\", count);`.",
+        "`\\r\\n` ends the line, as most modules want it.",
+        "Or send the pieces one after the other: `module.print(\"count \");` and `module.println(count);`.",
+    ],
+    Some("a-part-that-talks"),
+);
+
+pub(super) const NO_MARK_BEHIND_DOT: Help = help(
+    "No `!` stands behind a word that is asked with a dot",
+    "The `!` belongs to a few words that stand alone, such as `println!`. What a thing can do is asked with a dot and brackets, and needs no mark.",
+    &["Take the `!` out: `board.led.toggle();`."],
+    Some("methods"),
+);
+
+pub(super) const MOTOR_HAS_NO_ANGLE: Help = help(
+    "A DC motor knows how fast, and not how far",
+    "It turns until it is told to stop. Nothing in it says where it stands. A servo turns to an angle, and a stepper by so many degrees.",
+    &[
+        "Let it run for a while: `motor.speed(60);`, `wait_ms(500);` and `motor.stop();`.",
+        "For an angle take a servo or a stepper.",
+    ],
+    Some("a-dc-motor"),
+);
+
 pub(super) const FRACTION_WANTED: Help = help(
     "A number with a fraction is wanted here",
     "`5` is a whole number and `5.0` is one with a fraction. To Rust they are two types, and it does not turn one into the other by itself.",
@@ -2804,6 +2862,76 @@ pub(super) const CANNOT_MEASURE: Help = help(
     Some("analog-input"),
 );
 
+pub(super) const ONLY_LISTENS: Help = help(
+    "This pin can only listen",
+    "A few pins of this chip have nothing in them that drives a wire. The program builds, and the part on this pin never does anything.",
+    &[
+        "Take another pin: `PIN_A`, `PIN_B`, `PIN_C` and `PIN_D` can drive a wire on every board.",
+        "This one is good for a knob or a sensor that is only read.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const NOT_HELD_HIGH: Help = help(
+    "This pin has no pull-up resistor inside",
+    "Other pins of the chip hold a button high by themselves. This one cannot: with nothing pressed its wire hangs in the air, and the button seems to press itself.",
+    &[
+        "Take another pin: `PIN_A`, `PIN_B`, `PIN_C` and `PIN_D` have the resistor on every board.",
+        "Or put a resistor of 10 kΩ from this pin to 3V3.",
+    ],
+    Some("pins-by-number"),
+);
+
+pub(super) const NO_SERIAL_PORT: Help = help(
+    "These two pins are no serial port of this chip",
+    "Here a serial port has pins of its own, and no others will do. The program builds, and stops at this line when it runs.",
+    &[
+        "Write `board.serial(RX, TX, 9600)`: on every board these two are a port.",
+        "The pin that listens comes first. The wire from TX of the part ends there.",
+    ],
+    Some("a-part-that-talks"),
+);
+
+pub(super) const NO_PORT_LEFT: Help = help(
+    "This chip has no serial port left",
+    "One of its ports goes to the computer, and the rest are for parts: one on an ESP32-C3, a C6 and an S2, two on an ESP32, an S3 and an RP2040. The program builds, and stops at this line when it runs.",
+    &[
+        "Look for the second part with I2C: many parts share the two wires of an I2C bus.",
+        "Or take a board whose chip has two ports for parts.",
+    ],
+    Some("a-part-that-talks"),
+);
+
+pub(super) const ALL_IS_A_HUNDRED: Help = help(
+    "This is more than all of it",
+    "Arduino counts from 0 to 255 how much of the time a pin is on, and MicroPython to 1023 or 65535. The Liyab libraries count in percent. A larger number is taken as 100, and then the pin is simply on.",
+    &[
+        "Half is `percent(50)`, where Arduino writes 128.",
+        "For finer steps `kilo` counts from 0 to 1000.",
+    ],
+    Some("part-of-the-time"),
+);
+
+pub(super) const TWO_SCALES: Help = help(
+    "Two scales that do not fit: 0 to 1000, and 0 to 100",
+    "A knob gives 0 to 1000, and this word takes 0 to 100. Everything above 100 is taken as 100, so a small turn of the knob is all of it already.",
+    &[
+        "Divide by ten: `lamp.percent(knob.kilo() / 10);`.",
+        "Or use the same scale on both sides: `lamp.kilo(knob.kilo());`.",
+    ],
+    Some("part-of-the-time"),
+);
+
+pub(super) const NO_SUCH_BEAT: Help = help(
+    "A pin cannot beat at this pace",
+    "The part of the chip that switches the pin has a slowest and a fastest beat. What lies outside is moved to the nearer end.",
+    &[
+        "To see a light blink, switch it in the loop: `board.led.toggle();` and `wait_ms(500);`.",
+        "A light wants 200 beats a second or more, a small motor about 1000, a servo 50.",
+    ],
+    Some("part-of-the-time"),
+);
+
 pub(super) const MADE_IN_EVERY_ROUND: Help = help(
     "This part is made anew in every round of the loop",
     "In the second round its pin is taken already, by the part of the first. The program stops there, and says so in the serial monitor.",
@@ -3861,6 +3989,19 @@ pub(super) const EVERY: &[Help] = &[
     BACKSLASH_IN_TEXT,
     PIN_NOT_FREE,
     CANNOT_MEASURE,
+    ONLY_LISTENS,
+    NOT_HELD_HIGH,
+    NO_SERIAL_PORT,
+    NO_PORT_LEFT,
+    ALL_IS_A_HUNDRED,
+    TWO_SCALES,
+    NO_SUCH_BEAT,
+    SHARE_IS_WHOLE,
+    LETTER_THAT_CAME,
+    BYTES_WANTED,
+    PORT_TAKES_ONE,
+    NO_MARK_BEHIND_DOT,
+    MOTOR_HAS_NO_ANGLE,
     MADE_IN_EVERY_ROUND,
     PIN_TAKEN_TWICE,
     PIN_OF_THE_LIGHT,

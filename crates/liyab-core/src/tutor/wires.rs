@@ -25,8 +25,11 @@ pub(super) struct Part {
     pub(super) name: String,
     #[serde(default)]
     also: String,
+    /// What is read from it, in the words of a wish: "get the angle from the gyroscope".
     #[serde(default)]
-    legs: Vec<String>,
+    gives: String,
+    #[serde(default)]
+    pub(super) legs: Vec<String>,
     say: String,
     #[serde(default)]
     kit: String,
@@ -195,6 +198,7 @@ const BESIDE: &str = "how do i we you can could should would shall to a an the m
     best way ways simple simply easy easiest easily quick quickly quickest first new one single together put board boards module modules sensor \
     sensors breakout part parts chip component components device unit breadboard jumper jumpers cable cables terminal terminals leg legs order color colors \
     mcu microcontroller microcontrollers controller rust liyab guide tutorial steps step instructions layout table list \
+    over via now too just also let lets add provide initialize init \
     esp esp32 c3 s3 c6 s2 devkit devkitc devkitm v1 v2 wroom wroom32 supermini super mini zero pico rp2040 raspberry pi blue black pill bluepill blackpill \
     stm32 stm32f103 stm32f411 f103 f411 arduino uno nano mega esp8266 nodemcu wemos red brown orange yellow white green \
     ang ng sa ko mo ba paano naman";
@@ -222,11 +226,15 @@ fn printed(board: &Board, job: &str) -> &'static str {
 }
 
 /// One leg of `wires.toml` for a board, or for one that she has no map of.
-fn wire(leg: &str, board: Option<&Board>) -> Wire {
+pub(super) fn wire(leg: &str, board: Option<&Board>) -> Wire {
     let (leg, target) = leg.split_once(": ").unwrap_or((leg, ""));
     let (first, beside) = target.split_once(", ").unwrap_or((target, ""));
     let jobs = board.and_then(Board::wires).map(|wires| wires.list());
-    let (to, name, carries) = if POWER.contains(&first) {
+    // "#14" is a pin that somebody named by its number.
+    let number = first.strip_prefix('#').and_then(|number| number.parse::<u8>().ok());
+    let (to, name, carries) = if let Some(number) = number {
+        (board.map_or_else(|| format!("pin {number}"), |board| pins::named(board, number)), "", Carries::Signal)
+    } else if POWER.contains(&first) {
         let to = board.map_or(first, |board| printed(board, first));
         (to.to_string(), "", if first == "GND" { Carries::Ground } else { Carries::Plus })
     } else if first == "free" {
@@ -269,24 +277,30 @@ fn wanted(question: &str) -> Option<&'static Part> {
     let words = plain(question);
     let (part, rest, has_a_figure) = parts().named_in(&words)?;
     let says = |list: &str| rest.iter().any(|word| is_in(word, list));
-    let has_leg = |name: &str| part.legs.iter().any(|leg| leg.split(": ").nth(1).is_some_and(|target| target.starts_with(name)));
-    let is_the_bus = |word: &str| (word == "i2c" && has_leg("SDA")) || (word == "spi" && has_leg("SCK")) || (word == "uart" && has_leg("RX"));
     let of_the_board = rest.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
     let is_a_simple_one = ["LED", "button", "buzzer"].contains(&part.name.as_str());
     let asks_for_legs = (says(LEGS) && !of_the_board && !is_a_simple_one) || ((says(LEGS) || says(A_LEG)) && has_a_figure);
     // "Is my servo code right" wants to be told what is wrong with it, and "where do I write the code for the LED" where.
-    let asks_for_code = says(CODE) && !says("where") && !words.first().is_some_and(|word| is_in(word, "is are was does did will"));
+    // And "start the program with a button" wants the button to do something.
+    let starts_one = says("start starts begin stop stops pause restart") && says("program programs code sketch");
+    let asks_for_code = says(CODE) && !starts_one && !says("where") && !words.first().is_some_and(|word| is_in(word, "is are was does did will"));
     // The color of a light is no color of a wire. And "which pin is connected to the LED" asks about the light of the board.
     let is_a_light = part.name.contains("LED") || part.name.contains("WS2812");
-    if (is_a_light && says("color colors")) || (is_a_simple_one && of_the_board && says("connected")) {
+    // "Is it safe to plug in the fan now" wants a yes or a no.
+    let asks_whether = words.first().is_some_and(|word| is_in(word, "is are")) && says("safe safely");
+    if (is_a_light && says("color colors")) || (is_a_simple_one && of_the_board && says("connected")) || asks_whether {
         return None;
     }
     // "Where does the red wire go" asks by a word of its own, and "the pins of my motor are bent" does not ask for wires.
     let asks = says(CONNECTS) || asks_for_legs || asks_for_code;
-    let holds = |word: &String| {
-        [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list)) || is_the_bus(word)
-    };
-    (asks && rest.iter().all(holds)).then_some(part)
+    (asks && rest.iter().all(|word| may_stand_beside(word, part))).then_some(part)
+}
+
+/// Whether a word asks for nothing more than the part it stands beside: a word of asking, its bus, or what it gives.
+fn may_stand_beside(word: &str, part: &Part) -> bool {
+    let has_leg = |name: &str| part.legs.iter().any(|leg| leg.split(": ").nth(1).is_some_and(|target| target.starts_with(name)));
+    let is_the_bus = (word == "i2c" && has_leg("SDA")) || (word == "spi" && has_leg("SCK")) || (word == "uart" && has_leg("RX"));
+    is_the_bus || is_in(word, &part.gives) || [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list))
 }
 
 /// The card of a part, its wires and its code, when a question asks for one of the two and for nothing else.
@@ -303,8 +317,7 @@ pub(super) fn of_the_part(question: &str, chosen: &Board) -> Option<Answer> {
         return None;
     }
     let (part, rest, _) = parts().named_in(&words)?;
-    let holds = |word: &String| [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list));
-    rest.iter().all(holds).then(|| shown(part, question, chosen))
+    rest.iter().all(|word| may_stand_beside(word, part)).then(|| shown(part, question, chosen))
 }
 
 /// The board whose pins are meant: the one a question names, or the one that is chosen. Nothing for one without a map.
@@ -318,7 +331,7 @@ fn board_of<'a>(question: &str, chosen: &'a Board) -> Option<&'a Board> {
 }
 
 /// The name over a card: "Servo", and "nRF24L01" as it is written.
-fn title_of(part: &Part) -> String {
+pub(super) fn title_of(part: &Part) -> String {
     let is_a_plain_word = part.name.split([' ', '-']).next().is_some_and(|word| word.bytes().all(|byte| byte.is_ascii_lowercase()));
     let mut letters = part.name.chars();
     let name = match letters.next().filter(|_| is_a_plain_word) {
@@ -501,6 +514,7 @@ mod tests {
             "how do i know which pin is connected to the led",
             "do i need to solder the pins on the oled",
             "what pin should i use for a button",
+            "is it safe to plug in the relay now",
         ] {
             assert!(on("esp32-c3-supermini", question).is_none(), "{question}");
         }
@@ -520,6 +534,8 @@ mod tests {
             ("sample program to read an ldr", "LDR"),
             ("arduino code for l298n", "L298N"),
             ("what is the code for a soil moisture sensor", "soil moisture sensor"),
+            ("write a program to read a clock module via i2c", "DS3231"),
+            ("write code to read the rc522 card reader", "RC522"),
         ] {
             let told = on("esp32-c3-supermini", question).unwrap_or_else(|| panic!("{question}"));
             assert_eq!(told.voice, named(name), "{question}");
@@ -545,24 +561,37 @@ mod tests {
         assert!(servo.put && servo.kit.is_some() && servo.more.contains("Servo::new"), "{servo:?}");
         let relay = on("esp32-c3-supermini", "code for relay").unwrap();
         assert!(relay.put && relay.kit.is_none() && relay.more.contains("board.output(PIN_A)"), "{relay:?}");
-        // Where there is neither, she says where the code is.
         let gps = on("esp32-c3-supermini", "neo-6m code").unwrap();
-        assert_eq!(gps.title, "Wiring: GPS module");
-        assert!(!gps.put && gps.also.contains("Where am I: a GPS module") && gps.also.contains("nmea"), "{gps:?}");
-        assert!(!on("pico", "neo-6m code").unwrap().also.contains("Examples list"));
+        assert_eq!(gps.title, "GPS module: wires and code");
+        assert!(gps.put && gps.kit.is_some() && gps.more.contains("Gps::new(board.serial(RX, TX, 9600))"), "{gps:?}");
+        let radio = on("esp32-c3-supermini", "hc-05 code").unwrap();
+        assert!(radio.put && radio.more.contains("board.serial(RX, TX, 9600)"), "{radio:?}");
+        // Where there is neither, she says where the code is.
+        let reader = on("esp32-c3-supermini", "rc522 code").unwrap();
+        assert_eq!(reader.title, "Wiring: RC522");
+        assert!(!reader.put && reader.also.contains("An RFID reader") && reader.also.contains("mfrc522"), "{reader:?}");
+        assert!(!on("pico", "rc522 code").unwrap().also.contains("Examples list"));
         assert!(on("pico", "power bank connection").unwrap().also.ends_with("without a line of code."));
     }
 
     #[test]
     fn a_part_alone_is_enough_where_no_note_is_sure() {
         let board = boards::find("esp32-c3-supermini").unwrap();
-        for (question, name) in
-            [("tds sensor", "TDS sensor"), ("how do i use a DRV8833", "DRV8833"), ("control a relay module", "relay module"), ("test my mpu6050", "MPU6050")]
-        {
+        for (question, name) in [
+            ("tds sensor", "TDS sensor"),
+            ("how do i use a DRV8833", "DRV8833"),
+            ("control a relay module", "relay module"),
+            ("test my mpu6050", "MPU6050"),
+            // What it gives may be said beside its name.
+            ("get the angle from the gyroscope", "MPU6050"),
+            ("get the gyro data over i2c", "MPU6050"),
+            ("set the port expander pins to high output", "PCF8574"),
+            ("read the rfid tag", "RC522"),
+        ] {
             let told = of_the_part(question, board).unwrap_or_else(|| panic!("{question}"));
             assert_eq!(told.voice, named(name), "{question}");
         }
-        for question in ["what is a drv8833", "why is my relay hot", "servo or stepper", "when does a pir reset", "which relay for a pump", "relay for 10 amps"] {
+        for question in ["what is a drv8833", "why is my relay hot", "servo or stepper", "when does a pir reset", "which relay for a pump", "relay for 10 amps", "unlock the door with an rfid card", "rotate the relay"] {
             assert!(of_the_part(question, board).is_none(), "{question}");
         }
     }

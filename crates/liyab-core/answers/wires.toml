@@ -8,6 +8,7 @@
 #
 #   name     as it is shown, over the answer
 #   also     the other ways to write it, in small letters and without marks, with a bar between them
+#   gives    what is read from it or done with it, in single words: they may stand beside its name in a wish
 #   legs     each leg, a colon, and where it goes. In capitals the jobs of a board, from boards.rs: 5V, 3V3, GND, SDA,
 #            SCL, ANALOG, ANALOG_B, PIN_A to PIN_D, SCK, MOSI, MISO, CS, RX, TX. After a comma, what lies between.
 #            "free" stays open. "to ..." is a wire that does not go to the board.
@@ -113,6 +114,7 @@ see = ["line-follower", "threshold-modules"]
 [[part]]
 name = "VL53L0X"
 also = "vl53l1x|vl53|laser distance sensor|time of flight sensor|tof sensor|lidar sensor"
+gives = "distance mm"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -244,6 +246,7 @@ see = ["pull-up", "stepper"]
 [[part]]
 name = "DHT22"
 also = "dht11|dht 11|dht 22|dht|am2302|temperature and humidity sensor|temperature humidity sensor|humidity sensor"
+gives = "temperature temp humidity heat air room weather"
 legs = [
     "+: 3V3",
     "DATA: PIN_A",
@@ -267,6 +270,7 @@ see = ["dht-reads", "how-temperature"]
 [[part]]
 name = "DS18B20"
 also = "ds18b20 probe|waterproof temperature sensor|temperature probe|dallas sensor"
+gives = "temperature temp water liquid"
 legs = [
     "VDD (red): 3V3",
     "DQ (yellow): PIN_A",
@@ -359,6 +363,7 @@ see = ["thermistor-read"]
 [[part]]
 name = "thermocouple"
 also = "max6675|max31855|k type thermocouple|type k thermocouple|thermocouple max6675|thermocouple module"
+gives = "temperature temp heat"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -395,6 +400,7 @@ see = ["spi", "use-spi"]
 [[part]]
 name = "BME280"
 also = "bmp280|bme 280|bmp 280|bme680|pressure sensor|barometer|bmp180"
+gives = "temperature temp humidity pressure weather altitude air"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -424,6 +430,7 @@ see = ["i2c-scan", "sensor-address"]
 [[part]]
 name = "SHT31"
 also = "sht30|sht3x|sht35"
+gives = "temperature temp humidity air"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -449,6 +456,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "AHT20"
 also = "aht10|aht21|aht 20|dht20"
+gives = "temperature temp humidity air"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -474,6 +482,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "MLX90614"
 also = "gy 906|infrared thermometer|ir thermometer|contactless thermometer|ir temperature sensor"
+gives = "temperature temp distance body"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -501,6 +510,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "BH1750"
 also = "gy 30|gy 302|light meter|lux meter|lux sensor"
+gives = "lux light brightness intensity level"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -574,6 +584,7 @@ see = ["air-quality", "smoke"]
 [[part]]
 name = "SCD40"
 also = "scd41|co2 sensor|carbon dioxide sensor"
+gives = "co2 air quality"
 legs = [
     "VDD: 3V3",
     "GND: GND",
@@ -603,6 +614,7 @@ see = ["air-quality"]
 [[part]]
 name = "MH-Z19"
 also = "mhz19|mh z19b|mhz19b"
+gives = "co2 air quality"
 legs = [
     "VIN: 5V",
     "GND: GND",
@@ -610,10 +622,23 @@ legs = [
     "RX: TX",
 ]
 say = "It is fed with 5 volts, and its signals are 3.3, so they go straight to the pins. After it gets power it needs three minutes before its readings are true."
+lines = '''
+let mut air = board.serial(RX, TX, 9600);
+let mut answer = [0u8; 9];
+loop {
+    air.clear();
+    // The question for a reading: nine bytes, as its data sheet gives them.
+    air.write(&[0xFF, 0x01, 0x86, 0, 0, 0, 0, 0, 0x79]);
+    if air.fill(&mut answer, 200) && answer[1] == 0x86 {
+        println!("co2={} ppm", u16::from_be_bytes([answer[2], answer[3]]));
+    }
+    wait_ms(5000);
+}
+'''
 crate = "mh-z19"
 example = "co2-uart"
 lesson = "question-and-answer"
-see = ["air-quality", "uart"]
+see = ["air-quality", "how-serial-module", "uart"]
 
 [[part]]
 name = "dust sensor"
@@ -624,10 +649,20 @@ legs = [
     "TX: RX",
 ]
 say = "Its fan wants 5 volts, and what it sends is 3.3, so the wire goes straight to the pin. Lay it so that its openings are free, and let it run for half a minute before you believe it."
+lines = '''
+let mut air = board.serial(RX, TX, 9600);
+let mut rest = [0u8; 31];
+loop {
+    // For a PMS5003 or a PMS7003: 32 bytes a second, and the first is 0x42.
+    if air.read() == Some(0x42) && air.fill(&mut rest, 100) {
+        println!("dust={} ug/m3", u16::from_be_bytes([rest[11], rest[12]]));
+    }
+}
+'''
 crate = "pms-7003"
 example = "dust"
 lesson = "dust-in-the-air"
-see = ["dust-sensor"]
+see = ["dust-sensor", "how-serial-module"]
 
 [[part]]
 name = "soil moisture sensor"
@@ -698,6 +733,7 @@ see = ["analog-sensors"]
 [[part]]
 name = "water flow sensor"
 also = "yf s201|flow sensor|flow meter|water flow meter"
+gives = "liters flow water"
 legs = [
     "red: 5V",
     "black: GND",
@@ -721,6 +757,7 @@ see = ["how-many-pulses"]
 [[part]]
 name = "turbidity sensor"
 also = "sen0189"
+gives = "water clear dirty"
 legs = [
     "VCC: 5V",
     "OUT: ANALOG, through the divider",
@@ -741,6 +778,7 @@ see = ["analog-sensors", "voltage-divider"]
 [[part]]
 name = "pH sensor"
 also = "ph 4502c|ph probe|ph meter|ph module"
+gives = "acid water"
 legs = [
     "V+: 5V",
     "G: GND",
@@ -765,6 +803,7 @@ see = ["ph-sensor"]
 [[part]]
 name = "TDS sensor"
 also = "sen0244|tds meter|water quality sensor"
+gives = "water quality ppm"
 legs = [
     "+: 3V3",
     "-: GND",
@@ -833,6 +872,7 @@ see = ["microphone", "threshold-modules"]
 [[part]]
 name = "MPU6050"
 also = "mpu 6050|gy 521|accelerometer|gyroscope|gyro|imu"
+gives = "rotation rotations angle angles orientation tilt motion movement acceleration axis axes x y z readings turning degrees direction balance"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -859,6 +899,7 @@ see = ["i2c-scan", "balancing-robot"]
 [[part]]
 name = "ADXL345"
 also = "gy 291"
+gives = "acceleration tilt motion axis axes x y z readings movement"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -888,6 +929,7 @@ see = ["i2c-scan", "sensor-register"]
 [[part]]
 name = "compass"
 also = "hmc5883l|qmc5883l|gy 271|magnetometer|digital compass"
+gives = "direction heading north degrees angle"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -916,6 +958,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "TCS34725"
 also = "color sensor|colour sensor|rgb sensor"
+gives = "red green blue"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -947,6 +990,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "TCS3200"
 also = "tcs230|gy 31"
+gives = "red green blue"
 legs = [
     "S0: 3V3",
     "S1: GND",
@@ -1006,6 +1050,7 @@ see = ["i2c-scan"]
 [[part]]
 name = "INA219"
 also = "ina 219|current meter|power monitor"
+gives = "current power voltage consumption amps milliamps"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -1033,6 +1078,7 @@ see = ["how-measure-current"]
 [[part]]
 name = "ACS712"
 also = "current sensor|acs 712"
+gives = "current amps milliamps"
 legs = [
     "VCC: 5V",
     "OUT: ANALOG, through the divider",
@@ -1091,13 +1137,28 @@ legs = [
     "RX: TX",
 ]
 say = "These four wires are safe, and it speaks at 9,600 baud. The screws on its other side are at mains voltage. That is for somebody who was trained for it, with everything in a closed box."
+lines = '''
+let mut meter = board.serial(RX, TX, 9600);
+let mut answer = [0u8; 25];
+loop {
+    meter.clear();
+    // The question for all it measures: eight bytes, as its data sheet gives them.
+    meter.write(&[0xF8, 0x04, 0x00, 0x00, 0x00, 0x0A, 0x64, 0x64]);
+    if meter.fill(&mut answer, 500) {
+        let tenths = u16::from_be_bytes([answer[3], answer[4]]);
+        println!("volts={}", Tenths(i32::from(tenths)));
+    }
+    wait_ms(2000);
+}
+'''
 crate = "pzem004t"
 lesson = "question-and-answer"
-see = ["safe-to-touch", "uart"]
+see = ["safe-to-touch", "how-serial-module", "uart"]
 
 [[part]]
 name = "HX711"
 also = "load cell|weight sensor|weight scale|hx711 load cell|strain gauge|weighing scale|digital scale"
+gives = "weight weigh grams kilograms kilo mass"
 legs = [
     "DT: PIN_A",
     "SCK: PIN_B",
@@ -1129,6 +1190,7 @@ see = ["load-cell", "scale-wrong"]
 [[part]]
 name = "MAX30102"
 also = "max30100|heart rate sensor|heartbeat sensor|oximeter|pulse oximeter|spo2 sensor"
+gives = "heart rate pulse beat beats bpm oxygen"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -1158,6 +1220,7 @@ see = ["health-gadget", "i2c-scan"]
 [[part]]
 name = "pulse sensor"
 also = "ky 039|analog pulse sensor"
+gives = "heart rate beat beats bpm"
 legs = [
     "S: ANALOG",
     "+: 3V3",
@@ -1228,6 +1291,7 @@ see = ["how-own-button", "button-nothing", "button"]
 [[part]]
 name = "potentiometer"
 also = "pot|knob|variable resistor|trimmer|10k potentiometer|slide potentiometer"
+gives = "position analog percent"
 legs = [
     "middle leg: ANALOG",
     "one outer leg: 3V3",
@@ -1249,6 +1313,7 @@ see = ["how-read-knob"]
 [[part]]
 name = "joystick"
 also = "ky 023|thumbstick|analog joystick|joystick module"
+gives = "position x y axis axes direction directions analog"
 legs = [
     "VRx: ANALOG",
     "VRy: ANALOG_B",
@@ -1276,6 +1341,7 @@ see = ["how-read-knob"]
 [[part]]
 name = "rotary encoder"
 also = "ky 040|encoder|encoder knob"
+gives = "position count counts direction turns clicks steps"
 legs = [
     "CLK: PIN_A",
     "DT: PIN_B",
@@ -1328,6 +1394,7 @@ see = ["keypad-wiring", "keypad", "door-code"]
 [[part]]
 name = "IR receiver"
 also = "ir remote|infrared receiver|vs1838b|vs1838|tsop|tsop38238|tsop1838|ir remote receiver|ky 022|infrared remote"
+gives = "key keys remote signal"
 legs = [
     "OUT: PIN_A",
     "GND: GND",
@@ -1376,15 +1443,15 @@ legs = [
 ]
 say = "Each color is an LED of its own, with a resistor of its own. On the other kind, called common anode, the longest leg goes to 3.3 volts, and then a low pin switches the color on."
 lines = '''
-let mut red = board.output(PIN_A);
-let mut green = board.output(PIN_B);
-let mut blue = board.output(PIN_C);
+let mut red = board.pwm(PIN_A);
+let mut green = board.pwm(PIN_B);
+let mut blue = board.pwm(PIN_C);
 loop {
-    // Red, green, blue, yellow and white.
-    for [r, g, b] in [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 1, 1]] {
-        red.set(r == 1);
-        green.set(g == 1);
-        blue.set(b == 1);
+    // Red, orange, green, blue, violet and white: how much of each, from 0 to 100.
+    for [r, g, b] in [[100, 0, 0], [100, 30, 0], [0, 100, 0], [0, 0, 100], [60, 0, 100], [100, 100, 100]] {
+        red.percent(r);
+        green.percent(g);
+        blue.percent(b);
         wait_ms(700);
     }
 }
@@ -1417,15 +1484,15 @@ legs = [
 ]
 say = "The strip takes amps, so three logic level MOSFETs switch it, one for each color. The pins only tell them. Never let the 12 volts touch the board."
 lines = '''
-let mut red = board.output(PIN_A);
-let mut green = board.output(PIN_B);
-let mut blue = board.output(PIN_C);
+let mut red = board.pwm(PIN_A);
+let mut green = board.pwm(PIN_B);
+let mut blue = board.pwm(PIN_C);
 loop {
-    // Red, green, blue, yellow and white.
-    for [r, g, b] in [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 1, 1]] {
-        red.set(r == 1);
-        green.set(g == 1);
-        blue.set(b == 1);
+    // Red, orange, green, blue, violet and white: how much of each, from 0 to 100.
+    for [r, g, b] in [[100, 0, 0], [100, 30, 0], [0, 100, 0], [0, 0, 100], [60, 0, 100], [100, 100, 100]] {
+        red.percent(r);
+        green.percent(g);
+        blue.percent(b);
         wait_ms(700);
     }
 }
@@ -1531,9 +1598,15 @@ legs = [
     "SPK_1 and SPK_2: to a small speaker of up to 3 watts",
 ]
 say = "The songs go onto a memory card, as 0001.mp3 and so on, in a folder with the name mp3. The resistor keeps a hum out of the speaker. It listens at 9,600 baud."
+lines = '''
+let mut music = board.serial(RX, TX, 9600);
+wait_ms(2000);  // it looks at its card first
+// Play the first song: ten bytes, as its data sheet gives them.
+music.write(&[0x7E, 0xFF, 0x06, 0x03, 0x00, 0x00, 0x01, 0xFE, 0xF7, 0xEF]);
+'''
 crate = "dfplayer-async"
-lesson = "question-and-answer"
-see = ["uart", "i2s-sound"]
+lesson = "a-part-that-talks"
+see = ["how-serial-module", "uart", "i2s-sound"]
 
 [[part]]
 name = "laser module"
@@ -1827,17 +1900,17 @@ legs = [
     "OUT1 and OUT2: to the motor",
 ]
 say = "The three grounds belong together: the supply, the driver and your board. One pin high and the other low turns the motor, swapped they turn it the other way, and both low let it stop. This old driver keeps about 2 volts for itself."
+kit = "Motor"
 lines = '''
-let mut one = board.output(PIN_A);
-let mut two = board.output(PIN_B);
+let mut motor = Motor::new(PIN_A, PIN_B);
 loop {
-    one.high();  // forwards
+    motor.ramp_to(80, 1000);  // forwards, faster and faster
     wait_ms(2000);
-    one.low();  // stop, before it turns round
+    motor.stop();  // before it turns round
     wait_ms(1000);
-    two.high();  // backwards
+    motor.speed(-60);  // backwards
     wait_ms(2000);
-    two.low();
+    motor.stop();
     wait_ms(1000);
 }
 '''
@@ -1856,17 +1929,17 @@ legs = [
     "OUT1 and OUT2: to the motor",
 ]
 say = "EEP, also printed SLP, has to be high, or the driver sleeps and nothing moves. It is made for small motors of up to about 1.5 amps, and loses hardly any voltage."
+kit = "Motor"
 lines = '''
-let mut one = board.output(PIN_A);
-let mut two = board.output(PIN_B);
+let mut motor = Motor::new(PIN_A, PIN_B);
 loop {
-    one.high();  // forwards
+    motor.ramp_to(80, 1000);  // forwards, faster and faster
     wait_ms(2000);
-    one.low();  // stop, before it turns round
+    motor.stop();  // before it turns round
     wait_ms(1000);
-    two.high();  // backwards
+    motor.speed(-60);  // backwards
     wait_ms(2000);
-    two.low();
+    motor.stop();
     wait_ms(1000);
 }
 '''
@@ -1879,7 +1952,7 @@ also = "tb6612fng|tb 6612"
 legs = [
     "AIN1: PIN_A",
     "AIN2: PIN_B",
-    "PWMA: 3V3, or PIN_C for the speed",
+    "PWMA: 3V3",
     "STBY: 3V3",
     "VCC: 3V3",
     "VM: to the plus of the motor supply, up to 13.5 volts",
@@ -1887,17 +1960,17 @@ legs = [
     "AO1 and AO2: to the motor",
 ]
 say = "STBY has to be high, or nothing moves. VCC feeds the chip and VM the motor: these are two different voltages. It carries a little over 1 amp for each of two motors."
+kit = "Motor"
 lines = '''
-let mut one = board.output(PIN_A);
-let mut two = board.output(PIN_B);
+let mut motor = Motor::new(PIN_A, PIN_B);
 loop {
-    one.high();  // forwards
+    motor.ramp_to(80, 1000);  // forwards, faster and faster
     wait_ms(2000);
-    one.low();  // stop, before it turns round
+    motor.stop();  // before it turns round
     wait_ms(1000);
-    two.high();  // backwards
+    motor.speed(-60);  // backwards
     wait_ms(2000);
-    two.low();
+    motor.stop();
     wait_ms(1000);
 }
 '''
@@ -1918,17 +1991,17 @@ legs = [
     "M+ and M-: to the motor",
 ]
 say = "VCC is meant for 5 volts, but then the board may not see the 3.3 volts of your pins as high. So give it 3.3. RPWM turns the motor one way and LPWM the other, and never both at once."
+kit = "Motor"
 lines = '''
-let mut one = board.output(PIN_A);
-let mut two = board.output(PIN_B);
+let mut motor = Motor::new(PIN_A, PIN_B);
 loop {
-    one.high();  // forwards
+    motor.ramp_to(80, 1000);  // forwards, faster and faster
     wait_ms(2000);
-    one.low();  // stop, before it turns round
+    motor.stop();  // before it turns round
     wait_ms(1000);
-    two.high();  // backwards
+    motor.speed(-60);  // backwards
     wait_ms(2000);
-    two.low();
+    motor.stop();
     wait_ms(1000);
 }
 '''
@@ -1947,11 +2020,13 @@ legs = [
 ]
 say = "Never to a pin: a motor takes many times what a pin can give. For one direction a logic level MOSFET does it, such as the IRLZ44N, with a diode across the motor. To turn it both ways take a driver such as the DRV8833."
 lines = '''
-let mut motor = board.output(PIN_A);
+let mut motor = board.pwm(PIN_A);
 loop {
-    motor.high();
+    motor.percent(100);  // as fast as it goes
     wait_ms(2000);
-    motor.low();
+    motor.percent(50);  // slower
+    wait_ms(2000);
+    motor.off();
     wait_ms(2000);
 }
 '''
@@ -2203,6 +2278,7 @@ see = ["sd-card", "sd-fails"]
 [[part]]
 name = "DS3231"
 also = "rtc module|rtc|real time clock|clock module|ds3231 rtc|zs 042"
+gives = "time date hour hours minutes"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -2329,6 +2405,7 @@ see = ["shift-register"]
 [[part]]
 name = "PCF8574"
 also = "pcf8574a|i2c expander|io expander|port expander|pcf 8574"
+gives = "output outputs input inputs high low toggle toggles initialize extra eight"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -2354,6 +2431,7 @@ see = ["how-many-pins"]
 [[part]]
 name = "MCP23017"
 also = "mcp 23017"
+gives = "output outputs input inputs high low toggle toggles initialize extra sixteen"
 legs = [
     "VDD: 3V3",
     "GND: GND",
@@ -2481,6 +2559,7 @@ see = ["levels"]
 [[part]]
 name = "RC522"
 also = "mfrc522|rfid rc522|rc522 rfid|rfid reader|rfid|rfid module|rfid sensor"
+gives = "card cards tag tags uid id scan scans scanning reader rfid"
 legs = [
     "SDA: CS",
     "SCK: SCK",
@@ -2500,6 +2579,7 @@ see = ["rc522", "rfid"]
 [[part]]
 name = "PN532"
 also = "nfc reader|nfc module|nfc|pn532 nfc"
+gives = "card cards tag tags uid id scan scans scanning reader nfc"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -2532,15 +2612,25 @@ see = ["fingerprint"]
 [[part]]
 name = "GPS module"
 also = "gps|neo 6m|neo6m|gps neo 6m|neo 7m|neo m8n|ublox|gps receiver"
+gives = "location position place latitude longitude coordinates speed satellites"
 legs = [
     "TX: RX",
     "RX: free",
     "VCC: 3V3",
     "GND: GND",
 ]
-say = "Put it at a window or outside. The first time it takes some minutes until it knows where it is, and then its small light blinks. It sends lines of text all the time, at 9,600 baud."
-crate = "nmea"
-example = "gps"
+say = "Put it at a window or outside. The first time it takes some minutes until it knows where it is, and then its small light blinks. It sends lines of text all the time, at 9,600 baud, and the library reads the place out of them."
+kit = "Gps"
+lines = '''
+let mut gps = Gps::new(board.serial(RX, TX, 9600));
+loop {
+    // Once a second the module says where it is, if it knows.
+    if let Some(place) = gps.place() {
+        println!("{}  {} satellites", place, place.satellites);
+    }
+}
+'''
+example = "kit-gps"
 lesson = "a-gps-module"
 see = ["gps"]
 
@@ -2554,9 +2644,22 @@ legs = [
     "RXD: TX, through 1,000 ohms",
 ]
 say = "When it sends, it takes 2 amps for a moment. Neither the 3.3 nor the 5 volts of a board are right for it, so give it a lithium cell, with 1,000 microfarads beside it. It needs a network that still has 2G."
+lines = '''
+let mut phone = board.serial(RX, TX, 9600);
+loop {
+    // Is it there, how strong is the signal, and has it a network?
+    for line in ["AT", "AT+CSQ", "AT+CREG?"] {
+        match phone.ask(line, 2000) {
+            Some(answer) => println!("{}: {}", line, answer),
+            None => println!("{}: no answer", line),
+        }
+    }
+    wait_ms(5000);
+}
+'''
 crate = "at-commands"
-lesson = "question-and-answer"
-see = ["current-total", "uart"]
+lesson = "a-part-that-talks"
+see = ["how-sms", "how-serial-module", "current-total", "uart"]
 
 [[part]]
 name = "HC-05"
@@ -2568,9 +2671,18 @@ legs = [
     "RXD: TX",
 ]
 say = "To a program it is a serial port without a wire, at 9,600 baud. Its pins speak 3.3 volts, like yours. Pair it with the phone first: the code is 1234. An ESP32 has Bluetooth of its own and needs no such module."
-example = "uart-line"
-lesson = "uart"
-see = ["ble", "uart"]
+lines = '''
+let mut phone = board.serial(RX, TX, 9600);
+loop {
+    // A line from the phone: on switches the light on, and anything else off.
+    if let Some(line) = phone.heard() {
+        board.led.set(line.is("on"));
+        phone.println("done");
+    }
+}
+'''
+lesson = "a-part-that-talks"
+see = ["how-phone-switches", "how-serial-module", "ble", "uart"]
 
 [[part]]
 name = "nRF24L01"
@@ -2619,10 +2731,19 @@ legs = [
     "RX: TX",
 ]
 say = "It listens to commands that begin with AT, at 115,200 baud. When it sends, it takes a third of an amp, so a supply of its own is better. A board with an ESP32 has Wi-Fi already and needs none of this."
+lines = '''
+let mut radio = board.serial(RX, TX, 115_200);
+loop {
+    match radio.ask("AT", 1000) {
+        Some(answer) => println!("it says {}", answer),
+        None => println!("no answer"),
+    }
+    wait_ms(2000);
+}
+'''
 crate = "at-commands"
-example = "uart-line"
-lesson = "uart"
-see = ["wifi", "uart"]
+lesson = "a-part-that-talks"
+see = ["how-serial-module", "wifi", "uart"]
 
 [[part]]
 name = "camera module"

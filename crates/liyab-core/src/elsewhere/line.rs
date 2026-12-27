@@ -1743,9 +1743,13 @@ impl Reading<'_> {
                 format!("let mut {name} = board.analog({number})")
             }
             "PWM" => {
-                self.name(&path);
-                self.stop(ANALOG_WRITE);
-                String::new()
+                self.heard_of(&path, ANALOG_WRITE);
+                self.name("PWM");
+                let number = match whole_call(first) {
+                    Some((pin, inner)) if pin.ends_with("Pin") && !inner.is_empty() => self.expression(inner[0]),
+                    _ => self.expression(first),
+                };
+                format!("let mut {name} = board.pwm({number})")
             }
             _ => return None,
         };
@@ -2031,6 +2035,27 @@ impl Reading<'_> {
                         done(String::new())
                     }
                 }
+            }
+            ("analogWrite", [pin, share]) => {
+                self.heard_of(path, ANALOG_WRITE);
+                let Some(handle) = self.handle(pin) else {
+                    self.stop(ANALOG_WRITE);
+                    return done(String::new());
+                };
+                // Arduino counts from 0 to 255. A number is written as its percent, and what is
+                // worked out as the program runs is brought to the scale of a knob.
+                let percent = match share {
+                    [number] if number.sort == Sort::Number => number.text.parse::<u32>().ok(),
+                    _ => None,
+                }
+                .map(|share| (share.min(255) * 100 + 127) / 255);
+                let of_the_board = handle == LIGHT;
+                done(match (percent, of_the_board) {
+                    (Some(percent), true) => format!("{handle}.brightness({percent})"),
+                    (Some(percent), false) => format!("{handle}.percent({percent})"),
+                    (None, true) => format!("{handle}.brightness({} * 100 / 255)", self.tight(share)),
+                    (None, false) => format!("{handle}.kilo({} * 1000 / 255)", self.tight(share)),
+                })
             }
             ("delay" | "sleep_ms" | "time.sleep_ms" | "utime.sleep_ms" | "Thread.sleep", [time]) => {
                 self.heard_of(path, if path == "delay" { DELAY } else { SLEEP });
@@ -3281,6 +3306,10 @@ mod tests {
                 ),
                 ("if (buttonState == HIGH) {", "if buttonState == true {"),
                 ("int reading = digitalRead(7);", "let reading = pin_7.is_high();"),
+                ("analogWrite(9, 128);", "pin_9.percent(50);"),
+                ("analogWrite(ledPin, 255);", "led.percent(100);"),
+                ("analogWrite(ledPin, brightness);", "led.kilo(brightness * 1000 / 255);"),
+                ("analogWrite(LED_BUILTIN, 20);", "board.led.brightness(8);"),
                 ("int value = analogRead(A0);", "let value = knob.kilo();"),
                 ("int value = analogRead(potPin);", "let value = pot.kilo();"),
                 (
@@ -3418,6 +3447,8 @@ mod tests {
                     "let button = board.input_pullup(9);",
                 ),
                 ("knob = ADC(Pin(4))", "let mut knob = board.analog(4);"),
+                ("lamp = PWM(Pin(2))", "let mut lamp = board.pwm(2);"),
+                ("lamp = PWM(Pin(2), freq=1000)", "let mut lamp = board.pwm(2);"),
                 ("time.sleep(0.5)", "wait_ms(500);"),
                 ("time.sleep_ms(250)", "wait_ms(250);"),
                 ("sleep(1)", "wait_ms(1000);"),
@@ -3496,7 +3527,7 @@ mod tests {
             ("void loop() {", ONE_BEGINNING),
             ("int main() {", ONE_BEGINNING),
             ("if __name__ == \"__main__\":", ONE_BEGINNING),
-            ("analogWrite(9, 128);", ANALOG_WRITE),
+            ("analogWrite(pins[i], 128);", ANALOG_WRITE),
             ("static int count = 0;", GLOBAL),
             ("volatile bool pressed = false;", GLOBAL),
             ("while True:", ENDLESS),

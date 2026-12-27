@@ -21,6 +21,7 @@ pub(super) fn found(slip: &Slip) -> Option<Found> {
         .or_else(|| marks_of_c(slip))
         .or_else(|| another_language(slip))
         .or_else(|| macros(slip))
+        .or_else(|| a_mark_behind_a_dot(slip))
         .or_else(|| printing(slip))
         .or_else(|| naming(slip))
         .or_else(|| blocks(slip))
@@ -674,6 +675,35 @@ fn macros(slip: &Slip) -> Option<Found> {
         return say(words::SPELLED, Mend::Keep);
     }
     slip.to_be_brought_in()
+}
+
+/// `module.println!("AT")`: only a word that stands alone may carry a `!`.
+fn a_mark_behind_a_dot(slip: &Slip) -> Option<Found> {
+    if slip.marked() != "!" || !slip.behind().starts_with('(') {
+        return None;
+    }
+    let bare = slip.bare();
+    let before = cut(&bare, 1, slip.column);
+    let (thing, word) = before.rsplit_once('.')?;
+    if !sketch::is_a_name(word) {
+        return None;
+    }
+    let general = words::NO_MARK_BEHIND_DOT;
+    let dot = thing.chars().count() + 1;
+    let from = sketch::value_before(&bare, dot)?;
+    let port = cut(slip.source, from, dot);
+    let inside = sketch::bracketed(&cut(slip.source, slip.end_column, usize::MAX));
+    let is_a_port = slip.sheet.made(&port, slip.line).and_then(|made| things::kind_of(&made.value)) == Some("Serial");
+    if let Some((inside, long)) = inside.filter(|_| is_a_port && matches!(word, "print" | "println")) {
+        let handed = sketch::arguments(&inside);
+        if handed.len() > 1 {
+            let change = takes::filled_and_sent(slip, from, slip.end_column + long, &port, word, &handed)?;
+            let mend = own(vec![change], "`write!` fills the braces, as `println!` does.");
+            return say_with_line(slip, words::PORT_TAKES_ONE, mend);
+        }
+    }
+    let mend = own(vec![slip.at_mark("")], "The word is asked of the thing, without the mark.");
+    say_with_line(slip, general, mend)
 }
 
 /// `[1, 2, 3]` for `vec![1, 2, 3]`, when nothing is added to the list later.

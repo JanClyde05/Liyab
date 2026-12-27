@@ -142,6 +142,8 @@ pub(super) fn lesson_of(kind: &str) -> &'static str {
         "Analog" => "analog-input",
         "I2c" => "many-parts-one-bus",
         "Line" => "the-board-listens",
+        "Pwm" => "part-of-the-time",
+        "Serial" => "a-part-that-talks",
         "Every" => "every-so-often",
         "Buzzer" => "a-buzzer",
         "ShiftRegister" => "a-shift-register",
@@ -154,12 +156,14 @@ pub(super) fn lesson_of(kind: &str) -> &'static str {
 
 /// What a line makes: `Servo` for `Servo::new(...)`, and `Pin` for `board.output(5)`.
 pub(super) fn kind_of(value: &str) -> Option<&'static str> {
-    const BY_THE_BOARD: [(&str, &str); 6] = [
+    const BY_THE_BOARD: [(&str, &str); 8] = [
         (".output(", "Pin"),
         (".input(", "Pin"),
         (".input_pullup(", "Pin"),
         (".pin(", "Pin"),
         (".analog(", "Analog"),
+        (".pwm(", "Pwm"),
+        (".serial(", "Serial"),
         (".i2c(", "I2c"),
     ];
     let value = value.trim();
@@ -981,6 +985,8 @@ fn lines_that_make(slip: &Slip, name: &str, kind: &str, asked: Option<&Asked>) -
             }
         }
         "Analog" => format!("let mut {name} = board.analog(ANALOG);"),
+        "Pwm" => format!("let mut {name} = board.pwm(PIN_A);"),
+        "Serial" => format!("let mut {name} = board.serial(RX, TX, 9600);"),
         "I2c" => format!("let {name} = board.i2c(SDA, SCL);"),
         _ => named_anew(maker_of(kind)?, name)?,
     };
@@ -1006,7 +1012,7 @@ fn lines_that_make(slip: &Slip, name: &str, kind: &str, asked: Option<&Asked>) -
         line
     };
     let (line, says) = with_its_pins(slip, name, kind, &line)?;
-    let line = if slip.board().is_some() || matches!(kind, "Pin" | "Analog") {
+    let line = if slip.board().is_some() || matches!(kind, "Pin" | "Analog" | "Pwm" | "Serial") {
         line
     } else {
         names::by_its_number(&line)

@@ -105,7 +105,8 @@ fn has_a_look(slip: &Slip, kind: &str) -> bool {
         Sort::Whole | Sort::Fraction | Sort::Text | Sort::Letter | Sort::Truth | Sort::Tenths => true,
         Sort::Other => {
             let name = short(kind);
-            let is_the_kits = ["Line", "Climate", "Time", "Date"].contains(&name) && !slip.sheet.known.makes(name);
+            let shown = ["Line", "Climate", "Time", "Date", "Place", "Degrees"];
+            let is_the_kits = shown.contains(&name) && !slip.sheet.known.makes(name);
             is_the_kits || bare_kind(kind).starts_with("impl Display")
         }
         _ => false,
@@ -114,7 +115,9 @@ fn has_a_look(slip: &Slip, kind: &str) -> bool {
 
 /// Whether `{:?}` shows this kind of thing.
 fn has_a_look_in_code(slip: &Slip, kind: &str) -> bool {
-    const SHOWN: [&str; 12] = [
+    const SHOWN: [&str; 14] = [
+        "Place",
+        "Degrees",
         "Climate",
         "Weather",
         "Motion",

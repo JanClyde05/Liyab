@@ -73,8 +73,9 @@ fn at_one_place(slip: &Slip) -> Option<Found> {
         because: because(slip),
     };
     // Each looks for one kind of slip, and the first that finds its own speaks.
-    let rules: [&dyn Fn() -> Option<Found>; 23] = [
+    let rules: [&dyn Fn() -> Option<Found>; 25] = [
         &|| takes::a_constants_name(slip),
+        &|| takes::a_baud_rate_first(slip),
         &|| pins::for_the_board(slip, wanted, found),
         &|| pins::a_list_wanted(slip, found),
         &|| pins::both_in_a_list(slip, wanted, found),
@@ -89,6 +90,7 @@ fn at_one_place(slip: &Slip) -> Option<Found> {
         &|| kinds.pins(),
         &|| kinds.other_length(),
         &|| kinds.a_function_itself(),
+        &|| kinds.a_text_for_bytes(),
         &|| kinds.a_text_or_a_letter(),
         &|| kinds.a_truth(),
         &|| kinds.may_be_missing(),
@@ -1064,6 +1066,24 @@ impl<'a> Kinds<'_, 'a> {
 
     // -------------------------------------------------------------------- texts and letters
 
+    /// `module.write("AT")`: a serial port sends bytes with this word, and a text with another.
+    fn a_text_for_bytes(&self) -> Option<Found> {
+        let Because::Handed(mark) = self.because else {
+            return None;
+        };
+        if bare_kind(self.wanted) != "[u8]" || self.have != Sort::Text || text_of(mark) != "write" {
+            return None;
+        }
+        let slip = self.slip;
+        let bare = slip.sheet.bare(mark.line);
+        let dot = mark.column.checked_sub(1)?;
+        let from = sketch::value_before(bare, dot)?;
+        let made = slip.sheet.made(&cut(bare, from, dot), mark.line)?;
+        (things::kind_of(&made.value) == Some("Serial")).then_some(())?;
+        let mend = own(vec![slip.in_place_of(mark, "print")], "It sends the letters of a text.");
+        say_with_line(slip, words::BYTES_WANTED, mend)
+    }
+
     fn a_text_or_a_letter(&self) -> Option<Found> {
         let slip = self.slip;
         let value = self.value();
@@ -1281,6 +1301,13 @@ impl<'a> Kinds<'_, 'a> {
         }
         if self.have == Sort::Row {
             return self.taken_apart_too_early();
+        }
+        if self.have == Sort::Letter && inside == "u8" {
+            // What comes over a wire is a number, and `b'A'` is the one of this letter.
+            let is_plain = value.len() == 3 && value.is_ascii();
+            let change = is_plain.then(|| slip.at_mark(format!("Some(b{value})")));
+            let says = "The number of the letter, and only when one has come.";
+            return say_with_line(slip, words::LETTER_THAT_CAME, own_if(change, says));
         }
         let is_what_is_inside = short(self.found) == short(inside)
             || matches!(self.found, "integer" | "floating-point number") && self.have == sort_of(inside);
@@ -1556,7 +1583,9 @@ impl<'a> Kinds<'_, 'a> {
             }
             Because::Handed(mark) if is_plain => {
                 let called = text_of(mark);
-                return say(words::WHOLE_WANTED, self.in_thousandths(&called, &value));
+                return self
+                    .in_hundredths(mark, &called, &value)
+                    .or_else(|| say(words::WHOLE_WANTED, self.in_thousandths(&called, &value)));
             }
             Because::FirstValue => {
                 let help = Help {
@@ -1597,6 +1626,31 @@ impl<'a> Kinds<'_, 'a> {
                 .iter()
                 .any(|time| sheet.bare(line).contains(&format!("{time}({name}")))
         })
+    }
+
+    /// `led.brightness(0.5)`, `lamp.percent(12.5)` and `motor.speed(0.6)`: a share is a whole number
+    /// of a hundred here, and elsewhere it often goes from 0.0 to 1.0.
+    fn in_hundredths(&self, mark: &Mark, called: &str, value: &str) -> Option<Found> {
+        const SHARES: [&str; 4] = ["percent", "brightness", "speed", "ramp_to"];
+        let word = called.rsplit(['.', ':']).next().unwrap_or(called);
+        let is_one = SHARES.contains(&word) && project::uses_kit(self.slip.sheet.known.text());
+        let share = fraction_of(value).filter(|_| is_one)?;
+        let is_whole = |number: f64| (number - number.round()).abs() < 1e-6;
+        let whole = |number: f64| (number.round() as i64).to_string();
+        let (changes, says) = if share.abs() <= 1.0 {
+            let put = whole(share * 100.0);
+            let says = format!("All of it is 100, so {value} of it is {put}.");
+            (vec![self.slip.at_mark(put)], says)
+        } else if word == "percent" && called == word && is_whole(share * 10.0) && share <= 100.0 {
+            let put = whole(share * 10.0);
+            let says = format!("`kilo` goes to 1000: {value} of 100 is {put} of 1000.");
+            (vec![self.slip.in_place_of(mark, "kilo"), self.slip.at_mark(put)], says)
+        } else {
+            let put = whole(share);
+            let says = format!("The next whole number: {value} is about {put}.");
+            (vec![self.slip.at_mark(put)], says)
+        };
+        say_with_line(self.slip, words::SHARE_IS_WHOLE, own(changes, says))
     }
 
     /// `wait_ms(0.5)` was meant in seconds.

@@ -623,6 +623,8 @@ impl<'a> Sheet<'a> {
         let made_by_the_board: &[&str] = match kind {
             "Pin" => &[".output(", ".input(", ".input_pullup(", ".pin("],
             "Analog" => &[".analog("],
+            "Pwm" => &[".pwm("],
+            "Serial" => &[".serial("],
             "I2c" => &[".i2c("],
             _ => &[],
         };
@@ -895,8 +897,8 @@ impl<'a> Sheet<'a> {
             "u8", "u16", "u32", "u64", "u128", "usize", "i8", "i16", "i32", "i64", "i128", "isize", "bool", "char",
             "str", "Option",
         ];
-        const OF_THE_KIT: [&str; 8] = [
-            "Tenths", "Climate", "IrCode", "Time", "Date", "Motion", "Weather", "I2cError",
+        const OF_THE_KIT: [&str; 10] = [
+            "Tenths", "Climate", "IrCode", "Time", "Date", "Motion", "Weather", "I2cError", "Place", "Degrees",
         ];
         // Which case an `enum` begins with, only the person knows.
         if skill == "Default" && self.type_line("struct", name).is_none() {

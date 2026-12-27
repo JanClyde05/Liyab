@@ -24,7 +24,7 @@ from lia_study import require
 
 C3 = study.C3
 COMMON_FILE = 'common-600.tsv'
-COMMON_SHA = '81b306a17271cb38f53effdcb51fbf38f32a99abf205a71ef42ee9a9839f89da'
+COMMON_SHA = 'c6524188c85990d0bb8fe1c89b7915bf467cbc33bd9f2d72bdf24b0fc154146d'
 COMMON_TOTAL = 600
 KEPT = ('right', 'offered', 'stopped')
 # What she says when she is not sure: these stand over what she offers.

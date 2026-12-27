@@ -10,7 +10,7 @@ use core::fmt;
 
 use embedded_hal::i2c::I2c as Bus;
 
-use crate::{four, microsec, wait_ms, wait_us, Pin, PinOrNumber, Tenths};
+use crate::{four, microsec, wait_ms, wait_us, Pin, PinOrNumber, Pwm, Serial, Tenths};
 
 /// Divides and rounds to the nearest whole number.
 fn round_div(number: i64, by: i64) -> i64 {
@@ -365,6 +365,65 @@ impl Servo {
             self.pin.low();
             wait_us(20_000 - pulse.min(19_000));
         }
+    }
+}
+
+/// A DC motor on a driver that has two inputs for it: an L298N with the jumper left on ENA, a
+/// DRV8833, an L9110S, an MX1508, or a TB6612 with its PWMA held high.
+///
+/// A motor takes far more current than the board gives: it has a supply of its own, joined
+/// to the board only at GND.
+pub struct Motor {
+    ahead: Pwm,
+    back: Pwm,
+    speed: i32,
+}
+
+impl Motor {
+    /// The motor, with the two inputs of its driver on two pins. If it turns the wrong way,
+    /// swap the two.
+    #[track_caller]
+    pub fn new(ahead: impl PinOrNumber, back: impl PinOrNumber) -> Motor {
+        Motor { ahead: Pwm::at(ahead), back: Pwm::at(back), speed: 0 }
+    }
+
+    /// How fast it turns, from -100 to 100. Below zero it turns the other way, and at 0
+    /// both inputs are off. A small motor only begins to turn at 30 or so.
+    pub fn speed(&mut self, percent: i32) {
+        self.speed = percent.clamp(-100, 100);
+        let share = self.speed.unsigned_abs();
+        // The side that is let go comes first, so that the two are never on together.
+        if self.speed >= 0 {
+            self.back.off();
+            self.ahead.percent(share);
+        } else {
+            self.ahead.off();
+            self.back.percent(share);
+        }
+    }
+
+    /// Goes to a speed little by little, over so many milliseconds. It spares the gears, and
+    /// a supply that a sudden start would pull down.
+    pub fn ramp_to(&mut self, percent: i32, milliseconds: u32) {
+        let (from, to) = (self.speed, percent.clamp(-100, 100));
+        let steps = from.abs_diff(to);
+        for step in 1..=steps as i32 {
+            self.speed(if to > from { from + step } else { from - step });
+            wait_ms(milliseconds / steps);
+        }
+    }
+
+    /// Switches it off: both inputs off.
+    pub fn stop(&mut self) {
+        self.speed(0);
+    }
+
+    /// Holds it still: both inputs on, which joins the two wires of the motor inside the
+    /// driver.
+    pub fn brake(&mut self) {
+        self.speed = 0;
+        self.ahead.percent(100);
+        self.back.percent(100);
     }
 }
 
@@ -1238,10 +1297,11 @@ impl<B: Bus> Lcd<B> {
         let _ = self.byte(0x80 | (STARTS[usize::from(row & 3)] + column), false);
     }
 
-    /// Writes text from where the screen is. Letters of plain English only.
+    /// Writes text from where the screen is. It has the letters of plain English and the
+    /// degree sign, and shows a question mark for any other.
     pub fn print(&mut self, text: &str) {
-        for byte in text.bytes() {
-            let _ = self.byte(byte, true);
+        for letter in text.chars() {
+            let _ = self.byte(lcd_code(letter), true);
         }
     }
 
@@ -1249,6 +1309,15 @@ impl<B: Bus> Lcd<B> {
     pub fn backlight(&mut self, on: bool) {
         self.light = if on { 0x08 } else { 0x00 };
         let _ = self.bus.write(self.address, &[self.light]);
+    }
+}
+
+/// The number an LCD knows a letter by. Its degree sign has one of its own.
+fn lcd_code(letter: char) -> u8 {
+    match letter {
+        ' '..='~' => letter as u8,
+        '\u{b0}' => 0xDF,
+        _ => b'?',
     }
 }
 
@@ -1351,20 +1420,73 @@ impl<B: Bus> Oled<B> {
             self.column = 0;
             self.row = (self.row + 1) % 8;
         }
-        let code = letter as u32;
-        let shape = if (0x20..0x7F).contains(&code) { FONT[(code - 0x20) as usize] } else { FONT[31] };
+        let shape = shape_of(letter);
         let dots = [0x40, shape[0], shape[1], shape[2], shape[3], shape[4], 0x00];
         self.window(self.column * 6, self.column * 6 + 5, self.row, self.row);
         let _ = self.bus.write(self.address, &dots);
         self.column += 1;
     }
 
-    /// Writes text from where the screen is. A new line goes to the start of the next row.
+    /// A letter twice as wide and twice as high: two columns and two rows of the small ones.
+    fn big_letter(&mut self, letter: char) {
+        if letter == '\n' || self.column > 19 {
+            self.column = 0;
+            self.row = (self.row + 2) % 8;
+            if letter == '\n' {
+                return;
+            }
+        }
+        let row = self.row.min(6);
+        self.window(self.column * 6, self.column * 6 + 11, row, row + 1);
+        let _ = self.bus.write(self.address, &big_dots(shape_of(letter)));
+        self.column += 2;
+    }
+
+    /// Writes text from where the screen is. A new line goes to the start of the next row. It
+    /// has the letters of plain English and the degree sign, and a question mark for any other.
     pub fn print(&mut self, text: &str) {
         for letter in text.chars() {
             self.letter(letter);
         }
     }
+
+    /// The same in letters twice as wide and twice as high: ten of them on a line, and four
+    /// lines. It takes whatever `println!` takes: a text, a number, a reading.
+    pub fn print_big(&mut self, what: impl fmt::Display) {
+        struct Big<'a, B>(&'a mut Oled<B>);
+        impl<B: Bus> fmt::Write for Big<'_, B> {
+            fn write_str(&mut self, text: &str) -> fmt::Result {
+                text.chars().for_each(|letter| self.0.big_letter(letter));
+                Ok(())
+            }
+        }
+        let _ = fmt::Write::write_fmt(&mut Big(self), format_args!("{what}"));
+    }
+}
+
+/// The five columns of a letter. What the screen has no shape for is a question mark.
+fn shape_of(letter: char) -> [u8; 5] {
+    match letter {
+        ' '..='~' => FONT[letter as usize - 0x20],
+        '\u{b0}' => [0x00, 0x06, 0x09, 0x09, 0x06],
+        _ => FONT[31],
+    }
+}
+
+/// Every dot of a letter as four: first the upper half, then the lower, behind the byte that
+/// says that dots follow.
+fn big_dots(shape: [u8; 5]) -> [u8; 25] {
+    let mut dots = [0; 25];
+    dots[0] = 0x40;
+    for (at, column) in shape.into_iter().enumerate() {
+        let tall = (0..8).filter(|bit| column & (1 << bit) != 0).fold(0u16, |tall, bit| tall | 0b11 << (2 * bit));
+        let [upper, lower] = tall.to_le_bytes();
+        dots[1 + 2 * at] = upper;
+        dots[2 + 2 * at] = upper;
+        dots[13 + 2 * at] = lower;
+        dots[14 + 2 * at] = lower;
+    }
+    dots
 }
 
 impl<B: Bus> fmt::Write for Oled<B> {
@@ -1675,6 +1797,175 @@ impl<B: Bus> Pcf8574<B> {
     }
 }
 
+// ---------------------------------------------------------------------------------------
+// Parts on a serial port
+// ---------------------------------------------------------------------------------------
+
+/// A latitude or a longitude, kept as a whole number of millionths of a degree: 10.3157 is
+/// `Degrees(10_315_700)`. One millionth is about eleven centimeters on the ground. It
+/// prints as `10.315700`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Degrees(pub i32);
+
+impl Degrees {
+    /// The number of degrees as a decimal number for math.
+    pub fn dec(self) -> f64 {
+        f64::from(self.0) / 1_000_000.0
+    }
+}
+
+impl fmt::Display for Degrees {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let sign = if self.0 < 0 { "-" } else { "" };
+        let size = self.0.unsigned_abs();
+        write!(f, "{}{}.{:06}", sign, size / 1_000_000, size % 1_000_000)
+    }
+}
+
+/// Where a GPS says it is. It prints as two numbers that a map finds when they are pasted
+/// into its search.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Place {
+    /// How far north of the equator, or below zero south of it.
+    pub latitude: Degrees,
+    /// How far east of Greenwich, or below zero west of it.
+    pub longitude: Degrees,
+    /// Meters above the sea.
+    pub height: Tenths,
+    /// How many satellites it was worked out from. With four or fewer it is rough.
+    pub satellites: u8,
+    /// The time in Greenwich (UTC). In the Philippines it is eight hours later.
+    pub time: Time,
+}
+
+impl fmt::Display for Place {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}, {}", self.latitude, self.longitude)
+    }
+}
+
+/// A GPS module, such as the NEO-6M: where it is, by the satellites it sees.
+///
+/// It has to see the sky. Indoors it may never find its place, and outdoors the first time
+/// takes it a minute or more.
+pub struct Gps {
+    port: Serial,
+    satellites: u8,
+    speed: Option<Tenths>,
+}
+
+impl Gps {
+    /// The module, on a serial port: `Gps::new(board.serial(RX, TX, 9600))`.
+    pub fn new(port: Serial) -> Gps {
+        Gps { port, satellites: 0, speed: None }
+    }
+
+    /// Where it is, each time the module says so, which is once a second. Nothing until it
+    /// has found its place. Ask every time round the loop.
+    pub fn place(&mut self) -> Option<Place> {
+        while let Some(line) = self.port.heard() {
+            let Some(words) = gps_words(line.text()) else {
+                continue;
+            };
+            // The first two letters say whose satellites they are: GP, GL, GA, or GN for
+            // several together. The next three say what the sentence tells.
+            match words[0].get(2..) {
+                Some("GGA") => {
+                    self.satellites = words[7].parse().unwrap_or(0);
+                    let place = gps_place(&words);
+                    if place.is_some() {
+                        return place;
+                    }
+                }
+                Some("RMC") => self.speed = gps_speed(&words),
+                _ => {}
+            }
+        }
+        None
+    }
+
+    /// How many satellites it uses now. It is 0 while it is still looking for them.
+    pub fn satellites(&self) -> u8 {
+        self.satellites
+    }
+
+    /// How fast it moves, in kilometers an hour. Nothing until it has found its place.
+    pub fn speed(&self) -> Option<Tenths> {
+        self.speed
+    }
+}
+
+/// The words of a sentence of a GPS, if it came whole. The two digits after the star are
+/// all of its letters, put together with exclusive or.
+fn gps_words(sentence: &str) -> Option<[&str; 12]> {
+    let (said, check) = sentence.strip_prefix('$')?.split_once('*')?;
+    let sum = said.bytes().fold(0, |sum, letter| sum ^ letter);
+    if u8::from_str_radix(check, 16) != Ok(sum) {
+        return None;
+    }
+    let mut words = [""; 12];
+    for (place, word) in words.iter_mut().zip(said.split(',')) {
+        *place = word;
+    }
+    Some(words)
+}
+
+/// A number with a point in it, as a whole number of its parts: "22.45" with one digit
+/// after the point is 224.
+fn in_parts(word: &str, digits: u32) -> Option<i64> {
+    let size = word.strip_prefix('-').unwrap_or(word);
+    let (whole, rest) = size.split_once('.').unwrap_or((size, ""));
+    let mut parts = i64::from(whole.parse::<u32>().ok()?);
+    let mut rest = rest.bytes();
+    for _ in 0..digits {
+        let digit = rest.next().unwrap_or(b'0');
+        parts = parts * 10 + i64::from(char::from(digit).to_digit(10)?);
+    }
+    Some(if size.len() < word.len() { -parts } else { parts })
+}
+
+/// "4807.038" and "N" are 48 degrees and 7.038 minutes, and sixty minutes are a degree.
+fn gps_degrees(word: &str, side: &str) -> Option<Degrees> {
+    let parts = in_parts(word, 5)?;
+    let (degrees, minutes) = (parts / 10_000_000, parts % 10_000_000);
+    let size = i32::try_from(degrees * 1_000_000 + round_div(minutes, 6)).ok()?;
+    match side {
+        "N" | "E" => Some(Degrees(size)),
+        "S" | "W" => Some(Degrees(-size)),
+        _ => None,
+    }
+}
+
+/// What a GGA sentence says: the time, the place, how it was found and from how many
+/// satellites, and the height.
+fn gps_place(words: &[&str; 12]) -> Option<Place> {
+    if matches!(words[6], "" | "0") {
+        return None;
+    }
+    let clock = in_parts(words[1], 0)?;
+    Some(Place {
+        latitude: gps_degrees(words[2], words[3])?,
+        longitude: gps_degrees(words[4], words[5])?,
+        height: Tenths(i32::try_from(in_parts(words[9], 1)?).ok()?),
+        satellites: words[7].parse().ok()?,
+        time: Time {
+            hour: (clock / 10_000) as u8,
+            minute: (clock / 100 % 100) as u8,
+            second: (clock % 100) as u8,
+        },
+    })
+}
+
+/// What an RMC sentence says of the speed. It counts in knots, and a knot is 1.852
+/// kilometers an hour.
+fn gps_speed(words: &[&str; 12]) -> Option<Tenths> {
+    if words[2] != "A" {
+        return None;
+    }
+    let knots = in_parts(words[7], 3)?;
+    Some(Tenths(i32::try_from(round_div(knots * 1852, 100_000)).ok()?))
+}
+
 #[cfg(test)]
 mod tests {
     extern crate std;
@@ -1711,6 +2002,117 @@ mod tests {
             }
             Ok(())
         }
+    }
+
+    #[test]
+    fn a_display_knows_the_degree_sign_and_owns_up_to_what_it_does_not_know() {
+        assert_eq!([lcd_code('A'), lcd_code('\u{b0}'), lcd_code('\u{e9}')], [b'A', 0xDF, b'?']);
+        assert_eq!(shape_of('\u{b0}'), [0x00, 0x06, 0x09, 0x09, 0x06]);
+        assert_eq!(shape_of('\u{e9}'), shape_of('?'));
+        assert_eq!((shape_of(' '), shape_of('~')), (FONT[0], FONT[94]));
+    }
+
+    /// What an OLED was told, one line for each time.
+    struct Screen(std::rc::Rc<core::cell::RefCell<std::vec::Vec<std::vec::Vec<u8>>>>);
+
+    impl embedded_hal::i2c::ErrorType for Screen {
+        type Error = embedded_hal::i2c::ErrorKind;
+    }
+
+    impl Bus for Screen {
+        fn transaction(&mut self, _: u8, operations: &mut [embedded_hal::i2c::Operation<'_>]) -> Result<(), Self::Error> {
+            for operation in operations {
+                if let embedded_hal::i2c::Operation::Write(bytes) = operation {
+                    self.0.borrow_mut().push(bytes.to_vec());
+                }
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn a_big_letter_is_the_small_one_with_every_dot_four_times() {
+        let told = std::rc::Rc::new(core::cell::RefCell::new(std::vec::Vec::new()));
+        let mut screen = Oled { bus: Screen(told.clone()), address: 0x3C, column: 0, row: 2 };
+        // The l of FONT: a column with its feet on the line, and one dot to each side.
+        screen.print_big(1);
+        let small = shape_of('1');
+        let told = told.borrow();
+        assert_eq!(told[0], [0x00, 0x21, 0, 11, 0x22, 2, 3], "two columns and two rows of the small letters");
+        assert_eq!(told[1].len(), 25);
+        for (at, column) in small.into_iter().enumerate() {
+            let tall = u16::from(told[1][1 + 2 * at]) | u16::from(told[1][13 + 2 * at]) << 8;
+            for bit in 0..8 {
+                let wanted = if column & (1 << bit) == 0 { 0 } else { 0b11 };
+                assert_eq!(tall >> (2 * bit) & 0b11, wanted, "column {at}, dot {bit}");
+            }
+            assert_eq!(told[1][1 + 2 * at], told[1][2 + 2 * at], "it is twice as wide as well");
+        }
+        assert_eq!((screen.column, screen.row), (2, 2));
+    }
+
+    #[test]
+    fn ten_big_letters_fill_a_line() {
+        let told = std::rc::Rc::new(core::cell::RefCell::new(std::vec::Vec::new()));
+        let mut screen = Oled { bus: Screen(told.clone()), address: 0x3C, column: 0, row: 0 };
+        screen.print_big(format_args!("{} \u{b0}C 12345", Tenths(235)));
+        assert_eq!((screen.column, screen.row), (6, 2), "thirteen letters: three of them stand on the next line");
+        screen.go_to(0, 6);
+        screen.print_big("ab\nc");
+        assert_eq!((screen.column, screen.row), (2, 0), "and behind the last line comes the first");
+    }
+
+    #[test]
+    fn a_motor_turns_one_way_or_the_other_and_never_both() {
+        critical_section::with(|cs| crate::STARTED.borrow(cs).set(true));
+        let mut motor = Motor::new(8, 9);
+        let pins = |motor: &Motor| (motor.ahead.raw.on, motor.back.raw.on);
+        assert_eq!(pins(&motor), (0, 0));
+        motor.speed(60);
+        assert_eq!(pins(&motor), (600_000, 0));
+        motor.speed(-30);
+        assert_eq!(pins(&motor), (0, 300_000));
+        motor.speed(-500);
+        assert_eq!(pins(&motor), (0, 1_000_000));
+        motor.brake();
+        assert_eq!(pins(&motor), (1_000_000, 1_000_000));
+        // From standing still, one percent at a time.
+        let began = microsec();
+        motor.ramp_to(20, 40);
+        assert_eq!(pins(&motor), (200_000, 0));
+        assert!(microsec() - began >= 40_000);
+        motor.ramp_to(20, 40);
+        motor.ramp_to(-5, 0);
+        assert_eq!(pins(&motor), (0, 50_000));
+        motor.stop();
+        assert_eq!(pins(&motor), (0, 0));
+    }
+
+    #[test]
+    fn a_gps_says_where_it_is_and_nothing_until_it_knows() {
+        let mut gps = Gps::new(Serial::of_the_tests(2));
+        let says = |sentences: &str| sentences.bytes().for_each(|letter| crate::serial::came(2, letter));
+        // Still looking: the sentences come, and there is no place in them.
+        says("$GPGGA,,,,,,0,00,99.99,,,,,,*48\r\n$GPRMC,,V,,,,,,,,,,N*53\r\n");
+        assert_eq!((gps.place(), gps.satellites(), gps.speed()), (None, 0, None));
+        // The two sentences that every book on it shows.
+        says("$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A\r\n");
+        says("$GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47\r\n");
+        let place = gps.place().expect("a whole sentence with a place in it");
+        assert_eq!(format!("{place}"), "48.117300, 11.516667");
+        assert_eq!((place.height, place.satellites), (Tenths(5454), 8));
+        assert_eq!(format!("{}", place.time), "12:35:19");
+        assert_eq!((gps.speed(), gps.satellites()), (Some(Tenths(415)), 8));
+        assert_eq!(gps.place(), None, "the same place was given twice");
+        // One letter that was spoiled on the way, and the sentence is not believed.
+        says("$GPGGA,123519,4907.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47\r\n");
+        assert_eq!(gps.place(), None);
+        // South, west, and below the sea.
+        assert_eq!(gps_degrees("0010.5000", "S"), Some(Degrees(-175_000)));
+        assert_eq!(gps_degrees("12353.1262", "W"), Some(Degrees(-123_885_437)));
+        assert_eq!(format!("{}", Degrees(-175_000)), "-0.175000");
+        assert_eq!(Degrees(-175_000).dec(), -0.175);
+        assert_eq!((in_parts("-3.45", 1), in_parts("7", 2), in_parts("", 1)), (Some(-34), Some(700), None));
     }
 
     #[test]

@@ -382,6 +382,8 @@ pub(super) fn how_it_is_made(slip: &Slip, name: &str) -> Help {
     let lesson = Some(things::lesson_of(name));
     let by_the_board = match name {
         "Analog" => Some("board.analog(ANALOG)"),
+        "Pwm" => Some("board.pwm(PIN_A)"),
+        "Serial" => Some("board.serial(RX, TX, 9600)"),
         "I2c" => Some("board.i2c(SDA, SCL)"),
         _ => None,
     };
@@ -444,6 +446,9 @@ pub(super) fn how_it_is_made(slip: &Slip, name: &str) -> Help {
 /// The call that makes one of a kind out of what was handed over: `Servo::new(board.pin(5))`
 /// for `5`. Nothing when it wants something else than what is there.
 pub(super) fn making(slip: &Slip, kind: &str, handed: &[String]) -> Option<String> {
+    if matches!(kind, "Pwm" | "Serial" | "Gps") {
+        return made_by_the_board(slip, kind, handed);
+    }
     let makers = makers_of(kind);
     let [maker] = makers.as_slice() else {
         return None;
@@ -458,6 +463,34 @@ pub(super) fn making(slip: &Slip, kind: &str, handed: &[String]) -> Option<Strin
         _ => None,
     };
     Some(format!("{kind}::{}({})", maker.name, values?.join(", ")))
+}
+
+/// `board.pwm(5)` for `Pwm::new(5)`, `board.serial(RX, TX, 9600)` for `Uart::new(RX, TX)`, and a GPS
+/// on such a port. Nothing when it wants something else than what is there.
+fn made_by_the_board(slip: &Slip, kind: &str, handed: &[String]) -> Option<String> {
+    let board = slip.board()?;
+    let pin = |value: &String| {
+        let value = pins::number_asked_for(value).unwrap_or(value).trim();
+        names_a_pin(slip, value).then(|| things::as_a_pin(slip, value))
+    };
+    let is_a_baud_rate =
+        |value: &String| kinds::whole_of(value).is_some_and(|baud| baud > i64::from(things::LAST_PIN));
+    if kind == "Pwm" {
+        let [one] = handed else {
+            return None;
+        };
+        return Some(format!("{board}.pwm({})", pin(one)?));
+    }
+    let port = match handed {
+        [] if kind == "Gps" => "RX, TX, 9600".to_string(),
+        [baud] if is_a_baud_rate(baud) => format!("RX, TX, {baud}"),
+        [rx, tx] => format!("{}, {}, 9600", pin(rx)?, pin(tx)?),
+        [rx, tx, baud] if is_a_baud_rate(baud) => format!("{}, {}, {baud}", pin(rx)?, pin(tx)?),
+        [baud, rx, tx] if is_a_baud_rate(baud) => format!("{}, {}, {baud}", pin(rx)?, pin(tx)?),
+        _ => return None,
+    };
+    let port = format!("{board}.serial({port})");
+    Some(if kind == "Serial" { port } else { format!("Gps::new({port})") })
 }
 
 /// What stands where a part wants its pin: `board.pin(5)` for `5`. Nothing for the pin of the
@@ -1618,7 +1651,7 @@ fn a_text_that_stays(slip: &Slip) -> Option<Change> {
 
 /// `Output::new(...)` in a sketch for the Liyab libraries: a word of the chip's own crate.
 fn of_the_chip(slip: &Slip, name: &str) -> Option<Found> {
-    const WORDS: [&str; 26] = [
+    const WORDS: [&str; 23] = [
         "Adc",
         "AnyPin",
         "DriveMode",
@@ -1629,14 +1662,12 @@ fn of_the_chip(slip: &Slip, name: &str) -> Option<Found> {
         "InputConfig",
         "InputPin",
         "Io",
-        "Ledc",
         "Level",
         "Output",
         "OutputConfig",
         "OutputPin",
         "Peripherals",
         "Pull",
-        "Pwm",
         "Rmt",
         "Rng",
         "Rtc",
@@ -1644,7 +1675,6 @@ fn of_the_chip(slip: &Slip, name: &str) -> Option<Found> {
         "Spi",
         "Timer",
         "TimerGroup",
-        "Uart",
     ];
     let is_of_the_kit = project::uses_kit(slip.sheet.known.text());
     if !is_of_the_kit || slip.is_written_with_the_chips_crate() || slip.sheet.known.makes(name) {
@@ -1652,6 +1682,10 @@ fn of_the_chip(slip: &Slip, name: &str) -> Option<Found> {
     }
     if name == "Delay" {
         return say(elsewhere::DELAY, Mend::Drop);
+    }
+    // The libraries do the same with a word of their own: a `Serial`, and a `Pwm`.
+    if matches!(name, "Uart" | "Ledc") {
+        return None;
     }
     let brings_the_chips =
         |change: &Change| change.put.contains("use esp_hal::") || change.put.contains("use embassy_");
@@ -1694,7 +1728,7 @@ fn called_otherwise_here(slip: &Slip, name: &str) -> Option<Found> {
     let here = library.word;
     let behind = slip.behind();
     let is_made = behind.starts_with("::");
-    if is_made && matches!(here, "Pin" | "Analog" | "I2c") {
+    if is_made && matches!(here, "Pin" | "Analog" | "Pwm" | "Serial" | "I2c") {
         let line = as_in_this_sketch(slip, library.sample.lines().next().unwrap_or(""));
         let help = Help {
             title: titled(
@@ -1705,7 +1739,13 @@ fn called_otherwise_here(slip: &Slip, name: &str) -> Option<Found> {
             lesson: Some(things::lesson_of(here)),
             ..words::OTHER_NAME_HERE
         };
-        return say(help, Mend::Drop);
+        let maker = behind[2..].chars().take_while(|letter| letter.is_alphanumeric() || *letter == '_').count();
+        let made = brackets_at(slip, slip.end_column + 2 + maker).and_then(|(inside, end)| {
+            let handed: Vec<String> = arguments(&inside).into_iter().filter(|value| !value.is_empty()).collect();
+            let made = making(slip, here, &handed)?;
+            Some(slip.sheet.change(slip.line, slip.column, end, made))
+        });
+        return say(help, own_if(made, "The same, made by the board."));
     }
     let help = Help {
         title: titled(

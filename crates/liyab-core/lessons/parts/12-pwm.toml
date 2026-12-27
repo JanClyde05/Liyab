@@ -32,7 +32,7 @@ check = "builds"
 do = "Press Verify."
 
 [[step]]
-say = "Done by hand like this, one pin keeps the whole program busy, and any other work would make the light flicker. So chips have hardware that does the switching for them. The next lesson uses it."
+say = "Done by hand like this, one pin keeps the whole program busy, and any other work would make the light flicker. So chips have hardware that does the switching for them. In the Liyab libraries the word for it is pwm, and the next lesson looks at the hardware itself."
 
 [step.quiz]
 ask = "A pin is high for 2 milliseconds and low for 8, over and over. What is its duty cycle?"

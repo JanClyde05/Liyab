@@ -19,7 +19,7 @@ use crate::kit_guide::{handle, Kind, Word};
 
 /// Values to begin with where some are missing: the part, its word, all that it takes, and what
 /// is said about them.
-const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 32] = [
+const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 46] = [
     ("", "wait_ms", &["500"], "Half a second. Change it to what suits you."),
     (
         "",
@@ -58,6 +58,60 @@ const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 32] = [
         "Red, green and blue, each from 0 to 255.",
     ),
     ("Light", "set", &["true"], "`true` is on, `false` is off."),
+    ("Light", "brightness", &["30"], "From 0 to 100."),
+    ("Board", "pwm", &["PIN_A"], "The pin the light or the motor driver is on."),
+    (
+        "Board",
+        "serial",
+        &["RX", "TX", "9600"],
+        "The pin that listens, the pin that sends, and the baud rate of the part.",
+    ),
+    ("Pwm", "percent", &["50"], "How much of the time it is on, from 0 to 100."),
+    ("Pwm", "kilo", &["500"], "How much of the time it is on, from 0 to 1000."),
+    ("Pwm", "hertz", &["1000"], "How many times a second it goes on."),
+    (
+        "Pwm",
+        "pulse_us",
+        &["1500"],
+        "How long it is on each time, in millionths of a second.",
+    ),
+    (
+        "Serial",
+        "print",
+        &["\"AT\""],
+        "Your text goes between the quotation marks.",
+    ),
+    (
+        "Serial",
+        "println",
+        &["\"AT\""],
+        "Your text goes between the quotation marks.",
+    ),
+    (
+        "Serial",
+        "ask",
+        &["\"AT\"", "1000"],
+        "The line, and how long to wait for the answer, in thousandths of a second.",
+    ),
+    ("Serial", "write", &["&[0x42, 0x4D]"], "Bytes, as the data sheet of the part gives them."),
+    (
+        "Serial",
+        "fill",
+        &["&mut bytes", "1000"],
+        "The row of bytes to fill, and how long to wait, in thousandths of a second.",
+    ),
+    (
+        "Motor",
+        "speed",
+        &["60"],
+        "From -100 to 100. Below zero it turns the other way.",
+    ),
+    (
+        "Motor",
+        "ramp_to",
+        &["100", "2000"],
+        "The speed, and how long it takes to get there, in thousandths of a second.",
+    ),
     ("Pin", "set", &["true"], "`true` is high, `false` is low."),
     (
         "Pin",
@@ -1159,6 +1213,47 @@ pub(super) fn scale_without_ranges(slip: &Slip) -> Option<Found> {
     say_with_line(slip, words::SCALE_IN_PAIRS, own_if(change, says))
 }
 
+/// `board.serial(9600, RX, TX)`: the baud rate stands first, as it does elsewhere.
+pub(super) fn a_baud_rate_first(slip: &Slip) -> Option<Found> {
+    let asks = format!("{}.serial(", slip.board()?);
+    let bare = slip.bare();
+    let open = bare.find(&asks)? + asks.len() - 1;
+    let column = bare[..open].chars().count() + 1;
+    let (inside, end) = brackets_at(slip, column)?;
+    let handed = arguments(&inside);
+    let [baud, rx, tx] = handed.as_slice() else {
+        return None;
+    };
+    whole_of(baud).filter(|baud| *baud > i64::from(things::LAST_PIN))?;
+    let known = kit_guide::named("serial").into_iter().find(|known| known.owner == "Board")?;
+    let general = words::KIT_CALL;
+    let help = Help {
+        title: titled(format!("It is called like this: `{}`", known.written), general.title),
+        lesson: Some("a-part-that-talks"),
+        ..general
+    };
+    let change = slip.sheet.change(slip.line, column, end, format!("({rx}, {tx}, {baud})"));
+    say_with_line(slip, help, own(vec![change], "First the two pins, then the baud rate."))
+}
+
+/// `write!(module, "count {}\r\n", count)` for `module.println("count {}", count)`: the values go into
+/// the text, and the text to the port.
+pub(super) fn filled_and_sent(
+    slip: &Slip,
+    from: usize,
+    to: usize,
+    port: &str,
+    word: &str,
+    handed: &[String],
+) -> Option<Change> {
+    let (text, values) = handed.split_first()?;
+    let text = text.strip_suffix('"').filter(|text| text.starts_with('"'))?;
+    let line_end = if word == "println" { "\\r\\n" } else { "" };
+    let mut parts = vec![port.to_string(), format!("{text}{line_end}\"")];
+    parts.extend(values.iter().cloned());
+    Some(slip.sheet.change(slip.line, from, to, format!("write!({})", parts.join(", "))))
+}
+
 /// A call that brings another number of values than it should.
 struct Call<'s, 'a> {
     slip: &'s Slip<'a>,
@@ -1208,8 +1303,10 @@ impl<'s, 'a> Call<'s, 'a> {
         if self.of.is_empty() && !self.name.contains("::") && self.slip.sheet.function_line(&self.word).is_some() {
             return self.a_function_of_the_sketch();
         }
-        let rules: [&dyn Fn() -> Option<Found>; 20] = [
+        let rules: [&dyn Fn() -> Option<Found>; 22] = [
             &|| bus::with_other_values(self.slip),
+            &|| self.a_port_by_its_baud_rate(),
+            &|| self.a_part_on_a_port(),
             &|| self.a_pin_of_the_board(),
             &|| self.the_settings_too(),
             &|| self.a_random_number(),
@@ -1587,6 +1684,36 @@ impl<'s, 'a> Call<'s, 'a> {
         )
     }
 
+    /// `board.serial(9600)`: the pins of the port are missing, and not the baud rate.
+    fn a_port_by_its_baud_rate(&self) -> Option<Found> {
+        let known = self.of_the_kit().filter(|known| known.owner == "Board" && known.name == "serial")?;
+        let [baud] = self.handed.as_slice() else {
+            return None;
+        };
+        whole_of(baud).filter(|baud| *baud > i64::from(things::LAST_PIN))?;
+        let change = self.brackets_anew(&["RX".to_string(), "TX".to_string(), baud.clone()]);
+        let says = "`RX` and `TX` are a serial port on every board: the first listens, the second sends.";
+        say_with_line(self.slip, self.called_like_this(known), own(vec![change], says))
+    }
+
+    /// `Gps::new(RX, TX)`: a part that talks over a serial port gets the port, and the port the pins.
+    fn a_part_on_a_port(&self) -> Option<Found> {
+        let known = self
+            .of_the_kit()
+            .filter(|known| known.kind == Kind::Makes && known.written.contains("(port: Serial)"))?;
+        let board = self.slip.board()?;
+        let bare = |value: &String| pins::number_asked_for(value).unwrap_or(value).to_string();
+        let (pins, baud) = match self.handed.as_slice() {
+            [] => (["RX".to_string(), "TX".to_string()], "9600"),
+            [rx, tx] => ([bare(rx), bare(tx)], "9600"),
+            [rx, tx, baud] if whole_of(baud).is_some() => ([bare(rx), bare(tx)], baud.as_str()),
+            _ => return say(self.called_like_this(known), Mend::Drop),
+        };
+        let port = format!("{board}.serial({}, {}, {baud})", pins[0], pins[1]);
+        let mend = own(vec![self.brackets_anew(&[port])], "The board makes the port from the two pins.");
+        say_with_line(self.slip, self.called_like_this(known), mend)
+    }
+
     /// `board.i2c(SDA, SCL, 100)`: how fast the bus runs is told on a line of its own.
     fn a_bus_with_its_speed(&self) -> Option<Found> {
         let known = self.of_the_kit()?;
@@ -1733,11 +1860,22 @@ impl<'s, 'a> Call<'s, 'a> {
         with(&others).map(|values| (values, "The sketch has a name for it already."))
     }
 
-    /// `screen.print("{} cm", far)`: a display takes a text that is finished.
+    /// `screen.print("{} cm", far)`: a display takes a text that is finished. And so does a serial
+    /// port, but `write!` fills the braces of a text and sends it there.
     fn a_text_with_places(&self) -> Option<Found> {
         let has_places = self.handed.len() > 1 && self.handed[0].starts_with('"') && self.handed[0].contains('{');
-        let is_one = has_places && !self.of.is_empty() && self.word == "print";
-        is_one.then(|| say(elsewhere::SPRINTF, Mend::Drop)).flatten()
+        if !has_places || self.of.is_empty() {
+            return None;
+        }
+        if matches!(self.word.as_str(), "print" | "println") && self.kind_of_the_thing() == Some("Serial") {
+            let from = value_before(&self.slip.bare(), self.slip.column - 1)?;
+            let change = filled_and_sent(self.slip, from, self.end, &self.of, &self.word, &self.handed)?;
+            let mend = own(vec![change], "`write!` fills the braces, as `println!` does.");
+            return say_with_line(self.slip, words::PORT_TAKES_ONE, mend);
+        }
+        (self.word == "print")
+            .then(|| say(elsewhere::SPRINTF, Mend::Drop))
+            .flatten()
     }
 
     /// `list.max()` asks a list as if it were one number.

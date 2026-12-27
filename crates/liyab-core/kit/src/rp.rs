@@ -7,6 +7,7 @@
 //! was typed there for `heard`. The colored light of a board that has one is driven by a
 //! second small task.
 
+use core::cell::Cell;
 use core::fmt::Write;
 use core::sync::atomic::{AtomicBool, Ordering};
 
@@ -14,13 +15,14 @@ use embassy_executor::InterruptExecutor;
 use embassy_futures::join::join3;
 use embassy_futures::select::{select, Either};
 use embassy_rp::adc::{self, Adc};
+use embassy_rp::clocks::{clk_peri_freq, clk_sys_freq};
 use embassy_rp::gpio::{AnyPin, Flex, Level, Pull};
 use embassy_rp::interrupt;
 use embassy_rp::interrupt::{InterruptExt, Priority};
 use embassy_rp::peripherals::{ADC, BOOTSEL, DMA_CH0, PIN_26, PIN_27, PIN_28, PIN_29, PIO0, USB};
 use embassy_rp::pio::{self, Pio};
 use embassy_rp::pio_programs::ws2812::{PioWs2812, PioWs2812Program};
-use embassy_rp::{bind_interrupts, dma, usb};
+use embassy_rp::{bind_interrupts, dma, pac, usb};
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::pipe::Pipe;
 use embassy_sync::signal::Signal;
@@ -256,6 +258,11 @@ pub fn typed() -> Option<u8> {
     }
 }
 
+/// Starts the program again.
+pub fn restart() -> ! {
+    cortex_m::peripheral::SCB::sys_reset()
+}
+
 /// The button of these boards is BOOTSEL, which is not on a pin: it is on a wire of the
 /// flash memory, and reading it takes a moment in which nothing else runs.
 pub fn board_button() -> bool {
@@ -310,6 +317,181 @@ impl RawPin {
 
     pub fn get(&self) -> bool {
         self.flex.is_high()
+    }
+}
+
+/// How slow and how fast a pin can beat.
+pub const PWM_SLOWEST: u32 = 10;
+pub const PWM_FASTEST: u32 = 40_000;
+
+/// The pins that beat, one bit for each of the sixteen places the chip has for them.
+static BEATING: critical_section::Mutex<Cell<u16>> = critical_section::Mutex::new(Cell::new(0));
+
+/// A pin that beats. The chip has eight clocks for it (it calls them slices), each for two
+/// pins: 0 and 1 follow the first, 2 and 3 the second, and after pin 15 it begins again.
+pub struct RawPwm {
+    clock: usize,
+    second: bool,
+}
+
+impl RawPwm {
+    pub fn take(number: u8, hertz: u32) -> Result<RawPwm, &'static str> {
+        let place = number % 16;
+        let before = critical_section::with(|cs| {
+            let beating = BEATING.borrow(cs);
+            beating.replace(beating.get() | 1 << place)
+        });
+        if before & 1 << place != 0 {
+            return Err("the pin sixteen away from it does it already, and the chip has one place for the two");
+        }
+        let mut pwm = RawPwm { clock: usize::from(place / 2), second: place % 2 == 1 };
+        // Its neighbor may be beating at a pace of its own: then this pin joins in.
+        if before & 1 << (place ^ 1) == 0 {
+            pwm.beats(hertz);
+        }
+        pac::PADS_BANK0.gpio(usize::from(number)).write(|pad| pad.set_ie(true));
+        pac::IO_BANK0.gpio(usize::from(number)).ctrl().write(|pin| pin.set_funcsel(4));
+        Ok(pwm)
+    }
+
+    /// How many of the ticks of its clock make one beat.
+    fn whole(&self) -> u32 {
+        u32::from(pac::PWM.ch(self.clock).top().read().top()) + 1
+    }
+
+    /// How many times a second it beats, by what the clock was set to.
+    pub fn hertz(&self) -> u32 {
+        let divide = pac::PWM.ch(self.clock).div().read().0 >> 4;
+        clk_sys_freq() / (divide * self.whole())
+    }
+
+    /// Sets the clock. What the two pins were told is kept: each stays on for the same part
+    /// of a beat.
+    pub fn beats(&mut self, hertz: u32) {
+        let ticks = clk_sys_freq() / hertz;
+        // The clock counts to 65,536 at most, so for a slow beat it is slowed down first.
+        let divide = ticks / 65_000 + 1;
+        let (before, whole) = (self.whole(), ticks / divide);
+        let clock = pac::PWM.ch(self.clock);
+        clock.div().write_value(pac::pwm::regs::ChDiv(divide << 4));
+        clock.top().write(|bits| bits.set_top((whole - 1) as u16));
+        clock.cc().modify(|on| {
+            let as_before = |ticks: u16| (u64::from(ticks) * u64::from(whole) / u64::from(before)) as u16;
+            on.set_a(as_before(on.a()));
+            on.set_b(as_before(on.b()));
+        });
+        clock.csr().modify(|bits| bits.set_en(true));
+    }
+
+    pub fn on_for(&mut self, part: u32, of: u32) {
+        let ticks = (u64::from(self.whole()) * u64::from(part) / u64::from(of)) as u16;
+        pac::PWM.ch(self.clock).cc().modify(|on| {
+            if self.second {
+                on.set_b(ticks);
+            } else {
+                on.set_a(ticks);
+            }
+        });
+    }
+}
+
+/// The two serial ports of the chip. Both are free: the computer is spoken to over USB.
+pub const SERIAL_PORTS: usize = 2;
+
+fn port_at(place: usize) -> pac::uart::Uart {
+    if place == 0 { pac::UART0 } else { pac::UART1 }
+}
+
+/// Hands on what came in at a port, for the sketch to ask for.
+fn take_in(place: usize) {
+    let port = port_at(place);
+    while !port.uartfr().read().rxfe() {
+        let letter = port.uartdr().read();
+        // A letter that was spoiled on the way is left out.
+        if !letter.fe() && !letter.be() {
+            crate::serial::came(place, letter.data());
+        }
+    }
+    port.uarticr().write(|heard| {
+        heard.set_rxic(true);
+        heard.set_rtic(true);
+    });
+}
+
+#[interrupt]
+fn UART0_IRQ() {
+    take_in(0);
+}
+
+#[interrupt]
+fn UART1_IRQ() {
+    take_in(1);
+}
+
+/// A serial port of the chip. Each pin has its own job in its own port: 0, 4, 8 and so on
+/// send, and the pin after each of them listens.
+pub struct RawSerial {
+    port: pac::uart::Uart,
+}
+
+impl RawSerial {
+    /// The port, and its place among those of the kit.
+    pub fn take(rx: u8, tx: u8, baud: u32) -> Result<(RawSerial, usize), &'static str> {
+        let port_of = |pin: u8| usize::from((pin + 4) / 8 % 2);
+        if rx % 4 == 0 && tx % 4 == 1 {
+            return Err("they are the wrong way round, and the one that listens (RX) comes first");
+        }
+        if rx % 4 != 1 || tx % 4 != 0 || port_of(rx) != port_of(tx) {
+            return Err("on this chip RX and TX can be 1 and 0, 5 and 4, 9 and 8, 13 and 12, 17 and 16 or 21 and 20");
+        }
+        let place = port_of(tx);
+        let port = port_at(place);
+        if port.uartcr().read().uarten() {
+            return Err("the chip has two ports, and these are pins of one that is in use");
+        }
+        // The clock of the port over sixteen times the baud rate, counted in 64ths.
+        let baud = baud.max(1);
+        let pace = ((4 * clk_peri_freq() + baud / 2) / baud).clamp(64, 65_535 * 64);
+        port.uartibrd().write_value(pac::uart::regs::Uartibrd(pace / 64));
+        port.uartfbrd().write_value(pac::uart::regs::Uartfbrd(pace % 64));
+        // Eight bits to a letter, and room for 32 of them in the port itself.
+        port.uartlcr_h().write(|line| {
+            line.set_wlen(0b11);
+            line.set_fen(true);
+        });
+        port.uartimsc().write(|tells| {
+            tells.set_rxim(true);
+            tells.set_rtim(true);
+        });
+        port.uartcr().write(|bits| {
+            bits.set_uarten(true);
+            bits.set_txe(true);
+            bits.set_rxe(true);
+        });
+        for pin in [rx, tx] {
+            // The wire that listens is held high, so that a pin with nothing on it hears
+            // nothing.
+            pac::PADS_BANK0.gpio(usize::from(pin)).write(|pad| {
+                pad.set_ie(true);
+                pad.set_pue(pin == rx);
+            });
+            pac::IO_BANK0.gpio(usize::from(pin)).ctrl().write(|bits| bits.set_funcsel(2));
+        }
+        if place == 0 {
+            interrupt::UART0_IRQ.unpend();
+            unsafe { interrupt::UART0_IRQ.enable() };
+        } else {
+            interrupt::UART1_IRQ.unpend();
+            unsafe { interrupt::UART1_IRQ.enable() };
+        }
+        Ok((RawSerial { port }, place))
+    }
+
+    pub fn send(&mut self, bytes: &[u8]) {
+        for byte in bytes {
+            while self.port.uartfr().read().txff() {}
+            self.port.uartdr().write(|letter| letter.set_data(*byte));
+        }
     }
 }
 

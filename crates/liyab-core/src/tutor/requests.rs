@@ -30,7 +30,7 @@ const TO_FIND_OUT: &[[&str; 2]] = &[
 /// No program of the coach waits for a day or an hour.
 const FAR_OFF: &str = "noon midnight day days daily week weeks weekly month year hour hours hourly minute minutes monday tuesday wednesday thursday friday saturday sunday morning evening night tomorrow oclock";
 /// What a program can be told to do.
-const ORDERS: &str = "blink flash toggle pulse debounce count print format convert express show display read sample average smooth log report send stream set make turn switch light stop ignore filter keep wait trigger poll periodically write draw record track capture give use change slow speed";
+const ORDERS: &str = "repeat blink flash toggle pulse debounce count print format convert express show display read sample average smooth scale log report send stream set make turn switch light stop ignore filter keep wait trigger poll periodically write draw record track capture give use change slow speed";
 /// What a number counts for the coach.
 const COUNTED: &str = "ms milsec millisecond milliseconds s sec secs second seconds us microsec microsecond microseconds hz hertz khz kilohertz times blinks flashes pulses toggles presses samples sample readings reading measurements values digits digit bits bit percent counts count microamps ua milliamps milamps ma cycles";
 const NUMBERS: &str = "half quarter one two three four five six seven eight nine ten twelve fifteen twenty thirty fifty hundred";
@@ -39,7 +39,12 @@ const VOLTS: &str = "v volt volts mv millivolt millivolts";
 const MEASURED: &str = "above below over under between threshold thresholds reference vref adc raw counts convert scale trip band hysteresis limit limits binary bin hex hexadecimal octal oct decimal dec base bases";
 const COLORS: &str = "blue red green cyan purple yellow white orange pink";
 /// The programs that do a job, and are not an explanation or a conversion.
-const JOBS: &str = "ask/coach-blink ask/coach-press ask/coach-timer ask/coach-station ask/coach-phase ask/coach-window ask/coach-low ask/coach-color ask/how-every ask/how-threshold";
+const JOBS: &str = "ask/coach-blink ask/coach-press ask/coach-timer ask/coach-station ask/coach-phase ask/coach-window ask/coach-low ask/coach-color ask/how-every ask/how-threshold ask/how-blink ask/how-blink-own ask/how-blink-times ask/how-press-blinks";
+/// How a wish begins, besides an order.
+const WISHES: &str = "i we you can could would will please how let lets help light";
+/// What the coach says when it has no program to change, and when a sum has words in it that it does not know. Without
+/// a number in the question neither is what was asked for: "can I change the refresh rate of the serial monitor".
+const WANTS_A_NUMBER: &[&str] = &["Start with a monitor first", "Use one unsigned raw count", "Please separate the raw ADC"];
 
 fn is_in(list: &str, word: &str) -> bool {
     list.split_ascii_whitespace().any(|known| known == word)
@@ -61,6 +66,12 @@ fn number_of(word: &str) -> Option<(&str, &str)> {
 fn asks_for_a_deed(words: &[String]) -> bool {
     let Some(first) = words.first().map(String::as_str) else { return false };
     let second = words.get(1).map_or("", String::as_str);
+    // Round 23: "when I press the button blink the led" is an order. "When does it blink" is none, and "when I blink the led
+    // the board does not start" tells of a fault.
+    let is_said_first = first == "when" && is_in("i we the it my a an someone somebody", second);
+    if is_said_first && any_in("blink flash toggle beep turn switch print light", words) && !any_in("not never dont doesnt wont cant isnt stops resets restarts", words) {
+        return true;
+    }
     if is_in(OF_A_STATE, first)
         || any_in(TO_KNOW, words)
         || words.windows(2).any(|pair| TO_FIND_OUT.iter().any(|known| pair[0] == known[0] && pair[1] == known[1]))
@@ -70,12 +81,24 @@ fn asks_for_a_deed(words: &[String]) -> bool {
     }
     match first {
         "what" | "whats" => any_in(A_PROGRAM, words),
+        // "Can I use a ticker for that" asks whether it fits, and "do I need one" whether it must be.
+        "can" | "could" | "may" | "should" if is_in("i we you", second) && words.get(2).is_some_and(|third| third == "use") => false,
+        "do" if is_in("i we you", second) => false,
         "how" => !is_in(ASKED_ABOUT, second),
         // "Light the LED when it is dark" is an order.
         "light" if is_in("the a an my up it", second) => true,
         first if is_in(ABOUT_A_THING, first) => !any_in(GOES_ON, words),
         _ => true,
     }
+}
+
+/// Round 23: whether something is wished for, and not only named. "24 bit adc for a 10 V signal" gives two numbers
+/// and nothing to do with them, and was asked for a third.
+fn is_a_wish(words: &[String]) -> bool {
+    let first = words.iter().find(|word| !is_in("now then also and ok okay so just next", word));
+    // "A burst of 12 flashes" and "ADC code to mV at 7 bits" name a thing that the coach makes.
+    let is_named = any_in("burst flashes blinks pulses", words) || (any_in("code count counts raw", words) && any_in("bit bits", words));
+    is_named || first.is_some_and(|first| is_in(ORDERS, first) || is_in(WISHES, first)) || any_in("should must want wants need needs please how", words)
 }
 
 /// Whether there is a value a program can be made with: a time, a rate, a count of something, a limit, a
@@ -156,10 +179,12 @@ pub(super) fn claim(question: &str, answer: &Answer) -> Claim {
     let is_order = words.first().is_some_and(|first| is_in(ORDERS, first));
     match answer.voice.as_deref().unwrap_or("") {
         // A camera is no part of hers, and she says so.
-        "ask/coach-clarify" if any_in("camera cameras", &words) || converts(&numbered) => Claim::Stands,
+        "ask/coach-clarify" if any_in("camera cameras", &words) || converts(&numbered) && (is_a_wish(&words) || any_in("what whats which", &words)) => Claim::Stands,
         // A sensor without a name says nothing yet.
         "ask/coach-clarify" if answer.also.contains("sensor model") => Claim::UnlessSaid,
         "ask/coach-clarify" | "ask/coach-profile" if !is_deed => Claim::Nothing,
+        "ask/coach-clarify" if !is_a_wish(&words) => Claim::Nothing,
+        "ask/coach-clarify" if !question.bytes().any(|byte| byte.is_ascii_digit()) && WANTS_A_NUMBER.iter().any(|start| answer.also.starts_with(start)) => Claim::Nothing,
         "ask/coach-clarify" | "ask/coach-profile" if has_value && !is_far_off => Claim::Stands,
         "ask/coach-clarify" if is_order && !is_far_off && !names_a_pin(&words) => Claim::UnlessSaid,
         "ask/coach-clarify" | "ask/coach-profile" => Claim::UnlessNear,
@@ -222,8 +247,18 @@ mod tests {
             "Can you count cars with my camera?",
             "can i change the blink to 500ms",
             "light the LED when the battery voltage drops below 3.3 V",
+            // Round 23: a thing that is named with its number, and an order behind a small word.
+            "A burst of 12 flashes while staying responsive",
+            "Repeat five pulses with a half second gap",
+            "ADC code to mV at 7 bits with reference 1536 mV",
+            "Now change only the report interval to 1 second.",
+            "Scale a raw ADC code with 2 V reference and resolution 12",
         ] {
             assert_eq!(claimed("coach-clarify", question), Claim::Stands, "{question}");
+        }
+        assert_eq!(claimed("coach-press", "when i press the button blink the led 80 ms on and 220 ms off"), Claim::Stands);
+        for question in ["when does the led blink", "when i blink the led the board does not start"] {
+            assert_eq!(claimed("coach-blink", question), Claim::Nothing, "{question}");
         }
         assert_eq!(claimed("coach-clarify", "periodically toggle the lamp and poll a button"), Claim::UnlessSaid);
         for question in ["blink led pin 25", "make led blink every hour", "how do i calculate the voltage from the raw adc value"] {
@@ -234,6 +269,11 @@ mod tests {
             "why does the light blink twice when i press the button",
             "my led is on pin 25 but it wont blink",
             "Is the input range 0 to vref or 0 to vcc",
+            // Round 23: numbers, and no wish with them. And whether a thing fits is no order for it.
+            "24 bit adc to read +/-10V analog input signal",
+            "adc pin reference voltage 3.3v",
+            "Can i use ticker for 1hz blink",
+            "do i need 3.3 V for a blink of 5 ms",
             "Why doesn't pin 9 blink?",
             "what is vref",
         ] {

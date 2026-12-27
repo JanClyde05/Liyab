@@ -1,0 +1,59 @@
+id = "a-part-that-talks"
+title = "A part that talks: Serial"
+shelf = "libraries"
+minutes = 7
+about = "GPS, Bluetooth and GSM modules talk over two wires, whenever they want to. How a sketch hears them a line at a time, and tells them things."
+sources = ["The Liyab kit: serial.rs and parts.rs, written beside every sketch", "Arduino: SoftwareSerial, and Serial1 of the boards with several ports", "u-blox: NEO-6 receiver description, NMEA protocol", "Raspberry Pi: RP2040 data sheet, UART"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "Some parts do not wait to be asked. A G P S says where it is once a second, and a Bluetooth module hands on whatever a phone sends. They talk over two wires, one letter after another. This is called serial, or UART."
+code = "serial"
+
+[[step]]
+say = "The two wires cross. What one side sends, the other side has to hear. So T X of the module goes to R X of the board, and R X of the module to T X of the board. The grounds are joined as well."
+focus = [4, 6]
+
+[[step]]
+say = "Board dot serial takes three things: the pin that listens, the pin that sends, and how fast they talk, the baud rate. Both sides must talk at the same speed, or you see strange letters. Most modules begin with nine thousand six hundred."
+focus = [18, 18]
+mark = ["board.serial", "9600"]
+
+[[step]]
+say = "You know heard from the lines you type yourself. The module has a heard of its own. It gives a line once the line is whole, one time only, and nothing while there is none."
+focus = [26, 28]
+mark = ["module.heard"]
+
+[[step]]
+say = "The other way round, print line sends a line to the module. So this sketch is a bridge: what you type goes to the module, and what the module says comes to you. That is a good way to get to know a new one."
+focus = [21, 24]
+mark = ["module.println"]
+
+[[step]]
+say = "Verify it. If you have no module, put one wire from T X to R X on the board. Then the board hears itself, and every line you type comes back."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "What arrives while the sketch is busy is not lost: the chip keeps the last five hundred and twelve letters until you ask for them. But a loop that waits for whole seconds falls behind. Use Every, and ask often."
+
+[[step]]
+say = "A module that takes commands can be asked. Module dot ask sends a line and waits for the line that answers it. If none comes in the time you give it, you get nothing. A modem that is asked A T answers O K."
+
+[[step]]
+say = "What a G P S says is hard to read. So there is a library that reads it for you. Place gives the latitude and the longitude once the module has found its satellites. For that it has to see the sky."
+code = "gps"
+focus = [14, 21]
+mark = ["Gps::new", "gps.place"]
+
+[step.quiz]
+ask = "Which wire of the module goes to the TX pin of the board?"
+choices = ["Its TX", "Its RX", "Its GND"]
+right = 1
+why = "TX sends and RX listens. What the board sends on TX, the module has to hear on its RX, so the two wires cross."
+
+[code.serial]
+kit = "@kit-serial"
+
+[code.gps]
+kit = "@kit-gps"

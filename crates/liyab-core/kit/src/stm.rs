@@ -7,10 +7,14 @@
 
 use core::cell::RefCell;
 use core::fmt::Write;
+use core::sync::atomic::{AtomicU8, Ordering};
 
 use critical_section::Mutex;
-use embassy_stm32::gpio::{AnyPin, Flex, Pull, Speed};
+use embassy_stm32::gpio::{AfType, AnyPin, Flex, OutputType, Pull, Speed};
+use embassy_stm32::interrupt;
+use embassy_stm32::interrupt::InterruptExt;
 use embassy_stm32::mode::Blocking;
+use embassy_stm32::peripherals::{self, TIM3};
 use embassy_stm32::pac;
 use embassy_stm32::usart::{Config as SerialConfig, Uart, UartTx};
 use embassy_time::{Duration, Instant};
@@ -140,6 +144,11 @@ pub fn typed() -> Option<u8> {
     None
 }
 
+/// Starts the program again.
+pub fn restart() -> ! {
+    cortex_m::peripheral::SCB::sys_reset()
+}
+
 /// These boards have no button that is not on a pin: the kit reads the pin itself.
 pub fn board_button() -> bool {
     false
@@ -201,6 +210,215 @@ impl RawPin {
             self.flex.set_high();
         } else {
             self.flex.set_low();
+        }
+    }
+}
+
+/// How slow and how fast a pin can beat. The chip has clocks that switch a pin by themselves,
+/// but only certain pins, and the four spare ones of these boards are not among them. So the
+/// kit switches the pins itself, whenever the clock says so, and any pin will do.
+pub const PWM_SLOWEST: u32 = 10;
+pub const PWM_FASTEST: u32 = 4000;
+
+/// The clock that says when: the third timer. It has a mark for each of four pins.
+const BEAT: pac::timer::TimGp16 = pac::TIM3;
+/// The pins that beat, by their numbers. This number is no pin.
+const NO_PIN: u8 = 255;
+static BEATING: [AtomicU8; 4] = [const { AtomicU8::new(NO_PIN) }; 4];
+
+/// The clock went past a mark, or began again: every pin that beats is high before its mark
+/// and low after it. It is worked out from the clock itself, so a call that comes late does
+/// no harm.
+#[interrupt]
+fn TIM3() {
+    BEAT.sr().write(|_| {});
+    let now = BEAT.cnt().read().cnt();
+    for (mark, pin) in BEATING.iter().enumerate() {
+        let number = pin.load(Ordering::Relaxed);
+        if number != NO_PIN {
+            drive(number, now < BEAT.ccr(mark).read().ccr());
+        }
+    }
+}
+
+/// Drives a pin that is an output already, by its number.
+fn drive(number: u8, high: bool) {
+    let letter = match number / 16 {
+        0 => pac::GPIOA,
+        1 => pac::GPIOB,
+        _ => pac::GPIOC,
+    };
+    let at = usize::from(number % 16);
+    letter.bsrr().write(|bits| if high { bits.set_bs(at, true) } else { bits.set_br(at, true) });
+}
+
+/// A pin that beats.
+pub struct RawPwm {
+    mark: usize,
+    // Held so that the pin stays an output.
+    _pin: RawPin,
+}
+
+impl RawPwm {
+    pub fn take(number: u8, hertz: u32) -> Result<RawPwm, &'static str> {
+        let mark = BEATING
+            .iter()
+            .position(|pin| pin.load(Ordering::Relaxed) == NO_PIN)
+            .ok_or("four pins are beating already, and there is no more room")?;
+        let mut pin = RawPin::take(number);
+        pin.output(false);
+        let mut pwm = RawPwm { mark, _pin: pin };
+        if mark == 0 {
+            embassy_stm32::rcc::enable_and_reset::<TIM3>();
+            pwm.beats(hertz);
+            BEAT.cr1().modify(|bits| bits.set_cen(true));
+            interrupt::TIM3.unpend();
+            unsafe { interrupt::TIM3.enable() };
+        }
+        BEAT.ccr(mark).write(|bits| bits.set_ccr(0));
+        BEATING[mark].store(number, Ordering::Relaxed);
+        BEAT.dier().modify(|tells| {
+            tells.set_uie(true);
+            tells.set_ccie(mark, true);
+        });
+        Ok(pwm)
+    }
+
+    /// How many of the ticks of the clock make one beat.
+    fn whole(&self) -> u32 {
+        u32::from(BEAT.arr().read().arr()) + 1
+    }
+
+    /// How many times a second the pins beat, by what the clock was set to.
+    pub fn hertz(&self) -> u32 {
+        let divide = u32::from(BEAT.psc().read()) + 1;
+        embassy_stm32::rcc::frequency::<TIM3>().0 / (divide * self.whole())
+    }
+
+    /// Sets the clock, for all the pins that beat. What each was told is kept.
+    pub fn beats(&mut self, hertz: u32) {
+        let ticks = embassy_stm32::rcc::frequency::<TIM3>().0 / hertz;
+        // The clock counts to 65,536 at most, so for a slow beat it is slowed down first.
+        let divide = ticks / 65_000 + 1;
+        let (before, whole) = (self.whole(), ticks / divide);
+        for mark in 0..BEATING.len() {
+            BEAT.ccr(mark).modify(|bits| {
+                bits.set_ccr((u64::from(bits.ccr()) * u64::from(whole) / u64::from(before)) as u16);
+            });
+        }
+        BEAT.psc().write_value((divide - 1) as u16);
+        BEAT.arr().write(|bits| bits.set_arr((whole - 1) as u16));
+        // It begins again with what it was just told.
+        BEAT.egr().write(|bits| bits.set_ug(true));
+    }
+
+    pub fn on_for(&mut self, part: u32, of: u32) {
+        let ticks = (u64::from(self.whole()) * u64::from(part) / u64::from(of)) as u16;
+        BEAT.ccr(self.mark).write(|bits| bits.set_ccr(ticks));
+    }
+}
+
+/// The serial ports for parts: the second of the chip on pins A2 and A3, and on the Blue Pill
+/// the third as well, on B10 and B11. The first one goes to the computer.
+#[cfg(feature = "stm-f1")]
+pub const SERIAL_PORTS: usize = 2;
+#[cfg(feature = "stm-f4")]
+pub const SERIAL_PORTS: usize = 1;
+
+/// Hands on what came in at a port, for the sketch to ask for.
+fn take_in(place: usize, port: pac::usart::Usart) {
+    let status = port.sr().read();
+    if status.rxne() || status.ore() {
+        // Reading the letter also clears what the port noted about it.
+        let letter = port.dr().read().dr() as u8;
+        // A letter that was spoiled on the way is left out.
+        if status.rxne() && !status.fe() && !status.ne() {
+            crate::serial::came(place, letter);
+        }
+    }
+}
+
+#[interrupt]
+fn USART2() {
+    take_in(0, pac::USART2);
+}
+
+#[cfg(feature = "stm-f1")]
+#[interrupt]
+fn USART3() {
+    take_in(1, pac::USART3);
+}
+
+/// A serial port of the chip, on the two pins it has for that.
+pub struct RawSerial {
+    port: pac::usart::Usart,
+    // Held so that the two pins keep their job.
+    _pins: [Flex<'static>; 2],
+}
+
+impl RawSerial {
+    /// The port, and its place among those of the kit.
+    pub fn take(rx: u8, tx: u8, baud: u32) -> Result<(RawSerial, usize), &'static str> {
+        use names::{PA2, PA3, PB10, PB11};
+        let (place, port, clock) = match (rx, tx) {
+            (PA3, PA2) => {
+                embassy_stm32::rcc::enable_and_reset::<peripherals::USART2>();
+                (0, pac::USART2, embassy_stm32::rcc::frequency::<peripherals::USART2>().0)
+            }
+            #[cfg(feature = "stm-f1")]
+            (PB11, PB10) => {
+                embassy_stm32::rcc::enable_and_reset::<peripherals::USART3>();
+                (1, pac::USART3, embassy_stm32::rcc::frequency::<peripherals::USART3>().0)
+            }
+            (PA2, PA3) | (PB10, PB11) => {
+                return Err("they are the wrong way round, and the one that listens (RX) comes first");
+            }
+            #[cfg(feature = "stm-f1")]
+            _ => return Err("on this chip RX and TX can be PA3 and PA2, or PB11 and PB10"),
+            #[cfg(feature = "stm-f4")]
+            _ => return Err("on this chip RX and TX can be PA3 and PA2"),
+        };
+        // The board hands each pin out once, so nothing else holds these.
+        let mut listens = Flex::new(unsafe { AnyPin::steal(rx) });
+        let mut sends = Flex::new(unsafe { AnyPin::steal(tx) });
+        // The wire that listens is held high from inside the chip, so that a pin with
+        // nothing on it hears nothing.
+        #[cfg(feature = "stm-f1")]
+        {
+            listens.set_as_input(Pull::Up);
+            sends.set_as_af_unchecked(AfType::output(OutputType::PushPull, Speed::Medium));
+        }
+        #[cfg(feature = "stm-f4")]
+        {
+            listens.set_as_af_unchecked(7, AfType::input(Pull::Up));
+            sends.set_as_af_unchecked(7, AfType::output(OutputType::PushPull, Speed::Medium));
+        }
+        let baud = baud.max(1);
+        port.brr().write_value(pac::usart::regs::Brr((clock + baud / 2) / baud));
+        port.cr1().write(|bits| {
+            bits.set_ue(true);
+            bits.set_te(true);
+            bits.set_re(true);
+            bits.set_rxneie(true);
+        });
+        match place {
+            #[cfg(feature = "stm-f1")]
+            1 => {
+                interrupt::USART3.unpend();
+                unsafe { interrupt::USART3.enable() };
+            }
+            _ => {
+                interrupt::USART2.unpend();
+                unsafe { interrupt::USART2.enable() };
+            }
+        }
+        Ok((RawSerial { port, _pins: [listens, sends] }, place))
+    }
+
+    pub fn send(&mut self, bytes: &[u8]) {
+        for byte in bytes {
+            while !self.port.sr().read().txe() {}
+            self.port.dr().write(|letter| letter.set_dr(u16::from(*byte)));
         }
     }
 }

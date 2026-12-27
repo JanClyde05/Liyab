@@ -399,8 +399,12 @@ impl<'s, 'a> Sides<'s, 'a> {
         let (side, other) = self.either(|side| side.sort == Sort::Maybe && short(inner(side.kind)) == "Line")?;
         let help = still_inside(&side.value, side.kind);
         // Asking takes the line away, so a second `heard()` would find nothing.
-        let is_asked_once =
-            is_a_name(&side.value) || side.value == "heard()" && slip.sheet.places_of("heard").len() == 1;
+        let times = |asked: &str| -> usize {
+            (1..=slip.sheet.count()).map(|line| slip.sheet.bare(line).matches(asked).count()).sum()
+        };
+        let is_asked_once = is_a_name(&side.value)
+            || side.value == "heard()" && slip.sheet.places_of("heard").len() == 1
+            || side.value.ends_with(".heard()") && times(&side.value) == 1;
         let line = Side::new(slip, "Line", None);
         let asked = self
             .asked_of_a_line(

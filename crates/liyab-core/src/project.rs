@@ -616,9 +616,10 @@ fn main() {
 
 /// The kit as text. It is a crate of its own, called `liyab`, and a sketch that names it
 /// gets a copy in a folder beside its `src`, with a `board.rs` for the board it is for.
-const KIT_FILES: &[(&str, &str)] = &[
+pub(crate) const KIT_FILES: &[(&str, &str)] = &[
     ("lib.rs", include_str!("../kit/src/lib.rs")),
     ("parts.rs", include_str!("../kit/src/parts.rs")),
+    ("serial.rs", include_str!("../kit/src/serial.rs")),
     ("soft_i2c.rs", include_str!("../kit/src/soft_i2c.rs")),
     ("esp.rs", include_str!("../kit/src/esp.rs")),
     ("rp.rs", include_str!("../kit/src/rp.rs")),
@@ -821,6 +822,20 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
     },
     KitLibrary {
         group: "The board",
+        name: "Dimming and speed",
+        word: "Pwm",
+        signs: &[".pwm("],
+        blurb: "A pin that is on part of the time.",
+        also: "pwm analog output analogwrite duty duty-cycle dim dimmer fade brightness brighter darker ledc hertz frequency",
+        wires: "one pin",
+        example: "kit-dim",
+        sample: concat!(
+            "let mut lamp = board.pwm(PIN_A);\n",
+            "lamp.percent(30);",
+        ),
+    },
+    KitLibrary {
+        group: "The board",
         name: "Time and printing",
         word: "println!",
         signs: &[
@@ -864,6 +879,23 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         sample: concat!(
             "if let Some(line) = heard() {\n",
             "    println!(\"you typed {}\", line);\n",
+            "}",
+        ),
+    },
+    KitLibrary {
+        group: "The board",
+        name: "Serial port",
+        word: "Serial",
+        signs: &[".serial("],
+        blurb: "A part that talks over two wires.",
+        also: "uart usart rx tx baud softwareserial hc-05 hc-06 bluetooth sim800l gsm modem esp-01 module",
+        wires: "RX and TX",
+        example: "kit-serial",
+        sample: concat!(
+            "let mut module = board.serial(RX, TX, 9600);\n",
+            "module.println(\"AT\");\n",
+            "if let Some(line) = module.heard() {\n",
+            "    println!(\"it says {}\", line);\n",
             "}",
         ),
     },
@@ -1048,6 +1080,22 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
             "let mut clock = Ds3231::new(&bus);\n",
             "if let Some(time) = clock.time() {\n",
             "    println!(\"{}\", time);\n",
+            "}",
+        ),
+    },
+    KitLibrary {
+        group: "Sensors",
+        name: "Gps",
+        word: "Gps",
+        signs: &[],
+        blurb: "Where the board is, by satellite.",
+        also: "neo-6m neo6m neo-7m neo-m8n nmea location position latitude longitude tracker satellite",
+        wires: "RX and TX",
+        example: "kit-gps",
+        sample: concat!(
+            "let mut gps = Gps::new(board.serial(RX, TX, 9600));\n",
+            "if let Some(place) = gps.place() {\n",
+            "    println!(\"{}\", place);\n",
             "}",
         ),
     },
@@ -1241,6 +1289,22 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
     },
     KitLibrary {
         group: "Displays, sound and motion",
+        name: "Motor",
+        word: "Motor",
+        signs: &[],
+        blurb: "A DC motor: how fast, which way.",
+        also: "dc-motor l298n l298 l9110s drv8833 tb6612 mx1508 h-bridge driver wheel robot car fan pump speed",
+        wires: "two pins, to a driver",
+        example: "kit-motor",
+        sample: concat!(
+            "let mut motor = Motor::new(board.pin(PIN_A), board.pin(PIN_B));\n",
+            "motor.speed(60);\n",
+            "wait_ms(2000);\n",
+            "motor.stop();",
+        ),
+    },
+    KitLibrary {
+        group: "Displays, sound and motion",
         name: "Stepper",
         word: "Stepper",
         signs: &[],
@@ -1428,7 +1492,9 @@ pub fn kit_manifest(board: &Board) -> String {
             vec![
                 "cortex-m = \"0.7\"".to_string(),
                 "cortex-m-rt = \"0.7\"".to_string(),
-                RP_HAL.to_string(),
+                // The kit sets the clocks of its pins and its serial ports itself, so it is
+                // shown the registers of the chip.
+                RP_HAL.replace("\"rp2040\"", "\"rp2040\", \"unstable-pac\""),
                 format!(
                     "embassy-executor = {{ version = \"0.10.0\", features = [{}] }}",
                     features(&["platform-cortex-m", "executor-interrupt"])
@@ -2097,7 +2163,7 @@ mod tests {
             assert!(board_rs.contains(light), "{id}: {board_rs}");
             // The kit is the same for every sketch of a board: it does not know this one.
             assert!(!board_rs.contains("kit-blink") && !board_rs.contains("SKETCH"), "{id}");
-            for file in ["lib.rs", "parts.rs", "soft_i2c.rs", "esp.rs", "rp.rs", "host.rs"] {
+            for file in ["lib.rs", "parts.rs", "serial.rs", "soft_i2c.rs", "esp.rs", "rp.rs", "host.rs"] {
                 assert!(project.dir.join("liyab").join("src").join(file).is_file(), "{id} {file}");
             }
             // The kit comes with its licence, which leaves what is built with it the
@@ -2247,7 +2313,9 @@ mod tests {
             .1;
         let parts = parts.split("#[cfg(test)]").next().unwrap();
         // What a part gives back is a type too, and is no library.
-        const VALUES: [&str; 6] = ["Climate", "IrCode", "Time", "Date", "Motion", "Weather"];
+        const VALUES: [&str; 8] = [
+            "Climate", "IrCode", "Time", "Date", "Motion", "Weather", "Place", "Degrees",
+        ];
         let mut in_the_kit: Vec<&str> = parts
             .lines()
             .filter_map(|line| line.strip_prefix("pub struct "))
@@ -2262,11 +2330,15 @@ mod tests {
         in_the_kit.sort_unstable();
         listed.sort_unstable();
         assert_eq!(listed, in_the_kit);
-        assert_eq!(listed.len(), 25);
-        // And nine for the board itself: `Every` and `Line` came in build 11.
-        assert_eq!(KIT_LIBRARIES.len(), 34);
+        assert_eq!(listed.len(), 27);
+        // And eleven for the board itself: `Every` and `Line` came in build 11, `Pwm` and `Serial`
+        // on 26 December 2026.
+        assert_eq!(KIT_LIBRARIES.len(), 38);
         assert_eq!(found_among("without delay"), ["Every"]);
         assert_eq!(found_among("serial read"), ["Line"]);
+        assert_eq!(found_among("analogwrite"), ["Pwm"]);
+        assert_eq!(found_among("neo-6m"), ["Gps"]);
+        assert_eq!(found_among("l298n"), ["Motor"]);
         for (index, library) in KIT_LIBRARIES.iter().enumerate() {
             assert!(
                 KIT_LIBRARIES[..index].iter().all(|other| other.name != library.name),

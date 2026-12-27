@@ -24,7 +24,7 @@ say = "While a sketch waits, it does nothing else. For a blink that is fine. Whe
 say = "A temperature kept in tenths prints with a decimal point. For math, call dec after the dot on that reading. For example, two hundred and thirty four tenths becomes twenty three point four."
 
 [[step]]
-say = "And there is random, for games. Random of six gives a number from zero to five. It is good for a dice, and not for a secret."
+say = "And there is random, for games. Random of six gives a number from zero to five. It is good for a dice, and not for a secret. And restart begins the program again at its first line."
 
 [[step]]
 say = "Try a stopwatch. Read microsec, wait seven hundred and fifty microseconds, then read it again. Subtract the start time. On a real chip, the calls themselves can take a little time too."

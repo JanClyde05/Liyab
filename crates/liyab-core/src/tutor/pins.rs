@@ -119,7 +119,7 @@ fn read(question: &str, board: &Board) -> Vec<Word> {
 }
 
 /// A pin that a table names by its number, in the way the board does.
-fn named(board: &Board, number: u8) -> String {
+pub(super) fn named(board: &Board, number: u8) -> String {
     match board.family {
         Family::Rp => format!("GP{number}"),
         Family::Stm32 => format!("P{}{}", char::from(b'A' + number / 16), number % 16),
@@ -356,6 +356,113 @@ fn of_one_pin(words: &[Word], board: &Board) -> Option<Answer> {
     answer.show_board = true;
     answer.pins = known_names(board, &[it.name.as_str()]);
     Some(answer)
+}
+
+/// Round 23: a light or a button on a pin that a question names.
+#[derive(Clone, Debug)]
+pub(super) struct OnAPin {
+    pub is_button: bool,
+    /// Whether it is the light or the button of the board itself.
+    pub is_the_boards: bool,
+    /// The pin as a sketch writes it: `5`, and `PB5` on an STM32.
+    pub written: String,
+    /// What there is to know of the pin: a sentence that begins with a space, or nothing.
+    pub note: String,
+}
+
+/// Round 23: "blink the led on pin 5 when the button on pin 4 is pressed" names two pins, and what is on each.
+/// Where a pin can be no light, what there is to say of it comes back in place of the pins.
+pub(super) fn lights_and_buttons(question: &str, board: &Board) -> Result<Vec<OnAPin>, Box<Answer>> {
+    const BUTTON: &str = "button buttons switch pushbutton key";
+    const LIGHT: &str = "led leds light lights lamp lamps bulb diode";
+    let words = read(question, board);
+    let known = all_of(board);
+    let is_a_pin = |word: &&Word| matches!(word, Word::Number(_) | Word::Lettered(_));
+    let role = |word: &Word| match word {
+        Word::Plain(word) if is_one_of(word, BUTTON) => Some(true),
+        Word::Plain(word) if is_one_of(word, LIGHT) => Some(false),
+        _ => None,
+    };
+    let mut found = Vec::new();
+    for (at, pin) in words.iter().enumerate().filter(|(_, word)| is_a_pin(word)) {
+        let before = words[..at].iter().rev().take(5).take_while(|word| !is_a_pin(word)).find_map(role);
+        // "Pin 4 is the button": it stands behind the pin at once, or with one of these between.
+        let after = || words[at + 1..].iter().find(|word| !matches!(word, Word::Plain(word) if is_one_of(word, "as for is the a my to"))).and_then(role);
+        let is_button = before.or_else(after).unwrap_or(false);
+        let (wanted, said) = match pin {
+            Word::Number(number) if board.family == Family::Stm32 => {
+                let pin_a = board.wires().map_or("", |wires| wires.pin_a);
+                let note = format!(" An STM32 has no pin {number}: its pins have a letter as well, like PA{number} and PB{number}. PIN_A is {pin_a}.");
+                found.push(OnAPin { is_button, is_the_boards: false, written: if is_button { "PIN_B" } else { "PIN_A" }.into(), note });
+                continue;
+            }
+            Word::Number(number) => (named(board, *number), number.to_string()),
+            Word::Lettered(name) => (name.clone(), name.clone()),
+            _ => continue,
+        };
+        let number = crate::boards::pin_number(&wanted);
+        let is_at = |name: Option<&str>| name.is_some_and(|name| crate::boards::pin_number(name) == number);
+        let (of_the_light, of_the_button) = (is_at(board.led.map(|led| led.pin)), is_at(board.button));
+        if of_the_light && !is_button {
+            let note = format!(" Pin {said} is the light of the board, which is board.led in a sketch.");
+            found.push(OnAPin { is_button, is_the_boards: true, written: said, note });
+            continue;
+        }
+        if of_the_button && is_button {
+            let note = format!(" Pin {said} is the button of the board, which is board.button in a sketch.");
+            found.push(OnAPin { is_button, is_the_boards: true, written: said, note });
+            continue;
+        }
+        let known_pin = known.iter().find(|known| known.name == wanted);
+        if known_pin.is_none() && matches!(pin, Word::Number(13)) && board.led.is_some() {
+            let note = " Pin 13 is the light of an Arduino Uno. Here the light of the board is board.led, whatever its pin.".to_string();
+            found.push(OnAPin { is_button, is_the_boards: !is_button, written: said, note });
+            continue;
+        }
+        if of_the_light || of_the_button {
+            let what = if of_the_light { "board.led" } else { "board.button" };
+            let mut answer = begun(format!("{wanted} on the {}", board.name), "pin-taken").in_the_manner(Manner::Chip);
+            let free: Vec<String> = free_pins(&known).into_iter().take(6).collect();
+            answer.also = format!("It is {what} in a sketch, and one pin can be one thing only. Free are, among others: {}.", listed(&free));
+            answer.show_board = true;
+            return Err(Box::new(answer));
+        }
+        match known_pin {
+            Some(known) if known.kind == PinKind::Io || known.kind == PinKind::Careful || is_button && known.kind == PinKind::InputOnly => {
+                let is_worth_saying = known.kind != PinKind::Io;
+                let note = if is_worth_saying { format!(" {}", known.note) } else { String::new() };
+                found.push(OnAPin { is_button, is_the_boards: false, written: said, note });
+            }
+            _ => {
+                let answer = of_one_pin(&[Word::Plain("pin".into()), pin.clone()], board);
+                return answer.map_or(Ok(Vec::new()), |answer| Err(Box::new(answer)));
+            }
+        }
+    }
+    Ok(found)
+}
+
+/// Round 23: a pin that a wish names for one of its parts. What there is to know of it, or why it cannot be that.
+pub(super) fn for_a_named_part(number: u8, board: &Board, drives: bool, measures: bool) -> Result<String, String> {
+    let name = named(board, number);
+    if board.family == Family::Stm32 {
+        return Err(format!("An STM32 has no pin {number}: its pins have a letter as well, like PA{} and PB{}.", number % 16, number % 16));
+    }
+    let is_at = |name: Option<&str>| name.and_then(crate::boards::pin_number) == Some(number);
+    if is_at(board.led.map(|led| led.pin)) || is_at(board.button) {
+        return Err(format!("{name} is {} of the board.", if is_at(board.button) { "the button" } else { "the light" }));
+    }
+    let Some(known) = all_of(board).into_iter().find(|known| known.name == name) else {
+        return Err(format!("The {} has no {name}.", board.name));
+    };
+    let measuring = known.note.to_ascii_lowercase().contains("measure a voltage");
+    match known.kind {
+        PinKind::InputOnly if drives => Err(format!("{name} only reads, and has no pull-up inside.")),
+        PinKind::Io | PinKind::InputOnly | PinKind::Careful if measures && !measuring => Err(format!("{name} cannot measure a voltage.")),
+        PinKind::Io | PinKind::InputOnly if !measures => Ok(String::new()),
+        PinKind::Io | PinKind::InputOnly | PinKind::Careful => Ok(format!("{name}: {}", known.note)),
+        _ => Err(format!("{name} is not free. {}", known.note)),
+    }
 }
 
 /// Round 22: which other board has a pin of that name, when this one lacks it. Whoever asks for GPIO34 holds an

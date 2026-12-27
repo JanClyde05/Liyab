@@ -38,7 +38,7 @@ at the top of a sketch brings all of them in, as an include does in the Arduino 
 
     use liyab::prelude::*;
 
-There are 34 of them: 9 for the board itself and 25 for parts you wire to it. The
+There are 38 of them: 11 for the board itself and 27 for parts you wire to it. The
 same sketch builds for an ESP32, an RP2040 or an STM32, because what differs between the
 chips is inside the libraries and not in the sketch.
 
@@ -120,6 +120,8 @@ The board: its light, its button, and its pins.
 | `board.input(number: u8) -> Pin` | A pin that listens. |
 | `board.input_pullup(number: u8) -> Pin` | A pin that listens and is held high from inside the chip: for a button to ground. |
 | `board.analog(number: u8) -> Analog` | A pin that measures a voltage. Only some pins of a chip can. |
+| `board.pwm(number: u8) -> Pwm` | A pin that the chip switches on and off by itself, many times a second: to dim an LED or to slow a motor down. |
+| `board.serial(rx: u8, tx: u8, baud: u32) -> Serial` | A serial port for a part that talks that way: a GPS, a Bluetooth module, a modem. First the pin that listens, then the pin that sends, then the baud rate of the part. |
 | `board.i2c(sda: u8, scl: u8) -> I2c` | An I2C bus on two pins: data and clock. Many parts can share the two wires: hand each of them `&bus`. |
 
 #### Pins (`Pin`)
@@ -173,6 +175,7 @@ A light: the one on the board, or an LED of your own on a pin. On a board whose 
 | `light.set(lit: bool)` | Switches the light on for `true` and off for `false`. |
 | `light.toggle()` | Changes the light to the other state: on if it was off, off if it was on. |
 | `light.is_on() -> bool` | Whether the light is on. |
+| `light.brightness(percent: u32)` | How bright it is, from 0 to 100, and switches it on. It stays that bright until it is told another. The eye takes little for a lot: 20 looks about half as bright as 100. |
 | `light.has_color() -> bool` | Whether the light of this board can show colors. |
 | `light.color(red: u8, green: u8, blue: u8)` | Shows a color: how much red, green and blue, each from 0 to 255. On a board with a plain light, anything but black switches it on. |
 
@@ -217,6 +220,29 @@ A pin that measures a voltage.
 
 `knob.kilo()` is a scale, not a voltage. A reading of `500` is halfway. Use `knob.milVolts()` for the voltage itself. Each call takes a new reading.
 
+#### Dimming and speed (`Pwm`)
+
+A pin that is on part of the time.
+
+- Wiring: one pin.
+- Example: **A light that breathes** (`kit-dim`), in the Examples list.
+
+A pin that the chip switches on and off by itself, many times a second. The longer it is on in each beat, the brighter an LED looks and the faster a motor turns. This is PWM, pulse width modulation.
+
+The program says how much, once, and goes on with something else: the chip keeps the beat.
+
+    let mut lamp = board.pwm(PIN_A);
+    lamp.percent(30);
+
+| Written | What it does |
+|---|---|
+| `Pwm::at(pin: Pin) -> Pwm` | A pin of your own, off to begin with. It beats 1000 times a second. |
+| `lamp.percent(share: u32)` | How much of the time the pin is on, from 0 to 100. |
+| `lamp.kilo(share: u32)` | How much of the time the pin is on, from 0 to 1000. It is the scale an `Analog` pin reads on, so a knob sets a light with `lamp.kilo(knob.kilo())`. |
+| `lamp.off()` | Switches the pin off until it is told something else. |
+| `lamp.hertz(beats: u32)` | How many times a second the pin goes on, from 10 to 40,000. A light wants 200 or more, a small motor about 1000, a servo exactly 50. Pins that keep one beat between them change together: on an RP2040 a pin and its neighbor (2 and 3, 4 and 5), on an STM32 all of them, up to 4000. |
+| `lamp.pulse_us(microseconds: u32)` | Keeps the pin on for so many microseconds in each beat. A servo and the driver of a brushless motor go by that: 50 beats a second, and 1000 to 2000 microseconds. |
+
 #### Time and printing (`println!`)
 
 Waiting, the time, lines of text.
@@ -234,6 +260,7 @@ Waiting, the time, lines of text.
 | `bin(number: impl Binary) -> impl Display` | Show an integer in binary, base two. For example, 42 prints as 101010. |
 | `oct(number: impl Octal) -> impl Display` | Show an integer in octal, base eight. For example, 42 prints as 52. |
 | `random(below: u32) -> u32` | A number from 0 up to, but not reaching, `below`. Good for a game, not for a secret. |
+| `restart() -> !` | Starts the program again from its first line, as the reset button of the board does. What was in its variables is lost. |
 | `scale(value: i32, from: (i32, i32), to: (i32, i32)) -> i32` | Takes a number from one range to another: `scale(knob, (0, 1000), (0, 180))` makes a knob's share of full scale an angle for a servo. A number outside the first range is taken as its nearest end. |
 | `microsec() -> u64` | Microseconds since the board started. |
 | `milsec() -> u64` | Milliseconds since the board started. |
@@ -280,9 +307,9 @@ What you type, heard by the board.
 - Wiring: nothing to wire.
 - Example: **The board listens** (`kit-listen`), in the Examples list.
 
-A line that was typed in the serial monitor and sent to the board. It holds 64 letters at most: what was typed beyond that is left out.
+A line that was typed in the serial monitor and sent to the board, or that a part sent over a `Serial`. It holds 96 letters at most: what came beyond that is left out.
 
-It comes over the cable that `println!` goes out by, so there is nothing more to plug in.
+What is typed comes over the cable that `println!` goes out by, so there is nothing more to plug in.
 
     if let Some(line) = heard() {
         println!("you typed {}", line);
@@ -295,6 +322,35 @@ It comes over the cable that `println!` goes out by, so there is nothing more to
 | `line.is(word: &str) -> bool` | Whether the line is this word. Large and small letters are the same to it: "ON", "On" and "on" are all `line.is("on")`. |
 | `line.number() -> Option<i32>` | The line as a whole number, if it is one: "250" gives 250 and "-4" gives -4. Nothing for a line that is not a number. |
 | `line.number_after(word: &str) -> Option<i32>` | The number after a word: for the line "blink 200", `line.number_after("blink")` gives 200. Nothing if the line begins with another word, or no number follows. |
+
+#### Serial port (`Serial`)
+
+A part that talks over two wires.
+
+- Wiring: RX and TX.
+- Example: **A module on a serial port** (`kit-serial`), in the Examples list.
+
+A serial port on two pins, for a part that talks that way: a GPS, a Bluetooth module, a modem, a sensor of dust. It is not the serial monitor, which `println!` writes to.
+
+The wires cross: TX of the part goes to the RX pin here, and RX of the part to the TX pin here. A part that runs on 5 V needs two resistors on the wire it sends on.
+
+    let mut module = board.serial(RX, TX, 9600);
+    module.println("AT");
+    if let Some(line) = module.heard() {
+        println!("it says {}", line);
+    }
+
+| Written | What it does |
+|---|---|
+| `module.read() -> Option<u8>` | One byte the part sent, if one is waiting. |
+| `module.waiting() -> usize` | How many bytes are waiting to be read. |
+| `module.heard() -> Option<Line>` | A line the part sent, once it is whole. Ask every time round the loop: it gives each line once, and nothing while no whole line has come. |
+| `module.fill(bytes: &mut [u8], at_most_ms: u32) -> bool` | Fills a row of bytes with what the part sends, for a part that talks in numbers and not in words. False if so many milliseconds went by and it is not full. |
+| `module.clear()` | Forgets what the part sent so far. |
+| `module.write(bytes: &[u8])` | Sends bytes as they are. |
+| `module.print(what: impl fmt::Display)` | Sends a text, a number or a reading as text, with no line end after it. |
+| `module.println(what: impl fmt::Display)` | Sends a line: what it is given as text, and the two letters that end a line. |
+| `module.ask(line: &str, at_most_ms: u32) -> Option<Line>` | Sends a line and gives the line that answers it, or nothing if none came within so many milliseconds. A module that says every command back first is not taken at that. |
 
 #### The bus (`I2c`)
 
@@ -561,6 +617,33 @@ It gives a `Date`: see section 4.
 
 It gives a `Tenths`: see section 4.
 
+#### Gps (`Gps`)
+
+Where the board is, by satellite.
+
+- Wiring: RX and TX.
+- Example: **Where am I? A GPS** (`kit-gps`), in the Examples list.
+
+A GPS module, such as the NEO-6M: where it is, by the satellites it sees.
+
+It has to see the sky. Indoors it may never find its place, and outdoors the first time takes it a minute or more.
+
+    let mut gps = Gps::new(board.serial(RX, TX, 9600));
+    if let Some(place) = gps.place() {
+        println!("{}", place);
+    }
+
+| Written | What it does |
+|---|---|
+| `Gps::new(port: Serial) -> Gps` | The module, on a serial port: `Gps::new(board.serial(RX, TX, 9600))`. |
+| `gps.place() -> Option<Place>` | Where it is, each time the module says so, which is once a second. Nothing until it has found its place. Ask every time round the loop. |
+| `gps.satellites() -> u8` | How many satellites it uses now. It is 0 while it is still looking for them. |
+| `gps.speed() -> Option<Tenths>` | How fast it moves, in kilometers an hour. Nothing until it has found its place. |
+
+It gives a `Place`: see section 4.
+
+It gives a `Tenths`: see section 4.
+
 #### Hx711 (`Hx711`)
 
 Weight, from a load cell.
@@ -718,7 +801,8 @@ Text goes onto it with `print`, or with `write!` as onto any writer. For drawing
 | `Oled::at(bus: &I2c, address: u8) -> Option<Oled>` | At another address: 0x3D on some screens. Nothing if no screen answers there. |
 | `oled.clear()` | Wipes the screen and goes back to its first place. |
 | `oled.go_to(column: u8, row: u8)` | Moves to a column from 0 to 20 and a row from 0 to 7. |
-| `oled.print(text: &str)` | Writes text from where the screen is. A new line goes to the start of the next row. |
+| `oled.print(text: &str)` | Writes text from where the screen is. A new line goes to the start of the next row. It has the letters of plain English and the degree sign, and a question mark for any other. |
+| `oled.print_big(what: impl fmt::Display)` | The same in letters twice as wide and twice as high: ten of them on a line, and four lines. It takes whatever `println!` takes: a text, a number, a reading. |
 
 #### Lcd (`Lcd`)
 
@@ -742,7 +826,7 @@ Text goes onto it with `print`, or with `write!` as onto any writer.
 | `Lcd::at(bus: &I2c, address: u8) -> Option<Lcd>` | At another address: 0x3F on some adapters. Nothing if no part answers there. |
 | `lcd.clear()` | Wipes the screen and goes back to its first place. |
 | `lcd.go_to(column: u8, row: u8)` | Moves to a column and a row, both counted from 0. |
-| `lcd.print(text: &str)` | Writes text from where the screen is. Letters of plain English only. |
+| `lcd.print(text: &str)` | Writes text from where the screen is. It has the letters of plain English and the degree sign, and shows a question mark for any other. |
 | `lcd.backlight(on: bool)` | Switches the light behind the letters on or off. |
 
 #### Tm1637 (`Tm1637`)
@@ -823,6 +907,30 @@ A servo takes more current than a pin of the board or its 3V3 gives: power it fr
 | `Servo::new(pin: Pin) -> Servo` | The servo, with its signal wire on a pin. |
 | `servo.pulses(shortest_us: u32, longest_us: u32)` | The length of the pulse at 0 and at 180 degrees, if this servo wants others than 500 and 2400 microseconds. |
 | `servo.turn_to(degrees: u32, hold_ms: u32)` | Turns to an angle from 0 to 180 and holds it for so many milliseconds. A servo is told its angle fifty times a second, by the length of a pulse. |
+
+#### Motor (`Motor`)
+
+A DC motor: how fast, which way.
+
+- Wiring: two pins, to a driver.
+- Example: **A DC motor, fast and slow** (`kit-motor`), in the Examples list.
+
+A DC motor on a driver that has two inputs for it: an L298N with the jumper left on ENA, a DRV8833, an L9110S, an MX1508, or a TB6612 with its PWMA held high.
+
+A motor takes far more current than the board gives: it has a supply of its own, joined to the board only at GND.
+
+    let mut motor = Motor::new(board.pin(PIN_A), board.pin(PIN_B));
+    motor.speed(60);
+    wait_ms(2000);
+    motor.stop();
+
+| Written | What it does |
+|---|---|
+| `Motor::new(ahead: Pin, back: Pin) -> Motor` | The motor, with the two inputs of its driver on two pins. If it turns the wrong way, swap the two. |
+| `motor.speed(percent: i32)` | How fast it turns, from -100 to 100. Below zero it turns the other way, and at 0 both inputs are off. A small motor only begins to turn at 30 or so. |
+| `motor.ramp_to(percent: i32, milliseconds: u32)` | Goes to a speed little by little, over so many milliseconds. It spares the gears, and a supply that a sudden start would pull down. |
+| `motor.stop()` | Switches it off: both inputs off. |
+| `motor.brake()` | Holds it still: both inputs on, which joins the two wires of the motor inside the driver. |
 
 #### Stepper (`Stepper`)
 
@@ -975,6 +1083,30 @@ What a BME280 measured.
 | `reading.humidity: Tenths` | Percent of relative humidity. A BMP280 has no such sensor and gives 0. |
 | `reading.pressure: u32` | The pressure of the air in pascals. At sea level it is about 101 325. |
 
+#### `Degrees`
+
+A latitude or a longitude, kept as a whole number of millionths of a degree: 10.3157 is `Degrees(10_315_700)`. One millionth is about eleven centimeters on the ground. It prints as `10.315700`.
+
+It can be printed as it is, with `{}`.
+
+| Written | What it does |
+|---|---|
+| `degrees.dec() -> f64` | The number of degrees as a decimal number for math. |
+
+#### `Place`
+
+Where a GPS says it is. It prints as two numbers that a map finds when they are pasted into its search.
+
+It can be printed as it is, with `{}`.
+
+| Written | What it does |
+|---|---|
+| `place.latitude: Degrees` | How far north of the equator, or below zero south of it. |
+| `place.longitude: Degrees` | How far east of Greenwich, or below zero west of it. |
+| `place.height: Tenths` | Meters above the sea. |
+| `place.satellites: u8` | How many satellites it was worked out from. With four or fewer it is rough. |
+| `place.time: Time` | The time in Greenwich (UTC). In the Philippines it is eight hours later. |
+
 ## 5. Pins by name
 
 An example never says a pin number. It says `PIN_A`, `SDA` or `ANALOG`, and each board
@@ -1071,11 +1203,13 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 | A sensor in three lines | 7 | A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. |
 | Many parts on one bus | 7 | The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. |
 | The sensors: make it, read it, check it | 8 | The sixteen sensor libraries read the same way. Read temperature and current, then check the other sensors on their cards. |
-| Displays, sound and motion | 6 | The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. |
+| Displays, sound and motion | 6 | The ten libraries that make something happen: screens, a buzzer, a servo, motors and more pins, and the one rule about power. |
 | What the kit does for you, and what it costs | 6 | The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. |
 | A part of your own | 6 | A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. |
 | Two things at once: Every | 6 | A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. |
 | The board listens: heard | 6 | What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. |
+| Part of the time: Pwm | 6 | A pin that the chip switches on and off by itself, a thousand times a second. How bright a light is and how fast a motor turns, in one word each. |
+| A part that talks: Serial | 7 | GPS, Bluetooth and GSM modules talk over two wires, whenever they want to. How a sketch hears them a line at a time, and tells them things. |
 | The sound of a buzzer: notes, tunes and silence | 5 | A passive buzzer needs a changing signal. Frequency sets the pitch and duration sets how long it lasts. An active buzzer already has an oscillator. |
 | Numbers on a display: four digits and a square of lights | 5 | A segmented digit selects strokes. A matrix selects dots. The same byte can mean a number, a pattern of strokes, or one row of an image. |
 | Weight, current and the finer converter | 5 | A load cell needs a zero and a reference mass. A current sensor needs the shunt value. A voltage converter needs its selected range. |

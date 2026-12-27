@@ -280,13 +280,13 @@ pub(crate) const ANALOG_READ: Help = help(
 );
 
 pub(crate) const ANALOG_WRITE: Help = help(
-    "`analogWrite` has no one word here yet",
-    "It switches a pin on and off so fast that a light looks dim. The name for that is PWM. Every chip has a part for it, set up with the chip's own crate, and the Liyab libraries have no word for it yet.",
+    "`analogWrite` is `percent` here, on a pin made with `board.pwm`",
+    "It switches a pin on and off so fast that a light looks dim, or a motor turns slower. The name for that is PWM. The pin is made once into a thing with a name, and the chip keeps the beat.",
     &[
-        "The lesson on PWM shows how it is set up and what the numbers mean.",
-        "Ask Lia how to fade an LED: she writes it with `wait_us`, on any pin.",
+        "Once, above the `loop`: `let mut lamp = board.pwm(PIN_A);`.",
+        "`lamp.percent(50);` is on for half of the time, where Arduino writes 128. `lamp.kilo(500);` is the same on a scale of 1000.",
     ],
-    Some("pwm"),
+    Some("part-of-the-time"),
 );
 
 pub(crate) const TONE: Help = help(
@@ -382,7 +382,7 @@ pub(crate) const EEPROM: Help = help(
 pub(crate) const ESP_SYSTEM: Help = help(
     "What belongs to the chip itself comes from its own crate",
     "Restarting, sleeping and the chip's number are different on every chip, so they are not in the Liyab libraries. On an ESP32 the crate is esp-hal.",
-    &["`esp_hal::system::software_reset();` starts the program again from the beginning."],
+    &["`restart();` starts the program again from the beginning. Without the Liyab libraries it is `esp_hal::system::software_reset();`."],
     Some("deep-sleep"),
 );
 
@@ -966,7 +966,13 @@ pub static WORDS: &[Word] = &[
             "machine.PWM",
         ],
         Arduino,
-        &[],
+        &[
+            here(
+                "let mut lamp = board.pwm(PIN_A);|",
+                "A pin that is on for part of the time, made once above the loop",
+            ),
+            here("lamp.percent(|50);", "On for half of the time"),
+        ],
         ANALOG_WRITE,
     ),
     word(
@@ -1258,6 +1264,9 @@ pub static PARTS: &[Part] = &[
     part(&["Adafruit_SHT31"], "Sht31", "sht31"),
     part(&["PCF8574"], "Pcf8574", "more-pins"),
     part(&["Servo", "ESP32Servo"], "Servo", "a-servo"),
+    part(&["TinyGPS", "TinyGPSPlus", "TinyGPS++", "Adafruit_GPS"], "Gps", "a-gps-module"),
+    part(&["L298N", "L298NX2", "AFMotor", "AF_DCMotor", "TB6612FNG", "DRV8833"], "Motor", "a-dc-motor"),
+    part(&["SoftwareSerial", "HardwareSerial"], "Serial", "a-part-that-talks"),
     part(&["Keypad"], "Keypad", "a-keypad"),
     part(
         &["Adafruit_NeoPixel", "FastLED", "CRGB", "NeoPixel"],

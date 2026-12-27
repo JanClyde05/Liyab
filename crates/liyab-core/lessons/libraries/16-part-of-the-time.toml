@@ -1,0 +1,60 @@
+id = "part-of-the-time"
+title = "Part of the time: Pwm"
+shelf = "libraries"
+minutes = 6
+about = "A pin that the chip switches on and off by itself, a thousand times a second. How bright a light is and how fast a motor turns, in one word each."
+sources = ["The Liyab kit: lib.rs and parts.rs, written beside every sketch", "Arduino: analogWrite", "Raspberry Pi: RP2040 data sheet, PWM", "Espressif: ESP32-C3 technical reference manual, LED PWM controller"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "A pin is on or it is off. But switch it a thousand times a second, and the eye sees neither. It sees a light that is dimmer the shorter it is on each time. This is P W M, and here a pin of that kind is called Pwm."
+code = "dim"
+
+[[step]]
+say = "Board dot pwm makes a pin into one that beats. It is off to begin with. From here on the chip keeps the beat by itself, and the program is free for other things."
+focus = [16, 16]
+mark = ["board.pwm"]
+
+[[step]]
+say = "Percent says how much of each beat the pin is on: at zero it is dark, at a hundred fully bright. The loop goes through all of them, one after another, and the light swells slowly."
+focus = [19, 22]
+mark = ["lamp.percent"]
+
+[[step]]
+say = "Rev turns the same numbers round, and the light goes down again. The wait is there so that you can watch it. The beat itself does not need it."
+focus = [24, 27]
+mark = ["rev"]
+
+[[step]]
+say = "Verify it. On a board, with an L E D and its resistor on the pin, the light breathes."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "There is a finer scale too. Kilo goes from zero to a thousand, as it does for a knob. So one line sets a light by a knob: lamp dot kilo, and between its brackets, knob dot kilo."
+
+[[step]]
+say = "The light on the board needs no wire at all. Write board dot led dot brightness, with a number from zero to a hundred. Twenty looks about half as bright as a hundred, because the eye takes little for a lot."
+
+[[step]]
+say = "A motor goes by the same trick: on for longer, it turns faster. It takes far more current than a pin gives, so a driver stands between the two. Motor is made from the two pins that go to the driver."
+code = "motor"
+focus = [15, 15]
+mark = ["Motor::new"]
+
+[[step]]
+say = "Ramp to goes to a speed little by little, here within two seconds. A speed below zero turns the motor the other way. And stop switches it off."
+focus = [17, 25]
+mark = ["ramp_to", "stop"]
+
+[step.quiz]
+ask = "lamp.percent(25) was called once, and then the program waits for ten seconds. What does the light do?"
+choices = ["It flashes once and goes dark.", "It stays dim, at a quarter, all the time.", "It is fully bright until the wait is over."]
+right = 1
+why = "The chip keeps the beat by itself. The program says how much once, and that holds until it says something else, whatever it does in between."
+
+[code.dim]
+kit = "@kit-dim"
+
+[code.motor]
+kit = "@kit-motor"

@@ -170,13 +170,13 @@ see = ["http", "security"]
 [[note]]
 id = "web-server"
 title = "A web server on the board"
-ask = "web server|webserver|serve a page|control from phone|control from browser|html page|web page on esp32|button on web page|local server|control an led from a web page|button on a web page|local web page"
+ask = "web server|webserver|serve a page|control from phone|control from browser|html page|web page on esp32|button on web page|local server|control an led from a web page|button on a web page|local web page|what code for web server on board|how do i define a web server in rust|how do i put a web server on the esp32|show the temperature on a web page|sensor value on a web page|control a relay over wifi"
 points = [
     "How do I make a web server on the ESP32?",
     "How do I control an LED from a web page?",
     "How do I switch a light from my phone over Wi-Fi?",
 ]
-say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached."
+say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached. The whole program is in the Examples list, under The internet of things. Put the name and the password of your Wi-Fi at its top."
 lesson = "a-web-server"
 manner = "radio"
 see = ["http", "ip-address", "websocket", "outside"]

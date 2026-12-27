@@ -1,0 +1,1368 @@
+# When this happens, do that: the pieces of the small programs that Lia puts together.
+#
+# Round 23, 26 December 2026. "Turn on a relay for 10 seconds", "beep when somebody comes near", "show the temperature on
+# the oled": of 155 wishes of a first week, she answered 61 and asked back for 71. Nobody can write a note for every pair of
+# a sensor and a thing to be switched. So each stands here once, with its words, its lines and its wires, and
+# `src/tutor/wishes.rs` puts them together. She does it only where every word of the wish is known.
+#
+# A cause is a moment (a press), a state (the door is open) or a level (it is dark). They want different loops: what is done
+# at a moment is done once, what goes with a state ends with it, and a level needs two limits or it flickers. People who
+# write such rules read them in different ways, and make errors there (Huang and Cakmak 2015, docs/research/34-when-this-happens-do-that.md).
+#
+#   name     what the code calls it
+#   said     how the title and the comment say it, behind "when"
+#   kind     moment, state or level
+#   ways     how it is said. "|" stands between two ways, " + " between groups of words that must all be there, and a
+#            space between words of which one is enough. ">" and "<" stand for "above" and "below" in all their words.
+#   beside   words that may stand beside them
+#   part     the part, by its name in wires.toml: its wires are shown. Nothing for what is on the board.
+#   short    how the table of wires calls it
+#   setup    the lines that make it. {1} and {2} are its pins.
+#   read     the lines that read it, each time round
+#   test     what the `if` asks. {limit} is the number of the wish, or the one that stands here.
+#   within   the same between two limits, {limit} and {high}, and `said_within` how that is said
+#   over     for a level: when it has ended. {back} is the limit, moved by the gap.
+#   look     milliseconds between two looks. 0: it looks all the time.
+#   after    a line behind what is done, for what comes in bursts
+#   told     what was taken for granted
+#
+# `liyab-check recipes` builds them for a board, with everything else that Lia writes. They have not been run with the parts.
+
+[[cause]]
+name = "door"
+said = "the {thing} is open"
+kind = "state"
+ways = "open opens opened opening|reed magnetic|door + sensor switch"
+beside = "door doors window windows fridge refrigerator freezer drawer gate cabinet cupboard box mailbox lid left stays someone somebody reed magnet switch front back main someones"
+part = "reed switch"
+short = "switch"
+setup = "let door = board.input_pullup({1});  // a magnet holds the switch closed while it is shut"
+test = "door.is_high()"
+look = 20
+told = "The switch is a reed switch, with its magnet on the part that moves."
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "shut"
+said = "the {thing} is shut"
+kind = "state"
+ways = "closes closed closing shut shuts|door doors window windows fridge refrigerator freezer drawer gate cabinet cupboard box mailbox lid + close"
+beside = "someone somebody front back main"
+part = "reed switch"
+short = "switch"
+setup = "let door = board.input_pullup({1});  // a magnet holds the switch closed while it is shut"
+test = "door.is_low()"
+look = 20
+told = "The switch is a reed switch, with its magnet on the part that moves."
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "far"
+said = "it is farther than {limit} cm"
+kind = "state"
+ways = "distance + >|cm centimeter centimeters centimetre centimetres + >|far farther further away"
+beside = "something someone somebody object obstacle hand person ultrasonic sonar hc sr04 hcsr04"
+part = "HC-SR04"
+short = "sonar"
+setup = "let mut sonar = Ultrasonic::new({1}, {2});"
+test = "sonar.distance_cm().is_none_or(|distance| distance > {limit})"
+limit = 20
+units = "cm centimeter centimeters centimetre centimetres"
+look = 100
+lesson = "distance-by-sound"
+
+[[cause]]
+name = "near"
+said = "something is nearer than {limit} cm"
+kind = "state"
+ways = "near nearer nearby close closer|object obstacle obstacles objects|distance|cm centimeter centimeters centimetre centimetres|ultrasonic sonar sr04 hcsr04|proximity|in + front|sensor + blocks blocked blocking"
+beside = "something someone somebody anything hand person people front hc distance ahead inside < range comes come walks walk stands proximity by up very super too moves passing standing closeby car wall small short little low blocks blocked blocking covers covered parking parked"
+part = "HC-SR04"
+short = "sonar"
+setup = "let mut sonar = Ultrasonic::new({1}, {2});"
+test = "sonar.distance_cm().is_some_and(|distance| distance < {limit})"
+within = "sonar.distance_cm().is_some_and(|distance| ({limit}..={high}).contains(&distance))"
+said_within = "something is between {limit} and {high} cm away"
+limit = 20
+units = "cm centimeter centimeters centimetre centimetres"
+look = 100
+lesson = "distance-by-sound"
+
+[[cause]]
+name = "motion"
+said = "somebody moves"
+kind = "state"
+ways = "motion movement move moves moving moved pir|walk walks walking pass passes passing enter enters entering|someone somebody person people human presence anyone"
+beside = "come comes in into by past through room around here there anything something hc sr501 nearby near close everyone body moved walked arrives arrive appears appear me pet cat dog intruder fast quickly quietly trips tripped"
+part = "PIR sensor"
+short = "motion sensor"
+setup = "let motion = board.input({1});"
+test = "motion.is_high()"
+look = 50
+told = "Give the motion sensor a minute after it gets power."
+lesson = "a-motion-sensor"
+
+[[cause]]
+name = "touch"
+said = "it is touched"
+kind = "state"
+ways = "touch touched touches touching|tap taps tapped hits hit press presses pressed + sensor pad"
+beside = "pad plate finger wire metal sensor capacitive tap taps tapped hits hit press presses pressed works something anything"
+part = "touch sensor"
+short = "touch sensor"
+setup = "let pad = board.input({1});"
+test = "pad.is_high()"
+look = 20
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "held"
+said = "the button is held"
+kind = "state"
+ways = "hold holds held holding|long + press pressed push"
+beside = "button key switch down boot long press pressed push pushed"
+part = ""
+test = "board.button.is_pressed()"
+look = 10
+told = "The button is the one on the board."
+lesson = "the-button"
+
+[[cause]]
+name = "press"
+said = "the button is pressed"
+kind = "moment"
+ways = "press pressed presses pressing push pushed pushes pushing click clicked clicks tap tapped taps hit|button buttons pushbutton"
+beside = "key switch boot once each time somebody someone touch touched touches the my this single one short flip quick"
+part = ""
+test = "board.button.was_pressed()"
+look = 10
+told = "The button is the one on the board."
+lesson = "the-button"
+
+[[cause]]
+name = "remote"
+said = "a key of the remote is pressed"
+kind = "moment"
+ways = "remote infrared ir"
+beside = "tv control key button press pressed signal receiver code"
+part = "IR receiver"
+short = "receiver"
+setup = "let mut remote = IrRemote::new({1});"
+test = "remote.code(200).is_some()"
+look = 0
+told = "Any key does it. To take one key only, print the command of the code and compare it."
+lesson = "an-infrared-remote"
+
+[[cause]]
+name = "clap"
+said = "it hears a clap"
+kind = "moment"
+ways = "clap claps clapping clapped|sound noise loud shout|whistle whistles|hear hears noise|mic microphone"
+beside = "hand hands loud sound noise there some whistle whistles blow detected mic microphone big level high nearby input someone me audio"
+part = "sound sensor"
+short = "sound sensor"
+setup = """let sound = board.input({1});
+let quiet = sound.is_high();"""
+test = "sound.is_high() != quiet"
+after = "wait_ms(300);  // one clap makes it jump many times"
+look = 0
+told = "Turn the screw of the sensor until its small light just goes out in a quiet room."
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "shake"
+said = "it is shaken"
+kind = "moment"
+ways = "shake shakes shaken shaking vibrate vibrates vibration vibrating knock knocks knocked earthquake bump bumped tremor"
+beside = "door hard something board it bump bumped hit hits tremor"
+part = "vibration sensor"
+short = "sensor"
+setup = """let sensor = board.input({1});
+let still = sensor.is_high();"""
+test = "sensor.is_high() != still"
+after = "wait_ms(300);  // one knock makes it jump many times"
+look = 0
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "tilt"
+said = "it is tilted"
+kind = "state"
+ways = "tilt tilted tilts tilting|tip tips tipped fall falls fell fallen knock knocked + over|upside"
+beside = "box board robot over upside down ball switch sideways thing"
+part = "reed switch"
+short = "tilt switch"
+setup = """let tilt = board.input_pullup({1});
+let upright = tilt.is_high();  // so it stands at the start"""
+test = "tilt.is_high() != upright"
+look = 50
+told = "The switch is a tilt switch with a small ball in it, such as the SW-520D. Let it stand straight while the program starts."
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "flame"
+said = "it sees a flame"
+kind = "state"
+ways = "flame flames fire fires"
+beside = "starts burning"
+part = "flame sensor"
+short = "flame sensor"
+setup = "let flame = board.input({1});"
+test = "flame.is_low()"
+look = 100
+told = "It is good for learning, and takes the place of no smoke alarm."
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "gas"
+said = "there is gas"
+kind = "level"
+ways = "gas smoke lpg fumes mq2 mq135 mq|air + bad|air + bad quality"
+beside = "leak leaks leaking 2 135 > air bad dangerous detected level high much too quality spikes levels rises"
+part = "gas sensor"
+short = "gas sensor"
+setup = """let mut gas = board.analog(ANALOG);
+wait_ms(20_000);  // it has to get warm first
+let clean = gas.milVolts();"""
+read = "let more = gas.milVolts().saturating_sub(clean);"
+test = "more > {limit}"
+over = "more < {back}"
+limit = 300
+gap = 100
+units = "none"
+look = 500
+told = "It begins in clean air, and 300 millivolts more count as gas here. It takes the place of no alarm that was tested."
+lesson = "a-gas-sensor"
+
+[[cause]]
+name = "leak"
+said = "there is water"
+kind = "level"
+ways = "leak leaks leaking flood floods flooded flooding|water"
+beside = "there finds found touches touch reaches rises pipe floor basement"
+part = "rain sensor"
+short = "plate"
+setup = "let mut plate = board.analog(ANALOG);"
+read = "let dry = plate.kilo();  // it falls when water joins the lines"
+test = "dry < {limit}"
+over = "dry > {back}"
+limit = 600
+gap = 100
+units = "none"
+look = 500
+told = "Below 600 of 1000 counts as wet. Print the number, dry and wet, and set it."
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "rain"
+said = "it rains"
+kind = "level"
+ways = "rain rains raining raindrop raindrops"
+beside = "starts begins drop drops outside water start starting falling fall hard heavily heavy lightly really"
+part = "rain sensor"
+short = "rain sensor"
+setup = "let mut rain = board.analog(ANALOG);"
+read = "let dry = rain.kilo();  // it falls when drops join the lines"
+test = "dry < {limit}"
+over = "dry > {back}"
+limit = 600
+gap = 100
+units = "none"
+look = 1000
+told = "Below 600 of 1000 counts as wet. Print the number, dry and wet, and set it."
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "dry"
+said = "the soil is dry"
+kind = "level"
+ways = "dry dries thirsty|soil moisture + <|plant plants + water|soil moisture + sensor|soil + needs need"
+beside = "soil plant plants pot earth ground garden needs need moisture water watering very too level gets"
+part = "soil moisture sensor"
+short = "probe"
+setup = """const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);"""
+read = "let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));"
+test = "percent < {limit}"
+over = "percent > {back}"
+limit = 30
+gap = 15
+units = "percent"
+look = 1000
+told = "Put in your own two numbers for dry and wet."
+lesson = "soil-moisture"
+
+[[cause]]
+name = "wet"
+said = "the soil is wet"
+kind = "level"
+ways = "wet moist|soil moisture + >"
+beside = "soil plant plants pot earth ground garden moisture enough"
+part = "soil moisture sensor"
+short = "probe"
+setup = """const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);"""
+read = "let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));"
+test = "percent > {limit}"
+over = "percent < {back}"
+limit = 60
+gap = -15
+units = "percent"
+look = 1000
+told = "Put in your own two numbers for dry and wet."
+lesson = "soil-moisture"
+
+[[cause]]
+name = "humid"
+said = "the humidity is above {limit} %"
+kind = "level"
+ways = "humid damp muggy|humidity + >"
+beside = "air room dht dht11 dht22 level high above percent too"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = """let Some(climate) = sensor.read() else { continue };  // no answer: try again
+let percent = climate.humidity.whole();"""
+test = "percent > {limit}"
+within = "({limit}..={high}).contains(&percent)"
+said_within = "the humidity is between {limit} and {high} %"
+over = "percent < {back}"
+limit = 70
+gap = -5
+units = "percent"
+look = 2000
+lesson = "a-dht22"
+
+[[cause]]
+name = "dry-air"
+said = "the humidity is below {limit} %"
+kind = "level"
+ways = "humidity + <"
+beside = "air room dht dht11 dht22 level"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = """let Some(climate) = sensor.read() else { continue };  // no answer: try again
+let percent = climate.humidity.whole();"""
+test = "percent < {limit}"
+over = "percent > {back}"
+limit = 40
+gap = 5
+units = "percent"
+look = 2000
+lesson = "a-dht22"
+
+[[cause]]
+name = "cold"
+said = "it is colder than {limit} degrees"
+kind = "level"
+ways = "cold colder cool cooler freezing|temperature temp degrees degree celsius + <"
+beside = "temperature temp room outside air dht dht11 dht22 down level low weather enough"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = """let Some(climate) = sensor.read() else { continue };  // no answer: try again
+let degrees = climate.temperature.whole();"""
+test = "degrees < {limit}"
+over = "degrees > {back}"
+limit = 18
+gap = 2
+units = "degrees degree c celsius"
+look = 2000
+lesson = "a-dht22"
+
+[[cause]]
+name = "hot"
+said = "it is hotter than {limit} degrees"
+kind = "level"
+ways = "hot hotter warm warmer heat heats overheats overheating|temperature temp degrees degree celsius + >|dht dht11 dht22|temperature + sensor"
+beside = "temperature temp room outside air dht dht11 dht22 up level high weather gets enough"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = """let Some(climate) = sensor.read() else { continue };  // no answer: try again
+let degrees = climate.temperature.whole();"""
+test = "degrees > {limit}"
+within = "({limit}..={high}).contains(&degrees)"
+said_within = "it is between {limit} and {high} degrees"
+over = "degrees < {back}"
+limit = 30
+gap = -2
+units = "degrees degree c celsius"
+look = 2000
+lesson = "a-dht22"
+
+[[cause]]
+name = "dark"
+said = "it is dark"
+kind = "level"
+ways = "dark darker darkness night nighttime evening sunset dusk|sun + down sets|light brightness + <|ldr photoresistor photocell|room + darkens gets dim|light lights + out off"
+beside = "outside room light sunlight goes out level low getting sky lights darkens dim completely"
+part = "LDR"
+short = "light sensor"
+setup = "let mut ldr = board.analog(ANALOG);"
+read = "let bright = ldr.kilo();  // 0 in the dark, 1000 in full light"
+test = "bright < {limit}"
+over = "bright > {back}"
+limit = 300
+gap = 100
+units = "none"
+look = 200
+told = "Below {limit} of 1000 counts as dark here. Print the number at your place, and set it."
+lesson = "a-light-sensor"
+
+[[cause]]
+name = "bright"
+said = "it is bright"
+kind = "level"
+ways = "bright brighter sunny daylight daytime sunrise dawn sunlight day|sun + up shines rises|light brightness + >"
+beside = "outside room light sun again level high sky morning comes"
+part = "LDR"
+short = "light sensor"
+setup = "let mut ldr = board.analog(ANALOG);"
+read = "let bright = ldr.kilo();  // 0 in the dark, 1000 in full light"
+test = "bright > {limit}"
+over = "bright < {back}"
+limit = 700
+gap = -100
+units = "none"
+look = 200
+told = "Above {limit} of 1000 counts as bright here. Print the number at your place, and set it."
+lesson = "a-light-sensor"
+
+[[cause]]
+name = "switch"
+said = "the switch is on"
+kind = "state"
+ways = "switch + on closed flipped flip flips flipping thrown|limit toggle slide + switch"
+beside = "limit toggle slide wall over up it"
+part = "limit switch"
+short = "switch"
+setup = "let switch = board.input_pullup({1});  // the switch joins the pin to ground"
+test = "switch.is_low()"
+look = 20
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "magnet"
+said = "a magnet is near"
+kind = "state"
+ways = "magnet magnets magnetic hall"
+beside = "near nearby close by comes come field reed pole passes pass passing past"
+part = "hall sensor"
+short = "sensor"
+setup = "let hall = board.input_pullup({1});"
+test = "hall.is_low()"
+look = 5
+told = "The sensor is a Hall switch such as the A3144. It feels one pole of the magnet only: turn the magnet round if nothing happens."
+lesson = "switches-of-other-kinds"
+
+[[cause]]
+name = "knob-up"
+said = "the knob is above {limit}"
+kind = "level"
+ways = "knob potentiometer pot dial slider joystick + >"
+beside = "value level position turned turn up past all way halfway percent"
+part = "potentiometer"
+short = "knob"
+setup = "let mut knob = board.analog(ANALOG);"
+read = "let turned = knob.kilo();  // from 0 to 1000"
+test = "turned > {limit}"
+within = "({limit}..={high}).contains(&turned)"
+said_within = "the knob is between {limit} and {high}"
+over = "turned < {back}"
+limit = 500
+gap = -50
+units = "none"
+look = 50
+lesson = "a-knob"
+
+[[cause]]
+name = "knob-down"
+said = "the knob is below {limit}"
+kind = "level"
+ways = "knob potentiometer pot dial slider joystick + <"
+beside = "value level position turned turn down all way percent"
+part = "potentiometer"
+short = "knob"
+setup = "let mut knob = board.analog(ANALOG);"
+read = "let turned = knob.kilo();  // from 0 to 1000"
+test = "turned < {limit}"
+over = "turned > {back}"
+limit = 500
+gap = 50
+units = "none"
+look = 50
+lesson = "a-knob"
+
+[[cause]]
+name = "tank-low"
+said = "the water is low"
+kind = "level"
+ways = "water tank reservoir container + <|tank reservoir container bucket bowl aquarium + empty|water + runs"
+beside = "level in water tank reservoir container bucket bowl aquarium out of fish nearly almost too"
+part = "water level sensor"
+short = "water sensor"
+setup = """let mut power = board.output({1});
+let mut probe = board.analog(ANALOG);"""
+read = """power.high();  // it has current only while it is read, or it rusts away
+wait_ms(10);
+let water = probe.kilo();  // from 0 to 1000
+power.low();"""
+test = "water < {limit}"
+over = "water > {back}"
+limit = 300
+gap = 50
+units = "none"
+look = 1000
+told = "Below {limit} of 1000 counts as low here. Dip the sensor in, print the number, and set the limit to it."
+lesson = "analog-input"
+
+[[cause]]
+name = "tank-full"
+said = "the water is high"
+kind = "level"
+ways = "water tank reservoir container + >|tank reservoir container bucket bowl aquarium glass cup + full filled fills filling overflow overflows overflowing|water + full"
+beside = "level in water tank reservoir container bucket bowl aquarium glass cup of full up"
+part = "water level sensor"
+short = "water sensor"
+setup = """let mut power = board.output({1});
+let mut probe = board.analog(ANALOG);"""
+read = """power.high();  // it has current only while it is read, or it rusts away
+wait_ms(10);
+let water = probe.kilo();  // from 0 to 1000
+power.low();"""
+test = "water > {limit}"
+over = "water < {back}"
+limit = 700
+gap = -50
+units = "none"
+look = 1000
+told = "Above {limit} of 1000 counts as high here. Dip the sensor in, print the number, and set the limit to it."
+lesson = "analog-input"
+
+[[cause]]
+name = "pin-high"
+said = "the pin is high"
+kind = "state"
+ways = "pin gpio input signal + high"
+beside = "level goes gets digital signal input pin gpio"
+part = ""
+setup = "let input = board.input({1});"
+test = "input.is_high()"
+look = 10
+told = "Nothing may be left hanging there: a pin that no part holds reads by chance, so a part has to drive it high or low."
+lesson = "pins-by-number"
+
+[[cause]]
+name = "pin-low"
+said = "the pin is low"
+kind = "state"
+ways = "pin gpio input signal + low"
+beside = "level goes gets digital signal input pin gpio"
+part = ""
+setup = "let input = board.input_pullup({1});  // it reads high until something pulls it to ground"
+test = "input.is_low()"
+look = 10
+lesson = "pins-by-number"
+
+[[cause]]
+name = "low-pressure"
+said = "the air pressure is below {limit} hPa"
+kind = "level"
+ways = "pressure barometer bme280 bmp280 + <"
+beside = "air weather fast reading level value goes barometer"
+part = "BME280"
+short = "sensor"
+bus = true
+setup = """let Some(mut sensor) = Bme280::new(&bus) else {
+    println!("nothing answers at 0x76. Try Bme280::at(&bus, 0x77)");
+    loop {
+        wait_ms(1000);
+    }
+};"""
+read = """let Some(weather) = sensor.read() else { continue };  // no answer: try again
+let pressure = weather.pressure / 100;  // in hPa"""
+test = "pressure < {limit}"
+over = "pressure > {back}"
+limit = 1000
+gap = 3
+units = "hpa mbar millibar"
+look = 2000
+told = "It is about 1013 hPa at the sea, and one less for every 8 meters up: print the number at your place first."
+lesson = "bme280"
+
+[[cause]]
+name = "high-pressure"
+said = "the air pressure is above {limit} hPa"
+kind = "level"
+ways = "pressure barometer bme280 bmp280 + >"
+beside = "air weather fast reading level value goes barometer"
+part = "BME280"
+short = "sensor"
+bus = true
+setup = """let Some(mut sensor) = Bme280::new(&bus) else {
+    println!("nothing answers at 0x76. Try Bme280::at(&bus, 0x77)");
+    loop {
+        wait_ms(1000);
+    }
+};"""
+read = """let Some(weather) = sensor.read() else { continue };  // no answer: try again
+let pressure = weather.pressure / 100;  // in hPa"""
+test = "pressure > {limit}"
+over = "pressure < {back}"
+limit = 1020
+gap = -3
+units = "hpa mbar millibar"
+look = 2000
+told = "It is about 1013 hPa at the sea, and one less for every 8 meters up: print the number at your place first."
+lesson = "bme280"
+
+[[cause]]
+name = "low"
+said = "the reading is below {limit}"
+kind = "level"
+ways = "<"
+beside = "value values reading readings number numbers level voltage result limit mv millivolts sensor analog percent"
+part = "potentiometer"
+short = "knob"
+setup = "let mut sensor = board.analog(ANALOG);"
+read = "let reading = sensor.kilo();  // from 0 to 1000"
+test = "reading < {limit}"
+over = "reading > {back}"
+limit = 300
+gap = 50
+units = "none"
+look = 200
+told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin. Print the reading and set the limit to it."
+lesson = "analog-input"
+
+[[cause]]
+name = "high"
+said = "the reading is above {limit}"
+kind = "level"
+ways = ">"
+beside = "value values reading readings number numbers level voltage result limit mv millivolts sensor analog percent"
+part = "potentiometer"
+short = "knob"
+setup = "let mut sensor = board.analog(ANALOG);"
+read = "let reading = sensor.kilo();  // from 0 to 1000"
+test = "reading > {limit}"
+within = "({limit}..={high}).contains(&reading)"
+said_within = "the reading is between {limit} and {high}"
+over = "reading < {back}"
+limit = 700
+gap = -50
+units = "none"
+look = 200
+told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin. Print the reading and set the limit to it."
+lesson = "analog-input"
+
+# What can be read and shown.
+#
+#   text, value   what is printed: println!("{text}", {value})
+#   digits        the same as a whole number, for a display of four digits
+#   on_lcd        the lines for an LCD, where one line of sixteen letters is too short for it
+#   sensors       names of the part: with one of them in the wish, this is the one that is meant
+#   by_name       and without one of them it never is
+#   bus           it hangs on the I2C bus
+
+[[reading]]
+name = "the temperature and the humidity"
+ways = "temperature temp + humidity hum|dht dht11 dht22"
+sensors = "dht dht11 dht22"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = "let Some(climate) = sensor.read() else { continue };  // no answer: try again"
+text = "{} C, {} %"
+plot = "temperature={} humidity={}"
+value = "climate.temperature, climate.humidity"
+digits = "climate.temperature.whole()"
+look = 2000
+lesson = "a-dht22"
+
+[[reading]]
+name = "the temperature"
+ways = "temperature temp degrees celsius thermometer"
+beside = "room air outside in degrees celsius c unit units"
+sensors = "dht dht11 dht22"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = "let Some(climate) = sensor.read() else { continue };  // no answer: try again"
+text = "{} C"
+plot = "temperature={}"
+value = "climate.temperature"
+digits = "climate.temperature.whole()"
+look = 2000
+lesson = "a-dht22"
+
+[[reading]]
+name = "the temperature"
+ways = "temperature temp degrees celsius thermometer|ds18b20"
+beside = "water liquid in degrees celsius c probe"
+sensors = "ds18b20 probe waterproof"
+by_name = true
+part = "DS18B20"
+short = "probe"
+setup = "let mut probe = Ds18b20::new({1});"
+read = "let Some(temperature) = probe.read() else { continue };  // no answer: try again"
+text = "{} C"
+plot = "temperature={}"
+value = "temperature"
+digits = "temperature.whole()"
+look = 1000
+lesson = "one-wire"
+
+[[reading]]
+name = "the weather"
+ways = "pressure weather barometer bme280 bmp280|temperature temp"
+beside = "air humidity temperature hpa room"
+sensors = "bme280 bmp280 pressure weather barometer"
+by_name = true
+part = "BME280"
+short = "sensor"
+bus = true
+setup = """let Some(mut sensor) = Bme280::new(&bus) else {
+    println!("nothing answers at 0x76. Try Bme280::at(&bus, 0x77)");
+    loop {
+        wait_ms(1000);
+    }
+};"""
+read = "let Some(weather) = sensor.read() else { continue };  // no answer: try again"
+text = "{} C, {} %, {} hPa"
+plot = "temperature={} humidity={} pressure={}"
+value = "weather.temperature, weather.humidity, weather.pressure / 100"
+digits = "weather.temperature.whole()"
+on_lcd = """screen.go_to(0, 0);
+let _ = write!(screen, "{} C, {} %   ", weather.temperature, weather.humidity);
+screen.go_to(0, 1);
+let _ = write!(screen, "{} hPa   ", weather.pressure / 100);"""
+look = 2000
+lesson = "bme280"
+
+[[reading]]
+name = "the temperature and the humidity"
+ways = "temperature temp humidity|aht20 aht10 aht21"
+sensors = "aht20 aht10 aht21"
+by_name = true
+part = "AHT20"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Aht20::new(&bus);"
+read = "let Some(climate) = sensor.read() else { continue };  // no answer: try again"
+text = "{} C, {} %"
+plot = "temperature={} humidity={}"
+value = "climate.temperature, climate.humidity"
+digits = "climate.temperature.whole()"
+look = 1000
+lesson = "aht20"
+
+[[reading]]
+name = "the temperature and the humidity"
+ways = "temperature temp humidity|sht31 sht30"
+sensors = "sht31 sht30"
+by_name = true
+part = "SHT31"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Sht31::new(&bus);"
+read = "let Some(climate) = sensor.read() else { continue };  // no answer: try again"
+text = "{} C, {} %"
+plot = "temperature={} humidity={}"
+value = "climate.temperature, climate.humidity"
+digits = "climate.temperature.whole()"
+look = 1000
+lesson = "sht31"
+
+[[reading]]
+name = "the humidity"
+ways = "humidity hum"
+beside = "air room in percent percentage level"
+sensors = "dht dht11 dht22"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = "let Some(climate) = sensor.read() else { continue };  // no answer: try again"
+text = "{} %"
+plot = "humidity={}"
+value = "climate.humidity"
+digits = "climate.humidity.whole()"
+look = 2000
+lesson = "a-dht22"
+
+[[reading]]
+name = "the distance"
+ways = "distance ultrasonic sonar sr04 hcsr04|how + far"
+beside = "in cm centimeters centimeter centimetres hc measured object away far wall hand something anything someone thing between"
+sensors = "ultrasonic sonar sr04 hcsr04"
+part = "HC-SR04"
+short = "sonar"
+setup = "let mut sonar = Ultrasonic::new({1}, {2});"
+read = "let Some(distance) = sonar.distance_cm() else { continue };  // nothing in range"
+text = "{} cm"
+plot = "distance={}"
+value = "distance"
+digits = "distance as i32"
+look = 200
+lesson = "distance-by-sound"
+
+[[reading]]
+name = "the light"
+ways = "brightness ldr photoresistor|light + level levels intensity sensor reading readings value values amount much measure|how + bright dark"
+beside = "level intensity in room of levels reading readings amount much analog"
+sensors = "ldr photoresistor"
+part = "LDR"
+short = "light sensor"
+setup = "let mut ldr = board.analog(ANALOG);"
+read = "let bright = ldr.kilo();  // 0 in the dark, 1000 in full light"
+text = "light {}"
+plot = "light={}"
+value = "bright"
+digits = "bright as i32"
+look = 300
+lesson = "a-light-sensor"
+
+[[reading]]
+name = "the soil moisture"
+ways = "moisture soil"
+beside = "level percent in of plant plants wet analog pin capacitive levels"
+sensors = "soil moisture"
+part = "soil moisture sensor"
+short = "probe"
+setup = """const DRY: i32 = 2400;  // millivolts in dry air: measure yours
+const WET: i32 = 1000;  // millivolts in water
+let mut probe = board.analog(ANALOG);"""
+read = "let percent = scale(probe.milVolts() as i32, (DRY, WET), (0, 100));"
+text = "soil {} %"
+plot = "moisture={}"
+value = "percent"
+digits = "percent"
+look = 1000
+lesson = "soil-moisture"
+
+[[reading]]
+name = "the knob"
+ways = "knob potentiometer pot"
+beside = "percent percentage position value in as turn turned analog"
+sensors = "knob potentiometer pot"
+part = "potentiometer"
+short = "knob"
+setup = "let mut knob = board.analog(ANALOG);"
+read = "let percent = knob.kilo() / 10;  // kilo counts from 0 to 1000"
+text = "knob {} %"
+plot = "knob={}"
+value = "percent"
+digits = "percent as i32"
+look = 200
+lesson = "a-knob"
+
+[[reading]]
+name = "the voltage"
+ways = "voltage volts volt millivolts|analog + value values reading readings"
+beside = "pin analog input in of on"
+sensors = "voltage"
+part = ""
+setup = "let mut input = board.analog(ANALOG);  // never more than 3.3 volts"
+read = "let millivolts = input.milVolts();"
+text = "{} mV"
+plot = "millivolts={}"
+value = "millivolts"
+digits = "millivolts as i32"
+look = 500
+told = "What you measure goes to ANALOG and its minus to GND. The pin takes 3.3 volts and no more: for a higher voltage put a divider before it."
+lesson = "measuring-a-voltage"
+
+[[reading]]
+name = "the weight"
+ways = "weight weigh grams kilograms|load + cell|hx711"
+beside = "in of object cell load on scale"
+sensors = "hx711"
+part = "HX711"
+short = "HX711"
+setup = """const COUNTS_PER_GRAM: i32 = 420;  // find yours with a weight you know
+let mut cell = Hx711::new({1}, {2});
+cell.tare();  // begin with an empty scale"""
+read = "let Some(grams) = cell.grams(COUNTS_PER_GRAM) else { continue };  // no answer: try again"
+text = "{} g"
+plot = "grams={}"
+value = "grams"
+digits = "grams"
+look = 500
+lesson = "a-load-cell"
+
+[[reading]]
+name = "the time"
+ways = "clock ds3231 rtc|time + show display print tell update"
+beside = "current of day real on the time hour hours minutes run runs running ticking"
+sensors = "ds3231 rtc clock time"
+part = "DS3231"
+short = "clock"
+bus = true
+setup = """let mut clock = Ds3231::new(&bus);
+// Take the two strokes away for one upload, with the time it is now, and then put them back.
+// clock.set_time(9, 30, 0);"""
+read = "let Some(time) = clock.time() else { continue };  // no answer: try again"
+text = "{}"
+value = "time"
+digits = "0"
+on_digits = "digits.show_time(time.hour, time.minute, true);"
+look = 1000
+told = "The board alone does not know the time, so a clock with a coin cell keeps it."
+lesson = "a-real-time-clock"
+
+[[reading]]
+name = "the joystick"
+ways = "joystick"
+beside = "x y axis position across along both directions coordinates value and analog"
+sensors = "joystick"
+part = "joystick"
+short = "joystick"
+legs = ["VRx: ANALOG", "VRy: ANALOG_B", "+5V: 3V3", "GND: GND"]
+setup = """let mut across = board.analog(ANALOG);
+let mut along = board.analog(ANALOG_B);"""
+read = "let (x, y) = (across.kilo(), along.kilo());  // each from 0 to 1000, and about 500 in the middle"
+text = "x {} y {}"
+plot = "x={} y={}"
+value = "x, y"
+digits = "x as i32"
+look = 200
+lesson = "a-joystick"
+
+[[reading]]
+name = "the gas level"
+ways = "gas smoke co2 + level value amount much sensor measure read check show|air + quality|mq2 mq135 mq"
+beside = "level value amount air in sensor 2 135 of gas smoke quality analog"
+sensors = "gas mq2 mq135 mq"
+part = "gas sensor"
+short = "gas sensor"
+setup = """let mut gas = board.analog(ANALOG);
+wait_ms(20_000);  // it has to get warm first"""
+read = "let level = gas.milVolts();"
+text = "gas {} mV"
+plot = "gas={}"
+value = "level"
+digits = "level as i32"
+look = 1000
+told = "It gives a voltage and no amount: compare it with the number in clean air."
+lesson = "a-gas-sensor"
+
+[[reading]]
+name = "the water level"
+ways = "water tank + level height full"
+beside = "level height full in of tank water percent reservoir container analog"
+sensors = "tank"
+part = "water level sensor"
+short = "water sensor"
+setup = """let mut power = board.output({1});
+let mut probe = board.analog(ANALOG);"""
+read = """power.high();  // it has current only while it is read, or it rusts away
+wait_ms(10);
+let level = probe.kilo();  // from 0 to 1000
+power.low();"""
+text = "water {}"
+plot = "water={}"
+value = "level"
+digits = "level as i32"
+look = 1000
+told = "It is a number from 0 to 1000 and no centimeters. For a tall tank an ultrasonic sensor in the lid does better."
+lesson = "analog-input"
+
+[[reading]]
+name = "how loud it is"
+ways = "loud loudness noise sound volume decibel decibels + level value how measure amount|microphone mic + level value"
+beside = "level value amount in room of sensor microphone mic analog"
+sensors = "microphone mic"
+part = "microphone"
+short = "microphone"
+setup = "let mut microphone = board.analog(ANALOG);"
+read = """let (mut lowest, mut highest) = (1000, 0);
+let begun = milsec();
+while milsec() - begun < 50 {  // how far it swings says how loud it is
+    let now = microphone.kilo();
+    lowest = lowest.min(now);
+    highest = highest.max(now);
+}
+let loud = highest.saturating_sub(lowest);"""
+text = "sound {}"
+plot = "sound={}"
+value = "loud"
+digits = "loud as i32"
+look = 100
+told = "It is a number from 0 to 1000 and no decibels."
+lesson = "analog-input"
+
+[[reading]]
+name = "the tilt"
+ways = "gyro gyroscope accelerometer mpu6050 mpu imu|tilt orientation"
+beside = "x y z axis axes rotation angle angles orientation tilt acceleration motion raw turning 6050 degrees"
+sensors = "gyro gyroscope accelerometer mpu6050 mpu imu"
+by_name = true
+part = "MPU6050"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Mpu6050::new(&bus);"
+read = """let Some(motion) = sensor.read() else { continue };  // no answer: try again
+let [x, y, z] = motion.pull;  // lying flat, z is about 1000"""
+text = "x {} y {} z {}"
+plot = "x={} y={} z={}"
+value = "x, y, z"
+digits = "x"
+on_lcd = """screen.go_to(0, 0);
+let _ = write!(screen, "x {} y {}   ", x, y);
+screen.go_to(0, 1);
+let _ = write!(screen, "z {}   ", z);"""
+look = 200
+told = "These are the shares of the pull of the earth, and they say how it is tilted. How fast it turns stands in motion.turn."
+lesson = "mpu6050"
+
+[[reading]]
+name = "the place"
+ways = "gps neo6m neo|location coordinates latitude longitude"
+beside = "location position coordinates latitude longitude place 6m where am"
+sensors = "gps neo6m location coordinates latitude longitude"
+by_name = true
+part = "GPS module"
+short = "GPS"
+setup = "let mut gps = Gps::new(board.serial(RX, TX, 9600));"
+read = "let Some(place) = gps.place() else { continue };  // it says so once a second, when it knows"
+text = "{}"
+value = "place"
+digits = ""
+on_lcd = """screen.go_to(0, 0);
+let _ = write!(screen, "{}   ", place.latitude);
+screen.go_to(0, 1);
+let _ = write!(screen, "{}   ", place.longitude);"""
+look = 10
+told = "It has to see the sky, and the first time it takes some minutes."
+lesson = "a-gps-module"
+
+[[reading]]
+name = "the current"
+ways = "ina219|current power + sensor consumption draw draws used milliamps amps|power + meter"
+beside = "current power consumption draw draws used milliamps amps meter voltage of motor battery"
+sensors = "ina219 meter milliamps amps"
+by_name = true
+part = "INA219"
+short = "meter"
+bus = true
+setup = "let mut meter = Ina219::new(&bus);"
+read = "let (Some(millivolts), Some(milliamps)) = (meter.milVolts(), meter.milAmps()) else { continue };  // no answer"
+text = "{} mV, {} mA"
+plot = "millivolts={} milliamps={}"
+value = "millivolts, milliamps"
+digits = "milliamps"
+look = 500
+told = "The meter sits in the plus wire of what is measured."
+lesson = "current-and-power"
+
+[[reading]]
+name = "the light in lux"
+ways = "lux bh1750"
+beside = "light level intensity brightness in room"
+sensors = "lux bh1750"
+by_name = true
+part = "BH1750"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Bh1750::new(&bus);"
+read = "let Some(lux) = sensor.lux() else { continue };  // no answer: try again"
+text = "{} lux"
+plot = "lux={}"
+value = "lux"
+digits = "lux as i32"
+look = 300
+lesson = "i2c"
+
+[[reading]]
+name = "the seconds"
+ways = "seconds + count counting since run running passed|counter|count + up from"
+beside = "number up since start running on that counts value from 0 one zero"
+sensors = "counter"
+part = ""
+setup = "let mut count = 0;"
+read = "count += 1;"
+text = "{}"
+plot = "count={}"
+value = "count"
+digits = "count"
+look = 1000
+lesson = "time-and-printing"
+
+[[reading]]
+name = "the sensor"
+ways = "sensor"
+beside = "sensor analog input reading"
+sensors = "analog"
+part = "potentiometer"
+short = "knob"
+setup = "let mut sensor = board.analog(ANALOG);"
+read = "let reading = sensor.kilo();  // from 0 to 1000"
+text = "sensor {}"
+plot = "sensor={}"
+value = "reading"
+digits = "reading as i32"
+look = 200
+told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin."
+lesson = "analog-input"
+
+[[reading]]
+name = "a text"
+ways = "text texts word words hello name message world title sentence|write + something"
+beside = "hello world my name word words text a some simple small something message on write writes in saying says"
+sensors = "text"
+part = ""
+text = "Hello"
+look = 0
+lesson = "an-oled-display"
+
+# Where it is shown.
+
+[[place]]
+name = "in the Serial tab"
+ways = "serial monitor computer pc laptop console terminal tab"
+beside = "port link cable usb output connection"
+setup = ""
+write = "println!(\"{text}\", {value});"
+
+[[place]]
+name = "on the LCD"
+ways = "lcd 1602 lcd1602 16x2 2004"
+beside = "screen display i2c character small"
+part = "LCD 1602"
+short = "LCD"
+bus = true
+setup = """let Some(mut screen) = Lcd::new(&bus) else {
+    println!("nothing answers at 0x27. Try Lcd::at(&bus, 0x3F)");
+    loop {
+        wait_ms(1000);
+    }
+};"""
+write = """screen.go_to(0, 0);
+let _ = write!(screen, "{text}   ", {value});"""
+
+[[place]]
+name = "on the four digits"
+ways = "tm1637 segment 7segment|digit digits + 4 four|segment + 7 seven"
+beside = "digit digits 7 seven 4 four segment segments"
+part = "TM1637"
+short = "digits"
+setup = "let mut digits = Tm1637::new({1}, {2});"
+write = "digits.show_number({digits});"
+
+[[place]]
+name = "in the plotter"
+ways = "plotter plot plots plotting graph graphs chart charts curve"
+beside = "line lines live a of as moving nice over time"
+write = 'println!("{plot}", {value});'
+told = "The curve stands in the Serial tab as soon as numbers come, and Tools, Serial plotter makes it wide."
+
+[[place]]
+name = "on the OLED"
+ways = "oled ssd1306|screen display"
+beside = "small 0 96 inch 128x64"
+part = "OLED display"
+short = "display"
+bus = true
+setup = """let Some(mut screen) = Oled::new(&bus) else {
+    println!("nothing answers at 0x3C. Try Oled::at(&bus, 0x3D)");
+    loop {
+        wait_ms(1000);
+    }
+};"""
+write = """screen.go_to(0, 0);
+let _ = write!(screen, "{text}   ", {value});"""
+write_big = """screen.go_to(0, 0);
+screen.print_big({value});"""
+
+# One thing follows another: "the knob sets how bright the light is". Each input goes with each output.
+#
+#   An input reads `amount`, from 0 to 1000, and an output takes it.
+#   legs             the legs that are used, where the part has more of them
+#   has_a_middle     the middle is standing still, and each side of it a direction: then `write_both_ways` is taken
+
+[[input]]
+name = "the knob"
+ways = "knob knobs potentiometer potentiometers pot dial slider"
+beside = "position analog"
+part = "potentiometer"
+short = "knob"
+setup = "let mut knob = board.analog(ANALOG);"
+read = "let amount = knob.kilo();  // from 0 to 1000"
+lesson = "a-knob"
+
+[[input]]
+name = "the joystick"
+ways = "joystick joysticks"
+beside = "x y axis position left right stick"
+part = "joystick"
+short = "joystick"
+legs = ["VRx: ANALOG", "+5V: 3V3", "GND: GND"]
+setup = "let mut stick = board.analog(ANALOG);"
+read = "let amount = stick.kilo();  // from 0 to 1000, and about 500 in the middle"
+has_a_middle = true
+lesson = "a-joystick"
+
+[[input]]
+name = "the light sensor"
+ways = "ldr photoresistor photocell|ambient sunlight daylight"
+beside = "light sensor ambient room outside bright dark darkness darker brighter it gets"
+part = "LDR"
+short = "light sensor"
+setup = "let mut ldr = board.analog(ANALOG);"
+read = "let amount = ldr.kilo();  // 0 in the dark, 1000 in full light"
+lesson = "a-light-sensor"
+
+[[input]]
+name = "the distance"
+ways = "distance ultrasonic sonar sr04 hcsr04|hand + near nearness close distance far|hand hands someone + closer nearer move moves comes come|i me + closer nearer"
+beside = "hand near close far how hc sensor object of my closer nearer move moves comes come i someone hands away"
+part = "HC-SR04"
+short = "sonar"
+setup = "let mut sonar = Ultrasonic::new({1}, {2});"
+read = """let Some(distance) = sonar.distance_cm() else { continue };  // nothing there
+let amount = scale(distance as i32, (5, 50), (1000, 0)) as u32;  // near is much, far is little"""
+look = 60
+lesson = "distance-by-sound"
+
+[[input]]
+name = "the temperature"
+ways = "temperature temp hot hotter warm warmer"
+beside = "room air how hot warm it gets sensor dht dht22 dht11 hotter warmer inside outside"
+part = "DHT22"
+short = "sensor"
+setup = "let mut sensor = Dht::dht22({1});  // Dht::dht11 for the blue one"
+read = """let Some(climate) = sensor.read() else { continue };  // no answer: try again
+let amount = scale(climate.temperature.whole(), (20, 35), (0, 1000)) as u32;  // nothing at 20 degrees, all at 35"""
+look = 2000
+lesson = "a-dht22"
+
+[[output]]
+name = "the color of the light"
+ways = "color colors hue"
+beside = "led light rgb neopixel lamp of"
+write = """let red = (amount * 255 / 1000) as u8;
+board.led.color(red, 0, 255 - red);  // from blue to red"""
+look = 20
+told = "The light is the one on the board. Where it has no colors, it only goes on."
+
+[[output]]
+name = "how fast the light blinks"
+ways = "blink blinks blinking flash flashes flashing|led light lamp + speed fast faster rate"
+beside = "led light lamp speed fast faster rate how delay time"
+write = """board.led.toggle();
+wait_ms(50 + amount);"""
+told = "The light is the one on the board."
+
+[[output]]
+name = "how bright the light is"
+ways = "brightness bright brighter dim dims dimmer dimming intensity fade|led light lamp"
+beside = "led light lamp of how onboard"
+write = "board.led.brightness(amount / 10);"
+look = 20
+told = "The light is the one on the board."
+
+[[output]]
+name = "where the servo stands"
+ways = "servo servos"
+beside = "angle arm motor degrees sg90 position"
+part = "servo"
+short = "servo"
+setup = "let mut servo = Servo::new({1});"
+write = "servo.turn_to(amount * 180 / 1000, 20);"
+
+[[output]]
+name = "how high the tone is"
+ways = "pitch tone tones buzzer frequency note"
+beside = "sound of a buzzer play plays how high theremin"
+part = "buzzer"
+short = "buzzer"
+setup = "let mut buzzer = Buzzer::new({1});"
+write = "buzzer.tone(200 + amount * 2, 50);"
+
+[[output]]
+name = "how fast the motor turns"
+ways = "motor motors fan|speed"
+beside = "speed dc fast faster how direction power spin spins of"
+part = "L298N"
+short = "driver"
+setup = "let mut motor = Motor::new({1}, {2});"
+write = "motor.speed(amount as i32 / 10);"
+write_both_ways = """motor.speed((amount as i32 - 500) / 5);  // it stands in the middle, and turns the other way below it"""
+look = 20
+told = "Below 30 percent or so a small motor often only hums."
+
+# Colors by their names.
+
+[[color]]
+name = "warm white"
+ways = "warm + white"
+red = 255
+green = 150
+blue = 60
+
+[[color]]
+name = "light blue"
+ways = "lightblue|sky pale baby + blue|cyan turquoise teal aqua"
+red = 40
+green = 160
+blue = 255
+
+[[color]]
+name = "pink"
+ways = "pink|hot + pink"
+red = 255
+green = 40
+blue = 110
+
+[[color]]
+name = "blue"
+ways = "blue|cool dark deep + blue"
+red = 0
+green = 0
+blue = 255
+
+[[color]]
+name = "red"
+ways = "red|dark bright deep + red"
+red = 255
+green = 0
+blue = 0
+
+[[color]]
+name = "green"
+ways = "green|dark bright + green|lime"
+red = 0
+green = 255
+blue = 0
+
+[[color]]
+name = "yellow"
+ways = "yellow gold golden"
+red = 255
+green = 180
+blue = 0
+
+[[color]]
+name = "orange"
+ways = "orange amber"
+red = 255
+green = 80
+blue = 0
+
+[[color]]
+name = "violet"
+ways = "purple violet lilac magenta indigo"
+red = 140
+green = 0
+blue = 255
+
+[[color]]
+name = "white"
+ways = "white|cool cold bright pure + white"
+red = 255
+green = 255
+blue = 255

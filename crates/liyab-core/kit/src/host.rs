@@ -5,6 +5,7 @@ extern crate std;
 use std::collections::VecDeque;
 use std::sync::{Mutex, OnceLock};
 use std::time::Instant;
+use std::vec::Vec;
 
 static START: OnceLock<Instant> = OnceLock::new();
 /// What was typed and has not been asked for yet.
@@ -38,6 +39,11 @@ pub fn typed() -> Option<u8> {
 #[cfg(test)]
 pub fn type_in(text: &str) {
     TYPED.lock().unwrap().extend(text.bytes());
+}
+
+/// On a computer there is no board that could start again.
+pub fn restart() -> ! {
+    panic!("the board starts again")
 }
 
 pub fn board_button() -> bool {
@@ -90,3 +96,78 @@ impl RawAnalog {
 }
 
 pub const ANALOG_FULL_MV: u32 = 3300;
+
+/// How slow and how fast a pin can beat here: as on an ESP32.
+pub const PWM_SLOWEST: u32 = 10;
+pub const PWM_FASTEST: u32 = 40_000;
+
+/// A pin that beats, for the tests: it keeps what it was told.
+pub struct RawPwm {
+    pub number: u8,
+    pub hertz: u32,
+    /// How long it is on, in parts of a million of each beat.
+    pub on: u32,
+}
+
+impl RawPwm {
+    pub fn take(number: u8, hertz: u32) -> Result<RawPwm, &'static str> {
+        Ok(RawPwm { number, hertz, on: 0 })
+    }
+
+    pub fn hertz(&self) -> u32 {
+        self.hertz
+    }
+
+    pub fn beats(&mut self, hertz: u32) {
+        self.hertz = hertz;
+    }
+
+    pub fn on_for(&mut self, part: u32, of: u32) {
+        self.on = (u64::from(part) * 1_000_000 / u64::from(of)) as u32;
+    }
+}
+
+/// One for each test that wants one.
+pub const SERIAL_PORTS: usize = 4;
+
+/// What was sent at each port and has not been looked at yet.
+static SENT: [Mutex<Vec<u8>>; SERIAL_PORTS] = [const { Mutex::new(Vec::new()) }; SERIAL_PORTS];
+/// What the part at each port says to the next line it is sent.
+static ANSWERS: [Mutex<Vec<u8>>; SERIAL_PORTS] = [const { Mutex::new(Vec::new()) }; SERIAL_PORTS];
+
+/// A serial port with nothing on its wires but what a test puts there.
+pub struct RawSerial {
+    port: usize,
+}
+
+impl RawSerial {
+    pub fn take(_rx: u8, _tx: u8, _baud: u32) -> Result<(RawSerial, usize), &'static str> {
+        Ok((RawSerial { port: 3 }, 3))
+    }
+
+    #[cfg(test)]
+    pub fn of_the_tests(port: usize) -> RawSerial {
+        RawSerial { port }
+    }
+
+    pub fn send(&mut self, bytes: &[u8]) {
+        SENT[self.port].lock().unwrap().extend_from_slice(bytes);
+        if bytes.ends_with(b"\n") {
+            for byte in ANSWERS[self.port].lock().unwrap().drain(..) {
+                crate::serial::came(self.port, byte);
+            }
+        }
+    }
+}
+
+/// For the tests: what was sent at a port since this was last asked.
+#[cfg(test)]
+pub fn sent(port: usize) -> Vec<u8> {
+    std::mem::take(&mut *SENT[port].lock().unwrap())
+}
+
+/// For the tests: what the part at a port will say to the next line it is sent.
+#[cfg(test)]
+pub fn answers(port: usize, text: &str) {
+    ANSWERS[port].lock().unwrap().extend(text.bytes());
+}

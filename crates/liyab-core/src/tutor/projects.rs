@@ -61,7 +61,9 @@ pub(super) fn of_the_project(question: &str, chosen: &Board) -> Option<Answer> {
     // another thing of it.
     let behind = projects().word_behind(&words, project);
     let is_itself = behind.is_none_or(|word| [MAKES, WANTS, BESIDE, GOES_ON].iter().any(|list| is_in(word, list)));
-    ((is_named_alone || (says(MAKES) && is_itself)) && !says(TROUBLE)).then(|| shown(project, question, chosen))
+    // "Scale a raw ADC code with 2 V" is an order, and no kitchen scale.
+    let is_an_order = words.len() > 2 && words[0] == "scale";
+    ((is_named_alone || (says(MAKES) && is_itself)) && !says(TROUBLE) && !is_an_order).then(|| shown(project, question, chosen))
 }
 
 /// Words that go on after a thing without making another one of it.

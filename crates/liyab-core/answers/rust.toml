@@ -299,13 +299,14 @@ see = ["if", "comparison"]
 [[note]]
 id = "comparison"
 title = "Comparing values"
-ask = "compare|comparison|equal|not equal|greater than|less than|double equals|equals sign|operators|= vs ==|difference between = and =="
+ask = "compare|comparison|equal|not equal|greater than|less than|double equals|equals sign|operators|= vs ==|difference between = and ==|compare two strings|are two texts the same|check if a word matches|string equality"
 points = [
     "How do I compare two values in Rust?",
     "What is the difference between = and ==?",
     "How do I check that two values are not equal?",
+    "How do I compare two texts?",
 ]
-say = "Two equals signs ask whether two values are the same, and an exclamation mark with an equals sign asks whether they differ. A single equals sign gives a name a value, which is another thing. Less than and greater than are the two angle brackets, and with an equals sign after them they include the value itself."
+say = "Two equals signs ask whether two values are the same, and an exclamation mark with an equals sign asks whether they differ. A single equals sign gives a name a value, which is another thing. Less than and greater than are the two angle brackets, and with an equals sign after them they include the value itself. Two texts are compared with the two equals signs as well, letter by letter, and a large letter is another one than a small one."
 lesson = "choosing-and-repeating"
 manner = "code"
 see = ["bool", "if"]
@@ -313,14 +314,23 @@ see = ["bool", "if"]
 [[note]]
 id = "if"
 title = "if and else"
-ask = "if|else|if else|condition|conditional|else if|choose between|decision|branch|if statement|if condition"
+ask = "if|else|if else|condition|conditional|else if|choose between|decision|branch|if statement|if condition|do i need an if statement|else without if|when the number is too high|stop if the number is too big|can i use else if"
 points = [
     "How do I write an if in Rust?",
     "Can an if give a value in Rust?",
     "Does an if need brackets in Rust?",
+    "How do I write else if?",
+    "What does else without if mean?",
 ]
-say = "if runs a block when its condition is true, and else runs another when it is not. The condition needs no brackets but the block always needs braces. In Rust an if also gives a value, so it can stand to the right of let."
+say = "if runs a block when its condition is true, and else another when it is not. else if asks the next question, and only the first that is true is done. An else stands right behind the closing brace of its if: with anything in between, Rust says that it is there without one. No else is needed when nothing shall happen. The condition needs no brackets, the block always its braces. Two equal signs compare. An if also gives a value, so it can stand behind let."
 more = '''
+if reading > 3000 {
+    println!("too much");
+} else if reading > 1000 {
+    println!("just right");
+} else {
+    println!("too little");
+}
 let level = if reading > 2000 { "bright" } else { "dark" };
 '''
 lesson = "choosing-and-repeating"
@@ -369,7 +379,7 @@ see = ["loop", "for"]
 [[note]]
 id = "for"
 title = "for: once for each"
-ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times|loop that runs ten times|loop a number of times|dot dot equals|inclusive range|range with an equals sign|1 to 5 inclusive"
+ask = "for|for loop|range|count from|iterate|repeat ten times|for in|loop over array|dot dot|repeat n times|loop that runs ten times|loop a number of times|dot dot equals|inclusive range|range with an equals sign|1 to 5 inclusive|loop 10 times|do something 10 times|count to ten"
 points = [
     "How do I write a for loop in Rust?",
     "How do I count from 0 to 9 in Rust?",
@@ -467,14 +477,14 @@ see = ["functions", "semicolon", "unit"]
 [[note]]
 id = "semicolon"
 title = "What the semicolon does"
-ask = "semicolon|missing semicolon|expression|statement|expected semicolon|why no semicolon|end of line"
+ask = "semicolon|missing semicolon|expression|statement|expected semicolon|why no semicolon|end of line|it says a semicolon is missing but it is there|expected semicolon but i put one"
 points = [
     "What does the semicolon do in Rust?",
     "Why is there no semicolon on the last line of a function?",
     "What is the difference between a statement and an expression?",
     "Why does a semicolon on the last line give an error?",
 ]
-say = "A semicolon ends a statement: something that is done. A line without one at the end of a block is an expression: its value is the value of the block. So most lines end in a semicolon, and the last line of a function that returns a value does not. Put one there and the value is thrown away: the compiler then says that the types do not match, and shows the semicolon to remove."
+say = "A semicolon ends a statement: something that is done. A line without one at the end of a block is an expression: its value is the value of the block. So most lines end in a semicolon, and the last line of a function that gives back a value does not. When one is missing, the compiler often points at the start of the next line: put it at the end of the line above. One too many on that last line throws the value away, and it says that the types do not match."
 lesson = "functions"
 manner = "code"
 see = ["return", "unit"]
@@ -537,7 +547,7 @@ see = ["arrays", "structs"]
 [[note]]
 id = "arrays"
 title = "Arrays: a fixed row of values"
-ask = "array|arrays|list|list of values|index|index out of bounds|square brackets|store many values|length of array|fixed size"
+ask = "array|arrays|list|list of values|index|index out of bounds|square brackets|store many values|length of array|fixed size|store numbers in a list|a list of ten numbers"
 points = [
     "How do I make an array in Rust?",
     "What happens if I read past the end of an array?",
@@ -978,7 +988,7 @@ see = ["traits", "embedded-hal"]
 [[note]]
 id = "closures"
 title = "Closures: a function written in place"
-ask = "closure|closures|lambda|anonymous function|vertical bars|pipe symbols|move closure|callback"
+ask = "closure|closures|lambda|anonymous function|vertical bars|pipe symbols|move closure|callback|the move keyword|why is there a move here|move before the bars"
 find = "Fn FnMut FnOnce"
 points = [
     "What is a closure in Rust?",

@@ -201,15 +201,16 @@ see = ["pull-up", "output-current", "floating"]
 [[note]]
 id = "pull-up"
 title = "Pull-up and pull-down"
-ask = "pull up|pullup|pull-up|pull down|pulldown|internal pull up|resistor on button|why does button read low|input_pullup"
+ask = "pull up|pullup|pull-up|pull down|pulldown|internal pull up|resistor on button|why does button read low|input_pullup|fix the pull up resistor connection|where does the pull up resistor go"
 points = [
     "What is a pull-up resistor?",
     "What is the difference between a pull-up and a pull-down?",
     "Why does a button read low when it is pressed?",
     "How do I turn on the internal pull-up?",
     "Which value does a pull-up resistor have?",
+    "Where does a pull-up resistor go?",
 ]
-say = "An input with nothing driving it reads at random. A pull-up is a resistor that holds it gently high, so a button to ground reads low when pressed and high when let go. A pull-down holds it low instead. The chip has both inside, weak ones of some 50 kilohms, switched on from the program. A resistor of your own is 10 kilohms as a rule, and 4.7 on the two wires of I2C. A pin that measures a voltage wants neither."
+say = "An input with nothing driving it reads at random. A pull-up is a resistor from the pin to 3.3 volts that holds it gently high, so a button from the same pin to ground reads low when pressed and high when let go. A pull-down goes to ground and holds it low. The chip has both inside, weak ones of some 50 kilohms, switched on from the program. One of your own has 10 kilohms, and 4.7 on the two wires of I2C. A pin that measures a voltage wants neither."
 more = '''
 let button = board.input_pullup(PIN_A);
 if button.is_low() {
@@ -378,26 +379,27 @@ source = "Omron, general relay precautions; TE Connectivity, Relay Coil Suppress
 [[note]]
 id = "common-ground"
 title = "A common ground"
-ask = "ground|common ground|gnd|connect grounds|two power supplies|no reading|garbage values wiring|shared ground"
+ask = "ground|common ground|gnd|connect grounds|two power supplies|no reading|garbage values wiring|shared ground|how do i know if the ground is shared|did i miss a ground wire"
 points = [
     "Why do I need a common ground?",
     "Do I need to connect the grounds of two boards?",
     "Why does a sensor on its own supply give nonsense readings?",
+    "How do I check that two grounds are joined?",
 ]
-say = "A voltage is always between two points. For two boards or supplies to understand each other, their grounds must be joined, so that high and low are measured from the same place. A sensor on its own supply with no ground wire to the board gives nonsense."
+say = "A voltage is always between two points. For two boards or supplies to understand each other, their grounds must be joined, so that high and low are measured from the same place. A sensor on its own supply with no ground wire to the board gives nonsense. To find out whether two grounds are joined, unplug everything, set a multimeter to beep and touch both: it must beep. All pins marked GND on one board are joined already."
 manner = "wire"
 see = ["levels", "regulator"]
 
 [[note]]
 id = "levels"
 title = "3.3 volts and 5 volts"
-ask = "3.3v|5v|logic level|level shifter|5 volt sensor|voltage levels|is 5v safe|tolerant|level converter"
+ask = "3.3v|5v|logic level|level shifter|5 volt sensor|voltage levels|is 5v safe|tolerant|level converter|is 5v too much for my light|the board says 5v is that too much"
 points = [
     "Can I connect a 5 volt sensor to a 3.3 volt board?",
     "Do I need a level shifter for 5 volt parts?",
     "Are the pins of these boards 5 volt tolerant?",
 ]
-say = "These boards work at 3.3 volts, and most of their pins are harmed by more. A part that runs on 5 volts and answers with 5 volt signals needs a level shifter or a voltage divider on each line coming back. Outputs from the board usually read as high to a 5 volt part without help."
+say = "These boards work at 3.3 volts, and most of their pins are harmed by more. A part that runs on 5 volts and answers with 5 volt signals needs a level shifter or a voltage divider on each line coming back. Outputs from the board usually read as high to a 5 volt part without help. The pin marked 5V only gives power to parts. An LED may hang on it too, with its resistor: 330 ohms instead of 220."
 manner = "warn"
 see = ["voltage-divider", "common-ground", "regulator"]
 
@@ -478,30 +480,39 @@ see = ["adc", "debounce"]
 [[note]]
 id = "dac"
 title = "Analog output"
-ask = "dac|analog output|analogWrite|output a voltage|digital to analog|true analog"
+ask = "dac|analog output|analogWrite|output a voltage|digital to analog|true analog|what is analogwrite in liyab|analogwrite in rust|analogwrite equivalent"
 points = [
     "How do I get a real steady voltage out of a pin?",
     "What is a DAC?",
     "How is a voltage between high and low made with PWM?",
     "Which chips have a real DAC?",
 ]
-say = "Most pins can only be high or low. A voltage in between is faked by PWM: switching fast and changing how much of the time the pin is high, which dims a light or slows a motor well. A few chips have a DAC, which gives a real steady voltage on one or two pins."
-lesson = "pwm"
+say = "Most pins can only be high or low. A voltage in between is faked by PWM: switching fast and changing how much of the time the pin is high, which dims a light or slows a motor well. With the Liyab libraries that is a pin made with pwm and told a percent. A few chips have a DAC, which gives a real steady voltage on one or two pins."
+more = '''
+let mut lamp = board.pwm(PIN_A);
+lamp.percent(50);  // Arduino: analogWrite(pin, 128)
+'''
+lesson = "part-of-the-time"
 manner = "chip"
 see = ["pwm", "adc"]
 
 [[note]]
 id = "pwm"
 title = "PWM"
-ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|analogWrite pwm|frequency|analogwrite|analog write"
+ask = "pwm|duty|duty cycle|dim|dim an led|brightness|fade|pulse width|analogWrite pwm|frequency|analogwrite|analog write|how do i use pwm in liyab|board.pwm|what is a pwm pin"
 points = [
     "What is PWM?",
     "What is the duty cycle of PWM?",
     "How does PWM dim an LED?",
     "How does a servo read PWM?",
 ]
-say = "PWM switches a pin on and off faster than the eye or a motor can follow. The share of each round that it is on is the duty: at a quarter an LED looks dim, at full it is bright. The rounds per second are the frequency. A servo reads the length of the on time instead."
-lesson = "pwm"
+say = "PWM switches a pin on and off faster than the eye or a motor can follow. The share of each round that it is on is the duty: at a quarter an LED looks dim, at full it is bright. The rounds per second are the frequency. With the Liyab libraries the board makes such a pin once, above the loop, and you tell it a percent. The chip keeps the beat by itself from then on. A servo reads the length of the on time instead."
+more = '''
+let mut lamp = board.pwm(PIN_A);  // once, above the loop
+lamp.percent(25);                 // on for a quarter of the time
+lamp.hertz(1000);                 // a thousand rounds a second
+'''
+lesson = "part-of-the-time"
 manner = "time"
 see = ["how-fade", "servo", "motor"]
 
@@ -528,7 +539,7 @@ see = ["pwm", "regulator", "common-ground"]
 [[note]]
 id = "motor"
 title = "Driving a motor"
-ask = "motor|dc motor|h bridge|l298|l293|tb6612|motor driver|reverse a motor|motor direction|motor speed"
+ask = "motor|dc motor|h bridge|l298|l293|tb6612|motor driver|reverse a motor|motor direction|motor speed|run a motor forward and backward|make a motor go both ways|change the direction of a motor"
 points = [
     "How do I drive a DC motor?",
     "How do I make a motor turn both ways?",
@@ -536,7 +547,15 @@ points = [
     "How do I control a motor's speed?",
     "What is an H-bridge for?",
 ]
-say = "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both: two pins set the direction, and PWM on a third sets the speed. To reverse the motor, change the two over: the one that was high goes low, and the other high. The motor gets its own supply through the driver, with the grounds joined."
+say = "A motor needs more current than a pin has, and it needs to turn both ways. An H-bridge driver does both: its two inputs set the direction, and PWM on them the speed. With the Liyab libraries a Motor is made from those two pins and told a speed from minus 100 to 100: below zero it turns the other way. If it is always the wrong way, change the two pins over. The motor gets its own supply through the driver, with the grounds joined."
+more = '''
+let mut motor = Motor::new(PIN_A, PIN_B);  // IN1 and IN2 of the driver
+motor.speed(60);   // ahead, a little more than half
+wait_ms(2000);
+motor.speed(-60);  // the other way
+wait_ms(2000);
+motor.stop();
+'''
 lesson = "a-dc-motor"
 manner = "wire"
 see = ["pwm", "output-current", "flyback", "stepper"]
@@ -663,7 +682,7 @@ see = ["millis-pattern", "pwm", "clock"]
 [[note]]
 id = "millis-pattern"
 title = "Doing two things without waiting"
-ask = "millis|milsec|microsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every|without using delay|without the delay function|replace delay|avoid delay|countdown timer without delay|timer without blocking|run code every few seconds without stopping"
+ask = "millis|milsec|microsec|micsec|blink without delay|non blocking delay|do two things|multitask without delay|elapsed time|timing without delay|every n milliseconds|while waiting|every so often|Every|without using delay|without the delay function|replace delay|avoid delay|countdown timer without delay|timer without blocking|run code every few seconds without stopping|blink and read a button at the same time|read the button while the led blinks|blink without missing the button|button does not work while it blinks|check a button while blinking"
 points = [
     "How do I do two things at once without delay?",
     "How do I blink an LED without delay?",
@@ -728,7 +747,7 @@ see = ["timers", "sleep"]
 [[note]]
 id = "sleep"
 title = "Sleep and saving power"
-ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|microamps|put the board into deep sleep|go to sleep to save battery"
+ask = "sleep|deep sleep|low power|battery life|power saving|wake up|save battery|microamps|put the board into deep sleep|go to sleep to save battery|wake up when a button is pressed|sleep for 10 minutes"
 points = [
     "How do I save power on a microcontroller?",
     "Does a chip that waits in a loop use power?",
@@ -802,7 +821,14 @@ points = [
     "Why do I see strange characters on serial?",
     "Does UART need a clock wire?",
 ]
-say = "A UART sends bytes one bit after another on one wire, with no clock wire: both ends agree on the speed beforehand, the baud rate. TX of one side goes to RX of the other, and the grounds are joined. Strange letters on the screen nearly always mean the two speeds differ."
+say = "A UART sends bytes one bit after another on one wire, with no clock wire: both ends agree on the speed beforehand, the baud rate. TX of one side goes to RX of the other, and the grounds are joined. With the Liyab libraries the board makes such a port from two pins and the baud rate. Then you print to it, and ask it for the lines it heard. Strange letters nearly always mean that the two speeds differ."
+more = '''
+let mut module = board.serial(RX, TX, 9600);
+module.println("AT");
+if let Some(line) = module.heard() {
+    println!("it says {}", line);
+}
+'''
 lesson = "uart"
 manner = "wire"
 see = ["serial", "usb", "common-ground"]
@@ -810,15 +836,16 @@ see = ["serial", "usb", "common-ground"]
 [[note]]
 id = "serial"
 title = "The serial monitor"
-ask = "serial monitor|monitor|see output|print to computer|where does println go|nothing in serial monitor|serial empty|com port output|open the serial monitor"
+ask = "serial monitor|monitor|see output|print to computer|where does println go|nothing in serial monitor|serial empty|com port output|open the serial monitor|what happens to the serial monitor when the computer is not there"
 points = [
     "How do I print to the serial monitor?",
     "What is the serial monitor for?",
     "Why does nothing show in the serial monitor?",
     "How do I print a value to debug my program?",
     "How do I open the serial monitor?",
+    "What happens to the lines when no computer listens?",
 ]
-say = "println! sends a line of text from the chip to the computer over the USB cable, and the Serial tab under the editor shows it. It is the first tool for finding a mistake: print the value you are unsure of. If nothing comes, check that the port at the top is this board's and that no other program has it open."
+say = "println! sends a line of text from the chip to the computer over the USB cable, and the Serial tab under the editor shows it. It is the first tool for finding a mistake: print the value you are unsure of. If nothing comes, check that the port at the top is this board's and that no other program has it open. With no computer there the board runs on all the same, and the lines are lost: nothing keeps them for later."
 more = '''
 println!("reading = {}", reading);
 '''
@@ -1104,7 +1131,7 @@ source = "Raspberry Pi, RP2040 Datasheet; Raspberry Pi Pico Datasheet"
 [[note]]
 id = "upload"
 title = "Upload and Verify"
-ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board|verify my code|upload my code|upload it|how do i run it|run it|how do i put the sketch on the board|get my code onto the board|how does the code get into the chip|transfer the program to the esp32|paano mag upload ng code sa board"
+ask = "verify|upload|flash|flashing|put program on board|difference between verify and upload|how to upload|compile|build my program|build the sketch|send to the board|run my code on the board|run my program on the board|put my code on the board|verify my code|upload my code|upload it|how do i run it|run it|how do i put the sketch on the board|get my code onto the board|how does the code get into the chip|transfer the program to the esp32|paano mag upload ng code sa board|save the code to the board|store the program on the chip|write my program into the board"
 points = [
     "What does Upload do?",
     "Why does my program build but not work on the board?",
@@ -1268,15 +1295,16 @@ see = ["upload", "crates"]
 [[note]]
 id = "ports"
 title = "Ports"
-ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognized|not recognized|computer does not see the board|no board shows|board not showing up|board does not show up|board is not in the list"
+ask = "port|com port|which port|no port|port not found|port busy|access denied|device manager|tty|select port|board not detected|board is not detected|board not found|not recognized|not recognized|computer does not see the board|no board shows|board not showing up|board does not show up|board is not in the list|it sees the port but the upload failed|the port is there but upload fails"
 points = [
     "What is a COM port?",
     "Why is the port busy when I upload?",
     "Why does no port show up?",
     "Which port is my board on?",
     "Why is my board not showing up in the list?",
+    "Why does the upload fail although the port is there?",
 ]
-say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. If your board is not there, try another cable first, for many carry power and no data, and then another USB socket. Then hold BOOT while you plug it in: a Pico shows up as a drive then, and not as a port. Only one program can hold a port at a time: if an upload or the monitor is refused, another monitor or a second window has it."
+say = "A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the top and says what is on each. If your board is not there, try another cable, for many carry power and no data, then another socket, and then hold BOOT while you plug it in: a Pico shows up as a drive then. If the port is there and the upload is refused, another monitor or window holds it. If the board does not answer, hold BOOT while the upload begins."
 lesson = "the-bar-at-the-top"
 manner = "tool"
 see = ["usb", "serial", "upload"]

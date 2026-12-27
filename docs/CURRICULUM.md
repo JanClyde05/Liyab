@@ -3,7 +3,7 @@
 Written by `liyab-check curriculum` from `crates/liyab-core/lessons/`. Do not edit it by hand: change
 `shelves.toml` or a lesson file and run the tool again.
 
-**405 lessons are written. 405 are planned in all.** Written means authored, not hardware-tested or fully narrated.
+**407 lessons are written. 407 are planned in all.** Written means authored, not hardware-tested or fully narrated.
 A workshop includes a worked case, quiz, feedback and practice. Its optional model is a small calculation,
 not an implementation of a peripheral. See the verification report for separate build and audio evidence.
 
@@ -13,7 +13,7 @@ Where the order and the subjects come from is in `docs/RESEARCH.md`, section 10.
 |---|---|---|
 | Start here | 10 | 0 |
 | The window, part by part | 22 | 0 |
-| The Liyab libraries | 18 | 0 |
+| The Liyab libraries | 20 | 0 |
 | Rust from nothing, on a chip | 35 | 0 |
 | How a microcontroller works | 30 | 0 |
 | Pins, buses and parts, one by one | 71 | 0 |
@@ -68,7 +68,7 @@ A lesson for every part of Liyab: what it is for, where it is, and the key that 
 
 ## The Liyab libraries
 
-The short words that come with Liyab, one library at a time: the board, the light, the button, pins, time, the bus and the twenty five parts. Then what is under them, and how to write one.
+The short words that come with Liyab, one library at a time: the board, the light, the button, pins, time, the bus and the twenty seven parts. Then what is under them, and how to write one.
 
 - **One line at the top** (5 min, lesson). What the Liyab libraries are, the one line that brings them into a sketch, and where to find every one of them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: bringing paths into scope with use.*
 - **The board: start it once** (5 min, lesson). Board::start, what it hands over, why it is called once, and the names of the pins that are the same on every board. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Embedded Rust Book: singletons.*
@@ -80,11 +80,13 @@ The short words that come with Liyab, one library at a time: the board, the ligh
 - **A sensor in three lines** (7 min, lesson). A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. *Draws on: Aosong DHT22 data sheet; crates/liyab-core/kit/src/parts.rs.*
 - **Many parts on one bus** (7 min, lesson). The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. *Draws on: NXP UM10204, the I2C-bus specification; crates/liyab-core/kit/src/soft_i2c.rs.*
 - **The sensors: make it, read it, check it** (8 min, lesson). The sixteen sensor libraries read the same way. Read temperature and current, then check the other sensors on their cards. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Aosong: DHT22 data sheet; Texas Instruments: INA219 data sheet, registers 01 and 02; docs/SENSORS.md.*
-- **Displays, sound and motion** (6 min, lesson). The nine libraries that make something happen: screens, a buzzer, a servo, a stepper and more pins, and the one rule about power. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Tower Pro: SG90 data sheet; Solomon Systech: SSD1306 data sheet; docs/SENSORS.md.*
+- **Displays, sound and motion** (6 min, lesson). The ten libraries that make something happen: screens, a buzzer, a servo, motors and more pins, and the one rule about power. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; Tower Pro: SG90 data sheet; Solomon Systech: SSD1306 data sheet; docs/SENSORS.md.*
 - **What the kit does for you, and what it costs** (6 min, lesson). The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. *Draws on: crates/liyab-core/kit/src/lib.rs; crates/liyab-core/src/project.rs.*
 - **A part of your own** (6 min, lesson). A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: the language reference; docs/research/11-teaching-a-hardware-library.md; The Rust Programming Language: structs and method syntax; The Embedded Rust Book: design patterns for drivers.*
 - **Two things at once: Every** (6 min, lesson). A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. *Draws on: Arduino: Blink Without Delay; The Embedded Rust Book: Concurrency; The Liyab libraries: lib.rs, Every.*
 - **The board listens: heard** (6 min, lesson). What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. *Draws on: Arduino: Serial.available, Serial.readStringUntil and Serial.parseInt; The Liyab libraries: lib.rs, heard and Line; Run on a real RP2040-Zero and on a real ESP32-C3 Super Mini on 14 December 2026.*
+- **Part of the time: Pwm** (6 min, lesson). A pin that the chip switches on and off by itself, a thousand times a second. How bright a light is and how fast a motor turns, in one word each. *Draws on: The Liyab kit: lib.rs and parts.rs, written beside every sketch; Arduino: analogWrite; Raspberry Pi: RP2040 data sheet, PWM; Espressif: ESP32-C3 technical reference manual, LED PWM controller.*
+- **A part that talks: Serial** (7 min, lesson). GPS, Bluetooth and GSM modules talk over two wires, whenever they want to. How a sketch hears them a line at a time, and tells them things. *Draws on: The Liyab kit: serial.rs and parts.rs, written beside every sketch; Arduino: SoftwareSerial, and Serial1 of the boards with several ports; u-blox: NEO-6 receiver description, NMEA protocol; Raspberry Pi: RP2040 data sheet, UART.*
 - **The sound of a buzzer: notes, tunes and silence** (5 min, workshop with Rust model). A passive buzzer needs a changing signal. Frequency sets the pitch and duration sets how long it lasts. An active buzzer already has an oscillator. *Draws on: Liyab kit: crates/liyab-core/kit/src/parts.rs and docs/LIBRARIES.md.*
 - **Numbers on a display: four digits and a square of lights** (5 min, workshop with Rust model). A segmented digit selects strokes. A matrix selects dots. The same byte can mean a number, a pattern of strokes, or one row of an image. *Draws on: Liyab kit: crates/liyab-core/kit/src/parts.rs and docs/LIBRARIES.md; https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf.*
 - **Weight, current and the finer converter** (5 min, workshop with Rust model). A load cell needs a zero and a reference mass. A current sensor needs the shunt value. A voltage converter needs its selected range. *Draws on: Liyab kit: crates/liyab-core/kit/src/parts.rs and docs/LIBRARIES.md; https://www.ti.com/lit/ds/symlink/ina219.pdf; https://www.ti.com/lit/ds/symlink/ads1115.pdf.*

@@ -248,15 +248,16 @@ see = ["arduino-words", "entry", "liyab-libraries"]
 [[note]]
 id = "arduino-words"
 title = "Arduino words and their Liyab words"
-ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of|serial.println in rust|serial print equivalent|pinmode in rust|digitalwrite in rust|arduino commands in rust|what is pinmode in rust|can i use the same words as arduino"
+ask = "digitalWrite|digitalRead|pinMode|arduino delay|analogRead|analogWrite|Serial.println|Serial.begin|millis arduino|equivalent of|in rust instead of|serial.println in rust|serial print equivalent|pinmode in rust|digitalwrite in rust|arduino commands in rust|what is pinmode in rust|can i use the same words as arduino|serial1 in rust|software serial in rust"
 points = [
     "What is digitalWrite in Liyab?",
     "What replaces delay and millis in Liyab?",
     "What is analogRead in Liyab?",
     "How do I write Serial.println in Rust?",
+    "What is analogWrite in Liyab?",
 ]
 subject = ["digitalwrite", "digitalread", "pinmode", "analogread", "analogwrite", "millis", "delay", "serial", "println", "arduino", "begin"]
-say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is milsec, short for milliseconds. analogRead is an analog pin asked for its millivolts. Serial.println is println!, with no begin and no baud rate to set."
+say = "pinMode and digitalWrite become one pin taken from the board and told high or low. digitalRead is is_high. delay is wait_ms, and millis is milsec, short for milliseconds. analogRead is an analog pin asked for its millivolts, and analogWrite a pin made with pwm and told a percent. Serial.println is println!, with no begin and no baud rate to set. A second serial port, for a module, is made by the board from two pins."
 more = '''
 let mut pin = board.output(PIN_A);     // pinMode(A, OUTPUT)
 pin.high();                            // digitalWrite(A, HIGH)
@@ -266,7 +267,10 @@ wait_ms(500);                          // delay(500)
 let now = milsec();                    // millis()
 let mut knob = board.analog(ANALOG);
 let millivolts = knob.milVolts();      // analogRead, in millivolts
+let mut lamp = board.pwm(PIN_C);
+lamp.percent(50);                      // analogWrite(C, 128)
 println!("{}", millivolts);            // Serial.println(millivolts)
+let mut gps = board.serial(RX, TX, 9600);  // Serial1.begin(9600)
 '''
 lesson = "pins-by-number"
 manner = "code"

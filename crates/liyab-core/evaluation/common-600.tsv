@@ -264,7 +264,7 @@
 30	led is too bright	led-brightness
 30	how to see ram usage	memory-left
 30	digitalWrite equivalent	rule:rust-digitalwrite,arduino-words
-30	how check voltage on pin	how-read-knob,adc,pin-high-nothing
+30	how check voltage on pin	how-read-knob,adc,pin-high-nothing,rule:wish-reading
 30	help with i2c error	i2c-stuck,i2c-wiring,i2c-scan
 29	why my code wont upload to the board	upload-fails
 29	what are sda and scl pins	rule:pin-for-this
@@ -398,7 +398,7 @@
 23	paano mag save ng wifi password	wifi-credentials
 23	logic analyzer needed	see-signals,oscilloscope,debug-on-board
 23	Where do I put the resistor	led
-23	Is my board connected?	board-broken
+23	Is my board connected?	ports,board-broken
 23	what is library in this	crates
 23	how i add a library for the screen	add-library
 23	too much power	brownout,current-total,regulator
@@ -496,7 +496,7 @@
 20	embedded hal traits	traits-or-hal
 20	Is STM32 better than ESP32	stm32-first
 20	paano mag-debounce ng button	rule:coach-press
-20	How to show the temp in the plotter	plotter
+20	How to show the temp in the plotter	plotter,rule:wish-reading
 20	What is this buttons for	window-tour
 20	how to read the config file	settings-file
 20	What is rust ownership	ownership
@@ -508,7 +508,7 @@
 20	Is Pico W better than normal Pico for my first project?	pico-w
 20	where is the memory address	memory-x-numbers
 20	Help the code says expected semicolon	semicolon
-20	Make it graph the temp	plotter
+20	Make it graph the temp	plotter,rule:wish-reading
 20	where is the stack trace	backtrace
 20	why i need resistor for button	pull-up
 20	how to search crates	find-library

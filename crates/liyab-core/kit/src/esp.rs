@@ -8,8 +8,14 @@ use esp_hal::analog::adc::{Adc, AdcCalLine, AdcConfig, AdcPin, Attenuation};
 use esp_hal::clock::CpuClock;
 use esp_hal::delay::Delay;
 use esp_hal::gpio::{AnyPin, DriveMode, Flex, InputConfig, Level, OutputConfig, Pull};
-use esp_hal::peripherals::ADC1;
-use esp_hal::time::Instant;
+use esp_hal::ledc::channel::{self, ChannelHW, ChannelIFace};
+use esp_hal::ledc::timer::{self, TimerIFace};
+use esp_hal::ledc::{LSGlobalClkSource, Ledc, LowSpeed};
+#[cfg(any(feature = "esp32", feature = "esp32s3"))]
+use esp_hal::peripherals::UART2;
+use esp_hal::peripherals::{ADC1, LEDC, UART1};
+use esp_hal::time::{Instant, Rate};
+use esp_hal::uart::{Config as SerialConfig, RxConfig, Uart, UartInterrupt, UartRx, UartTx};
 
 pub use esp_hal::main as entry;
 
@@ -119,6 +125,11 @@ pub fn typed() -> Option<u8> {
     None
 }
 
+/// Starts the program again.
+pub fn restart() -> ! {
+    esp_hal::system::software_reset()
+}
+
 /// No board of this family has its button anywhere but on a pin.
 pub fn board_button() -> bool {
     false
@@ -176,6 +187,270 @@ impl RawPin {
 
     pub fn get(&self) -> bool {
         self.flex.is_high()
+    }
+}
+
+/// How slow and how fast a pin can beat.
+pub const PWM_SLOWEST: u32 = 10;
+pub const PWM_FASTEST: u32 = 40_000;
+
+/// The part of the chip that beats (LEDC) has four clocks, and this many pins can follow
+/// them.
+#[cfg(any(feature = "esp32c3", feature = "esp32c6"))]
+const BEATING_PINS: usize = 6;
+#[cfg(any(feature = "esp32", feature = "esp32s2", feature = "esp32s3"))]
+const BEATING_PINS: usize = 8;
+/// What drives its clocks, in hertz.
+const LEDC_HERTZ: u32 = 80_000_000;
+
+/// Which clock each pin that beats follows, and how fast each clock goes. A clock that goes
+/// at the right pace is shared, so that many pins can beat alike.
+#[derive(Clone, Copy)]
+struct Beats {
+    follows: [Option<usize>; BEATING_PINS],
+    pace: [u32; 4],
+}
+
+static BEATS: critical_section::Mutex<core::cell::Cell<Beats>> = critical_section::Mutex::new(
+    core::cell::Cell::new(Beats { follows: [None; BEATING_PINS], pace: [0; 4] }),
+);
+
+impl Beats {
+    /// A clock for this pace: one that has it already, or else one that nobody follows.
+    fn clock_for(&self, hertz: u32) -> Option<usize> {
+        let followed = |clock: &usize| self.follows.contains(&Some(*clock));
+        (0..4)
+            .find(|clock| followed(clock) && self.pace[*clock] == hertz)
+            .or_else(|| (0..4).find(|clock| !followed(clock)))
+    }
+}
+
+/// How finely a beat is cut: up to 8192 parts, and fewer where the beat is too short.
+fn beat_bits(hertz: u32) -> u32 {
+    (LEDC_HERTZ / hertz).ilog2().min(13)
+}
+
+/// One of the four clocks, for a pin that is to follow it. Its pace is set beforehand.
+struct Clock(timer::Number);
+
+static CLOCKS: [Clock; 4] = [
+    Clock(timer::Number::Timer0),
+    Clock(timer::Number::Timer1),
+    Clock(timer::Number::Timer2),
+    Clock(timer::Number::Timer3),
+];
+
+impl TimerIFace<LowSpeed> for Clock {
+    fn freq(&self) -> Option<Rate> {
+        None
+    }
+
+    fn configure(&mut self, _: timer::config::Config<timer::LSClockSource>) -> Result<(), timer::Error> {
+        Ok(())
+    }
+
+    fn is_configured(&self) -> bool {
+        true
+    }
+
+    fn duty(&self) -> Option<timer::config::Duty> {
+        Some(timer::config::Duty::Duty13Bit)
+    }
+
+    fn number(&self) -> timer::Number {
+        self.0
+    }
+
+    fn frequency(&self) -> u32 {
+        0
+    }
+}
+
+/// A pin that beats: one of the channels of LEDC.
+pub struct RawPwm {
+    place: usize,
+    bits: u32,
+    channel: channel::Channel<'static, LowSpeed>,
+}
+
+impl RawPwm {
+    pub fn take(number: u8, hertz: u32) -> Result<RawPwm, &'static str> {
+        // The pins of the classic ESP32 from 34 on have nothing in them that drives a wire.
+        #[cfg(feature = "esp32")]
+        if number >= 34 {
+            return Err("it can only listen");
+        }
+        let place = critical_section::with(|cs| BEATS.borrow(cs).get().follows.iter().position(Option::is_none))
+            .ok_or("as many pins as this chip can beat are beating already")?;
+        let which = [
+            channel::Number::Channel0,
+            channel::Number::Channel1,
+            channel::Number::Channel2,
+            channel::Number::Channel3,
+            channel::Number::Channel4,
+            channel::Number::Channel5,
+            #[cfg(any(feature = "esp32", feature = "esp32s2", feature = "esp32s3"))]
+            channel::Number::Channel6,
+            #[cfg(any(feature = "esp32", feature = "esp32s2", feature = "esp32s3"))]
+            channel::Number::Channel7,
+        ][place];
+        // The board hands each pin out once, so nothing else holds this one.
+        let mut ledc = Ledc::new(unsafe { LEDC::steal() });
+        ledc.set_global_slow_clock(LSGlobalClkSource::APBClk);
+        let channel = ledc.channel::<LowSpeed>(which, unsafe { AnyPin::steal(number) });
+        let mut pwm = RawPwm { place, bits: 0, channel };
+        if !pwm.follow(hertz) {
+            return Err("pins of this chip can beat at four paces, and four others are in use");
+        }
+        Ok(pwm)
+    }
+
+    /// Follows a clock that goes at this pace. False if there is none left for it.
+    fn follow(&mut self, hertz: u32) -> bool {
+        let clock = critical_section::with(|cs| {
+            let mut beats = BEATS.borrow(cs).get();
+            beats.follows[self.place] = None;
+            let clock = beats.clock_for(hertz)?;
+            beats.follows[self.place] = Some(clock);
+            beats.pace[clock] = hertz;
+            BEATS.borrow(cs).set(beats);
+            Some(clock)
+        });
+        let Some(clock) = clock else {
+            return false;
+        };
+        self.bits = beat_bits(hertz);
+        let mut pace = timer::Timer::<LowSpeed>::new(LEDC::regs(), CLOCKS[clock].0);
+        let set = pace.configure(timer::config::Config {
+            duty: timer::config::Duty::try_from(self.bits).unwrap_or(timer::config::Duty::Duty10Bit),
+            clock_source: timer::LSClockSource::APBClk,
+            frequency: Rate::from_hz(hertz),
+        });
+        let joined = self.channel.configure(channel::config::Config {
+            timer: &CLOCKS[clock],
+            duty_pct: 0,
+            drive_mode: DriveMode::PushPull,
+        });
+        set.is_ok() && joined.is_ok()
+    }
+
+    pub fn beats(&mut self, hertz: u32) {
+        if !self.follow(hertz) {
+            panic!("Pins of this chip can beat at four paces, and four others are in use.");
+        }
+    }
+
+    /// How many times a second it beats.
+    pub fn hertz(&self) -> u32 {
+        let beats = critical_section::with(|cs| BEATS.borrow(cs).get());
+        beats.follows[self.place].map_or(PWM_SLOWEST, |clock| beats.pace[clock])
+    }
+
+    pub fn on_for(&mut self, part: u32, of: u32) {
+        let whole = 1_u64 << self.bits;
+        self.channel.set_duty_hw((whole * u64::from(part) / u64::from(of)) as u32);
+    }
+}
+
+/// How many serial ports there are for parts. The first of the chip, UART0, is left to the
+/// computer.
+#[cfg(any(feature = "esp32", feature = "esp32s3"))]
+pub const SERIAL_PORTS: usize = 2;
+#[cfg(any(feature = "esp32c3", feature = "esp32c6", feature = "esp32s2"))]
+pub const SERIAL_PORTS: usize = 1;
+
+/// The halves that listen, for the interrupts. A port that nobody asked for is not here.
+static LISTENING: [critical_section::Mutex<core::cell::RefCell<Option<UartRx<'static, Blocking>>>>;
+    SERIAL_PORTS] = [const { critical_section::Mutex::new(core::cell::RefCell::new(None)) }; SERIAL_PORTS];
+
+/// Hands on what came in at a port, for the sketch to ask for.
+fn take_in(place: usize) {
+    critical_section::with(|held| {
+        if let Some(port) = LISTENING[place].borrow(held).borrow_mut().as_mut() {
+            let mut some = [0u8; 32];
+            // A letter that was spoiled on the way is an error once, and what follows it is
+            // read all the same.
+            for _ in 0..16 {
+                match port.read_buffered(&mut some) {
+                    Ok(0) => break,
+                    Ok(count) => some[..count].iter().for_each(|byte| crate::serial::came(place, *byte)),
+                    Err(_) => {}
+                }
+            }
+        }
+    });
+}
+
+#[esp_hal::handler]
+fn first_port_heard() {
+    take_in(0);
+    UART1::regs().int_clr().write(|bits| {
+        bits.rxfifo_full().clear_bit_by_one();
+        bits.rxfifo_tout().clear_bit_by_one()
+    });
+}
+
+#[cfg(any(feature = "esp32", feature = "esp32s3"))]
+#[esp_hal::handler]
+fn second_port_heard() {
+    take_in(1);
+    UART2::regs().int_clr().write(|bits| {
+        bits.rxfifo_full().clear_bit_by_one();
+        bits.rxfifo_tout().clear_bit_by_one()
+    });
+}
+
+/// A serial port of the chip, on any two pins.
+pub struct RawSerial {
+    sends: UartTx<'static, Blocking>,
+}
+
+impl RawSerial {
+    /// The port, and its place among those of the kit.
+    pub fn take(rx: u8, tx: u8, baud: u32) -> Result<(RawSerial, usize), &'static str> {
+        #[cfg(feature = "esp32")]
+        if tx >= 34 {
+            return Err("the second one can only listen");
+        }
+        let place = critical_section::with(|cs| {
+            LISTENING.iter().position(|port| port.borrow(cs).borrow().is_none())
+        })
+        .ok_or("every serial port this chip has for parts is in use")?;
+        // It says that something came after 32 bytes, or when the part pauses.
+        let config = SerialConfig::default()
+            .with_baudrate(baud)
+            .with_rx(RxConfig::default().with_fifo_full_threshold(32));
+        // The board hands each pin out once, and a port is taken here only.
+        let port = match place {
+            0 => Uart::new(unsafe { UART1::steal() }, config),
+            #[cfg(any(feature = "esp32", feature = "esp32s3"))]
+            _ => Uart::new(unsafe { UART2::steal() }, config),
+            #[cfg(any(feature = "esp32c3", feature = "esp32c6", feature = "esp32s2"))]
+            _ => return Err("every serial port this chip has for parts is in use"),
+        };
+        let mut port = port
+            .map_err(|_| "the chip cannot send at that baud rate")?
+            .with_rx(unsafe { AnyPin::steal(rx) })
+            .with_tx(unsafe { AnyPin::steal(tx) });
+        port.set_interrupt_handler(match place {
+            #[cfg(any(feature = "esp32", feature = "esp32s3"))]
+            1 => second_port_heard,
+            _ => first_port_heard,
+        });
+        port.listen(UartInterrupt::RxFifoFull | UartInterrupt::RxTimeout);
+        let (listens, sends) = port.split();
+        critical_section::with(|cs| LISTENING[place].borrow(cs).replace(Some(listens)));
+        Ok((RawSerial { sends }, place))
+    }
+
+    pub fn send(&mut self, bytes: &[u8]) {
+        let mut left = bytes;
+        while !left.is_empty() {
+            match self.sends.write(left) {
+                Ok(count) => left = &left[count..],
+                Err(_) => break,
+            }
+        }
     }
 }
 
