@@ -962,7 +962,7 @@ everywhere."
 - **A sum is worked out.** "3.3 V / 10 mA", "0x1F in decimal", "how many ms in 2 minutes", and "7 / 2" with the word that in a program
   it is 3 (`tutor/sums.rs`). Only what is a sum and nothing else.
 - **The compiler's own line is known without its number,** for whoever copies an error and leaves the number out
-  (`explain::code_of`, held against what the compiler wrote for 1,658 wrong sketches).
+  (`explain::code_of`, held against what the compiler wrote for 1,738 wrong sketches).
 
 ## She reads a note with the question, and looks at the board (25 December)
 
@@ -1009,6 +1009,7 @@ chip. Those stand in tables, and a rule finds the row. The rules are asked in th
 | a word of another language, a form of Rust | "digitalWrite in Rust" | `syntax.rs` | `answers/syntax.toml` |
 | a pin of the board that is chosen | "what is pin 5" | `pins.rs` | `boards.rs` |
 | a small program with the values out of the question | "blink every 200 ms, five times" | `coach.rs`, `requests.rs` | itself |
+| a wish: when this happens, do that | "beep when somebody comes near" | `wishes.rs`, `follows.rs`, `counts.rs` | `answers/wishes.toml` |
 | everything else | "why does my sensor jump" | `decide.rs`: the signs and the judge | `answers/*.toml` |
 
 - **A rule takes a question only when every word of it belongs to that rule.** "My board will not flash" has a word for the memory in it and asks for
@@ -1024,6 +1025,33 @@ chip. Those stand in tables, and a rule finds the row. The rules are asked in th
   holds her against it.
 - **Everything that can be built is built:** 358 programs in notes, cards and projects, for an ESP32-C3 without a warning when this was written
   (`docs/TESTS.md` says for which other boards).
+
+## She puts a small program together (27 December)
+
+"Turn on the pump for 10 seconds when the soil is dry." There are 36 things that set something off, 25 that can be read and shown, and as many
+to be switched, sounded and moved: nobody can write a note for every pair. So each piece stands once in `answers/wishes.toml`, with its words, its
+lines and its wires, and `tutor/wishes.rs` takes a wish apart and puts its program together ([study 34](research/34-when-this-happens-do-that.md)).
+
+- **Every word has to be known.** One word more, and it is another wish: then the notes that come near are shown as before. A word with two
+  meanings sends it on as well ("flash the memory", "a ring of lights", "a current sensor").
+- **A moment, a state and a level want different loops.** What is done at a press is done once. What goes with an open door ends when it is
+  shut. "Dark" and "hot" need two limits, a little apart, or a light at dusk flickers.
+- **What follows something, and what is counted,** have files of their own: a knob sets how bright a light is (`wishes/follows.rs`), "count the
+  people that walk past and show it on the OLED" (`wishes/counts.rs`).
+- **A pin that is named is kept,** beside the part it was named with (`wishes/pinned.rs`). Where the board cannot do it she says so and takes the
+  pin of the examples. A board that is named is the one that is meant.
+- **What was not said and has to be something stands under the program:** which number is "dark", how long a flash is, that the relay switches at
+  a high pin. Each is a value in the program with a name, so that it can be changed.
+- **The program comes before a note that is only near.** A note that names this very wish as its own question says the same in better words, and
+  is heard. Any other note stands first below the program.
+- **It goes into the sketch that is open.** A program with a loop of its own is taken apart: what makes the parts goes before the loop, and what
+  is done goes into the loop that is there (`slips/put_in.rs`). At first it stood there as a second loop, and Liyab warned of its own answer.
+- **A light that blinks is not asked about** (`coach/lights.rs`). "Blink every second" says all that matters, and what was taken for granted
+  stands beside the program.
+- **They are built, and have not been run with the parts.** `liyab-check recipes` builds 688 of them for each of ten boards without a warning.
+  Every wish cannot be built: there it is each cause with one deed of every kind, each reading at each place, and each input with each output.
+- **What she leaves:** two causes at once ("dark and somebody is near"), a number that is kept over a restart, a picture on the OLED, a strip of
+  lights. These go to the notes.
 
 ## The serial monitor holds still (25 December)
 

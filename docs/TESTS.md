@@ -11,6 +11,34 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Round 23: when this happens, do that, 27 December 2026
+
+What changed in the program, in one commit (`eccf4f9`): a wish such as "turn on the pump for 10 seconds when the soil is dry" gets a small program that is put together from checked pieces; it comes before a
+note that is only near, and it is taken apart when it goes into a sketch that has a loop already; a light that blinks is not asked about any more; the libraries have words for a pin that is on part of the time,
+for a motor on a driver, for a part that talks on a serial port and for a GPS; 33 notes more, 927 in all; two lessons more, 407 in all; 83 wrong sketches more. How it was made and measured is in
+[study 34](research/34-when-this-happens-do-that.md). Still not a release: the long verification is owed.
+
+- **Tests:** 593 of the core, 39 of the libraries and 74 of the verifier, all of them.
+- **1,090 programs were built for each of ten boards,** without a warning: 688 that she puts together (each cause with one deed of every kind, each reading at every place) and the 402 of the notes, the parts, the
+  projects and the words. None has been run with the parts.
+- **The old contracts of Rounds 2 to 13:** all pass, after three that had failed unseen were mended: a press that is said first, "now change only", and a raw code of the ADC that had got a kitchen scale.
+- **Sums:** 180 of 180 drawn ones are right.
+- **The 600 commonest questions:** all of them as before or better; four new right answers were read and taken into the guard. **The fourth sealed set,** which is open now, as a guard: 702 of the 714 answers with the highest mark are
+  unchanged, 8 have another answer and 4 are asked back.
+- **The sealed wishes,** 388 of twelve other people, asked once after the program was frozen, and all 282 replies read without the name of the program:
+
+  | Of 388 wishes | Round 22 | Round 23 |
+  |---|---|---|
+  | something is said at once | 33.0 % | **58.3 %** (53.5 to 62.8) |
+  | of these, the whole wish | 48.4 % | **74.8 %** (69.5 to 79.7) |
+  | the whole wish at once, of all | 16.0 % | **43.6 %** (38.5 to 48.3) |
+  | programs she puts together: the whole wish | | **110 of 114** |
+
+  60 to 70 at once and 80 to 90 % of them whole had been expected: not met. The reader is the AI assistant that develops Liyab, and no person.
+- **Found by trying it:** every program for a wish had been put into the loop of the student as a second loop, and Liyab then warned of its own answer. "Blink every second" took 1.4 seconds, and a reading "every hour" gave its
+  first number after an hour.
+- **Not run:** the window and firmware stages in one piece, a new package, the tests on a clean Windows.
+
 ## Round 22: the teacher is taught first, and the fourth sealed set, 26 December 2026
 
 What changed in the program, in one commit (`06a0929`): the judge and the net learned from comparisons that are fitted to what was read by hand;

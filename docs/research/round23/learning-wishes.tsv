@@ -1,0 +1,2480 @@
+id	wish	answered_by	title	notes_by_hand
+0	make the onboard led blink slow			how-blink:2
+1	flash the red led every second	a rule	Blinking the light	
+2	turn on all the green lights			how-several-lights:2
+3	cycle colors on the led strip			how-rainbow:2
+4	make the garden light fade out			how-fade:2
+5	dim the porch light to half			pwm:1 how-fade:1 how-knob-dims:1 led-brightness:2
+6	set led brightness to eighty percent	put together	The light at 80 percent	
+7	make the flashing light go faster			how-blink:2
+8	blink the status led twice quickly	a rule	Blinking a number of times	
+9	change the color to cool blue	put together	The light in blue	
+10	pulse the garden light at night			how-blink:1 how-fade:1
+11	fade the leds in and out			how-fade:2
+12	make the light blink every hour	put together	Every hour, the light blinks	
+13	set all leds to warm white			how-color:2 how-rainbow:1 neopixel:1
+14	measure distance and flash red led	put together	When something is nearer than 20 cm, the LED blinks	
+15	detect door opening and sound buzzer	put together	When the door is open, it beeps	
+16	log movement events to serial monitor			serial:1 serial-tools:1 how-motion-light:1
+17	count magnet pulses and show total	put together	How often a magnet is near, in the Serial tab	
+18	check distance then turn on fan	put together	When something is nearer than 20 cm, the fan runs	
+19	pulse led when sensor detects touch	put together	When it is touched, the light blinks	
+20	if door is open send alert			door-sensor:1 phone-message:2
+21	measure proximity and move servo motor			how-distance:1 how-servo-limits:1 how-servo-sweep:1
+22	count motion events during the night			how-motion-light:1
+23	detect magnet and trigger digital output			reed-tilt:2
+24	log distance to screen every second	put together	The distance on the OLED, every second	
+25	trigger motor when touch is sensed	put together	When it is touched, the motor runs	
+26	sound alarm on motion detection nearby	put together	When somebody moves, it beeps	
+27	track door entries and save count			how-count-people:2
+28	make the led blink when i move	put together	When somebody moves, the light blinks	
+29	please count how many times it moved			pin-one-owner:1 ownership:1 copy-clone:1 how-count-people:2
+30	light up the lamp when it get dark	put together	When it is dark, the light goes on	
+31	make a noise when i touch the wire	put together	When it is touched, it beeps	
+32	turn the door lock on for three seconds	put together	The lock goes on for 3 seconds	
+33	open the door when the magnet moves away			door-sensor:1 when-then:1 phone-message:1
+34	blink fast if somebody is close by	put together	When something is nearer than 20 cm, the light blinks	
+35	stop counting when the box is open			how-count-people:1 how-count-presses:1 how-counter:1 wrong-count:1
+36	flash the light when i walk past	put together	When somebody moves, the light blinks	
+37	sound the buzzer when i touch this	put together	When it is touched, it beeps	
+38	keep the door open if i am here			door-sensor:1 when-then:1
+39	count how many people walk in today	put together	How often somebody moves, in the Serial tab	
+40	make it beep when the door shuts	put together	When the door is shut, it beeps	
+41	turn off the light when i leave			when-then:1 how-light-on:1 how-motion-light:2
+42	make the dc motor spin forward fast	put together	The motor at 100 percent	
+43	ikot lang yong servo sa left tapos stop			how-servo-limits:1 robot-turns:1 servo:2
+44	paikot-ikutin mo yong fan sa tamang bilis			how-switch-on:1 languages-of-lia:1 how-fan-when-hot:1 motor-speed:2
+45	please move the stepper motor ten steps			stepper:2
+46	gawa ka code para sa pump na on-off			how-switch-on:2
+47	yung relay magbukas pag mainit na panahon			relay-wiring:1 relay:1 switch-choice:1 pump:1 how-fan-when-hot:2
+48	make the motor slow down after five seconds			how-run-for:1 how-ramp:1 motor-speed:1
+49	i want the servo to turn ninety degrees	put together	The servo at 90 degrees	
+50	turn off the pump after filling the tank	put together	When the water is high, the pump stops	how-switch-on:1 how-water-when-dry:1
+51	dahan-dahan lang yong ikot ng stepper motor			stepper:2
+52	make the fan spin for ten minutes then stop	put together	The fan runs for 10 minutes	
+53	yung relay mag-on tapos mag-off pagkalipas			how-run-for:2 relay-wiring:1
+54	set the motor speed to half power now	put together	The motor at 50 percent	
+55	gawin mong diretso yong galaw ng servo motor			how-servo-sweep:1 how-two-servos:1 servo:1
+56	make the light blink really fast			how-blink:2
+57	write a loop that counts to ten			how-counter:1 for:2
+58	make the motor turn when i push	put together	When the button is pressed, the motor starts or stops	
+59	print the word hello to the screen	put together	A text on the OLED	
+60	if the sensor is high turn on			pir:1
+61	check if the temp is over thirty	put together	When it is hotter than 30 degrees, it tells the computer	
+62	sort my list of numbers from low			sorting:2
+63	tell me if the button was pressed	put together	When the button is pressed, it tells the computer	
+64	run a function every five seconds			ticker:1 how-every:2 millis-pattern:2
+65	stop the loop if x is two			break:2
+66	add one to the count every time			how-counter:2
+67	compare two text strings for match			compare-fails:1 find-replace:1 comparison:2
+68	wait for the motor to reach end			motor-stopped:2
+69	if it is dark turn on led	put together	When it is dark, the light goes on	
+70	make the board connect to my wifi			wifi-lines:2
+71	show me how to host a web page			web-server:2
+72	tell me the code to read weather	put together	The weather in the Serial tab	
+73	get the exact time from internet			set-the-clock:2
+74	send a message from my phone now			phone-message:1 gatt-server:1 how-phone-switches:1
+75	setup mqtt to talk to the server			mqtt-start:2
+76	blink an led when data arrives			millis-pattern:1 how-read-typed:1
+77	show which pins to use for wifi			wifi-lines:1 pin-check:1
+78	print the temperature to the console	put together	The temperature in the Serial tab	
+79	let me control a switch from browser			web-server:2
+80	log the sensor values to a file			serial-tools:2
+81	tell me how to wire the sensor			where-wires-go:2
+82	make a button send an mqtt post			mqtt-start:1 mqtt-crate:1 mqtt:1 mqtt-tls:1
+83	show a chart of the latest readings			readings-to-excel:1 algorithm:1 plotter:2
+84	please read the analog knob value	put together	The knob in the Serial tab	how-knob-sets:1 raw-to-volts:1 how-read-knob:2 adc:2
+85	i want to show joystick x on screen	put together	The joystick on the OLED	
+86	turn the led on when knob is high	put together	When the knob is above 500, the light goes on	
+87	make the joystick move the servo motor	put together	The joystick sets where the servo stands	
+88	can you read the knob and serial print	put together	The knob in the Serial tab	
+89	get value from joystick and set pwm			pwm:1 motor:1 how-knob-dims:1
+90	please map the joystick to led brightness	put together	The joystick sets how bright the light is	
+91	show me the knob reading on plotter	put together	The knob in the plotter	
+92	can you make servo move with knob	put together	The knob sets where the servo stands	
+93	send the joystick position over serial now	put together	The joystick in the Serial tab	numbers-in-serial:1 uart:1
+94	i need to blink led with knob	put together	The knob sets how fast the light blinks	
+95	use joystick to change the color value	put together	The joystick sets the color of the light	
+96	please read my knob and print values	put together	The knob in the Serial tab	
+97	set led to joystick y axis position	put together	The joystick sets how bright the light is	
+98	please write code to read the temp	put together	The temperature in the Serial tab	
+99	can you show humidity on the screen	put together	The humidity on the OLED	
+100	make it check air pressure right now	put together	The weather in the Serial tab	
+101	please tell me the gas level now	put together	The gas level in the Serial tab	analog-sensors:1 sensor-limit:1
+102	show the temperature on a small display	put together	The temperature on the OLED	
+103	warn me if the air gets hot	put together	When it is hotter than 30 degrees, it beeps	
+104	blink a red light when its humid	put together	When the humidity is above 70 %, the LED blinks	
+105	send a message if pressure goes low			how-alarm:0 phone-message:2
+106	please turn the fan on when hot	put together	When it is hotter than 30 degrees, the fan runs	
+107	make the buzzer sound if gas leaks	put together	When there is gas, it beeps	
+108	display all the values at one time			sensor-on-screen:2
+109	switch on the pump when too dry	put together	When the soil is dry, the pump runs	
+110	let me see the air pressure graph	put together	The weather in the plotter	
+111	please save the sensor data for later			data-logger:2
+112	save the sensor count after restart			eeprom:2
+113	write the readings to the memory card			sd-card:2
+114	make a log file for the temp			readings-to-excel:2
+115	keep the last ten readings in memory			how-average:1 how-last-ten:2
+116	update the counter when power comes back			counter-wraps:1 how-counter:1 wrong-count:1 eeprom:2
+117	save the list to a text file			serial-tools:2
+118	please keep the data after the reboot			eeprom:2
+119	store the last ten values in array			arrays:1 array-length:1 how-last-ten:2
+120	save the log to the sd card			data-logger:2
+121	keep the number even after turning off			eeprom:2
+122	write every new reading to the file			readings-to-excel:1 how-print-value:1 data-logger:2
+123	remember the last ten values please			eeprom:1 how-average:2
+124	save the counter in the flash memory			eeprom:2
+125	keep the logs on the memory card			data-logger:2 sd-card:2
+126	blink the led when i push the button	put together	When the button is pressed, the light blinks	
+127	turn on the light if the switch is on	put together	When the switch is on, the light goes on	
+128	make the led blink slow after one press			how-press-speed:2 millis-pattern:1
+129	toggle the relay when i press the button twice	a rule	One detail first	
+130	keep the light on while i hold button	put together	When the button is held, the light goes on	
+131	count how many times i press the button	put together	How often the button is pressed, in the Serial tab	
+132	blink the led five times per press	a rule	Blinking a number of times	
+133	use three buttons to cycle through colors			many-buttons:1
+134	wait for a long press to reset timer			how-long-press:2
+135	change the menu mode with the switch			how-modes:2
+136	only light the lamp if button is held	put together	When the button is held, the light goes on	
+137	show how to wire a single button	a rule	Button: wires and code	
+138	make the buzzer beep when i press button	put together	When the button is pressed, it beeps	
+139	make a menu to select light patterns			how-modes:2
+140	make a loop that prints hello			how-hello:2
+141	please write a function to add two			how-function:2 functions:2
+142	create a list of my friends names			how-list:2 arrays:2
+143	if the temp is hot and sunny			how-temperature:1 temperature:1 how-two-conditions:1
+144	show me how to compare two numbers	a rule	Comparing values	
+145	sort these items by their size please			sorting:2
+146	count how many times led blinked			how-blink-times:1 how-blink:1 how-blink-own:1 how-every:1 how-two-lights:1
+147	make the text turn green now			how-color:1 how-rainbow:1
+148	give me code to check two states			state-machine:2
+149	loop until the button is pushed			how-held:1 how-press-starts:1 millis-pattern:1 how-wait-for-press:2 while:2
+150	write a list of fruit names			how-list:2 arrays:2
+151	function to show if it is night			ldr:1 how-threshold:1 leave-on:1
+152	if i press button a and b			many-buttons:2
+153	sort the list from big to small			sorting:2
+154	please light up one red led			how-light-on:1 how-own-led:2
+155	make the green led stay on			stays-on:2
+156	make the light blink very slow			how-blink:2
+157	turn on three lights at once			how-several-lights:2
+158	make the light go fast then slow			how-knob-sets:1 how-blink:1 how-ramp:1 how-fade:1
+159	show a blue light brightness five			pwm:1 how-color:1 led-brightness:2
+160	make the lights dance in a circle			how-several-lights:1 how-running-light:2
+161	make the lights fade in and out			how-fade:2
+162	flicker like a small candle now			light-flickers:1 motor-upsets:1
+163	make the red light pulse once	put together	The LED blinks once	
+164	change colors to bright yellow	a rule	Check the board	
+165	blink two times every single second	put together	Every second, the light blinks 2 times	
+166	turn on the light at night	put together	When it is dark, the light goes on	
+167	make the led go off after three seconds	put together	The light goes on for 3 seconds	
+168	show me how to write text on my oled display	put together	A text on the OLED	
+169	please help me print the number 42 on the lcd			sensor-on-screen:1 how-screen:2
+170	i need to show large letters on the oled screen			how-big-text:2
+171	can you make a bar graph for the sensor data			how-bar:2
+172	show me how to draw a line across the display			draw-target:2
+173	please print a picture on my oled screen			draw-target:2
+174	i want to show a clock on the lcd	put together	The time on the LCD	
+175	can you make text scroll across the oled			how-scroll-text:2
+176	i need a bar for the battery level			battery-level:1 voltage-divider:1 how-bar-on-screen:2 how-bar:2
+177	please draw a line from corner to corner			draw-target:2
+178	show the number 125 with large letters			how-big-text:2
+179	make the text scroll slowly on the oled			how-scroll-text:2
+180	show me how to make a simple clock	a rule	A project: clock	
+181	please help me display a tiny picture			data-files:0 draw-target:2
+182	read distance from ultrasonic sensor	put together	The distance in the Serial tab	
+183	blink led when motion detected	put together	When somebody moves, the light blinks	
+184	detect magnet with hall sensor	put together	When a magnet is near, it tells the computer	
+185	count how many doors open	put together	How often the door is open, in the Serial tab	
+186	turn on light on touch	put together	When it is touched, the light goes on	
+187	print distance every one second	put together	The distance in the Serial tab, every second	
+188	move servo when button pushed	put together	When the button is pressed, the servo turns	
+189	flash red led for alert			how-blink:2
+190	tell me when door closes	put together	When the door is shut, it tells the computer	
+191	save door counts to memory			flash-wear:1 door-sensor:1 flash-ram:1 eeprom:2
+192	trigger alarm if object near	put together	When something is nearer than 20 cm, it beeps	
+193	wait for touch then beep	put together	When it is touched, it beeps	
+194	read magnet state from pin			reed-tilt:2
+195	turn motor when sensor trips			motor:1 how-switch-on:1
+196	make it sleep until motion trigger			wfi:1 sleep:2
+197	wake up every ten mins to read			attiny-sleep:1 how-every-hour:2 sleep:2
+198	please save power while battery low			sleep:2
+199	keep current low during deep sleep			sleep:2
+200	start again after long time sleep			sleep:2
+201	wake on gpio interrupt from sensor			interrupt-or-async:1 interrupt-write:1 wfi:1 sleep:2
+202	go to sleep and keep ram data			kept-in-sleep:2
+203	restart when battery is nearly empty			brownout:1 reset:1
+204	stay asleep unless button is pressed			sleep:2
+205	wake up and send data then sleep			how-every-hour:1 light-or-deep-sleep:1 wifi-power:1 poll:1 sleep:2
+206	stop power to sensors while idle			pins-asleep:1 sleep:1
+207	enter low power mode after reading			sleep:2
+208	reboot once every hour for safety			how-every-hour:1 millis-pattern:1 reset-from-code:1 how-run-for:1
+209	turn off wifi when not in use			wifi-power:2
+210	make the rtc clock module show time on serial			rtc-steps:2
+211	get the port expander working for eight leds			shift-register:1 how-many-pins:1
+212	read the mpu6050 gyroscope data every ten millis	put together	The tilt in the Serial tab, every 10 ms	sensor-register:1 how-every-hour:1
+213	blink the card reader green light when tag is near			how-blink:1
+214	read temp and humidity using the same i2c bus			bus-for-two:1 async-mutex:1 sensor-address:1 how-temperature:1
+215	send data from esp32 to the pico board			boards-by-wire:2
+216	make the sensors talk to each other on bus			bus-for-two:2 async-mutex:1 sensor-address:1 sensor-nothing:1
+217	give me code to scan all i2c devices now			i2c:1 i2c-scan:2
+218	please show me how to wire the gyro sensor	a rule	MPU6050: wires and code	
+219	setup the two boards so they share data			now-ble-wifi:1 two-boards:1 esp-now:1 boards-by-wire:2
+220	read the rtc time and print it on serial	put together	The time in the Serial tab	
+221	set the port expander pins to high output	a rule	PCF8574: wires and code	how-pin-high:1 shift-register:1 pin-map:1
+222	save the sensor readings to the card reader			sd-card:2
+223	let the two boards talk over uart link			boards-by-wire:2
+224	make a beep with the buzzer			how-beep:2
+225	use a wire for the speaker	a rule	Wiring: Speaker	
+226	play a little tune when pressed	put together	When the button is pressed, it plays a tune	
+227	listen for a sound with microphone			microphone:2
+228	make the buzzer ring very loud			how-beep:1 how-alarm:1 buzzer-stop:1
+229	sound an alarm if noise starts	put together	When it hears a clap, it beeps	
+230	save the tune in the chip			how-beep:1
+231	make the buzzer play three beeps	put together	It beeps 3 times	how-beep:2
+232	use the mic to hear me			sensor-nothing:1 microphone:2
+233	tell the light to flash sound			millis-pattern:1 how-blink:1 how-press-blinks:1 how-sound-light:2
+234	show me how to wire buzzer	a rule	Buzzer: wires and code	
+235	make buzzer sound when I clap	put together	When it hears a clap, it beeps	
+236	help me record a short noise			microphone:1 how-average:1 noise:1
+237	play the sound back from pin			how-beep:1
+238	make the board connect to wifi			wifi-lines:2
+239	create a simple web page server			web-server:2
+240	toggle the led from my phone			web-server:1 how-light-on:1 how-phone-switches:2
+241	send a message to my phone			phone-message:2
+242	make it talk over mqtt now			mqtt-start:2
+243	show me the current weather please	put together	The weather in the Serial tab	
+244	get the time from the internet			set-the-clock:2
+245	blink the led once every second	a rule	Blinking a number of times	
+246	read the button press for me			button-nothing:1 many-buttons:1 button:2 how-own-button:2 how-wait-for-press:2
+247	send sensor data to the server			mqtt:2
+248	make a web page for settings			page-in-program:2
+249	push a message when button pressed			button:1 phone-message:2
+250	update the time on the screen	put together	The time on the OLED	set-the-clock:1 rtc:1 ntp:1
+251	connect to the wifi router please			wifi-lines:2
+252	show text hello on oled screen	put together	A text on the OLED	
+253	scroll my name on the screen			how-scroll-text:2
+254	make a clock on the lcd	put together	The time on the LCD	
+255	show big number ten on screen			how-screen:1 sensor-on-screen:1 which-screen:1 how-big-text:2
+256	draw a line across the display			draw-target:2
+257	make a bar graph for light			how-bar:2
+258	show a picture of a cat			draw-target:2
+259	count up by one every second			how-counter:2
+260	make the numbers bigger on screen			how-big-text:2
+261	show temperature as a gauge bar			how-bar-on-screen:2
+262	display the time on four digits	put together	The time on the four digits	
+263	make letters scroll left on oled			how-scroll-text:2
+264	draw a small box on screen			draw-target:2
+265	show three bars for the sound			how-bar:1 how-bar-on-screen:1
+266	please measure the distance with the sonar and print it	put together	The distance in the Serial tab	
+267	flash the green light when the motion sensor sees someone	put together	When somebody moves, the LED blinks	
+268	count how many times the front door opens today	put together	How often the door is open, in the Serial tab	
+269	tell me when the magnet on the window moves			door-sensor:2
+270	wait for five seconds then turn on the light	put together	After 5 seconds, the light goes on	
+271	send a warning if the box moves ten centimeters			how-distance:1
+272	blink the red led when the touch sensor works	put together	When it is touched, the LED blinks	
+273	keep track of how many people walk by	put together	How often somebody moves, in the Serial tab	
+274	move the small motor to the forty degree mark			servo:2
+275	show the distance on the screen every ten minutes	put together	The distance on the OLED, every 10 minutes	
+276	log the time when the door is left open			door-sensor:1 when-then:1
+277	turn on the fan if the room is hot	put together	When it is hotter than 30 degrees, the fan runs	
+278	send a message when the drawer is opened			phone-message:2 when-then:1
+279	play a sound if the sensor detects movement	put together	When somebody moves, it beeps	
+280	make the serial monitor print hello			
+281	plot the data from the sensor	put together	The sensor in the plotter	
+282	read what i type in console			typed-lines:2
+283	show the incoming serial text here			typed-lines:2 numbers-in-serial:1 how-read-typed:2
+284	draw a graph for my temperature	put together	The temperature in the plotter	
+285	send my typed text to board			typed-lines:2
+286	show a table of serial data			readings-to-excel:1 how-print-value:1 numbers-in-serial:1 plotter:1 serial:1 how-table:2
+287	plot four different sensor values now			plotter:2
+288	clear the serial monitor output screen			serial-tools:2
+289	show commands sent to the controller			serial:1 how-hello:1 typed-lines:1 voice-command:1
+290	i want to see serial bytes			serial:1 typed-lines:1 uart:1 numbers-in-serial:1 usb:1
+291	make the plotter lines red today			plotter:1
+292	print the serial inputs in columns			how-table:2
+293	show the values as a graph			plotter:2
+294	read the value from the knob	put together	The knob in the Serial tab	
+295	turn the knob to change brightness	put together	The knob sets how bright the light is	
+296	show me how to wire the joystick	a rule	Joystick: wires and code	
+297	read the joystick x and y values	put together	The joystick in the Serial tab	
+298	use the joystick to move a servo	put together	The joystick sets where the servo stands	
+299	show the knob value on the screen	put together	The knob on the OLED	
+300	make the led blink when joystick moves			how-press-blinks:1
+301	tell me how to wire this knob	a rule	Potentiometer: wires and code	
+302	write code to read the joystick position	a rule	Joystick: wires and code	
+303	blink a light with the knob speed	put together	The knob sets how fast the light blinks	
+304	print the joystick values to screen	put together	The joystick on the OLED	
+305	connect the joystick to my board	a rule	Joystick: wires and code	
+306	map the knob to a motor speed	put together	The knob sets how fast the motor turns	
+307	display joystick data on a chart	put together	The joystick in the plotter	
+308	make the esp32 connect to my wifi			wifi-lines:2
+309	create a web page on the board			web-server:2
+310	send a message to my phone now			how-sms:1 phone-message:2
+311	set up mqtt to talk to server			mqtt-start:2
+312	get the current time from the internet			ntp:2
+313	show the local weather on the screen			fetch-data:2
+314	make the machine move when button pressed	put together	When the button is pressed, the machine starts or stops	
+315	update the web page with sensor data			server-sent-events:1 web-server:1 page-in-program:1 websocket:2
+316	read the temperature every ten seconds	put together	The temperature in the Serial tab, every 10 seconds	
+317	send a notification when motion is detected			phone-message:2
+318	blink the led when wifi is connected			how-blink:1 how-blink-own:1 pico-light:1 pico-wifi:1
+319	log the time to the serial monitor			how-hello:1 data-logger:1 plotter:1 how-uptime:1
+320	save the weather data to flash memory			readings-to-excel:1 eeprom:2
+321	restart the board if wifi drops out			wifi-fails:1 connection-drops:2 reset-from-code:2
+322	make the led turn on when i press the button	put together	When the button is pressed, the light goes on or off	
+323	can you write code to blink my led			how-blink:2
+324	please help me detect two fast button presses			how-double-click:2
+325	i need to hold the button to turn it off			how-held:1 button:1 how-long-press:2
+326	how do i count how many times i pressed it	put together	How often the button is pressed, in the Serial tab	
+327	show me how to wire up three different buttons			many-buttons:2
+328	help me make a menu for the serial screen			how-modes:1 serial:1
+329	can you make a switch turn the light on			how-light-on:1 when-then:1 how-button-light:2 how-own-button:2
+330	make the button work only after three presses			how-double-click:2
+331	show me the code to toggle a light			how-light-on:2
+332	i want to reset the count with a switch			how-count-presses:1 how-count-zero:2
+333	help me wire a button to pin ten			how-own-button:2
+334	make the led blink when i push the button	put together	When the button is pressed, the light blinks	
+335	i need to read if the switch is off			how-pin-read:2
+336	read bme680 temp humidity and pressure			how-temperature:1
+337	show data on oled display i2c			how-screen:2
+338	warn if gas level too high	put together	When there is gas, it beeps	
+339	turn on relay when warm	put together	When it is hotter than 30 degrees, the relay goes on	
+340	blink led if air pressure drops	put together	When the air pressure is below 1000 hPa, the light blinks	
+341	log values to serial port			serial:2
+342	display humidity as percent bar			how-bar-on-screen:2
+343	switch fan on at high heat	put together	When it is hotter than 30 degrees, the fan runs	
+344	flash red light when gas detected	put together	When there is gas, the LED blinks	
+345	show temperature on small screen	put together	The temperature on the OLED	
+346	sound buzzer if pressure too low	put together	When the air pressure is below 1000 hPa, it beeps	
+347	update screen every five seconds			how-every:2
+348	read gas sensor every minute	put together	The gas level in the Serial tab, every minute	
+349	print warning to terminal now			how-hello:2
+350	write a program to read a clock module via i2c	a rule	DS3231: wires and code	rtc-steps:2
+351	show me how to connect a port expander to the esp32	a rule	PCF8574: wires and code	
+352	help me read data from this gyroscope sensor	put together	The tilt in the Serial tab	sensor-register:1
+353	make a program to read the card reader module			rc522:1 sd-card:1
+354	get both sensors working on the same i2c bus			bus-for-two:2
+355	write code for two boards talking over serial			uart:1 boards-by-wire:2
+356	show me the wiring for a i2c clock module	a rule	DS3231: wires and code	
+357	let me read the port expander pins in rust	a rule	PCF8574: wires and code	shift-register:1 pin-map:1
+358	help me get simple gyroscope values in code	a rule	MPU6050: wires and code	
+359	write a program for reading an rfid card reader	a rule	Wiring: RC522	rc522:2
+360	can you show how to wire two sensors to i2c			sensor-address:1 bus-for-two:2 i2c-wiring:2
+361	setup serial communication between two pico boards			uart:1 boards-by-wire:2
+362	provide code to read a clock module on i2c	a rule	DS3231: wires and code	rtc-steps:2
+363	write a simple rust program to read a gyroscope	a rule	MPU6050: wires and code	
+364	make a program that get the sum of five inputs			iterators:1 how-list-sums:2
+365	kailangan ko ng code para makuha ang average ng tatlong numbers			average-zero:1 how-average:1 languages-of-lia:1 how-list-sums:2
+366	find the highest value among these four readings			how-list-sums:2
+367	kunin mo ang lowest number sa listahan na ito			how-list-sums:2 how-min-max:1
+368	calculate the percent for this battery level output			battery-level:2
+369	round off this decimal result to two places please			division:1 fixed-point:1 floats:1 whole-to-fraction:1 format:2
+370	generate ten random numbers between one and one hundred			how-dice:2 how-random-blink:1
+371	convert these inches to centimeters for my project			units:2
+372	check if the sensor value is within range			how-between:2
+373	maghanap ng program na mag convert ng units			units:2
+374	please add these four numbers and show the result			how-arithmetic:2
+375	get the average of all the sensor data collected			how-average:2
+376	sort these random numbers from low to high			sorting:2
+377	ipakita mo ang rounding ng number na ito sa whole			whole-to-fraction:2
+378	print hello world to the console			
+379	read what i type in serial			typed-lines:2
+380	make the plotter show sensor data	put together	The sensor in the plotter	
+381	send a command to blink led			how-blink:1 how-blink-own:1 how-two-lights:1 how-read-typed:2
+382	print values in a nice table			how-table:2
+383	log serial input to a file			serial-tools:2
+384	plot the voltage on pin one	put together	The voltage in the plotter	adc:1 plotter:2
+385	read two numbers from the computer			typed-lines:2
+386	print current time with sensor value	put together	The time in the Serial tab	
+387	toggle the pin when i type			how-blink-own:1 how-toggle-on-press:1 how-pin-high:1 how-read-typed:2
+388	show a chart of light levels	put together	The light in the plotter	plotter:2
+389	print incoming data as a list			format:1 how-print-value:1 how-table:1 how-hello:1 typed-lines:1
+390	send a string to the board			how-sms:1 typed-lines:2 how-read-typed:2
+391	read every character from serial input			typed-lines:2
+392	make the led turn on when i push the button	put together	When the button is pressed, the light goes on or off	
+393	turn on the light if i press the button twice			how-double-click:2
+394	please write code to count how many times i press	put together	How often the button is pressed, in the Serial tab	
+395	i want to toggle the led when i hold the button down	put together	When the button is held, the light goes on	
+396	can you make a program to cycle through three buttons			how-modes:2 how-press-speed:1
+397	show me how to use a switch to change modes			how-modes:2
+398	help me light the led only while i hold down	put together	When the button is held, the light goes on	
+399	make it wait for three presses then blink the led			how-press-blinks:1 while:1 how-count-presses:1
+400	i need to press button one then two to start			many-buttons:1 how-double-click:1 how-press-starts:1
+401	write a sketch to show the button count on serial	put together	How often the button is pressed, in the Serial tab	
+402	i want a menu that swaps with one button press			how-modes:2
+403	make button presses change the speed of the light			how-press-speed:2
+404	if i press button a and b together turn on led			how-button-light:1 how-two-conditions:2 many-buttons:2
+405	set up a button to reset the press counter			how-count-presses:1 button:1 wrong-count:1 how-count-zero:2
+406	turn on the red led when i press the button	put together	When the button is pressed, the LED goes on or off	
+407	make the green light stay on for five seconds	put together	The LED goes on for 5 seconds	
+408	please make the led blink really fast now			how-blink:2
+409	i want the light to get brighter slowly			how-fade:2
+410	can you make three leds blink in a row			how-traffic-light:2
+411	make all the leds turn on at once			how-several-lights:2
+412	change the pattern so it goes back and forth			how-list:1 how-fade:1 how-running-light:2
+413	make the blue led blink twice every second	put together	Every second, the LED blinks 2 times	
+414	i want the light to pulse like a heartbeat			how-heartbeat:2
+415	turn the red light off after ten seconds	put together	The LED goes on for 10 seconds	
+416	make the brightness go up and down smoothly			how-fade:2
+417	make the blinking start only when it gets dark	put together	When it is dark, the light blinks	
+418	turn on every second led in the line			how-running-light:1 how-several-lights:1
+419	make the yellow led flash every time it beeps			when-then:1 how-blink-times:1
+420	please write a function to add			functions:2
+421	show me how to make a list			array-length:1 safe-get:1 arrays:2 how-list:2 heapless:2
+422	make an if with two conditions here			bool:1 how-two-conditions:2
+423	write a program that prints some text			
+424	show code to compare two numbers	a rule	Comparing values	
+425	please help me sort a list	a rule	Sorting: putting values in order	
+426	how do i count things in rust			how-counter:2
+427	show a loop for the led blink			how-blink:2
+428	can you make a function that adds			how-function:2 functions:2
+429	help me compare two strings now			capture-compare:1 strings:1 comparison:2
+430	write a list of numbers for me	a rule	Arrays: a fixed row of values	
+431	make an if that checks two things			how-two-conditions:2
+432	show a loop that counts to ten			for:2 how-counter:1
+433	wait for three seconds before blinking	a rule	Blinking the light	
+434	every ten seconds print the time	put together	The time in the Serial tab, every 10 seconds	
+435	wait for button press then start			how-wait-for-press:2
+436	countdown from ten to zero now			for:2 how-countdown:2
+437	stopwatch for how long i hold			how-long-press:2 how-stopwatch:1
+438	make a clock using these pins			rtc:2
+439	tell me the time of day	put together	The time in the Serial tab	how-at-a-time:1 rtc:1 set-the-clock:1
+440	blink led and read button together			millis-pattern:2
+441	do a blink while counting up			how-blink-times:1 how-function:1 how-blink:1
+442	flash the led every five seconds	a rule	Blinking the light	
+443	stop the timer when pin high			how-pin-high:1 input-stuck:1
+444	wait until the sensor goes low			timeout:1 millis-pattern:1 super-loop:1 while:2
+445	flash twice every single minute	put together	Every minute, the light blinks 2 times	
+446	start a timer for one hour			how-countdown:2 how-every-hour:1
+447	read button press state every second			millis-pattern:1 button:2
+448	keep sensor value across board reset			eeprom:2
+449	store reading in flash memory file			flash-files:2
+450	log sensor output to internal card			data-logger:2 sd-card:2
+451	track last ten light level readings			how-average:1 data-logger:1 how-last-ten:2
+452	save counter to nonvolatile memory slot			eeprom:2
+453	write current temp to log file			readings-to-excel:1 serial-tools:1 data-logger:2
+454	remember button toggle after power cycle			how-run-for:1 eeprom:2
+455	hold number in persistent memory bank			eeprom:2 flash-wear:1
+456	keep rolling list of past readings			noise:1 how-average:1 data-logger:1 how-last-ten:2
+457	save state to internal storage disk			flash-wear:1 power-lost:1 eeprom:2
+458	preserve loop count between restarts			eeprom:2
+459	log status to small memory file			sd-card:1 serial-tools:1 flash-files:1 data-logger:2
+460	save latest ten samples in memory			arrays:1 data-logger:1 readings-to-excel:1 how-last-ten:2
+461	make the led light up when distance is less than five	put together	When something is nearer than 5 cm, the light goes on	
+462	turn on the green light if the door opens	put together	When the door is open, the LED goes on	
+463	please count how many times the magnet passes by	put together	How often a magnet is near, in the Serial tab	reed-tilt:1
+464	make the motor move slow when it feels a touch			how-ramp:1 motor-speed:1 when-then:1
+465	if someone walks near make the buzzer beep loud	put together	When something is nearer than 20 cm, it beeps	
+466	tell me how far the object is right now	put together	The distance in the Serial tab	how-distance:2
+467	keep track of every time the door shuts	put together	How often the door is shut, in the Serial tab	door-sensor:1 when-then:1 how-count-people:1
+468	turn off the motor after it moves three seconds			how-switch-on:1 motor-speed:1 how-run-for:2
+469	count all the magnets found near the sensor	put together	How often a magnet is near, in the Serial tab	
+470	blink the red light fast when something touches	put together	When it is touched, the LED blinks	how-blink:1 millis-pattern:1 how-press-speed:1 how-blink-own:1 power-light:1
+471	make the door lock when the sensor sees nothing			door-sensor:1
+472	show me on screen how many times it moved			how-count-presses:1 slower-print:1 how-count-people:1
+473	if the touch sensor is pressed move back			touch-pins:1 how-held:1 button:1
+474	please alert me if the distance gets too small	put together	When something is nearer than 20 cm, it beeps	
+475	show scrolling text on the oled display			how-scroll-text:2
+476	please make the lcd print current time	put together	The time on the LCD	
+477	draw large letters on the tm1637 module			tm1637:2
+478	i need a bar graph for sensor data			how-bar:2
+479	show my name on the small screen	put together	A text on the OLED	
+480	write a program for a digital clock			rtc:2 ntp:1 big-digits:1
+481	display lines on the lcd right now			how-screen:2 lcd-contrast:1 screen-flickers:1 sensor-on-screen:1
+482	put a picture on the oled display			draw-target:2
+483	print numbers on the tm1637 unit			tm1637:2
+484	make the text scroll across the screen			draw-target:1 how-scroll-text:2
+485	can you draw bars on the display			how-bar:1 draw-target:1 how-bar-on-screen:2
+486	write code to show time on lcd	put together	The time on the LCD	
+487	make a clock on the tm1637 screen	put together	The time on the four digits	
+488	show a picture on the oled display			draw-target:2 how-screen:0
+489	blink the porch light every hour	a rule	One detail first	
+490	wait for ten minutes then sound buzzer	put together	After 10 minutes, it beeps	
+491	flash garden lights twice every evening	a rule	Blinking a number of times	
+492	turn on sprinkler for twenty minutes daily	put together	Every 24 hours, the sprinkler runs for 20 minutes	
+493	beep once at exactly noon today			how-at-a-time:2
+494	start count down from sixty seconds now			how-counter:1 how-countdown:2
+495	blink led when the clock strikes four			how-at-a-time:2 how-blink:0
+496	keep the garden light on all night	put together	When it is dark, the lamp goes on	stays-on:1 how-at-a-time:1
+497	run the fan for five minutes hourly	put together	Every hour, the fan runs for 5 minutes	
+498	stopwatch that logs every single lap			how-stopwatch:2 how-measure-time:1 data-logger:1
+499	turn pump on every two hours sharp	put together	Every 2 hours, the pump runs for 5 seconds	
+500	run two lights at different blink rates			async:1 how-two-lights:2
+501	wait five seconds between every motion sensor			how-wait:1 blocking:1 how-countdown:1
+502	check the time and turn off heater			how-run-for:1 time-zone:1 how-at-a-time:2
+503	turn on the led when button is pressed	put together	When the button is pressed, the light goes on or off	
+504	blink the led twice each time i press	a rule	A press that makes the light blink	
+505	keep the led on while holding the button	put together	When the button is held, the light goes on	
+506	count how many times the button is pressed	put together	How often the button is pressed, in the Serial tab	
+507	show the count on the small oled screen			
+508	use three buttons to control a menu			how-modes:2
+509	toggle the switch to start the motor	put together	When the switch is on, the motor runs	
+510	flash the led once for each button press	a rule	A press that makes the light blink	
+511	hold the button to reset the counter			how-count-presses:1 wrong-count:1 how-count-zero:1 how-long-press:2
+512	make a menu with two buttons and switch			how-own-button:1 many-buttons:1 how-modes:1
+513	write the button count to the console	put together	How often the button is pressed, in the Serial tab	
+514	use a button to move the menu cursor			button:1 how-modes:1
+515	set the switch to change menu mode			how-modes:2
+516	add a delay when holding the button down			millis-pattern:1 how-press-starts:1 how-press-speed:1
+517	make a program to read temperature	put together	The temperature in the Serial tab	
+518	show the current air pressure reading	put together	The weather in the Serial tab	
+519	send me humidity data every minute	put together	The humidity in the Serial tab, every minute	
+520	check if the gas sensor is high	put together	When there is gas, it tells the computer	
+521	turn on the light if cold	put together	When it is colder than 18 degrees, the light goes on	
+522	make a buzzer beep when it is hot	put together	When it is hotter than 30 degrees, it beeps	
+523	send a message if pressure is low			how-pin-read:1 pull-up:1 phone-message:1
+524	start the fan when air is bad	put together	When there is gas, the fan runs	
+525	blink the led if gas is detected	put together	When there is gas, the light blinks	
+526	log the humidity to the computer	put together	The humidity in the Serial tab	
+527	switch the heater on at night	put together	When it is dark, the heater goes on	
+528	show the pressure on the screen	put together	The weather on the OLED	
+529	make a warning sound if too hot	put together	When it is hotter than 30 degrees, it beeps	
+530	show all the values every second			how-counter:1 how-every:1 timers:1 how-print-value:1
+531	please wire a buzzer to pin 15			buzzer-wiring:2
+532	make the buzzer beep for 2 seconds	put together	It beeps for 2 seconds	
+533	play a high pitch tone on the buzzer			how-beep:2
+534	the buzzer should sound an alarm now			how-alarm:1 buzzer-stop:1 buzzer-kinds:1 how-beep:2
+535	i need the microphone to detect noise			how-sound-light:1 microphone:2
+536	please show the microphone input in charts			plotter:2
+537	set the microphone to trigger an alarm	put together	When it hears a clap, it beeps	how-alarm:1
+538	play a quiet tune on the speaker			how-beep:2
+539	make the buzzer sound for 500 milliseconds	put together	It beeps for 500 ms	
+540	detect a loud sound with the microphone	put together	When it hears a clap, it tells the computer	
+541	please pulse the buzzer 3 times fast	put together	It beeps 3 times	buzzer-stop:1 buzzer-kinds:1 buzzer-odd:1 how-beep:2
+542	stop the buzzer when the sound ends			buzzer-stop:1 how-beep:1 how-alarm:1
+543	make a beep when the sensor activates			when-then:2
+544	please turn the buzzer off after 10 seconds	put together	It beeps for 10 seconds	how-run-for:1 buzzer-stop:1
+545	please read the value from the joystick	put together	The joystick in the Serial tab	
+546	i want to print the joystick position	put together	The joystick in the Serial tab	
+547	turn the knob to set the brightness	put together	The knob sets how bright the light is	
+548	use the knob to control the led	put together	The knob sets how bright the light is	
+549	make the led glow based on knob	put together	The knob sets how bright the light is	
+550	plot the value from the joystick sensor	put together	The joystick in the plotter	
+551	show the joystick data on the screen	put together	The joystick on the OLED	
+552	the led should dim with the knob	put together	The knob sets how bright the light is	
+553	please map the knob to the servo	put together	The knob sets where the servo stands	
+554	i need to read the analog knob	put together	The knob in the Serial tab	how-read-knob:2
+555	display the joystick x and y values	put together	The joystick on the OLED	
+556	let the knob set a motor speed	put together	The knob sets how fast the motor turns	
+557	send the joystick position to serial	put together	The joystick in the Serial tab	
+558	change the led color using the knob	put together	The knob sets the color of the light	
+559	make the led blink really fast			how-blink:2
+560	count how many times door opens	put together	How often the door is open, in the Serial tab	
+561	turn on light when door open	put together	When the door is open, the light goes on	
+562	move motor when I touch sensor	put together	When it is touched, the motor runs	
+563	show distance on the little screen	put together	The distance on the OLED	
+564	when magnet is close beep twice	put together	When a magnet is near, it beeps 2 times	
+565	make a counter for the door			door-sensor:1 how-count-presses:1 wrong-count:1 how-count-people:2
+566	light up red when it moves			how-motion-light:1
+567	tell me how far the box is			how-distance:2
+568	when I touch it blink green	put together	When it is touched, the LED blinks	
+569	count magnets that pass the door			door-sensor:1 how-count-people:1
+570	make the motor spin one way			motor:2
+571	wait until the door is closed			door-sensor:1 when-then:1
+572	beep when something moves past fast	put together	When somebody moves, it beeps	
+573	blink oled with text hello world			how-screen:1 draw-target:1 oled-nothing:1 screen-flickers:1
+574	show random numbers on lcd screen			how-dice:1 how-random-blink:1 how-screen:1
+575	display large letters saying room temp			how-temperature:1 how-big-text:2
+576	draw vertical bars on oled for sound			draw-target:2
+577	show bitmap image on tft display			how-screen:1 which-screen:1 draw-target:2
+578	draw line from corner to corner			draw-target:2
+579	make a clock on the oled	put together	The time on the OLED	
+580	scroll text across the lcd screen			how-screen:1 how-scroll-text:2
+581	show percentage bar for battery level			battery-level:2
+582	update numbers on tm1637 display			tm1637:2
+583	display sensor data as graph lines	put together	The sensor in the plotter	
+584	show time on seven segment display	put together	The time on the four digits	
+585	animate moving dot on small screen			how-ramp:1 how-screen:1 how-scroll-text:1
+586	show temperature reading on oled screen	put together	The temperature on the OLED	
+587	blink the onboard led when i press the button	put together	When the button is pressed, the light blinks	
+588	can you make a program that counts every time i push the button	put together	How often the button is pressed, in the Serial tab	
+589	i need to press the button twice to turn on the light			how-double-click:2
+590	write code to keep the led on only while i hold the button	put together	When the button is held, the light goes on	
+591	please show me how to use three buttons for different things			many-buttons:2
+592	i want a switch that makes the led blink faster			how-blink:1 how-press-speed:2
+593	help me make a menu where one button changes the mode			how-modes:2
+594	set up a button to toggle the light on and off			how-held:1 how-toggle-on-press:2
+595	can you write a loop that blinks the led five times	a rule	Blinking a number of times	
+596	make the light stay on if i press the button longer than a second			how-run-for:1 how-held:1 how-long-press:2
+597	i need code to read two buttons and light up different leds			how-button-light:1 many-buttons:2
+598	wire a switch so it pauses my main loop			millis-pattern:1 how-press-starts:1 super-loop:1 how-wait-for-press:1
+599	add a way to count presses and show it on the console	put together	How often the button is pressed, in the Serial tab	
+600	please make one button turn the light on and another turn it off			how-button-light:1 how-toggle-on-press:1 many-buttons:2
+601	please connect the esp32 to my wifi			wifi-lines:2
+602	host a web page on the board			web-server:2
+603	make a button on the phone app			how-own-button:0 web-server:2
+604	send messages when the pin goes high			input-stuck:1 how-pin-read:1
+605	connect the board to my mqtt broker			mqtt-start:2
+606	get the weather every thirty minutes			fetch-data:2
+607	set the clock from the internet now			set-the-clock:1 rtc:1 time-zone:1 ntp:2
+608	read the temperature from the dht22 sensor	put together	The temperature and the humidity in the Serial tab	
+609	send a notification to my phone screen			ble-notify:1 gatt-server:1 how-sms:1 phone-message:2
+610	publish the light level to the broker			mqtt-start:2
+611	sync the time with the ntp server			set-the-clock:2
+612	turn on the relay at midnight daily			how-at-a-time:2
+613	save the humidity data to a file			sd-card:2
+614	make a clock that shows time	put together	The time in the Serial tab	
+615	i need to read the port expander			shift-register:1 ports:1
+616	get the angle from the gyroscope			
+617	read data from the card reader			rfid:2
+618	read two sensors on the same bus			bus-for-two:2
+619	let one board send to another			boards-by-wire:2
+620	please set up the rtc module			rtc-steps:2
+621	wire the port expander for me	a rule	PCF8574: wires and code	
+622	get the gyro data over i2c			sensor-register:1
+623	show me the card reader pins			rc522:2
+624	help me read two i2c sensors			bus-for-two:2
+625	wire the two boards for serial			uart:1 boards-by-wire:2
+626	write a program to blink led			how-blink:2
+627	make the boards talk to each other			esp-now:2
+628	make the red light blink fast			how-blink:2
+629	show me how to wire the sensor			where-wires-go:2
+630	turn on the fan if it is hot	put together	When it is hotter than 30 degrees, the fan runs	
+631	tell me when the soil is dry	put together	When the soil is dry, it tells the computer	
+632	send a warning if it rains now			dry:1
+633	please show the water level on screen	put together	The water level on the OLED	
+634	make the light turn off at night	put together	When it is dark, the light goes off	
+635	how do i connect the water pump	a rule	Water pump: wires and code	
+636	let me know when the room darkens	put together	When it is dark, it tells the computer	
+637	blink green when the soil is wet	put together	When the soil is wet, the LED blinks	
+638	switch the light on for one hour	put together	The light goes on for 1 hour	
+639	can you help me measure the rain			threshold-modules:1 how-tank-level:1 soil-calibrate:1
+640	read the sensor and show the value	put together	The sensor in the Serial tab	
+641	keep the pump off if tank empty	put together	When the water is low, the pump stops	
+642	read light level and print value	put together	The light in the Serial tab	
+643	blink led every three seconds now	a rule	Blinking the light	
+644	measure soil moisture with analog pin	put together	The soil moisture in the Serial tab	how-water-when-dry:1 analog-sensors:1 soil-calibrate:2
+645	turn on fan when dark outside	put together	When it is dark, the fan runs	
+646	check water level and warn me			how-tank-level:2
+647	switch relay on if raining hard	put together	When it rains, the relay goes on	
+648	show light readings on the screen	put together	The light on the OLED	plotter:1 sensor-on-screen:2
+649	make buzzer sound when dry soil	put together	When the soil is dry, it beeps	
+650	log temperature every ten minutes please	put together	The temperature in the Serial tab, every 10 minutes	
+651	monitor rain sensor and send alert			threshold-modules:1 ble-notify:1 phone-message:1
+652	activate pump when soil is dry	put together	When the soil is dry, the pump runs	
+653	record dark level during the night			how-threshold:1 ldr:1 data-logger:1
+654	blink led fast when rain detected	put together	When it rains, the light blinks	
+655	switch off relay at high light			relay:1
+656	make a beep when the button is pushed	put together	When the button is pressed, it beeps	
+657	i want the buzzer to play a tune			how-beep:2
+658	make the alarm sound loud and go off			how-alarm:1 how-beep:1 buzzer-odd:1 sensor-limit:1
+659	record sound using the microphone and save it			microphone:1 adc-speed:1 i2s-sound:1
+660	play a scale of notes on the buzzer			how-beep:2
+661	blink the light and make a sound too			how-blink:1 how-blink-own:1
+662	detect when there is a loud noise nearby	put together	When it hears a clap, it tells the computer	
+663	make an alarm when the light sensor changes			how-alarm:1 how-at-a-time:1
+664	play a sound when the distance sensor triggers	put together	When something is nearer than 20 cm, it beeps	
+665	turn on the buzzer for two seconds only	put together	It beeps for 2 seconds	
+666	save a recording of a beep to flash			how-beep:1 microphone:1
+667	make the buzzer beep three times fast	put together	It beeps 3 times	how-beep:2
+668	can you play a song on the speaker			how-beep:2
+669	show me how to wire the microphone up	a rule	Microphone: wires and code	
+670	read room temperature and print it	put together	The temperature in the Serial tab	
+671	display humidity level on the screen	put together	The humidity on the OLED	sensor-on-screen:2
+672	check air pressure every ten seconds	put together	The weather in the Serial tab, every 10 seconds	
+673	turn on red light if hot	put together	When it is hotter than 30 degrees, the LED goes on	
+674	make buzzer sound when humidity drops	put together	When the humidity is below 40 %, it beeps	
+675	activate fan when pressure goes high	put together	When the air pressure is above 1020 hPa, the fan runs	
+676	show gas levels on the display			sensor-on-screen:2
+677	blink led if air is bad	put together	When there is gas, the light blinks	
+678	send temp data over serial port	put together	The temperature in the Serial tab	how-print-value:2 serial:1 plotter:1
+679	switch relay if pressure is low	put together	When the air pressure is below 1000 hPa, the relay goes on	
+680	measure gas every five minutes now	put together	The gas level in the Serial tab, every 5 minutes	how-every:1 how-every-hour:1 data-logger:1 analog-sensors:1
+681	start fan when temperature is high	put together	When it is hotter than 30 degrees, the fan runs	
+682	show humidity and pressure on lcd	put together	The weather on the LCD	
+683	warn with beep if gas rises	put together	When there is gas, it beeps	
+684	please help show hello world on oled	put together	A text on the OLED	
+685	pakita mo naman text sa lcd screen	put together	A text on the LCD	
+686	gawan mo scrolling text sa oled display			which-screen:1 how-scroll-text:2
+687	patingin kung pano mag print numbers			how-counter:1 format:1 languages-of-lia:1 how-print-value:2
+688	paikot ikot yung text sa lcd display			how-scroll-text:2
+689	lagay mo large letters sa oled na ito			how-big-text:2
+690	gawin mong clock yung screen na ito	put together	The time on the OLED	
+691	gawan mo bar chart sa oled display			draw-target:1 how-bar-on-screen:2
+692	please draw lines sa aking lcd screen			draw-target:1
+693	ipakita mo pictures sa oled na yan			draw-target:2
+694	paano mag scroll ng numbers sa tm1637			how-scroll-text:1 tm1637:2
+695	gawan mo clock sa tm1637 display please	put together	The time on the four digits	
+696	show me how to scroll text oled			how-scroll-text:2
+697	paki drawing ng lines sa lcd screen			draw-target:1 wiring-picture:1
+698	please print the internal temperature every 5 seconds			chip-thermometer:2
+699	draw a graph for the light sensor values	put together	The light in the plotter	
+700	read the text i type into the serial monitor			typed-lines:2 how-read-typed:2
+701	send the command turn on the red led			how-light-on:1 how-color:1 how-read-typed:2
+702	show the data in a table format with 3 columns			how-table:2
+703	please print the uptime in seconds every loop			how-uptime:2
+704	graph the voltage from pin a0 at 10 hertz	a rule	One detail first	
+705	make the board echo back every character i send			typed-lines:2
+706	print the sensor reading as a floating point number			floats:1 how-print-value:1 see-a-value:1 format:2
+707	display the current buffer size in the console			memory-left:1 buffer:2
+708	send the wake up string to the device			
+709	plot the x y and z axis from the sensor			plotter:2
+710	read the typed line and store it as a string			number-to-text:1 comment-lines:1 explain-line:1 typed-lines:2 how-read-typed:2
+711	please show the memory usage as a percentage output			memory-left:2
+712	help me write rust for an esp32 robot			cargo-generate:1 begin-rust:1 hal-or-idf:1
+713	i need code for a smart lock with a card			rc522:1 rfid:1 solenoid-lock:1
+714	please show me how to build a watering system	a rule	A project: plant watering system	
+715	give me the rust code for a weather station	a rule	A project: weather station	
+716	make a parking sensor using the raspberry pi pico	a rule	A project: parking sensor	
+717	write rust code for a simple game on stm32			begin-rust:1
+718	i want a code for a motion sensor light	put together	When somebody moves, the light goes on	pir:1 how-motion-light:2
+719	can you help with a keypad entry system			keypad-wiring:1 keypad:1 many-buttons:1 door-code:2
+720	need the rust code for a humidity monitor	put together	The humidity in the Serial tab	
+721	write code for a relay to turn on a fan			how-switch-on:2
+722	show me how to make a distance sensor display	put together	The distance on the OLED	
+723	i need a simple light tracker for my board			analog-sensors:1 ldr:2
+724	please write code for a sonic alarm system			how-alarm:2
+725	help me setup a soil moisture sensor project			analog-sensors:1 how-water-when-dry:2 soil-calibrate:2
+726	make the led blink every second	a rule	Blinking the light	
+727	wait for ten seconds then turn on			how-run-for:1 how-countdown:1 how-wait:2
+728	do a countdown from five to zero			millis-pattern:1 how-countdown:2 for:2
+729	run the stopwatch when i press button			how-measure-time:1 how-stopwatch:2
+730	tell me the time of day now	put together	The time in the Serial tab	how-at-a-time:1 set-the-clock:1 ntp:1 rtc:1
+731	check if two things happen together			how-two-conditions:2 wait-for-two:1
+732	blink red led while reading sensor			millis-pattern:2
+733	wait for five minutes before starting			how-wait:2 millis-pattern:0
+734	run two lights at the same time			async:1 millis-pattern:1 how-two-lights:2 how-several-lights:2
+735	blink led every half a second	put together	Every 500 ms, the light blinks	
+736	stop the clock after one hour			how-stopwatch:1
+737	do one thing and then the other			how-once:1 wait-for-two:1 millis-pattern:1
+738	send a message every ten seconds			
+739	wait until the time is noon			how-at-a-time:2 how-every:0
+740	please read the dht22 and show temperature on the display	put together	The temperature and the humidity on the OLED	
+741	gawing mong celsius ang reading sa lcd screen	put together	The temperature on the LCD	
+742	send warning to my phone when humidity is too high			how-temperature:1 temperature:1 phone-message:1
+743	switch on the fan if the room gets too hot	put together	When it is hotter than 30 degrees, the fan runs	
+744	pakisukat ang pressure gamit ang bme280 sensor na ito			find-library:1 sensor-register:1 which-driver:1
+745	show the air pressure on the serial monitor now	put together	The weather in the Serial tab	
+746	i want to log humidity data to the sd card			data-logger:2 sd-card:2
+747	bilisan mo ang pagbasa ng sensor every two seconds	put together	The sensor in the Serial tab, every 2 seconds	
+748	make the led blink when gas levels are detected	put together	When there is gas, the light blinks	
+749	turn on the buzzer if the pressure drops fast	put together	When the air pressure is below 1000 hPa, it beeps	
+750	sige save the temperature readings to a text file			flash-files:1 serial-tools:1 data-logger:2 readings-to-excel:2
+751	display a warning icon if the air is bad			how-alarm:1 air-quality:1 how-police-light:1
+752	palitan mo ang pin ng sensor sa gpio fifteen			gpio:1 which-pin:1 where-wires-go:1 wire-a-sensor:1 how-name-a-pin:2
+753	make the screen show all four sensor values clearly			sensor-on-screen:2
+754	blink the built in led every second	a rule	Blinking the light	
+755	fade the red led up and down			how-fade:2
+756	make the blue led pulse fast			how-blink:2
+757	cycle three colors on the neopixel			how-rainbow:2
+758	flash the green led twice then pause	a rule	One detail first	
+759	dim the led to half its brightness	put together	The light at 50 percent	
+760	turn the status led on when powered	put together	At the start, the light goes on	
+761	blink the status led ten times quickly	a rule	Blinking a number of times	
+762	randomly flicker the yellow led like fire			how-random-blink:2
+763	make the led glow soft orange now			how-color:2 how-fade:0
+764	set the led to solid purple color	put together	The light in violet	
+765	blink the white led once every minute	put together	Every minute, the LED blinks	
+766	strobe the red led very fast tonight			how-blink:2
+767	cycle through rainbow colors on the strip			how-police-light:1 resistor-rings:1 how-rainbow:2 neopixel:2
+768	make a program to read a joystick	a rule	Joystick: wires and code	
+769	i want to turn a knob			how-knob-dims:1 how-read-knob:2
+770	help me connect a joystick now	a rule	Joystick: wires and code	how-read-knob:1
+771	set the led brightness with knob	put together	The knob sets how bright the light is	
+772	read the analog joystick value please	put together	The joystick in the Serial tab	analog-sensors:1 how-read-knob:1 sensor-code:1 adc:1
+773	show the joystick numbers on screen	put together	The joystick on the OLED	
+774	move a servo using a knob	put together	The knob sets where the servo stands	
+775	blink an led based on joystick	put together	The joystick sets how fast the light blinks	
+776	tell me how to wire knob	a rule	Potentiometer: wires and code	
+777	read the x and y axes			plotter:1 how-read-knob:1 sensor-code:1
+778	print the knob position to serial	put together	The knob in the Serial tab	
+779	set a motor speed with joystick	put together	The joystick sets how fast the motor turns	
+780	i need to wire this joystick	a rule	Joystick: wires and code	
+781	use the knob to control blinking	put together	The knob sets how fast the light blinks	
+782	sum these five analog pin values			how-average:2
+783	find average of three sensor inputs			how-average:2
+784	give me the highest value read			how-min-max:2
+785	which reading is the lowest one			how-min-max:2
+786	calculate percent of total battery capacity			how-tank-level:1 how-percent:1 battery-level:2
+787	round this number to two decimals			fixed-point:1 format:2
+788	generate a random integer under fifty			how-random-blink:1 how-dice:2 random:2
+789	convert celsius reading to fahrenheit units			how-fahrenheit:2
+790	map sensor range to pwm output			pwm:1 pwm-pins:1 how-scale:1 how-knob-dims:1
+791	track max value during thirty seconds			how-measure-time:0 how-min-max:2
+792	average readings over last ten cycles			how-average:2
+793	show if value is within range			how-between:2
+794	keep running total of button presses			how-count-presses:2
+795	round average current to one decimal			whole-to-fraction:2
+796	please make one red led blink every 500 ms	a rule	Blinking the light	
+797	turn on three yellow leds in a row			how-running-light:1 how-several-lights:2
+798	make the blue led stay on for 3 seconds	put together	The LED goes on for 3 seconds	
+799	fade the white led brightness from 0 to 100 percent			how-fade:2
+800	flash two green leds together every 1 second			how-several-lights:2 how-two-lights:1
+801	make the rgb led cycle through every color slowly			how-fade:1 how-rainbow:2
+802	dim the red led to 50 percent brightness	a rule	Check the board	
+803	blink the led on pin 5 ten times quickly	a rule	Blinking an LED of your own	
+804	alternate blinking two leds every 250 ms			how-two-lights:2 how-every:1 async:1 how-blink:1 how-police-light:2
+805	make the led pattern pulse like a heartbeat			how-fade:1 how-blink-times:1 how-heartbeat:2
+806	turn off all leds after 10 seconds pass			how-every:1 how-light-on:1 how-running-light:1 how-several-lights:1 how-run-for:2
+807	change the led color to orange every 2 seconds			how-color:2
+808	set the led to flash at 2 hz frequency	a rule	Blinking the light	
+809	please show a pattern of four leds lighting up			how-running-light:2 how-several-lights:1
+810	connect esp32 to home wifi			wifi-lines:2
+811	serve webpage showing current pin status			web-server:2
+812	send temperature data via mqtt			mqtt-start:2
+813	blink led every five seconds	a rule	Blinking the light	
+814	read time from internet ntp server			set-the-clock:1 rtc:1 ntp:2
+815	send message to my phone on alert			phone-message:2
+816	display weather data on serial monitor	put together	The weather in the Serial tab	
+817	wake up on pir motion sensor			sleep:2
+818	check system clock every hour			set-the-clock:1
+819	stream sensor readings to dashboard			thingspeak:2
+820	log data to internal storage			data-logger:2
+821	toggle relay switch from web page			web-server:2
+822	sync local time with internet			set-the-clock:2
+823	publish humidity to mqtt broker			mqtt-start:2
+824	spin the small fan clockwise for ten seconds	put together	The fan at 70 percent for 10 seconds	
+825	turn the water pump on when the sensor is wet	put together	When the soil is wet, the pump runs	
+826	move the servo to ninety degrees slowly	put together	The servo at 90 degrees	
+827	make the stepper motor do three full turns			stepper:2
+828	keep the relay closed for five minutes exactly			how-run-for:2
+829	set the dc motor speed to half power	put together	The motor at 50 percent	
+830	push the servo arm left then right twice			how-servo-limits:1 how-two-servos:1 how-servo-sweep:2
+831	stop the pump after filling the tank up	put together	When the water is high, the pump stops	how-switch-on:1
+832	rotate the stepper one hundred steps clockwise fast			stepper:2
+833	run the fan at full speed until i stop			fan-silent:1 motor-speed:1 relay-chatter:1
+834	flip the relay on when the button is pushed	put together	When the button is pressed, the relay goes on or off	
+835	move the servo slowly to zero position then stop			how-ramp:2
+836	make the dc motor go backward for three seconds	put together	The motor at 70 percent backwards for 3 seconds	
+837	hold the relay open for ten seconds then close			how-run-for:2
+838	make a variable that survives restart			reset:1 reset-from-code:1 eeprom:2
+839	save the current count to flash			eeprom:2
+840	use a memory card to store data			sd-card:2
+841	write my sensor readings to log file			data-logger:2
+842	save the last ten readings in memory			data-logger:0 how-average:2
+843	keep the total score across power cycles			eeprom:2
+844	store data on the micro sd card			data-logger:2 sd-card:2
+845	log the temperature every ten minutes	put together	The temperature in the Serial tab, every 10 minutes	
+846	write the history to a text file			serial-tools:1 readings-to-excel:2 data-logger:2
+847	remember the value after turning off			eeprom:2
+848	save sensor data to a csv file			serial-tools:2
+849	keep track of button presses forever			how-count-presses:2
+850	write the readings to a file system			readings-to-excel:1 serial-tools:1 how-print-value:1 flash-files:2 data-logger:2
+851	persist the state through device resets			eeprom:2
+852	blink the onboard led when i press the button once	a rule	A press that makes the light blink	
+853	toggle the red led when the button is pressed twice	a rule	A press that makes the light blink	
+854	keep the led on while i am holding the button down			how-held:2
+855	count how many times i push the button and show it on the serial	put together	How often the button is pressed, in the Serial tab	
+856	make a menu on the screen that i can cycle with one button			how-modes:2
+857	use three buttons to pick different patterns for the lights			how-modes:1 how-traffic-light:1 many-buttons:2
+858	wait for a long press on the switch to reset the counter			how-count-zero:1 how-long-press:2
+859	flash the led five times fast when the button is clicked once	a rule	A press that makes the light blink	
+860	ignore any extra presses for one second after the first one			how-double-click:1 button:1 debounce:1
+861	cycle through four modes using a single push button			how-press-speed:1 how-modes:2
+862	make a menu with options that i select by holding the button			how-modes:1 how-long-press:1
+863	print the number of button presses to the serial monitor every second			how-count-presses:2
+864	light up a different led for each of the three buttons			how-button-light:1 how-running-light:1 how-several-lights:1 many-buttons:2
+865	turn on the system only after i hold the switch for two seconds			how-long-press:2
+866	read the knob value	put together	The knob in the Serial tab	
+867	print joystick position to serial	put together	The joystick in the Serial tab	
+868	set led brightness with knob	put together	The knob sets how bright the light is	
+869	show joystick output on plotter	put together	The joystick in the plotter	
+870	move servo using knob input	put together	The knob sets where the servo stands	
+871	map joystick to motor speed	put together	The joystick sets how fast the motor turns	
+872	blink led based on knob	put together	The knob sets how fast the light blinks	
+873	plot sensor data from joystick	put together	The joystick in the plotter	
+874	send knob value to computer	put together	The knob in the Serial tab	
+875	rotate stepper with joystick input			stepper:1
+876	dim light using knob setting	put together	The knob sets how bright the light is	
+877	log joystick x and y	put together	The joystick in the Serial tab	
+878	use knob to pick frequency	put together	The knob sets how high the tone is	
+879	show knob position as bars			how-bar:2 how-bar-on-screen:2
+880	wait for the button to be pressed			how-press-starts:1 while:1 millis-pattern:1 how-wait-for-press:2
+881	blink the led every one second	a rule	Blinking the light	
+882	make a countdown for five minutes			how-countdown:2
+883	start a stopwatch when i flip switch			how-stopwatch:2
+884	turn on the light at noon sharp			how-at-a-time:2
+885	read the sensor every ten minutes	put together	The sensor in the Serial tab, every 10 minutes	
+886	toggle the fan on then off			how-run-for:1 how-switch-on:2
+887	print the time every single hour	put together	The time in the Serial tab, every hour	
+888	wait until the sensor reads high			sensor-needs-time:1 how-every-hour:1 while:2
+889	blink twice then wait five seconds	a rule	Blinking a number of times	
+890	check if it is time to beep			when-then:1 how-alarm:1 how-countdown:1 how-at-a-time:1
+891	flash the led for ten ms	a rule	Blinking a number of times	
+892	keep the pump on for seconds			how-switch-on:1 how-run-for:2
+893	run two things at the same time			millis-pattern:2 wait-for-two:1
+894	detect when door opens with magnet	put together	When the door is open, it tells the computer	
+895	count how many people enter room	put together	How often somebody moves, in the Serial tab	
+896	measure distance to the wall ahead			how-distance:2
+897	move forward until obstacle is found			how-avoid-wall:2
+898	spin motor when light sensor triggers	put together	When it is dark, the motor runs	
+899	blink the led on pin thirteen			how-blink:1 how-blink-times:1 how-blink-own:2
+900	stop moving if button is pressed			how-held:1 how-press-starts:1 many-buttons:1
+901	read distance and send to screen	put together	The distance on the OLED	
+902	open door if distance is small	put together	When something is nearer than 20 cm, the door opens	
+903	make sound when magnets are apart			reed-tilt:2
+904	drive wheels for three seconds forward	put together	The motor at 70 percent for 3 seconds	
+905	wait for touch sensor to click			while:1 how-wait-for-press:1 touch-pins:1
+906	detect when object blocks the sensor	put together	When something is nearer than 20 cm, it tells the computer	
+907	turn off motor if magnet moves			when-then:1 how-switch-on:1 motor-upsets:1 robot-still:1
+908	spin the motor forward slowly for ten seconds	put together	The motor at 35 percent for 10 seconds	
+909	run the desk fan for five minutes	put together	The fan runs for 5 minutes	
+910	pump water when the soil is dry	put together	When the soil is dry, the pump runs	
+911	turn the servo to forty five degrees	put together	The servo at 45 degrees	
+912	stop the stepper motor after three rotations			how-once:1 motor-stopped:1 stepper:2
+913	move the dc motor at half speed	put together	The motor at 50 percent	
+914	keep the relay closed for one hour			how-every-hour:0 how-run-for:2
+915	rotate the stepper clockwise until button pressed			stepper:1
+916	run the fan at max power now	put together	The fan at 100 percent	
+917	turn the pump on for three seconds	put together	The pump runs for 3 seconds	
+918	hold the servo at ninety degrees position			how-servo-limits:1 how-servo-sweep:1 how-servo-knob:1 servo:2
+919	move the motor backwards very slow please	put together	The motor at 35 percent backwards	
+920	keep the relay open while sensor high			relay-chatter:1 motor-upsets:1
+921	stop all motors and close every relay			relay:1 motor:1
+922	make the led light up when i press the button once	put together	When the button is pressed, the light goes on or off	
+923	i want the code to toggle a relay when i double click the button			how-double-click:2
+924	please make the board blink every time i hold the button down	put together	When the button is held, the light blinks	
+925	write a program to count how many times i push this button	put together	How often the button is pressed, in the Serial tab	
+926	make a menu on the screen where i can select different modes			how-modes:2
+927	i need to press two buttons at the same time to start the motor			many-buttons:2
+928	help me set up a switch that keeps the light on			how-motion-light:1 how-button-light:1 how-toggle-on-press:2
+929	please code this to count up each press and show on serial	put together	How often the button is pressed, in the Serial tab	
+930	write the logic for holding a button to reset the counter			wrong-count:1 how-count-presses:1 how-count-zero:1 how-long-press:2
+931	make one button cycle through three different speed settings for the fan			how-press-speed:2
+932	i want to use a switch to change between manual and auto mode			how-modes:2
+933	please make a menu using a rotary encoder and one button			how-modes:2
+934	show me how to make a button press ignore the second push			button:1 debounce:2
+935	help me code a menu where i scroll with one button and click another			how-modes:2
+936	help me read the soil moisture using my esp32	put together	The soil moisture in the Serial tab	
+937	please show me how to wire a rain sensor	a rule	Rain sensor: wires and code	
+938	i need to turn on the pump when soil is dry	put together	When the soil is dry, the pump runs	
+939	tell the board to print the light levels every minute	put together	The light in the Serial tab, every minute	how-every-hour:1 slower-print:1 how-counter:1 data-logger:1 serial:1
+940	how do i make the led turn on when it gets dark	put together	When it is dark, the light goes on	
+941	can you write code to check the water level in the tank	put together	The water level in the Serial tab	
+942	make a buzzer beep if the water is too low	put together	When the water is low, it beeps	
+943	show the current temperature on the serial monitor screen			how-temperature:2
+944	i want the lights to switch on at sunset	put together	When it is dark, the light goes on	
+945	how can i read the data from my soil sensor	put together	The soil moisture in the Serial tab	
+946	write a program to measure rain and send it to pc			readings-to-excel:1 threshold-modules:1
+947	use the pico to switch on a fan when it is hot	put together	When it is hotter than 30 degrees, the fan runs	
+948	blink an led when the soil is very dry	put together	When the soil is dry, the light blinks	
+949	connect the light sensor to show values on the dashboard			sensor-code:1 analog-sensors:1 plotter:1
+950	read rtc module over i2c clock			rtc-steps:2
+951	make pcf8574 expander output high			shift-register:1 how-two-servos:1
+952	get orientation data from mpu6050			i2c:1
+953	read data from sd card module			sd-card:2
+954	poll two sensors on i2c bus			bus-for-two:2
+955	send heartbeat to another esp32 board			esp-now:2
+956	log clock time to serial port	put together	The time in the Serial tab	how-hello:1 rtt-defmt:1 rtc:1
+957	set expander pins to blink led			how-blink:1 how-blink-own:1 shift-register:1
+958	print gyroscope axis data to screen	put together	The tilt on the OLED	how-print-value:1 plotter:1 sensor-register:1
+959	write sensor values to text file			readings-to-excel:2
+960	read temp and humidity on i2c			how-temperature:1 temperature:1 chip-thermometer:1 outdoors:1
+961	request status from secondary controller board			ble-notify:1 boards-by-wire:1
+962	stream gyro data over serial link	put together	The tilt in the Serial tab	serial:1
+963	toggle expander pin every second			how-blink-own:1 how-toggle-on-press:1
+964	connect to wifi with my home network			wifi-lines:2
+965	serve a webpage on the local ip			web-server:2
+966	add a button to the web page			how-own-button:0 web-server:2
+967	make the web page turn the led			how-light-on:1 web-server:2
+968	read the time from the internet now			how-at-a-time:1 set-the-clock:1 rtc:1 ntp:2
+969	use mqtt to send data to broker			mqtt-start:2
+970	print the weather on the serial monitor	put together	The weather in the Serial tab	
+971	add a slider to the web page			
+972	let my phone talk to the board			bluetooth-start:1 now-ble-wifi:1 phone-message:1 see-on-phone:1 typed-lines:1 how-phone-switches:1
+973	message me when the button gets pressed			how-wait-for-press:0 phone-message:2
+974	blink the led on a set timer			how-blink:2
+975	send sensor data over the wifi			now-ble-wifi:1 wifi-and-sensor:2 mqtt:2
+976	save the last state in the memory			eeprom:2
+977	show the current time on the display	put together	The time on the OLED	
+978	please sum five integers from a pin			how-list-sums:1 iterators:1
+979	calculate the average of ten values			how-list-sums:2
+980	find the highest value from pin			how-min-max:2
+981	give me the lowest sensor reading			how-min-max:2
+982	calculate the percent of thirty five			division:1
+983	round my sensor data to two			whole-to-fraction:2
+984	provide a random number under ten			how-random-blink:1 how-counter:1 how-dice:2 random:2
+985	convert five inches to fifty millimeters			whole-to-fraction:0
+986	keep the signal in the range			for:1 how-limit:2
+987	map input zero to ten units			how-scale:2
+988	average the readings for five seconds			how-average:2
+989	round the sum to zero decimals			fixed-point:1 division:1 whole-to-fraction:1 format:2
+990	find the highest of twenty inputs			how-list-sums:2
+991	keep the random number under fifty			how-limit:2
+992	read temp from dht22 sensor	put together	The temperature and the humidity in the Serial tab	
+993	unlock the door with rfid card			rfid:2
+994	water the plant when soil dry	put together	When the soil is dry, the pump runs	
+995	log weather data to sd card			data-logger:2 sd-card:2
+996	sound buzzer if distance is low	put together	When something is nearer than 20 cm, it beeps	
+997	detect motion and turn on light	put together	When somebody moves, the light goes on	
+998	play ping pong on oled screen			draw-target:1
+999	save light level to flash memory			eeprom:2
+1000	blink red led if tank empty	put together	When the water is low, the LED blinks	
+1001	read button and turn on fan	put together	When the button is pressed, the fan starts or stops	
+1002	send humidity to serial monitor	put together	The humidity in the Serial tab	
+1003	rotate servo based on pot value	put together	The knob sets where the servo stands	
+1004	monitor parking spot for vehicle			how-distance:2
+1005	write a program to blink the led			how-blink:2
+1006	save current count to memory card			sd-card:2
+1007	store the last ten sensor readings			data-logger:1 how-last-ten:2
+1008	keep the total across power cycles			eeprom:2
+1009	log data to a text file			serial-tools:1 serial:1 readings-to-excel:2 data-logger:2
+1010	read temperature every five minutes	put together	The temperature in the Serial tab, every 5 minutes	
+1011	save state when power is lost			flash-files:1 eeprom:2 power-lost:2
+1012	make a log of daily events			data-logger:2
+1013	save the counter to flash memory			eeprom:2
+1014	remember readings after a restart			eeprom:2
+1015	write sensor data to a file			serial-tools:1 readings-to-excel:2 data-logger:2 sd-card:2
+1016	keep track of the total value			how-average:1 how-counter:1 how-arithmetic:1 how-list-sums:1 iterators:1
+1017	save last ten readings in memory			data-logger:1 thingspeak:1 how-last-ten:2
+1018	update the log file every hour			how-every-hour:2
+1019	make the blue led turn on			how-light-on:2
+1020	flash the red light every second	a rule	Blinking the light	
+1021	make the yellow led blink really fast			how-blink:2
+1022	pulse the green light slowly like breathing			how-fade:2
+1023	turn on all four lights at once			how-several-lights:2
+1024	make a pattern with the three leds			how-traffic-light:1 how-running-light:2 how-several-lights:2
+1025	brighten the white led bit by bit			set-bits:1 how-fade:2
+1026	dim the red light to half power	a rule	Check the board	
+1027	cycle the colors on the rgb light			how-rainbow:2
+1028	blink the led five times then stop	a rule	Blinking a number of times	
+1029	wait two seconds between each flash			millis-pattern:1 how-wait:2 how-blink:2
+1030	light up the leds in a line			how-running-light:2
+1031	make the blue light pulse like a heart			how-fade:1 how-heartbeat:2
+1032	turn off all the leds right now			how-light-on:1 how-several-lights:2
+1033	turn on the single led connected	a rule	LED: wires and code	
+1034	light up three leds in a row			how-traffic-light:1 how-several-lights:2 how-running-light:2
+1035	show a red color on the light	put together	The light in red	
+1036	make the led shine very bright now			how-fade:0 led-brightness:2
+1037	dim the light to half its power	put together	The light at 50 percent	
+1038	flash the led once every second	a rule	Blinking a number of times	
+1039	blink the light really fast for me			how-blink:2
+1040	pulse the led slowly like a breath			how-fade:2
+1041	make the leds move like a snake			how-running-light:2 how-two-lights:1
+1042	display a rainbow pattern on lights			how-rainbow:2
+1043	flicker the light like a candle flame			how-fade:1
+1044	show a random color on the led			how-color:1 how-dice:1
+1045	cycle through all colors very fast			how-rainbow:2
+1046	keep the led on for two seconds	put together	The light goes on for 2 seconds	
+1047	blink an led on the esp32 pin 5	a rule	Blinking an LED of your own	
+1048	please give me code to run a rtc clock module	a rule	DS3231: wires and code	
+1049	how can i read from a port expander chip			shift-register:1 choose-port:1
+1050	show me how to control a gyro sensor			sensor-register:1 multimeter:1
+1051	help me write a card reader code			rfid:1 rc522:2
+1052	read two i2c sensors on one bus			bus-for-two:2
+1053	make two boards talk over serial wires			boards-by-wire:2
+1054	wire up the clock to the pico			rtc-steps:2 where-wires-go:1
+1055	give me the code for two sensors			bus-for-two:2 sensor-code:1
+1056	how do i hook up the gyro wires	a rule	MPU6050: wires and code	
+1057	make the esp32 send data to stm32			boards-by-wire:2
+1058	write a program for the port expander	a rule	PCF8574: wires and code	
+1059	i need the wiring for the rtc	a rule	DS3231: wires and code	
+1060	connect the card reader to the board			where-wires-go:1 rc522:2
+1061	please show humidity on the oled screen	put together	The humidity on the OLED	
+1062	can you send air pressure via serial	put together	The weather in the Serial tab	how-print-value:1 serial:1 pubsub:1
+1063	turn on the fan when it gets hot	put together	When it is hotter than 30 degrees, the fan runs	
+1064	please blink the led every five seconds	a rule	Blinking the light	
+1065	warn me if gas levels go too high	put together	When there is gas, it beeps	
+1066	i need to measure room air pressure	put together	The weather in the Serial tab	temperature:2
+1067	please show the temperature in celsius units	put together	The temperature in the Serial tab	temperature:1 how-temperature:2
+1068	can you log the humidity every minute	put together	The humidity in the Serial tab, every minute	
+1069	turn on the light if it is dark	put together	When it is dark, the light goes on	
+1070	please display gas reading on the screen			sensor-on-screen:2
+1071	sound the buzzer when pressure drops low	put together	When the air pressure is below 1000 hPa, it beeps	
+1072	show me the humidity as a bar graph			how-temperature:1 how-bar:2 how-bar-on-screen:2
+1073	please switch on the relay at noon			how-at-a-time:2
+1074	wait five seconds then turn off			how-wait:1 how-countdown:1 how-run-for:2
+1075	toggle the pin every half hour	put together	Every 30 minutes, the pin changes	
+1076	start a countdown for ten minutes			millis-pattern:1 how-every-hour:1 how-countdown:2
+1077	show me the time on serial	put together	The time in the Serial tab	
+1078	run the fan every six hours	put together	Every 6 hours, the fan runs for 5 seconds	
+1079	pulse the light for five minutes	put together	The light blinks for 5 minutes	
+1080	stop the motor after ten seconds	put together	The motor runs for 10 seconds	
+1081	check the sensor every two minutes	put together	The sensor in the Serial tab, every 2 minutes	
+1082	blink once every twenty four hours	put together	Every 24 hours, the light blinks	
+1083	count how many times button pressed	put together	How often the button is pressed, in the Serial tab	
+1084	stopwatch that runs for one hour			how-measure-time:1 how-countdown:1 how-stopwatch:2
+1085	wait two seconds then turn led	put together	After 2 seconds, the light goes on	
+1086	run two tasks at same time			wait-for-two:1 task-count:1 async:2 millis-pattern:2
+1087	light an led when i press the button	put together	When the button is pressed, the light goes on or off	
+1088	blink the led twice each time pressed	a rule	A press that makes the light blink	
+1089	keep the led on while holding button	put together	When the button is held, the light goes on	
+1090	count how many times button is pressed	put together	How often the button is pressed, in the Serial tab	
+1091	use three buttons for different colored leds			many-buttons:2
+1092	make the switch toggle the board led			how-toggle-on-press:2
+1093	create a menu system for the display			how-modes:2
+1094	read the state of the slide switch			how-pin-read:2
+1095	detect when the ball switch is tilted	put together	When it is tilted, it tells the computer	reed-tilt:2
+1096	use reed switch to trigger an alarm	put together	When the door is open, it beeps	
+1097	make the buzzer beep when button held	put together	When the button is held, it beeps	
+1098	cycle through colors with one button press			how-rainbow:1
+1099	read the knob and set blink speed	put together	The knob sets how fast the light blinks	
+1100	use buzzer for menu navigation sounds			how-beep:1
+1101	show temperature on the small oled screen	put together	The temperature on the OLED	
+1102	make a countdown timer on the lcd			how-countdown:2
+1103	scroll hello world across the led matrix			how-scroll-text:1 max7219:2
+1104	graph the sensor data in real time	put together	The sensor in the plotter	plotter:2
+1105	make the tm1637 show the current time	put together	The time on the four digits	
+1106	print big numbers for the humidity reading			how-big-text:2 how-temperature:1
+1107	show a bar graph for the battery			battery-level:1 plotter:1 plot-picture:1 how-bar-on-screen:2 how-bar:2
+1108	draw a line from corner to corner			draw-target:2
+1109	blink the garden light every ten seconds	a rule	Blinking the light	
+1110	show a picture of a leaf on screen			data-files:1 draw-target:2
+1111	log the soil moisture to a file			serial-tools:1 readings-to-excel:1 data-logger:2
+1112	display current status in large font			how-scroll-text:1 how-big-text:2
+1113	update the clock every single minute	put together	The time in the Serial tab, every minute	
+1114	show a thermometer icon on the display			how-bar-on-screen:1 draw-target:1
+1115	blink led on pin five			how-blink:1 how-blink-own:2
+1116	make a function to add two numbers			functions:2
+1117	create a list of three pins			arrays:2 how-name-a-pin:0
+1118	if temp is high and light is low turn on fan			how-fan-when-hot:1 how-switch-on:1 fan-silent:1 how-two-conditions:1
+1119	read text from console			
+1120	compare two sensor values			comparison:2
+1121	sort a list of five numbers			sorting:2
+1122	toggle pin six every second	put together	Every second, the pin changes	how-countdown:1 how-every:2 how-blink-own:2
+1123	if moisture is zero start the pump			how-water-when-dry:2
+1124	blink led fast then slow			how-blink:1
+1125	make a function for average of three			iterators:1 average-zero:1 how-average:1 noise:1 how-function:1 how-list-sums:2
+1126	wait for button then print done			how-wait-for-press:2
+1127	measure the moisture in the soil	put together	The soil moisture in the Serial tab	
+1128	turn on the pump when dry	put together	When the soil is dry, the pump runs	
+1129	blink the light when raining	put together	When it rains, the light blinks	
+1130	tell me when the water is low	put together	When the water is low, it tells the computer	
+1131	show me the temperature on screen	put together	The temperature on the OLED	
+1132	flash the led if it leaks	put together	When there is water, the light blinks	
+1133	send a warning if soil is dusty			soil-calibrate:0
+1134	keep the motor running for ten seconds	put together	The motor runs for 10 seconds	
+1135	turn off the light during the day	put together	When it is bright, the light goes off	
+1136	log the water level every hour	put together	The water level in the Serial tab, every hour	
+1137	read the sensor and buzz twice			how-beep:1
+1138	measure light and darken the room			how-threshold:0
+1139	stop the pump when water is full	put together	When the water is high, the pump stops	
+1140	can you help me read the knob	put together	The knob in the Serial tab	
+1141	tell me how to wire the knob	a rule	Potentiometer: wires and code	
+1142	read the value from the knob now	put together	The knob in the Serial tab	
+1143	show me the knob value on screen	put together	The knob on the OLED	
+1144	i want to read the joystick too			how-read-knob:2
+1145	please show me how to wire joystick	a rule	Joystick: wires and code	
+1146	read x and y from the joystick	put together	The joystick in the Serial tab	
+1147	make the led brightness follow the knob	put together	The knob sets how bright the light is	
+1148	print the joystick position to console	put together	The joystick in the Serial tab	
+1149	use the knob to pick led color	put together	The knob sets the color of the light	
+1150	make the led flash with the joystick	put together	The joystick sets how fast the light blinks	
+1151	i want to show joystick values on plotter	put together	The joystick in the plotter	
+1152	show me the code for the joystick	a rule	Joystick: wires and code	
+1153	make the joystick control the led speed	put together	The joystick sets how fast the light blinks	
+1154	make a buzzer beep for one second	put together	It beeps for 1 second	
+1155	play a short alarm tune on startup	put together	At the start, it plays a tune	
+1156	sound a tone when i press button	put together	When the button is pressed, it beeps	
+1157	make a chirp when power turns on	put together	At the start, it beeps	
+1158	listen to the microphone for loud sounds			microphone:2
+1159	blink the led when buzzer beeps twice	a rule	Blinking a number of times	
+1160	detect a whistle with the mic input	put together	When it hears a clap, it tells the computer	
+1161	make a siren sound using the buzzer			how-beep:2
+1162	beep every ten seconds as a timer			how-countdown:1 how-switch-on:1 how-beep:1 how-every:2
+1163	play a soft click when input high			buzzer-odd:0
+1164	record a loud sound with the mic			microphone:1 how-beep:1
+1165	buzz when the proximity sensor triggers	put together	When something is nearer than 20 cm, it beeps	
+1166	show a wave when buzzer is active			how-beep:1 buzzer-odd:1
+1167	trigger alarm when mic hears too loud	put together	When it hears a clap, it beeps	
+1168	read the bme280 for air pressure	put together	The weather in the Serial tab	
+1169	show temperature and humidity on screen	put together	The temperature and the humidity on the OLED	
+1170	make an alert if gas is high	put together	When there is gas, it beeps	
+1171	warn me if the pressure drops fast	put together	When the air pressure is below 1000 hPa, it beeps	
+1172	turn on the fan when it is hot	put together	When it is hotter than 30 degrees, the fan runs	
+1173	measure the humidity in the room now	put together	The humidity in the Serial tab	
+1174	switch the heater on if too cold	put together	When it is colder than 18 degrees, the heater goes on	
+1175	show air pressure on a small chart	put together	The weather in the plotter	
+1176	send a signal if the gas rises			analog-sensors:0
+1177	check the air quality every minute	put together	The gas level in the Serial tab, every minute	how-every-hour:1 air-quality:1
+1178	print the current temp and humidity	put together	The temperature and the humidity in the Serial tab	
+1179	turn on a light if it is humid	put together	When the humidity is above 70 %, the light goes on	
+1180	save the pressure data to memory			data-logger:2
+1181	keep the air fresh with a fan			how-fan-when-hot:1
+1182	make the led blink when soil is dry	put together	When the soil is dry, the light blinks	
+1183	turn on the red light if water level low	put together	When the water is low, the LED goes on	
+1184	send message to phone when it start raining			phone-message:2
+1185	measure the soil and show on screen	put together	The soil moisture on the OLED	
+1186	switch on the pump if soil is dry	put together	When the soil is dry, the pump runs	
+1187	tell me if the light is dark now	put together	When it is dark, it tells the computer	
+1188	detect the rain and buzz the alarm	put together	When it rains, it beeps	
+1189	blink the lamp when soil need water	put together	When the soil is dry, the light blinks	
+1190	please show the water level in percent	put together	The water level in the Serial tab	
+1191	turn off the light when sun is bright	put together	When it is bright, the light goes off	
+1192	check the soil and send me signal			soil-calibrate:1
+1193	show a warning if rain is heavy	put together	When it rains, it beeps	
+1194	start the motor when water is low	put together	When the water is low, the motor runs	
+1195	light up the bulb if room is dark	put together	When it is dark, the bulb goes on	
+1196	blink the onboard led every second	a rule	Blinking the light	
+1197	write a function to add two numbers			functions:2
+1198	make a list of five sensor readings			how-average:1 sensor-code:1 arrays:1 how-last-ten:2
+1199	if temperature is over twenty degrees turn on fan	put together	When it is hotter than 20 degrees, the fan runs	
+1200	if button is pressed and light is low turn on relay			how-button-light:1 how-two-conditions:1
+1201	write a text message to serial port			serial:1 how-hello:2
+1202	compare the two sensor values now			comparison:2
+1203	sort the list of numbers by size			sorting:2
+1204	count how many times button was clicked	put together	How often the button is pressed, in the Serial tab	
+1205	read the value from pin a0			adc:2
+1206	make a function to blink led twice	a rule	Blinking a number of times	
+1207	check if voltage is five volts exactly			battery-level:1
+1208	wait for two hundred milliseconds then repeat			how-measure-time:1 how-wait:2
+1209	blink the led every half second	put together	Every 500 ms, the light blinks	
+1210	wait for five seconds then stop			led-stops:1
+1211	flash the red light every minute	put together	Every minute, the LED blinks	
+1212	count down from ten then beep			for:1 how-counter:1 how-beep:1 how-countdown:2
+1213	start a stopwatch when button press			how-stopwatch:2
+1214	turn on fan at noon exactly			how-at-a-time:2 how-switch-on:0
+1215	every hour pulse the pump once	a rule	One detail first	
+1216	blink two leds at different times			how-two-lights:2
+1217	run the motor for ten seconds	put together	The motor runs for 10 seconds	
+1218	wait until the clock hits three			how-wait:1 how-every:1 clock-speed:1 how-at-a-time:2
+1219	blink every five hundred ms now	put together	Every 500 ms, the light blinks	
+1220	stop the heater after one hour	put together	The heater goes on for 1 hour	
+1221	toggle output every ten minutes precisely	a rule	One detail first	
+1222	read sensor every two seconds loop			how-every:2
+1223	make a counter that stays after reset			eeprom:2
+1224	save user data on a memory card			sd-card:2
+1225	write my sensor data to a log file			readings-to-excel:1 serial-tools:1 data-logger:2
+1226	keep only the last ten readings			how-average:1 how-last-ten:2
+1227	make an led blink every second	a rule	Blinking the light	
+1228	show me how to connect the sensor			wire-a-sensor:2
+1229	use the button to trigger an action			how-own-button:2
+1230	i need to read the voltage	put together	The voltage in the Serial tab	
+1231	save these values to flash memory			flash-wear:1 chip-starts:1 eeprom:2
+1232	please help me wire the screen			where-wires-go:1
+1233	can you show me the pin map			pin-check:1 wiring-picture:1 docs:1 pin-map:2
+1234	make the buzzer sound once	put together	It beeps once	
+1235	i need a simple state machine			state-machine:2
+1236	make the led blink faster			how-blink:2
+1237	print the sensor value every second	put together	The sensor in the Serial tab, every second	
+1238	show the voltage on a graph	put together	The voltage in the plotter	
+1239	send the command start to board			how-read-typed:2
+1240	clear the screen and print data			how-screen:2
+1241	plot the speed and the current			plotter:2
+1242	read incoming text as a table			how-table:1 typed-lines:1
+1243	move the motor forward five steps			stepper:2
+1244	print the temp as a curve	put together	The temperature in the plotter	
+1245	make the motor spin slow now	put together	The motor at 35 percent	
+1246	show the serial output as text			
+1247	send reset command to the board			reset-from-code:2
+1248	read the typed input for speed			gpio:1 how-read-typed:2 typed-lines:2
+1249	add five numbers and print sum			how-list-sums:2
+1250	find the average of three values			average-zero:1 iterators:1 noise:1 how-list-sums:2 how-average:2
+1251	get the highest of these readings			how-list-sums:2
+1252	what is the lowest number here			how-list-sums:2
+1253	calculate ten percent of the total			fixed-point:1
+1254	round this number to two places			format:2
+1255	pick a random number between one ten			how-random-blink:1 how-dice:2 random:2
+1256	convert my inches to cm please			units:2
+1257	make a range from zero to fifty			for:2
+1258	show me the sum of these list			iterators:1 how-arithmetic:1 how-list-sums:2
+1259	get average for these four numbers			iterators:1 how-average:1 average-zero:1 noise:1 how-list-sums:2
+1260	find highest and lowest from array			how-min-max:1 iterators:1 sorting:1 how-list-sums:2
+1261	give me percent of the total value			average-zero:1
+1262	round the float to one decimal			quantization:1 whole-to-fraction:1 format:2
+1263	print the temperature from the sensor	put together	The temperature in the Serial tab	
+1264	plot the raw reading from pin 26			how-print-value:1 plotter:2
+1265	read when i type go in terminal			how-read-typed:2 typed-lines:2
+1266	send the letters hello to the board			how-hello:1 typed-lines:2 how-read-typed:2
+1267	make a table of the counter values			how-counter:1 how-table:2
+1268	loop and print speed every one second			how-counter:1
+1269	wait for me to type start now			how-read-typed:2 how-wait-for-press:0
+1270	plot the analog value on the screen	put together	The voltage in the plotter	plotter:2
+1271	print the status of the button press			button:2
+1272	show me the voltage in a list			adc:1 how-read-knob:1 raw-to-volts:1
+1273	type the letter a to turn off			how-light-on:0 how-read-typed:2
+1274	make a chart of the light levels	put together	The light in the plotter	data-logger:1 plotter:2
+1275	read the command typed in the monitor			typed-lines:2 how-read-typed:2
+1276	print the current time in a row			how-uptime:1
+1277	make the buzzer sound one time	put together	It beeps once	
+1278	please hook up the buzzer now	a rule	Buzzer: wires and code	how-beep:1 buzzer-odd:1 buzzer-kinds:1 buzzer-wiring:2
+1279	make a beep when i push	put together	When the button is pressed, it beeps	
+1280	sound an alarm if i press	put together	When the button is pressed, it beeps	
+1281	play a little tune on start			how-beep:2
+1282	make the buzzer beep three times	put together	It beeps 3 times	
+1283	can you connect a small mic			how-sound-light:1 microphone:2
+1284	make a noise when mic hears	put together	When it hears a clap, it beeps	
+1285	beep loud if it is loud	put together	When it hears a clap, it beeps	
+1286	play a song when i move	put together	When somebody moves, it plays a tune	
+1287	make the alarm go off now			how-alarm:1
+1288	show me how to wire mic	a rule	Microphone: wires and code	
+1289	make the buzzer sound for me			how-beep:2
+1290	play a tone on the buzzer			how-beep:2
+1291	make board sleep to save battery			sleep:2
+1292	wake up when pin 2 goes low			poll:0 sleep:2
+1293	deep sleep for one hour then restart			light-or-deep-sleep:1 attiny-sleep:1 kept-in-sleep:1 sleep:2
+1294	start program when button is pressed			how-own-button:1 button-nothing:1 how-wait-for-press:2 how-press-starts:2
+1295	stay awake only when sensing motion			sleep:1
+1296	keep time while power is off			rtc-steps:2
+1297	low power mode after blink			sleep:2
+1298	cycle wake and sleep every minute			sleep:2
+1299	reboot if no sensor data comes			reset-from-code:1
+1300	check battery voltage before sleep			battery-level:2
+1301	shut down after sending one message			pins-at-panic:1 connection-drops:1 how-run-for:1 sleep:1
+1302	restart after ten minutes of sleep			how-run-for:1 light-or-deep-sleep:1 sleep:2
+1303	wake on timer interrupt			timer-interrupt:1
+1304	save battery by sleeping between blinks			battery:1 light-or-deep-sleep:1 sleep:2
+1305	make the buzzer beep when i press the button	put together	When the button is pressed, it beeps	
+1306	play a high pitch tone for two seconds	put together	It beeps for 2 seconds	how-beep:2
+1307	sound an alarm if the sensor gets too hot	put together	When it is hotter than 30 degrees, it beeps	
+1308	listen for a clap and then light up led	put together	When it hears a clap, the light goes on or off	how-light-on:1 how-sound-light:1
+1309	repeat a low frequency hum every five minutes			how-every:2
+1310	record the sound from the microphone to the storage			i2s-sound:2
+1311	detect the sound of a whistle and blink red	put together	When it hears a clap, the LED blinks	
+1312	stop the alarm when i flip the switch			how-alarm:2
+1313	make a simple tune when the timer finishes			how-countdown:1
+1314	measure the noise level and show on serial plotter			plotter:2
+1315	buzz once when the board starts up successfully	put together	At the start, it beeps once	
+1316	trigger a siren sound if the motion sensor trips	put together	When somebody moves, it beeps	
+1317	play a random melody when i touch the sensor			how-beep:1
+1318	save the recorded beep as a wav file			microphone:1
+1319	make a robot that moves forward			motor:1
+1320	unlock my box with a secret code			door-code:2
+1321	check if my card is the right one			choose-board:0 rfid:2
+1322	water my plants when soil is dry	put together	When the soil is dry, the pump runs	
+1323	turn on lights when it is dark	put together	When it is dark, the light goes on	
+1324	show the temperature on a small screen	put together	The temperature on the OLED	
+1325	tell me if the car is parked			how-distance:2
+1326	make a game with three blinking lights			how-traffic-light:1 how-two-lights:1 how-several-lights:1 how-blink-times:1
+1327	send a sound when the door opens			when-then:2
+1328	show how much rain fell today			soil-calibrate:0
+1329	move the arm to pick up things			arm-servos:2 robot-turns:0
+1330	start the motor when I press button	put together	When the button is pressed, the motor starts or stops	
+1331	read how fast the car goes now			motor-encoder:1 motor-speed:1 motor:1 wheel-speed:2
+1332	turn off the heater when it warms			hold-temperature:2
+1333	make one led blink so fast			how-blink:2
+1334	please make three lights stay on			how-several-lights:2
+1335	can you dim the red led please	a rule	Check the board	
+1336	gawin mong rainbow yung apat na led			how-rainbow:2
+1337	make the lights pulse very slowly			how-fade:2
+1338	paano mag flash ng pito na led			how-motion-light:1 pins-by-name:1 pico-light:1 how-several-lights:2
+1339	make the light turn on every second	put together	Every second, the light goes on for 200 ms	
+1340	paki palitan yung bilis ng blinking			how-blink:2
+1341	turn on the blue and green light			how-color:1 how-light-on:1 how-several-lights:1
+1342	make the lights do a chase pattern			how-running-light:2
+1343	gawin mong maliwanag yung mga led			pins-by-name:0
+1344	make all the lights flash together			how-several-lights:2
+1345	paki dim yung brightness ng lahat			pwm:1 how-fade:1 how-knob-dims:1 led-brightness:2
+1346	make the pattern go real fast now			how-fade:1 loop-speed:1
+1347	write a program to read the battery voltage.			adc:1 voltage-divider:1 battery-level:2
+1348	please put the esp32 into deep sleep mode.			sleep:2
+1349	wake the microcontroller up every five minutes.			sleep:2
+1350	i need a sleep interval of ten seconds.			how-wait:2
+1351	start the program again after the reset.			reset-from-code:1
+1352	make the led blink once upon waking up.	a rule	Blinking a number of times	
+1353	check the battery level using two volts.			battery-level:1 voltage-divider:1 divider-wrong:1
+1354	connect the pin to a digital input.			how-pin-read:2
+1355	go to sleep to save power consumption.			sleep:2
+1356	restart the system every one hundred cycles.			power-on:1 reset-from-code:2
+1357	wake up when pin four goes high.			sleep:2
+1358	enter a low power state now please.			attiny-sleep:1 sleep:2
+1359	sleep for three minutes between readings.			how-wait:1 sleep:2
+1360	power down the wireless module after booting.			wifi-power:2
+1361	blink led every second	a rule	Blinking the light	
+1362	read light level from sensor	put together	The light in the Serial tab	
+1363	turn on relay when dark	put together	When it is dark, the relay goes on	
+1364	check soil moisture and report	put together	The soil moisture in the Serial tab	
+1365	send alert if water low			how-alarm:1 phone-message:2
+1366	measure rain with digital pin			threshold-modules:2
+1367	turn on fan when hot	put together	When it is hotter than 30 degrees, the fan runs	
+1368	show water level on screen	put together	The water level on the OLED	
+1369	log soil data to serial	put together	The soil moisture in the Serial tab	
+1370	flash warning light if raining			threshold-modules:1
+1371	switch pump when soil dry	put together	When the soil is dry, the pump runs	
+1372	report light intensity every minute	put together	The light in the Serial tab, every minute	
+1373	show status on small display			http:1 sensor-on-screen:1 how-screen:2
+1374	turn off light at dawn	put together	When it is bright, the light goes off	how-threshold:1 how-at-a-time:1
+1375	please write a rust program for a clock module using i2c	a rule	DS3231: wires and code	
+1376	show me how to wire a port expander to my board	a rule	PCF8574: wires and code	
+1377	i need to read data from a gyroscope sensor	put together	The tilt in the Serial tab	
+1378	write code to read the rc522 card reader	a rule	Wiring: RC522	rc522:2
+1379	i have two sensors on one i2c bus and need to read both			bus-for-two:2
+1380	help me make two boards talk to each other over uart			boards-by-wire:2
+1381	please write the code for a 10 kilohertz clock signal			oscilloscope:1 pwm:1
+1382	show me the wiring for a 3 volt port expander			where-wires-go:1 wiring-picture:1 i2c-wiring:1
+1383	i need to get the x y z readings from my gyro	put together	The tilt in the Serial tab	sensor-code:1
+1384	read the rfid tag and blink a led			millis-pattern:1 rc522:1 rfid-key:1
+1385	i need to share a single i2c bus between two sensors			async-mutex:1 one-pin-two-tasks:1 bus-for-two:2
+1386	send a message from this board to another via uart			uart:1 uart-two-halves:1 boards-by-wire:2
+1387	write a program that toggles the port expander pin	a rule	PCF8574: wires and code	shift-register:1 how-blink-own:1 macro-expand:1
+1388	connect the card reader to the spi pins on my board			rc522:2
+1389	spin the fan at half speed	put together	The fan at 50 percent	
+1390	move the stepper motor five rotations			stepper:2
+1391	run the water pump for minutes			how-switch-on:1 how-water-when-dry:1 how-run-for:2
+1392	keep the cooling fan on constant			how-fan-when-hot:1 hold-temperature:1 relay-chatter:1 how-switch-on:2
+1393	turn the servo to sixty degrees	put together	The servo at 60 degrees	
+1394	set motor direction to go backwards	put together	The motor at 70 percent backwards	
+1395	open the relay switch when hot			how-fan-when-hot:1
+1396	stop the fan after ten seconds	put together	The fan runs for 10 seconds	
+1397	pulse the stepper motor very slow			motor-speed:0
+1398	switch the pump off at midnight			how-at-a-time:2
+1399	ramp the motor speed up steady			motor-speed:1 how-ramp:2
+1400	close the relay for five minutes	put together	The relay goes on for 5 minutes	
+1401	move servo arm to middle position			how-servo-sweep:1 how-servo-limits:1 robot-still:1 servo:2
+1402	keep pump running until tank full			how-run-for:0
+1403	please make the led blink every 500ms	a rule	Blinking the light	
+1404	keep the sensor count after a restart			kept-in-sleep:1 eeprom:2
+1405	write the last 10 readings to log			readings-to-excel:1 how-average:1 how-last-ten:1 data-logger:2
+1406	save the sensor data to memory card			data-logger:2
+1407	store the current value in non volatile memory			flash-wear:1 eeprom:2
+1408	please log the last 10 temperature readings			data-logger:1 readings-to-excel:1 plotter:1 how-last-ten:2
+1409	save the counter value across resets			eeprom:2
+1410	make a file for the sensor data			readings-to-excel:2
+1411	please write the log file to sd			data-logger:2
+1412	persist the counter value during a restart			eeprom:2
+1413	save every reading to the text file			serial-tools:1 readings-to-excel:2 data-logger:2
+1414	keep the last ten sensor values stored			arrays:1
+1415	please store the data on memory card			sd-card:2
+1416	read soil moisture and turn on pump			how-water-when-dry:2
+1417	show temperature on display every two seconds	put together	The temperature on the OLED, every 2 seconds	
+1418	make a lock that opens with a code			door-code:2
+1419	scan rfid card to unlock the door			rfid:2
+1420	turn on light when motion is detected	put together	When somebody moves, the light goes on	
+1421	beep when the temperature is too high	put together	When it is hotter than 30 degrees, it beeps	
+1422	track the rain with a tipping bucket			threshold-modules:1 reed-tilt:1
+1423	show distance on screen from parking sensor			how-distance:1
+1424	display weather data from dht sensor			how-temperature:2
+1425	make a game where you press buttons			many-buttons:1
+1426	save light levels to a text file			plotter:1 data-logger:2
+1427	blink led when the door is open	put together	When the door is open, the light blinks	
+1428	send moisture data to my phone over wifi			phone-message:1
+1429	make the light turn on when i press the button	put together	When the button is pressed, the light goes on or off	
+1430	please save the number of times the button was pressed even if it turns off			how-count-presses:1 how-run-for:1 eeprom:2
+1431	can you write the code to save my name on the memory card			readings-to-excel:1 sd-card:2
+1432	log the temperature every hour to a text file on the card			data-logger:2
+1433	i need to keep track of the last ten light readings			how-average:1
+1434	please make a file that remembers my settings when the board restarts			flash-files:1 power-lost:1 eeprom:2
+1435	write the sensor values to a file so i can see them later			serial-tools:1 thingspeak:1 data-logger:2 readings-to-excel:2
+1436	save the count of how many blinks happened today			how-blink-times:0
+1437	show me how to store the last ten button presses			how-count-presses:1
+1438	can you help me save data to the memory card during a restart			sd-card:1
+1439	keep a list of the last ten times the alarm went off			for:1 how-last-ten:2
+1440	make sure the number stays in memory even when i unplug the power			eeprom:2
+1441	i want to log every time the sensor sees something to a file			data-logger:2
+1442	please save the last ten readings so i can check them tomorrow			readings-to-excel:1 serial-tools:1 thingspeak:1 how-last-ten:1 data-logger:2
+1443	make a robot that follows lines			line-follower:2
+1444	i need a code for an esp32 lock			door-code:2
+1445	make a card reader to open my door			rfid:2
+1446	please write code for a plant waterer			how-water-when-dry:2
+1447	show me a weather station on a screen			sensor-on-screen:2
+1448	write a program for a parking sensor			how-distance:2
+1449	can you make a game with buttons			many-buttons:1 button:1 how-modes:1
+1450	make an alarm with a motion sensor	put together	When somebody moves, it beeps	
+1451	connect a display to my raspberry pi			which-screen:1
+1452	make a light turn on at dark	put together	When it is dark, the light goes on	
+1453	help me make a motor spin faster	put together	The motor at 100 percent	
+1454	write code for a distance sensor robot			how-distance:2
+1455	i need to blink four leds now			how-two-lights:1 how-several-lights:2
+1456	set up a speaker to play sounds			how-beep:2
+1457	read the joystick and print values	put together	The joystick in the Serial tab	
+1458	show the joystick position on screen	put together	The joystick on the OLED	
+1459	set the led brightness with joystick	put together	The joystick sets how bright the light is	
+1460	map joystick input to servo angle	put together	The joystick sets where the servo stands	
+1461	display the knob value as text			how-read-knob:1
+1462	move the servo using the knob	put together	The knob sets where the servo stands	
+1463	read the knob then blink led	put together	The knob sets how fast the light blinks	
+1464	show joystick x and y values	put together	The joystick in the Serial tab	
+1465	control motor speed with a knob	put together	The knob sets how fast the motor turns	
+1466	print the knob position to console	put together	The knob in the Serial tab	
+1467	use joystick to change display color			how-knob-sets:1
+1468	set led intensity via knob turn	put together	The knob sets how bright the light is	
+1469	move servo based on joystick input	put together	The joystick sets where the servo stands	
+1470	show knob rotation on the screen			how-read-knob:1
+1471	make the rtc clock show time	put together	The time in the Serial tab	
+1472	get the port expander working			shift-register:0
+1473	read the gyroscope x and y	put together	The tilt in the Serial tab	sensor-code:1 sensor-register:1
+1474	print the card reader id			rfid:1 rfid-key:1 rc522:2
+1475	read both sensors on i2c			i2c-wiring:1 sensor-address:1 async-mutex:1 i2c:1 bus-for-two:2
+1476	connect the two boards together			boards-by-wire:2
+1477	show me how to wire these			how-own-led:1
+1478	setup the clock module pins	a rule	DS3231: wires and code	
+1479	blink the led on the board			how-blink:2
+1480	send data to the other board			esp-now:2
+1481	set up the i2c bus pins	a rule	I2C on the ESP32-C3 Super Mini	
+1482	add code for the gyro sensor	a rule	MPU6050: wires and code	add-a-part:1 sensor-register:1 how-temperature:1
+1483	write to the port expander outputs			shift-register:0
+1484	show the data on the screen			readings-to-excel:1 see-a-value:1 see-on-phone:1 how-screen:2 sensor-on-screen:2
+1485	make the led turn on when it gets dark	put together	When it is dark, the light goes on	
+1486	make the red light flash once every second	put together	Every second, the LED blinks	
+1487	keep the green led lit up all the time			stays-on:2
+1488	slowly fade the brightness of the yellow light			how-fade:2
+1489	make the blue led blink very quickly now			how-blink:2
+1490	cycle through all colors on the rgb light			how-rainbow:2
+1491	pulse the white led like a slow heartbeat			how-fade:1 how-heartbeat:2
+1492	turn off all leds when the button stays pressed			how-held:1
+1493	randomly change the color of the strip light			how-rainbow:1 neopixel:1
+1494	make the light brighter when i move closer	put together	The distance sets how bright the light is	how-motion-light:1 led-brightness:1
+1495	blink the led three times then wait longer			how-blink-times:2
+1496	alternate between two leds every few seconds			how-traffic-light:1
+1497	dim the light when the room gets bright			how-threshold:1
+1498	show a rainbow pattern on the led ring			how-rainbow:2
+1499	make a counter that keeps counting when power goes out			eeprom:2
+1500	save the count to a memory card every time it changes			sd-card:2
+1501	keep a log file of the temperature readings on the card			readings-to-excel:1 data-logger:2 sd-card:2
+1502	i need to save the last ten readings in memory			data-logger:1 readings-to-excel:1 how-last-ten:2
+1503	please keep the count when i restart the board			eeprom:2
+1504	write the sensor values to a text file on the card			readings-to-excel:1 data-logger:2 sd-card:2
+1505	store the ten readings so i dont lose them			arrays:1
+1506	make sure the log file updates every hour			how-every-hour:2
+1507	save my count even if the power is cut			eeprom:2
+1508	keep the last ten measurements in a list			arrays:1
+1509	i want to log the data to a file			serial-tools:1 readings-to-excel:2 data-logger:2
+1510	save the counter to the flash memory			eeprom:2
+1511	keep track of the readings after a reset			data-logger:1 eeprom:2
+1512	make a list of the last ten values saved			safe-get:1 arrays:1 for:1 how-last-ten:2
+1513	spin the dc motor at 50 rpm			motor-speed:1
+1514	stop the fan after ten minutes	put together	The fan runs for 10 minutes	
+1515	rotate the servo to ninety degrees	put together	The servo at 90 degrees	
+1516	run the stepper motor for ten rotations			stepper:2
+1517	trigger the relay every thirty seconds	put together	Every 30 seconds, the relay goes on for 5 seconds	
+1518	move the motor at half speed now	put together	The motor at 50 percent	
+1519	reverse direction of the pump after 5s			how-servo-limits:1 motor:1
+1520	keep the fan on for one hour	put together	The fan runs for 1 hour	
+1521	rotate the stepper clockwise at slow speed			motor-speed:1 stepper:2
+1522	stop the pump when flow reaches zero			millis-pattern:0
+1523	hold the servo at forty five degrees			how-servo-knob:1 how-servo-sweep:1 servo:2
+1524	pulse the motor for three milliseconds now			how-switch-on:1
+1525	turn off the relay after five minutes	put together	The relay goes on for 5 minutes	
+1526	run the fan at max speed today	put together	The fan at 100 percent	
+1527	make a robot that avoids walls using a distance sensor			how-avoid-wall:2
+1528	i need a lock that opens when i enter 1234 on a keypad			door-code:2
+1529	please make a watering system that turns on a pump when the soil is dry			how-water-when-dry:2
+1530	build a weather station that shows the temp and humidity on a small screen			sensor-on-screen:2
+1531	create a parking sensor that beeps faster as the car gets closer			when-then:0
+1532	make a game where i press a button to jump over the pixel blocks			button:1
+1533	i want the lights to turn red when someone walks past the door			how-motion-light:2
+1534	please make a plant monitor that sends a text when the water is low			how-water-when-dry:1 soil-values:1 how-sms:1
+1535	build a music box that plays a tune when i open the lid			how-beep:1
+1536	i need a fan that turns on when it gets hot in my room	put together	When it is hotter than 30 degrees, the fan runs	
+1537	make a counter that adds one every time the gate swings open			how-counter:1
+1538	i want a clock that lights up different colors every hour			how-rainbow:1 rtc:1 set-the-clock:1
+1539	make a treasure chest that makes a sound when i lift the top			how-beep:1 how-alarm:1
+1540	please build a light that follows my hand when i wave it around			how-motion-light:0
+1541	make a quiet beep when pin 12 goes high			how-beep:1
+1542	listen to the microphone and turn on led	put together	When it hears a clap, the light goes on or off	how-sound-light:1
+1543	set alarm buzzer to trigger at high volume			how-alarm:1 how-beep:1
+1544	play a short tune when the button is pushed	put together	When the button is pressed, it plays a tune	
+1545	record sound from microphone and save to flash			i2s-sound:2
+1546	drive a buzzer with a pwm signal on pin 5			pwm-pins:2
+1547	make a warning sound if the sensor detects noise	put together	When it hears a clap, it beeps	
+1548	blink an led every time the buzzer sounds			how-beep:0
+1549	use a microphone to detect a loud noise			microphone:2
+1550	pulse the buzzer for one second at start			how-beep:2
+1551	listen for a whistle and then flash the led	put together	When it hears a clap, the light blinks	how-sound-light:1
+1552	play different notes when sensors are triggered			how-beep:1 when-then:1
+1553	set up a continuous alarm on pin 15			how-alarm:1 door-sensor:1
+1554	use the buzzer to make a clicking sound			how-beep:2
+1555	move the motor when joystick moves			motor:1
+1556	use a knob to set speed	put together	The knob sets how fast the motor turns	
+1557	show the knob value on screen	put together	The knob on the OLED	
+1558	connect joystick to the analog pins	a rule	Joystick: wires and code	how-read-knob:2
+1559	wire motor driver to the pins	a rule	L298N: wires and code	
+1560	blink the led when motor starts			millis-pattern:1 how-blink:1 how-blink-own:1 how-blink-times:1
+1561	make the motor turn very slowly	put together	The motor at 35 percent	
+1562	save the knob position in memory			flash-wear:1 eeprom:2
+1563	read the joystick and set position			how-read-knob:1
+1564	set the motor speed with knob	put together	The knob sets how fast the motor turns	
+1565	send the joystick data to pc	put together	The joystick in the Serial tab	
+1566	add a button to stop motor			how-press-starts:1
+1567	make the motor go back forth			motor:2
+1568	use the ultrasonic sensor to measure distance	put together	The distance in the Serial tab	
+1569	trigger the buzzer when distance is small	put together	When something is nearer than 20 cm, it beeps	
+1570	flash the red led if someone walks by	put together	When somebody moves, the LED blinks	
+1571	count how many people pass the door			door-sensor:1 how-count-presses:1 how-count-people:2
+1572	send a signal when the magnet moves			reed-tilt:2
+1573	turn on the light when it gets dark	put together	When it is dark, the light goes on	
+1574	log the time when the gate opens			data-logger:1 timers:1
+1575	blink the status led every ten seconds	a rule	Blinking the light	
+1576	rotate the servo motor ninety degrees now	put together	The servo at 90 degrees	
+1577	detect vibration on the window glass frame			door-sensor:1 threshold-modules:1
+1578	keep the motor running for five minutes	put together	The motor runs for 5 minutes	
+1579	report the temperature to the console log	put together	The temperature in the Serial tab	
+1580	reset the counter when the button clicks			how-count-presses:1
+1581	stop all movement if the sensor fails			crash-on-read:1
+1582	make the oled show my name	put together	A text on the OLED	
+1583	display the count on the lcd			
+1584	make the letters on the screen big			how-big-text:2
+1585	show a bar for the battery level			battery-level:1 voltage-divider:1 how-bar:2 how-bar-on-screen:2
+1586	please draw a line across the oled			draw-target:2
+1587	put a clock on the small screen	put together	The time on the OLED	
+1588	make the text scroll to the left			serial-tools:1 how-scroll-text:2
+1589	show the number 42 on tm1637			tm1637:2
+1590	draw a simple picture of a house			draw-target:2
+1591	show time and date on the display			rtc-steps:1 rtc:2
+1592	write hello world in large font			how-big-text:2
+1593	show a loading bar on the screen			how-bar-on-screen:2
+1594	put the sensor value on the lcd	put together	The sensor on the LCD	
+1595	make a rolling ticker of text			how-scroll-text:2
+1596	spin the dc motor forward slowly	put together	The motor at 35 percent	
+1597	make the fan blow for ten seconds	put together	The fan runs for 10 seconds	how-run-for:2 how-switch-on:1
+1598	turn on the water pump now			how-switch-on:2
+1599	move the servo to ninety degrees	put together	The servo at 90 degrees	
+1600	rotate the stepper motor one turn			stepper:2
+1601	stop the motor when button pressed	put together	When the button is pressed, the motor stops	
+1602	run the pump three times daily			
+1603	spin fan fast when it gets hot			how-fan-when-hot:2
+1604	set servo to point at middle			how-servo-limits:1 how-servo-sweep:1 how-servo-knob:1 servo:2
+1605	keep the stepper moving very slow			how-ramp:1 motor-speed:1 stepper:2
+1606	turn on relay for five minutes	put together	The relay goes on for 5 minutes	
+1607	make motor reverse direction right away	put together	The motor at 70 percent backwards	
+1608	activate the fan when switch toggles			how-switch-on:1
+1609	pump water until the tank full			how-tank-level:1 how-water-when-dry:1
+1610	show text hello world on oled	put together	A text on the OLED	
+1611	display temperature value on lcd screen	put together	The temperature on the LCD	
+1612	write large letters to my display			how-big-text:2
+1613	make a progress bar for loading			how-bar:2
+1614	show a clock with current time	put together	The time in the Serial tab	
+1615	scroll long text across the screen			how-scroll-text:2
+1616	show a picture on the oled			draw-target:2
+1617	show count as digits on tm1637			sensor-on-screen:1 tm1637:2
+1618	make a bar graph of humidity			how-bar:2
+1619	print sensor data on the screen	put together	The sensor on the OLED	
+1620	make text move right to left			how-scroll-text:2
+1621	show big numbers for the count			how-big-text:2 how-counter:1
+1622	draw a border around the screen			draw-target:2
+1623	make me a web page for esp32			web-server:2
+1624	paki connect to wifi using my password			ssid-password:2
+1625	send me a message when weather is hot			how-fan-when-hot:0 phone-message:2
+1626	read the time from internet now			how-at-a-time:0 ntp:2
+1627	i want to toggle led from my phone			see-on-phone:1 web-server:1 how-phone-switches:2
+1628	please setup mqtt to talk to server			mqtt-start:2
+1629	make a button to reset the board	put together	When the button is pressed, the board restarts	
+1630	can you give code for remote control			ir-remote:2
+1631	i need to see logs on web page			thingspeak:1 readings-to-excel:1 build-log:1 serial:1 web-server:1
+1632	setup my board as a web server			web-server:2
+1633	add a task for checking the time			millis-pattern:1
+1634	help me wire the relay for motor			relay-wiring:2
+1635	i want to control everything via wifi			web-server:2
+1636	make the motor spin when i press a button	put together	When the button is pressed, the motor starts or stops	
+1637	save the sensor reading to a file every hour			how-every-hour:1 flash-wear:1 data-logger:2
+1638	i need the counter to keep going after a restart			eeprom:2
+1639	log every temperature value to the sd card			data-logger:2
+1640	show me the last ten readings from the log			readings-to-excel:1 data-logger:1 sd-card:1 serial:1 how-last-ten:1
+1641	blink the green led when the switch is high			how-press-blinks:1
+1642	set the motor speed based on the pot	put together	The knob sets how fast the motor turns	
+1643	turn off the heater if it gets too hot	put together	When it is hotter than 30 degrees, the heater goes off	
+1644	save the data to a memory card in csv			data-logger:2
+1645	read the last value when i power on			eeprom:2
+1646	make a file to store my counts			readings-to-excel:1
+1647	send the log file to my computer over usb			serial-tools:2
+1648	keep the motor running for ten seconds only	put together	The motor runs for 10 seconds	
+1649	reset the count when i hold the button			how-count-presses:1
+1650	blink the led every two seconds please	a rule	Blinking the light	
+1651	wait for five minutes then turn off			how-countdown:1 how-wait:1 how-run-for:2
+1652	countdown ten seconds then sound the buzzer			how-beep:1 how-countdown:2
+1653	stopwatch start when i push button one			how-measure-time:1 how-stopwatch:2
+1654	magandang umaga pakigawa ng orasan na alarm			how-at-a-time:2
+1655	paki program ng relay para magbukas every hour			ticker:1 how-every:1 how-run-for:1 how-every-hour:2
+1656	blink the led fast for ten seconds	a rule	Blinking a number of times	
+1657	sige gawin mo yung timer na sampung minuto			how-countdown:2
+1658	blink two leds at the same time but different rates			how-two-lights:2
+1659	paki gawa ng stopwatch na may lap time			how-stopwatch:1
+1660	please make a countdown that beeps twice			how-countdown:2
+1661	wait for three hours then reset the system	put together	After 3 hours, the board restarts	
+1662	paki program ng clock na nagpapakita ng oras	put together	The time in the Serial tab	
+1663	run the motor for five seconds every morning			how-at-a-time:2 how-switch-on:1
+1664	connect my esp32 to home wifi			wifi-lines:2
+1665	send board temperature to my phone			gatt-server:1 phone-message:1 ble-phone:1 now-ble-wifi:1 see-on-phone:2
+1666	blink the garden led every second	a rule	Blinking the light	
+1667	toggle the pump with a webpage			how-switch-on:1 web-server:2
+1668	tell me if the door opens	put together	When the door is open, it tells the computer	
+1669	show the time on the screen	put together	The time on the OLED	
+1670	get the local weather from internet			fetch-data:2
+1671	read moisture level from soil sensor	put together	The soil moisture in the Serial tab	
+1672	send alert if it gets cold			how-temperature:1 temperature:1 how-alarm:1
+1673	log sensor data to mqtt server			mqtt:1 data-logger:1 mqtt-start:2
+1674	turn on fan when it heats	put together	When it is hotter than 30 degrees, the fan runs	
+1675	make a button to reset wifi			reset-from-code:1
+1676	check if the pump is running			how-switch-on:1 pump-silent:1
+1677	notify me when water is low	put together	When the water is low, it tells the computer	how-water-when-dry:1 how-alarm:1 ble-notify:1 soil-values:1 phone-message:1
+1678	save a counter variable that persists through resets			eeprom:2
+1679	make the board store data on a memory card			sd-card:2
+1680	create a log file to track sensor output			sd-card:1 serial-tools:1 data-logger:2 readings-to-excel:2
+1681	record the last ten sensor readings in an array			how-last-ten:2
+1682	setup non volatile memory to keep the state			flash-wear:1 eeprom:2
+1683	save current temperature to the storage module			eeprom:2
+1684	write a new line to the log file every hour			how-every-hour:2
+1685	keep the count of presses across power cycles			how-count-presses:1 wrong-count:1 eeprom:2
+1686	store readings in a file on the flash memory			flash-files:2
+1687	load the last saved state when starting up			eeprom:2
+1688	append sensor data to the existing log file			data-logger:2
+1689	persist the history of readings to memory			flash-wear:1 eeprom:1 data-logger:2
+1690	save the accumulated total to the flash storage			eeprom:2
+1691	store the previous values in a circular buffer			heapless:1 lock-free:1 how-last-ten:2
+1692	add up these five sensor values			how-average:2
+1693	get the average of my readings			how-average:2
+1694	tell me which number is biggest			how-list-sums:2
+1695	find the lowest value in list			how-min-max:1 how-list-sums:2
+1696	make a number between one ten			how-limit:1 how-dice:2
+1697	turn decimal into a round number			whole-to-fraction:2
+1698	convert inches to centimeters for me			units:2
+1699	give me a random integer please			how-random-blink:1 how-dice:2 random:2
+1700	show me the percent of total			average-zero:1
+1701	make a range from zero five			for:2
+1702	sum all the numbers in array			iterators:1 how-list-sums:2
+1703	find the min and max values			iterators:1 how-min-max:2 how-list-sums:2
+1704	round this float to two places			floats:1 division:1 format:2
+1705	give me a random number now			how-random-blink:1 how-dice:2 random:2
+1706	make a robot drive forward three seconds			robot-turns:2
+1707	blink the led when it gets dark	put together	When it is dark, the light blinks	
+1708	lock the door when i swipe card			rfid:1 solenoid-lock:1 read-protection:1
+1709	water the plant when soil is dry	put together	When the soil is dry, the pump runs	
+1710	show me the temp on the screen	put together	The temperature on the OLED	
+1711	make it beep if parking too close	put together	When something is nearer than 20 cm, it beeps	
+1712	move the servo when button is pushed	put together	When the button is pressed, the servo turns	
+1713	send the weather data to my phone			phone-message:1 see-on-phone:2
+1714	start a game when i push start			how-wait-for-press:1
+1715	log the room humdity every hour			ticker:1 data-logger:2 how-every-hour:2
+1716	spin the motor slow when light shines			motor-speed:1
+1717	detect motion and turn the light on	put together	When somebody moves, the light goes on	
+1718	count how many times the door opens	put together	How often the door is open, in the Serial tab	
+1719	flash the light fast if temp high	put together	When it is hotter than 30 degrees, the light blinks	
+1720	make the buzzer beep when button is pressed	put together	When the button is pressed, it beeps	
+1721	please code the buzzer for a short alarm			how-beep:2
+1722	setup the mic to listen for loud sounds			microphone:2
+1723	i want a tune when motion is detected	put together	When somebody moves, it plays a tune	
+1724	make a beep sound when pin is high	put together	When the pin is high, it beeps	
+1725	program the buzzer for a three second alert			buzzer-stop:1 how-alarm:1 how-beep:2
+1726	can you code a mic triggered alarm	put together	When it hears a clap, it beeps	how-alarm:2
+1727	play a melody when the sensor activates			how-beep:1
+1728	make the buzzer sound if noise is loud	put together	When it hears a clap, it beeps	
+1729	listen to the microphone and beep fast	put together	When it hears a clap, it beeps	how-beep:1 when-then:1
+1730	i need an alarm that sounds very loud			how-alarm:1
+1731	code a tune for the buzzer please kuya			how-beep:2
+1732	make a beep when the mic detects audio	put together	When it hears a clap, it beeps	how-beep:1 how-alarm:1 when-then:1
+1733	trigger the buzzer with a soft sound alarm			how-alarm:1 how-beep:1 buzzer-kinds:1 buzzer-stop:1
+1734	please make the microcontroller save power			sleep:2
+1735	let it sleep to save battery			light-or-deep-sleep:1 kept-in-sleep:1 pins-asleep:1 sleep:2
+1736	wake up when i press button			button:0 sleep:2
+1737	keep it running on the battery			sleep:2
+1738	start the program when it powers			entry:0 power-on:2
+1739	restart if the program gets stuck			led-stops:1 it-crashes:1 reset:1 reset-from-code:1 watchdog:2
+1740	stop everything until i wake it			solar:1 how-wait:1 sleep:1
+1741	put it to sleep after blinking			sleep:2
+1742	turn off lights to save energy			how-light-on:2
+1743	wake up every ten minutes now			light-or-deep-sleep:1 sleep:2 how-every-hour:2
+1744	save my data when power off			flash-files:1 data-logger:1 eeprom:2 power-lost:2
+1745	restart from the start every time			reset:1 reset-from-code:1 brownout:1 motor-upsets:1
+1746	use deep sleep for the battery			kept-in-sleep:1 chip-for-battery:1 light-or-deep-sleep:1 sleep:2
+1747	go to sleep and wake later			light-or-deep-sleep:1 how-wait:1 sleep:2
+1748	measure distance with the ultrasonic sensor	put together	The distance in the Serial tab	
+1749	move servo when the button clicks	put together	When the button is pressed, the servo turns	
+1750	read the light sensor and print	put together	The light in the Serial tab	
+1751	detect touch and turn on led	put together	When it is touched, the light goes on	
+1752	use magnet to trigger the alarm	put together	When a magnet is near, it beeps	
+1753	spin motor when sound is detected	put together	When it hears a clap, the motor starts or stops	
+1754	keep track of temperature in room			how-temperature:2
+1755	turn on fan if it gets hot	put together	When it is hotter than 30 degrees, the fan runs	
+1756	flash red light when motion starts	put together	When somebody moves, the LED blinks	
+1757	count people walking through the door			how-count-presses:1 door-sensor:1 how-count-people:2
+1758	activate buzzer when light is gone			how-beep:0
+1759	move arm if the distance changes			pin-one-owner:1 robot-turns:1
+1760	add two numbers together and print			how-arithmetic:2
+1761	get the average of three values			average-zero:1 iterators:1 how-average:1 noise:1 how-list-sums:2
+1762	find the highest number in list			iterators:2
+1763	tell me the lowest of these			how-list-sums:2 how-min-max:1
+1764	show what percent is this part			fixed-point:1 average-zero:1 division:1 how-tank-level:1 how-bar-on-screen:1 how-percent:2
+1765	convert inches to cm for me			units:2
+1766	pick a random number in range			how-dice:2
+1767	tell me the sum of all			how-list-sums:2
+1768	get average from the list			average-zero:1 how-average:1 iterators:1 how-list-sums:2
+1769	find highest of these four values			how-list-sums:2
+1770	round the result to whole number			whole-to-fraction:2
+1771	make a random number between one ten			how-random-blink:1 how-dice:2 random:2
+1772	show hello world on oled screen	put together	A text on the OLED	
+1773	make the lcd display big numbers			big-digits:1 how-big-text:1 tm1637:1
+1774	scroll the text across the oled			how-scroll-text:2
+1775	show a clock on my lcd	put together	The time on the LCD	
+1776	write the word hello in bars			how-scroll-text:1 strings:1
+1777	draw a line on the oled screen			draw-target:2
+1778	make a picture on the display			draw-target:2
+1779	show scrolling text on the screen			how-scroll-text:2
+1780	put a clock on the oled	put together	The time on the OLED	
+1781	show bar graph on the lcd			how-bar-on-screen:2
+1782	make the display show big letters			how-big-text:2
+1783	draw a simple picture on oled			draw-target:2
+1784	show numbers on the tm1637 display			tm1637:2
+1785	make the clock run on screen	put together	The time on the OLED	rtc-steps:1 tm1637:1 rtc:2
+1786	can you wire a microphone to record sound			microphone:2 i2s-sound:2
+1787	please make the alarm sound for five seconds	put together	It beeps for 5 seconds	
+1788	write code to play a song on the buzzer			how-beep:2
+1789	wire the microphone to hear when i clap			microphone:1 typed-lines:1
+1790	make it beep twice when the light changes			how-beep:1 when-then:1 how-run-for:1
+1791	i need the buzzer to sound an alarm			how-beep:2
+1792	connect the microphone to detect loud noise			how-sound-light:1 microphone:2
+1793	make a tune play when the switch moves			how-beep:1 button:1 reed-tilt:1
+1794	wire the buzzer to pin five for me			buzzer-wiring:2
+1795	show me how to record sound with microphone			how-sound-light:1 microphone:1 i2s-sound:2
+1796	make the buzzer beep if it gets hot	put together	When it is hotter than 30 degrees, it beeps	
+1797	play a long alarm sound at high pitch			how-beep:2
+1798	help me wire the microphone and the buzzer			how-beep:1
+1799	measure the amount of light in the room	put together	The light in the Serial tab	analog-sensors:1 ldr:2
+1800	turn on the yellow lamp if it is dark	put together	When it is dark, the LED goes on	
+1801	show the current light level on the screen	put together	The light on the OLED	
+1802	detect if there is rain falling outside	put together	When it rains, it tells the computer	
+1803	sound a buzzer when rain is detected	put together	When it rains, it beeps	
+1804	read the soil moisture level from the sensor	put together	The soil moisture in the Serial tab	
+1805	blink a red light when the soil is dry	put together	When the soil is dry, the LED blinks	
+1806	turn on the water pump for five seconds	put together	The pump runs for 5 seconds	
+1807	measure the water level in the tank	put together	The water level in the Serial tab	
+1808	print a warning if the tank is low			how-tank-level:2 syntax:0
+1809	switch the heater on if it gets cold	put together	When it is colder than 18 degrees, the heater goes on	
+1810	send the sensor data to my dashboard			thingspeak:2
+1811	stop all activities when the button is pressed			how-alarm:1 how-press-starts:1
+1812	make a robot that follows a black line			line-follower:2
+1813	turn on the light if motion detected	put together	When somebody moves, the light goes on	
+1814	show temp and hum on lcd screen	put together	The temperature and the humidity on the LCD	how-temperature:1 sensor-on-screen:2
+1815	save the moisture levels to a file			readings-to-excel:1 data-logger:2
+1816	beep loud when the key code works			buzzer-stop:1 how-beep:1 how-alarm:1
+1817	water the plant every morning at eight			how-water-when-dry:1 how-at-a-time:2
+1818	move the arm when i press button	put together	When the button is pressed, the servo turns	button:1 how-held:1 how-own-button:1
+1819	open the lock with a scan card			rfid:2
+1820	make the car stop at the wall			how-avoid-wall:2
+1821	read the light and turn off leds			how-own-led:1 when-then:1
+1822	count how many people enter the door			door-sensor:1 when-then:1 how-count-people:2
+1823	blink the red light for five seconds	a rule	Blinking a number of times	
+1824	make the green light blink fast			how-blink:2
+1825	show distance on the screen now	put together	The distance on the OLED	
+1826	play a sound when door opens	put together	When the door is open, it beeps	
+1827	count how many times magnets touch			reed-tilt:1
+1828	move motor when hand is close	put together	When something is nearer than 20 cm, the motor runs	
+1829	turn on light if door moves			how-motion-light:1
+1830	send me a text when motion starts			phone-message:2
+1831	beep if the box is tilted	put together	When it is tilted, it beeps	when-then:1 how-alarm:1 how-beep:1
+1832	make led dim when dark outside			led-dark:1 pwm:1
+1833	spin motor for five seconds total	put together	The motor runs for 5 seconds	
+1834	show how far the wall is	put together	The distance in the Serial tab	distance:1 how-distance:2
+1835	log time when magnet pulls away			how-measure-time:1 timers:1 data-logger:1
+1836	stop motor if touch sensor hits	put together	When it is touched, the motor stops	
+1837	blink two leds at same time			how-several-lights:2 how-two-lights:1
+1838	write a program to add two numbers			how-arithmetic:2
+1839	calculate the average of three values			iterators:1 average-zero:1 how-list-sums:2 how-average:2
+1840	find the largest number in a list			iterators:2
+1841	pick the smallest value from four inputs			how-list-sums:2
+1842	find the percentage of total for me			average-zero:1
+1843	round this float to two decimal places			quantization:1 whole-to-fraction:1 format:2
+1844	generate a random integer between one ten			how-random-blink:1 how-dice:2 random:2
+1845	convert inches to centimeters using a formula			units:2
+1846	map a sensor value to zero hundred			how-scale:2
+1847	show me the sum of these values			how-list-sums:2
+1848	calculate how many items are in range			for:1 how-between:1
+1849	find the lowest number in the array			how-list-sums:2
+1850	get a random number for my project			how-dice:2
+1851	round the result to the nearest whole			whole-to-fraction:2
+1852	make the onboard led blink fast			how-blink:2
+1853	setup a loop to print hello			how-hello:2
+1854	check if the temp is above thirty	put together	When it is hotter than 30 degrees, it tells the computer	
+1855	read the button on pin five			how-own-button:2
+1856	sort these sensor values from low high			sorting:2
+1857	count how many times i pressed it	put together	How often the button is pressed, in the Serial tab	
+1858	turn the fan on when its warm	put together	When it is hotter than 30 degrees, the fan runs	
+1859	send a text over the serial port			uart:1 how-hello:2 serial:2
+1860	compare the light level to fifty			how-threshold:1
+1861	repeat this function every ten seconds			how-every:2
+1862	list all the boards i have plugged			choose-board:0 choose-port:2
+1863	save the count to a new file			readings-to-excel:1 serial-tools:1 data-logger:1
+1864	toggle the relay if its dark outside	put together	When it is dark, the relay goes on	
+1865	wait until the sensor reads zero			sensor-needs-time:1 timeout:1 while:2
+1866	please make an esp32 connect to wifi			wifi-lines:2
+1867	send the room temperature to my phone			see-on-phone:2
+1868	i want to turn an led on			how-light-on:2
+1869	show the current time on an oled	put together	The time on the OLED	
+1870	publish the light level to mqtt			mqtt-start:2
+1871	make a web page for the board			web-server:2
+1872	blink the light every two seconds	a rule	Blinking the light	
+1873	display the weather from the internet			fetch-data:2
+1874	button press sends a text message			button-nothing:0 phone-message:2
+1875	show the humidity on a small screen	put together	The humidity on the OLED	
+1876	control the motor over the web			web-server:2
+1877	tell me when the time changes			millis-pattern:0
+1878	send sensor data to the cloud			mqtt:2
+1879	log all messages to a page			serial:1 serial-tools:1
+1880	read the analog voltage on pin 26	put together	The voltage in the Serial tab	adc:2
+1881	calculate the sum of five sensor readings			how-average:1 iterators:1 how-list-sums:2
+1882	find the average value of these numbers			how-list-sums:2
+1883	show the highest number from the list			iterators:1 how-min-max:1 how-list-sums:2
+1884	find the lowest temperature in the range			how-min-max:2
+1885	convert celsius to fahrenheit for display			how-fahrenheit:2
+1886	calculate the percent of the battery life			battery-level:2
+1887	round the float to two decimal places			fixed-point:1 whole-to-fraction:1 quantization:1 format:2
+1888	generate a random number between one ten			how-dice:2 how-random-blink:1
+1889	map the sensor range to zero hundred			how-scale:2
+1890	return the remainder of the division math			division:2
+1891	check if the value is over limit	put together	When the reading is above 700, it tells the computer	
+1892	count how many times pin high triggered	put together	How often the pin is high, in the Serial tab	
+1893	save the current date and time now			ntp:1 rtc:1 set-the-clock:1
+1894	move the servo arm sixty degrees	put together	The servo at 60 degrees	
+1895	make the wheels spin when button pressed			how-switch-on:1 robot-turns:1 balancing-robot:1 robot-still:1
+1896	blink the red light every half second	put together	Every 500 ms, the LED blinks	
+1897	read the distance sensor and buzz louder			distance:1 how-beep:1
+1898	unlock the door when i swipe card			rfid:2
+1899	keep the soil moist using the pump			how-water-when-dry:2
+1900	show the temperature on the small screen	put together	The temperature on the OLED	
+1901	detect if someone walks past the sensor	put together	When somebody moves, it tells the computer	
+1902	log weather data to memory every hour			data-logger:2
+1903	play a sound when game button clicked			how-beep:1 how-door-bell:1
+1904	make the fan go faster when hot	put together	The temperature sets how fast the motor turns	
+1905	keep the plant happy with some water			how-water-when-dry:2
+1906	turn on the light when it dark	put together	When it is dark, the light goes on	
+1907	check the code on the keypad now			keypad-wiring:2
+1908	read the soil sensor and send value	put together	The soil moisture in the Serial tab	
+1909	turn on the water pump when dry	put together	When the soil is dry, the pump runs	
+1910	blink the light when it is raining	put together	When it rains, the light blinks	
+1911	show me the light level in percent			analog-sensors:1 ldr:2
+1912	warn me if the water tank low	put together	When the water is low, it beeps	
+1913	switch the garden lights on at dusk	put together	When it is dark, the lamp goes on	how-threshold:2
+1914	measure how much rain fell today			soil-calibrate:1
+1915	turn off the heater if too hot	put together	When it is hotter than 30 degrees, the heater goes off	
+1916	send me a message when soil dry			how-water-when-dry:1 phone-message:2
+1917	show current humidity on the screen	put together	The humidity on the OLED	
+1918	activate the fan when air is damp	put together	When the humidity is above 70 %, the fan runs	how-switch-on:1
+1919	start the pump for five minutes only	put together	The pump runs for 5 minutes	
+1920	report the soil moisture to my phone			soil-calibrate:1 soil-values:1 see-on-phone:2
+1921	make one led turn on when i press the button			how-button-light:2 how-held:1
+1922	i want to blink the red light every second	a rule	Blinking the light	
+1923	please make the led fade in and then out			how-fade:2
+1924	set the brightness of the green light to half			pwm:1 how-fade:1 led-brightness:2
+1925	turn on all the lights at the same time			how-several-lights:2
+1926	blink the blue led three times quickly and stop	put together	The LED blinks 3 times	
+1927	make the light pattern run back and forth			how-motion-light:1 how-running-light:2
+1928	tell me how to wire up four colored leds			how-own-led:1
+1929	change how fast the lights cycle every time i click			how-press-speed:2
+1930	make the yellow led pulse like a slow heartbeat			how-fade:1 how-heartbeat:2
+1931	show me the code to make a rainbow effect			how-rainbow:2
+1932	dim the white light whenever it gets really bright	a rule	Check the board	
+1933	light up one led after another in a row			how-running-light:2
+1934	make the strip of lights change colors randomly			how-rainbow:2
+1935	get the sum of three sensor values			iterators:2
+1936	average the readings from the thermometer			how-average:2
+1937	find the highest value in the list			iterators:1 how-min-max:1 sorting:1 how-list-sums:2
+1938	show the lowest reading from humidity			how-min-max:2 soil-calibrate:0
+1939	calculate percentage of the light level			analog-sensors:1 how-threshold:1 threshold-modules:1 ldr:1 how-percent:1
+1940	round the output to two decimals			whole-to-fraction:1 quantization:1 format:2
+1941	get a random number for delay			how-random-blink:2 how-dice:2
+1942	convert celsius to fahrenheit for me			how-fahrenheit:2
+1943	scale sensor range to zero one			how-scale:2
+1944	make a range of ten numbers			for:2
+1945	get average of the last five			how-average:2
+1946	find max value in the array			how-list-sums:2
+1947	round the math to one decimal			fixed-point:1 format:2
+1948	give me a random integer between one and ten			how-random-blink:1 how-dice:2 random:2
+1949	make the led blink every 500 milliseconds	a rule	Blinking the light	
+1950	wait for exactly 10 seconds before starting			how-switch-on:0
+1951	print the time every 60 seconds	put together	The time in the Serial tab, every minute	
+1952	please turn on the light at 8 am			how-at-a-time:2
+1953	count down from 30 seconds and beep			how-countdown:2
+1954	run a stopwatch that stops at 5 minutes			how-countdown:1 how-stopwatch:1 how-measure-time:1
+1955	check the sensor every 200 milliseconds	put together	The sensor in the Serial tab, every 200 ms	
+1956	toggle the relay every 2 hours	put together	Every 2 hours, the relay goes on or off	
+1957	wait 3 seconds and then read pin 4			how-wait:2
+1958	flash the led twice every 10 seconds	a rule	Blinking a number of times	
+1959	print the time of day each hour	put together	The time in the Serial tab, every hour	
+1960	blink one led while reading the sensor			millis-pattern:2
+1961	sound an alarm after 15 minutes pass	put together	After 15 minutes, it beeps	
+1962	stop everything after 45 minutes of work			timeout:1 how-every:1 millis-pattern:1 how-run-for:1
+1963	make the pump run for ten minutes	put together	The pump runs for 10 minutes	how-switch-on:1 how-run-for:1
+1964	turn the garden fan on at noon			how-every:1 how-switch-on:1 ticker:1 how-at-a-time:2
+1965	spin the stepper motor slow clockwise			stepper:2
+1966	move the servo to sixty degree angle	put together	The servo at 60 degrees	
+1967	run the water pump every three hours	put together	Every 3 hours, the pump runs for 5 seconds	
+1968	stop the fan if the temp rises	put together	When it is hotter than 30 degrees, the fan stops	
+1969	make the relay click on and off			relay-chatter:1 relay-silent:1 relay:2
+1970	rotate the stepper motor three full turns			stepper:2
+1971	keep the pump running while sensor dry	put together	When the soil is dry, the pump runs	
+1972	send the motor to the zero mark			motor:0
+1973	every morning run the fan for hour			how-at-a-time:2 how-every-hour:1
+1974	set the servo to sweep back forth			how-servo-sweep:2
+1975	power the relay when the clock chimes			how-at-a-time:1
+1976	run the pump until the tank fills			how-water-when-dry:1
+1977	make the esp32 sleep until timer wake			sleep:2
+1978	please help save power with deep sleep			kept-in-sleep:0 sleep:2
+1979	restart my pico after one hour passed	put together	After 1 hour, the board restarts	
+1980	make code start again by its own			reset-from-code:2
+1981	wake up the board when pin high			attiny-sleep:1 poll:1 sleep:2
+1982	i want battery to last for years			sleep:2
+1983	put the stm32 to power save mode			boot-jumpers:1 light-or-deep-sleep:1 sleep:1
+1984	please make esp32 reboot every midnight			how-at-a-time:2 reset-from-code:2
+1985	save my sensor data before deep sleep			kept-in-sleep:2
+1986	program the chip to wake from timer			sleep:2
+1987	help me keep the battery running long			sleep:2
+1988	trigger a restart if the voltage low			regulator:0
+1989	make the pico sleep between my readings			how-every-hour:2 sleep:2
+1990	i need the code to restart now			reset-from-code:2
+1991	make the terminal echo everything i type			typed-lines:2 how-read-typed:2
+1992	show me how to print to the serial monitor			how-print-value:1 how-hello:2 serial:2
+1993	plot the analog value from pin a0			how-read-knob:1 adc:1 analog-sensors:1 plotter:2
+1994	please send a command to reset the board			reset-from-code:2
+1995	can you show a table of my sensor readings			readings-to-excel:1 how-table:2
+1996	print the values as a comma separated list			how-print-value:2
+1997	i want to read what i type in the box			typed-lines:2
+1998	make the serial monitor output in hex format			serial-tools:1 format:2 hex-binary:2
+1999	draw a graph for my temperature sensor data	put together	The temperature in the plotter	
+2000	how do i send a string over the serial port			typed-lines:1 how-hello:2 serial:2
+2001	show my data in a nice table format			how-table:2
+2002	make sure the serial plotter shows four lines			plotter:2
+2003	paki-print yung output ng sensor sa monitor	put together	The sensor in the Serial tab	
+2004	i want to see the serial data as a plot			plotter:2
+2005	add the numbers in the list			how-list-sums:2
+2006	find the average of these inputs			how-average:1 noise:1 how-list-sums:2
+2007	get me the highest number here			how-list-sums:2
+2008	find the lowest value in range			how-list-sums:2 how-min-max:1
+2009	calculate the percent of the total			average-zero:1
+2010	round the result to two decimals			floats:1 whole-to-fraction:1 division:1 format:2
+2011	generate five random numbers for me			how-dice:2
+2012	convert these inches to metric units			units:2
+2013	limit the sensor to this range			how-limit:2
+2014	sum all the values together now			iterators:1 how-average:1 how-list-sums:2
+2015	get the average of these three			how-list-sums:2
+2016	tell me the highest number found			how-list-sums:2 how-min-max:2
+2017	find the lowest number in array			how-list-sums:2
+2018	make a function to count to ten			for:2 how-counter:1
+2019	put the numbers in a list and sort			sorting:2
+2020	if the button is pressed turn on			how-held:1
+2021	print a text if the light is on			when-then:1 how-read-typed:1
+2022	check if the heat is over thirty	put together	When it is hotter than 30 degrees, it tells the computer	
+2023	sort the list of names by size			sorting:2
+2024	count how many times it clicked	put together	How often the button is pressed, in the Serial tab	
+2025	if the light is red stop moving			how-color:0
+2026	make a loop to blink three times			how-blink-times:2
+2027	check if the first is bigger here			comparison:2
+2028	print the list in order for me			arrays:1 how-counter:1 sorting:1 how-list:2
+2029	if the temp is low turn on			how-fan-when-hot:0
+2030	please read the value from the joystick knob			analog-sensors:1 how-read-knob:1 sensor-code:1
+2031	turn on the light when the knob moves			how-motion-light:0
+2032	make the joystick move the led brightness	put together	The joystick sets how bright the light is	
+2033	i need to see the joystick numbers	put together	The joystick in the Serial tab	
+2034	connect the wires for the joystick sensor	a rule	Joystick: wires and code	
+2035	save the knob position to a variable			analog-sensors:1 how-knob-sets:1 readings-to-excel:1 how-read-knob:2
+2036	use the joystick to change the speed	put together	The joystick sets how fast the motor turns	
+2037	print the joystick value every second	put together	The joystick in the Serial tab, every second	
+2038	blink the led fast with the joystick	put together	The joystick sets how fast the light blinks	
+2039	show the knob level as a bar			how-bar:2
+2040	i want to control a servo motor			how-servo-sweep:2
+2041	set the led intensity with the joystick	put together	The joystick sets how bright the light is	
+2042	make the light dimmer when i turn			how-fade:1 pwm:1 led-brightness:1 how-threshold:1 how-knob-dims:2
+2043	spin motor slowly for ten seconds	put together	The motor at 35 percent for 10 seconds	
+2044	fan on when sensor reads high	put together	When the reading is above 700, the fan runs	
+2045	pump water for exactly five minutes	put together	The pump runs for 5 minutes	
+2046	move servo to ninety degrees now	put together	The servo at 90 degrees	
+2047	rotate stepper one full turn clockwise			stepper:2
+2048	stop all motors if sensor triggers			motor:1
+2049	run fan at half speed always	put together	The fan at 50 percent	
+2050	pump for two minutes every hour	put together	Every hour, the pump runs for 2 minutes	
+2051	move servo left and right slowly			how-servo-sweep:2
+2052	stepper forward fifty steps fast			stepper:2
+2053	keep fan on until button pressed			how-held:1 how-switch-on:1 how-fan-when-hot:1
+2054	relay off after one hour delay			how-run-for:1
+2055	spin motor fast for five seconds	put together	The motor at 100 percent for 5 seconds	
+2056	pump water until sensor is dry			how-water-when-dry:1
+2057	read button once and print state			button:2
+2058	detect double press on pin ten			how-double-click:2
+2059	hold button for one second action			how-long-press:2
+2060	count button presses up to five			how-count-presses:2
+2061	cycle through three led states now			how-running-light:1 how-traffic-light:1 how-several-lights:1 how-modes:1
+2062	toggle relay on switch flip	put together	When the switch is on, the relay goes on	
+2063	scroll through menu with button clicks			how-modes:2
+2064	use interrupt for button press logic			interrupt-write:2
+2065	debounce button for stable input read	a rule	Debounce without sleeping	
+2066	setup debouncer for multiple buttons			how-own-button:1 button:1 many-buttons:2 debounce:2
+2067	menu navigation using two buttons			how-modes:2 many-buttons:1
+2068	detect long press and reset system	put together	When the button is held, the board restarts	
+2069	switch mode on button double click			how-double-click:2
+2070	make a loop that prints hello world			how-hello:2
+2071	define a function that adds two numbers			functions:2
+2072	make a list of five different colors			how-rainbow:2
+2073	if the button is pressed and the light is off turn it on			how-button-light:1
+2074	read the text from the serial port			typed-lines:2
+2075	compare if the variable is greater than ten			comparison:2
+2076	sort the numbers in the list from low to high			sorting:2
+2077	count how many times the sensor reads high	put together	How often the reading is above 700, in the Serial tab	
+2078	create a function to blink the led			how-function:2
+2079	if it is raining and the door is open sound alarm			door-sensor:1 how-alarm:1 how-door-bell:1 how-two-conditions:1
+2080	make a list of names and print them			how-print-value:1 how-table:1 how-list:2
+2081	write a program that waits for two seconds			how-every:1 how-wait:2
+2082	if the temperature is high or the humidity is low turn on fan			how-fan-when-hot:1 how-two-conditions:2
+2083	sort these words by their length			sorting:2
+2084	read my ds3231 clock module			rtc-steps:2
+2085	initialize the i2c port expander			i2c:1
+2086	get the mpu6050 gyroscope data			sensor-register:1 gps:1
+2087	read the rfid card reader			rc522:2
+2088	wire two sensors on one bus			bus-for-two:2
+2089	get humidity and heat from dht22			how-temperature:2
+2090	connect two boards to talk together			boards-by-wire:2 esp-now:2
+2091	send data between pico and esp32			boards-by-wire:2
+2092	setup i2c for the two sensors			bus-for-two:2
+2093	show me how to wire the gyro	a rule	MPU6050: wires and code	
+2094	write code for the port expander	a rule	PCF8574: wires and code	
+2095	bridge the two boards over serial			uart:1 boards-by-wire:2
+2096	connect rfid to the spi pins	a rule	Wiring: RC522	
+2097	read the clock and set time			ntp:1 set-the-clock:2 rtc:2
+2098	make the builtin led blink fast			how-blink:2
+2099	connect temp sensor to pin 12			where-wires-go:1 which-pin:1 how-temperature:2
+2100	print humidity value to serial monitor	put together	The humidity in the Serial tab	
+2101	draw a graph of light levels	put together	The light in the plotter	plotter:2
+2102	send command to turn relay on			how-read-typed:2 relay:1
+2103	wait for user to type start			how-read-typed:2 how-wait-for-press:0
+2104	read distance from ultrasonic sensor now	put together	The distance in the Serial tab	
+2105	blink led when serial data comes			how-read-typed:2
+2106	plot voltage from pin a0			adc:1 how-read-knob:1 raw-to-volts:1 multimeter:1 plotter:2
+2107	print system status to the console			how-hello:1 serial:1 how-print-value:1 see-a-value:1
+2108	reset counter when serial input is 1			typed-lines:1 how-count-presses:1 how-read-typed:1 how-count-zero:1
+2109	show sensor values in a table			how-table:2
+2110	log time and temp every second			how-every:1 how-every-hour:1 ticker:1 data-logger:2
+2111	send high signal to port 5			ports-network:1 how-pin-high:2
+2112	make the motor turn after waking			motor:1
+2113	sleep the board to save power			light-or-deep-sleep:1 sleep:2
+2114	wake up when the sensor triggers			poll:0 sleep:2
+2115	keep the battery running for weeks			sleep:2
+2116	start the loop after power on			how-once:0
+2117	reboot the chip if it hangs			reset:1 reset-from-code:1 led-stops:1 power-on:1 watchdog:2
+2118	check the battery level every hour			how-every-hour:2
+2119	power down the led while sleeping			sleep:1 led-brightness:1 light-or-deep-sleep:1 pins-asleep:1
+2120	wake from sleep by pushing button			sleep:2
+2121	run code again after a restart			reset-from-code:1 start-over:1 reset:1 power-on:2
+2122	make the machine stop when sleeping			sleep:1
+2123	keep the program alive on battery			sleep:1
+2124	wake the processor on a timer			timers:1 interrupt-or-async:1 light-or-deep-sleep:1 wfi:1 sleep:2
+2125	turn everything off for deep sleep			sleep:2
+2126	please show me the current temperature	put together	The temperature in the Serial tab	
+2127	read the air humidity on the sensor	put together	The humidity in the Serial tab	
+2128	tell me the pressure in the room	put together	The weather in the Serial tab	air-quality:1 temperature:1 how-sound-light:1
+2129	check if there is gas in air	put together	When there is gas, it tells the computer	
+2130	make an alarm when it gets hot	put together	When it is hotter than 30 degrees, it beeps	
+2131	turn on the fan if its humid	put together	When the humidity is above 70 %, the fan runs	
+2132	write the temp to the screen please			sensor-on-screen:2
+2133	flash the light when pressure is low	put together	When the air pressure is below 1000 hPa, the light blinks	
+2134	start the pump when gas is found	put together	When there is gas, the pump runs	
+2135	show the humdity on my laptop screen			how-screen:1 plotter:1 sensor-on-screen:1
+2136	switch the heater off when cold enough	put together	When it is colder than 18 degrees, the heater goes off	
+2137	display the air pressure every ten seconds	put together	The weather on the OLED, every 10 seconds	
+2138	warn me if the gas sensor spikes	put together	When there is gas, it beeps	
+2139	log the temp and humidity to file			data-logger:2 readings-to-excel:2
+2140	spin the motor slowly for ten seconds	put together	The motor at 35 percent for 10 seconds	
+2141	turn the fan on when it gets hot	put together	When it is hotter than 30 degrees, the fan runs	
+2142	make the pump run every morning			how-at-a-time:2
+2143	move the servo to the middle now			how-servo-limits:1 how-servo-sweep:1 arm-servos:1 how-servo-knob:1 servo:2
+2144	stop the motor if the button is pressed	put together	When the button is pressed, the motor stops	
+2145	please keep the fan at half speed	put together	The fan at 50 percent	
+2146	blink the led on every two seconds	a rule	Blinking the light	
+2147	make the relay click on for five minutes			how-run-for:2
+2148	push the stepper motor slowly to left			stepper:2
+2149	wait for three seconds before the next move			blocking:1 millis-pattern:1 timeout:1 how-wait:2
+2150	keep the pump running until it is empty			how-switch-on:1 how-water-when-dry:1 how-tank-level:1
+2151	make the servo turn back and forth fast			how-servo-sweep:2
+2152	move the motor right for ten degrees now			motor:1 motor-speed:1 robot-turns:1
+2153	please stop the fan after one hour	put together	The fan runs for 1 hour	
+2154	make the board sleep for ten minutes			sleep:2
+2155	wake up when the button is pressed			button:0 sleep:2
+2156	use a battery and save as much power			sleep:2
+2157	run the code once then deep sleep			sleep:2
+2158	stay in sleep mode until time up			attiny-sleep:1 light-or-deep-sleep:1 wfi:1 sleep:2
+2159	save the counter value to flash memory			flash-wear:1 eeprom:2
+2160	restart the program when it wakes up			reset-from-code:1
+2161	use the low power timer for wakeups			sleep:2
+2162	turn off the led to save battery			how-light-on:2
+2163	read the sensor only after waking up			sleep:2
+2164	restart everything when the power comes back			reset-from-code:1 reset:1 power-on:2
+2165	keep the memory alive during deep sleep			kept-in-sleep:2
+2166	wake up on the internal timer interrupt			wfi:1 sleep:2
+2167	read the light level from sensor	put together	The light in the Serial tab	
+2168	turn on the light when dark	put together	When it is dark, the light goes on	
+2169	measure the soil moisture for plants	put together	The soil moisture in the Serial tab	
+2170	blink a led if ground is dry	put together	When the soil is dry, the light blinks	
+2171	show the water level on screen	put together	The water level on the OLED	
+2172	trigger an alarm when it rains	put together	When it rains, it beeps	
+2173	send a signal to start pump			how-switch-on:2
+2174	log the temperature and light data			data-logger:2
+2175	switch off the fan when cool	put together	When it is colder than 18 degrees, the fan stops	
+2176	warn me if the water low	put together	When the water is low, it beeps	
+2177	detect motion to light up room	put together	When somebody moves, the lamp goes on	
+2178	print moisture level every ten seconds	put together	The soil moisture in the Serial tab, every 10 seconds	
+2179	turn on heater if very cold	put together	When it is colder than 18 degrees, the heater goes on	
+2180	flash led when soil needs water	put together	When the soil is dry, the light blinks	
+2181	read the dht22 for garden air temp			how-temperature:2
+2182	show me pressure on the oled screen	put together	The weather on the OLED	
+2183	turn on the fan if it gets hot	put together	When it is hotter than 30 degrees, the fan runs	
+2184	log the humidity every half hour please	put together	The humidity in the Serial tab, every 30 minutes	
+2185	need to sense gas in the shed			air-quality:2
+2186	blink a red light when pressure drops	put together	When the air pressure is below 1000 hPa, the LED blinks	
+2187	use the esp32 to watch the garden			liyab-libraries:0
+2188	show indoor temp and humidity as bars			how-temperature:1 temperature:1 how-bar-on-screen:2 how-bar:2
+2189	switch the water pump when soil dry	put together	When the soil is dry, the pump runs	
+2190	read air pressure and gas level now			air-quality:1 analog-sensors:1 sensor-limit:1 sensor-register:1
+2191	send a warning if the gas rises			how-alarm:1
+2192	please turn off the heater at night	put together	When it is dark, the heater goes off	
+2193	wire up the sensor to the board			i2c-wiring:1 wiring-picture:1 where-wires-go:2 wire-a-sensor:2
+2194	show humidity graph on my display screen	put together	The humidity in the plotter	
+2195	make a robot that avoids walls	a rule	A project: obstacle avoiding robot	
+2196	blink led every second using rust	a rule	Blinking the light	
+2197	code for door lock with keycard			rfid:2
+2198	make automatic watering system for garden			parts-list:1 soil-calibrate:1 how-water-when-dry:2
+2199	read humidity and print to screen	put together	The humidity on the OLED	
+2200	weather station code with sensors			how-temperature:1
+2201	parking sensor with beeping alarm			how-distance:1
+2202	game with buttons and screen			many-buttons:1
+2203	display temperature on oled screen	put together	The temperature on the OLED	
+2204	code for motion sensor alarm	put together	When somebody moves, it beeps	how-alarm:1 sensor-code:1 pir:1
+2205	make lights turn on at dusk	put together	When it is dark, the light goes on	how-threshold:2
+2206	two motors control for robot wheels			motor:2
+2207	water pump on when soil dry	put together	When the soil is dry, the pump runs	
+2208	code to unlock door with code			door-code:2
+2209	turn on the led when button pressed	put together	When the button is pressed, the light goes on or off	
+2210	move the servo based on joystick	put together	The joystick sets where the servo stands	
+2211	show the joystick values as curves			plotter:2
+2212	blink the led once per second	put together	Every second, the light blinks	
+2213	send high signal to pin five			how-pin-high:2
+2214	read the rotary encoder position now			how-read-knob:1 motor-encoder:1
+2215	set the display text to hello			draw-target:1 how-scroll-text:1 strings:1 how-screen:2
+2216	rotate the motor until limit reached			how-ramp:1
+2217	light up green led if cold	put together	When it is colder than 18 degrees, the LED goes on	
+2218	check if the joystick is centered			how-read-knob:1
+2219	slowly fade the light up now			how-fade:2
+2220	set the board pin to output			how-pin-high:2
+2221	run the fan for ten seconds	put together	The fan runs for 10 seconds	
+2222	stop the pump when button pushed	put together	When the button is pressed, the pump stops	
+2223	move the servo to forty degrees	put together	The servo at 40 degrees	
+2224	rotate stepper motor one full turn			how-servo-sweep:1 stepper:2
+2225	keep the relay closed for minute			relay:1 how-run-for:2
+2226	set motor speed to half power	put together	The motor at 50 percent	
+2227	reverse direction of the cooling fan			motor:2
+2228	pulse the pump three times now			how-switch-on:1
+2229	turn servo to center right away			how-servo-sweep:1 how-servo-limits:1 arm-servos:1 servo:2
+2230	move stepper motor by sixty steps			stepper:2
+2231	hold the relay open until dark			how-threshold:1
+2232	run the motor at max speed	put together	The motor at 100 percent	
+2233	pause the fan for five minutes			how-run-for:1
+2234	read the port expander on i2c			shift-register:1 i2c:1
+2235	get data from the gyro sensor			sensor-register:1
+2236	read the rfid card reader tag			rc522:2
+2237	poll two sensors on same bus			bus-for-two:2
+2238	let one board talk to other			two-boards:1 boards-by-wire:2 esp-now:2
+2239	move the motor five turns clockwise			motor:0 stepper:2
+2240	start the motor when button pressed	put together	When the button is pressed, the motor starts or stops	
+2241	stop moving when limit switch hit			how-threshold:0
+2242	set the speed to medium fast			how-ramp:1 how-knob-sets:1 motor-speed:1
+2243	make the arm go back home			robot-still:1 how-servo-limits:1
+2244	keep the motor torque very steady			motor-speed:0
+2245	wait for the signal to start			millis-pattern:0
+2246	go back to start when finished			start-over:1 undo-redo:1 new-sketch:1 loop:2
+2247	make a loop that blinks the led			how-blink:2
+2248	add a function to read the sensor			sensor-code:2
+2249	make a list of my favorite colors			how-rainbow:2
+2250	if the button is pressed and the temp is high turn on fan			how-fan-when-hot:1 how-two-conditions:2
+2251	print the text hello world to console			
+2252	sort the list of names by alphabet			sorting:2
+2253	count how many times the switch flips	put together	How often the switch is on, in the Serial tab	
+2254	check if the light is on and its dark outside			how-threshold:1
+2255	make a list of numbers from one to ten			for:2
+2256	if the moisture is low pump the water	put together	When the soil is dry, the pump runs	
+2257	print all the items in my list			format:1 how-print-value:1 how-list:2
+2258	sort the numbers from small to big			sorting:2
+2259	write a loop to blink five times	a rule	Blinking a number of times	
+2260	tell me if the sensor value is high	put together	When the reading is above 700, it tells the computer	
+2261	please write code to read the light level with a photoresistor on pin 34	put together	The light in the Serial tab	ldr:2 sensor-code:1
+2262	i would like to show the current light level on a small oled display	put together	The light on the OLED	
+2263	please help me measure soil moisture using a capacitive sensor on pin 32	put together	The soil moisture in the Serial tab	soil-calibrate:2
+2264	i want to turn on a water pump on pin 25 when the soil is dry	put together	When the soil is dry, the pump runs	how-water-when-dry:2
+2265	could you please write a program to detect rain with a sensor on pin 12			threshold-modules:2
+2266	please show a warning on the screen when the rain sensor detects water			case-dust-water:1 how-police-light:1
+2267	i need to measure the water level in a tank using an ultrasonic sensor			how-distance:1 liquid-temperature:1 how-tank-level:2
+2268	please send a message to my serial console if the water level is low	put together	When the water is low, it tells the computer	how-hello:1 numbers-in-serial:1 how-tank-level:1 soil-values:1
+2269	i would like to switch a fan on when the air temperature exceeds 30 degrees	put together	When it is hotter than 30 degrees, the fan runs	
+2270	please write a program to log the soil temperature every 10 minutes			how-every-hour:1 how-every:1 how-temperature:1 data-logger:2
+2271	i want to blink a red led on pin 2 whenever the light level is dark	a rule	Blinking an LED of your own	
+2272	please help me display the humidity percentage on a 16x2 i2c screen	put together	The humidity on the LCD	how-temperature:1 sensor-on-screen:2
+2273	i would like to sound a buzzer on pin 14 when the water tank is empty	put together	When the water is low, it beeps	how-beep:1 buzzer-stop:1 how-alarm:1 buzzer-kinds:1
+2274	please show the battery voltage on my dashboard every hour from the esp32			battery-level:1
+2275	blink led on pin 25	a rule	GPIO25 on the ESP32-C3 Super Mini	
+2276	read serial input and print back			typed-lines:2
+2277	print analog values from pin 32	put together	The voltage in the Serial tab	adc:2
+2278	make a table of sensor data			readings-to-excel:1 data-logger:1 plotter:1 how-table:2
+2279	plot temperature from adc pin 4			how-temperature:1 plotter-nothing:1 temperature:1 plotter:2
+2280	run command when i type start			how-read-typed:2 window-tour:0
+2281	show loop time in serial monitor			how-measure-time:2
+2282	read string then blink led count			how-blink:1 how-blink-times:1 how-blink-own:1 how-two-lights:1 millis-pattern:1
+2283	print csv data for the plotter			plotter:2
+2284	send hello to computer every second	put together	Every second, it tells the computer	
+2285	read voltage and plot as graph	put together	The voltage in the plotter	
+2286	print board uptime in seconds			how-uptime:2
+2287	plot light sensor values live	put together	The light in the plotter	
+2288	show memory usage on serial port			memory-left:2
+2289	make the led blink on pin 25	a rule	GPIO25 on the ESP32-C3 Super Mini	
+2290	print hello to the serial monitor			
+2291	plot the values from my temperature sensor	put together	The temperature in the plotter	
+2292	read what i type in the box			typed-lines:2 where-to-type:0
+2293	turn on the light when i send high			how-light-on:1 when-then:1 how-read-typed:2
+2294	send the sensor data as a table			how-table:2
+2295	show the serial data in a graph			plotter:2
+2296	wait for me to type a command			millis-pattern:1 typed-lines:2 how-read-typed:2
+2297	print the number from pin 26 now			how-print-value:1
+2298	make the led flash fast all time			how-blink:2
+2299	log the temp to the screen please	put together	The temperature on the OLED	
+2300	read the button state from pin 12			how-own-button:2
+2301	send i am ready to the computer			how-hello:2 typed-lines:0
+2302	plot the x and y axes values			plotter-nothing:1 plot-picture:1 plotter:2
+2303	make the red led turn on when i press the button	put together	When the button is pressed, the LED goes on or off	
+2304	blink the led twice whenever i click the switch	a rule	A press that makes the light blink	
+2305	hold the button to keep the motor running			how-held:2
+2306	count how many times i push this button	put together	How often the button is pressed, in the Serial tab	
+2307	make a menu on the screen using three buttons			how-modes:1 many-buttons:1
+2308	toggle the light when i tap the sensor	put together	When it is touched, the light goes on	
+2309	switch the motor on with one quick press			how-switch-on:1 how-toggle-on-press:1 how-press-starts:1
+2310	wait for two presses to move the arm			how-double-click:2
+2311	make the buzzer beep when the switch is open	put together	When the door is open, it beeps	
+2312	run the motor while i hold this button	put together	When the button is held, the motor runs	
+2313	blink three times then wait for a press			how-blink-times:1 how-press-speed:1 how-press-blinks:1 how-press-starts:1 how-wait-for-press:1
+2314	cycle through a menu with the second button			how-modes:2
+2315	count five presses to start the main loop			how-count-presses:1
+2316	stop the motor if i hold the switch down	put together	When the button is held, the motor stops	
+2317	read battery voltage every hour			how-every-hour:2
+2318	sleep deep between the readings			light-or-deep-sleep:1 sleep:2
+2319	wake up when timer hits			timers:1 how-countdown:1 sleep:2
+2320	make the mcu start itself			entry:0 power-on:2
+2321	turn off leds to save power			how-light-on:2
+2322	keep settings when power lost			flash-wear:1 power-lost:1 flash-files:1 eeprom:2
+2323	restart if it gets stuck			reset-from-code:1 watchdog:2
+2324	check battery level on wake			battery-level:2
+2325	send data then sleep again			sleep:2
+2326	wait for button to wake			how-wait-for-press:1 attiny-sleep:1 sleep:2
+2327	run from small lipo battery			battery:2
+2328	only use power when active			sleep:2
+2329	log wake time to memory			data-logger:1 poll:1
+2330	blink once on every restart	a rule	Blinking a number of times	
+2331	wait ten seconds then sound buzzer	put together	After 10 seconds, it beeps	
+2332	toggle pin thirteen every two minutes	put together	Every 2 minutes, the pin changes	
+2333	stopwatch starts when button is pressed			how-measure-time:1 timers:1 how-stopwatch:2
+2334	flash led three times then stop	put together	The light blinks 3 times	how-blink-times:2
+2335	wait until noon to trigger relay			how-at-a-time:2
+2336	check sensor every five minutes exactly	put together	The sensor in the Serial tab, every 5 minutes	
+2337	count down ten seconds then alarm			how-alarm:1 how-every-hour:1 how-countdown:2
+2338	run these two tasks at once			wait-for-two:1 task-count:1 threads:1 async:2
+2339	blink while waiting for serial input			millis-pattern:2
+2340	set clock to current system time			set-the-clock:2
+2341	pulse pin five every hour now	put together	Every hour, the pin goes high for 5 seconds	
+2342	blink slowly until the button release			how-press-starts:1 how-press-speed:1 how-press-blinks:1
+2343	measure time between two sensor clicks			how-measure-time:2
+2344	run a stopwatch that starts now			how-measure-time:1 how-stopwatch:2
+2345	read sensor and print every minute	put together	The sensor in the Serial tab, every minute	
+2346	wait for five seconds then toggle			how-run-for:1 wait-for-two:1 how-wait:1 bitbang:1
+2347	count down from ten to zero			wrong-count:1 how-counter:1 how-countdown:2 for:2
+2348	flash led fast for ten seconds	a rule	Blinking a number of times	
+2349	start a clock showing current time			rtc-steps:1 set-the-clock:1 ntp:1 rtc:2
+2350	run two tasks at the same time			wait-for-two:1 task-count:1 threads:1 async:2
+2351	wait half a minute then beep	put together	After 30 seconds, it beeps	
+2352	stopwatch lap every three seconds			how-every:0
+2353	blink led once every ten minutes	put together	Every 10 minutes, the light blinks	
+2354	toggle pin four every five hundred milliseconds	put together	Every 500 ms, the pin changes	
+2355	read button and start countdown timer			millis-pattern:1
+2356	do a task every five hours			how-at-a-time:1 how-every-hour:2
+2357	make a function to blink the led			how-function:2
+2358	create a list of three sensor values			how-print-value:1 tuples:1 arrays:2 how-list:2
+2359	if the button is pressed do this			button-nothing:1 button:2
+2360	if the light is low and timer is done			how-run-for:1 how-threshold:1 when-then:1 how-two-conditions:1
+2361	get the text from the serial port			typed-lines:2
+2362	compare the two numbers and say yes			comparison:2
+2363	sort the list of names by length			sorting:2
+2364	count how many times it gets high	put together	How often the reading is above 700, in the Serial tab	
+2365	add one to the counter every loop			how-counter:2
+2366	make a variable for the pin number			how-name-a-pin:2
+2367	save the data to a text file			serial-tools:1 sd-card:1 readings-to-excel:2 data-logger:2
+2368	blink the light when it gets hot	put together	When it is hotter than 30 degrees, the light blinks	
+2369	print the result if it is true			how-print-value:1 how-on-change:1 if:2
+2370	make the board sleep to save power			sleep:2
+2371	wake up when i press this button			button:0 sleep:2
+2372	run this code only once on start			how-once:2
+2373	make the board restart itself at midnight			how-every-hour:1 how-at-a-time:2 reset-from-code:2
+2374	go into deep sleep for ten minutes			sleep:2
+2375	turn off the light to save energy			how-light-on:2
+2376	wake up if the sensor feels movement			sleep:2
+2377	wait for the battery to be full			battery-level:1
+2378	start the main loop by itself now			loop:1
+2379	deep sleep until the timer is done			sleep:2
+2380	reboot if the battery gets too low			battery-level:1 battery:1 reset-from-code:1
+2381	save power by turning off wifi			sleep:2
+2382	make it wake up once every day			sleep:2
+2383	make the clock module tell time			rtc-steps:1 rtc:2
+2384	setup the port expander to blink			shift-register:0
+2385	read from the gyroscope in degrees	put together	The tilt in the Serial tab	sensor-register:1 how-temperature:1
+2386	get data from the card reader			rfid:2
+2387	read two sensors on one bus			bus-for-two:2
+2388	connect these two boards together			boards-by-wire:2
+2389	get the time from the clock			set-the-clock:1 rtc:2
+2390	add pins to the port expander	a rule	PCF8574: wires and code	shift-register:1 how-many-pins:2
+2391	get rotation from the gyro sensor			sensor-register:1
+2392	write files to the card reader			sd-card:2
+2393	read from both sensors at once			bus-for-two:2
+2394	send messages between the two boards			now-ble-wifi:1 two-boards:1 boards-by-wire:2 esp-now:2
+2395	set the alarm on the clock			how-at-a-time:2
+2396	print out the gyroscope readings now	put together	The tilt in the Serial tab	sensor-register:1
+2397	please make the led flash fast			how-blink:2
+2398	connect the button to pin two			how-own-button:2
+2399	show the temperature on the screen	put together	The temperature on the OLED	
+2400	make the wifi connect to home			wifi-lines:2
+2401	print the weather to the console	put together	The weather in the Serial tab	
+2402	send me a text when wet			how-sms:1 phone-message:1 typed-lines:1
+2403	use mqtt to send my sensor			mqtt-start:2
+2404	show the time on the display	put together	The time on the OLED	
+2405	make a web page for me			web-server:2
+2406	blink the led when message arrives			millis-pattern:1 how-press-blinks:1 how-read-typed:1
+2407	tell me the time from internet			set-the-clock:1 data-logger:1 rtc:1 ntp:2
+2408	flash the board over the wifi			wifi-is-it-on:1 upload:1 upload-fails:1 wifi:1 ota:2
+2409	make a button for my phone			how-own-button:0
+2410	get the data from the sensor			sensor-code:2
+2411	read the temperature and humidity sensors	put together	The temperature and the humidity in the Serial tab	
+2412	show air pressure on the display	put together	The weather on the OLED	
+2413	warn if the room gets hot	put together	When it is hotter than 30 degrees, it beeps	
+2414	turn on the fan when gas is high	put together	When there is gas, the fan runs	
+2415	blink a red light for humidity			how-blink-own:1 millis-pattern:1
+2416	measure gas levels in the room			air-quality:2
+2417	check the air pressure every hour	put together	The weather in the Serial tab, every hour	
+2418	log the temperature to the dashboard			how-temperature:1 thingspeak:2
+2419	switch the motor on if pressure drops	put together	When the air pressure is below 1000 hPa, the motor runs	
+2420	send a message if gas is detected			analog-sensors:0
+2421	keep the humidity below fifty percent			how-temperature:1 how-two-conditions:1 soil-calibrate:1
+2422	turn off the light at night	put together	When it is dark, the light goes off	
+2423	record the air pressure values			air-quality:1 data-logger:2
+2424	stop the machine if temperature is high	put together	When it is hotter than 30 degrees, the machine stops	
+2425	wake up the chip using a button			button:1 interrupt-or-async:1 attiny-sleep:1 executor:1 sleep:2
+2426	read the battery level every hour			voltage-divider:1 battery-level:2 how-every-hour:2
+2427	restart the board automatically when it hangs			watchdog:2
+2428	keep the settings after power loss			eeprom:2
+2429	slow down the processor to save juice			clock-speed:2
+2430	deep sleep until a pin changes state			kept-in-sleep:1 light-or-deep-sleep:1 pins-asleep:1 sleep:2
+2431	blink the led only once at startup	a rule	Blinking a number of times	
+2432	make the program run by itself			how-once:1 only-with-probe:1 power-on:2
+2433	go to sleep and wake on timer			how-run-for:1 sleep:2
+2434	use internal flash to store battery state			eeprom:2
+2435	reboot after a long time has passed			reset-from-code:2
+2436	stay awake only when charging the battery			sleep:1
+2437	turn off everything to enter deep sleep			sleep:2
+2438	write a script to show hello on oled and tell me how to wire it			how-screen:2
+2439	please write code to display my name on the lcd and show pin connections	put together	A text on the LCD	how-screen:2
+2440	make a scrolling message appear on the 16x2 lcd using i2c pins			how-scroll-text:2
+2441	help me show a clock on the oled display and give me the wiring diagram	put together	The time on the OLED	where-wires-go:1 rtc-steps:1 rtc:1
+2442	how can i print a big number on the tm1637 and where do i plug it in			tm1637:2
+2443	write a program for the pico to draw lines on an oled and tell me the pins			draw-target:2 how-screen:1
+2444	show me how to make a bar graph on the lcd for an analog sensor			how-bar-on-screen:2
+2445	write code to display a small picture on my oled screen and wiring instructions			draw-target:2
+2446	can you give me a script to scroll text on the tm1637 and the pinout			how-scroll-text:1 tm1637:1 max7219:1
+2447	how do i show temperature as a bar on the oled and where does it connect			how-bar-on-screen:2
+2448	i want to show a scrolling clock on the lcd screen with wiring details			how-scroll-text:2
+2449	write code to print big letters on the oled and give me the pin map			how-big-text:2
+2450	make a bar graph on my lcd for the potentiometer input and wire it			how-bar-on-screen:2
+2451	show me the code to draw shapes on the oled and the wiring diagram			draw-target:2
+2452	show the serial output as a graph			plotter:2
+2453	read the text i type in console			how-read-typed:2
+2454	send command to turn on the led			how-light-on:1 how-read-typed:2
+2455	make a table of temp and humidity			how-table:2 how-temperature:1
+2456	plot the data from the analog pin			plotter:2
+2457	print debug messages to the monitor			serial:2
+2458	listen for my typed commands in loop			polling:1 voice-command:1 how-read-typed:2 typed-lines:2
+2459	show me the voltage as a chart	put together	The voltage in the plotter	
+2460	display serial input in a data table			how-print-value:1 numbers-in-serial:1 plotter:1 serial:1 typed-lines:1 how-table:1
+2461	read and print characters from computer			serial:1 typed-lines:2 how-read-typed:2
+2462	graph the light level sensor reading	put together	The light in the plotter	
+2463	send the command start to the board			typed-lines:2 how-read-typed:2
+2464	make a table showing the input values			how-table:2
+2465	make the buzzer beep once	put together	It beeps once	
+2466	play a short tone when button pressed	put together	When the button is pressed, it beeps	how-beep:1 how-door-bell:1
+2467	make an alarm sound when it gets loud	put together	When it hears a clap, it beeps	
+2468	beep twice if the sensor hears a noise	put together	When it hears a clap, it beeps 2 times	
+2469	play a musical note on the buzzer			how-beep:2
+2470	sound the alarm if the microphone hears me	put together	When it hears a clap, it beeps	
+2471	make a clicking sound for my garden gate			buzzer-odd:1 how-beep:1 buzzer-kinds:1 how-door-bell:1
+2472	three beeps when the water is low	put together	When the water is low, it beeps 3 times	how-beep:1 when-then:1 how-alarm:1
+2473	play a low tone for a few seconds			how-beep:2
+2474	sound the buzzer if the door opens	put together	When the door is open, it beeps	
+2475	make a loud alarm if someone walks by	put together	When somebody moves, it beeps	
+2476	beep every time the light goes out	put together	When it is dark, it beeps	how-beep:1 when-then:1
+2477	play a chime when the plant is dry	put together	When the soil is dry, it beeps	how-beep:1
+2478	buzz for a second when I clap my hands	put together	When it hears a clap, it beeps for 1 second	

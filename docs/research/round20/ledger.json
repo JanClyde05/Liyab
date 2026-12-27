@@ -1396,6 +1396,102 @@
     "the intervals are drawn over whole replies of the collector, for the wishes of one reply resemble each other"
    ],
    "expected": "Round 22: 35 to 45 of 100 at once, and 55 to 70 of 100 of these the whole wish. Round 23: 60 to 70 of 100 at once, and 80 to 90 of 100 of these the whole wish"
+  },
+  {
+   "step": "sealed wishes opened for the programs",
+   "at": "2026-12-27T09:44:00",
+   "round": 23,
+   "wishes": 388,
+   "left_out": {
+    "seen before the freeze": 6,
+    "learned from": 18,
+    "there twice": 20
+   },
+   "replies_of_the_collector": 48,
+   "sha256_of_the_file": "afb98016a51e798c96aecf0e2100ee8cd52d07d605e66bf06748df7632588fae",
+   "commit": "eccf4f94cc34d2dd7bb03726b60086aaf46ecb8e"
+  },
+  {
+   "step": "sealed wishes judged",
+   "at": "2026-12-27T09:57:11",
+   "round": 23,
+   "wishes": 388,
+   "read_by": "the AI assistant that develops Liyab, without the name of the program; no person has graded",
+   "pairs_read": 282,
+   "at_once": {
+    "Round 22": [
+     0.3299,
+     [
+      0.285,
+      0.375
+     ]
+    ],
+    "Round 23": [
+     0.5825,
+     [
+      0.535,
+      0.628
+     ]
+    ]
+   },
+   "of_these_the_whole_wish": {
+    "Round 22": [
+     0.4844,
+     [
+      0.411,
+      0.556
+     ]
+    ],
+    "Round 23": [
+     0.7478,
+     [
+      0.695,
+      0.797
+     ]
+    ]
+   },
+   "the_whole_wish_at_once_of_all": {
+    "Round 22": [
+     0.1598,
+     [
+      0.124,
+      0.199
+     ]
+    ],
+    "Round 23": [
+     0.4356,
+     [
+      0.385,
+      0.483
+     ]
+    ]
+   },
+   "programs_put_together": [
+    114,
+    0.9649,
+    [
+     0.928,
+     0.992
+    ]
+   ],
+   "paired_difference": [
+    0.2758,
+    [
+     0.229,
+     0.325
+    ]
+   ],
+   "asked_back_whole_wish_one_press_away": [
+    0.36,
+    [
+     0.267,
+     0.454
+    ]
+   ],
+   "expected": "Round 22 35 to 45 at once and 55 to 70 of these; Round 23 60 to 70 and 80 to 90",
+   "met": "no: Round 23 58 at once and 75 of these the whole wish",
+   "marks_sha256": "2f376bd2416d648b48db0ed6c2346af8b8d842fad118edf187a19dc15e4828a8",
+   "asked_back_marks_sha256": "fe95ab5997ba056fa19c0d3b972b8ecffef2b765477718c2d0490378c46af80d"
   }
  ]
 }

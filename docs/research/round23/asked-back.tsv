@@ -1,0 +1,101 @@
+id	wish	offered	grade	why
+5	trigger the alarm when the motion sensor is active	A motion sensor (PIR) | An alarm that beeps until you press	1	an alarm and a motion sensor, each by itself
+9	send hello world over serial	Saying hello to the computer | Typing to the board: heard	2	
+17	move servo on pin 9 to 90	How a servo is told its angle | Sweeping a servo | A servo that should not go too far	1	how a servo is turned, not at pin 9
+18	send data to the serial port	The serial monitor | Typing to the board: heard | UART: serial	2	
+24	connect the display to the i2c pins	Wiring a part on I2C | Where does this wire go? | A reading on a display	2	
+33	save power when the room is dark	Sleep and saving power | Keeping a value without power | Running from a battery	1	
+35	log the room data to a file	Readings into Excel | Holding, clearing, saving the monitor | A data logger	2	
+37	write a message to the serial port	Saying hello to the computer | Typing to the board: heard | Printing a value with words round it	2	
+42	turn the display on with some text	Text that runs across a display | Writing on a small screen | Drawing with embedded-graphics	2	
+44	please make the red light turn on	The lights on a board | Giving the light a color | Switching the light of the board	1	
+47	please turn on the blue light now	Giving the light a color | Going through the colors | Switching the light of the board	2	
+52	please turn everything off right now	Switching a board on and off | On for a while, and then off	1	
+63	print the button press to the screen	Writing on a small screen | Reading a button | A button of your own on a pin	1	a button and a screen, each by itself
+67	sound the buzzer when the switch closes	When this happens, do that | A buzzer that clicks or stays quiet | Active and passive buzzers	1	
+71	write the humidity level to the screen	A reading on a display | Reading temperature and humidity | Writing on a small screen	1	a reading and a screen, each by itself
+73	send a text message when motion starts	A message to your phone | A text message with a SIM800L	1	a message, and the motion is not in it
+75	save the count to the local memory	Keeping a value without power | Making flash and EEPROM last	1	
+81	log the room humidity to a file every hour	Once an hour, or every ten minutes | A data logger | Readings into Excel	1	
+83	check the shop door status and send a signal	A door that reports | Seeing a signal: scope, logic analyzer	1	
+85	read the shop door sensor now	The code for a sensor | A door that reports | Talking to a sensor without a driver	2	
+87	pulse the sign led every second	Doing something every second | A light that beats like a heart	1	
+88	log every visitor to a file	Readings into Excel | Holding, clearing, saving the monitor | A data logger	1	
+92	dim the displays at night time	Something at a time of day | How bright an LED is	1	
+97	log the motion in the room to a file	Holding, clearing, saving the monitor | Readings into Excel | A data logger	1	
+100	check if the plants need more water	What the moisture number means | Watering when the soil is dry	2	
+104	wire a push button to pin 4	A button of your own on a pin | Reading a button | A button that does nothing	1	a button on a pin, not on pin 4
+106	send the reading to my laptop screen	The serial monitor | A reading on a display | Writing on a small screen	1	how a value is printed, not how it is read
+114	water the plants at six every day	Something at a time of day | Watering when the soil is dry	1	
+119	blink the bulb if someone walks by	A light that goes on when somebody moves | Blinking the light	1	
+120	fade the light using pwm output	Fading an LED | PWM | How bright an LED is	2	
+122	check the button every ten milliseconds	Doing something every second | Telling a long press from a short one | Counting the presses of the button	1	
+123	send serial data to the computer	The serial monitor | Saying hello to the computer | Typing to the board: heard	2	
+125	wait for the switch to close	Waiting until a button is pressed | Doing two things without waiting | On for a while, and then off	1	
+126	log voltage level to the screen	3.3 volts and 5 volts | Reading a knob	1	
+131	drive a servo on pin 9 using pwm	How a servo is told its angle | PWM | LEDC and MCPWM	1	
+133	print the button state to the serial console	The serial monitor | Reading a button | A button of your own on a pin	1	a button and a line, each by itself
+134	connect an i2c display and show text	A reading on a display | Writing on a small screen | A small screen that stays dark	2	
+137	read the dht11 sensor data once	Reading temperature and humidity | A DHT22 that will not read	1	the lines are for a DHT22
+138	fade the blue led using pwm	Fading an LED | PWM	2	
+143	turn relay on at five pm	Something at a time of day | Wiring a relay module	1	a clock and an hour, with other hours
+147	send me a message when the door opens	A door that reports | A door bell | When this happens, do that	1	
+149	log the light level to a file now	Readings into Excel | Holding, clearing, saving the monitor | A data logger	1	
+155	fade the rgb led through rainbow colors	Fading an LED | Going through the colors	1	
+159	send serial data to the computer port	Saying hello to the computer | More than one serial port | Typing to the board: heard	2	
+163	read temperature from the i2c sensor	Reading temperature and humidity | Reading the thermometer inside the chip	1	
+178	connect the light sensor to pin 34	Which pin do I take? | Pins that only listen | A light sensor (LDR)	1	
+186	read the room humidity and temp	Reading temperature and humidity | Measuring temperature | What an AHT20 sends	2	
+190	send an alert if door opens	A door that reports | A message to your phone | When this happens, do that	1	
+193	turn off heater at night time	Something at a time of day | Leaving it on all night | Holding a temperature	2	
+195	print hello world when button is pressed	Saying hello to the computer | Reading a button | A button that does nothing	1	a button and a line, each by itself
+204	detect motion on the sensor pin and print alert	A motion sensor (PIR) | A light that goes on when somebody moves	1	
+205	read the i2c display and show hello world	A reading on a display | A small screen that stays dark | Writing on a small screen	2	
+206	wait for five seconds then toggle the output	On for a while, and then off | Waiting | A timer for some minutes	1	
+212	drive the servo motor to ninety degrees	How a servo is told its angle | A servo that should not go too far | Turning a servo with a knob	2	
+214	map the light sensor range to zero to two fifty five	Turning one range into another | Which limit for my sensor?	2	
+215	trigger an interrupt when the digital input pin goes high	Writing an interrupt handler | Firing an interrupt from the program | Interrupts	1	how an interrupt is written, for a button that falls
+218	wire up this motion sensor to pin 4	Where does this wire go? | Which pin do I take? | Wiring a sensor: read its pins	1	
+223	flash all the leds in a random pattern	Doing something at random | A dice that rolls on a press	1	
+224	speed up the motor when i turn the knob	How fast a motor turns | Changing a speed little by little | Driving a motor	1	a knob and a motor, each by itself
+228	flicker the leds like a candle flame	A light that flickers | Switching at a level, without flicker	0	a light that flickers against its owner's will
+230	add a trigger for the arm motion	A trigger for a camera | Debouncing	0	a camera and a bouncing contact
+231	slow down the speed after ten seconds	Changing a speed little by little | When the loop is too slow	1	
+235	wire a motion sensor to pin five	A light that goes on when somebody moves | A motion sensor (PIR) | When the voltage is wrong	1	
+237	connect the servo to pin ten	Telling the program which pin | How a servo is told its angle | Sweeping a servo	2	
+238	make the motor turn when i wave	Switching a motor, a pump or a fan | A robot that does not move | Driving a motor	1	
+251	spin wheel every ten minutes	Once an hour, or every ten minutes | Doing something every second	1	
+254	send message when button gets pressed	Reading a button | A message to your phone | A button of your own on a pin	1	a button and a message, each by itself
+257	pulse the motor for two seconds	Switching a motor, a pump or a fan | How a servo is told its angle	1	
+262	send a message over the serial port	Saying hello to the computer | Typing to the board: heard | UART: serial	2	
+263	pulse the motor at half speed	How fast a motor turns | How a servo is told its angle | Changing a speed little by little	1	
+264	listen for the button press event	Reading a button | Waiting until a button is pressed | A button of your own on a pin	2	
+270	log data to sd card every hour	Writing to a memory card | A data logger | Once an hour, or every ten minutes	1	
+273	keep the tank level between two marks	How full a tank is | Keeping a value within bounds	1	
+274	blink the built in led on esp32	Blinking the light | Switching the light of the board | An LED of your own on a pin	2	
+276	display hello world in serial monitor	Saying hello to the computer | The serial monitor	2	
+279	send data from the pot pin	Reading a knob | Is my pin an output or an input?	2	
+288	read the light level from the analog pin	Reading a knob | Sensors that give a voltage | ADC: measuring a voltage	2	
+289	trigger the buzzer if the door opens unexpectedly	A door bell | When this happens, do that | A door that reports	2	
+295	wait for a signal from the light sensor	A sensor that needs a moment | Not waiting for ever: a timeout | Doing two things without waiting	0	none of the three is about a light sensor
+301	send me a text when the door opens	A door that reports | A message to your phone | A door bell	1	
+305	log the room humidity every ten mins to file	Once an hour, or every ten minutes | A data logger | Readings into Excel	1	
+311	trigger an interrupt when the switch flips	Writing an interrupt handler | Firing an interrupt from the program | Interrupts	1	
+312	send a message over the i2c bus	Two drivers on one bus | I2C	1	
+329	make the buzzer beep three times when triggered	A beep and a tune | When this happens, do that | Blinking a number of times	1	
+332	connect an i2c screen to the esp32	Wiring a part on I2C | Where does this wire go? | A small screen that stays dark	2	
+337	send the sensor value over spi please	The steps to use SPI | SpiBus and SpiDevice | Several parts on one SPI bus	1	
+341	can you put a button to sound alarm	An alarm that beeps until you press | Reading a button | A door bell	2	
+343	help me build a lamp that glows slow	Fading an LED | Blinking the light	2	
+348	read the button pin 2 and turn on the relay	A button of your own on a pin | Reading a button | Wiring a relay module	1	
+353	palitan mo yung relay pin sa pin 4 please	Telling the program which pin | Wiring a relay module | How much a pin can drive	2	
+355	make a simple alarm that sounds when the vibration sensor goes off	An alarm that beeps until you press | When this happens, do that	1	
+360	connect the display and show the hello world text	Writing on a small screen | Text that runs across a display | Saying hello to the computer	2	
+362	wake up when the motion sensor detects something	A motion sensor (PIR) | Sleep and saving power	1	
+365	paki-setup yung reading ng temperature sa pin 26	Reading temperature and humidity | Reading the thermometer inside the chip	1	
+367	pwede bang gawing sensor yung potentiometer sa pin 27 para sa brightness	A knob that dims a light | Reading a knob | Sensors that give a voltage	1	the lines are for another pin
+371	paki-sindi yung led kapag may signal na natanggap mula sa bluetooth module	A light from the phone, by HC-05 | First steps with Bluetooth	2	
+375	wait for a button press then glow	Waiting until a button is pressed | A button that lights an LED of your own | Reading a button	2	
+377	monitor the door with a reed switch	A door that reports | Reed, tilt and hall switches | A door bell	2	
+382	send serial data at nine six hundred	Strange characters in the Serial tab | Holding, clearing, saving the monitor	1	
+383	drive the servo to ninety degrees	How a servo is told its angle | A servo that should not go too far | Turning a servo with a knob	2	
